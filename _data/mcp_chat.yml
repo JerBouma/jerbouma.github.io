@@ -1,0 +1,341 @@
+- id: ex-asml
+  server: ft
+  asof: 2 October 2026
+  question: 'Build an investment case for ASML against Applied Materials, Lam Research and KLA: profitability, valuation, returns and risk. Is its premium justified?'
+  tools:
+  - tool: profitability
+    detail: Return on invested capital, 2020 to 2025
+  - tool: profitability
+    detail: Gross margin, 2020 to 2025
+  - tool: valuation
+    detail: EV/EBITDA, 2020 to 2026
+  - tool: valuation
+    detail: Price-to-earnings, 2020 to 2026
+  - tool: performance
+    detail: Annual returns since 2021, against the S&P 500
+  - tool: risk
+    detail: Maximum drawdown since 2021
+  charts:
+  - id: mcp-asml-quality
+    label: ROIC and gross margin of ASML and peers
+    wide: false
+  - id: mcp-asml-price
+    label: ROIC against EV/EBITDA
+    wide: false
+  - id: mcp-asml-valuation
+    label: EV/EBITDA and P/E of ASML and peers over time
+    wide: false
+  - id: mcp-asml-annual
+    label: Annual returns of ASML and peers
+    wide: false
+  - id: mcp-asml-risk
+    label: Growth of a dollar and maximum drawdown
+    wide: true
+  table: null
+  answer: 'ASML''s premium has turned into a discount. It earned the highest return on invested capital of the four in 2025 (33.0%), yet trades at 27.6 times EBITDA, below KLA (30.7x) and Lam Research (34.8x). The market has rewarded the peers'' cyclical recovery instead: a dollar in ASML at the start of 2021 grew to $3.93, against $8.42 for KLA and $7.70 for Lam. KLA stands out on quality and resilience, with the highest gross margin (60.9%) and the shallowest drawdown (−35%), but it has also re-rated the most since. ASML is the only one of the four whose valuation is lower today than in 2020.'
+  nums:
+  - value: 33.0%
+    label: ASML ROIC 2025, the highest
+  - value: 27.6x vs 34.8x
+    label: EV/EBITDA, ASML vs Lam
+  - value: $3.93 vs $8.42
+    label: $1 since 2021, ASML vs KLA
+  title: ASML investment case
+  icon: fa-microchip
+  keywords: asml applied materials amat lam research lrcx kla klac semiconductor equipment chip chipmaker investment case thesis premium valuation expensive cheap roic return on invested capital ev ebitda price earnings pe returns drawdown risk compare peers buy
+- id: ex-bank-solvency
+  server: ft
+  asof: 2 October 2026
+  question: Which of Europe's largest banks is the most solid, and does the market pay for it?
+  tools:
+  - tool: models
+    detail: Equity multiplier (total assets per unit of equity), 2021 to 2025
+  - tool: solvency
+    detail: Debt to equity and debt service coverage
+  - tool: profitability
+    detail: Return on equity, 2023 to 2025
+  - tool: valuation
+    detail: Price to book, 2023 to 2025
+  - tool: market_data
+    detail: Balance sheets, converted to US dollars
+  charts:
+  - id: mcp-banks-lev
+    label: Equity multiplier of eight European banks
+    wide: false
+  - id: mcp-banks-levtrend
+    label: Equity multiplier since 2021
+    wide: false
+  - id: mcp-banks-value
+    label: Return on equity against price to book
+    wide: false
+  - id: mcp-banks-pb
+    label: Price to book since 2023
+    wide: false
+  - id: mcp-banks-roe
+    label: Return on equity of eight European banks, 2023 against 2025
+    wide: true
+  table: null
+  answer: 'UniCredit is the most solid bank of the group and the most profitable: the thickest equity buffer (an equity multiplier of 12.6x), the highest debt service coverage and a return on equity of 17.3%. The market does pay for it: UniCredit''s price to book went from 0.61 in 2023 to 1.64, the highest of the group. The cheapest banks are cheap for a reason: BNP Paribas trades at 0.68 times book with a 9.2% return on equity and among the most leverage, Société Générale earns 7.2%.'
+  nums:
+  - value: 12.6x
+    label: UniCredit equity multiplier, lowest
+  - value: 17.3%
+    label: UniCredit return on equity
+  - value: 1.64x vs 0.68x
+    label: price to book, UniCredit vs BNP
+  title: Europe's most solid bank
+  icon: fa-landmark
+  keywords: bank banks banking europe european solid solvency safe leverage equity multiplier capital debt unicredit bnp paribas societe generale ing santander deutsche bank return on equity roe price to book pb market pays
+- id: ex-us-cycle
+  server: ft
+  asof: 2 October 2026
+  question: Where is the US economy in the cycle? Look at the yield curve, inflation, the policy rate, unemployment and growth.
+  tools:
+  - tool: rates
+    detail: US Treasury yield curve, daily since 2022
+  - tool: macroeconomics
+    detail: Inflation rate
+  - tool: rates
+    detail: Central bank policy rate
+  - tool: jobs
+    detail: Unemployment rate
+  - tool: macroeconomics
+    detail: Real GDP growth
+  charts:
+  - id: mcp-macro-curve
+    label: US 10-year minus 2-year Treasury spread
+    wide: true
+  - id: mcp-macro-rates
+    label: US inflation against the policy rate
+    wide: false
+  - id: mcp-macro-real
+    label: US unemployment and real GDP growth
+    wide: false
+  - id: mcp-macro-shape
+    label: US Treasury curve shape and yield levels
+    wide: true
+  table: null
+  answer: 'Late in the cycle, but not in recession. The yield curve inverted from July 2022 to September 2024, at its deepest −1.08 percentage points in July 2023, the classic recession signal. The recession never came: real GDP grew 2.5% to 2.9% a year in 2022 to 2024, and unemployment rose only gradually, from 3.6% to 4.4%. With inflation back at 1.9% in 2025 and the policy rate at 4.3%, the real policy rate is still clearly positive, which leaves the Fed room to ease. The curve is upward sloping again, at +0.45 percentage points, but at a higher level: the 10-year yield is 5.28%, up from 4.10% a year ago.'
+  nums:
+  - value: +0.45 pp
+    label: 10y − 2y spread today
+  - value: 1.9%
+    label: inflation 2025
+  - value: 4.3%
+    label: policy rate 2025
+  - value: 4.4%
+    label: unemployment 2025
+  title: Where is the US cycle?
+  icon: fa-earth-americas
+  keywords: us usa united states america economy economic cycle recession yield curve inversion inverted treasury 10 year 2 year spread inflation cpi policy rate fed federal reserve interest rates unemployment jobs gdp growth macro
+- id: ex-diversification
+  server: ft
+  asof: 2 October 2026
+  question: My portfolio is heavy in Nvidia and Microsoft. Which of JPMorgan, ExxonMobil and Johnson & Johnson actually diversifies it?
+  tools:
+  - tool: performance
+    detail: Correlation matrix of weekly returns, October 2023 to October 2026
+  - tool: performance
+    detail: Quarterly returns
+  - tool: performance
+    detail: Three equal-weighted portfolios built from the quarterly returns
+  charts:
+  - id: mcp-div-corr
+    label: Correlation matrix of weekly returns
+    wide: false
+  - id: mcp-div-quarters
+    label: Quarterly returns of NVDA, MSFT, XOM and JNJ
+    wide: false
+  - id: mcp-div-portfolios
+    label: Equal-weighted portfolios with and without XOM and JNJ
+    wide: true
+  table: null
+  answer: 'ExxonMobil and Johnson & Johnson are the real diversifiers; JPMorgan mostly adds more market exposure. JPMorgan moves with Nvidia (a correlation of 0.34) and with the market (0.63). ExxonMobil and J&amp;J are negatively correlated with both Nvidia and Microsoft and barely related to the S&amp;P 500. The quarters that matter confirm it: in the first quarter of 2025, Nvidia fell 19.3% and Microsoft 10.7% while ExxonMobil rose 11.6% and J&amp;J 15.6%, and in the first quarter of 2026 Microsoft lost 23.3% while ExxonMobil gained 41.9%. Claude then builds the portfolios: adding the two halves the volatility of quarterly returns (8.8% against 18.8%) and limits the worst quarter to −2.2% instead of −15.0%, for a lower but still strong return ($2.51 against $3.06 per dollar since late 2023).'
+  nums:
+  - value: −0.23
+    label: MSFT and XOM correlation
+  - value: '0.63'
+    label: JPM and S&amp;P 500 correlation
+  - value: −2.2% vs −15.0%
+    label: worst quarter, diversified vs tech only
+  title: What really diversifies?
+  icon: fa-shuffle
+  keywords: portfolio diversify diversification diversifier correlation hedge nvidia nvda microsoft msft jpmorgan jpm exxonmobil exxon xom johnson jnj tech heavy concentrated quarterly returns volatility worst quarter
+- id: ex-semiconductors
+  server: fd
+  asof: 12 October 2026
+  question: Which large European semiconductor companies are there, and on which European exchanges do they trade?
+  tools:
+  - tool: show_options
+    detail: 'The exchanges where large European chipmakers are listed: 23, from Amsterdam and Xetra to US over-the-counter markets'
+  - tool: equities
+    detail: Semiconductors &amp; Chip Equipment, Large and Mega Cap, headquartered in 14 European countries, listed on 13 European exchanges
+  charts: []
+  table: '| Company | Headquarters | Market cap | European listings |
+
+    |:---|:---|:---|:---|
+
+    | ASML Holding | Netherlands | Mega Cap | ASML.AS, ASME.DE, ASMF.DE, ASML.MI, ASML.VI |
+
+    | ASM International | Netherlands | Large Cap | ASM.AS |
+
+    | BE Semiconductor Industries | Netherlands | Large Cap | BESI.AS |
+
+    | Infineon Technologies | Germany | Large Cap | IFX.DE, IFX.SW, IFX.VI |
+
+    | NXP Semiconductors | Netherlands | Large Cap | VNX.DE, NXPI.VI, 0EDE.L |
+
+    | STMicroelectronics | Switzerland | Large Cap | STMPA.PA, STMMI.MI, SGM.DE, STMI.VI |
+
+    | Technoprobe | Italy | Large Cap | TPRO.MI |'
+  answer: 'Seven companies, and four of them are Dutch: ASML, ASM International, BE Semiconductor Industries and NXP. ASML is the only Mega Cap and trades on five European venues, from Amsterdam (ASML.AS, its home listing) to Xetra, Milan and Vienna. Without the exchange filter the same search also returns US listings such as ASML and NXPI on Nasdaq and over-the-counter lines such as IFNNY, which is why the assistant first checked where these companies trade.'
+  nums:
+  - value: '7'
+    label: large European chipmakers
+  - value: '18'
+    label: listings on European exchanges
+  - value: '5'
+    label: European venues for ASML
+  title: Europe's large chipmakers
+  icon: fa-microchip
+  keywords: europe european semiconductor semiconductors chip chips chipmaker chipmakers asml infineon stmicroelectronics nxp asm besi large mega cap exchange exchanges listing listings trade where
+- id: ex-isin
+  server: fd
+  asof: 12 October 2026
+  question: Which ticker belongs to ISIN US0378331005, and where else does it trade?
+  tools:
+  - tool: search_instruments
+    detail: 'The ISIN across all asset classes at once: 19 matches, all equities'
+  charts: []
+  table: '| Market | Listings | Currency |
+
+    |:---|:---|:---|
+
+    | United States (Nasdaq) | AAPL | USD |
+
+    | Germany (8 exchanges, including Xetra and Frankfurt) | APC.DE, APC.F, APC.BE, APC.DU, APC.HM, APC.HA, APC.MU, APC.SG | EUR |
+
+    | Argentina (Buenos Aires) | AAPL.BA, AAPLB.BA, AAPLC.BA, AAPLD.BA | ARS, USD |
+
+    | Chile (Santiago) | AAPL.SN, AAPLCL.SN | USD, CLP |
+
+    | Brazil (B3) | AAPL34.SA | BRL |
+
+    | Mexico, Italy, Austria | AAPL.MX, AAPL.MI, AAPL.VI | MXN, EUR |'
+  answer: 'US0378331005 is Apple Inc., ticker AAPL on Nasdaq. The same share trades on 15 exchanges in 6 currencies: eight German exchanges in euros, four lines in Buenos Aires, two in Santiago, a depositary receipt in São Paulo, and Mexico, Milan and Vienna. The ISIN identifies the security; the ticker you use depends on where and in which currency you want to trade it.'
+  nums:
+  - value: '19'
+    label: listings of one ISIN
+  - value: '15'
+    label: exchanges
+  - value: '8'
+    label: of them in Germany
+  title: One ISIN, many listings
+  icon: fa-fingerprint
+  keywords: isin us0378331005 ticker symbol identifier cusip figi apple aapl listing listings exchange exchanges currency currencies where trade lookup find
+- id: ex-vanguard
+  server: fd
+  asof: 12 October 2026
+  question: Which bond ETFs does Vanguard list in the US, by category?
+  tools:
+  - tool: show_options
+    detail: 'The categories of Vanguard''s Fixed Income ETFs: 10, from Corporate Bonds to Treasury Bonds'
+  - tool: etfs
+    detail: Vanguard, Fixed Income, listed on NYSE Arca, Nasdaq and the NYSE
+  charts: []
+  table: '| Category | ETFs | Examples |
+
+    |:---|---:|:---|
+
+    | Corporate Bonds | 15 | VCSH, VCIT, VCLT, VTC, and ten target maturity ETFs for 2027 to 2036 |
+
+    | Investment Grade Bonds | 7 | BND, BNDX, BNDW, BIV, BLV, VCRB, VMBS |
+
+    | Treasury Bonds | 5 | VGSH, VGIT, VGLT, EDV, VTG |
+
+    | Blend | 2 | BNDP, VPLS |
+
+    | Municipal Bonds | 2 | VTEB, VTES |
+
+    | Inflation-Protected Securities | 2 | VTIP, VTP |
+
+    | Government Bonds | 1 | VGVT |
+
+    | Emerging Markets | 1 | VWOB |'
+  answer: Vanguard lists 35 bond ETFs on US exchanges. Corporate bonds make up the largest group, 15, and ten of those are the target maturity ETFs that each hold bonds maturing in one year from 2027 to 2036. The broad core is BND for US bonds, BNDX for international bonds and BNDW for both. Without the exchange filter the count rises to 325, because many of these ETFs are also listed in Europe.
+  nums:
+  - value: '35'
+    label: US-listed bond ETFs
+  - value: '10'
+    label: target maturity ETFs
+  - value: '8'
+    label: categories
+  title: Vanguard's bond ETFs
+  icon: fa-layer-group
+  keywords: vanguard etf etfs fund funds bond bonds fixed income treasury corporate municipal inflation bnd bndx category categories issuer family us list
+- id: ex-dutch-tech
+  server: fd
+  asof: 12 October 2026
+  question: Which Dutch technology and communication companies on Euronext Amsterdam are Large or Mega Cap?
+  tools:
+  - tool: show_options
+    detail: 'The industry groups of Dutch technology and communication companies on Euronext Amsterdam: Hardware &amp; Electronics, Media, Entertainment &amp; Internet, Semiconductors, Software &amp; IT Services and Telecommunications'
+  - tool: equities
+    detail: Netherlands, Information Technology and Communication Services, Large and Mega Cap, Euronext Amsterdam
+  charts: []
+  table: '| Company | Ticker | Industry group | Market cap |
+
+    |:---|:---|:---|:---|
+
+    | ASML | ASML.AS | Semiconductors | Mega Cap |
+
+    | ASM International | ASM.AS | Semiconductors | Large Cap |
+
+    | BE Semiconductor Industries | BESI.AS | Semiconductors | Large Cap |
+
+    | Prosus | PRX.AS | Media, Entertainment & Internet | Large Cap |
+
+    | Universal Music Group | UMG.AS | Media, Entertainment & Internet | Large Cap |
+
+    | KPN | KPN.AS | Telecommunications | Large Cap |'
+  answer: Six companies. ASML is the only Mega Cap, at $200 billion or more; the other five are Large Cap. Three are chipmakers (ASML, ASM International and BESI), two are in media and internet (Prosus and Universal Music Group) and one is a telecom operator (KPN). Of the five industry groups that occur among these Dutch companies, hardware and software have none of this size. These tickers go straight into the Finance Toolkit MCP server to compare their margins and returns.
+  nums:
+  - value: '6'
+    label: Large or Mega Caps
+  - value: '3'
+    label: chipmakers
+  - value: '1'
+    label: Mega Cap
+  title: Large Dutch tech
+  icon: fa-building
+  keywords: dutch netherlands holland amsterdam euronext technology tech communication telecom media large mega cap companies stocks asml prosus kpn universal music
+- id: ex-dutch-margins
+  server: both
+  asof: 29 November 2026
+  title: Dutch tech margins
+  icon: fa-link
+  question: Find the large Dutch technology and communication companies on Euronext Amsterdam, then compare their operating margins over the last five years.
+  keywords: dutch netherlands amsterdam euronext technology tech communication telecom media large companies operating margin margins profitability compare five years asml asm besi prosus kpn universal music umg both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: Netherlands, Information Technology and Communication Services, Large and Mega Cap, Euronext Amsterdam: 6 companies'
+    server: fd
+  - tool: profitability
+    detail: 'Finance Toolkit: operating margin of the 6 tickers, 2021 to 2025'
+    server: ft
+  charts:
+  - id: mcp-chat-nl-margin
+    label: Operating margins of six Dutch companies, 2021 to 2025
+    wide: false
+  - id: mcp-chat-nl-rank
+    label: Operating margins of six Dutch companies in 2025
+    wide: false
+  table: null
+  answer: 'Six companies, found in the Finance Database: ASML, the only Mega Cap, and ASM International, BE Semiconductor Industries, Prosus, Universal Music Group and KPN. Their operating margins from the Finance Toolkit put the three chipmakers on top in 2025: ASML at 34.6%, ASM International at 29.9% and BESI at 29.3%. BESI is the one moving the wrong way, down every year from 42.4% in 2021. KPN has held close to 25% since 2022 and Universal Music Group reached 17.1%. Prosus shows 3.1%, which understates it: most of its profit comes from its stake in Tencent, and that is reported below operating income.'
+  nums:
+  - value: '6'
+    label: companies from the Finance Database
+  - value: 34.6%
+    label: ASML operating margin 2025
+  - value: 42.4% → 29.3%
+    label: BESI, 2021 to 2025

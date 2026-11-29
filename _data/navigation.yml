@@ -125,6 +125,8 @@ financetoolkit:
 financetoolkit-mcp:
   - title: Introduction
     url: /projects/financetoolkit/mcp#site-nav
+  - title: "Try It"
+    url: /projects/financetoolkit/mcp/try
   - title: "Why this MCP"
     url: /projects/financetoolkit/mcp#why-the-finance-toolkit-mcp
   - title: "What You Can Ask"
@@ -3350,6 +3352,8 @@ articles:
 financedatabase-mcp:
   - title: Introduction
     url: /projects/financedatabase/mcp#site-nav
+  - title: "Try It"
+    url: /projects/financedatabase/mcp/try
   - title: "Why this MCP"
     url: /projects/financedatabase/mcp#why-the-finance-database-mcp
   - title: "What You Can Ask"

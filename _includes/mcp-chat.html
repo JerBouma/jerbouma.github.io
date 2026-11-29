@@ -1,0 +1,81 @@
+{%- comment -%}
+  A chat window that replays real answers of the Finance Toolkit and Finance Database
+  MCP servers (_data/mcp_chat.yml), for the "Try It" pages. No model and no server run
+  in the browser: a typed question is matched to the nearest prepared one
+  (assets/js/mcp-chat.js). Usage: {% include mcp-chat.html server="ft" %} (or "fd"),
+  which sets the server the window starts with.
+{%- endcomment -%}
+{%- assign mcpc_server = include.server | default: "ft" -%}
+<div class="mcpc" id="mcp-chat" data-server="{{ mcpc_server }}" data-ft-charts-later data-index="/assets/data/mcp-chat-index.json?v={{ site.time | date: '%s' }}" data-fd="/assets/data/mcp-chat-fd.json?v={{ site.time | date: '%s' }}">
+  <aside class="mcpc-side" id="mcpc-side" aria-label="Example conversations">
+    <div class="mcpc-side__top">
+      <span class="mcpc-brand"><i class="fas fa-comments" aria-hidden="true"></i> MCP chat</span>
+      <button type="button" class="mcpc-icon mcpc-side__close" data-act="side" aria-label="Close the list"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <button type="button" class="mcpc-new" data-act="new"><i class="fas fa-pen-to-square" aria-hidden="true"></i> New chat</button>
+    <p class="mcpc-side__label">Featured</p>
+    <ul class="mcpc-list"></ul>
+    <p class="mcpc-side__label">Browse by topic</p>
+    <ul class="mcpc-topics"></ul>
+    <a class="mcpc-side__cta" href="{% if mcpc_server == 'fd' %}/projects/financedatabase/mcp#installation{% else %}/projects/financetoolkit/mcp#installation{% endif %}">
+      <i class="fas fa-plug" aria-hidden="true"></i>
+      <span><b>Ask your own questions</b>Connect the server to Claude, ChatGPT or Cursor</span>
+    </a>
+  </aside>
+
+  <section class="mcpc-main" aria-label="Chat">
+    <header class="mcpc-bar">
+      <button type="button" class="mcpc-icon mcpc-bar__menu" data-act="side" aria-label="Show the example conversations" aria-controls="mcpc-side" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      <div class="mcpc-picker">
+        <button type="button" class="mcpc-picker__btn" aria-haspopup="listbox" aria-expanded="false"><span class="mcpc-picker__name"></span> <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+        <ul class="mcpc-picker__menu" role="listbox" aria-label="MCP server" hidden>
+          <li role="option" data-server="ft" tabindex="-1"><i class="fas fa-calculator" aria-hidden="true"></i><span><b>Finance Toolkit</b>Ratios, models, risk, technicals and macro</span><i class="fas fa-check mcpc-picker__tick" aria-hidden="true"></i></li>
+          <li role="option" data-server="fd" tabindex="-1"><i class="fas fa-database" aria-hidden="true"></i><span><b>Finance Database</b>300,000+ stocks, ETFs and indices</span><i class="fas fa-check mcpc-picker__tick" aria-hidden="true"></i></li>
+          <li role="option" data-server="both" tabindex="-1"><i class="fas fa-link" aria-hidden="true"></i><span><b>Both servers</b>Find companies, then analyse them</span><i class="fas fa-check mcpc-picker__tick" aria-hidden="true"></i></li>
+        </ul>
+      </div>
+      <span class="mcpc-bar__badge" title="Every answer is a replay of the server's real output"><i class="fas fa-circle-play" aria-hidden="true"></i> Replay</span>
+    </header>
+
+    <div class="mcpc-scroll">
+      <div class="mcpc-welcome">
+        <h2 class="mcpc-welcome__title"><span class="mcpc-mark" aria-hidden="true"><i class="fas fa-asterisk"></i></span> <span class="mcpc-welcome__text"></span></h2>
+        <p class="mcpc-welcome__sub"></p>
+      </div>
+      <div class="mcpc-thread" aria-live="polite"></div>
+    </div>
+
+    <div class="mcpc-dock">
+      <div class="mcpc-matches" role="listbox" aria-label="Closest prepared questions" hidden></div>
+      <form class="mcpc-composer" autocomplete="off">
+        <label class="visually-hidden" for="mcpc-input">Your question</label>
+        <textarea id="mcpc-input" rows="1" placeholder="Ask a question" aria-autocomplete="list"></textarea>
+        <div class="mcpc-composer__row">
+          <span class="mcpc-composer__server"><i class="fas fa-plug" aria-hidden="true"></i> <span></span></span>
+          <button type="submit" class="mcpc-send" aria-label="Send" disabled><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+        </div>
+      </form>
+      <div class="mcpc-chips"></div>
+      <button type="button" class="mcpc-shuffle" hidden><i class="fas fa-shuffle" aria-hidden="true"></i> Other questions</button>
+      <p class="mcpc-foot">Replays the servers' real answers to prepared questions. Not investment advice.</p>
+    </div>
+  </section>
+
+  <script type="application/json" class="mcpc-data">{{ site.data.mcp_chat | jsonify }}</script>
+  {%- for c in site.data.mcp_chat %}
+  <template id="mcpc-a-{{ c.id }}">
+    {%- if c.charts.size > 0 %}
+    <div class="mcp-show__grid">
+      {%- for ch in c.charts %}
+      <div class="mcp-show__cell{% if ch.wide %} mcp-show__cell--wide{% endif %}">{% include ft-chart.html id=ch.id src="/assets/data/article-charts.json" label=ch.label %}</div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- if c.table %}
+    <div class="mcp-show__result">{{ c.table | markdownify }}</div>
+    {%- endif %}
+  </template>
+  {%- endfor %}
+</div>
+<noscript><p>The chat needs JavaScript. The same conversations are on the <a href="/projects/financetoolkit/mcp#example-conversations">Finance Toolkit</a> and <a href="/projects/financedatabase/mcp#example-conversations">Finance Database</a> MCP pages.</p></noscript>
+<script src="/assets/js/mcp-chat.js?v={{ site.time | date: '%s' }}" defer></script>
