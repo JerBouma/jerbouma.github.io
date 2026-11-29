@@ -15,7 +15,8 @@ Articles covered:
   record of what the server returned on July 17, 2026 (estimates, price
   targets and 13F counts change over time, so they can't be fetched again);
   the Finance Toolkit dashboard is recalculated with prices up to that date.
-- The history series (/articles/black-death-economic-effects, ...): one
+- The history series (/articles/black-death-economic-effects,
+  /articles/oil-price-crash-2014, ...): one
   event from economic history per article, from the Finance Toolkit's
   historical datasets. These need no key and end at a fixed date, so a rerun
   gives the same charts. Run only these with `python _scripts/article_charts.py history`.
@@ -433,6 +434,112 @@ def black_death_charts() -> dict:
     return charts
 
 
+# --- History series: the 2014 to 2016 oil price crash -------------------------
+
+WB_SOURCE = "World Bank, Commodity Price Data (The Pink Sheet)"
+BIS_FX_SOURCE = "Bank for International Settlements, US dollar exchange rates"
+
+
+def crash(prices: pd.Series, peak: str, months: int = 48) -> pd.Series:
+    """Prices from a peak month onwards, as a percentage of the price in that month."""
+    after = prices.loc[peak:].iloc[: months + 1]
+    return pd.Series((after / after.iloc[0] * 100).values, index=range(len(after)))
+
+
+def oil_crash_charts() -> dict:
+    """The charts of /articles/oil-price-crash-2014."""
+    economics = Economics(start_date="1960-01-01")
+    prices = economics.get_commodity_prices()
+    prices.index = prices.index.astype(str)
+    fx = Economics(start_date="2014-01-01", end_date="2021-12-31").get_exchange_rates(period="daily")
+    fx.index = fx.index.astype(str)
+    charts = {}
+
+    oil = prices.loc["2010-01":"2017-12", ["Crude oil Brent", "Crude oil WTI"]]
+    charts["oc-brent"] = line(
+        "Brent and WTI crude oil prices", oil, {"Crude oil Brent": "Brent", "Crude oil WTI": "WTI"}, "price", 2,
+        subtitle="Monthly average, US dollars per barrel, January 2010 to December 2017",
+        source=WB_SOURCE)
+
+    metals = ["Crude oil Brent", "Copper", "Aluminum"]
+    names = {"Crude oil Brent": "Brent", "Copper": "Copper", "Aluminum": "Aluminium"}
+    recent = prices.loc["2014-01":"2016-12", metals]
+    earlier = prices.loc["2008-01":"2010-12", metals]
+    charts["oc-commodities"] = {
+        "type": "tabs",
+        "title": "Oil, copper and aluminium prices",
+        "subtitle": "Monthly average prices in US dollars, as an index with the month of the oil price peak = 100 (June 2014 and July 2008)",
+        "note": [
+            "Copper and aluminium are used here as a gauge of industrial demand: when the world economy weakens, they fall with oil. When oil falls on its own, the cause is more likely on the supply side of the oil market.",
+            "All three are priced in dollars, so a stronger dollar pushes all of them down by a similar amount.",
+        ],
+        "source": WB_SOURCE,
+        "tabs": [
+            tab("2014 to 2016", line("Oil and metal prices, 2014 to 2016", recent / recent.loc["2014-06"] * 100, names, "number")),
+            tab("2008 to 2010", line("Oil and metal prices, 2008 to 2010", earlier / earlier.loc["2008-07"] * 100, names, "number")),
+        ],
+    }
+
+    spread = (prices["Crude oil Brent"] - prices["Crude oil WTI"]).loc["2005-01":"2017-12"].to_frame("spread")
+    charts["oc-spread"] = line(
+        "Brent minus WTI", spread, {"spread": "Brent minus WTI"}, "price", 2, area=True,
+        subtitle="Monthly average, US dollars per barrel, January 2005 to December 2017",
+        note=[
+            "WTI is priced at Cushing, Oklahoma, inland, and Brent at sea in the North Sea. A positive spread means US crude sold at a discount to world prices.",
+            "Until December 2015, US law allowed almost no exports of crude oil, so oil produced in the US had to be used in the US.",
+        ],
+        source=WB_SOURCE)
+
+    currencies = {
+        "Russia": "Rouble", "Kazakhstan": "Tenge", "Norway": "Krone",
+        "Canada": "Canadian dollar", "Mexico": "Mexican peso", "Saudi Arabia": "Saudi riyal",
+    }
+    daily = fx.loc["2014-01-01":"2016-12-31", list(currencies)].dropna(how="all").ffill()
+    daily = daily / daily.loc["2014-06-01":"2014-06-30"].mean() * 100
+    charts["oc-currencies"] = {
+        "type": "tabs",
+        "title": "Currencies of oil exporters against the US dollar",
+        "subtitle": "Units of each currency per US dollar, daily, 2014 to 2016, average of June 2014 = 100 (higher is a weaker currency)",
+        "note": [
+            "The dollar strengthened against most currencies in this period: it rose 25% against the euro, whose area imports oil, between June 2014 and January 2016. A currency against which the dollar rose by more than that fell for reasons of its own.",
+            "Saudi Arabia pegs the riyal at 3.75 per dollar, so its line stays flat. Kazakhstan let the tenge float on 20 August 2015.",
+        ],
+        "source": BIS_FX_SOURCE,
+        "tabs": [
+            tab("Rouble, tenge, krone", line("Rouble, tenge and krone per US dollar", daily,
+                                              {c: currencies[c] for c in ["Russia", "Kazakhstan", "Norway"]}, "number")),
+            tab("Canada, Mexico, Saudi Arabia", line("Canadian dollar, Mexican peso and Saudi riyal per US dollar", daily,
+                                                     {c: currencies[c] for c in ["Canada", "Mexico", "Saudi Arabia"]}, "number")),
+        ],
+    }
+
+    brent = prices["Crude oil Brent"]
+    crashes = pd.DataFrame({"1985": crash(brent, "1985-11"), "2008": crash(brent, "2008-07"), "2014": crash(brent, "2014-06")})
+    crashes.index = [str(m) for m in crashes.index]
+    charts["oc-crashes"] = line(
+        "Brent after three price peaks", crashes,
+        {"1985": "From November 1985", "2008": "From July 2008", "2014": "From June 2014"}, "number",
+        subtitle="Monthly average Brent price as a percentage of its price in the peak month, 48 months after November 1985, July 2008 and June 2014",
+        xname="Months after the peak",
+        note=["Prices are in dollars of the time, not adjusted for US inflation over the four years. Each line is the monthly average Brent price divided by its price in the peak month."],
+        source=WB_SOURCE)
+
+    recent_fx = fx.loc["2019-01-01":"2021-12-31", ["Russia", "Norway"]].dropna(how="all").ffill()
+    recent_fx = recent_fx / recent_fx.loc["2020-01-01":"2020-01-31"].mean() * 100
+    charts["oc-then-now"] = {
+        "type": "tabs",
+        "title": "Oil and oil currencies, 2019 to 2021",
+        "subtitle": "Brent and WTI, monthly average in US dollars per barrel, and the rouble and krone per US dollar, daily, average of January 2020 = 100, 2019 to 2021",
+        "source": f"{WB_SOURCE}; {BIS_FX_SOURCE}",
+        "tabs": [
+            tab("Oil price", line("Brent and WTI crude oil prices", prices.loc["2019-01":"2021-12", ["Crude oil Brent", "Crude oil WTI"]],
+                                  {"Crude oil Brent": "Brent", "Crude oil WTI": "WTI"}, "price", 2)),
+            tab("Rouble and krone", line("Rouble and krone per US dollar", recent_fx, {"Russia": "Rouble", "Norway": "Krone"}, "number")),
+        ],
+    }
+    return charts
+
+
 # --- Binomial trees: how the tree price converges ----------------------------
 
 def binomial_charts() -> dict:
@@ -470,7 +577,7 @@ def binomial_charts() -> dict:
     }}
 
 
-HISTORY = [black_death_charts]
+HISTORY = [black_death_charts, oil_crash_charts]
 NO_KEY = HISTORY + [binomial_charts]
 
 
