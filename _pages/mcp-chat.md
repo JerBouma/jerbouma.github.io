@@ -15,7 +15,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
 
 <div class="page-header-action notebook-viewer-actions"><a href="/projects/financetoolkit/mcp#installation"><i class="fas fa-calculator"></i> Set up the Finance Toolkit</a><a href="/projects/financedatabase/mcp#installation"><i class="fas fa-database"></i> Set up the Finance Database</a></div>
 
-This is what a conversation with the [Finance Toolkit](/projects/financetoolkit/mcp) and [Finance Database](/projects/financedatabase/mcp) MCP servers looks like, without installing anything. Pick a server at the top of the window, then pick a question or type your own, and the chat finds the closest one it has prepared. Every answer starts with what it measures, such as a metric's definition and formula or the filters of a search, and then shows the result. The conversations that use both servers are there whichever server you pick.
+This is what a conversation with the [Finance Toolkit](/projects/financetoolkit/mcp) and [Finance Database](/projects/financedatabase/mcp) MCP servers looks like, without installing anything. Pick a server under the question box, then pick a question or type your own, and the chat finds the closest one it has prepared. Every answer starts with what it measures, such as a metric's definition and formula or the filters of a search, and then shows the result. The conversations that use both servers are there whichever server you pick.
 
 {% include mcp-chat.html %}
 

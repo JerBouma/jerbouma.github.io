@@ -87,12 +87,12 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &:hover { background: var(--mcpc-hover); }
   }
   .mcpc-bar__menu, .mcpc-side .mcpc-side__close { display: none; }
-  // the server switch: three segments, always visible, where those apps put the model picker
+  // the server switch: two segments under the question, where those apps put the model picker
   .mcpc-switch {
-    display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--mcpc-hover);
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--mcpc-hover);
     button {
-      display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 6px 12px; border: 0; border-radius: 9px;
-      background: transparent; color: var(--text-secondary); font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 4px 10px; border: 0; border-radius: 8px;
+      background: transparent; color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
       i { color: var(--text-muted); font-size: 0.8rem; }
       &:hover { color: var(--text-primary); }
       &:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
@@ -260,10 +260,6 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     }
   }
   .mcpc-composer__row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-  .mcpc-composer__server {
-    color: var(--text-muted); font-size: 0.8rem;
-    i { margin-right: 4px; color: var(--accent-color); }
-  }
   .mcpc-send {
     display: grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 50%;
     background: var(--text-primary); color: var(--mcpc-bg); cursor: pointer; transition: opacity 0.2s ease;
@@ -320,10 +316,8 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     }
     &.mcpc--side-open .mcpc-side { transform: none; visibility: visible; transition: transform 0.25s ease; }
     .mcpc-side .mcpc-side__close, .mcpc-bar .mcpc-bar__menu { display: grid; }
-    .mcpc-switch { margin: 0 auto; button { padding: 6px 10px; } }
     .mcpc-switch__long { display: none; }
     .mcpc-switch__short { display: inline; }
-    .mcpc-bar::after { content: ""; width: 34px; flex: none; }
     .mcpc-thread { padding: 6px 14px 18px; }
     .mcpc-dock { padding: 0 12px 10px; }
     .mcpc-matches { width: calc(100% - 24px); }

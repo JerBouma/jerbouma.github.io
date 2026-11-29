@@ -193,7 +193,6 @@
     server = s;
     topic = null;
     root.setAttribute('data-server', s);
-    $('.mcpc-composer__server span').textContent = SERVERS[s].name;
     Array.prototype.forEach.call(root.querySelectorAll('.mcpc-switch button'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-server') === s ? 'true' : 'false');
     });
@@ -881,8 +880,7 @@
     b.addEventListener('click', function () {
       var s = b.getAttribute('data-server');
       if (s === server || busy) return;
-      clear();
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      // like a model picker: the chat stays, the next question goes to the new server
       setServer(s);
     });
   });
