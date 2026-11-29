@@ -14,14 +14,16 @@
       <button type="button" class="mcpc-icon mcpc-side__close" data-act="side" aria-label="Close the list"><i class="fas fa-xmark" aria-hidden="true"></i></button>
     </div>
     <button type="button" class="mcpc-new" data-act="new"><i class="fas fa-pen-to-square" aria-hidden="true"></i> New chat</button>
-    <p class="mcpc-side__label">Featured</p>
-    <ul class="mcpc-list"></ul>
-    <p class="mcpc-side__label">Browse by topic</p>
-    <ul class="mcpc-topics"></ul>
     <a class="mcpc-side__cta" href="/projects/financetoolkit/mcp#installation">
       <i class="fas fa-plug" aria-hidden="true"></i>
       <span><b>Ask your own questions</b>Connect the server to Claude, ChatGPT or Cursor</span>
     </a>
+    <p class="mcpc-side__label mcpc-recent-label" hidden>Recent</p>
+    <ul class="mcpc-recent"></ul>
+    <p class="mcpc-side__label">Featured</p>
+    <ul class="mcpc-list"></ul>
+    <p class="mcpc-side__label">Browse by topic</p>
+    <ul class="mcpc-topics"></ul>
   </aside>
 
   <section class="mcpc-main" aria-label="Chat">
@@ -44,6 +46,7 @@
     </div>
 
     <div class="mcpc-dock">
+      <button type="button" class="mcpc-jump" aria-label="Scroll to the newest message" hidden><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
       <div class="mcpc-matches" role="listbox" aria-label="Closest prepared questions" hidden></div>
       <form class="mcpc-composer" autocomplete="off">
         <label class="visually-hidden" for="mcpc-input">Your question</label>

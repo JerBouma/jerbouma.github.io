@@ -52,6 +52,8 @@
   var server = (location.search.match(/[?&]server=(ft|fd)\b/) || [])[1] || root.getAttribute('data-server') || 'ft';
   if (!SERVERS[server]) server = 'ft';
   var busy = false;
+  var jump = $('.mcpc-jump');
+  var RECENT_KEY = 'mcpc-recent';
   var topic = null;
   var fdAsof = '';
 
@@ -63,7 +65,14 @@
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function plain(html) { return el('div', null, html).textContent; }
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, calm ? 0 : ms); }); }
+  // Every answer is one run. Starting another (a new chat, another question, the stop
+  // button) ends the current run at once: its waits reject with CANCEL and it stops writing.
+  var runId = 0, instant = false;
+  var CANCEL = { cancelled: true };
+  function wait(ms) {
+    var id = runId;
+    return new Promise(function (r, j) { setTimeout(function () { if (id === runId) r(); else j(CANCEL); }, calm || instant ? 0 : ms); });
+  }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   // ---- the questions ------------------------------------------------------------
@@ -185,6 +194,7 @@
     df = {};
     items.forEach(prepare);
     renderTopics();
+    renderRecent();
     renderWelcome();
   });
 
@@ -204,6 +214,7 @@
     } catch (e) {}
     Array.prototype.forEach.call(root.querySelectorAll('.mcpc-side__cta, .mcpc-bar__live'), function (a) { a.setAttribute('href', install(s)); });
     renderList();
+    renderRecent();
     renderTopics();
     renderWelcome();
     showMatches();
@@ -227,6 +238,32 @@
     });
     markActive();
   }
+  // the chats of this reader, newest first, as in the chat apps' sidebar; reopening one
+  // shows the answer at once
+  var recent = [];
+  try { recent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(function (x) { return x && x.id && x.q; }); } catch (e) {}
+  function remember(text, it) {
+    recent = [{ id: it.id, q: text }].concat(recent.filter(function (x) { return x.id !== it.id; })).slice(0, 8);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) {}
+    renderRecent();
+  }
+  function renderRecent() {
+    var list = $('.mcpc-recent');
+    list.innerHTML = '';
+    recent.forEach(function (x) {
+      var it = byId(x.id);
+      if (!it) return;
+      list.appendChild(sideButton('fa-message', x.q, function () {
+        clear();
+        if (!inPool(it)) setServer(it.server);
+        instant = true;
+        ask(x.q, it);
+      }, ['data-id', it.id]));
+    });
+    $('.mcpc-recent-label').hidden = !list.children.length;
+    markActive();
+  }
+  function byId(id) { return items.filter(function (x) { return x.id === id; })[0]; }
   function topics() {
     var seen = {}, out = [];
     pool().forEach(function (it) {
@@ -257,7 +294,7 @@
     var b = el('button', cls || 'mcpc-chip', '<i class="fas ' + it.icon + '" aria-hidden="true"></i><span></span>');
     b.type = 'button';
     b.querySelector('span').textContent = it.q;
-    b.addEventListener('click', function () { if (busy) return; if (!inPool(it)) setServer(it.server); ask(it.q, it); });
+    b.addEventListener('click', function () { if (busy) clear(); if (!inPool(it)) setServer(it.server); ask(it.q, it); });
     return b;
   }
   function install(s) { return s === 'fd' ? '/projects/financedatabase/mcp#installation' : '/projects/financetoolkit/mcp#installation'; }
@@ -286,7 +323,6 @@
     $('.mcpc-shuffle').hidden = p.length <= 4;
   }
   function showTopic(name) {
-    if (busy) return;
     clear();
     topic = name;
     renderWelcome();
@@ -331,22 +367,43 @@
   }
 
   // ---- conversation -------------------------------------------------------------------------
+  // while an answer plays, the send button is a stop button (as in the chat apps)
+  function setBusy(on) {
+    busy = on;
+    root.classList.toggle('mcpc--busy', on);
+    send.setAttribute('aria-label', on ? 'Stop' : 'Send');
+    send.querySelector('i').className = 'fas ' + (on ? 'fa-stop' : 'fa-arrow-up');
+    send.disabled = !on && !input.value.trim();
+  }
+  function halt() {
+    runId++;
+    instant = false;
+    var think = thread.querySelector('.mcpc-thinking');
+    if (think) think.remove();
+    Array.prototype.forEach.call(thread.querySelectorAll('.is-typing'), function (p) { p.classList.remove('is-typing'); });
+    setBusy(false);
+  }
   function clear() {
+    halt();
     thread.innerHTML = '';
+    jump.hidden = true;
     root.classList.remove('mcpc--chatting');
     root.removeAttribute('data-active');
     markActive();
   }
   function open(it) {
-    if (busy) return;
     clear();
     ask(it.q, it);
   }
   function scrollDown() { scroller.scrollTop = scroller.scrollHeight; }
+  function fromEnd() { return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight; }
   function follow() {
     // keep the newest text in view unless the reader scrolled up to read
-    if (scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 200) scrollDown();
+    if (fromEnd() < 200) scrollDown();
   }
+  // a button back to the newest message once the reader scrolls up
+  scroller.addEventListener('scroll', function () { jump.hidden = !root.classList.contains('mcpc--chatting') || fromEnd() < 240; });
+  jump.addEventListener('click', function () { scroller.scrollTo({ top: scroller.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); });
   function assistant(name, icon) {
     var m = el('div', 'mcpc-msg mcpc-msg--bot');
     m.innerHTML = '<div class="mcpc-msg__who"><span class="mcpc-avatar"><i class="fas ' + icon + '" aria-hidden="true"></i></span><b></b></div><div class="mcpc-msg__body"></div>';
@@ -356,19 +413,26 @@
   }
 
   function ask(text, it) {
-    if (busy || !text.trim()) return;
+    if (!text.trim()) return;
+    if (busy) {
+      // typed questions wait for the stop button; a picked question replaces the answer
+      if (!it) return;
+      halt();
+    }
     input.value = '';
     resize();
     matchBox.hidden = true;
     root.classList.add('mcpc--chatting');
-    var u = el('div', 'mcpc-msg mcpc-msg--user', '<p></p>');
+    var u = el('div', 'mcpc-msg mcpc-msg--user mcpc-in', '<p></p>');
     u.querySelector('p').textContent = text;
     thread.appendChild(u);
     scrollDown();
     if (it) return play(text, it);
-    busy = true;
+    setBusy(true);
+    var id = runId;
     ready.then(function () {
-      busy = false;
+      if (id !== runId) return;
+      setBusy(false);
       var all = rank(text, true);
       var mine = all.filter(function (m) { return inPool(m.it); });
       var best = mine.length ? mine[0].score : 0;
@@ -434,8 +498,9 @@
   }
 
   function play(text, it, switched) {
-    busy = true;
-    send.disabled = true;
+    var id = ++runId;
+    setBusy(true);
+    remember(text, it);
     root.setAttribute('data-active', it.id);
     markActive();
     try { history.replaceState(null, '', '#' + it.id); } catch (e) {}
@@ -461,11 +526,13 @@
       if (it.kind === 'featured') return playFeatured(body, it.conv, doc);
       if (it.kind === 'docs') return playDoc(body, it, doc);
       return playFd(body, it.fd);
-    }).catch(function () {
+    }).catch(function (e) {
+      if (e === CANCEL || id !== runId) throw CANCEL;
       think.remove();
       body.appendChild(el('p', null, 'The answer could not be loaded. <a href="' + (it.doc ? it.doc.u : '#') + '">Open it in the documentation</a>.'));
     });
     done.then(function () {
+      if (id !== runId) return;
       var next = related(it);
       if (next.length) {
         var more = el('div', 'mcpc-next', '<p class="mcpc-next__label">Ask next</p>');
@@ -473,9 +540,9 @@
         body.appendChild(more);
       }
       follow();
-      busy = false;
-      send.disabled = !input.value.trim();
-    });
+      instant = false;
+      setBusy(false);
+    }, function () {});
   }
 
   function related(it) {
@@ -489,11 +556,12 @@
   // reveal a paragraph a few words at a time, then put the formatted text in place
   function type(p, html) {
     var words = plain(html).split(/(\s+)/);
-    if (calm || words.length < 4) { p.innerHTML = html; return Promise.resolve(); }
-    var i = 0;
+    if (calm || instant || words.length < 4) { p.innerHTML = html; return Promise.resolve(); }
+    var i = 0, id = runId;
     p.classList.add('is-typing');
-    return new Promise(function (resolve) {
+    return new Promise(function (resolve, reject) {
       (function step() {
+        if (id !== runId) { p.innerHTML = html; return reject(CANCEL); }
         i = Math.min(words.length, i + 6);
         p.textContent = words.slice(0, i).join('');
         follow();
@@ -551,7 +619,7 @@
       if (!known.length) return;
       var box = el('div', 'mcpc-metrics');
       known.forEach(function (d) { box.appendChild(metricCard(d)); });
-      return appear(body, box).then(function () { typeset(box); });
+      return appear(body, box);
     }).then(function () {
       var tpl = document.getElementById('mcpc-a-' + c.id);
       if (tpl && tpl.content) {
@@ -576,6 +644,8 @@
         });
         body.appendChild(nums);
       }
+      var f = formulas((docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, tex: d.formulas.slice(0, 3) }; }));
+      if (f) body.appendChild(f);
       body.appendChild(actions(plain(c.question), null, 'Example from ' + c.asof, c.server));
     });
   }
@@ -605,8 +675,30 @@
       var cut = text.match(/^[\s\S]+?[.!?](?=\s+[A-Z(]|$)/);
       card.appendChild(el('p', null, esc((cut ? cut[0] : text).replace(/․/g, '.'))));
     }
-    if (d.formulas.length) card.appendChild(el('div', 'mcpc-formula__tex')).textContent = d.formulas[0];
     return card;
+  }
+  // the formulas of an answer, folded away at its end; typeset when first opened
+  function formulas(list) {
+    list = list.filter(function (x) { return x.tex.length; });
+    if (!list.length) return null;
+    var n = list.reduce(function (a, x) { return a + x.tex.length; }, 0);
+    var box = el('details', 'mcpc-formulas', '<summary><i class="fas fa-square-root-variable" aria-hidden="true"></i> <span>' +
+      (n === 1 ? 'Formula' : 'Formulas') + '</span><small>' + esc(list.map(function (x) { return x.title; }).join(', ')) + '</small></summary><div class="mcpc-formulas__body"></div>');
+    var inner = box.querySelector('.mcpc-formulas__body');
+    list.forEach(function (x) {
+      var f = el('div', 'mcpc-formula');
+      if (list.length > 1 || x.link) {
+        var a = el(x.link ? 'a' : 'p', 'mcpc-formula__name');
+        if (x.link) a.href = x.link;
+        a.textContent = x.title;
+        f.appendChild(a);
+      }
+      x.tex.forEach(function (t) { f.appendChild(el('div', 'mcpc-formula__tex')).textContent = t; });
+      inner.appendChild(f);
+    });
+    var done = false;
+    box.addEventListener('toggle', function () { if (box.open && !done) { done = true; typeset(inner); } });
+    return box;
   }
   function drawCharts(box) {
     if (window.ftCharts) window.ftCharts.show(box);
@@ -680,11 +772,6 @@
         return steps;
       });
     }).then(function () {
-      if (!doc.formulas.length) return;
-      var f = el('div', 'mcpc-formula', '<p class="mcpc-label"><i class="fas fa-square-root-variable" aria-hidden="true"></i> Formula</p>');
-      doc.formulas.slice(0, 3).forEach(function (t) { f.appendChild(el('div', 'mcpc-formula__tex')).textContent = t; });
-      return appear(body, f).then(function () { typeset(f); });
-    }).then(function () {
       var aka = doc.explain.filter(function (x) { return x.aka; })[0];
       if (aka) body.appendChild(el('p', 'mcpc-aka', aka.aka));
       if (!doc.result) return;
@@ -713,6 +800,9 @@
       }
       body.appendChild(box);
       drawCharts(box);
+    }).then(function () {
+      var f = formulas([{ title: doc.title || d.i, tex: doc.formulas.slice(0, 3) }]);
+      if (f) body.appendChild(f);
       var link = el('a', 'mcpc-action', '<i class="fas fa-book" aria-hidden="true"></i><span>Documentation</span>');
       link.href = d.u;
       body.appendChild(actions(d.q, link, 'Example from the documentation', 'ft'));
@@ -865,9 +955,10 @@
 
   // ---- input ------------------------------------------------------------------------------------------
   function resize() {
-    input.style.height = 'auto';
-    input.style.height = Math.min(input.scrollHeight, 160) + 'px';
-    send.disabled = busy || !input.value.trim();
+    // empty, the box takes its height from the stylesheet (taller on the start screen)
+    input.style.height = '';
+    if (input.value) { input.style.height = 'auto'; input.style.height = Math.min(Math.max(input.scrollHeight, input.offsetHeight), 200) + 'px'; }
+    if (!busy) send.disabled = !input.value.trim();
   }
   input.addEventListener('input', function () { resize(); showMatches(); });
   input.addEventListener('keydown', function (e) {
@@ -877,18 +968,18 @@
     else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
       if (picked >= 0 && shown[picked]) ask(shown[picked].it.q, shown[picked].it);
-      else ask(input.value.trim());
+      else if (!busy) ask(input.value.trim());
     }
   });
   input.addEventListener('blur', function () { setTimeout(function () { matchBox.hidden = true; }, 120); });
   input.addEventListener('focus', showMatches);
-  form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value.trim()); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (busy) halt(); else ask(input.value.trim()); });
 
   // server switch
   Array.prototype.forEach.call(root.querySelectorAll('.mcpc-switch button'), function (b) {
     b.addEventListener('click', function () {
       var s = b.getAttribute('data-server');
-      if (s === server || busy) return;
+      if (s === server) return;
       clear();
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       setServer(s);
@@ -906,7 +997,6 @@
     });
   });
   $('[data-act="new"]').addEventListener('click', function () {
-    if (busy) return;
     clear();
     topic = null;
     renderWelcome();
@@ -915,8 +1005,17 @@
     input.focus();
   });
 
+  // on the chat page the window fills the screen under the site header
+  var page = root.parentNode && root.parentNode.classList.contains('mcpc-page');
+  function fit() {
+    var pad = parseFloat(getComputedStyle(root.parentNode).paddingBottom) || 0;
+    root.style.height = Math.max(480, Math.floor(window.innerHeight - root.getBoundingClientRect().top - window.pageYOffset - pad)) + 'px';
+  }
+  if (page) { fit(); window.addEventListener('resize', fit); }
+
   // start; a link to #<id> plays that question once everything is loaded
   setServer(server);
+  if (page && window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
   if (location.hash.length > 1) {
     var id = decodeURIComponent(location.hash.slice(1));
     ready.then(function () {
