@@ -1,7 +1,7 @@
 require "cgi"
 require "json"
 
-# The questions the MCP chat demo (/projects/financetoolkit/mcp/try) can answer
+# The questions the MCP chat demo (/projects/mcp-chat) can answer
 # beyond its prepared conversations: every Finance Toolkit function page with an
 # MCP question (_data/financetoolkit_mcp/<module>.yml). The chat matches a typed
 # question against this index and answers with the function's page: its

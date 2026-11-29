@@ -77,6 +77,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &:hover { border-color: var(--card-hover-border); }
   }
   .mcpc-topics + .mcpc-side__cta { margin-top: 16px; }
+  .mcpc-list li.mcpc-side__label { margin: 12px 10px 4px !important; }
 
   // ---- main column ----
   .mcpc-main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -87,27 +88,22 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &:hover { background: var(--mcpc-hover); }
   }
   .mcpc-bar__menu, .mcpc-side .mcpc-side__close { display: none; }
-  .mcpc-picker { position: relative; }
-  .mcpc-picker__btn {
-    display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 12px; border: 0; border-radius: 10px;
-    background: transparent; color: var(--text-primary); font-size: 1rem; font-weight: 600; cursor: pointer;
-    i { color: var(--text-muted); font-size: 0.7rem; }
-    &:hover, &[aria-expanded="true"] { background: var(--mcpc-hover); }
-  }
-  .mcpc-picker__menu {
-    position: absolute; top: calc(100% + 6px); left: 0; z-index: 5; width: 300px; margin: 0; padding: 6px; list-style: none;
-    border: 1px solid var(--mcpc-line); border-radius: 14px; background: var(--mcpc-pop);
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
-    li {
-      display: flex; align-items: center; gap: 12px; margin: 0; padding: 9px 10px; border-radius: 10px; cursor: pointer;
-      > i:first-child { width: 18px; text-align: center; color: var(--text-muted); }
-      span { flex: 1; color: var(--text-muted); font-size: 0.8rem; line-height: 1.35; }
-      b { display: block; color: var(--text-primary); font-size: 0.9rem; font-weight: 600; }
-      &:hover, &:focus { background: var(--mcpc-hover); outline: none; }
+  // the server switch: three segments, always visible, where those apps put the model picker
+  .mcpc-switch {
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--mcpc-hover);
+    button {
+      display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 6px 12px; border: 0; border-radius: 9px;
+      background: transparent; color: var(--text-secondary); font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      i { color: var(--text-muted); font-size: 0.8rem; }
+      &:hover { color: var(--text-primary); }
+      &:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
+      &[aria-pressed="true"] {
+        background: var(--mcpc-bg); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        i { color: var(--accent-color); }
+      }
     }
-    .mcpc-picker__tick { visibility: hidden; color: var(--accent-color); }
-    li[aria-selected="true"] .mcpc-picker__tick { visibility: visible; }
   }
+  .mcpc-switch__short { display: none; }
   .mcpc-bar__badge {
     margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--mcpc-line);
     color: var(--text-muted); font-size: 0.75rem; white-space: nowrap;
@@ -199,6 +195,21 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     padding: 12px 16px; border-radius: 12px; background: var(--mcpc-hover); overflow-x: auto;
     .mcpc-formula__tex { color: var(--text-primary); }
     .mcpc-formula__tex + .mcpc-formula__tex { margin-top: 6px; }
+  }
+  // what was filtered (Finance Database) and how each metric is calculated (Finance Toolkit)
+  .mcpc-filters {
+    padding: 10px 14px; border-radius: 12px; background: var(--mcpc-hover);
+    ul { margin: 0 !important; padding: 0 !important; list-style: none; }
+    li { margin: 3px 0 !important; color: var(--text-secondary); font-size: 0.84rem; overflow-wrap: anywhere; }
+    li::before { display: none; }
+    code { padding: 1px 6px; font-size: 0.78rem; }
+  }
+  .mcpc-metrics { display: grid; gap: 10px; }
+  .mcpc-metric {
+    padding: 12px 16px; border-radius: 12px; background: var(--mcpc-hover);
+    > a { color: var(--text-primary); font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+    > p { margin-top: 4px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; }
+    .mcpc-formula__tex { margin-top: 6px; overflow-x: auto; color: var(--text-primary); }
   }
   .mcpc-aka { color: var(--text-muted); font-size: 0.84rem; strong { color: var(--text-secondary); } }
   .mcpc-result {
@@ -310,7 +321,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     }
     &.mcpc--side-open .mcpc-side { transform: none; visibility: visible; transition: transform 0.25s ease; }
     .mcpc-side .mcpc-side__close, .mcpc-bar .mcpc-bar__menu { display: grid; }
-    .mcpc-picker { margin: 0 auto; }
+    .mcpc-switch { margin: 0 auto; button { padding: 6px 10px; } }
+    .mcpc-switch__long { display: none; }
+    .mcpc-switch__short { display: inline; }
     .mcpc-bar::after { content: ""; width: 34px; flex: none; }
     .mcpc-thread { padding: 6px 14px 18px; }
     .mcpc-dock { padding: 0 12px 10px; }

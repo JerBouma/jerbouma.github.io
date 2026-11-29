@@ -126,7 +126,7 @@ financetoolkit-mcp:
   - title: Introduction
     url: /projects/financetoolkit/mcp#site-nav
   - title: "Try It"
-    url: /projects/financetoolkit/mcp/try
+    url: /projects/mcp-chat?server=ft
   - title: "Why this MCP"
     url: /projects/financetoolkit/mcp#why-the-finance-toolkit-mcp
   - title: "What You Can Ask"
@@ -3349,11 +3349,37 @@ articles:
       - title: Binomial Trees
         url: /articles/binomial-trees
 
+mcp-chat:
+  - title: "Try It"
+    url: /projects/mcp-chat
+  - title: "Finance Toolkit MCP"
+    url: /projects/financetoolkit/mcp
+    children:
+      - title: Installation
+        url: /projects/financetoolkit/mcp#installation
+      - title: What You Can Ask
+        url: /projects/financetoolkit/mcp#what-you-can-ask
+      - title: Example Conversations
+        url: /projects/financetoolkit/mcp#example-conversations
+      - title: Documentation
+        url: /projects/financetoolkit/docs
+  - title: "Finance Database MCP"
+    url: /projects/financedatabase/mcp
+    children:
+      - title: Installation
+        url: /projects/financedatabase/mcp#installation
+      - title: What You Can Ask
+        url: /projects/financedatabase/mcp#what-you-can-ask
+      - title: Example Conversations
+        url: /projects/financedatabase/mcp#example-conversations
+      - title: Database Explorer
+        url: /projects/financedatabase/explorer
+
 financedatabase-mcp:
   - title: Introduction
     url: /projects/financedatabase/mcp#site-nav
   - title: "Try It"
-    url: /projects/financedatabase/mcp/try
+    url: /projects/mcp-chat?server=fd
   - title: "Why this MCP"
     url: /projects/financedatabase/mcp#why-the-finance-database-mcp
   - title: "What You Can Ask"

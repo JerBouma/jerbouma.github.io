@@ -1,16 +1,23 @@
 /*
- * The MCP chat demo on /projects/financetoolkit/mcp/try and /projects/financedatabase/mcp/try.
+ * The MCP chat demo on /projects/mcp-chat (?server=ft, fd or both picks the server it
+ * starts with; the MCP pages of the two projects link to it with their own).
  *
  * It replays real answers of the Finance Toolkit and Finance Database MCP servers; nothing
- * is generated in the browser. There are three kinds of prepared answer:
+ * is generated in the browser. Every answer first explains what it measures or filters
+ * (the definition and formula of a metric, or the filters of a search), then shows the
+ * result. There are three kinds of prepared answer:
  *
  * - featured conversations (_data/mcp_chat.yml, rendered into the page by
- *   _includes/mcp-chat.html): several tool calls, charts and a written conclusion;
+ *   _includes/mcp-chat.html): several tool calls, charts and a written conclusion; the
+ *   metrics they use are explained from their documentation pages;
  * - every Finance Toolkit method with an MCP question in the documentation
  *   (/assets/data/mcp-chat-index.json, _plugins/mcp_chat_index.rb): the answer is read
  *   from the method's page, with its explanation, formula and the example's result;
  * - Finance Database questions run through the server's own tools
- *   (/assets/data/mcp-chat-fd.json, _scripts/mcp_chat_fd.py): the result table.
+ *   (/assets/data/mcp-chat-fd.json, _scripts/mcp_chat_fd.py): a chart of all matches and
+ *   the result table.
+ *
+ * The conversations that use both servers are offered whichever server is picked.
  *
  * A typed question is matched to the nearest prepared question by the words they share,
  * each word weighted by how rare it is among all questions.
@@ -43,7 +50,7 @@
   var send = $('.mcpc-send');
   var form = $('.mcpc-composer');
   var matchBox = $('.mcpc-matches');
-  var server = root.getAttribute('data-server') || 'ft';
+  var server = (location.search.match(/[?&]server=(ft|fd|both)\b/) || [])[1] || root.getAttribute('data-server') || 'ft';
   var busy = false;
   var topic = null;
   var fdAsof = '';
@@ -66,9 +73,16 @@
     items.push({ id: c.id, kind: 'featured', server: c.server, q: plain(c.question), title: c.title, icon: c.icon, conv: c,
       text: [c.question, c.title, c.keywords].concat(c.tools.map(function (t) { return t.detail; })).join(' ') });
   });
-  function inPool(it) { return server === 'both' || it.server === server; }
+  // the conversations that combine the two servers belong to either
+  function inPool(it) { return server === 'both' || it.server === server || it.server === 'both'; }
   function pool() { return items.filter(inPool); }
-  function featured() { return pool().filter(function (it) { return it.kind === 'featured'; }); }
+  // the picked server's own conversations first (with both: the combined ones)
+  function featured() {
+    var f = pool().filter(function (it) { return it.kind === 'featured'; });
+    var own = function (it) { return it.server === server ? 0 : 1; };
+    return f.map(function (it, i) { return [own(it), i, it]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })
+      .map(function (x) { return x[2]; });
+  }
 
   // ---- matching -----------------------------------------------------------------
   var STOP = ('a an the and or of in on at to for from by with about into over than then this that these those it its is are was were be been ' +
@@ -134,7 +148,9 @@
     if (qt) s = 0.85 * s + 0.15 * (qh / qt);
     // "what is the Sharpe ratio" asks for the Sharpe Ratio page
     if (it.twords.length && it.twords.every(function (t) { return seen[t] || q.indexOf(t) >= 0; })) s += 0.12;
-    if (it.kind === 'featured') s *= 1.08;  // the long examples win a tie
+    // the long examples win a tie, but a lookup on the picked server beats a conversation
+    // that combines both
+    if (it.kind === 'featured' && (it.server === server || server === 'both')) s *= 1.08;
     if (q.length >= 3 && hits < 2) s = Math.min(s, ANSWER - 0.01);  // one shared word is a hint, not a match
     return s;
   }
@@ -177,11 +193,16 @@
     server = s;
     topic = null;
     root.setAttribute('data-server', s);
-    $('.mcpc-picker__name').textContent = SERVERS[s].name;
     $('.mcpc-composer__server span').textContent = SERVERS[s].name;
-    Array.prototype.forEach.call(root.querySelectorAll('.mcpc-picker__menu li'), function (li) {
-      li.setAttribute('aria-selected', li.getAttribute('data-server') === s ? 'true' : 'false');
+    Array.prototype.forEach.call(root.querySelectorAll('.mcpc-switch button'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-server') === s ? 'true' : 'false');
     });
+    // the link keeps the server, so it can be shared or reloaded
+    try {
+      var q = location.search.replace(/[?&]server=[a-z]+/, '').replace(/^&/, '?');
+      q = (q && q !== '?' ? q + '&' : '?') + 'server=' + s;
+      history.replaceState(null, '', location.pathname + q + location.hash);
+    } catch (e) {}
     var cta = $('.mcpc-side__cta');
     cta.setAttribute('href', s === 'fd' ? '/projects/financedatabase/mcp#installation' : '/projects/financetoolkit/mcp#installation');
     renderList();
@@ -203,7 +224,15 @@
   function renderList() {
     var list = $('.mcpc-list');
     list.innerHTML = '';
-    featured().forEach(function (it) { list.appendChild(sideButton(it.icon, it.title, function () { open(it); }, ['data-id', it.id])); });
+    var labelled = false;
+    featured().forEach(function (it) {
+      // under the picked server's own conversations, those that use both
+      if (server !== 'both' && it.server === 'both' && !labelled) {
+        list.appendChild(el('li', 'mcpc-side__label', 'Both servers'));
+        labelled = true;
+      }
+      list.appendChild(sideButton(it.icon, it.title, function () { open(it); }, ['data-id', it.id]));
+    });
     markActive();
   }
   function topics() {
@@ -251,10 +280,13 @@
     var picks;
     if (topic) picks = shuffle(list).slice(0, 4);
     else {
+      // one of the picked server's conversations, one that combines both servers, two others
       var f = featured();
-      if (server === 'both') f.sort(function (a, b) { return (b.server === 'both') - (a.server === 'both'); });
-      picks = f.slice(0, 2).concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 2));
-      if (picks.length < 4) picks = picks.concat(f.slice(2, 2 + 4 - picks.length));
+      var mine = shuffle(f.filter(function (it) { return it.server === server; }));
+      var both = shuffle(f.filter(function (it) { return it.server === 'both'; }));
+      picks = (server === 'both' ? both.slice(0, 2) : mine.slice(0, 1).concat(both.slice(0, 1)))
+        .concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 2));
+      if (picks.length < 4) picks = picks.concat(f.filter(function (it) { return picks.indexOf(it) < 0; }).slice(0, 4 - picks.length));
     }
     picks.forEach(function (it) { box.appendChild(chip(it)); });
     $('.mcpc-shuffle').hidden = p.length <= 4;
@@ -426,10 +458,13 @@
     scrollDown();
 
     // the docs page is fetched while the "thinking" dots show
-    var answer = it.kind === 'docs' ? fetchDoc(it.doc) : Promise.resolve(null);
+    // (and the pages of the metrics a featured conversation uses)
+    var answer = it.kind === 'docs' ? fetchDoc(it.doc)
+      : it.kind === 'featured' ? Promise.all((it.conv.metrics || []).map(function (u) { return fetchDoc({ u: u }).catch(function () { return null; }); }))
+      : Promise.resolve(null);
     var done = wait(650).then(function () { return answer; }).then(function (doc) {
       think.remove();
-      if (it.kind === 'featured') return playFeatured(body, it.conv);
+      if (it.kind === 'featured') return playFeatured(body, it.conv, doc);
       if (it.kind === 'docs') return playDoc(body, it, doc);
       return playFd(body, it.fd);
     }).catch(function () {
@@ -499,11 +534,22 @@
   }
 
   // ---- featured conversations -----------------------------------------------------------------
-  function playFeatured(body, c) {
+  // first what is measured (the filters, each metric's definition and formula), then the
+  // charts, then the conclusion
+  function playFeatured(body, c, docs) {
     return runTools(body, c.tools).then(function () {
+      if (!c.intro) return;
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
-      return type(p, c.answer);
+      return type(p, c.intro);
+    }).then(function () {
+      if (c.filters && c.filters.length) return appear(body, filters(c.filters));
+    }).then(function () {
+      var known = (docs || []).filter(Boolean);
+      if (!known.length) return;
+      var box = el('div', 'mcpc-metrics');
+      known.forEach(function (d) { box.appendChild(metricCard(d)); });
+      return appear(body, box).then(function () { typeset(box); });
     }).then(function () {
       var tpl = document.getElementById('mcpc-a-' + c.id);
       if (tpl && tpl.content) {
@@ -512,6 +558,12 @@
         body.appendChild(box);
         drawCharts(box);
       }
+      return wait(300);
+    }).then(function () {
+      var p = el('p', 'mcpc-answer');
+      body.appendChild(p);
+      return type(p, c.answer);
+    }).then(function () {
       if (c.nums && c.nums.length) {
         var nums = el('div', 'ca-nums');
         c.nums.forEach(function (x) {
@@ -524,6 +576,35 @@
       }
       body.appendChild(actions(plain(c.question), null, 'Real server output, ' + c.asof));
     });
+  }
+  // the filters of a Finance Database search, one per line
+  function filters(list) {
+    var box = el('div', 'mcpc-filters', '<p class="mcpc-label"><i class="fas fa-filter" aria-hidden="true"></i> Filters</p><ul></ul>');
+    list.forEach(function (f) {
+      var m = String(f).match(/^([a-z_]+) = (.*)$/);
+      var li = el('li');
+      if (m) { li.appendChild(el('code', null, esc(m[1]))); li.appendChild(document.createTextNode(' = ' + plain(m[2]))); }
+      else li.textContent = plain(f);
+      box.querySelector('ul').appendChild(li);
+    });
+    return box;
+  }
+  // a metric from its documentation page: its name, what it is in one sentence, its formula
+  function metricCard(d) {
+    var card = el('div', 'mcpc-metric');
+    var a = el('a');
+    a.href = d.u;
+    a.textContent = d.title;
+    card.appendChild(a);
+    var first = d.explain.filter(function (x) { return x.html && !x.list; })[0];
+    if (first) {
+      // the first sentence ("e.g." and "i.e." don't end one)
+      var text = plain(asAnswer(el('div', null, first.html).firstChild.innerHTML)).replace(/\b(e\.g|i\.e|vs|etc)\./g, '$1․');
+      var cut = text.match(/^[\s\S]+?[.!?](?=\s+[A-Z(]|$)/);
+      card.appendChild(el('p', null, esc((cut ? cut[0] : text).replace(/․/g, '.'))));
+    }
+    if (d.formulas.length) card.appendChild(el('div', 'mcpc-formula__tex')).textContent = d.formulas[0];
+    return card;
   }
   function drawCharts(box) {
     if (window.ftCharts) window.ftCharts.show(box);
@@ -571,7 +652,8 @@
           if (parts.length) result = { table: parts };
         }
       }
-      return { explain: explain, formulas: formulas, label: label, result: result };
+      var h1 = page.querySelector('.page__title');
+      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, label: label, result: result };
     });
   }
 
@@ -641,6 +723,12 @@
   function asAnswer(html) {
     var m = html.match(/^(?:Calculate|Calculates|Compute|Computes)\s+(the\s+)?([^,]+?),\s+(an?\s+[\s\S]*)$/);
     if (m) return (m[1] ? 'The ' : '') + m[2] + (/s$/.test(m[2]) && !/ratio|ss$/i.test(m[2]) ? ' are ' : ' is ') + m[3];
+    // "Calculate the maximum drawdown of ...: the largest decline ..."
+    m = html.match(/^(?:Calculate|Calculates|Compute|Computes)\s+the\s+([^:<]+?):\s+([\s\S]*)$/);
+    if (m) {
+      var head = m[1].split(/\s+(?:of|for|in|on|between)\s+/)[0].replace(/\s*\([^)]*\)/g, '').trim();
+      return 'The ' + m[1] + (/s$/.test(head) && !/(ss|ratio|is|us)$/i.test(head) ? ' are ' : ' is ') + m[2];
+    }
     m = html.match(/^(?:Calculate|Calculates|Compute|Computes|Get|Gets|Retrieve|Retrieves|Obtain|Return|Returns)\s+([\s\S]*)$/);
     if (m) return 'This returns ' + m[1];
     return html;
@@ -674,11 +762,72 @@
       return k + '=' + (typeof v === 'object' ? JSON.stringify(v) : v);
     }).join(', ');
   }
+  // what the database holds for the asset class searched, before the result
+  function fdIntro(a) {
+    var x = a.args;
+    switch (a.tool) {
+      case 'equities':
+        if (x.query && !x.country) return 'The Finance Database holds every listing of a company: its home listing, foreign listings in other currencies and depositary receipts. A search by name returns them all, each with its exchange and currency.';
+        return 'The Finance Database classifies every company in three layers: 11 sectors, 25 industry groups and 75 industries. It also records where the company is headquartered, the exchanges it is listed on and its market cap tier' +
+          (x.market_cap ? ', from Nano Cap to Mega Cap, which starts at $200 billion (Large Cap starts at $10 billion)' : '') + '. ' +
+          (x.only_primary_listing ? 'Keeping only primary listings counts each company once, at its home exchange.' : 'A company listed on several exchanges appears once for every listing.');
+      case 'search_instruments':
+        return 'A search compares the name, ticker and ISIN of every instrument in all five asset classes at once. One company often has many listings: its home listing, foreign listings in other currencies and depositary receipts.';
+      case 'etfs':
+        return 'Every ETF in the Finance Database has a category, a family (its issuer, such as iShares or Vanguard) and the exchange and currency it trades in. A fund listed on several exchanges appears once for every listing.';
+      case 'indices':
+        return 'Indices are found by name and come with the currency and the exchange they are quoted on. The same index often appears several times, once for each currency or variant it is calculated in.';
+      case 'currencies':
+        return 'Currency pairs follow the notation of Yahoo Finance: the base currency, the quote currency and =X. EURUSD=X is the price of one euro in US dollars.';
+      case 'cryptos':
+        return 'Every cryptocurrency is listed once for each currency it is quoted in, written as the coin, a dash and the currency, such as BTC-USD.';
+      case 'show_options':
+        return 'Before it filters, the server can list the exact values a field takes, so a question uses the database\'s own categories instead of a guess.';
+      default:
+        return 'The server can also describe the database itself: which asset classes it holds and which fields each one can be filtered on.';
+    }
+  }
+  var EXCHANGES = { NMS: 'Nasdaq', NGM: 'Nasdaq', NCM: 'Nasdaq', NYQ: 'NYSE', ASE: 'NYSE American', PCX: 'NYSE Arca', BTS: 'Cboe BZX' };
+  function fdFilters(args) {
+    var out = [];
+    (function add(o) {
+      Object.keys(o).forEach(function (k) {
+        var v = o[k];
+        if (k === 'show_columns' || k === 'limit' || k === 'offset') return;
+        if (v && typeof v === 'object') return add(v);
+        if (k === 'only_primary_listing') { if (v) out.push('primary listings only'); return; }
+        if (k === 'exchange') v = String(v).split(',').map(function (e) { return EXCHANGES[e] || e; })
+          .filter(function (e, i, all) { return all.indexOf(e) === i; }).join(', ');
+        out.push(k + ' = ' + String(v).replace(/,(?=\S)/g, ', '));
+      });
+    })(args);
+    return out;
+  }
   function playFd(body, a) {
     return runTools(body, [{ tool: a.tool, detail: esc(argText(a.args)) || 'every asset class' }]).then(function () {
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
+      return type(p, esc(fdIntro(a)));
+    }).then(function () {
+      var f = fdFilters(a.args);
+      if (f.length) return appear(body, filters(f));
+    }).then(function () {
+      var p = el('p', 'mcpc-answer');
+      body.appendChild(p);
       return type(p, esc(a.lead));
+    }).then(function () {
+      if (!a.chart) return;
+      // the chart counts every match, not only the rows shown
+      var box = el('div', 'mcpc-result');
+      var chart = el('div', 'ft-chart', '<div class="ft-chart__loading" aria-hidden="true"></div>');
+      chart.setAttribute('data-chart', a.chart);
+      chart.setAttribute('data-src', root.getAttribute('data-fd'));
+      chart.setAttribute('role', 'figure');
+      chart.setAttribute('aria-label', 'All ' + a.total + ' matches by ' + a.by);
+      box.appendChild(chart);
+      body.appendChild(box);
+      drawCharts(box);
+      return wait(200);
     }).then(function () {
       var box = el('div', 'mcpc-result');
       if (a.rows) {
@@ -733,30 +882,16 @@
   input.addEventListener('focus', showMatches);
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value.trim()); });
 
-  // server picker
-  var pickBtn = $('.mcpc-picker__btn');
-  var menu = $('.mcpc-picker__menu');
-  function toggleMenu(show) {
-    menu.hidden = !show;
-    pickBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
-    if (show) (menu.querySelector('[aria-selected="true"]') || menu.querySelector('li')).focus();
-  }
-  pickBtn.addEventListener('click', function () { toggleMenu(menu.hidden); });
-  Array.prototype.forEach.call(menu.querySelectorAll('li'), function (li) {
-    function choose() {
-      toggleMenu(false);
-      pickBtn.focus();
-      if (li.getAttribute('data-server') !== server && !busy) { clear(); setServer(li.getAttribute('data-server')); }
-    }
-    li.addEventListener('click', choose);
-    li.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); (li.nextElementSibling || menu.firstElementChild).focus(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); (li.previousElementSibling || menu.lastElementChild).focus(); }
-      else if (e.key === 'Escape') { toggleMenu(false); pickBtn.focus(); }
+  // server switch
+  Array.prototype.forEach.call(root.querySelectorAll('.mcpc-switch button'), function (b) {
+    b.addEventListener('click', function () {
+      var s = b.getAttribute('data-server');
+      if (s === server || busy) return;
+      clear();
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      setServer(s);
     });
   });
-  document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.mcpc-picker')) toggleMenu(false); });
 
   // sidebar (a drawer on narrow screens) and new chat
   var menuBtn = $('.mcpc-bar__menu');

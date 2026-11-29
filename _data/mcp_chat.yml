@@ -2,6 +2,13 @@
   server: ft
   asof: 2 October 2026
   question: 'Build an investment case for ASML against Applied Materials, Lam Research and KLA: profitability, valuation, returns and risk. Is its premium justified?'
+  intro: "Whether ASML deserves a premium comes down to three things: how much it earns on the capital it puts to work, how much the market pays for those earnings, and how rough the ride has been for shareholders. I compared it with its three closest peers on each, with these measures:"
+  metrics:
+  - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
+  - /projects/financetoolkit/docs/ratios/gross-margin
+  - /projects/financetoolkit/docs/ratios/ev-to-ebitda-ratio
+  - /projects/financetoolkit/docs/ratios/price-to-earnings-ratio-pe
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
   tools:
   - tool: profitability
     detail: Return on invested capital, 2020 to 2025
@@ -47,6 +54,13 @@
   server: ft
   asof: 2 October 2026
   question: Which of Europe's largest banks is the most solid, and does the market pay for it?
+  intro: "For a bank, solid means a thick equity buffer and debt it can easily service. Whether the market pays for that shows in the price to book ratio, set against the return on equity. These are the measures:"
+  metrics:
+  - /projects/financetoolkit/docs/ratios/equity-multiplier
+  - /projects/financetoolkit/docs/ratios/debt-to-equity-ratio
+  - /projects/financetoolkit/docs/ratios/debt-service-coverage-ratio
+  - /projects/financetoolkit/docs/ratios/return-on-equity-roe
+  - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
   tools:
   - tool: models
     detail: Equity multiplier (total assets per unit of equity), 2021 to 2025
@@ -90,6 +104,13 @@
   server: ft
   asof: 2 October 2026
   question: Where is the US economy in the cycle? Look at the yield curve, inflation, the policy rate, unemployment and growth.
+  intro: "Each series answers a different question about the cycle. The yield curve shows what the bond market expects, inflation and the policy rate show how tight money is, and unemployment and growth show how the real economy is doing. This is how they are defined:"
+  metrics:
+  - /projects/financetoolkit/docs/fixedincome/yield-curve-spread
+  - /projects/financetoolkit/docs/economics/inflation-rate
+  - /projects/financetoolkit/docs/economics/central-bank-policy-rate
+  - /projects/financetoolkit/docs/economics/unemployment-rates
+  - /projects/financetoolkit/docs/economics/gdp-growth
   tools:
   - tool: rates
     detail: US Treasury yield curve, daily since 2022
@@ -132,6 +153,10 @@
   server: ft
   asof: 2 October 2026
   question: My portfolio is heavy in Nvidia and Microsoft. Which of JPMorgan, ExxonMobil and Johnson & Johnson actually diversifies it?
+  intro: "A stock diversifies a portfolio when it moves differently from what you already own, above all in the quarters when your holdings fall. The correlation of weekly returns measures the first and the quarterly returns show the second:"
+  metrics:
+  - /projects/financetoolkit/docs/performance/correlation-matrix
+  - /projects/financetoolkit/docs/performance/returns
   tools:
   - tool: performance
     detail: Correlation matrix of weekly returns, October 2023 to October 2026
@@ -165,6 +190,12 @@
   server: fd
   asof: 12 October 2026
   question: Which large European semiconductor companies are there, and on which European exchanges do they trade?
+  intro: "The Finance Database classifies every company by sector, industry group and industry, and records where it is headquartered and on which exchanges it is listed. A large European chipmaker is then a filter on four of those fields:"
+  filters:
+  - "industry = Semiconductors & Chip Equipment"
+  - "market_cap = Large Cap, Mega Cap"
+  - "country = 14 European countries"
+  - "exchange = 13 European exchanges"
   tools:
   - tool: show_options
     detail: 'The exchanges where large European chipmakers are listed: 23, from Amsterdam and Xetra to US over-the-counter markets'
@@ -203,6 +234,9 @@
   server: fd
   asof: 12 October 2026
   question: Which ticker belongs to ISIN US0378331005, and where else does it trade?
+  intro: "An ISIN identifies a security wherever it trades. A ticker identifies one listing of it, on one exchange and in one currency. The search looks up the ISIN in every asset class at once:"
+  filters:
+  - "query = US0378331005"
   tools:
   - tool: search_instruments
     detail: 'The ISIN across all asset classes at once: 19 matches, all equities'
@@ -237,6 +271,11 @@
   server: fd
   asof: 12 October 2026
   question: Which bond ETFs does Vanguard list in the US, by category?
+  intro: "Every ETF in the database has a family (its issuer), a category group such as Fixed Income and a category within it, such as Treasury Bonds. Listing Vanguard's bond ETFs by category takes three filters:"
+  filters:
+  - "family = Vanguard"
+  - "category_group = Fixed Income"
+  - "exchange = NYSE Arca, Nasdaq, NYSE"
   tools:
   - tool: show_options
     detail: 'The categories of Vanguard''s Fixed Income ETFs: 10, from Corporate Bonds to Treasury Bonds'
@@ -277,6 +316,12 @@
   server: fd
   asof: 12 October 2026
   question: Which Dutch technology and communication companies on Euronext Amsterdam are Large or Mega Cap?
+  intro: "Technology and communication are two of the database's 11 sectors, and every company has a market cap tier: Mega Cap is $200 billion or more, Large Cap $10 billion to $200 billion. The question comes down to four filters:"
+  filters:
+  - "country = Netherlands"
+  - "sector = Information Technology, Communication Services"
+  - "market_cap = Large Cap, Mega Cap"
+  - "exchange = Euronext Amsterdam"
   tools:
   - tool: show_options
     detail: 'The industry groups of Dutch technology and communication companies on Euronext Amsterdam: Hardware &amp; Electronics, Media, Entertainment &amp; Internet, Semiconductors, Software &amp; IT Services and Telecommunications'
@@ -315,6 +360,14 @@
   title: Dutch tech margins
   icon: fa-link
   question: Find the large Dutch technology and communication companies on Euronext Amsterdam, then compare their operating margins over the last five years.
+  intro: "This takes both servers. The Finance Database finds the companies with four filters, and the Finance Toolkit calculates their margins from the income statements:"
+  filters:
+  - "country = Netherlands"
+  - "sector = Information Technology, Communication Services"
+  - "market_cap = Large Cap, Mega Cap"
+  - "exchange = Euronext Amsterdam"
+  metrics:
+  - /projects/financetoolkit/docs/ratios/operating-margin
   keywords: dutch netherlands amsterdam euronext technology tech communication telecom media large companies operating margin margins profitability compare five years asml asm besi prosus kpn universal music umg both servers combine together
   tools:
   - tool: equities
@@ -339,3 +392,81 @@
     label: ASML operating margin 2025
   - value: 42.4% → 29.3%
     label: BESI, 2021 to 2025
+- id: ex-japan-chips
+  server: both
+  asof: 29 November 2026
+  title: Japanese chip margins
+  icon: fa-microchip
+  question: Find the large Japanese semiconductor companies, then compare their operating margins over the last five years.
+  intro: "This takes both servers. The Finance Database finds the companies with three filters, and the Finance Toolkit calculates their margins from the income statements:"
+  filters:
+  - country = Japan
+  - industry_group = Semiconductors
+  - market_cap = Large Cap, Mega Cap
+  metrics:
+  - /projects/financetoolkit/docs/ratios/operating-margin
+  keywords: japan japanese tokyo semiconductor semiconductors chip chips chipmakers equipment tokyo electron advantest disco lasertec renesas rohm kioxia screen kokusai large companies operating margin margins profitability compare five years both servers combine together
+  tools:
+  - tool: equities
+    detail: 'Finance Database: Japan, Semiconductors, Large and Mega Cap, primary listings: 9 companies'
+    server: fd
+  - tool: profitability
+    detail: 'Finance Toolkit: operating margin of the 9 tickers, fiscal 2021 to 2025'
+    server: ft
+  charts:
+  - id: mcp-chat-jp-margin
+    label: Operating margins of nine Japanese semiconductor companies, 2021 to 2025
+    wide: false
+  - id: mcp-chat-jp-rank
+    label: Operating margins of nine Japanese semiconductor companies in 2025
+    wide: false
+  table: null
+  answer: 'Nine companies, all Large Cap and all listed in Tokyo. Six make equipment and three make chips, and the equipment makers earn more. In 2025 Lasertec led with an operating margin of 48.9%, ahead of Advantest at 44.0% and DISCO at 42.1%; Advantest more than doubled its margin from 18.0% in 2023. The chipmakers swing the most. Kioxia went from a loss of 24.0% of revenue in 2023 to a margin of 37.1%, while ROHM made an operating loss in 2024 and earned 2.3% in 2025. Most of these companies end their fiscal year in March, so 2025 mostly means the year to March 2026.'
+  nums:
+  - value: '9'
+    label: companies from the Finance Database
+  - value: 48.9%
+    label: Lasertec operating margin 2025
+  - value: −24.0% → 37.1%
+    label: Kioxia, 2023 to 2025
+- id: ex-treasury-etfs
+  server: both
+  asof: 29 November 2026
+  title: Vanguard Treasury ETFs
+  icon: fa-layer-group
+  question: Find Vanguard's US-listed Treasury bond ETFs, then show what they returned and how much they lost from 2021 to 2025.
+  intro: "This takes both servers. The Finance Database finds the funds with three filters, and the Finance Toolkit measures them from their daily prices. The longer the bonds an ETF holds, the more its price moves when interest rates change, and these two measures show it:"
+  filters:
+  - family = Vanguard
+  - category = Treasury Bonds
+  - exchange = Nasdaq, NYSE, NYSE Arca and other US exchanges
+  metrics:
+  - /projects/financetoolkit/docs/performance/returns
+  - /projects/financetoolkit/docs/risk/maximum-drawdown-mdd
+  keywords: vanguard treasury treasuries bond bonds etf etfs duration interest rates vgsh vgit vglt edv returns annual drawdown loss losses 2022 short long term both servers combine together
+  tools:
+  - tool: etfs
+    detail: 'Finance Database: Vanguard, Treasury Bonds, US exchanges: 6 ETFs'
+    server: fd
+  - tool: performance
+    detail: 'Finance Toolkit: annual returns of VGSH, VGIT, VGLT and EDV, 2021 to 2025'
+    server: ft
+  - tool: risk
+    detail: 'Finance Toolkit: maximum drawdown, 2021 to 2025'
+    server: ft
+  charts:
+  - id: mcp-chat-tsy-returns
+    label: Annual returns of four Vanguard Treasury ETFs, 2021 to 2025
+    wide: false
+  - id: mcp-chat-tsy-dd
+    label: Maximum drawdown of four Vanguard Treasury ETFs and the S&P 500, 2021 to 2025
+    wide: false
+  table: null
+  answer: 'Six ETFs, and four of them have traded for the full five years: VGSH holds short-term Treasuries, VGIT intermediate, VGLT long-term and EDV the longest (VGUS and VTG are too young). The longer the bonds, the harder 2022 hit as rates rose: VGSH lost 3.9%, VGIT 10.5%, VGLT 29.3% and EDV 39.2%. EDV''s maximum drawdown reached 55.6%, more than twice the S&P 500''s 24.5% over the same years. Over the five years only the short end made money: VGSH returned 8.9% in total, while VGLT is still 31.5% down and EDV 49.2%.'
+  nums:
+  - value: '6'
+    label: ETFs from the Finance Database
+  - value: −39.2%
+    label: EDV in 2022
+  - value: +8.9% vs −49.2%
+    label: VGSH vs EDV, 2021 to 2025
