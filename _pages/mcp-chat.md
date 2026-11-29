@@ -1,20 +1,51 @@
 ---
 permalink: /projects/mcp-chat
-title: MCP Chat
-seo_title: "MCP Chat | Finance Toolkit and Finance Database"
+title: Finance MCP Chat
+seo_title: "Finance MCP Server Chat Examples | Finance Toolkit and Database"
 seo_title_suffix: false
-excerpt: "Example conversations with the Finance Toolkit and Finance Database MCP servers in a chat window: the tool calls, what is measured and the result, saved from the real servers."
-description: "Example conversations with the Finance Toolkit and Finance Database MCP servers: ratios, risk, the economy, stocks and ETFs, with formulas and saved results."
+excerpt: "See how the Finance Toolkit and Finance Database MCP servers answer in a chat: 900+ example questions on ratios, risk, the economy, stocks and ETFs, with the tool calls, formulas and charts."
+description: "See how the Finance Toolkit and Finance Database MCP servers answer in Claude or ChatGPT: 900+ example questions on ratios, risk, macro, stocks and ETFs."
 classes: mcpc-app
 author_profile: false
 layout: default
+last_modified_at: 2026-11-29
 image: /assets/images/projects/FinanceToolkitMCP.jpg
 ---
 
 {%- comment -%} Only the chat: the MCP pages of the Finance Toolkit and Finance Database link here with their own server (?server=ft or fd). {%- endcomment -%}
 <div class="page__content mcpc-page">
-  <h1 class="visually-hidden">MCP Chat: example conversations with the Finance Toolkit and Finance Database MCP servers</h1>
+  <h1 class="visually-hidden">Finance MCP Chat: example questions and answers from the Finance Toolkit and Finance Database MCP servers</h1>
   {% include mcp-chat.html %}
 </div>
 
 {% include ft-charts-script.html %}
+
+{%- comment -%} What the page is, for search engines: the chat, the two servers it shows and its featured conversations {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Finance MCP Chat",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",
+  "author": { "@type": "Person", "name": "Jeroen Bouma", "url": {{ "/" | absolute_url | jsonify }} },
+  "about": [
+    { "@type": "SoftwareApplication", "name": "Finance Toolkit MCP Server", "url": {{ "/projects/financetoolkit/mcp" | absolute_url | jsonify }}, "applicationCategory": "FinanceApplication" },
+    { "@type": "SoftwareApplication", "name": "Finance Database MCP Server", "url": {{ "/projects/financedatabase/mcp" | absolute_url | jsonify }}, "applicationCategory": "FinanceApplication" }
+  ],
+  "hasPart": {
+    "@type": "ItemList",
+    "name": "Featured conversations",
+    "itemListElement": [{% for c in site.data.mcp_chat %}
+      { "@type": "ListItem", "position": {{ forloop.index }}, "name": {{ c.question | strip_html | jsonify }}, "url": {{ page.url | append: "#" | append: c.id | absolute_url | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
+    ]
+  }
+}
+</script>
+

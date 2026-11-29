@@ -77,5 +77,16 @@
   </template>
   {%- endfor %}
 </div>
-<noscript><p>The chat needs JavaScript. The same conversations are on the <a href="/projects/financetoolkit/mcp#example-conversations">Finance Toolkit</a> and <a href="/projects/financedatabase/mcp#example-conversations">Finance Database</a> MCP pages.</p></noscript>
+{%- comment -%} Without JavaScript (and for crawlers that don't run it): what the chat holds, as text and links {%- endcomment -%}
+<noscript>
+  <div class="mcpc-noscript">
+    <p>This chat shows example conversations with the <a href="/projects/financetoolkit/mcp">Finance Toolkit MCP server</a> and the <a href="/projects/financedatabase/mcp">Finance Database MCP server</a>: the tool calls, what each answer measures and the result. It needs JavaScript. Connect the servers to Claude, ChatGPT or Cursor to ask anything with live data: <a href="/projects/financetoolkit/mcp#installation">set up the Finance Toolkit</a> or <a href="/projects/financedatabase/mcp#installation">set up the Finance Database</a>.</p>
+    <p>Featured conversations:</p>
+    <ul>
+      {%- for c in site.data.mcp_chat %}
+      <li><a href="#{{ c.id }}">{{ c.title }}</a>: {{ c.question | strip_html }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</noscript>
 <script src="/assets/js/mcp-chat.js?v={{ site.time | date: '%s' }}" defer></script>
