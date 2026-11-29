@@ -10,7 +10,7 @@
 <div class="mcpc" id="mcp-chat" data-server="{{ mcpc_server }}" data-ft-charts-later data-index="/assets/data/mcp-chat-index.json?v={{ site.time | date: '%s' }}" data-fd="/assets/data/mcp-chat-fd.json?v={{ site.time | date: '%s' }}">
   <aside class="mcpc-side" id="mcpc-side" aria-label="Example conversations">
     <div class="mcpc-side__top">
-      <span class="mcpc-brand"><i class="fas fa-comments" aria-hidden="true"></i> Finance chat</span>
+      <span class="mcpc-brand"><i class="fas fa-comments" aria-hidden="true"></i> AI chat demo</span>
       <button type="button" class="mcpc-icon mcpc-side__close" data-act="side" aria-label="Close the list"><i class="fas fa-xmark" aria-hidden="true"></i></button>
     </div>
     <button type="button" class="mcpc-new" data-act="new"><i class="fas fa-pen-to-square" aria-hidden="true"></i> New chat</button>
@@ -33,7 +33,7 @@
         <button type="button" data-server="ft" aria-pressed="false" title="Ratios, models, risk, technicals and macro"><i class="fas fa-calculator" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Toolkit</span><span class="mcpc-switch__short">Toolkit</span></button>
         <button type="button" data-server="fd" aria-pressed="false" title="300,000+ stocks, ETFs and indices"><i class="fas fa-database" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Database</span><span class="mcpc-switch__short">Database</span></button>
       </div>
-      <span class="mcpc-bar__badge" title="Answers saved from the real servers, not live data"><i class="fas fa-circle-play" aria-hidden="true"></i> Examples</span>
+      <span class="mcpc-bar__badge" title="Demo answers saved from the real servers, not live data"><i class="fas fa-circle-play" aria-hidden="true"></i> Demo</span>
       <a class="mcpc-bar__live" href="/projects/financetoolkit/mcp#installation"><i class="fas fa-plug" aria-hidden="true"></i> <span class="mcpc-switch__long">Get live data</span><span class="mcpc-switch__short">Live data</span></a>
     </header>
 
@@ -47,17 +47,17 @@
 
     <div class="mcpc-dock">
       <button type="button" class="mcpc-jump" aria-label="Scroll to the newest message" hidden><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
-      <div class="mcpc-matches" role="listbox" aria-label="Closest prepared questions" hidden></div>
+      <div class="mcpc-matches" role="listbox" aria-label="Closest example prompts" hidden></div>
       <form class="mcpc-composer" autocomplete="off">
         <label class="visually-hidden" for="mcpc-input">Your question</label>
-        <textarea id="mcpc-input" rows="1" placeholder="Ask an example question" aria-autocomplete="list"></textarea>
+        <textarea id="mcpc-input" rows="1" placeholder="Ask a demo question" aria-autocomplete="list"></textarea>
         <div class="mcpc-composer__row">
           <button type="submit" class="mcpc-send" aria-label="Send" disabled><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
         </div>
       </form>
       <div class="mcpc-chips"></div>
-      <button type="button" class="mcpc-shuffle" hidden><i class="fas fa-shuffle" aria-hidden="true"></i> Other questions</button>
-      <p class="mcpc-foot">Saved example answers, not live data. Not investment advice.</p>
+      <button type="button" class="mcpc-shuffle" hidden><i class="fas fa-shuffle" aria-hidden="true"></i> More example prompts</button>
+      <p class="mcpc-foot">Demo answers saved from the real servers, not live data. Not investment advice.</p>
     </div>
   </section>
 
@@ -80,7 +80,7 @@
 {%- comment -%} Without JavaScript (and for crawlers that don't run it): what the chat holds, as text and links {%- endcomment -%}
 <noscript>
   <div class="mcpc-noscript">
-    <p>This chat shows example conversations with the <a href="/projects/financetoolkit/mcp">Finance Toolkit MCP server</a> and the <a href="/projects/financedatabase/mcp">Finance Database MCP server</a>: the tool calls, what each answer measures and the result. It needs JavaScript. Connect the servers to Claude, ChatGPT or Cursor to ask anything with live data: <a href="/projects/financetoolkit/mcp#installation">set up the Finance Toolkit</a> or <a href="/projects/financedatabase/mcp#installation">set up the Finance Database</a>.</p>
+    <p>This demo shows conversations with the <a href="/projects/financetoolkit/mcp">Finance Toolkit MCP server</a> and the <a href="/projects/financedatabase/mcp">Finance Database MCP server</a>: the tool calls, what each answer measures and the result. It needs JavaScript. Connect the servers to Claude, ChatGPT or Cursor to ask anything with live data: <a href="/projects/financetoolkit/mcp#installation">set up the Finance Toolkit</a> or <a href="/projects/financedatabase/mcp#installation">set up the Finance Database</a>.</p>
     <p>Featured conversations:</p>
     <ul>
       {%- for c in site.data.mcp_chat %}

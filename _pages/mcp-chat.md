@@ -1,10 +1,10 @@
 ---
 permalink: /projects/mcp-chat
-title: Finance Chat Examples
-seo_title: "AI Finance Chat Examples | Finance Toolkit and Finance Database"
+title: AI Chat Demo
+seo_title: "AI Chat Demo with Financial Data | Finance Toolkit and Database"
 seo_title_suffix: false
-excerpt: "See how the Finance Toolkit and Finance Database MCP servers answer in a chat: 900+ example questions on ratios, risk, the economy, stocks and ETFs, with the tool calls, formulas and charts."
-description: "See how the Finance Toolkit and Finance Database MCP servers answer in Claude or ChatGPT: 900+ example questions on ratios, risk, macro, stocks and ETFs."
+excerpt: "A demo of how an AI assistant answers finance questions with the Finance Toolkit and Finance Database MCP servers: 900+ example prompts on ratios, risk, the economy, stocks and ETFs, with the tool calls, formulas and charts."
+description: "Demo of how Claude or ChatGPT answers finance questions with the Finance Toolkit and Finance Database MCP servers: 900+ example prompts on ratios, risk, ETFs."
 classes: mcpc-app
 author_profile: false
 layout: default
@@ -14,7 +14,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
 
 {%- comment -%} Only the chat: the MCP pages of the Finance Toolkit and Finance Database link here with their own server (?server=ft or fd). {%- endcomment -%}
 <div class="page__content mcpc-page">
-  <h1 class="visually-hidden">Finance chat examples: how Claude or ChatGPT answers finance questions with the Finance Toolkit and Finance Database MCP servers</h1>
+  <h1 class="visually-hidden">AI chat demo: how Claude or ChatGPT answers finance questions with the Finance Toolkit and Finance Database MCP servers</h1>
   {% include mcp-chat.html %}
 </div>
 
