@@ -615,12 +615,6 @@
     }).then(function () {
       if (c.filters && c.filters.length) return appear(body, filters(c.filters));
     }).then(function () {
-      var known = (docs || []).filter(Boolean);
-      if (!known.length) return;
-      var box = el('div', 'mcpc-metrics');
-      known.forEach(function (d) { box.appendChild(metricCard(d)); });
-      return appear(body, box);
-    }).then(function () {
       var tpl = document.getElementById('mcpc-a-' + c.id);
       if (tpl && tpl.content) {
         var box = el('div', 'mcpc-result');
@@ -644,7 +638,7 @@
         });
         body.appendChild(nums);
       }
-      var f = formulas((docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, tex: d.formulas.slice(0, 3) }; }));
+      var f = formulas((docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; }));
       if (f) body.appendChild(f);
       body.appendChild(actions(plain(c.question), null, 'Example from ' + c.asof, c.server));
     });
@@ -661,29 +655,25 @@
     });
     return box;
   }
-  // a metric from its documentation page: its name, what it is in one sentence, its formula
-  function metricCard(d) {
-    var card = el('div', 'mcpc-metric');
-    var a = el('a');
-    a.href = d.u;
-    a.textContent = d.title;
-    card.appendChild(a);
+  // what a metric is, in the first sentence of its documentation page
+  function definition(d) {
     var first = d.explain.filter(function (x) { return x.html && !x.list; })[0];
-    if (first) {
-      // the first sentence ("e.g." and "i.e." don't end one)
-      var text = plain(asAnswer(el('div', null, first.html).firstChild.innerHTML)).replace(/\b(e\.g|i\.e|vs|etc)\./g, '$1․');
-      var cut = text.match(/^[\s\S]+?[.!?](?=\s+[A-Z(]|$)/);
-      card.appendChild(el('p', null, esc((cut ? cut[0] : text).replace(/․/g, '.'))));
-    }
-    return card;
+    if (!first) return '';
+    // ("e.g." and "i.e." don't end a sentence)
+    var text = plain(asAnswer(el('div', null, first.html).firstChild.innerHTML)).replace(/\b(e\.g|i\.e|vs|etc)\./g, '$1․');
+    var cut = text.match(/^[\s\S]+?[.!?](?=\s+[A-Z(]|$)/);
+    return (cut ? cut[0] : text).replace(/․/g, '.');
   }
-  // the formulas of an answer, folded away at its end; typeset when first opened
+  // the measures of an answer (definition and formula), folded away at its end;
+  // typeset when first opened
   function formulas(list) {
-    list = list.filter(function (x) { return x.tex.length; });
+    list = list.filter(function (x) { return x.tex.length || x.def; });
     if (!list.length) return null;
+    var defs = list.some(function (x) { return x.def; });
     var n = list.reduce(function (a, x) { return a + x.tex.length; }, 0);
+    var label = defs ? (list.length === 1 ? 'Definition and formula' : 'Definitions and formulas') : n === 1 ? 'Formula' : 'Formulas';
     var box = el('details', 'mcpc-formulas', '<summary><i class="fas fa-square-root-variable" aria-hidden="true"></i> <span>' +
-      (n === 1 ? 'Formula' : 'Formulas') + '</span><small>' + esc(list.map(function (x) { return x.title; }).join(', ')) + '</small></summary><div class="mcpc-formulas__body"></div>');
+      label + '</span><small>' + esc(list.map(function (x) { return x.title; }).join(', ')) + '</small></summary><div class="mcpc-formulas__body"></div>');
     var inner = box.querySelector('.mcpc-formulas__body');
     list.forEach(function (x) {
       var f = el('div', 'mcpc-formula');
@@ -693,6 +683,7 @@
         a.textContent = x.title;
         f.appendChild(a);
       }
+      if (x.def) f.appendChild(el('p', 'mcpc-formula__def', esc(x.def)));
       x.tex.forEach(function (t) { f.appendChild(el('div', 'mcpc-formula__tex')).textContent = t; });
       inner.appendChild(f);
     });

@@ -2,7 +2,7 @@
   server: ft
   asof: 2 October 2026
   question: 'Build an investment case for ASML against Applied Materials, Lam Research and KLA: profitability, valuation, returns and risk. Is its premium justified?'
-  intro: "Whether ASML deserves a premium comes down to three things: how much it earns on the capital it puts to work, how much the market pays for those earnings, and how rough the ride has been for shareholders. I compared it with its three closest peers on each, with these measures:"
+  intro: "Whether ASML deserves a premium comes down to three things: how much it earns on the capital it puts to work, how much the market pays for those earnings, and how rough the ride has been for shareholders. I compared it with its three closest peers on each."
   metrics:
   - /projects/financetoolkit/docs/ratios/return-on-invested-capital-roic
   - /projects/financetoolkit/docs/ratios/gross-margin
@@ -54,7 +54,7 @@
   server: ft
   asof: 2 October 2026
   question: Which of Europe's largest banks is the most solid, and does the market pay for it?
-  intro: "For a bank, solid means a thick equity buffer and debt it can easily service. Whether the market pays for that shows in the price to book ratio, set against the return on equity. These are the measures:"
+  intro: "For a bank, solid means a thick equity buffer and debt it can easily service. Whether the market pays for that shows in the price to book ratio, set against the return on equity."
   metrics:
   - /projects/financetoolkit/docs/ratios/equity-multiplier
   - /projects/financetoolkit/docs/ratios/debt-to-equity-ratio
@@ -104,7 +104,7 @@
   server: ft
   asof: 2 October 2026
   question: Where is the US economy in the cycle? Look at the yield curve, inflation, the policy rate, unemployment and growth.
-  intro: "Each series answers a different question about the cycle. The yield curve shows what the bond market expects, inflation and the policy rate show how tight money is, and unemployment and growth show how the real economy is doing. This is how they are defined:"
+  intro: "Each series answers a different question about the cycle. The yield curve shows what the bond market expects, inflation and the policy rate show how tight money is, and unemployment and growth show how the real economy is doing."
   metrics:
   - /projects/financetoolkit/docs/fixedincome/yield-curve-spread
   - /projects/financetoolkit/docs/economics/inflation-rate
@@ -153,7 +153,7 @@
   server: ft
   asof: 2 October 2026
   question: My portfolio is heavy in Nvidia and Microsoft. Which of JPMorgan, ExxonMobil and Johnson & Johnson actually diversifies it?
-  intro: "A stock diversifies a portfolio when it moves differently from what you already own, above all in the quarters when your holdings fall. The correlation of weekly returns measures the first and the quarterly returns show the second:"
+  intro: "A stock diversifies a portfolio when it moves differently from what you already own, above all in the quarters when your holdings fall. The correlation of weekly returns measures the first and the quarterly returns show the second."
   metrics:
   - /projects/financetoolkit/docs/performance/correlation-matrix
   - /projects/financetoolkit/docs/performance/returns
@@ -435,7 +435,7 @@
   title: Vanguard Treasury ETFs
   icon: fa-layer-group
   question: Find Vanguard's US-listed Treasury bond ETFs, then show what they returned and how much they lost from 2021 to 2025.
-  intro: "This takes both servers. The Finance Database finds the funds with three filters, and the Finance Toolkit measures them from their daily prices. The longer the bonds an ETF holds, the more its price moves when interest rates change, and these two measures show it:"
+  intro: "This takes both servers. The longer the bonds an ETF holds, the more its price moves when interest rates change, and the annual returns and drawdowns show it. The Finance Database finds the funds with three filters, and the Finance Toolkit measures them from their daily prices:"
   filters:
   - family = Vanguard
   - category = Treasury Bonds
