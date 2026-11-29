@@ -1,7 +1,7 @@
 ---
 permalink: /projects/mcp-chat
-title: AI Playground
-seo_title: "AI Playground for Financial Data | Finance Toolkit and Database"
+title: Playground
+seo_title: "Playground | Finance Toolkit and Finance Database"
 seo_title_suffix: false
 excerpt: "A playground that shows how an AI assistant answers finance questions with the Finance Toolkit and Finance Database MCP servers: 900+ example prompts on ratios, risk, the economy, stocks and ETFs, with the tool calls, formulas and charts."
 description: "Playground showing how Claude or ChatGPT answers finance questions with the Finance Toolkit and Finance Database MCP servers: 900+ example prompts."
@@ -14,7 +14,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
 
 {%- comment -%} Only the chat: the MCP pages of the Finance Toolkit and Finance Database link here with their own server (?server=ft or fd). {%- endcomment -%}
 <div class="page__content mcpc-page">
-  <h1 class="visually-hidden">AI playground: how Claude or ChatGPT answers finance questions with the Finance Toolkit and Finance Database MCP servers</h1>
+  <h1 class="visually-hidden">Playground: how Claude or ChatGPT answers finance questions with the Finance Toolkit and Finance Database MCP servers</h1>
   {% include mcp-chat.html %}
 </div>
 

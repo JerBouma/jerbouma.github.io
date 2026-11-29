@@ -1,5 +1,5 @@
 /*
- * The AI playground on /projects/mcp-chat (?server=ft or fd picks the server it starts
+ * The playground on /projects/mcp-chat (?server=ft or fd picks the server it starts
  * with; the MCP pages of the two projects link to it with their own).
  *
  * It replays real answers of the Finance Toolkit and Finance Database MCP servers; nothing
