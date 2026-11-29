@@ -77,7 +77,6 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &:hover { border-color: var(--card-hover-border); }
   }
   .mcpc-topics + .mcpc-side__cta { margin-top: 16px; }
-  .mcpc-list li.mcpc-side__label { margin: 12px 10px 4px !important; }
 
   // ---- main column ----
   .mcpc-main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }

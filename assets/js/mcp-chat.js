@@ -1,6 +1,6 @@
 /*
- * The MCP chat demo on /projects/mcp-chat (?server=ft, fd or both picks the server it
- * starts with; the MCP pages of the two projects link to it with their own).
+ * The MCP chat demo on /projects/mcp-chat (?server=ft or fd picks the server it starts
+ * with; the MCP pages of the two projects link to it with their own).
  *
  * It replays real answers of the Finance Toolkit and Finance Database MCP servers; nothing
  * is generated in the browser. Every answer first explains what it measures or filters
@@ -17,7 +17,7 @@
  *   (/assets/data/mcp-chat-fd.json, _scripts/mcp_chat_fd.py): a chart of all matches and
  *   the result table.
  *
- * The conversations that use both servers are offered whichever server is picked.
+ * The conversations that use both servers are woven into either server's list.
  *
  * A typed question is matched to the nearest prepared question by the words they share,
  * each word weighted by how rare it is among all questions.
@@ -28,8 +28,7 @@
 
   var SERVERS = {
     ft: { name: 'Finance Toolkit', icon: 'fa-calculator', hello: 'What should we calculate?' },
-    fd: { name: 'Finance Database', icon: 'fa-database', hello: 'What should we look up?' },
-    both: { name: 'Both servers', icon: 'fa-link', hello: 'Find it, then analyse it' }
+    fd: { name: 'Finance Database', icon: 'fa-database', hello: 'What should we look up?' }
   };
   var FD_TOPICS = { equities: 'Companies', search_instruments: 'Tickers and ISINs', etfs: 'ETFs', indices: 'Indices',
     currencies: 'Currencies', cryptos: 'Cryptocurrencies', show_options: 'Categories', search_categories: 'Categories' };
@@ -50,7 +49,8 @@
   var send = $('.mcpc-send');
   var form = $('.mcpc-composer');
   var matchBox = $('.mcpc-matches');
-  var server = (location.search.match(/[?&]server=(ft|fd|both)\b/) || [])[1] || root.getAttribute('data-server') || 'ft';
+  var server = (location.search.match(/[?&]server=(ft|fd)\b/) || [])[1] || root.getAttribute('data-server') || 'ft';
+  if (!SERVERS[server]) server = 'ft';
   var busy = false;
   var topic = null;
   var fdAsof = '';
@@ -74,9 +74,9 @@
       text: [c.question, c.title, c.keywords].concat(c.tools.map(function (t) { return t.detail; })).join(' ') });
   });
   // the conversations that combine the two servers belong to either
-  function inPool(it) { return server === 'both' || it.server === server || it.server === 'both'; }
+  function inPool(it) { return it.server === server || it.server === 'both'; }
   function pool() { return items.filter(inPool); }
-  // the picked server's own conversations first (with both: the combined ones)
+  // the picked server's own conversations first, then those that combine both
   function featured() {
     var f = pool().filter(function (it) { return it.kind === 'featured'; });
     var own = function (it) { return it.server === server ? 0 : 1; };
@@ -150,7 +150,7 @@
     if (it.twords.length && it.twords.every(function (t) { return seen[t] || q.indexOf(t) >= 0; })) s += 0.12;
     // the long examples win a tie, but a lookup on the picked server beats a conversation
     // that combines both
-    if (it.kind === 'featured' && (it.server === server || server === 'both')) s *= 1.08;
+    if (it.kind === 'featured' && it.server === server) s *= 1.08;
     if (q.length >= 3 && hits < 2) s = Math.min(s, ANSWER - 0.01);  // one shared word is a hint, not a match
     return s;
   }
@@ -224,13 +224,7 @@
   function renderList() {
     var list = $('.mcpc-list');
     list.innerHTML = '';
-    var labelled = false;
     featured().forEach(function (it) {
-      // under the picked server's own conversations, those that use both
-      if (server !== 'both' && it.server === 'both' && !labelled) {
-        list.appendChild(el('li', 'mcpc-side__label', 'Both servers'));
-        labelled = true;
-      }
       list.appendChild(sideButton(it.icon, it.title, function () { open(it); }, ['data-id', it.id]));
     });
     markActive();
@@ -284,7 +278,7 @@
       var f = featured();
       var mine = shuffle(f.filter(function (it) { return it.server === server; }));
       var both = shuffle(f.filter(function (it) { return it.server === 'both'; }));
-      picks = (server === 'both' ? both.slice(0, 2) : mine.slice(0, 1).concat(both.slice(0, 1)))
+      picks = mine.slice(0, 1).concat(both.slice(0, 1))
         .concat(shuffle(p.filter(function (it) { return it.kind !== 'featured'; })).slice(0, 2));
       if (picks.length < 4) picks = picks.concat(f.filter(function (it) { return picks.indexOf(it) < 0; }).slice(0, 4 - picks.length));
     }
@@ -380,7 +374,7 @@
       var best = mine.length ? mine[0].score : 0;
       // the other server has a clearly better answer: switch to it
       if (all[0] && all[0].score >= ANSWER && all[0].score > best + 0.15) {
-        setServer(all[0].it.server === 'both' ? 'both' : all[0].it.server);
+        setServer(all[0].it.server);
         return play(text, all[0].it, true);
       }
       if (best >= ANSWER) return play(text, mine[0].it);
@@ -392,7 +386,7 @@
     var body = assistant(SERVERS[server].name + ' MCP', SERVERS[server].icon);
     var p = el('p');
     if (elsewhere) {
-      p.textContent = 'The ' + (elsewhere.server === 'both' ? 'two servers together have' : SERVERS[elsewhere.server].name + ' server has') + ' a prepared answer that comes close:';
+      p.textContent = 'The ' + SERVERS[elsewhere.server].name + ' server has a prepared answer that comes close:';
       body.appendChild(p);
       body.appendChild(chip(elsewhere, 'mcpc-chip mcpc-chip--wide'));
     } else {
@@ -447,7 +441,7 @@
     try { history.replaceState(null, '', '#' + it.id); } catch (e) {}
     var w = who(it);
     var body = assistant(w.name, w.icon);
-    if (switched) body.appendChild(el('p', 'mcpc-matched', '<i class="fas fa-shuffle" aria-hidden="true"></i> Switched to the ' + esc(it.server === 'both' ? 'two servers together' : SERVERS[it.server].name + ' server') + ', which has the closer answer.'));
+    if (switched) body.appendChild(el('p', 'mcpc-matched', '<i class="fas fa-shuffle" aria-hidden="true"></i> Switched to the ' + esc(SERVERS[it.server].name) + ' server, which has the closer answer.'));
     if (!same(text, it.q)) {
       var n = el('p', 'mcpc-matched', '<i class="fas fa-route" aria-hidden="true"></i> Closest prepared question: <q></q>');
       n.querySelector('q').textContent = it.q;

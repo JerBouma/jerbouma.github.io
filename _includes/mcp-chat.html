@@ -3,7 +3,7 @@
   MCP servers, on /projects/mcp-chat. No model and no server run
   in the browser: a typed question is matched to the nearest prepared one
   (assets/js/mcp-chat.js).
-  The window starts with the server in the link (?server=ft, fd or both); include.server
+  The window starts with the server in the link (?server=ft or fd); include.server
   sets the default.
 {%- endcomment -%}
 {%- assign mcpc_server = include.server | default: "ft" -%}
@@ -30,7 +30,6 @@
       <div class="mcpc-switch" role="group" aria-label="MCP server">
         <button type="button" data-server="ft" aria-pressed="false" title="Ratios, models, risk, technicals and macro"><i class="fas fa-calculator" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Toolkit</span><span class="mcpc-switch__short">Toolkit</span></button>
         <button type="button" data-server="fd" aria-pressed="false" title="300,000+ stocks, ETFs and indices"><i class="fas fa-database" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Database</span><span class="mcpc-switch__short">Database</span></button>
-        <button type="button" data-server="both" aria-pressed="false" title="Find companies or funds, then analyse them"><i class="fas fa-link" aria-hidden="true"></i><span class="mcpc-switch__long">Both</span><span class="mcpc-switch__short">Both</span></button>
       </div>
       <span class="mcpc-bar__badge" title="Every answer is a replay of the server's real output"><i class="fas fa-circle-play" aria-hidden="true"></i> Replay</span>
     </header>
