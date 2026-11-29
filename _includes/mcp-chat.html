@@ -27,7 +27,12 @@
   <section class="mcpc-main" aria-label="Chat">
     <header class="mcpc-bar">
       <button type="button" class="mcpc-icon mcpc-bar__menu" data-act="side" aria-label="Show the example conversations" aria-controls="mcpc-side" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
-      <span class="mcpc-bar__badge" title="Every answer is a replay of the server's real output"><i class="fas fa-circle-play" aria-hidden="true"></i> Replay</span>
+      <div class="mcpc-switch" role="group" aria-label="MCP server">
+        <button type="button" data-server="ft" aria-pressed="false" title="Ratios, models, risk, technicals and macro"><i class="fas fa-calculator" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Toolkit</span><span class="mcpc-switch__short">Toolkit</span></button>
+        <button type="button" data-server="fd" aria-pressed="false" title="300,000+ stocks, ETFs and indices"><i class="fas fa-database" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Database</span><span class="mcpc-switch__short">Database</span></button>
+      </div>
+      <span class="mcpc-bar__badge" title="Answers saved from the real servers, not live data"><i class="fas fa-circle-play" aria-hidden="true"></i> Examples</span>
+      <a class="mcpc-bar__live" href="/projects/financetoolkit/mcp#installation"><i class="fas fa-plug" aria-hidden="true"></i> <span class="mcpc-switch__long">Get live data</span><span class="mcpc-switch__short">Live data</span></a>
     </header>
 
     <div class="mcpc-scroll">
@@ -42,18 +47,14 @@
       <div class="mcpc-matches" role="listbox" aria-label="Closest prepared questions" hidden></div>
       <form class="mcpc-composer" autocomplete="off">
         <label class="visually-hidden" for="mcpc-input">Your question</label>
-        <textarea id="mcpc-input" rows="1" placeholder="Ask a question" aria-autocomplete="list"></textarea>
+        <textarea id="mcpc-input" rows="1" placeholder="Ask an example question" aria-autocomplete="list"></textarea>
         <div class="mcpc-composer__row">
-          <div class="mcpc-switch" role="group" aria-label="MCP server">
-            <button type="button" data-server="ft" aria-pressed="false" title="Ratios, models, risk, technicals and macro"><i class="fas fa-calculator" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Toolkit</span><span class="mcpc-switch__short">Toolkit</span></button>
-            <button type="button" data-server="fd" aria-pressed="false" title="300,000+ stocks, ETFs and indices"><i class="fas fa-database" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Database</span><span class="mcpc-switch__short">Database</span></button>
-          </div>
           <button type="submit" class="mcpc-send" aria-label="Send" disabled><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
         </div>
       </form>
       <div class="mcpc-chips"></div>
       <button type="button" class="mcpc-shuffle" hidden><i class="fas fa-shuffle" aria-hidden="true"></i> Other questions</button>
-      <p class="mcpc-foot">Replays the servers' real answers to prepared questions. Not investment advice.</p>
+      <p class="mcpc-foot">Saved example answers, not live data. Not investment advice.</p>
     </div>
   </section>
 

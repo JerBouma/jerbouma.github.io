@@ -202,8 +202,7 @@
       q = (q && q !== '?' ? q + '&' : '?') + 'server=' + s;
       history.replaceState(null, '', location.pathname + q + location.hash);
     } catch (e) {}
-    var cta = $('.mcpc-side__cta');
-    cta.setAttribute('href', s === 'fd' ? '/projects/financedatabase/mcp#installation' : '/projects/financetoolkit/mcp#installation');
+    Array.prototype.forEach.call(root.querySelectorAll('.mcpc-side__cta, .mcpc-bar__live'), function (a) { a.setAttribute('href', install(s)); });
     renderList();
     renderTopics();
     renderWelcome();
@@ -261,13 +260,15 @@
     b.addEventListener('click', function () { if (busy) return; if (!inPool(it)) setServer(it.server); ask(it.q, it); });
     return b;
   }
+  function install(s) { return s === 'fd' ? '/projects/financedatabase/mcp#installation' : '/projects/financetoolkit/mcp#installation'; }
   function renderWelcome() {
     var p = pool();
     var list = topic ? p.filter(function (it) { return it.topic === topic; }) : p;
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
-    $('.mcpc-welcome__sub').textContent = topic
-      ? list.length + ' prepared questions on ' + topic.toLowerCase() + '. Pick one, or type your own.'
-      : p.length + ' prepared questions with real answers. Type your own and I will find the closest one.';
+    $('.mcpc-welcome__sub').innerHTML = (topic
+      ? list.length + ' example questions on ' + esc(topic.toLowerCase()) + ', with answers saved from the real server.'
+      : p.length + ' example questions, with answers saved from the real server. Type your own and I will find the closest one.') +
+      ' <a href="' + install(server) + '">Connect the server</a> to ask anything with live data.';
     var box = $('.mcpc-chips');
     box.innerHTML = '';
     var picks;
@@ -396,7 +397,7 @@
       (picks.length ? picks : featured().slice(0, 3)).forEach(function (x) { list.appendChild(chip(x)); });
       body.appendChild(list);
     }
-    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> <a href="' + $('.mcpc-side__cta').getAttribute('href') + '">Set up the server</a> to ask anything.'));
+    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> <a href="' + install(server) + '">Connect the server</a> to ask anything with live data.'));
     scrollDown();
   }
 
@@ -508,7 +509,8 @@
     return wait(140);
   }
 
-  function actions(question, extra, asof) {
+  // every answer ends with what it is: a saved example, and where to get live answers
+  function actions(question, extra, asof, srv) {
     var row = el('div', 'mcpc-actions');
     var copy = el('button', 'mcpc-action', '<i class="fas fa-copy" aria-hidden="true"></i><span>Copy question</span>');
     copy.type = 'button';
@@ -523,7 +525,14 @@
     row.appendChild(copy);
     if (extra) row.appendChild(extra);
     if (asof) row.appendChild(el('span', 'mcpc-asof', '<i class="fas fa-clock-rotate-left" aria-hidden="true"></i> ' + asof));
-    return row;
+    var name = srv === 'both' ? 'the Finance Toolkit and Finance Database MCP servers' : 'the ' + SERVERS[srv].name + ' MCP server';
+    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This is a saved example. Connect ' + name +
+      ' to Claude, ChatGPT or Cursor to ask this, or anything else, with live data.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
+    live.href = install(srv === 'fd' ? 'fd' : 'ft');
+    var wrap = el('div', 'mcpc-end');
+    wrap.appendChild(row);
+    wrap.appendChild(live);
+    return wrap;
   }
 
   // ---- featured conversations -----------------------------------------------------------------
@@ -567,7 +576,7 @@
         });
         body.appendChild(nums);
       }
-      body.appendChild(actions(plain(c.question), null, 'Real server output, ' + c.asof));
+      body.appendChild(actions(plain(c.question), null, 'Example from ' + c.asof, c.server));
     });
   }
   // the filters of a Finance Database search, one per line
@@ -706,7 +715,7 @@
       drawCharts(box);
       var link = el('a', 'mcpc-action', '<i class="fas fa-book" aria-hidden="true"></i><span>Documentation</span>');
       link.href = d.u;
-      body.appendChild(actions(d.q, link, 'Output of the documented example'));
+      body.appendChild(actions(d.q, link, 'Example from the documentation', 'ft'));
     });
   }
 
@@ -842,7 +851,7 @@
     }).then(function () {
       var link = el('a', 'mcpc-action', '<i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>Explorer</span>');
       link.href = '/projects/financedatabase/explorer';
-      body.appendChild(actions(a.q, link, 'Real server output, ' + fdAsof));
+      body.appendChild(actions(a.q, link, 'Example from ' + fdAsof, 'fd'));
     });
   }
   function mdTable(md) {
@@ -880,7 +889,8 @@
     b.addEventListener('click', function () {
       var s = b.getAttribute('data-server');
       if (s === server || busy) return;
-      // like a model picker: the chat stays, the next question goes to the new server
+      clear();
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       setServer(s);
     });
   });

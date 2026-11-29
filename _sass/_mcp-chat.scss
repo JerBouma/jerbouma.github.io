@@ -87,12 +87,12 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &:hover { background: var(--mcpc-hover); }
   }
   .mcpc-bar__menu, .mcpc-side .mcpc-side__close { display: none; }
-  // the server switch: two segments under the question, where those apps put the model picker
+  // the server switch: three segments, always visible, where those apps put the model picker
   .mcpc-switch {
-    display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--mcpc-hover);
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--mcpc-hover);
     button {
-      display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 4px 10px; border: 0; border-radius: 8px;
-      background: transparent; color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 6px 12px; border: 0; border-radius: 9px;
+      background: transparent; color: var(--text-secondary); font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap;
       i { color: var(--text-muted); font-size: 0.8rem; }
       &:hover { color: var(--text-primary); }
       &:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -2px; }
@@ -103,6 +103,11 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     }
   }
   .mcpc-switch__short { display: none; }
+  .mcpc-bar__live {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    background: var(--accent-color); color: var(--mcpc-bg) !important; font-size: 0.8rem; font-weight: 600; text-decoration: none !important; white-space: nowrap;
+    &:hover { filter: brightness(1.1); }
+  }
   .mcpc-bar__badge {
     margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--mcpc-line);
     color: var(--text-muted); font-size: 0.75rem; white-space: nowrap;
@@ -240,6 +245,15 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &:hover { background: var(--mcpc-hover); color: var(--text-primary); }
   }
   .mcpc-asof { margin-left: auto; color: var(--text-muted); font-size: 0.76rem; i { margin-right: 3px; } }
+  .mcpc-end { display: grid; gap: 10px; }
+  .mcpc-live {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px;
+    border: 1px dashed var(--mcpc-line); color: var(--text-secondary) !important; font-size: 0.82rem; line-height: 1.45; text-decoration: none !important;
+    > i { color: var(--accent-color); }
+    span { flex: 1; }
+    b { color: var(--accent-color); white-space: nowrap; font-weight: 600; i { font-size: 0.72rem; margin-left: 2px; } }
+    &:hover { border-color: var(--accent-color); }
+  }
   .mcpc-hint { color: var(--text-muted); font-size: 0.84rem; i { margin-right: 4px; } }
   .mcpc-next { padding-top: 6px; }
   .mcpc-next__label { margin-bottom: 6px !important; color: var(--text-muted); font-size: 0.78rem; font-weight: 600; }
@@ -259,7 +273,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
       &::placeholder { color: var(--text-muted); }
     }
   }
-  .mcpc-composer__row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .mcpc-composer__row { display: flex; align-items: center; justify-content: flex-end; margin-top: 8px; }
   .mcpc-send {
     display: grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 50%;
     background: var(--text-primary); color: var(--mcpc-bg); cursor: pointer; transition: opacity 0.2s ease;
@@ -316,6 +330,8 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     }
     &.mcpc--side-open .mcpc-side { transform: none; visibility: visible; transition: transform 0.25s ease; }
     .mcpc-side .mcpc-side__close, .mcpc-bar .mcpc-bar__menu { display: grid; }
+    .mcpc-switch { margin: 0 auto; button { padding: 6px 8px; } }
+    .mcpc-bar__live { padding: 5px 10px; }
     .mcpc-switch__long { display: none; }
     .mcpc-switch__short { display: inline; }
     .mcpc-thread { padding: 6px 14px 18px; }
@@ -326,6 +342,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-next .mcpc-chip, .mcpc-chips--inline .mcpc-chip { display: flex !important; }
     .mcpc-msg--user p { max-width: 88%; }
     .mcpc-bar__badge { display: none; }
+    .mcpc-live b { display: none; }
     &:not(.mcpc--chatting) .mcpc-matches { top: 100px; }
   }
 }
