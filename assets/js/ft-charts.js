@@ -106,7 +106,8 @@
   });
 
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.ft-chart[data-chart]'));
-  if (!boxes.length) return;
+  // the MCP chat demo adds its charts later, when a question is asked (window.ftCharts below)
+  if (!boxes.length && !document.querySelector('[data-ft-charts-later]')) return;
 
   var ECHARTS = '/assets/js/lib/echarts-5.5.1-site.min.js';
   var DATA = '/assets/data/financetoolkit-charts.json';
@@ -1443,4 +1444,14 @@
     if (themeBeforePrint === null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', themeBeforePrint);
     instances.forEach(function (c) { c.draw(); });
   });
+  // charts added after the page loaded (the MCP chat demo inserts an answer's
+  // charts when its question is asked): draw every chart inside root now
+  window.ftCharts = {
+    show: function (root) {
+      Array.prototype.forEach.call(root.querySelectorAll('.ft-chart[data-chart]'), function (box) {
+        if (window.IntersectionObserver && typeof io !== 'undefined') io.unobserve(box);
+        show(box);
+      });
+    }
+  };
 })();
