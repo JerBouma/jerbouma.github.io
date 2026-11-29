@@ -1,5 +1,5 @@
 /*
- * The finance chat examples on /projects/mcp-chat (?server=ft or fd picks the server it starts
+ * The AI playground on /projects/mcp-chat (?server=ft or fd picks the server it starts
  * with; the MCP pages of the two projects link to it with their own).
  *
  * It replays real answers of the Finance Toolkit and Finance Database MCP servers; nothing
@@ -303,8 +303,8 @@
     var list = topic ? p.filter(function (it) { return it.topic === topic; }) : p;
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
     $('.mcpc-welcome__sub').innerHTML = (topic
-      ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', with demo answers saved from the real server.'
-      : p.length + ' example prompts, with demo answers saved from the real server. Type your own and I will find the closest one.') +
+      ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', with answers saved from the real server.'
+      : p.length + ' example prompts, with answers saved from the real server. Type your own and I will find the closest one.') +
       ' <a href="' + install(server) + '">Connect the server</a> to ask anything with live data.';
     var box = $('.mcpc-chips');
     box.innerHTML = '';
@@ -450,11 +450,11 @@
     var body = assistant(SERVERS[server].name + ' MCP', SERVERS[server].icon);
     var p = el('p');
     if (elsewhere) {
-      p.textContent = 'The ' + SERVERS[elsewhere.server].name + ' server has a demo answer that comes close:';
+      p.textContent = 'The ' + SERVERS[elsewhere.server].name + ' server has a saved answer that comes close:';
       body.appendChild(p);
       body.appendChild(chip(elsewhere, 'mcpc-chip mcpc-chip--wide'));
     } else {
-      p.textContent = "This demo has no answer for that one. Connected to your own assistant, the server answers questions like it with live data. These example prompts come closest:";
+      p.textContent = "There is no saved answer for that one. Connected to your own assistant, the server answers questions like it with live data. These example prompts come closest:";
       body.appendChild(p);
       var list = el('div', 'mcpc-chips mcpc-chips--inline');
       var picks = near.filter(function (m) { return m.score > 0; }).slice(0, 3).map(function (m) { return m.it; });
@@ -577,7 +577,7 @@
     return wait(140);
   }
 
-  // every answer ends with what it is: a demo answer, and where to get live answers
+  // every answer ends with what it is: a saved answer, and where to get live answers
   function actions(question, extra, asof, srv) {
     var row = el('div', 'mcpc-actions');
     var copy = el('button', 'mcpc-action', '<i class="fas fa-copy" aria-hidden="true"></i><span>Copy question</span>');
@@ -594,7 +594,7 @@
     if (extra) row.appendChild(extra);
     if (asof) row.appendChild(el('span', 'mcpc-asof', '<i class="fas fa-clock-rotate-left" aria-hidden="true"></i> ' + asof));
     var name = srv === 'both' ? 'the Finance Toolkit and Finance Database MCP servers' : 'the ' + SERVERS[srv].name + ' MCP server';
-    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This is a demo answer, saved from the real server. Connect ' + name +
+    var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This answer was saved from the real server. Connect ' + name +
       ' to Claude, ChatGPT or Cursor to ask this, or anything else, with live data.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
     live.href = install(srv === 'fd' ? 'fd' : 'ft');
     var wrap = el('div', 'mcpc-end');
@@ -640,7 +640,7 @@
       }
       var f = formulas((docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; }));
       if (f) body.appendChild(f);
-      body.appendChild(actions(plain(c.question), null, 'Demo answer from ' + c.asof, c.server));
+      body.appendChild(actions(plain(c.question), null, 'Saved answer from ' + c.asof, c.server));
     });
   }
   // the filters of a Finance Database search, one per line
@@ -796,7 +796,7 @@
       if (f) body.appendChild(f);
       var link = el('a', 'mcpc-action', '<i class="fas fa-book" aria-hidden="true"></i><span>Documentation</span>');
       link.href = d.u;
-      body.appendChild(actions(d.q, link, 'Demo answer from the documentation', 'ft'));
+      body.appendChild(actions(d.q, link, 'Saved answer from the documentation', 'ft'));
     });
   }
 
@@ -932,7 +932,7 @@
     }).then(function () {
       var link = el('a', 'mcpc-action', '<i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>Explorer</span>');
       link.href = '/projects/financedatabase/explorer';
-      body.appendChild(actions(a.q, link, 'Demo answer from ' + fdAsof, 'fd'));
+      body.appendChild(actions(a.q, link, 'Saved answer from ' + fdAsof, 'fd'));
     });
   }
   function mdTable(md) {
