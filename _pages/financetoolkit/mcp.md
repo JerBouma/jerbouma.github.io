@@ -73,7 +73,7 @@ You never have to name a tool or an indicator: ask in plain English and the assi
   <div class="mcp-use"><i class="fas fa-square-root-variable" aria-hidden="true"></i><h3>Econometrics</h3><p>"Regress Apple's weekly returns on its suppliers and peers. Which coefficients are significant?"</p><span>econometrics</span></div>
 </div>
 
-The [example conversations](#example-conversations) below show what that looks like for four larger questions, from an investment case to the economic cycle. For a single metric, its page in the [documentation](/projects/financetoolkit/docs) gives the formula behind it and a question to ask.
+The [example conversations](#example-conversations) below show what that looks like for four larger questions, from an investment case to the economic cycle. For a single metric, its page in the [documentation](/projects/financetoolkit/docs) gives the formula behind it and a question to ask. To see more answers before you set anything up, the [Playground](/projects/mcp-chat?server=ft) has hundreds of example prompts with the answers the server gave, from a single ratio to a full comparison.
 
 
 
@@ -550,6 +550,13 @@ The questions that come up most often about the server, its data sources and how
 </details>
 
 <details class="ft-details" markdown="1">
+  <summary><h3>Can I try it before setting it up?</h3></summary>
+
+  Yes, in the [Playground](/projects/mcp-chat?server=ft). It replays the answers the server gave to hundreds of example prompts, with the tool calls, the formulas and the charts. These are saved answers, not live data: for your own questions, add the server to your assistant as described under [Installation](#installation).
+
+</details>
+
+<details class="ft-details" markdown="1">
   <summary><h3>Which AI assistants and clients does it work with?</h3></summary>
 
   Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop, claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients); other clients work the same way with the URL or the `uvx` command from those cards.
@@ -712,6 +719,14 @@ The questions that come up most often about the server, its data sources and how
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. The server and the Finance Toolkit it is built on are open source under the MIT license (see the repository) and the hosted server is free to use. The only thing you need is a Financial Modeling Prep API key; the free plan is enough to try the server, and the paid plans add full history, all exchanges and higher request limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I try it before setting it up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in the Playground. It replays the answers the server gave to hundreds of example prompts, with the tool calls, the formulas and the charts. These are saved answers, not live data: for your own questions, add the server to your assistant as described under Installation."
       }
     },
     {

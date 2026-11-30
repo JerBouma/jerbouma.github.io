@@ -116,8 +116,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     background: var(--accent-color); color: var(--mcpc-bg) !important; font-size: 0.8rem; font-weight: 600; text-decoration: none !important; white-space: nowrap;
     &:hover { filter: brightness(1.1); }
   }
+  .mcpc-bar__about { margin-left: auto; }
   .mcpc-bar__badge {
-    margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--mcpc-line);
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--mcpc-line);
     color: var(--text-muted); font-size: 0.75rem; white-space: nowrap;
     i { margin-right: 4px; color: var(--accent-color); }
   }
@@ -144,7 +145,64 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     display: inline-grid; place-items: center; font-size: 0.85em;
     i { background: $mcpc-gradient; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   }
-  .mcpc-welcome__sub { margin-top: 8px; color: var(--text-muted); font-size: 0.9rem; }
+  // no wider than the question box below it
+  .mcpc-welcome__sub { max-width: 732px; margin: 8px auto 0; color: var(--text-muted); font-size: 0.9rem; }
+
+  // ---- the introduction (first visit, and the (i) button) ----
+  .mcpc-intro {
+    position: relative; width: 100%; max-width: 780px; margin: 0 auto 22px; padding: 26px 28px 22px;
+    border: 1px solid var(--mcpc-line); border-radius: 22px; background: var(--mcpc-field);
+    box-shadow: 0 10px 34px -22px rgba(0, 0, 0, 0.6); animation: mcpc-fade 0.35s ease both;
+    &[hidden] { display: none; }
+    a { color: var(--accent-color); }
+  }
+  .mcpc-scroll > .mcpc-intro { width: calc(100% - 48px); }
+  .mcpc-intro__close { position: absolute; top: 12px; right: 12px; }
+  .mcpc-intro__kicker {
+    margin: 0 0 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: $mcpc-gradient; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .mcpc-intro__title {
+    margin: 0 36px 10px 0; padding: 0; border: 0; color: var(--text-primary);
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .mcpc-intro__lead { margin: 0 0 16px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+  .mcpc-intro__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mcpc-intro__card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 16px 16px 14px;
+    border: 1px solid var(--mcpc-line); border-radius: 16px; background: var(--mcpc-bg); color: var(--text-secondary);
+    font: inherit; text-align: left; cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease;
+    &:hover, &:focus-visible { border-color: var(--accent-color); transform: translateY(-1px); }
+    &:focus-visible { outline: none; }
+  }
+  .mcpc-intro__icon {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--mcpc-hover); color: var(--accent-color); font-size: 0.95rem;
+  }
+  .mcpc-intro__name {
+    color: var(--text-primary); font-size: 1rem; font-weight: 600;
+    small { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mcpc-hover); color: var(--text-muted); font-size: 0.7rem; font-weight: 600; vertical-align: 2px; }
+  }
+  .mcpc-intro__text { font-size: 0.84rem; line-height: 1.55; }
+  .mcpc-intro__go {
+    margin-top: auto; padding-top: 4px; color: var(--accent-color); font-size: 0.82rem; font-weight: 600;
+    i { margin-left: 4px; font-size: 0.75rem; transition: transform 0.2s ease; }
+  }
+  .mcpc-intro__card:hover .mcpc-intro__go i { transform: translateX(3px); }
+  .mcpc-intro__steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none;
+    li { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.45; }
+    b {
+      display: grid; flex: none; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--mcpc-hover); color: var(--text-primary); font-size: 0.7rem;
+    }
+  }
+  .mcpc-intro__more { margin: 14px 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
+  // while it shows, it takes the place of the greeting and the example chips
+  &.mcpc--intro:not(.mcpc--chatting) {
+    .mcpc-welcome, .mcpc-roles, .mcpc-chips, .mcpc-shuffle { display: none !important; }
+  }
+  &.mcpc--chatting .mcpc-intro { display: none; }
 
   // ---- the conversation ----
   .mcpc-thread { width: 100%; max-width: 780px; margin: 0 auto; padding: 8px 24px 24px; }
@@ -225,6 +283,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-formula__def { margin: 0 0 8px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; }
     .mcpc-formula__tex { color: var(--text-primary); }
     .mcpc-formula__tex + .mcpc-formula__tex { margin-top: 6px; }
+    .mcpc-formula__var + .mcpc-formula__var { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--mcpc-line); }
+    .mcpc-formula__varname { margin: 0 0 4px; color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; }
+    .mcpc-formula__note { margin: 6px 0 0; color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; }
   }
   // what was filtered (Finance Database) and how each metric is calculated (Finance Toolkit)
   .mcpc-filters {
@@ -235,6 +296,14 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     code { padding: 1px 6px; font-size: 0.78rem; }
   }
   .mcpc-aka { color: var(--text-muted); font-size: 0.84rem; strong { color: var(--text-secondary); } }
+  .mcpc-returned { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.76rem; i { margin-right: 4px; font-size: 0.68rem; } }
+  // what the result shows, read from the chart's numbers
+  .mcpc-reading {
+    margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent-color); border-radius: 0 12px 12px 0; background: var(--mcpc-hover);
+    .mcpc-label { margin-bottom: 4px; }
+    p:last-child { margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+    b { color: var(--text-primary); font-weight: 600; }
+  }
   .mcpc-result {
     .mcp-show__grid { margin-top: 4px; }
     .ft-chart { margin: 0; }
@@ -281,20 +350,19 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-dock { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 24px 12px; }
   .mcpc-dock > * { width: 100%; max-width: 732px; }
   .mcpc-composer {
-    margin: 0; padding: 12px 12px 10px 18px; border: 1px solid var(--mcpc-line); border-radius: 24px; background: var(--mcpc-field);
+    display: flex; align-items: flex-end; gap: 10px;
+    margin: 0; padding: 8px 8px 8px 18px; border: 1px solid var(--mcpc-line); border-radius: 26px; background: var(--mcpc-field);
     box-shadow: 0 6px 24px -14px rgba(0, 0, 0, 0.45);
     transition: border-color 0.2s ease;
     &:focus-within { border-color: var(--card-hover-border); }
     textarea {
-      display: block; width: 100%; min-height: 52px; max-height: 200px; margin: 0; padding: 2px 0; border: 0; resize: none;
+      display: block; flex: 1 1 auto; width: auto; min-width: 0; min-height: 0; max-height: 200px; margin: 0; padding: 5px 0; border: 0; resize: none;
       background: transparent; box-shadow: none; color: var(--text-primary); font: inherit; font-size: 1rem; line-height: 1.5;
       &:focus { outline: none; box-shadow: none; }
       &::placeholder { color: var(--text-muted); }
     }
   }
-  // empty, the question box is the page's centre: about twice its height in a chat
-  &:not(.mcpc--chatting) .mcpc-composer textarea { min-height: 104px; }
-  .mcpc-composer__row { display: flex; align-items: center; justify-content: flex-end; margin-top: 8px; }
+  .mcpc-composer__row { display: flex; flex: 0 0 auto; align-items: center; }
   .mcpc-send {
     display: grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 50%;
     background: var(--text-primary); color: var(--mcpc-bg); cursor: pointer; transition: opacity 0.2s ease;
@@ -313,7 +381,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     width: calc(100% - 48px); padding: 6px; border: 1px solid var(--mcpc-line); border-radius: 16px; background: var(--mcpc-pop);
     box-shadow: 0 -12px 40px -18px rgba(0, 0, 0, 0.5);
   }
-  &:not(.mcpc--chatting) .mcpc-matches { bottom: auto; top: 176px; }
+  &:not(.mcpc--chatting) .mcpc-matches { bottom: auto; }
   .mcpc-matches__label { padding: 4px 10px 6px; color: var(--text-muted); font-size: 0.74rem; font-weight: 600; }
   .mcpc-match {
     display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer;
@@ -323,6 +391,20 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     small { flex: none; color: var(--text-muted); font-size: 0.72rem; }
     &:hover, &.is-picked { background: var(--mcpc-hover); color: var(--text-primary); }
   }
+  // example prompts by line of work, above the example chips
+  .mcpc-roles {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 16px;
+    &[hidden] { display: none; }
+  }
+  .mcpc-roles__label { margin-right: 4px; color: var(--text-muted); font-size: 0.78rem; }
+  .mcpc-role {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 4px 11px; border: 1px solid var(--mcpc-line); border-radius: 999px;
+    background: transparent; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.4; cursor: pointer;
+    i { color: var(--accent-color); font-size: 0.72rem; }
+    &:hover { color: var(--text-primary); background: var(--mcpc-hover); }
+    &[aria-pressed="true"] { color: #fff; background: var(--accent-color); border-color: var(--accent-color); i { color: #fff; } }
+  }
+  &.mcpc--chatting .mcpc-roles { display: none; }
   .mcpc-chips {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px;
   }
@@ -367,12 +449,17 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-dock { padding: 0 12px 10px; }
     .mcpc-matches { width: calc(100% - 24px); }
     .mcpc-chips { grid-template-columns: minmax(0, 1fr); }
+    .mcpc-roles { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 12px -16px 0; padding: 0 16px; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+    .mcpc-roles__label { display: none; }
+    .mcpc-role { flex: none; }
     .mcpc-chips .mcpc-chip:nth-child(n + 3) { display: none; }
     .mcpc-next .mcpc-chip, .mcpc-chips--inline .mcpc-chip { display: flex !important; }
     .mcpc-msg--user p { max-width: 88%; }
     .mcpc-bar__badge { display: none; }
+    .mcpc-intro { padding: 20px 18px 18px; border-radius: 18px; }
+    .mcpc-intro__cards, .mcpc-intro__steps { grid-template-columns: 1fr; }
+    .mcpc-intro__steps { gap: 6px; }
     .mcpc-live b { display: none; }
-    &:not(.mcpc--chatting) .mcpc-matches { top: 172px; }
   }
 }
 
