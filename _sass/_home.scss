@@ -327,9 +327,8 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
 // ── spotlight ─────────────────────────────────────────────────────────────
 .hp-spotlight {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
   margin-top: var(--hp-gap);
   padding: clamp(28px, 4vw, 48px);
   border: 1px solid var(--card-border);
@@ -337,6 +336,14 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   background:
     radial-gradient(600px 300px at 100% 0%, rgba(129, 140, 248, 0.14), transparent 70%),
     var(--card-bg);
+
+  &__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px 56px;
+    align-items: end;
+  }
+  &__side .hp-stats { margin-top: 0; margin-bottom: 22px; }
 
   &__text p:not(.hp-kicker) {
     color: var(--text-secondary) !important;
@@ -364,74 +371,151 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   span { color: var(--text-muted); font-size: 0.8rem; }
 }
 
-// the Finance Toolkit's charts, one subject per tab; each chart keeps its
-// Python and MCP buttons (_includes/ft-chart.html)
+// the Finance Toolkit's modules, each with a chart that keeps its Python and
+// MCP buttons (_includes/ft-chart.html): a menu of the modules on the left,
+// the chart in a lit frame on the right
 .hp-show {
+  --hp-stage-bg: #0b1220;
+  --hp-glow: rgba(56, 189, 248, 0.22);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
   min-width: 0;
 
-  // one tab per module; they wrap onto more lines rather than scroll, so
-  // every module stays in sight
   &__tabs {
-    grid-row: 1;
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 14px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2px;
+    min-width: 0;
   }
 
   &__tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     margin: 0;
-    padding: 6px 12px;
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
+    padding: 7px 12px 9px 16px;
+    border: 0;
+    border-radius: 10px;
     background: transparent;
-    color: var(--text-secondary);
     font-family: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
+    text-align: left;
     cursor: pointer;
-    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    transition: background 0.2s ease;
 
-    &:hover { color: var(--text-primary); border-color: var(--card-hover-border); }
-    &.is-active { color: #fff; background: var(--btn-gradient); border-color: transparent; }
+    &:focus:not(:focus-visible) { outline: none; }
+    &:hover { background: rgba(128, 128, 128, 0.07); }
+    &:hover .hp-show__name { color: var(--text-primary); }
+    &.is-active { background: rgba(56, 189, 248, 0.08); }
+    &.is-active .hp-show__name { color: var(--text-primary); }
+    &.is-active .hp-show__desc { color: var(--text-secondary); }
   }
 
-  // all charts share one grid cell, so the block takes the height of the
-  // tallest and switching tabs never moves the page; the inactive ones stay
-  // laid out (so they are drawn at their real size) but invisible
+  &__name {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.25;
+    transition: color 0.2s ease;
+  }
+
+  &__desc {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    line-height: 1.3;
+    opacity: 0.85;
+  }
+
+  // the line at the left of the active module; while the modules take turns
+  // it fills up to the next one
+  &__bar {
+    position: absolute;
+    left: 4px;
+    top: 9px;
+    bottom: 9px;
+    width: 3px;
+    border-radius: 3px;
+    background: transparent;
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, #38bdf8, #818cf8);
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+  }
+  &__tab.is-active &__bar { background: rgba(56, 189, 248, 0.18); }
+  &__tab.is-active &__bar::after { transform: none; }
+  &.is-rotating &__tab.is-active &__bar::after { animation: hp-show-fill 6s linear both; }
+
+  // the chart in a frame with a lit edge and a soft glow behind it
+  &__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    padding: 1px;
+    border-radius: 20px;
+    background: linear-gradient(140deg, rgba(56, 189, 248, 0.55), rgba(129, 140, 248, 0.25) 35%, rgba(148, 163, 184, 0.08) 70%, rgba(56, 189, 248, 0.25));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 8% 4% -6%;
+      z-index: -1;
+      border-radius: 40px;
+      background: radial-gradient(closest-side, var(--hp-glow), transparent);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+  }
+
+  // all charts share one cell, so the frame keeps the height of the tallest and
+  // switching never moves the page; the hidden ones stay laid out (so they are
+  // drawn at their real size) but invisible
   &__panel {
-    grid-row: 2;
+    grid-row: 1;
     grid-column: 1;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     opacity: 1;
     transform: none;
-    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
 
-    .ft-chart-box { margin: 0; }
-    .ft-chart { margin: 0; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25); }
+    .ft-chart-box { flex: 1; display: flex; flex-direction: column; margin: 0; }
+    .ft-chart-box > .ft-chart { flex: 1; }
+    .ft-chart { margin: 0; padding: 22px 24px 14px; border: 0; border-radius: 19px; background: var(--hp-stage-bg); }
+    .ft-chart__title { font-size: 1.05rem; }
     // the margins as four cards, 2 by 2
     .ft-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ft-kpis__card:nth-child(n+5) { display: none; }
-    // the option volatilities one company per row: three side by side don't fit the column
-    .ft-cards { grid-template-columns: minmax(0, 1fr); }
   }
-  // every chart card takes the shared height, so the cards don't jump in size
-  // and the code over a short chart has the room of the tallest
-  &__panel { display: flex; flex-direction: column; }
-  &__panel .ft-chart-box { flex: 1; display: flex; flex-direction: column; }
-  &__panel .ft-chart-box > .ft-chart { flex: 1; }
 
   &__panel[hidden] {
     display: flex;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px) scale(0.995);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
   }
+}
+
+@keyframes hp-show-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+:root[data-theme="light"] .hp-show {
+  --hp-stage-bg: #ffffff;
+  --hp-glow: rgba(2, 132, 199, 0.16);
 }
 
 // ── writing ───────────────────────────────────────────────────────────────
@@ -532,10 +616,11 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
 @media (max-width: 1024px) {
   .hp-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hp-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
-  .hp-spotlight { grid-template-columns: 1fr; }
-  // stacked under the text, each chart takes its own height and only the
-  // chosen one is laid out (the tabs don't rotate here, see index.md)
-  .hp-show__panel[hidden] { display: none; }
+  .hp-spotlight__text { grid-template-columns: 1fr; }
+  .hp-show { grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); gap: 20px; }
+  // the module names alone: their one-line descriptions would crowd the menu
+  .hp-show__desc { display: none; }
+  .hp-show__tab { padding: 8px 10px 8px 16px; }
 }
 
 @media (max-width: 760px) {
@@ -572,9 +657,26 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   // the charts get the width of the card: less padding around them
   .hp-spotlight { padding: 24px 14px; gap: 32px; }
   .hp-spotlight__text { padding: 0 6px; }
-  .hp-show__tabs { gap: 5px; }
-  .hp-show__tab { padding: 5px 9px; font-size: 0.74rem; }
-  .hp-show .ft-chart { padding: 14px 12px 8px; }
+  .hp-show { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hp-show__tabs {
+    flex-direction: row;
+    gap: 4px;
+    margin: 0 -14px;
+    padding: 0 14px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+    &::-webkit-scrollbar { display: none; }
+  }
+  .hp-show__tab { flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--card-border); }
+  .hp-show__tab.is-active { border-color: rgba(56, 189, 248, 0.45); }
+  .hp-show__name { font-size: 0.8rem; }
+  .hp-show__bar { display: none; }
+  // each chart at its own height, only the chosen one laid out (no turns here)
+  .hp-show__panel[hidden] { display: none; }
+  .hp-show__panel .ft-chart { padding: 16px 14px 10px; }
+  .hp-show__stage::before { display: none; }
   // button pairs stay side by side, sharing the width
   .hp-actions { flex-wrap: nowrap; gap: 10px; }
   .hp-actions .hp-btn { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 12px 10px; font-size: 0.86rem; white-space: nowrap; gap: 7px; }
@@ -595,6 +697,7 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   .hp-js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .hp-portrait { animation: none; }
   .hp-show__panel, .hp-show__panel[hidden], .hp-show__tab { transition: none; }
+  .hp-show.is-rotating .hp-show__tab.is-active .hp-show__bar::after { animation: none; }
 }
 
 // the hero texture and glow reach past the content column; clip them at the

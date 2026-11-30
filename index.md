@@ -69,9 +69,12 @@ classes: custom-splash home-v2
 
 <section data-reveal class="hp-spotlight">
   <div class="hp-spotlight__text">
+    <div class="hp-spotlight__intro">
     <p class="hp-kicker">Featured project</p>
     <h2 class="hp-h2">The Finance Toolkit</h2>
     <p>An open-source Python library with 1100+ financial methods, from ratios and valuation models to risk, performance and econometrics. Every formula is written out, so you can see exactly how a number is calculated. The MCP server makes all of it available to AI assistants such as Claude and ChatGPT.</p>
+    </div>
+    <div class="hp-spotlight__side">
     <div class="hp-stats">
       {%- assign ft = site.data.projects.maintained | where: "name", "Finance Toolkit" | first %}
       {%- assign ft_stars = ft.stats | where: "icon", "fa-star" | first %}
@@ -83,6 +86,7 @@ classes: custom-splash home-v2
     <div class="hp-actions">
       <a href="/projects/financetoolkit" class="hp-btn hp-btn--primary">Explore the Toolkit</a>
       <a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost">Use it with AI</a>
+    </div>
     </div>
   </div>
   {%- capture hp_code_discovery %}
@@ -304,19 +308,20 @@ portfolio.get_portfolio_overview()
 ```
 {% endcapture %}
   <div class="hp-show" data-tabs aria-label="Finance Toolkit examples, one per module">
-    <div class="hp-show__tabs" role="tablist">
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="discovery">Discovery</button>
-      <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="historical">Prices</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios">Ratios</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models">Models</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk">Risk</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options">Options</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics">Rates</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics">Econometrics</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="etf">ETFs</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization">Optimization</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="portfolio">Portfolio</button>
+    <div class="hp-show__tabs" role="tablist" aria-label="Modules">
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="discovery"><span class="hp-show__name">Discovery</span><span class="hp-show__desc">Screen stocks by industry and size</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="historical"><span class="hp-show__name">Prices</span><span class="hp-show__desc">Prices, returns and indicators</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios"><span class="hp-show__name">Ratios</span><span class="hp-show__desc">Ratios from the financial statements</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models"><span class="hp-show__name">Models</span><span class="hp-show__desc">DuPont, valuation and distress</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Sharpe ratios, drawdowns and VaR</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options"><span class="hp-show__name">Options</span><span class="hp-show__desc">Pricing, Greeks and live chains</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics"><span class="hp-show__name">Rates</span><span class="hp-show__desc">Yield curves and central bank rates</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics"><span class="hp-show__name">Econometrics</span><span class="hp-show__desc">Regressions, tests and forecasts</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="etf"><span class="hp-show__name">ETFs</span><span class="hp-show__desc">Holdings, countries and overlap</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization"><span class="hp-show__name">Optimization</span><span class="hp-show__desc">Efficient frontier and optimal weights</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="portfolio"><span class="hp-show__name">Portfolio</span><span class="hp-show__desc">A portfolio against its benchmark</span><span class="hp-show__bar" aria-hidden="true"></span></button>
     </div>
+    <div class="hp-show__stage">
     <div class="hp-show__panel" role="tabpanel" data-show="discovery" hidden>
       {% include ft-chart.html id="discovery" label="Market capitalization of US semiconductor companies worth more than $100 billion" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, ranked by market cap?" %}
     </div>
@@ -349,6 +354,7 @@ portfolio.get_portfolio_overview()
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
       {% include ft-chart.html id="portfolio" label="Return of each position of the risk parity portfolio against the benchmark" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today." %}
+    </div>
     </div>
   </div>
 </section>
@@ -429,24 +435,45 @@ portfolio.get_portfolio_overview()
 })();
 
 (function () {
-  // Finance Toolkit chart tabs: click to switch, rotate on their own until
-  // someone touches the charts
+  // Finance Toolkit modules: click one to see its chart. On tablets and wider
+  // they also take turns once the block is in view, every six seconds, with a
+  // bar under the active module filling up to the next; hovering, tapping or
+  // clicking the block stops that and keeps the chart in front.
   var box = document.querySelector('[data-tabs]');
   if (!box) return;
   var tabs = [].slice.call(box.querySelectorAll('[data-tab]'));
+  var strip = box.querySelector('.hp-show__tabs');
+  var STEP = 6000, timer = null;
   function show(key) {
-    tabs.forEach(function (t) { var on = t.getAttribute('data-tab') === key; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on);
+      // restart the bar on the new module
+      if (on) { t.classList.remove('is-active'); void t.offsetWidth; t.classList.add('is-active'); }
+      // on phones the modules are one row that scrolls: bring the active one in
+      if (on && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    });
     box.querySelectorAll('[data-show]').forEach(function (p) { p.hidden = p.getAttribute('data-show') !== key; });
   }
-  var timer = null;
-  tabs.forEach(function (t) { t.addEventListener('click', function () { clearInterval(timer); show(t.getAttribute('data-tab')); }); });
+  function stop() { clearInterval(timer); timer = null; box.classList.remove('is-rotating'); }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); show(t.getAttribute('data-tab')); }); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // only side by side with the text (wide screens); stacked, a new tab would change the height
-  if (!reduce && window.matchMedia('(min-width: 1025px)').matches) {
-    var i = tabs.findIndex(function (t) { return t.classList.contains('is-active'); });
-    timer = setInterval(function () { i = (i + 1) % tabs.length; show(tabs[i].getAttribute('data-tab')); }, 6000);
-    // a reader looking at a chart (hover, touch, a button) keeps it
-    ['mouseenter', 'touchstart', 'focusin', 'click'].forEach(function (ev) { box.addEventListener(ev, function () { clearInterval(timer); }, { passive: true }); });
+  if (!reduce && window.matchMedia('(min-width: 761px)').matches && 'IntersectionObserver' in window) {
+    var started = false;
+    var seen = new IntersectionObserver(function (entries) {
+      if (started || !entries[0].isIntersecting) return;
+      started = true;
+      seen.disconnect();
+      var i = tabs.findIndex(function (t) { return t.classList.contains('is-active'); });
+      box.classList.add('is-rotating');
+      show(tabs[i].getAttribute('data-tab'));
+      timer = setInterval(function () { i = (i + 1) % tabs.length; show(tabs[i].getAttribute('data-tab')); }, STEP);
+    }, { threshold: 0.5 });
+    seen.observe(box);
+    ['mouseenter', 'touchstart', 'focusin'].forEach(function (ev) { box.addEventListener(ev, function () { started = true; seen.disconnect(); stop(); }, { passive: true }); });
   }
 })();
 
