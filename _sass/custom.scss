@@ -1160,13 +1160,41 @@ body.custom-splash .masthead .site-title {
   }
 }
 
-// ── Theme toggle ───────────────────────────────────────────
-.masthead .nav-theme {
+// ── Playground and theme toggle ────────────────────────────
+.masthead .nav-play {
   display: flex;
   align-items: center;
   margin-left: 6px !important;
-  padding-left: 6px !important;
+  padding-left: 8px !important;
   border-left: 1px solid var(--masthead-border);
+}
+
+// the Playground: a purple button with a white icon, next to the theme toggle
+.masthead .nav-play__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #8b5cf6;
+  color: #fff !important;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #7c3aed;
+    color: #fff !important;
+    transform: translateY(-1px);
+  }
+}
+
+.masthead .nav-theme {
+  display: flex;
+  align-items: center;
+  margin-left: 4px !important;
 }
 
 .masthead .nav-theme__label {
@@ -1590,12 +1618,21 @@ html.site-search-open { overflow: hidden; }
     visibility: visible;
   }
 
-  .masthead .nav-theme {
+  .masthead .nav-theme,
+  .masthead .nav-play {
     display: flex;
     justify-content: space-between;
     margin: 0 !important;
     padding: 10px 4px 0 !important;
     border-left: none;
+  }
+
+  .masthead .nav-play {
+    padding-bottom: 10px !important;
+  }
+
+  .masthead .nav-play__btn {
+    border-radius: 50%;
   }
 
   .masthead .nav-theme__label {
