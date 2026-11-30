@@ -468,11 +468,12 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
 body.mcpc-app {
   .page__footer, .back-to-top { display: none !important; }
 }
+html.mcpc-fits, html.mcpc-fits body.mcpc-app { overflow: hidden; overscroll-behavior: none; }
 .mcpc-page {
   max-width: 1440px; margin: 0 auto; padding: 14px 20px 24px;
   .mcpc { height: calc(100vh - 110px); height: calc(100dvh - 110px); max-height: none; min-height: 520px; margin: 0; }
   @media (max-width: 860px) {
-    padding: 8px 8px 16px;
+    padding: 8px;
     .mcpc { height: calc(100vh - 90px); height: calc(100dvh - 90px); }
   }
 }

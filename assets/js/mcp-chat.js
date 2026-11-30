@@ -1227,9 +1227,22 @@
   var page = root.parentNode && root.parentNode.classList.contains('mcpc-page');
   function fit() {
     var pad = parseFloat(getComputedStyle(root.parentNode).paddingBottom) || 0;
-    root.style.height = Math.max(480, Math.floor(window.innerHeight - root.getBoundingClientRect().top - window.pageYOffset - pad)) + 'px';
+    var room = Math.floor(window.innerHeight - root.getBoundingClientRect().top - window.pageYOffset - pad);
+    root.style.height = Math.max(480, room) + 'px';
+    // when the chat fits, the page itself has nothing to scroll to (only very short screens scroll)
+    document.documentElement.classList.toggle('mcpc-fits', room >= 480);
   }
-  if (page) { fit(); window.addEventListener('resize', fit); }
+  if (page) {
+    fit();
+    // measure again once the header has its final height (web fonts, the logo) and whenever
+    // the screen changes (rotation, the phone's address bar), so the page never scrolls to nothing
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var head = document.querySelector('.masthead');
+    if (head && window.ResizeObserver) new ResizeObserver(fit).observe(head);
+  }
 
   // start; a link to #<id> plays that question once everything is loaded
   setServer(server);
