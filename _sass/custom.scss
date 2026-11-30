@@ -1169,7 +1169,7 @@ body.custom-splash .masthead .site-title {
   border-left: 1px solid var(--masthead-border);
 }
 
-// the Playground: a purple button with a white icon, next to the theme toggle
+// the Playground: a blue button with a white icon, next to the theme toggle
 .masthead .nav-play__btn {
   display: flex;
   align-items: center;
@@ -1177,7 +1177,7 @@ body.custom-splash .masthead .site-title {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #8b5cf6;
+  background: var(--btn-gradient);
   color: #fff !important;
   font-size: 0.92rem;
   text-decoration: none;
@@ -1185,7 +1185,7 @@ body.custom-splash .masthead .site-title {
 
   &:hover,
   &:focus-visible {
-    background: #7c3aed;
+    background: var(--btn-gradient-hover);
     color: #fff !important;
     transform: translateY(-1px);
   }
