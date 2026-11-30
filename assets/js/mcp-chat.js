@@ -220,7 +220,14 @@
       q = (q && q !== '?' ? q + '&' : '?') + 'server=' + s;
       history.replaceState(null, '', location.pathname + q + location.hash);
     } catch (e) {}
-    Array.prototype.forEach.call(root.querySelectorAll('.mcpc-side__cta, .mcpc-bar__live'), function (a) { a.setAttribute('href', install(s)); });
+    Array.prototype.forEach.call(root.querySelectorAll('.mcpc-side__cta:not(.mcpc-side__py), .mcpc-bar__live'), function (a) { a.setAttribute('href', install(s)); });
+    // the Python package of the same server
+    var py = root.querySelector('.mcpc-side__py');
+    if (py) {
+      var pkg = s === 'fd' ? 'financedatabase' : 'financetoolkit';
+      py.setAttribute('href', '/projects/' + pkg + '#installation');
+      py.querySelector('.mcpc-py-pkg').textContent = pkg;
+    }
     renderList();
     renderRecent();
     renderTopics();
