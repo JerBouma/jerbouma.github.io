@@ -1248,7 +1248,9 @@
   setServer(server);
   var seen = false;
   try { seen = !!localStorage.getItem(INTRO_KEY); } catch (e) {}
-  if (!seen && location.hash.length < 2) intro(true);
+  // on a phone the introduction is too much before a first question: it opens only from the (i) button
+  var phone = window.matchMedia && window.matchMedia('(max-width: 860px)').matches;
+  if (!seen && !phone && location.hash.length < 2) intro(true);
   if (page && window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
   if (location.hash.length > 1) {
     var id = decodeURIComponent(location.hash.slice(1));
