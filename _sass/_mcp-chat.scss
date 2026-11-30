@@ -297,13 +297,6 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   }
   .mcpc-aka { color: var(--text-muted); font-size: 0.84rem; strong { color: var(--text-secondary); } }
   .mcpc-returned { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.76rem; i { margin-right: 4px; font-size: 0.68rem; } }
-  // what the result shows, read from the chart's numbers
-  .mcpc-reading {
-    margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent-color); border-radius: 0 12px 12px 0; background: var(--mcpc-hover);
-    .mcpc-label { margin-bottom: 4px; }
-    p:last-child { margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
-    b { color: var(--text-primary); font-weight: 600; }
-  }
   .mcpc-result {
     .mcp-show__grid { margin-top: 4px; }
     .ft-chart { margin: 0; }
