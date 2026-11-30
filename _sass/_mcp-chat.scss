@@ -85,6 +85,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     b { display: block; color: var(--text-primary); font-size: 0.86rem; }
     &:hover { border-color: var(--card-hover-border); }
   }
+  .mcpc-side__py { margin-top: 6px; }
 
   // ---- main column ----
   .mcpc-main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
