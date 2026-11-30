@@ -144,7 +144,8 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     display: inline-grid; place-items: center; font-size: 0.85em;
     i { background: $mcpc-gradient; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   }
-  .mcpc-welcome__sub { margin-top: 8px; color: var(--text-muted); font-size: 0.9rem; }
+  // no wider than the question box below it
+  .mcpc-welcome__sub { max-width: 732px; margin: 8px auto 0; color: var(--text-muted); font-size: 0.9rem; }
 
   // ---- the conversation ----
   .mcpc-thread { width: 100%; max-width: 780px; margin: 0 auto; padding: 8px 24px 24px; }
