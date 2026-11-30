@@ -116,8 +116,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     background: var(--accent-color); color: var(--mcpc-bg) !important; font-size: 0.8rem; font-weight: 600; text-decoration: none !important; white-space: nowrap;
     &:hover { filter: brightness(1.1); }
   }
+  .mcpc-bar__about { margin-left: auto; }
   .mcpc-bar__badge {
-    margin-left: auto; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--mcpc-line);
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--mcpc-line);
     color: var(--text-muted); font-size: 0.75rem; white-space: nowrap;
     i { margin-right: 4px; color: var(--accent-color); }
   }
@@ -146,6 +147,62 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   }
   // no wider than the question box below it
   .mcpc-welcome__sub { max-width: 732px; margin: 8px auto 0; color: var(--text-muted); font-size: 0.9rem; }
+
+  // ---- the introduction (first visit, and the (i) button) ----
+  .mcpc-intro {
+    position: relative; width: 100%; max-width: 780px; margin: 0 auto 22px; padding: 26px 28px 22px;
+    border: 1px solid var(--mcpc-line); border-radius: 22px; background: var(--mcpc-field);
+    box-shadow: 0 10px 34px -22px rgba(0, 0, 0, 0.6); animation: mcpc-fade 0.35s ease both;
+    &[hidden] { display: none; }
+    a { color: var(--accent-color); }
+  }
+  .mcpc-scroll > .mcpc-intro { width: calc(100% - 48px); }
+  .mcpc-intro__close { position: absolute; top: 12px; right: 12px; }
+  .mcpc-intro__kicker {
+    margin: 0 0 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: $mcpc-gradient; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .mcpc-intro__title {
+    margin: 0 36px 10px 0; padding: 0; border: 0; color: var(--text-primary);
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .mcpc-intro__lead { margin: 0 0 16px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+  .mcpc-intro__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mcpc-intro__card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 16px 16px 14px;
+    border: 1px solid var(--mcpc-line); border-radius: 16px; background: var(--mcpc-bg); color: var(--text-secondary);
+    font: inherit; text-align: left; cursor: pointer; transition: border-color 0.2s ease, transform 0.2s ease;
+    &:hover, &:focus-visible { border-color: var(--accent-color); transform: translateY(-1px); }
+    &:focus-visible { outline: none; }
+  }
+  .mcpc-intro__icon {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--mcpc-hover); color: var(--accent-color); font-size: 0.95rem;
+  }
+  .mcpc-intro__name {
+    color: var(--text-primary); font-size: 1rem; font-weight: 600;
+    small { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--mcpc-hover); color: var(--text-muted); font-size: 0.7rem; font-weight: 600; vertical-align: 2px; }
+  }
+  .mcpc-intro__text { font-size: 0.84rem; line-height: 1.55; }
+  .mcpc-intro__go {
+    margin-top: auto; padding-top: 4px; color: var(--accent-color); font-size: 0.82rem; font-weight: 600;
+    i { margin-left: 4px; font-size: 0.75rem; transition: transform 0.2s ease; }
+  }
+  .mcpc-intro__card:hover .mcpc-intro__go i { transform: translateX(3px); }
+  .mcpc-intro__steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 0; padding: 0; list-style: none;
+    li { display: flex; align-items: flex-start; gap: 8px; margin: 0; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.45; }
+    b {
+      display: grid; flex: none; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--mcpc-hover); color: var(--text-primary); font-size: 0.7rem;
+    }
+  }
+  .mcpc-intro__more { margin: 14px 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
+  // while it shows, it takes the place of the greeting and the example chips
+  &.mcpc--intro:not(.mcpc--chatting) {
+    .mcpc-welcome, .mcpc-chips, .mcpc-shuffle { display: none !important; }
+  }
+  &.mcpc--chatting .mcpc-intro { display: none; }
 
   // ---- the conversation ----
   .mcpc-thread { width: 100%; max-width: 780px; margin: 0 auto; padding: 8px 24px 24px; }
@@ -371,6 +428,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-next .mcpc-chip, .mcpc-chips--inline .mcpc-chip { display: flex !important; }
     .mcpc-msg--user p { max-width: 88%; }
     .mcpc-bar__badge { display: none; }
+    .mcpc-intro { padding: 20px 18px 18px; border-radius: 18px; }
+    .mcpc-intro__cards, .mcpc-intro__steps { grid-template-columns: 1fr; }
+    .mcpc-intro__steps { gap: 6px; }
     .mcpc-live b { display: none; }
   }
 }

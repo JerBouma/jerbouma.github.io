@@ -33,11 +33,39 @@
         <button type="button" data-server="ft" aria-pressed="false" title="Ratios, models, risk, technicals and macro"><i class="fas fa-calculator" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Toolkit</span><span class="mcpc-switch__short">Toolkit</span></button>
         <button type="button" data-server="fd" aria-pressed="false" title="300,000+ stocks, ETFs and indices"><i class="fas fa-database" aria-hidden="true"></i><span class="mcpc-switch__long">Finance Database</span><span class="mcpc-switch__short">Database</span></button>
       </div>
+      <button type="button" class="mcpc-icon mcpc-bar__about" data-act="about" aria-label="What is this?" title="What is this?"><i class="fas fa-circle-info" aria-hidden="true"></i></button>
       <span class="mcpc-bar__badge" title="Answers saved from the real servers, not live data"><i class="fas fa-circle-play" aria-hidden="true"></i> Saved answers</span>
       <a class="mcpc-bar__live" href="/projects/financetoolkit/mcp#installation"><i class="fas fa-plug" aria-hidden="true"></i> <span class="mcpc-switch__long">Get live data</span><span class="mcpc-switch__short">Live data</span></a>
     </header>
 
     <div class="mcpc-scroll">
+      {%- comment -%} Shown on the first visit and from the (i) button: what the two projects are, for people who don't know them {%- endcomment -%}
+      <div class="mcpc-intro" hidden>
+        <button type="button" class="mcpc-icon mcpc-intro__close" data-act="intro-close" aria-label="Close the introduction"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+        <p class="mcpc-intro__kicker">Welcome to the Playground</p>
+        <h2 class="mcpc-intro__title">See how an AI assistant answers finance questions with real data</h2>
+        <p class="mcpc-intro__lead">Language models explain well but are unreliable at arithmetic and at complete lists. I built two free, open-source projects that do that part for them, and through the <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a> (MCP) Claude, ChatGPT and other assistants can use them directly. The answers here were saved from those MCP servers. Pick one to start:</p>
+        <div class="mcpc-intro__cards">
+          <button type="button" class="mcpc-intro__card" data-server="ft">
+            <span class="mcpc-intro__icon"><i class="fas fa-calculator" aria-hidden="true"></i></span>
+            <span class="mcpc-intro__name">Finance Toolkit <small>calculates</small></span>
+            <span class="mcpc-intro__text">1100+ financial ratios, valuation and risk models, technical indicators and economic data for 60+ countries, each with its formula.</span>
+            <span class="mcpc-intro__go">Try its examples <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+          </button>
+          <button type="button" class="mcpc-intro__card" data-server="fd">
+            <span class="mcpc-intro__icon"><i class="fas fa-database" aria-hidden="true"></i></span>
+            <span class="mcpc-intro__name">Finance Database <small>finds</small></span>
+            <span class="mcpc-intro__text">300,000+ stocks, ETFs, indices, currencies and cryptocurrencies, classified by sector, industry, country, exchange and more.</span>
+            <span class="mcpc-intro__go">Try its examples <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <ol class="mcpc-intro__steps">
+          <li><b>1</b> Pick an example or type a question</li>
+          <li><b>2</b> See the tool calls, definitions and charts</li>
+          <li><b>3</b> Connect a server to your own assistant for live data</li>
+        </ol>
+        <p class="mcpc-intro__more">More about the <a href="/projects/financetoolkit">Finance Toolkit</a> and the <a href="/projects/financedatabase">Finance Database</a>. Both work together: the Database finds the companies or funds, the Toolkit measures them.</p>
+      </div>
       <div class="mcpc-welcome">
         <h2 class="mcpc-welcome__title"><span class="mcpc-mark" aria-hidden="true"><i class="fas fa-asterisk"></i></span> <span class="mcpc-welcome__text"></span></h2>
         <p class="mcpc-welcome__sub"></p>

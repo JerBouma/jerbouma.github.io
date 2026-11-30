@@ -38,6 +38,14 @@
     'Portfolio Optimization': 'fa-chart-pie', Portfolio: 'fa-briefcase', Companies: 'fa-building', 'Tickers and ISINs': 'fa-fingerprint',
     ETFs: 'fa-layer-group', Indices: 'fa-chart-area', Currencies: 'fa-money-bill-transfer', Cryptocurrencies: 'fa-bitcoin-sign',
     Categories: 'fa-list-ul' };
+  // the Finance Toolkit's modules under names a newcomer understands, in the order of the sidebar
+  var TOPIC_NAMES = { Ratios: 'Financial ratios', Models: 'Valuation and models', Toolkit: 'Company data',
+    Performance: 'Performance', Risk: 'Risk', Technicals: 'Technical indicators', Options: 'Options',
+    'Fixed Income': 'Bonds and rates', Economics: 'Economy', ETF: 'ETF holdings', 'Portfolio Optimization': 'Portfolios',
+    Portfolio: 'Portfolios', Discovery: 'Market movers', Econometrics: 'Statistics' };
+  var TOPIC_ORDER = ['Financial ratios', 'Valuation and models', 'Company data', 'Performance', 'Risk',
+    'Technical indicators', 'Options', 'Bonds and rates', 'Economy', 'ETF holdings', 'Portfolios', 'Market movers', 'Statistics',
+    'Companies', 'Tickers and ISINs', 'ETFs', 'Indices', 'Currencies', 'Cryptocurrencies', 'Categories'];
   var ANSWER = 0.34;   // the lowest score that counts as the same question
   var SUGGEST = 0.12;  // the lowest score shown while typing
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,9 +185,9 @@
   var ready = Promise.all([
     getJSON(root.getAttribute('data-index')).then(function (list) {
       list.forEach(function (e, n) {
-        items.push({ id: 'ft-' + e.u.split('/').slice(-2).join('-'), kind: 'docs', server: 'ft', q: e.q, title: e.t, topic: e.m,
+        items.push({ id: 'ft-' + e.u.split('/').slice(-2).join('-'), kind: 'docs', server: 'ft', q: e.q, title: e.t, topic: TOPIC_NAMES[e.m] || e.m,
           icon: MODULE_ICONS[e.m] || 'fa-calculator', doc: e,
-          text: [e.q, e.t, e.t, e.m, e.k || '', e.i.replace(/^get_/, '')].join(' ') });
+          text: [e.q, e.t, e.t, e.m, TOPIC_NAMES[e.m] || '', e.k || '', e.i.replace(/^get_/, '')].join(' ') });
       });
     }).catch(function () {}),
     getJSON(root.getAttribute('data-fd')).then(function (data) {
@@ -268,16 +276,17 @@
     var seen = {}, out = [];
     pool().forEach(function (it) {
       if (!it.topic) return;
-      if (!seen[it.topic]) { seen[it.topic] = { name: it.topic, n: 0, server: it.server }; out.push(seen[it.topic]); }
+      if (!seen[it.topic]) { seen[it.topic] = { name: it.topic, n: 0, server: it.server, icon: it.icon }; out.push(seen[it.topic]); }
       seen[it.topic].n++;
     });
-    return out;
+    var rank = function (t) { var i = TOPIC_ORDER.indexOf(t.name); return i < 0 ? 99 : i; };
+    return out.sort(function (a, b) { return rank(a) - rank(b); });
   }
   function renderTopics() {
     var list = $('.mcpc-topics');
     list.innerHTML = '';
     topics().forEach(function (t) {
-      var li = sideButton(MODULE_ICONS[t.name] || 'fa-folder', t.name, function () { showTopic(t.name); }, ['data-topic', t.name]);
+      var li = sideButton(t.icon || 'fa-folder', t.name, function () { showTopic(t.name); }, ['data-topic', t.name]);
       li.querySelector('button').appendChild(el('small', 'mcpc-count', String(t.n)));
       list.appendChild(li);
     });
@@ -424,6 +433,7 @@
     input.value = '';
     resize();
     matchBox.hidden = true;
+    intro(false);
     root.classList.add('mcpc--chatting');
     var u = el('div', 'mcpc-msg mcpc-msg--user mcpc-in', '<p></p>');
     u.querySelector('p').textContent = text;
@@ -989,6 +999,32 @@
       menuBtn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
     });
   });
+  // the introduction: on the first visit, and again from the (i) button in the top bar
+  var INTRO_KEY = 'mcpc-intro-seen';
+  var introBox = $('.mcpc-intro');
+  function intro(show) {
+    if (introBox.hidden === !show) return;
+    introBox.hidden = !show;
+    root.classList.toggle('mcpc--intro', show);
+    if (!show) { try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {} }
+  }
+  $('[data-act="about"]').addEventListener('click', function () {
+    var show = introBox.hidden || root.classList.contains('mcpc--chatting');
+    clear();
+    topic = null;
+    renderWelcome();
+    intro(show);
+    if (show) $('.mcpc-scroll').scrollTop = 0;
+  });
+  $('[data-act="intro-close"]').addEventListener('click', function () { intro(false); input.focus(); });
+  Array.prototype.forEach.call(root.querySelectorAll('.mcpc-intro__card'), function (b) {
+    b.addEventListener('click', function () {
+      setServer(b.getAttribute('data-server'));
+      intro(false);
+      input.focus();
+    });
+  });
+
   $('[data-act="new"]').addEventListener('click', function () {
     clear();
     topic = null;
@@ -1008,6 +1044,9 @@
 
   // start; a link to #<id> plays that question once everything is loaded
   setServer(server);
+  var seen = false;
+  try { seen = !!localStorage.getItem(INTRO_KEY); } catch (e) {}
+  if (!seen && location.hash.length < 2) intro(true);
   if (page && window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
   if (location.hash.length > 1) {
     var id = decodeURIComponent(location.hash.slice(1));
