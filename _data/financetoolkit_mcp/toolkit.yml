@@ -271,3 +271,10 @@ get_analyst_recommendations:
     tickers: "AAPL,NVDA"
     start_date: "2025-07-01"
     end_date: "2025-12-31"
+get_short_interest:
+  question: What were GameStop's short interest, days to cover and short interest as a share of the float on each settlement date from August to November 2026?
+  tool: market_data
+  arguments:
+    tickers: GME
+    start_date: '2026-08-01'
+    end_date: '2026-11-27'

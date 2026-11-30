@@ -664,12 +664,12 @@ get_supply_chain_pressure_index:
     start_date: "2026-05-01"
     end_date: "2026-10-31"
 get_commodity_term_structure:
-  question: Was the crude oil futures curve in backwardation or contango from 26 October to 6 November 2026, and what roll yield did that give?
+  question: Was the crude oil futures curve in backwardation or contango from 23 to 27 November 2026, and what roll yield and monthly roll return did that give?
   tool: macroeconomics
   arguments:
     commodity: Crude Oil
-    start_date: "2026-10-26"
-    end_date: "2026-11-06"
+    start_date: "2026-11-23"
+    end_date: "2026-11-27"
 get_government_interest_expenditure:
   question: How much interest did the governments of the United States, Germany and Italy pay in each year from 2015 to 2025, in national currency?
   tool: government

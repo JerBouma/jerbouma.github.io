@@ -629,3 +629,37 @@ get_hong_li_test:
     tickers: QQQ,TLT,GLD
     start_date: "2019-01-01"
     end_date: "2025-12-31"
+get_connectedness:
+  question: How much of the forecast error variance of Apple, Microsoft, JPMorgan Chase and ExxonMobil came from shocks to the others from 2021 to 2025, according to the Diebold-Yilmaz connectedness, and who transmitted shocks on balance?
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,JPM,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+get_rolling_connectedness:
+  question: What were the total Diebold-Yilmaz connectedness of Apple, Microsoft, JPMorgan Chase and ExxonMobil and each one's net connectedness over 200-day windows on the last five trading days of 2025, with data from 2021?
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,JPM,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -5
+get_fractional_difference:
+  question: What were the share prices of Apple and Microsoft, fractionally differenced with d = 0.4 and a weight threshold of 0.00001 on data from 2016, over the last five trading days of 2025?
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2016-01-01'
+    end_date: '2025-12-31'
+    d: 0.4
+    limit: -5
+    threshold: 1.0e-05
+get_move_significance:
+  question: How unusual were the moves in the 2-year and 10-year US Treasury yields on 10 November 2026, measured against their daily changes since January 2025?
+  tool: econometrics
+  arguments:
+    series: rates:get_treasury_rates:United States:2 Year;rates:get_treasury_rates:United States:10 Year
+    changes: difference
+    start_date: '2025-01-01'
+    end_date: '2026-11-10'
+    limit: -1

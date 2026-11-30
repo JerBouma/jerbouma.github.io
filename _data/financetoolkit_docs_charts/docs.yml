@@ -384,3 +384,18 @@ get_statistics_statement:
 get_cache_contents:
   chart: none
   reason: A list of what the cache holds, read as a table
+
+get_short_interest:
+  chart: tabs
+  title: Short Interest
+  tabs:
+    - label: Short Interest to Float
+      chart: line
+      columns: [Short Interest to Float]
+      format: percent
+      subtitle: Shares sold short and not yet bought back, as a share of the float, per settlement date
+    - label: Days to Cover
+      chart: bar
+      columns: [Days to Cover]
+      format: ratio
+      subtitle: Days of average volume the open short positions amount to

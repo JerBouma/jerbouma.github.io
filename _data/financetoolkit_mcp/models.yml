@@ -449,3 +449,17 @@ get_unlevered_beta:
     start_date: "2021-01-01"
     end_date: "2025-12-31"
     show_columns: Unlevered Beta
+get_implied_cost_of_capital:
+  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025?
+  tool: models
+  arguments:
+    tickers: KO,PEP,MDLZ
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+get_synthetic_credit_rating:
+  question: What synthetic credit rating, default spread and pre-tax cost of debt did the interest coverage of Ford, Apple and AT&T give in each year from 2021 to 2025?
+  tool: models
+  arguments:
+    tickers: F,AAPL,T
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'

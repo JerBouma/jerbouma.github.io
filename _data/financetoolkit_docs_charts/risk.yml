@@ -571,3 +571,43 @@ get_news_impact_curve:
   xname: Shock (standard deviations)
   title: News Impact Curve
   subtitle: Next day's volatility after a shock of each size, the square root of the GJR-GARCH variance
+
+get_return_distribution:
+  chart: bar
+  columns: [VTI, BND]
+  format: amount
+  xname: Weekly return, bin center (0.02 is 2%)
+  title: Return Distribution
+  subtitle: Number of weekly returns in each bin of two percentage points
+
+get_generalized_pareto_fit:
+  chart: bar
+  transpose: true
+  columns: [Shape (xi)]
+  levels: [0]
+  format: ratio
+  title: Generalized Pareto Shape
+  subtitle: Above zero a power-law tail, zero an exponential tail, below zero a tail with an end point
+
+get_mean_excess_function:
+  chart: line
+  columns: [BTCUSD, ^GSPC]
+  format: percent
+  xname: Quantile of the losses
+  title: Mean Excess Function
+  subtitle: Average loss beyond each threshold; a rising line points to a heavy tail
+
+get_realized_variance:
+  chart: line
+  columns: [AAPL, MSFT]
+  format: percent
+  title: Realized Volatility
+  subtitle: Square root of the sum of squared 5-minute returns of each day
+
+get_jump_test:
+  chart: bar
+  columns: [AAPL, MSFT]
+  levels: [0.05]
+  format: ratio
+  title: Jump Test p-Value
+  subtitle: Below 0.05 the day had a significant jump in the price

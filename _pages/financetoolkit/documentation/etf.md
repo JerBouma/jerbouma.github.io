@@ -31,6 +31,22 @@ This shows what the fund is actually exposed to and how concentrated it is; get_
 
 Tickers that are not an ETF or fund have no holdings and return no data. They are not removed from the Toolkit instance.
 
+The holdings are the latest Financial Modeling Prep publishes, whatever the Toolkit's dates. "Updated At" is the date Financial Modeling Prep updated them, not the date of the positions: those can be weeks older, and differ between funds updated on the same day. A holding without a symbol (a bond, cash, a future) is labelled by its ISIN or, without one, its name.
+
+Every line of the fund is kept, also those that are not a security: Security is False for cash, collateral, pending dividends, margin, futures with an expiry, the contra lines that offset a future or stand in for a contingent value right, and cash sweep funds (such as "US DOLLAR", "CASH & EQUIVALENTS", "CME E-Mini NASDAQ 100 Index Future 12/18/2026" or "MKTLIQ 12/31/2049"). They are recognized by their name and CUSIP with narrow rules, so "Dollar General Corp", "Future plc" and "Cash America International" stay securities; get_concentration measures the securities only.
+
+Every fund lists its holdings largest first (with merge_share_classes, a merged issuer moves to the place of its combined weight). Cumulative Weight is the running sum of the weights from the fund's largest holding down to this one, over all of the fund's lines and before the limit, so it stays the same for a negative limit (the smallest holdings). The weight of the smallest holdings follows from it: the n smallest weigh the fund's total weight (the Cumulative Weight of its smallest holding, about 1) minus the Cumulative Weight of the holding just above them. That says, for example, how many of the smallest holdings weigh as much as the largest one.
+
+The formula is as follows:
+
+$$
+\text{Cumulative Weight}\; i = \sum \;\text{Weight}\; j \;\text{over the holdings}\; j \;\text{at least as large as holding}\; i
+$$
+
+$$
+\text{Weight of the}\; n \;\text{smallest} = \text{Total Weight} - \text{Cumulative Weight of the} \;(n + 1) \;\text{th smallest}
+$$
+
 **Also known as:** fund holdings, ETF constituents, fund portfolio.
 
 **Args:**
@@ -45,6 +61,12 @@ fund, e.g. 10 for the top 10, or of the smallest for a negative number, e.g.
 -10. Defaults to None, which keeps every holding. The holdings carry no sector or
 country; get_sector_weightings and get_country_weightings break the fund down by
 those.
+- <u>merge_share_classes (bool, optional):</u> Whether to merge the share classes of one issuer
+(e.g. GOOGL and GOOG) into one holding, by the issuer code of their - <u>CUSIP (its first
+six characters):</u> the Weight, Shares and Market Value are summed under the label,
+Name, ISIN and CUSIP of the issuer's first holding in the fund. Holdings without a
+CUSIP stay as they are, and a fund without any CUSIP is not merged (with a logged
+warning). The limit then applies to the merged holdings. Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the shares, weights
 and market values to. Defaults to None, which uses the rounding of the Toolkit.
 The smallest holdings of a broad fund weigh less than 0.0001, so they need a
@@ -53,7 +75,9 @@ higher rounding (e.g. 8) to keep a weight above zero.
 **Returns:**
 
 pd.DataFrame &#124; None: The holdings per fund, indexed by asset (only by asset for a
-single fund). None without an API key.
+single fund), with the Name, ISIN, CUSIP, Shares, Weight, Cumulative Weight, Market
+Value and Updated At where the source has them, and Security. None without an API
+key.
 
 **As an example:**
 
@@ -67,18 +91,18 @@ toolkit = Toolkit(
     end_date="2025-12-31",
 )
 
-toolkit.etf.get_holdings().loc["QQQ"].head()
+toolkit.etf.get_holdings(show_columns=["Name", "Weight", "Cumulative Weight", "Security"]).loc["QQQ"].head()
 ```
 
 Which returns:
 
-| Asset   | Name                  | ISIN         | CUSIP     |      Shares |   Weight |   Market Value | Updated At          |
-|:--------|:----------------------|:-------------|:----------|------------:|---------:|---------------:|:--------------------|
-| NVDA    | NVIDIA Corp           | US67066G1040 | 67066G104 | 1.81778e+08 |   0.0808 |    3.88388e+10 | 2026-10-31 15:30:02 |
-| AAPL    | Apple Inc             | US0378331005 | 037833100 | 1.10079e+08 |   0.0799 |    3.84077e+10 | 2026-10-31 15:30:02 |
-| MSFT    | Microsoft Corp        | US5949181045 | 594918104 | 5.60069e+07 |   0.0617 |    2.96915e+10 | 2026-10-31 15:30:02 |
-| MU      | Micron Technology Inc | US5951121038 | 595112103 | 2.35156e+07 |   0.0457 |    2.19699e+10 | 2026-10-31 15:30:02 |
-| AMZN    | Amazon.com Inc        | US0231351067 | 023135106 | 8.13519e+07 |   0.0412 |    1.98328e+10 | 2026-10-31 15:30:02 |
+| Asset   | Name           |   Weight |   Cumulative Weight | Security   |
+|:--------|:---------------|---------:|--------------------:|:-----------|
+| AAPL    | Apple Inc      |   0.0918 |              0.0918 | True       |
+| MSFT    | Microsoft Corp |   0.0644 |              0.1562 | True       |
+| NVDA    | NVIDIA Corp    |   0.0637 |              0.2199 | True       |
+| AMZN    | Amazon.com Inc |   0.0467 |              0.2666 | True       |
+| TSLA    | Tesla Inc      |   0.0353 |              0.3019 | True       |
 
 ---
 
@@ -375,10 +399,29 @@ Measure how concentrated every fund is in its largest holdings.
 
 Measure how concentrated every fund is from its holdings: the number of holdings, the largest holding and its weight, the weight of the ten largest (shares of the fund), the Herfindahl-Hirschman index (the sum of the squared weights, after scaling the weights of the holdings to sum to one, so cash and holdings without a weight do not dilute it) and the effective number of holdings (one over that index). A fund of 500 holdings whose ten largest make up a third of it behaves like a fund of far fewer stocks; the effective number says how many equally weighted holdings would give the same concentration.
 
+The measures cover the fund's securities only: cash, collateral, pending dividends, margin, futures, contra lines and cash sweep funds (the lines get_holdings marks as not a Security) are left out, so they neither count as holdings nor carry weight. Their signed total is the Cash and Derivatives Weight, so nothing is hidden: a future and the contra line that offsets it add up to about zero.
+
+The holdings are the latest Financial Modeling Prep publishes, whatever the Toolkit's dates; their "Updated At" (see get_holdings) is the date Financial Modeling Prep updated them, and the positions can be weeks older.
+
 **Also known as:** fund concentration, top 10 weight, Herfindahl index, effective number of holdings.
+
+The formula for the Herfindahl-Hirschman index is as follows:
+
+$$
+\text{Herfindahl-Hirschman Index} = \sum\left(\frac{w}{\sum w}\right)^{2},\;\; \text{with } w \text{ the weight of every holding}
+$$
+
+$$
+\text{Effective Number of Holdings} = \frac{1}{\text{Herfindahl-Hirschman Index}}
+$$
 
 **Args:**
 
+- <u>merge_share_classes (bool, optional):</u> Whether to merge the share classes of one issuer
+(e.g. GOOGL and GOOG) into one holding before measuring, by the issuer code of their
+CUSIP (its first six characters), so the measures describe the fund's issuers rather
+than its securities. Holdings without a CUSIP stay as they are, and a fund without
+any CUSIP is not merged (with a logged warning). Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the Toolkit.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -388,7 +431,9 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame: The concentration measures (rows) per fund (columns).
+pd.DataFrame: The Number of Holdings, Largest Holding, Largest Weight, Top 10 Weight,
+Herfindahl-Hirschman Index, Effective Number of Holdings and Cash and Derivatives
+Weight (rows) per fund (columns).
 
 **As an example:**
 
@@ -404,12 +449,13 @@ Which returns:
 
 |                              | VOO     | QQQ     | RSP      |
 |:-----------------------------|:--------|:--------|:---------|
-| Number of Holdings           | 507.0   | 105.0   | 507.0    |
-| Largest Holding              | NVDA    | NVDA    | PTC      |
-| Largest Weight               | 0.084   | 0.0814  | 0.003    |
-| Top 10 Weight                | 0.3913  | 0.4665  | 0.0266   |
-| Herfindahl-Hirschman Index   | 0.023   | 0.0316  | 0.002    |
-| Effective Number of Holdings | 43.4661 | 31.6935 | 497.7398 |
+| Number of Holdings           | 514.0   | 101.0   | 504.0    |
+| Largest Holding              | AAPL    | AAPL    | MRNA     |
+| Largest Weight               | 0.0769  | 0.0918  | 0.0032   |
+| Top 10 Weight                | 0.3725  | 0.4593  | 0.0269   |
+| Herfindahl-Hirschman Index   | 0.0217  | 0.0313  | 0.002    |
+| Effective Number of Holdings | 46.0154 | 31.9602 | 488.5411 |
+| Cash and Derivatives Weight  | 0.0006  | 0.0024  | 0.0014   |
 
 ---
 
@@ -419,6 +465,8 @@ Measure how much the funds hold of the same: for every pair of funds the sum, ov
 An overlap of 0.8 means 80% of the two portfolios is the same, so holding both adds little diversification.
 
 The weights are taken as listed, not scaled to add up to one, so the overlap of a fund whose list of holdings is incomplete is at most the weight that list covers, also with itself on the diagonal (1 for a complete list). One minus the overlap equals the active share (see get_active_share, which scales the weights) only for funds whose listed weights each add up to one.
+
+The holdings are the latest Financial Modeling Prep publishes, whatever the Toolkit's dates; their "Updated At" (see get_holdings) is the date Financial Modeling Prep updated them, and the positions can be weeks older and of different dates per fund, so two funds can be compared on positions some weeks apart.
 
 **Also known as:** ETF overlap, portfolio overlap, holdings overlap.
 
@@ -626,7 +674,7 @@ Calculate how much every holding (or sector) of a fund added to or took off its 
 
 The period runs from the close before the Toolkit's start date to the close on its end date, so a start date of January 1 gives the return so far this year. Returns are price returns of the split-adjusted close, as an index level such as the S&P 500 is a price index; dividends are not included.
 
-A fund publishes only its current holdings, so the weights are those of the close the holdings were last published for (the last close 16 hours or more before the update, as for the NAV), rolled back to the start of the period with every holding's own price change relative to the fund's: w_start = w × (P_start / P_holdings_date) × (F_holdings_date / F_start), with F the fund's price. That is exact for a market capitalization weighted index between rebalancings and drifts with every rebalancing, share issuance, buyback and index change in between, so the longer (or the further back) the period, the less precise the split. The Remainder row holds what the priced holdings do not explain: cash, holdings without a symbol or price (bonds, futures) and that drift. The Total row is the fund's own price return, so the rows add up to it. The prices of holdings listed in another currency than the fund are converted into the fund's currency at the exchange rate of every date, so their returns include the currency's move, as the fund earns them.
+A fund publishes only its current holdings, so the weights are those of the close the holdings were last published for (the last close 16 hours or more before the update, as for the NAV), rolled back to the start of the period with every holding's own price change relative to the fund's: w_start = w × (P_start / P_holdings_date) × (F_holdings_date / F_start), with F the fund's price. That is exact for a market capitalization weighted index between rebalancings and drifts with every rebalancing, share issuance, buyback and index change in between, so the longer (or the further back) the period, the less precise the split. The Remainder row holds what the priced holdings do not explain: cash, holdings without a symbol or price (bonds, futures) and that drift. The Total row is the fund's own price return, so the rows add up to it. The Share of Total is every row's contribution over that return, e.g. 0.18 for a holding that delivered 18% of the fund's move (NaN when the fund's return is zero; a share above one or below zero is a holding that moved against the rest). With a number of holdings, a "Top N" row before the Remainder sums the weights, contributions and shares of the priced holdings shown (with their weighted return) when that number leaves holdings of a fund out; it is part of the Total rather than added to it. The "Updated At" of the holdings (see get_holdings) is the date Financial Modeling Prep updated them, and the positions it publishes can be weeks older than that update, so the weights can be of an earlier close than the one taken here. The prices of holdings listed in another currency than the fund are converted into the fund's currency at the exchange rate of every date, so their returns include the currency's move, as the fund earns them.
 
 **Also known as:** contribution to return, index contribution, attribution of an index move, points contribution, sector contribution.
 
@@ -649,9 +697,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame: The Start Weight, Return, Contribution and Points of every holding
-or sector, largest contribution first, followed by the Remainder and the Total;
-indexed by fund and holding (only by holding for a single fund).
+pd.DataFrame: The Start Weight, Return, Contribution, Points and Share of Total of
+every holding or sector, largest contribution first, followed by the Top N subtotal
+(with a number of holdings), the Remainder and the Total; indexed by fund and
+holding (only by holding for a single fund).
 
 **Notes:**
 
@@ -678,21 +727,21 @@ toolkit.etf.get_contribution(group_by="sector", index="^GSPC")
 
 Which returns:
 
-|                        |   Start Weight |   Return |   Contribution |    Points |
-|:-----------------------|---------------:|---------:|---------------:|----------:|
-| Healthcare             |         0.0918 |   0.0974 |         0.0089 |   68.4283 |
-| Financial Services     |         0.1122 |   0.0574 |         0.0064 |   49.2989 |
-| Consumer Defensive     |         0.0432 |   0.1157 |         0.005  |   38.2537 |
-| Energy                 |         0.0342 |   0.1383 |         0.0047 |   36.154  |
-| Consumer Cyclical      |         0.0859 |   0.0418 |         0.0036 |   27.4715 |
-| Utilities              |         0.0188 |   0.1011 |         0.0019 |   14.5172 |
-| Basic Materials        |         0.0167 |   0.0555 |         0.0009 |    7.0752 |
-| Real Estate            |         0.017  |   0.0498 |         0.0008 |    6.4549 |
-| Industrials            |         0.0738 |  -0.0022 |        -0.0002 |   -1.2299 |
-| Communication Services |         0.0977 |  -0.15   |        -0.0147 | -112.117  |
-| Technology             |         0.4081 |  -0.0662 |        -0.027  | -206.628  |
-| Remainder              |         0.0008 | nan      |         0.0004 |    2.9928 |
-| Total                  |         1      |  -0.0091 |        -0.0091 |  -69.3287 |
+|                        |   Start Weight |   Return |   Contribution |    Points |   Share of Total |
+|:-----------------------|---------------:|---------:|---------------:|----------:|-----------------:|
+| Healthcare             |         0.0931 |   0.0975 |         0.0091 |   69.4351 |          -1.0015 |
+| Financial Services     |         0.1127 |   0.0578 |         0.0065 |   49.8441 |          -0.719  |
+| Consumer Defensive     |         0.0437 |   0.1158 |         0.0051 |   38.7267 |          -0.5586 |
+| Energy                 |         0.0343 |   0.1385 |         0.0048 |   36.4079 |          -0.5251 |
+| Consumer Cyclical      |         0.0849 |   0.0423 |         0.0036 |   27.4918 |          -0.3965 |
+| Utilities              |         0.019  |   0.1012 |         0.0019 |   14.7438 |          -0.2127 |
+| Basic Materials        |         0.0166 |   0.0564 |         0.0009 |    7.1588 |          -0.1033 |
+| Real Estate            |         0.0171 |   0.0498 |         0.0009 |    6.5262 |          -0.0941 |
+| Industrials            |         0.0737 |  -0.0011 |        -0.0001 |   -0.598  |           0.0086 |
+| Communication Services |         0.0979 |  -0.1502 |        -0.0147 | -112.474  |           1.6223 |
+| Technology             |         0.4047 |  -0.0644 |        -0.026  | -199.28   |           2.8744 |
+| Remainder              |         0.0022 | nan      |        -0.001  |   -7.3105 |           0.1054 |
+| Total                  |         1      |  -0.0091 |        -0.0091 |  -69.3287 |           1      |
 
 ---
 

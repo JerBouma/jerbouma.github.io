@@ -744,6 +744,8 @@ def _normalize_unicode(formula: str) -> str:
     formula = formula.replace("⌊", "⟪\\lfloor⟫ ").replace("⌋", " ⟪\\rfloor⟫")
     # Σ(i = 1..q) and Σ_{j} are sums with their limits. Σ alone is a sum unless it is glued
     # to a symbol before it (w'Σw, the covariance matrix) or followed by an operator.
+    # SUM_(j=2..M) and Σ_(k=1..K) are the same sum, written with a subscript.
+    formula = re.sub(r"(?:\bSUM|Σ)_[({](\w+\s*=\s*[^(){}.]+?\s*\.\.\s*[^(){}]+?)[)}]", r"Σ(\1)", formula)
     formula = re.sub(r"Σ\((\w+)\s*=\s*([^().]+?)\s*\.\.\s*((?:[^()]|\([^()]*\))+?)\)",
                      lambda m: "⟪\\sum_{" + m.group(1) + "=" + _sum_limit(m.group(2)) + "}^{" + _sum_limit(m.group(3)) + "}⟫ ", formula)
     formula = re.sub(r"Σ\(([a-z]) in ([^()]+)\)", lambda m: "⟪\\sum_{" + m.group(1) + " \\in \\text{" + m.group(2) + "}}⟫ ", formula)

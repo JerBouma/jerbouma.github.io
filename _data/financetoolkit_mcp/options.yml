@@ -340,11 +340,12 @@ get_implied_volatility_term_structure:
     tickers: AAPL,TSLA
     number_of_expirations: 5
 get_volatility_skew:
-  question: What is the 25-delta volatility skew, risk reversal and butterfly of QQQ and Apple options for their next three expirations?
+  question: What are the at-the-money volatility and the 25-delta and 10-delta risk reversals of QQQ and Apple options for their next three expirations?
   tool: options
   arguments:
     tickers: QQQ,AAPL
     number_of_expirations: 3
+    show_columns: "At-the-Money Volatility,25-Delta Risk Reversal,10-Delta Risk Reversal"
 get_model_free_implied_volatility:
   question: What is the 30-day model-free implied volatility, as in the VIX method, of the S&P 500 and Apple?
   tool: options
@@ -494,3 +495,13 @@ get_touch_option:
     upper_barrier_percentage: 1.1
     expiration_time_range: 91
     show_columns: 2026-01-07,2026-01-30,2026-03-01,2026-03-31
+get_delta_hedging_backtest:
+  question: What was the profit and loss of selling a three-month at-the-money call on Apple and Microsoft on 2 June 2025 and hedging its delta every day, with 0.05% transaction costs?
+  tool: options
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2023-01-01'
+    end_date: '2025-12-31'
+    sale_date: '2025-06-02'
+    transaction_cost: 0.0005
+    show_columns: Volatility,Realized Volatility,Option Value,Payoff,Transaction Costs,Profit and Loss

@@ -287,6 +287,11 @@ Defaults to None, which uses the date a year ago.
 Defaults to None, which uses today.
 - <u>exchange (str, optional):</u> The exchange whose companies are averaged. Options are: "NASDAQ" (Nasdaq),
 "NYSE" (New York Stock Exchange), "AMEX" (NYSE American). Defaults to "NASDAQ".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1472,6 +1477,11 @@ which uses the date a year ago.
 uses today.
 - <u>exchange (str, optional):</u> The exchange whose companies are averaged. Options are: "NASDAQ" (Nasdaq),
 "NYSE" (New York Stock Exchange), "AMEX" (NYSE American). Defaults to "NASDAQ".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1528,6 +1538,11 @@ which uses the date a year ago.
 uses today.
 - <u>exchange (str, optional):</u> The exchange whose companies are averaged. Options are: "NASDAQ" (Nasdaq),
 "NYSE" (New York Stock Exchange), "AMEX" (NYSE American). Defaults to "NASDAQ".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1586,6 +1601,11 @@ which uses the date a year ago.
 uses today.
 - <u>exchange (str, optional):</u> The exchange whose companies are averaged. Options are: "NASDAQ" (Nasdaq),
 "NYSE" (New York Stock Exchange), "AMEX" (NYSE American). Defaults to "NASDAQ".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1642,6 +1662,11 @@ which uses the date a year ago.
 uses today.
 - <u>exchange (str, optional):</u> The exchange whose companies are averaged. Options are: "NASDAQ" (Nasdaq),
 "NYSE" (New York Stock Exchange), "AMEX" (NYSE American). Defaults to "NASDAQ".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none

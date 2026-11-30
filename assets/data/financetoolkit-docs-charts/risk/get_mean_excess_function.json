@@ -1,0 +1,1 @@
+{"charts":{"get_mean_excess_function":{"title":"Mean Excess Function","type":"line","x":["0.9","0.95","0.975","0.99"],"series":[{"name":"BTCUSD","data":[0.0227,0.0227,0.0243,0.0252]},{"name":"^GSPC","data":[0.0078,0.0083,0.0091,0.0086]}],"format":"percent","subtitle":"Average loss beyond each threshold; a rising line points to a heavy tail","xname":"Quantile of the losses"}}}

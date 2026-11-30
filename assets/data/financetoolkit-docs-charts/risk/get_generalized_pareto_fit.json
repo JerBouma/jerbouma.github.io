@@ -1,0 +1,1 @@
+{"charts":{"get_generalized_pareto_fit":{"title":"Generalized Pareto Shape","type":"bar","x":["BTCUSD","^GSPC","GCUSD","Benchmark"],"series":[{"name":"Shape (xi)","data":[0.0339,0.023,-0.0246,0.073]},{"name":"0","data":[0,0,0,0],"reference":true}],"format":"ratio","subtitle":"Above zero a power-law tail, zero an exponential tail, below zero a tail with an end point"}}}

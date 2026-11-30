@@ -224,7 +224,7 @@ And below each component is shown for every fiscal year, multiplying into the re
 
 {% include ft-chart.html id="models" label="Extended DuPont Analysis for Nvidia" %}
 
-Other models include the [Weighted Average Cost of Capital](/projects/financetoolkit/docs/models#get_weighted_average_cost_of_capital), [Altman Z-Score](/projects/financetoolkit/docs/models#get_altman_z_score), [Piotroski F-Score](/projects/financetoolkit/docs/models#get_piotroski_score) and [Intrinsic Valuation](/projects/financetoolkit/docs/models#get_intrinsic_valuation). Almost every function also accepts `growth=True` for the growth from one period to the next, `trailing=4` for trailing twelve-month figures and `standardize=True` for Z-Scores.
+Other models include the [Weighted Average Cost of Capital](/projects/financetoolkit/docs/models#get_weighted_average_cost_of_capital), [Altman Z-Score](/projects/financetoolkit/docs/models#get_altman_z_score), [Piotroski F-Score](/projects/financetoolkit/docs/models#get_piotroski_score) and [Intrinsic Valuation](/projects/financetoolkit/docs/models#get_intrinsic_valuation). Almost every function also accepts `growth=True` for the growth from one period to the next, `trailing=4` for trailing twelve-month figures, `standardize=True` for Z-Scores and `transform=` for time series steps on the result, applied in order, such as `"yoy"`, `"sma:4"`, `"zscore:20"` or `"hp_trend"` (Hodrick-Prescott).
 
 ### Weighing Risk and Return
 
@@ -358,11 +358,11 @@ regressions.loc["NVDA"]
 
 For example, the coefficients for Nvidia are shown below.
 
-|                        |   Coefficient |   Std. Error |   t-Statistic |   P-Value |
-|:-----------------------|--------------:|-------------:|--------------:|----------:|
-| Intercept              |        0.0490 |       0.0129 |        3.7980 |    0.0003 |
-| Real Yield             |      -22.7555 |       5.6650 |       -4.0169 |    0.0001 |
-| Inflation Expectations |       18.0352 |       9.1127 |        1.9791 |    0.0508 |
+|                        |   Coefficient |   Standard Error |   t-Statistic |   P-Value |
+|:-----------------------|--------------:|-----------------:|--------------:|----------:|
+| Intercept              |        0.0490 |           0.0129 |        3.7980 |    0.0003 |
+| Real Yield             |      -22.7555 |           5.6650 |       -4.0169 |    0.0001 |
+| Inflation Expectations |       18.0352 |           9.1127 |        1.9791 |    0.0508 |
 
 A rise of 0.1 percentage point in the real yield went with a monthly return about 2.3% lower for Nvidia, 3.4% for AMD and 1.8% for Intel, as a higher real yield discounts their distant earnings more heavily. Inflation expectations matter far less: only for Nvidia does their coefficient come close to significance. And below each coefficient is shown with its 95% confidence interval.
 

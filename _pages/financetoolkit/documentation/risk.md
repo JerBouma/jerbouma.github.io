@@ -78,11 +78,11 @@ Which returns:
 
 |      |   Value at Risk |   Maximum Drawdown |   Ulcer Index |   Skewness |   Kurtosis |
 |:-----|----------------:|-------------------:|--------------:|-----------:|-----------:|
-| 2021 |         -0.0256 |            -0.1861 |        0.0366 |    -0.0748 |     3.4006 |
-| 2022 |         -0.0373 |            -0.3032 |        0.0664 |     0.3168 |     4.0553 |
-| 2023 |         -0.0175 |            -0.1498 |        0.0324 |    -0.0686 |     4.4756 |
-| 2024 |         -0.0217 |            -0.1539 |        0.0343 |     0.4447 |     6.6112 |
-| 2025 |         -0.0321 |            -0.3107 |        0.0502 |     1.1306 |    17.0892 |
+| 2021 |         -0.0257 |            -0.186  |        0.0367 |    -0.0744 |     3.3987 |
+| 2022 |         -0.0373 |            -0.3035 |        0.0665 |     0.3164 |     4.0532 |
+| 2023 |         -0.0175 |            -0.1493 |        0.0324 |    -0.0687 |     4.4794 |
+| 2024 |         -0.0217 |            -0.1535 |        0.0343 |     0.4461 |     6.6155 |
+| 2025 |         -0.0321 |            -0.3107 |        0.0502 |     1.131  |    17.0835 |
 
 ---
 
@@ -817,6 +817,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -929,6 +934,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1035,6 +1045,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1116,6 +1131,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1210,6 +1230,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1338,6 +1363,78 @@ Which returns:
 
 ---
 
+## get_return_distribution
+Calculate the Return Distribution: how many of each asset's returns fall in each bin of equal width, the table behind a histogram of the returns.
+
+The bins are centred on multiples of the width, so with a width of 0.02 (two percentage points) they are centred on ..., -0.02, 0, 0.02, ..., each running from half a width below its centre to half a width above it. It shows the shape the summary statistics (Volatility, Skewness, Kurtosis) condense into single numbers: whether the returns cluster around zero, lean to one side or have a few far out in the tails.
+
+The formula is as follows:
+
+$$
+\text{Bin of a return} = \left\lfloor \frac{\text{Return}}{\text{Bin Width}} + 0.5 \right\rfloor
+$$
+
+$$
+\text{Bin Center} = \text{Bin} \cdot \text{Bin Width}
+$$
+
+$$
+\text{Count} = \text{the number of returns in the bin},\;\; \text{or that number divided by the asset's number of returns when relative}
+$$
+
+**Also known as:** return histogram, frequency distribution of returns.
+
+**Args:**
+
+- <u>period (str, optional):</u> The data frequency for returns. Options are: "daily", "weekly", "monthly",
+"quarterly", "yearly". Defaults to "daily".
+- <u>bin_width (float, optional):</u> The width of each bin as a return, e.g. 0.02 for two percentage
+points. Defaults to 0.01.
+- <u>relative (bool, optional):</u> Whether to give each bin's share of the asset's returns instead of the
+count. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None,
+which uses the rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The count (or share) of returns per bin centre (rows) and asset (columns),
+from the bin of the lowest return to that of the highest, empty bins between them included.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["VTI", "BND"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+)
+
+toolkit.risk.get_return_distribution(period="weekly", bin_width=0.02)
+```
+
+Which returns:
+
+|   Bin Center |   VTI |   BND |   Benchmark |
+|-------------:|------:|------:|------------:|
+|        -0.1  |     1 |     0 |           1 |
+|        -0.08 |     0 |     0 |           0 |
+|        -0.06 |     4 |     0 |           3 |
+|        -0.04 |    11 |     0 |          13 |
+|        -0.02 |    59 |    27 |          53 |
+|         0    |    90 |   210 |          93 |
+|         0.02 |    70 |    23 |          76 |
+|         0.04 |    16 |     0 |          14 |
+|         0.06 |     9 |     0 |           7 |
+
+---
+
 ## get_variance
 Calculate the Variance: how widely the daily returns of an investment portfolio or asset spread around their mean in each period.
 
@@ -1369,6 +1466,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1436,6 +1538,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1507,6 +1614,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2048,6 +2160,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2144,6 +2261,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2234,6 +2356,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2323,6 +2450,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2417,6 +2549,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2534,6 +2671,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2638,6 +2780,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2739,6 +2886,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2833,6 +2985,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2938,6 +3095,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>compound_returns (bool, optional):</u> Whether to compound the returns into the wealth path the drawdowns are
 measured on, or to sum them (absolute drawdowns). Defaults to True.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3036,6 +3198,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>compound_returns (bool, optional):</u> Whether to compound the returns into the wealth path the drawdowns are
 measured on, or to sum them (absolute drawdowns). Defaults to True.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3136,6 +3303,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3234,6 +3406,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3337,6 +3514,11 @@ measured on, or to sum them (absolute drawdowns). Defaults to True.
 - <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set, the Maximum
 Drawdown is calculated over a rolling window of this many periods across the full return history
 instead of per `period` (e.g. the deepest decline of the last 252 days). At least 2. Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3420,6 +3602,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3498,6 +3685,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3592,6 +3784,11 @@ Returns are total returns (Adj Close). Wealth starts at 1 at the first close of 
 peak. Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3965,6 +4162,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>compound_returns (bool, optional):</u> Whether to compound the returns into the wealth path the drawdowns
 are measured on, or to sum them (absolute drawdowns). Defaults to True.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4049,6 +4251,11 @@ to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4155,6 +4362,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4243,6 +4455,11 @@ time. Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4382,6 +4599,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4622,6 +4844,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4731,6 +4958,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4816,6 +5048,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4920,6 +5157,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5016,6 +5258,11 @@ the classification, as in Easley, López de Prado and O'Hara (2016), instead of 
 distribution. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5181,6 +5428,11 @@ Options are: "garch" (GARCH), "gjr" (GJR-GARCH), "egarch"
 Options are: "normal" (normal), "t" (Student-t), "skewt" (Hansen's skewed
 Student-t), "skewt_fernandez_steel" (Fernández and Steel's skewed Student-t), "ged" (generalized error
 distribution), "johnson_su" (Johnson's SU). Defaults to "normal".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5352,6 +5604,11 @@ Options are: "garch" (GARCH), "gjr" (GJR-GARCH), "egarch"
 Options are: "normal" (normal), "t" (Student-t), "skewt" (Hansen's skewed
 Student-t), "skewt_fernandez_steel" (Fernández and Steel's skewed Student-t), "ged" (generalized error
 distribution), "johnson_su" (Johnson's SU). Defaults to "normal".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5398,6 +5655,168 @@ Which returns:
 | CVX       | -0.0383 |
 | COP       | -0.0532 |
 | Benchmark | -0.0275 |
+
+---
+
+## get_generalized_pareto_fit
+Fit a Generalized Pareto Distribution to the losses above a threshold (Peak-over-Threshold): how heavy the tail of each asset's losses is, with the shape and scale behind the Extreme Value Theory VaR.
+
+By the Pickands-Balkema-de Haan theorem, the losses above a high threshold follow a Generalized Pareto Distribution (GPD) for a wide class of return distributions. The shape xi says how heavy the tail is: above 0 a power-law tail (as Student-t returns, with tail index 1 / xi; daily stock returns typically give 0.1 to 0.4), 0 an exponential tail (as normal returns) and below 0 a tail with a finite end point. The fitted shape and scale give the Extreme Value Theory VaR and CVaR (`get_value_at_risk` and `get_conditional_value_at_risk` with the "evt" method). A shape of 1 or more means the tail has no mean, so the EVT CVaR is NaN. The fit depends on the threshold: `get_mean_excess_function` helps to choose one.
+
+The formula is as follows:
+
+$$
+\text{Losses} = - \text{Returns, Excesses}\; y_{i} = \text{Loss}_{i} - u \;\text{for every Loss}_{i} > u
+$$
+
+$$
+(\xi,\; \beta) \;\text{maximize} \;\sum \ln f(y_{i}) \;\text{with}\; \ln f(y) = - \ln(\beta) - \left(1 + \frac{1}{\xi}\right) \cdot \ln\left(1 + \frac{\xi \cdot y}{\beta}\right)
+$$
+
+$$
+\text{Shape Standard Error} = \frac{1 + \xi}{\sqrt{\text{Nu}}}
+$$
+
+$$
+\text{Scale Standard Error} = \beta \cdot \sqrt{\frac{2 \cdot (1 + \xi)}{\text{Nu}}}
+$$
+
+$$
+\text{Exceedance Probability} = \frac{\text{Nu}}{n}
+$$
+
+Where u is the `threshold_percentile` percentile of the losses (linear interpolation) or the given `threshold`, Nu the number of losses above u and n the number of returns of the asset. The Maximum Likelihood fit maximizes the profile likelihood in $$\theta = \xi / \beta$$ (Grimshaw 1993), and the standard errors are the asymptotic ones of Smith (1987), which hold for $$\xi > - 0.5$$ (NaN below). The resulting EVT VaR at a tail probability alpha is u + (beta / xi) * ((alpha / p)^(-xi) - 1) as a loss, with the exponential limit u - beta * ln(alpha / p) at $$\xi = 0$$.
+
+**Also known as:** GPD fit, peaks over threshold, POT, extreme value theory tail fit.
+
+**References:**
+
+- paper | Smith, R.L. (1987). "Estimating Tails of Probability Distributions." The Annals of Statistics, 15(3), 1174-1207.
+- paper | Grimshaw, S.D. (1993). "Computing Maximum Likelihood Estimates for the Generalized Pareto Distribution." Technometrics, 35(2), 185-191.
+- paper | McNeil, A.J. and Frey, R. (2000). "Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach." Journal of Empirical Finance, 7(3-4), 271-300.
+- paper | McNeil, A.J., Frey, R. and Embrechts, P. (2015). "Quantitative Risk Management: Concepts, Techniques and Tools." Revised Edition, Princeton University Press, Section 5.2.
+- library | Referenced against scipy's [genpareto](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.genpareto.html){:target="_blank"}
+
+**Args:**
+
+- <u>period (str, optional):</u> The data frequency for returns. Options are: "daily", "weekly", "monthly",
+"quarterly", "yearly". Defaults to "daily".
+- <u>threshold_percentile (float, optional):</u> The percentile of losses above which the GPD is fitted
+(e.g. 0.95 fits the GPD on the worst 5% of losses). Defaults to 0.95.
+- <u>threshold (float &#124; None, optional):</u> A loss threshold as a positive decimal (0.03 fits the GPD to
+the losses beyond 3%), which replaces `threshold_percentile`. Defaults to None.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None,
+which uses the rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The threshold, the number of exceedances, the exceedance probability, the shape,
+the scale and their standard errors, per asset. The fit needs at least 10 losses above the
+threshold; with fewer the shape, scale and standard errors are NaN.
+
+**Notes:**
+
+- scipy's genpareto.fit with the location fixed at 0 maximizes the same likelihood with a Nelder-Mead
+search; the estimates agree to about four significant digits and its log-likelihood is never higher.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["BTCUSD", "^GSPC", "GCUSD"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+)
+
+toolkit.risk.get_generalized_pareto_fit()
+```
+
+Which returns:
+
+|                        |   BTCUSD |   ^GSPC |   GCUSD |   Benchmark |
+|:-----------------------|---------:|--------:|--------:|------------:|
+| Threshold              |   0.0476 |  0.0165 |  0.0159 |      0.0166 |
+| Exceedances            |  92      | 63      | 65      |     63      |
+| Exceedance Probability |   0.0504 |  0.0502 |  0.05   |      0.0502 |
+| Shape (xi)             |   0.0339 |  0.023  | -0.019  |      0.073  |
+| Scale (beta)           |   0.0219 |  0.0081 |  0.008  |      0.0076 |
+| Shape Standard Error   |   0.1078 |  0.1289 |  0.1217 |      0.1352 |
+| Scale Standard Error   |   0.0033 |  0.0015 |  0.0014 |      0.0014 |
+
+---
+
+## get_mean_excess_function
+Calculate the Mean Excess Function of the losses: the average amount by which the losses exceed a range of thresholds, the plot used to choose the threshold of a Generalized Pareto fit.
+
+Above a threshold where the losses follow a Generalized Pareto Distribution, the mean excess is a straight line in the threshold with slope xi / (1 - xi): rising for a heavy (power-law) tail, flat for an exponential tail and falling for a tail with an end point. A good threshold for `get_generalized_pareto_fit` and the Extreme Value Theory VaR is the lowest one above which the line is close to straight; the last points rest on a handful of losses and are noisy.
+
+The formula is as follows:
+
+$$
+\text{Losses} = - \text{Returns}
+$$
+
+$$
+e(u) = \frac{\sum(\text{Loss}_{i} - u) \cdot 1 \{\text{Loss}_{i} > u\}}{\sum 1 \{\text{Loss}_{i} > u\}}
+$$
+
+Where u is the quantile of each asset's losses at each of `quantiles` (linear interpolation).
+
+**Also known as:** mean excess plot, mean residual life plot, ME plot.
+
+**References:**
+
+- paper | Davison, A.C. and Smith, R.L. (1990). "Models for Exceedances over High Thresholds." Journal of the Royal Statistical Society, Series B, 52(3), 393-442.
+- paper | McNeil, A.J., Frey, R. and Embrechts, P. (2015). "Quantitative Risk Management: Concepts, Techniques and Tools." Revised Edition, Princeton University Press, Section 5.2.
+
+**Args:**
+
+- <u>period (str, optional):</u> The data frequency for returns. Options are: "daily", "weekly", "monthly",
+"quarterly", "yearly". Defaults to "daily".
+- <u>quantiles (list[float] &#124; None, optional):</u> The quantiles of the losses to use as thresholds, each
+between 0 and 1. Defaults to None, which uses 0.80, 0.81, ..., 0.99.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None,
+which uses the rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The threshold, the mean excess and the number of exceedances for each quantile,
+with a top-level column per asset.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["BTCUSD", "^GSPC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+)
+
+toolkit.risk.get_mean_excess_function(quantiles=[0.9, 0.95, 0.975, 0.99], show_columns="Mean Excess")
+```
+
+Which returns:
+
+|   Quantile |   BTCUSD |   ^GSPC |   Benchmark |
+|-----------:|---------:|--------:|------------:|
+|      0.9   |   0.0227 |  0.0078 |      0.0076 |
+|      0.95  |   0.0227 |  0.0083 |      0.0082 |
+|      0.975 |   0.0243 |  0.0091 |      0.0093 |
+|      0.99  |   0.0252 |  0.0086 |      0.0095 |
 
 ---
 
@@ -5453,6 +5872,11 @@ to "gaussian".
 - <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set, EVaR is
 calculated over a rolling window of this many periods across the full return history instead
 of per `period`. At least 2. Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5489,11 +5913,11 @@ Which returns:
 
 |      |   CLUSD |   NGUSD |   Benchmark |
 |:-----|--------:|--------:|------------:|
-| 2021 | -0.0496 | -0.0837 |     -0.0185 |
-| 2022 | -0.0718 | -0.1505 |     -0.0373 |
-| 2023 | -0.0509 | -0.1079 |     -0.0187 |
-| 2024 | -0.0436 | -0.1183 |     -0.018  |
-| 2025 | -0.0474 | -0.1001 |     -0.0279 |
+| 2021 | -0.052  | -0.0837 |     -0.0188 |
+| 2022 | -0.0736 | -0.1505 |     -0.0381 |
+| 2023 | -0.0513 | -0.1016 |     -0.0192 |
+| 2024 | -0.0434 | -0.115  |     -0.0185 |
+| 2025 | -0.0471 | -0.1005 |     -0.0293 |
 
 ---
 
@@ -5541,6 +5965,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5632,6 +6061,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5728,6 +6162,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6263,7 +6702,7 @@ $$
 $$
 
 $$
-\text{FIGARCH:}\;\; \sigma_{t}^{2} = \frac{\Omega}{1 - \text{Beta}} + \sum_{k=1⟪\ldots \;\text{1000\}⟫} \lambda_{k} \cdot e_{t-k}^{2},\;\; \text{the ARCH}(\infty) \;\text{form of} \;(1 - \text{Beta}\; L) \sigma_{t}^{2} = \Omega + \left[1 - \text{Beta}\; L - (1 - \Phi L) (1 - L)^{D}\right] e_{t}^{2} \;\text{truncated at}\; \text{1,000} \;\text{lags},\;\; \text{with}\;\; \lambda_{1} = D + \Phi - \text{Beta},\;\; \frac{\text{the}\; \lambda_{k} \;\text{from the expansion of} \;(1 - \Phi L) (1 - L)^{D}}{1 - \text{Beta}\; L} \;\text{and the Backcast for every}\; e_{t-k}^{2} \;\text{before the first return}
+\text{FIGARCH:}\;\; \sigma_{t}^{2} = \frac{\Omega}{1 - \text{Beta}} + \sum_{k=1}^{1000} \lambda_{k} \cdot e_{t-k}^{2},\;\; \text{the ARCH}(\infty) \;\text{form of} \;(1 - \text{Beta}\; L) \sigma_{t}^{2} = \Omega + \left[1 - \text{Beta}\; L - (1 - \Phi L) (1 - L)^{D}\right] e_{t}^{2} \;\text{truncated at}\; \text{1,000} \;\text{lags},\;\; \text{with}\;\; \lambda_{1} = D + \Phi - \text{Beta},\;\; \frac{\text{the}\; \lambda_{k} \;\text{from the expansion of} \;(1 - \Phi L) (1 - L)^{D}}{1 - \text{Beta}\; L} \;\text{and the Backcast for every}\; e_{t-k}^{2} \;\text{before the first return}
 $$
 
 $$
@@ -6342,6 +6781,11 @@ the rounding of the Toolkit (4 unless set otherwise).
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6436,7 +6880,7 @@ $$
 $$
 
 $$
-\text{FIGARCH:}\;\; \sigma_{n+h}^{2} = \frac{\Omega}{1 - \text{Beta}} + \sum_{k=1⟪\ldots \;\text{1000\}⟫} \lambda_{k} \cdot E\left[e_{n+h-k}^{2}\right],\;\; \text{with the squared residuals up to the last return and the forecast variance}\; \sigma_{n+j}^{2} \;\text{in place of}\; e_{n+j}^{2} \;\text{after it}
+\text{FIGARCH:}\;\; \sigma_{n+h}^{2} = \frac{\Omega}{1 - \text{Beta}} + \sum_{k=1}^{1000} \lambda_{k} \cdot E\left[e_{n+h-k}^{2}\right],\;\; \text{with the squared residuals up to the last return and the forecast variance}\; \sigma_{n+j}^{2} \;\text{in place of}\; e_{n+j}^{2} \;\text{after it}
 $$
 
 $$
@@ -6492,6 +6936,11 @@ False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6987,8 +7436,9 @@ With `rolling`, the result is the sample standard deviation of the last `rolling
 "yearly".
 - <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set,
 Volatility is calculated over a rolling window of this many periods (e.g. period='monthly'
-and rolling=6 gives the rolling 6-month Volatility) instead of one value per `period`.
-Only available for method="close_to_close". At least 2. Defaults to None.
+and rolling=6 gives the rolling 6-month Volatility) instead of one value per `period`: the
+standard deviation of the period's returns, not annualized (multiply by √12 for monthly
+returns). Only available for method="close_to_close". At least 2. Defaults to None.
 - <u>method (str, optional):</u> The Volatility estimator, as described above. Options are: "close_to_close"
 (close-to-close), "parkinson" (Parkinson), "garman_klass" (Garman-Klass), "rogers_satchell"
 (Rogers-Satchell), "yang_zhang" (Yang-Zhang), "garman_klass_yang_zhang" (Garman-Klass Yang-Zhang),
@@ -7001,6 +7451,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7042,11 +7497,11 @@ Which returns:
 
 | Date   |   EURUSD |   BTCUSD |   ^GSPC |   GCUSD |   Benchmark |
 |:-------|---------:|---------:|--------:|--------:|------------:|
-| 2021   |   0.0679 |   0.8133 |  0.1303 |  0.1752 |      0.1293 |
-| 2022   |   0.1199 |   0.639  |  0.2417 |  0.1881 |      0.2424 |
-| 2023   |   0.0895 |   0.4408 |  0.1309 |  0.1652 |      0.1308 |
-| 2024   |   0.0708 |   0.5345 |  0.1265 |  0.185  |      0.1257 |
-| 2025   |   0.089  |   0.4194 |  0.1875 |  0.2421 |      0.1949 |
+| 2021   |   0.0564 |   0.8133 |  0.1303 |  0.1456 |      0.1293 |
+| 2022   |   0.0996 |   0.639  |  0.2417 |  0.1563 |      0.2424 |
+| 2023   |   0.0744 |   0.4408 |  0.1309 |  0.136  |      0.1308 |
+| 2024   |   0.0588 |   0.5345 |  0.1265 |  0.1521 |      0.1257 |
+| 2025   |   0.074  |   0.4194 |  0.1875 |  0.2011 |      0.1949 |
 
 ---
 
@@ -7095,6 +7550,11 @@ time. Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7142,6 +7602,200 @@ Which returns:
 
 ---
 
+## get_realized_variance
+Calculate the Realized Variance of every day from its intraday returns: how much the price moved within the day, split into the upside and downside semivariance and into the continuous part and the jumps.
+
+The realized variance sums the squared intraday returns of a day and converges to its integrated variance plus its squared jumps as the bars get shorter (Andersen, Bollerslev, Diebold and Labys, 2003). It measures each day's volatility on its own, where the close-to-close Volatility (see `get_volatility`) needs many days.
+
+- Realized Variance and Realized Volatility: the sum of the squared intraday returns and its square root.
+- Positive and Negative Semivariance: the part of the realized variance from the rises and from the falls (Barndorff-Nielsen, Kinnebrock and Shephard, 2010). The downside semivariance tells most about the volatility to come.
+- Bipower Variation: the integrated variance without the jumps, from the products of neighbouring absolute returns, as a single jump only enters next to an ordinary return (Barndorff-Nielsen and Shephard, 2004).
+- Jump Variation: the part of the realized variance the bipower variation leaves out. See `get_jump_test` for whether it is significant.
+
+The formula is as follows, with $$r_{j}$$ the M intraday log returns of a day:
+
+$$
+r_{1} = \ln\left(\frac{\text{Close}_{1}}{\text{Open}_{1}}\right)\;\;\text{and}\;\; r_{j} = \ln\left(\frac{\text{Close}_{j}}{\text{Close}_{j-1}}\right) \;\text{for the later bars},\;\; \text{so the overnight return is left out}
+$$
+
+$$
+\text{Realized Variance} = \sum(r_{j}^{2})\;\;\text{and}\;\; \text{Realized Volatility} = \sqrt{\text{Realized Variance}}
+$$
+
+$$
+\text{Positive Semivariance} = \sum(r_{j}^{2} \cdot 1(r_{j} > 0))\;\;\text{and}\;\; \text{Negative Semivariance} = \sum(r_{j}^{2} \cdot 1(r_{j} < 0))
+$$
+
+$$
+\text{Bipower Variation} = \mu_{1}^{-2} \cdot \frac{M}{M - 1} \cdot \sum_{j=2}^{M}(\left|r_{j}\right| \cdot \left|r_{j-1}\right|)
+$$
+
+$$
+\text{Jump Variation} = \max(\text{Realized Variance} - \text{Bipower Variation},\; 0)
+$$
+
+Where $$\mu_{1}$$ = SQRT(2 / pi) is the mean absolute value of a standard normal and M / (M - 1) the small-sample factor of Huang and Tauchen (2005), which matters for hourly bars with $$M = 7$$.
+
+**Also known as:** realized variance, realized volatility, realised variance, realized semivariance, good and bad volatility, bipower variation, jump variation, intraday volatility.
+
+**References:**
+
+- paper | Andersen, T.G., Bollerslev, T., Diebold, F.X. and Labys, P. (2003). "Modeling and Forecasting Realized Volatility." Econometrica, 71(2), 579-625.
+- paper | Barndorff-Nielsen, O.E. and Shephard, N. (2004). "Power and Bipower Variation with Stochastic Volatility and Jumps." Journal of Financial Econometrics, 2(1), 1-37.
+- paper | Barndorff-Nielsen, O.E., Kinnebrock, S. and Shephard, N. (2010). "Measuring Downside Risk: Realised Semivariance." In Volatility and Time Series Econometrics: Essays in Honor of Robert F. Engle, Oxford University Press, 117-136.
+- paper | Huang, X. and Tauchen, G. (2005). "The Relative Contribution of Jumps to Total Price Variance." Journal of Financial Econometrics, 3(4), 456-499.
+
+**Args:**
+
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
+the rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Realized Variance, Realized Volatility, Positive Semivariance, Negative Semivariance,
+Bipower Variation, Jump Variation and Observations (M) per day, with a column per measure and ticker, as
+daily (not annualized) decimals.
+
+**Notes:**
+
+- The intraday bars are those of the Toolkit's intraday_period, so a Toolkit without one raises. Shorter
+bars measure more precisely, until the bid-ask bounce of bars of a minute or less biases the realized
+variance upwards; five minutes is the usual compromise.
+- Each ticker is measured on the bars it traded. A day with a single return has no Bipower Variation and
+one with two returns no Tripower Quarticity.
+- The measures are per day; multiply the Realized Variance by 252 (and the Realized Volatility by
+SQRT(252)) for a yearly figure that leaves the overnight moves out. A daily variance is small (1e-4 is a
+daily volatility of 1%), so pass a higher rounding to read the variances.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL", "MSFT"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2025-12-22",
+    end_date="2025-12-31",
+    intraday_period="5min",
+)
+
+toolkit.risk.get_realized_variance()["Realized Volatility"]
+```
+
+Which returns:
+
+| Date       |   AAPL |   MSFT |   Benchmark |
+|:-----------|-------:|-------:|------------:|
+| 2025-12-22 | 0.0068 | 0.0071 |      0.0029 |
+| 2025-12-23 | 0.0069 | 0.0039 |      0.0028 |
+| 2025-12-24 | 0.0079 | 0.0038 |      0.0014 |
+| 2025-12-26 | 0.0057 | 0.0041 |      0.0027 |
+| 2025-12-29 | 0.006  | 0.0059 |      0.0029 |
+| 2025-12-30 | 0.0044 | 0.0065 |      0.0026 |
+| 2025-12-31 | 0.0064 | 0.0055 |      0.0039 |
+
+---
+
+## get_jump_test
+Calculate the jump test of every day from its intraday returns: whether the price jumped within the day, from how far its realized variance exceeds its bipower variation.
+
+Without jumps the realized variance and the bipower variation (see `get_realized_variance`) estimate the same integrated variance, and their relative gap is asymptotically normal (Barndorff-Nielsen and Shephard, 2006). The test uses the ratio statistic with the tripower quarticity, bounded below as in the formula, which Huang and Tauchen (2005) found to keep its size best on finite samples. A day with a significant statistic has its jump variation as its jump component (Andersen, Bollerslev and Diebold, 2007), such as the day of an earnings announcement or a macroeconomic release.
+
+The formula is as follows, with M the number of intraday returns of the day:
+
+$$
+\text{Relative Jump} = \frac{\text{Realized Variance} - \text{Bipower Variation}}{\text{Realized Variance}}
+$$
+
+$$
+\text{Tripower Quarticity} = M \cdot \mu_{4/3}^{-3} \cdot \frac{M}{M - 2} \cdot \sum_{j=3}^{M}\left(\left|r_{j}\right|^{\frac{4}{3}} \cdot \left|r_{j-1}\right|^{\frac{4}{3}} \cdot \left|r_{j-2}\right|^{\frac{4}{3}}\right)
+$$
+
+$$
+\text{z-Statistic} = \frac{\text{Relative Jump}}{\sqrt{\left(\left(\frac{\pi}{2}\right)^{2} + \pi - 5\right) \cdot \frac{1}{M} \cdot \max\left(1,\; \frac{\text{Tripower Quarticity}}{\text{Bipower Variation}^{2}}\right)}}
+$$
+
+$$
+\text{p-Value} = 1 - N(\text{z-Statistic}),\;\; \text{one-sided, with } N \text{ the standard normal distribution}
+$$
+
+$$
+\text{Significant Jump Variation} = \max(\text{Realized Variance} - \text{Bipower Variation},\; 0) \;\text{when the z-Statistic exceeds}\; N^{-1} (1 - \alpha),\;\; \text{else 0}
+$$
+
+Where $$r_{j}$$ are the intraday log returns and the Realized Variance and Bipower Variation those of `get_realized_variance`, and $$\mu_{\tfrac{4}{3}} = 2^{\tfrac{2}{3}}$$ * Gamma(7/6) / Gamma(1/2) = E&#124;Z&#124;^(4/3) of a standard normal Z. The tripower quarticity estimates the integrated quarticity, which sets the variance of the statistic.
+
+**Also known as:** BNS jump test, Barndorff-Nielsen Shephard jump test, Huang-Tauchen test, ratio jump statistic, intraday jump detection, jump component.
+
+**References:**
+
+- paper | Barndorff-Nielsen, O.E. and Shephard, N. (2006). "Econometrics of Testing for Jumps in Financial Economics Using Bipower Variation." Journal of Financial Econometrics, 4(1), 1-30.
+- paper | Huang, X. and Tauchen, G. (2005). "The Relative Contribution of Jumps to Total Price Variance." Journal of Financial Econometrics, 3(4), 456-499.
+- paper | Andersen, T.G., Bollerslev, T. and Diebold, F.X. (2007). "Roughing It Up: Including Jump Components in the Measurement, Modeling, and Forecasting of Return Volatility." The Review of Economics and Statistics, 89(4), 701-720.
+
+**Args:**
+
+- <u>alpha (float, optional):</u> The significance level of the one-sided test. Defaults to 0.05.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
+the rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Relative Jump, z-Statistic, p-Value and Significant Jump Variation per day, with a
+column per measure and ticker.
+
+**Notes:**
+
+- The intraday bars are those of the Toolkit's intraday_period, so a Toolkit without one raises. The
+asymptotics need many returns a day: with hourly bars ($$M = 7$$) the test has little power.
+- A day without movement or with fewer than three returns has no statistic.
+- Testing many days flags about alpha of the days without a jump by chance; Andersen, Bollerslev and
+Diebold (2007) use $$\alpha = 0.001$$ for that reason.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL", "MSFT"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2025-12-22",
+    end_date="2025-12-31",
+    intraday_period="5min",
+)
+
+toolkit.risk.get_jump_test()["p-Value"]
+```
+
+Which returns:
+
+| Date       |   AAPL |   MSFT |   Benchmark |
+|:-----------|-------:|-------:|------------:|
+| 2025-12-22 | 0.7609 | 0.0001 |      0.3991 |
+| 2025-12-23 | 0.8155 | 0.2146 |      0.1185 |
+| 2025-12-24 | 0.0321 | 0.7255 |      0.5802 |
+| 2025-12-26 | 0.588  | 0.1077 |      0.7052 |
+| 2025-12-29 | 0.8087 | 0.2618 |      0.6111 |
+| 2025-12-30 | 0.4424 | 0      |      0.0444 |
+| 2025-12-31 | 0.2173 | 0.7474 |      0.5194 |
+
+---
+
 ## get_excess_volatility
 Calculate the Excess Volatility: how much the returns of an investment portfolio or asset above the risk free rate fluctuate in each period.
 
@@ -7165,7 +7819,8 @@ Where Std is the sample standard deviation (with n - 1 in the denominator) over 
 - <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set,
 Excess Volatility is calculated over a rolling window of this many periods (e.g.
 period='monthly' and rolling=6 gives the rolling 6-month Excess Volatility) instead of
-one value per `period`. At least 2. Defaults to None.
+one value per `period`: the standard deviation of the period's excess returns, not
+annualized (multiply by √12 for monthly returns). At least 2. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the Excess Volatility values
@@ -7174,6 +7829,11 @@ over time. Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7210,11 +7870,11 @@ Which returns:
 
 | Date   |   ADBE |    CRM |   ORCL |   Benchmark |
 |:-------|-------:|-------:|-------:|------------:|
-| 2021   | 0.2924 | 0.282  | 0.2927 |      0.1293 |
-| 2022   | 0.4506 | 0.4722 | 0.3053 |      0.2425 |
-| 2023   | 0.3178 | 0.2958 | 0.302  |      0.1307 |
+| 2021   | 0.2924 | 0.2821 | 0.2927 |      0.1293 |
+| 2022   | 0.4506 | 0.4722 | 0.3053 |      0.2424 |
+| 2023   | 0.3178 | 0.2958 | 0.302  |      0.1308 |
 | 2024   | 0.3663 | 0.3594 | 0.3226 |      0.1257 |
-| 2025   | 0.3062 | 0.319  | 0.6169 |      0.1948 |
+| 2025   | 0.3062 | 0.319  | 0.617  |      0.1949 |
 
 ---
 
@@ -7274,6 +7934,11 @@ time. Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7363,6 +8028,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7457,6 +8127,11 @@ Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7537,6 +8212,11 @@ time. Defaults to False.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7572,11 +8252,11 @@ Which returns:
 
 | Date       |   USDJPY |   EURUSD |   Benchmark |
 |:-----------|---------:|---------:|------------:|
-| 2025-12-26 |   0.0046 |   0.0046 |      0.0057 |
-| 2025-12-28 |   0.0045 |   0.0044 |      0.0055 |
-| 2025-12-29 |   0.0043 |   0.0043 |      0.0054 |
-| 2025-12-30 |   0.0042 |   0.0042 |      0.0052 |
-| 2025-12-31 |   0.0041 |   0.0045 |      0.0051 |
+| 2025-12-26 |   0.0046 |   0.0021 |      0.0071 |
+| 2025-12-28 |   0.0045 |   0.0021 |    nan      |
+| 2025-12-29 |   0.0044 |   0.002  |      0.0069 |
+| 2025-12-30 |   0.0042 |   0.002  |      0.0067 |
+| 2025-12-31 |   0.0041 |   0.002  |      0.0065 |
 
 ---
 
