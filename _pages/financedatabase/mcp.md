@@ -68,7 +68,7 @@ You never have to name a tool or a filter value: ask in plain English and the as
   <div class="mcp-use"><i class="fas fa-list-ul" aria-hidden="true"></i><h3>Explore the categories</h3><p>"Which industries are there in the Health Care sector?"</p><span>every valid value of a filter, narrowed by other filters</span></div>
 </div>
 
-The [example conversations](#example-conversations) below show what that looks like for four questions, with the real results.
+The [example conversations](#example-conversations) below show what that looks like for four questions, with the real results. The [Playground](/projects/mcp-chat?server=fd) has more of them, with the answers the server gave, so you can see what comes back before you set anything up.
 
 ## Installation
 
@@ -539,6 +539,13 @@ The questions that come up most often about the server and the data behind it. A
 </details>
 
 <details class="ft-details" markdown="1">
+  <summary><h3>Can I try it before setting it up?</h3></summary>
+
+  Yes, in the [Playground](/projects/mcp-chat?server=fd). It replays the answers the server gave to dozens of example prompts, with the tool calls, the filters and the lists that came back. These are saved answers, not live data: for your own questions, add the server to your assistant as described under [Installation](#installation).
+
+</details>
+
+<details class="ft-details" markdown="1">
   <summary><h3>Which AI assistants and clients does it work with?</h3></summary>
 
   Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop, claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients).
@@ -625,6 +632,14 @@ The questions that come up most often about the server and the data behind it. A
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. The server and the Finance Database are open source under the MIT license (see the repository), the hosted server is free to use and no API key or account is needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I try it before setting it up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in the Playground. It replays the answers the server gave to dozens of example prompts, with the tool calls, the filters and the lists that came back. These are saved answers, not live data: for your own questions, add the server to your assistant as described under Installation."
       }
     },
     {

@@ -281,20 +281,19 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-dock { position: relative; display: flex; flex-direction: column; align-items: center; padding: 0 24px 12px; }
   .mcpc-dock > * { width: 100%; max-width: 732px; }
   .mcpc-composer {
-    margin: 0; padding: 12px 12px 10px 18px; border: 1px solid var(--mcpc-line); border-radius: 24px; background: var(--mcpc-field);
+    display: flex; align-items: flex-end; gap: 10px;
+    margin: 0; padding: 8px 8px 8px 18px; border: 1px solid var(--mcpc-line); border-radius: 26px; background: var(--mcpc-field);
     box-shadow: 0 6px 24px -14px rgba(0, 0, 0, 0.45);
     transition: border-color 0.2s ease;
     &:focus-within { border-color: var(--card-hover-border); }
     textarea {
-      display: block; width: 100%; min-height: 52px; max-height: 200px; margin: 0; padding: 2px 0; border: 0; resize: none;
+      display: block; flex: 1 1 auto; width: auto; min-width: 0; min-height: 0; max-height: 200px; margin: 0; padding: 5px 0; border: 0; resize: none;
       background: transparent; box-shadow: none; color: var(--text-primary); font: inherit; font-size: 1rem; line-height: 1.5;
       &:focus { outline: none; box-shadow: none; }
       &::placeholder { color: var(--text-muted); }
     }
   }
-  // empty, the question box is the page's centre: about twice its height in a chat
-  &:not(.mcpc--chatting) .mcpc-composer textarea { min-height: 104px; }
-  .mcpc-composer__row { display: flex; align-items: center; justify-content: flex-end; margin-top: 8px; }
+  .mcpc-composer__row { display: flex; flex: 0 0 auto; align-items: center; }
   .mcpc-send {
     display: grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 50%;
     background: var(--text-primary); color: var(--mcpc-bg); cursor: pointer; transition: opacity 0.2s ease;
@@ -313,7 +312,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     width: calc(100% - 48px); padding: 6px; border: 1px solid var(--mcpc-line); border-radius: 16px; background: var(--mcpc-pop);
     box-shadow: 0 -12px 40px -18px rgba(0, 0, 0, 0.5);
   }
-  &:not(.mcpc--chatting) .mcpc-matches { bottom: auto; top: 176px; }
+  &:not(.mcpc--chatting) .mcpc-matches { bottom: auto; }
   .mcpc-matches__label { padding: 4px 10px 6px; color: var(--text-muted); font-size: 0.74rem; font-weight: 600; }
   .mcpc-match {
     display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer;
@@ -372,7 +371,6 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-msg--user p { max-width: 88%; }
     .mcpc-bar__badge { display: none; }
     .mcpc-live b { display: none; }
-    &:not(.mcpc--chatting) .mcpc-matches { top: 172px; }
   }
 }
 

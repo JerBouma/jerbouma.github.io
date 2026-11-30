@@ -343,6 +343,8 @@
     picked = -1;
     matchBox.innerHTML = '';
     if (!shown.length || busy || document.activeElement !== input) { matchBox.hidden = true; input.removeAttribute('aria-activedescendant'); return; }
+    // on the start screen the list opens right under the question box
+    matchBox.style.top = root.classList.contains('mcpc--chatting') ? '' : (form.offsetTop + form.offsetHeight + 6) + 'px';
     matchBox.appendChild(el('p', 'mcpc-matches__label', 'Closest example prompts'));
     shown.forEach(function (m, i) {
       var o = el('div', 'mcpc-match', '<i class="fas ' + m.it.icon + '" aria-hidden="true"></i><span></span>');
@@ -946,9 +948,9 @@
 
   // ---- input ------------------------------------------------------------------------------------------
   function resize() {
-    // empty, the box takes its height from the stylesheet (taller on the start screen)
-    input.style.height = '';
-    if (input.value) { input.style.height = 'auto'; input.style.height = Math.min(Math.max(input.scrollHeight, input.offsetHeight), 200) + 'px'; }
+    // one line high, growing with the question up to 200px
+    input.style.height = 'auto';
+    if (input.value) input.style.height = Math.min(input.scrollHeight, 200) + 'px';
     if (!busy) send.disabled = !input.value.trim();
   }
   input.addEventListener('input', function () { resize(); showMatches(); });
