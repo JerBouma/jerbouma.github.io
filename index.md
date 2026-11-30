@@ -85,80 +85,87 @@ classes: custom-splash home-v2
       <a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost">Use it with AI</a>
     </div>
   </div>
-  <div class="hp-code" data-tabs aria-label="Finance Toolkit examples">
-    <div class="hp-code__bar"><span></span><span></span><span></span>
-      <div class="hp-code__tabs" role="tablist">
-        <button type="button" role="tab" class="hp-code__tab is-active" aria-selected="true" data-tab="roic">ROIC</button>
-        <button type="button" role="tab" class="hp-code__tab" aria-selected="false" data-tab="fama">Fama-French</button>
-        <button type="button" role="tab" class="hp-code__tab" aria-selected="false" data-tab="garch">GARCH</button>
-        <button type="button" role="tab" class="hp-code__tab" aria-selected="false" data-tab="cointegration">Cointegration</button>
-      </div>
+  {%- capture hp_code_ratios %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+companies.ratios.collect_profitability_ratios()
+```
+{% endcapture %}
+  {%- capture hp_code_risk %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+companies.performance.get_sharpe_ratio(
+    period="yearly", annualize=True)
+companies.risk.get_maximum_drawdown(
+    period="yearly", within_period=True)
+```
+{% endcapture %}
+  {%- capture hp_code_rates %}
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome(
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2018-01-01",
+    end_date="2025-12-31",
+)
+
+treasury_rates = fixedincome.get_treasury_rates()
+treasury_rates.groupby(treasury_rates.index.year).last()
+```
+{% endcapture %}
+  {%- capture hp_code_portfolio %}
+```python
+from financetoolkit import Toolkit
+
+assets = Toolkit(
+    ["SMH", "XLV", "XLE", "TLT", "GLD"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+)
+
+assets.portfolio.get_efficient_frontier(
+    points=25, maximum_weight=0.4)
+assets.portfolio.get_maximum_sharpe_weights(
+    maximum_weight=0.4)
+assets.portfolio.get_risk_parity_weights()
+```
+{% endcapture %}
+  <div class="hp-show" data-tabs aria-label="Finance Toolkit examples">
+    <div class="hp-show__tabs" role="tablist">
+      <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="ratios"><i class="fas fa-percent" aria-hidden="true"></i> Margins</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><i class="fas fa-shield-halved" aria-hidden="true"></i> Risk</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics"><i class="fas fa-building-columns" aria-hidden="true"></i> Rates</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization"><i class="fas fa-chart-pie" aria-hidden="true"></i> Portfolio</button>
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="roic">
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"INTC"</span>, <span class="s">"AMD"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>)
-
-<span class="c"># Return on invested capital</span>
-toolkit.ratios.<span class="f">get_return_on_invested_capital</span>()</div>
-      <div class="hp-code__out" style="--cols:5">
-        <div class="hp-code__row hp-code__row--head"><span></span><span>2020</span><span>2022</span><span>2024</span><span>2025</span></div>
-        <div class="hp-code__row"><span>INTC</span><span>23.6%</span><span>10.1%</span><span>-10.9%</span><span>-0.2%</span></div>
-        <div class="hp-code__row"><span>AMD</span><span>50.2%</span><span>4.0%</span><span>2.8%</span><span>6.8%</span></div>
-      </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="ratios">
+      {% include ft-chart.html id="ratios" label="Profitability ratios of Nvidia" code=hp_code_ratios mcp="How did Nvidia's gross, operating, net profit and EBITDA margins change each fiscal year since 2018?" %}
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="fama" hidden>
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"ITUB"</span>, <span class="s">"VALE"</span>, <span class="s">"MELI"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>,
-    start_date=<span class="s">"2021-01-01"</span>)
-
-<span class="c"># Five-factor exposures, shown for 2025</span>
-toolkit.performance.<span class="f">get_fama_and_french_model</span>(
-    period=<span class="s">"yearly"</span>)</div>
-      <div class="hp-code__out" style="--cols:7">
-        <div class="hp-code__row hp-code__row--head"><span></span><span>Mkt-RF</span><span>SMB</span><span>HML</span><span>RMW</span><span>CMA</span><span>R²</span></div>
-        <div class="hp-code__row"><span>ITUB</span><span>.017</span><span>-.002</span><span>-.007</span><span>-.012</span><span>-.005</span><span>.683</span></div>
-        <div class="hp-code__row"><span>VALE</span><span>.012</span><span>.004</span><span>-.009</span><span>.003</span><span>-.010</span><span>.511</span></div>
-        <div class="hp-code__row"><span>MELI</span><span>.009</span><span>-.000</span><span>-.001</span><span>-.002</span><span>-.005</span><span>.122</span></div>
-      </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
+      {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="garch" hidden>
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"AMZN"</span>, <span class="s">"TSLA"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>)
-
-<span class="c"># Volatility forecast with GARCH</span>
-toolkit.risk.<span class="f">get_garch_forecast</span>(
-    period=<span class="s">"quarterly"</span>)</div>
-      <div class="hp-code__out" style="--cols:4">
-        <div class="hp-code__row hp-code__row--head"><span></span><span>AMZN</span><span>TSLA</span><span>Benchmark</span></div>
-        <div class="hp-code__row"><span>2026Q4</span><span>0.0267</span><span>0.1703</span><span>0.0053</span></div>
-        <div class="hp-code__row"><span>2027Q2</span><span>0.0267</span><span>0.1738</span><span>0.0056</span></div>
-        <div class="hp-code__row"><span>2027Q4</span><span>0.0266</span><span>0.1747</span><span>0.0060</span></div>
-      </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
+      {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_rates mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="cointegration" hidden>
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"AAPL"</span>, <span class="s">"MSFT"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>)
-
-<span class="c"># Johansen test for cointegration</span>
-toolkit.econometrics.<span class="f">get_johansen_cointegration</span>(
-    period=<span class="s">"quarterly"</span>)</div>
-      <div class="hp-code__out" style="--cols:4">
-        <div class="hp-code__row hp-code__row--head"><span>Hypothesis</span><span>Trace stat.</span><span>Critical</span><span>Reject</span></div>
-        <div class="hp-code__row"><span>r ≤ 0</span><span>14.20</span><span>15.49</span><span>False</span></div>
-        <div class="hp-code__row"><span>r ≤ 1</span><span>5.04</span><span>3.84</span><span>True</span></div>
-      </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
+      {% include ft-chart.html id="optimization" label="Efficient frontier of SMH, XLV, XLE, TLT and GLD" code=hp_code_portfolio mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, and compare the maximum Sharpe ratio and risk parity portfolios." %}
     </div>
   </div>
 </section>
@@ -239,23 +246,26 @@ toolkit.econometrics.<span class="f">get_johansen_cointegration</span>(
 })();
 
 (function () {
-  // Finance Toolkit example tabs: click to switch, rotate on their own until
-  // someone picks one
+  // Finance Toolkit chart tabs: click to switch, rotate on their own until
+  // someone touches the charts
   var box = document.querySelector('[data-tabs]');
   if (!box) return;
   var tabs = [].slice.call(box.querySelectorAll('[data-tab]'));
   function show(key) {
     tabs.forEach(function (t) { var on = t.getAttribute('data-tab') === key; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
-    box.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== key; });
+    box.querySelectorAll('[data-show]').forEach(function (p) { p.hidden = p.getAttribute('data-show') !== key; });
   }
   var timer = null;
   tabs.forEach(function (t) { t.addEventListener('click', function () { clearInterval(timer); show(t.getAttribute('data-tab')); }); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
+  // only side by side with the text (wide screens); stacked, a new tab would change the height
+  if (!reduce && window.matchMedia('(min-width: 1025px)').matches) {
     var i = 0;
     timer = setInterval(function () { i = (i + 1) % tabs.length; show(tabs[i].getAttribute('data-tab')); }, 6000);
-    box.addEventListener('mouseenter', function () { clearInterval(timer); });
+    // a reader looking at a chart (hover, touch, a button) keeps it
+    ['mouseenter', 'touchstart', 'focusin', 'click'].forEach(function (ev) { box.addEventListener(ev, function () { clearInterval(timer); }, { passive: true }); });
   }
 })();
 
 </script>
+{% include ft-charts-script.html %}
