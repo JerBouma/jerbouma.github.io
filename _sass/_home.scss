@@ -371,31 +371,31 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
 
+  // one tab per module; they wrap onto more lines rather than scroll, so
+  // every module stays in sight
   &__tabs {
     grid-row: 1;
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 12px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    margin-bottom: 14px;
   }
 
   &__tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
     margin: 0;
-    padding: 8px 14px;
+    padding: 6px 12px;
     border: 1px solid var(--card-border);
     border-radius: 999px;
     background: transparent;
     color: var(--text-secondary);
-    font: 600 0.84rem/1.2 inherit;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
     transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 
-    i { font-size: 0.8em; opacity: 0.8; }
     &:hover { color: var(--text-primary); border-color: var(--card-hover-border); }
     &.is-active { color: #fff; background: var(--btn-gradient); border-color: transparent; }
   }
@@ -416,10 +416,17 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
     // the margins as four cards, 2 by 2
     .ft-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ft-kpis__card:nth-child(n+5) { display: none; }
+    // the option volatilities one company per row: three side by side don't fit the column
+    .ft-cards { grid-template-columns: minmax(0, 1fr); }
   }
+  // every chart card takes the shared height, so the cards don't jump in size
+  // and the code over a short chart has the room of the tallest
+  &__panel { display: flex; flex-direction: column; }
+  &__panel .ft-chart-box { flex: 1; display: flex; flex-direction: column; }
+  &__panel .ft-chart-box > .ft-chart { flex: 1; }
 
   &__panel[hidden] {
-    display: block;
+    display: flex;
     visibility: hidden;
     opacity: 0;
     transform: translateY(6px);
@@ -565,8 +572,8 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   // the charts get the width of the card: less padding around them
   .hp-spotlight { padding: 24px 14px; gap: 32px; }
   .hp-spotlight__text { padding: 0 6px; }
-  .hp-show__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .hp-show__tab { justify-content: center; padding: 8px 4px; font-size: 0.8rem; gap: 5px; }
+  .hp-show__tabs { gap: 5px; }
+  .hp-show__tab { padding: 5px 9px; font-size: 0.74rem; }
   .hp-show .ft-chart { padding: 14px 12px 8px; }
   // button pairs stay side by side, sharing the width
   .hp-actions { flex-wrap: nowrap; gap: 10px; }
@@ -610,6 +617,3 @@ a.hp-btn--primary:hover, a.hp-btn--primary:focus-visible,
   filter: brightness(1.1);
 }
 
-@media (max-width: 480px) {
-  .hp-show__tab i { display: none; }
-}

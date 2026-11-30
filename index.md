@@ -85,6 +85,41 @@ classes: custom-splash home-v2
       <a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost">Use it with AI</a>
     </div>
   </div>
+  {%- capture hp_code_discovery %}
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+# Find the semiconductor companies on NASDAQ worth more than $100 billion
+discovery.get_stock_screener(
+    industry="Semiconductors",
+    country="US",
+    exchange="NASDAQ",
+    market_cap_higher=100_000_000_000,
+    is_etf=False,
+)
+```
+{% endcapture %}
+  {%- capture hp_code_historical %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# Weekly prices and returns, with the S&P 500 as the benchmark
+companies.get_historical_data(period="weekly")
+
+# The 14-week Relative Strength Index
+companies.technicals.get_relative_strength_index(
+    period="weekly", window=14)
+```
+{% endcapture %}
   {%- capture hp_code_ratios %}
 ```python
 from financetoolkit import Toolkit
@@ -96,7 +131,23 @@ companies = Toolkit(
     end_date="2025-12-31",
 )
 
+# Every profitability ratio of each company
 companies.ratios.collect_profitability_ratios()
+```
+{% endcapture %}
+  {%- capture hp_code_models %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# The five components that multiply into the return on equity
+companies.models.get_dupont_analysis(method="extended")
 ```
 {% endcapture %}
   {%- capture hp_code_risk %}
@@ -110,13 +161,30 @@ companies = Toolkit(
     end_date="2025-12-31",
 )
 
+# The annualized Sharpe ratio of each year
 companies.performance.get_sharpe_ratio(
     period="yearly", annualize=True)
+
+# The deepest fall within each year
 companies.risk.get_maximum_drawdown(
     period="yearly", within_period=True)
 ```
 {% endcapture %}
-  {%- capture hp_code_rates %}
+  {%- capture hp_code_options %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
+
+# The volatility the options imply for the next 30 days
+# against the volatility of the past 30 days
+companies.options.get_volatility_risk_premium(days=30)
+```
+{% endcapture %}
+  {%- capture hp_code_economics %}
 ```python
 from financetoolkit import FixedIncome
 
@@ -126,11 +194,68 @@ fixedincome = FixedIncome(
     end_date="2025-12-31",
 )
 
+# The daily U.S. Treasury par yield curve
 treasury_rates = fixedincome.get_treasury_rates()
+
+# The curve on the last trading day of each year
 treasury_rates.groupby(treasury_rates.index.year).last()
 ```
 {% endcapture %}
-  {%- capture hp_code_portfolio %}
+  {%- capture hp_code_econometrics %}
+```python
+import pandas as pd
+
+from financetoolkit import Econometrics, Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# The US 10-year real yield and inflation expectations each month
+real_yield = companies.economics.get_real_yield_curve(
+    "United States", period="monthly")
+inflation_expectations = (
+    companies.economics.get_breakeven_inflation_expectations(
+        "United States", period="monthly"))
+
+# The monthly returns next to the monthly change in both
+data = companies.get_historical_data(period="monthly")["Return"]
+data = data[["NVDA", "AMD", "INTC"]]
+data["Real Yield"] = real_yield[("United States", "10Y")].diff()
+data["Inflation Expectations"] = (
+    inflation_expectations[("United States", "10Y")].diff())
+
+econometrics = Econometrics(data=data, changes=None)
+
+# Regress each company's return on both changes
+pd.concat({
+    ticker: econometrics.get_ols(
+        dependent_ticker=ticker,
+        independent_tickers=["Real Yield", "Inflation Expectations"])
+    for ticker in ["NVDA", "AMD", "INTC"]
+})
+```
+{% endcapture %}
+  {%- capture hp_code_etf %}
+```python
+from financetoolkit import Toolkit
+
+funds = Toolkit(
+    ["SOXX", "XSD", "PSI", "SMH", "SMHC", "KCHP"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
+
+# The share of each fund invested in each country
+funds.etf.get_country_weightings()
+
+# How much every pair of funds holds of the same companies
+funds.etf.get_overlap()
+```
+{% endcapture %}
+  {%- capture hp_code_optimization %}
 ```python
 from financetoolkit import Toolkit
 
@@ -141,31 +266,89 @@ assets = Toolkit(
     end_date="2025-12-31",
 )
 
+# The efficient frontier, with at most 40% in one asset
 assets.portfolio.get_efficient_frontier(
     points=25, maximum_weight=0.4)
+
+# The portfolio with the highest Sharpe ratio
 assets.portfolio.get_maximum_sharpe_weights(
     maximum_weight=0.4)
+
+# The portfolio in which every asset carries the same share of the risk
 assets.portfolio.get_risk_parity_weights()
 ```
 {% endcapture %}
-  <div class="hp-show" data-tabs aria-label="Finance Toolkit examples">
+  {%- capture hp_code_portfolio %}
+```python
+from financetoolkit import Portfolio, Toolkit
+
+assets = Toolkit(
+    ["SMH", "XLV", "XLE", "TLT", "GLD"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+)
+
+# The weights in which every asset carries the same share of the risk
+risk_parity = assets.portfolio.get_risk_parity_weights()
+
+portfolio = Portfolio(
+    weights=risk_parity,
+    start_date="2021-01-01",
+    rebalancing="yearly",
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
+
+# Each position's return against the benchmark, up to today
+portfolio.get_portfolio_overview()
+```
+{% endcapture %}
+  <div class="hp-show" data-tabs aria-label="Finance Toolkit examples, one per module">
     <div class="hp-show__tabs" role="tablist">
-      <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="ratios"><i class="fas fa-percent" aria-hidden="true"></i> Margins</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><i class="fas fa-shield-halved" aria-hidden="true"></i> Risk</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics"><i class="fas fa-building-columns" aria-hidden="true"></i> Rates</button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization"><i class="fas fa-chart-pie" aria-hidden="true"></i> Portfolio</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="discovery">Discovery</button>
+      <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="historical">Prices</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios">Ratios</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models">Models</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk">Risk</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options">Options</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics">Rates</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics">Econometrics</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="etf">ETFs</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization">Optimization</button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="portfolio">Portfolio</button>
     </div>
-    <div class="hp-show__panel" role="tabpanel" data-show="ratios">
+    <div class="hp-show__panel" role="tabpanel" data-show="discovery" hidden>
+      {% include ft-chart.html id="discovery" label="Market capitalization of US semiconductor companies worth more than $100 billion" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, ranked by market cap?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="historical">
+      {% include ft-chart.html id="historical" label="Cumulative returns and 14-week RSI of Nvidia, AMD, Intel and the S&P 500" code=hp_code_historical mcp="What were the weekly cumulative returns and the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="ratios" hidden>
       {% include ft-chart.html id="ratios" label="Profitability ratios of Nvidia" code=hp_code_ratios mcp="How did Nvidia's gross, operating, net profit and EBITDA margins change each fiscal year since 2018?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="models" hidden>
+      {% include ft-chart.html id="models" label="Extended DuPont Analysis for Nvidia" code=hp_code_models mcp="Break Nvidia's return on equity into the five components of the Extended DuPont Analysis for each fiscal year since 2018." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
       {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
     </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
+      {% include ft-chart.html id="options" label="Implied and realized volatility of Nvidia, AMD and Intel" code=hp_code_options mcp="What volatility do the options of Nvidia, AMD and Intel imply for the next 30 days, against the volatility of the past 30 days?" %}
+    </div>
     <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
-      {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_rates mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
+      {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="econometrics" hidden>
+      {% include ft-chart.html id="econometrics" label="Coefficients of the real yield and inflation expectations with 95% confidence intervals" code=hp_code_econometrics %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="etf" hidden>
+      {% include ft-chart.html id="etf" label="Country weights of six semiconductor funds and the overlap between them" code=hp_code_etf mcp="In which countries do the semiconductor funds SOXX, XSD, PSI, SMH, SMHC and KCHP invest, and how much do they hold of the same companies?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
-      {% include ft-chart.html id="optimization" label="Efficient frontier of SMH, XLV, XLE, TLT and GLD" code=hp_code_portfolio mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, and compare the maximum Sharpe ratio and risk parity portfolios." %}
+      {% include ft-chart.html id="optimization" label="Efficient frontier and the weights of the maximum Sharpe ratio and risk parity portfolios" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, and compare the maximum Sharpe ratio and risk parity portfolios." %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
+      {% include ft-chart.html id="portfolio" label="Return of each position of the risk parity portfolio against the benchmark" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today." %}
     </div>
   </div>
 </section>
@@ -260,7 +443,7 @@ assets.portfolio.get_risk_parity_weights()
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // only side by side with the text (wide screens); stacked, a new tab would change the height
   if (!reduce && window.matchMedia('(min-width: 1025px)').matches) {
-    var i = 0;
+    var i = tabs.findIndex(function (t) { return t.classList.contains('is-active'); });
     timer = setInterval(function () { i = (i + 1) % tabs.length; show(tabs[i].getAttribute('data-tab')); }, 6000);
     // a reader looking at a chart (hover, touch, a button) keeps it
     ['mouseenter', 'touchstart', 'focusin', 'click'].forEach(function (ev) { box.addEventListener(ev, function () { clearInterval(timer); }, { passive: true }); });
