@@ -24,6 +24,12 @@
     return 'content';
   }
 
+  // on narrow screens the masthead links sit in the menu opened by the toggle
+  function isPhoneMenu() {
+    var t = document.querySelector('.site-nav__toggle');
+    return !!(t && t.offsetParent !== null);
+  }
+
   document.addEventListener('click', function (e) {
     // Code copy button
     if (e.target.closest('.copy-code-button')) {
@@ -49,6 +55,18 @@
     var fullHref = el.href || '';
     var page = getPage();
     var loc = getLinkLocation(el);
+
+    // Every way into the Playground: which button or link, on which page
+    if (/^\/projects\/mcp-chat(\.html)?([?#]|$)/.test(href.replace(/^https?:\/\/[^/]+/, ''))) {
+      var from = el.closest('.masthead') ? (isPhoneMenu() ? 'phone menu' : 'menu button')
+        : el.closest('.hp-actions') ? 'homepage button'
+        : el.closest('.page-header-action') ? 'page header button'
+        : el.closest('.sidebar, .nav__list') ? 'sidebar'
+        : 'text link';
+      var server = (href.match(/[?&]server=(\w+)/) || [])[1];
+      track('Playground Click', { from: from, page: page, server: server || 'default' });
+      return;
+    }
 
     // Email links
     if (href.startsWith('mailto:')) {
