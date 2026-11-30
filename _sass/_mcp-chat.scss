@@ -283,6 +283,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-formula__def { margin: 0 0 8px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; }
     .mcpc-formula__tex { color: var(--text-primary); }
     .mcpc-formula__tex + .mcpc-formula__tex { margin-top: 6px; }
+    .mcpc-formula__var + .mcpc-formula__var { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--mcpc-line); }
+    .mcpc-formula__varname { margin: 0 0 4px; color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; }
+    .mcpc-formula__note { margin: 6px 0 0; color: var(--text-muted); font-size: 0.82rem; line-height: 1.5; }
   }
   // what was filtered (Finance Database) and how each metric is calculated (Finance Toolkit)
   .mcpc-filters {

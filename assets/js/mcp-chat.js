@@ -741,13 +741,86 @@
         f.appendChild(a);
       }
       if (x.def) f.appendChild(el('p', 'mcpc-formula__def', esc(x.def)));
-      x.tex.forEach(function (t) { f.appendChild(el('div', 'mcpc-formula__tex')).textContent = t; });
+      x.tex.forEach(function (t) {
+        splitTex(t).forEach(function (v) {
+          var box = el('div', 'mcpc-formula__var');
+          if (v.name) box.appendChild(el('p', 'mcpc-formula__varname')).textContent = v.name;
+          v.eqs.forEach(function (e) { box.appendChild(el('div', 'mcpc-formula__tex')).textContent = '\\[' + e + '\\]'; });
+          v.notes.forEach(function (n) { box.appendChild(el('p', 'mcpc-formula__note')).textContent = n; });
+          f.appendChild(box);
+        });
+      });
       inner.appendChild(f);
     });
     var done = false;
     box.addEventListener('toggle', function () { if (box.open && !done) { done = true; typeset(inner); } });
     return box;
   }
+  // A documented formula is often one long line: the variant's name, several equations joined
+  // by ", and" and a closing "with ..." in words. On a phone that wraps into a block nobody can
+  // read, so each variant gets its name as a heading, each equation its own line and the words
+  // their own sentence.
+  function splitTex(t) {
+    var blocks = String(t).split(/\\\]\s*\\\[/).map(function (b) { return b.replace(/^\s*\\\[|\\\]\s*$/g, '').trim(); }).filter(Boolean);
+    return blocks.map(function (src) {
+      var v = { name: '', eqs: [], notes: [] };
+      var m = src.match(/^\\text\{([^{}]+?):\}\s*(\\;)*\s*/);
+      if (m) { v.name = m[1]; src = src.slice(m[0].length); }
+      // split at ",\;\;" outside braces and brackets
+      var parts = [], depth = 0, start = 0;
+      for (var i = 0; i < src.length; i++) {
+        var c = src.charAt(i);
+        if (c === '{' || c === '(' || c === '[') depth++;
+        else if (c === '}' || c === ')' || c === ']') depth--;
+        else if (depth === 0 && src.substr(i, 5) === ',\\;\\;') { parts.push(src.slice(start, i)); start = i + 5; i += 4; }
+      }
+      parts.push(src.slice(start));
+      parts.forEach(function (p) {
+        p = p.trim().replace(/^\\text\{and\}\s*(\\;)*\s*/, '').trim();
+        if (!p) return;
+        // an explanation in words ("with RS the ratio of ...", "for skewed returns, with γ3 ...")
+        if (/^\\text\{\s*(with|for|where)\b/.test(p)) v.notes.push(mixed(p));
+        // a piece without an equals sign continues the equation before it ("else 0", the rest of a list)
+        else if (v.eqs.length && !/=/.test(p)) v.eqs[v.eqs.length - 1] += ',\\;\\; ' + p;
+        else v.eqs.push(p);
+      });
+      return v;
+    });
+  }
+
+  // TeX that is mostly words, as a sentence with only the symbols typeset: \text{with } \gamma_{3} \text{ the skewness}
+  // becomes "With \(\gamma_{3}\) the skewness"
+  function mixed(tex) {
+    var out = [], i = 0, rest = '';
+    var math = function () {
+      var m = rest.replace(/^(\s|\\[;,:!]|,)+|(\s|\\[;,:!])+$/g, '');
+      var lead = /^\s*,/.test(rest) ? ', ' : ' ';
+      if (/^[.,;:]+$/.test(m)) out.push(m + ' ');
+      else if (m) out.push(lead + '\\(' + m + '\\) ');
+      else if (/,/.test(rest)) out.push(', ');
+      rest = '';
+    };
+    var level = 0;
+    while (i < tex.length) {
+      if (level === 0 && tex.substr(i, 6) === '\\text{') {
+        math();
+        var depth = 1, j = i + 6;
+        while (j < tex.length && depth) { if (tex.charAt(j) === '{') depth++; else if (tex.charAt(j) === '}') depth--; j++; }
+        out.push(tex.slice(i + 6, j - 1).replace(/\\_/g, '_').replace(/\\%/g, '%'));
+        i = j;
+      } else {
+        var c = tex.charAt(i);
+        if (c === '{' && tex.charAt(i - 1) !== '\\') level++;
+        else if (c === '}' && tex.charAt(i - 1) !== '\\') level--;
+        rest += c;
+        i++;
+      }
+    }
+    math();
+    var text = out.join('').replace(/\s+/g, ' ').replace(/\s+([,.;)])/g, '$1').replace(/\(\s+/g, '(').trim();
+    return cap(text) + (/[.)]$/.test(text) ? '' : '.');
+  }
+
   function drawCharts(box) {
     if (window.ftCharts) window.ftCharts.show(box);
     else window.addEventListener('load', function () { if (window.ftCharts) window.ftCharts.show(box); });
