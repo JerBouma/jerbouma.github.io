@@ -289,6 +289,8 @@ financetoolkit-docs:
         url: /projects/financetoolkit/docs#get_commitment_of_traders
       - title: Short Volume
         url: /projects/financetoolkit/docs#get_short_volume
+      - title: "Short Interest"
+        url: /projects/financetoolkit/docs#get_short_interest
   - title: ETF Data
     children:
   - title: Cache
@@ -762,6 +764,8 @@ financetoolkit-docs-ratios:
     children:
       - title: Factor Analysis
         url: /projects/financetoolkit/docs/ratios#get_factor_analysis
+      - title: "Factor Portfolios"
+        url: /projects/financetoolkit/docs/ratios#get_factor_portfolios
 financetoolkit-docs-models:
   - title: Modules
     children:
@@ -1384,6 +1388,8 @@ financetoolkit-docs-technicals:
     children:
       - title: Seasonality
         url: /projects/financetoolkit/docs/technicals#get_seasonality
+      - title: "Calendar Effects"
+        url: /projects/financetoolkit/docs/technicals#get_calendar_effects
   - title: Signals & Patterns
     children:
       - title: Candlestick Patterns
@@ -1481,6 +1487,10 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_tail_ratio
       - title: "Hill Estimator"
         url: /projects/financetoolkit/docs/risk#get_hill_estimator
+      - title: "Generalized Pareto Fit (EVT)"
+        url: /projects/financetoolkit/docs/risk#get_generalized_pareto_fit
+      - title: "Mean Excess Function"
+        url: /projects/financetoolkit/docs/risk#get_mean_excess_function
       - title: Marginal Expected Shortfall (MES)
         url: /projects/financetoolkit/docs/risk#get_marginal_expected_shortfall
       - title: SRISK
@@ -1547,6 +1557,10 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_upside_deviation
       - title: "Volatility Skewness"
         url: /projects/financetoolkit/docs/risk#get_volatility_skewness
+      - title: "Realized Variance"
+        url: /projects/financetoolkit/docs/risk#get_realized_variance
+      - title: "Jump Test"
+        url: /projects/financetoolkit/docs/risk#get_jump_test
   - title: Volatility Models
     children:
       - title: "GARCH Volatility Model"
@@ -1607,6 +1621,8 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_l_moment_risk_measure
       - title: "Skewness-Kurtosis Ratio"
         url: /projects/financetoolkit/docs/risk#get_skewness_kurtosis_ratio
+      - title: "Return Distribution"
+        url: /projects/financetoolkit/docs/risk#get_return_distribution
   - title: Liquidity
     children:
       - title: "Amihud Illiquidity"
@@ -2095,6 +2111,12 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_granger_causality
       - title: Pairs Trading
         url: /projects/financetoolkit/docs/econometrics#get_pairs_trading
+  - title: Spillovers
+    children:
+      - title: "Connectedness (Diebold-Yilmaz)"
+        url: /projects/financetoolkit/docs/econometrics#get_connectedness
+      - title: "Rolling Connectedness"
+        url: /projects/financetoolkit/docs/econometrics#get_rolling_connectedness
   - title: Regression
     children:
       - title: Ordinary Least Squares (OLS)

@@ -1167,3 +1167,39 @@ get_guppy_multiple_moving_averages:
     end_date: "2025-12-31"
     show_columns: Short EMA 3,Long EMA 60,Short Group Spread,Long Group Spread,Group Spread
     limit: -250
+get_event_filter:
+  question: On which days in 2025 did the CUSUM filter, with a threshold of two daily volatilities, flag an event in Apple or Microsoft?
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    threshold: 2
+    signals_only: true
+    limit: -5
+get_label_uniqueness:
+  question: How many triple-barrier labels of Apple overlapped on each day in December 2025, and how unique were they on average?
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    show_columns: AAPL
+    limit: -20
+get_sample_weights:
+  question: How much weight should each label of Apple and Microsoft in December 2025 get by return attribution?
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    limit: -20
+get_calendar_effects:
+  question: Did Apple's daily return around the turn of the month differ from the other days between 2000 and 2025, tested with Newey-West standard errors?
+  tool: momentum
+  arguments:
+    tickers: AAPL
+    start_date: '2000-01-01'
+    end_date: '2025-12-31'
+    effect: turn_of_month
+    benchmark_ticker: None

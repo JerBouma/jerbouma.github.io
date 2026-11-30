@@ -604,6 +604,11 @@ Note that this information requires a Premium FMP subscription.
 - <u>compound (bool):</u> Defines whether the growth is the compound annual growth rate over the lag
 (e.g. lag=5, or lag=20 with quarterly data, for the five-year CAGR) instead of the total change.
 Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -877,6 +882,11 @@ Note that this information requires a Premium FMP subscription.
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -923,6 +933,11 @@ Note that this information requires a Premium FMP subscription.
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -991,8 +1006,9 @@ enforcement.
 (daily data), "weekly" (weekly data), "monthly" (monthly data), "quarterly" (quarterly data),
 "yearly" (yearly data). Defaults to "daily".
 - <u>return_column (str):</u> The column to use for the return calculation. Defaults to "Adj Close".
-- <u>include_dividends (bool):</u> Defines whether to include dividends in the return calculation.
-Defaults to True.
+- <u>include_dividends (bool):</u> Defines whether to include dividends in the return calculation. Without
+them the Return is the price return, calculated on the Close rather than on the
+dividend-adjusted close of `return_column`. Defaults to True.
 - <u>fill_nan (bool):</u> Defines whether to forward fill NaN values. This defaults
 to True to prevent holes in the dataset. This is especially relevant for
 technical indicators.
@@ -1002,6 +1018,11 @@ will return the earlier retrieved data. This is done to prevent too many API cal
 rounding of the Toolkit (4 unless set otherwise).
 - <u>show_ticker_separation (bool, optional):</u> A boolean representing whether to show which tickers
 acquired data from FinancialModelingPrep and which tickers acquired data from YahooFinance. Defaults to True.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1075,6 +1096,11 @@ Please note that this functionality is only available through Financial Modeling
 - <u>fill_nan (bool, optional):</u> Defines whether to forward fill NaN values. Defaults to True.
 - <u>rounding (int &#124; None, optional):</u> Defines the number of decimal places to round the data to. Defaults to
 None, which uses the rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1204,6 +1230,11 @@ ESG scores provide investors with a holistic view of a company's sustainability 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
 - <u>rounding (int):</u> Defines the number of decimal places to round the data to. Defaults to None, which uses the
 rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1311,6 +1342,11 @@ Positioning is usually read from the net position of the non-commercial traders 
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1510,6 +1546,11 @@ Automatically filtered to this Toolkit instance's start and end date.
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1710,6 +1751,11 @@ Automatically filtered to this Toolkit instance's start and end date.
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
 - <u>rounding (int):</u> Defines the number of decimal places to round the data to. Defaults to None, which uses the
 rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1765,6 +1811,11 @@ Automatically filtered to this Toolkit instance's start and end date.
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
 - <u>rounding (int):</u> Defines the number of decimal places to round the data to. Defaults to None, which uses the
 rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1840,6 +1891,11 @@ retrieves the Toolkit's whole date range (one download per trading day).
 Defaults to 20, about a month.
 - <u>rounding (int &#124; None):</u> The number of decimals to round the results to. Defaults to
 None, which uses the rounding of the Toolkit.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1879,6 +1935,91 @@ Which returns:
 | 2026-10-28 |    1.51079e+06 |    2.53413e+06 |               0.5962 |                       0.0279 |
 | 2026-10-29 |    1.34307e+06 |    2.34151e+06 |               0.5736 |                      -0.2147 |
 | 2026-10-30 |    2.39821e+06 |    4.14535e+06 |               0.5785 |                      -0.1479 |
+
+---
+
+## get_short_interest
+Get the short interest of each company: the shares sold short and not yet bought back, twice a month, with the days to cover and the short interest as a share of the float.
+
+Obtain the short interest FINRA collects from its member firms under Rule 4560, for the settlement dates in the middle and at the end of each month: the Short Interest (the open short positions in shares), the Average Daily Volume over the reporting cycle up to the settlement date, the Days to Cover (how many days of that volume the short positions amount to) and the Short Interest to Float (the part of the shares available for public trading that is sold short, as a decimal). A high and rising short interest shows that many investors bet on a fall; with many days to cover, buying back the shares takes long and can drive the price up sharply (a short squeeze).
+
+This is short INTEREST, the positions still open at the settlement date, not the daily short sale volume of get_short_volume, most of which is closed again within days. FINRA publishes each settlement date about a week and a half later, so the last row lags today, and its history starts at the end of 2017. It covers securities listed in the United States only: a ticker with an exchange suffix (such as ASML.AS) has no data.
+
+The formulas are as follows:
+
+$$
+\text{Days to Cover} = \frac{\text{Short Interest}}{\text{Average Daily Volume}}
+$$
+
+$$
+\text{Short Interest to Float} = \frac{\text{Short Interest}}{\text{Float Shares}}
+$$
+
+**Also known as:** short interest, days to cover, short interest ratio, short float, short interest as a percentage of float, Rule 4560.
+
+**References:**
+
+- paper | Dechow, P. M., Hutton, A. P., Meulbroek, L., and Sloan, R. G. (2001). "Short-Sellers, Fundamental Analysis, and Stock Returns." Journal of Financial Economics, 61(1), 77-106.
+- paper | Asquith, P., Pathak, P. A., and Ritter, J. R. (2005). "Short Interest, Institutional Ownership, and Stock Returns." Journal of Financial Economics, 78(2), 243-276.
+- paper | Hong, H., Li, W., Ni, S. X., Scheinkman, J. A., and Yan, P. (2015). "Days to Cover and Stock Returns." NBER Working Paper 21166.
+
+**Args:**
+
+- <u>rounding (int &#124; None):</u> The number of decimals to round the results to. Defaults to
+None, which uses the rounding of the Toolkit.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Short Interest, Average Daily Volume, Days to Cover and Short
+Interest to Float per ticker (columns) per settlement date (index), between the
+Toolkit's start and end date.
+
+**Notes:**
+
+- The average daily volume is FINRA's: the consolidated volume of the business days
+since the previous settlement date, without trades that are not reported to the
+tape, so the days to cover match FINRA's own figure.
+- The float is today's (get_shares_float holds no history), so on earlier settlement
+dates the share of the float uses the current number of float shares, which differs
+after share issues, buybacks and splits. Without an API key, or for a company the
+float is unknown for, the Short Interest to Float is NaN.
+- A ticker FINRA has no short interest for is left out with a warning.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["GME"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2026-08-01",
+    end_date="2026-11-27",
+)
+
+toolkit.get_short_interest()
+```
+
+Which returns:
+
+| Date       |   Short Interest |   Average Daily Volume |   Days to Cover |   Short Interest to Float |
+|:-----------|-----------------:|-----------------------:|----------------:|--------------------------:|
+| 2026-08-14 |      5.40366e+07 |            1.01713e+07 |          5.3126 |                    0.1282 |
+| 2026-08-31 |      5.699e+07   |            5.86424e+06 |          9.7182 |                    0.1352 |
+| 2026-09-15 |      3.90691e+07 |            9.10597e+06 |          4.2905 |                    0.0927 |
+| 2026-09-30 |      4.26737e+07 |            1.07279e+07 |          3.9778 |                    0.1013 |
+| 2026-10-15 |      4.80316e+07 |            1.20036e+07 |          4.0014 |                    0.114  |
+| 2026-10-30 |      4.23938e+07 |            8.08133e+06 |          5.2459 |                    0.1006 |
+| 2026-11-13 |      4.10544e+07 |            5.97783e+06 |          6.8678 |                    0.0974 |
 
 ---
 
@@ -2313,6 +2454,11 @@ source. Options are: "FinancialModelingPrep" (Financial Modeling Prep),
 "YahooFinance" (Yahoo Finance). This takes precedence
 over the source set on the Toolkit itself. Defaults to None, which falls back to
 the Toolkit's own enforce_source.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2384,6 +2530,11 @@ to None, which uses the rounding of the Toolkit. The rates the financial stateme
 translated with are never rounded.
 - <u>show_ticker_separation (bool, optional):</u> A boolean representing whether to show which tickers
 acquired data from FinancialModelingPrep and which tickers acquired data from YahooFinance. Defaults to True.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2462,6 +2613,11 @@ E.g. 4 with quarterly data gives the growth against the same quarter a year earl
 - <u>compound (bool):</u> Defines whether the growth is the compound annual growth rate over the lag
 (e.g. lag=5, or lag=20 with quarterly data, for the five-year CAGR) instead of the total change.
 Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2527,6 +2683,11 @@ period without a report makes it NaN. Defaults to None, which uses no trailing w
 - <u>compound (bool):</u> Defines whether the growth is the compound annual growth rate over the lag
 (e.g. lag=5, or lag=20 with quarterly data, for the five-year CAGR) instead of the total change.
 Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2595,6 +2756,11 @@ period without a report makes it NaN. Defaults to None, which uses no trailing w
 - <u>compound (bool):</u> Defines whether the growth is the compound annual growth rate over the lag
 (e.g. lag=5, or lag=20 with quarterly data, for the five-year CAGR) instead of the total change.
 Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2657,6 +2823,11 @@ which falls back to the Toolkit's own enforce_source.
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
 - <u>rounding (int):</u> Defines the number of decimal places to round the data to. Defaults to None, which uses the
 rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none

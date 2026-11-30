@@ -386,6 +386,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -459,6 +464,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -539,6 +549,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -626,6 +641,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -712,6 +732,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -796,6 +821,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -890,6 +920,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>method (str, optional):</u> The variant. Options are: "standard" (the Chaikin Money Flow),
 "twiggs" (Twiggs Money Flow). Defaults to "standard".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -993,6 +1028,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1087,6 +1127,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>method (str, optional):</u> The index. Options are: "negative" (the Negative Volume Index),
 "positive" (the Positive Volume Index). Defaults to "negative".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1172,6 +1217,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1256,6 +1306,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1364,6 +1419,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1455,6 +1515,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1550,6 +1615,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1632,6 +1702,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1749,6 +1824,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1853,6 +1933,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1941,6 +2026,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2029,6 +2119,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2124,6 +2219,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2221,6 +2321,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2325,6 +2430,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2515,6 +2625,11 @@ one, of the new highs and lows. Defaults to None, which uses a year of periods:
 high or low, so those stay NaN), and 252 for intraday data.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the Toolkit.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2688,6 +2803,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2810,6 +2930,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2909,6 +3034,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3070,6 +3200,11 @@ Ehlers does, or the close of `close_column`, as Tulip Indicators and
 pandas-ta-classic do. Only used when method="mesa". Defaults to True.
 - <u>window (int, optional):</u> The number of periods of the cycle. Only used when
 method="mesa". Defaults to 5.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3167,6 +3302,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3278,6 +3418,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3406,6 +3551,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3514,6 +3664,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3595,6 +3750,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3684,6 +3844,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3778,6 +3943,8 @@ volatility itself) and 3 for "z_score".
 to 100.
 - <u>window (int, optional):</u> The window of the average and standard deviation of the
 z-score filter. Defaults to 20.
+- <u>signals_only (bool, optional):</u> Whether to return only the dates on which at least one
+ticker has an event. Defaults to False.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3809,9 +3976,9 @@ toolkit = Toolkit(
     end_date="2025-12-31",
 )
 
-events = toolkit.technicals.get_event_filter(threshold=2)
+events = toolkit.technicals.get_event_filter(threshold=2, signals_only=True)
 
-events[events.ne(0).any(axis=1)].tail()
+events.tail()
 ```
 
 Which returns:
@@ -4734,6 +4901,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4816,6 +4988,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4908,6 +5085,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4993,6 +5175,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5088,6 +5275,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5190,6 +5382,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5287,6 +5484,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5389,6 +5591,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5482,6 +5689,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5575,6 +5787,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>method (str, optional):</u> Options are: "standard" (the ADX), "rating" (the ADXR). Defaults to
 "standard".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5685,6 +5902,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5786,6 +6008,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5890,6 +6117,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6000,6 +6232,11 @@ values. Defaults to False.
 Stochastic RSI). Defaults to "standard".
 - <u>stochastic_window (int, optional):</u> The number of periods of RSI values whose high-low
 range gives %K. Only used when method="rsi". Defaults to 14.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6149,6 +6386,11 @@ values. Defaults to False.
 - <u>method (str, optional):</u> Options are: "absolute" (the MACD in price units), "percentage" (the
 Percentage Price Oscillator, a decimal of the long average). The volume weighted moving averages
 and `fixed` apply to the MACD only. Defaults to "absolute".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6309,6 +6551,11 @@ deviation. Only used when method="dynamic". Defaults to 10.
 method="dynamic". Defaults to 5.
 - <u>maximum_window (int, optional):</u> The longest period of the RSI. Only used when
 method="dynamic". Defaults to 30.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6459,6 +6706,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6548,6 +6800,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6629,6 +6886,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6711,6 +6973,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6823,6 +7090,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6922,6 +7194,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7011,6 +7288,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7106,6 +7388,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>method (str, optional):</u> Options are: "percentage" (the Rate of Change as a decimal), "absolute" (the
 Momentum in price units). Defaults to "percentage".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7197,6 +7484,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7292,6 +7584,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7373,6 +7670,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7485,6 +7787,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7581,6 +7888,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7693,6 +8005,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7791,6 +8108,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7896,6 +8218,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8000,6 +8327,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8104,6 +8436,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8216,6 +8553,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8333,6 +8675,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8430,6 +8777,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8540,6 +8892,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8650,6 +9007,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8743,6 +9105,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8839,6 +9206,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8928,6 +9300,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9015,6 +9392,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9100,6 +9482,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9186,6 +9573,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9272,6 +9664,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9368,6 +9765,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9452,6 +9854,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9533,6 +9940,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9623,6 +10035,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9719,6 +10136,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9818,6 +10240,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9933,6 +10360,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10288,6 +10720,11 @@ the HWMA, between 0 and 1. Only used when method="holt_winters". Defaults to 0.1
 - <u>poles (int, optional):</u> The number of poles of the SuperSmoother filter. Options are: 2 (the two-pole
 SuperSmoother), 3 (the three-pole SuperSmoother). Only used when method="super_smoother".
 Defaults to 2.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10467,6 +10904,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10583,6 +11025,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10673,6 +11120,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10774,6 +11226,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10869,6 +11326,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10964,6 +11426,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11075,6 +11542,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11190,6 +11662,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11303,6 +11780,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11418,6 +11900,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11513,6 +12000,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11633,6 +12125,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11935,6 +12432,11 @@ Defaults to "Adj Close", in which case the open, high and low prices are adjuste
 for dividends in the same way. "Close" uses the candles as traded (split-adjusted).
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -12522,6 +13024,112 @@ Which returns:
 
 ---
 
+## get_calendar_effects
+Calculate the calendar effects in every ticker's daily returns: whether returns differ by weekday, around the turn of the month or before holidays, tested with standard errors that allow for volatility clustering and autocorrelation.
+
+Each effect is a regression of the daily returns on calendar dummies, with Newey-West (1987) standard errors, as the plain t-statistics of `get_seasonality` assume independent returns of equal variance.
+
+- Day-of-week effect: the average return per weekday from a regression on a dummy per weekday, and the joint test of whether all weekdays share one average (French, 1980; Gibbons and Hess, 1981). The Monday effect, a lower return over the weekend, was strong in US stocks until the 1980s.
+- Turn-of-the-month effect: the average return of the last trading day of a month and the first three of the next against the other days (Ariel, 1987; Lakonishok and Smidt, 1988), which once held most of the month's return.
+- Pre-holiday effect: the average return of the trading day before an exchange holiday against the other days (Lakonishok and Smidt, 1988; Ariel, 1990). The holidays are read from each ticker's own dates: a day of the week it regularly trades on without trading counts as a holiday.
+
+The formula for the day-of-week effect is as follows:
+
+$$
+\text{Return}_{t} = b_{\text{Monday}} \cdot D_{\text{Monday},t} + \ldots + b_{\text{Friday}} \cdot D_{\text{Friday},t} + e_{t},\;\; \text{with } b_{d} \text{ the Average Return of weekday } d
+$$
+
+$$
+\text{Equal Means} = \frac{W}{q},\;\; \text{the Wald statistic of}\; b_{\text{Monday}} = \ldots = b_{\text{Friday}} \;\text{under the Newey-West covariance over the number of restrictions}\; q,\;\; \text{against the} \;F(q,\; n - k) \;\text{distribution}
+$$
+
+The formula for the turn-of-the-month and the pre-holiday effect is as follows:
+
+$$
+\text{Return}_{t} = a + b \cdot D_{t} + e_{t},\;\; \text{with}\;\; D_{t} = 1 \;\text{on the turn-of-the-month} \;(\text{or pre-holiday}) \;\text{days and 0 on the others}
+$$
+
+$$
+\text{Other Days} = a,\;\; \text{Turn of Month} \;(\text{or Pre-Holiday}) = a + b\;\;\text{and}\;\; \text{Difference} = b
+$$
+
+Every Test Statistic is the estimate over its Newey-West standard error with a two-sided p-value from the standard normal, apart from the F-statistic of the Equal Means row. The Newey-West covariance uses Bartlett weights over `lags` lags, by default floor(4 * (n / 100)^(2/9)) for n returns (Newey and West, 1994).
+
+**Also known as:** calendar anomalies, day of the week effect, weekend effect, Monday effect, turn of the month effect, pre-holiday effect, holiday effect.
+
+**References:**
+
+- paper | French, K.R. (1980). "Stock Returns and the Weekend Effect." Journal of Financial Economics, 8(1), 55-69.
+- paper | Gibbons, M.R. and Hess, P. (1981). "Day of the Week Effects and Asset Returns." The Journal of Business, 54(4), 579-596.
+- paper | Ariel, R.A. (1987). "A Monthly Effect in Stock Returns." Journal of Financial Economics, 18(1), 161-174.
+- paper | Lakonishok, J. and Smidt, S. (1988). "Are Seasonal Anomalies Real? A Ninety-Year Perspective." The Review of Financial Studies, 1(4), 403-425.
+- paper | Ariel, R.A. (1990). "High Stock Returns before Holidays: Existence and Evidence on Possible Causes." The Journal of Finance, 45(5), 1611-1626.
+- paper | Newey, W.K. and West, K.D. (1987). "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix." Econometrica, 55(3), 703-708.
+- library | Referenced against statsmodels' [OLS](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.html){:target="_blank"} (HAC covariance and f_test)
+
+**Args:**
+
+- <u>effect (str, optional):</u> The calendar effect to test. Options are: "day_of_week" (the day-of-week
+effect), "turn_of_month" (the turn-of-the-month effect), "pre_holiday" (the pre-holiday effect).
+Defaults to "day_of_week".
+- <u>close_column (str, optional):</u> The name of the column containing the close prices.
+Defaults to "Adj Close".
+- <u>days_before (int, optional):</u> The last trading days of a month in the turn of the month. Defaults to 1.
+- <u>days_after (int, optional):</u> The first trading days of a month in the turn of the month. Defaults to 3.
+- <u>lags (int &#124; None, optional):</u> The number of lags of the Newey-West covariance. Defaults to None, which
+uses floor(4 * (n / 100)^(2/9)) for n returns.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Toolkit.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Average Return, Standard Error, Test Statistic, p-Value and Observations, with a
+column per statistic and ticker: per weekday and an Equal Means row for the day-of-week effect, and
+for the Turn of Month (or Pre-Holiday) days, the Other Days and the Difference for the other effects.
+
+**Notes:**
+
+- The returns are the daily returns of each ticker on the days it traded. The Benchmark is included as a
+ticker; a Portfolio is left out.
+- The turn of the month needs whole months: a first month whose returns start after its first business
+day, or a last month that ends before its last business day, is left out of that effect.
+- The pre-holiday effect takes every missing regular trading day as a holiday, so a gap in a ticker's
+data counts as one too. A ticker that trades on weekends, such as a cryptocurrency, has no holidays
+and no pre-holiday effect.
+- Calendar effects are found by searching many calendars in the same data, so a p-value just below 0.05
+says little; an effect should hold in other periods and markets too.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL", "MSFT"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2000-01-01",
+    end_date="2025-12-31",
+)
+
+calendar_effects = toolkit.technicals.get_calendar_effects(effect="turn_of_month")
+
+calendar_effects.xs("AAPL", level=1, axis="columns")
+```
+
+Which returns:
+
+|               |   Average Return |   Standard Error |   Test Statistic |   p-Value |   Observations |
+|:--------------|-----------------:|-----------------:|-----------------:|----------:|---------------:|
+| Turn of Month |           0.0011 |           0.0008 |           1.4347 |    0.1514 |           1248 |
+| Other Days    |           0.0012 |           0.0003 |           4.0196 |    0.0001 |           5291 |
+| Difference    |          -0.0001 |           0.0008 |          -0.108  |    0.914  |           6539 |
+
+---
+
 ## get_relative_strength
 Calculate the relative strength of every ticker against the Benchmark and against the other tickers: which tickers outperform and by how much.
 
@@ -12552,6 +13160,11 @@ strength, in periods. Defaults to None, which uses a year of periods: 252 daily
 measure zero, so pass a longer window for yearly data).
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the Toolkit.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -12758,6 +13371,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -12865,6 +13483,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -12948,6 +13571,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13055,6 +13683,11 @@ combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
 - <u>method (str, optional):</u> Options are: "standard" (the ATR), "normalized" (the NATR, a decimal of the
 close), "day_range" (the Average Day Range). Defaults to "standard".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13154,6 +13787,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13286,6 +13924,11 @@ Maximizer, PMax). Defaults to "standard".
 - <u>atr_window (int, optional):</u> The number of periods of the Average True Range of the
 Profit Maximizer. Only used when method="profit_maximizer". Defaults to 10, as
 defined by Ozbilgic.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13391,6 +14034,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13511,6 +14159,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13615,6 +14268,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13800,6 +14458,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13901,6 +14564,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -13998,6 +14666,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -14093,6 +14766,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -14191,6 +14869,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -14271,6 +14954,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -14354,6 +15042,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -14461,6 +15154,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -14558,6 +15256,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -14654,6 +15357,11 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none

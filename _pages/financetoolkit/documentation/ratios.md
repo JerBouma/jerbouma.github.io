@@ -296,6 +296,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -371,6 +376,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -447,6 +457,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -525,6 +540,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -601,6 +621,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -674,6 +699,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -750,6 +780,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -830,6 +865,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -901,6 +941,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -975,6 +1020,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1045,6 +1095,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1118,6 +1173,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1191,6 +1251,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1264,6 +1329,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1337,6 +1407,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1408,6 +1483,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1483,6 +1563,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1559,6 +1644,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1632,6 +1722,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1706,6 +1801,11 @@ statement items) over. E.g. 4 with quarterly data gives the trailing twelve
 months (TTM) and 3 with annual data a three-year cumulative figure. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1778,6 +1878,11 @@ items) over. E.g. 4 with quarterly data gives the trailing twelve months (TTM)
 and 3 with annual data a three-year cumulative figure. The window counts
 calendar periods, so a period without a report makes it NaN. Defaults to None,
 which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1854,6 +1959,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1930,6 +2040,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2004,6 +2119,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2084,6 +2204,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2163,6 +2288,11 @@ items) over. E.g. 4 with quarterly data gives the trailing twelve months (TTM)
 and 3 with annual data a three-year cumulative figure. The window counts
 calendar periods, so a period without a report makes it NaN. Defaults to None,
 which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2241,6 +2371,11 @@ over. E.g. 3 with annual data gives the growth over three years. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults
 to None, which uses a year: 4 quarters with quarterly data and 1 year with
 annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2321,6 +2456,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2466,6 +2606,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2539,6 +2684,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2610,6 +2760,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2681,6 +2836,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2753,6 +2913,11 @@ stays that at the end of the last period. E.g. 4 with quarterly data gives the t
 months (TTM) and 3 with annual data a three-year cumulative figure. The window counts calendar
 periods, so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2824,6 +2989,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2897,6 +3067,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses the trailing twelve months (4 quarters) with quarterly
 data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2966,6 +3141,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3126,6 +3306,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3199,6 +3384,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3270,6 +3460,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3341,6 +3536,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3413,6 +3613,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3485,6 +3690,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3556,6 +3766,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3629,6 +3844,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3704,6 +3924,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3780,6 +4005,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3856,6 +4086,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -3934,6 +4169,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4007,6 +4247,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4110,6 +4355,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4218,6 +4468,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4324,6 +4579,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4404,6 +4664,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4475,6 +4740,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4548,6 +4818,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4618,6 +4893,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4686,6 +4966,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4757,6 +5042,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4826,6 +5116,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4899,6 +5194,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -4971,6 +5271,11 @@ sold over; the total assets stay those at the end of the last period. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses the trailing twelve months (4 quarters) with quarterly data and
 single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5050,6 +5355,11 @@ over; the book equity stays that at the end of the last period. The window count
 calendar periods, so a period without a report makes it NaN. Defaults to None,
 which uses the trailing twelve months (4 quarters) with quarterly data and single
 years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5126,6 +5436,11 @@ which is also the number of periods the balance changes span and the number of
 periods the total assets are taken before. The window counts calendar periods, so a
 period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5209,6 +5524,11 @@ with annual data a three-year cumulative figure. The window counts calendar
 periods, so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data) against
 the average of the opening and closing invested capital.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5282,6 +5602,11 @@ statement items) over. E.g. 4 with quarterly data gives the trailing twelve
 months (TTM) and 3 with annual data a three-year cumulative figure. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5354,6 +5679,11 @@ statement items) over. E.g. 4 with quarterly data gives the trailing twelve
 months (TTM) and 3 with annual data a three-year cumulative figure. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5426,6 +5756,11 @@ flow from operations over. The window counts calendar periods, so a period
 without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual
 data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5584,6 +5919,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5651,6 +5991,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5724,6 +6069,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5795,6 +6145,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5868,6 +6223,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses single-period flows (per quarter and not annualized
 with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -5939,6 +6299,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6015,6 +6380,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6086,6 +6456,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses the trailing twelve months (4 quarters) with quarterly
 data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6155,6 +6530,11 @@ values. Defaults to False.
 equity over. E.g. 4 with quarterly data averages the last four quarter ends. The
 window counts calendar periods, so a period without a report makes it NaN. Defaults
 to None, which uses the balances at the end of each period.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6224,6 +6604,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses the trailing twelve months (4 quarters) with quarterly
 data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6293,6 +6678,11 @@ trailing twelve months (TTM) and 3 with annual data a three-year cumulative figu
 The window counts calendar periods, so a period without a report makes it NaN.
 Defaults to None, which uses the trailing twelve months (4 quarters) with quarterly
 data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6362,6 +6752,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6431,6 +6826,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6500,6 +6900,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6571,6 +6976,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6644,6 +7054,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6720,6 +7135,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6790,6 +7210,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6864,6 +7289,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6934,6 +7364,11 @@ statement items) over. E.g. 4 with quarterly data gives the trailing twelve
 months (TTM) and 3 with annual data a three-year cumulative figure. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7006,6 +7441,11 @@ statement items) over. E.g. 4 with quarterly data gives the trailing twelve
 months (TTM) and 3 with annual data a three-year cumulative figure. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7078,6 +7518,11 @@ statement items) over. E.g. 4 with quarterly data gives the trailing twelve
 months (TTM) and 3 with annual data a three-year cumulative figure. The window
 counts calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7153,6 +7598,11 @@ values. Defaults to False.
 stays that at the end of the last period. The window counts calendar periods, so
 a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7229,6 +7679,11 @@ values. Defaults to False.
 stays that at the end of the last period. The window counts calendar periods, so
 a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7301,6 +7756,11 @@ values. Defaults to False.
 changes are compared, e.g. 4 with quarterly data compares trailing twelve months
 with those a year earlier. The window counts calendar periods, so a period
 without a report makes it NaN. Defaults to None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7374,6 +7834,11 @@ values. Defaults to False.
 changes are compared, e.g. 4 with quarterly data compares trailing twelve months
 with those a year earlier. The window counts calendar periods, so a period
 without a report makes it NaN. Defaults to None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7445,6 +7910,11 @@ values. Defaults to False.
 changes are compared, e.g. 4 with quarterly data compares trailing twelve months
 with those a year earlier. The window counts calendar periods, so a period
 without a report makes it NaN. Defaults to None, which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7617,6 +8087,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7687,6 +8162,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7767,6 +8247,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7858,6 +8343,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -7931,6 +8421,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8001,6 +8496,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8073,6 +8573,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8146,6 +8651,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8211,6 +8721,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8285,6 +8800,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8356,6 +8876,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8430,6 +8955,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8503,6 +9033,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8578,6 +9113,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8655,6 +9195,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8736,6 +9281,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8819,6 +9369,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8895,6 +9450,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -8971,6 +9531,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9047,6 +9612,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9123,6 +9693,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9202,6 +9777,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9271,6 +9851,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9339,6 +9924,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9408,6 +9998,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9479,6 +10074,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9546,6 +10146,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9617,6 +10222,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9685,6 +10295,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9751,6 +10366,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9813,6 +10433,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9877,6 +10502,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -9952,6 +10582,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10039,6 +10674,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10108,6 +10748,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10174,6 +10819,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10246,6 +10896,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses the trailing
 twelve months (4 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10319,6 +10974,11 @@ period ends. E.g. 4 with quarterly data gives the trailing twelve months (TTM) a
 with annual data a three-year cumulative figure. The window counts calendar periods,
 so a period without a report makes it NaN. Defaults to None, which uses
 single-period flows (per quarter and not annualized with quarterly data).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10391,6 +11051,11 @@ items) over. E.g. 4 with quarterly data gives the trailing twelve months (TTM)
 and 3 with annual data a three-year cumulative figure. The window counts
 calendar periods, so a period without a report makes it NaN. Defaults to None,
 which uses single-period flows.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10467,6 +11132,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10544,6 +11214,11 @@ the lag (e.g. lag=5 for the five-year CAGR) instead of the total change. Default
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10619,6 +11294,11 @@ E.g. 5 with annual data gives the five-year issuance. The window counts
 calendar periods, so a period without a report makes it NaN. Defaults to
 None, which uses a year: 4 quarters with quarterly data and 1 year with
 annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10696,6 +11376,11 @@ values. Defaults to False.
 data gives the issuance over a year. The window counts calendar periods, so a
 period without a report makes it NaN. Defaults to None, which uses five
 years: 20 quarters with quarterly data and 5 years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -10779,6 +11464,11 @@ items over, with the total assets averaged over the start and the end of that
 window. The window counts calendar periods, so a period without a report
 makes it NaN. Defaults to None, which uses the trailing twelve months (4
 quarters) with quarterly data and single years with annual data.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), before growth. A window needs that many periods
+of history, so the first periods can be empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -11001,6 +11691,143 @@ Which returns:
 | ('get_price_to_earnings_ratio', '12 Months') |    0.0513 |                  0.2917 |                 0.1758 |        1.8271 |    0.0705 |       -0.6639 |        0.1266 |           0.5741 |            108 |             0.0852 |            -0.0921 | 0.5705 |              0.0872 |                 0.9499 |
 | ('get_price_to_book_ratio', '12 Months')     |    0.123  |                  0.3142 |                 0.3916 |        4.0697 |    0.0001 |       -0.25   |       -0.4529 |           0.6759 |            108 |             0.1688 |            -0.0322 | 0.2882 |              0.0301 |                 0.989  |
 | ('get_return_on_equity', '12 Months')        |    0.0356 |                  0.3525 |                 0.1009 |        1.0093 |    0.3153 |        0.3158 |       -0.1381 |           0.49   |            100 |             0.0194 |            -0.0313 | 0.1369 |              0.0494 |                 0.9665 |
+
+---
+
+## get_factor_portfolios
+Calculate the returns of portfolios sorted on a ratio: how the tickers with the lowest values of the ratio performed against those with the highest, period by period, as in the portfolio sorts of Fama and French.
+
+At the end of every rebalancing period the tickers are sorted into quantiles of the ratio by percentile breakpoints, held over the following holding_period periods and weighted equally or by their market cap. The Top Minus Bottom spread is long the highest quantile and short the lowest, so a ratio whose low values do better (such as a low P/E) gives a negative spread. Next to the returns per period, detail gives whether the spread differs from zero (Newey-West t-statistic) with its Sharpe ratio, whether the returns rise or fall across every quantile (Patton and Timmermann's monotonic relation test), the turnover of each quantile and the weights of the tickers.
+
+The formula is as follows:
+
+$$
+\text{Breakpoints:}\;\; \text{the} \;\frac{1}{n},\; \ldots,\; \frac{n - 1}{n \;\text{percentiles of the ratio of the tickers at the end of period}\; s}
+$$
+
+$$
+\text{Equal weight:}\;\; w(i,\; t) = \frac{1}{N(q,\; t)};\;\; \text{value weight:}\;\; w(i,\; t) = \frac{\operatorname{ME}(i,\; t - 1)}{\Sigma_{j} \;\text{ME}(j,\; t - 1)}
+$$
+
+$$
+R(q,\; t) = \Sigma_{i} w(i,\; t) \cdot R(i,\; t) \;\text{over the tickers}\; i \;\text{in quantile}\; q,\;\; \text{for the periods } t \text{ after } s \text{ up to the next rebalancing}
+$$
+
+$$
+\text{Top Minus Bottom}(t) = R(n,\; t) - R(1,\; t)
+$$
+
+$$
+\text{t-Statistic} = \frac{\text{mean}}{\sqrt{\frac{S}{T}}},\;\; \text{with } S \text{ the Newey-West long-run variance (Bartlett weights)}
+$$
+
+$$
+\text{Sharpe Ratio} = \frac{\text{mean}}{\text{standard deviation}} \cdot \sqrt{\text{periods per year}}
+$$
+
+$$
+\text{Monotonic relation test:}\;\; J = \min_{k} (\text{mean} \;R(k + 1) - \text{mean} \;R(k)),\;\; \text{its p-value from a stationary bootstrap}
+$$
+
+$$
+\operatorname{Turnover}(q,\; t) = \frac{1}{2} \cdot \Sigma_{i} \left|w(i,\; t) - \tilde{w}(i,\; t - 1)\right|,\;\; \text{with } w \text{̃ the previous weights drifted by the returns}
+$$
+
+The ratios are calculated daily from the closing price where they can be (daily values) and otherwise per statement period. Statement figures apply from the end of each fiscal period, or with point-in-time data from the day they were filed, and the ratio at the end of a period sorts the returns of the periods after it, so no return uses figures that were not known yet. The returns use the dividend and split adjusted close, the market caps the traded close at the end of the previous period. A ticker without a ratio is left out of that sort, and one without a return out of that period.
+
+**References:**
+
+- paper | Fama, E.F. and French, K.R. (1992). "The Cross-Section of Expected Stock Returns." Journal of Finance, 47(2), 427-465, for the sorts.
+- paper | Fama, E.F. and French, K.R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56, for the value weights and the long-short spread.
+- paper | Jegadeesh, N. and Titman, S. (1993). "Returns to Buying Winners and Selling Losers: Implications for Stock Market Efficiency." Journal of Finance, 48(1), 65-91, for the holding periods.
+- paper | Newey, W.K. and West, K.D. (1987). "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix." Econometrica, 55(3), 703-708.
+- paper | Patton, A.J. and Timmermann, A. (2010). "Monotonicity in Asset Returns: New Tests with Applications to the Term Structure, the CAPM, and Portfolio Sorts." Journal of Financial Economics, 98(3), 605-625.
+- paper | DeMiguel, V., Garlappi, L. and Uppal, R. (2009). "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?" Review of Financial Studies, 22(5), 1915-1953, for the turnover.
+- library | Referenced against statsmodels' [OLS with HAC covariance](https://www.statsmodels.org/stable/generated/statsmodels.stats.sandwich_covariance.cov_hac.html){:target="_blank"}
+- library | Shares similar logic as alphalens' [quantize_factor](https://github.com/stefan-jansen/alphalens-reloaded/blob/v0.4.4/src/alphalens/utils.py#L91){:target="_blank"}
+- library | Shares similar logic as alphalens' [mean_return_by_quantile](https://github.com/stefan-jansen/alphalens-reloaded/blob/v0.4.4/src/alphalens/performance.py#L461){:target="_blank"}
+- library | Shares similar logic as alphalens' [quantile_turnover](https://github.com/stefan-jansen/alphalens-reloaded/blob/v0.4.4/src/alphalens/performance.py#L575){:target="_blank"}
+- library | Shares similar logic as arch's [StationaryBootstrap](https://bashtage.github.io/arch/bootstrap/generated/arch.bootstrap.StationaryBootstrap.html){:target="_blank"}
+
+**Args:**
+
+- <u>metric (str, optional):</u> The ratio method to sort on, e.g. "get_price_to_book_ratio". Defaults to
+"get_price_to_earnings_ratio".
+- <u>period (str, optional):</u> The frequency of the returns and of the sorts. Options are: "weekly" (weekly
+returns), "monthly" (monthly returns), "quarterly" (quarterly returns), "yearly" (yearly returns).
+Defaults to "monthly".
+- <u>quantiles (int &#124; None, optional):</u> The number of quantile portfolios, at most the number of tickers.
+Defaults to None, which uses 5 or the number of tickers when there are fewer.
+- <u>weighting (str, optional):</u> How the tickers within a quantile are weighted. Options are: "equal"
+(equally, rebalanced every period), "value" (by market cap at the end of the previous period).
+Defaults to "equal".
+- <u>holding_period (int, optional):</u> The number of periods a sort is held before the next, e.g. 12 with
+monthly returns for yearly rebalancing. Defaults to 1.
+- <u>detail (str &#124; None, optional):</u> Returns another part instead of the returns per period. Options are:
+"statistics" (the mean return, Newey-West t-statistic, p-value, Sharpe ratio and mean turnover of
+each quantile and the spread), "monotonicity" (the monotonic relation tests and the Spearman rank
+correlation of the quantiles' mean returns), "turnover" (the turnover per period and quantile),
+"weights" (the weight per period, quantile and ticker). Defaults to None.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None,
+which uses the Toolkit's rounding.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+**kwargs: Parameters passed to the ratio, e.g. trailing=4 or diluted=False.
+
+**Returns:**
+
+pd.DataFrame: The return of "Quantile 1" (the lowest values of the ratio) to "Quantile n" and the "Top
+Minus Bottom" spread per period, or with detail that part.
+
+**Notes:**
+
+- The cross-section is the tickers of the Toolkit, so quantiles of a handful of tickers hold one or two
+companies each; twenty or more tickers give portfolios that say more about the ratio than about
+single companies.
+- A period in which fewer tickers have a ratio than there are quantiles has no portfolios, and equal
+values share a quantile, which can leave another quantile empty in that period.
+- The breakpoints come from the Toolkit's tickers, where Fama and French use those of the NYSE.
+- The Sharpe ratio of the quantiles is that of their returns, not of their returns over the risk-free
+rate; the spread is an excess return by construction.
+- get_factor_analysis gives the information coefficient and the forward returns of every period over
+several horizons; these are the returns of one portfolio per quantile held from one rebalancing to
+the next, as in a backtest.
+
+Also known as: portfolio sorts, quantile portfolios, characteristic-sorted portfolios, long-short spread,
+factor mimicking portfolio
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "JPM", "JNJ",
+     "XOM", "PG", "KO", "WMT", "V", "UNH", "HD", "CVX"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2016-01-01",
+    end_date="2025-12-31",
+)
+
+toolkit.ratios.get_factor_portfolios(
+    "get_price_to_book_ratio",
+    quantiles=4,
+    detail="statistics",
+    show_columns=["Annualized Mean Return", "t-Statistic", "P-Value", "Sharpe Ratio", "Mean Turnover"],
+)
+```
+
+Which returns:
+
+|                  |   Annualized Mean Return |   t-Statistic |   P-Value |   Sharpe Ratio |   Mean Turnover |
+|:-----------------|-------------------------:|--------------:|----------:|---------------:|----------------:|
+| Quantile 1       |                   0.1856 |        3.6939 |    0.0002 |         0.9679 |          0.0635 |
+| Quantile 2       |                   0.1898 |        4.566  |    0      |         1.2321 |          0.1222 |
+| Quantile 3       |                   0.1967 |        5.0153 |    0      |         1.1672 |          0.1507 |
+| Quantile 4       |                   0.2886 |        4.1601 |    0      |         1.2925 |          0.0793 |
+| Top Minus Bottom |                   0.1031 |        1.3506 |    0.1768 |         0.4708 |        nan      |
 
 ---
 

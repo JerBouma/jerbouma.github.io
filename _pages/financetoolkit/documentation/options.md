@@ -130,7 +130,7 @@ This will return the following Greeks per Strike Price and Expiration Date:
 
 For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, it takes the dividend yield of the first date that has one.
+By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
 
 **Args:**
 
@@ -232,7 +232,7 @@ This will return the following Greeks per Strike Price and Expiration Date:
 
 For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, it takes the dividend yield of the first date that has one.
+By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
 
 **Args:**
 
@@ -524,7 +524,7 @@ Which returns:
 ---
 
 ## get_vega
-Calculate the vega of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the volatility of the underlying asset.
+Calculate the vega of an option based on the Black Scholes Model: how much the option value changes for a one percentage point change in the volatility of the underlying asset.
 
 The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The vega is the rate of change of the option price with respect to the volatility of the underlying asset.
 
@@ -1080,7 +1080,7 @@ This will return the following Greeks per Strike Price and Expiration Date:
 
 For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, it takes the dividend yield of the first date that has one.
+By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
 
 **Args:**
 
@@ -1998,7 +1998,7 @@ This will return the following Greeks per Strike Price and Expiration Date:
 
 For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, it takes the dividend yield of the first date that has one.
+By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
 
 **Args:**
 
@@ -2608,13 +2608,17 @@ Call, Put and Net Gamma Exposure per ticker and strike.
 
 - The assumption about who holds which side is the main uncertainty: when
 investors sell calls (covered calls) the sign of that part flips.
-- Gamma uses each option's own implied volatility (Black-Scholes).
+- Gamma uses each option's own implied volatility, solved from its mid price with the
+Black-Scholes formula as get_implied_volatility does, so the exposure agrees with
+get_implied_volatility of the same chain. Where the price admits no solution (no
+quote, or a price outside the no-arbitrage bounds) the implied volatility Yahoo
+Finance quotes is used.
 - The stock price is the price of the underlying quoted with the live option chain
 (Yahoo Finance's regular market price), so both come from the same moment; when
 the chain quotes none, the traded Close of the last historical date is used. The
-risk free rate and dividend yield come from the historical data as well, so
-leave end_date at today: a warning is logged when the history ends more than 5
-days before today.
+implied volatilities and the gamma use the risk free rate and the dividend yield of
+the last historical date (both continuously compounded), so leave end_date at
+today: a warning is logged when the history ends more than 5 days before today.
 
 **As an example:**
 
@@ -2630,8 +2634,8 @@ Which returns:
 
 |      |   Stock Price |   Call Gamma Exposure |   Put Gamma Exposure |   Net Gamma Exposure |   Gamma Flip Point |
 |:-----|--------------:|----------------------:|---------------------:|---------------------:|-------------------:|
-| QQQ  |        661.75 |           1.57107e+09 |         -4.27908e+09 |         -2.708e+09   |            689.003 |
-| AAPL |        352.78 |           1.02921e+09 |         -6.02256e+08 |          4.26958e+08 |            346.506 |
+| QQQ  |        650.99 |           2.14996e+09 |         -2.08893e+09 |          6.10351e+07 |            650.208 |
+| AAPL |        358.54 |           3.62448e+08 |         -1.84064e+08 |          1.78383e+08 |            352.148 |
 
 ---
 
@@ -2695,23 +2699,28 @@ Which returns:
 ---
 
 ## get_volatility_skew
-Calculate the volatility skew of every expiry: how much more the market pays for downside than for upside protection, from the 25-delta options, the standard way to compare skew across underlyings and dates:
+Calculate the volatility skew of every expiry: how much more the market pays for downside than for upside protection (the risk reversal) and how much both tails cost relative to the centre (the butterfly), from the 25-delta and 10-delta options, the standard way to compare skew across underlyings and dates.
+
+The formula for each delta Δ (25 for 0.25) is as follows:
 
 $$
-\text{25-Delta} \;\text{Risk Reversal} = \operatorname{IV}(\text{25-delta} \;\text{call}) - \operatorname{IV}(\text{25-delta} \;\text{put})
+\text{Delta-Delta Risk Reversal} = \operatorname{IV}(\text{Delta-delta call}) - \operatorname{IV}(\text{Delta-delta put})
 $$
 
 $$
-\text{25-Delta} \;\text{Butterfly} = \frac{\operatorname{IV}(\text{25-delta} \;\text{call}) + \operatorname{IV}(\text{25-delta} \;\text{put})}{2} - \text{ATM IV}
+\text{Delta-Delta Butterfly} = \frac{\operatorname{IV}(\text{Delta-delta call}) + \operatorname{IV}(\text{Delta-delta put})}{2} - \text{ATM IV}
 $$
 
-For equities the risk reversal is usually negative: out-of-the-money puts are dearer than calls because investors pay for crash protection. A more negative risk reversal means more fear of a fall; the butterfly measures how much both tails cost relative to the centre. The deltas follow from each option's implied volatility, and the volatility at exactly 25 delta is interpolated.
+For equities the risk reversal is usually negative: out-of-the-money puts are dearer than calls because investors pay for crash protection. A more negative risk reversal means more fear of a fall; the butterfly measures how much both tails cost relative to the centre. The 10-delta options lie further in the tails, so their risk reversal and butterfly show the price of crash and tail protection that the 25-delta options only partly reflect.
 
-**Also known as:** risk reversal, volatility smile, skew, butterfly spread volatility.
+The implied volatility of each option is solved from its mid price with the Black-Scholes formula, the continuously compounded risk free rate and dividend yield, as get_implied_volatility does, so the skew agrees with get_implied_volatility of the same chain. Where the price admits no solution (no quote, or a price outside the no-arbitrage bounds) the implied volatility Yahoo Finance quotes is used. The delta of each option is its Black-Scholes spot delta, $$e^{- \text{qT}} N (d_{1})$$ for a call and $$- e^{- \text{qT}}$$ N(-d1) for a put, from that implied volatility, and the volatility at exactly the delta is interpolated linearly in delta between the quoted strikes around it (not from a fitted smile). The at-the-money volatility is that of calls and puts interpolated at the stock price and averaged.
+
+**Also known as:** risk reversal, volatility smile, skew, butterfly spread volatility, 25-delta skew, 10-delta skew, smile strangle.
 
 **References:**
 
 - paper | Gatheral, J. (2006). "The Volatility Surface: A Practitioner's Guide." Wiley.
+- paper | Clark, I. J. (2011). "Foreign Exchange Option Pricing: A Practitioner's Guide." Wiley.
 
 **Args:**
 
@@ -2719,6 +2728,8 @@ For equities the risk reversal is usually negative: out-of-the-money puts are de
 None, the nearest `number_of_expirations` expiries.
 - <u>number_of_expirations (int, optional):</u> The number of nearest expiries to use when
 no dates are given, at least 1. Defaults to 6.
+- <u>deltas (list[float] &#124; None, optional):</u> The absolute deltas of the wings, each
+between 0 and 0.5. Defaults to None, which uses 0.25 and 0.10.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the Toolkit's rounding.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -2728,18 +2739,21 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame: Per ticker and expiry the Days to Expiration, the 25-Delta Put,
-At-the-Money and 25-Delta Call Volatility, the 25-Delta Risk Reversal and the
-25-Delta Butterfly.
+pd.DataFrame: Per ticker and expiry the Days to Expiration, per delta the Put
+Volatility, the At-the-Money Volatility, per delta the Call Volatility, and per
+delta the Risk Reversal and Butterfly (decimals), such as "25-Delta Risk
+Reversal" and "10-Delta Butterfly".
 
 **Notes:**
 
 - The stock price is the price of the underlying quoted with the live option chain
 (Yahoo Finance's regular market price), so both come from the same moment; when
 the chain quotes none, the traded Close of the last historical date is used. The
-risk free rate and dividend yield come from the historical data as well, so
-leave end_date at today: a warning is logged when the history ends more than 5
-days before today.
+implied volatilities and the deltas use the risk free rate and the dividend yield
+of the last historical date (both continuously compounded), so leave end_date at
+today: a warning is logged when the history ends more than 5 days before today.
+- A delta that the quoted strikes of an expiry do not reach (often 10 delta on the
+nearest expiries, which list few far out-of-the-money strikes) is NaN.
 
 **As an example:**
 
@@ -2748,19 +2762,22 @@ from financetoolkit import Toolkit
 
 toolkit = Toolkit(["QQQ", "AAPL"], api_key="FINANCIAL_MODELING_PREP_KEY")
 
-toolkit.options.get_volatility_skew(number_of_expirations=3)
+toolkit.options.get_volatility_skew(
+    number_of_expirations=3,
+    show_columns=["At-the-Money Volatility", "25-Delta Risk Reversal", "10-Delta Risk Reversal"],
+)
 ```
 
 Which returns:
 
-|                        |   Days to Expiration |   25-Delta Put Volatility |   At-the-Money Volatility |   25-Delta Call Volatility |   25-Delta Risk Reversal |   25-Delta Butterfly |
-|:-----------------------|---------------------:|--------------------------:|--------------------------:|---------------------------:|-------------------------:|---------------------:|
-| ('QQQ', '2026-11-17')  |                    1 |                    0.4167 |                    0.3999 |                     0.3738 |                  -0.0429 |              -0.0047 |
-| ('QQQ', '2026-11-18')  |                    2 |                    0.4336 |                    0.4161 |                     0.3949 |                  -0.0387 |              -0.0019 |
-| ('QQQ', '2026-11-19')  |                    3 |                    0.4302 |                    0.4128 |                     0.3904 |                  -0.0398 |              -0.0025 |
-| ('AAPL', '2026-11-18') |                    2 |                    0.3172 |                    0.2889 |                     0.2724 |                  -0.0448 |               0.0059 |
-| ('AAPL', '2026-11-20') |                    4 |                    0.3142 |                    0.2983 |                     0.2728 |                  -0.0414 |              -0.0048 |
-| ('AAPL', '2026-11-23') |                    7 |                    0.27   |                    0.2516 |                     0.2324 |                  -0.0376 |              -0.0004 |
+|                        |   At-the-Money Volatility |   25-Delta Risk Reversal |   10-Delta Risk Reversal |
+|:-----------------------|--------------------------:|-------------------------:|-------------------------:|
+| ('QQQ', '2026-11-30')  |                    0.2501 |                  -0.0919 |                  -0.1139 |
+| ('QQQ', '2026-12-01')  |                    0.2889 |                  -0.0956 |                  -0.1337 |
+| ('QQQ', '2026-12-02')  |                    0.3073 |                  -0.1022 |                  -0.1542 |
+| ('AAPL', '2026-11-30') |                    0.1668 |                  -0.0298 |                  -0.0572 |
+| ('AAPL', '2026-12-02') |                    0.2059 |                  -0.0417 |                  -0.0913 |
+| ('AAPL', '2026-12-04') |                    0.2215 |                  -0.0472 |                  -0.101  |
 
 ---
 
@@ -3319,7 +3336,7 @@ Calculate the realized profit and loss of selling a European option on each tick
 The option is sold at its Black-Scholes value, the hedge holds its delta in shares, pays a proportional cost on every trade, receives the dividends on the shares held and keeps the rest in cash at the risk free rate:
 
 $$
-\text{Option Value} = \text{Black-Scholes value at the volatility}\; \sigma \;\text{on the start date}
+\text{Option Value} = \text{Black-Scholes value at the volatility}\; \sigma \;\text{on the sale date}
 $$
 
 $$
@@ -3344,15 +3361,15 @@ The profit and loss shows what the volatility the option was sold at earned agai
 
 - <u>days (int, optional):</u> The trading days from the sale to expiration, at least 1. Defaults to 63,
 about three months.
-- <u>start_date (str &#124; None, optional):</u> The date the option is sold, or the last
+- <u>sale_date (str &#124; None, optional):</u> The date the option is sold, or the last
 trading day before it. Defaults to None, `days` trading days before the end
 of the historical data, so the option expires on its last date.
 - <u>moneyness (float, optional):</u> The strike as a fraction of the stock price on the
-start date. Defaults to 1.0, at the money.
+sale date. Defaults to 1.0, at the money.
 - <u>volatility (float &#124; None, optional):</u> The volatility the option is sold and hedged
 at, such as an implied volatility, for every ticker, 0 or above (at 0 the option
 is sold at its discounted intrinsic value and the delta is 0 or 1). Defaults to
-None, the volatility of the year of daily returns up to the start date, which is
+None, the volatility of the year of daily returns up to the sale date, which is
 known on that date.
 - <u>put_option (bool, optional):</u> Whether the option is a put. Defaults to False.
 - <u>transaction_cost (float, optional):</u> The cost of a trade as a fraction of its value
@@ -3370,7 +3387,7 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: Per ticker the Start Date, Expiration Date, Stock Price, Strike Price,
 Volatility, Realized Volatility, Option Value, Payoff, Transaction Costs and Profit
-and Loss. The costs and the profit and loss are discounted to the start date.
+and Loss. The costs and the profit and loss are discounted to the sale date.
 
 **Raises:**
 
@@ -3384,7 +3401,7 @@ volatility, so the option's time value and the variance the stock realizes count
 the same days.
 - The stock follows the traded Close and the hedge receives the cash dividends on
 their ex-dates; the option is valued with the trailing dividend yield and the risk
-free rate on the start date, both continuously compounded.
+free rate on the sale date, both continuously compounded.
 - At expiration the hedge moves to the position the option settles with (one share
 for a call in the money, none out of the money), and that trade pays the cost as
 well, as for physical settlement.
@@ -3401,7 +3418,7 @@ toolkit = Toolkit(
 )
 
 toolkit.options.get_delta_hedging_backtest(
-    start_date="2025-06-02",
+    sale_date="2025-06-02",
     transaction_cost=0.0005,
     show_columns=["Volatility", "Realized Volatility", "Option Value", "Payoff", "Transaction Costs", "Profit and Loss"],
 )
@@ -3772,7 +3789,7 @@ The Black Scholes Model is based on several assumptions, including the following
 - The risk-free rate and volatility of the underlying stock are known and constant.
 - The returns on the underlying stock are normally distributed.
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, it takes the dividend yield of the first date that has one.
+By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
 
 The formulas are as follows:
 
@@ -3903,7 +3920,7 @@ The tree of Cox, Ross and Rubinstein (1979) is the default. The variants choose 
 
 The Leisen-Reimer and exact inversion trees need an odd number of time steps; an even number is raised by one (the default of 10 becomes 11).
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, it takes the dividend yield of the first date that has one.
+By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
 
 The formulas are as follows:
 
@@ -4078,7 +4095,7 @@ Simulate the Stock Price based on the Binomial Model: the prices each ticker can
 
 The binomial model is a mathematical model used to estimate the price of European and American style options. It creates a binomial tree of price paths for the underlying asset based on the stock price, its volatility and the time to expiration: each step multiplies the price by $$u = e^{\sigma \cdot \sqrt{\Delta t}}$$ or by $$d = 1 / u$$. The stock price is then simulated based on these up and down movements.
 
-By default the most recent stock price is used, you can alter this by changing the start date. The volatility is the annualized standard deviation of the daily returns over the year before that date, so an earlier start date only uses what was known on that date.
+By default the most recent stock price is used, you can alter this by changing the start date. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day), so an earlier start date only uses what was known on that date.
 
 The formulas are as follows:
 
@@ -5574,7 +5591,6 @@ Which returns:
 |            200 |      11.6939 |      20.9915 |      28.6406 |
 |            205 |       8.9622 |      17.694  |      25.0864 |
 |            210 |       6.7797 |      14.8381 |      21.9116 |
-TABLE_LOOKBACK
 
 ---
 
@@ -5719,7 +5735,6 @@ Which returns:
 |:---------|-------------:|-------------:|-------------:|-------------:|
 | TSLA     |       0.4951 |       0.0223 |       0.0004 |       0      |
 | KO       |       0.9991 |       0.9028 |       0.6768 |       0.4958 |
-TABLE_TOUCH
 
 ---
 

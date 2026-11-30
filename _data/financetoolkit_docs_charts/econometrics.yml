@@ -648,3 +648,41 @@ get_z_score:
   format: ratio
   title: Z-Score
   subtitle: Distance of the share price from its 30-day mean, in standard deviations
+
+get_connectedness:
+  chart: tabs
+  title: Diebold-Yilmaz Connectedness
+  tabs:
+    - label: Spillover Table
+      chart: heatmap
+      rows: [AAPL, MSFT, JPM, XOM]
+      columns: [AAPL, MSFT, JPM, XOM]
+      format: percent
+      min: 0
+      max: 1
+      scale: sequential
+      subtitle: Share of each row's forecast error variance that comes from shocks to each column
+    - label: Net
+      chart: hbar
+      transpose: true
+      rows: [AAPL, MSFT, JPM, XOM]
+      columns: [Net]
+      format: percent
+      sort: desc
+      subtitle: Spillovers given to the others minus those received; positive is a transmitter of shocks
+
+get_rolling_connectedness:
+  chart: tabs
+  title: Rolling Diebold-Yilmaz Connectedness
+  tabs:
+    - label: Total
+      chart: line
+      columns: [Total]
+      format: percent
+      subtitle: Average share of forecast error variance that comes from the other tickers, 200-day windows
+    - label: Net per Ticker
+      chart: line
+      columns: [AAPL, MSFT, JPM, XOM]
+      levels: [0]
+      format: percent
+      subtitle: Spillovers given minus received; above zero a ticker transmits shocks

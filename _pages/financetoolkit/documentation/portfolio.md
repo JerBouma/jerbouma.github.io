@@ -430,6 +430,11 @@ The resulting overview includes information about the positions, such as the val
 
 - <u>rounding (int &#124; None, optional):</u> An optional integer specifying the number of decimal places to round the data.
 If None, the default rounding precision is used. Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -496,10 +501,10 @@ The following columns are included:
 - Return: The total return on the capital deployed, i.e. Return Value divided by Invested. This covers realized and unrealized results and the dividends together and is NaN when nothing was invested. The "Portfolio" row divides by the capital contributed to the portfolio instead: the peak of the cumulative net contribution, i.e. every buy plus the costs minus the sale proceeds and the dividends received up to that date, summed over the assets per date. The buys of a rebalancing are paid for by the sells and dividends of the portfolio itself, so a portfolio that invests 10,000 once has 10,000 of capital however often it is rebalanced, while its "Invested" adds up every rebalancing buy. A portfolio of buys has its "Invested" as its capital, less the part of a later buy that a dividend received before it paid for.
 - Return Value: The absolute profit or loss, i.e. Latest Value plus all sale proceeds plus Dividends minus Invested. This equals realized PnL plus unrealized PnL plus dividends minus the transaction costs, where the realized PnL is the figure reported by get_transactions_overview.
 - Benchmark Return: The return the identical cash flows would have produced in the benchmark. Every transaction buys or sells benchmark units at the benchmark's closing price for the exact cash amount of that transaction on that date, so the comparison is matched in money rather than in share count, and the benchmark's dividends are received as cash as well. The "Portfolio" row divides by the same capital as its Return, so its Alpha compares like with like.
-- Volatility: The annualized volatility of the asset's daily returns over the most recent 252 trading days. For the aggregated "Portfolio" row, this is derived from the full covariance matrix of the underlying asset returns over the same days ($$\operatorname{Var}_{p} = w^{T} \cdot \operatorname{Cov} \cdot w$$, Markowitz, 1952) rather than a weighted average of individual volatilities, since the latter ignores diversification from imperfectly correlated assets.
-- Benchmark Volatility: The annualized volatility of the benchmark's daily returns over the most recent 252 trading days.
+- Volatility: The annualized volatility of the asset's daily returns over its own most recent 252 trading days, so a cryptocurrency that trades every day does not shorten the year of a stock next to it. For the aggregated "Portfolio" row, this is derived from the full covariance matrix of the underlying asset returns over the portfolio's most recent 252 trading days, the dates on which a held asset traded ($$\operatorname{Var}_{p} = w^{T} \cdot \operatorname{Cov} \cdot w$$, Markowitz, 1952) rather than a weighted average of individual volatilities, since the latter ignores diversification from imperfectly correlated assets.
+- Benchmark Volatility: The annualized volatility of the benchmark's daily returns over its most recent 252 trading days.
 - Alpha: The alpha is based on the difference between the asset's return and the benchmark return.
-- Beta: The beta of the asset's daily returns against the benchmark's over the most recent 252 trading days, the window of the Volatility column. A beta >1 indicates that the asset is more volatile than the benchmark and a beta <1 indicates that the asset is less volatile than the benchmark.
+- Beta: The beta of the asset's daily returns against the benchmark's over the most recent 252 trading days both share, the window of the Volatility column. A beta >1 indicates that the asset is more volatile than the benchmark and a beta <1 indicates that the asset is less volatile than the benchmark.
 - Weight: The weight of the asset in the portfolio based on the latest market value and the total market value of the portfolio. With short positions the total is the net value, so a weight can be negative or above 1.
 
 Positions are valued at the traded closing price, the basis of the transaction prices, and dividends are added as cash, for the asset and the benchmark alike, so Return and Benchmark Return are total returns on the same basis.
@@ -574,9 +579,9 @@ Which returns:
 ---
 
 ## get_portfolio_performance
-Calculate portfolio performance metrics for a specified period: each position and the Portfolio at the end of every period.
+Calculate portfolio performance metrics for a specified period: each position at the end of every period.
 
-The Return is the total return on the capital deployed since the purchase, as of the end of the period, not the return within the period (`get_return_contributions` gives that per period).
+The Return is the total return on the capital deployed since the purchase, as of the end of the period, not the return within the period (`get_return_contributions` gives that per period, for each position and the Portfolio).
 
 This method calculates key performance metrics, such as returns, for the portfolio over a specified period, from daily to yearly. It uses the positions overview dataset for these calculations. If the necessary data has not been collected, it triggers the collection of historical and benchmark data.
 
@@ -589,6 +594,11 @@ Options are: "daily", "weekly", "monthly", "quarterly", "yearly". Defaults to No
 sold, its sales adding up to its purchases. Open positions stay, long or short. Defaults to True.
 - <u>rounding (int &#124; None):</u> The number of decimal places to round the output to.
 If None, it defaults to the rounding precision specified in the configuration.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -808,7 +818,7 @@ Calculate the money-weighted return of every position and of the whole portfolio
 
 It is the annual rate at which the money put in grew into the money taken out plus the value still held (the internal rate of return, or XIRR, of the transactions). Unlike the time-weighted return, it depends on when money was added: buying more just before a rally raises it and buying at a peak lowers it. It therefore measures the investor's own result, including the timing of every purchase and sale, rather than the result of the assets alone.
 
-The cash flows are every purchase (money in, including costs), every sale (money out, after costs), every cash dividend received (money out, on its ex-dividend date) and the latest value of the positions still held, on the last date of the historical data.
+The cash flows are every purchase (money in, including costs), every sale (money out, after costs), every cash dividend received (money out, on its ex-dividend date) and the latest value of the positions still held, on the last date of the historical data. A position still held without a price has an unknown Latest Value, so its Money-Weighted Return and the Portfolio's are NaN, as in the portfolio overview.
 
 **Also known as:** internal rate of return, IRR, XIRR, dollar-weighted return.
 
@@ -902,6 +912,11 @@ of the day and the day before), "net_value" (pyfolio's "portfolio_value"). Defau
 "daily", "weekly", "monthly", "quarterly", "yearly". Defaults to "daily".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the Portfolio's rounding.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -985,6 +1000,11 @@ A portfolio of long positions has a gross leverage of 1; short positions raise i
 "monthly", "quarterly", "yearly". Defaults to "daily".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the Portfolio's rounding.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1699,7 +1719,7 @@ Calculate how much each position added to the portfolio's return in every period
 
 The periods are weeks, months, quarters or years, and the contributions add up to the portfolio's return of that period. Every day a position contributes its weight in the portfolio at the previous close times its return, $$c_{i,t} = w_{i,t} - 1 r_{i,t}$$, and over a longer period the daily contributions are carried by the growth of the portfolio since the period began, $$C_{i} = \sum_{t} c_{i,t} \Pi_{s < t} (1 + R_{s})$$, so they add up to the compounded return of the portfolio (Bacon, 2008). It is `toolkit.portfolio.get_return_contributions` with the weights of the positions as they moved from day to day.
 
-The returns are the total returns of the assets (dividends reinvested) and the weights the Current Weight of the positions overview, so a purchase or a sale changes the weights from the next day on and is no return itself.
+The returns are the total returns of the assets (dividends reinvested) and the weights the Current Weight of the positions overview, so a purchase or a sale changes the weights from the next day on and is no return itself. While a holding has no price the weights are unknown, and so are the contributions of those periods (NaN).
 
 **Also known as:** contribution to return, return attribution by position.
 
@@ -1714,6 +1734,11 @@ The returns are the total returns of the assets (dividends reinvested) and the w
 "monthly", "quarterly", "yearly". Defaults to "monthly".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the Portfolio's rounding.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none

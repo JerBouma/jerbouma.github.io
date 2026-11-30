@@ -357,3 +357,17 @@ get_worst_case_mean_variance_weights:
     confidence_level: 0.9
     maximum_weight: 0.5
     show_columns: Weight,Expected Return,Worst-Case Return,Worst-Case Sharpe Ratio
+get_entropy_pooling:
+  question: How do the expected returns and volatilities of Apple, Microsoft, Johnson & Johnson and ExxonMobil from 2021 to 2025 change with the views that Apple returns 5%, ExxonMobil beats Johnson & Johnson by at least 2 percentage points and Microsoft's volatility is 30%?
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    views:
+      AAPL: 0.05
+      XOM-JNJ:
+      - '>='
+      - 0.02
+    volatility_views:
+      MSFT: 0.3

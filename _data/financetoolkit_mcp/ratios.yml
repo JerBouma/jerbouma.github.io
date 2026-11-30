@@ -983,3 +983,14 @@ get_tangible_book_value_per_share:
     tickers: JPM,BAC,WFC
     start_date: "2021-01-01"
     end_date: "2025-12-31"
+get_factor_portfolios:
+  question: How did quartile portfolios sorted on the price to book ratio of Apple, Microsoft, Alphabet, Amazon, Meta, Nvidia, JPMorgan Chase, Johnson & Johnson, Exxon Mobil, Procter & Gamble, Coca-Cola, Walmart, Visa, UnitedHealth, Home Depot and Chevron perform from 2016 to 2025, and was the spread between the highest and lowest quartile significant?
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,GOOGL,AMZN,META,NVDA,JPM,JNJ,XOM,PG,KO,WMT,V,UNH,HD,CVX
+    start_date: '2016-01-01'
+    end_date: '2025-12-31'
+    metric: get_price_to_book_ratio
+    quantiles: 4
+    detail: statistics
+    show_columns: Annualized Mean Return,t-Statistic,P-Value,Sharpe Ratio,Mean Turnover

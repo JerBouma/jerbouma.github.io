@@ -1771,3 +1771,12 @@ collect_cycle_indicators:
   chart: none
   title: Cycle Indicators
   reason: Indicators on different scales; each has its own page with its chart
+
+get_calendar_effects:
+  chart: bar
+  columns: [Average Return]
+  cards: false
+  levels: [0]
+  format: percent
+  title: Turn-of-the-Month Effect
+  subtitle: Average daily return of Apple on the last day and first three days of a month, on the other days and the difference

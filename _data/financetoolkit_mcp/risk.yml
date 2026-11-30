@@ -603,3 +603,35 @@ get_news_impact_curve:
     start_date: "2016-01-01"
     end_date: "2025-12-31"
     method: gjr
+get_return_distribution:
+  question: How were the weekly returns of VTI, BND and the S&P 500 from 2021 to 2025 spread over bins of two percentage points?
+  tool: risk
+  arguments:
+    tickers: VTI,BND
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: weekly
+    bin_width: 0.02
+get_mean_excess_function:
+  question: By how much did the daily losses of Bitcoin and the S&P 500 from 2021 to 2025 exceed their 90%, 95%, 97.5% and 99% quantiles on average?
+  tool: risk
+  arguments:
+    tickers: BTCUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    quantiles: 0.9,0.95,0.975,0.99
+    show_columns: Mean Excess
+get_generalized_pareto_fit:
+  question: How heavy was the tail of the daily losses of Bitcoin, the S&P 500 and gold from 2021 to 2025, according to a Generalized Pareto fit on the 5% largest losses?
+  tool: risk
+  arguments:
+    tickers: BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+get_pain_index:
+  question: What was the Pain Index, the average depth of the drawdowns, of Boeing and Airbus in each year from 2021 to 2025?
+  tool: risk
+  arguments:
+    tickers: BA,AIR.PA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'

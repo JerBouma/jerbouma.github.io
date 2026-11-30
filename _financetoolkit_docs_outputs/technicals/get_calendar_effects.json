@@ -1,0 +1,1 @@
+{"index":"","columns":["Average Return","Standard Error","Test Statistic","p-Value","Observations"],"rows":[["Turn of Month",0.0011,0.0008,1.4431,0.149,1248.0],["Other Days",0.0012,0.0003,3.908,0.0001,5291.0],["Difference",-0.0001,0.0008,-0.0627,0.95,6539.0]],"total":3}

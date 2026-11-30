@@ -461,3 +461,12 @@ get_treasury_inflation_protected_securities:
     date: "2026-11-19"
     show_columns: "Maturity,Index Ratio,Real Yield,Nominal Yield,Breakeven Inflation Rate"
     limit: -5
+get_treasury_forward_prices:
+  question: What were the forward prices, carry and forward yields on 19 February 2027 of the US Treasury notes maturing in 2036, priced on 19 November 2026?
+  tool: fixed_income
+  arguments:
+    forward_date: '2027-02-19'
+    date: '2026-11-19'
+    security_type: Note
+    maturity_start: '2036-01-01'
+    maturity_end: '2036-12-31'

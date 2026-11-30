@@ -29,7 +29,7 @@ Calculate how much each asset contributes to the risk of a portfolio.
 
 The risk is measured as the volatility, expected shortfall (CVaR), semideviation, mean absolute deviation, Conditional Drawdown at Risk (CDaR) or one of the Risk module's tail, dispersion and drawdown measures. The marginal contribution is the change in the portfolio's risk from a small increase in an asset's weight; the risk contribution is the weight times that, and the contributions add up to the portfolio's risk (Euler allocation). A large position in a calm asset can contribute less risk than a small one in a volatile asset.
 
-- The volatility: the marginal contribution is $$(\Sigma w)_{i} / \sigma_{p}$$, with $$\Sigma$$ the annualized covariance matrix.
+- The volatility: the marginal contribution is $$(\Sigma w)_{i} / \sigma_{p}$$, with $$\Sigma$$ the annualized covariance matrix. It equals the asset's volatility times its correlation with the portfolio, $$\sigma_{i} \rho_{i,p}$$, so the risk contribution is $$w_{i} \times \sigma_{i} \times \rho_{i,p}$$ (Menchero and Davis, 2011), and both terms are shown.
 - The expected shortfall is the average loss in the periods in which the portfolio's return is at or below its Value at Risk, and the marginal contribution of an asset is its average loss in those same periods, $$- E [r_{i} \vert r_{p} \leq \text{VaR}]$$, so the contributions show which assets lose in the portfolio's worst periods. These are per period (e.g. daily), like the Finance Toolkit's historical CVaR, and not annualized.
 - The semideviation: the downside deviation of the portfolio's return below zero, $$\text{SD}^{-} = \sqrt{\sum \min (r_{p,t} , 0)^{2} / T}$$, with the marginal contribution $$\sum \min (r_{p,t} , 0) r_{i,t} / (T \text{SD}^{-})$$: an asset contributes by losing in the periods in which the portfolio loses. Per period, not annualized.
 - The mean absolute deviation of the portfolio's return, $$\sum \vert r_{p,t} - \mu_{p} \vert / T$$, with the marginal contribution $$\sum \operatorname{sign} (r_{p,t} - \mu_{p}) (r_{i,t} - \mu_{i}) / T$$. Per period, not annualized.
@@ -46,15 +46,17 @@ The risk is measured as the volatility, expected shortfall (CVaR), semideviation
 - paper | Sortino, F. A. and Price, L. N. (1994). "Performance Measurement in a Downside Risk Framework." The Journal of Investing, 3(3), 59-64.
 - paper | Konno, H. and Yamazaki, H. (1991). "Mean-Absolute Deviation Portfolio Optimization Model and Its Applications to Tokyo Stock Market." Management Science, 37(5), 519-531.
 - paper | Goldberg, L. R. and Mahmoud, O. (2017). "Drawdown: From Practice to Theory and Back Again." Mathematics and Financial Economics, 11(3), 275-297.
+- paper | Menchero, J. and Davis, B. (2011). "Risk Contribution Is Exposure Times Volatility Times Correlation." The Journal of Portfolio Management, 37(2), 97-106.
 - library | Referenced against Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (CVaR)
 - library | Referenced against Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (other risk measures)
 - library | Shares similar logic as Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (volatility)
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the latest weights of the Portfolio the Toolkit came from,
-or equal weights.
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
+free rate, and weights above one borrow the difference at it
+(cash has no risk and contributes nothing). Defaults to None, which uses the
+latest weights of the Portfolio the Toolkit came from, or equal weights.
 - <u>risk_measure (str, optional):</u> The risk measure. Options are: "volatility" (of the covariance estimate),
 "cvar" (the expected shortfall), "semideviation" (below a return of zero), "mad" (the mean absolute
 deviation), "cdar" (the Conditional Drawdown at Risk), "var" (historical Value at Risk), "evar"
@@ -97,6 +99,11 @@ correlations, Bollerslev, 1990), "mm" (the robust MM-estimator, Maronna et al., 
 weight of a period halves after about span / 2.9 periods. Defaults to 180.
 - <u>include_benchmark (bool, optional):</u> Whether to include the benchmark as an
 asset. Defaults to False.
+- <u>rolling (int &#124; None, optional):</u> The number of periods in a trailing window that moves
+through time, e.g. 252 for a year of daily returns: the volatility contributions
+on the sample covariance of each window, one row per period, with the weights held
+fixed. Only for the volatility with the sample covariance. Defaults to None, which
+uses every period at once.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the Toolkit's rounding.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -106,9 +113,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame: Per asset and in total, the Weight, Marginal Contribution, Risk
+pd.DataFrame: With rolling, per date the Volatility, Correlation with Portfolio,
+Marginal Contribution, Risk Contribution and Percentage Contribution of each asset
+and the Total, the fields as the first column level. Otherwise per asset and in
+total, the Weight, Marginal Contribution, Risk
 Contribution and Percentage Contribution: annualized volatility terms, or per period
-terms of the other measures, with losses and drawdowns positive. For the kurtosis
+terms of the other measures, with losses and drawdowns positive. The volatility also
+has the Volatility of each asset and its Correlation with Portfolio (the portfolio's
+volatility and 1 in the total). For the kurtosis
 measure the marginal contribution is the derivative of the measure and the risk
 contribution half the weight times it. The assets held (a weight other than zero)
 are listed, over the periods in which each of them has a return; a loaded asset
@@ -169,9 +181,10 @@ Calculate how diversified a portfolio is, by the concentration of its weights an
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the latest weights of the Portfolio the Toolkit came from,
-or equal weights.
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset, scaled to sum
+to one, as the concentration describes the invested part of the portfolio.
+Defaults to None, which uses the latest weights of the Portfolio the Toolkit
+came from, or equal weights.
 - <u>period (str, optional):</u> The frequency of the returns. Options are: "daily" (daily returns), "weekly"
 (weekly returns), "monthly" (monthly returns), "quarterly" (quarterly returns), "yearly" (yearly
 returns). Defaults to "daily".
@@ -277,9 +290,10 @@ Losses, drawdowns, the Value at Risk and the Conditional Value at Risk are negat
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the latest weights of the Portfolio the Toolkit came from,
-or equal weights.
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
+free rate, and weights above one borrow the difference at it.
+Defaults to None, which uses the latest weights of the Portfolio the Toolkit
+came from, or equal weights.
 - <u>alpha (float, optional):</u> The tail probability of the Value at Risk and the
 Conditional Value at Risk, e.g. 0.05 for the worst 5% of periods.
 Defaults to 0.05.
@@ -355,10 +369,12 @@ A short weight becomes a negative number of shares, with the proceeds funding th
 **Args:**
 
 - <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset, e.g. those
-of one of the optimizers. Defaults to None, which uses the latest weights
+of one of the optimizers; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
+free rate, and weights above one borrow the difference at it
+(a negative Leftover Cash). Defaults to None, which uses the latest weights
 of the Portfolio the Toolkit came from, or equal weights.
 - <u>portfolio_value (float, optional):</u> The amount to invest, in the currency of
-the prices. Defaults to 10000.
+the prices, which all assets must share. Defaults to 10000.
 - <u>method (str, optional):</u> Options are: "integer" (the integer programme), "greedy" (the greedy
 allocation). Defaults to "integer".
 - <u>include_benchmark (bool, optional):</u> Whether to include the benchmark as an
@@ -374,7 +390,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: Per asset the Price, Shares, Amount (shares times price),
 Target Weight and Weight held (the amount over the portfolio value), a
-Leftover Cash row and a Total row that sums to the portfolio value.
+Leftover Cash row (with the cash the weights leave, negative when they borrow)
+and a Total row that sums to the portfolio value.
+
+**Raises:**
+
+InvalidArgumentError: When the assets are listed in different currencies
+(pence and pounds count as different ones), as their amounts cannot be added
+up to one portfolio value.
 
 **As an example:**
 
@@ -514,7 +537,8 @@ the weights, the weights each optimizer set on each rebalancing date.
 **Notes:**
 
 - The returns are daily total returns (from adjusted closing prices). The
-estimates use the days on which every asset has a return; the portfolios earn
+estimates use the returns between the days on which every asset has a return
+(a closed market's day carried into the next); the portfolios earn
 the returns of every day, so a day on which one market is closed (its assets
 return 0%, the next day covers both) still counts for the others, up to the
 last day of the data. An asset whose returns end earlier (delisted or
@@ -1598,9 +1622,10 @@ The risk measure is any of get_risk_contributions: the volatility (annualized), 
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the latest weights of the Portfolio the Toolkit came from,
-or equal weights.
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
+free rate, and weights above one borrow the difference at it
+(cash has no risk and contributes nothing). Defaults to None, which uses the
+latest weights of the Portfolio the Toolkit came from, or equal weights.
 - <u>risk_measure (str, optional):</u> A risk measure of get_risk_contributions. Options are: "volatility" (of
 the covariance estimate), "cvar" (the expected shortfall), "semideviation" (below a return of zero),
 "mad" (the mean absolute deviation), "cdar" (the Conditional Drawdown at Risk), "var" (historical
@@ -1704,12 +1729,13 @@ With opinions, a list of views of several experts, each a dictionary with the ke
 
 **Args:**
 
-- <u>views (dict &#124; None, optional):</u> The annualized expected return views. Defaults
-to None.
-- <u>volatility_views (dict &#124; None, optional):</u> The annualized volatility views.
-Defaults to None.
-- <u>correlation_views (dict &#124; None, optional):</u> The correlation views. Defaults to
-None.
+- <u>views (dict[str, float &#124; tuple[str, float]] &#124; None, optional):</u> The annualized expected return
+views, per asset or pair of assets: a number, or a pair such as (">=", 0.10) for an
+inequality. Defaults to None.
+- <u>volatility_views (dict[str, float &#124; tuple[str, float]] &#124; None, optional):</u> The annualized
+volatility views, per asset: a number, or a pair such as ("<=", 0.25). Defaults to None.
+- <u>correlation_views (dict[str, float &#124; tuple[str, float]] &#124; None, optional):</u> The correlation
+views, per pair of assets: a number, or a pair such as (">=", 0.5). Defaults to None.
 - <u>ranking (list[str] &#124; None, optional):</u> Assets from the highest expected return
 to the lowest, at least two. Defaults to None.
 - <u>opinions (list[dict] &#124; None, optional):</u> The views of several experts to pool,
@@ -1809,9 +1835,10 @@ The weights are the latest weights of the Portfolio the Toolkit came from, as th
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the weights of the Portfolio the Toolkit came from over
-time, or equal weights.
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
+free rate, and weights above one borrow the difference at it
+(a Cash column). Defaults to None, which uses the weights of the Portfolio the
+Toolkit came from over time, or equal weights.
 - <u>period (str, optional):</u> The period to add the contributions up over. Options are: "daily" (daily
 returns), "weekly" (weekly returns), "monthly" (monthly returns), "quarterly" (quarterly returns),
 "yearly" (yearly returns). Defaults to "monthly".
@@ -1819,6 +1846,11 @@ returns), "weekly" (weekly returns), "monthly" (monthly returns), "quarterly" (q
 asset. Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the Toolkit's rounding.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
+such as "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott), along the dates of each series. A window needs that many
+periods of the result, so its first periods are empty. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -1878,9 +1910,11 @@ The prices are retrieved for each scenario, so the scenarios do not have to fall
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the latest weights of the Portfolio the Toolkit came from,
-or equal weights.
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
+free rate, and weights above one borrow the difference at it
+(the 13-week Treasury bill yield over the scenario, a Cash column).
+Defaults to None, which uses the latest weights of the Portfolio the Toolkit
+came from, or equal weights.
 - <u>scenarios (dict[str, tuple[str, str]] &#124; None, optional):</u> Custom scenarios as
 {"name": ("start date", "end date")}. Defaults to None, the scenarios
 above.
@@ -1947,9 +1981,10 @@ An ETF's weight is spread over its own sectors, countries or holdings, a stock c
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the latest weights of the Portfolio the Toolkit came from,
-or equal weights.
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that
+sum to less than one hold the rest, $$1 - \Sigma w$$, as a Cash row, negative when
+above one (borrowed). Defaults to None, which uses the latest weights of the
+Portfolio the Toolkit came from, or equal weights.
 - <u>by (str, optional):</u> What to look through to. Options are: "sector" (the sectors), "country" (the
 countries), "holdings" (the holdings). Defaults to "sector".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
@@ -1967,7 +2002,13 @@ the Benchmark Exposure and Active Exposure where the benchmark is a fund.
 **Notes:**
 
 - Fund holdings lists often show only the largest positions; the rest is reported as
-"Other". Assets without a known classification are "Unclassified".
+"Other". Assets without a known classification are "Unclassified", and so is a fund
+without sector or country - <u>weightings (such as a gold fund by country):</u> its profile
+holds where the fund is registered, not what it holds.
+- The fund weightings and holdings are the latest Financial Modeling Prep publishes,
+whatever the Toolkit's dates. Their "Updated At" (see toolkit.etf.get_holdings) is
+the date Financial Modeling Prep updated them; the positions themselves can be
+weeks older, and differ in date between funds.
 
 **As an example:**
 
@@ -2053,7 +2094,8 @@ Here $$w_{p,t}$$ and $$w_{b,t}$$ are the sector weights at the start of sub-peri
 **Args:**
 
 - <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset at the start of
-the date range. Defaults to None, which uses the latest weights of the
+the date range, scaled to sum to one, as the attribution compares fully
+invested portfolios. Defaults to None, which uses the latest weights of the
 Portfolio the Toolkit came from, or equal weights.
 - <u>period (str &#124; None, optional):</u> The sub-periods whose attributions are linked, each ending on the last
 trading day of the calendar period. Options are: "weekly", "monthly", "quarterly", "yearly". Defaults
@@ -2161,8 +2203,10 @@ The weights are those of the Portfolio the Toolkit came from at the end of the p
 
 **Args:**
 
-- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset. Defaults to
-None, which uses the weights of the Portfolio the Toolkit came from over
+- <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
+free rate, and weights above one borrow the difference at it
+(no factor loading, so its return is part of the Specific Return). Defaults
+to None, which uses the weights of the Portfolio the Toolkit came from over
 time, or equal weights.
 - <u>selection (str, optional):</u> How the loadings are estimated (see get_factor_loadings). Options are: "ols"
 (every factor), "forward" (forward selection), "backward" (backward selection), "pcr" (principal
@@ -2335,8 +2379,13 @@ volatility). Returns and volatilities are annualized.
 
 **Notes:**
 
-- Only the periods in which every asset has a return are used, so an asset with a
-short history shortens the sample of all assets.
+- The returns are taken between the periods in which every asset has a return: a
+period in which one market is closed is left out and the returns of the other
+assets in it are carried, compounded, into the next period. An asset with a short
+history shortens the sample of all assets, which a logged warning names with the
+dates the sample covers.
+- The returns are in each asset's own listing currency, not converted; a logged
+warning names the currencies when they differ.
 - The expected returns are the historical average returns, annualized; the Sharpe
 ratios use the average risk free rate over the same periods.
 - Every optimizer with weight bounds takes the same constraints. Sector and
@@ -4791,7 +4840,9 @@ the portfolio). Returns, volatilities and tracking errors are annualized.
 
 **Notes:**
 
-- Only the periods in which every asset and the benchmark have a return are used.
+- The returns are taken between the periods in which every asset and the benchmark
+have a return, with the returns of a period in which one market is closed carried,
+compounded, into the next.
 - With the sample covariance the tracking error equals the annualized standard
 deviation (ddof=1) of the historical active returns $$R w - r_{b}$$.
 - The information ratio needs an asset that expects more than the benchmark;
