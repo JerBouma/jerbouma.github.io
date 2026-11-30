@@ -7,7 +7,7 @@ sitemap: false
   and AI search. Titles and descriptions come from each page's front matter, so
   the file stays current with every build.
 {%- endcomment -%}
-{%- assign projects = "/projects/financetoolkit,/projects/financetoolkit/mcp,/projects/financetoolkit/docs,/projects/financetoolkit/releases,/projects/financedatabase,/projects/financedatabase/mcp" | split: "," -%}
+{%- assign projects = "/projects/financetoolkit,/projects/financetoolkit/mcp,/projects/financetoolkit/docs,/projects/financetoolkit/releases,/projects/financedatabase,/projects/financedatabase/mcp,/projects/mcp-chat" | split: "," -%}
 {%- assign about = "/resume,/appearances,/literature,/contact" | split: "," -%}
 {%- assign modules = site.data.navigation["financetoolkit-docs"] | where: "title", "Modules" | first -%}
 {%- assign home = site.pages | where: "url", "/" | first -%}
