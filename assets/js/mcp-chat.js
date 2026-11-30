@@ -224,9 +224,8 @@
     // the Python package of the same server
     var py = root.querySelector('.mcpc-side__py');
     if (py) {
-      var pkg = s === 'fd' ? 'financedatabase' : 'financetoolkit';
-      py.setAttribute('href', '/projects/' + pkg + '#installation');
-      py.querySelector('.mcpc-py-pkg').textContent = pkg;
+      py.setAttribute('href', s === 'fd' ? '/projects/financedatabase#installation' : '/projects/financetoolkit#installation');
+      py.querySelector('.mcpc-py-pkg').textContent = s === 'fd' ? 'Finance Database' : 'Finance Toolkit';
     }
     renderList();
     renderRecent();
