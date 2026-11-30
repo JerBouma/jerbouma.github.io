@@ -73,14 +73,6 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
     &:hover { box-shadow: 0 12px 30px var(--btn-shadow); }
   }
 
-  // the Playground, in the purple of its menu button
-  &--play {
-    background: linear-gradient(135deg, #8b5cf6, #6366f1);
-    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
-
-    &:hover { box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45); }
-  }
-
   &--ghost {
     color: var(--text-primary) !important;
     border: 1px solid var(--card-border);

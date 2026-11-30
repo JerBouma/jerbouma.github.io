@@ -14,7 +14,7 @@ classes: custom-splash home-v2
     <h1 class="hp-title">Analyzing economies and markets, <span class="hp-accent">sharpened by AI.</span></h1>
     <p class="hp-lead">I'm <strong>Jeroen Bouma</strong>, Quantitative Investment Strategist in asset management. I turn market developments into investment conclusions on strategic asset allocation, ALM, lifecycle investing and Solvency II internal model calculations, combined with deep expertise in AI. I also created the open-source <a href="/projects/financetoolkit">Finance Toolkit</a> and <a href="/projects/financedatabase">Finance Database</a>, used by thousands of analysts.</p>
     <div class="hp-actions">
-      <a href="/projects/mcp-chat" class="hp-btn hp-btn--primary hp-btn--play"><i class="fas fa-comments" aria-hidden="true"></i> Try my tools</a>
+      <a href="/projects/mcp-chat" class="hp-btn hp-btn--primary"><i class="fas fa-comments" aria-hidden="true"></i> Try my tools</a>
       <a href="/projects" class="hp-btn hp-btn--ghost">Explore my projects</a>
     </div>
   </div>
