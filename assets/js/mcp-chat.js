@@ -434,6 +434,7 @@
     resize();
     matchBox.hidden = true;
     intro(false);
+    try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
     root.classList.add('mcpc--chatting');
     var u = el('div', 'mcpc-msg mcpc-msg--user mcpc-in', '<p></p>');
     u.querySelector('p').textContent = text;
@@ -999,14 +1000,13 @@
       menuBtn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
     });
   });
-  // the introduction: on the first visit, and again from the (i) button in the top bar
-  var INTRO_KEY = 'mcpc-intro-seen';
+  // the introduction: on every visit until a first question is asked, and from the (i) button in the top bar
+  var INTRO_KEY = 'mcpc-asked';
   var introBox = $('.mcpc-intro');
   function intro(show) {
     if (introBox.hidden === !show) return;
     introBox.hidden = !show;
     root.classList.toggle('mcpc--intro', show);
-    if (!show) { try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {} }
   }
   $('[data-act="about"]').addEventListener('click', function () {
     var show = introBox.hidden || root.classList.contains('mcpc--chatting');
