@@ -927,9 +927,6 @@
         var step = body.querySelector('.mcpc-tools li');
         if (got && got.text && step) step.querySelector('span').appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + esc(got.text)));
         if (got && got.to) asof = 'Saved answer, data to ' + got.to;
-        var r = spec && reading(spec);
-        if (r) box.insertBefore(el('div', 'mcpc-reading', '<p class="mcpc-label"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> What the result shows</p><p>' + r + '</p>'),
-          box.querySelector('.mcpc-table__toggle'));
       }, function () {});
     }).then(function () {
       var f = formulas([{ title: doc.title || d.i, tex: doc.formulas.slice(0, 3) }]);
@@ -940,7 +937,7 @@
     });
   }
 
-  // ---- what a result shows, read from the chart's own numbers ------------------------------------------
+  // ---- what a tool call returned, read from the chart's own numbers ------------------------------------------
   var specs = {};
   function chartSpec(box) {
     var src = box.getAttribute('data-src'), id = box.getAttribute('data-chart');
@@ -998,125 +995,6 @@
     if (!n) return null;
     if (x.length && x.every(function (v) { return TIME.test(v); })) to = since(x[x.length - 1]);
     return { text: n.toLocaleString('en-US') + ' values' + (per ? ' (' + per + ')' : ''), to: to };
-  }
-
-  // two to four plain sentences read from the numbers of a chart: where a series ended,
-  // which was highest and lowest, what moved most
-  function reading(spec) {
-    var tab = '';
-    if (spec.type === 'tabs') { tab = spec.tabs[0].label || spec.tabs[0].title || ''; spec = spec.tabs[0]; }
-    var fmt = function (k) { return window.ftCharts && window.ftCharts.format ? window.ftCharts.format(k) : function (v) { return String(Number(v.toPrecision(3))); }; };
-    var f = fmt(spec.format);
-    var b = function (s) { return '<b>' + esc(s) + '</b>'; };
-    var out = [];
-    // one series over time: where it ended against where it started, and its high and low in between
-    function path(s, x, f) {
-      var d = s.data, idx = d.map(function (v, i) { return num(v) ? i : -1; }).filter(function (i) { return i >= 0; });
-      if (idx.length < 2) return;
-      var a = idx[0], z = idx[idx.length - 1], hi = a, lo = a;
-      idx.forEach(function (i) { if (d[i] > d[hi]) hi = i; if (d[i] < d[lo]) lo = i; });
-      if (f(d[hi]) === f(d[lo])) { out.push(b(s.name) + ' stayed at ' + f(d[z]) + ' throughout.'); return; }
-      out.push(b(s.name) + ' ended at ' + f(d[z]) + ' ' + when(x[z]) + ', against ' + f(d[a]) + ' ' + when(x[a]) + '.');
-      var ext = [];
-      if (hi !== a && hi !== z && f(d[hi]) !== f(d[a]) && f(d[hi]) !== f(d[z])) ext.push('a high of ' + f(d[hi]) + ' ' + when(x[hi]));
-      if (lo !== a && lo !== z && f(d[lo]) !== f(d[a]) && f(d[lo]) !== f(d[z])) ext.push('a low of ' + f(d[lo]) + ' ' + when(x[lo]));
-      if (ext.length) out.push('In between it reached ' + ext.join(' and ') + '.');
-    }
-
-    if (spec.type === 'coef') {
-      spec.x.slice(0, 3).forEach(function (x, i) {
-        if (!num(spec.coef[i])) return;
-        out.push(b(x) + ': ' + f(spec.coef[i]) + (num(spec.low[i]) && num(spec.high[i]) ? ', with a 95% interval of ' + f(spec.low[i]) + ' to ' + f(spec.high[i]) : '') +
-          (num(spec.p[i]) ? (spec.p[i] < 0.05 ? ', significant at the 5% level' : ', not significant at the 5% level') : '') + '.');
-      });
-    } else if (spec.type === 'ta' && spec.ohlc && spec.x) {
-      // a technical indicator: the price over the period, then where the indicator ended
-      var close = spec.ohlc.map(function (r) { return r && r[1]; });
-      // the window the chart opens on
-      var zt = close.length - 1, at = spec.zoom ? Math.max(0, close.length - spec.zoom) : 0, from = at;
-      while (zt > 0 && !num(close[zt])) zt--;
-      while (at < zt && !num(close[at])) at++;
-      // the price in its own currency (an index, a currency pair or a stock)
-      var pf = function (v) { return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2); };
-      if (zt > at) out.push(b(spec.priceName || 'The price') + ' went from ' + pf(close[at]) + ' ' + when(spec.x[at]) + ' to ' + pf(close[zt]) + ' ' + when(spec.x[zt]) + '.');
-      var low = spec.lower && spec.lower.series && spec.lower.series[0];
-      if (low && low.data) {
-        var lf = fmt(spec.lower.format || spec.format), ld = low.data.slice(from), zl = ld.length - 1;
-        while (zl > 0 && !num(ld[zl])) zl--;
-        if (num(ld[zl])) {
-          var lv = spec.lower.levels || [], s = b(low.name) + ' ended at ' + lf(ld[zl]);
-          var vals = ld.filter(num);
-          if (lv.length >= 2 && vals.length) {
-            var top = Math.max.apply(null, lv), bot = Math.min.apply(null, lv);
-            var pct = function (n) { return Math.round(100 * n / vals.length) + '%'; };
-            s += '. Over the period it was above ' + top + ' on ' + pct(vals.filter(function (v) { return v > top; }).length) +
-              ' of the days and below ' + bot + ' on ' + pct(vals.filter(function (v) { return v < bot; }).length);
-          }
-          out.push(s + '.');
-        }
-      } else if (spec.overlays && spec.overlays.length && num(close[zt])) {
-        var o = spec.overlays[0], ov = o.data && o.data[zt];
-        if (num(ov)) out.push('On the last day the price was ' + (close[zt] >= ov ? 'above' : 'below') + ' its ' + b(o.name) + ' (' + pf(ov) + ').');
-      }
-    } else if (/^(line|bar|hbar)$/.test(spec.type) && spec.x && spec.x.length > 1) {
-      var series = (spec.series || []).filter(function (s) { return !s.reference && s.data && s.data.some(num); });
-      if (!series.length) return '';
-      var x = spec.x, time = x.every(function (v) { return TIME.test(v); });
-      if (time && (series.length === 1 || !entities(series))) {
-        series.slice(0, 2).forEach(function (s) { path(s, x, f); });
-      } else if (time) {
-        // the last and first periods most series have a value for
-        var enough = function (i) { return series.filter(function (s) { return num(s.data[i]); }).length * 2 >= series.length; };
-        var z = x.length - 1, a = 0;
-        while (z > 0 && !enough(z)) z--;
-        while (a < z && !enough(a)) a++;
-        var last = series.filter(function (s) { return num(s.data[z]); }).sort(function (p, q) { return q.data[z] - p.data[z]; });
-        // prices of different stocks are compared by how much they moved, not by their level
-        var prices = /\b(close|closing)\b/i.test(spec.title || '');
-        if (prices && a < z) {
-          var ch = series.filter(function (s) { return num(s.data[a]) && num(s.data[z]) && s.data[a] > 0; }).slice(0, 4).map(function (s) {
-            var r = s.data[z] / s.data[a] - 1;
-            return b(s.name) + ' ' + (r >= 0 ? 'rose ' : 'fell ') + Math.abs(r * 100).toFixed(1) + '%';
-          });
-          if (ch.length) out.push('From ' + since(x[a]) + ' to ' + since(x[z]) + ', ' + ch.slice(0, -1).join(', ') + (ch.length > 1 ? ' and ' : '') + ch[ch.length - 1] + '.');
-          last = [];
-          a = z;
-        }
-        if (last.length > 1 && f(last[0].data[z]) !== f(last[last.length - 1].data[z])) out.push(cap(when(x[z])) + ', ' + b(last[0].name) + ' was highest at ' + f(last[0].data[z]) + ' and ' +
-          b(last[last.length - 1].name) + ' lowest at ' + f(last[last.length - 1].data[z]) + '.');
-        if (a < z) {
-          var moves = series.filter(function (s) { return num(s.data[a]) && num(s.data[z]) && f(s.data[a]) !== f(s.data[z]); })
-            .map(function (s) { return { s: s, d: s.data[z] - s.data[a] }; }).sort(function (p, q) { return q.d - p.d; });
-          var up = moves[0], down = moves[moves.length - 1];
-          var move = function (m, verb) { return b(m.s.name) + ' ' + verb + ' the most, from ' + f(m.s.data[a]) + ' to ' + f(m.s.data[z]); };
-          var parts = [];
-          if (up && up.d > 0) parts.push(move(up, 'rose'));
-          if (down && down.d < 0 && down !== up) parts.push(move(down, 'fell'));
-          if (parts.length) out.push('Since ' + since(x[a]) + ', ' + parts.join(', and ') + '.');
-        }
-        // the lowest single reading, when it is not at either end
-        var min = null;
-        series.forEach(function (s) { s.data.forEach(function (v, i) { if (num(v) && (!min || v < min.v)) min = { s: s, v: v, i: i }; }); });
-        if (min && !prices && min.i !== z && min.i !== a && series.length <= 6) out.push('The lowest single reading was ' + b(min.s.name) + ' ' + when(x[min.i]) + ', at ' + f(min.v) + '.');
-      } else {
-        // a cross-section (companies, sectors) or a curve (maturities, horizons, strikes)
-        var curve = spec.type === 'line' && x.every(function (v) { return /^\d/.test(v); });
-        series.slice(0, 3).forEach(function (s) {
-          var pts = x.map(function (n, i) { return { n: n, v: s.data[i] }; }).filter(function (p) { return num(p.v); });
-          if (pts.length < 2) return;
-          var lead = series.length > 1 ? b(s.name) + ': ' : '';
-          var say = function (t) { return lead ? lead + t : cap(t); };
-          var first = pts[0], end = pts[pts.length - 1];
-          if (curve && f(first.v) === f(end.v)) return;
-          if (curve) { out.push(say((lead ? '' : 'it ') + 'runs from ' + f(first.v) + ' at ' + esc(first.n) + ' to ' + f(end.v) + ' at ' + esc(end.n) + '.')); return; }
-          pts.sort(function (p, q) { return q.v - p.v; });
-          if (f(pts[0].v) === f(pts[pts.length - 1].v)) { out.push(say('the same for all, at ' + f(pts[0].v) + '.')); return; }
-          out.push(say('highest for ' + b(pts[0].n) + ' (' + f(pts[0].v) + '), lowest for ' + b(pts[pts.length - 1].n) + ' (' + f(pts[pts.length - 1].v) + ').'));
-        });
-      }
-    }
-    if (!out.length) return '';
-    return (tab ? 'First tab, ' + esc(tab) + ': ' : '') + out.join(' ');
   }
 
   // docstrings open with an instruction ("Calculate the current ratio, a liquidity ratio
