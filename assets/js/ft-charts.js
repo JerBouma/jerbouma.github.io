@@ -1447,6 +1447,7 @@
   // charts added after the page loaded (the MCP chat demo inserts an answer's
   // charts when its question is asked): draw every chart inside root now
   window.ftCharts = {
+    format: formatter,
     show: function (root) {
       Array.prototype.forEach.call(root.querySelectorAll('.ft-chart[data-chart]'), function (box) {
         if (window.IntersectionObserver && typeof io !== 'undefined') io.unobserve(box);

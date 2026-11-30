@@ -472,6 +472,9 @@ readers do not read off random characters that represent icons */
 .fa-code {
   --fa: "\f121"; }
 
+.fa-magnifying-glass-chart {
+  --fa: "\e522"; }
+
 .fa-arrow-up-right-from-square {
   --fa: "\f08e"; }
 
@@ -646,6 +649,9 @@ readers do not read off random characters that represent icons */
 .fa-robot {
   --fa: "\f544"; }
 
+.fa-arrow-turn-down {
+  --fa: "\f149"; }
+
 .fa-award {
   --fa: "\f559"; }
 
@@ -702,6 +708,9 @@ readers do not read off random characters that represent icons */
 
 .fa-coffee {
   --fa: "\f0f4"; }
+
+.fa-magnifying-glass-dollar {
+  --fa: "\f688"; }
 
 .fa-building-columns {
   --fa: "\f19c"; }
@@ -928,7 +937,7 @@ readers do not read off random characters that represent icons */
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("fa-solid-900.woff2?v=a13be69b7a") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=a0c2b3bb6f") format("woff2"); }
 
 .fas,
 .fa-solid {
@@ -944,7 +953,7 @@ readers do not read off random characters that represent icons */
   font-family: 'Font Awesome 5 Free';
   font-display: block;
   font-weight: 900;
-  src: url("fa-solid-900.woff2?v=a13be69b7a") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=a0c2b3bb6f") format("woff2"); }
 
 @font-face {
   font-family: 'Font Awesome 5 Free';
@@ -955,7 +964,7 @@ readers do not read off random characters that represent icons */
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-solid-900.woff2?v=a13be69b7a") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=a0c2b3bb6f") format("woff2"); }
 
 @font-face {
   font-family: 'FontAwesome';
@@ -971,5 +980,5 @@ readers do not read off random characters that represent icons */
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-v4compatibility.woff2?v=e7c23dd8f2") format("woff2");
+  src: url("fa-v4compatibility.woff2?v=4b510e917a") format("woff2");
   unicode-range: U+F041,U+F047,U+F065-F066,U+F07D-F07E,U+F080,U+F08B,U+F08E,U+F090,U+F09A,U+F0AC,U+F0AE,U+F0B2,U+F0D0,U+F0D6,U+F0E4,U+F0EC,U+F10A-F10B,U+F123,U+F13E,U+F148-F149,U+F14C,U+F156,U+F15E,U+F160-F161,U+F163,U+F175-F178,U+F195,U+F1F8,U+F219,U+F27A; }

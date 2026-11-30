@@ -307,9 +307,47 @@
     return b;
   }
   function install(s) { return s === 'fd' ? '/projects/financedatabase/mcp#installation' : '/projects/financetoolkit/mcp#installation'; }
+  // starting points by line of work: the topics and featured conversations each one asks about first
+  var ROLES = [
+    { name: 'Equity analyst', icon: 'fa-magnifying-glass-dollar', ids: ['ex-asml', 'ex-bank-solvency', 'ex-dutch-margins', 'ex-dutch-tech', 'ex-semiconductors', 'ex-japan-chips'],
+      topics: ['Financial ratios', 'Valuation and models', 'Company data', 'Companies', 'Tickers and ISINs'] },
+    { name: 'Portfolio manager', icon: 'fa-briefcase', ids: ['ex-diversification', 'ex-treasury-etfs', 'ex-vanguard'],
+      topics: ['Portfolios', 'Performance', 'Risk', 'ETF holdings', 'ETFs'] },
+    { name: 'Economist', icon: 'fa-earth-europe', ids: ['ex-us-cycle'], topics: ['Economy', 'Bonds and rates', 'Currencies', 'Indices'] },
+    { name: 'Trader', icon: 'fa-chart-line', ids: [], topics: ['Technical indicators', 'Options', 'Market movers', 'Cryptocurrencies', 'Currencies'] },
+    { name: 'Quant', icon: 'fa-square-root-variable', ids: ['ex-diversification'], topics: ['Statistics', 'Risk', 'Portfolios', 'Categories'] }
+  ];
+  var role = null;
+  function rolePicks(r) {
+    var p = pool();
+    var feat = shuffle(p.filter(function (it) { return r.ids.indexOf(it.id) >= 0; }));
+    var rest = shuffle(p.filter(function (it) { return it.kind !== 'featured' && r.topics.indexOf(it.topic) >= 0; }));
+    // a conversation first, then lookups from different topics
+    var seen = {}, spread = rest.filter(function (it) { if (seen[it.topic]) return false; seen[it.topic] = true; return true; });
+    spread = spread.concat(rest.filter(function (it) { return spread.indexOf(it) < 0; }));
+    return feat.slice(0, 1).concat(spread).slice(0, 4);
+  }
+  function renderRoles() {
+    var box = $('.mcpc-roles');
+    box.innerHTML = '';
+    box.hidden = !!topic;
+    if (topic) return;
+    box.appendChild(el('span', 'mcpc-roles__label', 'Start from your work'));
+    ROLES.forEach(function (r) {
+      if (rolePicks(r).length < 3) return;
+      var btn = el('button', 'mcpc-role', '<i class="fas ' + r.icon + '" aria-hidden="true"></i> ' + esc(r.name));
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', role === r ? 'true' : 'false');
+      btn.addEventListener('click', function () { role = role === r ? null : r; renderWelcome(); });
+      box.appendChild(btn);
+    });
+  }
+
   function renderWelcome() {
     var p = pool();
     var list = topic ? p.filter(function (it) { return it.topic === topic; }) : p;
+    if (role && rolePicks(role).length < 3) role = null;
+    renderRoles();
     $('.mcpc-welcome__text').textContent = topic || SERVERS[server].hello;
     $('.mcpc-welcome__sub').innerHTML = (topic
       ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', with answers saved from the real server.'
@@ -319,6 +357,7 @@
     box.innerHTML = '';
     var picks;
     if (topic) picks = shuffle(list).slice(0, 4);
+    else if (role) picks = rolePicks(role);
     else {
       // one of the picked server's conversations, one that combines both servers, two others
       var f = featured();
@@ -334,6 +373,7 @@
   function showTopic(name) {
     clear();
     topic = name;
+    role = null;
     renderWelcome();
     markActive();
   }
@@ -341,7 +381,7 @@
     var p = topic ? pool().filter(function (it) { return it.topic === topic; }) : pool();
     var box = $('.mcpc-chips');
     box.innerHTML = '';
-    shuffle(p).slice(0, 4).forEach(function (it) { box.appendChild(chip(it)); });
+    (role && !topic ? rolePicks(role) : shuffle(p).slice(0, 4)).forEach(function (it) { box.appendChild(chip(it)); });
   });
 
   // ---- suggestions while typing ----------------------------------------------------------
@@ -560,8 +600,12 @@
 
   function related(it) {
     var p = pool().filter(function (x) { return x.id !== it.id; });
-    var near = it.topic ? shuffle(p.filter(function (x) { return x.topic === it.topic; })).slice(0, 1) : [];
-    var feat = shuffle(p.filter(function (x) { return x.kind === 'featured' && x.server === it.server; }));
+    // the closest question in another topic (the same companies or countries, another measure),
+    // else one from the same topic
+    var close = rank(it.q).filter(function (m) { return m.it.id !== it.id && inPool(m.it) && m.score >= 0.2 && m.score < 0.9 && (!it.topic || m.it.topic !== it.topic); });
+    var near = close.length ? [close[Math.floor(Math.random() * Math.min(3, close.length))].it]
+      : it.topic ? shuffle(p.filter(function (x) { return x.topic === it.topic; })).slice(0, 1) : [];
+    var feat = shuffle(p.filter(function (x) { return x.kind === 'featured' && x.server === it.server && near.indexOf(x) < 0; }));
     var rest = shuffle(p.filter(function (x) { return x.kind !== 'featured' && near.indexOf(x) < 0; }));
     return near.concat(feat.slice(0, 1), rest).slice(0, 2);
   }
@@ -757,6 +801,7 @@
 
   function playDoc(body, it, doc) {
     var d = it.doc;
+    var asof = 'Saved answer from the documentation';
     var args = d.a ? ', ' + esc(d.a) : '';
     return runTools(body, [{ tool: d.tool || 'search_metrics', detail: 'indicator=' + esc(d.i) + args }]).then(function () {
       var paras = doc.explain.filter(function (x) { return x.html; });
@@ -804,13 +849,201 @@
       }
       body.appendChild(box);
       drawCharts(box);
+      if (doc.result.chart) return chartSpec(doc.result.chart).then(function (spec) {
+        var got = spec && returned(spec);
+        var step = body.querySelector('.mcpc-tools li');
+        if (got && got.text && step) step.querySelector('span').appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + esc(got.text)));
+        if (got && got.to) asof = 'Saved answer, data to ' + got.to;
+        var r = spec && reading(spec);
+        if (r) box.insertBefore(el('div', 'mcpc-reading', '<p class="mcpc-label"><i class="fas fa-magnifying-glass-chart" aria-hidden="true"></i> What the result shows</p><p>' + r + '</p>'),
+          box.querySelector('.mcpc-table__toggle'));
+      }, function () {});
     }).then(function () {
       var f = formulas([{ title: doc.title || d.i, tex: doc.formulas.slice(0, 3) }]);
       if (f) body.appendChild(f);
       var link = el('a', 'mcpc-action', '<i class="fas fa-book" aria-hidden="true"></i><span>Documentation</span>');
       link.href = d.u;
-      body.appendChild(actions(d.q, link, 'Saved answer from the documentation', 'ft'));
+      body.appendChild(actions(d.q, link, asof, 'ft'));
     });
+  }
+
+  // ---- what a result shows, read from the chart's own numbers ------------------------------------------
+  var specs = {};
+  function chartSpec(box) {
+    var src = box.getAttribute('data-src'), id = box.getAttribute('data-chart');
+    if (src === 'inline') {
+      try { return Promise.resolve(JSON.parse(box.querySelector('script[type="application/json"]').textContent)); } catch (e) { return Promise.resolve(null); }
+    }
+    if (!src || !id) return Promise.resolve(null);
+    specs[src] = specs[src] || getJSON(src);
+    return specs[src].then(function (d) { return d.charts && d.charts[id]; });
+  }
+  var MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  var TIME = /^\d{4}(-\d\d(-\d\d( \d\d:\d\d)?)?|Q[1-4])?$/;
+  // "in 2025", "in Q3 2026", "in Sep 2026", "on 19 Nov 2025"
+  function when(x) {
+    var m = String(x).match(/^(\d{4})-(\d\d)(?:-(\d\d))?(?: (\d\d:\d\d))?$/);
+    if (m) return (m[3] ? 'on ' + +m[3] + ' ' : 'in ') + MONTHS[+m[2] - 1] + ' ' + m[1] + (m[4] ? ' at ' + m[4] : '');
+    m = String(x).match(/^(\d{4})Q([1-4])$/);
+    return 'in ' + (m ? 'Q' + m[2] + ' ' + m[1] : String(x));
+  }
+  function since(x) { return when(x).replace(/^(in|on) /, ''); }
+  function num(v) { return typeof v === 'number' && isFinite(v); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // companies, funds and countries are compared with each other; different measures
+  // (gross and net margin, price and volume) are each described on their own
+  var COUNTRIES = /^(United States|United Kingdom|Euro Area|Germany|France|Netherlands|Japan|China|India|Canada|Australia|Italy|Spain|Switzerland|Sweden|Norway|Denmark|Belgium|Austria|Ireland|Portugal|Finland|Poland|Greece|Brazil|Mexico|South Korea|Korea|New Zealand|South Africa|Turkey|Israel|Chile|Colombia|Indonesia|Czechia|Czech Republic|Hungary|Iceland|Luxembourg|Slovakia|Slovenia|Estonia|Latvia|Lithuania|Argentina|Russia|Saudi Arabia|Singapore|Hong Kong|Taiwan|Thailand|Malaysia|Philippines|Vietnam|World|OECD)$/;
+  function entities(series) {
+    return series.every(function (s) { return s.name === 'Benchmark' || /^[A-Z0-9^][A-Z0-9.^=\-]{0,11}$/.test(s.name) || COUNTRIES.test(s.name); });
+  }
+
+  // what the tool call gave back: how many values, for what, over which period
+  function returned(spec) {
+    if (spec.type === 'tabs') spec = spec.tabs[0];
+    var n = 0, x = spec.x || [], per = '', to = '';
+    if (spec.type === 'ta' && spec.ohlc) {
+      // the chart opens on its last days (zoom); the count of the call itself is in its limit
+      return { text: '', to: since(spec.x[spec.x.length - 1]) };
+    } else if (spec.type === 'heatmap' && spec.values) {
+      return { text: 'a table of ' + spec.y.length + ' rows × ' + spec.x.length + ' columns' };
+    } else if (spec.type === 'coef') {
+      n = (spec.coef || []).filter(num).length;
+      per = n === 1 ? 'estimate' : 'estimates';
+      return n ? { text: n + ' ' + per + ' with ' + (n === 1 ? 'its' : 'their') + ' confidence interval' } : null;
+    } else if (spec.series) {
+      var series = spec.series.filter(function (s) { return !s.reference; });
+      series.forEach(function (s) { n += (s.data || []).filter(num).length; });
+      var time = x.length && x.every(function (v) { return TIME.test(v); });
+      var unit = !time ? '' : /Q/.test(x[0]) ? 'quarter' : /^\d{4}$/.test(x[0]) ? 'year' : /^\d{4}-\d\d$/.test(x[0]) ? 'month' : / /.test(x[0]) ? 'hour' : 'day';
+      var plural = function (k, w) { return k + ' ' + w + (k === 1 ? '' : 's'); };
+      var what = series.every(function (s) { return COUNTRIES.test(s.name); }) ? 'countries'
+        : entities(series) ? 'tickers' : 'measures';
+      var rows = unit ? plural(x.length, unit) : x.length + ' rows';
+      if (series.length > 1) per = series.length + ' ' + what + ' × ' + rows;
+      else if (unit) per = rows;
+    }
+    if (!n) return null;
+    if (x.length && x.every(function (v) { return TIME.test(v); })) to = since(x[x.length - 1]);
+    return { text: n.toLocaleString('en-US') + ' values' + (per ? ' (' + per + ')' : ''), to: to };
+  }
+
+  // two to four plain sentences read from the numbers of a chart: where a series ended,
+  // which was highest and lowest, what moved most
+  function reading(spec) {
+    var tab = '';
+    if (spec.type === 'tabs') { tab = spec.tabs[0].label || spec.tabs[0].title || ''; spec = spec.tabs[0]; }
+    var fmt = function (k) { return window.ftCharts && window.ftCharts.format ? window.ftCharts.format(k) : function (v) { return String(Number(v.toPrecision(3))); }; };
+    var f = fmt(spec.format);
+    var b = function (s) { return '<b>' + esc(s) + '</b>'; };
+    var out = [];
+    // one series over time: where it ended against where it started, and its high and low in between
+    function path(s, x, f) {
+      var d = s.data, idx = d.map(function (v, i) { return num(v) ? i : -1; }).filter(function (i) { return i >= 0; });
+      if (idx.length < 2) return;
+      var a = idx[0], z = idx[idx.length - 1], hi = a, lo = a;
+      idx.forEach(function (i) { if (d[i] > d[hi]) hi = i; if (d[i] < d[lo]) lo = i; });
+      if (f(d[hi]) === f(d[lo])) { out.push(b(s.name) + ' stayed at ' + f(d[z]) + ' throughout.'); return; }
+      out.push(b(s.name) + ' ended at ' + f(d[z]) + ' ' + when(x[z]) + ', against ' + f(d[a]) + ' ' + when(x[a]) + '.');
+      var ext = [];
+      if (hi !== a && hi !== z && f(d[hi]) !== f(d[a]) && f(d[hi]) !== f(d[z])) ext.push('a high of ' + f(d[hi]) + ' ' + when(x[hi]));
+      if (lo !== a && lo !== z && f(d[lo]) !== f(d[a]) && f(d[lo]) !== f(d[z])) ext.push('a low of ' + f(d[lo]) + ' ' + when(x[lo]));
+      if (ext.length) out.push('In between it reached ' + ext.join(' and ') + '.');
+    }
+
+    if (spec.type === 'coef') {
+      spec.x.slice(0, 3).forEach(function (x, i) {
+        if (!num(spec.coef[i])) return;
+        out.push(b(x) + ': ' + f(spec.coef[i]) + (num(spec.low[i]) && num(spec.high[i]) ? ', with a 95% interval of ' + f(spec.low[i]) + ' to ' + f(spec.high[i]) : '') +
+          (num(spec.p[i]) ? (spec.p[i] < 0.05 ? ', significant at the 5% level' : ', not significant at the 5% level') : '') + '.');
+      });
+    } else if (spec.type === 'ta' && spec.ohlc && spec.x) {
+      // a technical indicator: the price over the period, then where the indicator ended
+      var close = spec.ohlc.map(function (r) { return r && r[1]; });
+      // the window the chart opens on
+      var zt = close.length - 1, at = spec.zoom ? Math.max(0, close.length - spec.zoom) : 0, from = at;
+      while (zt > 0 && !num(close[zt])) zt--;
+      while (at < zt && !num(close[at])) at++;
+      // the price in its own currency (an index, a currency pair or a stock)
+      var pf = function (v) { return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2); };
+      if (zt > at) out.push(b(spec.priceName || 'The price') + ' went from ' + pf(close[at]) + ' ' + when(spec.x[at]) + ' to ' + pf(close[zt]) + ' ' + when(spec.x[zt]) + '.');
+      var low = spec.lower && spec.lower.series && spec.lower.series[0];
+      if (low && low.data) {
+        var lf = fmt(spec.lower.format || spec.format), ld = low.data.slice(from), zl = ld.length - 1;
+        while (zl > 0 && !num(ld[zl])) zl--;
+        if (num(ld[zl])) {
+          var lv = spec.lower.levels || [], s = b(low.name) + ' ended at ' + lf(ld[zl]);
+          var vals = ld.filter(num);
+          if (lv.length >= 2 && vals.length) {
+            var top = Math.max.apply(null, lv), bot = Math.min.apply(null, lv);
+            var pct = function (n) { return Math.round(100 * n / vals.length) + '%'; };
+            s += '. Over the period it was above ' + top + ' on ' + pct(vals.filter(function (v) { return v > top; }).length) +
+              ' of the days and below ' + bot + ' on ' + pct(vals.filter(function (v) { return v < bot; }).length);
+          }
+          out.push(s + '.');
+        }
+      } else if (spec.overlays && spec.overlays.length && num(close[zt])) {
+        var o = spec.overlays[0], ov = o.data && o.data[zt];
+        if (num(ov)) out.push('On the last day the price was ' + (close[zt] >= ov ? 'above' : 'below') + ' its ' + b(o.name) + ' (' + pf(ov) + ').');
+      }
+    } else if (/^(line|bar|hbar)$/.test(spec.type) && spec.x && spec.x.length > 1) {
+      var series = (spec.series || []).filter(function (s) { return !s.reference && s.data && s.data.some(num); });
+      if (!series.length) return '';
+      var x = spec.x, time = x.every(function (v) { return TIME.test(v); });
+      if (time && (series.length === 1 || !entities(series))) {
+        series.slice(0, 2).forEach(function (s) { path(s, x, f); });
+      } else if (time) {
+        // the last and first periods most series have a value for
+        var enough = function (i) { return series.filter(function (s) { return num(s.data[i]); }).length * 2 >= series.length; };
+        var z = x.length - 1, a = 0;
+        while (z > 0 && !enough(z)) z--;
+        while (a < z && !enough(a)) a++;
+        var last = series.filter(function (s) { return num(s.data[z]); }).sort(function (p, q) { return q.data[z] - p.data[z]; });
+        // prices of different stocks are compared by how much they moved, not by their level
+        var prices = /\b(close|closing)\b/i.test(spec.title || '');
+        if (prices && a < z) {
+          var ch = series.filter(function (s) { return num(s.data[a]) && num(s.data[z]) && s.data[a] > 0; }).slice(0, 4).map(function (s) {
+            var r = s.data[z] / s.data[a] - 1;
+            return b(s.name) + ' ' + (r >= 0 ? 'rose ' : 'fell ') + Math.abs(r * 100).toFixed(1) + '%';
+          });
+          if (ch.length) out.push('From ' + since(x[a]) + ' to ' + since(x[z]) + ', ' + ch.slice(0, -1).join(', ') + (ch.length > 1 ? ' and ' : '') + ch[ch.length - 1] + '.');
+          last = [];
+          a = z;
+        }
+        if (last.length > 1 && f(last[0].data[z]) !== f(last[last.length - 1].data[z])) out.push(cap(when(x[z])) + ', ' + b(last[0].name) + ' was highest at ' + f(last[0].data[z]) + ' and ' +
+          b(last[last.length - 1].name) + ' lowest at ' + f(last[last.length - 1].data[z]) + '.');
+        if (a < z) {
+          var moves = series.filter(function (s) { return num(s.data[a]) && num(s.data[z]) && f(s.data[a]) !== f(s.data[z]); })
+            .map(function (s) { return { s: s, d: s.data[z] - s.data[a] }; }).sort(function (p, q) { return q.d - p.d; });
+          var up = moves[0], down = moves[moves.length - 1];
+          var move = function (m, verb) { return b(m.s.name) + ' ' + verb + ' the most, from ' + f(m.s.data[a]) + ' to ' + f(m.s.data[z]); };
+          var parts = [];
+          if (up && up.d > 0) parts.push(move(up, 'rose'));
+          if (down && down.d < 0 && down !== up) parts.push(move(down, 'fell'));
+          if (parts.length) out.push('Since ' + since(x[a]) + ', ' + parts.join(', and ') + '.');
+        }
+        // the lowest single reading, when it is not at either end
+        var min = null;
+        series.forEach(function (s) { s.data.forEach(function (v, i) { if (num(v) && (!min || v < min.v)) min = { s: s, v: v, i: i }; }); });
+        if (min && !prices && min.i !== z && min.i !== a && series.length <= 6) out.push('The lowest single reading was ' + b(min.s.name) + ' ' + when(x[min.i]) + ', at ' + f(min.v) + '.');
+      } else {
+        // a cross-section (companies, sectors) or a curve (maturities, horizons, strikes)
+        var curve = spec.type === 'line' && x.every(function (v) { return /^\d/.test(v); });
+        series.slice(0, 3).forEach(function (s) {
+          var pts = x.map(function (n, i) { return { n: n, v: s.data[i] }; }).filter(function (p) { return num(p.v); });
+          if (pts.length < 2) return;
+          var lead = series.length > 1 ? b(s.name) + ': ' : '';
+          var say = function (t) { return lead ? lead + t : cap(t); };
+          var first = pts[0], end = pts[pts.length - 1];
+          if (curve && f(first.v) === f(end.v)) return;
+          if (curve) { out.push(say((lead ? '' : 'it ') + 'runs from ' + f(first.v) + ' at ' + esc(first.n) + ' to ' + f(end.v) + ' at ' + esc(end.n) + '.')); return; }
+          pts.sort(function (p, q) { return q.v - p.v; });
+          if (f(pts[0].v) === f(pts[pts.length - 1].v)) { out.push(say('the same for all, at ' + f(pts[0].v) + '.')); return; }
+          out.push(say('highest for ' + b(pts[0].n) + ' (' + f(pts[0].v) + '), lowest for ' + b(pts[pts.length - 1].n) + ' (' + f(pts[pts.length - 1].v) + ').'));
+        });
+      }
+    }
+    if (!out.length) return '';
+    return (tab ? 'First tab, ' + esc(tab) + ': ' : '') + out.join(' ');
   }
 
   // docstrings open with an instruction ("Calculate the current ratio, a liquidity ratio
@@ -901,6 +1134,10 @@
   }
   function playFd(body, a) {
     return runTools(body, [{ tool: a.tool, detail: esc(argText(a.args)) || 'every asset class' }]).then(function () {
+      var step = body.querySelector('.mcpc-tools li span');
+      var n = a.total || (a.values && a.values.length);
+      if (step && n) step.appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' +
+        n.toLocaleString('en-US') + (a.total ? (n === 1 ? ' match' : ' matches') : ' values') + (a.rows && a.total > a.rows.length ? ', the first ' + a.rows.length + ' on this page' : '')));
       var p = el('p', 'mcpc-answer');
       body.appendChild(p);
       return type(p, esc(fdIntro(a)));

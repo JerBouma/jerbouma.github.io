@@ -200,7 +200,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-intro__more { margin: 14px 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
   // while it shows, it takes the place of the greeting and the example chips
   &.mcpc--intro:not(.mcpc--chatting) {
-    .mcpc-welcome, .mcpc-chips, .mcpc-shuffle { display: none !important; }
+    .mcpc-welcome, .mcpc-roles, .mcpc-chips, .mcpc-shuffle { display: none !important; }
   }
   &.mcpc--chatting .mcpc-intro { display: none; }
 
@@ -293,6 +293,14 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     code { padding: 1px 6px; font-size: 0.78rem; }
   }
   .mcpc-aka { color: var(--text-muted); font-size: 0.84rem; strong { color: var(--text-secondary); } }
+  .mcpc-returned { display: block; margin-top: 2px; color: var(--text-muted); font-size: 0.76rem; i { margin-right: 4px; font-size: 0.68rem; } }
+  // what the result shows, read from the chart's numbers
+  .mcpc-reading {
+    margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid var(--accent-color); border-radius: 0 12px 12px 0; background: var(--mcpc-hover);
+    .mcpc-label { margin-bottom: 4px; }
+    p:last-child { margin: 0; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+    b { color: var(--text-primary); font-weight: 600; }
+  }
   .mcpc-result {
     .mcp-show__grid { margin-top: 4px; }
     .ft-chart { margin: 0; }
@@ -380,6 +388,20 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     small { flex: none; color: var(--text-muted); font-size: 0.72rem; }
     &:hover, &.is-picked { background: var(--mcpc-hover); color: var(--text-primary); }
   }
+  // example prompts by line of work, above the example chips
+  .mcpc-roles {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 16px;
+    &[hidden] { display: none; }
+  }
+  .mcpc-roles__label { margin-right: 4px; color: var(--text-muted); font-size: 0.78rem; }
+  .mcpc-role {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 4px 11px; border: 1px solid var(--mcpc-line); border-radius: 999px;
+    background: transparent; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.4; cursor: pointer;
+    i { color: var(--accent-color); font-size: 0.72rem; }
+    &:hover { color: var(--text-primary); background: var(--mcpc-hover); }
+    &[aria-pressed="true"] { color: #fff; background: var(--accent-color); border-color: var(--accent-color); i { color: #fff; } }
+  }
+  &.mcpc--chatting .mcpc-roles { display: none; }
   .mcpc-chips {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px;
   }
@@ -424,6 +446,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-dock { padding: 0 12px 10px; }
     .mcpc-matches { width: calc(100% - 24px); }
     .mcpc-chips { grid-template-columns: minmax(0, 1fr); }
+    .mcpc-roles { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 12px -16px 0; padding: 0 16px; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+    .mcpc-roles__label { display: none; }
+    .mcpc-role { flex: none; }
     .mcpc-chips .mcpc-chip:nth-child(n + 3) { display: none; }
     .mcpc-next .mcpc-chip, .mcpc-chips--inline .mcpc-chip { display: flex !important; }
     .mcpc-msg--user p { max-width: 88%; }
