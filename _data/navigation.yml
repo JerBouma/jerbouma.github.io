@@ -125,7 +125,7 @@ financetoolkit:
 financetoolkit-mcp:
   - title: Introduction
     url: /projects/financetoolkit/mcp#site-nav
-  - title: "Try It"
+  - title: <font color="#8b5cf6">Playground</font>
     url: /projects/mcp-chat?server=ft
   - title: "Why this MCP"
     url: /projects/financetoolkit/mcp#why-the-finance-toolkit-mcp
@@ -3353,7 +3353,7 @@ articles:
 financedatabase-mcp:
   - title: Introduction
     url: /projects/financedatabase/mcp#site-nav
-  - title: "Try It"
+  - title: <font color="#8b5cf6">Playground</font>
     url: /projects/mcp-chat?server=fd
   - title: "Why this MCP"
     url: /projects/financedatabase/mcp#why-the-finance-database-mcp

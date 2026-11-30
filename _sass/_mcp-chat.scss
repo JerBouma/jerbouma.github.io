@@ -42,6 +42,11 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   button { font: inherit; color: inherit; }
   p { margin: 0; }
 
+  // thin scrollbars on a transparent track, as in the chat apps
+  --mcpc-thumb: rgba(148, 163, 184, 0.28);
+  :root[data-theme="light"] & { --mcpc-thumb: rgba(15, 23, 42, 0.18); }
+  &, * { scrollbar-width: thin; scrollbar-color: var(--mcpc-thumb) transparent; }
+
   // ---- sidebar ----
   .mcpc-side {
     display: flex; flex-direction: column; min-height: 0;
@@ -49,6 +54,9 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     background: var(--mcpc-side);
     border-right: 1px solid var(--mcpc-line);
     overflow-y: auto;
+    // the list's scrollbar only shows while the pointer is on it
+    scrollbar-color: transparent transparent;
+    &:hover, &:focus-within { scrollbar-color: var(--mcpc-thumb) transparent; }
   }
   .mcpc-side__top { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 12px; }
   .mcpc-brand {
@@ -68,15 +76,15 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-list__item.is-active { background: var(--mcpc-hover); color: var(--text-primary); font-weight: 600; i { color: var(--accent-color); } }
   .mcpc-count { flex: none; color: var(--text-muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .mcpc-side__label { margin: 14px 10px 4px; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; }
-  .mcpc-list, .mcpc-topics { margin: 0 !important; padding: 0 !important; list-style: none; li { margin: 0 !important; padding: 0 !important; } li::before { display: none; } }
+  .mcpc-list, .mcpc-recent, .mcpc-topics { margin: 0 !important; padding: 0 !important; list-style: none; li { margin: 0 !important; padding: 0 !important; } li::before { display: none; } }
+  // right under New chat: the way to ask anything with live data
   .mcpc-side__cta {
-    display: flex; gap: 10px; align-items: flex-start; margin-top: auto; padding: 12px; border-radius: 12px;
-    border: 1px solid var(--mcpc-line); color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; text-decoration: none;
+    display: flex; gap: 10px; align-items: flex-start; margin: 0 0 4px; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--mcpc-line); background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.08)); color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; text-decoration: none;
     i { margin-top: 3px; color: var(--accent-color); }
     b { display: block; color: var(--text-primary); font-size: 0.86rem; }
     &:hover { border-color: var(--card-hover-border); }
   }
-  .mcpc-topics + .mcpc-side__cta { margin-top: 16px; }
 
   // ---- main column ----
   .mcpc-main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -123,7 +131,8 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   &:not(.mcpc--chatting) {
     .mcpc-main { overflow-y: auto; }
     .mcpc-scroll { flex: none; margin-top: auto; overflow: visible; }
-    .mcpc-welcome { display: block; padding: 8px 24px 26px; text-align: center; }
+    .mcpc-welcome { display: block; padding: 8px 24px 26px; text-align: center; animation: mcpc-fade 0.35s ease both; }
+    .mcpc-chips { animation: mcpc-fade 0.45s ease both; }
     .mcpc-dock { flex: none; margin-bottom: auto; padding-bottom: 20px; }
   }
   .mcpc-welcome__title {
@@ -195,8 +204,25 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     margin: 0 0 8px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     i { margin-right: 4px; color: var(--accent-color); }
   }
+  // the formulas of an answer, folded away at its end
+  .mcpc-formulas {
+    border: 1px solid var(--mcpc-line); border-radius: 12px;
+    summary {
+      display: flex; align-items: baseline; gap: 8px; cursor: pointer; padding: 9px 12px; list-style: none; color: var(--text-secondary); font-size: 0.86rem; font-weight: 600;
+      &::-webkit-details-marker { display: none; }
+      i { color: var(--accent-color); }
+      small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 0.78rem; font-weight: 400; }
+      &::after { content: "\f078"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; font-size: 0.7rem; color: var(--text-muted); transition: transform 0.2s ease; }
+      &:hover { color: var(--text-primary); }
+    }
+    &[open] summary::after { transform: rotate(180deg); }
+    .mcpc-formulas__body { display: grid; gap: 10px; padding: 0 12px 12px; animation: mcpc-fade 0.25s ease both; }
+  }
   .mcpc-formula {
     padding: 12px 16px; border-radius: 12px; background: var(--mcpc-hover); overflow-x: auto;
+    .mcpc-formula__name { display: block; margin: 0 0 6px; color: var(--text-primary); font-size: 0.86rem; font-weight: 600; text-decoration: none; }
+    a.mcpc-formula__name:hover { text-decoration: underline; }
+    .mcpc-formula__def { margin: 0 0 8px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; }
     .mcpc-formula__tex { color: var(--text-primary); }
     .mcpc-formula__tex + .mcpc-formula__tex { margin-top: 6px; }
   }
@@ -207,13 +233,6 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     li { margin: 3px 0 !important; color: var(--text-secondary); font-size: 0.84rem; overflow-wrap: anywhere; }
     li::before { display: none; }
     code { padding: 1px 6px; font-size: 0.78rem; }
-  }
-  .mcpc-metrics { display: grid; gap: 10px; }
-  .mcpc-metric {
-    padding: 12px 16px; border-radius: 12px; background: var(--mcpc-hover);
-    > a { color: var(--text-primary); font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
-    > p { margin-top: 4px; color: var(--text-secondary); font-size: 0.86rem; line-height: 1.5; }
-    .mcpc-formula__tex { margin-top: 6px; overflow-x: auto; color: var(--text-primary); }
   }
   .mcpc-aka { color: var(--text-muted); font-size: 0.84rem; strong { color: var(--text-secondary); } }
   .mcpc-result {
@@ -267,24 +286,34 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     transition: border-color 0.2s ease;
     &:focus-within { border-color: var(--card-hover-border); }
     textarea {
-      display: block; width: 100%; min-height: 26px; max-height: 160px; margin: 0; padding: 2px 0; border: 0; resize: none;
+      display: block; width: 100%; min-height: 52px; max-height: 200px; margin: 0; padding: 2px 0; border: 0; resize: none;
       background: transparent; box-shadow: none; color: var(--text-primary); font: inherit; font-size: 1rem; line-height: 1.5;
       &:focus { outline: none; box-shadow: none; }
       &::placeholder { color: var(--text-muted); }
     }
   }
+  // empty, the question box is the page's centre: about twice its height in a chat
+  &:not(.mcpc--chatting) .mcpc-composer textarea { min-height: 104px; }
   .mcpc-composer__row { display: flex; align-items: center; justify-content: flex-end; margin-top: 8px; }
   .mcpc-send {
     display: grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 50%;
     background: var(--text-primary); color: var(--mcpc-bg); cursor: pointer; transition: opacity 0.2s ease;
     &:disabled { opacity: 0.3; cursor: default; }
+    i { font-size: 0.85rem; }
+  }
+  .mcpc-jump {
+    position: absolute; top: -52px; left: 50%; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; margin: 0 0 0 -18px; padding: 0;
+    border: 1px solid var(--mcpc-line); border-radius: 50%; background: var(--mcpc-pop); color: var(--text-primary); cursor: pointer;
+    box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.5); animation: mcpc-fade 0.2s ease both;
+    &[hidden] { display: none; }
+    &:hover { background: var(--mcpc-bubble); }
   }
   .mcpc-matches {
     position: absolute; bottom: calc(100% - 4px); left: 50%; transform: translateX(-50%); z-index: 4;
     width: calc(100% - 48px); padding: 6px; border: 1px solid var(--mcpc-line); border-radius: 16px; background: var(--mcpc-pop);
     box-shadow: 0 -12px 40px -18px rgba(0, 0, 0, 0.5);
   }
-  &:not(.mcpc--chatting) .mcpc-matches { bottom: auto; top: 104px; }
+  &:not(.mcpc--chatting) .mcpc-matches { bottom: auto; top: 176px; }
   .mcpc-matches__label { padding: 4px 10px 6px; color: var(--text-muted); font-size: 0.74rem; font-weight: 600; }
   .mcpc-match {
     display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer;
@@ -343,7 +372,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc-msg--user p { max-width: 88%; }
     .mcpc-bar__badge { display: none; }
     .mcpc-live b { display: none; }
-    &:not(.mcpc--chatting) .mcpc-matches { top: 100px; }
+    &:not(.mcpc--chatting) .mcpc-matches { top: 172px; }
   }
 }
 
@@ -355,6 +384,10 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
 }
 
 // /projects/mcp-chat holds only the chat, which fills the window under the site header
+// (assets/js/mcp-chat.js sets the exact height), like an app: no footer, no page scroll
+body.mcpc-app {
+  .page__footer, .back-to-top { display: none !important; }
+}
 .mcpc-page {
   max-width: 1440px; margin: 0 auto; padding: 14px 20px 24px;
   .mcpc { height: calc(100vh - 110px); height: calc(100dvh - 110px); max-height: none; min-height: 520px; margin: 0; }
@@ -363,4 +396,3 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     .mcpc { height: calc(100vh - 90px); height: calc(100dvh - 90px); }
   }
 }
-
