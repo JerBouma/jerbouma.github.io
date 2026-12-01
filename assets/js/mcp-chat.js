@@ -220,10 +220,10 @@
       q = (q && q !== '?' ? q + '&' : '?') + 'server=' + s;
       history.replaceState(null, '', location.pathname + q + location.hash);
     } catch (e) {}
-    Array.prototype.forEach.call(root.querySelectorAll('.mcpc-side__cta:not(.mcpc-side__py), .mcpc-bar__live'), function (a) { a.setAttribute('href', install(s)); });
+    Array.prototype.forEach.call(root.querySelectorAll('.mcpc-side__cta:not(.mcpc-side__py), .mcpc-bar__live'), function (a) { a.setAttribute('href', mcpPage(s)); });
     // the Python package of the same server
     var py = root.querySelector('.mcpc-side__py');
-    if (py) py.setAttribute('href', s === 'fd' ? '/projects/financedatabase#installation' : '/projects/financetoolkit#installation');
+    if (py) py.setAttribute('href', s === 'fd' ? '/projects/financedatabase' : '/projects/financetoolkit');
     renderList();
     renderRecent();
     renderTopics();
@@ -309,7 +309,7 @@
     b.addEventListener('click', function () { if (busy) clear(); if (!inPool(it)) setServer(it.server); ask(it.q, it); });
     return b;
   }
-  function install(s) { return s === 'fd' ? '/projects/financedatabase/mcp#installation' : '/projects/financetoolkit/mcp#installation'; }
+  function mcpPage(s) { return s === 'fd' ? '/projects/financedatabase/mcp' : '/projects/financetoolkit/mcp'; }
   // starting points by line of work: the topics and featured conversations each one asks about first
   var ROLES = [
     { name: 'Equity analyst', icon: 'fa-magnifying-glass-dollar', ids: ['ex-asml', 'ex-bank-solvency', 'ex-dutch-margins', 'ex-dutch-tech', 'ex-semiconductors', 'ex-japan-chips'],
@@ -355,7 +355,7 @@
     $('.mcpc-welcome__sub').innerHTML = (topic
       ? list.length + ' example prompts on ' + esc(topic.toLowerCase()) + ', with answers saved from the real server.'
       : p.length + ' example prompts, with answers saved from the real server. Type your own and I will find the closest one.') +
-      ' <a href="' + install(server) + '">Connect the server</a> to ask anything with live data.';
+      ' <a href="' + mcpPage(server) + '">Connect the server</a> to ask anything with live data.';
     var box = $('.mcpc-chips');
     box.innerHTML = '';
     var picks;
@@ -517,7 +517,7 @@
       (picks.length ? picks : featured().slice(0, 3)).forEach(function (x) { list.appendChild(chip(x)); });
       body.appendChild(list);
     }
-    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> <a href="' + install(server) + '">Connect the server</a> to ask anything with live data.'));
+    body.appendChild(el('p', 'mcpc-hint', '<i class="fas fa-plug" aria-hidden="true"></i> <a href="' + mcpPage(server) + '">Connect the server</a> to ask anything with live data.'));
     scrollDown();
   }
 
@@ -656,7 +656,7 @@
     var name = srv === 'both' ? 'the Finance Toolkit and Finance Database MCP servers' : 'the ' + SERVERS[srv].name + ' MCP server';
     var live = el('a', 'mcpc-live', '<i class="fas fa-plug" aria-hidden="true"></i><span>This answer was saved from the real server. Connect ' + name +
       ' to Claude, ChatGPT or Cursor to ask this, or anything else, with live data.</span><b>Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></b>');
-    live.href = install(srv === 'fd' ? 'fd' : 'ft');
+    live.href = mcpPage(srv === 'fd' ? 'fd' : 'ft');
     var wrap = el('div', 'mcpc-end');
     wrap.appendChild(row);
     wrap.appendChild(live);
