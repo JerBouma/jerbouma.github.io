@@ -397,6 +397,20 @@ assets.portfolio.get_risk_parity_weights()
 # Risk parity within clusters of assets that move together
 assets.portfolio.get_hierarchical_risk_parity_weights()
 
+# The portfolio least correlated with its own assets
+assets.portfolio.get_maximum_diversification_weights(
+    maximum_weight=0.4)
+
+# The portfolio with the most gains for each unit of losses
+assets.portfolio.get_maximum_omega_weights(maximum_weight=0.4)
+
+# The maximum Sharpe ratio portfolio averaged over resampled returns
+assets.portfolio.get_resampled_efficient_weights(
+    maximum_weight=0.4)
+
+# The portfolio with the highest expected growth (the Kelly criterion)
+assets.portfolio.get_growth_optimal_weights(maximum_weight=0.4)
+
 # Each method rebalanced every month on the year before,
 # against equal weights and the S&P 500: the daily returns
 assets.portfolio.get_optimization_backtest(
@@ -481,7 +495,7 @@ portfolio.get_positions_overview()
       {% include ft-chart.html id="home-etf" src="/assets/data/home-charts.json" label="Country weights of four semiconductor funds, the overlap of six and the largest holdings of SMH" code=hp_code_etf mcp="In which countries do the semiconductor funds SMH, SOXX, CHPS and DRAM invest, how much do SOXX, XSD, PSI, SMH, SMHC and KCHP hold of the same companies, and what are the ten largest holdings of SMH?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
-      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier, the weights of four portfolios and a backtest of three against equal weights and the S&P 500" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, compare the weights of the maximum Sharpe ratio, minimum variance, risk parity and hierarchical risk parity portfolios, and backtest them with monthly rebalancing." %}
+      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier, the weights of eight portfolios and a backtest of three against equal weights and the S&P 500" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, compare the weights of the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios, and backtest them with monthly rebalancing." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
       {% include ft-chart.html id="home-portfolio" src="/assets/data/home-charts.json" label="Return of each position of the risk parity portfolio against the benchmark, what each added in each year and the weights over time" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today, with what each position added in each year and its weight each week." %}

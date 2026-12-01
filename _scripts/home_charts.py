@@ -387,6 +387,10 @@ def optimization_chart() -> dict:
         "Minimum variance": assets.portfolio.get_minimum_variance_weights(maximum_weight=0.4),
         "Risk parity": assets.portfolio.get_risk_parity_weights(),
         "Hierarchical risk parity": assets.portfolio.get_hierarchical_risk_parity_weights(),
+        "Maximum diversification": assets.portfolio.get_maximum_diversification_weights(maximum_weight=0.4),
+        "Maximum Omega ratio": assets.portfolio.get_maximum_omega_weights(maximum_weight=0.4),
+        "Resampled efficient": assets.portfolio.get_resampled_efficient_weights(maximum_weight=0.4),
+        "Growth optimal": assets.portfolio.get_growth_optimal_weights(maximum_weight=0.4),
     }
 
     frontier = frontier_chart(efficient_frontier, portfolios["Maximum Sharpe ratio"], portfolios["Risk parity"])
@@ -395,11 +399,10 @@ def optimization_chart() -> dict:
          "y": round(float(w.loc["Portfolio", "Expected Return"]), 4)}
         for name, w in portfolios.items()
     ]
-    frontier["highlight"] = list(range(len(frontier["points"]) - 4, len(frontier["points"])))
-    # labels that would cover each other: the portfolios close to the minimum variance one
-    for point in frontier["points"]:
-        point.update({"Minimum variance": {"pos": "bottom"}, "Hierarchical risk parity": {"pos": "left"},
-                      "Risk parity": {"pos": "top"}}.get(point["name"], {}))
+    # eight portfolios are too close together to label: each gets its own colour in a legend
+    for point in frontier["points"][-len(portfolios):]:
+        point["key"] = True
+    frontier.pop("highlight", None)
     # an axis from zero leaves room for the label left of the hierarchical risk parity portfolio
     frontier["xmin"] = 0
 
@@ -414,7 +417,7 @@ def optimization_chart() -> dict:
                       fmt="ratio", subtitle="Growth of $1, rebalanced each month on the weights of the year before, weekly")
     return {
         "type": "panels",
-        "title": "Efficient Frontier, Weights and Backtest of Four Portfolios",
+        "title": "Efficient Frontier, Weights and Backtest of Eight Portfolios",
         "panels": [
             panel(frontier, "Efficient frontier"),
             {"type": "hbar", "stack": True, "format": "percent", "label": "Weights",

@@ -113,6 +113,8 @@
   var DATA = '/assets/data/financetoolkit-charts.json';
   var PALETTE = ['#38bdf8', '#818cf8', '#f97316', '#34d399', '#f472b6', '#fbbf24', '#a78bfa'];
   // donuts can hold a dozen slices: the palette, then lighter and deeper tones of it
+  // points named in a legend (scatter key): far apart from each other and from the blue of the other points
+  var KEY_COLORS = ['#f97316', '#22c55e', '#f472b6', '#facc15', '#a78bfa', '#ef4444', '#94a3b8', '#a16207'];
   var TREE_COLORS = PALETTE.concat(['#2dd4bf', '#fb7185', '#60a5fa', '#c084fc', '#facc15', '#4ade80']);
   var instances = [];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -821,7 +823,11 @@
 
   // Labelled points, e.g. quality (ROIC) against price (EV/EBITDA)
   function renderScatter(box, chart) {
-    var inst = chrome(chart)(box, chart.height || 380);
+    // key: points named in a legend, each in its own colour, instead of by a label next to it
+    // (e.g. the portfolios on an efficient frontier, too close together to label)
+    var keyed = chart.points.filter(function (pt) { return pt.key; });
+    var plain = chart.points.filter(function (pt) { return !pt.key; });
+    var inst = chrome(chart)(box, chart.height || (keyed.length ? 440 : 380));
     var fx = formatter(chart.xformat), fy = formatter(chart.yformat);
     var xs = chart.points.map(function (pt) { return pt.x; });
     var xMin = Math.min.apply(null, xs), xSpan = Math.max.apply(null, xs) - xMin;
@@ -835,10 +841,22 @@
         d[l.axis === 'x' ? 'xAxis' : 'yAxis'] = l.value;
         return d;
       });
+      // the legend wraps; leave room above the plot for each of its rows
+      var narrow = box.clientWidth < 520, rowsUsed = 0;
+      if (keyed.length) {
+        var width = box.clientWidth - 16, row = 0;
+        rowsUsed = 1;
+        keyed.forEach(function (pt) {
+          var w = 26 + pt.name.length * (narrow ? 6 : 6.6);
+          if (row + w > width) { rowsUsed++; row = 0; }
+          row += w;
+        });
+      }
       inst.setOption({
         animationDuration: 600,
         textStyle: { fontFamily: 'inherit' },
-        grid: { left: 8, right: 24, top: 34, bottom: 30, containLabel: true },
+        legend: keyed.length ? { top: 0, left: 0, data: keyed.map(function (pt) { return pt.name; }), textStyle: { color: c.text, fontSize: narrow ? 11.5 : 12 }, itemGap: narrow ? 8 : 10, itemWidth: 10, itemHeight: 10 } : undefined,
+        grid: { left: 8, right: 24, top: 34 + rowsUsed * 22, bottom: 30, containLabel: true },
         tooltip: Object.assign({ trigger: 'item', formatter: function (p) { return '<b>' + p.data.name + '</b><br>' + chart.xname + ': ' + fx(p.data.value[0]) + '<br>' + chart.yname + ': ' + fy(p.data.value[1]); } }, tooltipStyle()),
         xAxis: { type: 'value', scale: true, min: chart.xmin, splitNumber: 4, name: chart.xname, nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fx, hideOverlap: true } },
         yAxis: { type: 'value', scale: true, name: chart.yname, nameTextStyle: { color: c.muted, align: 'left' }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fy } },
@@ -848,7 +866,8 @@
           // pos: where a point's name goes when it would cover a neighbour ('left', 'top', 'topleft', 'bottom', 'bottomleft')
           // points in the right-hand third carry their name on the left, so the plot
           // can use the full width instead of keeping a margin free for labels
-          data: chart.points.map(function (pt, i) {
+          data: plain.map(function (pt) {
+            var i = chart.points.indexOf(pt);
             var d = { name: pt.name, value: [pt.x, pt.y], itemStyle: { color: marked.indexOf(i) >= 0 ? PALETTE[2] : PALETTE[0], opacity: 0.9 } };
             // a name that would run past the right edge of the plot goes on the left
             var plotW = inst.getWidth() - 80;
@@ -864,7 +883,14 @@
           // points close together: push their names apart instead of printing them over each other
           labelLayout: { moveOverlap: 'shiftY' },
           markLine: lines.length ? { silent: true, symbol: 'none', lineStyle: { type: 'dashed', width: 1.5, color: c.muted }, data: lines } : undefined
-        }].concat(chart.curve ? [{
+        }].concat(keyed.map(function (pt, k) {
+          return {
+            type: 'scatter', name: pt.name, symbol: 'diamond', symbolSize: 17, z: 3,
+            itemStyle: { color: KEY_COLORS[k % KEY_COLORS.length], borderColor: css('--card-bg', '#111827'), borderWidth: 1 },
+            emphasis: { scale: 1.4 },
+            data: [{ name: pt.name, value: [pt.x, pt.y] }]
+          };
+        })).concat(chart.curve ? [{
           // curve: a line through [x, y] pairs under the points, e.g. an efficient frontier
           type: 'line', data: chart.curve, showSymbol: false, silent: true, z: 1,
           lineStyle: { width: 2, color: PALETTE[1] }, tooltip: { show: false }
