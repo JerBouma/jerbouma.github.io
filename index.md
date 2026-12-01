@@ -106,6 +106,10 @@ discovery.get_stock_screener(
 
 # The P/E ratio of each sector on NASDAQ
 discovery.get_sector_pe()
+
+# The daily return of each sector this year, compounded
+sectors = discovery.get_sectors_performance(start_date="2026-01-01")
+(1 + sectors).cumprod() - 1
 ```
 {% endcapture %}
   {%- capture hp_code_historical %}
@@ -125,6 +129,20 @@ companies.get_historical_data(period="weekly")
 # The 14-week Relative Strength Index
 companies.technicals.get_relative_strength_index(
     period="weekly", window=14)
+
+nvidia = Toolkit(
+    ["NVDA"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2024-10-01",
+    end_date="2025-12-31",
+)
+
+# Nvidia's daily prices with its 20-day Bollinger bands and 14-day RSI
+nvidia.get_historical_data(period="daily")
+
+nvidia.technicals.get_bollinger_bands(window=20, num_std_dev=2)
+
+nvidia.technicals.get_relative_strength_index(window=14)
 ```
 {% endcapture %}
   {%- capture hp_code_ratios %}
@@ -140,6 +158,9 @@ companies = Toolkit(
 
 # Every profitability ratio of each company
 companies.ratios.collect_profitability_ratios()
+
+# Every liquidity ratio, such as the current ratio
+companies.ratios.collect_liquidity_ratios()
 ```
 {% endcapture %}
   {%- capture hp_code_models %}
@@ -155,6 +176,12 @@ companies = Toolkit(
 
 # The five components that multiply into the return on equity
 companies.models.get_dupont_analysis(method="extended")
+
+# The Altman Z-score, a measure of the risk of bankruptcy
+companies.models.get_altman_z_score()
+
+# The weighted average cost of capital
+companies.models.get_weighted_average_cost_of_capital()
 ```
 {% endcapture %}
   {%- capture hp_code_risk %}
@@ -172,9 +199,13 @@ companies = Toolkit(
 companies.risk.get_maximum_drawdown(
     period="yearly", within_period=True)
 
-# The loss of the worst 5% of days within each year
-companies.risk.get_value_at_risk(
-    period="yearly", within_period=True)
+# The daily volatility, exponentially weighted
+companies.risk.get_ewma_volatility(lambda_=0.94)
+
+# The skewness and kurtosis of the daily returns
+companies.risk.get_skewness()
+
+companies.risk.get_kurtosis()
 ```
 {% endcapture %}
   {%- capture hp_code_performance %}
@@ -192,8 +223,11 @@ companies = Toolkit(
 companies.performance.get_sharpe_ratio(
     period="yearly", annualize=True)
 
-# How much more each company returned than the S&P 500 in each year
-companies.performance.get_alpha(period="yearly")
+# The return of each month
+companies.performance.get_calendar_returns()
+
+# How much of the S&P 500's gains and losses each company captured
+companies.performance.get_capture_ratios(period="yearly")
 ```
 {% endcapture %}
   {%- capture hp_code_options %}
@@ -225,7 +259,7 @@ returns.tail(252).std() * 252 ** 0.5
 {% endcapture %}
   {%- capture hp_code_economics %}
 ```python
-from financetoolkit import FixedIncome
+from financetoolkit import Economics, FixedIncome
 
 fixedincome = FixedIncome(
     api_key="FINANCIAL_MODELING_PREP_KEY",
@@ -238,6 +272,18 @@ treasury_rates = fixedincome.get_treasury_rates()
 
 # The curve on the last trading day of each year
 treasury_rates.groupby(treasury_rates.index.year).last()
+
+# The gap between the 10-year and the 2-year yield
+treasury_rates["10 Year"] - treasury_rates["2 Year"]
+
+economics = Economics(
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2018-01-01",
+    end_date="2025-12-31",
+)
+
+# The policy rate of each central bank at the end of each month
+economics.get_central_bank_policy_rate(period="monthly")
 ```
 {% endcapture %}
   {%- capture hp_code_econometrics %}
@@ -280,8 +326,20 @@ pd.concat({
 })
 
 # The beta to the S&P 500 of each month, with the Kalman filter
-companies.econometrics.get_time_varying_beta(
-    dependent_tickers=["NVDA", "AMD", "INTC"], period="monthly")
+companies.econometrics.get_time_varying_beta(period="monthly")
+
+nvidia = Toolkit(
+    ["NVDA"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# A calm and a volatile regime of Nvidia's daily returns, and the
+# probability of each day being in either
+nvidia.econometrics.get_markov_regime_switching()
+
+nvidia.econometrics.get_markov_regime_switching(probabilities=True)
 ```
 {% endcapture %}
   {%- capture hp_code_etf %}
@@ -303,6 +361,11 @@ semiconductor_funds = Toolkit(
 
 # How much every pair of funds holds of the same companies
 semiconductor_funds.etf.get_overlap()
+
+smh = Toolkit(["SMH"], api_key="FINANCIAL_MODELING_PREP_KEY")
+
+# The holdings of SMH, the largest first
+smh.etf.get_holdings()
 ```
 {% endcapture %}
   {%- capture hp_code_optimization %}
@@ -333,6 +396,11 @@ assets.portfolio.get_risk_parity_weights()
 
 # Risk parity within clusters of assets that move together
 assets.portfolio.get_hierarchical_risk_parity_weights()
+
+# Each method rebalanced every month on the year before,
+# against equal weights and the S&P 500: the daily returns
+assets.portfolio.get_optimization_backtest(
+    maximum_weight=0.4, output="returns")
 ```
 {% endcapture %}
   {%- capture hp_code_portfolio %}
@@ -358,6 +426,12 @@ portfolio = Portfolio(
 
 # Each position's return against the benchmark, up to today
 portfolio.get_portfolio_overview()
+
+# What each position added to the return in each year
+portfolio.get_return_contributions(period="yearly")
+
+# The weight of each position on each day, and more
+portfolio.get_positions_overview()
 ```
 {% endcapture %}
   <div class="hp-show" data-tabs aria-label="Finance Toolkit examples, one per module">
@@ -367,50 +441,50 @@ portfolio.get_portfolio_overview()
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios"><span class="hp-show__name">Ratios</span><span class="hp-show__desc">Ratios from the financial statements</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models"><span class="hp-show__name">Models</span><span class="hp-show__desc">DuPont, valuation and distress</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Drawdowns, VaR and volatility</span><span class="hp-show__bar" aria-hidden="true"></span></button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="performance"><span class="hp-show__name">Performance</span><span class="hp-show__desc">Sharpe ratios, alpha and capture</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="performance"><span class="hp-show__name">Performance</span><span class="hp-show__desc">Sharpe ratios, returns and capture</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options"><span class="hp-show__name">Options</span><span class="hp-show__desc">Pricing, Greeks and live chains</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics"><span class="hp-show__name">Rates</span><span class="hp-show__desc">Yield curves and central bank rates</span><span class="hp-show__bar" aria-hidden="true"></span></button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics"><span class="hp-show__name">Econometrics</span><span class="hp-show__desc">Regressions, tests and forecasts</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics"><span class="hp-show__name">Econometrics</span><span class="hp-show__desc">Regressions, betas and regimes</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="etf"><span class="hp-show__name">ETFs</span><span class="hp-show__desc">Holdings, countries and overlap</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization"><span class="hp-show__name">Optimization</span><span class="hp-show__desc">Efficient frontier and optimal weights</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="portfolio"><span class="hp-show__name">Attribution</span><span class="hp-show__desc">Each position against the benchmark</span><span class="hp-show__bar" aria-hidden="true"></span></button>
     </div>
     <div class="hp-show__stage">
     <div class="hp-show__panel" role="tabpanel" data-show="discovery" hidden>
-      {% include ft-chart.html id="home-discovery" src="/assets/data/home-charts.json" label="Market cap of US semiconductor companies worth more than $100 billion and the P/E ratio of each sector" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, ranked by market cap, and what is the P/E ratio of each sector on NASDAQ?" %}
+      {% include ft-chart.html id="home-discovery" src="/assets/data/home-charts.json" label="Market cap of US semiconductor companies worth more than $100 billion, the P/E ratio of each sector and the return of five sectors this year" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, what is the P/E ratio of each sector on NASDAQ, and how much has each sector returned since 1 January 2026?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="historical">
-      {% include ft-chart.html id="historical" label="Cumulative returns and 14-week RSI of Nvidia, AMD, Intel and the S&P 500" code=hp_code_historical mcp="What were the weekly cumulative returns and the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
+      {% include ft-chart.html id="home-historical" src="/assets/data/home-charts.json" label="Cumulative returns and 14-week RSI of Nvidia, AMD, Intel and the S&P 500, and Nvidia's daily price with Bollinger bands" code=hp_code_historical mcp="What were the weekly cumulative returns and the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025, and Nvidia's 20-day Bollinger bands and 14-day RSI in 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="ratios" hidden>
-      {% include ft-chart.html id="ratios" label="Profitability ratios of Nvidia" code=hp_code_ratios mcp="How did Nvidia's gross, operating, net profit and EBITDA margins change each fiscal year since 2018?" %}
+      {% include ft-chart.html id="home-ratios" src="/assets/data/home-charts.json" label="Profitability ratios of Nvidia, its margins against AMD's and the current ratio of Nvidia, AMD and Intel" code=hp_code_ratios mcp="How did the gross, operating and net profit margins and the return on invested capital of Nvidia and AMD, and the current ratio of Nvidia, AMD and Intel, change each fiscal year from 2018 to 2024?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="models" hidden>
-      {% include ft-chart.html id="models" label="Extended DuPont Analysis for Nvidia" code=hp_code_models mcp="Break Nvidia's return on equity into the five components of the Extended DuPont Analysis for each fiscal year since 2018." %}
+      {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Extended DuPont Analysis for Nvidia, and the Altman Z-score and WACC of Nvidia, AMD and Intel" code=hp_code_models mcp="Break Nvidia's return on equity into the five components of the Extended DuPont Analysis, and give the Altman Z-score and the weighted average cost of capital of Nvidia, AMD and Intel for each fiscal year from 2018 to 2024." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
-      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Maximum drawdown and value at risk of Nvidia, AMD, Intel and the S&P 500 in each year" code=hp_code_risk mcp="What were the deepest drawdown and the 95 percent daily value at risk within each year of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
+      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Maximum drawdown in each year, EWMA volatility, and the skewness and kurtosis of Nvidia, AMD, Intel and the S&P 500" code=hp_code_risk mcp="What were the deepest drawdown within each year, the EWMA volatility each week, and the skewness and kurtosis of the daily returns of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="performance" hidden>
-      {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio and alpha against the S&P 500 of Nvidia, AMD and Intel in each year" code=hp_code_performance mcp="What were the annualized Sharpe ratio of each year of Nvidia, AMD and Intel from 2018 to 2025, and how much more did each return than the S&P 500 in each of those years?" %}
+      {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio of Nvidia, AMD and Intel in each year, Nvidia's monthly returns and its capture ratios" code=hp_code_performance mcp="What were the annualized Sharpe ratio of Nvidia, AMD and Intel in each year from 2018 to 2025, Nvidia's return in each month, and its upside and downside capture ratios against the S&P 500 in each year?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
-      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of an at-the-money call on five semiconductor companies against their realized volatility" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on 15 January 2027 compare with the volatility of their daily returns over the past year?" %}
+      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, the implied volatility of an at-the-money call on five semiconductor companies against their realized volatility, and Nvidia's volatility smile" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, how does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on 15 January 2027 compare with the volatility of their daily returns over the past year, and what is the implied volatility of every Nvidia call with that expiration?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
-      {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
+      {% include ft-chart.html id="home-economics" src="/assets/data/home-charts.json" label="U.S. Treasury yield curve at each year end, the policy rates of four central banks and the 10-year minus 2-year Treasury yield" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025, what were the policy rates of the United States, the Euro Area, the United Kingdom and Japan each month, and the gap between the 10-year and 2-year Treasury yield?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="econometrics" hidden>
-      {% include ft-chart.html id="home-econometrics" src="/assets/data/home-charts.json" label="Coefficients of the real yield for five semiconductor companies with 95% confidence intervals, and the time-varying beta of Nvidia, AMD and Intel" code=hp_code_econometrics mcp="How did the beta of Nvidia, AMD and Intel to the S&P 500 change each month from 2020 to 2025, estimated with the Kalman filter?" %}
+      {% include ft-chart.html id="home-econometrics" src="/assets/data/home-charts.json" label="Coefficients of the real yield for five semiconductor companies with 95% confidence intervals, their time-varying beta, and Nvidia's volatile regime" code=hp_code_econometrics mcp="How did the beta of Nvidia, AMD, Intel, Broadcom and Micron to the S&P 500 change each month from 2020 to 2025, estimated with the Kalman filter, and what is the probability of each day of Nvidia's returns from 2018 to 2025 being in a calm or a volatile regime?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="etf" hidden>
-      {% include ft-chart.html id="home-etf" src="/assets/data/home-charts.json" label="Country weights of four semiconductor funds and the overlap of six" code=hp_code_etf mcp="In which countries do the semiconductor funds SMH, SOXX, CHPS and DRAM invest, and how much do SOXX, XSD, PSI, SMH, SMHC and KCHP hold of the same companies?" %}
+      {% include ft-chart.html id="home-etf" src="/assets/data/home-charts.json" label="Country weights of four semiconductor funds, the overlap of six and the largest holdings of SMH" code=hp_code_etf mcp="In which countries do the semiconductor funds SMH, SOXX, CHPS and DRAM invest, how much do SOXX, XSD, PSI, SMH, SMHC and KCHP hold of the same companies, and what are the ten largest holdings of SMH?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
-      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier and the weights of the maximum Sharpe ratio, minimum variance, risk parity and hierarchical risk parity portfolios" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, and compare the weights of the maximum Sharpe ratio, minimum variance, risk parity and hierarchical risk parity portfolios." %}
+      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier, the weights of four portfolios and a backtest of three against equal weights and the S&P 500" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, compare the weights of the maximum Sharpe ratio, minimum variance, risk parity and hierarchical risk parity portfolios, and backtest them with monthly rebalancing." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
-      {% include ft-chart.html id="portfolio" label="Return of each position of the risk parity portfolio against the benchmark" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today." %}
+      {% include ft-chart.html id="home-portfolio" src="/assets/data/home-charts.json" label="Return of each position of the risk parity portfolio against the benchmark, what each added in each year and the weights over time" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today, with what each position added in each year and its weight each week." %}
     </div>
     </div>
   </div>

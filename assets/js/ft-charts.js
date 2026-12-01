@@ -113,7 +113,7 @@
   var DATA = '/assets/data/financetoolkit-charts.json';
   var PALETTE = ['#38bdf8', '#818cf8', '#f97316', '#34d399', '#f472b6', '#fbbf24', '#a78bfa'];
   // donuts can hold a dozen slices: the palette, then lighter and deeper tones of it
-  var PIE_COLORS = PALETTE.concat(['#2dd4bf', '#fb7185', '#60a5fa', '#c084fc', '#facc15', '#4ade80']);
+  var TREE_COLORS = PALETTE.concat(['#2dd4bf', '#fb7185', '#60a5fa', '#c084fc', '#facc15', '#4ade80']);
   var instances = [];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -517,7 +517,7 @@
     title.textContent = chart.title + (chart.period === false ? '' : ', fiscal ' + chart.x[0] + '–' + chart.x[chart.x.length - 1]);
     head.appendChild(title);
     var grid = document.createElement('div');
-    grid.className = 'ft-compare';
+    grid.className = 'ft-compare' + (chart.metrics.length === 4 ? ' ft-compare--four' : '');
     box.appendChild(head);
     box.appendChild(grid);
     var fmt = formatter(chart.format);
@@ -727,66 +727,31 @@
     instances.push({ draw: draw });
   }
 
-  // Donuts: one with its slices labelled (e.g. the market cap of each company
-  // of a screen), or several side by side, two to a row, with one legend
-  // (e.g. the country weights of four funds). spec: pies [{name, labels,
-  // values, center}], format; a label has the same colour in every donut and
-  // "Other" is grey. center: the text in the middle of a single donut.
-  function renderPies(box, chart) {
-    var pies = chart.pies, one = pies.length === 1;
-    var colors = {}, order = [], n = 0;
-    pies.forEach(function (p) { p.labels.forEach(function (l) { if (!(l in colors)) { order.push(l); colors[l] = l === 'Other' ? 'rgba(148, 163, 184, 0.55)' : PIE_COLORS[n++ % PIE_COLORS.length]; } }); });
-    if (order.indexOf('Other') >= 0) order = order.filter(function (l) { return l !== 'Other'; }).concat(['Other']);
-    var spec = Object.assign({}, chart, one ? {} : {
-      legend: order.map(function (l) { return '<span><i style="background:' + colors[l] + '"></i>' + esc(l) + '</span>'; }).join('')
-    });
-    var cols = one ? 1 : 2, rows = Math.ceil(pies.length / cols);
-    var inst = chrome(spec)(box, chart.height || (one ? 380 : rows * 200));
-    var canvas = box.querySelector('.ft-chart__canvas');
-    canvas.style.position = 'relative';
+  // A treemap: one block per item, its area its value (e.g. the market cap of
+  // each company of a screen), labelled with the name and value where it fits.
+  // spec: labels, values, format.
+  function renderTreemap(box, chart) {
+    var inst = chrome(chart)(box, chart.height || 400);
     var fmt = formatter(chart.format);
-    // the name in the middle of each donut, as text over the canvas
-    pies.forEach(function (p, i) {
-      var t = document.createElement('div');
-      t.className = 'ft-pie__center';
-      t.style.left = ((i % cols) + 0.5) / cols * 100 + '%';
-      t.style.top = (Math.floor(i / cols) + 0.5) / rows * 100 + '%';
-      t.innerHTML = one ? '<small>' + esc(p.name) + '</small><b>' + esc(p.center || '') + '</b>' : '<b>' + esc(p.name) + '</b>' + (p.center ? '<small>' + esc(p.center) + '</small>' : '');
-      canvas.appendChild(t);
-    });
+    var total = chart.values.reduce(function (a, v) { return a + v; }, 0);
     function draw() {
-      var c = axisColors();
-      var w = canvas.clientWidth, narrow = w < 520;
-      // donuts side by side: rows as high as a cell is wide, so a phone has no gaps between them
-      if (!one && !chart.height) {
-        var fit = rows * Math.round(Math.min(200, w / cols));
-        if (canvas.clientHeight !== fit) canvas.style.height = fit + 'px';
-      }
-      var h = canvas.clientHeight;
-      // a donut fills its cell; a labelled one leaves room for the labels around it
-      var r = one ? Math.min(w * (narrow ? 0.27 : 0.3), h * 0.36) : Math.min(w / cols, h / rows) / 2 * 0.86;
+      var narrow = box.clientWidth < 520;
       inst.setOption({
         animationDuration: 700,
         textStyle: { fontFamily: 'inherit' },
-        tooltip: Object.assign({ trigger: 'item', formatter: function (x) { return (one ? '' : '<b>' + esc(x.seriesName) + '</b><br>') + esc(x.name) + ': ' + fmt(x.value) + (chart.format === 'percent' ? '' : ' (' + x.percent.toFixed(1) + '%)'); } }, tooltipStyle()),
-        series: pies.map(function (p, i) {
-          return {
-            type: 'pie', name: p.name,
-            center: [((i % cols) + 0.5) / cols * 100 + '%', (Math.floor(i / cols) + 0.5) / rows * 100 + '%'],
-            radius: [Math.round(r * (one ? 0.62 : 0.6)), Math.round(r)],
-            padAngle: 1.2, minAngle: 1,
-            itemStyle: { borderRadius: 4, borderColor: css('--card-bg', '#111827'), borderWidth: 1 },
-            label: one ? { show: true, color: c.text, fontSize: narrow ? 10.5 : 12, minMargin: 3, overflow: 'none', alignTo: narrow ? 'edge' : 'none', edgeDistance: 4, formatter: function (x) { return x.name + '  ' + x.percent.toFixed(0) + '%'; } } : { show: false },
-            labelLine: { show: one, length: 8, length2: 10, lineStyle: { color: c.grid } },
-            minShowLabelAngle: 7,
-            emphasis: { scale: true, scaleSize: 4 },
-            data: p.labels.map(function (l, j) { return { name: l, value: p.values[j], itemStyle: { color: colors[l] } }; })
-          };
-        })
+        tooltip: Object.assign({ trigger: 'item', formatter: function (x) { return esc(x.name) + ': ' + fmt(x.value) + ' (' + (x.value / total * 100).toFixed(1) + '%)'; } }, tooltipStyle()),
+        series: [{
+          type: 'treemap', left: 0, right: 0, top: 0, bottom: 0,
+          roam: false, nodeClick: false, breadcrumb: { show: false },
+          itemStyle: { borderColor: css('--card-bg', '#111827'), borderWidth: 2, gapWidth: 2, borderRadius: 6 },
+          label: { show: true, color: '#0b1220', fontSize: narrow ? 11 : 13, fontWeight: 600, lineHeight: narrow ? 14 : 17,
+            formatter: function (x) { return x.name + '\n' + fmt(x.value); } },
+          upperLabel: { show: false },
+          data: chart.labels.map(function (l, i) { return { name: l, value: chart.values[i], itemStyle: { color: TREE_COLORS[i % TREE_COLORS.length] } }; })
+        }]
       }, true);
     }
     draw();
-    if ('ResizeObserver' in window) new ResizeObserver(function () { draw(); }).observe(canvas);
     instances.push({ draw: draw });
   }
 
@@ -924,6 +889,8 @@
     var cell = chart.digits !== undefined ? function (v) { return v.toFixed(chart.digits); } : chart.format ? formatter(chart.format) : function (v) { return v.toFixed(2); };
     function draw() {
       var c = axisColors();
+      // on a phone a grid of more than eight columns has no room for a number in each cell
+      var hide = crowded || (box.clientWidth < 520 && n > 8);
       inst.setOption({
         animationDuration: 500,
         textStyle: { fontFamily: 'inherit' },
@@ -932,7 +899,7 @@
         xAxis: { type: 'category', data: chart.x, splitArea: { show: false }, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: c.text, fontSize: 12, interval: 0, rotate: n > 6 ? 40 : 0 } },
         yAxis: { type: 'category', data: chart.y, inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: c.text, fontSize: 12, interval: 0 } },
         visualMap: { min: chart.min !== undefined ? chart.min : -1, max: chart.max !== undefined ? chart.max : 1, calculable: false, orient: 'horizontal', left: 'center', bottom: 0, itemWidth: 10, itemHeight: 120, textStyle: { color: c.muted }, inRange: { color: (function (c) { return chart.reverse ? c.slice().reverse() : c; })(chart.scale === 'sequential' ? ['rgba(148,163,184,0.15)', '#38bdf8'] : ['#f472b6', 'rgba(148,163,184,0.15)', '#38bdf8']) } },
-        series: [{ type: 'heatmap', data: data, label: { show: !binary && !crowded, color: css('--text-primary', '#f8fafc'), fontSize: 12, formatter: function (p) { return cell(p.data[2]); } }, itemStyle: { borderColor: css('--card-bg', '#1e293b'), borderWidth: 2, borderRadius: 4 } }]
+        series: [{ type: 'heatmap', data: data, label: { show: !binary && !hide, color: css('--text-primary', '#f8fafc'), fontSize: 12, formatter: function (p) { return cell(p.data[2]); } }, itemStyle: { borderColor: css('--card-bg', '#1e293b'), borderWidth: 2, borderRadius: 4 } }]
       }, true);
     }
     draw();
@@ -1229,7 +1196,7 @@
     if (chart.type === 'kpis') return renderKpis(box, chart);
     if (chart.type === 'compare') return renderCompare(box, chart);
     if (chart.type === 'hbar') return renderHbar(box, chart);
-    if (chart.type === 'pies') return renderPies(box, chart);
+    if (chart.type === 'treemap') return renderTreemap(box, chart);
     if (chart.type === 'coef') return renderCoef(box, chart);
     if (chart.type === 'scatter') return renderScatter(box, chart);
     if (chart.type === 'fan') return renderFan(box, chart);
@@ -1389,13 +1356,8 @@
     if (spec.type === 'scatter') {
       return [['Name', spec.xname || 'x', spec.yname || 'y']].concat(spec.points.map(function (p) { return [p.name, p.x, p.y]; }));
     }
-    if (spec.type === 'pies') {
-      // one column per donut, one row per slice
-      var labels = [];
-      spec.pies.forEach(function (p) { p.labels.forEach(function (l) { if (labels.indexOf(l) < 0) labels.push(l); }); });
-      return [[''].concat(spec.pies.map(function (p) { return p.name; }))].concat(labels.map(function (l) {
-        return [l].concat(spec.pies.map(function (p) { var j = p.labels.indexOf(l); return j < 0 ? 0 : p.values[j]; }));
-      }));
+    if (spec.type === 'treemap') {
+      return [['Name', 'Value']].concat(spec.labels.map(function (l, i) { return [l, spec.values[i]]; }));
     }
     if (spec.type === 'heatmap') {
       return [[''].concat(spec.x)].concat(spec.y.map(function (y, i) { return [y].concat(spec.values[i]); }));
