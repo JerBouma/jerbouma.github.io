@@ -493,6 +493,11 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
     .ft-chart-box { flex: 1; display: flex; flex-direction: column; margin: 0; }
     .ft-chart-box > .ft-chart { flex: 1; }
     .ft-chart { margin: 0; padding: 22px 24px 14px; border: 0; border-radius: 19px; background: var(--hp-stage-bg); }
+    // every chart fills the frame, so the charts of all modules and tabs line up: the open tab
+    // and its canvas take the height that is left under the title
+    .ft-chart-box > .ft-chart { display: flex; flex-direction: column; }
+    .ft-chart--panel:not([hidden]) { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+    .ft-chart--panel > .ft-chart__canvas { flex: 1 1 auto; }
     .ft-chart__title { font-size: 1.05rem; }
     // the margins as four cards, 2 by 2
     .ft-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
