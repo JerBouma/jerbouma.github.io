@@ -58,6 +58,10 @@
   var form = $('.mcpc-composer');
   var matchBox = $('.mcpc-matches');
   var server = (location.search.match(/[?&]server=(ft|fd)\b/) || [])[1] || root.getAttribute('data-server') || 'ft';
+  // a link that already names a server (the Finance Toolkit and Finance Database MCP pages, the
+  // documentation) goes straight to its examples, without the introduction; read before the
+  // page writes the server into its own address
+  var chosen = /[?&]server=(ft|fd)\b/.test(location.search);
   if (!SERVERS[server]) server = 'ft';
   var busy = false;
   var jump = $('.mcpc-jump');
@@ -1273,8 +1277,8 @@
   try { seen = !!localStorage.getItem(INTRO_KEY); } catch (e) {}
   // on a phone the introduction is too much before a first question: it opens only from the (i) button
   var phone = window.matchMedia && window.matchMedia('(max-width: 860px)').matches;
-  if (!seen && !phone && location.hash.length < 2) intro(true);
-  if (page && window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+  if (!seen && !phone && !chosen && location.hash.length < 2) intro(true);
+  if (page && introBox.hidden && window.matchMedia && window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
   if (location.hash.length > 1) {
     var id = decodeURIComponent(location.hash.slice(1));
     ready.then(function () {

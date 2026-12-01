@@ -199,9 +199,10 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     }
   }
   .mcpc-intro__more { margin: 14px 0 0; color: var(--text-muted); font-size: 0.8rem; line-height: 1.5; }
-  // while it shows, it takes the place of the greeting and the example chips
+  // while it shows, it takes the place of the greeting, the question box and the example chips:
+  // a visitor picks a server first
   &.mcpc--intro:not(.mcpc--chatting) {
-    .mcpc-welcome, .mcpc-roles, .mcpc-chips, .mcpc-shuffle { display: none !important; }
+    .mcpc-welcome, .mcpc-composer, .mcpc-matches, .mcpc-jump, .mcpc-roles, .mcpc-chips, .mcpc-shuffle { display: none !important; }
   }
   &.mcpc--chatting .mcpc-intro { display: none; }
 
