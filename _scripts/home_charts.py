@@ -484,7 +484,8 @@ def etf_chart(page: dict) -> dict:
 
 
 # fifteen large US companies from every corner of the market, for the portfolio optimizations
-OPTIMIZED = ["AAPL", "MSFT", "NVDA", "AMZN", "JPM", "V", "JNJ", "UNH", "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"]
+# (Nvidia left out: its return is so far from the others that it squeezes every other point into a corner)
+OPTIMIZED = ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH", "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"]
 
 
 def optimization_chart() -> dict:
@@ -512,9 +513,7 @@ def optimization_chart() -> dict:
     for point in frontier["points"][-len(portfolios):]:
         point["key"] = True
     frontier.pop("highlight", None)
-    # an axis from zero leaves room for the label left of the hierarchical risk parity portfolio
-    frontier["xmin"] = 0
-    label_points(frontier["points"], xmin=0)
+    label_points(frontier["points"])
 
     weights = pd.DataFrame({name: w["Weight"].drop("Portfolio") for name, w in portfolios.items()}).T
 
