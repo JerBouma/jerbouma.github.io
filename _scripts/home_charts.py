@@ -483,7 +483,6 @@ def etf_chart(page: dict) -> dict:
 
 
 # fifteen large US companies from every corner of the market, for the portfolio optimizations
-# (Nvidia left out: its return is so far from the others that it squeezes every other point into a corner)
 OPTIMIZED = ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH", "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"]
 
 
@@ -837,12 +836,11 @@ def ratios_more() -> list:
     margin = large().ratios.get_operating_margin()
 
     x, y = fiscal(ev_ebitda), fiscal(roic)
-    # banks and insurers left out: EBITDA and invested capital mean something else for them; Nvidia too, as
-    # its return on invested capital is so far above the rest that it squeezes them into a corner
+    # banks and insurers left out: EBITDA and invested capital mean something else for them
     valuation = x[(x > 0) & (x < 80)].drop(["JPM", "GS", "AXP", "TRV", "NVDA"], errors="ignore")
     quality = scatter("Quality and price", valuation, y, "EV/EBITDA", "Return on invested capital", "multiple", "percent",
-                      "Fiscal 2024, large US companies other than banks, insurers and Nvidia; those with a negative or "
-                      "very high EV/EBITDA are left out")
+                      "Fiscal 2024, large US companies other than banks and insurers; those with a negative or very high "
+                      "EV/EBITDA are left out")
     cash = ranking(fiscal(fcf_yield), "FCF yield", "percent", "Free cash flow over market cap, fiscal 2024",
                    "Free cash flow yield")
 
