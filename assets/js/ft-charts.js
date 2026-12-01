@@ -729,6 +729,72 @@
     instances.push({ draw: draw });
   }
 
+  // Small multiples: one small chart per panel on a shared x axis, each with its
+  // own scale and title, in a grid of cols columns (fewer on a phone) and one
+  // legend when the panels have more than one series (e.g. the Greeks of an
+  // option by strike, or the five components of the DuPont analysis for three
+  // companies). spec: x, panels [{name, format, series [{name, data}]}], cols,
+  // narrowCols, format (the default of a panel), xname.
+  function renderMultiples(box, chart) {
+    var panels = chart.panels, n = panels.length;
+    var names = panels[0].series.length > 1 ? panels[0].series.map(function (se) { return se.name; }) : [];
+    function layout(w) {
+      var narrow = w < 520;
+      var cols = Math.max(1, Math.min(n, narrow ? (chart.narrowCols || 1) : (chart.cols || n)));
+      // one row on a wide screen: as tall as the other charts
+      var rowH = narrow ? (cols > 1 ? 165 : 175) : Math.ceil(n / cols) === 1 ? 300 : 210;
+      var top = names.length ? 30 : 0;
+      return { narrow: narrow, cols: cols, rowH: rowH, top: top, height: top + Math.ceil(n / cols) * rowH + (chart.xname ? 18 : 0) };
+    }
+    var first = layout(box.clientWidth || 800);
+    var inst = chrome(chart)(box, chart.height || first.height);
+    var canvas = box.querySelector('.ft-chart__canvas');
+    var dots = chart.x.length <= 12;
+    function draw() {
+      var w = inst.getWidth();
+      if (!w) return;
+      var c = axisColors(), L = layout(w);
+      if (!chart.height && Math.abs(canvas.clientHeight - L.height) > 1) {
+        canvas.style.height = L.height + 'px';
+        inst.resize();
+      }
+      var gap = L.narrow ? 10 : 18, cellW = (w - gap * (L.cols - 1)) / L.cols;
+      var grids = [], xAxes = [], yAxes = [], series = [];
+      panels.forEach(function (p, i) {
+        var row = Math.floor(i / L.cols), col = i % L.cols;
+        var fmt = formatter(p.format || chart.format);
+        grids.push({ left: col * (cellW + gap), width: cellW - 16, top: L.top + row * L.rowH + 28, height: L.rowH - 28 - 30, containLabel: true });
+        xAxes.push({ type: 'category', gridIndex: i, data: chart.x, boundaryGap: false,
+          axisLine: { lineStyle: { color: c.grid } }, axisTick: { show: false },
+          axisLabel: { color: c.muted, fontSize: 11, hideOverlap: true } });
+        yAxes.push({ type: 'value', gridIndex: i, scale: true, splitNumber: 3, min: p.min, max: p.max,
+          name: p.name, nameLocation: 'end', nameGap: 12,
+          nameTextStyle: { color: c.text, fontSize: L.narrow ? 12 : 13, fontWeight: 600, align: 'left' },
+          splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, fontSize: 11, formatter: fmt } });
+        p.series.forEach(function (se, j) {
+          series.push({ type: 'line', name: se.name, xAxisIndex: i, yAxisIndex: i, data: se.data,
+            showSymbol: dots, symbolSize: 5, smooth: false, connectNulls: false,
+            lineStyle: { width: 2, color: se.color || PALETTE[j % PALETTE.length] },
+            itemStyle: { color: se.color || PALETTE[(names.length ? j : i) % PALETTE.length] },
+            tooltip: { valueFormatter: fmt } });
+        });
+        // one series in a panel: each panel its own colour
+        if (!names.length) series[series.length - 1].lineStyle.color = PALETTE[i % PALETTE.length];
+      });
+      inst.setOption({
+        animationDuration: 800,
+        textStyle: { fontFamily: 'inherit' },
+        legend: names.length ? { top: 0, left: 0, data: names, textStyle: { color: c.text, fontSize: L.narrow ? 12 : 13 }, icon: 'roundRect', itemWidth: 12, itemHeight: 8 } : undefined,
+        tooltip: Object.assign({ trigger: 'axis' }, tooltipStyle()),
+        axisPointer: { link: [{ xAxisIndex: 'all' }] },
+        grid: grids, xAxis: xAxes, yAxis: yAxes, series: series
+      }, true);
+    }
+    draw();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { draw(); }).observe(box);
+    instances.push({ draw: draw });
+  }
+
   // A treemap: one block per item, its area its value (e.g. the market cap of
   // each company of a screen), labelled with the name and value where it fits.
   // spec: labels, values, format.
@@ -862,7 +928,7 @@
         yAxis: { type: 'value', scale: true, name: chart.yname, nameTextStyle: { color: c.muted, align: 'left' }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fy } },
         series: [{
           // labels: false for a cloud of unnamed points (simulations): small dots, no names
-          type: 'scatter', symbolSize: chart.labels === false ? 9 : 18,
+          type: 'scatter', symbolSize: chart.labels === false ? 9 : chart.points.length > 15 ? 13 : 18,
           // pos: where a point's name goes when it would cover a neighbour ('left', 'top', 'topleft', 'bottom', 'bottomleft')
           // points in the right-hand third carry their name on the left, so the plot
           // can use the full width instead of keeping a margin free for labels
@@ -877,6 +943,8 @@
             if (pos === 'topleft') d.label = { position: 'top', align: 'right', offset: [8, 0] };
             else if (pos === 'bottomleft') d.label = { position: 'bottom', align: 'right', offset: [8, 0] };
             else if (pos) d.label = { position: pos };
+            // label: false, a point without its name (one of many; the tooltip still names it)
+            if (pt.label === false) d.label = { show: false };
             return d;
           }),
           label: { show: chart.labels !== false, position: 'right', color: c.text, fontSize: 12, formatter: function (p) { return p.data.name; } },
@@ -1223,6 +1291,7 @@
     if (chart.type === 'compare') return renderCompare(box, chart);
     if (chart.type === 'hbar') return renderHbar(box, chart);
     if (chart.type === 'treemap') return renderTreemap(box, chart);
+    if (chart.type === 'multiples') return renderMultiples(box, chart);
     if (chart.type === 'coef') return renderCoef(box, chart);
     if (chart.type === 'scatter') return renderScatter(box, chart);
     if (chart.type === 'fan') return renderFan(box, chart);
@@ -1381,6 +1450,9 @@
     }
     if (spec.type === 'scatter') {
       return [['Name', spec.xname || 'x', spec.yname || 'y']].concat(spec.points.map(function (p) { return [p.name, p.x, p.y]; }));
+    }
+    if (spec.type === 'multiples') {
+      return table(spec.panels.map(function (p) { return { x: spec.x, series: p.series.map(function (se) { return { name: p.name.replace(/\s*[×=]\s*$/, '') + (p.series.length > 1 ? ' · ' + se.name : ''), data: se.data }; }) }; }));
     }
     if (spec.type === 'treemap') {
       return [['Name', 'Value']].concat(spec.labels.map(function (l, i) { return [l, spec.values[i]]; }));

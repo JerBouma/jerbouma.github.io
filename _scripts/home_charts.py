@@ -40,7 +40,10 @@ def usd(value: float) -> str:
 
 
 NAMES = {"NVDA": "Nvidia", "AMD": "AMD", "INTC": "Intel", "AVGO": "Broadcom", "MU": "Micron", "Benchmark": "S&P 500"}
-YEARS = slice("2018", "2024")  # the fiscal years every company has reported
+YEARS = slice("2018", "2024")
+# 30 large US companies from every sector, and AMD and Intel
+LARGE = ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO", "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM",
+         "KO", "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW", "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"]  # the fiscal years every company has reported
 _companies = {}
 
 
@@ -170,11 +173,20 @@ def models_chart(page: dict) -> dict:
              subtitle="Fiscal years 2018 to 2024, on a log scale; above 3 is usually read as safe")
     cost = line(list(rows(wacc, "Weighted Average Cost of Capital")["Nvidia"].index), rows(wacc, "Weighted Average Cost of Capital"),
                 fmt="percent", kind="bar", subtitle="Fiscal years 2018 to 2024")
-    dupont = {k: v for k, v in page["models"].items() if k != "title"}
+    # the five components that multiply into the return on equity
+    dupont_frame = companies().models.get_dupont_analysis(method="extended")
+    parts = [("Interest Burden Ratio", "Interest burden ×", "ratio"), ("Tax Burden Ratio", "Tax burden ×", "ratio"),
+             ("Operating Profit Margin", "Operating margin ×", "percent"), ("Asset Turnover", "Asset turnover ×", "ratio"),
+             ("Equity Multiplier", "Equity multiplier =", "ratio"), ("Return on Equity", "Return on equity", "percent")]
+    years = list(rows(dupont_frame, "Return on Equity")["Nvidia"].index)
+    dupont = {"type": "multiples", "label": "DuPont analysis", "x": years, "cols": 3, "narrowCols": 2,
+              "subtitle": "The five components that multiply into the return on equity, fiscal years 2018 to 2024",
+              "panels": [{"name": name, "format": fmt, "series": [{"name": c, "data": values(v)} for c, v in rows(dupont_frame, item).items()]}
+                         for item, name, fmt in parts]}
     return {
         "type": "panels",
         "title": "Extended DuPont Analysis, Altman Z-Score and Cost of Capital",
-        "panels": [{**dupont, "label": "DuPont analysis"}, panel(z, "Altman Z-score"), panel(cost, "WACC")],
+        "panels": [dupont, panel(z, "Altman Z-score"), panel(cost, "WACC")],
     }
 
 
@@ -183,9 +195,11 @@ def risk_and_performance_charts(page: dict) -> tuple[dict, dict]:
 
     # the volatility of each day, exponentially weighted (lambda 0.94, as RiskMetrics)
     ewma = weekly(toolkit.risk.get_ewma_volatility())
-    # the skewness and kurtosis of the daily returns from 2018 to 2025
-    skewness = toolkit.risk.get_skewness()
-    kurtosis = toolkit.risk.get_kurtosis()
+    # the skewness and kurtosis of the daily returns from 2018 to 2025, of the three companies and 30
+    # large US companies from every sector
+    large = Toolkit(LARGE, api_key=API_KEY, start_date="2017-12-31", end_date="2025-12-31")
+    skewness = large.risk.get_skewness()
+    kurtosis = large.risk.get_kurtosis()
     # the return of each month and the share of the S&P 500's up and down days each company captured
     calendar = toolkit.performance.get_calendar_returns()
     capture = toolkit.performance.get_capture_ratios()
@@ -193,15 +207,22 @@ def risk_and_performance_charts(page: dict) -> tuple[dict, dict]:
     sharpe, drawdown = page["risk"]["panels"]
     volatility = line(ewma.index, {NAMES[c]: ewma[c] for c in ewma.columns}, fmt="percent",
                       subtitle="Daily volatility, exponentially weighted (lambda of 0.94), at the end of each week")
+    # names on the three companies, the S&P 500 and the most extreme others; the rest in the tooltip
+    extreme = set(kurtosis.nlargest(2).index) | set(skewness.nlargest(1).index) | set(skewness.nsmallest(1).index)
+    named = {"NVDA", "AMD", "INTC", "Benchmark"} | extreme
+    tickers = list(skewness.index)
     tails = {
         "type": "scatter", "label": "Skewness and kurtosis", "xname": "Skewness", "yname": "Kurtosis",
-        "xformat": "ratio", "yformat": "ratio", "highlight": 3,
-        "subtitle": "Of the daily returns from 2018 to 2025; a normal distribution has 0 and 3",
-        "points": [{"name": NAMES[t], "x": round(float(skewness[t]), 2), "y": round(float(kurtosis[t]), 2)} for t in skewness.index],
+        "xformat": "ratio", "yformat": "ratio",
+        "highlight": [tickers.index(t) for t in ("NVDA", "AMD", "INTC")],
+        "subtitle": "Of the daily returns from 2018 to 2025, for 32 large US companies and the S&P 500; "
+                    "a normal distribution has 0 and 3",
+        "points": [dict({"name": NAMES.get(t, t), "x": round(float(skewness[t]), 2), "y": round(float(kurtosis[t]), 2)},
+                        **({} if t in named else {"label": False})) for t in tickers],
     }
     risk = {
         "type": "panels",
-        "title": "Maximum Drawdown, Volatility and the Tails of Nvidia, AMD and Intel",
+        "title": "Maximum Drawdown, Volatility and the Tails of Returns",
         "panels": [{**drawdown, "label": "Maximum drawdown"}, panel(volatility, "Volatility"), tails],
     }
 
@@ -235,8 +256,10 @@ def options_chart() -> dict:
     # the delta and gamma of a call that expires in 30 days, for strikes up to 25% from the price
     delta = nvidia.options.get_delta(strike_price_range=0.25, strike_step_size=5, expiration_time_range=30)
     gamma = nvidia.options.get_gamma(strike_price_range=0.25, strike_step_size=5, expiration_time_range=30)
+    vega = nvidia.options.get_vega(strike_price_range=0.25, strike_step_size=5, expiration_time_range=30)
     delta = delta.loc["NVDA"].iloc[:, -1]
     gamma = gamma.loc["NVDA"].iloc[:, -1]
+    vega = vega.loc["NVDA"].iloc[:, -1]
 
     # one call on each company, at the money and with the first monthly expiration (a third Friday) a
     # month or more away, against the volatility of the company's daily returns over the past year
@@ -270,11 +293,13 @@ def options_chart() -> dict:
         "type": "panels",
         "title": "Greeks, Implied Volatility and the Volatility Smile of Semiconductor Options",
         "panels": [
-            {"type": "line", "label": "Greeks", "xname": "Strike price", "format": "ratio", "format2": "decimal",
-             "subtitle": "Nvidia call options that expire in 30 days",
+            {"type": "multiples", "label": "Greeks", "xname": "Strike price", "cols": 3, "narrowCols": 1,
+             "subtitle": "Nvidia call options that expire in 30 days, by strike price; vega is the change in "
+                         "the option's price for one percentage point more volatility",
              "x": [strike(s) for s in delta.index],
-             "series": [{"name": "Delta", "data": values(delta)},
-                        {"name": "Gamma", "data": values(gamma), "axis": 1}]},
+             "panels": [{"name": "Delta", "format": "ratio", "min": 0, "max": 1, "series": [{"name": "Delta", "data": values(delta)}]},
+                        {"name": "Gamma", "format": "decimal", "series": [{"name": "Gamma", "data": values(gamma)}]},
+                        {"name": "Vega", "format": "price", "series": [{"name": "Vega", "data": values(vega)}]}]},
             {"type": "bar", "label": "Implied volatility", "format": "percent",
              "subtitle": f"At-the-money calls (ticker and strike) that expire on {month.day} {month:%B %Y}, "
                          "and the volatility of the share over the past year",

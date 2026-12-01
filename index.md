@@ -202,10 +202,20 @@ companies.risk.get_maximum_drawdown(
 # The daily volatility, exponentially weighted
 companies.risk.get_ewma_volatility(lambda_=0.94)
 
-# The skewness and kurtosis of the daily returns
-companies.risk.get_skewness()
+large_companies = Toolkit(
+    ["AAPL", "AMGN", "AMZN", "AXP", "BA", "CAT", "CRM", "CSCO",
+     "CVX", "DIS", "GS", "HD", "HON", "IBM", "JNJ", "JPM", "KO",
+     "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "PG", "SHW",
+     "TRV", "UNH", "V", "VZ", "WMT", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
 
-companies.risk.get_kurtosis()
+# The skewness and kurtosis of the daily returns of each company
+large_companies.risk.get_skewness()
+
+large_companies.risk.get_kurtosis()
 ```
 {% endcapture %}
   {%- capture hp_code_performance %}
@@ -239,13 +249,17 @@ companies = Toolkit(
     api_key="FINANCIAL_MODELING_PREP_KEY",
 )
 
-# The delta and gamma of calls up to 30 days to expiration,
+# The delta, gamma and vega of calls up to 30 days to expiration,
 # for strike prices up to 25% from the share price
 companies.options.get_delta(
     strike_price_range=0.25, strike_step_size=5,
     expiration_time_range=30)
 
 companies.options.get_gamma(
+    strike_price_range=0.25, strike_step_size=5,
+    expiration_time_range=30)
+
+companies.options.get_vega(
     strike_price_range=0.25, strike_step_size=5,
     expiration_time_range=30)
 
@@ -474,16 +488,16 @@ portfolio.get_positions_overview()
       {% include ft-chart.html id="home-ratios" src="/assets/data/home-charts.json" label="Profitability ratios of Nvidia, its margins against AMD's and the current ratio of Nvidia, AMD and Intel" code=hp_code_ratios mcp="How did the gross, operating and net profit margins and the return on invested capital of Nvidia and AMD, and the current ratio of Nvidia, AMD and Intel, change each fiscal year from 2018 to 2024?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="models" hidden>
-      {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Extended DuPont Analysis for Nvidia, and the Altman Z-score and WACC of Nvidia, AMD and Intel" code=hp_code_models mcp="Break Nvidia's return on equity into the five components of the Extended DuPont Analysis, and give the Altman Z-score and the weighted average cost of capital of Nvidia, AMD and Intel for each fiscal year from 2018 to 2024." %}
+      {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Extended DuPont Analysis, Altman Z-score and WACC of Nvidia, AMD and Intel" code=hp_code_models mcp="Break the return on equity of Nvidia, AMD and Intel into the five components of the Extended DuPont Analysis, and give the Altman Z-score and the weighted average cost of capital of Nvidia, AMD and Intel for each fiscal year from 2018 to 2024." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
-      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Maximum drawdown in each year, EWMA volatility, and the skewness and kurtosis of Nvidia, AMD, Intel and the S&P 500" code=hp_code_risk mcp="What were the deepest drawdown within each year, the EWMA volatility each week, and the skewness and kurtosis of the daily returns of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
+      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Maximum drawdown in each year and EWMA volatility of Nvidia, AMD, Intel and the S&P 500, and the skewness and kurtosis of 32 large US companies" code=hp_code_risk mcp="What were the deepest drawdown within each year and the EWMA volatility each week of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025, and the skewness and kurtosis of the daily returns over those years of those three, the S&P 500 and AAPL, AMGN, AMZN, AXP, BA, CAT, CRM, CSCO, CVX, DIS, GS, HD, HON, IBM, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PG, SHW, TRV, UNH, V, VZ and WMT?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="performance" hidden>
       {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio of Nvidia, AMD and Intel in each year, Nvidia's monthly returns and its capture ratios" code=hp_code_performance mcp="What were the annualized Sharpe ratio of Nvidia, AMD and Intel in each year from 2018 to 2025, Nvidia's return in each month, and its upside and downside capture ratios against the S&P 500 in each year?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
-      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, the implied volatility of an at-the-money call on five semiconductor companies against their realized volatility, and Nvidia's volatility smile" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, how does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on 15 January 2027 compare with the volatility of their daily returns over the past year, and what is the implied volatility of every Nvidia call with that expiration?" %}
+      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta, gamma and vega of Nvidia call options by strike price, the implied volatility of an at-the-money call on five semiconductor companies against their realized volatility, and Nvidia's volatility smile" code=hp_code_options mcp="What are the delta, gamma and vega of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, how does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on 15 January 2027 compare with the volatility of their daily returns over the past year, and what is the implied volatility of every Nvidia call with that expiration?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
       {% include ft-chart.html id="home-economics" src="/assets/data/home-charts.json" label="U.S. Treasury yield curve at each year end, the policy rates of four central banks and the 10-year minus 2-year Treasury yield" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025, what were the policy rates of the United States, the Euro Area, the United Kingdom and Japan each month, and the gap between the 10-year and 2-year Treasury yield?" %}
