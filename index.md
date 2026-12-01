@@ -178,15 +178,9 @@ large_companies = Toolkit(
 # The return over the past 252 trading days of each company
 large_companies.technicals.get_rate_of_change(window=252)
 
-nvidia_since_2023 = Toolkit(
-    ["NVDA"],
-    api_key="FINANCIAL_MODELING_PREP_KEY",
-    start_date="2023-01-01",
-    end_date="2025-12-31",
-)
-
-# The range of Nvidia's volatility over windows of 10 to 120 days
-nvidia_since_2023.technicals.get_volatility_cone()
+# The volatility of the weekly returns over the past 13 weeks,
+# annualized
+companies.risk.get_volatility(period="weekly", rolling=13) * 52 ** 0.5
 
 nvidia_since_2024 = Toolkit(
     ["NVDA"],
@@ -727,7 +721,7 @@ portfolio.get_portfolio_performance()
       {% include ft-chart.html id="home-discovery" src="/assets/data/home-charts.json" label="Market cap of US semiconductor companies, sector P/E ratios and returns, S&P 500 additions and removals each year, the beta and dividend yield of the largest US companies and the number of large companies in each sector" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, what is the P/E ratio of each sector on NASDAQ, how much has each sector returned since 1 January 2026, how many companies were added to and removed from the S&P 500 in each year since 2000, what are the beta and dividend of the US companies worth more than 200 billion dollars, and how many US companies worth more than 10 billion dollars does each sector have?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="historical">
-      {% include ft-chart.html id="home-historical" src="/assets/data/home-charts.json" label="Cumulative returns and RSI of Nvidia, AMD, Intel and the S&P 500, Nvidia's Bollinger bands, the 12-month return of 32 large US companies, Nvidia's volatility cone and its Ichimoku cloud" code=hp_code_historical mcp="What were the weekly cumulative returns and the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025, Nvidia's 20-day Bollinger bands and 14-day RSI in 2025, the 252-day rate of change at the end of 2025 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel, the volatility cone of Nvidia from 2023 to 2025, and Nvidia's Ichimoku cloud in 2025?" %}
+      {% include ft-chart.html id="home-historical" src="/assets/data/home-charts.json" label="Cumulative returns and RSI of Nvidia, AMD, Intel and the S&P 500, Nvidia's Bollinger bands, the 12-month return of 32 large US companies, the rolling volatility of Nvidia, AMD, Intel and the S&P 500, and Nvidia's Ichimoku cloud" code=hp_code_historical mcp="What were the weekly cumulative returns and the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025, Nvidia's 20-day Bollinger bands and 14-day RSI in 2025, the 252-day rate of change at the end of 2025 of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel, the annualized volatility of the weekly returns of Nvidia, AMD, Intel and the S&P 500 over each past 13 weeks from 2018 to 2025, and Nvidia's Ichimoku cloud in 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="ratios" hidden>
       {% include ft-chart.html id="home-ratios" src="/assets/data/home-charts.json" label="Margins and return on invested capital of Nvidia against AMD, and the current ratio, return on invested capital against EV/EBITDA, free cash flow yield, operating margins and free cash flow of 32 large US companies" code=hp_code_ratios mcp="How did the gross, operating and net profit margins and the return on invested capital of Nvidia and AMD change each fiscal year from 2018 to 2024, and what were the current ratio, the return on invested capital, the EV/EBITDA, the free cash flow yield, the operating margin and the free cash flow of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel in each fiscal year?" %}
@@ -860,7 +854,11 @@ portfolio.get_portfolio_performance()
         strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
       }
     });
-    box.querySelectorAll('[data-show]').forEach(function (p) { p.hidden = p.getAttribute('data-show') !== key; });
+    box.querySelectorAll('[data-show]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-show') !== key;
+      // the chart of the module that comes in draws itself again
+      if (!p.hidden && window.ftCharts && window.ftCharts.replay) window.ftCharts.replay(p);
+    });
   }
   function stop() { clearInterval(timer); timer = null; box.classList.remove('is-rotating'); }
   tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); show(t.getAttribute('data-tab')); }); });

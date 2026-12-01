@@ -727,3 +727,16 @@ a.hp-btn--primary:hover, a.hp-btn--primary:focus-visible,
   filter: brightness(1.1);
 }
 
+
+// the sentence under a module chart's title: at most two lines, and always the room of two, so the tab
+// row and the chart stay in the same place whichever tab is open (phones show it in full)
+@media (min-width: 761px) {
+  .page__content .hp-show__panel .ft-chart__subtitle:not([hidden]) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    min-height: 2.8em;
+  }
+}

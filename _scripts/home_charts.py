@@ -360,8 +360,8 @@ def options_chart() -> dict:
         "title": "Greeks, Implied Volatility and the Volatility Surface of Semiconductor Options",
         "panels": [
             {"type": "line", "label": "Greeks", "xname": "Strike price",
-             "subtitle": "Nvidia call options that expire in 30 days, by strike price: delta (left axis), the change in "
-                         "the option's price for a $1 move in the share, and gamma (right axis), the change in delta",
+             "subtitle": "Nvidia calls that expire in 30 days, by strike: delta (left), the change in the option's price "
+                         "per $1 move in the share, and gamma (right), the change in delta",
              "x": [strike(s) for s in delta.index],
              # each axis from zero to a round top in four steps, so they share the gridlines
              "axes": [{"name": "Delta", "format": "ratio", "min": 0, "max": 1},
@@ -376,9 +376,8 @@ def options_chart() -> dict:
                         {"name": "Realized (1 year)", "data": realized}]},
             {"type": "heatmap", "label": "Volatility surface", "format": "percent", "min": 0.4, "max": 1.0,
              "colors": ["#334155", "#0ea5e9", "#34d399", "#facc15", "#f472b6"],
-             "subtitle": f"Implied volatility of Nvidia calls by expiration (rows) and strike as a share of the price "
-                         f"(${price:.0f}, columns), from an SSVI surface fitted on {date.today().day} {date.today():%B %Y}; "
-                         "the warmer, the dearer the option",
+             "subtitle": f"Implied volatility of Nvidia calls by expiration and strike as a share of the ${price:.0f} share "
+                         f"price, from an SSVI surface fitted on {date.today().day} {date.today():%B %Y}",
              "x": [f"{m:.0%}" for m in moneyness],
              "y": [f"{date.fromisoformat(e).day} {date.fromisoformat(e):%b %Y}" for e in picked],
              "values": [grid[e] for e in picked]},
@@ -437,8 +436,8 @@ def econometrics_chart() -> dict:
     shares = shares[years_shown]
     regime = {"type": "heatmap", "label": "Regimes", "format": "percent", "min": 0, "max": 0.8,
               "colors": ["#334155", "#0ea5e9", "#34d399", "#facc15", "#f472b6"],
-              "subtitle": "Share of the trading days in each year that each sector fund spent in its volatile regime, "
-                          "from a Markov switching model with a calm and a volatile regime, 2019 to 2025",
+              "subtitle": "Share of each year's trading days that each sector fund spent in its volatile regime "
+                          "(a Markov switching model with a calm and a volatile regime), 2019 to 2025",
               "x": years_shown, "y": [SECTOR_FUNDS[f] for f in shares.index],
               "values": [values(shares.loc[f], 3) for f in shares.index]}
     return {
@@ -484,7 +483,6 @@ def etf_chart(page: dict) -> dict:
 
 
 # fifteen large US companies from every corner of the market, for the portfolio optimizations
-# (Nvidia left out: its return is so far from the others that it squeezes every other point into a corner)
 OPTIMIZED = ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH", "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"]
 
 
@@ -797,23 +795,14 @@ def prices_more() -> list:
     momentum_chart = ranking(momentum, "Momentum", "percent", "Return over the 12 months to the end of 2025, "
                              "of 32 large US companies and the S&P 500", "12-month return")
 
-    # the range of Nvidia's volatility over windows of 10 to 120 days since 2023, against the S&P 500
-    nvidia = Toolkit(["NVDA"], api_key=API_KEY, start_date="2023-01-01", end_date="2025-12-31")
-    cone = nvidia.technicals.get_volatility_cone()
-    windows = [f"{w} days" for w in cone.index]
-    shown = {"90th Percentile": "90th percentile", "75th Percentile": "75th percentile", "Median": "Median",
-             "25th Percentile": "25th percentile", "10th Percentile": "10th percentile"}
-    cone_chart = line(windows, {name: cone[(stat, "NVDA")] for stat, name in shown.items()}, fmt="percent",
-                      xname="Window", subtitle="Annualized volatility of Nvidia's daily returns over windows of 10 to 120 "
-                                               "trading days, 2023 to 2025: the median, the middle half (25th to 75th "
-                                               "percentile) and the 10th to 90th percentile")
-    # a cone: the outer band lighter, the middle half darker, the median on top
-    tones = {"90th percentile": "#7dd3fc", "75th percentile": "#38bdf8", "Median": "#f97316",
-             "25th percentile": "#38bdf8", "10th percentile": "#7dd3fc"}
-    for series in cone_chart["series"]:
-        series["color"] = tones[series["name"]]
-    cone_chart["fills"] = [{"between": ["90th percentile", "10th percentile"], "color": "rgba(56, 189, 248, 0.12)"},
-                           {"between": ["75th percentile", "25th percentile"], "color": "rgba(56, 189, 248, 0.22)"}]
+    # the volatility of the weekly returns over the past 13 weeks (a quarter), annualized, of the three
+    # chipmakers and the S&P 500
+    rolling = companies().risk.get_volatility(period="weekly", rolling=13) * 52 ** 0.5
+    rolling = rolling.dropna()
+    rolling.index = [str(i).split("/")[-1] for i in rolling.index]
+    cone_chart = line(list(rolling.index), {NAMES.get(t, "S&P 500"): rolling[t] for t in ("NVDA", "AMD", "INTC", "Benchmark")},
+                      fmt="percent", subtitle="Volatility of the weekly returns over the past 13 weeks, annualized, "
+                                              "at the end of each week, 2018 to 2025")
 
     # Nvidia's Ichimoku cloud in 2025: the conversion and base lines and the cloud between the two
     # leading spans; the spans need a year of prices before the first day shown
@@ -835,7 +824,7 @@ def prices_more() -> list:
                      {"name": "Leading span B", "data": span("Leading Span B"), "color": "#ef4444", "dashed": True}],
         "fill": ["Leading span A", "Leading span B"],
     }
-    return [momentum_chart, panel(cone_chart, "Volatility cone"), ichimoku]
+    return [momentum_chart, panel(cone_chart, "Rolling volatility"), ichimoku]
 
 
 def ratios_more() -> list:
@@ -848,7 +837,7 @@ def ratios_more() -> list:
 
     x, y = fiscal(ev_ebitda), fiscal(roic)
     # banks and insurers left out: EBITDA and invested capital mean something else for them
-    valuation = x[(x > 0) & (x < 80)].drop(["JPM", "GS", "AXP", "TRV"], errors="ignore")
+    valuation = x[(x > 0) & (x < 80)].drop(["JPM", "GS", "AXP", "TRV", "NVDA"], errors="ignore")
     quality = scatter("Quality and price", valuation, y, "EV/EBITDA", "Return on invested capital", "multiple", "percent",
                       "Fiscal 2024, large US companies other than banks and insurers; those with a negative or very high "
                       "EV/EBITDA are left out")
@@ -889,8 +878,8 @@ def models_more() -> list:
     beneish = large().models.get_beneish_m_score()
 
     implied = ranking(reverse["Implied Growth Rate"], "Implied growth", "percent",
-                      "The yearly growth of free cash flow over the next five years that the share price implies, "
-                      "discounted at each company's WACC; companies with a negative cash flow are left out", "Implied growth")
+                      "Yearly growth of free cash flow over the next five years implied by the share price, discounted "
+                      "at each company's WACC; negative cash flows left out", "Implied growth")
     spread = value_added.xs("Economic Value Added Spread", level=1)
     spread.columns = [str(c) for c in spread.columns]
     year = max(spread.columns, key=lambda c: spread[c].notna().sum() + int(c) / 1e4)
@@ -941,9 +930,8 @@ def performance_more() -> list:
     tickers = [t for t in LARGE if (t, "Mkt-RF Slope") in loadings.index]
     tickers.sort(key=lambda t: -float(loadings[(t, "Mkt-RF Slope")]))
     factor_map = {"type": "heatmap", "label": "Factor exposure", "min": -1.5, "max": 1.5, "digits": 2, "height": TALL,
-                  "subtitle": "Fama-French five-factor slopes of the daily returns in 2025, the highest market beta on top: "
-                              "1 on Market moves one for one with it; above zero on the others, the stock moves with small, "
-                              "cheap, highly profitable or low-investing companies, below zero against them",
+                  "subtitle": "Fama-French five-factor slopes of the daily returns in 2025: 1 on Market moves one for one with "
+                              "it; above zero on the others, with small, cheap, profitable or low-investing companies",
                   "x": list(slopes.values()), "y": [LARGE_NAMES[t] for t in tickers],
                   "values": [[round(float(loadings[(t, s)]), 2) for s in slopes] for t in tickers]}
     downside = ranking(sortino, "Sortino ratio", "ratio", "Return over the volatility of the losing days, annualized, 2025",
@@ -1046,8 +1034,7 @@ def econometrics_more() -> list:
     walk = scatter("Market and own risk", beta.drop("Benchmark", errors="ignore"), own.drop("Benchmark", errors="ignore"),
                    "Beta", "Idiosyncratic volatility", "ratio", "percent",
                    "2025, 32 large US companies: beta to the S&P 500 against the annualized volatility of the daily "
-                   "returns the S&P 500 does not explain; to the right moves more with the market, higher moves more "
-                   "on its own")
+                   "returns the S&P 500 does not explain")
     return [spill, panel(correlation, "Correlation"), walk]
 
 
