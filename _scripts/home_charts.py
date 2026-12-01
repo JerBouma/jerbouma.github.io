@@ -6,7 +6,8 @@ the ones that show more than that page does are made here and written to
 assets/data/home-charts.json:
 
 - home-discovery: the semiconductor screen as a donut and the P/E of each sector
-- home-options: the Greeks of Nvidia's options and their implied volatility against the realized over a year
+- home-options: the Greeks of Nvidia's options, and the implied volatility of a call on five companies
+  against their realized volatility over a year
 - home-econometrics: the real yield regression of five companies and the time-varying beta of three
 - home-etf: the country weights of four funds as donuts and the overlap of six
 - home-optimization: the efficient frontier with four portfolios and their weights
@@ -93,36 +94,43 @@ def options_chart() -> dict:
     delta = delta.loc["NVDA"].iloc[:, -1]
     gamma = gamma.loc["NVDA"].iloc[:, -1]
 
-    # the implied volatility of the first expiration a month or more away, from the options out of the
-    # money: puts below the price, calls above it
+    # one call on each company, at the money and with the first monthly expiration (a third Friday) a
+    # month or more away, against the volatility of the company's daily returns over the past year
+    # (252 trading days), annualized: a month holds too few days, one large move sets it
+    names = {"NVDA": "Nvidia", "AMD": "AMD", "INTC": "Intel", "AVGO": "Broadcom", "MU": "Micron"}
+    companies = Toolkit(list(names), api_key=API_KEY)
     expirations = nvidia.options.get_implied_volatility(show_expiration_dates=True)
-    expiration = next(e for e in expirations if e >= (date.today() + timedelta(days=28)).isoformat())
-    calls = nvidia.options.get_implied_volatility(expiration_date=expiration).loc["NVDA"]
-    puts = nvidia.options.get_implied_volatility(expiration_date=expiration, put_option=True).loc["NVDA"]
-    history = nvidia.get_historical_data(period="daily")
-    price = float(history[("Close", "NVDA")].iloc[-1])
-    implied = pd.Series({k: (puts if k < price else calls).get(k) for k in delta.index}, dtype=float)
-
-    # the volatility of the daily returns over the past year (252 trading days), annualized: a month
-    # holds too few days, one large move sets it
-    realized = float(history[("Return", "NVDA")].tail(252).std() * 252 ** 0.5)
+    soon = (date.today() + timedelta(days=28)).isoformat()
+    expiration = next(e for e in expirations
+                      if e >= soon and 15 <= int(e[8:]) <= 21 and date.fromisoformat(e).weekday() == 4)
+    calls = companies.options.get_implied_volatility(expiration_date=expiration)
+    history = companies.get_historical_data(period="daily")
+    options, implied, realized = [], [], []
+    for ticker, name in names.items():
+        price = float(history[("Close", ticker)].iloc[-1])
+        chain = calls.loc[ticker].dropna()
+        atm = min(chain.index, key=lambda k: abs(k - price))
+        options.append(f"{ticker}\n${atm:g}")
+        implied.append(round(float(chain[atm]), 4))
+        realized.append(round(float(history[("Return", ticker)].tail(252).std() * 252 ** 0.5), 4))
+    month = date.fromisoformat(expiration)
 
     strike = lambda s: f"${s:g}"  # noqa: E731
     return {
         "type": "panels",
-        "title": "Greeks and Implied Volatility of Nvidia Options",
+        "title": "Greeks and Implied Volatility of Semiconductor Options",
         "panels": [
             {"type": "line", "label": "Greeks", "xname": "Strike price", "format": "ratio", "format2": "decimal",
-             "subtitle": "Call options that expire in 30 days",
+             "subtitle": "Nvidia call options that expire in 30 days",
              "x": [strike(s) for s in delta.index],
              "series": [{"name": "Delta", "data": values(delta)},
                         {"name": "Gamma", "data": values(gamma), "axis": 1}]},
-            {"type": "line", "label": "Implied volatility", "xname": "Strike price", "format": "percent",
-             "subtitle": f"Options that expire on {expiration}: puts below the share price, calls above it",
-             "x": [strike(k) for k in delta.index],
-             "series": [{"name": "Implied", "data": values(implied)},
-                        {"name": "Realized (1 year)", "data": [round(realized, 4)] * len(delta),
-                         "dashed": True}]},
+            {"type": "bar", "label": "Implied volatility", "format": "percent",
+             "subtitle": f"At-the-money calls (ticker and strike) that expire on {month.day} {month:%B %Y}, "
+                         "and the volatility of the share over the past year",
+             "x": options,
+             "series": [{"name": "Implied", "data": implied},
+                        {"name": "Realized (1 year)", "data": realized}]},
         ],
     }
 

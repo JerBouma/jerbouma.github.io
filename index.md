@@ -181,28 +181,27 @@ companies.risk.get_maximum_drawdown(
 ```python
 from financetoolkit import Toolkit
 
-nvidia = Toolkit(["NVDA"], api_key="FINANCIAL_MODELING_PREP_KEY")
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC", "AVGO", "MU"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
 
 # The delta and gamma of calls up to 30 days to expiration,
 # for strike prices up to 25% from the share price
-nvidia.options.get_delta(
+companies.options.get_delta(
     strike_price_range=0.25, strike_step_size=5,
     expiration_time_range=30)
 
-nvidia.options.get_gamma(
+companies.options.get_gamma(
     strike_price_range=0.25, strike_step_size=5,
     expiration_time_range=30)
 
-# The implied volatility of the calls and the puts
-# that expire on 31 December 2026
-nvidia.options.get_implied_volatility(expiration_date="2026-12-31")
-
-nvidia.options.get_implied_volatility(
-    expiration_date="2026-12-31", put_option=True)
+# The implied volatility of the calls that expire on 15 January 2027
+companies.options.get_implied_volatility(expiration_date="2027-01-15")
 
 # The volatility of the daily returns over the past year, annualized
-returns = nvidia.get_historical_data(period="daily")["Return"]
-returns["NVDA"].tail(252).std() * 252 ** 0.5
+returns = companies.get_historical_data(period="daily")["Return"]
+returns.tail(252).std() * 252 ** 0.5
 ```
 {% endcapture %}
   {%- capture hp_code_economics %}
@@ -373,7 +372,7 @@ portfolio.get_portfolio_overview()
       {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
-      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of its options against the realized volatility of the past year" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of its options by strike compare with the volatility of its daily returns over the past year?" %}
+      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of an at-the-money call on five semiconductor companies against their realized volatility" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on 15 January 2027 compare with the volatility of their daily returns over the past year?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
       {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
