@@ -109,7 +109,11 @@
   // the MCP chat demo adds its charts later, when a question is asked (window.ftCharts below)
   if (!boxes.length && !document.querySelector('[data-ft-charts-later]')) return;
 
-  var ECHARTS = '/assets/js/lib/echarts-5.5.1-site.min.js';
+  // the ECharts build carries the deploy's version too, so a cached older build (one without the
+  // chart types a newer ft-charts.js draws) is never mixed with a newer deploy
+  var self = document.querySelector('script[src*="/assets/js/ft-charts.js"]');
+  var version = self && /[?&]v=([^&]+)/.exec(self.src);
+  var ECHARTS = '/assets/js/lib/echarts-5.5.1-site.min.js' + (version ? '?v=' + version[1] : '');
   var DATA = '/assets/data/financetoolkit-charts.json';
   var PALETTE = ['#38bdf8', '#818cf8', '#f97316', '#34d399', '#f472b6', '#fbbf24', '#a78bfa'];
   // donuts can hold a dozen slices: the palette, then lighter and deeper tones of it
