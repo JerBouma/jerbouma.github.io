@@ -616,7 +616,8 @@
   // reveal a paragraph a few words at a time, then put the formatted text in place
   function type(p, html) {
     var words = plain(html).split(/(\s+)/);
-    if (calm || instant || words.length < 4) { p.innerHTML = html; return Promise.resolve(); }
+    // (a paragraph with a formula appears at once, so its TeX is never shown half typed)
+    if (calm || instant || words.length < 4 || hasTex(html)) { p.innerHTML = html; return Promise.resolve(); }
     var i = 0, id = runId;
     p.classList.add('is-typing');
     return new Promise(function (resolve, reject) {
@@ -887,13 +888,18 @@
         var p = el('p', 'mcpc-answer');
         body.appendChild(p);
         var inner = el('div', null, first.html).firstChild;
-        chain = type(p, inner && !first.list ? asAnswer(inner.innerHTML) : first.html);
+        chain = type(p, inner && !first.list ? asAnswer(inner.innerHTML) : first.html).then(function () { mathIn(p); });
       }
       return chain.then(function () {
         // the rest of the explanation: the next paragraph and, if any, a list
         var rest = paras.slice(1, 3);
         var steps = Promise.resolve();
-        rest.forEach(function (x) { steps = steps.then(function () { return appear(body, el('div', 'mcpc-prose', x.html)); }); });
+        rest.forEach(function (x) {
+          steps = steps.then(function () {
+            var n = el('div', 'mcpc-prose', x.html);
+            return appear(body, n).then(function () { mathIn(n); });
+          });
+        });
         return steps;
       });
     }).then(function () {
@@ -1017,6 +1023,9 @@
     return html;
   }
 
+  // inline formulas in the explanation, \( ... \), as the docs pages write them
+  function hasTex(s) { return /\\\(|\\\[/.test(s); }
+  function mathIn(node) { if (hasTex(node.textContent)) typeset(node); }
   // formulas are drawn with MathJax, loaded the first time one is shown
   var mathjax = null;
   function typeset(node) {
@@ -1024,7 +1033,7 @@
       mathjax = new Promise(function (resolve, reject) {
         if (window.MathJax && window.MathJax.typesetPromise) return resolve();
         window.MathJax = {
-          output: { displayOverflow: 'linebreak' },
+          output: { displayOverflow: 'linebreak', linebreaks: { inline: false } },
           options: { menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: true } } },
           startup: { typeset: false, ready: function () { window.MathJax.startup.defaultReady(); window.MathJax.startup.promise.then(resolve); } }
         };
