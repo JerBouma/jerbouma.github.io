@@ -6259,6 +6259,22 @@ body.ft-overview .page__content {
 
   &__canvas { width: 100%; height: 440px; }
 
+// the text in the middle of a donut (ft-charts.js, renderPies)
+.ft-pie__center {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  color: var(--text-primary);
+  line-height: 1.2;
+  text-align: center;
+  b { font-size: 15px; font-weight: 700; }
+  small { color: var(--text-muted); font-size: 11.5px; }
+}
+
   // a tab of a combined chart (ft-charts.js, renderPanels): drawn inside the frame, without a title of its own
   &--panel { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
   &--panel &__head:has(&__title:empty:only-child) { display: none; }

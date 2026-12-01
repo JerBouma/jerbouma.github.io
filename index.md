@@ -95,7 +95,7 @@ from financetoolkit import Discovery
 
 discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
 
-# Find the semiconductor companies on NASDAQ worth more than $100 billion
+# The semiconductor companies on NASDAQ worth more than $100 billion
 discovery.get_stock_screener(
     industry="Semiconductors",
     country="US",
@@ -103,6 +103,9 @@ discovery.get_stock_screener(
     market_cap_higher=100_000_000_000,
     is_etf=False,
 )
+
+# The P/E ratio of each sector on NASDAQ
+discovery.get_sector_pe()
 ```
 {% endcapture %}
   {%- capture hp_code_historical %}
@@ -165,13 +168,32 @@ companies = Toolkit(
     end_date="2025-12-31",
 )
 
+# The deepest fall within each year
+companies.risk.get_maximum_drawdown(
+    period="yearly", within_period=True)
+
+# The loss of the worst 5% of days within each year
+companies.risk.get_value_at_risk(
+    period="yearly", within_period=True)
+```
+{% endcapture %}
+  {%- capture hp_code_performance %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
 # The annualized Sharpe ratio of each year
 companies.performance.get_sharpe_ratio(
     period="yearly", annualize=True)
 
-# The deepest fall within each year
-companies.risk.get_maximum_drawdown(
-    period="yearly", within_period=True)
+# How much more each company returned than the S&P 500 in each year
+companies.performance.get_alpha(period="yearly")
 ```
 {% endcapture %}
   {%- capture hp_code_options %}
@@ -179,13 +201,26 @@ companies.risk.get_maximum_drawdown(
 from financetoolkit import Toolkit
 
 companies = Toolkit(
-    ["NVDA", "AMD", "INTC"],
+    ["NVDA", "AMD", "INTC", "AVGO", "MU"],
     api_key="FINANCIAL_MODELING_PREP_KEY",
 )
 
-# The volatility the options imply for the next 30 days
-# against the volatility of the past 30 days
-companies.options.get_volatility_risk_premium(days=30)
+# The delta and gamma of calls up to 30 days to expiration,
+# for strike prices up to 25% from the share price
+companies.options.get_delta(
+    strike_price_range=0.25, strike_step_size=5,
+    expiration_time_range=30)
+
+companies.options.get_gamma(
+    strike_price_range=0.25, strike_step_size=5,
+    expiration_time_range=30)
+
+# The implied volatility of the calls that expire on 15 January 2027
+companies.options.get_implied_volatility(expiration_date="2027-01-15")
+
+# The volatility of the daily returns over the past year, annualized
+returns = companies.get_historical_data(period="daily")["Return"]
+returns.tail(252).std() * 252 ** 0.5
 ```
 {% endcapture %}
   {%- capture hp_code_economics %}
@@ -211,8 +246,10 @@ import pandas as pd
 
 from financetoolkit import Econometrics, Toolkit
 
+tickers = ["NVDA", "AMD", "INTC", "AVGO", "MU"]
+
 companies = Toolkit(
-    ["NVDA", "AMD", "INTC"],
+    tickers,
     api_key="FINANCIAL_MODELING_PREP_KEY",
     start_date="2017-12-31",
     end_date="2025-12-31",
@@ -227,7 +264,7 @@ inflation_expectations = (
 
 # The monthly returns next to the monthly change in both
 data = companies.get_historical_data(period="monthly")["Return"]
-data = data[["NVDA", "AMD", "INTC"]]
+data = data[tickers]
 data["Real Yield"] = real_yield[("United States", "10Y")].diff()
 data["Inflation Expectations"] = (
     inflation_expectations[("United States", "10Y")].diff())
@@ -239,8 +276,12 @@ pd.concat({
     ticker: econometrics.get_ols(
         dependent_ticker=ticker,
         independent_tickers=["Real Yield", "Inflation Expectations"])
-    for ticker in ["NVDA", "AMD", "INTC"]
+    for ticker in tickers
 })
+
+# The beta to the S&P 500 of each month, with the Kalman filter
+companies.econometrics.get_time_varying_beta(
+    dependent_tickers=["NVDA", "AMD", "INTC"], period="monthly")
 ```
 {% endcapture %}
   {%- capture hp_code_etf %}
@@ -248,15 +289,20 @@ pd.concat({
 from financetoolkit import Toolkit
 
 funds = Toolkit(
-    ["SOXX", "XSD", "PSI", "SMH", "SMHC", "KCHP"],
+    ["SMH", "SOXX", "CHPS", "DRAM"],
     api_key="FINANCIAL_MODELING_PREP_KEY",
 )
 
 # The share of each fund invested in each country
 funds.etf.get_country_weightings()
 
+semiconductor_funds = Toolkit(
+    ["SOXX", "XSD", "PSI", "SMH", "SMHC", "KCHP"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
+
 # How much every pair of funds holds of the same companies
-funds.etf.get_overlap()
+semiconductor_funds.etf.get_overlap()
 ```
 {% endcapture %}
   {%- capture hp_code_optimization %}
@@ -278,8 +324,15 @@ assets.portfolio.get_efficient_frontier(
 assets.portfolio.get_maximum_sharpe_weights(
     maximum_weight=0.4)
 
+# The portfolio with the lowest volatility
+assets.portfolio.get_minimum_variance_weights(
+    maximum_weight=0.4)
+
 # The portfolio in which every asset carries the same share of the risk
 assets.portfolio.get_risk_parity_weights()
+
+# Risk parity within clusters of assets that move together
+assets.portfolio.get_hierarchical_risk_parity_weights()
 ```
 {% endcapture %}
   {%- capture hp_code_portfolio %}
@@ -309,21 +362,22 @@ portfolio.get_portfolio_overview()
 {% endcapture %}
   <div class="hp-show" data-tabs aria-label="Finance Toolkit examples, one per module">
     <div class="hp-show__tabs" role="tablist" aria-label="Modules">
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="discovery"><span class="hp-show__name">Discovery</span><span class="hp-show__desc">Screen stocks by industry and size</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="discovery"><span class="hp-show__name">Discovery</span><span class="hp-show__desc">Screens, sectors and valuations</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="historical"><span class="hp-show__name">Prices</span><span class="hp-show__desc">Prices, returns and indicators</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios"><span class="hp-show__name">Ratios</span><span class="hp-show__desc">Ratios from the financial statements</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models"><span class="hp-show__name">Models</span><span class="hp-show__desc">DuPont, valuation and distress</span><span class="hp-show__bar" aria-hidden="true"></span></button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Sharpe ratios, drawdowns and VaR</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Drawdowns, VaR and volatility</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="performance"><span class="hp-show__name">Performance</span><span class="hp-show__desc">Sharpe ratios, alpha and capture</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options"><span class="hp-show__name">Options</span><span class="hp-show__desc">Pricing, Greeks and live chains</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics"><span class="hp-show__name">Rates</span><span class="hp-show__desc">Yield curves and central bank rates</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics"><span class="hp-show__name">Econometrics</span><span class="hp-show__desc">Regressions, tests and forecasts</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="etf"><span class="hp-show__name">ETFs</span><span class="hp-show__desc">Holdings, countries and overlap</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization"><span class="hp-show__name">Optimization</span><span class="hp-show__desc">Efficient frontier and optimal weights</span><span class="hp-show__bar" aria-hidden="true"></span></button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="portfolio"><span class="hp-show__name">Portfolio</span><span class="hp-show__desc">A portfolio against its benchmark</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="portfolio"><span class="hp-show__name">Attribution</span><span class="hp-show__desc">Each position against the benchmark</span><span class="hp-show__bar" aria-hidden="true"></span></button>
     </div>
     <div class="hp-show__stage">
     <div class="hp-show__panel" role="tabpanel" data-show="discovery" hidden>
-      {% include ft-chart.html id="discovery" label="Market capitalization of US semiconductor companies worth more than $100 billion" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, ranked by market cap?" %}
+      {% include ft-chart.html id="home-discovery" src="/assets/data/home-charts.json" label="Market cap of US semiconductor companies worth more than $100 billion and the P/E ratio of each sector" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, ranked by market cap, and what is the P/E ratio of each sector on NASDAQ?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="historical">
       {% include ft-chart.html id="historical" label="Cumulative returns and 14-week RSI of Nvidia, AMD, Intel and the S&P 500" code=hp_code_historical mcp="What were the weekly cumulative returns and the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
@@ -335,22 +389,25 @@ portfolio.get_portfolio_overview()
       {% include ft-chart.html id="models" label="Extended DuPont Analysis for Nvidia" code=hp_code_models mcp="Break Nvidia's return on equity into the five components of the Extended DuPont Analysis for each fiscal year since 2018." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
-      {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
+      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Maximum drawdown and value at risk of Nvidia, AMD, Intel and the S&P 500 in each year" code=hp_code_risk mcp="What were the deepest drawdown and the 95 percent daily value at risk within each year of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="performance" hidden>
+      {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio and alpha against the S&P 500 of Nvidia, AMD and Intel in each year" code=hp_code_performance mcp="What were the annualized Sharpe ratio of each year of Nvidia, AMD and Intel from 2018 to 2025, and how much more did each return than the S&P 500 in each of those years?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
-      {% include ft-chart.html id="options" label="Implied and realized volatility of Nvidia, AMD and Intel" code=hp_code_options mcp="What volatility do the options of Nvidia, AMD and Intel imply for the next 30 days, against the volatility of the past 30 days?" %}
+      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of an at-the-money call on five semiconductor companies against their realized volatility" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on 15 January 2027 compare with the volatility of their daily returns over the past year?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
       {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="econometrics" hidden>
-      {% include ft-chart.html id="econometrics" label="Coefficients of the real yield and inflation expectations with 95% confidence intervals" code=hp_code_econometrics %}
+      {% include ft-chart.html id="home-econometrics" src="/assets/data/home-charts.json" label="Coefficients of the real yield for five semiconductor companies with 95% confidence intervals, and the time-varying beta of Nvidia, AMD and Intel" code=hp_code_econometrics mcp="How did the beta of Nvidia, AMD and Intel to the S&P 500 change each month from 2020 to 2025, estimated with the Kalman filter?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="etf" hidden>
-      {% include ft-chart.html id="etf" label="Country weights of six semiconductor funds and the overlap between them" code=hp_code_etf mcp="In which countries do the semiconductor funds SOXX, XSD, PSI, SMH, SMHC and KCHP invest, and how much do they hold of the same companies?" %}
+      {% include ft-chart.html id="home-etf" src="/assets/data/home-charts.json" label="Country weights of four semiconductor funds and the overlap of six" code=hp_code_etf mcp="In which countries do the semiconductor funds SMH, SOXX, CHPS and DRAM invest, and how much do SOXX, XSD, PSI, SMH, SMHC and KCHP hold of the same companies?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
-      {% include ft-chart.html id="optimization" label="Efficient frontier and the weights of the maximum Sharpe ratio and risk parity portfolios" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, and compare the maximum Sharpe ratio and risk parity portfolios." %}
+      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier and the weights of the maximum Sharpe ratio, minimum variance, risk parity and hierarchical risk parity portfolios" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, and compare the weights of the maximum Sharpe ratio, minimum variance, risk parity and hierarchical risk parity portfolios." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
       {% include ft-chart.html id="portfolio" label="Return of each position of the risk parity portfolio against the benchmark" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today." %}
