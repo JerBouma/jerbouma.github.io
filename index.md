@@ -194,16 +194,15 @@ nvidia.options.get_gamma(
     expiration_time_range=30)
 
 # The implied volatility of the calls and the puts
-# that expire in one and in three months
-implied_volatility = {
-    expiration: {
-        "Calls": nvidia.options.get_implied_volatility(
-            expiration_date=expiration),
-        "Puts": nvidia.options.get_implied_volatility(
-            expiration_date=expiration, put_option=True),
-    }
-    for expiration in ["2026-12-31", "2027-03-19"]
-}
+# that expire on 31 December 2026
+nvidia.options.get_implied_volatility(expiration_date="2026-12-31")
+
+nvidia.options.get_implied_volatility(
+    expiration_date="2026-12-31", put_option=True)
+
+# The volatility of the daily returns over the past 30 days, annualized
+returns = nvidia.get_historical_data(period="daily")["Return"]
+returns["NVDA"].tail(21).std() * 252 ** 0.5
 ```
 {% endcapture %}
   {%- capture hp_code_economics %}
@@ -229,8 +228,10 @@ import pandas as pd
 
 from financetoolkit import Econometrics, Toolkit
 
+tickers = ["NVDA", "AMD", "INTC", "AVGO", "MU"]
+
 companies = Toolkit(
-    ["NVDA", "AMD", "INTC"],
+    tickers,
     api_key="FINANCIAL_MODELING_PREP_KEY",
     start_date="2017-12-31",
     end_date="2025-12-31",
@@ -245,7 +246,7 @@ inflation_expectations = (
 
 # The monthly returns next to the monthly change in both
 data = companies.get_historical_data(period="monthly")["Return"]
-data = data[["NVDA", "AMD", "INTC"]]
+data = data[tickers]
 data["Real Yield"] = real_yield[("United States", "10Y")].diff()
 data["Inflation Expectations"] = (
     inflation_expectations[("United States", "10Y")].diff())
@@ -257,11 +258,12 @@ pd.concat({
     ticker: econometrics.get_ols(
         dependent_ticker=ticker,
         independent_tickers=["Real Yield", "Inflation Expectations"])
-    for ticker in ["NVDA", "AMD", "INTC"]
+    for ticker in tickers
 })
 
 # The beta to the S&P 500 of each month, with the Kalman filter
-companies.econometrics.get_time_varying_beta(period="monthly")
+companies.econometrics.get_time_varying_beta(
+    dependent_tickers=["NVDA", "AMD", "INTC"], period="monthly")
 ```
 {% endcapture %}
   {%- capture hp_code_etf %}
@@ -371,13 +373,13 @@ portfolio.get_portfolio_overview()
       {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
-      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta, gamma and implied volatility of Nvidia options by strike price" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and what implied volatility do its options show by strike?" %}
+      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of its options against the realized volatility" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of its options by strike compare with the volatility of the past 30 days?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
       {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="econometrics" hidden>
-      {% include ft-chart.html id="home-econometrics" src="/assets/data/home-charts.json" label="Coefficients of the real yield with 95% confidence intervals and the time-varying beta of Nvidia, AMD and Intel" code=hp_code_econometrics mcp="How did the beta of Nvidia, AMD and Intel to the S&P 500 change each month from 2019 to 2025, estimated with the Kalman filter?" %}
+      {% include ft-chart.html id="home-econometrics" src="/assets/data/home-charts.json" label="Coefficients of the real yield for five semiconductor companies with 95% confidence intervals, and the time-varying beta of Nvidia, AMD and Intel" code=hp_code_econometrics mcp="How did the beta of Nvidia, AMD and Intel to the S&P 500 change each month from 2020 to 2025, estimated with the Kalman filter?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="etf" hidden>
       {% include ft-chart.html id="home-etf" src="/assets/data/home-charts.json" label="Country weights of four semiconductor funds and the overlap of six" code=hp_code_etf mcp="In which countries do the semiconductor funds SMH, SOXX, CHPS and DRAM invest, and how much do SOXX, XSD, PSI, SMH, SMHC and KCHP hold of the same companies?" %}

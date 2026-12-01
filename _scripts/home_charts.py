@@ -6,8 +6,8 @@ the ones that show more than that page does are made here and written to
 assets/data/home-charts.json:
 
 - home-discovery: the semiconductor screen as a donut and the P/E of each sector
-- home-options: the Greeks and the implied volatility of Nvidia's options
-- home-econometrics: the real yield regression and the time-varying beta
+- home-options: the Greeks of Nvidia's options and their implied volatility against the realized
+- home-econometrics: the real yield regression of five companies and the time-varying beta of three
 - home-etf: the country weights of four funds as donuts and the overlap of six
 - home-optimization: the efficient frontier with four portfolios and their weights
 
@@ -26,7 +26,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
-from financetoolkit import Discovery, Toolkit
+from financetoolkit import Discovery, Econometrics, Toolkit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from financetoolkit_charts import frontier_chart, line, panel, values  # noqa: E402
@@ -93,17 +93,18 @@ def options_chart() -> dict:
     delta = delta.loc["NVDA"].iloc[:, -1]
     gamma = gamma.loc["NVDA"].iloc[:, -1]
 
-    # the implied volatility of the first expirations one and three months away, from the options out
-    # of the money: puts below the price, calls above it
+    # the implied volatility of the first expiration a month or more away, from the options out of the
+    # money: puts below the price, calls above it
     expirations = nvidia.options.get_implied_volatility(show_expiration_dates=True)
-    price = float(nvidia.get_historical_data(period="daily")[("Close", "NVDA")].iloc[-1])
-    smiles = {}
-    for days in (28, 90):
-        expiration = next(e for e in expirations if e >= (date.today() + timedelta(days=days)).isoformat())
-        calls = nvidia.options.get_implied_volatility(expiration_date=expiration).loc["NVDA"]
-        puts = nvidia.options.get_implied_volatility(expiration_date=expiration, put_option=True).loc["NVDA"]
-        smiles[f"Expires {expiration}"] = pd.Series(
-            {k: (puts if k < price else calls).get(k) for k in delta.index}, dtype=float)
+    expiration = next(e for e in expirations if e >= (date.today() + timedelta(days=28)).isoformat())
+    calls = nvidia.options.get_implied_volatility(expiration_date=expiration).loc["NVDA"]
+    puts = nvidia.options.get_implied_volatility(expiration_date=expiration, put_option=True).loc["NVDA"]
+    history = nvidia.get_historical_data(period="daily")
+    price = float(history[("Close", "NVDA")].iloc[-1])
+    implied = pd.Series({k: (puts if k < price else calls).get(k) for k in delta.index}, dtype=float)
+
+    # the volatility of the daily returns over the past 30 days (21 trading days), annualized
+    realized = float(history[("Return", "NVDA")].tail(21).std() * 252 ** 0.5)
 
     strike = lambda s: f"${s:g}"  # noqa: E731
     return {
@@ -116,29 +117,53 @@ def options_chart() -> dict:
              "series": [{"name": "Delta", "data": values(delta)},
                         {"name": "Gamma", "data": values(gamma), "axis": 1}]},
             {"type": "line", "label": "Implied volatility", "xname": "Strike price", "format": "percent",
-             "subtitle": "Puts below the share price, calls above it",
+             "subtitle": f"Options that expire on {expiration}: puts below the share price, calls above it",
              "x": [strike(k) for k in delta.index],
-             "series": [{"name": name, "data": values(smile)} for name, smile in smiles.items()]},
+             "series": [{"name": "Implied", "data": values(implied)},
+                        {"name": "Realized (30 days)", "data": [round(realized, 4)] * len(delta),
+                         "dashed": True}]},
         ],
     }
 
 
-def econometrics_chart(page: dict) -> dict:
-    companies = Toolkit(["NVDA", "AMD", "INTC"], api_key=API_KEY, start_date="2017-12-31", end_date="2025-12-31")
+def econometrics_chart() -> dict:
+    tickers = ["NVDA", "AMD", "INTC", "AVGO", "MU"]
+    names = {"NVDA": "Nvidia", "AMD": "AMD", "INTC": "Intel", "AVGO": "Broadcom", "MU": "Micron"}
+    companies = Toolkit(tickers, api_key=API_KEY, start_date="2017-12-31", end_date="2025-12-31")
+
+    # each company's monthly return on the monthly change in the US 10-year real yield and inflation
+    # expectations
+    real_yield = companies.economics.get_real_yield_curve("United States", period="monthly")
+    inflation_expectations = companies.economics.get_breakeven_inflation_expectations("United States", period="monthly")
+    data = companies.get_historical_data(period="monthly")["Return"][tickers]
+    data["Real Yield"] = real_yield[("United States", "10Y")].diff()
+    data["Inflation Expectations"] = inflation_expectations[("United States", "10Y")].diff()
+    econometrics = Econometrics(data=data, changes=None)
+    regressions = pd.concat({
+        ticker: econometrics.get_ols(dependent_ticker=ticker, independent_tickers=["Real Yield", "Inflation Expectations"])
+        for ticker in tickers
+    })
+    rows = regressions.xs("Real Yield", level=1)
+    coef = {
+        "type": "coef", "label": "Real yield",
+        "subtitle": "Coefficients of the real yield with 95% confidence intervals, monthly, 2018 to 2025",
+        "x": [names[t] for t in rows.index],
+        "coef": values(rows["Coefficient"]),
+        "low": values(rows["Coefficient"] - 1.96 * rows["Standard Error"]),
+        "high": values(rows["Coefficient"] + 1.96 * rows["Standard Error"]),
+        "p": values(rows["P-Value"]),
+    }
 
     # the beta to the S&P 500 of each month, estimated with the Kalman filter; from 2020, after the
     # filter has settled
-    beta = companies.econometrics.get_time_varying_beta(period="monthly")
-    beta = beta.loc["2020-01":, [(t, "Beta") for t in ["NVDA", "AMD", "INTC"]]]
-    names = {"NVDA": "Nvidia", "AMD": "AMD", "INTC": "Intel"}
-
-    # the real yield coefficients come from the Finance Toolkit page
-    real_yield = page["econometrics"]["panels"][0]
-    tvb = line(beta.index, {names[t]: beta[(t, "Beta")] for t in names}, fmt="ratio")
+    three = ["NVDA", "AMD", "INTC"]
+    beta = companies.econometrics.get_time_varying_beta(dependent_tickers=three, period="monthly")
+    beta = beta.loc["2020-01":, [(t, "Beta") for t in three]]
+    tvb = line(beta.index, {names[t]: beta[(t, "Beta")] for t in three}, fmt="ratio")
     return {
         "type": "panels",
-        "title": "Sensitivity of Nvidia, AMD and Intel to the Real Yield and the S&P 500",
-        "panels": [{**real_yield, "label": "Real yield"}, panel(tvb, "Time-varying beta")],
+        "title": "Sensitivity of Semiconductor Companies to the Real Yield and the S&P 500",
+        "panels": [coef, panel(tvb, "Time-varying beta")],
     }
 
 
@@ -192,8 +217,8 @@ def optimization_chart() -> dict:
         "title": "Efficient Frontier and the Weights of Four Portfolios",
         "panels": [
             panel(frontier, "Efficient frontier"),
-            {"type": "bar", "stack": True, "format": "percent", "label": "Weights", "max": 1,
-             "x": [name.replace(" ratio", "").replace(" ", "\n", 1) for name in weights.index], "series": [{"name": a, "data": values(weights[a])} for a in weights.columns]},
+            {"type": "hbar", "stack": True, "format": "percent", "label": "Weights",
+             "x": list(weights.index), "series": [{"name": a, "data": values(weights[a])} for a in weights.columns]},
         ],
     }
 
@@ -203,7 +228,7 @@ def main() -> None:
     charts = {
         "home-discovery": discovery_chart(),
         "home-options": options_chart(),
-        "home-econometrics": econometrics_chart(page),
+        "home-econometrics": econometrics_chart(),
         "home-etf": etf_chart(page),
         "home-optimization": optimization_chart(),
     }

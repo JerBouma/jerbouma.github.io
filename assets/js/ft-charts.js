@@ -212,7 +212,8 @@
           ? s.data.map(function (v, j) { return j === spec.highlight ? { value: v, itemStyle: { color: PALETTE[2] } } : v; })
           : s.data,
         // dots: markers only, for a level that jumps (the Parabolic SAR)
-        showSymbol: s.dots || (!many && !isBar),
+        // a dashed line is a level to compare with (e.g. the realized volatility), drawn without points
+        showSymbol: s.dots || (!many && !isBar && !s.dashed),
         symbolSize: s.dots ? 3 : 6,
         showAllSymbol: s.dots ? true : 'auto',
         smooth: false,
@@ -686,20 +687,34 @@
     return { backgroundColor: css('--masthead-bg', '#0f1115'), borderColor: css('--card-border', 'rgba(255,255,255,0.1)'), textStyle: { color: css('--text-primary', '#f8fafc'), fontSize: 13 } };
   }
 
-  // Horizontal bars, largest at the top, with the value at the end of each bar
+  // Horizontal bars, largest at the top, with the value at the end of each bar;
+  // with stack and several series, one bar per row split into its parts (e.g.
+  // the weights of a portfolio), the share in each part wide enough to hold it
   function renderHbar(box, chart) {
-    var inst = chrome(chart)(box, Math.max(320, chart.x.length * 34 + 60));
+    var stacked = chart.stack && chart.series.length > 1;
+    var inst = chrome(chart)(box, Math.max(320, chart.x.length * (stacked ? 56 : 34) + (stacked ? 90 : 60)));
     var fmt = formatter(chart.format);
     function draw() {
       var c = axisColors();
+      var narrow = box.clientWidth < 520;
       inst.setOption({
         animationDuration: 600,
         textStyle: { fontFamily: 'inherit' },
-        grid: { left: 8, right: 64, top: 8, bottom: 8, containLabel: true },
+        legend: stacked ? { top: 0, left: 0, textStyle: { color: c.text, fontSize: narrow ? 12 : 13 }, itemGap: narrow ? 8 : 10, icon: 'roundRect', itemWidth: 12, itemHeight: 8 } : undefined,
+        grid: { left: 8, right: stacked ? 16 : 64, top: stacked ? 36 : 8, bottom: 8, containLabel: true },
         tooltip: Object.assign({ trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: fmt }, tooltipStyle()),
-        xAxis: { type: 'value', splitNumber: 4, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fmt, hideOverlap: true } },
-        yAxis: { type: 'category', data: chart.x.slice().reverse(), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: c.text, fontSize: 13 } },
-        series: [{
+        xAxis: { type: 'value', splitNumber: 4, max: stacked && chart.format === 'percent' ? 1 : undefined, interval: stacked && chart.format === 'percent' ? 0.25 : undefined, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fmt, hideOverlap: true } },
+        yAxis: { type: 'category', data: chart.x.slice().reverse(), axisLine: { show: false }, axisTick: { show: false },
+          axisLabel: { color: c.text, fontSize: narrow ? 11.5 : 13, width: narrow ? 92 : 180, overflow: 'break', lineHeight: 15 } },
+        series: stacked ? chart.series.map(function (se, i) {
+          return {
+            name: se.name, type: 'bar', stack: 'total', barMaxWidth: 30,
+            data: se.data.slice().reverse(),
+            itemStyle: { color: PALETTE[i % PALETTE.length], borderColor: css('--card-bg', '#111827'), borderWidth: 1 },
+            label: { show: true, position: 'inside', color: '#0b1220', fontSize: 11, fontWeight: 600,
+              formatter: function (p) { return p.value >= (narrow ? 0.12 : 0.07) ? Math.round(p.value * 100) + '%' : ''; } }
+          };
+        }) : [{
           name: chart.series[0].name, type: 'bar', barMaxWidth: 22,
           // highlight: index of a bar to set apart, e.g. the share price next to model values
           data: chart.series[0].data.map(function (v, i) { return i === chart.highlight ? { value: v, itemStyle: { color: PALETTE[2] } } : v; }).reverse(),
@@ -784,6 +799,10 @@
     var n = chart.x.length;
     var rev = function (a) { return a.slice().reverse(); };
     var x = rev(chart.x), coef = rev(chart.coef), low = rev(chart.low), high = rev(chart.high), p = rev(chart.p);
+    // the ends of the axis on a round number: tenths for small coefficients, fives or tens for large ones
+    var span = Math.max.apply(null, chart.high) - Math.min.apply(null, chart.low);
+    var unit = span > 40 ? 10 : span > 10 ? 5 : span > 2 ? 1 : 0.1;
+    function nice(v, round) { return round(v / unit) * unit; }
     function draw() {
       var c = axisColors();
       var whisker = css('--text-primary', '#f8fafc');
@@ -802,8 +821,8 @@
         xAxis: {
           type: 'value', splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: function (v) { return v.toFixed(2); } },
           // always with zero on the axis, so every bar starts from it
-          min: Math.floor(Math.min(0, Math.min.apply(null, low)) * 10) / 10,
-          max: Math.ceil((Math.max(0, Math.max.apply(null, high)) + 0.04) * 10) / 10
+          min: nice(Math.min(0, Math.min.apply(null, low)), Math.floor),
+          max: nice(Math.max(0, Math.max.apply(null, high)) + 0.04, Math.ceil)
         },
         yAxis: { type: 'category', data: x, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: c.text, fontSize: 13 } },
         series: [
