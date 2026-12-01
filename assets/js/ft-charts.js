@@ -124,6 +124,25 @@
   var instances = [];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  // a chart that comes back into view (another tab, another module) draws itself again, with the same
+  // short animation as the first time, instead of appearing as it was left
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function replay(root) {
+    if (calm || !window.echarts || !root) return;
+    // two frames on: a chart that was hidden is resized first (its ResizeObserver), and a resize
+    // would jump the animation to its end
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      Array.prototype.forEach.call(root.querySelectorAll('[_echarts_instance_]'), function (el) {
+        if (!el.offsetWidth) return;
+        var inst = window.echarts.getInstanceByDom(el);
+        if (!inst || inst.isDisposed()) return;
+        var opt = inst.getOption();
+        inst.clear();
+        inst.setOption(opt);
+      });
+    }); });
+  }
+
   var loading = null;
   function loadScript(src) {
     return loading = loading || new Promise(function (resolve, reject) {
@@ -1220,9 +1239,13 @@
       subs.forEach(function (sub, j) { sub.hidden = j !== i; });
       Array.prototype.forEach.call(tabs.children, function (x, j) { x.classList.toggle('is-active', j === i); });
       if (!drawn[i]) { drawn[i] = true; render(subs[i], Object.assign({}, chart.panels[i], { title: '', subtitle: '' })); }
+      if (started) replay(subs[i]);
     }
     Array.prototype.forEach.call(tabs.children, function (b, i) { b.addEventListener('click', function () { show(i); }); });
+    // the first tab draws with its own animation; every tab opened after it draws in again
+    var started = false;
     show(0);
+    started = true;
   }
 
   // A technical analysis chart as the indicator is usually drawn: the price as
@@ -1403,6 +1426,8 @@
         b.addEventListener('click', function () {
           current = i;
           Array.prototype.forEach.call(tabs.children, function (x, j) { x.classList.toggle('is-active', j === i); });
+          // a new tab draws in from scratch, so the switch animates instead of snapping
+          if (!calm) instance.clear();
           draw();
         });
       });
@@ -1665,6 +1690,7 @@
   // charts when its question is asked): draw every chart inside root now
   window.ftCharts = {
     format: formatter,
+    replay: replay,
     show: function (root) {
       Array.prototype.forEach.call(root.querySelectorAll('.ft-chart[data-chart]'), function (box) {
         if (window.IntersectionObserver && typeof io !== 'undefined') io.unobserve(box);
