@@ -120,6 +120,7 @@
   // points named in a legend (scatter key): far apart from each other and from the blue of the other points
   var KEY_COLORS = ['#f97316', '#22c55e', '#f472b6', '#facc15', '#a78bfa', '#ef4444', '#94a3b8', '#a16207'];
   var TREE_COLORS = PALETTE.concat(['#2dd4bf', '#fb7185', '#60a5fa', '#c084fc', '#facc15', '#4ade80']);
+  var STACK_COLORS = TREE_COLORS.concat(['#e879f9', '#a3e635', '#94a3b8']);
   var instances = [];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -284,6 +285,19 @@
       series[0].markArea = area;
     }
     if (spec.cloud) series = cloudSeries(spec).concat(series);
+    // fills: shade between two series, e.g. the percentile bands of a volatility cone:
+    // [{"between": ["90th percentile", "10th percentile"], "color": "rgba(56, 189, 248, 0.12)"}];
+    // added after the lines, so each line keeps its own colour and end label
+    (spec.fills || []).forEach(function (f, k) {
+      var a = spec.series.filter(function (x) { return x.name === f.between[0]; })[0];
+      var b = spec.series.filter(function (x) { return x.name === f.between[1]; })[0];
+      if (!a || !b) return;
+      var low = a.data.map(function (v, i) { return v === null || b.data[i] === null ? null : Math.min(v, b.data[i]); });
+      var band = a.data.map(function (v, i) { return v === null || b.data[i] === null ? null : Math.abs(v - b.data[i]); });
+      var stack = 'fill' + k;
+      series.push({ name: '_low' + k, type: 'line', data: low, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false }, silent: true },
+        { name: '_fill' + k, type: 'line', data: band, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: f.color || 'rgba(56, 189, 248, 0.14)', opacity: 1 }, tooltip: { show: false }, silent: true });
+    });
     var legendNames = spec.series.filter(function (s) { return !s.reference; }).map(function (s) { return s.name; });
     // direct labels: a line chart of two to five series names each line at its end,
     // in its colour, instead of a legend to match colours against (FT, Datawrapper).
@@ -731,7 +745,7 @@
     var marked = [].concat(chart.highlight === undefined ? [] : chart.highlight);
     // the most negative value, when some bars go both ways (an all-negative ranking keeps its labels outside)
     var values = stacked ? [] : chart.series[0].data.map(function (v) { return v || 0; });
-    var lowest = values.length && Math.max.apply(null, values) > 0 ? Math.min.apply(null, values) : -Infinity;
+    var lowest = values.length ? Math.min.apply(null, values) : -Infinity;
     function draw() {
       var c = axisColors();
       var narrow = box.clientWidth < 520;
@@ -748,7 +762,8 @@
           return {
             name: se.name, type: 'bar', stack: 'total', barMaxWidth: 30,
             data: se.data.slice().reverse(),
-            itemStyle: { color: PALETTE[i % PALETTE.length], borderColor: css('--card-bg', '#111827'), borderWidth: 1 },
+            // more parts than the palette has colours (15 companies): the longer treemap palette
+            itemStyle: { color: (chart.series.length > PALETTE.length ? STACK_COLORS : PALETTE)[i % (chart.series.length > PALETTE.length ? STACK_COLORS : PALETTE).length], borderColor: css('--card-bg', '#111827'), borderWidth: 1 },
             label: { show: true, position: 'inside', color: '#0b1220', fontSize: 11, fontWeight: 600,
               formatter: function (p) { return p.value >= (narrow ? 0.12 : 0.07) ? Math.round(p.value * 100) + '%' : ''; } }
           };
@@ -828,7 +843,7 @@
         }, tooltipStyle()),
         // wide enough for every interval, with room for the stars on the right
         xAxis: {
-          type: 'value', splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: function (v) { return v.toFixed(2); } },
+          type: 'value', splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, hideOverlap: true, formatter: tick(function (v) { return v.toFixed(2); }) },
           // always with zero on the axis, so every bar starts from it
           min: nice(Math.min(0, Math.min.apply(null, low)), Math.floor),
           max: nice(Math.max(0, Math.max.apply(null, high)) + 0.04, Math.ceil)
@@ -885,7 +900,9 @@
       });
       // the legend wraps; leave room above the plot for each of its rows
       var narrow = box.clientWidth < 520, rowsUsed = 0;
-      if (keyed.length) {
+      // on a phone a legend of more than four entries would take half the plot: the tooltip names them
+      var showKey = keyed.length && !(narrow && keyed.length > 4);
+      if (showKey) {
         var width = box.clientWidth - 16, row = 0;
         rowsUsed = 1;
         keyed.forEach(function (pt) {
@@ -897,7 +914,7 @@
       inst.setOption({
         animationDuration: 600,
         textStyle: { fontFamily: 'inherit' },
-        legend: keyed.length ? { top: 0, left: 0, data: keyed.map(function (pt) { return pt.name; }), textStyle: { color: c.text, fontSize: narrow ? 11.5 : 12 }, itemGap: narrow ? 8 : 10, itemWidth: 10, itemHeight: 10 } : undefined,
+        legend: showKey ? { top: 0, left: 0, data: keyed.map(function (pt) { return pt.name; }), textStyle: { color: c.text, fontSize: narrow ? 11.5 : 12 }, itemGap: narrow ? 8 : 10, itemWidth: 10, itemHeight: 10 } : undefined,
         grid: { left: 8, right: 24, top: 34 + rowsUsed * 22, bottom: 30, containLabel: true },
         tooltip: Object.assign({ trigger: 'item', formatter: function (p) { return '<b>' + p.data.name + '</b><br>' + chart.xname + ': ' + fx(p.data.value[0]) + '<br>' + chart.yname + ': ' + fy(p.data.value[1]); } }, tooltipStyle()),
         xAxis: { type: 'value', scale: true, min: chart.xmin, splitNumber: 4, name: chart.xname, nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: tick(fx), hideOverlap: true } },
@@ -923,9 +940,10 @@
             if (pt.label === false) d.label = { show: false };
             return d;
           }),
-          label: { show: chart.labels !== false, position: 'right', color: c.text, fontSize: 12, formatter: function (p) { return p.data.name; } },
+          label: { show: chart.labels !== false, position: 'right', color: c.text, fontSize: narrow ? 10.5 : 12, formatter: function (p) { return p.data.name; } },
           // points close together: push their names apart instead of printing them over each other
-          labelLayout: { moveOverlap: 'shiftY' },
+          // (on a phone thin() leaves out the names that don't fit)
+          labelLayout: narrow ? undefined : { moveOverlap: 'shiftY' },
           markLine: lines.length ? { silent: true, symbol: 'none', lineStyle: { type: 'dashed', width: 1.5, color: c.muted }, data: lines } : undefined
         }].concat(keyed.map(function (pt, k) {
           return {
@@ -940,9 +958,41 @@
           lineStyle: { width: 2, color: PALETTE[1] }, tooltip: { show: false }
         }] : [])
       }, true);
+      if (narrow) thin();
+    }
+    // on a phone the names were placed for a wider plot: keep a name only where it clears the names
+    // kept so far and every other point, the highlighted points first, then the ones furthest out
+    function thin() {
+      var series = inst.getOption().series[0], data = series.data;
+      var at = data.map(function (d) { return inst.convertToPixel({ seriesIndex: 0 }, d.value); });
+      var dots = at.map(function (p) { return [p[0] - 6, p[1] - 6, p[0] + 6, p[1] + 6]; });
+      var mid = [inst.getWidth() / 2, inst.getHeight() / 2];
+      var order = data.map(function (d, i) { return i; }).filter(function (i) { return !(data[i].label && data[i].label.show === false); });
+      order.sort(function (a, b) {
+        var ha = data[a].itemStyle.color === PALETTE[2] ? 0 : 1, hb = data[b].itemStyle.color === PALETTE[2] ? 0 : 1;
+        var da = Math.pow(at[a][0] - mid[0], 2) + Math.pow(at[a][1] - mid[1], 2), db = Math.pow(at[b][0] - mid[0], 2) + Math.pow(at[b][1] - mid[1], 2);
+        return ha - hb || db - da;
+      });
+      var kept = [], clear = function (r, others) { return others.every(function (o) { return r[2] < o[0] || r[0] > o[2] || r[3] < o[1] || r[1] > o[3]; }); };
+      var shown = {};
+      order.forEach(function (i) {
+        var w = String(data[i].name).length * 5.9 + 4, p = at[i];
+        var left = data[i].label && data[i].label.position === 'left';
+        var box = left ? [p[0] - 9 - w, p[1] - 7, p[0] - 9, p[1] + 7] : [p[0] + 9, p[1] - 7, p[0] + 9 + w, p[1] + 7];
+        if (box[2] > inst.getWidth()) box = [p[0] - 9 - w, p[1] - 7, p[0] - 9, p[1] + 7], left = true;
+        if (clear(box, kept.concat(dots.filter(function (d, j) { return j !== i; })))) { kept.push(box); shown[i] = left ? 'left' : 'right'; }
+      });
+      inst.setOption({ series: [{ data: data.map(function (d, i) {
+        return Object.assign({}, d, { label: shown[i] ? { show: true, position: shown[i] } : { show: false } });
+      }) }] });
     }
     draw();
     instances.push({ draw: draw });
+    // which names fit depends on the width: draw again when it changes, e.g. a tab that was hidden
+    var drawnAt = box.clientWidth;
+    if ('ResizeObserver' in window) new ResizeObserver(function () {
+      if (box.clientWidth && Math.abs(box.clientWidth - drawnAt) > 4) { drawnAt = box.clientWidth; draw(); }
+    }).observe(box);
   }
 
   // A correlation matrix as a heatmap, blue for positive, pink for negative
@@ -953,28 +1003,48 @@
     chart.values.forEach(function (row, i) { row.forEach(function (v, j) { if (v !== null) data.push([j, i, v]); }); });
     // cell labels: in the chart's format (e.g. percent), else two decimals
     // 0/1 flags (a crisis year or not): the colour says it, no number in each cell
-    // a large grid (holdings by year) reads by colour; the values stay in the tooltip
-    var crowded = chart.x.length > 12 || chart.y.length > 15;
+    // a grid too dense for its numbers (holdings by year, a phone) reads by colour; the values stay in the tooltip
+    // colors: a scale of its own, spread evenly from min to max, for values bunched in part of the
+    // range (operating margins: a loss in pink, then slate, blue, green and yellow)
     var binary = chart.values.every(function (row) { return row.every(function (v) { return v === null || v === 0 || v === 1; }); });
     var cell = chart.digits !== undefined ? function (v) { return v.toFixed(chart.digits); } : chart.format ? formatter(chart.format) : function (v) { return v.toFixed(2); };
     function draw() {
       var c = axisColors();
-      // on a phone a grid of more than eight columns has no room for a number in each cell
-      var hide = crowded || (box.clientWidth < 520 && n > 8);
+      var narrow = box.clientWidth < 520;
+      // on a phone: years as '18, level; names cut at about 100px; percentages without decimals
+      var years = chart.x.every(function (x) { return /^\d{4}$/.test(String(x)); });
+      var short = narrow && chart.format === 'percent' && chart.digits === undefined ? function (v) { return Math.round(v * 100) + '%'; } : cell;
+      var nameRoom = narrow ? 104 : 150;
+      // a number in each cell where it fits: rows at least 12px high and the widest value with room to spare
+      var cellHeight = (inst.getHeight() - 60) / chart.y.length, cellWidth = (box.clientWidth - nameRoom) / n;
+      var size = cellHeight < 15 || narrow ? 9.5 : cellHeight < 22 ? 10.5 : 12;
+      var widest = Math.max.apply(null, data.map(function (d) { return short(d[2]).length; }));
+      var hide = cellHeight < 12 || cellWidth < widest * size * 0.55 + 5;
+      var level = years ? (!narrow || n <= 8) : (box.clientWidth >= 700 && chart.x.every(function (x) { return String(x).length <= 4; })) || n <= 6 && (!narrow || chart.x.every(function (x) { return String(x).length <= 5; }));
       inst.setOption({
         animationDuration: 500,
         textStyle: { fontFamily: 'inherit' },
-        grid: { left: 8, right: 8, top: 8, bottom: 40, containLabel: true },
+        grid: { left: narrow ? 0 : 8, right: narrow ? 4 : 8, top: 8, bottom: 40, containLabel: true },
         tooltip: Object.assign({ formatter: function (p) { return chart.x[p.data[0]] + ' · ' + chart.y[p.data[1]] + ': <b>' + cell(p.data[2]) + '</b>'; } }, tooltipStyle()),
         xAxis: { type: 'category', data: chart.x, splitArea: { show: false }, axisLine: { show: false }, axisTick: { show: false }, // short labels (years) stay level where there is room
-        axisLabel: { color: c.text, fontSize: 12, interval: 0, rotate: n > 6 && !(box.clientWidth >= 700 && chart.x.every(function (x) { return String(x).length <= 4; })) ? 40 : 0 } },
-        yAxis: { type: 'category', data: chart.y, inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: c.text, fontSize: 12, interval: 0 } },
-        visualMap: { min: chart.min !== undefined ? chart.min : -1, max: chart.max !== undefined ? chart.max : 1, calculable: false, orient: 'horizontal', left: 'center', bottom: 0, itemWidth: 10, itemHeight: 120, textStyle: { color: c.muted }, inRange: { color: (function (c) { return chart.reverse ? c.slice().reverse() : c; })(chart.scale === 'sequential' ? ['rgba(148,163,184,0.15)', '#38bdf8'] : ['#f472b6', 'rgba(148,163,184,0.15)', '#38bdf8']) } },
-        series: [{ type: 'heatmap', data: data, label: { show: !binary && !hide, color: css('--text-primary', '#f8fafc'), fontSize: 12, formatter: function (p) { return cell(p.data[2]); } }, itemStyle: { borderColor: css('--card-bg', '#1e293b'), borderWidth: 2, borderRadius: 4 } }]
+        axisLabel: { color: c.text, fontSize: narrow ? 10.5 : 12, interval: 0, rotate: level ? 0 : narrow ? 90 : 40, width: narrow ? 84 : undefined, overflow: narrow ? 'truncate' : undefined,
+          formatter: narrow && years ? function (x) { return "'" + String(x).slice(2); } : undefined } },
+        yAxis: { type: 'category', data: chart.y, inverse: true, axisLine: { show: false }, axisTick: { show: false },
+          axisLabel: { color: c.text, fontSize: narrow ? 10.5 : 12, interval: 0, width: narrow ? 96 : undefined, overflow: narrow ? 'truncate' : undefined } },
+        visualMap: { min: chart.min !== undefined ? chart.min : -1, max: chart.max !== undefined ? chart.max : 1, calculable: false,
+          // the ends of the colour bar, in the chart's format
+          text: [cell(chart.max !== undefined ? chart.max : 1), cell(chart.min !== undefined ? chart.min : -1)], orient: 'horizontal', left: 'center', bottom: 0, itemWidth: 10, itemHeight: 120, textStyle: { color: c.muted }, inRange: { color: (function (c) { return chart.reverse ? c.slice().reverse() : c; })(chart.colors ? chart.colors : chart.scale === 'sequential' ? ['rgba(148,163,184,0.15)', '#38bdf8'] : ['#f472b6', 'rgba(148,163,184,0.15)', '#38bdf8']) } },
+        series: [{ type: 'heatmap', data: data, label: { show: !binary && !hide, color: css('--text-primary', '#f8fafc'), fontSize: size, formatter: function (p) { return short(p.data[2]); } }, itemStyle: { borderColor: css('--card-bg', '#1e293b'), borderWidth: 2, borderRadius: 4 } }]
       }, true);
     }
     draw();
     instances.push({ draw: draw });
+    // which labels fit depends on the width: draw again when it changes, e.g. a tab that was hidden
+    // (no width) when the chart was first drawn
+    var drawnAt = box.clientWidth;
+    if ('ResizeObserver' in window) new ResizeObserver(function () {
+      if (box.clientWidth && Math.abs(box.clientWidth - drawnAt) > 4) { drawnAt = box.clientWidth; draw(); }
+    }).observe(box);
   }
 
   // Percentile fan: the 5-95% and 25-75% bands with the median. Several series

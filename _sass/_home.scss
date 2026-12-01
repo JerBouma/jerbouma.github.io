@@ -660,13 +660,13 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   .hp-stats { gap: 20px; }
   .hp-stats strong { font-size: 1.2rem; }
   // the charts get the width of the card: less padding around them
-  .hp-spotlight { padding: 24px 14px; gap: 32px; }
-  .hp-spotlight__text { padding: 0 6px; }
+  .hp-spotlight { padding: 24px 6px; gap: 32px; }
+  .hp-spotlight__text { padding: 0 14px; }
   .hp-show { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .hp-show__tabs {
     flex-direction: row;
     gap: 4px;
-    margin: 0 -14px;
+    margin: 0 -6px;
     padding: 0 14px 4px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -680,7 +680,9 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   .hp-show__bar { display: none; }
   // each chart at its own height, only the chosen one laid out (no turns here)
   .hp-show__panel[hidden] { display: none; }
-  .hp-show__panel .ft-chart { padding: 16px 14px 10px; }
+  .hp-show__panel .ft-chart { padding: 16px 10px 10px; }
+  // a tab's panel sits inside the chart card: no second padding around the chart
+  .hp-show__panel .ft-chart .ft-chart { padding: 0; }
   .hp-show__stage::before { display: none; }
   // button pairs stay side by side, sharing the width
   .hp-actions { flex-wrap: nowrap; gap: 10px; }
