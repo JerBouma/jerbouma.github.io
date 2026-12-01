@@ -112,7 +112,10 @@
   var ECHARTS = '/assets/js/lib/echarts-5.5.1-site.min.js';
   var DATA = '/assets/data/financetoolkit-charts.json';
   var PALETTE = ['#38bdf8', '#818cf8', '#f97316', '#34d399', '#f472b6', '#fbbf24', '#a78bfa'];
+  // donuts can hold a dozen slices: the palette, then lighter and deeper tones of it
+  var PIE_COLORS = PALETTE.concat(['#2dd4bf', '#fb7185', '#60a5fa', '#c084fc', '#facc15', '#4ade80']);
   var instances = [];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var loading = null;
   function loadScript(src) {
@@ -293,7 +296,7 @@
       color: PALETTE,
       textStyle: { fontFamily: 'inherit', color: text, fontSize: 13 },
       grid: { left: 8, right: direct ? labelRoom : 28, top: direct || solo ? 16 : 44, bottom: 12 + (spec.xname ? 26 : 0), containLabel: true },
-      legend: { show: !direct && !solo, data: legendNames, top: 0, left: 0, textStyle: { color: text, fontSize: 13 }, icon: 'roundRect', itemWidth: 12, itemHeight: 8, type: 'scroll', pageTextStyle: { color: muted } },
+      legend: { show: !direct && !solo, data: legendNames, top: 0, left: 0, textStyle: { color: text, fontSize: window.innerWidth < 520 ? 12 : 13 }, itemGap: window.innerWidth < 520 ? 8 : 10, icon: 'roundRect', itemWidth: 12, itemHeight: 8, type: 'scroll', pageTextStyle: { color: muted } },
       tooltip: {
         trigger: 'axis',
         backgroundColor: css('--masthead-bg', '#0f1115'),
@@ -314,13 +317,15 @@
         axisTick: { show: false },
         // many bars (the portfolio tickers): show every label, slanted; a long run of
         // years as bars (more than 60) labels only every few years, like a line
-        axisLabel: isBar && !many && (spec.x.length > 10 || Math.max.apply(null, spec.x.map(function (v) { return String(v).length; })) > 8) ? { color: muted, interval: 0, rotate: 45, fontSize: 11 } : { color: muted, hideOverlap: true, fontSize: 12.5 }
+        axisLabel: isBar && !many && (spec.x.length > 10 || Math.max.apply(null, spec.x.map(function (v) { return Math.max.apply(null, String(v).split('\n').map(function (l) { return l.length; })); })) > 12) ? { color: muted, interval: 0, rotate: 45, fontSize: 11 } : { color: muted, hideOverlap: !(isBar && spec.x.length <= 6), interval: isBar && spec.x.length <= 6 ? 0 : 'auto', fontSize: window.innerWidth < 520 ? 11 : 12.5, lineHeight: 15 }
       },
       yAxis: [{
         // log: a log scale, for growth over a long stretch (cumulative returns)
         type: spec.log ? 'log' : 'value',
         logBase: 10,
         scale: !isBar && !spec.stack && !spec.series.some(function (s) { return s.area; }),
+        // max: the top of the axis, e.g. 1 for weights that add up to 100%
+        max: spec.max,
         splitLine: { lineStyle: { color: grid } },
         axisLabel: { color: muted, formatter: fmt, fontSize: 12.5 }
       }].concat(spec.series.some(function (s) { return s.axis === 1; }) ? [{
@@ -707,6 +712,69 @@
     instances.push({ draw: draw });
   }
 
+  // Donuts: one with its slices labelled (e.g. the market cap of each company
+  // of a screen), or several side by side, two to a row, with one legend
+  // (e.g. the country weights of four funds). spec: pies [{name, labels,
+  // values, center}], format; a label has the same colour in every donut and
+  // "Other" is grey. center: the text in the middle of a single donut.
+  function renderPies(box, chart) {
+    var pies = chart.pies, one = pies.length === 1;
+    var colors = {}, order = [], n = 0;
+    pies.forEach(function (p) { p.labels.forEach(function (l) { if (!(l in colors)) { order.push(l); colors[l] = l === 'Other' ? 'rgba(148, 163, 184, 0.55)' : PIE_COLORS[n++ % PIE_COLORS.length]; } }); });
+    if (order.indexOf('Other') >= 0) order = order.filter(function (l) { return l !== 'Other'; }).concat(['Other']);
+    var spec = Object.assign({}, chart, one ? {} : {
+      legend: order.map(function (l) { return '<span><i style="background:' + colors[l] + '"></i>' + esc(l) + '</span>'; }).join('')
+    });
+    var cols = one ? 1 : 2, rows = Math.ceil(pies.length / cols);
+    var inst = chrome(spec)(box, chart.height || (one ? 380 : rows * 200));
+    var canvas = box.querySelector('.ft-chart__canvas');
+    canvas.style.position = 'relative';
+    var fmt = formatter(chart.format);
+    // the name in the middle of each donut, as text over the canvas
+    pies.forEach(function (p, i) {
+      var t = document.createElement('div');
+      t.className = 'ft-pie__center';
+      t.style.left = ((i % cols) + 0.5) / cols * 100 + '%';
+      t.style.top = (Math.floor(i / cols) + 0.5) / rows * 100 + '%';
+      t.innerHTML = one ? '<small>' + esc(p.name) + '</small><b>' + esc(p.center || '') + '</b>' : '<b>' + esc(p.name) + '</b>' + (p.center ? '<small>' + esc(p.center) + '</small>' : '');
+      canvas.appendChild(t);
+    });
+    function draw() {
+      var c = axisColors();
+      var w = canvas.clientWidth, narrow = w < 520;
+      // donuts side by side: rows as high as a cell is wide, so a phone has no gaps between them
+      if (!one && !chart.height) {
+        var fit = rows * Math.round(Math.min(200, w / cols));
+        if (canvas.clientHeight !== fit) canvas.style.height = fit + 'px';
+      }
+      var h = canvas.clientHeight;
+      // a donut fills its cell; a labelled one leaves room for the labels around it
+      var r = one ? Math.min(w * (narrow ? 0.27 : 0.3), h * 0.36) : Math.min(w / cols, h / rows) / 2 * 0.86;
+      inst.setOption({
+        animationDuration: 700,
+        textStyle: { fontFamily: 'inherit' },
+        tooltip: Object.assign({ trigger: 'item', formatter: function (x) { return (one ? '' : '<b>' + esc(x.seriesName) + '</b><br>') + esc(x.name) + ': ' + fmt(x.value) + (chart.format === 'percent' ? '' : ' (' + x.percent.toFixed(1) + '%)'); } }, tooltipStyle()),
+        series: pies.map(function (p, i) {
+          return {
+            type: 'pie', name: p.name,
+            center: [((i % cols) + 0.5) / cols * 100 + '%', (Math.floor(i / cols) + 0.5) / rows * 100 + '%'],
+            radius: [Math.round(r * (one ? 0.62 : 0.6)), Math.round(r)],
+            padAngle: 1.2, minAngle: 1,
+            itemStyle: { borderRadius: 4, borderColor: css('--card-bg', '#111827'), borderWidth: 1 },
+            label: one ? { show: true, color: c.text, fontSize: narrow ? 10.5 : 12, minMargin: 3, overflow: 'none', alignTo: narrow ? 'edge' : 'none', edgeDistance: 4, formatter: function (x) { return x.name + '  ' + x.percent.toFixed(0) + '%'; } } : { show: false },
+            labelLine: { show: one, length: 8, length2: 10, lineStyle: { color: c.grid } },
+            minShowLabelAngle: 7,
+            emphasis: { scale: true, scaleSize: 4 },
+            data: p.labels.map(function (l, j) { return { name: l, value: p.values[j], itemStyle: { color: colors[l] } }; })
+          };
+        })
+      }, true);
+    }
+    draw();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { draw(); }).observe(canvas);
+    instances.push({ draw: draw });
+  }
+
   // Regression coefficients with their 95% confidence interval; significant
   // coefficients in colour, stars by p-value
   function renderCoef(box, chart) {
@@ -788,7 +856,7 @@
         textStyle: { fontFamily: 'inherit' },
         grid: { left: 8, right: 24, top: 34, bottom: 30, containLabel: true },
         tooltip: Object.assign({ trigger: 'item', formatter: function (p) { return '<b>' + p.data.name + '</b><br>' + chart.xname + ': ' + fx(p.data.value[0]) + '<br>' + chart.yname + ': ' + fy(p.data.value[1]); } }, tooltipStyle()),
-        xAxis: { type: 'value', scale: true, splitNumber: 4, name: chart.xname, nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fx, hideOverlap: true } },
+        xAxis: { type: 'value', scale: true, min: chart.xmin, splitNumber: 4, name: chart.xname, nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fx, hideOverlap: true } },
         yAxis: { type: 'value', scale: true, name: chart.yname, nameTextStyle: { color: c.muted, align: 'left' }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fy } },
         series: [{
           // labels: false for a cloud of unnamed points (simulations): small dots, no names
@@ -1142,6 +1210,7 @@
     if (chart.type === 'kpis') return renderKpis(box, chart);
     if (chart.type === 'compare') return renderCompare(box, chart);
     if (chart.type === 'hbar') return renderHbar(box, chart);
+    if (chart.type === 'pies') return renderPies(box, chart);
     if (chart.type === 'coef') return renderCoef(box, chart);
     if (chart.type === 'scatter') return renderScatter(box, chart);
     if (chart.type === 'fan') return renderFan(box, chart);
@@ -1300,6 +1369,14 @@
     }
     if (spec.type === 'scatter') {
       return [['Name', spec.xname || 'x', spec.yname || 'y']].concat(spec.points.map(function (p) { return [p.name, p.x, p.y]; }));
+    }
+    if (spec.type === 'pies') {
+      // one column per donut, one row per slice
+      var labels = [];
+      spec.pies.forEach(function (p) { p.labels.forEach(function (l) { if (labels.indexOf(l) < 0) labels.push(l); }); });
+      return [[''].concat(spec.pies.map(function (p) { return p.name; }))].concat(labels.map(function (l) {
+        return [l].concat(spec.pies.map(function (p) { var j = p.labels.indexOf(l); return j < 0 ? 0 : p.values[j]; }));
+      }));
     }
     if (spec.type === 'heatmap') {
       return [[''].concat(spec.x)].concat(spec.y.map(function (y, i) { return [y].concat(spec.values[i]); }));
