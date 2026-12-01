@@ -6,6 +6,7 @@ the ones that show more than that page does are made here and written to
 assets/data/home-charts.json:
 
 - home-discovery: the semiconductor screen as a donut and the P/E of each sector
+- home-risk and home-performance: the maximum drawdown and value at risk, the Sharpe ratio and alpha
 - home-options: the Greeks of Nvidia's options, and the implied volatility of a call on five companies
   against their realized volatility over a year
 - home-econometrics: the real yield regression of five companies and the time-varying beta of three
@@ -83,6 +84,33 @@ def discovery_chart() -> dict:
              "series": [{"name": "P/E ratio", "data": values(sector_pe, 1)}]},
         ],
     }
+
+
+def risk_and_performance_charts(page: dict) -> tuple[dict, dict]:
+    companies = Toolkit(["NVDA", "AMD", "INTC"], api_key=API_KEY, start_date="2017-12-31", end_date="2025-12-31")
+    names = {"NVDA": "Nvidia", "AMD": "AMD", "INTC": "Intel", "Benchmark": "S&P 500"}
+
+    # the 95% value at risk of a day within each year
+    value_at_risk = companies.risk.get_value_at_risk(period="yearly", within_period=True)
+    # how much more (or less) each company returned than the S&P 500 in each year
+    alpha = companies.performance.get_alpha(period="yearly")
+
+    # the Sharpe ratio and the maximum drawdown come from the Finance Toolkit page
+    sharpe, drawdown = page["risk"]["panels"]
+    var = line(value_at_risk.index, {names[c]: value_at_risk[c] for c in value_at_risk.columns},
+               fmt="percent", kind="bar")
+    excess = line(alpha.index, {names[c]: alpha[c] for c in alpha.columns}, fmt="percent", kind="bar")
+    risk = {
+        "type": "panels",
+        "title": "Maximum Drawdown and Value at Risk of Nvidia, AMD and Intel",
+        "panels": [{**drawdown, "label": "Maximum drawdown"}, panel(var, "Value at risk")],
+    }
+    performance = {
+        "type": "panels",
+        "title": "Sharpe Ratio and Alpha of Nvidia, AMD and Intel",
+        "panels": [{**sharpe, "label": "Sharpe ratio"}, panel(excess, "Alpha")],
+    }
+    return risk, performance
 
 
 def options_chart() -> dict:
@@ -237,6 +265,7 @@ def main() -> None:
     charts = {
         "home-discovery": discovery_chart(),
         "home-options": options_chart(),
+        **dict(zip(("home-risk", "home-performance"), risk_and_performance_charts(page))),
         "home-econometrics": econometrics_chart(),
         "home-etf": etf_chart(page),
         "home-optimization": optimization_chart(),

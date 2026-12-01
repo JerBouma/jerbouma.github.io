@@ -168,13 +168,32 @@ companies = Toolkit(
     end_date="2025-12-31",
 )
 
+# The deepest fall within each year
+companies.risk.get_maximum_drawdown(
+    period="yearly", within_period=True)
+
+# The loss of the worst 5% of days within each year
+companies.risk.get_value_at_risk(
+    period="yearly", within_period=True)
+```
+{% endcapture %}
+  {%- capture hp_code_performance %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
 # The annualized Sharpe ratio of each year
 companies.performance.get_sharpe_ratio(
     period="yearly", annualize=True)
 
-# The deepest fall within each year
-companies.risk.get_maximum_drawdown(
-    period="yearly", within_period=True)
+# How much more each company returned than the S&P 500 in each year
+companies.performance.get_alpha(period="yearly")
 ```
 {% endcapture %}
   {%- capture hp_code_options %}
@@ -347,7 +366,8 @@ portfolio.get_portfolio_overview()
       <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="historical"><span class="hp-show__name">Prices</span><span class="hp-show__desc">Prices, returns and indicators</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios"><span class="hp-show__name">Ratios</span><span class="hp-show__desc">Ratios from the financial statements</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models"><span class="hp-show__name">Models</span><span class="hp-show__desc">DuPont, valuation and distress</span><span class="hp-show__bar" aria-hidden="true"></span></button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Sharpe ratios, drawdowns and VaR</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Drawdowns, VaR and volatility</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="performance"><span class="hp-show__name">Performance</span><span class="hp-show__desc">Sharpe ratios, alpha and capture</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options"><span class="hp-show__name">Options</span><span class="hp-show__desc">Pricing, Greeks and live chains</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics"><span class="hp-show__name">Rates</span><span class="hp-show__desc">Yield curves and central bank rates</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics"><span class="hp-show__name">Econometrics</span><span class="hp-show__desc">Regressions, tests and forecasts</span><span class="hp-show__bar" aria-hidden="true"></span></button>
@@ -369,7 +389,10 @@ portfolio.get_portfolio_overview()
       {% include ft-chart.html id="models" label="Extended DuPont Analysis for Nvidia" code=hp_code_models mcp="Break Nvidia's return on equity into the five components of the Extended DuPont Analysis for each fiscal year since 2018." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
-      {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
+      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Maximum drawdown and value at risk of Nvidia, AMD, Intel and the S&P 500 in each year" code=hp_code_risk mcp="What were the deepest drawdown and the 95 percent daily value at risk within each year of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="performance" hidden>
+      {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio and alpha against the S&P 500 of Nvidia, AMD and Intel in each year" code=hp_code_performance mcp="What were the annualized Sharpe ratio of each year of Nvidia, AMD and Intel from 2018 to 2025, and how much more did each return than the S&P 500 in each of those years?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
       {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of an at-the-money call on five semiconductor companies against their realized volatility" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of the at-the-money calls of Nvidia, AMD, Intel, Broadcom and Micron that expire on 15 January 2027 compare with the volatility of their daily returns over the past year?" %}
