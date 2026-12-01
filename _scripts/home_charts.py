@@ -6,7 +6,7 @@ the ones that show more than that page does are made here and written to
 assets/data/home-charts.json:
 
 - home-discovery: the semiconductor screen as a donut and the P/E of each sector
-- home-options: the Greeks of Nvidia's options and their implied volatility against the realized
+- home-options: the Greeks of Nvidia's options and their implied volatility against the realized over a year
 - home-econometrics: the real yield regression of five companies and the time-varying beta of three
 - home-etf: the country weights of four funds as donuts and the overlap of six
 - home-optimization: the efficient frontier with four portfolios and their weights
@@ -103,8 +103,9 @@ def options_chart() -> dict:
     price = float(history[("Close", "NVDA")].iloc[-1])
     implied = pd.Series({k: (puts if k < price else calls).get(k) for k in delta.index}, dtype=float)
 
-    # the volatility of the daily returns over the past 30 days (21 trading days), annualized
-    realized = float(history[("Return", "NVDA")].tail(21).std() * 252 ** 0.5)
+    # the volatility of the daily returns over the past year (252 trading days), annualized: a month
+    # holds too few days, one large move sets it
+    realized = float(history[("Return", "NVDA")].tail(252).std() * 252 ** 0.5)
 
     strike = lambda s: f"${s:g}"  # noqa: E731
     return {
@@ -120,7 +121,7 @@ def options_chart() -> dict:
              "subtitle": f"Options that expire on {expiration}: puts below the share price, calls above it",
              "x": [strike(k) for k in delta.index],
              "series": [{"name": "Implied", "data": values(implied)},
-                        {"name": "Realized (30 days)", "data": [round(realized, 4)] * len(delta),
+                        {"name": "Realized (1 year)", "data": [round(realized, 4)] * len(delta),
                          "dashed": True}]},
         ],
     }

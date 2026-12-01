@@ -200,9 +200,9 @@ nvidia.options.get_implied_volatility(expiration_date="2026-12-31")
 nvidia.options.get_implied_volatility(
     expiration_date="2026-12-31", put_option=True)
 
-# The volatility of the daily returns over the past 30 days, annualized
+# The volatility of the daily returns over the past year, annualized
 returns = nvidia.get_historical_data(period="daily")["Return"]
-returns["NVDA"].tail(21).std() * 252 ** 0.5
+returns["NVDA"].tail(252).std() * 252 ** 0.5
 ```
 {% endcapture %}
   {%- capture hp_code_economics %}
@@ -373,7 +373,7 @@ portfolio.get_portfolio_overview()
       {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
-      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of its options against the realized volatility" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of its options by strike compare with the volatility of the past 30 days?" %}
+      {% include ft-chart.html id="home-options" src="/assets/data/home-charts.json" label="Delta and gamma of Nvidia call options by strike price, and the implied volatility of its options against the realized volatility of the past year" code=hp_code_options mcp="What are the delta and gamma of Nvidia call options that expire in 30 days, for strike prices up to 25 percent from the share price, and how does the implied volatility of its options by strike compare with the volatility of its daily returns over the past year?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
       {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
