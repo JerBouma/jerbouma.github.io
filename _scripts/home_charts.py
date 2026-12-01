@@ -21,6 +21,7 @@ import warnings
 from datetime import date, timedelta
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from financetoolkit import Discovery, Econometrics, FixedIncome, Portfolio, Toolkit
 
@@ -154,15 +155,35 @@ def ratios_chart(page: dict) -> dict:
         two = rows(profitability, item, ("NVDA", "AMD"))
         metrics.append({"name": name, "series": [{"name": t, "data": values(two[NAMES[t]])} for t in ("NVDA", "AMD")]})
     years = list(rows(profitability, "Gross Margin")["Nvidia"].index)
-    compare = {"type": "compare", "label": "Nvidia and AMD", "x": years, "format": "percent",
+    compare = {"type": "compare", "label": "Profitability", "x": years, "format": "percent",
                "names": {"NVDA": "Nvidia", "AMD": "AMD"}, "metrics": metrics, "period": False,
-               "subtitle": "Fiscal years 2018 to 2024"}
-    current = line(years, rows(liquidity, "Current Ratio"), fmt="ratio", subtitle="Current assets over current liabilities, fiscal years 2018 to 2024")
-    kpis = {k: v for k, v in page["ratios"].items() if k != "title"}
+               "subtitle": "Nvidia against AMD on three margins and the return on invested capital, fiscal years 2018 to 2024"}
+
+    # the current ratio of the large companies other than banks and insurers (their balance sheets have
+    # no current assets and liabilities in the usual sense): the spread of each year, and the three chipmakers
+    current = large().ratios.get_current_ratio()
+    current.columns = [str(c) for c in current.columns]
+    current = current[years].drop(["JPM", "GS", "AXP", "TRV"], errors="ignore")
+    spread = current.quantile([0.1, 0.25, 0.5, 0.75, 0.9])
+    bands = {"90th": spread.loc[0.9], "75th": spread.loc[0.75], "Median": spread.loc[0.5],
+             "25th": spread.loc[0.25], "10th": spread.loc[0.1]}
+    liquidity = line(years, {**bands, **{NAMES[t]: current.loc[t] for t in ("NVDA", "AMD", "INTC")}}, fmt="ratio", log=True,
+                     subtitle=f"Current assets over current liabilities of {len(current)} large US companies (banks and "
+                              "insurers left out): the median, the middle half and the 10th to 90th percentile, with "
+                              "Nvidia, AMD and Intel, fiscal years 2018 to 2024, on a log scale")
+    tones = {"90th": "#94a3b8", "75th": "#94a3b8", "Median": "#94a3b8",
+             "25th": "#94a3b8", "10th": "#94a3b8"}
+    for series in liquidity["series"]:
+        if series["name"] in tones:
+            series.update({"color": tones[series["name"]], "dashed": series["name"] != "Median"})
+    liquidity["series"] = liquidity["series"][5:] + liquidity["series"][:5]
+    liquidity["fills"] = [{"between": ["90th", "10th"], "color": "rgba(148, 163, 184, 0.12)"},
+                          {"between": ["75th", "25th"], "color": "rgba(148, 163, 184, 0.2)"}]
+    liquidity["directLabels"] = False
     return {
         "type": "panels",
         "title": "Profitability and Liquidity Ratios of Nvidia, AMD and Intel",
-        "panels": [{**kpis, "label": "Profitability"}, compare, panel(current, "Current ratio")],
+        "panels": [compare, panel(liquidity, "Current ratio")],
     }
 
 
@@ -171,8 +192,19 @@ def models_chart(page: dict) -> dict:
     altman = companies().models.get_altman_z_score()
     wacc = companies().models.get_weighted_average_cost_of_capital()
 
-    z = line(list(rows(altman, "Altman Z-Score")["Nvidia"].index), rows(altman, "Altman Z-Score"), fmt="ratio", log=True,
-             subtitle="Fiscal years 2018 to 2024, on a log scale; above 3 is usually read as safe")
+    # the Altman Z-score of the large companies other than banks and insurers, for which the score
+    # was not made; the colours follow its zones: below 1.8 distress, 1.8 to 3 grey, above 3 safe
+    scores_z = large().models.get_altman_z_score().xs("Altman Z-Score", level=1)
+    scores_z.columns = [str(c) for c in scores_z.columns]
+    z_years = [str(y) for y in range(2018, 2025)]
+    scores_z = scores_z[z_years].drop(["JPM", "GS", "AXP", "TRV"], errors="ignore").dropna()
+    scores_z = scores_z.loc[scores_z["2024"].sort_values(ascending=False).index]
+    z = {"type": "heatmap", "label": "Altman Z-score", "digits": 1, "min": 0, "max": 6, "height": TALL,
+         "colors": ["#f472b6", "#fb923c", "#64748b", "#38bdf8", "#34d399"],
+         "subtitle": f"{len(scores_z)} large US companies (banks and insurers left out), fiscal years 2018 to 2024, "
+                     "the highest score in 2024 on top; below 1.8 is read as distress, above 3 as safe",
+         "x": z_years, "y": [LARGE_NAMES.get(t, t) for t in scores_z.index],
+         "values": [values(scores_z.loc[t], 2) for t in scores_z.index]}
     cost = line(list(rows(wacc, "Weighted Average Cost of Capital")["Nvidia"].index), rows(wacc, "Weighted Average Cost of Capital"),
                 fmt="percent", kind="bar", subtitle="Fiscal years 2018 to 2024")
     # the Piotroski F-score of eight chipmakers: nine pass or fail tests of profitability, leverage and efficiency
@@ -181,7 +213,9 @@ def models_chart(page: dict) -> dict:
     piotroski = toolkit.models.get_piotroski_score()
     scores = rows(piotroski, "Piotroski Score", chipmakers)
     years = list(scores["Nvidia"].index)
-    fscore = {"type": "heatmap", "label": "Piotroski F-score", "scale": "sequential", "min": 0, "max": 9, "digits": 0, "height": 420,
+    # 1 to 3 pink and orange (weak), 5 slate, 7 to 9 blue and green (strong)
+    fscore = {"type": "heatmap", "label": "Piotroski F-score", "min": 1, "max": 9, "digits": 0, "height": 420,
+              "colors": ["#f472b6", "#fb923c", "#64748b", "#38bdf8", "#34d399"],
               "subtitle": "Eight chipmakers: the number of the nine tests of profitability, leverage and efficiency "
                           "passed in each fiscal year, 2018 to 2024",
               "x": years, "y": list(scores),
@@ -189,7 +223,7 @@ def models_chart(page: dict) -> dict:
     return {
         "type": "panels",
         "title": "Piotroski F-Score, Altman Z-Score and Cost of Capital",
-        "panels": [fscore, panel(z, "Altman Z-score"), panel(cost, "WACC")],
+        "panels": [fscore, z, panel(cost, "WACC")],
     }
 
 
@@ -207,9 +241,37 @@ def risk_and_performance_charts(page: dict) -> tuple[dict, dict]:
     calendar = toolkit.performance.get_calendar_returns()
     capture = toolkit.performance.get_capture_ratios()
 
-    sharpe, drawdown = page["risk"]["panels"]
-    volatility = line(ewma.index, {NAMES[c]: ewma[c] for c in ewma.columns}, fmt="percent",
-                      subtitle="Daily volatility, exponentially weighted (lambda of 0.94), at the end of each week")
+    sharpe = page["risk"]["panels"][0]
+    # the deepest fall within each year of each company and the S&P 500, the shallowest on average on top;
+    # the colours run from a dip (green) to a fall of 60% or more (pink)
+    falls = large.risk.get_maximum_drawdown(period="yearly", within_period=True)
+    falls.index = [str(i)[:4] for i in falls.index]
+    falls = falls.loc[[str(y) for y in range(2018, 2026)]].T
+    falls = falls.loc[falls.mean(axis=1).sort_values(ascending=False).index]
+    drawdown = {"type": "heatmap", "label": "Drawdowns", "format": "percent", "min": -0.6, "max": 0, "height": TALL,
+                "colors": ["#f472b6", "#fb923c", "#64748b", "#38bdf8", "#34d399"],
+                "subtitle": "The deepest fall from a peak within each year, 32 large US companies and the S&P 500, "
+                            "2018 to 2025, the shallowest on average on top",
+                "x": list(falls.columns), "y": [NAMES.get(t, LARGE_NAMES.get(t, t)) for t in falls.index],
+                "values": [values(falls.loc[t], 3) for t in falls.index]}
+
+    # the volatility of every company, exponentially weighted and annualized, at the end of each week: the
+    # spread across the companies, with the three chipmakers on top
+    spread_vol = weekly(large.risk.get_ewma_volatility()) * 252 ** 0.5
+    companies_vol = spread_vol.drop(columns=["Benchmark"], errors="ignore")
+    quantiles = companies_vol.quantile([0.1, 0.25, 0.5, 0.75, 0.9], axis=1).T
+    bands = {"90th": quantiles[0.9], "75th": quantiles[0.75], "Median": quantiles[0.5],
+             "25th": quantiles[0.25], "10th": quantiles[0.1]}
+    volatility = line(spread_vol.index, {**{NAMES[t]: spread_vol[t] for t in ("NVDA", "AMD", "INTC")}, **bands},
+                      fmt="percent", subtitle="Annualized volatility, exponentially weighted (lambda of 0.94), at the end "
+                                              "of each week: Nvidia, AMD and Intel against the median, the middle half and "
+                                              "the 10th to 90th percentile of 32 large US companies, 2018 to 2025")
+    for series in volatility["series"]:
+        if series["name"] in bands:
+            series.update({"color": "#94a3b8", "dashed": series["name"] != "Median"})
+    volatility["fills"] = [{"between": ["90th", "10th"], "color": "rgba(148, 163, 184, 0.14)"},
+                           {"between": ["75th", "25th"], "color": "rgba(148, 163, 184, 0.22)"}]
+    volatility["directLabels"] = False
     # names on the three companies, the S&P 500 and the most extreme others; the rest in the tooltip
     extreme = set(kurtosis.nlargest(2).index) | set(skewness.nlargest(1).index) | set(skewness.nsmallest(1).index)
     named = {"NVDA", "AMD", "INTC", "Benchmark"} | extreme
@@ -226,7 +288,7 @@ def risk_and_performance_charts(page: dict) -> tuple[dict, dict]:
     risk = {
         "type": "panels",
         "title": "Maximum Drawdown, Volatility and the Tails of Returns",
-        "panels": [{**drawdown, "label": "Drawdowns"}, panel(volatility, "Volatility"), tails],
+        "panels": [drawdown, panel(volatility, "Volatility"), tails],
     }
 
     months = [m for m in calendar["NVDA"].columns if m != "Year"]
@@ -236,12 +298,15 @@ def risk_and_performance_charts(page: dict) -> tuple[dict, dict]:
                "x": months, "y": [str(y) for y in nvidia.index],
                "values": [values(nvidia.loc[y], 3) for y in nvidia.index]}
     heatmap.pop("digits")
-    nvidia_capture = capture["NVDA"]
+    # Nvidia's capture ratios in each year since 2005
+    nvidia_history = Toolkit(["NVDA"], api_key=API_KEY, start_date="2004-12-31", end_date="2025-12-31")
+    nvidia_capture = nvidia_history.performance.get_capture_ratios()["NVDA"].dropna()
     captured = {
         "type": "scatter", "label": "Capture ratios", "xname": "Downside capture", "yname": "Upside capture",
         "xformat": "ratio", "yformat": "ratio",
-        "subtitle": "Nvidia in each year: its average return on the S&P 500's up days (upside) and down days "
-                    "(downside), as a multiple of the S&P 500's",
+        "lines": [{"axis": "x", "value": 1, "label": "S&P 500"}, {"axis": "y", "value": 1}],
+        "subtitle": f"Nvidia in each year, {nvidia_capture.index[0]} to {nvidia_capture.index[-1]}: its average return "
+                    "on the S&P 500's up days (upside) and down days (downside), as a multiple of the S&P 500's",
         "points": [{"name": str(y), "x": round(float(r["Downside Capture Ratio"]), 2), "y": round(float(r["Upside Capture Ratio"]), 2)}
                    for y, r in nvidia_capture.iterrows()],
     }
@@ -259,10 +324,8 @@ def options_chart() -> dict:
     # the delta and gamma of a call that expires in 30 days, for strikes up to 25% from the price
     delta = nvidia.options.get_delta(strike_price_range=0.25, strike_step_size=5, expiration_time_range=30)
     gamma = nvidia.options.get_gamma(strike_price_range=0.25, strike_step_size=5, expiration_time_range=30)
-    vega = nvidia.options.get_vega(strike_price_range=0.25, strike_step_size=5, expiration_time_range=30)
     delta = delta.loc["NVDA"].iloc[:, -1]
     gamma = gamma.loc["NVDA"].iloc[:, -1]
-    vega = vega.loc["NVDA"].iloc[:, -1]
 
     # one call on each company, at the money and with the first monthly expiration (a third Friday) a
     # month or more away, against the volatility of the company's daily returns over the past year
@@ -285,38 +348,52 @@ def options_chart() -> dict:
         realized.append(round(float(history[("Return", ticker)].tail(252).std() * 252 ** 0.5), 4))
     month = date.fromisoformat(expiration)
 
-    # the volatility smile: the implied volatility of every Nvidia call with that expiration, for
-    # strikes from 40% below to 60% above the share price
+    # the volatility surface: the implied volatility of Nvidia calls at six monthly expirations up to
+    # 18 months away (third Fridays), at strikes from 70% to 140% of the share price, read from an SSVI
+    # surface fitted to every quoted strike, so a stale quote does not show as a spike
     price = float(history[("Close", "NVDA")].iloc[-1])
-    smile = calls.loc["NVDA"].dropna()
-    smile = smile[(smile.index >= 0.6 * price) & (smile.index <= 1.6 * price)]
+    monthly = [e for e in expirations if 15 <= int(e[8:]) <= 21 and date.fromisoformat(e).weekday() == 4]
+    horizons = [date.today() + timedelta(days=d) for d in (14, 42, 105, 196, 378, 560)]
+    picked = []
+    for target in horizons:
+        nearest = min(monthly, key=lambda e: abs(date.fromisoformat(e) - target))
+        if nearest not in picked:
+            picked.append(nearest)
+    surface = nvidia.options.get_volatility_surface(expiration_dates=picked, method="ssvi").loc["NVDA"]
+    moneyness = [0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4]
+    grid = {}
+    for expiry in picked:
+        curve = surface[expiry].dropna()
+        grid[expiry] = [round(float(np.interp(price * m, curve.index, curve.values)), 4) for m in moneyness]
 
     strike = lambda s: f"${s:g}"  # noqa: E731
     return {
         "type": "panels",
-        "title": "Greeks, Implied Volatility and the Volatility Smile of Semiconductor Options",
+        "title": "Greeks, Implied Volatility and the Volatility Surface of Semiconductor Options",
         "panels": [
             {"type": "line", "label": "Greeks", "xname": "Strike price",
-             "subtitle": "Nvidia call options that expire in 30 days, by strike price, each on its own axis; vega "
-                         "is the change in the option's price for one percentage point more volatility",
+             "subtitle": "Nvidia call options that expire in 30 days, by strike price: delta (left axis), the change in "
+                         "the option's price for a $1 move in the share, and gamma (right axis), the change in delta",
              "x": [strike(s) for s in delta.index],
              # each axis from zero to a round top in four steps, so they share the gridlines
              "axes": [{"name": "Delta", "format": "ratio", "min": 0, "max": 1},
-                      {"name": "Gamma", "format": "decimal", "min": 0, "max": math.ceil(gamma.max() / 0.005) * 0.005},
-                      {"name": "Vega", "format": "price", "min": 0, "max": math.ceil(vega.max() / 0.05) * 0.05}],
+                      {"name": "Gamma", "format": "decimal", "min": 0, "max": math.ceil(gamma.max() / 0.005) * 0.005}],
              "series": [{"name": "Delta", "data": values(delta)},
-                        {"name": "Gamma", "data": values(gamma), "axis": 1},
-                        {"name": "Vega", "data": values(vega), "axis": 2}]},
+                        {"name": "Gamma", "data": values(gamma), "axis": 1}]},
             {"type": "bar", "label": "Implied volatility", "format": "percent",
              "subtitle": f"At-the-money calls (ticker and strike) that expire on {month.day} {month:%B %Y}, "
                          "and the volatility of the share over the past year",
              "x": options,
              "series": [{"name": "Implied", "data": implied},
                         {"name": "Realized (1 year)", "data": realized}]},
-            {"type": "line", "label": "Volatility smile", "xname": "Strike price", "format": "percent",
-             "subtitle": f"Implied volatility of Nvidia calls that expire on {month.day} {month:%B %Y}, by strike; "
-                         f"the share closed at ${price:.0f}",
-             "x": [strike(k) for k in smile.index], "series": [{"name": "Implied volatility", "data": values(smile)}]},
+            {"type": "heatmap", "label": "Volatility surface", "format": "percent", "min": 0.4, "max": 1.0,
+             "colors": ["#334155", "#0ea5e9", "#34d399", "#facc15", "#f472b6"],
+             "subtitle": f"Implied volatility of Nvidia calls by expiration (rows) and strike as a share of the price "
+                         f"(${price:.0f}, columns), from an SSVI surface fitted on {date.today().day} {date.today():%B %Y}; "
+                         "the warmer, the dearer the option",
+             "x": [f"{m:.0%}" for m in moneyness],
+             "y": [f"{date.fromisoformat(e).day} {date.fromisoformat(e):%b %Y}" for e in picked],
+             "values": [grid[e] for e in picked]},
         ],
     }
 
@@ -355,23 +432,31 @@ def econometrics_chart() -> dict:
     beta = beta.loc["2020-01":, [(t, "Beta") for t in tickers]]
     tvb = line(beta.index, {names[t]: beta[(t, "Beta")] for t in tickers}, fmt="ratio")
 
-    # a Markov switching model with a calm and a volatile regime of Nvidia's daily returns, and the
-    # probability of each day being in the volatile one, averaged over each month
-    nvidia = Toolkit(["NVDA"], api_key=API_KEY, start_date="2017-12-31", end_date="2025-12-31")
-    regimes = nvidia.econometrics.get_markov_regime_switching()
-    probabilities = nvidia.econometrics.get_markov_regime_switching(probabilities=True)
-    regimes = regimes["NVDA"] if isinstance(regimes, pd.DataFrame) else regimes
-    volatile = max((1, 2), key=lambda r: float(regimes[f"Regime {r} Volatility"]))
-    probability = probabilities[("NVDA", f"Regime {volatile}")] if isinstance(probabilities.columns, pd.MultiIndex) else probabilities[f"Regime {volatile}"]
-    probability = probability.groupby(pd.PeriodIndex(probability.index, freq="M") if not isinstance(probability.index, pd.PeriodIndex) else probability.index.asfreq("M")).mean()
-    regime = line(probability.index, {"Volatile regime": probability}, fmt="percent", area=True,
-                  subtitle=f"Probability that Nvidia's daily returns are in the volatile regime (daily volatility of "
-                           f"{float(regimes[f'Regime {volatile} Volatility']):.1%} against "
-                           f"{float(regimes[f'Regime {3 - volatile} Volatility']):.1%}), monthly average")
+    # a Markov switching model with a calm and a volatile regime for each sector fund: the share of the
+    # trading days of each year more likely in the volatile regime than in the calm one
+    sectors = Toolkit(list(SECTOR_FUNDS), api_key=API_KEY, start_date="2019-01-01", end_date="2025-12-31",
+                      benchmark_ticker=None)
+    fitted = sectors.econometrics.get_markov_regime_switching()
+    probabilities = sectors.econometrics.get_markov_regime_switching(probabilities=True)
+    shares = {}
+    for fund in SECTOR_FUNDS:
+        volatile = max((1, 2), key=lambda r: float(fitted.loc[f"Regime {r} Volatility", fund]))
+        in_volatile = probabilities[(fund, f"Regime {volatile}")] > 0.5
+        in_volatile.index = [str(i)[:4] for i in in_volatile.index]
+        shares[fund] = in_volatile.groupby(level=0).mean()
+    shares = pd.DataFrame(shares).T
+    years_shown = [str(y) for y in range(2019, 2026)]
+    shares = shares[years_shown]
+    regime = {"type": "heatmap", "label": "Regimes", "format": "percent", "min": 0, "max": 0.8,
+              "colors": ["#334155", "#0ea5e9", "#34d399", "#facc15", "#f472b6"],
+              "subtitle": "Share of the trading days in each year that each sector fund spent in its volatile regime, "
+                          "from a Markov switching model with a calm and a volatile regime, 2019 to 2025",
+              "x": years_shown, "y": [SECTOR_FUNDS[f] for f in shares.index],
+              "values": [values(shares.loc[f], 3) for f in shares.index]}
     return {
         "type": "panels",
         "title": "Sensitivity to the Real Yield and the S&P 500, and the Regimes of Nvidia",
-        "panels": [coef, panel(tvb, "Time-varying beta"), panel(regime, "Regimes")],
+        "panels": [coef, panel(tvb, "Time-varying beta"), regime],
     }
 
 
@@ -410,19 +495,23 @@ def etf_chart(page: dict) -> dict:
     }
 
 
-def optimization_chart() -> dict:
-    assets = Toolkit(["SMH", "XLV", "XLE", "TLT", "GLD"], api_key=API_KEY, start_date="2021-01-01", end_date="2025-12-31")
+# fifteen large US companies from every corner of the market, for the portfolio optimizations
+OPTIMIZED = ["AAPL", "MSFT", "NVDA", "AMZN", "JPM", "V", "JNJ", "UNH", "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"]
 
-    efficient_frontier = assets.portfolio.get_efficient_frontier(points=25, maximum_weight=0.4)
+
+def optimization_chart() -> dict:
+    assets = Toolkit(OPTIMIZED, api_key=API_KEY, start_date="2021-01-01", end_date="2025-12-31")
+
+    efficient_frontier = assets.portfolio.get_efficient_frontier(points=25, maximum_weight=0.2)
     portfolios = {
-        "Maximum Sharpe ratio": assets.portfolio.get_maximum_sharpe_weights(maximum_weight=0.4),
-        "Minimum variance": assets.portfolio.get_minimum_variance_weights(maximum_weight=0.4),
+        "Maximum Sharpe ratio": assets.portfolio.get_maximum_sharpe_weights(maximum_weight=0.2),
+        "Minimum variance": assets.portfolio.get_minimum_variance_weights(maximum_weight=0.2),
         "Risk parity": assets.portfolio.get_risk_parity_weights(),
         "Hierarchical risk parity": assets.portfolio.get_hierarchical_risk_parity_weights(),
-        "Maximum diversification": assets.portfolio.get_maximum_diversification_weights(maximum_weight=0.4),
-        "Maximum Omega ratio": assets.portfolio.get_maximum_omega_weights(maximum_weight=0.4),
-        "Resampled efficient": assets.portfolio.get_resampled_efficient_weights(maximum_weight=0.4),
-        "Growth optimal": assets.portfolio.get_growth_optimal_weights(maximum_weight=0.4),
+        "Maximum diversification": assets.portfolio.get_maximum_diversification_weights(maximum_weight=0.2),
+        "Maximum Omega ratio": assets.portfolio.get_maximum_omega_weights(maximum_weight=0.2),
+        "Resampled efficient": assets.portfolio.get_resampled_efficient_weights(maximum_weight=0.2),
+        "Growth optimal": assets.portfolio.get_growth_optimal_weights(maximum_weight=0.2),
     }
 
     frontier = frontier_chart(efficient_frontier, portfolios["Maximum Sharpe ratio"], portfolios["Risk parity"])
@@ -437,12 +526,13 @@ def optimization_chart() -> dict:
     frontier.pop("highlight", None)
     # an axis from zero leaves room for the label left of the hierarchical risk parity portfolio
     frontier["xmin"] = 0
+    label_points(frontier["points"], xmin=0)
 
     weights = pd.DataFrame({name: w["Weight"].drop("Portfolio") for name, w in portfolios.items()}).T
 
     # each method rebalanced every month on the past year of returns (no look-ahead), against an
     # equal weight portfolio and the S&P 500: the daily returns, compounded
-    backtest = assets.portfolio.get_optimization_backtest(maximum_weight=0.4, output="returns")
+    backtest = assets.portfolio.get_optimization_backtest(maximum_weight=0.2, output="returns")
     shown = ["Maximum Sharpe", "Minimum Variance", "Risk Parity", "Equal Weight", "Benchmark"]
     growth = weekly((1 + backtest[shown]).cumprod())
     backtested = line(growth.index, {{"Benchmark": "S&P 500", "Maximum Sharpe": "Maximum Sharpe"}.get(c, c.capitalize()): growth[c] for c in shown},
@@ -466,12 +556,12 @@ def optimization_chart() -> dict:
          "subtitle": "Share of each portfolio's volatility that comes from each asset",
          "x": list(shares.index), "series": [{"name": a, "data": values(shares[a])} for a in shares.columns]},
         panel(crashes, "Stress test"),
-        ranking(bets, "Diversification", "ratio", "Effective number of independent bets (of five) in each portfolio, "
+        ranking(bets, "Diversification", "ratio", f"Effective number of independent bets (of {len(OPTIMIZED)}) in each portfolio, "
                 "from the principal components of the returns", "Effective bets", names={}),
     ]
     return {
         "type": "panels",
-        "title": "Efficient Frontier, Weights and Backtest of Eight Portfolios",
+        "title": "Efficient Frontier, Weights and Backtest of Eight Portfolios of 15 Companies",
         "panels": [
             panel(frontier, "Efficient frontier"),
             {"type": "hbar", "stack": True, "format": "percent", "label": "Weights",
@@ -626,6 +716,29 @@ def scatter(label: str, x: pd.Series, y: pd.Series, xname: str, yname: str, xfor
     }
 
 
+def label_points(points: list, xmin: float | None = None, ymin: float | None = None) -> None:
+    """Name the points of a scatter (not those in a legend) where the name clears the other names and points,
+    the points furthest from the middle first; the others keep their name for the tooltip only."""
+    plain = [p for p in points if not p.get("key")]
+    xs, ys = [p["x"] for p in points], [p["y"] for p in points]
+    x0, y0 = min(xs) if xmin is None else xmin, min(ys) if ymin is None else ymin
+    xspan, yspan = (max(xs) - x0) or 1, (max(ys) - y0) or 1
+    at = lambda p: ((p["x"] - x0) / xspan * 600, (1 - (p["y"] - y0) / yspan) * 390)  # noqa: E731
+    dots = [(at(p)[0] - 7, at(p)[1] - 7, at(p)[0] + 7, at(p)[1] + 7) for p in points]
+    mx, my = sorted(at(p)[0] for p in plain)[len(plain) // 2], sorted(at(p)[1] for p in plain)[len(plain) // 2]
+    boxes = []
+    for p in sorted(plain, key=lambda p: -((at(p)[0] - mx) ** 2 + (at(p)[1] - my) ** 2)):
+        px, py = at(p)
+        width = 10 + len(p["name"]) * 6.6
+        box = (px - width - 4, py - 8, px - 8, py + 8) if px + width > 600 else (px + 8, py - 8, px + width + 4, py + 8)
+        own = (px - 7, py - 7, px + 7, py + 7)
+        if all(box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3] for b in boxes + [d for d in dots if d != own]):
+            boxes.append(box)
+            p.pop("label", None)
+        else:
+            p["label"] = False
+
+
 def last_year(frame: pd.DataFrame, year: str = "2025") -> pd.Series:
     """The row of one year of a table with a year (or period) index."""
     frame = frame.copy()
@@ -701,12 +814,19 @@ def prices_more() -> list:
     nvidia = Toolkit(["NVDA"], api_key=API_KEY, start_date="2023-01-01", end_date="2025-12-31")
     cone = nvidia.technicals.get_volatility_cone()
     windows = [f"{w} days" for w in cone.index]
-    shown = {"90th Percentile": "Nvidia, 90th percentile", "75th Percentile": "75th percentile", "Median": "Median",
+    shown = {"90th Percentile": "90th percentile", "75th Percentile": "75th percentile", "Median": "Median",
              "25th Percentile": "25th percentile", "10th Percentile": "10th percentile"}
     cone_chart = line(windows, {name: cone[(stat, "NVDA")] for stat, name in shown.items()}, fmt="percent",
-                      xname="Window", subtitle="Annualized volatility of Nvidia over windows of 10 to 120 trading days, "
-                                               "2023 to 2025, by percentile, with the median of the S&P 500")
-    cone_chart["series"].append({"name": "S&P 500, median", "data": values(cone[("Median", "Benchmark")]), "dashed": True})
+                      xname="Window", subtitle="Annualized volatility of Nvidia's daily returns over windows of 10 to 120 "
+                                               "trading days, 2023 to 2025: the median, the middle half (25th to 75th "
+                                               "percentile) and the 10th to 90th percentile")
+    # a cone: the outer band lighter, the middle half darker, the median on top
+    tones = {"90th percentile": "#7dd3fc", "75th percentile": "#38bdf8", "Median": "#f97316",
+             "25th percentile": "#38bdf8", "10th percentile": "#7dd3fc"}
+    for series in cone_chart["series"]:
+        series["color"] = tones[series["name"]]
+    cone_chart["fills"] = [{"between": ["90th percentile", "10th percentile"], "color": "rgba(56, 189, 248, 0.12)"},
+                           {"between": ["75th percentile", "25th percentile"], "color": "rgba(56, 189, 248, 0.22)"}]
 
     # Nvidia's Ichimoku cloud in 2025: the conversion and base lines and the cloud between the two
     # leading spans; the spans need a year of prices before the first day shown
@@ -752,11 +872,26 @@ def ratios_more() -> list:
     margin.columns = [str(c) for c in margin.columns]
     margin = margin[years].dropna()
     margin = margin.loc[margin["2024"].sort_values(ascending=False).index]
-    heatmap = {"type": "heatmap", "label": "Operating margins", "format": "percent", "min": -0.5, "max": 0.5, "height": TALL,
-               "subtitle": "Operating income over revenue, fiscal years 2018 to 2024, the highest margin in 2024 on top",
+    heatmap = {"type": "heatmap", "label": "Operating margins", "format": "percent", "min": -0.2, "max": 0.6, "height": TALL,
+               "colors": ["#f472b6", "#334155", "#0ea5e9", "#34d399", "#facc15"],
+               "subtitle": "Operating income over revenue, fiscal years 2018 to 2024, the highest margin in 2024 on top; "
+                           "pink is an operating loss, yellow a margin of 60% or more",
                "x": years, "y": [LARGE_NAMES.get(t, t) for t in margin.index],
                "values": [values(margin.loc[t], 3) for t in margin.index]}
-    return [quality, cash, heatmap]
+    # how much free cash flow each company made in fiscal 2024; banks and insurers left out, and the
+    # companies whose free cash flow was negative
+    statements = large().get_cash_flow_statement()
+    free_cash_flow = statements.xs("Free Cash Flow", level=1)
+    free_cash_flow.columns = [str(c) for c in free_cash_flow.columns]
+    free_cash_flow = free_cash_flow["2024"].drop(["JPM", "GS", "AXP", "TRV"], errors="ignore")
+    negative = [LARGE_NAMES[t] for t in free_cash_flow[free_cash_flow <= 0].index]
+    free_cash_flow = free_cash_flow[free_cash_flow > 0].sort_values(ascending=False)
+    treemap = {"type": "treemap", "format": "usd", "label": "Free cash flow",
+               "subtitle": f"Free cash flow in fiscal 2024 of {len(free_cash_flow)} large US companies, "
+                           f"{usd(free_cash_flow.sum())} together; banks and insurers are left out, and "
+                           f"{' and '.join(negative)}, whose free cash flow was negative",
+               "labels": [LARGE_NAMES.get(t, t) for t in free_cash_flow.index], "values": values(free_cash_flow, 0)}
+    return [quality, cash, heatmap, treemap]
 
 
 def models_more() -> list:
@@ -812,12 +947,16 @@ def performance_more() -> list:
                           "2025, 32 large US companies and the S&P 500: the return of the year against the annualized "
                           "volatility of the daily returns")
     loadings = last_year(factors)
-    slopes = {"Mkt-RF Slope": "Market", "SMB Slope": "Size", "HML Slope": "Value", "RMW Slope": "Profitability",
-              "CMA Slope": "Investment"}
+    # each factor named by what a slope above zero means: the returns move with small companies, cheap
+    # companies, highly profitable companies and companies that invest little
+    slopes = {"Mkt-RF Slope": "Market", "SMB Slope": "Small caps", "HML Slope": "Value", "RMW Slope": "Profitable",
+              "CMA Slope": "Conservative"}
     tickers = [t for t in LARGE if (t, "Mkt-RF Slope") in loadings.index]
     tickers.sort(key=lambda t: -float(loadings[(t, "Mkt-RF Slope")]))
     factor_map = {"type": "heatmap", "label": "Factor exposure", "min": -1.5, "max": 1.5, "digits": 2, "height": TALL,
-                  "subtitle": "Fama-French five-factor slopes of the daily returns in 2025, the highest market beta on top",
+                  "subtitle": "Fama-French five-factor slopes of the daily returns in 2025, the highest market beta on top: "
+                              "1 on Market moves one for one with it; above zero on the others, the stock moves with small, "
+                              "cheap, highly profitable or low-investing companies, below zero against them",
                   "x": list(slopes.values()), "y": [LARGE_NAMES[t] for t in tickers],
                   "values": [[round(float(loadings[(t, s)]), 2) for s in slopes] for t in tickers]}
     downside = ranking(sortino, "Sortino ratio", "ratio", "Return over the volatility of the losing days, annualized, 2025",
@@ -913,9 +1052,15 @@ def econometrics_more() -> list:
                        subtitle="Dynamic conditional correlation (DCC-GARCH) of the weekly returns, averaged over each month, 2019 to 2025")
 
     # the variance ratio of two-day to one-day returns: below 1 the returns tend to reverse, above 1 to continue
-    ratio = large().econometrics.get_variance_ratio_test().loc["Variance Ratio"]
-    walk = ranking(ratio, "Random walk", "ratio", "Variance ratio of two-day returns, daily, 2018 to 2025; 1 is a random "
-                   "walk, below 1 the returns tend to reverse", "Variance ratio")
+    # how much each company moves with the market (beta) against how much it moves on its own: the
+    # volatility of the daily returns the market does not explain (a CAPM regression), annualized, 2025
+    beta = last_year(large().performance.get_beta())
+    own = last_year(large().risk.get_idiosyncratic_volatility(period="yearly", model="capm", annualize=True))
+    walk = scatter("Market and own risk", beta.drop("Benchmark", errors="ignore"), own.drop("Benchmark", errors="ignore"),
+                   "Beta", "Idiosyncratic volatility", "ratio", "percent",
+                   "2025, 32 large US companies: beta to the S&P 500 against the annualized volatility of the daily "
+                   "returns the S&P 500 does not explain; to the right moves more with the market, higher moves more "
+                   "on its own")
     return [spill, panel(correlation, "Correlation"), walk]
 
 
@@ -970,6 +1115,39 @@ TITLES = {
 }
 
 
+# a sentence under the title of each tab that has none of its own: what is plotted, with unit and period
+SUBTITLES = {
+    ("home-discovery", "Sector P/E"): f"Price-to-earnings ratio of each sector on NASDAQ, on {date.today().day} {date.today():%B %Y}",
+    ("home-historical", "Cumulative return"): "Growth of $1 invested at the start of 2018 in Nvidia, AMD, Intel and the "
+                                              "S&P 500, at the end of each week, on a log scale",
+    ("home-historical", "RSI (14 weeks)"): "Relative Strength Index over 14 weeks, 2018 to 2025; above 70 is usually read as "
+                                           "overbought, below 30 as oversold",
+    ("home-risk", "Drawdowns"): "The deepest fall from a peak within each year, 2018 to 2025",
+    ("home-performance", "Sharpe ratio"): "Annualized Sharpe ratio in each year: the return above the 10-year Treasury yield "
+                                          "for each unit of volatility, 2018 to 2025",
+    ("home-economics", "Yield curve"): "U.S. Treasury par yields by maturity on the last trading day of each year, 2018 to 2025",
+    ("home-econometrics", "Time-varying beta"): "Beta of five chipmakers to the S&P 500 at the end of each month, estimated "
+                                                "with a Kalman filter, 2020 to 2025",
+    ("home-etf", "Country weights"): "Share of four semiconductor funds in each country that holds 3% or more of one of "
+                                     "them; the rest is Other",
+    ("home-etf", "Overlap"): "How much of their holdings six semiconductor funds have in common, by weight",
+    ("home-optimization", "Efficient frontier"): "Expected return against volatility, annualized, of 15 large US companies "
+                                                 "and eight portfolios built from them, 2021 to 2025, at most 20% in one company",
+    ("home-optimization", "Weights"): "Weight of each company in the eight portfolios, from the returns of 2021 to 2025",
+    ("home-portfolio", "Return"): "Return of each position and of the whole portfolio since January 2021, next to the "
+                                  "S&P 500 over the same holding periods",
+}
+
+
+# the tab a module opens with, where it is not the first one built
+FIRST = {"home-discovery": "Sector returns", "home-etf": "Sectors", "home-portfolio": "Weights"}
+
+
+def first_tab(panels: list, label: str) -> list:
+    """The panels with the one named label moved to the front."""
+    return sorted(panels, key=lambda p: p.get("label") != label)
+
+
 def main() -> None:
     page = json.loads((DATA / "financetoolkit-charts.json").read_text())["charts"]
     risk, performance = risk_and_performance_charts(page)
@@ -993,8 +1171,17 @@ def main() -> None:
             "home-etf": etf_more}
     for key, build in more.items():
         charts[key]["panels"] += build()
+    for key, label in FIRST.items():
+        charts[key]["panels"] = first_tab(charts[key]["panels"], label)
     for key, title in TITLES.items():
         charts[key]["title"] = title
+    for (key, label), subtitle in SUBTITLES.items():
+        for chart_panel in charts[key]["panels"]:
+            if chart_panel.get("label") == label and not chart_panel.get("subtitle"):
+                chart_panel["subtitle"] = subtitle
+    missing = [(key, p.get("label")) for key, c in charts.items() for p in c["panels"] if not p.get("subtitle")]
+    if missing:
+        print("Tabs without a subtitle:", missing)
     OUTPUT.write_text(json.dumps({"generated": date.today().isoformat(), "charts": charts}, separators=(",", ":")))
     print(f"Wrote {len(charts)} charts to {OUTPUT} ({OUTPUT.stat().st_size // 1024} KB)")
 
