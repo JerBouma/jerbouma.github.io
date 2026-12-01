@@ -307,15 +307,12 @@ large_companies = Toolkit(
 large_companies.risk.get_maximum_drawdown(
     period="yearly", within_period=True)
 
-# The daily volatility, exponentially weighted
-large_companies.risk.get_ewma_volatility(lambda_=0.94)
-
 # The skewness and kurtosis of the daily returns of each company
 large_companies.risk.get_skewness()
 
 large_companies.risk.get_kurtosis()
 
-# The volatility of each company in each year
+# The volatility of the daily returns of each company in each year, annualized
 large_companies.risk.get_volatility()
 
 # The average loss on the worst 5% of days (CVaR)
@@ -609,7 +606,7 @@ funds.etf.get_look_through_valuation()
 from financetoolkit import Toolkit
 
 assets = Toolkit(
-    ["AAPL", "MSFT", "NVDA", "AMZN", "JPM", "V", "JNJ", "UNH",
+    ["AAPL", "MSFT", "MRK", "AMZN", "JPM", "V", "JNJ", "UNH",
      "XOM", "PG", "KO", "HD", "CAT", "MCD", "WMT"],
     api_key="FINANCIAL_MODELING_PREP_KEY",
     start_date="2021-01-01",
@@ -739,7 +736,7 @@ portfolio.get_portfolio_performance()
       {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Piotroski F-score of eight chipmakers, the WACC of Nvidia, AMD and Intel, and the Altman Z-score, implied growth, ROIC minus WACC and Beneish M-score of 32 large US companies" code=hp_code_models mcp="Give the Piotroski F-score of Nvidia, AMD, Intel, Broadcom, Qualcomm, Texas Instruments, Micron and Analog Devices and the weighted average cost of capital of Nvidia, AMD and Intel for each fiscal year from 2018 to 2024, and the Altman Z-score in each of those years, the growth implied by the share price in a reverse DCF, the economic value added spread and the Beneish M-score of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
-      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Drawdown in each year, volatility over time, skewness and kurtosis, volatility against drawdown in 2025, CVaR and length of the deepest drawdown of 32 large US companies and the S&P 500" code=hp_code_risk mcp="For Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel and the S&P 500, from 2018 to 2025: what was the deepest drawdown within each year, the EWMA volatility at the end of each week, the skewness and kurtosis of the daily returns, the volatility and the deepest drawdown in 2025, the 95 percent CVaR and the days from peak to bottom of the deepest drawdown?" %}
+      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Drawdown and volatility in each year, skewness and kurtosis, volatility against drawdown in 2025, CVaR and length of the deepest drawdown of 32 large US companies and the S&P 500" code=hp_code_risk mcp="For Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel and the S&P 500, from 2018 to 2025: what was the deepest drawdown and the annualized volatility within each year, the skewness and kurtosis of the daily returns, the volatility and the deepest drawdown in 2025, the 95 percent CVaR and the days from peak to bottom of the deepest drawdown?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="performance" hidden>
       {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio of Nvidia, AMD and Intel, Nvidia's monthly returns and its capture ratios since 2005, and the return, volatility, Fama-French factor exposure and Sortino ratio of 32 large US companies in 2025" code=hp_code_performance mcp="What were the annualized Sharpe ratio of Nvidia, AMD and Intel in each year from 2018 to 2025, Nvidia's return in each month, its upside and downside capture ratios against the S&P 500 in each year since 2005, and the yearly return, volatility, five-factor Fama-French slopes and annualized Sortino ratio of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel in each year?" %}
@@ -757,7 +754,7 @@ portfolio.get_portfolio_performance()
       {% include ft-chart.html id="home-etf" src="/assets/data/home-charts.json" label="Country weights, overlap and holdings of semiconductor funds, the sector weights of eight broad funds, and the top 10 weight and P/E ratio of ten funds" code=hp_code_etf mcp="In which countries do the semiconductor funds SMH, SOXX, CHPS and DRAM invest, how much do SOXX, XSD, PSI, SMH, SMHC and KCHP hold of the same companies, what are the ten largest holdings of SMH, how are SPY, RSP, QQQ, DIA, VTI, VUG, VTV and MGK spread over sectors, and what are the weight of the ten largest holdings and the price-to-earnings ratio from the holdings of SPY, QQQ, DIA, XLK, XLF, XLE, XLV, XLP, XLU and SMH?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
-      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier, weights, backtest, risk contributions, stress test and effective number of bets of eight portfolios of 15 large US companies" code=hp_code_optimization mcp="Build the efficient frontier of Apple, Microsoft, Nvidia, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from 2021 to 2025 with at most 20 percent in one company, compare the weights of the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios, backtest them with monthly rebalancing, and give each portfolio's risk contribution by asset, its return in past market crashes and its effective number of bets." %}
+      {% include ft-chart.html id="home-optimization" src="/assets/data/home-charts.json" label="Efficient frontier, weights, backtest, risk contributions, stress test and effective number of bets of eight portfolios of 15 large US companies" code=hp_code_optimization mcp="Build the efficient frontier of Apple, Microsoft, Merck, Amazon, JPMorgan Chase, Visa, Johnson and Johnson, UnitedHealth, Exxon Mobil, Procter and Gamble, Coca-Cola, Home Depot, Caterpillar, McDonald's and Walmart from 2021 to 2025 with at most 20 percent in one company, compare the weights of the maximum Sharpe ratio, minimum variance, risk parity, hierarchical risk parity, maximum diversification, maximum Omega ratio, resampled efficient and growth optimal portfolios, backtest them with monthly rebalancing, and give each portfolio's risk contribution by asset, its return in past market crashes and its effective number of bets." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
       {% include ft-chart.html id="home-portfolio" src="/assets/data/home-charts.json" label="Return of each position of the risk parity portfolio against the benchmark, what each added in each year, the weights over time, a Brinson attribution by sector, the Fama-French factor attribution and the value of each position" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today, with what each position added in each year, its weight each week, a Brinson attribution by sector, the return from the five Fama-French factors and the value of each position at the end of each year." %}

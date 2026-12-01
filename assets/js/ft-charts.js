@@ -218,6 +218,12 @@
         return { name: s.name, type: 'line', data: s.data, showSymbol: false, silent: true, z: 1,
           lineStyle: { type: 'dashed', width: 1.5, color: muted }, itemStyle: { color: muted }, tooltip: { show: false } };
       }
+      // background: one of many companies behind the few in colour, a thin grey line with no name in the
+      // legend or the tooltip
+      if (s.background) {
+        return { name: s.name, type: 'line', data: s.data, showSymbol: false, silent: true, z: 0,
+          lineStyle: { width: 1, color: 'rgba(148, 163, 184, 0.35)' }, itemStyle: { color: 'rgba(148, 163, 184, 0.35)' }, tooltip: { show: false } };
+      }
       return {
         name: s.name,
         type: isBar ? 'bar' : 'line',
@@ -298,11 +304,11 @@
       series.push({ name: '_low' + k, type: 'line', data: low, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false }, silent: true },
         { name: '_fill' + k, type: 'line', data: band, stack: stack, stackStrategy: 'all', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: f.color || 'rgba(56, 189, 248, 0.14)', opacity: 1 }, tooltip: { show: false }, silent: true });
     });
-    var legendNames = spec.series.filter(function (s) { return !s.reference; }).map(function (s) { return s.name; });
+    var legendNames = spec.series.filter(function (s) { return !s.reference && !s.background; }).map(function (s) { return s.name; });
     // direct labels: a line chart of two to five series names each line at its end,
     // in its colour, instead of a legend to match colours against (FT, Datawrapper).
     // Phones keep the legend, where the names would take a third of the width.
-    var lines = spec.series.filter(function (s) { return !s.reference; });
+    var lines = spec.series.filter(function (s) { return !s.reference && !s.background; });
     var direct = !isBar && !spec.stack && !spec.cloud && spec.legend !== true && spec.directLabels !== false &&
       lines.length >= 2 && lines.length <= 5 && window.innerWidth >= 700 && !spec.axes && !lines.some(function (s) { return s.axis === 1; }) &&
       lines.every(function (s) { return s.data.length && s.data[s.data.length - 1] !== null && s.data[s.data.length - 1] !== undefined; });
@@ -312,7 +318,7 @@
     if (direct) {
       series.forEach(function (se, i) {
         var src = spec.series[i];
-        if (!src || src.reference) return;
+        if (!src || src.reference || src.background) return;
         var color = src.color || PALETTE[i % PALETTE.length];
         se.endLabel = { show: true, formatter: '{a}', color: color, fontSize: 12, fontWeight: 600, distance: 6 };
         se.labelLayout = { moveOverlap: 'shiftY' };
@@ -355,6 +361,8 @@
         scale: !isBar && !spec.stack && !spec.series.some(function (s) { return s.area; }),
         // max: the top of the axis, e.g. 1 for weights that add up to 100%
         max: spec.max,
+        // min: the bottom of the axis, e.g. 0 for a ratio that is never negative
+        min: spec.min,
         splitLine: { lineStyle: { color: grid } },
         axisLabel: { color: muted, formatter: tick(fmt), fontSize: 12.5 }
       }].concat(spec.series.some(function (s) { return s.axis === 1; }) ? [{
