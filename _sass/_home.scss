@@ -327,9 +327,8 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
 // ── spotlight ─────────────────────────────────────────────────────────────
 .hp-spotlight {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
   margin-top: var(--hp-gap);
   padding: clamp(28px, 4vw, 48px);
   border: 1px solid var(--card-border);
@@ -337,6 +336,14 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   background:
     radial-gradient(600px 300px at 100% 0%, rgba(129, 140, 248, 0.14), transparent 70%),
     var(--card-bg);
+
+  &__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px 56px;
+    align-items: end;
+  }
+  &__side .hp-stats { margin-top: 0; margin-bottom: 22px; }
 
   &__text p:not(.hp-kicker) {
     color: var(--text-secondary) !important;
@@ -364,130 +371,151 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   span { color: var(--text-muted); font-size: 0.8rem; }
 }
 
-.hp-code {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  background: #0d1117;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
-  font-size: 0.82rem;
-
-  &__bar {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-
-    span { width: 11px; height: 11px; border-radius: 50%; background: #3a3f4b; }
-    span:nth-child(1) { background: #ff5f57; }
-    span:nth-child(2) { background: #febc2e; }
-    span:nth-child(3) { background: #28c840; }
-    em { margin-left: 8px; color: #8b949e; font-style: normal; font-size: 0.78rem; }
-  }
+// the Finance Toolkit's modules, each with a chart that keeps its Python and
+// MCP buttons (_includes/ft-chart.html): a menu of the modules on the left,
+// the chart in a lit frame on the right
+.hp-show {
+  --hp-stage-bg: #0b1220;
+  --hp-glow: rgba(56, 189, 248, 0.22);
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+  min-width: 0;
 
   &__tabs {
     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     gap: 2px;
-    margin-left: 6px;
-    overflow-x: auto;
+    min-width: 0;
   }
 
   &__tab {
-    padding: 4px 8px;
-    border: 1px solid transparent;
-    border-radius: 7px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 7px 12px 9px 16px;
+    border: 0;
+    border-radius: 10px;
     background: transparent;
-    color: #8b949e;
-    font: 500 0.76rem/1.2 inherit;
+    font-family: inherit;
+    text-align: left;
     cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    transition: background 0.2s ease;
 
-    &:hover { color: #e6edf3; }
-    &.is-active { color: #e6edf3; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.08); }
+    &:focus:not(:focus-visible) { outline: none; }
+    &:hover { background: rgba(128, 128, 128, 0.07); }
+    &:hover .hp-show__name { color: var(--text-primary); }
+    &.is-active { background: rgba(56, 189, 248, 0.08); }
+    &.is-active .hp-show__name { color: var(--text-primary); }
+    &.is-active .hp-show__desc { color: var(--text-secondary); }
   }
 
-  // all examples share one grid cell, so the block always takes the height
-  // of the tallest one and switching tabs never changes its size; the
-  // inactive ones stay in the layout but are invisible
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  // the code and tables size their font to this box (cqi units below)
-  container-type: inline-size;
+  &__name {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.25;
+    transition: color 0.2s ease;
+  }
 
-  &__bar { grid-row: 1; }
-  // each example is a column with the code on top and the result pinned to
-  // the bottom, so the table sits at the same spot on every tab
+  &__desc {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    line-height: 1.3;
+    opacity: 0.85;
+  }
+
+  // the line at the left of the active module; while the modules take turns
+  // it fills up to the next one
+  &__bar {
+    position: absolute;
+    left: 4px;
+    top: 9px;
+    bottom: 9px;
+    width: 3px;
+    border-radius: 3px;
+    background: transparent;
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, #38bdf8, #818cf8);
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+  }
+  &__tab.is-active &__bar { background: rgba(56, 189, 248, 0.18); }
+  &__tab.is-active &__bar::after { transform: none; }
+  &.is-rotating &__tab.is-active &__bar::after { animation: hp-show-fill 6s linear both; }
+
+  // the chart in a frame with a lit edge and a soft glow behind it
+  &__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    padding: 1px;
+    border-radius: 20px;
+    background: linear-gradient(140deg, rgba(56, 189, 248, 0.55), rgba(129, 140, 248, 0.25) 35%, rgba(148, 163, 184, 0.08) 70%, rgba(56, 189, 248, 0.25));
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 8% 4% -6%;
+      z-index: -1;
+      border-radius: 40px;
+      background: radial-gradient(closest-side, var(--hp-glow), transparent);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+  }
+
+  // all charts share one cell, so the frame keeps the height of the tallest and
+  // switching never moves the page; the hidden ones stay laid out (so they are
+  // drawn at their real size) but invisible
   &__panel {
-    grid-row: 2;
+    grid-row: 1;
     grid-column: 1;
     display: flex;
     flex-direction: column;
+    min-width: 0;
     opacity: 1;
     transform: none;
-    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+
+    .ft-chart-box { flex: 1; display: flex; flex-direction: column; margin: 0; }
+    .ft-chart-box > .ft-chart { flex: 1; }
+    .ft-chart { margin: 0; padding: 22px 24px 14px; border: 0; border-radius: 19px; background: var(--hp-stage-bg); }
+    .ft-chart__title { font-size: 1.05rem; }
+    // the margins as four cards, 2 by 2
+    .ft-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ft-kpis__card:nth-child(n+5) { display: none; }
   }
 
-  // switching tabs cross-fades: the old example fades out while the new one
-  // fades in and settles from slightly below
   &__panel[hidden] {
     display: flex;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px) scale(0.995);
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
   }
+}
 
-  &__src {
-    padding: 18px 20px;
-    overflow-x: auto;
-    color: #e6edf3;
-    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important;
-    // the examples are at most 48 characters wide; a monospace character is
-    // about 0.6em, so this always fits a full line inside the padding
-    font-size: min(0.8rem, calc((100cqi - 40px) / 29.5));
-    line-height: 1.55;
-    white-space: pre;
+@keyframes hp-show-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
 
-    .k { color: #ff7b72; }
-    .s { color: #a5d6ff; }
-    .f { color: #d2a8ff; }
-    .c { color: #8b949e; font-style: italic; }
-  }
-
-  &__out {
-    margin: auto 16px 18px;
-    // room for a header and three rows, so every table has the same height
-    // (rows are 1.5em plus 14px padding, plus a 1px line between rows)
-    min-height: calc(4 * (1.5em + 14px) + 3px + 12px);
-    box-sizing: border-box;
-    padding: 6px 4px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    font-size: min(0.8rem, 2.6cqi);
-    font-variant-numeric: tabular-nums;
-    overflow-x: auto;
-    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important;
-  }
-
-  &__row {
-    display: grid;
-    grid-template-columns: minmax(3.2em, 1.4fr) repeat(calc(var(--cols, 4) - 1), minmax(0, 1fr));
-    // wide tables keep readable columns and scroll sideways on phones
-    min-width: calc(var(--cols, 4) * 3.4em);
-    gap: 6px;
-    padding: 7px 12px;
-    line-height: 1.5;
-    color: #c9d1d9;
-    text-align: right;
-
-    & + & { border-top: 1px solid rgba(255, 255, 255, 0.06); }
-    span:first-child { text-align: left; color: #e6edf3; font-weight: 600; }
-
-    &--head { color: #8b949e; font-weight: 500; }
-    span { white-space: nowrap; }
-  }
+:root[data-theme="light"] .hp-show {
+  --hp-stage-bg: #ffffff;
+  --hp-glow: rgba(2, 132, 199, 0.16);
 }
 
 // ── writing ───────────────────────────────────────────────────────────────
@@ -588,7 +616,11 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
 @media (max-width: 1024px) {
   .hp-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hp-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
-  .hp-spotlight { grid-template-columns: 1fr; }
+  .hp-spotlight__text { grid-template-columns: 1fr; }
+  .hp-show { grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); gap: 20px; }
+  // the module names alone: their one-line descriptions would crowd the menu
+  .hp-show__desc { display: none; }
+  .hp-show__tab { padding: 8px 10px 8px 16px; }
 }
 
 @media (max-width: 760px) {
@@ -620,9 +652,31 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
   .hp-logos__row { gap: 10px; }
   .hp-logos__tile { height: 52px; padding: 10px 16px; }
   .hp .hp-logos__tile #{$hp-img} { height: 28px !important; max-width: 110px !important; }
-  .hp-code__src { padding: 14px 20px; }
   .hp-stats { gap: 20px; }
   .hp-stats strong { font-size: 1.2rem; }
+  // the charts get the width of the card: less padding around them
+  .hp-spotlight { padding: 24px 14px; gap: 32px; }
+  .hp-spotlight__text { padding: 0 6px; }
+  .hp-show { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hp-show__tabs {
+    flex-direction: row;
+    gap: 4px;
+    margin: 0 -14px;
+    padding: 0 14px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+    &::-webkit-scrollbar { display: none; }
+  }
+  .hp-show__tab { flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--card-border); }
+  .hp-show__tab.is-active { border-color: rgba(56, 189, 248, 0.45); }
+  .hp-show__name { font-size: 0.8rem; }
+  .hp-show__bar { display: none; }
+  // each chart at its own height, only the chosen one laid out (no turns here)
+  .hp-show__panel[hidden] { display: none; }
+  .hp-show__panel .ft-chart { padding: 16px 14px 10px; }
+  .hp-show__stage::before { display: none; }
   // button pairs stay side by side, sharing the width
   .hp-actions { flex-wrap: nowrap; gap: 10px; }
   .hp-actions .hp-btn { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 12px 10px; font-size: 0.86rem; white-space: nowrap; gap: 7px; }
@@ -642,7 +696,8 @@ $hp-img: 'img:not([data-hp-a]):not([data-hp-b])';
 @media (prefers-reduced-motion: reduce) {
   .hp-js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .hp-portrait { animation: none; }
-  .hp-code__panel, .hp-code__panel[hidden], .hp-code__tab { transition: none; }
+  .hp-show__panel, .hp-show__panel[hidden], .hp-show__tab { transition: none; }
+  .hp-show.is-rotating .hp-show__tab.is-active .hp-show__bar::after { animation: none; }
 }
 
 // the hero texture and glow reach past the content column; clip them at the
@@ -664,3 +719,4 @@ a.hp-btn--primary:hover, a.hp-btn--primary:focus-visible,
   color: #fff !important;
   filter: brightness(1.1);
 }
+

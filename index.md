@@ -69,9 +69,12 @@ classes: custom-splash home-v2
 
 <section data-reveal class="hp-spotlight">
   <div class="hp-spotlight__text">
+    <div class="hp-spotlight__intro">
     <p class="hp-kicker">Featured project</p>
     <h2 class="hp-h2">The Finance Toolkit</h2>
     <p>An open-source Python library with 1100+ financial methods, from ratios and valuation models to risk, performance and econometrics. Every formula is written out, so you can see exactly how a number is calculated. The MCP server makes all of it available to AI assistants such as Claude and ChatGPT.</p>
+    </div>
+    <div class="hp-spotlight__side">
     <div class="hp-stats">
       {%- assign ft = site.data.projects.maintained | where: "name", "Finance Toolkit" | first %}
       {%- assign ft_stars = ft.stats | where: "icon", "fa-star" | first %}
@@ -84,81 +87,274 @@ classes: custom-splash home-v2
       <a href="/projects/financetoolkit" class="hp-btn hp-btn--primary">Explore the Toolkit</a>
       <a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--ghost">Use it with AI</a>
     </div>
+    </div>
   </div>
-  <div class="hp-code" data-tabs aria-label="Finance Toolkit examples">
-    <div class="hp-code__bar"><span></span><span></span><span></span>
-      <div class="hp-code__tabs" role="tablist">
-        <button type="button" role="tab" class="hp-code__tab is-active" aria-selected="true" data-tab="roic">ROIC</button>
-        <button type="button" role="tab" class="hp-code__tab" aria-selected="false" data-tab="fama">Fama-French</button>
-        <button type="button" role="tab" class="hp-code__tab" aria-selected="false" data-tab="garch">GARCH</button>
-        <button type="button" role="tab" class="hp-code__tab" aria-selected="false" data-tab="cointegration">Cointegration</button>
-      </div>
+  {%- capture hp_code_discovery %}
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+# Find the semiconductor companies on NASDAQ worth more than $100 billion
+discovery.get_stock_screener(
+    industry="Semiconductors",
+    country="US",
+    exchange="NASDAQ",
+    market_cap_higher=100_000_000_000,
+    is_etf=False,
+)
+```
+{% endcapture %}
+  {%- capture hp_code_historical %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# Weekly prices and returns, with the S&P 500 as the benchmark
+companies.get_historical_data(period="weekly")
+
+# The 14-week Relative Strength Index
+companies.technicals.get_relative_strength_index(
+    period="weekly", window=14)
+```
+{% endcapture %}
+  {%- capture hp_code_ratios %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# Every profitability ratio of each company
+companies.ratios.collect_profitability_ratios()
+```
+{% endcapture %}
+  {%- capture hp_code_models %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# The five components that multiply into the return on equity
+companies.models.get_dupont_analysis(method="extended")
+```
+{% endcapture %}
+  {%- capture hp_code_risk %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# The annualized Sharpe ratio of each year
+companies.performance.get_sharpe_ratio(
+    period="yearly", annualize=True)
+
+# The deepest fall within each year
+companies.risk.get_maximum_drawdown(
+    period="yearly", within_period=True)
+```
+{% endcapture %}
+  {%- capture hp_code_options %}
+```python
+from financetoolkit import Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
+
+# The volatility the options imply for the next 30 days
+# against the volatility of the past 30 days
+companies.options.get_volatility_risk_premium(days=30)
+```
+{% endcapture %}
+  {%- capture hp_code_economics %}
+```python
+from financetoolkit import FixedIncome
+
+fixedincome = FixedIncome(
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2018-01-01",
+    end_date="2025-12-31",
+)
+
+# The daily U.S. Treasury par yield curve
+treasury_rates = fixedincome.get_treasury_rates()
+
+# The curve on the last trading day of each year
+treasury_rates.groupby(treasury_rates.index.year).last()
+```
+{% endcapture %}
+  {%- capture hp_code_econometrics %}
+```python
+import pandas as pd
+
+from financetoolkit import Econometrics, Toolkit
+
+companies = Toolkit(
+    ["NVDA", "AMD", "INTC"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2017-12-31",
+    end_date="2025-12-31",
+)
+
+# The US 10-year real yield and inflation expectations each month
+real_yield = companies.economics.get_real_yield_curve(
+    "United States", period="monthly")
+inflation_expectations = (
+    companies.economics.get_breakeven_inflation_expectations(
+        "United States", period="monthly"))
+
+# The monthly returns next to the monthly change in both
+data = companies.get_historical_data(period="monthly")["Return"]
+data = data[["NVDA", "AMD", "INTC"]]
+data["Real Yield"] = real_yield[("United States", "10Y")].diff()
+data["Inflation Expectations"] = (
+    inflation_expectations[("United States", "10Y")].diff())
+
+econometrics = Econometrics(data=data, changes=None)
+
+# Regress each company's return on both changes
+pd.concat({
+    ticker: econometrics.get_ols(
+        dependent_ticker=ticker,
+        independent_tickers=["Real Yield", "Inflation Expectations"])
+    for ticker in ["NVDA", "AMD", "INTC"]
+})
+```
+{% endcapture %}
+  {%- capture hp_code_etf %}
+```python
+from financetoolkit import Toolkit
+
+funds = Toolkit(
+    ["SOXX", "XSD", "PSI", "SMH", "SMHC", "KCHP"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
+
+# The share of each fund invested in each country
+funds.etf.get_country_weightings()
+
+# How much every pair of funds holds of the same companies
+funds.etf.get_overlap()
+```
+{% endcapture %}
+  {%- capture hp_code_optimization %}
+```python
+from financetoolkit import Toolkit
+
+assets = Toolkit(
+    ["SMH", "XLV", "XLE", "TLT", "GLD"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+)
+
+# The efficient frontier, with at most 40% in one asset
+assets.portfolio.get_efficient_frontier(
+    points=25, maximum_weight=0.4)
+
+# The portfolio with the highest Sharpe ratio
+assets.portfolio.get_maximum_sharpe_weights(
+    maximum_weight=0.4)
+
+# The portfolio in which every asset carries the same share of the risk
+assets.portfolio.get_risk_parity_weights()
+```
+{% endcapture %}
+  {%- capture hp_code_portfolio %}
+```python
+from financetoolkit import Portfolio, Toolkit
+
+assets = Toolkit(
+    ["SMH", "XLV", "XLE", "TLT", "GLD"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2021-01-01",
+    end_date="2025-12-31",
+)
+
+# The weights in which every asset carries the same share of the risk
+risk_parity = assets.portfolio.get_risk_parity_weights()
+
+portfolio = Portfolio(
+    weights=risk_parity,
+    start_date="2021-01-01",
+    rebalancing="yearly",
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+)
+
+# Each position's return against the benchmark, up to today
+portfolio.get_portfolio_overview()
+```
+{% endcapture %}
+  <div class="hp-show" data-tabs aria-label="Finance Toolkit examples, one per module">
+    <div class="hp-show__tabs" role="tablist" aria-label="Modules">
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="discovery"><span class="hp-show__name">Discovery</span><span class="hp-show__desc">Screen stocks by industry and size</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="historical"><span class="hp-show__name">Prices</span><span class="hp-show__desc">Prices, returns and indicators</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios"><span class="hp-show__name">Ratios</span><span class="hp-show__desc">Ratios from the financial statements</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models"><span class="hp-show__name">Models</span><span class="hp-show__desc">DuPont, valuation and distress</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Sharpe ratios, drawdowns and VaR</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options"><span class="hp-show__name">Options</span><span class="hp-show__desc">Pricing, Greeks and live chains</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="economics"><span class="hp-show__name">Rates</span><span class="hp-show__desc">Yield curves and central bank rates</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="econometrics"><span class="hp-show__name">Econometrics</span><span class="hp-show__desc">Regressions, tests and forecasts</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="etf"><span class="hp-show__name">ETFs</span><span class="hp-show__desc">Holdings, countries and overlap</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="optimization"><span class="hp-show__name">Optimization</span><span class="hp-show__desc">Efficient frontier and optimal weights</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="portfolio"><span class="hp-show__name">Portfolio</span><span class="hp-show__desc">A portfolio against its benchmark</span><span class="hp-show__bar" aria-hidden="true"></span></button>
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="roic">
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"INTC"</span>, <span class="s">"AMD"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>)
-
-<span class="c"># Return on invested capital</span>
-toolkit.ratios.<span class="f">get_return_on_invested_capital</span>()</div>
-      <div class="hp-code__out" style="--cols:5">
-        <div class="hp-code__row hp-code__row--head"><span></span><span>2020</span><span>2022</span><span>2024</span><span>2025</span></div>
-        <div class="hp-code__row"><span>INTC</span><span>23.6%</span><span>10.1%</span><span>-10.9%</span><span>-0.2%</span></div>
-        <div class="hp-code__row"><span>AMD</span><span>50.2%</span><span>4.0%</span><span>2.8%</span><span>6.8%</span></div>
-      </div>
+    <div class="hp-show__stage">
+    <div class="hp-show__panel" role="tabpanel" data-show="discovery" hidden>
+      {% include ft-chart.html id="discovery" label="Market capitalization of US semiconductor companies worth more than $100 billion" code=hp_code_discovery mcp="Which semiconductor companies on NASDAQ are worth more than 100 billion dollars, ranked by market cap?" %}
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="fama" hidden>
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"ITUB"</span>, <span class="s">"VALE"</span>, <span class="s">"MELI"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>,
-    start_date=<span class="s">"2021-01-01"</span>)
-
-<span class="c"># Five-factor exposures, shown for 2025</span>
-toolkit.performance.<span class="f">get_fama_and_french_model</span>(
-    period=<span class="s">"yearly"</span>)</div>
-      <div class="hp-code__out" style="--cols:7">
-        <div class="hp-code__row hp-code__row--head"><span></span><span>Mkt-RF</span><span>SMB</span><span>HML</span><span>RMW</span><span>CMA</span><span>R²</span></div>
-        <div class="hp-code__row"><span>ITUB</span><span>.017</span><span>-.002</span><span>-.007</span><span>-.012</span><span>-.005</span><span>.683</span></div>
-        <div class="hp-code__row"><span>VALE</span><span>.012</span><span>.004</span><span>-.009</span><span>.003</span><span>-.010</span><span>.511</span></div>
-        <div class="hp-code__row"><span>MELI</span><span>.009</span><span>-.000</span><span>-.001</span><span>-.002</span><span>-.005</span><span>.122</span></div>
-      </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="historical">
+      {% include ft-chart.html id="historical" label="Cumulative returns and 14-week RSI of Nvidia, AMD, Intel and the S&P 500" code=hp_code_historical mcp="What were the weekly cumulative returns and the 14-week RSI of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025?" %}
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="garch" hidden>
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"AMZN"</span>, <span class="s">"TSLA"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>)
-
-<span class="c"># Volatility forecast with GARCH</span>
-toolkit.risk.<span class="f">get_garch_forecast</span>(
-    period=<span class="s">"quarterly"</span>)</div>
-      <div class="hp-code__out" style="--cols:4">
-        <div class="hp-code__row hp-code__row--head"><span></span><span>AMZN</span><span>TSLA</span><span>Benchmark</span></div>
-        <div class="hp-code__row"><span>2026Q4</span><span>0.0267</span><span>0.1703</span><span>0.0053</span></div>
-        <div class="hp-code__row"><span>2027Q2</span><span>0.0267</span><span>0.1738</span><span>0.0056</span></div>
-        <div class="hp-code__row"><span>2027Q4</span><span>0.0266</span><span>0.1747</span><span>0.0060</span></div>
-      </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="ratios" hidden>
+      {% include ft-chart.html id="ratios" label="Profitability ratios of Nvidia" code=hp_code_ratios mcp="How did Nvidia's gross, operating, net profit and EBITDA margins change each fiscal year since 2018?" %}
     </div>
-    <div class="hp-code__panel" role="tabpanel" data-panel="cointegration" hidden>
-<div class="hp-code__src"><span class="k">from</span> financetoolkit <span class="k">import</span> Toolkit
-
-toolkit = Toolkit(
-    [<span class="s">"AAPL"</span>, <span class="s">"MSFT"</span>],
-    api_key=<span class="s">"FINANCIAL_MODELING_PREP_KEY"</span>)
-
-<span class="c"># Johansen test for cointegration</span>
-toolkit.econometrics.<span class="f">get_johansen_cointegration</span>(
-    period=<span class="s">"quarterly"</span>)</div>
-      <div class="hp-code__out" style="--cols:4">
-        <div class="hp-code__row hp-code__row--head"><span>Hypothesis</span><span>Trace stat.</span><span>Critical</span><span>Reject</span></div>
-        <div class="hp-code__row"><span>r ≤ 0</span><span>14.20</span><span>15.49</span><span>False</span></div>
-        <div class="hp-code__row"><span>r ≤ 1</span><span>5.04</span><span>3.84</span><span>True</span></div>
-      </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="models" hidden>
+      {% include ft-chart.html id="models" label="Extended DuPont Analysis for Nvidia" code=hp_code_models mcp="Break Nvidia's return on equity into the five components of the Extended DuPont Analysis for each fiscal year since 2018." %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
+      {% include ft-chart.html id="risk" label="Sharpe ratio and maximum drawdown of Nvidia, AMD and Intel" code=hp_code_risk mcp="What were the annualized Sharpe ratio and the deepest drawdown within each year of Nvidia, AMD and Intel from 2018 to 2025?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="options" hidden>
+      {% include ft-chart.html id="options" label="Implied and realized volatility of Nvidia, AMD and Intel" code=hp_code_options mcp="What volatility do the options of Nvidia, AMD and Intel imply for the next 30 days, against the volatility of the past 30 days?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="economics" hidden>
+      {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" code=hp_code_economics mcp="What did the U.S. Treasury yield curve look like on the last trading day of each year from 2018 to 2025?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="econometrics" hidden>
+      {% include ft-chart.html id="econometrics" label="Coefficients of the real yield and inflation expectations with 95% confidence intervals" code=hp_code_econometrics %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="etf" hidden>
+      {% include ft-chart.html id="etf" label="Country weights of six semiconductor funds and the overlap between them" code=hp_code_etf mcp="In which countries do the semiconductor funds SOXX, XSD, PSI, SMH, SMHC and KCHP invest, and how much do they hold of the same companies?" %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="optimization" hidden>
+      {% include ft-chart.html id="optimization" label="Efficient frontier and the weights of the maximum Sharpe ratio and risk parity portfolios" code=hp_code_optimization mcp="Build the efficient frontier of SMH, XLV, XLE, TLT and GLD from 2021 to 2025 with at most 40 percent in one asset, and compare the maximum Sharpe ratio and risk parity portfolios." %}
+    </div>
+    <div class="hp-show__panel" role="tabpanel" data-show="portfolio" hidden>
+      {% include ft-chart.html id="portfolio" label="Return of each position of the risk parity portfolio against the benchmark" code=hp_code_portfolio mcp="Invest 10.1 percent in SMH, 23.6 percent in XLV, 14.8 percent in XLE, 27.5 percent in TLT and 24.0 percent in GLD at the start of 2021, rebalance every year, and compare the return of each position with the S&P 500 up to today." %}
+    </div>
     </div>
   </div>
 </section>
@@ -239,23 +435,47 @@ toolkit.econometrics.<span class="f">get_johansen_cointegration</span>(
 })();
 
 (function () {
-  // Finance Toolkit example tabs: click to switch, rotate on their own until
-  // someone picks one
+  // Finance Toolkit modules: click one to see its chart. On tablets and wider
+  // they also take turns once the block is in view, every six seconds, with a
+  // bar under the active module filling up to the next; hovering, tapping or
+  // clicking the block stops that and keeps the chart in front.
   var box = document.querySelector('[data-tabs]');
   if (!box) return;
   var tabs = [].slice.call(box.querySelectorAll('[data-tab]'));
+  var strip = box.querySelector('.hp-show__tabs');
+  var STEP = 6000, timer = null;
   function show(key) {
-    tabs.forEach(function (t) { var on = t.getAttribute('data-tab') === key; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
-    box.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== key; });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === key;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on);
+      // restart the bar on the new module
+      if (on) { t.classList.remove('is-active'); void t.offsetWidth; t.classList.add('is-active'); }
+      // on phones the modules are one row that scrolls: bring the active one in
+      if (on && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    });
+    box.querySelectorAll('[data-show]').forEach(function (p) { p.hidden = p.getAttribute('data-show') !== key; });
   }
-  var timer = null;
-  tabs.forEach(function (t) { t.addEventListener('click', function () { clearInterval(timer); show(t.getAttribute('data-tab')); }); });
+  function stop() { clearInterval(timer); timer = null; box.classList.remove('is-rotating'); }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); show(t.getAttribute('data-tab')); }); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    var i = 0;
-    timer = setInterval(function () { i = (i + 1) % tabs.length; show(tabs[i].getAttribute('data-tab')); }, 6000);
-    box.addEventListener('mouseenter', function () { clearInterval(timer); });
+  if (!reduce && window.matchMedia('(min-width: 761px)').matches && 'IntersectionObserver' in window) {
+    var started = false;
+    var seen = new IntersectionObserver(function (entries) {
+      if (started || !entries[0].isIntersecting) return;
+      started = true;
+      seen.disconnect();
+      var i = tabs.findIndex(function (t) { return t.classList.contains('is-active'); });
+      box.classList.add('is-rotating');
+      show(tabs[i].getAttribute('data-tab'));
+      timer = setInterval(function () { i = (i + 1) % tabs.length; show(tabs[i].getAttribute('data-tab')); }, STEP);
+    }, { threshold: 0.5 });
+    seen.observe(box);
+    ['mouseenter', 'touchstart', 'focusin'].forEach(function (ev) { box.addEventListener(ev, function () { started = true; seen.disconnect(); stop(); }, { passive: true }); });
   }
 })();
 
 </script>
+{% include ft-charts-script.html %}
