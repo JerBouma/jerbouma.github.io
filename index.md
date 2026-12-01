@@ -174,8 +174,8 @@ companies = Toolkit(
     end_date="2025-12-31",
 )
 
-# The five components that multiply into the return on equity
-companies.models.get_dupont_analysis(method="extended")
+# The Piotroski F-score, nine pass or fail tests of financial strength
+companies.models.get_piotroski_score()
 
 # The Altman Z-score, a measure of the risk of bankruptcy
 companies.models.get_altman_z_score()
@@ -467,7 +467,7 @@ portfolio.get_positions_overview()
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="discovery"><span class="hp-show__name">Discovery</span><span class="hp-show__desc">Screens, sectors and valuations</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab is-active" aria-selected="true" data-tab="historical"><span class="hp-show__name">Prices</span><span class="hp-show__desc">Prices, returns and indicators</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="ratios"><span class="hp-show__name">Ratios</span><span class="hp-show__desc">Ratios from the financial statements</span><span class="hp-show__bar" aria-hidden="true"></span></button>
-      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models"><span class="hp-show__name">Models</span><span class="hp-show__desc">DuPont, valuation and distress</span><span class="hp-show__bar" aria-hidden="true"></span></button>
+      <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="models"><span class="hp-show__name">Models</span><span class="hp-show__desc">Quality, distress and cost of capital</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="risk"><span class="hp-show__name">Risk</span><span class="hp-show__desc">Drawdowns, VaR and volatility</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="performance"><span class="hp-show__name">Performance</span><span class="hp-show__desc">Sharpe ratios, returns and capture</span><span class="hp-show__bar" aria-hidden="true"></span></button>
       <button type="button" role="tab" class="hp-show__tab" aria-selected="false" data-tab="options"><span class="hp-show__name">Options</span><span class="hp-show__desc">Pricing, Greeks and live chains</span><span class="hp-show__bar" aria-hidden="true"></span></button>
@@ -488,7 +488,7 @@ portfolio.get_positions_overview()
       {% include ft-chart.html id="home-ratios" src="/assets/data/home-charts.json" label="Profitability ratios of Nvidia, its margins against AMD's and the current ratio of Nvidia, AMD and Intel" code=hp_code_ratios mcp="How did the gross, operating and net profit margins and the return on invested capital of Nvidia and AMD, and the current ratio of Nvidia, AMD and Intel, change each fiscal year from 2018 to 2024?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="models" hidden>
-      {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Extended DuPont Analysis, Altman Z-score and WACC of Nvidia, AMD and Intel" code=hp_code_models mcp="Break the return on equity of Nvidia, AMD and Intel into the five components of the Extended DuPont Analysis, and give the Altman Z-score and the weighted average cost of capital of Nvidia, AMD and Intel for each fiscal year from 2018 to 2024." %}
+      {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Piotroski F-score, Altman Z-score and WACC of Nvidia, AMD and Intel" code=hp_code_models mcp="Give the Piotroski F-score, the Altman Z-score and the weighted average cost of capital of Nvidia, AMD and Intel for each fiscal year from 2018 to 2024." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
       {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Maximum drawdown in each year and EWMA volatility of Nvidia, AMD, Intel and the S&P 500, and the skewness and kurtosis of 32 large US companies" code=hp_code_risk mcp="What were the deepest drawdown within each year and the EWMA volatility each week of Nvidia, AMD, Intel and the S&P 500 from 2018 to 2025, and the skewness and kurtosis of the daily returns over those years of those three, the S&P 500 and AAPL, AMGN, AMZN, AXP, BA, CAT, CRM, CSCO, CVX, DIS, GS, HD, HON, IBM, JNJ, JPM, KO, MCD, MMM, MRK, MSFT, NKE, PG, SHW, TRV, UNH, V, VZ and WMT?" %}

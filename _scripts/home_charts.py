@@ -174,24 +174,19 @@ def models_chart(page: dict) -> dict:
              subtitle="Fiscal years 2018 to 2024, on a log scale; above 3 is usually read as safe")
     cost = line(list(rows(wacc, "Weighted Average Cost of Capital")["Nvidia"].index), rows(wacc, "Weighted Average Cost of Capital"),
                 fmt="percent", kind="bar", subtitle="Fiscal years 2018 to 2024")
-    # the five components that multiply into the return on equity
-    dupont_frame = companies().models.get_dupont_analysis(method="extended")
-    # the two burdens jump when pre-tax income nears zero (Intel in 2022 and 2023): their axes stop at a
-    # usual range and the renderer marks the values beyond it at the top edge
-    parts = [("Interest Burden Ratio", "Interest burden ×", "ratio", {"min": 0.5, "max": 1.5}),
-             ("Tax Burden Ratio", "Tax burden ×", "ratio", {"min": 0, "max": 2}),
-             ("Operating Profit Margin", "Operating margin ×", "percent", {}), ("Asset Turnover", "Asset turnover ×", "ratio", {}),
-             ("Equity Multiplier", "Equity multiplier =", "ratio", {}), ("Return on Equity", "Return on equity", "percent", {})]
-    years = list(rows(dupont_frame, "Return on Equity")["Nvidia"].index)
-    dupont = {"type": "multiples", "label": "DuPont analysis", "x": years, "cols": 3, "narrowCols": 2,
-              "subtitle": "The five components that multiply into the return on equity, fiscal years 2018 to 2024",
-              "panels": [{"name": name, "format": fmt, **axis,
-                          "series": [{"name": c, "data": values(v)} for c, v in rows(dupont_frame, item).items()]}
-                         for item, name, fmt, axis in parts]}
+    # the Piotroski F-score: nine pass or fail tests of profitability, leverage and efficiency
+    piotroski = companies().models.get_piotroski_score()
+    scores = rows(piotroski, "Piotroski Score")
+    years = list(scores["Nvidia"].index)
+    fscore = {"type": "heatmap", "label": "Piotroski F-score", "scale": "sequential", "min": 0, "max": 9, "digits": 0, "height": 380,
+              "subtitle": "The number of the nine tests of profitability, leverage and efficiency passed in each "
+                          "fiscal year, 2018 to 2024",
+              "x": years, "y": list(scores),
+              "values": [values(v) for v in scores.values()]}
     return {
         "type": "panels",
-        "title": "Extended DuPont Analysis, Altman Z-Score and Cost of Capital",
-        "panels": [dupont, panel(z, "Altman Z-score"), panel(cost, "WACC")],
+        "title": "Piotroski F-Score, Altman Z-Score and Cost of Capital",
+        "panels": [fscore, panel(z, "Altman Z-score"), panel(cost, "WACC")],
     }
 
 
