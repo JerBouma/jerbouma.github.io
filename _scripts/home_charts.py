@@ -160,26 +160,19 @@ def ratios_chart(page: dict) -> dict:
                "subtitle": "Nvidia against AMD on three margins and the return on invested capital, fiscal years 2018 to 2024"}
 
     # the current ratio of the large companies other than banks and insurers (their balance sheets have
-    # no current assets and liabilities in the usual sense): the spread of each year, and the three chipmakers
+    # no current assets and liabilities in the usual sense): the three chipmakers in colour, every other
+    # company as a thin grey line behind them
     current = large().ratios.get_current_ratio()
     current.columns = [str(c) for c in current.columns]
-    current = current[years].drop(["JPM", "GS", "AXP", "TRV"], errors="ignore")
-    spread = current.quantile([0.1, 0.25, 0.5, 0.75, 0.9])
-    bands = {"90th": spread.loc[0.9], "75th": spread.loc[0.75], "Median": spread.loc[0.5],
-             "25th": spread.loc[0.25], "10th": spread.loc[0.1]}
-    liquidity = line(years, {**bands, **{NAMES[t]: current.loc[t] for t in ("NVDA", "AMD", "INTC")}}, fmt="ratio", log=True,
-                     subtitle=f"Current assets over current liabilities of {len(current)} large US companies (banks and "
-                              "insurers left out): the median, the middle half and the 10th to 90th percentile, with "
-                              "Nvidia, AMD and Intel, fiscal years 2018 to 2024, on a log scale")
-    tones = {"90th": "#94a3b8", "75th": "#94a3b8", "Median": "#94a3b8",
-             "25th": "#94a3b8", "10th": "#94a3b8"}
-    for series in liquidity["series"]:
-        if series["name"] in tones:
-            series.update({"color": tones[series["name"]], "dashed": series["name"] != "Median"})
-    liquidity["series"] = liquidity["series"][5:] + liquidity["series"][:5]
-    liquidity["fills"] = [{"between": ["90th", "10th"], "color": "rgba(148, 163, 184, 0.12)"},
-                          {"between": ["75th", "25th"], "color": "rgba(148, 163, 184, 0.2)"}]
-    liquidity["directLabels"] = False
+    current = current[years].drop(["JPM", "GS", "AXP", "TRV"], errors="ignore").dropna()
+    chips = ("NVDA", "AMD", "INTC")
+    liquidity = line(years, {NAMES[t]: current.loc[t] for t in chips}, fmt="ratio",
+                     subtitle=f"Current assets over current liabilities, fiscal years 2018 to 2024: Nvidia, AMD and Intel "
+                              f"against {len(current) - len(chips)} other large US companies (grey; banks and insurers "
+                              "left out)")
+    liquidity["series"] += [{"name": LARGE_NAMES.get(t, t), "data": values(current.loc[t]), "background": True}
+                            for t in current.index if t not in chips]
+    liquidity["min"] = 0
     return {
         "type": "panels",
         "title": "Profitability and Liquidity Ratios of Nvidia, AMD and Intel",
@@ -255,23 +248,18 @@ def risk_and_performance_charts(page: dict) -> tuple[dict, dict]:
                 "x": list(falls.columns), "y": [NAMES.get(t, LARGE_NAMES.get(t, t)) for t in falls.index],
                 "values": [values(falls.loc[t], 3) for t in falls.index]}
 
-    # the volatility of every company, exponentially weighted and annualized, at the end of each week: the
-    # spread across the companies, with the three chipmakers on top
-    spread_vol = weekly(large.risk.get_ewma_volatility()) * 252 ** 0.5
-    companies_vol = spread_vol.drop(columns=["Benchmark"], errors="ignore")
-    quantiles = companies_vol.quantile([0.1, 0.25, 0.5, 0.75, 0.9], axis=1).T
-    bands = {"90th": quantiles[0.9], "75th": quantiles[0.75], "Median": quantiles[0.5],
-             "25th": quantiles[0.25], "10th": quantiles[0.1]}
-    volatility = line(spread_vol.index, {**{NAMES[t]: spread_vol[t] for t in ("NVDA", "AMD", "INTC")}, **bands},
-                      fmt="percent", subtitle="Annualized volatility, exponentially weighted (lambda of 0.94), at the end "
-                                              "of each week: Nvidia, AMD and Intel against the median, the middle half and "
-                                              "the 10th to 90th percentile of 32 large US companies, 2018 to 2025")
-    for series in volatility["series"]:
-        if series["name"] in bands:
-            series.update({"color": "#94a3b8", "dashed": series["name"] != "Median"})
-    volatility["fills"] = [{"between": ["90th", "10th"], "color": "rgba(148, 163, 184, 0.14)"},
-                           {"between": ["75th", "25th"], "color": "rgba(148, 163, 184, 0.22)"}]
-    volatility["directLabels"] = False
+    # the volatility of the daily returns within each year, annualized, of each company and the S&P 500,
+    # the calmest on average on top; the colours run from calm (green) to 70% or more (pink)
+    swings = large.risk.get_volatility(period="yearly")
+    swings.index = [str(i)[:4] for i in swings.index]
+    swings = swings.loc[[str(y) for y in range(2018, 2026)]].T
+    swings = swings.loc[swings.mean(axis=1).sort_values().index]
+    volatility = {"type": "heatmap", "label": "Volatility", "format": "percent", "min": 0.1, "max": 0.7, "height": TALL,
+                  "colors": ["#34d399", "#38bdf8", "#64748b", "#fb923c", "#f472b6"],
+                  "subtitle": "Annualized volatility of the daily returns within each year, 32 large US companies and "
+                              "the S&P 500, 2018 to 2025, the calmest on average on top",
+                  "x": list(swings.columns), "y": [NAMES.get(t, LARGE_NAMES.get(t, t)) for t in swings.index],
+                  "values": [values(swings.loc[t], 3) for t in swings.index]}
     # names on the three companies, the S&P 500 and the most extreme others; the rest in the tooltip
     extreme = set(kurtosis.nlargest(2).index) | set(skewness.nlargest(1).index) | set(skewness.nsmallest(1).index)
     named = {"NVDA", "AMD", "INTC", "Benchmark"} | extreme

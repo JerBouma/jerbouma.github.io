@@ -307,15 +307,12 @@ large_companies = Toolkit(
 large_companies.risk.get_maximum_drawdown(
     period="yearly", within_period=True)
 
-# The daily volatility, exponentially weighted
-large_companies.risk.get_ewma_volatility(lambda_=0.94)
-
 # The skewness and kurtosis of the daily returns of each company
 large_companies.risk.get_skewness()
 
 large_companies.risk.get_kurtosis()
 
-# The volatility of each company in each year
+# The volatility of the daily returns of each company in each year, annualized
 large_companies.risk.get_volatility()
 
 # The average loss on the worst 5% of days (CVaR)
@@ -739,7 +736,7 @@ portfolio.get_portfolio_performance()
       {% include ft-chart.html id="home-models" src="/assets/data/home-charts.json" label="Piotroski F-score of eight chipmakers, the WACC of Nvidia, AMD and Intel, and the Altman Z-score, implied growth, ROIC minus WACC and Beneish M-score of 32 large US companies" code=hp_code_models mcp="Give the Piotroski F-score of Nvidia, AMD, Intel, Broadcom, Qualcomm, Texas Instruments, Micron and Analog Devices and the weighted average cost of capital of Nvidia, AMD and Intel for each fiscal year from 2018 to 2024, and the Altman Z-score in each of those years, the growth implied by the share price in a reverse DCF, the economic value added spread and the Beneish M-score of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel." %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="risk" hidden>
-      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Drawdown in each year, volatility over time, skewness and kurtosis, volatility against drawdown in 2025, CVaR and length of the deepest drawdown of 32 large US companies and the S&P 500" code=hp_code_risk mcp="For Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel and the S&P 500, from 2018 to 2025: what was the deepest drawdown within each year, the EWMA volatility at the end of each week, the skewness and kurtosis of the daily returns, the volatility and the deepest drawdown in 2025, the 95 percent CVaR and the days from peak to bottom of the deepest drawdown?" %}
+      {% include ft-chart.html id="home-risk" src="/assets/data/home-charts.json" label="Drawdown and volatility in each year, skewness and kurtosis, volatility against drawdown in 2025, CVaR and length of the deepest drawdown of 32 large US companies and the S&P 500" code=hp_code_risk mcp="For Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel and the S&P 500, from 2018 to 2025: what was the deepest drawdown and the annualized volatility within each year, the skewness and kurtosis of the daily returns, the volatility and the deepest drawdown in 2025, the 95 percent CVaR and the days from peak to bottom of the deepest drawdown?" %}
     </div>
     <div class="hp-show__panel" role="tabpanel" data-show="performance" hidden>
       {% include ft-chart.html id="home-performance" src="/assets/data/home-charts.json" label="Sharpe ratio of Nvidia, AMD and Intel, Nvidia's monthly returns and its capture ratios since 2005, and the return, volatility, Fama-French factor exposure and Sortino ratio of 32 large US companies in 2025" code=hp_code_performance mcp="What were the annualized Sharpe ratio of Nvidia, AMD and Intel in each year from 2018 to 2025, Nvidia's return in each month, its upside and downside capture ratios against the S&P 500 in each year since 2005, and the yearly return, volatility, five-factor Fama-French slopes and annualized Sortino ratio of Apple, Amgen, Amazon, American Express, Boeing, Caterpillar, Salesforce, Cisco, Chevron, Disney, Goldman Sachs, Home Depot, Honeywell, IBM, Johnson and Johnson, JPMorgan Chase, Coca-Cola, McDonald's, 3M, Merck, Microsoft, Nike, Nvidia, Procter and Gamble, Sherwin-Williams, Travelers, UnitedHealth, Visa, Verizon, Walmart, AMD and Intel in each year?" %}
