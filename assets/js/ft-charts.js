@@ -233,8 +233,9 @@
         // stack: series add up (the parts of a total)
         stack: spec.stack && !s.reference ? 'total' : undefined,
         // axis: 1 puts a series on a second y axis on the right, with format2
-        yAxisIndex: s.axis === 1 ? 1 : 0,
-        tooltip: s.axis === 1 ? { valueFormatter: formatter(spec.format2) } : undefined
+        // axes: one value axis per series with its own scale (the Greeks), the first on the left
+        yAxisIndex: spec.axes ? (s.axis || 0) : s.axis === 1 ? 1 : 0,
+        tooltip: spec.axes ? { valueFormatter: formatter(spec.axes[s.axis || 0].format) } : s.axis === 1 ? { valueFormatter: formatter(spec.format2) } : undefined
       };
     });
     // bands: shaded periods such as recessions or crises, labelled at the top
@@ -278,7 +279,7 @@
     // Phones keep the legend, where the names would take a third of the width.
     var lines = spec.series.filter(function (s) { return !s.reference; });
     var direct = !isBar && !spec.stack && !spec.cloud && spec.legend !== true && spec.directLabels !== false &&
-      lines.length >= 2 && lines.length <= 5 && window.innerWidth >= 700 && !lines.some(function (s) { return s.axis === 1; }) &&
+      lines.length >= 2 && lines.length <= 5 && window.innerWidth >= 700 && !spec.axes && !lines.some(function (s) { return s.axis === 1; }) &&
       lines.every(function (s) { return s.data.length && s.data[s.data.length - 1] !== null && s.data[s.data.length - 1] !== undefined; });
     // one series named like its tab: the tab already says it, no legend
     var solo = lines.length === 1 && spec.label !== undefined && String(lines[0].name) === String(spec.label);
@@ -298,7 +299,7 @@
       animationDuration: 600,
       color: PALETTE,
       textStyle: { fontFamily: 'inherit', color: text, fontSize: 13 },
-      grid: { left: 8, right: direct ? labelRoom : 28, top: direct || solo ? 16 : 44, bottom: 12 + (spec.xname ? 26 : 0), containLabel: true },
+      grid: { left: 8, right: direct ? labelRoom : spec.axes && spec.axes.length > 2 ? (window.innerWidth < 520 ? 30 : 64) : 28, top: direct || solo ? 16 : 44, bottom: 12 + (spec.xname ? 26 : 0), containLabel: true },
       legend: { show: !direct && !solo, data: legendNames, top: 0, left: 0, textStyle: { color: text, fontSize: window.innerWidth < 520 ? 12 : 13 }, itemGap: window.innerWidth < 520 ? 8 : 10, icon: 'roundRect', itemWidth: 12, itemHeight: 8, type: 'scroll', pageTextStyle: { color: muted } },
       tooltip: {
         trigger: 'axis',
@@ -322,7 +323,7 @@
         // years as bars (more than 60) labels only every few years, like a line
         axisLabel: isBar && !many && (spec.x.length > 10 || Math.max.apply(null, spec.x.map(function (v) { return Math.max.apply(null, String(v).split('\n').map(function (l) { return l.length; })); })) > 12) ? { color: muted, interval: 0, rotate: 45, fontSize: 11 } : { color: muted, hideOverlap: !(isBar && spec.x.length <= 6), interval: isBar && spec.x.length <= 6 ? 0 : 'auto', fontSize: window.innerWidth < 520 ? 11 : 12.5, lineHeight: 15 }
       },
-      yAxis: [{
+      yAxis: spec.axes ? axesFor(spec, grid, muted) : [{
         // log: a log scale, for growth over a long stretch (cumulative returns)
         type: spec.log ? 'log' : 'value',
         logBase: 10,
@@ -339,6 +340,24 @@
       }] : []),
       series: series
     };
+  }
+
+  // one value axis per entry of spec.axes ({name, format, min, max}): the first on the
+  // left, the others on the right side by side, each named and labelled in its series' colour
+  function axesFor(spec, grid, muted) {
+    var narrow = window.innerWidth < 520;
+    return spec.axes.map(function (a, k) {
+      var idx = -1;
+      spec.series.forEach(function (s, i) { if (idx < 0 && (s.axis || 0) === k) idx = i; });
+      var color = idx < 0 ? muted : (spec.series[idx].color || PALETTE[idx % PALETTE.length]);
+      // give every axis the same min and max with four steps, so their ticks share the gridlines
+      return { type: 'value', position: k === 0 ? 'left' : 'right', offset: k > 1 ? (narrow ? 34 : 60) * (k - 1) : 0,
+        min: a.min, max: a.max, interval: a.max !== undefined && a.min !== undefined ? (a.max - a.min) / 4 : undefined,
+        scale: a.min === undefined,
+        name: a.name, nameTextStyle: { color: color, fontWeight: 600, fontSize: 12 },
+        splitLine: { show: k === 0, lineStyle: { color: grid } },
+        axisLine: { show: false }, axisLabel: { color: color, formatter: formatter(a.format), fontSize: narrow ? 10 : 12, margin: narrow ? 4 : 8 } };
+    });
   }
 
   // Extended DuPont: five component panels that multiply into Return on Equity
@@ -759,7 +778,7 @@
         inst.resize();
       }
       var gap = L.narrow ? 10 : 18, cellW = (w - gap * (L.cols - 1)) / L.cols;
-      var grids = [], xAxes = [], yAxes = [], series = [];
+      var grids = [], xAxes = [], yAxes = [], series = [], marks = [];
       panels.forEach(function (p, i) {
         var row = Math.floor(i / L.cols), col = i % L.cols;
         var fmt = formatter(p.format || chart.format);
@@ -767,11 +786,22 @@
         xAxes.push({ type: 'category', gridIndex: i, data: chart.x, boundaryGap: false,
           axisLine: { lineStyle: { color: c.grid } }, axisTick: { show: false },
           axisLabel: { color: c.muted, fontSize: 11, hideOverlap: true } });
+        // a set range (min and max) gets four even steps
         yAxes.push({ type: 'value', gridIndex: i, scale: true, splitNumber: 3, min: p.min, max: p.max,
+          interval: p.min !== undefined && p.max !== undefined ? (p.max - p.min) / 4 : undefined,
           name: p.name, nameLocation: 'end', nameGap: 12,
           nameTextStyle: { color: c.text, fontSize: L.narrow ? 12 : 13, fontWeight: 600, align: 'left' },
           splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, fontSize: 11, formatter: fmt } });
         p.series.forEach(function (se, j) {
+          var color = se.color || PALETTE[(names.length ? j : i) % PALETTE.length];
+          // a value past the panel's max (a ratio that jumps when its denominator nears zero)
+          // runs off the top; a marker at the edge carries its value
+          var over = p.max === undefined ? [] : se.data.map(function (v, k) { return v !== null && v > p.max ? k : -1; }).filter(function (k) { return k >= 0; });
+          if (over.length) marks.push({ type: 'scatter', xAxisIndex: i, yAxisIndex: i, silent: true, z: 5,
+            symbol: 'triangle', symbolSize: 8, itemStyle: { color: color }, tooltip: { show: false },
+            // phones: the triangle only, the value is in the tooltip
+            label: { show: !L.narrow, position: 'top', distance: 3, color: color, fontSize: 10, fontWeight: 600 },
+            data: over.map(function (k) { return { value: [chart.x[k], p.max], label: { formatter: se.data[k].toFixed(1) } }; }) });
           series.push({ type: 'line', name: se.name, xAxisIndex: i, yAxisIndex: i, data: se.data,
             showSymbol: dots, symbolSize: 5, smooth: false, connectNulls: false,
             lineStyle: { width: 2, color: se.color || PALETTE[j % PALETTE.length] },
@@ -780,6 +810,9 @@
         });
         // one series in a panel: each panel its own colour
         if (!names.length) series[series.length - 1].lineStyle.color = PALETTE[i % PALETTE.length];
+        // the markers of values past the max (a scatter series: the bundle has no markPoint)
+        series = series.concat(marks);
+        marks = [];
       });
       inst.setOption({
         animationDuration: 800,

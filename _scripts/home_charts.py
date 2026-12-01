@@ -13,6 +13,7 @@ key in FINANCIAL_MODELING_PREP_KEY:
 
 import json
 import logging
+import math
 import re
 import os
 import sys
@@ -175,14 +176,18 @@ def models_chart(page: dict) -> dict:
                 fmt="percent", kind="bar", subtitle="Fiscal years 2018 to 2024")
     # the five components that multiply into the return on equity
     dupont_frame = companies().models.get_dupont_analysis(method="extended")
-    parts = [("Interest Burden Ratio", "Interest burden ×", "ratio"), ("Tax Burden Ratio", "Tax burden ×", "ratio"),
-             ("Operating Profit Margin", "Operating margin ×", "percent"), ("Asset Turnover", "Asset turnover ×", "ratio"),
-             ("Equity Multiplier", "Equity multiplier =", "ratio"), ("Return on Equity", "Return on equity", "percent")]
+    # the two burdens jump when pre-tax income nears zero (Intel in 2022 and 2023): their axes stop at a
+    # usual range and the renderer marks the values beyond it at the top edge
+    parts = [("Interest Burden Ratio", "Interest burden ×", "ratio", {"min": 0.5, "max": 1.5}),
+             ("Tax Burden Ratio", "Tax burden ×", "ratio", {"min": 0, "max": 2}),
+             ("Operating Profit Margin", "Operating margin ×", "percent", {}), ("Asset Turnover", "Asset turnover ×", "ratio", {}),
+             ("Equity Multiplier", "Equity multiplier =", "ratio", {}), ("Return on Equity", "Return on equity", "percent", {})]
     years = list(rows(dupont_frame, "Return on Equity")["Nvidia"].index)
     dupont = {"type": "multiples", "label": "DuPont analysis", "x": years, "cols": 3, "narrowCols": 2,
               "subtitle": "The five components that multiply into the return on equity, fiscal years 2018 to 2024",
-              "panels": [{"name": name, "format": fmt, "series": [{"name": c, "data": values(v)} for c, v in rows(dupont_frame, item).items()]}
-                         for item, name, fmt in parts]}
+              "panels": [{"name": name, "format": fmt, **axis,
+                          "series": [{"name": c, "data": values(v)} for c, v in rows(dupont_frame, item).items()]}
+                         for item, name, fmt, axis in parts]}
     return {
         "type": "panels",
         "title": "Extended DuPont Analysis, Altman Z-Score and Cost of Capital",
@@ -293,13 +298,17 @@ def options_chart() -> dict:
         "type": "panels",
         "title": "Greeks, Implied Volatility and the Volatility Smile of Semiconductor Options",
         "panels": [
-            {"type": "multiples", "label": "Greeks", "xname": "Strike price", "cols": 3, "narrowCols": 1,
-             "subtitle": "Nvidia call options that expire in 30 days, by strike price; vega is the change in "
-                         "the option's price for one percentage point more volatility",
+            {"type": "line", "label": "Greeks", "xname": "Strike price",
+             "subtitle": "Nvidia call options that expire in 30 days, by strike price, each on its own axis; vega "
+                         "is the change in the option's price for one percentage point more volatility",
              "x": [strike(s) for s in delta.index],
-             "panels": [{"name": "Delta", "format": "ratio", "min": 0, "max": 1, "series": [{"name": "Delta", "data": values(delta)}]},
-                        {"name": "Gamma", "format": "decimal", "series": [{"name": "Gamma", "data": values(gamma)}]},
-                        {"name": "Vega", "format": "price", "series": [{"name": "Vega", "data": values(vega)}]}]},
+             # each axis from zero to a round top in four steps, so they share the gridlines
+             "axes": [{"name": "Delta", "format": "ratio", "min": 0, "max": 1},
+                      {"name": "Gamma", "format": "decimal", "min": 0, "max": math.ceil(gamma.max() / 0.005) * 0.005},
+                      {"name": "Vega", "format": "price", "min": 0, "max": math.ceil(vega.max() / 0.05) * 0.05}],
+             "series": [{"name": "Delta", "data": values(delta)},
+                        {"name": "Gamma", "data": values(gamma), "axis": 1},
+                        {"name": "Vega", "data": values(vega), "axis": 2}]},
             {"type": "bar", "label": "Implied volatility", "format": "percent",
              "subtitle": f"At-the-money calls (ticker and strike) that expire on {month.day} {month:%B %Y}, "
                          "and the volatility of the share over the past year",
