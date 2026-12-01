@@ -140,6 +140,11 @@
     return 'rgba(' + (n >> 16) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ', ' + alpha + ')';
   }
 
+  // axis ticks are round numbers: 20% and 10x instead of 20.0% and 10.00x
+  function tick(f) {
+    return function (v) { return f(v).replace(/(\.\d*?)0+([%xBMKT]?)$/, '$1$2').replace(/\.([%xBMKT]?)$/, '$1'); };
+  }
+
   function formatter(fmt) {
     return function (v) {
       if (v === null || v === undefined || isNaN(v)) return '–';
@@ -170,6 +175,8 @@
           return sign + a.toFixed(2);
         }
         case 'multiple': return v.toFixed(2) + 'x';
+        // whole numbers, such as a number of companies or days
+        case 'count': return Math.round(v).toLocaleString('en-US');
         case 'price': return (v < 0 ? '-$' : '$') + (Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('en-US') : Math.abs(v).toFixed(2));
         case 'ratio': return v.toFixed(2);
         // small values such as daily variances or option Greeks: three significant digits
@@ -331,12 +338,12 @@
         // max: the top of the axis, e.g. 1 for weights that add up to 100%
         max: spec.max,
         splitLine: { lineStyle: { color: grid } },
-        axisLabel: { color: muted, formatter: fmt, fontSize: 12.5 }
+        axisLabel: { color: muted, formatter: tick(fmt), fontSize: 12.5 }
       }].concat(spec.series.some(function (s) { return s.axis === 1; }) ? [{
         type: 'value',
         scale: true,
         splitLine: { show: false },
-        axisLabel: { color: muted, formatter: formatter(spec.format2), fontSize: 12.5 }
+        axisLabel: { color: muted, formatter: tick(formatter(spec.format2)), fontSize: 12.5 }
       }] : []),
       series: series
     };
@@ -356,7 +363,7 @@
         scale: a.min === undefined,
         name: a.name, nameTextStyle: { color: color, fontWeight: 600, fontSize: 12 },
         splitLine: { show: k === 0, lineStyle: { color: grid } },
-        axisLine: { show: false }, axisLabel: { color: color, formatter: formatter(a.format), fontSize: narrow ? 10 : 12, margin: narrow ? 4 : 8 } };
+        axisLine: { show: false }, axisLabel: { color: color, formatter: tick(formatter(a.format)), fontSize: narrow ? 10 : 12, margin: narrow ? 4 : 8 } };
     });
   }
 
@@ -713,8 +720,14 @@
   // the weights of a portfolio), the share in each part wide enough to hold it
   function renderHbar(box, chart) {
     var stacked = chart.stack && chart.series.length > 1;
-    var inst = chrome(chart)(box, Math.max(320, chart.x.length * (stacked ? 56 : 34) + (stacked ? 90 : 60)));
+    var inst = chrome(chart)(box, chart.height || Math.max(320, chart.x.length * (stacked ? 56 : 34) + (stacked ? 90 : 60)));
     var fmt = formatter(chart.format);
+    // many rows (30 companies) in a set height: smaller labels and thinner bars
+    var dense = chart.x.length > 16;
+    var marked = [].concat(chart.highlight === undefined ? [] : chart.highlight);
+    // the most negative value, when some bars go both ways (an all-negative ranking keeps its labels outside)
+    var values = stacked ? [] : chart.series[0].data.map(function (v) { return v || 0; });
+    var lowest = values.length && Math.max.apply(null, values) > 0 ? Math.min.apply(null, values) : -Infinity;
     function draw() {
       var c = axisColors();
       var narrow = box.clientWidth < 520;
@@ -724,9 +737,9 @@
         legend: stacked ? { top: 0, left: 0, textStyle: { color: c.text, fontSize: narrow ? 12 : 13 }, itemGap: narrow ? 8 : 10, icon: 'roundRect', itemWidth: 12, itemHeight: 8 } : undefined,
         grid: { left: 8, right: stacked ? 16 : 64, top: stacked ? 36 : 8, bottom: 8, containLabel: true },
         tooltip: Object.assign({ trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: fmt }, tooltipStyle()),
-        xAxis: { type: 'value', splitNumber: 4, max: stacked && chart.format === 'percent' ? 1 : undefined, interval: stacked && chart.format === 'percent' ? 0.25 : undefined, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fmt, hideOverlap: true } },
+        xAxis: { type: 'value', splitNumber: 4, max: stacked && chart.format === 'percent' ? 1 : undefined, interval: stacked && chart.format === 'percent' ? 0.25 : undefined, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: tick(fmt), hideOverlap: true } },
         yAxis: { type: 'category', data: chart.x.slice().reverse(), axisLine: { show: false }, axisTick: { show: false },
-          axisLabel: { color: c.text, fontSize: narrow ? 11.5 : 13, width: narrow ? 92 : 180, overflow: 'break', lineHeight: 15 } },
+          axisLabel: { color: c.text, fontSize: dense ? 11 : narrow ? 11.5 : 13, width: narrow ? 92 : 180, overflow: dense ? 'truncate' : 'break', lineHeight: dense ? 12 : 15, interval: 0 } },
         series: stacked ? chart.series.map(function (se, i) {
           return {
             name: se.name, type: 'bar', stack: 'total', barMaxWidth: 30,
@@ -736,11 +749,17 @@
               formatter: function (p) { return p.value >= (narrow ? 0.12 : 0.07) ? Math.round(p.value * 100) + '%' : ''; } }
           };
         }) : [{
-          name: chart.series[0].name, type: 'bar', barMaxWidth: 22,
-          // highlight: index of a bar to set apart, e.g. the share price next to model values
-          data: chart.series[0].data.map(function (v, i) { return i === chart.highlight ? { value: v, itemStyle: { color: PALETTE[2] } } : v; }).reverse(),
-          itemStyle: { color: PALETTE[0], borderRadius: [0, 4, 4, 0] },
-          label: { show: chart.labels !== false, position: 'right', color: c.text, fontSize: 12, formatter: function (p) { return fmt(p.value); } }
+          name: chart.series[0].name, type: 'bar', barMaxWidth: dense ? 12 : 22,
+          // highlight: the index (or indices) of bars to set apart, e.g. the share price next to
+          // model values; a negative value is pink, its bar and label to the left of zero
+          data: chart.series[0].data.map(function (v, i) {
+            var neg = v !== null && v < 0;
+            // the longest bars below zero carry their value inside, where it can't run into the names
+            var inside = neg && v < 0.55 * lowest;
+            return { value: v, itemStyle: { color: marked.indexOf(i) >= 0 ? PALETTE[2] : neg ? '#f472b6' : PALETTE[0], borderRadius: neg ? [4, 0, 0, 4] : [0, 4, 4, 0] },
+              label: inside ? { position: 'insideLeft', color: '#0b1220', fontWeight: 600 } : { position: neg ? 'left' : 'right' } };
+          }).reverse(),
+          label: { show: chart.labels !== false, color: c.text, fontSize: dense ? 10.5 : 12, formatter: function (p) { return fmt(p.value); } }
         }]
       }, true);
     }
@@ -877,8 +896,8 @@
         legend: keyed.length ? { top: 0, left: 0, data: keyed.map(function (pt) { return pt.name; }), textStyle: { color: c.text, fontSize: narrow ? 11.5 : 12 }, itemGap: narrow ? 8 : 10, itemWidth: 10, itemHeight: 10 } : undefined,
         grid: { left: 8, right: 24, top: 34 + rowsUsed * 22, bottom: 30, containLabel: true },
         tooltip: Object.assign({ trigger: 'item', formatter: function (p) { return '<b>' + p.data.name + '</b><br>' + chart.xname + ': ' + fx(p.data.value[0]) + '<br>' + chart.yname + ': ' + fy(p.data.value[1]); } }, tooltipStyle()),
-        xAxis: { type: 'value', scale: true, min: chart.xmin, splitNumber: 4, name: chart.xname, nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fx, hideOverlap: true } },
-        yAxis: { type: 'value', scale: true, name: chart.yname, nameTextStyle: { color: c.muted, align: 'left' }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fy } },
+        xAxis: { type: 'value', scale: true, min: chart.xmin, splitNumber: 4, name: chart.xname, nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: tick(fx), hideOverlap: true } },
+        yAxis: { type: 'value', scale: true, name: chart.yname, nameTextStyle: { color: c.muted, align: 'left' }, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: tick(fy) } },
         series: [{
           // labels: false for a cloud of unnamed points (simulations): small dots, no names
           type: 'scatter', symbolSize: chart.labels === false ? 9 : chart.points.length > 15 ? 13 : 18,
@@ -995,7 +1014,7 @@
           return out;
         } }, tooltipStyle()),
         xAxis: { type: 'category', data: chart.x, boundaryGap: false, axisLine: { lineStyle: { color: c.grid } }, axisTick: { show: false }, axisLabel: { color: c.muted, hideOverlap: true } },
-        yAxis: { type: 'value', scale: true, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: fmt } },
+        yAxis: { type: 'value', scale: true, splitLine: { lineStyle: { color: c.grid } }, axisLabel: { color: c.muted, formatter: tick(fmt) } },
         series: series
       };
   }
@@ -1058,15 +1077,25 @@
     tabs.addEventListener('click', function () {
       buttons.forEach(function (b, i) { if (b.classList.contains('is-active')) select.value = String(i); });
     });
-    var needed = 0;
+    // compactAt: the width at which the buttons last folded into the dropdown; only a wider
+    // card tries the buttons again
+    var compactAt = 0;
     function fit() {
-      if (!needed) {
-        // the buttons' own width on one line, measured once while they are shown
+      var width = head.clientWidth;
+      if (!width) return;
+      if (head.classList.contains('is-compact')) {
+        if (width <= compactAt) return;
         head.classList.remove('is-compact');
-        needed = buttons.reduce(function (w, b) { return w + b.getBoundingClientRect().width; }, 0) + 4 * (buttons.length - 1);
       }
-      head.classList.toggle('is-compact', needed > head.clientWidth);
+      // the buttons' own width on one line, measured while they are shown (the web font can
+      // arrive after the first measurement and make them wider), or a second row of buttons
+      var needed = buttons.reduce(function (w, b) { return w + b.getBoundingClientRect().width; }, 0) + 4 * (buttons.length - 1);
+      var last = buttons[buttons.length - 1];
+      var compact = needed > width || (last && last.offsetTop > buttons[0].offsetTop + 4);
+      head.classList.toggle('is-compact', !!compact);
+      if (compact) compactAt = width;
     }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     fit();
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(head);
     else window.addEventListener('resize', fit);
@@ -1188,7 +1217,7 @@
           });
         }
       }
-      var yAxes = [{ type: 'value', scale: true, gridIndex: 0, splitLine: { lineStyle: { color: grid } }, axisLabel: { color: muted, formatter: fmt, fontSize: 12 } }];
+      var yAxes = [{ type: 'value', scale: true, gridIndex: 0, splitLine: { lineStyle: { color: grid } }, axisLabel: { color: muted, formatter: tick(fmt), fontSize: 12 } }];
       if (lower) {
         yAxes.push({ type: 'value', scale: lower.min === undefined, min: lower.min, max: lower.max, gridIndex: 1, splitNumber: 3,
           splitLine: { lineStyle: { color: grid } }, axisLabel: { color: muted, formatter: lowFmt, fontSize: 12 } });
