@@ -1256,6 +1256,17 @@
     if (head && window.ResizeObserver) new ResizeObserver(fit).observe(head);
   }
 
+  // a link to another page (the documentation, the MCP setup) opens in a new tab, so the
+  // conversation stays where it is
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin === location.origin && url.pathname === location.pathname) return;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
   // start; a link to #<id> plays that question once everything is loaded
   setServer(server);
   var seen = false;

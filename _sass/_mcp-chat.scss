@@ -471,10 +471,14 @@ body.mcpc-app {
 }
 html.mcpc-fits, html.mcpc-fits body.mcpc-app { overflow: hidden; overscroll-behavior: none; }
 .mcpc-page {
-  max-width: 1440px; margin: 0 auto; padding: 14px 20px 24px;
-  .mcpc { height: calc(100vh - 110px); height: calc(100dvh - 110px); max-height: none; min-height: 520px; margin: 0; }
+  // the chat fills the window from edge to edge and down to the bottom, under the header
+  max-width: none; margin: 0; padding: 14px 0 0;
+  .mcpc {
+    height: calc(100vh - 96px); height: calc(100dvh - 96px); max-height: none; min-height: 520px; margin: 0;
+    border-width: 1px 0 0; border-radius: 0; box-shadow: none;
+  }
   @media (max-width: 860px) {
-    padding: 8px;
-    .mcpc { height: calc(100vh - 90px); height: calc(100dvh - 90px); }
+    padding: 8px 0 0;
+    .mcpc { height: calc(100vh - 82px); height: calc(100dvh - 82px); border-radius: 0; }
   }
 }
