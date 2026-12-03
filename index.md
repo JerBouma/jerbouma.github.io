@@ -1,8 +1,8 @@
 ---
 layout: splash
 title: "Jeroen Bouma"
-description: "Jeroen Bouma, Quantitative Investment Strategist and creator of the Finance Toolkit and Finance Database, open-source Python libraries for financial analysis."
-excerpt: "Quantitative Investment Strategist who analyzes the economy and financial markets and turns that into investment conclusions, sharpened by deep expertise in Python and AI. Creator of Finance Toolkit and Finance Database."
+description: "Jeroen Bouma, Quantitative AI Developer Lead and creator of the Finance Toolkit and Finance Database, open-source Python libraries for financial analysis."
+excerpt: "Quantitative AI Developer Lead in asset management, connecting investment data, research and quantitative models with AI. Creator of Finance Toolkit and Finance Database."
 classes: custom-splash home-v2
 ---
 {%- assign latest_articles = site.pages | where: "collection", "article" | sort: "date" | reverse -%}
@@ -12,7 +12,7 @@ classes: custom-splash home-v2
   <div class="hp-hero__glow" aria-hidden="true"></div>
   <div class="hp-hero__text">
     <h1 class="hp-title">Analyzing economies and markets, <span class="hp-accent">sharpened by AI.</span></h1>
-    <p class="hp-lead">I'm <strong>Jeroen Bouma</strong>, Quantitative Investment Strategist in asset management. I turn market developments into investment conclusions on strategic asset allocation, ALM, lifecycle investing and Solvency II internal model calculations, combined with deep expertise in AI. I also created the open-source <a href="/projects/financetoolkit">Finance Toolkit</a> and <a href="/projects/financedatabase">Finance Database</a>, used by thousands of analysts.</p>
+    <p class="hp-lead">I'm <strong>Jeroen Bouma</strong>, Quantitative AI Developer Lead in asset management. I lead the development of AI tools that connect investment data, research and quantitative models, building on years of work on strategic asset allocation, ALM, lifecycle investing and Solvency II internal model calculations. I also created the open-source <a href="/projects/financetoolkit">Finance Toolkit</a> and <a href="/projects/financedatabase">Finance Database</a>, used by thousands of analysts.</p>
     <div class="hp-actions">
       <a href="/projects/mcp-chat" class="hp-btn hp-btn--primary"><i class="fas fa-comments hp-keep" aria-hidden="true"></i> Try my tools</a>
       <a href="/projects" class="hp-btn hp-btn--ghost">Explore my projects</a>

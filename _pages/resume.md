@@ -1,7 +1,7 @@
 ---
 title: Resume
-excerpt: "Quantitative Investment Strategist who analyzes financial information and turns it into investment conclusions, sharpened by deep expertise in Python and AI."
-description: "Quantitative Investment Strategist who analyzes financial information and turns it into investment conclusions, sharpened by deep expertise in Python and AI."
+excerpt: "Quantitative AI Developer Lead in asset management, connecting investment data, research and quantitative models with AI, with a background in strategic asset allocation, ALM and Solvency II."
+description: "Quantitative AI Developer Lead in asset management, connecting investment data, research and quantitative models with AI, with a background in strategic asset allocation, ALM and Solvency II."
 permalink: /resume
 redirect_from:
   - /cv
