@@ -328,12 +328,8 @@ get_window_change_by_year:
   subtitle: United States consumer prices, per year
 
 get_streaks:
-  chart: bar
-  transpose: true
-  columns: [Run Length, Longest Earlier Run Length]
-  format: amount
-  title: Current Run Against the Longest
-  subtitle: Months in a row on the same side of zero
+  chart: none
+  reason: A list of runs with their dates, read as a table
 
 get_kpss_test:
   chart: bar
@@ -750,7 +746,6 @@ get_clark_west_test:
 
 get_local_projections:
   chart: coef
-  x: Horizon
   coef: Response
   low: Lower
   high: Upper
@@ -760,7 +755,6 @@ get_local_projections:
 
 get_exponential_smoothing_forecast:
   chart: line
-  x: Step
   columns: [Forecast, Lower Bound, Upper Bound]
   format: price
   title: Exponential Smoothing Forecast
@@ -784,7 +778,6 @@ get_seasonal_decomposition:
 
 get_var_lag_order:
   chart: line
-  x: Lags
   columns: [AIC, BIC, HQ]
   format: ratio
   title: VAR Lag Order Selection
@@ -825,14 +818,12 @@ get_long_memory_test:
 
 get_spectral_density:
   chart: line
-  x: Frequency
   format: decimal
   title: Spectral Density
   subtitle: Variance of weekly returns per frequency (cycles per week)
 
 get_coherence:
   chart: line
-  x: Frequency
   columns: [Coherence]
   format: ratio
   title: Coherence

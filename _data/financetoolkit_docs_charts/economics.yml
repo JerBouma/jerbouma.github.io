@@ -1144,7 +1144,7 @@ get_gdp_nowcast:
 get_government_debt_dynamics:
   chart: line
   transpose: true
-  rows: [Effective Interest Rate, Nominal GDP Growth, Primary Balance]
+  columns: [Effective Interest Rate, Nominal GDP Growth, Primary Balance]
   format: percent
   levels: [0]
   title: Government Debt Dynamics

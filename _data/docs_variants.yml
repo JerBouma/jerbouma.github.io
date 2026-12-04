@@ -179,7 +179,7 @@ risk:
     match:
       - 'Volatility measures the amount of dispersion'
       - '- Yang-Zhang - '
-      - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{- 1}$$ the previous Close, Mean the average and Var the sample variance over the days in the period:'
+      - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{t-1}$$ the previous Close, Mean the average and Var the sample variance over the days in the period:'
       - '{Yang Zhang Variance} ='
       - 'k = \frac{0.34}'
       - '{Rogers Satchell Variance} ='
@@ -198,7 +198,7 @@ risk:
     match:
       - 'Volatility measures the amount of dispersion'
       - '- Garman-Klass Yang-Zhang - '
-      - text: "The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{- 1}$$ the previous Close and Mean the average over the days in the period:"
+      - text: "The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{t-1}$$ the previous Close and Mean the average over the days in the period:"
       - '{Garman Klass Yang Zhang Variance} ='
   get_volatility--compounded:
     argument: 'method="compounded"'

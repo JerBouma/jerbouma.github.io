@@ -677,7 +677,6 @@ get_earnings_consistency:
 
 get_optimal_capital_structure:
   chart: line
-  x: Debt Ratio
   columns: [Weighted Average Cost of Capital]
   format: percent
   title: Optimal Capital Structure
@@ -727,15 +726,8 @@ get_lintner_dividend_model:
   subtitle: The payout ratio a company aims for and how fast it adjusts its dividend toward it
 
 get_relative_valuation:
-  chart: scatter
-  ticker: 2024
-  xcol: Price-to-Earnings
-  ycol: Predicted Price-to-Earnings
-  xname: Actual P/E
-  yname: Predicted P/E
-  format: ratio
-  title: Relative Valuation
-  subtitle: Actual P/E against the P/E the regression on growth, payout and risk predicts
+  chart: none
+  reason: Inputs and predicted multiples per company, read as a table
 
 get_bottom_up_beta:
   chart: line
@@ -755,8 +747,8 @@ get_fama_french_cost_of_equity:
 
 get_organization_capital:
   chart: line
-  rows: [Organization Capital to Assets]
   transpose: true
+  columns: [Organization Capital to Assets]
   format: percent
   title: Organization Capital to Assets
   subtitle: Know-how built with selling, general and administrative expenses, as a share of total assets

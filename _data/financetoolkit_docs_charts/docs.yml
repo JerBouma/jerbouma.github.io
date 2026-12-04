@@ -140,14 +140,14 @@ get_earnings_surprise:
   tabs:
     - label: Surprise
       chart: bar
-      columns: [EPS Surprise, Revenue Surprise]
+      columns: [EPS Surprise]
       format: percent
-      subtitle: Reported against the consensus estimate
+      subtitle: Reported EPS against the consensus estimate
     - label: Price Reaction
       chart: bar
-      columns: [Reaction, Abnormal Reaction]
+      columns: [Abnormal Reaction]
       format: percent
-      subtitle: Return around the announcement; abnormal is net of the market
+      subtitle: Return around the announcement, net of the market
 
 get_stock_news:
   chart: none
