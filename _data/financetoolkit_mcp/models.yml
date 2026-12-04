@@ -588,3 +588,10 @@ get_adjusted_present_value:
     tickers: KO,PEP,T
     start_date: "2021-01-01"
     end_date: "2025-12-31"
+get_lintner_dividend_model:
+  question: How quickly did Johnson & Johnson, Procter & Gamble and Coca-Cola adjust their dividends towards a target payout ratio from 2005 to 2025, by the Lintner model?
+  tool: models
+  arguments:
+    tickers: JNJ,PG,KO
+    start_date: "2005-01-01"
+    end_date: "2025-12-31"

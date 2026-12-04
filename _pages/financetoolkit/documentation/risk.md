@@ -621,7 +621,7 @@ When `ticker_a`/`ticker_b` are not given, every unique pair among the Toolkit's 
 The formula is as follows:
 
 $$
-\text{AIC} = 2 \cdot k - 2 \cdot \text{Log} - \text{Likelihood}
+\text{AIC} = 2 \cdot k - 2 \cdot \text{Log Likelihood}
 $$
 
 Where the Log-Likelihood is that of each family fitted as in `get_copula_parameters` and k the number of fitted parameters (2 for the Student-T copula, 1 for the others).

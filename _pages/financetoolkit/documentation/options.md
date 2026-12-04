@@ -5209,8 +5209,10 @@ $$
 $$
 
 $$
-\text{Put Option Price} = \exp(- r \cdot t) \cdot (K \cdot N(- d_{2}) - F \cdot N(- d_{1})) \;\text{Where}\; F \;\text{is the futures price} \;(\text{the traded close on the pricing date}),\;\; K \text{ is the strike price, } r \text{ is the continuously compounded risk-free rate, } \sigma \text{ is the annualized volatility of the futures price (the standard deviation of the daily returns over the trailing 252 trading days times √252)},\;\; t \;\text{is the time to expiration in years} \;\left(\frac{\text{days}}{365}\right) \;\text{and}\; N \;\text{is the standard normal distribution}.\;\; \text{At zero days to expiration the value is the exercise value}.\;\; \text{The implied volatility of a quoted option on a futures contract is black\_scholes\_model.get\_black\_76\_implied\_volatility}
+\text{Put Option Price} = \exp\left(-r \cdot t\right) \cdot (K \cdot N(-d_{2}) - F \cdot N(-d_{1}))
 $$
+
+Where F is the futures price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, $$\sigma$$ is the annualized volatility of the futures price (the standard deviation of the daily returns over the trailing 252 trading days times √252), t is the time to expiration in years (days / 365) and N is the standard normal distribution. At zero days to expiration the value is the exercise value. The implied volatility of a quoted option on a futures contract is ``black_scholes_model.get_black_76_implied_volatility``.
 
 See: Black, F. (1976), "The Pricing of Commodity Contracts", Journal of Financial Economics, 3(1-2), 167-179.
 

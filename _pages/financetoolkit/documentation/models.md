@@ -7337,7 +7337,7 @@ $$
 $$
 
 $$
-\text{Continuing Value} = \frac{\text{Economic Profit}_{T+1}}{\text{WACC}} + \frac{\text{NOPAT}_{T+1} \cdot \left(\frac{\text{Perpetual Growth Rate}}{\text{RONIC}}\right) \cdot (\text{RONIC} - \text{WACC})}{\text{WACC} \cdot (\text{WACC} - \text{Perpetual Growth Rate})}
+\text{Continuing Value} = \frac{\text{Economic Profit}(T + 1)}{\text{WACC}} + \frac{\text{NOPAT}(T + 1) \cdot \left(\frac{\text{Perpetual Growth Rate}}{\text{RONIC}}\right) \cdot (\text{RONIC} - \text{WACC})}{\text{WACC} \cdot (\text{WACC} - \text{Perpetual Growth Rate})}
 $$
 
 $$
