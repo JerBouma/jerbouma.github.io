@@ -265,27 +265,27 @@ The portfolio's return in each period is the weighted return of its assets, $$r_
 The formula is as follows, with $$r_{t}$$ the portfolio return of each of the T periods, P the periods per year, Excess_t = $$r_{t}$$ - Risk Free Rate / P and Peak_0 = 1:
 
 $$
-\text{Annualized Return} = \operatorname{prod}(t = 1 \ldots T,\; 1 + r_{t})^{\frac{P}{T}} - 1
+\text{Annualized Return} = \prod_{t=1}^{T} (1 + r_{t})^{P/T} - 1
 $$
 
 $$
-\text{Annualized Volatility} = \operatorname{std}(r_{t}) \cdot \sqrt{P}
+\text{Annualized Volatility} = \operatorname{std}\left(r_{t}\right) \cdot \sqrt{P}
 $$
 
 $$
-\text{Sharpe Ratio} = \frac{\operatorname{mean}(\text{Excess}_{t})}{\operatorname{std}(\text{Excess}_{t})} \cdot \sqrt{P}
+\text{Sharpe Ratio} = \frac{\operatorname{mean}\left(\text{Excess}_{t}\right)}{\operatorname{std}\left(\text{Excess}_{t}\right)} \cdot \sqrt{P}
 $$
 
 $$
-\text{Sortino Ratio} = \frac{\operatorname{mean}(\text{Excess}_{t})}{\sqrt{\frac{\operatorname{sum}(t = 1 \ldots T,\; \min(\text{Excess}_{t},\; 0)^{2})}{T}}} \cdot \sqrt{P}
+\text{Sortino Ratio} = \frac{\operatorname{mean}\left(\text{Excess}_{t}\right)}{\sqrt{\frac{\sum_{t=1}^{T} \min\left(\text{Excess}_{t}, 0\right)^{2}}{T}}} \cdot \sqrt{P}
 $$
 
 $$
-\text{Wealth}_{t} = \operatorname{prod}(s = 1 \ldots t,\; 1 + r_{s})
+\text{Wealth}_{t} = \prod_{s=1}^{t} (1 + r_{s})
 $$
 
 $$
-\text{Peak}_{t} = \max(\operatorname{Peak}(t-1),\; \text{Wealth}_{t})
+\text{Peak}_{t} = \max\left(\text{Peak}_{t-1}, \text{Wealth}_{t}\right)
 $$
 
 $$
@@ -297,7 +297,7 @@ $$
 $$
 
 $$
-\text{Conditional Value at Risk} = \frac{\operatorname{sum}(t = 1 \ldots T,\; I_{t} \cdot r_{t})}{\operatorname{sum}(t = 1 \ldots T,\; I_{t})}
+\text{Conditional Value at Risk} = \frac{\sum_{t=1}^{T} I_{t} \cdot r_{t}}{\sum_{t=1}^{T} I_{t}}
 $$
 
 The standard deviations take ddof=1 (Sharpe, 1966; Sortino and Price, 1994) and the Sortino ratio's downside deviation is that below zero. The Maximum Drawdown is the largest fall of the compounded value from its peak, the minimum over every period. $$Q_{\alpha}$$ is the historical alpha quantile of the returns per period, with linear interpolation, and $$I_{t}$$ is 1 when $$r_{t}$$ <= Value at Risk and 0 otherwise.
@@ -945,7 +945,7 @@ The eigenvalues of the correlation matrix of T periods of N unrelated returns wi
 The formula is as follows, with $$q = T / N$$, $$x_{j}$$ the 1,000 points between lambda_minus and $$\lambda_{\text{plus}}$$ and k a Gaussian kernel density of the eigenvalues (bandwidth 0.01):
 
 $$
-f(\lambda) = \frac{q}{2 \cdot \pi \cdot \sigma^{2} \cdot \lambda} \cdot \sqrt{(\lambda_{\text{plus}} - \lambda) \cdot (\lambda - \lambda_{m i \nu s})}
+f(\lambda) = \frac{q}{2 \cdot \pi \cdot \sigma^{2} \cdot \lambda} \cdot \sqrt{(\lambda_{\text{plus}} - \lambda) \cdot (\lambda - \lambda_{\text{minus}})}
 $$
 
 $$
@@ -953,11 +953,11 @@ $$
 $$
 
 $$
-\lambda_{m i \nu s} = \sigma^{2} \cdot \left(1 - \sqrt{\frac{1}{q}}\right)^{2}
+\lambda_{\text{minus}} = \sigma^{2} \cdot \left(1 - \sqrt{\frac{1}{q}}\right)^{2}
 $$
 
 $$
-\text{Fit Error} = \operatorname{sum}(j = 1 \ldots 1000,\; (f(x_{j}) - k(x_{j}))^{2})
+\text{Fit Error} = \sum_{j=1}^{1000} (f(x_{j}) - k(x_{j}))^{2}
 $$
 
 The density holds for $$\lambda$$ between lambda_minus and $$\lambda_{\text{plus}}$$. The noise variance $$\sigma^{2}$$ minimizes the Fit Error, from $$\sigma^{2} = 0.5$$ and between 0.00001 and 0.99999 (López de Prado, 2020, section 2.4), and the signal eigenvalues are those above $$\lambda_{\text{plus}}$$.
@@ -1276,15 +1276,15 @@ The skewness of a portfolio with weights w is w'M3(w ⊗ w) / σ_p³, so M3 is t
 The formula is as follows, with $$r_{t , i}$$ the return of asset i in each of the T periods, $$\mu_{i}$$ its average return and $$w_{t}$$ the weight of period t:
 
 $$
-m_{i,j,k} = \operatorname{sum}(t = 1 \ldots T,\; w_{t} \cdot (r_{t,i} - \mu_{i}) \cdot (r_{t,j} - \mu_{j}) \cdot (r_{t,k} - \mu_{k}))
+m_{i,j,k} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i}) \cdot (r_{t,j} - \mu_{j}) \cdot (r_{t,k} - \mu_{k})
 $$
 
 $$
-\text{Standardized}\; m_{i,j,k} = \frac{m_{i,j,k}}{\sigma_{i} \cdot \sigma_{j} \cdot \sigma_{k}}
+\text{Standardized m}_{i,j,k} = \frac{m_{i,j,k}}{\sigma_{i} \cdot \sigma_{j} \cdot \sigma_{k}}
 $$
 
 $$
-\text{where}\;\; \sigma_{i}^{2} = \operatorname{sum}(t = 1 \ldots T,\; w_{t} \cdot (r_{t,i} - \mu_{i})^{2})
+\text{where}\;\; \sigma_{i}^{2} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i})^{2}
 $$
 
 $$
@@ -1292,11 +1292,11 @@ w_{t} = \frac{1}{T}
 $$
 
 $$
-w_{t} = \frac{\lambda^{T - t}}{\operatorname{sum}(s = 1 \ldots T,\; \lambda^{T - s})}
+w_{t} = \frac{\lambda^{T - t}}{\sum_{s=1}^{T} \lambda^{T - s}}
 $$
 
 $$
-\text{where}\;\; \lambda = 1 - \frac{2}{\text{span} + 1}
+\text{where}\;\; \lambda = 1 - \frac{2}{\texttt{span} + 1}
 $$
 
 The first weights are those of the sample, semi and CCC-GARCH estimators and the second those of the exponential one. The semi estimator puts $$\min (r_{t , i} - \mu_{i} , 0)$$ in place of every deviation (only returns below the average count). The CCC-GARCH estimator takes the standardized residuals of the CCC-GARCH(1, 1) model at the next-period volatilities, $$z_{i,t} \sigma_{i,T} + 1 / s (z_{i})$$, as the returns (Bollerslev, 1990; see get_covariance_estimate), the next-period coskewness of the model.
@@ -1380,15 +1380,15 @@ The kurtosis of a portfolio with weights w is w'M4(w ⊗ w ⊗ w) / σ_p⁴, the
 The formula is as follows, with $$r_{t , i}$$ the return of asset i in each of the T periods, $$\mu_{i}$$ its average return and $$w_{t}$$ the weight of period t:
 
 $$
-m_{i,j,k,l} = \operatorname{sum}(t = 1 \ldots T,\; w_{t} \cdot (r_{t,i} - \mu_{i}) \cdot (r_{t,j} - \mu_{j}) \cdot (r_{t,k} - \mu_{k}) \cdot (r_{t,l} - \mu_{l}))
+m_{i,j,k,l} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i}) \cdot (r_{t,j} - \mu_{j}) \cdot (r_{t,k} - \mu_{k}) \cdot (r_{t,l} - \mu_{l})
 $$
 
 $$
-\text{Standardized}\; m_{i,j,k,l} = \frac{m_{i,j,k,l}}{\sigma_{i} \cdot \sigma_{j} \cdot \sigma_{k} \cdot \sigma_{l}}
+\text{Standardized m}_{i,j,k,l} = \frac{m_{i,j,k,l}}{\sigma_{i} \cdot \sigma_{j} \cdot \sigma_{k} \cdot \sigma_{l}}
 $$
 
 $$
-\text{where}\;\; \sigma_{i}^{2} = \operatorname{sum}(t = 1 \ldots T,\; w_{t} \cdot (r_{t,i} - \mu_{i})^{2})
+\text{where}\;\; \sigma_{i}^{2} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i})^{2}
 $$
 
 $$
@@ -1396,11 +1396,11 @@ w_{t} = \frac{1}{T}
 $$
 
 $$
-w_{t} = \frac{\lambda^{T - t}}{\operatorname{sum}(s = 1 \ldots T,\; \lambda^{T - s})}
+w_{t} = \frac{\lambda^{T - t}}{\sum_{s=1}^{T} \lambda^{T - s}}
 $$
 
 $$
-\text{where}\;\; \lambda = 1 - \frac{2}{\text{span} + 1}
+\text{where}\;\; \lambda = 1 - \frac{2}{\texttt{span} + 1}
 $$
 
 The first weights are those of the sample, semi and CCC-GARCH estimators and the second those of the exponential one. The semi estimator puts $$\min (r_{t , i} - \mu_{i} , 0)$$ in place of every deviation, the lower semi cokurtosis. The CCC-GARCH estimator takes the standardized residuals of the CCC-GARCH(1, 1) model at the next-period volatilities as the returns (see get_coskewness_matrix), the next-period cokurtosis of the model.
@@ -2143,39 +2143,39 @@ $$
 $$
 
 $$
-\text{Linked Effect} = \operatorname{sum}\left(t = 1 \ldots T,\; \frac{k_{t}}{K} \cdot \text{Effect}_{t}\right)
+\text{Linked Effect} = \sum_{t=1}^{T} \frac{k_{t}}{K} \cdot \text{Effect}_{t}
 $$
 
 $$
-k_{t} = \frac{\ln(1 + R_{t}) - \ln(1 + B_{t})}{R_{t} - B_{t}} \;\text{if}\; R_{t} \neq B_{t}
+k_{t} = \frac{\ln\left(1 + R_{t}\right) - \ln\left(1 + B_{t}\right)}{R_{t} - B_{t}} \quad \text{if } R_{t} \neq B_{t}
 $$
 
 $$
-k_{t} = \frac{1}{1 + R_{t}} \;\text{if}\; R_{t} = B_{t}
+k_{t} = \frac{1}{1 + R_{t}} \quad \text{if } R_{t} = B_{t}
 $$
 
 $$
-K = \frac{\ln(1 + R) - \ln(1 + B)}{R - B} \;\text{if}\; R \neq B
+K = \frac{\ln\left(1 + R\right) - \ln\left(1 + B\right)}{R - B} \quad \text{if } R \neq B
 $$
 
 $$
-K = \frac{1}{1 + R} \;\text{if}\; R = B
+K = \frac{1}{1 + R} \quad \text{if } R = B
 $$
 
 $$
-\text{Linked Effect} = \operatorname{sum}(t = 1 \ldots T,\; (M + \alpha_{t}) \cdot \text{Effect}_{t})
+\text{Linked Effect} = \sum_{t=1}^{T} (M + \alpha_{t}) \cdot \text{Effect}_{t}
 $$
 
 $$
-M = \frac{\frac{R - B}{T}}{(1 + R)^{\frac{1}{T}} - (1 + B)^{\frac{1}{T}}} \;\text{if}\; R \neq B
+M = \frac{\frac{R - B}{T}}{(1 + R)^{1/T} - (1 + B)^{1/T}} \quad \text{if } R \neq B
 $$
 
 $$
-M = (1 + R)^{\frac{T - 1}{T}} \;\text{if}\; R = B
+M = (1 + R)^{(T - 1)/T} \quad \text{if } R = B
 $$
 
 $$
-\alpha_{t} = \frac{R - B - M \cdot \operatorname{sum}(s = 1 \ldots T,\; R_{s} - B_{s})}{\operatorname{sum}(s = 1 \ldots T,\; (R_{s} - B_{s})^{2})} \cdot (R_{t} - B_{t})
+\alpha_{t} = \frac{R - B - M \cdot \sum_{s=1}^{T} (R_{s} - B_{s})}{\sum_{s=1}^{T} (R_{s} - B_{s})^{2}} \cdot (R_{t} - B_{t})
 $$
 
 The first Linked Effect, with $$k_{t}$$ and K, is Cariño's linking and the second, with M and $$\alpha_{t}$$, Menchero's.
@@ -2284,15 +2284,15 @@ It shows the part of the return its exposure to each factor explains, and the sp
 The formula is as follows, with $$w_{i , t}$$ the weight of each of the N assets in period t, $$\beta_{i , f}$$ its loading on each of the K factors f and Average Exposure_f the average exposure over the periods:
 
 $$
-\text{Exposure}_{f,t} = \operatorname{sum}(i = 1 \ldots N,\; w_{i,t} \cdot \beta_{i,f})
+\text{Exposure}_{f,t} = \sum_{i=1}^{N} w_{i,t} \cdot \beta_{i,f}
 $$
 
 $$
-\text{Contribution}_{f,t} = \text{Exposure}_{f,t} \cdot \text{Factor}\; \text{Return}_{f,t}
+\text{Contribution}_{f,t} = \text{Exposure}_{f,t} \cdot \text{Factor Return}_{f,t}
 $$
 
 $$
-\text{Common Return}_{t} = \operatorname{sum}(f = 1 \ldots K,\; \text{Contribution}_{f,t})
+\text{Common Return}_{t} = \sum_{f=1}^{K} \text{Contribution}_{f,t}
 $$
 
 $$
@@ -2300,7 +2300,7 @@ $$
 $$
 
 $$
-\text{Tilt Return}_{t} = \operatorname{sum}(f = 1 \ldots K,\; \text{Average Exposure}_{f} \cdot \text{Factor}\; \text{Return}_{f,t})
+\text{Tilt Return}_{t} = \sum_{f=1}^{K} \text{Average Exposure}_{f} \cdot \text{Factor Return}_{f,t}
 $$
 
 $$
@@ -3307,15 +3307,15 @@ HRP splits every cluster between its two halves by their own variances and ignor
 For a cluster split into halves with covariance blocks A and D and the block B between them, M the step-up matrix that spreads the assets of the other half over those of this one (the identity for halves of equal size), 1 a vector of ones and $$\operatorname{Var}_{\text{IV}}$$ the variance of the inverse variance portfolio of a block, the formula is as follows:
 
 $$
-A_{c} = A - \gamma \cdot B \cdot D^{- 1} \cdot B'
+A_{c} = A - \gamma \cdot B \cdot D^{-1} \cdot B'
 $$
 
 $$
-A_{\text{tilde}} = (I - \gamma \cdot B \cdot D^{- 1} \cdot M')^{- 1} \cdot A_{c}
+A_{\text{tilde}} = \left(I - \gamma \cdot B \cdot D^{-1} \cdot M'\right)^{-1} \cdot A_{c}
 $$
 
 $$
-A_{\text{tilde}}^{- 1} \cdot 1 = A_{c}^{- 1} \cdot (1 - \gamma \cdot B \cdot D^{- 1} \cdot M' \cdot 1)
+A_{\text{tilde}}^{-1} \cdot 1 = A_{c}^{-1} \cdot \left(1 - \gamma \cdot B \cdot D^{-1} \cdot M' \cdot 1\right)
 $$
 
 $$
@@ -4440,7 +4440,7 @@ $$
 $$
 
 $$
-\text{Box Return} = \mu' \cdot w - \delta' \cdot \operatorname{abs}(w)
+\text{Box Return} = \mu' \cdot w - \delta' \cdot \left\lvert w\right\rvert
 $$
 
 $$
@@ -4448,11 +4448,11 @@ $$
 $$
 
 $$
-\text{where}\;\; \kappa^{2} = \text{Chi Sq Inv}(\alpha,\; n)
+\text{where}\;\; \kappa^{2} = \text{Chi Sq Inv}(\alpha, n)
 $$
 
 $$
-\text{where}\;\; \delta_{i} = \Phi_{inv}\left(\frac{1 + \alpha}{2}\right) \cdot \sqrt{\Sigma_{\mu,ii}}
+\text{where}\;\; \delta_{i} = \Phi_{\text{inv}}\left(\frac{1 + \alpha}{2}\right) \cdot \sqrt{\Sigma_{\mu,\text{ii}}}
 $$
 
 The ellipsoid gives the lowest return over the joint confidence ellipsoid of the n expected returns (Goldfarb and Iyengar, 2003), the box the lowest return when each expected return can lie anywhere in its own confidence interval (Tütüncü and Koenig, 2004). Chi Sq Inv(α, n) is the $$\alpha$$ quantile of the chi-squared distribution with n degrees of freedom and $$\text{Phi}_{\text{inv}}$$ the inverse of the standard normal distribution function.

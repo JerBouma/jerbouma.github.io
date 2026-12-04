@@ -116,19 +116,19 @@ $$f_{i , t}$$ is the factor of ticker i at t and $$R_{i , t}$$ its forward retur
 The formula is as follows:
 
 $$
-\text{IC}_{t} = \operatorname{corr}(\operatorname{Rank}(f_{i,t}),\; \operatorname{Rank}(R_{i,t}))
+\text{IC}_{t} = \operatorname{corr}\left(\text{Rank}(f_{i,t}), \text{Rank}(R_{i,t})\right)
 $$
 
 $$
-\text{Demeaned}\; \text{Return}_{i,t} = R_{i,t} - \operatorname{mean}(R_{j,t})
+\text{Demeaned Return}_{i,t} = R_{i,t} - \operatorname{mean}\left(R_{j,t}\right)
 $$
 
 $$
-w_{i,t} = \frac{f_{i,t} - \operatorname{mean}(f_{t})}{\operatorname{sum}(\operatorname{abs}(f_{j,t} - \operatorname{mean}(f_{t})))}
+w_{i,t} = \frac{f_{i,t} - \operatorname{mean}\left(f_{t}\right)}{\sum \left\lvert f_{j,t} - \operatorname{mean}\left(f_{t}\right)\right\rvert}
 $$
 
 $$
-R_{F,t} = \operatorname{sum}(w_{i,t} \cdot R_{i,t})
+R_{F,t} = \sum \left(w_{i,t} \cdot R_{i,t}\right)
 $$
 
 $$
@@ -140,7 +140,7 @@ $$
 $$
 
 $$
-\text{Period Return} = (1 + \text{Mean Return})^{\frac{1}{h}} - 1
+\text{Period Return} = (1 + \text{Mean Return})^{1/h} - 1
 $$
 
 $$
@@ -378,7 +378,7 @@ The McClellan Oscillator is the difference between a short-term and a long-term 
 The formula is as follows:
 
 $$
-\text{McClellan Oscillator} = \operatorname{EMA}(\text{Advance/Decline} \;\text{Signal},\; \text{short\_ema\_window}) - \operatorname{EMA}(\text{Advance/Decline} \;\text{Signal},\; \text{long\_ema\_window})
+\text{McClellan Oscillator} = \text{EMA}\left(\frac{\text{Advance}}{\text{Decline Signal}}, \texttt{short\_ema\_window}\right) - \text{EMA}\left(\frac{\text{Advance}}{\text{Decline Signal}}, \texttt{long\_ema\_window}\right)
 $$
 
 **Also known as:** McClellan oscillator, market breadth.
@@ -466,7 +466,7 @@ The Signal is +1 when the close rose, -1 when it fell and 0 when it was unchange
 The formula is as follows:
 
 $$
-\text{Signal} = \operatorname{sign}(\text{Close} - \operatorname{Close}(t-1))
+\text{Signal} = \operatorname{sign}\left(\text{Close} - \text{Close}_{t-1}\right)
 $$
 
 **Also known as:** advance decline ratio, market breadth.
@@ -550,7 +550,7 @@ The OBV adds the volume when the close rose, subtracts it when the close fell an
 The formula is as follows:
 
 $$
-\text{OBV} = \operatorname{OBV}(t-1) + \operatorname{sign}(\text{Close} - \operatorname{Close}(t-1)) \cdot \text{Volume}
+\text{OBV} = \text{OBV}_{t-1} + \operatorname{sign}\left(\text{Close} - \text{Close}_{t-1}\right) \cdot \text{Volume}
 $$
 
 The level of OBV has no meaning by itself, since it depends on the first date of the data; only its direction and its divergences from price matter. A rising OBV while price moves sideways is read as accumulation ahead of a breakout, a falling OBV as distribution. A single day of very high volume, such as an index rebalance or an earnings day, can move the line for a long time.
@@ -638,7 +638,7 @@ The PVT is 0 on the first date, which has no previous close.
 The formula is as follows:
 
 $$
-\text{PVT} = \operatorname{PVT}(t-1) + \frac{\text{Volume} \cdot (\text{Close} - \operatorname{Close}(t-1))}{\operatorname{Close}(t-1)}
+\text{PVT} = \text{PVT}_{t-1} + \frac{\text{Volume} \cdot (\text{Close} - \text{Close}_{t-1})}{\text{Close}_{t-1}}
 $$
 
 The level of the PVT has no meaning by itself, since it starts at 0 on the start date; only its direction and its divergences from price matter. A rising PVT confirms an uptrend carried by volume, and a PVT that fails to follow price to a new high warns that the move lacks participation. The line is in shares, so it cannot be compared across stocks.
@@ -819,7 +819,7 @@ ADL is the Accumulation/Distribution Line.
 The formula is as follows:
 
 $$
-\text{Chaikin Oscillator} = \operatorname{EMA}(\text{ADL},\; \text{short\_window}) - \operatorname{EMA}(\text{ADL},\; \text{long\_window})
+\text{Chaikin Oscillator} = \text{EMA}(\text{ADL}, \texttt{short\_window}) - \text{EMA}(\text{ADL}, \texttt{long\_window})
 $$
 
 **Also known as:** Chaikin oscillator, volume accumulation.
@@ -923,15 +923,15 @@ $$
 $$
 
 $$
-\text{CMF} = \frac{\operatorname{Sum}(\text{Money Flow Volume},\; \text{window})}{\operatorname{Sum}(\text{Volume},\; \text{window})}
+\text{CMF} = \frac{\text{Sum}(\text{Money Flow Volume}, \texttt{window})}{\text{Sum}(\text{Volume}, \texttt{window})}
 $$
 
 $$
-\text{True High} = \max(\text{High},\; \operatorname{Close}(t-1))
+\text{True High} = \max\left(\text{High}, \text{Close}_{t-1}\right)
 $$
 
 $$
-\text{True Low} = \min(\text{Low},\; \operatorname{Close}(t-1))
+\text{True Low} = \min\left(\text{Low}, \text{Close}_{t-1}\right)
 $$
 
 $$
@@ -939,7 +939,7 @@ $$
 $$
 
 $$
-\text{TMF} = \frac{\text{Wilder MA}(\text{Twiggs Money Flow Volume},\; \text{window})}{\text{Wilder MA}(\text{Volume},\; \text{window})}
+\text{TMF} = \frac{\text{Wilder MA}(\text{Twiggs Money Flow Volume}, \texttt{window})}{\text{Wilder MA}(\text{Volume}, \texttt{window})}
 $$
 
 **Also known as:** CMF, Chaikin Money Flow, TMF, Twiggs Money Flow.
@@ -1037,11 +1037,11 @@ The Ease of Movement indicator relates how far price moved (the change in the mi
 The formula is as follows:
 
 $$
-\text{Distance Moved} = \frac{\operatorname{High}(t) + \operatorname{Low}(t)}{2} - \frac{\operatorname{High}(t-1) + \operatorname{Low}(t-1)}{2}
+\text{Distance Moved} = \frac{\text{High}_{t} + \text{Low}_{t}}{2} - \frac{\text{High}_{t-1} + \text{Low}_{t-1}}{2}
 $$
 
 $$
-\text{Box Ratio} = \frac{\frac{\text{Volume}}{\text{volume\_divisor}}}{\text{High} - \text{Low}}
+\text{Box Ratio} = \frac{\frac{\text{Volume}}{\texttt{volume\_divisor}}}{\text{High} - \text{Low}}
 $$
 
 $$
@@ -1049,7 +1049,7 @@ $$
 $$
 
 $$
-\text{EMV} = \operatorname{SMA}(\text{Raw EMV},\; \text{window})
+\text{EMV} = \text{SMA}(\text{Raw EMV}, \texttt{window})
 $$
 
 **Also known as:** EMV, Ease of Movement.
@@ -1145,19 +1145,19 @@ The Negative Volume Index (NVI) moves with the close only on periods of lower vo
 The formula is as follows:
 
 $$
-\text{NVI} = \operatorname{NVI}(t-1) \cdot \left(1 + \left(\frac{\text{Close}}{\operatorname{Close}(t-1)} - 1\right)\right) \;\text{if Volume} < \operatorname{Volume}(t-1)
+\text{NVI} = \text{NVI}_{t-1} \cdot \left(1 + \left(\frac{\text{Close}}{\text{Close}_{t-1}} - 1\right)\right) \quad \text{if } \text{Volume} < \text{Volume}_{t-1}
 $$
 
 $$
-\text{NVI} = \operatorname{NVI}(t-1) \;\text{if Volume} \geq \operatorname{Volume}(t-1)
+\text{NVI} = \text{NVI}_{t-1} \quad \text{if } \text{Volume} \geq \text{Volume}_{t-1}
 $$
 
 $$
-\text{PVI} = \operatorname{PVI}(t-1) \cdot \left(1 + \left(\frac{\text{Close}}{\operatorname{Close}(t-1)} - 1\right)\right) \;\text{if Volume} > \operatorname{Volume}(t-1)
+\text{PVI} = \text{PVI}_{t-1} \cdot \left(1 + \left(\frac{\text{Close}}{\text{Close}_{t-1}} - 1\right)\right) \quad \text{if } \text{Volume} > \text{Volume}_{t-1}
 $$
 
 $$
-\text{PVI} = \operatorname{PVI}(t-1) \;\text{if Volume} \leq \operatorname{Volume}(t-1)
+\text{PVI} = \text{PVI}_{t-1} \quad \text{if } \text{Volume} \leq \text{Volume}_{t-1}
 $$
 
 **Also known as:** NVI, Negative Volume Index, PVI, Positive Volume Index, volume index.
@@ -1429,15 +1429,15 @@ HLC is High + Low + Close.
 The formula is as follows:
 
 $$
-\text{Trend} = 1 \;\text{if HLC} > \operatorname{HLC}(t-1)
+\text{Trend} = 1 \quad \text{if } \text{HLC} > \text{HLC}_{t-1}
 $$
 
 $$
-\text{Trend} = - 1 \;\text{if HLC} < \operatorname{HLC}(t-1)
+\text{Trend} = -1 \quad \text{if } \text{HLC} < \text{HLC}_{t-1}
 $$
 
 $$
-\text{Trend} = \operatorname{Trend}(t-1) \;\text{if HLC} = \operatorname{HLC}(t-1)
+\text{Trend} = \text{Trend}_{t-1} \quad \text{if } \text{HLC} = \text{HLC}_{t-1}
 $$
 
 $$
@@ -1445,23 +1445,23 @@ $$
 $$
 
 $$
-\text{CM} = \operatorname{CM}(t-1) + \text{DM if Trend} = \operatorname{Trend}(t-1)
+\text{CM} = \text{CM}_{t-1} + \text{DM} \quad \text{if } \text{Trend} = \text{Trend}_{t-1}
 $$
 
 $$
-\text{CM} = \operatorname{DM}(t-1) + \text{DM if Trend} \neq \operatorname{Trend}(t-1)
+\text{CM} = \text{DM}_{t-1} + \text{DM} \quad \text{if } \text{Trend} \neq \text{Trend}_{t-1}
 $$
 
 $$
-\text{Volume Force} = \text{Volume} \cdot \operatorname{abs}\left(\frac{2 \cdot \text{DM}}{\text{CM}} - 1\right) \cdot \text{Trend} \cdot 100
+\text{Volume Force} = \text{Volume} \cdot \left\lvert \frac{2 \cdot \text{DM}}{\text{CM}} - 1\right\rvert \cdot \text{Trend} \cdot 100
 $$
 
 $$
-\text{KVO} = \operatorname{EMA}(\text{Volume Force},\; \text{short\_window}) - \operatorname{EMA}(\text{Volume Force},\; \text{long\_window})
+\text{KVO} = \text{EMA}(\text{Volume Force}, \texttt{short\_window}) - \text{EMA}(\text{Volume Force}, \texttt{long\_window})
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{KVO},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{KVO}, \texttt{signal\_window})
 $$
 
 Klinger designed it to follow the long-term flow of money while staying sensitive to short-term reversals: the KVO crossing its signal line, or diverging from price at a new high or low, is the usual signal. Its level is in units of volume and depends on how many shares trade, so it is not comparable across tickers.
@@ -1559,7 +1559,7 @@ The Market Facilitation Index measures how far price moved per unit of volume: t
 The formula is as follows:
 
 $$
-\text{Market Facilitation Index} = \frac{\text{High} - \text{Low}}{\frac{\text{Volume}}{\text{volume\_divisor}}}
+\text{Market Facilitation Index} = \frac{\text{High} - \text{Low}}{\frac{\text{Volume}}{\texttt{volume\_divisor}}}
 $$
 
 The index depends on the price and the number of shares traded, so it is read against its own history rather than compared across tickers.
@@ -1655,27 +1655,27 @@ AD is the accumulation or distribution of the period, and the WAD starts at 0 on
 The formula is as follows:
 
 $$
-\text{True High} = \max(\text{High},\; \operatorname{Close}(t-1))
+\text{True High} = \max\left(\text{High}, \text{Close}_{t-1}\right)
 $$
 
 $$
-\text{True Low} = \min(\text{Low},\; \operatorname{Close}(t-1))
+\text{True Low} = \min\left(\text{Low}, \text{Close}_{t-1}\right)
 $$
 
 $$
-\text{AD} = \text{Close} - \text{True Low if Close} > \operatorname{Close}(t-1)
+\text{AD} = \text{Close} - \text{True Low} \quad \text{if } \text{Close} > \text{Close}_{t-1}
 $$
 
 $$
-\text{AD} = \text{Close} - \text{True High if Close} < \operatorname{Close}(t-1)
+\text{AD} = \text{Close} - \text{True High} \quad \text{if } \text{Close} < \text{Close}_{t-1}
 $$
 
 $$
-\text{AD} = 0 \;\text{if Close} = \operatorname{Close}(t-1)
+\text{AD} = 0 \quad \text{if } \text{Close} = \text{Close}_{t-1}
 $$
 
 $$
-\text{WAD} = \operatorname{WAD}(t-1) + \text{AD}
+\text{WAD} = \text{WAD}_{t-1} + \text{AD}
 $$
 
 Williams traded the divergences: price making a new high while the line does not points to distribution, price making a new low while the line holds up to accumulation. The level of the line depends on the start date; only its direction and divergences carry meaning.
@@ -1768,7 +1768,7 @@ The average covers the `window` periods before the current one.
 The formula is as follows:
 
 $$
-\text{RVOL} = \frac{\text{Volume}}{\operatorname{SMA}(\operatorname{Volume}(t-1),\; \text{window})}
+\text{RVOL} = \frac{\text{Volume}}{\text{SMA}(\text{Volume}_{t-1}, \texttt{window})}
 $$
 
 The average covers the `window` periods before the current one, so a spike does not raise its own benchmark. As a ratio it can be compared across tickers whatever the number of shares they trade.
@@ -1778,7 +1778,7 @@ The volume z-score measures the same in units of the volume's own variability: h
 The formula for the volume z-score is as follows:
 
 $$
-Z = \frac{\text{Volume} - \operatorname{SMA}(\operatorname{Volume}(t-1),\; \text{window})}{\operatorname{StdDev}(\operatorname{Volume}(t-1),\; \text{window})}
+Z = \frac{\text{Volume} - \text{SMA}(\text{Volume}_{t-1}, \texttt{window})}{\text{StdDev}(\text{Volume}_{t-1}, \texttt{window})}
 $$
 
 **Also known as:** RVOL, Relative Volume, volume ratio, volume heat map, heatmap volume, VHM, volume z-score.
@@ -1875,39 +1875,39 @@ $$
 $$
 
 $$
-\text{Volatility} = \operatorname{StdDev}\left(\ln\left(\frac{\text{Typical Price}}{\text{Typical Price}(t-1)}\right),\; 30\right)
+\text{Volatility} = \text{StdDev}\left(\ln\left(\frac{\text{Typical Price}}{\text{Typical Price}_{t-1}}\right), 30\right)
 $$
 
 $$
-\text{Cutoff} = \text{coefficient} \cdot \text{Volatility} \cdot \text{Close}
+\text{Cutoff} = \texttt{coefficient} \cdot \text{Volatility} \cdot \text{Close}
 $$
 
 $$
-\text{Average Volume} = \operatorname{SMA}(\operatorname{Volume}(t-1),\; \text{window})
+\text{Average Volume} = \text{SMA}(\text{Volume}_{t-1}, \texttt{window})
 $$
 
 $$
-\text{Capped Volume} = \min(\text{Volume},\; \text{volume\_coefficient} \cdot \text{Average Volume})
+\text{Capped Volume} = \min\left(\text{Volume}, \texttt{volume\_coefficient} \cdot \text{Average Volume}\right)
 $$
 
 $$
-\text{Change} = \text{Typical Price} - \text{Typical Price}(t-1)
+\text{Change} = \text{Typical Price} - \text{Typical Price}_{t-1}
 $$
 
 $$
-\text{Signed Volume} = \text{Capped Volume if Change} > \text{Cutoff}
+\text{Signed Volume} = \text{Capped Volume} \quad \text{if } \text{Change} > \text{Cutoff}
 $$
 
 $$
-\text{Signed Volume} = - \text{Capped Volume if Change} < - \text{Cutoff}
+\text{Signed Volume} = -\text{Capped Volume} \quad \text{if } \text{Change} < -\text{Cutoff}
 $$
 
 $$
-\text{Signed Volume} = 0 \;\text{if abs}(\text{Change}) \leq \text{Cutoff}
+\text{Signed Volume} = 0 \quad \text{if } \left\lvert \text{Change}\right\rvert \leq \text{Cutoff}
 $$
 
 $$
-\text{VFI} = \operatorname{EMA}\left(\frac{\operatorname{Sum}(\text{Signed Volume},\; \text{window})}{\text{Average Volume}},\; \text{smooth\_window}\right)
+\text{VFI} = \text{EMA}\left(\frac{\text{Sum}(\text{Signed Volume}, \texttt{window})}{\text{Average Volume}}, \texttt{smooth\_window}\right)
 $$
 
 Katsanos read a VFI above zero as a bullish flow of money and below zero as a bearish one, a crossing of zero as a change in trend and a divergence from price as an early warning. The VFI is in units of the average volume (a sum of up to `window` periods), so it is comparable across tickers.
@@ -2013,23 +2013,23 @@ $$
 $$
 
 $$
-\text{Money Flow} = \text{Close} - \frac{\text{High} + \text{Low}}{2} + \text{Typical Price} - \text{Typical Price}(t-1)
+\text{Money Flow} = \text{Close} - \frac{\text{High} + \text{Low}}{2} + \text{Typical Price} - \text{Typical Price}_{t-1}
 $$
 
 $$
-\text{Signed Volume} = \text{Volume if Money Flow} > \text{cutoff} \cdot \text{Close}
+\text{Signed Volume} = \text{Volume} \quad \text{if } \text{Money Flow} > \texttt{cutoff} \cdot \text{Close}
 $$
 
 $$
-\text{Signed Volume} = - \text{Volume if Money Flow} < - \text{cutoff} \cdot \text{Close}
+\text{Signed Volume} = -\text{Volume} \quad \text{if } \text{Money Flow} < -\texttt{cutoff} \cdot \text{Close}
 $$
 
 $$
-\text{Signed Volume} = 0 \;\text{if abs}(\text{Money Flow}) \leq \text{cutoff} \cdot \text{Close}
+\text{Signed Volume} = 0 \quad \text{if } \left\lvert \text{Money Flow}\right\rvert \leq \texttt{cutoff} \cdot \text{Close}
 $$
 
 $$
-\text{FVE} = \frac{\operatorname{Sum}(\text{Signed Volume},\; \text{window})}{\operatorname{Sum}(\text{Volume},\; \text{window})}
+\text{FVE} = \frac{\text{Sum}(\text{Signed Volume}, \texttt{window})}{\text{Sum}(\text{Volume}, \texttt{window})}
 $$
 
 A rising FVE while price moves sideways points to accumulation ahead of a breakout, a falling one to distribution. As a share of volume it lies between -1 and 1 and is comparable across tickers.
@@ -2123,11 +2123,11 @@ The Volume Zone Oscillator divides the volume into the volume of up closes and t
 The formula is as follows:
 
 $$
-\text{Signed Volume} = \operatorname{sign}(\text{Close} - \operatorname{Close}(t-1)) \cdot \text{Volume}
+\text{Signed Volume} = \operatorname{sign}\left(\text{Close} - \text{Close}_{t-1}\right) \cdot \text{Volume}
 $$
 
 $$
-\text{VZO} = \frac{\operatorname{EMA}(\text{Signed Volume},\; \text{window})}{\operatorname{EMA}(\text{Volume},\; \text{window})}
+\text{VZO} = \frac{\text{EMA}(\text{Signed Volume}, \texttt{window})}{\text{EMA}(\text{Volume}, \texttt{window})}
 $$
 
 Khalil and Steckler read it in zones: above 0.05 the trend is bullish and above 0.40 overbought (0.60 extremely), below -0.05 bearish and below -0.40 oversold (-0.60 extremely), with crossings of zero and of the 0.40 lines as signals. As a share of volume it is comparable across tickers.
@@ -2217,11 +2217,11 @@ The Price-Volume is the value traded in a period: the close times the volume. Un
 The formula is as follows:
 
 $$
-\text{Price-Volume} = \text{Close} \cdot \text{Volume}
+\text{Price} - \text{Volume} = \text{Close} \cdot \text{Volume}
 $$
 
 $$
-\text{Signed Price-Volume} = \operatorname{sign}(\text{Close} - \operatorname{Close}(t-1)) \cdot \text{Close} \cdot \text{Volume}
+\text{Signed Price} - \text{Volume} = \operatorname{sign}\left(\text{Close} - \text{Close}_{t-1}\right) \cdot \text{Close} \cdot \text{Volume}
 $$
 
 **Also known as:** PVOL, dollar volume, traded value.
@@ -2311,19 +2311,19 @@ The PVR is 1 when both the close and the volume are at least those of the period
 The formula is as follows:
 
 $$
-\text{Lower Close} = 1 \;\text{if Close} < \operatorname{Close}(t-1)
+\text{Lower Close} = 1 \quad \text{if } \text{Close} < \text{Close}_{t-1}
 $$
 
 $$
-\text{Lower Close} = 0 \;\text{if Close} \geq \operatorname{Close}(t-1)
+\text{Lower Close} = 0 \quad \text{if } \text{Close} \geq \text{Close}_{t-1}
 $$
 
 $$
-\text{Lower Volume} = 1 \;\text{if Volume} < \operatorname{Volume}(t-1)
+\text{Lower Volume} = 1 \quad \text{if } \text{Volume} < \text{Volume}_{t-1}
 $$
 
 $$
-\text{Lower Volume} = 0 \;\text{if Volume} \geq \operatorname{Volume}(t-1)
+\text{Lower Volume} = 0 \quad \text{if } \text{Volume} \geq \text{Volume}_{t-1}
 $$
 
 $$
@@ -2415,15 +2415,15 @@ The Buying Pressure is the distance of the close above the low, the Selling Pres
 The formula is as follows:
 
 $$
-\text{Relative Volume} = \frac{\text{Volume}}{\operatorname{EMA}(\text{Volume},\; \text{window})}
+\text{Relative Volume} = \frac{\text{Volume}}{\text{EMA}(\text{Volume}, \texttt{window})}
 $$
 
 $$
-\text{Buying Pressure} = \operatorname{EMA}\left(\frac{\text{Close} - \text{Low}}{\operatorname{EMA}(\text{Close} - \text{Low},\; \text{window})} \cdot \text{Relative Volume},\; \text{smooth\_window}\right)
+\text{Buying Pressure} = \text{EMA}\left(\frac{\text{Close} - \text{Low}}{\text{EMA}(\text{Close} - \text{Low}, \texttt{window})} \cdot \text{Relative Volume}, \texttt{smooth\_window}\right)
 $$
 
 $$
-\text{Selling Pressure} = \operatorname{EMA}\left(\frac{\text{High} - \text{Close}}{\operatorname{EMA}(\text{High} - \text{Close},\; \text{window})} \cdot \text{Relative Volume},\; \text{smooth\_window}\right)
+\text{Selling Pressure} = \text{EMA}\left(\frac{\text{High} - \text{Close}}{\text{EMA}(\text{High} - \text{Close}, \texttt{window})} \cdot \text{Relative Volume}, \texttt{smooth\_window}\right)
 $$
 
 Both lines are ratios around 1 (the usual pressure on the usual volume). Buying pressure above selling pressure points to accumulation, and a crossing of the two to a change in who is in control.
@@ -2520,31 +2520,31 @@ The OBV starts at 0 on the start date. The Long Run is 1 when the Fast Change is
 The formula is as follows:
 
 $$
-\text{OBV} = \operatorname{OBV}(t-1) + \operatorname{sign}(\text{Close} - \operatorname{Close}(t-1)) \cdot \text{Volume}
+\text{OBV} = \text{OBV}_{t-1} + \operatorname{sign}\left(\text{Close} - \text{Close}_{t-1}\right) \cdot \text{Volume}
 $$
 
 $$
-\text{Fast Average} = \operatorname{EMA}(\text{OBV},\; \text{short\_window})
+\text{Fast Average} = \text{EMA}(\text{OBV}, \texttt{short\_window})
 $$
 
 $$
-\text{Slow Average} = \operatorname{EMA}(\text{OBV},\; \text{long\_window})
+\text{Slow Average} = \text{EMA}(\text{OBV}, \texttt{long\_window})
 $$
 
 $$
-\text{Minimum} = \min(\text{OBV},\; \text{extreme\_window})
+\text{Minimum} = \text{Min}(\text{OBV}, \texttt{extreme\_window})
 $$
 
 $$
-\text{Maximum} = \max(\text{OBV},\; \text{extreme\_window})
+\text{Maximum} = \text{Max}(\text{OBV}, \texttt{extreme\_window})
 $$
 
 $$
-\text{Fast Change} = \text{Fast Average} - \text{Fast Average}(t - \text{run\_window})
+\text{Fast Change} = \text{Fast Average} - \text{Fast Average}_{t-\texttt{run\_window}}
 $$
 
 $$
-\text{Slow Change} = \text{Slow Average} - \text{Slow Average}(t - \text{run\_window})
+\text{Slow Change} = \text{Slow Average} - \text{Slow Average}_{t-\texttt{run\_window}}
 $$
 
 **Also known as:** AOBV, Archer OBV.
@@ -2644,7 +2644,7 @@ The closes are split into `bins` bins between the lowest and highest close, with
 The formula is as follows:
 
 $$
-\text{Bin Edge}_{k} = \min(\text{Close}) + \frac{k \cdot (\max(\text{Close}) - \min(\text{Close}))}{\text{bins}}
+\text{Bin Edge}_{k} = \text{Min}(\text{Close}) + \frac{k \cdot (\text{Max}(\text{Close}) - \text{Min}(\text{Close}))}{\texttt{bins}}
 $$
 
 Bins with a lot of volume are prices at which many positions were opened, which tend to act as support or resistance when price returns to them; the bin with the most volume is the point of control. More up than down volume in a bin suggests the positions opened there were mostly purchases.
@@ -2815,11 +2815,11 @@ The Time Segmented Volume of Worden Brothers sums the price change of each perio
 The formula is as follows:
 
 $$
-\text{TSV} = \operatorname{Sum}((\operatorname{Close}(t) - \operatorname{Close}(t-1)) \cdot \operatorname{Volume}(t),\; \text{window})
+\text{TSV} = \text{Sum}((\text{Close}_{t} - \text{Close}_{t-1}) \cdot \text{Volume}_{t}, \texttt{window})
 $$
 
 $$
-\text{Signal Line} = \operatorname{SMA}(\text{TSV},\; \text{signal\_window})
+\text{Signal Line} = \text{SMA}(\text{TSV}, \texttt{signal\_window})
 $$
 
 **Also known as:** TSV, Time Segmented Volume.
@@ -2987,11 +2987,11 @@ Angles are in degrees. The Raw Period keeps the value of the period before while
 The formula is as follows:
 
 $$
-\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \operatorname{Price}(t-1) + 2 \cdot \operatorname{Price}(t-2) + \operatorname{Price}(t-3)}{10}
+\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
 
 $$
-\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x(t-2) - 0.5769 \cdot x(t-4) - 0.0962 \cdot x(t-6)) \cdot (0.075 \cdot \operatorname{Period}(t-1) + 0.54)
+\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x_{t-2} - 0.5769 \cdot x_{t-4} - 0.0962 \cdot x_{t-6}) \cdot (0.075 \cdot \text{Period}_{t-1} + 0.54)
 $$
 
 $$
@@ -3003,43 +3003,43 @@ Q_{1} = H(\text{Detrender})
 $$
 
 $$
-I_{1} = \operatorname{Detrender}(t-3)
+I_{1} = \text{Detrender}_{t-3}
 $$
 
 $$
-I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2}(t-1)
+I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2,t-1}
 $$
 
 $$
-Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2}(t-1)
+Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2,t-1}
 $$
 
 $$
-\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2}(t-1) + Q_{2} \cdot Q_{2}(t-1)) + 0.8 \cdot \operatorname{Re}(t-1)
+\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2,t-1} + Q_{2} \cdot Q_{2,t-1}) + 0.8 \cdot \text{Re}_{t-1}
 $$
 
 $$
-\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2}(t-1) - Q_{2} \cdot I_{2}(t-1)) + 0.8 \cdot \operatorname{Im}(t-1)
+\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2,t-1} - Q_{2} \cdot I_{2,t-1}) + 0.8 \cdot \text{Im}_{t-1}
 $$
 
 $$
-\text{Raw Period} = \frac{360}{\operatorname{arctan}\left(\frac{\text{Im}}{\text{Re}}\right)}
+\text{Raw Period} = \frac{360}{\arctan\left(\frac{\text{Im}}{\text{Re}}\right)}
 $$
 
 $$
-\text{Limited Period} = \min(\max(\text{Raw Period},\; 0.67 \cdot \operatorname{Period}(t-1)),\; 1.5 \cdot \operatorname{Period}(t-1))
+\text{Limited Period} = \min\left(\max\left(\text{Raw Period}, 0.67 \cdot \text{Period}_{t-1}\right), 1.5 \cdot \text{Period}_{t-1}\right)
 $$
 
 $$
-\text{Bounded Period} = \min(\max(\text{Limited Period},\; 6),\; 50)
+\text{Bounded Period} = \min\left(\max\left(\text{Limited Period}, 6\right), 50\right)
 $$
 
 $$
-\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \operatorname{Period}(t-1)
+\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \text{Period}_{t-1}
 $$
 
 $$
-\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}(t-1)
+\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}_{t-1}
 $$
 
 **References:**
@@ -3128,11 +3128,11 @@ Angles are in degrees. The Raw Period keeps the value of the period before while
 The formula is as follows:
 
 $$
-\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \operatorname{Price}(t-1) + 2 \cdot \operatorname{Price}(t-2) + \operatorname{Price}(t-3)}{10}
+\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
 
 $$
-\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x(t-2) - 0.5769 \cdot x(t-4) - 0.0962 \cdot x(t-6)) \cdot (0.075 \cdot \operatorname{Period}(t-1) + 0.54)
+\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x_{t-2} - 0.5769 \cdot x_{t-4} - 0.0962 \cdot x_{t-6}) \cdot (0.075 \cdot \text{Period}_{t-1} + 0.54)
 $$
 
 $$
@@ -3144,67 +3144,67 @@ Q_{1} = H(\text{Detrender})
 $$
 
 $$
-I_{1} = \operatorname{Detrender}(t-3)
+I_{1} = \text{Detrender}_{t-3}
 $$
 
 $$
-I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2}(t-1)
+I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2,t-1}
 $$
 
 $$
-Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2}(t-1)
+Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2,t-1}
 $$
 
 $$
-\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2}(t-1) + Q_{2} \cdot Q_{2}(t-1)) + 0.8 \cdot \operatorname{Re}(t-1)
+\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2,t-1} + Q_{2} \cdot Q_{2,t-1}) + 0.8 \cdot \text{Re}_{t-1}
 $$
 
 $$
-\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2}(t-1) - Q_{2} \cdot I_{2}(t-1)) + 0.8 \cdot \operatorname{Im}(t-1)
+\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2,t-1} - Q_{2} \cdot I_{2,t-1}) + 0.8 \cdot \text{Im}_{t-1}
 $$
 
 $$
-\text{Raw Period} = \frac{360}{\operatorname{arctan}\left(\frac{\text{Im}}{\text{Re}}\right)}
+\text{Raw Period} = \frac{360}{\arctan\left(\frac{\text{Im}}{\text{Re}}\right)}
 $$
 
 $$
-\text{Limited Period} = \min(\max(\text{Raw Period},\; 0.67 \cdot \operatorname{Period}(t-1)),\; 1.5 \cdot \operatorname{Period}(t-1))
+\text{Limited Period} = \min\left(\max\left(\text{Raw Period}, 0.67 \cdot \text{Period}_{t-1}\right), 1.5 \cdot \text{Period}_{t-1}\right)
 $$
 
 $$
-\text{Bounded Period} = \min(\max(\text{Limited Period},\; 6),\; 50)
+\text{Bounded Period} = \min\left(\max\left(\text{Limited Period}, 6\right), 50\right)
 $$
 
 $$
-\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \operatorname{Period}(t-1)
+\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \text{Period}_{t-1}
 $$
 
 $$
-\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}(t-1)
+\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}_{t-1}
 $$
 
 $$
-N = \left\lfloor \text{Dominant Cycle Period} + 0.5 \right\rfloor
+N = \left\lfloor \text{Dominant Cycle Period} + 0.5\right\rfloor
 $$
 
 $$
-\text{Real} = \operatorname{sum}\left(i = 0 \ldots N-1,\; \sin\left(\frac{360 \cdot i}{N}\right) \cdot \operatorname{Smooth}(\text{t-i})\right)
+\text{Real} = \sum_{i=0}^{N - 1} \sin\left(\frac{360 \cdot i}{N}\right) \cdot \text{Smooth}_{t-i}
 $$
 
 $$
-\text{Imag} = \operatorname{sum}\left(i = 0 \ldots N-1,\; \cos\left(\frac{360 \cdot i}{N}\right) \cdot \operatorname{Smooth}(\text{t-i})\right)
+\text{Imag} = \sum_{i=0}^{N - 1} \cos\left(\frac{360 \cdot i}{N}\right) \cdot \text{Smooth}_{t-i}
 $$
 
 $$
-\text{Angle} = \operatorname{arctan}\left(\frac{\text{Real}}{\text{Imag}}\right)
+\text{Angle} = \arctan\left(\frac{\text{Real}}{\text{Imag}}\right)
 $$
 
 $$
-\text{Dominant Cycle Phase} = \text{Angle} + 90 + \frac{360}{\text{Dominant Cycle Period}} \;\text{if Imag} \geq 0
+\text{Dominant Cycle Phase} = \text{Angle} + 90 + \frac{360}{\text{Dominant Cycle Period}} \quad \text{if } \text{Imag} \geq 0
 $$
 
 $$
-\text{Dominant Cycle Phase} = \text{Angle} + 270 + \frac{360}{\text{Dominant Cycle Period}} \;\text{if Imag} < 0
+\text{Dominant Cycle Phase} = \text{Angle} + 270 + \frac{360}{\text{Dominant Cycle Period}} \quad \text{if } \text{Imag} < 0
 $$
 
 **References:**
@@ -3294,11 +3294,11 @@ The Period is the period of the homodyne discriminator before its last smoothing
 The formula is as follows:
 
 $$
-\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \operatorname{Price}(t-1) + 2 \cdot \operatorname{Price}(t-2) + \operatorname{Price}(t-3)}{10}
+\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
 
 $$
-\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x(t-2) - 0.5769 \cdot x(t-4) - 0.0962 \cdot x(t-6)) \cdot (0.075 \cdot \operatorname{Period}(t-1) + 0.54)
+\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x_{t-2} - 0.5769 \cdot x_{t-4} - 0.0962 \cdot x_{t-6}) \cdot (0.075 \cdot \text{Period}_{t-1} + 0.54)
 $$
 
 $$
@@ -3306,7 +3306,7 @@ $$
 $$
 
 $$
-\text{In Phase} = \operatorname{Detrender}(t-3)
+\text{In Phase} = \text{Detrender}_{t-3}
 $$
 
 $$
@@ -3397,11 +3397,11 @@ Angles are in degrees. For the Hilbert Transform SineWave, the Raw Period keeps 
 The formula for the Hilbert Transform SineWave is as follows:
 
 $$
-\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \operatorname{Price}(t-1) + 2 \cdot \operatorname{Price}(t-2) + \operatorname{Price}(t-3)}{10}
+\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
 
 $$
-\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x(t-2) - 0.5769 \cdot x(t-4) - 0.0962 \cdot x(t-6)) \cdot (0.075 \cdot \operatorname{Period}(t-1) + 0.54)
+\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x_{t-2} - 0.5769 \cdot x_{t-4} - 0.0962 \cdot x_{t-6}) \cdot (0.075 \cdot \text{Period}_{t-1} + 0.54)
 $$
 
 $$
@@ -3413,109 +3413,109 @@ Q_{1} = H(\text{Detrender})
 $$
 
 $$
-I_{1} = \operatorname{Detrender}(t-3)
+I_{1} = \text{Detrender}_{t-3}
 $$
 
 $$
-I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2}(t-1)
+I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2,t-1}
 $$
 
 $$
-Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2}(t-1)
+Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2,t-1}
 $$
 
 $$
-\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2}(t-1) + Q_{2} \cdot Q_{2}(t-1)) + 0.8 \cdot \operatorname{Re}(t-1)
+\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2,t-1} + Q_{2} \cdot Q_{2,t-1}) + 0.8 \cdot \text{Re}_{t-1}
 $$
 
 $$
-\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2}(t-1) - Q_{2} \cdot I_{2}(t-1)) + 0.8 \cdot \operatorname{Im}(t-1)
+\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2,t-1} - Q_{2} \cdot I_{2,t-1}) + 0.8 \cdot \text{Im}_{t-1}
 $$
 
 $$
-\text{Raw Period} = \frac{360}{\operatorname{arctan}\left(\frac{\text{Im}}{\text{Re}}\right)}
+\text{Raw Period} = \frac{360}{\arctan\left(\frac{\text{Im}}{\text{Re}}\right)}
 $$
 
 $$
-\text{Limited Period} = \min(\max(\text{Raw Period},\; 0.67 \cdot \operatorname{Period}(t-1)),\; 1.5 \cdot \operatorname{Period}(t-1))
+\text{Limited Period} = \min\left(\max\left(\text{Raw Period}, 0.67 \cdot \text{Period}_{t-1}\right), 1.5 \cdot \text{Period}_{t-1}\right)
 $$
 
 $$
-\text{Bounded Period} = \min(\max(\text{Limited Period},\; 6),\; 50)
+\text{Bounded Period} = \min\left(\max\left(\text{Limited Period}, 6\right), 50\right)
 $$
 
 $$
-\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \operatorname{Period}(t-1)
+\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \text{Period}_{t-1}
 $$
 
 $$
-\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}(t-1)
+\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}_{t-1}
 $$
 
 $$
-N = \left\lfloor \text{Dominant Cycle Period} + 0.5 \right\rfloor
+N = \left\lfloor \text{Dominant Cycle Period} + 0.5\right\rfloor
 $$
 
 $$
-\text{Real} = \operatorname{sum}\left(i = 0 \ldots N-1,\; \sin\left(\frac{360 \cdot i}{N}\right) \cdot \operatorname{Smooth}(\text{t-i})\right)
+\text{Real} = \sum_{i=0}^{N - 1} \sin\left(\frac{360 \cdot i}{N}\right) \cdot \text{Smooth}_{t-i}
 $$
 
 $$
-\text{Imag} = \operatorname{sum}\left(i = 0 \ldots N-1,\; \cos\left(\frac{360 \cdot i}{N}\right) \cdot \operatorname{Smooth}(\text{t-i})\right)
+\text{Imag} = \sum_{i=0}^{N - 1} \cos\left(\frac{360 \cdot i}{N}\right) \cdot \text{Smooth}_{t-i}
 $$
 
 $$
-\text{Angle} = \operatorname{arctan}\left(\frac{\text{Real}}{\text{Imag}}\right)
+\text{Angle} = \arctan\left(\frac{\text{Real}}{\text{Imag}}\right)
 $$
 
 $$
-\text{Dominant Cycle Phase} = \text{Angle} + 90 + \frac{360}{\text{Dominant Cycle Period}} \;\text{if Imag} \geq 0
+\text{Dominant Cycle Phase} = \text{Angle} + 90 + \frac{360}{\text{Dominant Cycle Period}} \quad \text{if } \text{Imag} \geq 0
 $$
 
 $$
-\text{Dominant Cycle Phase} = \text{Angle} + 270 + \frac{360}{\text{Dominant Cycle Period}} \;\text{if Imag} < 0
+\text{Dominant Cycle Phase} = \text{Angle} + 270 + \frac{360}{\text{Dominant Cycle Period}} \quad \text{if } \text{Imag} < 0
 $$
 
 $$
-\text{Sine} = \sin(\text{Dominant Cycle Phase})
+\text{Sine} = \sin\left(\text{Dominant Cycle Phase}\right)
 $$
 
 $$
-\text{Lead Sine} = \sin(\text{Dominant Cycle Phase} + 45)
+\text{Lead Sine} = \sin\left(\text{Dominant Cycle Phase} + 45\right)
 $$
 
 The formula for the MESA Sine Wave is as follows:
 
 $$
-\text{Real} = \operatorname{sum}\left(i = 0 \ldots \;\text{window} - 1,\; \sin\left(\frac{360 \cdot i}{\text{window}}\right) \cdot \operatorname{Price}(\text{t-i})\right)
+\text{Real} = \sum_{i=0}^{\texttt{window} - 1} \sin\left(\frac{360 \cdot i}{\texttt{window}}\right) \cdot \text{Price}_{t-i}
 $$
 
 $$
-\text{Imaginary} = \operatorname{sum}\left(i = 0 \ldots \;\text{window} - 1,\; \cos\left(\frac{360 \cdot i}{\text{window}}\right) \cdot \operatorname{Price}(\text{t-i})\right)
+\text{Imaginary} = \sum_{i=0}^{\texttt{window} - 1} \cos\left(\frac{360 \cdot i}{\texttt{window}}\right) \cdot \text{Price}_{t-i}
 $$
 
 $$
-\text{Angle} = \operatorname{arctan}\left(\frac{\text{Real}}{\text{Imaginary}}\right) \;\text{if abs}(\text{Imaginary}) > 0.001
+\text{Angle} = \arctan\left(\frac{\text{Real}}{\text{Imaginary}}\right) \quad \text{if } \left\lvert \text{Imaginary}\right\rvert > 0.001
 $$
 
 $$
-\text{Angle} = 90 \cdot \operatorname{sign}(\text{Real}) \;\text{if abs}(\text{Imaginary}) \leq 0.001
+\text{Angle} = 90 \cdot \operatorname{sign}\left(\text{Real}\right) \quad \text{if } \left\lvert \text{Imaginary}\right\rvert \leq 0.001
 $$
 
 $$
-\text{Phase} = \text{Angle} + 90 \;\text{if Imaginary} \geq 0
+\text{Phase} = \text{Angle} + 90 \quad \text{if } \text{Imaginary} \geq 0
 $$
 
 $$
-\text{Phase} = \text{Angle} + 270 \;\text{if Imaginary} < 0
+\text{Phase} = \text{Angle} + 270 \quad \text{if } \text{Imaginary} < 0
 $$
 
 $$
-\text{Sine} = \sin(\text{Phase})
+\text{Sine} = \sin\left(\text{Phase}\right)
 $$
 
 $$
-\text{Lead Sine} = \sin(\text{Phase} + 45)
+\text{Lead Sine} = \sin\left(\text{Phase} + 45\right)
 $$
 
 **Also known as:** HT_SINE, Hilbert Transform SineWave, sine wave, lead sine, MSW, MESA Sine Wave, MESA sinewave.
@@ -3624,15 +3624,15 @@ $$
 $$
 
 $$
-\text{Phase Change} = \text{Dominant Cycle Phase} - \text{Dominant Cycle Phase}(t-1)
+\text{Phase Change} = \text{Dominant Cycle Phase} - \text{Dominant Cycle Phase}_{t-1}
 $$
 
 $$
-\text{Distance} = \frac{\operatorname{abs}(\text{Smooth} - \text{Trendline})}{\text{Trendline}}
+\text{Distance} = \frac{\left\lvert \text{Smooth} - \text{Trendline}\right\rvert}{\text{Trendline}}
 $$
 
 $$
-\text{Trend} = 1 \;\text{if Distance} \geq 0.015
+\text{Trend} = 1 \quad \text{if } \text{Distance} \geq 0.015
 $$
 
 **References:**
@@ -3719,27 +3719,27 @@ Angles are in degrees. $$I_{1}$$ and $$Q_{1}$$ are the In Phase and Quadrature c
 The formula is as follows:
 
 $$
-\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \operatorname{Price}(t-1) + 2 \cdot \operatorname{Price}(t-2) + \operatorname{Price}(t-3)}{10}
+\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
 
 $$
-\text{Phase} = \operatorname{arctan}\left(\frac{Q_{1}}{I_{1}}\right)
+\text{Phase} = \arctan\left(\frac{Q_{1}}{I_{1}}\right)
 $$
 
 $$
-\text{Delta Phase} = \max(\operatorname{Phase}(t-1) - \text{Phase},\; 1)
+\Delta\text{Phase} = \max\left(\text{Phase}_{t-1} - \text{Phase}, 1\right)
 $$
 
 $$
-\text{Alpha} = \max\left(\frac{\text{Fast Limit}}{\text{Delta Phase}},\; \text{Slow Limit}\right)
+\text{Alpha} = \max\left(\frac{\text{Fast Limit}}{\Delta\text{Phase}}, \text{Slow Limit}\right)
 $$
 
 $$
-\text{MAMA} = \text{Alpha} \cdot \text{Price} + (1 - \text{Alpha}) \cdot \operatorname{MAMA}(t-1)
+\text{MAMA} = \text{Alpha} \cdot \text{Price} + (1 - \text{Alpha}) \cdot \text{MAMA}_{t-1}
 $$
 
 $$
-\text{FAMA} = 0.5 \cdot \text{Alpha} \cdot \text{MAMA} + (1 - 0.5 \cdot \text{Alpha}) \cdot \operatorname{FAMA}(t-1)
+\text{FAMA} = 0.5 \cdot \text{Alpha} \cdot \text{MAMA} + (1 - 0.5 \cdot \text{Alpha}) \cdot \text{FAMA}_{t-1}
 $$
 
 **Also known as:** MAMA, FAMA, MESA adaptive moving average.
@@ -3841,7 +3841,7 @@ Angles are in degrees. The filter starts with $$b_{0} = 1$$ and every other coef
 The formula is as follows:
 
 $$
-\text{Filter} = c_{0} \cdot (b_{0} \cdot \text{Price} + b_{1} \cdot \operatorname{Price}(t-1) + b_{2} \cdot \operatorname{Price}(t-2)) + a_{1} \cdot \operatorname{Filter}(t-1) + a_{2} \cdot \operatorname{Filter}(t-2)
+\text{Filter} = c_{0} \cdot (b_{0} \cdot \text{Price} + b_{1} \cdot \text{Price}_{t-1} + b_{2} \cdot \text{Price}_{t-2}) + a_{1} \cdot \text{Filter}_{t-1} + a_{2} \cdot \text{Filter}_{t-2}
 $$
 
 $$
@@ -3853,7 +3853,7 @@ $$
 $$
 
 $$
-\text{Alpha}_{2} = - \text{Beta}_{2} + \sqrt{\text{Beta}_{2}^{2} + 2 \cdot \text{Beta}_{2}}
+\text{Alpha}_{2} = -\text{Beta}_{2} + \sqrt{\text{Beta}_{2}^{2} + 2 \cdot \text{Beta}_{2}}
 $$
 
 $$
@@ -3861,51 +3861,51 @@ $$
 $$
 
 $$
-c_{0} = 1 - \frac{\text{Alpha}_{1}}{2} \;\text{if Type} = \text{High Pass}
+c_{0} = 1 - \frac{\text{Alpha}_{1}}{2} \quad \text{if } \text{Type} = \text{High Pass}
 $$
 
 $$
-b_{1} = - 1 \;\text{if Type} = \text{High Pass}
+b_{1} = -1 \quad \text{if } \text{Type} = \text{High Pass}
 $$
 
 $$
-a_{1} = 1 - \text{Alpha}_{1} \;\text{if Type} = \text{High Pass}
+a_{1} = 1 - \text{Alpha}_{1} \quad \text{if } \text{Type} = \text{High Pass}
 $$
 
 $$
-c_{0} = \left(1 - \frac{\text{Alpha}_{2}}{2}\right)^{2} \;\text{if Type} = \text{Two Pole High Pass}
+c_{0} = \left(1 - \frac{\text{Alpha}_{2}}{2}\right)^{2} \quad \text{if } \text{Type} = \text{Two Pole High Pass}
 $$
 
 $$
-b_{1} = - 2 \;\text{if Type} = \text{Two Pole High Pass}
+b_{1} = -2 \quad \text{if } \text{Type} = \text{Two Pole High Pass}
 $$
 
 $$
-b_{2} = 1 \;\text{if Type} = \text{Two Pole High Pass}
+b_{2} = 1 \quad \text{if } \text{Type} = \text{Two Pole High Pass}
 $$
 
 $$
-c_{0} = \frac{\text{Alpha}_{2}^{2}}{4} \;\text{if Type} = \text{Butterworth}
+c_{0} = \frac{\text{Alpha}_{2}^{2}}{4} \quad \text{if } \text{Type} = \text{Butterworth}
 $$
 
 $$
-b_{1} = 2 \;\text{if Type} = \text{Butterworth}
+b_{1} = 2 \quad \text{if } \text{Type} = \text{Butterworth}
 $$
 
 $$
-b_{2} = 1 \;\text{if Type} = \text{Butterworth}
+b_{2} = 1 \quad \text{if } \text{Type} = \text{Butterworth}
 $$
 
 $$
-c_{0} = \text{Alpha}_{2}^{2} \;\text{if Type} = \text{Gaussian}
+c_{0} = \text{Alpha}_{2}^{2} \quad \text{if } \text{Type} = \text{Gaussian}
 $$
 
 $$
-a_{1} = 2 \cdot (1 - \text{Alpha}_{2}) \;\text{if Type} \neq \text{High Pass}
+a_{1} = 2 \cdot (1 - \text{Alpha}_{2}) \quad \text{if } \text{Type} \neq \text{High Pass}
 $$
 
 $$
-a_{2} = - (1 - \text{Alpha}_{2})^{2} \;\text{if Type} \neq \text{High Pass}
+a_{2} = -(1 - \text{Alpha}_{2})^{2} \quad \text{if } \text{Type} \neq \text{High Pass}
 $$
 
 $$
@@ -3921,19 +3921,19 @@ $$
 $$
 
 $$
-c_{0} = \frac{1 - \text{Alpha}_{B}}{2} \;\text{if Type} = \text{Band Pass}
+c_{0} = \frac{1 - \text{Alpha}_{B}}{2} \quad \text{if } \text{Type} = \text{Band Pass}
 $$
 
 $$
-b_{2} = - 1 \;\text{if Type} = \text{Band Pass}
+b_{2} = -1 \quad \text{if } \text{Type} = \text{Band Pass}
 $$
 
 $$
-a_{1} = \text{Beta} \cdot (1 + \text{Alpha}_{B}) \;\text{if Type} = \text{Band Pass}
+a_{1} = \text{Beta} \cdot (1 + \text{Alpha}_{B}) \quad \text{if } \text{Type} = \text{Band Pass}
 $$
 
 $$
-a_{2} = - \text{Alpha}_{B} \;\text{if Type} = \text{Band Pass}
+a_{2} = -\text{Alpha}_{B} \quad \text{if } \text{Type} = \text{Band Pass}
 $$
 
 $$
@@ -4051,11 +4051,11 @@ $$
 $$
 
 $$
-\text{HP} = 0.5 \cdot (1 + \alpha) \cdot (\text{Price} - \operatorname{Price}(t-1)) + \alpha \cdot \operatorname{HP}(t-1)
+\text{HP} = 0.5 \cdot (1 + \alpha) \cdot (\text{Price} - \text{Price}_{t-1}) + \alpha \cdot \text{HP}_{t-1}
 $$
 
 $$
-a = \exp\left(- \frac{\sqrt{2} \cdot \pi}{\text{Smoothing Window}}\right)
+a = \exp\left(-\frac{\sqrt{2} \cdot \pi}{\text{Smoothing Window}}\right)
 $$
 
 $$
@@ -4067,7 +4067,7 @@ c_{2} = b
 $$
 
 $$
-c_{3} = - a^{2}
+c_{3} = -a^{2}
 $$
 
 $$
@@ -4075,15 +4075,15 @@ c_{1} = 1 - c_{2} - c_{3}
 $$
 
 $$
-\text{Filter} = \frac{c_{1} \cdot (\text{HP} + \operatorname{HP}(t-1))}{2} + c_{2} \cdot \operatorname{Filter}(t-1) + c_{3} \cdot \operatorname{Filter}(t-2)
+\text{Filter} = \frac{c_{1} \cdot (\text{HP} + \text{HP}_{t-1})}{2} + c_{2} \cdot \text{Filter}_{t-1} + c_{3} \cdot \text{Filter}_{t-2}
 $$
 
 $$
-\text{Wave} = \frac{\text{Filter} + \operatorname{Filter}(t-1) + \operatorname{Filter}(t-2)}{3}
+\text{Wave} = \frac{\text{Filter} + \text{Filter}_{t-1} + \text{Filter}_{t-2}}{3}
 $$
 
 $$
-\text{Power} = \frac{\text{Filter}^{2} + \operatorname{Filter}(t-1)^{2} + \operatorname{Filter}(t-2)^{2}}{3}
+\text{Power} = \frac{\text{Filter}^{2} + \text{Filter}_{t-1}^{2} + \text{Filter}_{t-2}^{2}}{3}
 $$
 
 $$
@@ -4174,7 +4174,7 @@ The Detrended Synthetic Price of Ehlers (1992) is the difference between an expo
 The formula is as follows:
 
 $$
-\text{Detrended Synthetic Price} = \operatorname{EMA}\left(\text{Price},\; \frac{\text{Window}}{4}\right) - \operatorname{EMA}\left(\text{Price},\; \frac{\text{Window}}{2}\right)
+\text{Detrended Synthetic Price} = \text{EMA}\left(\text{Price}, \frac{\text{Window}}{4}\right) - \text{EMA}\left(\text{Price}, \frac{\text{Window}}{2}\right)
 $$
 
 **References:**
@@ -4260,11 +4260,11 @@ The Center of Gravity Oscillator of Ehlers (2002) is the balance point of the pr
 The formula is as follows:
 
 $$
-\text{Center of Gravity} = - \frac{\operatorname{sum}(i = 0 \ldots \;\text{Window-1},\; (i + 1) \cdot \operatorname{Price}(\text{t-i}))}{\operatorname{sum}(i = 0 \ldots \;\text{Window-1},\; \operatorname{Price}(\text{t-i}))}
+\text{Center of Gravity} = -\frac{\sum_{i=0}^{\text{Window} - 1} (i + 1) \cdot \text{Price}_{t-i}}{\sum_{i=0}^{\text{Window} - 1} \text{Price}_{t-i}}
 $$
 
 $$
-\text{Trigger} = \text{Center of Gravity}(t-1)
+\text{Trigger} = \text{Center of Gravity}_{t-1}
 $$
 
 **References:**
@@ -4355,23 +4355,23 @@ The Oscillator is the Reflex, with the Reflex Sum as Sum, or the Trendflex, with
 The formula is as follows:
 
 $$
-\text{Filter} = \operatorname{SuperSmoother}\left(\text{Price},\; \frac{\text{Window}}{2}\right)
+\text{Filter} = \text{SuperSmoother}\left(\text{Price}, \frac{\text{Window}}{2}\right)
 $$
 
 $$
-\text{Slope} = \frac{\operatorname{Filter}(\text{t-Window}) - \text{Filter}}{\text{Window}}
+\text{Slope} = \frac{\text{Filter}_{t-\text{Window}} - \text{Filter}}{\text{Window}}
 $$
 
 $$
-\text{Reflex Sum} = \frac{\operatorname{sum}(k = 1 \ldots \;\text{Window},\; \text{Filter} + k \cdot \text{Slope} - \operatorname{Filter}(\text{t-k}))}{\text{Window}}
+\text{Reflex Sum} = \frac{\sum_{k=1}^{\text{Window}} (\text{Filter} + k \cdot \text{Slope} - \text{Filter}_{t-k})}{\text{Window}}
 $$
 
 $$
-\text{Trendflex Sum} = \frac{\operatorname{sum}(k = 1 \ldots \;\text{Window},\; \text{Filter} - \operatorname{Filter}(\text{t-k}))}{\text{Window}}
+\text{Trendflex Sum} = \frac{\sum_{k=1}^{\text{Window}} (\text{Filter} - \text{Filter}_{t-k})}{\text{Window}}
 $$
 
 $$
-\text{Mean Square} = 0.04 \cdot \text{Sum}^{2} + 0.96 \cdot \text{Mean Square}(t-1)
+\text{Mean Square} = 0.04 \cdot \text{Sum}^{2} + 0.96 \cdot \text{Mean Square}_{t-1}
 $$
 
 $$
@@ -4471,19 +4471,19 @@ The first seven periods (t counted from 1) use the second difference of the pric
 The formula is as follows:
 
 $$
-\text{Smooth} = \frac{\text{Price} + 2 \cdot \operatorname{Price}(t-1) + 2 \cdot \operatorname{Price}(t-2) + \operatorname{Price}(t-3)}{6}
+\text{Smooth} = \frac{\text{Price} + 2 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{6}
 $$
 
 $$
-\text{Cycle} = \left(1 - \frac{\text{Alpha}}{2}\right)^{2} \cdot (\text{Smooth} - 2 \cdot \operatorname{Smooth}(t-1) + \operatorname{Smooth}(t-2)) + 2 \cdot (1 - \text{Alpha}) \cdot \operatorname{Cycle}(t-1) - (1 - \text{Alpha})^{2} \cdot \operatorname{Cycle}(t-2)
+\text{Cycle} = \left(1 - \frac{\text{Alpha}}{2}\right)^{2} \cdot (\text{Smooth} - 2 \cdot \text{Smooth}_{t-1} + \text{Smooth}_{t-2}) + 2 \cdot (1 - \text{Alpha}) \cdot \text{Cycle}_{t-1} - (1 - \text{Alpha})^{2} \cdot \text{Cycle}_{t-2}
 $$
 
 $$
-\text{Cycle} = \frac{\text{Price} - 2 \cdot \operatorname{Price}(t-1) + \operatorname{Price}(t-2)}{4} \;\text{if}\; t \leq 7
+\text{Cycle} = \frac{\text{Price} - 2 \cdot \text{Price}_{t-1} + \text{Price}_{t-2}}{4} \quad \text{if } t \leq 7
 $$
 
 $$
-\text{Trigger} = \operatorname{Cycle}(t-1)
+\text{Trigger} = \text{Cycle}_{t-1}
 $$
 
 **Also known as:** Cyber Cycle, Ehlers Cyber Cycle, cybernetic cycle.
@@ -4576,23 +4576,23 @@ The CUSUM filter uses $$h_{t}$$ = `threshold` * $$\sigma_{t}$$, with $$\sigma_{t
 The formula is as follows:
 
 $$
-y_{t} = \ln\left(\frac{p_{t}}{p(t-1)}\right)
+y_{t} = \ln\left(\frac{p_{t}}{p_{t-1}}\right)
 $$
 
 $$
-\text{Upper Sum} = \max(0,\; \text{Upper Sum}(t-1) + y_{t})
+\text{Upper Sum} = \max\left(0, \text{Upper Sum}_{t-1} + y_{t}\right)
 $$
 
 $$
-\text{Lower Sum} = \min(0,\; \text{Lower Sum}(t-1) + y_{t})
+\text{Lower Sum} = \min\left(0, \text{Lower Sum}_{t-1} + y_{t}\right)
 $$
 
 $$
-h_{t} = \text{threshold} \cdot \sigma_{t}
+h_{t} = \texttt{threshold} \cdot \sigma_{t}
 $$
 
 $$
-z_{t} = \frac{p_{t} - \operatorname{mean}(p,\; \text{window})}{\operatorname{std}(p,\; \text{window})}
+z_{t} = \frac{p_{t} - \operatorname{mean}\left(p, \texttt{window}\right)}{\operatorname{std}\left(p, \texttt{window}\right)}
 $$
 
 Each value uses the prices up to its date only.
@@ -4687,15 +4687,15 @@ $$\sigma_{t}$$ is the EWM standard deviation of the returns with `span` up to t,
 The formula is as follows:
 
 $$
-R_{t,k} = \left(\frac{p(t + k)}{p_{t}} - 1\right) \cdot \text{Side}_{t}
+R_{t,k} = \left(\frac{p_{t+k}}{p_{t}} - 1\right) \cdot \text{Side}_{t}
 $$
 
 $$
-\text{Upper}_{t} = \text{profit\_taking} \cdot \sigma_{t}
+\text{Upper}_{t} = \texttt{profit\_taking} \cdot \sigma_{t}
 $$
 
 $$
-\text{Lower}_{t} = - \text{stop\_loss} \cdot \sigma_{t}
+\text{Lower}_{t} = -\texttt{stop\_loss} \cdot \sigma_{t}
 $$
 
 Labels look forward by construction: the label of a date describes the prices after it, up to `horizon` periods later, and is only known once a barrier is reached. The volatility of the barriers uses the returns up to the date only. Train a model on the labels with the features of the date itself and leave the labels' spans out of the test set (purging, see `get_label_uniqueness`).
@@ -4803,11 +4803,11 @@ $$x_{t}$$ is $$r_{t}$$, or $$r_{t}$$ minus the mean or median $$r_{t}$$ of the t
 The formula is as follows:
 
 $$
-r_{t} = \frac{p(t + \text{horizon})}{p_{t}} - 1
+r_{t} = \frac{p_{t+\texttt{horizon}}}{p_{t}} - 1
 $$
 
 $$
-\text{Scaled Threshold} = \text{threshold} \cdot \sigma_{t} \cdot \sqrt{\text{horizon}}
+\text{Scaled Threshold} = \texttt{threshold} \cdot \sigma_{t} \cdot \sqrt{\texttt{horizon}}
 $$
 
 Labels look forward by construction: the label of a date is the return of the `horizon` periods after it. The volatility of a scaled threshold uses the returns up to the date only. López de Prado points out that a fixed threshold ignores the volatility, so that quiet periods are labeled 0 and volatile ones rarely, which the scaled threshold and the triple-barrier labels (`get_triple_barrier_labels`) address.
@@ -4898,11 +4898,11 @@ For every L from `minimum_window` to `maximum_window` an OLS fits p(t+l) = $$b_{
 The formula is as follows:
 
 $$
-t(b_{1}) = \frac{b_{1}}{\sqrt{\frac{\frac{\text{SSR}}{L - 2}}{\operatorname{sum}(l = 0 \ldots L-1,\; (l - \operatorname{mean}(l))^{2})}}}
+t(b_{1}) = \frac{b_{1}}{\sqrt{\frac{\frac{\text{SSR}}{L - 2}}{\sum_{l=0}^{L - 1} \left(l - \operatorname{mean}\left(l\right)\right)^{2}}}}
 $$
 
 $$
-\text{Return} = \frac{p(t + \text{L\_B-1})}{p_{t}} - 1
+\text{Return} = \frac{p_{t+L_{B-1}}}{p_{t}} - 1
 $$
 
 Labels look forward by construction: the label of a date describes the prices of up to `maximum_window` periods after it.
@@ -4987,7 +4987,7 @@ $$\sigma_{t}$$ is the EWM volatility up to t (the Score is the return itself wit
 The formula is as follows:
 
 $$
-\text{Score}_{t} = \frac{\frac{p(t + \text{horizon})}{p_{t}} - 1}{\sigma_{t}}
+\text{Score}_{t} = \frac{\frac{p_{t+\texttt{horizon}}}{p_{t}} - 1}{\sigma_{t}}
 $$
 
 $$
@@ -5079,7 +5079,7 @@ $$D_{d , j}$$ is the share of the prices of part j of the `window` in price deci
 The formula is as follows:
 
 $$
-\text{Score} = \operatorname{sum}(d = 1 \ldots 10,\; \operatorname{sum}(j = 1 \ldots 10,\; W_{d,j} \cdot D_{d,j}))
+\text{Score} = \sum_{d=1}^{10} \sum_{j=1}^{10} W_{d,j} \cdot D_{d,j}
 $$
 
 Unlike the other labels, the score looks back: it uses the prices of the window up to and including the date, so a flag is known at the close of the date.
@@ -5165,7 +5165,7 @@ Open_{i,t} is 1 when label i is open on t (Start_i <= $$t \leq \text{End}_{i}$$,
 The formula is as follows:
 
 $$
-c_{t} = \operatorname{sum}(\text{Open}_{i,t})
+c_{t} = \sum \text{Open}_{i,t}
 $$
 
 $$
@@ -5251,19 +5251,19 @@ The return attribution sums run over the dates t with Start_i < $$t \leq \text{E
 The formula is as follows:
 
 $$
-r_{t} = \ln\left(\frac{p_{t}}{p(t-1)}\right)
+r_{t} = \ln\left(\frac{p_{t}}{p_{t-1}}\right)
 $$
 
 $$
-\text{Raw Weight}_{i} = \operatorname{abs}\left(\operatorname{sum}\left(\frac{r_{t}}{c_{t}}\right)\right)
+\text{Raw Weight}_{i} = \left\lvert \sum \left(\frac{r_{t}}{c_{t}}\right)\right\rvert
 $$
 
 $$
-\text{Weight}_{i} = \frac{\text{Raw Weight}_{i} \cdot N}{\operatorname{sum}(\text{Raw Weight}_{j})}
+\text{Weight}_{i} = \frac{\text{Raw Weight}_{i} \cdot N}{\sum \text{Raw Weight}_{j}}
 $$
 
 $$
-\text{Decay Weight}_{i} = \max(0,\; 1 - \text{Slope} \cdot X + \text{Slope} \cdot x_{i})
+\text{Decay Weight}_{i} = \max\left(0, 1 - \text{Slope} \cdot X + \text{Slope} \cdot x_{i}\right)
 $$
 
 The weights look forward by construction, as the spans of the labels do.
@@ -5354,7 +5354,7 @@ Long Bets_t and Short Bets_t are the bets open on t: placed on or before t and c
 The formula is as follows:
 
 $$
-\text{Budget}\; m_{t} = \frac{\text{Long Bets}_{t}}{\max(\text{Long Bets})} - \frac{\text{Short Bets}_{t}}{\max(\text{Short Bets})}
+\text{Budget m}_{t} = \frac{\text{Long Bets}_{t}}{\max\left(\text{Long Bets}\right)} - \frac{\text{Short Bets}_{t}}{\max\left(\text{Short Bets}\right)}
 $$
 
 $$
@@ -5362,11 +5362,11 @@ c_{t} = \text{Long Bets}_{t} - \text{Short Bets}_{t}
 $$
 
 $$
-\text{Reserve}\; m_{t} = \frac{F(c_{t}) - F(0)}{1 - F(0)} \;\text{if}\; c_{t} \geq 0
+\text{Reserve m}_{t} = \frac{F(c_{t}) - F(0)}{1 - F(0)} \quad \text{if } c_{t} \geq 0
 $$
 
 $$
-\text{Reserve}\; m_{t} = \frac{F(c_{t}) - F(0)}{F(0)} \;\text{if}\; c_{t} < 0
+\text{Reserve m}_{t} = \frac{F(c_{t}) - F(0)}{F(0)} \quad \text{if } c_{t} < 0
 $$
 
 $$
@@ -5374,11 +5374,11 @@ z_{i} = \frac{p - 0.5}{\sqrt{p \cdot (1 - p)}}
 $$
 
 $$
-m_{i} = \text{Side}_{i} \cdot (2 \cdot N(z_{i}) - 1) \;\text{if}\; p > 0.5
+m_{i} = \text{Side}_{i} \cdot (2 \cdot N(z_{i}) - 1) \quad \text{if } p > 0.5
 $$
 
 $$
-\text{Discrete}\; m_{t} = \text{Steps} \cdot \text{step\_size}
+\text{Discrete m}_{t} = \text{Steps} \cdot \texttt{step\_size}
 $$
 
 Where N is the standard normal distribution function. The bets come from the meta-labels: the Side is the side of a bet, the Holding Period the periods until it closes at a barrier and the Label (1 or 0) whether it made money.
@@ -5560,7 +5560,7 @@ The Positive Money Flow and Negative Money Flow are the sums of the money flow (
 The formula is as follows:
 
 $$
-\text{MFI} = 100 - \frac{100}{1 + \frac{\text{Positive Money Flow}}{\text{Negative Money Flow}}}
+\text{MFI} = 100 - \left(\frac{100}{1 + \frac{\text{Positive Money Flow}}{\text{Negative Money Flow}}}\right)
 $$
 
 **Also known as:** MFI, volume-weighted RSI.
@@ -5647,7 +5647,7 @@ The Williams %R is a momentum indicator that measures the level of the close pri
 The formula is as follows:
 
 $$
-\text{Williams}\; R = \frac{\text{Highest High} - \text{Close}}{\text{Highest High} - \text{Lowest Low}} \cdot - 100
+\text{Williams R} = \frac{\text{Highest High} - \text{Close}}{\text{Highest High} - \text{Lowest Low}} \cdot -100
 $$
 
 **Also known as:** Williams percent R, overbought oversold oscillator.
@@ -5736,11 +5736,11 @@ The Periods Since High and Periods Since Low count back from the current period 
 The formula is as follows:
 
 $$
-\text{Aroon Up} = \frac{\text{window} - \text{Periods Since High}}{\text{window}} \cdot 100
+\text{Aroon Up} = \frac{\texttt{window} - \text{Periods Since High}}{\texttt{window}} \cdot 100
 $$
 
 $$
-\text{Aroon Down} = \frac{\text{window} - \text{Periods Since Low}}{\text{window}} \cdot 100
+\text{Aroon Down} = \frac{\texttt{window} - \text{Periods Since Low}}{\texttt{window}} \cdot 100
 $$
 
 $$
@@ -5834,7 +5834,7 @@ The Commodity Channel Index is an oscillator that measures the current price lev
 The formula is as follows:
 
 $$
-\text{CCI} = \frac{\text{Typical Price} - \operatorname{SMA}(\text{Typical Price})}{\text{constant} \cdot \text{Mean Deviation}}
+\text{CCI} = \frac{\text{Typical Price} - \text{SMA}(\text{Typical Price})}{\texttt{constant} \cdot \text{Mean Deviation}}
 $$
 
 **Also known as:** CCI, cyclical trend indicator.
@@ -5925,19 +5925,19 @@ The Numerator and the Denominator smooth the body and the range with the symmetr
 The formula is as follows:
 
 $$
-\text{Numerator} = \frac{(\text{Close} - \text{Open}) + 2 \cdot (\operatorname{Close}(t-1) - \operatorname{Open}(t-1)) + 2 \cdot (\operatorname{Close}(t-2) - \operatorname{Open}(t-2)) + (\operatorname{Close}(t-3) - \operatorname{Open}(t-3))}{6}
+\text{Numerator} = \frac{(\text{Close} - \text{Open}) + 2 \cdot (\text{Close}_{t-1} - \text{Open}_{t-1}) + 2 \cdot (\text{Close}_{t-2} - \text{Open}_{t-2}) + (\text{Close}_{t-3} - \text{Open}_{t-3})}{6}
 $$
 
 $$
-\text{Denominator} = \frac{(\text{High} - \text{Low}) + 2 \cdot (\operatorname{High}(t-1) - \operatorname{Low}(t-1)) + 2 \cdot (\operatorname{High}(t-2) - \operatorname{Low}(t-2)) + (\operatorname{High}(t-3) - \operatorname{Low}(t-3))}{6}
+\text{Denominator} = \frac{(\text{High} - \text{Low}) + 2 \cdot (\text{High}_{t-1} - \text{Low}_{t-1}) + 2 \cdot (\text{High}_{t-2} - \text{Low}_{t-2}) + (\text{High}_{t-3} - \text{Low}_{t-3})}{6}
 $$
 
 $$
-\text{RVI} = \frac{\operatorname{SMA}(\text{Numerator},\; \text{window})}{\operatorname{SMA}(\text{Denominator},\; \text{window})}
+\text{RVI} = \frac{\text{SMA}(\text{Numerator}, \texttt{window})}{\text{SMA}(\text{Denominator}, \texttt{window})}
 $$
 
 $$
-\text{Signal Line} = \frac{\text{RVI} + 2 \cdot \operatorname{RVI}(t-1) + 2 \cdot \operatorname{RVI}(t-2) + \operatorname{RVI}(t-3)}{6}
+\text{Signal Line} = \frac{\text{RVI} + 2 \cdot \text{RVI}_{t-1} + 2 \cdot \text{RVI}_{t-2} + \text{RVI}_{t-3}}{6}
 $$
 
 The RVI usually lies between -1 and 1 and is positive when closes sit above opens. Crossovers of the RVI and its signal line are the usual trigger, and a divergence from price warns that a move lacks conviction. See `momentum_model.get_relative_vigor_index` for the full formula.
@@ -6024,11 +6024,11 @@ The Force Index of Elder measures the strength behind price movements: each peri
 The formula for the Force Index is as follows:
 
 $$
-\text{Raw Force Index} = (\text{Close} - \operatorname{Close}(t-1)) \cdot \text{Volume}
+\text{Raw Force Index} = (\text{Close} - \text{Close}_{t-1}) \cdot \text{Volume}
 $$
 
 $$
-\text{Force Index} = \operatorname{EMA}(\text{Raw Force Index},\; \text{window})
+\text{Force Index} = \text{EMA}(\text{Raw Force Index}, \texttt{window})
 $$
 
 The Cumulative Force Index starts on the start date.
@@ -6036,11 +6036,11 @@ The Cumulative Force Index starts on the start date.
 The formula for the Cumulative Force Index is as follows:
 
 $$
-\text{Force} = (\text{Close} - \operatorname{Close}(t-1)) \cdot \text{Volume}
+\text{Force} = (\text{Close} - \text{Close}_{t-1}) \cdot \text{Volume}
 $$
 
 $$
-\text{CFI} = \operatorname{CFI}(t-1) + \operatorname{EMA}(\text{Force},\; \text{window})
+\text{CFI} = \text{CFI}_{t-1} + \text{EMA}(\text{Force}, \texttt{window})
 $$
 
 As with On-Balance Volume, the level of the Cumulative Force Index depends on the start date and the number of shares traded; only the direction and the divergences from price carry meaning.
@@ -6143,11 +6143,11 @@ The three windows are `window_1`, `window_2` and `window_3`.
 The formula is as follows:
 
 $$
-\text{Buying Pressure} = \text{Close} - \min(\text{Low},\; \operatorname{Close}(t-1))
+\text{Buying Pressure} = \text{Close} - \min\left(\text{Low}, \text{Close}_{t-1}\right)
 $$
 
 $$
-\text{Average}_{i} = \frac{\operatorname{Sum}(\text{Buying Pressure},\; \text{window\_i})}{\operatorname{Sum}(\text{True Range},\; \text{window\_i})}
+\text{Average}_{i} = \frac{\text{Sum}(\text{Buying Pressure}, \texttt{window\_i})}{\text{Sum}(\text{True Range}, \texttt{window\_i})}
 $$
 
 $$
@@ -6244,11 +6244,11 @@ The Percentage Volume Oscillator is the Percentage Price Oscillator applied to v
 The formula is as follows:
 
 $$
-\text{PVO} = \frac{\operatorname{MA}(\text{Volume},\; \text{short\_window}) - \operatorname{MA}(\text{Volume},\; \text{long\_window})}{\operatorname{MA}(\text{Volume},\; \text{long\_window})}
+\text{PVO} = \frac{\text{MA}(\text{Volume}, \texttt{short\_window}) - \text{MA}(\text{Volume}, \texttt{long\_window})}{\text{MA}(\text{Volume}, \texttt{long\_window})}
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{PVO},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{PVO}, \texttt{signal\_window})
 $$
 
 $$
@@ -6357,11 +6357,11 @@ The Detrended Price Oscillator (DPO) is an indicator that helps identify short-t
 The formula is as follows:
 
 $$
-\text{Displacement} = \left\lfloor \frac{\text{window}}{2} \right\rfloor + 1
+\text{Displacement} = \left\lfloor \frac{\texttt{window}}{2}\right\rfloor + 1
 $$
 
 $$
-\text{DPO} = \operatorname{Close}(\text{t-Displacement}) - \operatorname{SMA}(\text{Close},\; \text{window})
+\text{DPO} = \text{Close}_{t-\text{Displacement}} - \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 **Also known as:** DPO, detrended price oscillator. Note the moving average itself is not shifted - only the close price used for the comparison is looked up further back in time; see `momentum_model.get_detrended_price_oscillator` for the full explanation.
@@ -6449,15 +6449,15 @@ The ADX is the Wilder MA (Wilder's moving average) of the DX, and the ADXR, the 
 The formula is as follows:
 
 $$
-\text{DX} = \frac{100 \cdot \operatorname{abs}(\text{Plus DI} - \text{Minus DI})}{\text{Plus DI} + \text{Minus DI}}
+\text{DX} = \frac{100 \cdot \left\lvert \text{Plus DI} - \text{Minus DI}\right\rvert}{\text{Plus DI} + \text{Minus DI}}
 $$
 
 $$
-\text{ADX} = \text{Wilder MA}(\text{DX},\; \text{window})
+\text{ADX} = \text{Wilder MA}(\text{DX}, \texttt{window})
 $$
 
 $$
-\text{ADXR} = \frac{\text{ADX} + \operatorname{ADX}(t - \text{window} + 1)}{2}
+\text{ADXR} = \frac{\text{ADX} + \text{ADX}_{t-\texttt{window}+1}}{2}
 $$
 
 The ADX measures trend strength, not direction: a reading above about 25 is usually taken as a trending market and below 20 as a range, whether prices are rising or falling. Traders combine it with the +DI and -DI lines it is built from (`get_directional_movement_index`), or with the price itself, to know the direction. With Wilder's smoothing it reacts slowly and needs a few times the window of history before its values settle. The same readings apply to the ADXR.
@@ -6560,35 +6560,35 @@ Plus DM and Minus DM are Wilder's running sums of the one-period movements over 
 The formula is as follows:
 
 $$
-\text{Up Move} = \text{High} - \operatorname{High}(t-1)
+\text{Up Move} = \text{High} - \text{High}_{t-1}
 $$
 
 $$
-\text{Down Move} = \operatorname{Low}(t-1) - \text{Low}
+\text{Down Move} = \text{Low}_{t-1} - \text{Low}
 $$
 
 $$
-\text{Plus DM}_{1} = \text{Up Move if Up Move} > \max(\text{Down Move},\; 0)
+\text{Plus DM}_{1} = \text{Up Move} \quad \text{if } \text{Up Move} > \max\left(\text{Down Move}, 0\right)
 $$
 
 $$
-\text{Plus DM}_{1} = 0 \;\text{if Up Move} \leq \max(\text{Down Move},\; 0)
+\text{Plus DM}_{1} = 0 \quad \text{if } \text{Up Move} \leq \max\left(\text{Down Move}, 0\right)
 $$
 
 $$
-\text{Minus DM}_{1} = \text{Down Move if Down Move} > \max(\text{Up Move},\; 0)
+\text{Minus DM}_{1} = \text{Down Move} \quad \text{if } \text{Down Move} > \max\left(\text{Up Move}, 0\right)
 $$
 
 $$
-\text{Minus DM}_{1} = 0 \;\text{if Down Move} \leq \max(\text{Up Move},\; 0)
+\text{Minus DM}_{1} = 0 \quad \text{if } \text{Down Move} \leq \max\left(\text{Up Move}, 0\right)
 $$
 
 $$
-\text{Plus DM} = \text{Plus DM}(t-1) - \frac{\text{Plus DM}(t-1)}{\text{window}} + \text{Plus DM}_{1}
+\text{Plus DM} = \text{Plus DM}_{t-1} - \frac{\text{Plus DM}_{t-1}}{\texttt{window}} + \text{Plus DM}_{1}
 $$
 
 $$
-\text{Minus DM} = \text{Minus DM}(t-1) - \frac{\text{Minus DM}(t-1)}{\text{window}} + \text{Minus DM}_{1}
+\text{Minus DM} = \text{Minus DM}_{t-1} - \frac{\text{Minus DM}_{t-1}}{\texttt{window}} + \text{Minus DM}_{1}
 $$
 
 $$
@@ -6600,7 +6600,7 @@ $$
 $$
 
 $$
-\text{DX} = \frac{100 \cdot \operatorname{abs}(\text{Plus DI} - \text{Minus DI})}{\text{Plus DI} + \text{Minus DI}}
+\text{DX} = \frac{100 \cdot \left\lvert \text{Plus DI} - \text{Minus DI}\right\rvert}{\text{Plus DI} + \text{Minus DI}}
 $$
 
 +DI crossing above -DI is Wilder's buy signal and crossing below it his sell signal, which he only took when the ADX showed a trend. The DX itself is jumpy; the ADX (`get_average_directional_index`) and the ADXR (the rating of `get_average_directional_index`) smooth it.
@@ -6705,11 +6705,11 @@ The CMO is bounded between -100 and 100; the Smoothed CMO uses Wilder's moving a
 The formula is as follows:
 
 $$
-\text{CMO} = \frac{100 \cdot (\operatorname{Sum}(\text{Upward Change},\; \text{window}) - \operatorname{Sum}(\text{Downward Change},\; \text{window}))}{\operatorname{Sum}(\text{Upward Change},\; \text{window}) + \operatorname{Sum}(\text{Downward Change},\; \text{window})}
+\text{CMO} = \frac{100 \cdot (\text{Sum}(\text{Upward Change}, \texttt{window}) - \text{Sum}(\text{Downward Change}, \texttt{window}))}{\text{Sum}(\text{Upward Change}, \texttt{window}) + \text{Sum}(\text{Downward Change}, \texttt{window})}
 $$
 
 $$
-\text{Smoothed CMO} = \frac{100 \cdot (\text{Wilder MA}(\text{Upward Change},\; \text{window}) - \text{Wilder MA}(\text{Downward Change},\; \text{window}))}{\text{Wilder MA}(\text{Upward Change},\; \text{window}) + \text{Wilder MA}(\text{Downward Change},\; \text{window})}
+\text{Smoothed CMO} = \frac{100 \cdot (\text{Wilder MA}(\text{Upward Change}, \texttt{window}) - \text{Wilder MA}(\text{Downward Change}, \texttt{window}))}{\text{Wilder MA}(\text{Upward Change}, \texttt{window}) + \text{Wilder MA}(\text{Downward Change}, \texttt{window})}
 $$
 
 Chande sums the changes over the window, so every change in the window counts equally and the CMO jumps when a large change leaves the window. The smoothed CMO averages the changes with Wilder's smoothing, as in the RSI, which gives TA-Lib's CMO: a smoother line that equals 2 * RSI - 100.
@@ -6805,19 +6805,19 @@ Both Leading Spans are shifted forward `base_window` periods.
 The formula is as follows:
 
 $$
-\text{Conversion Line} = \frac{\max(\text{High},\; \text{conversion\_window}) + \min(\text{Low},\; \text{conversion\_window})}{2}
+\text{Conversion Line} = \frac{\text{Max}(\text{High}, \texttt{conversion\_window}) + \text{Min}(\text{Low}, \texttt{conversion\_window})}{2}
 $$
 
 $$
-\text{Base Line} = \frac{\max(\text{High},\; \text{base\_window}) + \min(\text{Low},\; \text{base\_window})}{2}
+\text{Base Line} = \frac{\text{Max}(\text{High}, \texttt{base\_window}) + \text{Min}(\text{Low}, \texttt{base\_window})}{2}
 $$
 
 $$
-\text{Leading Span}\; A = \frac{\text{Conversion Line} + \text{Base Line}}{2}
+\text{Leading Span A} = \frac{\text{Conversion Line} + \text{Base Line}}{2}
 $$
 
 $$
-\text{Leading Span}\; B = \frac{\max(\text{High},\; \text{lead\_span\_b\_window}) + \min(\text{Low},\; \text{lead\_span\_b\_window})}{2}
+\text{Leading Span B} = \frac{\text{Max}(\text{High}, \texttt{lead\_span\_b\_window}) + \text{Min}(\text{Low}, \texttt{lead\_span\_b\_window})}{2}
 $$
 
 Price above the cloud is read as an uptrend and below it as a downtrend, with the cloud itself as support or resistance; a thick cloud is stronger support than a thin one. The leading spans are shifted forward by the base window, so the cloud value shown on a date was calculated base_window periods (26 by default) earlier from the data then available. The method returns the Conversion and Base Lines and the two Leading Spans but not the Lagging Span (the close shifted back), which would report a future close on each date.
@@ -6922,31 +6922,31 @@ K and D are the %K and %D lines. The Stochastic Oscillator uses K and D, and wit
 The formula is as follows:
 
 $$
-K = 100 \cdot \frac{\text{Close} - \text{Lowest Low}}{\text{Highest High} - \text{Lowest Low}}
+K = 100 \cdot \left(\frac{\text{Close} - \text{Lowest Low}}{\text{Highest High} - \text{Lowest Low}}\right)
 $$
 
 $$
-D = \operatorname{SMA}(K,\; \text{smooth\_window})
+D = \text{SMA}(K, \texttt{smooth\_window})
 $$
 
 $$
-\text{Slow}\; K = \operatorname{SMA}(K,\; \text{smooth\_window})
+\text{Slow K} = \text{SMA}(K, \texttt{smooth\_window})
 $$
 
 $$
-\text{Slow}\; D = \operatorname{SMA}(\text{Slow}\; K,\; \text{smooth\_window})
+\text{Slow D} = \text{SMA}(\text{Slow K}, \texttt{smooth\_window})
 $$
 
 $$
-\text{RSI} = \text{Relative Strength Index}(\text{Close},\; \text{window})
+\text{RSI} = \text{Relative Strength Index}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{RSI}\; K = \frac{100 \cdot (\text{RSI} - \text{Lowest RSI})}{\text{Highest RSI} - \text{Lowest RSI}}
+\text{RSI K} = \frac{100 \cdot (\text{RSI} - \text{Lowest RSI})}{\text{Highest RSI} - \text{Lowest RSI}}
 $$
 
 $$
-\text{RSI}\; D = \operatorname{SMA}(\text{RSI}\; K,\; \text{smooth\_window})
+\text{RSI D} = \text{SMA}(\text{RSI K}, \texttt{smooth\_window})
 $$
 
 The fast stochastic (the default) reacts to every close and gives many crossovers. The slow stochastic smooths %K once more, so its %K is the fast %D; it is the stochastic George Lane charted and the one most platforms show by default (14, 3, 3).
@@ -7070,15 +7070,15 @@ The MACD Line is the Absolute Price Oscillator (APO) and the PPO the Percentage 
 The formula is as follows:
 
 $$
-\text{MACD Line} = \operatorname{MA}(\text{Close},\; \text{short\_window}) - \operatorname{MA}(\text{Close},\; \text{long\_window})
+\text{MACD Line} = \text{MA}(\text{Close}, \texttt{short\_window}) - \text{MA}(\text{Close}, \texttt{long\_window})
 $$
 
 $$
-\text{PPO} = \frac{\operatorname{MA}(\text{Close},\; \text{short\_window}) - \operatorname{MA}(\text{Close},\; \text{long\_window})}{\operatorname{MA}(\text{Close},\; \text{long\_window})}
+\text{PPO} = \frac{\text{MA}(\text{Close}, \texttt{short\_window}) - \text{MA}(\text{Close}, \texttt{long\_window})}{\text{MA}(\text{Close}, \texttt{long\_window})}
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{MACD Line},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{MACD Line}, \texttt{signal\_window})
 $$
 
 $$
@@ -7246,55 +7246,55 @@ Each method has its own lines. The RSI divides Wilder's moving averages (Wilder 
 The formula is as follows:
 
 $$
-\text{RS} = \frac{\text{Wilder MA}(\text{Gain},\; \text{window})}{\text{Wilder MA}(\text{Loss},\; \text{window})}
+\text{RS} = \frac{\text{Wilder MA}(\text{Gain}, \texttt{window})}{\text{Wilder MA}(\text{Loss}, \texttt{window})}
 $$
 
 $$
-\text{RSI} = 100 - \frac{100}{1 + \text{RS}}
+\text{RSI} = 100 - \left(\frac{100}{1 + \text{RS}}\right)
 $$
 
 $$
-\text{Streak} = \max(\operatorname{Streak}(t-1),\; 0) + 1 \;\text{if Close} > \operatorname{Close}(t-1)
+\text{Streak} = \max\left(\text{Streak}_{t-1}, 0\right) + 1 \quad \text{if } \text{Close} > \text{Close}_{t-1}
 $$
 
 $$
-\text{Streak} = \min(\operatorname{Streak}(t-1),\; 0) - 1 \;\text{if Close} < \operatorname{Close}(t-1)
+\text{Streak} = \min\left(\text{Streak}_{t-1}, 0\right) - 1 \quad \text{if } \text{Close} < \text{Close}_{t-1}
 $$
 
 $$
-\text{Streak} = 0 \;\text{if Close} = \operatorname{Close}(t-1)
+\text{Streak} = 0 \quad \text{if } \text{Close} = \text{Close}_{t-1}
 $$
 
 $$
-\text{Return} = \frac{\text{Close}}{\operatorname{Close}(t-1)} - 1
+\text{Return} = \frac{\text{Close}}{\text{Close}_{t-1}} - 1
 $$
 
 $$
-\text{ConnorsRSI} = \frac{\operatorname{RSI}(\text{Close},\; \text{window}) + \operatorname{RSI}(\text{Streak},\; \text{streak\_window}) + 100 \cdot \text{Percent Rank}(\text{Return},\; \text{rank\_window})}{3}
+\text{ConnorsRSI} = \frac{\text{RSI}(\text{Close}, \texttt{window}) + \text{RSI}(\text{Streak}, \texttt{streak\_window}) + 100 \cdot \text{Percent Rank}(\text{Return}, \texttt{rank\_window})}{3}
 $$
 
 $$
-L_{0} = (1 - \Gamma) \cdot \text{Price} + \Gamma \cdot L_{0}(t-1)
+L_{0} = (1 - \Gamma) \cdot \text{Price} + \Gamma \cdot L_{0,t-1}
 $$
 
 $$
-L_{1} = - \Gamma \cdot L_{0} + L_{0}(t-1) + \Gamma \cdot L_{1}(t-1)
+L_{1} = -\Gamma \cdot L_{0} + L_{0,t-1} + \Gamma \cdot L_{1,t-1}
 $$
 
 $$
-L_{2} = - \Gamma \cdot L_{1} + L_{1}(t-1) + \Gamma \cdot L_{2}(t-1)
+L_{2} = -\Gamma \cdot L_{1} + L_{1,t-1} + \Gamma \cdot L_{2,t-1}
 $$
 
 $$
-L_{3} = - \Gamma \cdot L_{2} + L_{2}(t-1) + \Gamma \cdot L_{3}(t-1)
+L_{3} = -\Gamma \cdot L_{2} + L_{2,t-1} + \Gamma \cdot L_{3,t-1}
 $$
 
 $$
-\text{CU} = \operatorname{sum}(k = 1 \ldots 3,\; \max(L_{k-1} - L_{k},\; 0))
+\text{CU} = \sum_{k=1}^{3} \max\left(L_{k-1} - L_{k}, 0\right)
 $$
 
 $$
-\text{CD} = \operatorname{sum}(k = 1 \ldots 3,\; \max(L_{k} - L_{k-1},\; 0))
+\text{CD} = \sum_{k=1}^{3} \max\left(L_{k} - L_{k-1}, 0\right)
 $$
 
 $$
@@ -7302,39 +7302,39 @@ $$
 $$
 
 $$
-\text{Volatility Index} = \frac{\operatorname{StdDev}(\text{Close},\; \text{volatility\_window})}{\operatorname{SMA}(\operatorname{StdDev}(\text{Close},\; \text{volatility\_window}),\; \text{average\_window})}
+\text{Volatility Index} = \frac{\text{StdDev}(\text{Close}, \texttt{volatility\_window})}{\text{SMA}(\text{StdDev}(\text{Close}, \texttt{volatility\_window}), \texttt{average\_window})}
 $$
 
 $$
-\text{Period} = \left\lfloor \frac{\text{window}}{\text{Volatility Index}} \right\rfloor
+\text{Period} = \left\lfloor \frac{\texttt{window}}{\text{Volatility Index}}\right\rfloor
 $$
 
 $$
-\text{DMI} = \frac{100 \cdot \operatorname{Sum}(\text{Up Changes},\; \text{Period})}{\operatorname{Sum}(\text{Up Changes},\; \text{Period}) + \operatorname{Sum}(\text{Down Changes},\; \text{Period})}
+\text{DMI} = \frac{100 \cdot \text{Sum}(\text{Up Changes}, \text{Period})}{\text{Sum}(\text{Up Changes}, \text{Period}) + \text{Sum}(\text{Down Changes}, \text{Period})}
 $$
 
 $$
-\text{Intraday Gain} = \max(\text{Close} - \text{Open},\; 0)
+\text{Intraday Gain} = \max\left(\text{Close} - \text{Open}, 0\right)
 $$
 
 $$
-\text{Intraday Loss} = \max(\text{Open} - \text{Close},\; 0)
+\text{Intraday Loss} = \max\left(\text{Open} - \text{Close}, 0\right)
 $$
 
 $$
-\text{IMI} = \frac{100 \cdot \operatorname{Sum}(\text{Intraday Gain},\; \text{window})}{\operatorname{Sum}(\text{Intraday Gain},\; \text{window}) + \operatorname{Sum}(\text{Intraday Loss},\; \text{window})}
+\text{IMI} = \frac{100 \cdot \text{Sum}(\text{Intraday Gain}, \texttt{window})}{\text{Sum}(\text{Intraday Gain}, \texttt{window}) + \text{Sum}(\text{Intraday Loss}, \texttt{window})}
 $$
 
 $$
-\text{Momentum} = \text{Close} - \operatorname{Close}(t - \text{momentum\_window})
+\text{Momentum} = \text{Close} - \text{Close}_{t-\texttt{momentum\_window}}
 $$
 
 $$
-\text{Momentum RS} = \frac{\text{Wilder MA}(\max(\text{Momentum},\; 0),\; \text{window})}{\text{Wilder MA}(\max(- \text{Momentum},\; 0),\; \text{window})}
+\text{Momentum RS} = \frac{\text{Wilder MA}\left(\max\left(\text{Momentum}, 0\right), \texttt{window}\right)}{\text{Wilder MA}\left(\max\left(-\text{Momentum}, 0\right), \texttt{window}\right)}
 $$
 
 $$
-\text{RMI} = 100 - \frac{100}{1 + \text{Momentum RS}}
+\text{RMI} = 100 - \left(\frac{100}{1 + \text{Momentum RS}}\right)
 $$
 
 Readings above 70 are conventionally read as overbought and below 30 as oversold, but in a strong trend the RSI can stay above 70 or below 30 for weeks, so a crossing is not a signal on its own. Practitioners look more at divergences, a new price high with a lower RSI high, and at the 50 line as a trend filter. The value depends on the window: a shorter window swings more and reaches the extremes more often. Chande's Dynamic Momentum Index uses a 14-period base, a 5-period standard deviation and its 10-period average.
@@ -7481,15 +7481,15 @@ The SMI Ergodic Indicator, also of Blau (1995), is the True Strength Index with 
 The formula for the True Strength Index is as follows:
 
 $$
-\text{Momentum} = \text{Close} - \operatorname{Close}(t-1)
+\text{Momentum} = \text{Close} - \text{Close}_{t-1}
 $$
 
 $$
-\text{TSI} = \frac{100 \cdot \operatorname{EMA}(\operatorname{EMA}(\text{Momentum},\; \text{long\_window}),\; \text{short\_window})}{\operatorname{EMA}(\operatorname{EMA}(\operatorname{abs}(\text{Momentum}),\; \text{long\_window}),\; \text{short\_window})}
+\text{TSI} = \frac{100 \cdot \text{EMA}(\text{EMA}(\text{Momentum}, \texttt{long\_window}), \texttt{short\_window})}{\text{EMA}\left(\text{EMA}\left(\left\lvert \text{Momentum}\right\rvert, \texttt{long\_window}\right), \texttt{short\_window}\right)}
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{TSI},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{TSI}, \texttt{signal\_window})
 $$
 
 The Histogram is the SMI Ergodic Oscillator.
@@ -7497,15 +7497,15 @@ The Histogram is the SMI Ergodic Oscillator.
 The formula for the SMI Ergodic Indicator is as follows:
 
 $$
-\text{Momentum} = \text{Close} - \operatorname{Close}(t-1)
+\text{Momentum} = \text{Close} - \text{Close}_{t-1}
 $$
 
 $$
-\text{Smoothed Momentum} = \operatorname{EMA}(\operatorname{EMA}(\text{Momentum},\; \text{long\_window}),\; \text{short\_window})
+\text{Smoothed Momentum} = \text{EMA}(\text{EMA}(\text{Momentum}, \texttt{long\_window}), \texttt{short\_window})
 $$
 
 $$
-\text{Smoothed Absolute Momentum} = \operatorname{EMA}(\operatorname{EMA}(\operatorname{abs}(\text{Momentum}),\; \text{long\_window}),\; \text{short\_window})
+\text{Smoothed Absolute Momentum} = \text{EMA}\left(\text{EMA}\left(\left\lvert \text{Momentum}\right\rvert, \texttt{long\_window}\right), \texttt{short\_window}\right)
 $$
 
 $$
@@ -7513,7 +7513,7 @@ $$
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{SMI Ergodic Indicator},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{SMI Ergodic Indicator}, \texttt{signal\_window})
 $$
 
 $$
@@ -7796,7 +7796,7 @@ Qstick is the moving average of the candlestick bodies, Close - Open, over the w
 The formula is as follows:
 
 $$
-\text{Qstick} = \operatorname{SMA}(\text{Close} - \text{Open},\; \text{window})
+\text{Qstick} = \text{SMA}(\text{Close} - \text{Open}, \texttt{window})
 $$
 
 **Also known as:** Qstick, QSTICK, Q-stick.
@@ -7888,7 +7888,7 @@ $$
 $$
 
 $$
-\text{AO} = \operatorname{SMA}(\text{Median Price},\; \text{short\_window}) - \operatorname{SMA}(\text{Median Price},\; \text{long\_window})
+\text{AO} = \text{SMA}(\text{Median Price}, \texttt{short\_window}) - \text{SMA}(\text{Median Price}, \texttt{long\_window})
 $$
 
 The formula for the Accelerator/Decelerator Oscillator is as follows:
@@ -7898,11 +7898,11 @@ $$
 $$
 
 $$
-\text{AO} = \operatorname{SMA}(\text{Median Price},\; \text{short\_window}) - \operatorname{SMA}(\text{Median Price},\; \text{long\_window})
+\text{AO} = \text{SMA}(\text{Median Price}, \texttt{short\_window}) - \text{SMA}(\text{Median Price}, \texttt{long\_window})
 $$
 
 $$
-\text{AC} = \text{AO} - \operatorname{SMA}(\text{AO},\; \text{signal\_window})
+\text{AC} = \text{AO} - \text{SMA}(\text{AO}, \texttt{signal\_window})
 $$
 
 A cross of the AO above zero occurs exactly when the short-window SMA of the median price crosses above the long-window SMA, and vice versa for a cross below zero. Williams reads the AC by the colour of its bars: two rising bars in a row above zero (three below zero) are a buy signal, two falling bars below zero (three above zero) a sell signal.
@@ -8005,19 +8005,19 @@ The Vortex Indicator quantifies the presence and strength of a directional trend
 The formula is as follows:
 
 $$
-\text{VM Plus} = \operatorname{abs}(\text{High} - \operatorname{Low}(t-1))
+\text{VM Plus} = \left\lvert \text{High} - \text{Low}_{t-1}\right\rvert
 $$
 
 $$
-\text{VM Minus} = \operatorname{abs}(\text{Low} - \operatorname{High}(t-1))
+\text{VM Minus} = \left\lvert \text{Low} - \text{High}_{t-1}\right\rvert
 $$
 
 $$
-\text{VI Plus} = \frac{\operatorname{Sum}(\text{VM Plus},\; \text{window})}{\operatorname{Sum}(\text{True Range},\; \text{window})}
+\text{VI Plus} = \frac{\text{Sum}(\text{VM Plus}, \texttt{window})}{\text{Sum}(\text{True Range}, \texttt{window})}
 $$
 
 $$
-\text{VI Minus} = \frac{\operatorname{Sum}(\text{VM Minus},\; \text{window})}{\operatorname{Sum}(\text{True Range},\; \text{window})}
+\text{VI Minus} = \frac{\text{Sum}(\text{VM Minus}, \texttt{window})}{\text{Sum}(\text{True Range}, \texttt{window})}
 $$
 
 **Also known as:** VI, Vortex Indicator +/-, trend direction indicator.
@@ -8107,11 +8107,11 @@ The Elder Ray Index measures buying and selling pressure in the market relative 
 The formula is as follows:
 
 $$
-\text{Bull Power} = \text{High} - \operatorname{EMA}(\text{Close},\; \text{window})
+\text{Bull Power} = \text{High} - \text{EMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Bear Power} = \text{Low} - \operatorname{EMA}(\text{Close},\; \text{window})
+\text{Bear Power} = \text{Low} - \text{EMA}(\text{Close}, \texttt{window})
 $$
 
 **Also known as:** Elder Ray, Bull Power, Bear Power.
@@ -8205,11 +8205,11 @@ The Rate of Change is the ROC and the Momentum the change in price units.
 The formula is as follows:
 
 $$
-\text{ROC} = \frac{\text{Close}}{\operatorname{Close}(t - \text{window})} - 1
+\text{ROC} = \frac{\text{Close}}{\text{Close}_{t-\texttt{window}}} - 1
 $$
 
 $$
-\text{Momentum} = \text{Close} - \operatorname{Close}(t - \text{window})
+\text{Momentum} = \text{Close} - \text{Close}_{t-\texttt{window}}
 $$
 
 **Also known as:** ROC, Price Rate of Change, momentum, MOM, price momentum, momentum oscillator.
@@ -8304,7 +8304,7 @@ The logarithms have base 10 in the source, which cancels out in the ratio.
 The formula is as follows:
 
 $$
-\text{CHOP} = \frac{100 \cdot \log\left(\frac{\operatorname{Sum}(\text{True Range},\; \text{window})}{\max(\text{High},\; \text{window}) - \min(\text{Low},\; \text{window})}\right)}{\log(\text{window})}
+\text{CHOP} = \frac{100 \cdot \log\left(\frac{\text{Sum}(\text{True Range}, \texttt{window})}{\text{Max}(\text{High}, \texttt{window}) - \text{Min}(\text{Low}, \texttt{window})}\right)}{\log\left(\texttt{window}\right)}
 $$
 
 With the true range as the box, the net range is that of the true highs and lows, Max(High, Previous Close) and Min(Low, Previous Close), the range the summed True Ranges span, so a gap between periods counts in both the path and the net range (TA-Lib's CHOPTR).
@@ -8406,11 +8406,11 @@ The Polarized Fractal Efficiency of Hannula (1994) measures the same with the ge
 The formula for the Efficiency Ratio is as follows:
 
 $$
-\text{Change} = \operatorname{abs}(\text{Close} - \operatorname{Close}(t - \text{window}))
+\text{Change} = \left\lvert \text{Close} - \text{Close}_{t-\texttt{window}}\right\rvert
 $$
 
 $$
-\text{Volatility} = \operatorname{Sum}(\operatorname{abs}(\text{Close} - \operatorname{Close}(t-1)),\; \text{window})
+\text{Volatility} = \text{Sum}\left(\left\lvert \text{Close} - \text{Close}_{t-1}\right\rvert, \texttt{window}\right)
 $$
 
 $$
@@ -8420,15 +8420,15 @@ $$
 The formula for the Polarized Fractal Efficiency is as follows:
 
 $$
-\text{Distance} = \sqrt{(\text{Close} - \operatorname{Close}(t - \text{window}))^{2} + \text{window}^{2}}
+\text{Distance} = \sqrt{(\text{Close} - \text{Close}_{t-\texttt{window}})^{2} + \texttt{window}^{2}}
 $$
 
 $$
-\text{Path} = \operatorname{Sum}(\sqrt{(\text{Close} - \operatorname{Close}(t-1))^{2} + 1},\; \text{window})
+\text{Path} = \text{Sum}\left(\sqrt{(\text{Close} - \text{Close}_{t-1})^{2} + 1}, \texttt{window}\right)
 $$
 
 $$
-\text{PFE} = \operatorname{EMA}\left(\frac{\operatorname{sign}(\text{Close} - \operatorname{Close}(t - \text{window})) \cdot \text{Distance}}{\text{Path}},\; \text{smooth\_window}\right)
+\text{PFE} = \text{EMA}\left(\frac{\operatorname{sign}\left(\text{Close} - \text{Close}_{t-\texttt{window}}\right) \cdot \text{Distance}}{\text{Path}}, \texttt{smooth\_window}\right)
 $$
 
 **Also known as:** ER, Kaufman Efficiency Ratio, fractal efficiency, PFE, Polarized Fractal Efficiency.
@@ -8525,7 +8525,7 @@ The Vertical Horizontal Filter tells a trending market from a congested one by d
 The formula is as follows:
 
 $$
-\text{VHF} = \frac{\max(\text{Close},\; \text{window}) - \min(\text{Close},\; \text{window})}{\operatorname{Sum}(\operatorname{abs}(\operatorname{Close}(i) - \operatorname{Close}(i - 1)),\; \text{window})}
+\text{VHF} = \frac{\text{Max}(\text{Close}, \texttt{window}) - \text{Min}(\text{Close}, \texttt{window})}{\text{Sum}\left(\left\lvert \text{Close}(i) - \text{Close}(i - 1)\right\rvert, \texttt{window}\right)}
 $$
 
 **Also known as:** VHF, vertical horizontal filter.
@@ -8614,15 +8614,15 @@ ROC Window_i, SMA Window_i and Weight_i are the i-th values of `roc_windows`, `s
 The formula is as follows:
 
 $$
-\text{RCMA}_{i} = \operatorname{SMA}(\operatorname{ROC}(\text{Close},\; \text{ROC Window}_{i}),\; \text{SMA Window}_{i})
+\text{RCMA}_{i} = \text{SMA}(\text{ROC}(\text{Close}, \text{ROC Window}_{i}), \text{SMA Window}_{i})
 $$
 
 $$
-\text{KST} = \operatorname{sum}(i = 1 \ldots 4,\; \text{RCMA}_{i} \cdot \text{Weight}_{i})
+\text{KST} = \sum_{i=1}^{4} \text{RCMA}_{i} \cdot \text{Weight}_{i}
 $$
 
 $$
-\text{Signal Line} = \operatorname{SMA}(\text{KST},\; \text{signal\_window})
+\text{Signal Line} = \text{SMA}(\text{KST}, \texttt{signal\_window})
 $$
 
 Pring smooths with Simple Moving Averages; `moving_average` and `signal_moving_average` smooth the Rates of Change and the signal line with another moving average instead, as TA-Lib's KSTEXT does.
@@ -8735,11 +8735,11 @@ The Coppock Curve is a long-term momentum indicator that Edwin Coppock designed 
 The formula is as follows:
 
 $$
-\text{Coppock Curve} = \operatorname{WMA}(\operatorname{ROC}(\text{Close},\; \text{long\_roc\_window}) + \operatorname{ROC}(\text{Close},\; \text{short\_roc\_window}),\; \text{wma\_window})
+\text{Coppock Curve} = \text{WMA}(\text{ROC}(\text{Close}, \texttt{long\_roc\_window}) + \text{ROC}(\text{Close}, \texttt{short\_roc\_window}), \texttt{wma\_window})
 $$
 
 $$
-\operatorname{ROC}(\text{Close},\; n) = \frac{\operatorname{Close}(t)}{\operatorname{Close}(\text{t-n})} - 1
+\text{ROC}(\text{Close}, n) = \frac{\text{Close}_{t}}{\text{Close}_{t-n}} - 1
 $$
 
 with WMA the linearly Weighted Moving Average, so the defaults give WMA10(ROC14 + ROC11). The windows count periods of the chosen `period`: the curve as Coppock defined it is monthly, the default of daily periods applies the same windows to days, as the other technical indicators do. The classic signal is the curve turning up while below zero; Coppock did not use it for sell signals. The Rates of Change are decimals, so the curve is a weighted sum of decimal returns (0.30 where charting platforms show 30).
@@ -8841,11 +8841,11 @@ $$
 $$
 
 $$
-\text{Lowest} = \min(\text{Median Price},\; \text{window})
+\text{Lowest} = \text{Min}(\text{Median Price}, \texttt{window})
 $$
 
 $$
-\text{Highest} = \max(\text{Median Price},\; \text{window})
+\text{Highest} = \text{Max}(\text{Median Price}, \texttt{window})
 $$
 
 $$
@@ -8853,23 +8853,23 @@ $$
 $$
 
 $$
-\text{Raw Value} = 0.66 \cdot (\text{Position} - 0.5) + 0.67 \cdot \operatorname{Value}(t-1)
+\text{Raw Value} = 0.66 \cdot (\text{Position} - 0.5) + 0.67 \cdot \text{Value}_{t-1}
 $$
 
 $$
-\text{Value} = \text{Raw Value if abs}(\text{Raw Value}) \leq 0.99
+\text{Value} = \text{Raw Value} \quad \text{if } \left\lvert \text{Raw Value}\right\rvert \leq 0.99
 $$
 
 $$
-\text{Value} = 0.999 \cdot \operatorname{sign}(\text{Raw Value}) \;\text{if abs}(\text{Raw Value}) > 0.99
+\text{Value} = 0.999 \cdot \operatorname{sign}\left(\text{Raw Value}\right) \quad \text{if } \left\lvert \text{Raw Value}\right\rvert > 0.99
 $$
 
 $$
-\text{Fisher Transform} = 0.5 \cdot \ln\left(\frac{1 + \text{Value}}{1 - \text{Value}}\right) + 0.5 \cdot \text{Fisher Transform}(t-1)
+\text{Fisher Transform} = 0.5 \cdot \ln\left(\frac{1 + \text{Value}}{1 - \text{Value}}\right) + 0.5 \cdot \text{Fisher Transform}_{t-1}
 $$
 
 $$
-\text{Trigger} = \text{Fisher Transform}(t-1)
+\text{Trigger} = \text{Fisher Transform}_{t-1}
 $$
 
 Value and Fisher Transform start from 0, as in Ehlers' published formula. The transform is centred on zero and bounded by ln(1999), about -7.6 and 7.6.
@@ -8969,15 +8969,15 @@ The IFT RSI equals the hyperbolic tangent of Value_2.
 The formula is as follows:
 
 $$
-\text{Value}_{1} = 0.1 \cdot (\operatorname{RSI}(\text{Close},\; \text{rsi\_window}) - 50)
+\text{Value}_{1} = 0.1 \cdot (\text{RSI}(\text{Close}, \texttt{rsi\_window}) - 50)
 $$
 
 $$
-\text{Value}_{2} = \operatorname{WMA}(\text{Value}_{1},\; \text{wma\_window})
+\text{Value}_{2} = \text{WMA}(\text{Value}_{1}, \texttt{wma\_window})
 $$
 
 $$
-\text{IFT RSI} = \frac{\exp(2 \cdot \text{Value}_{2}) - 1}{\exp(2 \cdot \text{Value}_{2}) + 1}
+\text{IFT RSI} = \frac{\exp\left(2 \cdot \text{Value}_{2}\right) - 1}{\exp\left(2 \cdot \text{Value}_{2}\right) + 1}
 $$
 
 Ehlers uses a 5-period RSI and a 9-period weighted moving average.
@@ -9070,15 +9070,15 @@ The KDJ indicator is a stochastic oscillator, widely used in Chinese and other A
 The formula is as follows:
 
 $$
-\text{RSV} = \frac{100 \cdot (\text{Close} - \text{Lowest Low}(\text{window}))}{\text{Highest High}(\text{window}) - \text{Lowest Low}(\text{window})}
+\text{RSV} = \frac{100 \cdot (\text{Close} - \text{Lowest Low}(\texttt{window}))}{\text{Highest High}(\texttt{window}) - \text{Lowest Low}(\texttt{window})}
 $$
 
 $$
-K = \text{Wilder MA}(\text{RSV},\; \text{k\_window})
+K = \text{Wilder MA}(\text{RSV}, \texttt{k\_window})
 $$
 
 $$
-D = \text{Wilder MA}(K,\; \text{d\_window})
+D = \text{Wilder MA}(K, \texttt{d\_window})
 $$
 
 $$
@@ -9184,7 +9184,7 @@ K is the %K line.
 The formula is as follows:
 
 $$
-K = \frac{100 \cdot (\text{Close} - \text{Lowest Low}(\text{window}))}{\text{Highest High}(\text{window}) - \text{Lowest Low}(\text{window})}
+K = \frac{100 \cdot (\text{Close} - \text{Lowest Low}(\texttt{window}))}{\text{Highest High}(\texttt{window}) - \text{Lowest Low}(\texttt{window})}
 $$
 
 $$
@@ -9192,11 +9192,11 @@ $$
 $$
 
 $$
-\text{Smoothed Stochastic} = \operatorname{EMA}(\operatorname{EMA}(\text{Normalized Stochastic},\; \text{smooth\_window}),\; \text{smooth\_window})
+\text{Smoothed Stochastic} = \text{EMA}(\text{EMA}(\text{Normalized Stochastic}, \texttt{smooth\_window}), \texttt{smooth\_window})
 $$
 
 $$
-\text{PSO} = \frac{\exp(\text{Smoothed Stochastic}) - 1}{\exp(\text{Smoothed Stochastic}) + 1}
+\text{PSO} = \frac{\exp\left(\text{Smoothed Stochastic}\right) - 1}{\exp\left(\text{Smoothed Stochastic}\right) + 1}
 $$
 
 Leibfarth uses an 8-period stochastic and a smoothing of 5 periods (the square root of 25).
@@ -9290,19 +9290,19 @@ The Stochastic Momentum Index of Blau (1993) measures where the close sits relat
 The formula is as follows:
 
 $$
-\text{Distance} = \text{Close} - \frac{\text{Highest High}(\text{window}) + \text{Lowest Low}(\text{window})}{2}
+\text{Distance} = \text{Close} - \frac{\text{Highest High}(\texttt{window}) + \text{Lowest Low}(\texttt{window})}{2}
 $$
 
 $$
-\text{Range} = \text{Highest High}(\text{window}) - \text{Lowest Low}(\text{window})
+\text{Range} = \text{Highest High}(\texttt{window}) - \text{Lowest Low}(\texttt{window})
 $$
 
 $$
-\text{SMI} = \frac{100 \cdot \operatorname{EMA}(\operatorname{EMA}(\text{Distance},\; \text{long\_window}),\; \text{short\_window})}{0.5 \cdot \operatorname{EMA}(\operatorname{EMA}(\text{Range},\; \text{long\_window}),\; \text{short\_window})}
+\text{SMI} = \frac{100 \cdot \text{EMA}(\text{EMA}(\text{Distance}, \texttt{long\_window}), \texttt{short\_window})}{0.5 \cdot \text{EMA}(\text{EMA}(\text{Range}, \texttt{long\_window}), \texttt{short\_window})}
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{SMI},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{SMI}, \texttt{signal\_window})
 $$
 
 Blau uses a 13-period range, smoothed over 25 and then 2 periods.
@@ -9400,23 +9400,23 @@ The Schaff Trend Cycle of Schaff (2002, 2008) applies a smoothed stochastic twic
 The formula is as follows:
 
 $$
-\text{MACD} = \operatorname{EMA}(\text{Close},\; \text{short\_window}) - \operatorname{EMA}(\text{Close},\; \text{long\_window})
+\text{MACD} = \text{EMA}(\text{Close}, \texttt{short\_window}) - \text{EMA}(\text{Close}, \texttt{long\_window})
 $$
 
 $$
-\text{Fraction}_{1} = \frac{100 \cdot (\text{MACD} - \min(\text{MACD},\; \text{cycle\_window}))}{\max(\text{MACD},\; \text{cycle\_window}) - \min(\text{MACD},\; \text{cycle\_window})}
+\text{Fraction}_{1} = \frac{100 \cdot (\text{MACD} - \text{Min}(\text{MACD}, \texttt{cycle\_window}))}{\text{Max}(\text{MACD}, \texttt{cycle\_window}) - \text{Min}(\text{MACD}, \texttt{cycle\_window})}
 $$
 
 $$
-\text{PF} = \operatorname{PF}(t-1) + \text{factor} \cdot (\text{Fraction}_{1} - \operatorname{PF}(t-1))
+\text{PF} = \text{PF}_{t-1} + \texttt{factor} \cdot (\text{Fraction}_{1} - \text{PF}_{t-1})
 $$
 
 $$
-\text{Fraction}_{2} = \frac{100 \cdot (\text{PF} - \min(\text{PF},\; \text{cycle\_window}))}{\max(\text{PF},\; \text{cycle\_window}) - \min(\text{PF},\; \text{cycle\_window})}
+\text{Fraction}_{2} = \frac{100 \cdot (\text{PF} - \text{Min}(\text{PF}, \texttt{cycle\_window}))}{\text{Max}(\text{PF}, \texttt{cycle\_window}) - \text{Min}(\text{PF}, \texttt{cycle\_window})}
 $$
 
 $$
-\text{STC} = \operatorname{STC}(t-1) + \text{factor} \cdot (\text{Fraction}_{2} - \operatorname{STC}(t-1))
+\text{STC} = \text{STC}_{t-1} + \texttt{factor} \cdot (\text{Fraction}_{2} - \text{STC}_{t-1})
 $$
 
 A fraction over a window without a range keeps its previous value and each smoothing starts on its first input, as in Schaff (2008). Schaff uses 23, 50 and 10 with a factor of 0.5.
@@ -9535,11 +9535,11 @@ $$
 $$
 
 $$
-\text{ESA} = \operatorname{EMA}(\text{Typical Price},\; \text{channel\_window})
+\text{ESA} = \text{EMA}(\text{Typical Price}, \texttt{channel\_window})
 $$
 
 $$
-D = \operatorname{EMA}(\operatorname{abs}(\text{Typical Price} - \text{ESA}),\; \text{channel\_window})
+D = \text{EMA}\left(\left\lvert \text{Typical Price} - \text{ESA}\right\rvert, \texttt{channel\_window}\right)
 $$
 
 $$
@@ -9547,11 +9547,11 @@ $$
 $$
 
 $$
-\text{WaveTrend} = \operatorname{EMA}(\text{CI},\; \text{average\_window})
+\text{WaveTrend} = \text{EMA}(\text{CI}, \texttt{average\_window})
 $$
 
 $$
-\text{Signal Line} = \operatorname{SMA}(\text{WaveTrend},\; \text{signal\_window})
+\text{Signal Line} = \text{SMA}(\text{WaveTrend}, \texttt{signal\_window})
 $$
 
 LazyBear's parameters are 10, 21 and 4.
@@ -9650,11 +9650,11 @@ The Derivative Oscillator of Constance Brown (1994) smooths the Relative Strengt
 The formula is as follows:
 
 $$
-\text{Double Smoothed RSI} = \operatorname{EMA}(\operatorname{EMA}(\operatorname{RSI}(\text{Close},\; \text{window}),\; \text{first\_window}),\; \text{second\_window})
+\text{Double Smoothed RSI} = \text{EMA}(\text{EMA}(\text{RSI}(\text{Close}, \texttt{window}), \texttt{first\_window}), \texttt{second\_window})
 $$
 
 $$
-\text{Derivative Oscillator} = \text{Double Smoothed RSI} - \operatorname{SMA}(\text{Double Smoothed RSI},\; \text{signal\_window})
+\text{Derivative Oscillator} = \text{Double Smoothed RSI} - \text{SMA}(\text{Double Smoothed RSI}, \texttt{signal\_window})
 $$
 
 Brown uses a 14-period RSI, smoothed over 5 and then 3 periods, and a 9-period signal.
@@ -9750,47 +9750,47 @@ R takes the first of its three cases that holds. The Accumulative Swing Index is
 The formula is as follows:
 
 $$
-A = \operatorname{abs}(\text{High} - \operatorname{Close}(t-1))
+A = \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert
 $$
 
 $$
-B = \operatorname{abs}(\text{Low} - \operatorname{Close}(t-1))
+B = \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert
 $$
 
 $$
-C = \operatorname{abs}(\text{High} - \text{Low})
+C = \left\lvert \text{High} - \text{Low}\right\rvert
 $$
 
 $$
-D = \operatorname{abs}(\operatorname{Close}(t-1) - \operatorname{Open}(t-1))
+D = \left\lvert \text{Close}_{t-1} - \text{Open}_{t-1}\right\rvert
 $$
 
 $$
-R = A - 0.5 \cdot B + 0.25 \cdot D \;\text{if}\; A \geq \max(B,\; C)
+R = A - 0.5 \cdot B + 0.25 \cdot D \quad \text{if } A \geq \max\left(B, C\right)
 $$
 
 $$
-R = B - 0.5 \cdot A + 0.25 \cdot D \;\text{if}\; B \geq C
+R = B - 0.5 \cdot A + 0.25 \cdot D \quad \text{if } B \geq C
 $$
 
 $$
-R = C + 0.25 \cdot D \;\text{if}\; C > B
+R = C + 0.25 \cdot D \quad \text{if } C > B
 $$
 
 $$
-K = \max(A,\; B)
+K = \max\left(A, B\right)
 $$
 
 $$
-N = (\text{Close} - \operatorname{Close}(t-1)) + 0.5 \cdot (\text{Close} - \text{Open}) + 0.25 \cdot (\operatorname{Close}(t-1) - \operatorname{Open}(t-1))
+N = (\text{Close} - \text{Close}_{t-1}) + 0.5 \cdot (\text{Close} - \text{Open}) + 0.25 \cdot (\text{Close}_{t-1} - \text{Open}_{t-1})
 $$
 
 $$
-\text{Swing Index} = 50 \cdot \frac{N}{R} \cdot \frac{K}{\text{limit\_move}}
+\text{Swing Index} = 50 \cdot \left(\frac{N}{R}\right) \cdot \left(\frac{K}{\texttt{limit\_move}}\right)
 $$
 
 $$
-\text{Accumulative Swing Index} = \text{Accumulative Swing Index}(t-1) + \text{Swing Index}
+\text{Accumulative Swing Index} = \text{Accumulative Swing Index}_{t-1} + \text{Swing Index}
 $$
 
 The limit move is the largest move a futures contract may make in one period. A stock has none, so `limit_move` is a scale in price units: the Swing Index stays within -100 and 100 only for moves within it, and only the shape of the ASI, not its level, carries meaning.
@@ -9887,23 +9887,23 @@ QQE is a trailing line: it is the Long Line while the RSI Moving Average stays a
 The formula is as follows:
 
 $$
-\text{RSI Moving Average} = \operatorname{EMA}(\operatorname{RSI}(\text{Close},\; \text{window}),\; \text{smooth\_window})
+\text{RSI Moving Average} = \text{EMA}(\text{RSI}(\text{Close}, \texttt{window}), \texttt{smooth\_window})
 $$
 
 $$
-\text{Average Move} = \operatorname{EMA}(\operatorname{EMA}(\operatorname{abs}(\text{RSI Moving Average} - \text{RSI Moving Average}(t-1)),\; 2 \cdot \text{window} - 1),\; 2 \cdot \text{window} - 1)
+\text{Average Move} = \text{EMA}\left(\text{EMA}\left(\left\lvert \text{RSI Moving Average} - \text{RSI Moving Average}_{t-1}\right\rvert, 2 \cdot \texttt{window} - 1\right), 2 \cdot \texttt{window} - 1\right)
 $$
 
 $$
-\text{Distance} = \text{multiplier} \cdot \text{Average Move}
+\text{Distance} = \texttt{multiplier} \cdot \text{Average Move}
 $$
 
 $$
-\text{Long Line} = \max(\operatorname{QQE}(t-1),\; \text{RSI Moving Average} - \text{Distance})
+\text{Long Line} = \max\left(\text{QQE}_{t-1}, \text{RSI Moving Average} - \text{Distance}\right)
 $$
 
 $$
-\text{Short Line} = \min(\operatorname{QQE}(t-1),\; \text{RSI Moving Average} + \text{Distance})
+\text{Short Line} = \min\left(\text{QQE}_{t-1}, \text{RSI Moving Average} + \text{Distance}\right)
 $$
 
 The EMA over 2 * window - 1 periods has the smoothing constant 1 / window of Wilder's average. The common parameters are 14, 5 and 4.236.
@@ -10000,11 +10000,11 @@ The Price Zone Oscillator of Khalil and Steckler (2011) counts each close as pos
 The formula is as follows:
 
 $$
-\text{Signed Close} = \operatorname{sign}(\operatorname{Close}(t) - \operatorname{Close}(t-1)) \cdot \operatorname{Close}(t)
+\text{Signed Close} = \operatorname{sign}\left(\text{Close}_{t} - \text{Close}_{t-1}\right) \cdot \text{Close}_{t}
 $$
 
 $$
-\text{PZO} = \frac{100 \cdot \operatorname{EMA}(\text{Signed Close},\; \text{window})}{\operatorname{EMA}(\text{Close},\; \text{window})}
+\text{PZO} = \frac{100 \cdot \text{EMA}(\text{Signed Close}, \texttt{window})}{\text{EMA}(\text{Close}, \texttt{window})}
 $$
 
 Both EMAs run over the periods with a change, so they start on the same period.
@@ -10095,15 +10095,15 @@ The Inertia is the end point of the least-squares line of the RVI over `window` 
 The formula is as follows:
 
 $$
-\text{RVI} = \text{Relative Volatility Index}(\text{Close},\; \text{rvi\_window},\; \text{std\_window})
+\text{RVI} = \text{Relative Volatility Index}(\text{Close}, \texttt{rvi\_window}, \texttt{std\_window})
 $$
 
 $$
-\text{Refined RVI} = \frac{\operatorname{RVI}(\text{High}) + \operatorname{RVI}(\text{Low})}{2}
+\text{Refined RVI} = \frac{\text{RVI}(\text{High}) + \text{RVI}(\text{Low})}{2}
 $$
 
 $$
-\text{Inertia} = \text{Linear Regression}(\text{RVI},\; \text{window})
+\text{Inertia} = \text{Linear Regression}(\text{RVI}, \texttt{window})
 $$
 
 with the RVI of `get_relative_volatility_index` (Wilder's smoothing of the standard deviation on up and down periods) and the linear regression of `get_linear_regression`.
@@ -10201,7 +10201,7 @@ The Bias, or deviation rate, is a standard indicator on Asian trading platforms.
 The formula is as follows:
 
 $$
-\text{Bias} = \frac{\text{Close}}{\operatorname{MA}(\text{Close},\; \text{window})} - 1
+\text{Bias} = \frac{\text{Close}}{\text{MA}(\text{Close}, \texttt{window})} - 1
 $$
 
 with MA the Simple Moving Average by default.
@@ -10296,11 +10296,11 @@ AR (popularity) compares how far the price rose above the open with how far it f
 The formula is as follows:
 
 $$
-\text{AR} = \frac{100 \cdot \operatorname{Sum}(\text{High} - \text{Open},\; \text{window})}{\operatorname{Sum}(\text{Open} - \text{Low},\; \text{window})}
+\text{AR} = \frac{100 \cdot \text{Sum}(\text{High} - \text{Open}, \texttt{window})}{\text{Sum}(\text{Open} - \text{Low}, \texttt{window})}
 $$
 
 $$
-\text{BR} = \frac{100 \cdot \operatorname{Sum}(\max(\text{High} - \operatorname{Close}(t-1),\; 0),\; \text{window})}{\operatorname{Sum}(\max(\operatorname{Close}(t-1) - \text{Low},\; 0),\; \text{window})}
+\text{BR} = \frac{100 \cdot \text{Sum}(\text{Max}(\text{High} - \text{Close}_{t-1}, 0), \texttt{window})}{\text{Sum}(\text{Max}(\text{Close}_{t-1} - \text{Low}, 0), \texttt{window})}
 $$
 
 **Also known as:** BRAR, AR and BR, popularity and willingness indicators, sentiment indicator.
@@ -10387,7 +10387,7 @@ The Pretty Good Oscillator of Mark Johnson measures the distance of the close fr
 The formula is as follows:
 
 $$
-\text{PGO} = \frac{\text{Close} - \operatorname{SMA}(\text{Close},\; \text{window})}{\operatorname{EMA}(\operatorname{ATR}(\text{window}),\; \text{window})}
+\text{PGO} = \frac{\text{Close} - \text{SMA}(\text{Close}, \texttt{window})}{\text{EMA}(\text{ATR}(\texttt{window}), \texttt{window})}
 $$
 
 with ATR Wilder's Average True Range and the EMA seeded with a simple average.
@@ -10477,15 +10477,15 @@ The Psychological Line is the percentage of the last `window` periods that close
 The formula is as follows:
 
 $$
-\text{Up} = 1 \;\text{if Close} > \operatorname{Close}(t-1)
+\text{Up} = 1 \quad \text{if } \text{Close} > \text{Close}_{t-1}
 $$
 
 $$
-\text{Up} = 0 \;\text{if Close} \leq \operatorname{Close}(t-1)
+\text{Up} = 0 \quad \text{if } \text{Close} \leq \text{Close}_{t-1}
 $$
 
 $$
-\text{PSL} = \frac{100 \cdot \operatorname{Sum}(\text{Up},\; \text{window})}{\text{window}}
+\text{PSL} = \frac{100 \cdot \text{Sum}(\text{Up}, \texttt{window})}{\texttt{window}}
 $$
 
 or in the open-based form, 100 × Count(Close > Open, window) / window.
@@ -10575,7 +10575,7 @@ Volatility-Based Momentum is the change in the close over `window` periods in un
 The formula is as follows:
 
 $$
-\text{VBM} = \frac{\operatorname{Close}(t) - \operatorname{Close}(t - \text{window})}{\operatorname{ATR}(\text{atr\_window})}
+\text{VBM} = \frac{\text{Close}_{t} - \text{Close}_{t-\texttt{window}}}{\text{ATR}(\texttt{atr\_window})}
 $$
 
 with ATR Wilder's Average True Range.
@@ -10668,19 +10668,19 @@ The Long Run is 1 when the Short Change is positive and the Long Change is not z
 The formula is as follows:
 
 $$
-\text{Short MA} = \operatorname{MA}(\text{Close},\; \text{short\_window})
+\text{Short MA} = \text{MA}(\text{Close}, \texttt{short\_window})
 $$
 
 $$
-\text{Long MA} = \operatorname{MA}(\text{Close},\; \text{long\_window})
+\text{Long MA} = \text{MA}(\text{Close}, \texttt{long\_window})
 $$
 
 $$
-\text{Short Change} = \text{Short MA} - \text{Short MA}(t - \text{lookback})
+\text{Short Change} = \text{Short MA} - \text{Short MA}_{t-\texttt{lookback}}
 $$
 
 $$
-\text{Long Change} = \text{Long MA} - \text{Long MA}(t - \text{lookback})
+\text{Long Change} = \text{Long MA} - \text{Long MA}_{t-\texttt{lookback}}
 $$
 
 with MA the exponential moving average by default.
@@ -10777,15 +10777,15 @@ The Average Midpoint covers the `window` periods before the current one.
 The formula is as follows:
 
 $$
-\text{Average Midpoint} = \frac{\operatorname{sum}\left(i = 1 \ldots \;\text{window},\; \frac{\operatorname{High}(\text{t-i}) + \operatorname{Low}(\text{t-i})}{2}\right)}{\text{window}}
+\text{Average Midpoint} = \frac{\sum_{i=1}^{\texttt{window}} \frac{\text{High}_{t-i} + \text{Low}_{t-i}}{2}}{\texttt{window}}
 $$
 
 $$
-\text{TTM Trend} = 1 \;\text{if Close} > \text{Average Midpoint}
+\text{TTM Trend} = 1 \quad \text{if } \text{Close} > \text{Average Midpoint}
 $$
 
 $$
-\text{TTM Trend} = - 1 \;\text{if Close} \leq \text{Average Midpoint}
+\text{TTM Trend} = -1 \quad \text{if } \text{Close} \leq \text{Average Midpoint}
 $$
 
 **Also known as:** TTM Trend, TTM_TRND.
@@ -10872,7 +10872,7 @@ The correlation runs over the last `window` periods, i from `window` - 1 (the ol
 The formula is as follows:
 
 $$
-\text{CTI} = \operatorname{corr}(\operatorname{Close}(\text{t-i}),\; \text{window} - 1 - i)
+\text{CTI} = \operatorname{corr}\left(\text{Close}_{t-i}, \texttt{window} - 1 - i\right)
 $$
 
 **Also known as:** CTI, correlation trend, Ehlers correlation trend indicator.
@@ -10962,7 +10962,7 @@ $$b_{0}$$ and $$b_{1}$$ are the intercept and slope of the least-squares line ov
 The formula is as follows:
 
 $$
-\text{Time Series Forecast} = b_{0} + b_{1} \cdot \text{window}
+\text{Time Series Forecast} = b_{0} + b_{1} \cdot \texttt{window}
 $$
 
 $$
@@ -11061,11 +11061,11 @@ Slope High and Slope Low are the least-squares slopes of the highs and of the lo
 The formula is as follows:
 
 $$
-\text{Upper Band} = \max(\operatorname{High}(\text{t-i}) + i \cdot \text{Slope High})
+\text{Upper Band} = \max\left(\text{High}_{t-i} + i \cdot \text{Slope High}\right)
 $$
 
 $$
-\text{Lower Band} = \min(\operatorname{Low}(\text{t-i}) + i \cdot \text{Slope Low})
+\text{Lower Band} = \min\left(\text{Low}_{t-i} + i \cdot \text{Slope Low}\right)
 $$
 
 $$
@@ -11160,15 +11160,15 @@ The Trend Detection Index tells a trending market from a consolidating one. It c
 The formula is as follows:
 
 $$
-\text{Momentum} = \operatorname{Close}(t) - \operatorname{Close}(t - \text{window})
+\text{Momentum} = \text{Close}_{t} - \text{Close}_{t-\texttt{window}}
 $$
 
 $$
-\text{Direction Indicator} = \operatorname{Sum}(\text{Momentum},\; \text{window})
+\text{Direction Indicator} = \text{Sum}(\text{Momentum}, \texttt{window})
 $$
 
 $$
-\text{TDI} = \operatorname{abs}(\text{Direction Indicator}) - (\operatorname{Sum}(\operatorname{abs}(\text{Momentum}),\; \text{multiple} \cdot \text{window}) - \operatorname{Sum}(\operatorname{abs}(\text{Momentum}),\; \text{window}))
+\text{TDI} = \left\lvert \text{Direction Indicator}\right\rvert - \left(\text{Sum}\left(\left\lvert \text{Momentum}\right\rvert, \texttt{multiple} \cdot \texttt{window}\right) - \text{Sum}\left(\left\lvert \text{Momentum}\right\rvert, \texttt{window}\right)\right)
 $$
 
 Pee buys when both the TDI and the Direction Indicator are positive, and sells when the TDI is positive and the Direction Indicator negative. A negative TDI says to stay out, or to trade the range. Both are in price units, so they compare over time but not across stocks with different prices.
@@ -11264,35 +11264,35 @@ The DVI is a smooth oscillator between 0 and 1 that combines two rankings over t
 The formula is as follows:
 
 $$
-\text{Return} = \frac{\text{Close}}{\operatorname{SMA}(\text{Close},\; 3)} - 1
+\text{Return} = \frac{\text{Close}}{\text{SMA}(\text{Close}, 3)} - 1
 $$
 
 $$
-\text{Magnitude} = \operatorname{SMA}\left(\frac{\operatorname{SMA}(\text{Return},\; 5) + \frac{\operatorname{SMA}(\text{Return},\; 100)}{10}}{2},\; 5\right)
+\text{Magnitude} = \text{SMA}\left(\frac{\text{SMA}(\text{Return}, 5) + \frac{\text{SMA}(\text{Return}, 100)}{10}}{2}, 5\right)
 $$
 
 $$
-\text{Direction} = 1 \;\text{if Close} > \operatorname{Close}(t-1)
+\text{Direction} = 1 \quad \text{if } \text{Close} > \text{Close}_{t-1}
 $$
 
 $$
-\text{Direction} = - 1 \;\text{if Close} \leq \operatorname{Close}(t-1)
+\text{Direction} = -1 \quad \text{if } \text{Close} \leq \text{Close}_{t-1}
 $$
 
 $$
-\text{Stretch} = \operatorname{SMA}\left(\frac{\operatorname{Sum}(\text{Direction},\; 10) + \frac{\operatorname{Sum}(\text{Direction},\; 100)}{10}}{2},\; 2\right)
+\text{Stretch} = \text{SMA}\left(\frac{\text{Sum}(\text{Direction}, 10) + \frac{\text{Sum}(\text{Direction}, 100)}{10}}{2}, 2\right)
 $$
 
 $$
-\text{DVI Magnitude} = \text{Percent Rank}(\text{Magnitude},\; \text{window})
+\text{DVI Magnitude} = \text{Percent Rank}(\text{Magnitude}, \texttt{window})
 $$
 
 $$
-\text{DVI Stretch} = \text{Percent Rank}(\text{Stretch},\; \text{window})
+\text{DVI Stretch} = \text{Percent Rank}(\text{Stretch}, \texttt{window})
 $$
 
 $$
-\text{DVI} = \text{magnitude\_weight} \cdot \text{DVI Magnitude} + (1 - \text{magnitude\_weight}) \cdot \text{DVI Stretch}
+\text{DVI} = \texttt{magnitude\_weight} \cdot \text{DVI Magnitude} + (1 - \texttt{magnitude\_weight}) \cdot \text{DVI Stretch}
 $$
 
 The Percent Rank is the share of the previous `window` values that are lower than the latest one, as in `get_percent_rank`. A DVI above 0.5 marks a price stretched upwards relative to the past year and one below 0.5 a price stretched downwards. Varadi uses it for short-term mean reversion: buy below 0.5 and sell above it, preferably in the direction of the longer trend.
@@ -11392,15 +11392,15 @@ $$\text{ATR}_{k}$$ is the average True Range over the last k periods, and the ma
 The formula is as follows:
 
 $$
-\text{ATR}_{k} = \operatorname{SMA}(\text{True Range},\; k)
+\text{ATR}_{k} = \text{SMA}(\text{True Range}, k)
 $$
 
 $$
-\text{RWI High} = \max\left(\frac{\text{High} - \operatorname{Low}(\text{t-k})}{\text{ATR}_{k} \cdot \sqrt{k}}\right)
+\text{RWI High} = \max\left(\frac{\text{High} - \text{Low}_{t-k}}{\text{ATR}_{k} \cdot \sqrt{k}}\right)
 $$
 
 $$
-\text{RWI Low} = \max\left(\frac{\operatorname{High}(\text{t-k}) - \text{Low}}{\text{ATR}_{k} \cdot \sqrt{k}}\right)
+\text{RWI Low} = \max\left(\frac{\text{High}_{t-k} - \text{Low}}{\text{ATR}_{k} \cdot \sqrt{k}}\right)
 $$
 
 **Also known as:** RWI, Random Walk Index.
@@ -11489,19 +11489,19 @@ The Impulse is 1 when both the EMA Change and the Histogram Change are positive,
 The formula is as follows:
 
 $$
-\text{EMA} = \operatorname{EMA}(\text{Close},\; \text{window})
+\text{EMA} = \text{EMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Histogram} = \text{MACD Histogram}(\text{Close},\; \text{short\_window},\; \text{long\_window},\; \text{signal\_window})
+\text{Histogram} = \text{MACD Histogram}(\text{Close}, \texttt{short\_window}, \texttt{long\_window}, \texttt{signal\_window})
 $$
 
 $$
-\text{EMA Change} = \text{EMA} - \operatorname{EMA}(t-1)
+\text{EMA Change} = \text{EMA} - \text{EMA}_{t-1}
 $$
 
 $$
-\text{Histogram Change} = \text{Histogram} - \operatorname{Histogram}(t-1)
+\text{Histogram Change} = \text{Histogram} - \text{Histogram}_{t-1}
 $$
 
 **Also known as:** Elder Impulse System, Impulse System, Elder bars, impulse bars.
@@ -11589,15 +11589,15 @@ The Trend Intensity Index of Pee (2002) looks at the distance of each close to a
 The formula is as follows:
 
 $$
-\text{Deviation} = \text{Close} - \operatorname{SMA}(\text{Close},\; \text{window})
+\text{Deviation} = \text{Close} - \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Positive Sum} = \operatorname{Sum}(\max(\text{Deviation},\; 0),\; \text{deviation\_window})
+\text{Positive Sum} = \text{Sum}\left(\max\left(\text{Deviation}, 0\right), \texttt{deviation\_window}\right)
 $$
 
 $$
-\text{Negative Sum} = \operatorname{Sum}(\max(- \text{Deviation},\; 0),\; \text{deviation\_window})
+\text{Negative Sum} = \text{Sum}\left(\max\left(-\text{Deviation}, 0\right), \texttt{deviation\_window}\right)
 $$
 
 $$
@@ -11605,7 +11605,7 @@ $$
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{TII},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{TII}, \texttt{signal\_window})
 $$
 
 **Also known as:** TII, Trend Intensity Index.
@@ -11768,27 +11768,27 @@ Each method has its own lines, named after its average. The EMA, the Wilder Smoo
 The formula is as follows:
 
 $$
-\text{SMA} = \frac{\operatorname{Sum}(\text{Close},\; \text{window})}{\text{window}}
+\text{SMA} = \frac{\text{Sum}(\text{Close}, \texttt{window})}{\texttt{window}}
 $$
 
 $$
-\text{EMA} = (\text{Close} - \operatorname{EMA}(t-1)) \cdot \frac{2}{1 + \text{window}} + \operatorname{EMA}(t-1)
+\text{EMA} = (\text{Close} - \text{EMA}_{t-1}) \cdot \left(\frac{2}{1 + \texttt{window}}\right) + \text{EMA}_{t-1}
 $$
 
 $$
-\text{DEMA} = 2 \cdot \operatorname{EMA}(\text{Close},\; \text{window}) - \operatorname{EMA}(\operatorname{EMA}(\text{Close},\; \text{window}),\; \text{window})
+\text{DEMA} = 2 \cdot \text{EMA}(\text{Close}, \texttt{window}) - \text{EMA}(\text{EMA}(\text{Close}, \texttt{window}), \texttt{window})
 $$
 
 $$
-\text{EMA}_{1} = \operatorname{EMA}(\text{Close},\; \text{window})
+\text{EMA}_{1} = \text{EMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{EMA}_{2} = \operatorname{EMA}(\text{EMA}_{1},\; \text{window})
+\text{EMA}_{2} = \text{EMA}(\text{EMA}_{1}, \texttt{window})
 $$
 
 $$
-\text{EMA}_{3} = \operatorname{EMA}(\text{EMA}_{2},\; \text{window})
+\text{EMA}_{3} = \text{EMA}(\text{EMA}_{2}, \texttt{window})
 $$
 
 $$
@@ -11796,47 +11796,47 @@ $$
 $$
 
 $$
-\text{Lag} = \left\lfloor \frac{\text{window} - 1}{2} \right\rfloor
+\text{Lag} = \left\lfloor \frac{\texttt{window} - 1}{2}\right\rfloor
 $$
 
 $$
-\text{ZLEMA} = \operatorname{EMA}(2 \cdot \text{Close} - \operatorname{Close}(\text{t-Lag}),\; \text{window})
+\text{ZLEMA} = \text{EMA}(2 \cdot \text{Close} - \text{Close}_{t-\text{Lag}}, \texttt{window})
 $$
 
 $$
-\text{RMA} = \operatorname{RMA}(t-1) + \frac{\text{Close} - \operatorname{RMA}(t-1)}{\text{window}}
+\text{RMA} = \text{RMA}_{t-1} + \frac{\text{Close} - \text{RMA}_{t-1}}{\texttt{window}}
 $$
 
 $$
-\text{TMA} = \operatorname{SMA}(\operatorname{SMA}(\text{Close},\; \text{Length}_{1}),\; \text{Length}_{2})
+\text{TMA} = \text{SMA}(\text{SMA}(\text{Close}, \text{Length}_{1}), \text{Length}_{2})
 $$
 
 $$
-\text{WMA} = \frac{\operatorname{sum}(i = 1 \ldots \;\text{window},\; i \cdot \text{Price}_{i})}{\operatorname{sum}(i = 1 \ldots \;\text{window},\; i)}
+\text{WMA} = \frac{\sum_{i=1}^{\texttt{window}} i \cdot \text{Price}_{i}}{\sum_{i=1}^{\texttt{window}} i}
 $$
 
 $$
-\text{HMA} = \operatorname{WMA}\left(2 \cdot \operatorname{WMA}\left(\text{Close},\; \frac{\text{window}}{2}\right) - \operatorname{WMA}(\text{Close},\; \text{window}),\; \sqrt{\text{window}}\right)
+\text{HMA} = \text{WMA}\left(2 \cdot \text{WMA}\left(\text{Close}, \frac{\texttt{window}}{2}\right) - \text{WMA}(\text{Close}, \texttt{window}), \sqrt{\texttt{window}}\right)
 $$
 
 $$
-\text{SINWMA} = \frac{\operatorname{sum}\left(i = 1 \ldots \;\text{window},\; \sin\left(\frac{i \cdot \pi}{\text{window} + 1}\right) \cdot \text{Price}_{i}\right)}{\operatorname{sum}\left(i = 1 \ldots \;\text{window},\; \sin\left(\frac{i \cdot \pi}{\text{window} + 1}\right)\right)}
+\text{SINWMA} = \frac{\sum_{i=1}^{\texttt{window}} \sin\left(\frac{i \cdot \pi}{\texttt{window} + 1}\right) \cdot \text{Price}_{i}}{\sum_{i=1}^{\texttt{window}} \sin\left(\frac{i \cdot \pi}{\texttt{window} + 1}\right)}
 $$
 
 $$
-\text{FWMA} = \frac{\operatorname{sum}(i = 1 \ldots \;\text{window},\; \text{Fibonacci}_{i} \cdot \text{Price}_{i})}{\operatorname{sum}(i = 1 \ldots \;\text{window},\; \text{Fibonacci}_{i})}
+\text{FWMA} = \frac{\sum_{i=1}^{\texttt{window}} \text{Fibonacci}_{i} \cdot \text{Price}_{i}}{\sum_{i=1}^{\texttt{window}} \text{Fibonacci}_{i}}
 $$
 
 $$
-\text{PWMA} = \frac{\operatorname{sum}(i = 0 \ldots \;\text{window} - 1,\; \text{Binomial}_{i} \cdot \text{Price}_{i})}{\operatorname{sum}(i = 0 \ldots \;\text{window} - 1,\; \text{Binomial}_{i})}
+\text{PWMA} = \frac{\sum_{i=0}^{\texttt{window} - 1} \text{Binomial}_{i} \cdot \text{Price}_{i}}{\sum_{i=0}^{\texttt{window} - 1} \text{Binomial}_{i}}
 $$
 
 $$
-\text{Change} = \operatorname{abs}(\text{Close} - \operatorname{Close}(t - \text{window}))
+\text{Change} = \left\lvert \text{Close} - \text{Close}_{t-\texttt{window}}\right\rvert
 $$
 
 $$
-\text{Volatility} = \operatorname{Sum}(\operatorname{abs}(\text{Close} - \operatorname{Close}(t-1)),\; \text{window})
+\text{Volatility} = \text{Sum}\left(\left\lvert \text{Close} - \text{Close}_{t-1}\right\rvert, \texttt{window}\right)
 $$
 
 $$
@@ -11844,11 +11844,11 @@ $$
 $$
 
 $$
-\text{Fastest SC} = \frac{2}{\text{short\_window} + 1}
+\text{Fastest SC} = \frac{2}{\texttt{short\_window} + 1}
 $$
 
 $$
-\text{Slowest SC} = \frac{2}{\text{long\_window} + 1}
+\text{Slowest SC} = \frac{2}{\texttt{long\_window} + 1}
 $$
 
 $$
@@ -11856,11 +11856,11 @@ $$
 $$
 
 $$
-\text{KAMA} = \operatorname{KAMA}(t-1) + \text{SC} \cdot (\text{Close} - \operatorname{KAMA}(t-1))
+\text{KAMA} = \text{KAMA}_{t-1} + \text{SC} \cdot (\text{Close} - \text{KAMA}_{t-1})
 $$
 
 $$
-c_{1} = - a^{3}
+c_{1} = -a^{3}
 $$
 
 $$
@@ -11868,7 +11868,7 @@ c_{2} = 3 \cdot a^{2} + 3 \cdot a^{3}
 $$
 
 $$
-c_{3} = - 6 \cdot a^{2} - 3 \cdot a - 3 \cdot a^{3}
+c_{3} = -6 \cdot a^{2} - 3 \cdot a - 3 \cdot a^{3}
 $$
 
 $$
@@ -11880,43 +11880,43 @@ T_{3} = c_{1} \cdot E_{6} + c_{2} \cdot E_{5} + c_{3} \cdot E_{4} + c_{4} \cdot 
 $$
 
 $$
-m = \left\lfloor \text{offset} \cdot (\text{window} - 1) \right\rfloor
+m = \left\lfloor \texttt{offset} \cdot (\texttt{window} - 1)\right\rfloor
 $$
 
 $$
-s = \frac{\text{window}}{\text{sigma}}
+s = \frac{\texttt{window}}{\texttt{sigma}}
 $$
 
 $$
-\text{ALMA} = \frac{\operatorname{sum}\left(i = 0 \ldots \;\text{window} - 1,\; \exp\left(- \frac{(i - m)^{2}}{2 \cdot s^{2}}\right) \cdot \text{Price}_{i}\right)}{\operatorname{sum}\left(i = 0 \ldots \;\text{window} - 1,\; \exp\left(- \frac{(i - m)^{2}}{2 \cdot s^{2}}\right)\right)}
+\text{ALMA} = \frac{\sum_{i=0}^{\texttt{window} - 1} \exp\left(-\frac{(i - m)^{2}}{2 \cdot s^{2}}\right) \cdot \text{Price}_{i}}{\sum_{i=0}^{\texttt{window} - 1} \exp\left(-\frac{(i - m)^{2}}{2 \cdot s^{2}}\right)}
 $$
 
 $$
-\text{VWMA} = \frac{\operatorname{Sum}(\text{Close} \cdot \text{Volume},\; \text{window})}{\operatorname{Sum}(\text{Volume},\; \text{window})}
+\text{VWMA} = \frac{\text{Sum}(\text{Close} \cdot \text{Volume}, \texttt{window})}{\text{Sum}(\text{Volume}, \texttt{window})}
 $$
 
 $$
-\text{MD} = \operatorname{MD}(t-1) + \frac{\text{Close} - \operatorname{MD}(t-1)}{\text{constant} \cdot \text{window} \cdot \left(\frac{\text{Close}}{\operatorname{MD}(t-1)}\right)^{4}}
+\text{MD} = \text{MD}_{t-1} + \frac{\text{Close} - \text{MD}_{t-1}}{\texttt{constant} \cdot \texttt{window} \cdot \left(\frac{\text{Close}}{\text{MD}_{t-1}}\right)^{4}}
 $$
 
 $$
-\text{Gains} = \operatorname{Sum}(\max(\text{Close} - \operatorname{Close}(t-1),\; 0),\; \text{cmo\_window})
+\text{Gains} = \text{Sum}\left(\max\left(\text{Close} - \text{Close}_{t-1}, 0\right), \texttt{cmo\_window}\right)
 $$
 
 $$
-\text{Losses} = \operatorname{Sum}(\max(\operatorname{Close}(t-1) - \text{Close},\; 0),\; \text{cmo\_window})
+\text{Losses} = \text{Sum}\left(\max\left(\text{Close}_{t-1} - \text{Close}, 0\right), \texttt{cmo\_window}\right)
 $$
 
 $$
-\text{Absolute CMO} = \frac{\operatorname{abs}(\text{Gains} - \text{Losses})}{\text{Gains} + \text{Losses}}
+\text{Absolute CMO} = \frac{\left\lvert \text{Gains} - \text{Losses}\right\rvert}{\text{Gains} + \text{Losses}}
 $$
 
 $$
-\text{VIDYA Alpha} = \frac{2}{\text{window} + 1}
+\text{VIDYA Alpha} = \frac{2}{\texttt{window} + 1}
 $$
 
 $$
-\text{VIDYA} = \text{VIDYA Alpha} \cdot \text{Absolute CMO} \cdot \text{Close} + (1 - \text{VIDYA Alpha} \cdot \text{Absolute CMO}) \cdot \operatorname{VIDYA}(t-1)
+\text{VIDYA} = \text{VIDYA Alpha} \cdot \text{Absolute CMO} \cdot \text{Close} + (1 - \text{VIDYA Alpha} \cdot \text{Absolute CMO}) \cdot \text{VIDYA}_{t-1}
 $$
 
 $$
@@ -11924,39 +11924,39 @@ $$
 $$
 
 $$
-N_{1} = \frac{\max\left(\text{High},\; \frac{\text{window}}{2}\right) - \min\left(\text{Low},\; \frac{\text{window}}{2}\right)}{\frac{\text{window}}{2}}
+N_{1} = \frac{\text{Max}\left(\text{High}, \frac{\texttt{window}}{2}\right) - \text{Min}\left(\text{Low}, \frac{\texttt{window}}{2}\right)}{\frac{\texttt{window}}{2}}
 $$
 
 $$
-N_{2} = N_{1}\left(t - \frac{\text{window}}{2}\right)
+N_{2} = N_{1,t-\frac{\texttt{window}}{2}}
 $$
 
 $$
-N_{3} = \frac{\max(\text{High},\; \text{window}) - \min(\text{Low},\; \text{window})}{\text{window}}
+N_{3} = \frac{\text{Max}(\text{High}, \texttt{window}) - \text{Min}(\text{Low}, \texttt{window})}{\texttt{window}}
 $$
 
 $$
-D = \frac{\log(N_{1} + N_{2}) - \log(N_{3})}{\log(2)}
+D = \frac{\log\left(N_{1} + N_{2}\right) - \log\left(N_{3}\right)}{\log\left(2\right)}
 $$
 
 $$
-\text{FRAMA Alpha} = \exp(- 4.6 \cdot (D - 1))
+\text{FRAMA Alpha} = \exp\left(-4.6 \cdot (D - 1)\right)
 $$
 
 $$
-\text{FRAMA} = \text{FRAMA Alpha} \cdot \text{Median Price} + (1 - \text{FRAMA Alpha}) \cdot \operatorname{FRAMA}(t-1)
+\text{FRAMA} = \text{FRAMA Alpha} \cdot \text{Median Price} + (1 - \text{FRAMA Alpha}) \cdot \text{FRAMA}_{t-1}
 $$
 
 $$
-F = (1 - \text{level\_smoothing}) \cdot (F(t-1) + V(t-1) + 0.5 \cdot A(t-1)) + \text{level\_smoothing} \cdot \text{Close}
+F = (1 - \texttt{level\_smoothing}) \cdot (F_{t-1} + V_{t-1} + 0.5 \cdot A_{t-1}) + \texttt{level\_smoothing} \cdot \text{Close}
 $$
 
 $$
-V = (1 - \text{velocity\_smoothing}) \cdot (V(t-1) + A(t-1)) + \text{velocity\_smoothing} \cdot (F - F(t-1))
+V = (1 - \texttt{velocity\_smoothing}) \cdot (V_{t-1} + A_{t-1}) + \texttt{velocity\_smoothing} \cdot (F - F_{t-1})
 $$
 
 $$
-A = (1 - \text{acceleration\_smoothing}) \cdot A(t-1) + \text{acceleration\_smoothing} \cdot (V - V(t-1))
+A = (1 - \texttt{acceleration\_smoothing}) \cdot A_{t-1} + \texttt{acceleration\_smoothing} \cdot (V - V_{t-1})
 $$
 
 $$
@@ -11964,51 +11964,51 @@ $$
 $$
 
 $$
-\text{Volume Sum} = \operatorname{Sum}(\text{Volume},\; \text{window})
+\text{Volume Sum} = \text{Sum}(\text{Volume}, \texttt{window})
 $$
 
 $$
-\text{EVWMA} = \frac{(\text{Volume Sum} - \text{Volume}) \cdot \operatorname{EVWMA}(t-1) + \text{Volume} \cdot \text{Close}}{\text{Volume Sum}}
+\text{EVWMA} = \frac{(\text{Volume Sum} - \text{Volume}) \cdot \text{EVWMA}_{t-1} + \text{Volume} \cdot \text{Close}}{\text{Volume Sum}}
 $$
 
 $$
-\text{VAMA Weight} = \frac{\text{Close} \cdot \text{Volume}}{\operatorname{SMA}(\text{Volume},\; \text{window})}
+\text{VAMA Weight} = \frac{\text{Close} \cdot \text{Volume}}{\text{SMA}(\text{Volume}, \texttt{window})}
 $$
 
 $$
-\text{VAMA} = \frac{\operatorname{Sum}(\text{VAMA Weight} \cdot \text{Close},\; \text{window})}{\operatorname{Sum}(\text{VAMA Weight},\; \text{window})}
+\text{VAMA} = \frac{\text{Sum}(\text{VAMA Weight} \cdot \text{Close}, \texttt{window})}{\text{Sum}(\text{VAMA Weight}, \texttt{window})}
 $$
 
 $$
-a_{2} = \exp\left(- \frac{\sqrt{2} \cdot \pi}{\text{window}}\right)
+a_{2} = \exp\left(-\frac{\sqrt{2} \cdot \pi}{\texttt{window}}\right)
 $$
 
 $$
-b_{2} = 2 \cdot a_{2} \cdot \cos\left(\frac{\sqrt{2} \cdot 180}{\text{window}}\right)
+b_{2} = 2 \cdot a_{2} \cdot \cos\left(\frac{\sqrt{2} \cdot 180}{\texttt{window}}\right)
 $$
 
 $$
-\text{Two Pole Filter} = \frac{(1 - b_{2} + a_{2}^{2}) \cdot (\text{Price} + \operatorname{Price}(t-1))}{2} + b_{2} \cdot \text{Two Pole Filter}(t-1) - a_{2}^{2} \cdot \text{Two Pole Filter}(t-2)
+\text{Two Pole Filter} = \frac{\left(1 - b_{2} + a_{2}^{2}\right) \cdot (\text{Price} + \text{Price}_{t-1})}{2} + b_{2} \cdot \text{Two Pole Filter}_{t-1} - a_{2}^{2} \cdot \text{Two Pole Filter}_{t-2}
 $$
 
 $$
-a_{3} = \exp\left(- \frac{\pi}{\text{window}}\right)
+a_{3} = \exp\left(-\frac{\pi}{\texttt{window}}\right)
 $$
 
 $$
-b_{3} = 2 \cdot a_{3} \cdot \cos\left(\frac{\sqrt{3} \cdot 180}{\text{window}}\right)
+b_{3} = 2 \cdot a_{3} \cdot \cos\left(\frac{\sqrt{3} \cdot 180}{\texttt{window}}\right)
 $$
 
 $$
-\text{Three Pole Filter} = (1 - b_{3} + b_{3} \cdot a_{3}^{2} - a_{3}^{4}) \cdot \text{Price} + (b_{3} + a_{3}^{2}) \cdot \text{Three Pole Filter}(t-1) - (a_{3}^{2} + b_{3} \cdot a_{3}^{2}) \cdot \text{Three Pole Filter}(t-2) + a_{3}^{4} \cdot \text{Three Pole Filter}(t-3)
+\text{Three Pole Filter} = \left(1 - b_{3} + b_{3} \cdot a_{3}^{2} - a_{3}^{4}\right) \cdot \text{Price} + \left(b_{3} + a_{3}^{2}\right) \cdot \text{Three Pole Filter}_{t-1} - \left(a_{3}^{2} + b_{3} \cdot a_{3}^{2}\right) \cdot \text{Three Pole Filter}_{t-2} + a_{3}^{4} \cdot \text{Three Pole Filter}_{t-3}
 $$
 
 $$
-\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \operatorname{Price}(t-1) + 2 \cdot \operatorname{Price}(t-2) + \operatorname{Price}(t-3)}{10}
+\text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
 
 $$
-\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x(t-2) - 0.5769 \cdot x(t-4) - 0.0962 \cdot x(t-6)) \cdot (0.075 \cdot \operatorname{Period}(t-1) + 0.54)
+\text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x_{t-2} - 0.5769 \cdot x_{t-4} - 0.0962 \cdot x_{t-6}) \cdot (0.075 \cdot \text{Period}_{t-1} + 0.54)
 $$
 
 $$
@@ -12020,55 +12020,55 @@ Q_{1} = H(\text{Detrender})
 $$
 
 $$
-I_{1} = \operatorname{Detrender}(t-3)
+I_{1} = \text{Detrender}_{t-3}
 $$
 
 $$
-I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2}(t-1)
+I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2,t-1}
 $$
 
 $$
-Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2}(t-1)
+Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2,t-1}
 $$
 
 $$
-\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2}(t-1) + Q_{2} \cdot Q_{2}(t-1)) + 0.8 \cdot \operatorname{Re}(t-1)
+\text{Re} = 0.2 \cdot (I_{2} \cdot I_{2,t-1} + Q_{2} \cdot Q_{2,t-1}) + 0.8 \cdot \text{Re}_{t-1}
 $$
 
 $$
-\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2}(t-1) - Q_{2} \cdot I_{2}(t-1)) + 0.8 \cdot \operatorname{Im}(t-1)
+\text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2,t-1} - Q_{2} \cdot I_{2,t-1}) + 0.8 \cdot \text{Im}_{t-1}
 $$
 
 $$
-\text{Raw Period} = \frac{360}{\operatorname{arctan}\left(\frac{\text{Im}}{\text{Re}}\right)}
+\text{Raw Period} = \frac{360}{\arctan\left(\frac{\text{Im}}{\text{Re}}\right)}
 $$
 
 $$
-\text{Limited Period} = \min(\max(\text{Raw Period},\; 0.67 \cdot \operatorname{Period}(t-1)),\; 1.5 \cdot \operatorname{Period}(t-1))
+\text{Limited Period} = \min\left(\max\left(\text{Raw Period}, 0.67 \cdot \text{Period}_{t-1}\right), 1.5 \cdot \text{Period}_{t-1}\right)
 $$
 
 $$
-\text{Bounded Period} = \min(\max(\text{Limited Period},\; 6),\; 50)
+\text{Bounded Period} = \min\left(\max\left(\text{Limited Period}, 6\right), 50\right)
 $$
 
 $$
-\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \operatorname{Period}(t-1)
+\text{Period} = 0.2 \cdot \text{Bounded Period} + 0.8 \cdot \text{Period}_{t-1}
 $$
 
 $$
-\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}(t-1)
+\text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}_{t-1}
 $$
 
 $$
-N = \left\lfloor \text{Dominant Cycle Period} + 0.5 \right\rfloor
+N = \left\lfloor \text{Dominant Cycle Period} + 0.5\right\rfloor
 $$
 
 $$
-\text{Average} = \frac{\operatorname{sum}(i = 0 \ldots N-1,\; \operatorname{Price}(\text{t-i}))}{N}
+\text{Average} = \frac{\sum_{i=0}^{N - 1} \text{Price}_{t-i}}{N}
 $$
 
 $$
-\text{Trendline} = \frac{4 \cdot \text{Average} + 3 \cdot \operatorname{Average}(t-1) + 2 \cdot \operatorname{Average}(t-2) + \operatorname{Average}(t-3)}{10}
+\text{Trendline} = \frac{4 \cdot \text{Average} + 3 \cdot \text{Average}_{t-1} + 2 \cdot \text{Average}_{t-2} + \text{Average}_{t-3}}{10}
 $$
 
 Seeding the EMA with a simple average, as TA-Lib and StockCharts do, leaves the first Window - 1 periods of the price history empty. The DEMA, TRIX, MACD, Percentage Price Oscillator, Force Index, Elder Ray Index, Keltner Channels and Chaikin and McClellan Oscillators use the same EMA and start once their own EMAs are seeded; TEMA starts at period 3 * (Window - 1) and ZLEMA at period Lag + Window - 1. Wilder's average is the smoothing of the RSI, ATR and ADX, an EMA with a smoothing factor of 1 / Window instead of 2 / (Window + 1). The triangular moving average is also the symmetric weighted moving average, with weights 1, 2, ..., 2, 1. The MESA Adaptive Moving Average, which returns MAMA and FAMA, is `get_mesa_adaptive_moving_average`.
@@ -12334,23 +12334,23 @@ Trix is a momentum oscillator that calculates the percentage rate of change of a
 The formula is as follows:
 
 $$
-\text{EMA}_{1} = \operatorname{EMA}(\text{Close},\; \text{window})
+\text{EMA}_{1} = \text{EMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{EMA}_{2} = \operatorname{EMA}(\text{EMA}_{1},\; \text{window})
+\text{EMA}_{2} = \text{EMA}(\text{EMA}_{1}, \texttt{window})
 $$
 
 $$
-\text{EMA}_{3} = \operatorname{EMA}(\text{EMA}_{2},\; \text{window})
+\text{EMA}_{3} = \text{EMA}(\text{EMA}_{2}, \texttt{window})
 $$
 
 $$
-\text{TRIX} = \frac{\text{EMA}_{3} - \text{EMA}_{3}(t-1)}{\text{EMA}_{3}(t-1)}
+\text{TRIX} = \frac{\text{EMA}_{3} - \text{EMA}_{3,t-1}}{\text{EMA}_{3,t-1}}
 $$
 
 $$
-\text{Signal Line} = \operatorname{EMA}(\text{TRIX},\; \text{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{TRIX}, \texttt{signal\_window})
 $$
 
 $$
@@ -12569,11 +12569,11 @@ The Midpoint is the midpoint of the closes and the Midpoint Price that of the hi
 The formula is as follows:
 
 $$
-\text{Midpoint} = \frac{\max(\text{Close},\; \text{window}) + \min(\text{Close},\; \text{window})}{2}
+\text{Midpoint} = \frac{\text{Max}(\text{Close}, \texttt{window}) + \text{Min}(\text{Close}, \texttt{window})}{2}
 $$
 
 $$
-\text{Midpoint Price} = \frac{\max(\text{High},\; \text{window}) + \min(\text{Low},\; \text{window})}{2}
+\text{Midpoint Price} = \frac{\text{Max}(\text{High}, \texttt{window}) + \text{Min}(\text{Low}, \texttt{window})}{2}
 $$
 
 **Also known as:** MIDPOINT, midpoint over period, MIDPRICE, midpoint price, Donchian middle line.
@@ -12668,15 +12668,15 @@ The Middle Band is the Holt-Winters Moving Average (HWMA) of `get_moving_average
 The formula is as follows:
 
 $$
-\text{Var} = (1 - \text{deviation\_smoothing}) \cdot \operatorname{Var}(t-1) + \text{deviation\_smoothing} \cdot (\operatorname{Close}(t-1) - \operatorname{HWMA}(t-1))^{2}
+\text{Var} = (1 - \texttt{deviation\_smoothing}) \cdot \text{Var}_{t-1} + \texttt{deviation\_smoothing} \cdot (\text{Close}_{t-1} - \text{HWMA}_{t-1})^{2}
 $$
 
 $$
-\text{Upper Band} = \text{HWMA} + \text{multiplier} \cdot \sqrt{\operatorname{Var}(t-1)}
+\text{Upper Band} = \text{HWMA} + \texttt{multiplier} \cdot \sqrt{\text{Var}_{t-1}}
 $$
 
 $$
-\text{Lower Band} = \text{HWMA} - \text{multiplier} \cdot \sqrt{\operatorname{Var}(t-1)}
+\text{Lower Band} = \text{HWMA} - \texttt{multiplier} \cdot \sqrt{\text{Var}_{t-1}}
 $$
 
 **Also known as:** HWC, Holt-Winters channel, Holt-Winter channel.
@@ -12773,19 +12773,19 @@ The Trend keeps its value of the period before while the close stays between Low
 The formula is as follows:
 
 $$
-\text{High Average} = \operatorname{SMA}(\text{High},\; \text{high\_window})
+\text{High Average} = \text{SMA}(\text{High}, \texttt{high\_window})
 $$
 
 $$
-\text{Low Average} = \operatorname{SMA}(\text{Low},\; \text{low\_window})
+\text{Low Average} = \text{SMA}(\text{Low}, \texttt{low\_window})
 $$
 
 $$
-\text{Trend} = 1 \;\text{if Close} > \text{High Average}(t-1)
+\text{Trend} = 1 \quad \text{if } \text{Close} > \text{High Average}_{t-1}
 $$
 
 $$
-\text{Trend} = - 1 \;\text{if Close} < \text{Low Average}(t-1)
+\text{Trend} = -1 \quad \text{if } \text{Close} < \text{Low Average}_{t-1}
 $$
 
 **Also known as:** HiLo, Gann HiLo, Gann HiLo Activator, HiLo Activator.
@@ -12881,19 +12881,19 @@ Extreme is the extreme price of the current leg. In a rising leg the trend turns
 The formula is as follows:
 
 $$
-\text{Down Threshold} = \text{Extreme} \cdot (1 - \text{sensitivity})
+\text{Down Threshold} = \text{Extreme} \cdot (1 - \texttt{sensitivity})
 $$
 
 $$
-\text{Up Threshold} = \text{Extreme} \cdot (1 + \text{sensitivity})
+\text{Up Threshold} = \text{Extreme} \cdot (1 + \texttt{sensitivity})
 $$
 
 $$
-\text{Rising Extreme} = \max(\operatorname{Extreme}(t-1),\; \text{High})
+\text{Rising Extreme} = \max\left(\text{Extreme}_{t-1}, \text{High}\right)
 $$
 
 $$
-\text{Falling Extreme} = \min(\operatorname{Extreme}(t-1),\; \text{Low})
+\text{Falling Extreme} = \min\left(\text{Extreme}_{t-1}, \text{Low}\right)
 $$
 
 **Also known as:** ZIGZAG, Zig Zag, swing filter, filtered waves.
@@ -12998,7 +12998,7 @@ $$
 $$
 
 $$
-\text{VWAP} = \frac{\operatorname{Sum}(\text{Typical Price} \cdot \text{Volume},\; \text{window})}{\operatorname{Sum}(\text{Volume},\; \text{window})}
+\text{VWAP} = \frac{\text{Sum}(\text{Typical Price} \cdot \text{Volume}, \texttt{window})}{\text{Sum}(\text{Volume}, \texttt{window})}
 $$
 
 $$
@@ -13109,11 +13109,11 @@ AF, the acceleration factor, starts at `af_start` and rises by `af_increment` wi
 The formula is as follows:
 
 $$
-\text{Uptrend SAR} = \operatorname{SAR}(t-1) + \text{AF} \cdot (\text{Extreme Point} - \operatorname{SAR}(t-1))
+\text{Uptrend SAR} = \text{SAR}_{t-1} + \text{AF} \cdot (\text{Extreme Point} - \text{SAR}_{t-1})
 $$
 
 $$
-\text{Downtrend SAR} = \operatorname{SAR}(t-1) - \text{AF} \cdot (\operatorname{SAR}(t-1) - \text{Extreme Point})
+\text{Downtrend SAR} = \text{SAR}_{t-1} - \text{AF} \cdot (\text{SAR}_{t-1} - \text{Extreme Point})
 $$
 
 The extended parameters (separate acceleration factors for short trades, a start value and an offset on reverse) are those of TA-Lib's SAREXT; the defaults give Wilder's SAR.
@@ -13252,63 +13252,63 @@ S_{3} = L - 2 \cdot (H - P)
 $$
 
 $$
-\text{Fibonacci}\; R_{n} = P + \text{Ratio}_{n} \cdot (H - L)
+\text{Fibonacci R}_{n} = P + \text{Ratio}_{n} \cdot (H - L)
 $$
 
 $$
-\text{Fibonacci}\; S_{n} = P - \text{Ratio}_{n} \cdot (H - L)
+\text{Fibonacci S}_{n} = P - \text{Ratio}_{n} \cdot (H - L)
 $$
 
 $$
-\text{Camarilla}\; R_{n} = C + \frac{(H - L) \cdot 1.1}{\text{Divisor}_{n}}
+\text{Camarilla R}_{n} = C + \frac{(H - L) \cdot 1.1}{\text{Divisor}_{n}}
 $$
 
 $$
-\text{Camarilla}\; S_{n} = C - \frac{(H - L) \cdot 1.1}{\text{Divisor}_{n}}
+\text{Camarilla S}_{n} = C - \frac{(H - L) \cdot 1.1}{\text{Divisor}_{n}}
 $$
 
 $$
-\text{Woodie}\; P = \frac{H + L + 2 \cdot C}{4}
+\text{Woodie P} = \frac{H + L + 2 \cdot C}{4}
 $$
 
 $$
-\text{Woodie}\; R_{1} = 2 \cdot \text{Woodie}\; P - L
+\text{Woodie R}_{1} = 2 \cdot \text{Woodie P} - L
 $$
 
 $$
-\text{Woodie}\; S_{1} = 2 \cdot \text{Woodie}\; P - H
+\text{Woodie S}_{1} = 2 \cdot \text{Woodie P} - H
 $$
 
 $$
-\text{Woodie}\; R_{2} = \text{Woodie}\; P + (H - L)
+\text{Woodie R}_{2} = \text{Woodie P} + (H - L)
 $$
 
 $$
-\text{Woodie}\; S_{2} = \text{Woodie}\; P - (H - L)
+\text{Woodie S}_{2} = \text{Woodie P} - (H - L)
 $$
 
 $$
-\text{DeMark}\; X = H + 2 \cdot L + C \;\text{if}\; C < O
+\text{DeMark X} = H + 2 \cdot L + C \quad \text{if } C < O
 $$
 
 $$
-\text{DeMark}\; X = 2 \cdot H + L + C \;\text{if}\; C > O
+\text{DeMark X} = 2 \cdot H + L + C \quad \text{if } C > O
 $$
 
 $$
-\text{DeMark}\; X = H + L + 2 \cdot C \;\text{if}\; C = O
+\text{DeMark X} = H + L + 2 \cdot C \quad \text{if } C = O
 $$
 
 $$
-\text{DeMark}\; P = \frac{\text{DeMark}\; X}{4}
+\text{DeMark P} = \frac{\text{DeMark X}}{4}
 $$
 
 $$
-\text{DeMark}\; R_{1} = \frac{\text{DeMark}\; X}{2} - L
+\text{DeMark R}_{1} = \frac{\text{DeMark X}}{2} - L
 $$
 
 $$
-\text{DeMark}\; S_{1} = \frac{\text{DeMark}\; X}{2} - H
+\text{DeMark S}_{1} = \frac{\text{DeMark X}}{2} - H
 $$
 
 $$
@@ -13428,23 +13428,23 @@ A Peak is a close above every close within `window` periods before and after it,
 The formula is as follows:
 
 $$
-\text{Peak} = \text{Close if Close} > \max(\operatorname{Close}(\text{t-i}),\; \operatorname{Close}(t + i))
+\text{Peak} = \text{Close} \quad \text{if } \text{Close} > \max\left(\text{Close}_{t-i}, \text{Close}_{t+i}\right)
 $$
 
 $$
-\text{Valley} = \text{Close if Close} < \min(\operatorname{Close}(\text{t-i}),\; \operatorname{Close}(t + i))
+\text{Valley} = \text{Close} \quad \text{if } \text{Close} < \min\left(\text{Close}_{t-i}, \text{Close}_{t+i}\right)
 $$
 
 $$
-\text{Distance} = \frac{\operatorname{abs}(\text{Extreme} - \text{Existing Level})}{\operatorname{abs}(\text{Existing Level})}
+\text{Distance} = \frac{\left\lvert \text{Extreme} - \text{Existing Level}\right\rvert}{\left\lvert \text{Existing Level}\right\rvert}
 $$
 
 $$
-\text{Level} = \frac{\text{Existing Level} + \text{Extreme}}{2} \;\text{if Distance} < \text{sensitivity}
+\text{Level} = \frac{\text{Existing Level} + \text{Extreme}}{2} \quad \text{if } \text{Distance} < \texttt{sensitivity}
 $$
 
 $$
-\text{Level} = \text{Extreme if Distance} \geq \text{sensitivity}
+\text{Level} = \text{Extreme} \quad \text{if } \text{Distance} \geq \texttt{sensitivity}
 $$
 
 Where Close is the `close_column`, the Adj Close by default (the Close for intraday data).
@@ -13663,23 +13663,23 @@ Short $$\text{EMA}_{n}$$ runs for n in 3, 5, 8, 10, 12 and 15 and Long $$\text{E
 The formula is as follows:
 
 $$
-\text{Short EMA}_{n} = \operatorname{EMA}(\text{Close},\; n)
+\text{Short EMA}_{n} = \text{EMA}(\text{Close}, n)
 $$
 
 $$
-\text{Long EMA}_{n} = \operatorname{EMA}(\text{Close},\; n)
+\text{Long EMA}_{n} = \text{EMA}(\text{Close}, n)
 $$
 
 $$
-\text{Short Group Spread} = \max(\text{Short EMA}_{n}) - \min(\text{Short EMA}_{n})
+\text{Short Group Spread} = \max\left(\text{Short EMA}_{n}\right) - \min\left(\text{Short EMA}_{n}\right)
 $$
 
 $$
-\text{Long Group Spread} = \max(\text{Long EMA}_{n}) - \min(\text{Long EMA}_{n})
+\text{Long Group Spread} = \max\left(\text{Long EMA}_{n}\right) - \min\left(\text{Long EMA}_{n}\right)
 $$
 
 $$
-\text{Group Spread} = \operatorname{mean}(\text{Short EMA}_{n}) - \operatorname{mean}(\text{Long EMA}_{n})
+\text{Group Spread} = \operatorname{mean}\left(\text{Short EMA}_{n}\right) - \operatorname{mean}\left(\text{Long EMA}_{n}\right)
 $$
 
 Guppy reads the spread within each group as the conviction of that group: a long group that widens confirms the trend, one that compresses warns that the investors are changing their minds, and a short group that compresses near the long group marks a pause in which the traders test the trend. The Group Spread is positive when the short group lies above the long group, and its sign changes where the groups cross.
@@ -13781,23 +13781,23 @@ $$
 $$
 
 $$
-\text{Jaw} = \operatorname{SMMA}(\text{Median Price},\; \text{jaw\_window})
+\text{Jaw} = \text{SMMA}(\text{Median Price}, \texttt{jaw\_window})
 $$
 
 $$
-\text{Teeth} = \operatorname{SMMA}(\text{Median Price},\; \text{teeth\_window})
+\text{Teeth} = \text{SMMA}(\text{Median Price}, \texttt{teeth\_window})
 $$
 
 $$
-\text{Lips} = \operatorname{SMMA}(\text{Median Price},\; \text{lips\_window})
+\text{Lips} = \text{SMMA}(\text{Median Price}, \texttt{lips\_window})
 $$
 
 $$
-\text{Gator Upper} = \operatorname{abs}(\text{Jaw} - \text{Teeth})
+\text{Gator Upper} = \left\lvert \text{Jaw} - \text{Teeth}\right\rvert
 $$
 
 $$
-\text{Gator Lower} = - \operatorname{abs}(\text{Teeth} - \text{Lips})
+\text{Gator Lower} = -\left\lvert \text{Teeth} - \text{Lips}\right\rvert
 $$
 
 with SMMA Wilder's smoothed moving average.
@@ -14109,15 +14109,15 @@ $$
 $$
 
 $$
-\text{HA Open} = \frac{\text{HA Open}(t-1) + \text{HA Close}(t-1)}{2}
+\text{HA Open} = \frac{\text{HA Open}_{t-1} + \text{HA Close}_{t-1}}{2}
 $$
 
 $$
-\text{HA High} = \max(\text{High},\; \text{HA Open},\; \text{HA Close})
+\text{HA High} = \max\left(\text{High}, \text{HA Open}, \text{HA Close}\right)
 $$
 
 $$
-\text{HA Low} = \min(\text{Low},\; \text{HA Open},\; \text{HA Close})
+\text{HA Low} = \min\left(\text{Low}, \text{HA Open}, \text{HA Close}\right)
 $$
 
 The HA Open is an exponential average of the previous HA Closes with a smoothing factor of 1/2.
@@ -14206,11 +14206,11 @@ Other High and Other Low are the highest high and the lowest low of the other pe
 The formula is as follows:
 
 $$
-\text{Up Fractal} = 1 \;\text{if High}(t - \text{right\_bars}) > \text{Other High}
+\text{Up Fractal} = 1 \quad \text{if } \text{High}_{t-\texttt{right\_bars}} > \text{Other High}
 $$
 
 $$
-\text{Down Fractal} = 1 \;\text{if Low}(t - \text{right\_bars}) < \text{Other Low}
+\text{Down Fractal} = 1 \quad \text{if } \text{Low}_{t-\texttt{right\_bars}} < \text{Other Low}
 $$
 
 **Also known as:** Williams Fractal, fractals, swing high, swing low, FRACTAL.
@@ -14376,23 +14376,23 @@ The swings cover the `window` bars before the candle. A Bullish Sweep (1) needs 
 The formula is as follows:
 
 $$
-\text{Swing Low} = \min(\operatorname{Low}(t-1),\; \text{window})
+\text{Swing Low} = \text{Min}(\text{Low}_{t-1}, \texttt{window})
 $$
 
 $$
-\text{Swing High} = \max(\operatorname{High}(t-1),\; \text{window})
+\text{Swing High} = \text{Max}(\text{High}_{t-1}, \texttt{window})
 $$
 
 $$
-\text{Real Body} = \operatorname{abs}(\text{Close} - \text{Open})
+\text{Real Body} = \left\lvert \text{Close} - \text{Open}\right\rvert
 $$
 
 $$
-\text{Lower Shadow} = \min(\text{Open},\; \text{Close}) - \text{Low}
+\text{Lower Shadow} = \min\left(\text{Open}, \text{Close}\right) - \text{Low}
 $$
 
 $$
-\text{Upper Shadow} = \text{High} - \max(\text{Open},\; \text{Close})
+\text{Upper Shadow} = \text{High} - \max\left(\text{Open}, \text{Close}\right)
 $$
 
 The real body is &#124;Close - Open&#124;, the lower shadow runs from the bottom of the body to the Low and the upper shadow from the top of the body to the High.
@@ -14475,19 +14475,19 @@ A Bullish Gap (1) has Low > High(t-2) and a Bearish Gap (-1) High < Low(t-2). Th
 The formula is as follows:
 
 $$
-\text{Gap Top} = \text{Low if Low} > \operatorname{High}(t-2)
+\text{Gap Top} = \text{Low} \quad \text{if } \text{Low} > \text{High}_{t-2}
 $$
 
 $$
-\text{Gap Bottom} = \operatorname{High}(t-2) \;\text{if Low} > \operatorname{High}(t-2)
+\text{Gap Bottom} = \text{High}_{t-2} \quad \text{if } \text{Low} > \text{High}_{t-2}
 $$
 
 $$
-\text{Gap Top} = \operatorname{Low}(t-2) \;\text{if High} < \operatorname{Low}(t-2)
+\text{Gap Top} = \text{Low}_{t-2} \quad \text{if } \text{High} < \text{Low}_{t-2}
 $$
 
 $$
-\text{Gap Bottom} = \text{High if High} < \operatorname{Low}(t-2)
+\text{Gap Bottom} = \text{High} \quad \text{if } \text{High} < \text{Low}_{t-2}
 $$
 
 $$
@@ -14683,7 +14683,7 @@ $$
 $$
 
 $$
-\text{Forward Return}_{n} = \frac{\operatorname{Price}(t + n)}{\text{Price}} - 1
+\text{Forward Return}_{n} = \frac{\text{Price}_{t+n}}{\text{Price}} - 1
 $$
 
 A crossing below `below` is the period the indicator falls below the line, entering the zone, and a crossing above `above` the period it rises above the line (the same crossings as `get_signals`). The average forward return after the crossings is shown next to the average forward return over every period, so the effect of the signal can be read against the drift of the share itself.
@@ -14866,7 +14866,7 @@ $$D_{d , t}$$ is 1 on weekday d (Monday to Friday) and 0 otherwise, so $$b_{d}$$
 The formula for the day-of-week effect is as follows:
 
 $$
-\text{Return}_{t} = \operatorname{sum}(d = 1 \ldots 5,\; b_{d} \cdot D_{d,t}) + e_{t}
+\text{Return}_{t} = \sum_{d=1}^{5} b_{d} \cdot D_{d,t} + e_{t}
 $$
 
 $$
@@ -15139,51 +15139,51 @@ The Middle Band of each is the SMA, or another moving average with `moving_avera
 The formula for the Bollinger Bands is as follows:
 
 $$
-\text{Middle Band} = \operatorname{SMA}(\text{Close},\; \text{window})
+\text{Middle Band} = \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Upper Band} = \text{Middle Band} + (\text{num\_std\_dev} \cdot \operatorname{StdDev}(\text{Close},\; \text{window}))
+\text{Upper Band} = \text{Middle Band} + (\texttt{num\_std\_dev} \cdot \text{StdDev}(\text{Close}, \texttt{window}))
 $$
 
 $$
-\text{Lower Band} = \text{Middle Band} - (\text{num\_std\_dev} \cdot \operatorname{StdDev}(\text{Close},\; \text{window}))
+\text{Lower Band} = \text{Middle Band} - (\texttt{num\_std\_dev} \cdot \text{StdDev}(\text{Close}, \texttt{window}))
 $$
 
 The formula for the Price Bands is as follows:
 
 $$
-\text{Middle Band} = \operatorname{SMA}(\text{Close},\; \text{window})
+\text{Middle Band} = \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Deviation} = \text{Middle Band} - \operatorname{SMA}(\text{Close},\; \text{short\_window})
+\text{Deviation} = \text{Middle Band} - \text{SMA}(\text{Close}, \texttt{short\_window})
 $$
 
 $$
-\text{Width} = \operatorname{StdDev}(\text{Deviation},\; \text{window})
+\text{Width} = \text{StdDev}(\text{Deviation}, \texttt{window})
 $$
 
 $$
-\text{Upper Band} = \text{Middle Band} + \text{num\_std\_dev} \cdot \text{Width}
+\text{Upper Band} = \text{Middle Band} + \texttt{num\_std\_dev} \cdot \text{Width}
 $$
 
 $$
-\text{Lower Band} = \text{Middle Band} - \text{num\_std\_dev} \cdot \text{Width}
+\text{Lower Band} = \text{Middle Band} - \texttt{num\_std\_dev} \cdot \text{Width}
 $$
 
 The formula for the Moving Average Envelope is as follows:
 
 $$
-\text{Middle Band} = \operatorname{SMA}(\text{Close},\; \text{window})
+\text{Middle Band} = \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Upper Band} = \text{Middle Band} \cdot (1 + \text{percentage})
+\text{Upper Band} = \text{Middle Band} \cdot (1 + \texttt{percentage})
 $$
 
 $$
-\text{Lower Band} = \text{Middle Band} \cdot (1 - \text{percentage})
+\text{Lower Band} = \text{Middle Band} \cdot (1 - \texttt{percentage})
 $$
 
 The standard deviation is the *population* standard deviation (dividing by n), as Bollinger himself specifies and as TA-Lib and StockCharts both define it, not pandas' default sample standard deviation.
@@ -15310,19 +15310,19 @@ Std Dev is the standard deviation of the close over the `window`, and Percent B 
 The formula is as follows:
 
 $$
-\text{Middle Band} = \operatorname{SMA}(\text{Close},\; \text{window})
+\text{Middle Band} = \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Upper Band} = \text{Middle Band} + (\text{num\_std\_dev} \cdot \text{Std Dev})
+\text{Upper Band} = \text{Middle Band} + (\texttt{num\_std\_dev} \cdot \text{Std Dev})
 $$
 
 $$
-\text{Lower Band} = \text{Middle Band} - (\text{num\_std\_dev} \cdot \text{Std Dev})
+\text{Lower Band} = \text{Middle Band} - (\texttt{num\_std\_dev} \cdot \text{Std Dev})
 $$
 
 $$
-\text{Percent}\; B = \frac{\text{Close} - \text{Lower Band}}{\text{Upper Band} - \text{Lower Band}}
+\text{Percent B} = \frac{\text{Close} - \text{Lower Band}}{\text{Upper Band} - \text{Lower Band}}
 $$
 
 $$
@@ -15419,7 +15419,7 @@ The True Range (TR) is a measure of market volatility that considers the differe
 The formula is as follows:
 
 $$
-\text{TR} = \max(\text{High} - \text{Low},\; \operatorname{abs}(\text{High} - \operatorname{Close}(t-1)),\; \operatorname{abs}(\text{Low} - \operatorname{Close}(t-1)))
+\text{TR} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
 $$
 
 **Also known as:** TR, true range.
@@ -15507,11 +15507,11 @@ The Average True Range (ATR) is the Wilder Smoothed Moving Average (Wilder MA) o
 The formula is as follows:
 
 $$
-\text{TR} = \max(\text{High} - \text{Low},\; \operatorname{abs}(\text{High} - \operatorname{Close}(t-1)),\; \operatorname{abs}(\text{Low} - \operatorname{Close}(t-1)))
+\text{TR} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
 $$
 
 $$
-\text{ATR} = \text{Wilder MA}(\text{TR},\; \text{window})
+\text{ATR} = \text{Wilder MA}(\text{TR}, \texttt{window})
 $$
 
 $$
@@ -15519,7 +15519,7 @@ $$
 $$
 
 $$
-\text{ADR} = \operatorname{SMA}(\text{High} - \text{Low},\; \text{window})
+\text{ADR} = \text{SMA}(\text{High} - \text{Low}, \texttt{window})
 $$
 
 The ATR is in price units, which makes it the common basis for stop distances (for example two ATRs below the entry) and for sizing positions to equal risk. For the same reason it cannot be compared across stocks or over long periods in which the price changed a lot; divide it by the price for a percentage volatility. It measures how far price moves, not in which direction.
@@ -15627,15 +15627,15 @@ The Mass Index, developed by Donald Dorsey, looks for reversals in the width of 
 The formula is as follows:
 
 $$
-\text{Single EMA} = \operatorname{EMA}(\text{High} - \text{Low},\; \text{ema\_window})
+\text{Single EMA} = \text{EMA}(\text{High} - \text{Low}, \texttt{ema\_window})
 $$
 
 $$
-\text{Double EMA} = \operatorname{EMA}(\text{Single EMA},\; \text{ema\_window})
+\text{Double EMA} = \text{EMA}(\text{Single EMA}, \texttt{ema\_window})
 $$
 
 $$
-\text{Mass Index} = \operatorname{Sum}\left(\frac{\text{Single EMA}}{\text{Double EMA}},\; \sum_{window}\right)
+\text{Mass Index} = \text{Sum}\left(\frac{\text{Single EMA}}{\text{Double EMA}}, \texttt{sum\_window}\right)
 $$
 
 With the default windows a range that neither widens nor narrows gives a Mass Index of 25. Dorsey's "reversal bulge" is the index rising above 27 and then falling back below 26.5, after which the current trend is expected to reverse. The index does not say in which direction, so it is read together with a trend indicator such as a moving average. The ratio has no unit, so the level can be compared across stocks.
@@ -15734,19 +15734,19 @@ The Final Upper Band takes the Basic Upper Band when that is below the Final Upp
 The formula for the Supertrend is as follows:
 
 $$
-\text{Basic Upper Band} = \frac{\text{High} + \text{Low}}{2} + \text{multiplier} \cdot \operatorname{ATR}(\text{window})
+\text{Basic Upper Band} = \frac{\text{High} + \text{Low}}{2} + \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
 $$
 
 $$
-\text{Basic Lower Band} = \frac{\text{High} + \text{Low}}{2} - \text{multiplier} \cdot \operatorname{ATR}(\text{window})
+\text{Basic Lower Band} = \frac{\text{High} + \text{Low}}{2} - \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
 $$
 
 $$
-\text{Supertrend} = \text{Final Lower Band if Trend} = 1
+\text{Supertrend} = \text{Final Lower Band} \quad \text{if } \text{Trend} = 1
 $$
 
 $$
-\text{Supertrend} = \text{Final Upper Band if Trend} = - 1
+\text{Supertrend} = \text{Final Upper Band} \quad \text{if } \text{Trend} = -1
 $$
 
 The Long Stop is never lowered while the Average stays above the previous Long Stop, and the Short Stop never raised while the Average stays below the previous Short Stop. The PMax is the Long Stop in an uptrend and the Short Stop in a downtrend.
@@ -15754,31 +15754,31 @@ The Long Stop is never lowered while the Average stays above the previous Long S
 The formula for the Profit Maximizer is as follows:
 
 $$
-\text{Average} = \operatorname{EMA}\left(\frac{\text{High} + \text{Low}}{2},\; \text{window}\right)
+\text{Average} = \text{EMA}\left(\frac{\text{High} + \text{Low}}{2}, \texttt{window}\right)
 $$
 
 $$
-\text{Basic Long Stop} = \text{Average} - \text{multiplier} \cdot \operatorname{ATR}(\text{atr\_window})
+\text{Basic Long Stop} = \text{Average} - \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
 $$
 
 $$
-\text{Basic Short Stop} = \text{Average} + \text{multiplier} \cdot \operatorname{ATR}(\text{atr\_window})
+\text{Basic Short Stop} = \text{Average} + \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
 $$
 
 $$
-\text{Long Stop} = \max(\text{Basic Long Stop},\; \text{Long Stop}(t-1)) \;\text{if Average} > \text{Long Stop}(t-1)
+\text{Long Stop} = \max\left(\text{Basic Long Stop}, \text{Long Stop}_{t-1}\right) \quad \text{if } \text{Average} > \text{Long Stop}_{t-1}
 $$
 
 $$
-\text{Long Stop} = \text{Basic Long Stop if Average} \leq \text{Long Stop}(t-1)
+\text{Long Stop} = \text{Basic Long Stop} \quad \text{if } \text{Average} \leq \text{Long Stop}_{t-1}
 $$
 
 $$
-\text{Short Stop} = \min(\text{Basic Short Stop},\; \text{Short Stop}(t-1)) \;\text{if Average} < \text{Short Stop}(t-1)
+\text{Short Stop} = \min\left(\text{Basic Short Stop}, \text{Short Stop}_{t-1}\right) \quad \text{if } \text{Average} < \text{Short Stop}_{t-1}
 $$
 
 $$
-\text{Short Stop} = \text{Basic Short Stop if Average} \geq \text{Short Stop}(t-1)
+\text{Short Stop} = \text{Basic Short Stop} \quad \text{if } \text{Average} \geq \text{Short Stop}_{t-1}
 $$
 
 The Stop trails the close: it rises with the close while the close and the close before are both above Stop(t-1), falls with it while both are below, and otherwise restarts at Close - Loss when the close is above Stop(t-1) (crossing above) or at Close + Loss when it is not (crossing below).
@@ -15786,15 +15786,15 @@ The Stop trails the close: it rises with the close while the close and the close
 The formula for the ATR Trailing Stop is as follows:
 
 $$
-\text{Loss} = \text{multiplier} \cdot \operatorname{ATR}(\text{window})
+\text{Loss} = \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
 $$
 
 $$
-\text{Rising Stop} = \max(\operatorname{Stop}(t-1),\; \text{Close} - \text{Loss})
+\text{Rising Stop} = \max\left(\text{Stop}_{t-1}, \text{Close} - \text{Loss}\right)
 $$
 
 $$
-\text{Falling Stop} = \min(\operatorname{Stop}(t-1),\; \text{Close} + \text{Loss})
+\text{Falling Stop} = \min\left(\text{Stop}_{t-1}, \text{Close} + \text{Loss}\right)
 $$
 
 **Also known as:** Supertrend, SuperTrend, PMax, Profit Maximizer, ATR Trailing Stop, ATRTS, volatility stop.
@@ -15911,11 +15911,11 @@ The Chandelier Exit, developed by Chuck Le Beau, is a trailing stop set a multip
 The formula is as follows:
 
 $$
-\text{Long Exit} = \text{Highest High}(\text{window}) - \text{multiplier} \cdot \operatorname{ATR}(\text{window})
+\text{Long Exit} = \text{Highest High}(\texttt{window}) - \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
 $$
 
 $$
-\text{Short Exit} = \text{Lowest Low}(\text{window}) + \text{multiplier} \cdot \operatorname{ATR}(\text{window})
+\text{Short Exit} = \text{Lowest Low}(\texttt{window}) + \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
 $$
 
 A long position is closed when the price closes below the long exit, and a short position when it closes above the short exit. Because the distance is in ATRs, the stop is wider in volatile markets and tighter in quiet ones. The stop moves with both the highest high and the ATR, so it can fall while the high holds when volatility rises. The exits are in price units, so they are compared with the stock's own price rather than across stocks.
@@ -15925,27 +15925,27 @@ Elder's SafeZone stop (2002) places the stop outside the market noise instead. I
 The formula for the SafeZone stop is as follows:
 
 $$
-\text{Downside Penetration} = \operatorname{Low}(t-1) - \text{Low if Low} < \operatorname{Low}(t-1)
+\text{Downside Penetration} = \text{Low}_{t-1} - \text{Low} \quad \text{if } \text{Low} < \text{Low}_{t-1}
 $$
 
 $$
-\text{Upside Penetration} = \text{High} - \operatorname{High}(t-1) \;\text{if High} > \operatorname{High}(t-1)
+\text{Upside Penetration} = \text{High} - \text{High}_{t-1} \quad \text{if } \text{High} > \text{High}_{t-1}
 $$
 
 $$
-\text{Average Downside Penetration} = \frac{\operatorname{Sum}(\text{Downside Penetration},\; \text{window})}{\operatorname{Sum}(\text{Downside Count},\; \text{window})}
+\text{Average Downside Penetration} = \frac{\text{Sum}(\text{Downside Penetration}, \texttt{window})}{\text{Sum}(\text{Downside Count}, \texttt{window})}
 $$
 
 $$
-\text{Average Upside Penetration} = \frac{\operatorname{Sum}(\text{Upside Penetration},\; \text{window})}{\operatorname{Sum}(\text{Upside Count},\; \text{window})}
+\text{Average Upside Penetration} = \frac{\text{Sum}(\text{Upside Penetration}, \texttt{window})}{\text{Sum}(\text{Upside Count}, \texttt{window})}
 $$
 
 $$
-\text{Long Exit} = \operatorname{Low}(t-1) - \text{multiplier} \cdot \text{Average Downside Penetration}
+\text{Long Exit} = \text{Low}_{t-1} - \texttt{multiplier} \cdot \text{Average Downside Penetration}
 $$
 
 $$
-\text{Short Exit} = \operatorname{High}(t-1) + \text{multiplier} \cdot \text{Average Upside Penetration}
+\text{Short Exit} = \text{High}_{t-1} + \texttt{multiplier} \cdot \text{Average Upside Penetration}
 $$
 
 **References:**
@@ -16048,15 +16048,15 @@ The ATR uses Wilder smoothing.
 The formula is as follows:
 
 $$
-\text{Middle Line} = \operatorname{EMA}(\text{Close},\; \text{window})
+\text{Middle Line} = \text{EMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Upper Line} = \text{Middle Line} + \text{multiplier} \cdot \operatorname{ATR}(\text{atr\_window})
+\text{Upper Line} = \text{Middle Line} + \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
 $$
 
 $$
-\text{Lower Line} = \text{Middle Line} - \text{multiplier} \cdot \operatorname{ATR}(\text{atr\_window})
+\text{Lower Line} = \text{Middle Line} - \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
 $$
 
 Keltner's original channel is a simple average of the typical price with the average High - Low range on either side.
@@ -16180,11 +16180,11 @@ Both channels cover the `window` periods ending one period ago.
 The formula is as follows:
 
 $$
-\text{Upper Channel} = \max(\operatorname{High}(t-1),\; \text{window})
+\text{Upper Channel} = \text{Max}(\text{High}_{t-1}, \texttt{window})
 $$
 
 $$
-\text{Lower Channel} = \min(\operatorname{Low}(t-1),\; \text{window})
+\text{Lower Channel} = \text{Min}(\text{Low}_{t-1}, \texttt{window})
 $$
 
 $$
@@ -16284,11 +16284,11 @@ The Realized Volatility is the sample standard deviation (ddof=1) of the Log Ret
 The formula is as follows:
 
 $$
-\text{Log Return} = \ln\left(\frac{\text{Close}}{\operatorname{Close}(t-1)}\right)
+\text{Log Return} = \ln\left(\frac{\text{Close}}{\text{Close}_{t-1}}\right)
 $$
 
 $$
-\text{Realized Volatility} = \operatorname{StdDev}(\text{Log Return},\; \text{Window}) \cdot \sqrt{\text{Periods per Year}}
+\text{Realized Volatility} = \text{StdDev}(\text{Log Return}, \text{Window}) \cdot \sqrt{\text{Periods per Year}}
 $$
 
 Where Close is the `close_column`, the Adj Close by default (the Close for intraday data).
@@ -16371,11 +16371,11 @@ Chaikin's Volatility is the rate of change of an Exponential Moving Average of t
 The formula is as follows:
 
 $$
-\text{Range Average} = \operatorname{EMA}(\text{High} - \text{Low},\; \text{window})
+\text{Range Average} = \text{EMA}(\text{High} - \text{Low}, \texttt{window})
 $$
 
 $$
-\text{Chaikin Volatility} = \frac{\text{Range Average}}{\text{Range Average}(t - \text{roc\_window})} - 1
+\text{Chaikin Volatility} = \frac{\text{Range Average}}{\text{Range Average}_{t-\texttt{roc\_window}}} - 1
 $$
 
 The result is a decimal: 0.25 is an average range 25% wider than `roc_window` periods ago.
@@ -16468,27 +16468,27 @@ Wilder is Wilder's smoothing. The Refined RVI averages the RVI of the highs and 
 The formula is as follows:
 
 $$
-\text{Up} = \operatorname{StdDev}(\text{Close},\; \text{std\_window}) \;\text{if Close} > \operatorname{Close}(t-1)
+\text{Up} = \text{StdDev}(\text{Close}, \texttt{std\_window}) \quad \text{if } \text{Close} > \text{Close}_{t-1}
 $$
 
 $$
-\text{Up} = 0 \;\text{if Close} \leq \operatorname{Close}(t-1)
+\text{Up} = 0 \quad \text{if } \text{Close} \leq \text{Close}_{t-1}
 $$
 
 $$
-\text{Down} = \operatorname{StdDev}(\text{Close},\; \text{std\_window}) \;\text{if Close} < \operatorname{Close}(t-1)
+\text{Down} = \text{StdDev}(\text{Close}, \texttt{std\_window}) \quad \text{if } \text{Close} < \text{Close}_{t-1}
 $$
 
 $$
-\text{Down} = 0 \;\text{if Close} \geq \operatorname{Close}(t-1)
+\text{Down} = 0 \quad \text{if } \text{Close} \geq \text{Close}_{t-1}
 $$
 
 $$
-\text{RVI} = \frac{100 \cdot \operatorname{Wilder}(\text{Up},\; \text{window})}{\operatorname{Wilder}(\text{Up},\; \text{window}) + \operatorname{Wilder}(\text{Down},\; \text{window})}
+\text{RVI} = \frac{100 \cdot \text{Wilder}(\text{Up}, \texttt{window})}{\text{Wilder}(\text{Up}, \texttt{window}) + \text{Wilder}(\text{Down}, \texttt{window})}
 $$
 
 $$
-\text{Refined RVI} = \frac{\operatorname{RVI}(\text{High}) + \operatorname{RVI}(\text{Low})}{2}
+\text{Refined RVI} = \frac{\text{RVI}(\text{High}) + \text{RVI}(\text{Low})}{2}
 $$
 
 Wilder is Wilder's smoothing, seeded with a simple average. The RVI runs from 0 to 100.
@@ -16584,19 +16584,19 @@ Acceleration Bands place an envelope around a simple average of the close whose 
 The formula is as follows:
 
 $$
-\text{Range Ratio} = \frac{\text{multiplier} \cdot (\text{High} - \text{Low})}{\text{High} + \text{Low}}
+\text{Range Ratio} = \frac{\texttt{multiplier} \cdot (\text{High} - \text{Low})}{\text{High} + \text{Low}}
 $$
 
 $$
-\text{Upper Band} = \operatorname{SMA}(\text{High} \cdot (1 + \text{Range Ratio}),\; \text{window})
+\text{Upper Band} = \text{SMA}(\text{High} \cdot (1 + \text{Range Ratio}), \texttt{window})
 $$
 
 $$
-\text{Middle Band} = \operatorname{SMA}(\text{Close},\; \text{window})
+\text{Middle Band} = \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Lower Band} = \operatorname{SMA}(\text{Low} \cdot (1 - \text{Range Ratio}),\; \text{window})
+\text{Lower Band} = \text{SMA}(\text{Low} \cdot (1 - \text{Range Ratio}), \texttt{window})
 $$
 
 **Also known as:** ACCBANDS, Price Headley's Acceleration Bands.
@@ -16682,19 +16682,19 @@ The Chande Kroll Stop is a pair of trailing stops a multiple of the Average True
 The formula is as follows:
 
 $$
-\text{First High Stop} = \text{Highest High}(\text{window}) - \text{multiplier} \cdot \operatorname{ATR}(\text{window})
+\text{First High Stop} = \text{Highest High}(\texttt{window}) - \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
 $$
 
 $$
-\text{First Low Stop} = \text{Lowest Low}(\text{window}) + \text{multiplier} \cdot \operatorname{ATR}(\text{window})
+\text{First Low Stop} = \text{Lowest Low}(\texttt{window}) + \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
 $$
 
 $$
-\text{High Stop} = \operatorname{Highest}(\text{First High Stop},\; \text{stop\_window})
+\text{High Stop} = \text{Highest}(\text{First High Stop}, \texttt{stop\_window})
 $$
 
 $$
-\text{Low Stop} = \operatorname{Lowest}(\text{First Low Stop},\; \text{stop\_window})
+\text{Low Stop} = \text{Lowest}(\text{First Low Stop}, \texttt{stop\_window})
 $$
 
 **Also known as:** CKSP, Chande Kroll stop loss. Chande and Kroll call the high stop the "stop short" and the low stop the "stop long".
@@ -16784,23 +16784,23 @@ The Adaptive Price Zone is a band around a fast, double-smoothed Exponential Mov
 The formula is as follows:
 
 $$
-\text{Smoothing Period} = \sqrt{\text{window}}
+\text{Smoothing Period} = \sqrt{\texttt{window}}
 $$
 
 $$
-\text{Middle Band} = \operatorname{EMA}(\operatorname{EMA}(\text{Close},\; \text{Smoothing Period}),\; \text{Smoothing Period})
+\text{Middle Band} = \text{EMA}(\text{EMA}(\text{Close}, \text{Smoothing Period}), \text{Smoothing Period})
 $$
 
 $$
-\text{Range} = \operatorname{EMA}(\operatorname{EMA}(\text{High} - \text{Low},\; \text{Smoothing Period}),\; \text{Smoothing Period})
+\text{Range} = \text{EMA}(\text{EMA}(\text{High} - \text{Low}, \text{Smoothing Period}), \text{Smoothing Period})
 $$
 
 $$
-\text{Upper Band} = \text{Middle Band} + \text{multiplier} \cdot \text{Range}
+\text{Upper Band} = \text{Middle Band} + \texttt{multiplier} \cdot \text{Range}
 $$
 
 $$
-\text{Lower Band} = \text{Middle Band} - \text{multiplier} \cdot \text{Range}
+\text{Lower Band} = \text{Middle Band} - \texttt{multiplier} \cdot \text{Range}
 $$
 
 **Also known as:** APZ, Adaptive Price Zone.
@@ -16889,7 +16889,7 @@ The Price Distance estimates how far the price travelled within a period: twice 
 The formula is as follows:
 
 $$
-\text{Price Distance} = 2 \cdot (\text{High} - \text{Low}) - \operatorname{abs}(\text{Close} - \text{Open}) + \operatorname{abs}(\text{Open} - \text{Previous Close})
+\text{Price Distance} = 2 \cdot (\text{High} - \text{Low}) - \left\lvert \text{Close} - \text{Open}\right\rvert + \left\lvert \text{Open} - \text{Previous Close}\right\rvert
 $$
 
 **Also known as:** PDIST, price distance volatility.
@@ -16971,11 +16971,11 @@ The Market Thermometer measures how far each period's range pushes outside the p
 The formula is as follows:
 
 $$
-\text{Thermometer} = \max(\text{High} - \text{Previous High},\; \text{Previous Low} - \text{Low},\; 0)
+\text{Thermometer} = \text{Max}(\text{High} - \text{Previous High}, \text{Previous Low} - \text{Low}, 0)
 $$
 
 $$
-\text{Thermometer Average} = \operatorname{EMA}(\text{Thermometer},\; \text{window})
+\text{Thermometer Average} = \text{EMA}(\text{Thermometer}, \texttt{window})
 $$
 
 **Also known as:** THERMO, Elder's thermometer, market temperature.
@@ -17062,19 +17062,19 @@ The Bollinger Bands are the Middle plus and minus the Bollinger Width, and Keltn
 The formula is as follows:
 
 $$
-\text{Middle} = \operatorname{SMA}(\text{Close},\; \text{window})
+\text{Middle} = \text{SMA}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Bollinger Width} = \text{num\_std\_dev} \cdot \operatorname{StdDev}(\text{Close},\; \text{window})
+\text{Bollinger Width} = \texttt{num\_std\_dev} \cdot \text{StdDev}(\text{Close}, \texttt{window})
 $$
 
 $$
-\text{Keltner Width}_{m} = m \cdot \operatorname{SMA}(\text{True Range},\; \text{window})
+\text{Keltner Width}_{m} = m \cdot \text{SMA}(\text{True Range}, \texttt{window})
 $$
 
 $$
-\text{Momentum} = \text{Linear Regression}\left(\text{Close} - \frac{\frac{\max(\text{High},\; \text{window}) + \min(\text{Low},\; \text{window})}{2} + \text{Middle}}{2},\; \text{window}\right)
+\text{Momentum} = \text{Linear Regression}\left(\text{Close} - \frac{\frac{\text{Max}(\text{High}, \texttt{window}) + \text{Min}(\text{Low}, \texttt{window})}{2} + \text{Middle}}{2}, \texttt{window}\right)
 $$
 
 With the default multipliers 2, 1.5 and 1 (the wide, normal and narrow channels of the TTM Squeeze Pro), the Squeeze is 0 without a squeeze and 1, 2 or 3 for a low, normal or high compression. Carter's original squeeze (a Keltner Channel of 1.5) is on from 2; a single Keltner multiplier of 1.5 returns it as 1 (on) or 0 (off).
@@ -17182,11 +17182,11 @@ $$
 $$
 
 $$
-\text{Upper Band}_{k} = \text{Linear Regression} + k \cdot \operatorname{StdDev}(\text{Close})
+\text{Upper Band}_{k} = \text{Linear Regression} + k \cdot \text{StdDev}(\text{Close})
 $$
 
 $$
-\text{Lower Band}_{k} = \text{Linear Regression} - k \cdot \operatorname{StdDev}(\text{Close})
+\text{Lower Band}_{k} = \text{Linear Regression} - k \cdot \text{StdDev}(\text{Close})
 $$
 
 with the sample standard deviation (ddof=1) of the prices of the period.
@@ -17282,11 +17282,11 @@ The Noise is the ATR, the Wilder Smoothed Moving Average of the True Range.
 The formula is as follows:
 
 $$
-\text{Signal} = \operatorname{abs}(\text{Close} - \operatorname{Close}(t - \text{window}))
+\text{Signal} = \left\lvert \text{Close} - \text{Close}_{t-\texttt{window}}\right\rvert
 $$
 
 $$
-\text{Noise} = \operatorname{ATR}(\text{window})
+\text{Noise} = \text{ATR}(\texttt{window})
 $$
 
 $$

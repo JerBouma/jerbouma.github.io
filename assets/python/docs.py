@@ -886,7 +886,7 @@ def _formula_to_latex(line: str) -> str:
     """Convert one plain-text formula bullet into a $$ display-math block."""
     # A line in the Finance Toolkit formula grammar renders strictly; anything
     # else goes through the heuristics below.
-    strict = to_latex(line.replace("&#124;", "|"))
+    strict = to_latex(line)
     if strict is not None:
         return "$$\n" + strict.replace("{{", "{ {").replace("{%", "{ %") + "\n$$"
     formula = line.lstrip("- ").rstrip().rstrip(".")

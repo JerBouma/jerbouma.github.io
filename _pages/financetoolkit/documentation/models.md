@@ -38,19 +38,19 @@ The summary has a row per model and horizon with the mean IC, its standard devia
 The formula is as follows, with $$f_{i , t}$$ the factor of ticker i in period t, $$R_{i , t}$$ its forward return over the horizon h from period t, bar(f_t) and bar(R_t) the means over the N tickers (of the group of i for the demeaned return), Spearman the rank correlation over the tickers, P the number of periods per year and T the number of periods:
 
 $$
-\text{IC}_{t} = \operatorname{Spearman}(f_{i,t},\; R_{i,t})
+\text{IC}_{t} = \text{Spearman}(f_{i,t}, R_{i,t})
 $$
 
 $$
-\text{Demeaned}\; \text{Return}_{i,t} = R_{i,t} - \operatorname{bar}(R_{t})
+\text{Demeaned Return}_{i,t} = R_{i,t} - \bar{R}_{t}
 $$
 
 $$
-w_{i,t} = \frac{f_{i,t} - \operatorname{bar}(f_{t})}{\operatorname{sum}(j = 1 \ldots N,\; \operatorname{abs}(f_{j,t} - \operatorname{bar}(f_{t})))}
+w_{i,t} = \frac{f_{i,t} - \bar{f}_{t}}{\sum_{j=1}^{N} \left\lvert f_{j,t} - \bar{f}_{t}\right\rvert}
 $$
 
 $$
-R_{F,t} = \operatorname{sum}(i = 1 \ldots N,\; w_{i,t} \cdot R_{i,t})
+R_{F,t} = \sum_{i=1}^{N} w_{i,t} \cdot R_{i,t}
 $$
 
 $$
@@ -58,15 +58,15 @@ R_{F,t} = \alpha + \beta \cdot R_{U,t} + \epsilon_{t}
 $$
 
 $$
-R_{U,t} = \operatorname{bar}(R_{t})
+R_{U,t} = \bar{R}_{t}
 $$
 
 $$
-\text{Annualized Alpha} = (1 + \alpha)^{\frac{P}{h}} - 1
+\text{Annualized Alpha} = (1 + \alpha)^{P/h} - 1
 $$
 
 $$
-\text{Per Period Return} = (1 + \text{Mean Return})^{\frac{1}{h}} - 1
+\text{Per Period Return} = (1 + \text{Mean Return})^{1/h} - 1
 $$
 
 $$
@@ -74,7 +74,7 @@ $$
 $$
 
 $$
-\text{Quantile Standard Error} = \frac{\operatorname{std}(\text{Quantile Return}_{t})}{\sqrt{T}}
+\text{Quantile Standard Error} = \frac{\operatorname{std}\left(\text{Quantile Return}_{t}\right)}{\sqrt{T}}
 $$
 
 Where $$w_{i , t}$$ is the weight of the factor portfolio, $$R_{F , t}$$ its return, regressed on the return $$R_{U , t}$$ of the equally weighted tickers for its alpha and beta, the per period lines turn a mean return and its standard error over h periods into one period, and the standard error of a quantile is the standard deviation of its return over the periods divided by the square root of their number.
@@ -242,7 +242,7 @@ $$
 $$
 
 $$
-\text{Dividends to Capital} = \frac{\operatorname{abs}(\text{Common Dividends} + \text{Preferred Dividends})}{\text{Lagged Net PPE}}
+\text{Dividends to Capital} = \frac{\left\lvert \text{Common Dividends} + \text{Preferred Dividends}\right\rvert}{\text{Lagged Net PPE}}
 $$
 
 $$
@@ -250,7 +250,7 @@ $$
 $$
 
 $$
-\text{KZ} = - 1.001909 \cdot \text{Cash Flow to Capital} + 0.2826389 \cdot Q + 3.139193 \cdot \text{Debt to Total Capital} - 39.3678 \cdot \text{Dividends to Capital} - 1.314759 \cdot \text{Cash to Capital}
+\text{KZ} = -1.001909 \cdot \text{Cash Flow to Capital} + 0.2826389 \cdot Q + 3.139193 \cdot \text{Debt to Total Capital} - 39.3678 \cdot \text{Dividends to Capital} - 1.314759 \cdot \text{Cash to Capital}
 $$
 
 The variables follow the appendix of Lamont, Polk and Saa-Requejo (Compustat items):
@@ -358,11 +358,11 @@ $$
 $$
 
 $$
-\text{DIVPOS} = 1 \;\text{if abs}(\text{Dividends Paid}) > 0
+\text{DIVPOS} = 1 \quad \text{if } \left\lvert \text{Dividends Paid}\right\rvert > 0
 $$
 
 $$
-\text{DIVPOS} = 0 \;\text{if abs}(\text{Dividends Paid}) = 0
+\text{DIVPOS} = 0 \quad \text{if } \left\lvert \text{Dividends Paid}\right\rvert = 0
 $$
 
 $$
@@ -374,15 +374,15 @@ $$
 $$
 
 $$
-\text{SG} = \frac{\text{Revenue} - \text{Previous Revenue}}{\operatorname{abs}(\text{Previous Revenue})}
+\text{SG} = \frac{\text{Revenue} - \text{Previous Revenue}}{\left\lvert \text{Previous Revenue}\right\rvert}
 $$
 
 $$
-\text{ISG} = \frac{\operatorname{sum}(j = 1 \ldots N,\; \text{SG}_{j})}{N}
+\text{ISG} = \frac{\sum_{j=1}^{N} \text{SG}_{j}}{N}
 $$
 
 $$
-\text{WW} = - 0.091 \cdot \text{CF} - 0.062 \cdot \text{DIVPOS} + 0.021 \cdot \text{TLTD} - 0.044 \cdot \text{LNTA} + 0.102 \cdot \text{ISG} - 0.035 \cdot \text{SG}
+\text{WW} = -0.091 \cdot \text{CF} - 0.062 \cdot \text{DIVPOS} + 0.021 \cdot \text{TLTD} - 0.044 \cdot \text{LNTA} + 0.102 \cdot \text{ISG} - 0.035 \cdot \text{SG}
 $$
 
 The coefficients are those of equation 13 (column 4 of Table 1) of Whited and Wu (2006). The variables are those of Hennessy and Whited (2007) and Farre-Mensa and Ljungqvist (2016):
@@ -487,15 +487,15 @@ Real Total Assets is the total assets in millions of 2004 dollars, so the cap of
 The formula is as follows:
 
 $$
-\text{Size} = \ln(\min(\text{Real Total Assets},\; 4500))
+\text{Size} = \ln\left(\min\left(\text{Real Total Assets}, 4500\right)\right)
 $$
 
 $$
-\text{Age} = \min(\text{Years Listed},\; 37)
+\text{Age} = \min\left(\text{Years Listed}, 37\right)
 $$
 
 $$
-\text{SA} = - 0.737 \cdot \text{Size} + 0.043 \cdot \text{Size}^{2} - 0.040 \cdot \text{Age}
+\text{SA} = -0.737 \cdot \text{Size} + 0.043 \cdot \text{Size}^{2} - 0.040 \cdot \text{Age}
 $$
 
 The variables are as follows:
@@ -613,19 +613,19 @@ X_{5} = \frac{\text{Sales}}{\text{Total Assets}}
 $$
 
 $$
-\text{Original}\; Z = 1.2 \cdot X_{1} + 1.4 \cdot X_{2} + 3.3 \cdot X_{3} + 0.6 \cdot X_{4} + 1.0 \cdot X_{5}
+\text{Original Z} = 1.2 \cdot X_{1} + 1.4 \cdot X_{2} + 3.3 \cdot X_{3} + 0.6 \cdot X_{4} + 1.0 \cdot X_{5}
 $$
 
 $$
-\text{Private}\; Z = 0.717 \cdot X_{1} + 0.847 \cdot X_{2} + 3.107 \cdot X_{3} + 0.420 \cdot X_{4} + 0.998 \cdot X_{5}
+\text{Private Z} = 0.717 \cdot X_{1} + 0.847 \cdot X_{2} + 3.107 \cdot X_{3} + 0.420 \cdot X_{4} + 0.998 \cdot X_{5}
 $$
 
 $$
-\text{Non Manufacturing}\; Z = 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
+\text{Non Manufacturing Z} = 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
 $$
 
 $$
-\text{Emerging}\; Z = 3.25 + 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
+\text{Emerging Z} = 3.25 + 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
 $$
 
 The first $$X_{4}$$ line is that of the original model, the second that of the other three.
@@ -754,11 +754,11 @@ $$
 $$
 
 $$
-\text{OENEG} = 1 \;\text{if Total Liabilities} > \text{Total Assets}
+\text{OENEG} = 1 \quad \text{if } \text{Total Liabilities} > \text{Total Assets}
 $$
 
 $$
-\text{OENEG} = 0 \;\text{if Total Liabilities} \leq \text{Total Assets}
+\text{OENEG} = 0 \quad \text{if } \text{Total Liabilities} \leq \text{Total Assets}
 $$
 
 $$
@@ -770,23 +770,23 @@ $$
 $$
 
 $$
-\text{INTWO} = 1 \;\text{if} \;\max(\text{Net Income},\; \text{Net Income}(t-1)) < 0
+\text{INTWO} = 1 \quad \text{if } \max\left(\text{Net Income}, \text{Net Income}_{t-1}\right) < 0
 $$
 
 $$
-\text{INTWO} = 0 \;\text{if} \;\max(\text{Net Income},\; \text{Net Income}(t-1)) \geq 0
+\text{INTWO} = 0 \quad \text{if } \max\left(\text{Net Income}, \text{Net Income}_{t-1}\right) \geq 0
 $$
 
 $$
-\text{CHIN} = \frac{\text{Net Income} - \text{Net Income}(t-1)}{\operatorname{abs}(\text{Net Income}) + \operatorname{abs}(\text{Net Income}(t-1))}
+\text{CHIN} = \frac{\text{Net Income} - \text{Net Income}_{t-1}}{\left\lvert \text{Net Income}\right\rvert + \left\lvert \text{Net Income}_{t-1}\right\rvert}
 $$
 
 $$
-O \;\text{Score} = - 1.32 - 0.407 \cdot \text{SIZE} + 6.03 \cdot \text{TLTA} - 1.43 \cdot \text{WCTA} + 0.0757 \cdot \text{CLCA} - 1.72 \cdot \text{OENEG} - 2.37 \cdot \text{NITA} - 1.83 \cdot \text{FUTL} + 0.285 \cdot \text{INTWO} - 0.521 \cdot \text{CHIN}
+\text{O Score} = -1.32 - 0.407 \cdot \text{SIZE} + 6.03 \cdot \text{TLTA} - 1.43 \cdot \text{WCTA} + 0.0757 \cdot \text{CLCA} - 1.72 \cdot \text{OENEG} - 2.37 \cdot \text{NITA} - 1.83 \cdot \text{FUTL} + 0.285 \cdot \text{INTWO} - 0.521 \cdot \text{CHIN}
 $$
 
 $$
-\text{Bankruptcy Probability} = \frac{1}{1 + \exp(- O \;\text{Score})}
+\text{Bankruptcy Probability} = \frac{1}{1 + \exp\left(-\text{O Score}\right)}
 $$
 
 The Ohlson O-Score can be interpreted as follows:
@@ -895,7 +895,7 @@ $$
 $$
 
 $$
-X = - 4.336 - 4.513 \cdot \text{Net Income to Total Assets} + 5.679 \cdot \text{Total Liabilities to Total Assets} - 0.004 \cdot \text{Current Assets to Current Liabilities}
+X = -4.336 - 4.513 \cdot \text{Net Income to Total Assets} + 5.679 \cdot \text{Total Liabilities to Total Assets} - 0.004 \cdot \text{Current Assets to Current Liabilities}
 $$
 
 $$
@@ -1212,7 +1212,7 @@ V_{6} = \frac{\text{Total Current Liabilities}}{\text{Total Assets}}
 $$
 
 $$
-V_{7} = \ln(\text{Total Assets} - \text{Goodwill and Intangible Assets})
+V_{7} = \ln\left(\text{Total Assets} - \text{Goodwill and Intangible Assets}\right)
 $$
 
 $$
@@ -1224,7 +1224,7 @@ V_{9} = \ln\left(\frac{\text{EBIT}}{\text{Interest Expense}}\right)
 $$
 
 $$
-H \;\text{Score} = 5.528 \cdot V_{1} + 0.212 \cdot V_{2} + 0.073 \cdot V_{3} + 1.270 \cdot V_{4} - 0.120 \cdot V_{5} + 2.335 \cdot V_{6} + 0.575 \cdot V_{7} + 1.083 \cdot V_{8} + 0.894 \cdot V_{9} - 6.075
+\text{H Score} = 5.528 \cdot V_{1} + 0.212 \cdot V_{2} + 0.073 \cdot V_{3} + 1.270 \cdot V_{4} - 0.120 \cdot V_{5} + 2.335 \cdot V_{6} + 0.575 \cdot V_{7} + 1.083 \cdot V_{8} + 0.894 \cdot V_{9} - 6.075
 $$
 
 With `trailing`, the flows are summed over the trailing periods and the balance sheet items are those at the end of the period, the statement-date balances the score was estimated on.
@@ -1341,7 +1341,7 @@ X_{4} = \frac{\text{Total Current Assets} - \text{Inventory} - \text{Total Curre
 $$
 
 $$
-\text{Taffler}\; Z = 3.20 + 12.18 \cdot X_{1} + 2.50 \cdot X_{2} - 10.68 \cdot X_{3} + 0.029 \cdot X_{4}
+\text{Taffler Z} = 3.20 + 12.18 \cdot X_{1} + 2.50 \cdot X_{2} - 10.68 \cdot X_{3} + 0.029 \cdot X_{4}
 $$
 
 The Taffler z-score can be interpreted as follows:
@@ -1431,7 +1431,7 @@ Equity is seen as a call option on the company's assets with its debt as strike 
 The formula is as follows:
 
 $$
-E = V \cdot N(d_{1}) - D \cdot \exp(- r \cdot T) \cdot N(d_{2})
+E = V \cdot N(d_{1}) - D \cdot \exp\left(-r \cdot T\right) \cdot N(d_{2})
 $$
 
 $$
@@ -1451,7 +1451,7 @@ $$
 $$
 
 $$
-\text{Probability of Default} = N(- \text{Distance to Default})
+\text{Probability of Default} = N(-\text{Distance to Default})
 $$
 
 $$
@@ -1459,7 +1459,7 @@ $$
 $$
 
 $$
-\text{Credit Spread} = - \frac{\ln\left(\frac{\text{Debt Value}}{D}\right)}{T} - r
+\text{Credit Spread} = -\frac{\ln\left(\frac{\text{Debt Value}}{D}\right)}{T} - r
 $$
 
 where E is the market capitalization, $$\sigma_{E}$$ the volatility of the share price over the year before, D the default point (short-term debt plus half of the long-term debt, the KMV convention), r the risk free rate, T the time horizon and N the standard normal cumulative distribution function. The distance to default is the number of standard deviations the asset value is above the default point; it reacts to the share price immediately, long before a rating changes. The debt is a risk-free bond with face value D less a put on the assets, so its value is what the assets are worth beyond the equity, and the credit spread is the yield it pays over the risk free rate, both continuously compounded.
@@ -1469,7 +1469,7 @@ With the default method, the Recovery Rate is the average asset value below the 
 The formula for the Recovery Rate and the Expected Loss is as follows:
 
 $$
-\text{Recovery Rate} = \frac{V \cdot \exp(r \cdot T) \cdot N(- d_{1})}{D \cdot N(- d_{2})}
+\text{Recovery Rate} = \frac{V \cdot \exp\left(r \cdot T\right) \cdot N(-d_{1})}{D \cdot N(-d_{2})}
 $$
 
 $$
@@ -1523,7 +1523,7 @@ $$
 $$
 
 $$
-\text{Probability of Default} = N\left(\frac{- x - \nu \cdot T}{\sigma_{V} \cdot \sqrt{T}}\right) + \left(\frac{D}{V}\right)^{\frac{2 \cdot \nu}{\sigma_{V}^{2}}} \cdot N\left(\frac{- x + \nu \cdot T}{\sigma_{V} \cdot \sqrt{T}}\right)
+\text{Probability of Default} = N\left(\frac{-x - \nu \cdot T}{\sigma_{V} \cdot \sqrt{T}}\right) + \left(\frac{D}{V}\right)^{2 \cdot \nu/\sigma_{V}^{2}} \cdot N\left(\frac{-x + \nu \cdot T}{\sigma_{V} \cdot \sqrt{T}}\right)
 $$
 
 CreditGrades (Finger et al., 2002): a first passage model whose default barrier, the share L of the debt per share D recovered, is uncertain ($$\lambda = 0.3 , L = 0.5$$), so short horizons have a spread as well. S is the share price, $$\sigma_{S}$$ its volatility, sigma the asset volatility and t the horizon. The Credit Spread is the premium of a credit default swap to the horizon with a recovery R of 0.5, and H(t) is that of the technical document. The debt is all of the short- and long-term debt.
@@ -1535,27 +1535,27 @@ $$
 $$
 
 $$
-d = \frac{S + L \cdot D}{L \cdot D} \cdot \exp(\lambda^{2})
+d = \frac{S + L \cdot D}{L \cdot D} \cdot \exp\left(\lambda^{2}\right)
 $$
 
 $$
-A(t) = \sqrt{\sigma^{2} \cdot t + \lambda^{2}}
+A_{t} = \sqrt{\sigma^{2} \cdot t + \lambda^{2}}
 $$
 
 $$
-\operatorname{Survival}(t) = N\left(- \frac{A(t)}{2} + \frac{\ln(d)}{A(t)}\right) - d \cdot N\left(- \frac{A(t)}{2} - \frac{\ln(d)}{A(t)}\right)
+\text{Survival}_{t} = N\left(-\frac{A_{t}}{2} + \frac{\ln\left(d\right)}{A_{t}}\right) - d \cdot N\left(-\frac{A_{t}}{2} - \frac{\ln\left(d\right)}{A_{t}}\right)
 $$
 
 $$
-\text{Credit Spread} = \frac{r \cdot (1 - R) \cdot (1 - \operatorname{Survival}(0) + H(t))}{\operatorname{Survival}(0) - \operatorname{Survival}(t) \cdot \exp(- r \cdot t) - H(t)}
+\text{Credit Spread} = \frac{r \cdot (1 - R) \cdot (1 - \text{Survival}(0) + H_{t})}{\text{Survival}(0) - \text{Survival}_{t} \cdot \exp\left(-r \cdot t\right) - H_{t}}
 $$
 
 $$
-\text{where}\;\; H(t) = \exp(r \cdot \xi) \cdot (G(t + \xi) - G(\xi))
+\text{where}\;\; H_{t} = \exp\left(r \cdot \xi\right) \cdot (G_{t+\xi} - G(\xi))
 $$
 
 $$
-\text{where}\;\; G(u) = d^{z + \frac{1}{2}} \cdot N\left(- \frac{\ln(d)}{\sigma \cdot \sqrt{u}} - z \cdot \sigma \cdot \sqrt{u}\right) + d^{- z + \frac{1}{2}} \cdot N\left(- \frac{\ln(d)}{\sigma \cdot \sqrt{u}} + z \cdot \sigma \cdot \sqrt{u}\right)
+\text{where}\;\; G(u) = d^{z + 1/2} \cdot N\left(-\frac{\ln\left(d\right)}{\sigma \cdot \sqrt{u}} - z \cdot \sigma \cdot \sqrt{u}\right) + d^{-z + 1/2} \cdot N\left(-\frac{\ln\left(d\right)}{\sigma \cdot \sqrt{u}} + z \cdot \sigma \cdot \sqrt{u}\right)
 $$
 
 $$
@@ -1673,11 +1673,11 @@ The model is the 12-month-ahead logit of Table IV, column (3), of the paper. MTA
 The formula is as follows:
 
 $$
-\text{LPFD} = - 9.164 - 20.264 \cdot \text{NIMTAAVG} + 1.416 \cdot \text{TLMTA} - 7.129 \cdot \text{EXRETAVG} + 1.411 \cdot \text{SIGMA} - 0.045 \cdot \text{RSIZE} - 2.132 \cdot \text{CASHMTA} + 0.075 \cdot \text{MB} - 0.058 \cdot \text{PRICE}
+\text{LPFD} = -9.164 - 20.264 \cdot \text{NIMTAAVG} + 1.416 \cdot \text{TLMTA} - 7.129 \cdot \text{EXRETAVG} + 1.411 \cdot \text{SIGMA} - 0.045 \cdot \text{RSIZE} - 2.132 \cdot \text{CASHMTA} + 0.075 \cdot \text{MB} - 0.058 \cdot \text{PRICE}
 $$
 
 $$
-\text{Failure Probability} = \frac{1}{1 + \exp(- \text{LPFD})}
+\text{Failure Probability} = \frac{1}{1 + \exp\left(-\text{LPFD}\right)}
 $$
 
 $$
@@ -1689,19 +1689,19 @@ $$
 $$
 
 $$
-\text{NIMTAAVG} = \frac{1 - \phi^{3}}{1 - \phi^{12}} \cdot (\text{NIMTA} + \phi^{3} \cdot \operatorname{NIMTA}(t-1) + \phi^{6} \cdot \operatorname{NIMTA}(t-2) + \phi^{9} \cdot \operatorname{NIMTA}(t-3))
+\text{NIMTAAVG} = \frac{1 - \phi^{3}}{1 - \phi^{12}} \cdot \left(\text{NIMTA} + \phi^{3} \cdot \text{NIMTA}_{t-1} + \phi^{6} \cdot \text{NIMTA}_{t-2} + \phi^{9} \cdot \text{NIMTA}_{t-3}\right)
 $$
 
 $$
-\text{EXRET} = \ln(1 + \text{Return}) - \ln(1 + \text{Index Return})
+\text{EXRET} = \ln\left(1 + \text{Return}\right) - \ln\left(1 + \text{Index Return}\right)
 $$
 
 $$
-\text{EXRETAVG} = \frac{1 - \phi}{1 - \phi^{12}} \cdot \operatorname{sum}(k = 0 \ldots 11,\; \phi^{k} \cdot \operatorname{EXRET}(\text{t-k}))
+\text{EXRETAVG} = \frac{1 - \phi}{1 - \phi^{12}} \cdot \sum_{k=0}^{11} \phi^{k} \cdot \text{EXRET}_{t-k}
 $$
 
 $$
-\text{where}\;\; \phi = 2^{- \frac{1}{3}}
+\text{where}\;\; \phi = 2^{-1/3}
 $$
 
 $$
@@ -1721,7 +1721,7 @@ $$
 $$
 
 $$
-\text{SIGMA} = \sqrt{\frac{252}{N - 1} \cdot \operatorname{sum}(i = 1 \ldots N,\; r_{i}^{2})}
+\text{SIGMA} = \sqrt{\frac{252}{N - 1} \cdot \sum_{i=1}^{N} r_{i}^{2}}
 $$
 
 $$
@@ -1729,7 +1729,7 @@ $$
 $$
 
 $$
-\text{PRICE} = \ln(\min(\text{Share Price},\; 15))
+\text{PRICE} = \ln\left(\min\left(\text{Share Price}, 15\right)\right)
 $$
 
 Book Equity is Total Shareholder Equity plus Deferred Tax Liabilities minus Preferred Stock (Davis, Fama and French, 2000), the latter two counted as zero when not reported. The market value of equity is the closing price times the diluted weighted average shares, the returns are total returns (Adj Close) against the S&P 500 total return index (^SP500TR), and every market variable is measured on the day each period's figures apply from (the fiscal period end, or the filing day with point_in_time): no market data after that day is used.
@@ -1843,15 +1843,15 @@ The model is Table 6 of the paper: Combined H is panel B (the combined model) an
 The formula is as follows:
 
 $$
-\text{Combined}\; H = - 13.303 - 1.982 \cdot \text{NITA} + 3.593 \cdot \text{TLTA} - 0.467 \cdot \text{RELSIZE} - 1.809 \cdot \text{EXRET} + 5.791 \cdot \text{SIGMA}
+\text{Combined H} = -13.303 - 1.982 \cdot \text{NITA} + 3.593 \cdot \text{TLTA} - 0.467 \cdot \text{RELSIZE} - 1.809 \cdot \text{EXRET} + 5.791 \cdot \text{SIGMA}
 $$
 
 $$
-\text{Market}\; H = - 12.027 - 0.503 \cdot \text{RELSIZE} - 2.072 \cdot \text{EXRET} + 9.834 \cdot \text{SIGMA}
+\text{Market H} = -12.027 - 0.503 \cdot \text{RELSIZE} - 2.072 \cdot \text{EXRET} + 9.834 \cdot \text{SIGMA}
 $$
 
 $$
-\text{Bankruptcy Probability} = \frac{\exp(H)}{1 + \exp(H)}
+\text{Bankruptcy Probability} = \frac{\exp\left(H\right)}{1 + \exp\left(H\right)}
 $$
 
 $$
@@ -1867,7 +1867,7 @@ $$
 $$
 
 $$
-\text{EXRET} = \operatorname{prod}(m = 1 \ldots 12,\; 1 + \text{Return}_{m}) - \operatorname{prod}(m = 1 \ldots 12,\; 1 + \text{Index Return}_{m})
+\text{EXRET} = \prod_{m=1}^{12} (1 + \text{Return}_{m}) - \prod_{m=1}^{12} (1 + \text{Index Return}_{m})
 $$
 
 $$
@@ -1875,7 +1875,7 @@ $$
 $$
 
 $$
-\text{SIGMA} = \sqrt{\frac{\operatorname{sum}(m = 1 \ldots 12,\; e_{m}^{2})}{12 - 2}}
+\text{SIGMA} = \sqrt{\frac{\sum_{m=1}^{12} e_{m}^{2}}{12 - 2}}
 $$
 
 The probability is that of a bankruptcy filing in the year after the period, the statements and market data being known at its end. For comparison, 300 of the 39,745 firm years in Shumway's sample ended in bankruptcy (0.75%).
@@ -2392,19 +2392,19 @@ $$
 $$
 
 $$
-\text{EPS Growth} = \frac{\text{EPS}}{\operatorname{EPS}(\text{t-k})} - 1
+\text{EPS Growth} = \frac{\text{EPS}}{\text{EPS}_{t-k}} - 1
 $$
 
 $$
-\text{PE Change} = \frac{\frac{\text{Price}}{\text{EPS}}}{\frac{\operatorname{Price}(\text{t-k})}{\operatorname{EPS}(\text{t-k})}} - 1
+\text{PE Change} = \frac{\frac{\text{Price}}{\text{EPS}}}{\frac{\text{Price}_{t-k}}{\text{EPS}_{t-k}}} - 1
 $$
 
 $$
-\text{Window Dividends} = \operatorname{sum}(j = 0 \ldots k-1,\; \text{Dividends per Share}(\text{t-j}))
+\text{Window Dividends} = \sum_{j=0}^{k - 1} \text{Dividends per Share}_{t-j}
 $$
 
 $$
-\text{Dividend Return} = \frac{\text{Window Dividends}}{\operatorname{Price}(\text{t-k})}
+\text{Dividend Return} = \frac{\text{Window Dividends}}{\text{Price}_{t-k}}
 $$
 
 $$
@@ -2416,7 +2416,7 @@ In logarithmic form the parts are log returns that add up.
 The formula for the logarithmic form is as follows:
 
 $$
-\ln(1 + \text{Total Return}) = \ln(1 + \text{EPS Growth}) + \ln(1 + \text{PE Change}) + \ln\left(1 + \frac{\text{Window Dividends}}{\text{Price}}\right)
+\ln\left(1 + \text{Total Return}\right) = \ln\left(1 + \text{EPS Growth}\right) + \ln\left(1 + \text{PE Change}\right) + \ln\left(1 + \frac{\text{Window Dividends}}{\text{Price}}\right)
 $$
 
 **Also known as:** earnings and multiple decomposition, P/E expansion and contraction, multiple expansion, return attribution by earnings growth and re-rating.
@@ -2817,7 +2817,7 @@ Revenue(t-1) is the revenue a year earlier, and Score is the Rule of 40 Score. T
 The formula is as follows:
 
 $$
-\text{Revenue Growth} = \frac{\text{Revenue}}{\operatorname{Revenue}(t-1)} - 1
+\text{Revenue Growth} = \frac{\text{Revenue}}{\text{Revenue}_{t-1}} - 1
 $$
 
 $$
@@ -2961,43 +2961,43 @@ $$
 $$
 
 $$
-\text{Return on Assets Criteria} = 1 \;\text{if ROA} > 0
+\text{Return on Assets Criteria} = 1 \quad \text{if } \text{ROA} > 0
 $$
 
 $$
-\text{Operating Cashflow Criteria} = 1 \;\text{if Operating Cash Flow} > 0
+\text{Operating Cashflow Criteria} = 1 \quad \text{if } \text{Operating Cash Flow} > 0
 $$
 
 $$
-\text{Change in Return on Assets Criteria} = 1 \;\text{if ROA} > \operatorname{ROA}(t-1)
+\text{Change in Return on Assets Criteria} = 1 \quad \text{if } \text{ROA} > \text{ROA}_{t-1}
 $$
 
 $$
-\text{Accruals Criteria} = 1 \;\text{if} \;\frac{\text{Operating Cash Flow}}{\text{Beginning Total Assets}} > \text{ROA}
+\text{Accruals Criteria} = 1 \quad \text{if } \frac{\text{Operating Cash Flow}}{\text{Beginning Total Assets}} > \text{ROA}
 $$
 
 $$
-\text{Change in Leverage Criteria} = 1 \;\text{if Leverage} < \operatorname{Leverage}(t-1)
+\text{Change in Leverage Criteria} = 1 \quad \text{if } \text{Leverage} < \text{Leverage}_{t-1}
 $$
 
 $$
-\text{Change in Current Ratio Criteria} = 1 \;\text{if Current Ratio} > \text{Current Ratio}(t-1)
+\text{Change in Current Ratio Criteria} = 1 \quad \text{if } \text{Current Ratio} > \text{Current Ratio}_{t-1}
 $$
 
 $$
-\text{Number of Shares Criteria} = 1 \;\text{if Common Stock Issued} = 0
+\text{Number of Shares Criteria} = 1 \quad \text{if } \text{Common Stock Issued} = 0
 $$
 
 $$
-\text{Gross Margin Criteria} = 1 \;\text{if Gross Margin} > \text{Gross Margin}(t-1)
+\text{Gross Margin Criteria} = 1 \quad \text{if } \text{Gross Margin} > \text{Gross Margin}_{t-1}
 $$
 
 $$
-\text{Asset Turnover Criteria} = 1 \;\text{if Asset Turnover} > \text{Asset Turnover}(t-1)
+\text{Asset Turnover Criteria} = 1 \quad \text{if } \text{Asset Turnover} > \text{Asset Turnover}_{t-1}
 $$
 
 $$
-\text{Piotroski Score} = \operatorname{sum}(c = 1 \ldots 9,\; \text{Criteria}_{c})
+\text{Piotroski Score} = \sum_{c=1}^{9} \text{Criteria}_{c}
 $$
 
 ROA is the Return on Assets. Every criterion is 1 when the condition of its line holds and 0 otherwise, and the Piotroski Score adds the nine criteria Criteria_c, so it runs from 0 to 9.
@@ -3072,7 +3072,7 @@ $$
 $$
 
 $$
-\text{DSRI} = \frac{\text{Receivables to Sales}}{\text{Receivables to Sales}(t-1)}
+\text{DSRI} = \frac{\text{Receivables to Sales}}{\text{Receivables to Sales}_{t-1}}
 $$
 
 $$
@@ -3080,7 +3080,7 @@ $$
 $$
 
 $$
-\text{GMI} = \frac{\text{Gross Margin}(t-1)}{\text{Gross Margin}}
+\text{GMI} = \frac{\text{Gross Margin}_{t-1}}{\text{Gross Margin}}
 $$
 
 $$
@@ -3088,11 +3088,11 @@ $$
 $$
 
 $$
-\text{AQI} = \frac{\text{Asset Quality}}{\text{Asset Quality}(t-1)}
+\text{AQI} = \frac{\text{Asset Quality}}{\text{Asset Quality}_{t-1}}
 $$
 
 $$
-\text{SGI} = \frac{\text{Revenue}}{\operatorname{Revenue}(t-1)}
+\text{SGI} = \frac{\text{Revenue}}{\text{Revenue}_{t-1}}
 $$
 
 $$
@@ -3100,7 +3100,7 @@ $$
 $$
 
 $$
-\text{DEPI} = \frac{\text{Depreciation Rate}(t-1)}{\text{Depreciation Rate}}
+\text{DEPI} = \frac{\text{Depreciation Rate}_{t-1}}{\text{Depreciation Rate}}
 $$
 
 $$
@@ -3108,7 +3108,7 @@ $$
 $$
 
 $$
-\text{SGAI} = \frac{\text{SGA to Sales}}{\text{SGA to Sales}(t-1)}
+\text{SGAI} = \frac{\text{SGA to Sales}}{\text{SGA to Sales}_{t-1}}
 $$
 
 $$
@@ -3116,7 +3116,7 @@ $$
 $$
 
 $$
-\text{LVGI} = \frac{\text{Leverage}}{\operatorname{Leverage}(t-1)}
+\text{LVGI} = \frac{\text{Leverage}}{\text{Leverage}_{t-1}}
 $$
 
 $$
@@ -3124,7 +3124,7 @@ $$
 $$
 
 $$
-M \;\text{Score} = - 4.84 + 0.92 \cdot \text{DSRI} + 0.528 \cdot \text{GMI} + 0.404 \cdot \text{AQI} + 0.892 \cdot \text{SGI} + 0.115 \cdot \text{DEPI} - 0.172 \cdot \text{SGAI} + 4.679 \cdot \text{TATA} - 0.327 \cdot \text{LVGI}
+\text{M Score} = -4.84 + 0.92 \cdot \text{DSRI} + 0.528 \cdot \text{GMI} + 0.404 \cdot \text{AQI} + 0.892 \cdot \text{SGI} + 0.115 \cdot \text{DEPI} - 0.172 \cdot \text{SGAI} + 4.679 \cdot \text{TATA} - 0.327 \cdot \text{LVGI}
 $$
 
 DSRI is the Days Sales in Receivables Index, GMI the Gross Margin Index, AQI the Asset Quality Index, SGI the Sales Growth Index, DEPI the Depreciation Index, SGAI the SG&A Expenses Index (SGA Expenses are the selling, general and administrative expenses), LVGI the Leverage Index, TATA the Total Accruals to Total Assets, PPE the property, plant and equipment and M Score the M-Score.
@@ -3134,7 +3134,7 @@ With `trailing`, the flows are summed over the trailing periods, while the balan
 The formula for the five-variable model of Beneish (1997), which leaves out SGAI, LVGI and TATA, is as follows:
 
 $$
-M \;\text{Score} = - 6.065 + 0.823 \cdot \text{DSRI} + 0.906 \cdot \text{GMI} + 0.593 \cdot \text{AQI} + 0.717 \cdot \text{SGI} + 0.107 \cdot \text{DEPI}
+\text{M Score} = -6.065 + 0.823 \cdot \text{DSRI} + 0.906 \cdot \text{GMI} + 0.593 \cdot \text{AQI} + 0.717 \cdot \text{SGI} + 0.107 \cdot \text{DEPI}
 $$
 
 The -1.78 threshold belongs to the eight-variable model; the five-variable version uses -2.22. Fast-growing companies are flagged more often because sales growth itself raises the score, and the model was estimated without financial companies and is not suited to banks and insurers, so a score above the threshold is a prompt to read the accounts, not a finding.
@@ -3406,15 +3406,15 @@ Delta is the change over the year (for the cash sales, the relative change), Iss
 The formula is as follows:
 
 $$
-\text{Predicted Value} = - 7.893 + 0.790 \cdot \text{RSST Accruals} + 2.518 \cdot \text{Delta Receivables} + 1.191 \cdot \text{Delta Inventory} + 1.979 \cdot \text{Soft Assets} + 0.171 \cdot \text{Delta Cash Sales} - 0.932 \cdot \text{Delta ROA} + 1.029 \cdot \text{Issuance}
+\text{Predicted Value} = -7.893 + 0.790 \cdot \text{RSST Accruals} + 2.518 \cdot \Delta\text{Receivables} + 1.191 \cdot \Delta\text{Inventory} + 1.979 \cdot \text{Soft Assets} + 0.171 \cdot \Delta\text{Cash Sales} - 0.932 \cdot \Delta\text{ROA} + 1.029 \cdot \text{Issuance}
 $$
 
 $$
-\text{Probability} = \frac{\exp(\text{Predicted Value})}{1 + \exp(\text{Predicted Value})}
+\text{Probability} = \frac{\exp\left(\text{Predicted Value}\right)}{1 + \exp\left(\text{Predicted Value}\right)}
 $$
 
 $$
-F \;\text{Score} = \frac{\text{Probability}}{0.0037}
+\text{F Score} = \frac{\text{Probability}}{0.0037}
 $$
 
 An F-Score of 1 is average risk; above 1 the risk is elevated, above 1.85 substantial and above 2.45 high.
@@ -3584,7 +3584,7 @@ $$
 $$
 
 $$
-\text{Cash Flow to Assets} = \frac{\text{Operating Cash Flow} - \operatorname{abs}(\text{Capital Expenditure})}{\text{Total Assets}}
+\text{Cash Flow to Assets} = \frac{\text{Operating Cash Flow} - \left\lvert \text{Capital Expenditure}\right\rvert}{\text{Total Assets}}
 $$
 
 $$
@@ -3592,15 +3592,15 @@ $$
 $$
 
 $$
-\text{Low Leverage} = - \frac{\text{Total Debt}}{\text{Total Assets}}
+\text{Low Leverage} = -\frac{\text{Total Debt}}{\text{Total Assets}}
 $$
 
 $$
-\text{Low Equity Issuance} = - \ln\left(\frac{\text{Diluted Shares}}{\text{Diluted Shares}(t-1)}\right)
+\text{Low Equity Issuance} = -\ln\left(\frac{\text{Diluted Shares}}{\text{Diluted Shares}_{t-1}}\right)
 $$
 
 $$
-\text{Low Debt Issuance} = - \ln\left(\frac{\text{Total Debt}}{\text{Total Debt}(t-1)}\right)
+\text{Low Debt Issuance} = -\ln\left(\frac{\text{Total Debt}}{\text{Total Debt}_{t-1}}\right)
 $$
 
 $$
@@ -3716,7 +3716,7 @@ $$
 $$
 
 $$
-\text{Shareholder Yield} = \frac{\operatorname{abs}(\text{Dividends Paid}) + \operatorname{abs}(\text{Common Stock Purchased}) - \operatorname{abs}(\text{Common Stock Issued})}{\text{Market Capitalization}}
+\text{Shareholder Yield} = \frac{\left\lvert \text{Dividends Paid}\right\rvert + \left\lvert \text{Common Stock Purchased}\right\rvert - \left\lvert \text{Common Stock Issued}\right\rvert}{\text{Market Capitalization}}
 $$
 
 **Also known as:** value composite, VC2, cheapness score, value factor score.
@@ -3804,15 +3804,15 @@ The regression is estimated per company over the `window` years before the perio
 The formula is as follows:
 
 $$
-\text{Delta WC} = b_{0} + b_{1} \cdot \operatorname{CFO}(t-1) + b_{2} \cdot \text{CFO} + b_{3} \cdot \operatorname{CFO}(t + 1) + e_{t}
+\Delta\text{WC} = b_{0} + b_{1} \cdot \text{CFO}_{t-1} + b_{2} \cdot \text{CFO} + b_{3} \cdot \text{CFO}_{t+1} + e_{t}
 $$
 
 $$
-\text{Delta WC} = b_{0} + b_{1} \cdot \operatorname{CFO}(t-1) + b_{2} \cdot \text{CFO} + b_{3} \cdot \operatorname{CFO}(t + 1) + b_{4} \cdot \text{Delta Revenue} + b_{5} \cdot \text{PPE} + e_{t}
+\Delta\text{WC} = b_{0} + b_{1} \cdot \text{CFO}_{t-1} + b_{2} \cdot \text{CFO} + b_{3} \cdot \text{CFO}_{t+1} + b_{4} \cdot \Delta\text{Revenue} + b_{5} \cdot \text{PPE} + e_{t}
 $$
 
 $$
-\text{Accrual Quality} = \operatorname{std}(e_{t})
+\text{Accrual Quality} = \operatorname{std}\left(e_{t}\right)
 $$
 
 with Delta WC the increase in working capital (minus the Change in Working Capital of the cash flow statement: the change in receivables and inventory less the change in payables, taxes payable and other working capital) and every variable divided by the average total assets of its year.
@@ -3898,7 +3898,7 @@ Persistence is the slope $$\phi_{1}$$ of the regression in the first line, estim
 The formula is as follows:
 
 $$
-\text{EPS} = \phi_{0} + \phi_{1} \cdot \operatorname{EPS}(t-1) + \nu_{t}
+\text{EPS} = \phi_{0} + \phi_{1} \cdot \text{EPS}_{t-1} + \nu_{t}
 $$
 
 $$
@@ -3906,11 +3906,11 @@ $$
 $$
 
 $$
-\text{Predictability} = \sqrt{\frac{\operatorname{sum}(t = 1 \ldots N,\; \nu_{t}^{2})}{N - 2}}
+\text{Predictability} = \sqrt{\frac{\sum_{t=1}^{N} \nu_{t}^{2}}{N - 2}}
 $$
 
 $$
-\text{Smoothness} = \frac{\operatorname{std}\left(\frac{\text{Net Income}}{\text{Total Assets}(t-1)}\right)}{\operatorname{std}\left(\frac{\text{Cash Flow from Operations}}{\text{Total Assets}(t-1)}\right)}
+\text{Smoothness} = \frac{\operatorname{std}\left(\frac{\text{Net Income}}{\text{Total Assets}_{t-1}}\right)}{\operatorname{std}\left(\frac{\text{Cash Flow from Operations}}{\text{Total Assets}_{t-1}}\right)}
 $$
 
 with EPS the net income from continuing operations (the earnings before extraordinary items of the paper) over the weighted average shares. A persistence near 1 means earnings shocks last; larger predictability and smoothness values mean less predictable and less smooth earnings (as in the paper, larger values are less desirable).
@@ -3920,19 +3920,19 @@ The earnings management measures of Leuz, Nanda and Wysocki (2003) show how much
 The formula for them is as follows:
 
 $$
-\text{Operating Earnings Smoothness} = \frac{\operatorname{std}\left(\frac{\text{Operating Income}}{\text{Total Assets}(t-1)}\right)}{\operatorname{std}\left(\frac{\text{Cash Flow from Operations}}{\text{Total Assets}(t-1)}\right)}
+\text{Operating Earnings Smoothness} = \frac{\operatorname{std}\left(\frac{\text{Operating Income}}{\text{Total Assets}_{t-1}}\right)}{\operatorname{std}\left(\frac{\text{Cash Flow from Operations}}{\text{Total Assets}_{t-1}}\right)}
 $$
 
 $$
-\text{Accruals and Cash Flow Correlation} = \operatorname{Spearman}\left(\frac{\text{Delta Accruals}}{\text{Total Assets}(t-1)},\; \frac{\text{Delta Cash Flow from Operations}}{\text{Total Assets}(t-1)}\right)
+\text{Accruals and Cash Flow Correlation} = \text{Spearman}\left(\frac{\Delta\text{Accruals}}{\text{Total Assets}_{t-1}}, \frac{\Delta\text{Cash Flow from Operations}}{\text{Total Assets}_{t-1}}\right)
 $$
 
 $$
-\text{Accruals Magnitude} = \operatorname{Median}\left(\frac{\operatorname{abs}(\text{Accruals})}{\operatorname{abs}(\text{Cash Flow from Operations})}\right)
+\text{Accruals Magnitude} = \text{Median}\left(\frac{\left\lvert \text{Accruals}\right\rvert}{\left\lvert \text{Cash Flow from Operations}\right\rvert}\right)
 $$
 
 $$
-\text{Accruals} = (\text{Delta Current Assets} - \text{Delta Cash}) - (\text{Delta Current Liabilities} - \text{Delta Short Term Debt} - \text{Delta Taxes Payable}) - \text{Depreciation}
+\text{Accruals} = (\Delta\text{Current Assets} - \Delta\text{Cash}) - (\Delta\text{Current Liabilities} - \Delta\text{Short Term Debt} - \Delta\text{Taxes Payable}) - \text{Depreciation}
 $$
 
 with the accruals those of the balance sheet, as in the paper. Lower smoothness, a more negative correlation and a larger magnitude point at more earnings management. The paper measures them per country over its companies; here they are per company over the years of the window.
@@ -4018,43 +4018,43 @@ Recent EPS is the average EPS of the last 3 years and Past EPS that of the 3 yea
 The formula is as follows:
 
 $$
-\text{Recent EPS} = \frac{\text{EPS} + \operatorname{EPS}(t-1) + \operatorname{EPS}(t-2)}{3}
+\text{Recent EPS} = \frac{\text{EPS} + \text{EPS}_{t-1} + \text{EPS}_{t-2}}{3}
 $$
 
 $$
-\text{Past EPS} = \frac{\operatorname{EPS}(t-10) + \operatorname{EPS}(t-11) + \operatorname{EPS}(t-12)}{3}
+\text{Past EPS} = \frac{\text{EPS}_{t-10} + \text{EPS}_{t-11} + \text{EPS}_{t-12}}{3}
 $$
 
 $$
-\text{Adequate Size} = 1 \;\text{if Revenue} \geq \text{minimum\_revenue}
+\text{Adequate Size} = 1 \quad \text{if } \text{Revenue} \geq \texttt{minimum\_revenue}
 $$
 
 $$
-\text{Strong Financial Condition} = 1 \;\text{if} \;\min(\text{Current Assets} - 2 \cdot \text{Current Liabilities},\; \text{Current Assets} - \text{Current Liabilities} - \text{Long Term Debt}) \geq 0
+\text{Strong Financial Condition} = 1 \quad \text{if } \min\left(\text{Current Assets} - 2 \cdot \text{Current Liabilities}, \text{Current Assets} - \text{Current Liabilities} - \text{Long Term Debt}\right) \geq 0
 $$
 
 $$
-\text{Earnings Stability} = 1 \;\text{if} \;\min(\text{Net Income}(\text{t-j})) > 0
+\text{Earnings Stability} = 1 \quad \text{if } \min\left(\text{Net Income}_{t-j}\right) > 0
 $$
 
 $$
-\text{Dividend Record} = 1 \;\text{if} \;\min(\operatorname{abs}(\text{Dividends Paid}(\text{t-j}))) > 0
+\text{Dividend Record} = 1 \quad \text{if } \min\left(\left\lvert \text{Dividends Paid}_{t-j}\right\rvert\right) > 0
 $$
 
 $$
-\text{Earnings Growth} = 1 \;\text{if Recent EPS} \geq \text{Past EPS} + \frac{\operatorname{abs}(\text{Past EPS})}{3}
+\text{Earnings Growth} = 1 \quad \text{if } \text{Recent EPS} \geq \text{Past EPS} + \frac{\left\lvert \text{Past EPS}\right\rvert}{3}
 $$
 
 $$
-\text{Moderate Price to Earnings} = 1 \;\text{if Price} \leq 15 \cdot \text{Recent EPS}
+\text{Moderate Price to Earnings} = 1 \quad \text{if } \text{Price} \leq 15 \cdot \text{Recent EPS}
 $$
 
 $$
-\text{Moderate Price to Assets} = 1 \;\text{if} \;\frac{\frac{\text{Price}}{\text{Recent EPS}} \cdot \text{Price}}{\text{Book Value per Share}} \leq 22.5
+\text{Moderate Price to Assets} = 1 \quad \text{if } \frac{\frac{\text{Price}}{\text{Recent EPS}} \cdot \text{Price}}{\text{Book Value per Share}} \leq 22.5
 $$
 
 $$
-\text{Criteria Met} = \operatorname{sum}(c = 1 \ldots 7,\; \text{Criterion}_{c})
+\text{Criteria Met} = \sum_{c=1}^{7} \text{Criterion}_{c}
 $$
 
 Every criterion is 1 when the condition of its line holds, 0 when not and NaN when the statements do not go back far enough (the dividend record needs 20 years of statements, the earnings growth 13); Criteria Met adds the criteria that could be evaluated.
@@ -4133,7 +4133,7 @@ Richard Sloan showed that earnings driven by accruals are less persistent than c
 The formula is as follows:
 
 $$
-\text{Balance Sheet Accruals Ratio} = \frac{(\text{Delta Current Assets} - \text{Delta Cash}) - (\text{Delta Current Liabilities} - \text{Delta Short Term Debt} - \text{Delta Taxes Payable}) - \text{Depreciation}}{\text{Average Total Assets}}
+\text{Balance Sheet Accruals Ratio} = \frac{(\Delta\text{Current Assets} - \Delta\text{Cash}) - (\Delta\text{Current Liabilities} - \Delta\text{Short Term Debt} - \Delta\text{Taxes Payable}) - \text{Depreciation}}{\text{Average Total Assets}}
 $$
 
 $$
@@ -4210,15 +4210,15 @@ They are the part of a company's accruals that its change in revenues and its fi
 The formula is as follows:
 
 $$
-\text{Total Accruals} = \frac{\text{Net Income} - \text{Cash Flow from Operations}}{\text{Total Assets}(t-1)}
+\text{Total Accruals} = \frac{\text{Net Income} - \text{Cash Flow from Operations}}{\text{Total Assets}_{t-1}}
 $$
 
 $$
-\text{Total Accruals} = \frac{a_{1} \cdot 1}{A(t-1)} + \frac{a_{2} \cdot \text{Delta Revenue}}{A(t-1)} + \frac{a_{3} \cdot \text{PPE}}{A(t-1)} + e
+\text{Total Accruals} = \frac{a_{1} \cdot 1}{A_{t-1}} + \frac{a_{2} \cdot \Delta\text{Revenue}}{A_{t-1}} + \frac{a_{3} \cdot \text{PPE}}{A_{t-1}} + e
 $$
 
 $$
-\text{Non Discretionary Accruals} = \frac{a_{1} \cdot 1}{A(t-1)} + \frac{a_{2} \cdot (\text{Delta Revenue} - \text{Delta Receivables})}{A(t-1)} + \frac{a_{3} \cdot \text{PPE}}{A(t-1)}
+\text{Non Discretionary Accruals} = \frac{a_{1} \cdot 1}{A_{t-1}} + \frac{a_{2} \cdot (\Delta\text{Revenue} - \Delta\text{Receivables})}{A_{t-1}} + \frac{a_{3} \cdot \text{PPE}}{A_{t-1}}
 $$
 
 $$
@@ -4226,7 +4226,7 @@ $$
 $$
 
 $$
-\text{Discretionary Accruals to Net Income} = \frac{\text{Discretionary Accruals} \cdot A(t-1)}{\operatorname{abs}(\text{Net Income})}
+\text{Discretionary Accruals to Net Income} = \frac{\text{Discretionary Accruals} \cdot A_{t-1}}{\left\lvert \text{Net Income}\right\rvert}
 $$
 
 Here A(t-1) is the total assets at the start of the year, Delta Revenue and Delta Receivables the changes over the year and PPE the property, plant and equipment at the end of it. The second line is the estimation (Jones, 1991). The coefficients $$a_{1}$$, $$a_{2}$$ and $$a_{3}$$ are estimated with ordinary least squares without an intercept, as in Jones (1991); with an intercept a constant $$a_{0}$$ is added to the estimation and the Non-Discretionary Accruals (Kothari, Leone and Wasley, 2005).
@@ -4382,15 +4382,15 @@ $$
 $$
 
 $$
-\text{Change in Working Capital} = \text{Delta COA} - \text{Delta COL}
+\text{Change in Working Capital} = \Delta\text{COA} - \Delta\text{COL}
 $$
 
 $$
-\text{Change in Net Non Current Operating Assets} = \text{Delta NCOA} - \text{Delta NCOL}
+\text{Change in Net Non Current Operating Assets} = \Delta\text{NCOA} - \Delta\text{NCOL}
 $$
 
 $$
-\text{Change in Net Financial Assets} = \text{Delta Short Term Investments} + \text{Delta Long Term Investments} - \text{Delta FINL}
+\text{Change in Net Financial Assets} = \Delta\text{Short Term Investments} + \Delta\text{Long Term Investments} - \Delta\text{FINL}
 $$
 
 $$
@@ -4494,7 +4494,7 @@ $$
 $$
 
 $$
-\text{Operating Accruals} = \text{Delta Accounts Receivable} + \text{Delta Inventory} + \text{Delta Prepaids} - \text{Delta Accounts Payable} - \text{Delta Taxes Payable}
+\text{Operating Accruals} = \Delta\text{Accounts Receivable} + \Delta\text{Inventory} + \Delta\text{Prepaids} - \Delta\text{Accounts Payable} - \Delta\text{Taxes Payable}
 $$
 
 $$
@@ -4502,11 +4502,11 @@ $$
 $$
 
 $$
-\text{Conservatism} = - \frac{\operatorname{sum}(j = 0 \ldots Y-1,\; \text{Non Operating Accruals}(\text{t-j}))}{\text{Average Total Assets}}
+\text{Conservatism} = -\frac{\sum_{j=0}^{Y - 1} \text{Non Operating Accruals}_{t-j}}{\text{Average Total Assets}}
 $$
 
 $$
-\text{Average Total Assets} = \frac{\operatorname{sum}(j = 0 \ldots Y-1,\; \text{Total Assets}(\text{t-j}))}{Y}
+\text{Average Total Assets} = \frac{\sum_{j=0}^{Y - 1} \text{Total Assets}_{t-j}}{Y}
 $$
 
 Delta is the change over the year, (t-j) j years earlier and Y the number of years accumulated.
@@ -4580,15 +4580,15 @@ In many sets of naturally occurring numbers, such as the items of financial stat
 The formula is as follows:
 
 $$
-\text{Expected Share}_{d} = \frac{\ln\left(1 + \frac{1}{d}\right)}{\ln(10)}
+\text{Expected Share}_{d} = \frac{\ln\left(1 + \frac{1}{d}\right)}{\ln\left(10\right)}
 $$
 
 $$
-\text{Mean Absolute Deviation} = \frac{\operatorname{sum}(d = 1 \ldots 9,\; \operatorname{abs}(\text{Actual Share}_{d} - \text{Expected Share}_{d}))}{9}
+\text{Mean Absolute Deviation} = \frac{\sum_{d=1}^{9} \left\lvert \text{Actual Share}_{d} - \text{Expected Share}_{d}\right\rvert}{9}
 $$
 
 $$
-\text{Kolmogorov Smirnov Statistic} = \max(\operatorname{abs}(\operatorname{sum}(j = 1 \ldots d,\; \text{Actual Share}_{j}) - \operatorname{sum}(j = 1 \ldots d,\; \text{Expected Share}_{j})))
+\text{Kolmogorov Smirnov Statistic} = \max\left(\left\lvert \sum_{j=1}^{d} \text{Actual Share}_{j} - \sum_{j=1}^{d} \text{Expected Share}_{j}\right\rvert\right)
 $$
 
 $$
@@ -4674,19 +4674,19 @@ Loh and Warachka (2012) find that investors underreact to a streak of good earni
 The formula is as follows:
 
 $$
-\text{Delta EPS} = \text{EPS} - \operatorname{EPS}(\text{t-k})
+\Delta\text{EPS} = \text{EPS} - \text{EPS}_{t-k}
 $$
 
 $$
-\text{Earnings Increase Streak} = \min(\text{Earnings Increase Streak}(t-1) + 1,\; 8) \;\text{if Delta EPS} > 0
+\text{Earnings Increase Streak} = \min\left(\text{Earnings Increase Streak}_{t-1} + 1, 8\right) \quad \text{if } \Delta\text{EPS} > 0
 $$
 
 $$
-\text{Earnings Increase Streak} = 0 \;\text{if Delta EPS} \leq 0
+\text{Earnings Increase Streak} = 0 \quad \text{if } \Delta\text{EPS} \leq 0
 $$
 
 $$
-\text{Earnings Consistency} = \frac{\operatorname{mean}(\text{Delta EPS})}{\operatorname{mean}(\operatorname{abs}(\text{Delta EPS}))}
+\text{Earnings Consistency} = \frac{\operatorname{mean}\left(\Delta\text{EPS}\right)}{\operatorname{mean}\left(\left\lvert \Delta\text{EPS}\right\rvert\right)}
 $$
 
 EPS(t-k) is the EPS a year earlier, so the streak counts the consecutive periods up to t with a rise, up to 8; a period with an unknown change is NaN and starts the count again. The means run over the window of years up to t, so the consistency runs from -1 (every change a decline) to 1 (every change an increase).
@@ -4873,7 +4873,7 @@ $$
 $$
 
 $$
-\text{Tobin}\; Q \;\text{Ratio} = \frac{\text{Market Value of Equity} + \text{Total Liabilities}}{\text{Total Assets}}
+\text{Tobin Q Ratio} = \frac{\text{Market Value of Equity} + \text{Total Liabilities}}{\text{Total Assets}}
 $$
 
 Tobin's Q Ratio can be interpreted as follows:
@@ -4977,7 +4977,7 @@ $$
 $$
 
 $$
-\text{WACC} = \frac{\text{Market Value of Equity}}{\text{Total Market Value}} \cdot \text{Cost of Equity} + \frac{\text{Market Value of Debt}}{\text{Total Market Value}} \cdot \text{Cost of Debt} \cdot (1 - \text{Corporate Tax Rate})
+\text{WACC} = \left(\frac{\text{Market Value of Equity}}{\text{Total Market Value}}\right) \cdot \text{Cost of Equity} + \left(\frac{\text{Market Value of Debt}}{\text{Total Market Value}}\right) \cdot \text{Cost of Debt} \cdot (1 - \text{Corporate Tax Rate})
 $$
 
 Cost of Equity (Re): The cost of equity represents the return required by the company's shareholders or equity investors. It is the cost of raising funds by selling equity (such as common stock). The cost of equity is often estimated using methods like the Capital Asset Pricing Model (CAPM) or the Dividend Discount Model (DDM).
@@ -4997,7 +4997,7 @@ The WACC is the discount rate for the free cash flow to the firm and the hurdle 
 Most debt is not traded, so the book value of the debt stands in for its market value. Damodaran (2012, chapter 8) values the debt instead as one coupon bond, with the interest expense as its coupon, the book debt as its face value and the average maturity of the debt as its life, discounted at the pre-tax cost of debt of the company's synthetic rating. Debt taken on when rates were lower is then worth less than its book value, and the Cost of Debt is the rate the company would pay today:
 
 $$
-\text{Market Value of Debt} = \frac{\text{Interest Expense} \cdot (1 - (1 + k_{d})^{-T})}{k_{d}} + \frac{\text{Total Debt}}{(1 + k_{d})^{T}}
+\text{Market Value of Debt} = \frac{\text{Interest Expense} \cdot \left(1 - (1 + k_{d})^{-T}\right)}{k_{d}} + \frac{\text{Total Debt}}{(1 + k_{d})^{T}}
 $$
 
 $$
@@ -5139,7 +5139,7 @@ $$
 $$
 
 $$
-\text{Effective Tax Rate} = \text{Tax Rate} \cdot \min\left(1,\; \frac{\max(\text{EBIT},\; 0)}{\text{Interest Expense}}\right)
+\text{Effective Tax Rate} = \text{Tax Rate} \cdot \min\left(1, \frac{\max\left(\text{EBIT}, 0\right)}{\text{Interest Expense}}\right)
 $$
 
 $$
@@ -5248,19 +5248,19 @@ The first line is the PEG rate, the second the MPEG rate. The MPEG rate is the p
 The formula for the Gebhardt, Lee and Swaminathan model is as follows:
 
 $$
-P_{0} = B_{0} + \operatorname{sum}\left(t = 1 \ldots 11,\; \frac{(\text{FROE}_{t} - r) \cdot B(t-1)}{(1 + r)^{t}}\right) + \frac{(\text{FROE}_{12} - r) \cdot B_{11}}{r \cdot (1 + r)^{11}}
+P_{0} = B_{0} + \sum_{t=1}^{11} \frac{(\text{FROE}_{t} - r) \cdot B_{t-1}}{(1 + r)^{t}} + \frac{(\text{FROE}_{12} - r) \cdot B_{11}}{r \cdot (1 + r)^{11}}
 $$
 
 $$
-\text{FROE}_{t} = \frac{\text{EPS}_{t}}{B(t-1)} \;\text{if}\; t \leq 3
+\text{FROE}_{t} = \frac{\text{EPS}_{t}}{B_{t-1}} \quad \text{if } t \leq 3
 $$
 
 $$
-\text{FROE}_{t} = \text{FROE}_{3} + \frac{t - 3}{9} \cdot (\text{Target ROE} - \text{FROE}_{3}) \;\text{if}\; t \geq 4
+\text{FROE}_{t} = \text{FROE}_{3} + \frac{t - 3}{9} \cdot (\text{Target ROE} - \text{FROE}_{3}) \quad \text{if } t \geq 4
 $$
 
 $$
-B_{t} = B(t-1) + \text{FROE}_{t} \cdot B(t-1) \cdot (1 - \text{Payout Ratio})
+B_{t} = B_{t-1} + \text{FROE}_{t} \cdot B_{t-1} \cdot (1 - \text{Payout Ratio})
 $$
 
 FROE_t is the forecast return on equity of year t, up to year 12.
@@ -5268,15 +5268,15 @@ FROE_t is the forecast return on equity of year t, up to year 12.
 The formula for the Claus and Thomas model is as follows:
 
 $$
-P_{0} = B_{0} + \operatorname{sum}\left(t = 1 \ldots 5,\; \frac{\text{AE}_{t}}{(1 + r)^{t}}\right) + \frac{\text{AE}_{5} \cdot (1 + g)}{(r - g) \cdot (1 + r)^{5}}
+P_{0} = B_{0} + \sum_{t=1}^{5} \frac{\text{AE}_{t}}{(1 + r)^{t}} + \frac{\text{AE}_{5} \cdot (1 + g)}{(r - g) \cdot (1 + r)^{5}}
 $$
 
 $$
-\text{AE}_{t} = \text{EPS}_{t} - r \cdot B(t-1)
+\text{AE}_{t} = \text{EPS}_{t} - r \cdot B_{t-1}
 $$
 
 $$
-B_{t} = B(t-1) + \text{EPS}_{t} \cdot (1 - \text{Payout Ratio})
+B_{t} = B_{t-1} + \text{EPS}_{t} \cdot (1 - \text{Payout Ratio})
 $$
 
 $$
@@ -5442,11 +5442,11 @@ V = B_{0} + \frac{(\text{FROE}_{1} - r) \cdot B_{0}}{1 + r} + \frac{(\text{FROE}
 $$
 
 $$
-\text{FROE}_{t} = \frac{\text{EPS}_{t}}{B(t-1)}
+\text{FROE}_{t} = \frac{\text{EPS}_{t}}{B_{t-1}}
 $$
 
 $$
-B_{t} = B(t-1) + \text{EPS}_{t} \cdot (1 - \text{Payout Ratio})
+B_{t} = B_{t-1} + \text{EPS}_{t} \cdot (1 - \text{Payout Ratio})
 $$
 
 $$
@@ -5553,19 +5553,19 @@ $$
 $$
 
 $$
-B_{t} = B(t-1) \cdot (1 + \text{Growth}_{t})
+B_{t} = B_{t-1} \cdot (1 + \text{Growth}_{t})
 $$
 
 $$
-E_{t} = \text{ROE}_{t} \cdot B(t-1)
+E_{t} = \text{ROE}_{t} \cdot B_{t-1}
 $$
 
 $$
-\text{CF}_{t} = E_{t} - (B_{t} - B(t-1))
+\text{CF}_{t} = E_{t} - (B_{t} - B_{t-1})
 $$
 
 $$
-\text{Duration} = \frac{\operatorname{sum}\left(t = 1 \ldots T,\; \frac{t \cdot \text{CF}_{t}}{(1 + r)^{t}}\right)}{P} + \frac{\left(T + \frac{1 + r}{r}\right) \cdot \left(P - \operatorname{sum}\left(t = 1 \ldots T,\; \frac{\text{CF}_{t}}{(1 + r)^{t}}\right)\right)}{P}
+\text{Duration} = \frac{\sum_{t=1}^{T} \frac{t \cdot \text{CF}_{t}}{(1 + r)^{t}}}{P} + \frac{\left(T + \frac{1 + r}{r}\right) \cdot \left(P - \sum_{t=1}^{T} \frac{\text{CF}_{t}}{(1 + r)^{t}}\right)}{P}
 $$
 
 Where the sums run over the forecast years $$t = 1$$ to T, $$\text{ROE}_{0}$$ is the Return on Equity of the year up to the period (Net Income over the shareholders' equity at its start), $$\text{Growth}_{0}$$ the revenue growth over that year, $$B_{0}$$ the Total Shareholder Equity minus the Preferred Stock, P the market value of equity (the share price times the diluted shares) and r the cost of equity, a yearly rate, annually compounded. The autoregressive coefficients 0.57 and 0.24 are those Dechow, Sloan and Soliman estimate.
@@ -5653,11 +5653,11 @@ The long-term growth forecast is among the most watched analyst numbers and amon
 The formula is as follows:
 
 $$
-\text{Short Term Growth} = \frac{\text{EPS\_FY1}}{\text{EPS\_FY0}} - 1
+\text{Short Term Growth} = \frac{\text{EPS}_{\text{FY1}}}{\text{EPS}_{\text{FY0}}} - 1
 $$
 
 $$
-\text{Long Term Growth} = \left(\frac{\text{EPS}_{\text{FYn}}}{\text{EPS\_FY1}}\right)^{\frac{1}{Y}} - 1
+\text{Long Term Growth} = \left(\frac{\text{EPS}_{\text{FYn}}}{\text{EPS}_{\text{FY1}}}\right)^{1/Y} - 1
 $$
 
 $$
@@ -5740,7 +5740,7 @@ Diether, Malloy and Scherbina (2002) find that shares with a higher dispersion o
 The formula is as follows:
 
 $$
-\text{Forecast Dispersion} = \frac{\text{Estimated EPS High} - \text{Estimated EPS Low}}{\operatorname{abs}(\text{Estimated EPS Average})}
+\text{Forecast Dispersion} = \frac{\text{Estimated EPS High} - \text{Estimated EPS Low}}{\left\lvert \text{Estimated EPS Average}\right\rvert}
 $$
 
 and the same with the estimates of the revenue or the EBITDA. Disagreement about the revenue separates uncertainty about the business from uncertainty about costs and accounting, which the EPS dispersion mixes.
@@ -5851,7 +5851,7 @@ The EVA Spread, the return on capital above its cost (Stewart, 1991), compares v
 EVA Momentum (Stewart, 2009) is the change in the EVA over a year as a share of the revenue of the year before. It rises only when the company creates more value than a year earlier, through margins, capital efficiency or profitable growth, and compares companies of every size because the revenue, unlike the invested capital, is rarely tiny or negative. With t - 1 the same period a year earlier, the formula for EVA Momentum is as follows:
 
 $$
-\text{EVA Momentum} = \frac{\operatorname{EVA}(t) - \operatorname{EVA}(t-1)}{\operatorname{Revenue}(t-1)}
+\text{EVA Momentum} = \frac{\text{EVA}_{t} - \text{EVA}_{t-1}}{\text{Revenue}_{t-1}}
 $$
 
 **Also known as:** EVA, economic profit, EVA spread, economic spread, ROIC minus WACC, EVA momentum.
@@ -6058,7 +6058,7 @@ $$
 $$
 
 $$
-\text{ROIIC}_{t} = \frac{\text{NOPAT}_{t} - \text{NOPAT}_{t-n}}{\text{Invested}\; \text{Capital}_{t-1} - \text{Invested}\; \text{Capital}_{t-1-n}}
+\text{ROIIC}_{t} = \frac{\text{NOPAT}_{t} - \text{NOPAT}_{t-n}}{\text{Invested Capital}_{t-1} - \text{Invested Capital}_{t-1-n}}
 $$
 
 Following Mauboussin and Callahan, the invested capital is lagged by a year: the capital invested in a year earns its profit in the years after. A longer span (`years`, often 3 or 5) smooths the lumpy year-to-year changes.
@@ -6157,7 +6157,7 @@ The statements do not split the capital expenditure into maintenance and growth,
 The formula for Greenwald's maintenance capital expenditure is as follows, with t-1 a year earlier:
 
 $$
-\text{Maintenance Capital Expenditure} = \max\left(\text{Capital Expenditure} - \frac{\operatorname{PPE}(t-1)}{\operatorname{Revenue}(t-1)} \cdot \max(\text{Change in Revenue},\; 0),\; 0\right)
+\text{Maintenance Capital Expenditure} = \max\left(\text{Capital Expenditure} - \frac{\text{PPE}_{t-1}}{\text{Revenue}_{t-1}} \cdot \max\left(\text{Change in Revenue}, 0\right), 0\right)
 $$
 
 **Also known as:** owner earnings, Buffett owner earnings, maintenance free cash flow.
@@ -6269,11 +6269,11 @@ $$
 The formula for the average earnings is as follows:
 
 $$
-\text{Normalized Operating Income} = \operatorname{mean}(\text{Operating Income})
+\text{Normalized Operating Income} = \operatorname{mean}\left(\text{Operating Income}\right)
 $$
 
 $$
-\text{Normalized Net Income} = \operatorname{mean}(\text{Net Income})
+\text{Normalized Net Income} = \operatorname{mean}\left(\text{Net Income}\right)
 $$
 
 Each mean covers the window up to and including the period, so no period uses later figures.
@@ -6456,11 +6456,11 @@ Comparing a company's P/E with the average of its peers ignores that a company w
 The formula is as follows:
 
 $$
-\text{Multiple}_{i} = a + \operatorname{sum}(j = 1 \ldots k,\; b_{j} \cdot \text{Fundamental}_{j,i}) + e_{i}
+\text{Multiple}_{i} = a + \sum_{j=1}^{k} b_{j} \cdot \text{Fundamental}_{j,i} + e_{i}
 $$
 
 $$
-\text{Predicted Multiple}_{i} = a + \operatorname{sum}(j = 1 \ldots k,\; b_{j} \cdot \text{Fundamental}_{j,i})
+\text{Predicted Multiple}_{i} = a + \sum_{j=1}^{k} b_{j} \cdot \text{Fundamental}_{j,i}
 $$
 
 $$
@@ -6844,7 +6844,7 @@ R_{i} - R_{f} = \alpha + \beta_{M} \cdot (R_{M} - R_{f}) + \beta_{\text{SMB}} \c
 $$
 
 $$
-\lambda_{F} = \frac{12 \cdot \operatorname{sum}(m = 1 \ldots N,\; R_{F,m})}{N}
+\lambda_{F} = \frac{12 \cdot \sum_{m=1}^{N} R_{F,m}}{N}
 $$
 
 $$
@@ -6946,11 +6946,11 @@ RD is the research and development expense, RD(t-k) that of k years before year 
 The formula is as follows, with n the amortizable life in years:
 
 $$
-\text{Research Asset} = \operatorname{sum}\left(k = 0 \ldots n-1,\; \frac{\operatorname{RD}(\text{t-k}) \cdot (n - k)}{n}\right)
+\text{Research Asset} = \sum_{k=0}^{n - 1} \frac{\text{RD}_{t-k} \cdot (n - k)}{n}
 $$
 
 $$
-\text{Amortization} = \operatorname{sum}\left(k = 1 \ldots n,\; \frac{\operatorname{RD}(\text{t-k})}{n}\right)
+\text{Amortization} = \sum_{k=1}^{n} \frac{\text{RD}_{t-k}}{n}
 $$
 
 $$
@@ -6970,7 +6970,7 @@ $$
 $$
 
 $$
-\text{Adjusted Return on Invested Capital} = \frac{\text{Adjusted Operating Income} \cdot (1 - \text{Tax Rate})}{\text{Adjusted Invested Capital}(t-1)}
+\text{Adjusted Return on Invested Capital} = \frac{\text{Adjusted Operating Income} \cdot (1 - \text{Tax Rate})}{\text{Adjusted Invested Capital}_{t-1}}
 $$
 
 The expense of the current year is not amortized yet, and that of n years ago is written off in full this year, as in Damodaran's R&D converter.
@@ -7069,7 +7069,7 @@ $$
 $$
 
 $$
-\text{Organization Capital}_{t} = (1 - \delta) \cdot \text{Organization Capital}(t-1) + \frac{\text{SGA}_{t}}{\text{CPI}_{t}}
+\text{Organization Capital}_{t} = (1 - \delta) \cdot \text{Organization Capital}_{t-1} + \frac{\text{SGA}_{t}}{\text{CPI}_{t}}
 $$
 
 $$
@@ -7184,7 +7184,7 @@ $$
 $$
 
 $$
-\text{Gross Investment} = \operatorname{sum}\left(t = 1 \ldots N,\; \frac{\text{Gross Cash Flow}}{(1 + \text{CFROI})^{t}}\right) + \frac{\text{Non Depreciating Assets}}{(1 + \text{CFROI})^{N}}
+\text{Gross Investment} = \sum_{t=1}^{N} \frac{\text{Gross Cash Flow}}{(1 + \text{CFROI})^{t}} + \frac{\text{Non Depreciating Assets}}{(1 + \text{CFROI})^{N}}
 $$
 
 This is the simplified, nominal form of Madden's model that the statements allow. HOLT's CFROI also restates the gross investment and the cash flows for inflation (a real return), capitalizes operating leases and R&D and adds the rental expense to the cash flow; practitioner versions differ in these choices, so the levels are best compared between companies and over time rather than with a published CFROI.
@@ -7273,7 +7273,7 @@ Cash Flow Projection_0 is the base cash flow and N the number of projection peri
 The formula is as follows:
 
 $$
-\text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}(t-1) \cdot (1 + \text{Growth Rate})
+\text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}_{t-1} \cdot (1 + \text{Growth Rate})
 $$
 
 $$
@@ -7281,7 +7281,7 @@ $$
 $$
 
 $$
-\text{Present Value of Cash Flows} = \operatorname{sum}\left(t = 1 \ldots N,\; \frac{\text{Cash Flow Projection}_{t}}{(1 + \text{Weighted Average Cost of Capital})^{t}}\right)
+\text{Present Value of Cash Flows} = \sum_{t=1}^{N} \frac{\text{Cash Flow Projection}_{t}}{(1 + \text{Weighted Average Cost of Capital})^{t}}
 $$
 
 $$
@@ -7337,7 +7337,7 @@ $$
 $$
 
 $$
-\text{Continuing Value} = \text{Economic Profit}_{T} + \frac{1}{\text{WACC}} + \text{NOPAT}_{T} + \frac{1 \cdot \frac{\text{Perpetual Growth Rate}}{\text{RONIC}} \cdot (\text{RONIC} - \text{WACC})}{\text{WACC} \cdot (\text{WACC} - \text{Perpetual Growth Rate})}
+\text{Continuing Value} = \frac{\text{Economic Profit}_{T+1}}{\text{WACC}} + \frac{\text{NOPAT}_{T+1} \cdot \left(\frac{\text{Perpetual Growth Rate}}{\text{RONIC}}\right) \cdot (\text{RONIC} - \text{WACC})}{\text{WACC} \cdot (\text{WACC} - \text{Perpetual Growth Rate})}
 $$
 
 $$
@@ -7668,7 +7668,7 @@ The Rate of Return must exceed the growth rate; periods where it doesn't are lef
 Companies return much of their cash through buybacks instead of dividends, so the total payout model values the dividends plus the net buybacks per share (Damodaran's augmented dividends). The cash flow statement reports the Common Stock Purchased as a negative amount, hence its size. The formula for the total payout model is as follows:
 
 $$
-\text{Total Payout per Share} = \text{Dividends Per Share} + \frac{\operatorname{abs}(\text{Common Stock Purchased}) - \text{Common Stock Issued}}{\text{Weighted Average Shares Diluted}}
+\text{Total Payout per Share} = \text{Dividends Per Share} + \frac{\left\lvert \text{Common Stock Purchased}\right\rvert - \text{Common Stock Issued}}{\text{Weighted Average Shares Diluted}}
 $$
 
 $$
@@ -7678,7 +7678,7 @@ $$
 Walter's model values the dividend and the retained earnings apart, with the retained earnings earning the company's return on equity (r) forever. Retaining earnings adds value when r exceeds the rate of return (k) and destroys it when r is below k. The formula for Walter's model is as follows:
 
 $$
-\text{Intrinsic Value} = \frac{\text{Dividends Per Share} + \frac{r}{k} \cdot (\text{EPS} - \text{Dividends Per Share})}{k}
+\text{Intrinsic Value} = \frac{\text{Dividends Per Share} + \left(\frac{r}{k}\right) \cdot (\text{EPS} - \text{Dividends Per Share})}{k}
 $$
 
 $$
@@ -7797,7 +7797,7 @@ $$
 $$
 
 $$
-\text{High Growth Phase Present Value} = \operatorname{sum}\left(t = 1 \ldots N,\; \frac{\text{Dividend Projection}_{t}}{(1 + \text{Rate of Return})^{t}}\right)
+\text{High Growth Phase Present Value} = \sum_{t=1}^{N} \frac{\text{Dividend Projection}_{t}}{(1 + \text{Rate of Return})^{t}}
 $$
 
 $$
@@ -8506,11 +8506,11 @@ Cash Flow Projection_0 is the Free Cash Flow to Firm, N the number of projection
 The formula is as follows:
 
 $$
-\text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}(t-1) \cdot (1 + \text{Growth Rate})
+\text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}_{t-1} \cdot (1 + \text{Growth Rate})
 $$
 
 $$
-\text{Unlevered Firm Value} = \operatorname{sum}\left(t = 1 \ldots N,\; \frac{\text{Cash Flow Projection}_{t}}{(1 + \text{Unlevered Cost of Capital})^{t}}\right) + \frac{\frac{\text{Cash Flow Projection}_{N} \cdot (1 + g)}{\text{Unlevered Cost of Capital} - g}}{(1 + \text{Unlevered Cost of Capital})^{N}}
+\text{Unlevered Firm Value} = \sum_{t=1}^{N} \frac{\text{Cash Flow Projection}_{t}}{(1 + \text{Unlevered Cost of Capital})^{t}} + \frac{\frac{\text{Cash Flow Projection}_{N} \cdot (1 + g)}{\text{Unlevered Cost of Capital} - g}}{(1 + \text{Unlevered Cost of Capital})^{N}}
 $$
 
 $$
@@ -8518,7 +8518,7 @@ $$
 $$
 
 $$
-\text{Present Value of Tax Shields} = \operatorname{sum}\left(t = 1 \ldots N,\; \frac{\text{Tax Shield}}{(1 + \text{Cost of Debt})^{t}}\right) + \frac{\frac{\text{Tax Shield} \cdot (1 + g)}{\text{Cost of Debt} - g}}{(1 + \text{Cost of Debt})^{N}}
+\text{Present Value of Tax Shields} = \sum_{t=1}^{N} \frac{\text{Tax Shield}}{(1 + \text{Cost of Debt})^{t}} + \frac{\frac{\text{Tax Shield} \cdot (1 + g)}{\text{Cost of Debt} - g}}{(1 + \text{Cost of Debt})^{N}}
 $$
 
 $$
@@ -8651,7 +8651,7 @@ The DCF is the same as in `get_intrinsic_valuation`, by default on the Free Cash
 The formula is as follows:
 
 $$
-\text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}(t-1) \cdot (1 + \text{Implied Growth Rate})
+\text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}_{t-1} \cdot (1 + \text{Implied Growth Rate})
 $$
 
 $$
@@ -8659,7 +8659,7 @@ $$
 $$
 
 $$
-\text{Equity Value} = \operatorname{sum}\left(t = 1 \ldots N,\; \frac{\text{Cash Flow Projection}_{t}}{(1 + \text{WACC})^{t}}\right) + \frac{\text{Terminal Value}}{(1 + \text{WACC})^{N}} + \text{Cash} + \text{Short Term Investments} - \text{Total Debt} - \text{Minority Interest} - \text{Preferred Stock}
+\text{Equity Value} = \sum_{t=1}^{N} \frac{\text{Cash Flow Projection}_{t}}{(1 + \text{WACC})^{t}} + \frac{\text{Terminal Value}}{(1 + \text{WACC})^{N}} + \text{Cash} + \text{Short Term Investments} - \text{Total Debt} - \text{Minority Interest} - \text{Preferred Stock}
 $$
 
 $$
@@ -8681,7 +8681,7 @@ $$
 $$
 
 $$
-\frac{\text{Steady State Value} + \operatorname{sum}(t = 1 \ldots T,\; \text{Value Created}_{t}) + \text{Net Cash}}{\text{Shares Outstanding}} = \text{Share Price}
+\frac{\text{Steady State Value} + \sum_{t=1}^{T} \text{Value Created}_{t} + \text{Net Cash}}{\text{Shares Outstanding}} = \text{Share Price}
 $$
 
 $$

@@ -40,11 +40,11 @@ Every fund lists its holdings largest first (with merge_share_classes, a merged 
 The formula is as follows, with the N lines of a fund ranked from the largest (1) to the smallest (N) and Smallest Weight_n the weight of the n smallest:
 
 $$
-\text{Cumulative Weight}_{i} = \operatorname{sum}(j = 1 \ldots i,\; \text{Weight}_{j})
+\text{Cumulative Weight}_{i} = \sum_{j=1}^{i} \text{Weight}_{j}
 $$
 
 $$
-\text{Smallest Weight}_{n} = \text{Total Weight} - \text{Cumulative}\; \text{Weight}_{N-n}
+\text{Smallest Weight}_{n} = \text{Total Weight} - \text{Cumulative Weight}_{N-n}
 $$
 
 **Also known as:** fund holdings, ETF constituents, fund portfolio.
@@ -499,7 +499,7 @@ The holdings are the latest Financial Modeling Prep publishes, whatever the Tool
 The formula for the Herfindahl-Hirschman index is as follows, with $$w_{i}$$ the weight of each of the N holdings:
 
 $$
-\text{Herfindahl Hirschman Index} = \operatorname{sum}\left(i = 1 \ldots N,\; \left(\frac{w_{i}}{\operatorname{sum}(j = 1 \ldots N,\; w_{j})}\right)^{2}\right)
+\text{Herfindahl Hirschman Index} = \sum_{i=1}^{N} \left(\frac{w_{i}}{\sum_{j=1}^{N} w_{j}}\right)^{2}
 $$
 
 $$
@@ -616,7 +616,7 @@ Against an index fund it shows how far a fund departs from the index: an active 
 The formula is as follows, over the N holdings of either fund:
 
 $$
-\text{Active Share} = \frac{1}{2} \cdot \operatorname{sum}(i = 1 \ldots N,\; \operatorname{abs}(\text{Weight Fund}_{i} - \text{Weight Other Fund}_{i}))
+\text{Active Share} = \frac{1}{2} \cdot \sum_{i=1}^{N} \left\lvert \text{Weight Fund}_{i} - \text{Weight Other Fund}_{i}\right\rvert
 $$
 
 **References:**

@@ -41,19 +41,19 @@ A natural use case in a multi-asset return panel: suppose `endogenous_ticker`'s 
 The formula is as follows:
 
 $$
-\operatorname{hat}(X) = Z \cdot (Z' \cdot Z)^{- 1} \cdot Z' \cdot X
+\hat{X} = Z \cdot (Z' \cdot Z)^{-1} \cdot Z' \cdot X
 $$
 
 $$
-\operatorname{hat}(\beta) = (\operatorname{hat}(X)' \cdot X)^{- 1} \cdot \operatorname{hat}(X)' \cdot y
+\hat{\beta} = (\hat{X}' \cdot X)^{-1} \cdot \hat{X}' \cdot y
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\beta)) = \operatorname{hat}(\sigma)^{2} \cdot (\operatorname{hat}(X)' \cdot \operatorname{hat}(X))^{- 1}
+\operatorname{cov}\left(\hat{\beta}\right) = \hat{\sigma}^{2} \cdot (\hat{X}' \cdot \hat{X})^{-1}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma)^{2} = \frac{\operatorname{sum}(t = 1 \ldots n,\; (y_{t} - x_{t}' \cdot \operatorname{hat}(\beta))^{2})}{n - k}
+\text{where}\;\; \hat{\sigma}^{2} = \frac{\sum_{t=1}^{n} (y_{t} - x'_{t} \cdot \hat{\beta})^{2}}{n - k}
 $$
 
 Z holds a constant (when one is added), the exogenous tickers and the instruments, and X the constant, the exogenous tickers and the endogenous tickers, all in `column` (Return by default). The first stage fits each endogenous ticker on Z (hat(X)), the second regresses y on the fitted values. The covariance is the unadjusted one with the small-sample correction (linearmodels IV2SLS), with n observations and k coefficients.
@@ -140,7 +140,7 @@ y_{i,t} = \beta_{0} + \beta_{1} \cdot \text{Treated}_{i} + \beta_{2} \cdot \text
 $$
 
 $$
-\operatorname{hat}(\delta) = (\operatorname{mean}(y_{treated,post}) - \operatorname{mean}(y_{treated,pre})) - (\operatorname{mean}(y_{control,post}) - \operatorname{mean}(y_{control,pre}))
+\hat{\delta} = \left(\operatorname{mean}\left(y_{\text{treated},\text{post}}\right) - \operatorname{mean}\left(y_{\text{treated},\text{pre}}\right)\right) - \left(\operatorname{mean}\left(y_{\text{control},\text{post}}\right) - \operatorname{mean}\left(y_{\text{control},\text{pre}}\right)\right)
 $$
 
 The regression is fitted by OLS with classical standard errors on the stacked (ticker, date) panel of `column` (Return by default). Treated_i is 1 for `treated_tickers` and 0 for the control tickers, and Post_t is 1 on or after `treatment_date` and 0 before it.
@@ -223,7 +223,7 @@ Treats `running_variable_ticker`'s value as the running variable that (hypotheti
 The formula is as follows:
 
 $$
-d_{t} = x_{t} - \text{cutoff}
+d_{t} = x_{t} - \texttt{cutoff}
 $$
 
 $$
@@ -231,7 +231,7 @@ y_{t} = a + b \cdot d_{t} + e_{t}
 $$
 
 $$
-w_{t} = 1 - \frac{\operatorname{abs}(d_{t})}{h}
+w_{t} = 1 - \frac{\left\lvert d_{t}\right\rvert}{h}
 $$
 
 $$
@@ -239,7 +239,7 @@ $$
 $$
 
 $$
-\text{SE} = \sqrt{\operatorname{SE}(a_{\text{right}})^{2} + \operatorname{SE}(a_{\text{left}})^{2}}
+\text{SE} = \sqrt{\text{SE}(a_{\text{right}})^{2} + \text{SE}(a_{\text{left}})^{2}}
 $$
 
 $$
@@ -331,15 +331,15 @@ Derives a binary "treatment" indicator the same way `get_binary_choice_regressio
 The formula is as follows:
 
 $$
-D_{t} = 1 \;\text{if Treatment}_{t} > \text{treatment\_threshold}
+D_{t} = 1 \quad \text{if } \text{Treatment}_{t} > \texttt{treatment\_threshold}
 $$
 
 $$
-D_{t} = 0 \;\text{if Treatment}_{t} \leq \text{treatment\_threshold}
+D_{t} = 0 \quad \text{if } \text{Treatment}_{t} \leq \texttt{treatment\_threshold}
 $$
 
 $$
-e(x_{t}) = \frac{1}{1 + \exp(- x_{t}' \cdot \beta)}
+e(x_{t}) = \frac{1}{1 + \exp\left(-x'_{t} \cdot \beta\right)}
 $$
 
 $$
@@ -347,15 +347,15 @@ $$
 $$
 
 $$
-\text{Default Caliper} = 0.2 \cdot \operatorname{std}(\ell)
+\text{Default Caliper} = 0.2 \cdot \operatorname{std}\left(\ell\right)
 $$
 
 $$
-\text{ATT} = \frac{\operatorname{sum}(j = 1 \ldots m,\; y_{treated,j} - y_{control,j})}{m}
+\text{ATT} = \frac{\sum_{j=1}^{m} (y_{\text{treated},j} - y_{\text{control},j})}{m}
 $$
 
 $$
-\text{SE} = \frac{\operatorname{std}(y_{\text{treated}} - y_{\text{control}})}{\sqrt{m}}
+\text{SE} = \frac{\operatorname{std}\left(y_{\text{treated}} - y_{\text{control}}\right)}{\sqrt{m}}
 $$
 
 Treatment_t is the treatment ticker's `column` (Return by default) and `treatment_threshold` is 0 by default. The propensity score $$e (x_{t})$$ is a logit of $$D_{t}$$ on the covariate tickers plus a constant. Matching is on the logit ell_t: each treated period, in order, takes the nearest unmatched control period (one-to-one, without replacement) if abs(ell_treated - ell_control) <= caliper, with the default caliper above (standard deviation with ddof=1). The m matched pairs give the ATT; its standard error uses ddof=1 and the t-statistic a Student-t distribution with m - 1 degrees of freedom.
@@ -442,7 +442,7 @@ When a single company or market experiences an event (an acquisition, a regulato
 The formula is as follows:
 
 $$
-W = \operatorname*{arg\,min}(\operatorname{sum}((\text{Treated\_pre} - \text{Donors\_pre} \cdot W)^{2}))
+W = \operatorname*{arg\,min}\left(\sum (\text{Treated}_{\text{pre}} - \text{Donors}_{\text{pre}} \cdot W)^{2}\right)
 $$
 
 $$
@@ -454,11 +454,11 @@ $$
 $$
 
 $$
-\text{Average Treatment Effect} = \operatorname{mean}(\text{Gap}_{\text{post}})
+\text{Average Treatment Effect} = \operatorname{mean}\left(\text{Gap}_{\text{post}}\right)
 $$
 
 $$
-\text{RMSPE Ratio} = \frac{\sqrt{\operatorname{mean}(\text{Gap}_{\text{post}}^{2})}}{\sqrt{\operatorname{mean}(\text{Gap}_{\text{pre}}^{2})}}
+\text{RMSPE Ratio} = \frac{\sqrt{\operatorname{mean}\left(\text{Gap}_{\text{post}}^{2}\right)}}{\sqrt{\operatorname{mean}\left(\text{Gap}_{\text{pre}}^{2}\right)}}
 $$
 
 All series are the tickers' `column` (Return by default); "pre" are the dates before `treatment_period` and "post" the dates from it on. The weights W are found with SLSQP, subject to $$W \geq 0$$ and sum(W) = 1. The p-value is the share of the treated ticker's and every placebo donor's RMSPE ratios that are at least the treated ticker's ratio.
@@ -556,23 +556,23 @@ R_{t} = \alpha + \beta \cdot R_{m,t} + \epsilon_{t}
 $$
 
 $$
-\text{AR}_{t} = R_{t} - (\operatorname{hat}(\alpha) + \operatorname{hat}(\beta) \cdot R_{m,t})
+\text{AR}_{t} = R_{t} - (\hat{\alpha} + \hat{\beta} \cdot R_{m,t})
 $$
 
 $$
-\text{CAR} = \operatorname{sum}(t = - \text{pre\_event\_days} \;\ldots \;\text{post\_event\_days},\; \text{AR}_{t})
+\text{CAR} = \sum_{t=-\texttt{pre\_event\_days}}^{\texttt{post\_event\_days}} \text{AR}_{t}
 $$
 
 $$
-L = \text{pre\_event\_days} + \text{post\_event\_days} + 1
+L = \texttt{pre\_event\_days} + \texttt{post\_event\_days} + 1
 $$
 
 $$
-t = \frac{\text{CAR}}{\sqrt{L \cdot \operatorname{hat}(\sigma)^{2}}}
+t = \frac{\text{CAR}}{\sqrt{L \cdot \hat{\sigma}^{2}}}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma)^{2} = \frac{\operatorname{sum}(\operatorname{hat}(\epsilon_{t})^{2})}{N - 2}
+\text{where}\;\; \hat{\sigma}^{2} = \frac{\sum \hat{\epsilon}_{t}^{2}}{N - 2}
 $$
 
 The market model is fitted by OLS on the daily `column` (Return by default) of the ticker ($$R_{t}$$) and the Benchmark ($$R_{m , t}$$) over the `estimation_window` (250) trading days that end `gap_days` (30) trading days before the event. The event window runs from `pre_event_days` before to `post_event_days` after the event (10 and 10). N is the number of estimation-window days and the t-statistic follows a Student-t distribution with N - 2 degrees of freedom.
@@ -658,27 +658,27 @@ The Lagrange Multiplier (LM) test of Engle (1982) regresses squared, mean-demean
 The formula is as follows:
 
 $$
-\epsilon_{t} = r_{t} - \operatorname{mean}(r)
+\epsilon_{t} = r_{t} - \operatorname{mean}\left(r\right)
 $$
 
 $$
-\epsilon_{t}^{2} = a_{0} + \operatorname{sum}(i = 1 \ldots q,\; a_{i} \cdot \epsilon(\text{t-i})^{2}) + u_{t}
+\epsilon_{t}^{2} = a_{0} + \sum_{i=1}^{q} a_{i} \cdot \epsilon_{t-i}^{2} + u_{t}
 $$
 
 $$
-\text{ARCH-LM} = (T - q) \cdot R^{2}
+\text{ARCH} - \text{LM} = (T - q) \cdot R^{2}
 $$
 
 $$
-Q_{W} = T \cdot \operatorname{sum}\left(k = 1 \ldots q,\; \frac{q - k + 1}{q} \cdot \rho_{k}^{2}\right)
+Q_{W} = T \cdot \sum_{k=1}^{q} \left(\frac{q - k + 1}{q}\right) \cdot \rho_{k}^{2}
 $$
 
 $$
-\text{where}\;\; \text{Shape} = \frac{3 \cdot (q + 1)^{2} \cdot q}{4 \cdot (2 \cdot q^{2} + 3 \cdot q + 1)}
+\text{where}\;\; \text{Shape} = \frac{3 \cdot (q + 1)^{2} \cdot q}{4 \cdot \left(2 \cdot q^{2} + 3 \cdot q + 1\right)}
 $$
 
 $$
-\text{where}\;\; \text{Scale} = \frac{2 \cdot (2 \cdot q^{2} + 3 \cdot q + 1)}{3 \cdot q \cdot (q + 1)}
+\text{where}\;\; \text{Scale} = \frac{2 \cdot \left(2 \cdot q^{2} + 3 \cdot q + 1\right)}{3 \cdot q \cdot (q + 1)}
 $$
 
 with $$r_{t}$$ the returns of `period`, demeaned by their sample mean, q = `lags` (5 by default) and T - q the number of observations in the auxiliary regression. ARCH-LM is chi-squared with q degrees of freedom. $$Q_{W}$$ is the weighted test, with $$\rho_{k}$$ the autocorrelation of $$\epsilon_{t}^{2}$$ at lag k; its p-value comes from the Gamma distribution with the Shape and Scale above, which has the mean and variance of $$Q_{W}$$.
@@ -754,11 +754,11 @@ The test combines sample skewness and excess kurtosis into a single statistic th
 The formula is as follows:
 
 $$
-\text{JB} = \frac{n}{6} \cdot \left(S^{2} + \frac{(K - 3)^{2}}{4}\right)
+\text{JB} = \left(\frac{n}{6}\right) \cdot \left(S^{2} + \frac{(K - 3)^{2}}{4}\right)
 $$
 
 $$
-S = \frac{m_{3}}{m_{2}^{\frac{3}{2}}}
+S = \frac{m_{3}}{m_{2}^{3/2}}
 $$
 
 $$
@@ -766,7 +766,7 @@ K = \frac{m_{4}}{m_{2}^{2}}
 $$
 
 $$
-\text{where}\;\; m_{k} = \frac{\operatorname{sum}(t = 1 \ldots n,\; (r_{t} - \operatorname{mean}(r))^{k})}{n}
+\text{where}\;\; m_{k} = \frac{\sum_{t=1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right)^{k}}{n}
 $$
 
 with $$m_{k}$$ the (biased) central moments of the returns of `period`. JB is chi-squared with 2 degrees of freedom.
@@ -835,15 +835,15 @@ Each test has normality as its null hypothesis, so a low p-value means the retur
 The formula for the Shapiro-Wilk test is as follows:
 
 $$
-W = \frac{\operatorname{sum}(i = 1 \ldots n,\; a_{i} \cdot y_{i})^{2}}{\operatorname{sum}(i = 1 \ldots n,\; (r_{i} - \operatorname{mean}(r))^{2})}
+W = \frac{\sum_{i=1}^{n} a_{i} \cdot y_{i}^{2}}{\sum_{i=1}^{n} \left(r_{i} - \operatorname{mean}\left(r\right)\right)^{2}}
 $$
 
 $$
-z = \frac{\ln(1 - W) - \mu_{n}}{\sigma_{n}}
+z = \frac{\ln\left(1 - W\right) - \mu_{n}}{\sigma_{n}}
 $$
 
 $$
-P \;\text{Value} = 1 - \Phi(z)
+\text{P Value} = 1 - \Phi(z)
 $$
 
 with $$y_{i}$$ the i-th smallest return and $$a_{i}$$ the weights of Royston (1992) from the normal quantiles $$\text{Phi}_{\text{inv}} ((i - \tfrac{3}{8}) / (n + \tfrac{1}{4}))$$. z is Royston's normalising transformation from 12 observations, with Phi the standard normal distribution function.
@@ -851,19 +851,19 @@ with $$y_{i}$$ the i-th smallest return and $$a_{i}$$ the weights of Royston (19
 The formula for the Anderson-Darling test is as follows:
 
 $$
-z_{i} = \frac{y_{i} - \operatorname{mean}(r)}{s}
+z_{i} = \frac{y_{i} - \operatorname{mean}\left(r\right)}{s}
 $$
 
 $$
-A^{2} = - n - \frac{\operatorname{sum}(i = 1 \ldots n,\; (2 \cdot i - 1) \cdot (\ln(\Phi(z_{i})) + \ln(1 - \Phi(z_{n+1-i}))))}{n}
+A^{2} = -n - \frac{\sum_{i=1}^{n} (2 \cdot i - 1) \cdot \left(\ln\left(\Phi(z_{i})\right) + \ln\left(1 - \Phi(z_{n+1-i})\right)\right)}{n}
 $$
 
 $$
-A_{adj} = A^{2} \cdot \left(1 + \frac{0.75}{n} + \frac{2.25}{n^{2}}\right)
+A_{\text{adj}} = A^{2} \cdot \left(1 + \frac{0.75}{n} + \frac{2.25}{n^{2}}\right)
 $$
 
 $$
-P \;\text{Value} = \exp(1.2937 - 5.709 \cdot A_{adj} + 0.0186 \cdot A_{adj}^{2}) \;\text{if}\; A_{adj} \geq 0.6
+\text{P Value} = \exp\left(1.2937 - 5.709 \cdot A_{\text{adj}} + 0.0186 \cdot A_{\text{adj}}^{2}\right) \quad \text{if } A_{\text{adj}} \geq 0.6
 $$
 
 with $$y_{i}$$ the i-th smallest return and s the standard deviation (ddof = 1). The P Value follows from $$A_{\text{adj}}$$ by the formulas of D'Agostino and Stephens (1986), of which the last line is the one for $$A_{\text{adj}} \geq 0.6$$.
@@ -871,7 +871,7 @@ with $$y_{i}$$ the i-th smallest return and s the standard deviation (ddof = 1).
 The formula for the Lilliefors test is as follows:
 
 $$
-D = \max\left(\max\left(\frac{i}{n} - \Phi(z_{i})\right),\; \max\left(\Phi(z_{i}) - \frac{i - 1}{n}\right)\right)
+D = \max\left(\max\left(\frac{i}{n} - \Phi(z_{i})\right), \max\left(\Phi(z_{i}) - \frac{i - 1}{n}\right)\right)
 $$
 
 with $$z_{i}$$ as above. The P-Value comes from Dallal and Wilkinson (1986) when that is at most 0.10, otherwise it is the share of 10,000 simulated normal samples of the same size with a larger D.
@@ -883,7 +883,7 @@ K^{2} = Z_{1}^{2} + Z_{2}^{2}
 $$
 
 $$
-\sqrt{b_{1}} = \frac{m_{3}}{m_{2}^{\frac{3}{2}}}
+\sqrt{b_{1}} = \frac{m_{3}}{m_{2}^{3/2}}
 $$
 
 $$
@@ -978,19 +978,19 @@ n = n_{1} + n_{2}
 $$
 
 $$
-E(R) = \frac{2 \cdot n_{1} \cdot n_{2}}{n} + 1
+\mathbb{E}\left[R\right] = \frac{2 \cdot n_{1} \cdot n_{2}}{n} + 1
 $$
 
 $$
-\operatorname{var}(R) = \frac{2 \cdot n_{1} \cdot n_{2} \cdot (2 \cdot n_{1} \cdot n_{2} - n)}{n^{2} \cdot (n - 1)}
+\operatorname{var}\left(R\right) = \frac{2 \cdot n_{1} \cdot n_{2} \cdot (2 \cdot n_{1} \cdot n_{2} - n)}{n^{2} \cdot (n - 1)}
 $$
 
 $$
-Z = \frac{R - E(R)}{\sqrt{\operatorname{var}(R)}}
+Z = \frac{R - \mathbb{E}\left[R\right]}{\sqrt{\operatorname{var}\left(R\right)}}
 $$
 
 $$
-P \;\text{Value} = 2 \cdot (1 - \Phi(\operatorname{abs}(Z)))
+\text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert Z\right\rvert\right)\right)
 $$
 
 with $$n_{1}$$ and $$n_{2}$$ the returns of `period` above and below the cutoff (returns equal to it are left out) and R the number of runs. Z is standard normal, with Phi its distribution function.
@@ -1067,15 +1067,15 @@ The test counts how often two stretches of `dimension` consecutive returns are c
 The formula is as follows:
 
 $$
-I_{s,t} = 1 \;\text{if abs}(r_{s} - r_{t}) < \epsilon
+I_{s,t} = 1 \quad \text{if } \left\lvert r_{s} - r_{t}\right\rvert < \epsilon
 $$
 
 $$
-I_{s,t} = 0 \;\text{if abs}(r_{s} - r_{t}) \geq \epsilon
+I_{s,t} = 0 \quad \text{if } \left\lvert r_{s} - r_{t}\right\rvert \geq \epsilon
 $$
 
 $$
-\epsilon = 1.5 \cdot \operatorname{std}(r)
+\epsilon = 1.5 \cdot \operatorname{std}\left(r\right)
 $$
 
 $$
@@ -1083,27 +1083,27 @@ n_{m} = n - m + 1
 $$
 
 $$
-C_{m} = \frac{2}{n_{m} \cdot (n_{m} - 1)} \cdot \operatorname{sum}(\operatorname{prod}(j = 0 \ldots m-1,\; I_{s+j,t+j}))
+C_{m} = \frac{2}{n_{m} \cdot (n_{m} - 1)} \cdot \sum \left(\prod_{j=0}^{m - 1} I_{s+j,t+j}\right)
 $$
 
 $$
-K = \frac{\operatorname{sum}(t = 1 \ldots n,\; c_{t}^{2} - c_{t})}{n \cdot (n - 1) \cdot (n - 2)}
+K = \frac{\sum_{t=1}^{n} \left(c_{t}^{2} - c_{t}\right)}{n \cdot (n - 1) \cdot (n - 2)}
 $$
 
 $$
-\text{where}\;\; c_{t} = \operatorname{sum}(I_{s,t})
+\text{where}\;\; c_{t} = \sum I_{s,t}
 $$
 
 $$
-\sigma_{m}^{2} = 4 \cdot (K^{m} + 2 \cdot \operatorname{sum}(j = 1 \ldots m-1,\; K^{m - j} \cdot C^{2 \cdot j}) + (m - 1)^{2} \cdot C^{2 \cdot m} - m^{2} \cdot K \cdot C^{2 \cdot m - 2})
+\sigma_{m}^{2} = 4 \cdot \left(K^{m} + 2 \cdot \sum_{j=1}^{m - 1} K^{m - j} \cdot C^{2 \cdot j} + (m - 1)^{2} \cdot C^{2 \cdot m} - m^{2} \cdot K \cdot C^{2 \cdot m - 2}\right)
 $$
 
 $$
-W = \frac{\sqrt{n_{m}} \cdot (C_{m} - C_{1,m}^{m})}{\sigma_{m}}
+W = \frac{\sqrt{n_{m}} \cdot \left(C_{m} - C_{1,m}^{m}\right)}{\sigma_{m}}
 $$
 
 $$
-P \;\text{Value} = 2 \cdot (1 - \Phi(\operatorname{abs}(W)))
+\text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert W\right\rvert\right)\right)
 $$
 
 with r the returns of `period`, epsilon 1.5 times their standard deviation (ddof = 1), the middle of the 0.5 to 2 BDS recommend, and m = `dimension` (2 by default). The sum of $$C_{m}$$ runs over all pairs $$s < t$$, the sum of $$c_{t}$$ over every s other than t. $$C_{1 , m}$$ is $$C_{m}$$ for single returns ($$m = 1$$) over the last $$n_{m}$$ returns and C is $$C_{1}$$ over all n returns. W is standard normal under independence, with Phi its distribution function.
@@ -1182,23 +1182,23 @@ The test aggregates the squared Autocorrelation Function up to lag `h` into a si
 The formula is as follows:
 
 $$
-Q = n \cdot (n + 2) \cdot \operatorname{sum}\left(k = 1 \ldots h,\; \frac{\rho_{k}^{2}}{n - k}\right)
+Q = n \cdot (n + 2) \cdot \sum_{k=1}^{h} \frac{\rho_{k}^{2}}{n - k}
 $$
 
 $$
-\rho_{k} = \frac{\operatorname{sum}(t = k + 1 \ldots n,\; (r_{t} - \operatorname{mean}(r)) \cdot (r(\text{t-k}) - \operatorname{mean}(r)))}{\operatorname{sum}(t = 1 \ldots n,\; (r_{t} - \operatorname{mean}(r))^{2})}
+\rho_{k} = \frac{\sum_{t=k + 1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right) \cdot \left(r_{t-k} - \operatorname{mean}\left(r\right)\right)}{\sum_{t=1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right)^{2}}
 $$
 
 $$
-Q_{W} = n \cdot (n + 2) \cdot \operatorname{sum}\left(k = 1 \ldots h,\; \frac{\frac{h - k + 1}{h} \cdot \rho_{k}^{2}}{n - k}\right)
+Q_{W} = n \cdot (n + 2) \cdot \sum_{k=1}^{h} \frac{\left(\frac{h - k + 1}{h}\right) \cdot \rho_{k}^{2}}{n - k}
 $$
 
 $$
-\text{where}\;\; \text{Shape} = \frac{3 \cdot (h + 1)^{2} \cdot h}{4 \cdot (2 \cdot h^{2} + 3 \cdot h + 1)}
+\text{where}\;\; \text{Shape} = \frac{3 \cdot (h + 1)^{2} \cdot h}{4 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}
 $$
 
 $$
-\text{where}\;\; \text{Scale} = \frac{2 \cdot (2 \cdot h^{2} + 3 \cdot h + 1)}{3 \cdot h \cdot (h + 1)}
+\text{where}\;\; \text{Scale} = \frac{2 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}{3 \cdot h \cdot (h + 1)}
 $$
 
 with $$\rho_{k}$$ the sample autocorrelation of the returns of `period` at lag k and h = `lags` (10 by default). Q is chi-squared with h degrees of freedom. $$Q_{W}$$ is the weighted test, with the p-value from the Gamma distribution with the Shape and Scale above, which has the mean and variance of $$Q_{W}$$.
@@ -1206,11 +1206,11 @@ with $$\rho_{k}$$ the sample autocorrelation of the returns of `period` at lag k
 The formula for the Box-Pierce test is as follows:
 
 $$
-Q_{\text{BP}} = n \cdot \operatorname{sum}(k = 1 \ldots h,\; \rho_{k}^{2})
+Q_{\text{BP}} = n \cdot \sum_{k=1}^{h} \rho_{k}^{2}
 $$
 
 $$
-Q_{BP,W} = n \cdot \operatorname{sum}\left(k = 1 \ldots h,\; \frac{h - k + 1}{h} \cdot \rho_{k}^{2}\right)
+Q_{\text{BP},W} = n \cdot \sum_{k=1}^{h} \left(\frac{h - k + 1}{h}\right) \cdot \rho_{k}^{2}
 $$
 
 $$Q_{\text{BP}}$$ is chi-squared with h degrees of freedom; the weighted version $$Q_{\text{BP} , W}$$ takes the same Gamma p-value as $$Q_{W}$$.
@@ -1294,15 +1294,15 @@ The result holds two statistics. The homoskedastic z(q) assumes a constant volat
 The formula is as follows:
 
 $$
-\operatorname{VR}(q) = \frac{\sigma_{q}^{2}}{\sigma_{1}^{2}}
+\text{VR}(q) = \frac{\sigma_{q}^{2}}{\sigma_{1}^{2}}
 $$
 
 $$
-\sigma_{1}^{2} = \frac{\operatorname{sum}(t = 1 \ldots n,\; (r_{t} - \mu)^{2})}{n - 1}
+\sigma_{1}^{2} = \frac{\sum_{t=1}^{n} (r_{t} - \mu)^{2}}{n - 1}
 $$
 
 $$
-\sigma_{q}^{2} = \frac{\operatorname{sum}(t = q \ldots n,\; (\operatorname{sum}(j = 0 \ldots q-1,\; r(\text{t-j})) - q \cdot \mu)^{2})}{m}
+\sigma_{q}^{2} = \frac{\sum_{t=q}^{n} \left(\sum_{j=0}^{q - 1} r_{t-j} - q \cdot \mu\right)^{2}}{m}
 $$
 
 $$
@@ -1310,7 +1310,7 @@ m = q \cdot (n - q + 1) \cdot \left(1 - \frac{q}{n}\right)
 $$
 
 $$
-z(q) = \frac{\operatorname{VR}(q) - 1}{\sqrt{\phi(q)}}
+z(q) = \frac{\text{VR}(q) - 1}{\sqrt{\phi(q)}}
 $$
 
 $$
@@ -1318,19 +1318,19 @@ $$
 $$
 
 $$
-z_{het}(q) = \frac{\sqrt{n} \cdot (\operatorname{VR}(q) - 1)}{\sqrt{\theta(q)}}
+z_{\text{het}}(q) = \frac{\sqrt{n} \cdot (\text{VR}(q) - 1)}{\sqrt{\theta(q)}}
 $$
 
 $$
-\theta(q) = \operatorname{sum}\left(k = 1 \ldots q-1,\; 4 \cdot \left(1 - \frac{k}{q}\right)^{2} \cdot \delta(k)\right)
+\theta(q) = \sum_{k=1}^{q - 1} 4 \cdot \left(1 - \frac{k}{q}\right)^{2} \cdot \delta(k)
 $$
 
 $$
-\delta(k) = \frac{n \cdot \operatorname{sum}(t = k + 1 \ldots n,\; (r_{t} - \mu)^{2} \cdot (r(\text{t-k}) - \mu)^{2})}{\operatorname{sum}(t = 1 \ldots n,\; (r_{t} - \mu)^{2})^{2}}
+\delta(k) = \frac{n \cdot \sum_{t=k + 1}^{n} (r_{t} - \mu)^{2} \cdot (r_{t-k} - \mu)^{2}}{\sum_{t=1}^{n} (r_{t} - \mu)^{2}^{2}}
 $$
 
 $$
-P \;\text{Value} = 2 \cdot (1 - \Phi(\operatorname{abs}(z)))
+\text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert z\right\rvert\right)\right)
 $$
 
 with mu the mean return, the overlapping q-period sums and the unbiased estimators of Lo & MacKinlay, and $$q = 2$$ by default. $$z_{\text{het}}$$ is the heteroskedasticity-robust statistic z*(q). The p-value takes the same form for both statistics, with Phi the standard normal distribution function.
@@ -1431,59 +1431,59 @@ The Chu-Stinchcombe-White CUSUM asks whether the log price has risen by more sin
 The formula is as follows, with $$r_{t}$$ the returns of `period` and n the number of returns:
 
 $$
-\operatorname{hat}(e_{t}) = r_{t} - \operatorname{mean}(r)
+\hat{e}_{t} = r_{t} - \operatorname{mean}\left(r\right)
 $$
 
 $$
-\text{CUSUM}_{\text{OLS}} = \frac{\max(\operatorname{abs}(\operatorname{sum}(t = 1 \ldots k,\; \operatorname{hat}(e_{t}))))}{\operatorname{hat}(\sigma) \cdot \sqrt{n}}
+\text{CUSUM}_{\text{OLS}} = \frac{\max\left(\left\lvert \sum_{t=1}^{k} \hat{e}_{t}\right\rvert\right)}{\hat{\sigma} \cdot \sqrt{n}}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma)^{2} = \frac{\operatorname{sum}(\operatorname{hat}(e_{t})^{2})}{n - 1}
+\text{where}\;\; \hat{\sigma}^{2} = \frac{\sum \hat{e}_{t}^{2}}{n - 1}
 $$
 
 $$
-w_{t} = \frac{r_{t} - M(t-1)}{\sqrt{1 + \frac{1}{t - 1}}}
+w_{t} = \frac{r_{t} - M_{t-1}}{\sqrt{1 + \frac{1}{t - 1}}}
 $$
 
 $$
-W_{j} = \frac{\operatorname{sum}(t = 2 \ldots j,\; w_{t})}{\operatorname{hat}(\sigma_{w})}
+W_{j} = \frac{\sum_{t=2}^{j} w_{t}}{\hat{\sigma}_{w}}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma_{w})^{2} = \frac{\operatorname{sum}(t = 2 \ldots n,\; w_{t}^{2})}{n - 1}
+\text{where}\;\; \hat{\sigma}_{w}^{2} = \frac{\sum_{t=2}^{n} w_{t}^{2}}{n - 1}
 $$
 
 $$
-\text{CUSUM}_{\text{Rec}} = \max\left(\frac{\operatorname{abs}(W_{j})}{\sqrt{n - 1} + \frac{2 \cdot (j - 1)}{\sqrt{n - 1}}}\right)
+\text{CUSUM}_{\text{Rec}} = \max\left(\frac{\left\lvert W_{j}\right\rvert}{\sqrt{n - 1} + \frac{2 \cdot (j - 1)}{\sqrt{n - 1}}}\right)
 $$
 
 $$
-P \text{Value}_{\text{Rec}} = 2 \cdot (1 - \Phi(3 \cdot \text{CUSUM}_{\text{Rec}}) + \exp(- 4 \cdot \text{CUSUM}_{\text{Rec}}^{2}) \cdot \Phi(\text{CUSUM}_{\text{Rec}}))
+\text{P Value}_{\text{Rec}} = 2 \cdot \left(1 - \Phi(3 \cdot \text{CUSUM}_{\text{Rec}}) + \exp\left(-4 \cdot \text{CUSUM}_{\text{Rec}}^{2}\right) \cdot \Phi(\text{CUSUM}_{\text{Rec}})\right)
 $$
 
 $$
-y_{t} = \operatorname{sum}(i = 1 \ldots t,\; \ln(1 + r_{i}))
+y_{t} = \sum_{i=1}^{t} \ln\left(1 + r_{i}\right)
 $$
 
 $$
-S_{n,t} = \frac{y_{t} - y_{n}}{\operatorname{hat}(\sigma_{t}) \cdot \sqrt{t - n}}
+S_{n,t} = \frac{y_{t} - y_{n}}{\hat{\sigma}_{t} \cdot \sqrt{t - n}}
 $$
 
 $$
-\text{CUSUM}_{\text{CSW}} = \max(S_{n,t})
+\text{CUSUM}_{\text{CSW}} = \max\left(S_{n,t}\right)
 $$
 
 $$
-\text{Critical}\; \text{Value}_{\text{CSW}} = \sqrt{4.6 + \ln(t - n)}
+\text{Critical Value}_{\text{CSW}} = \sqrt{4.6 + \ln\left(t - n\right)}
 $$
 
 $$
-\text{CUSUM}_{\text{Sq}} = \frac{\max\left(\operatorname{abs}\left(\operatorname{sum}(i = 2 \ldots j,\; w_{i}^{2}) - \frac{j}{m} \cdot \operatorname{sum}(i = 2 \ldots n,\; w_{i}^{2})\right)\right)}{\sqrt{m \cdot \operatorname{hat}(\eta)^{2}}}
+\text{CUSUM}_{\text{Sq}} = \frac{\max\left(\left\lvert \sum_{i=2}^{j} w_{i}^{2} - \left(\frac{j}{m}\right) \cdot \sum_{i=2}^{n} w_{i}^{2}\right\rvert\right)}{\sqrt{m \cdot \hat{\eta}^{2}}}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\eta)^{2} = \frac{\operatorname{sum}(w_{t}^{4})}{m} - \left(\frac{\operatorname{sum}(w_{t}^{2})}{m}\right)^{2}
+\text{where}\;\; \hat{\eta}^{2} = \frac{\sum w_{t}^{4}}{m} - \left(\frac{\sum w_{t}^{2}}{m}\right)^{2}
 $$
 
 CUSUM_OLS is the CUSUM of the OLS residuals, the maximum over k, with the p-value P(sup abs(B(s)) > CUSUM) for a Brownian Bridge B (the Kolmogorov distribution). CUSUM_Rec is the CUSUM of the recursive residuals $$w_{t}$$ for $$t = 2$$, ..., n, with M(t-1) the mean of $$r_{1}$$, $$\ldots , r_{t - 1}$$ and the maximum over j; its p-value is the probability that a Brownian motion crosses the lines +/- CUSUM * (sqrt(n - 1) + 2 * (j - 1) / sqrt(n - 1)). CUSUM_CSW is the Chu-Stinchcombe-White CUSUM on the log price $$y_{t}$$, with hat(sigma_t)^2 the mean of the squared changes of y up to t and the maximum over $$n < t$$ at the last date t; its 5% critical value is taken at that n. CUSUM_Sq is the CUSUM of squares of the $$m = n - 1$$ recursive residuals, the maximum over j, with the p-value of the OLS CUSUM (the supremum of a Brownian Bridge); scaling by hat(eta)^2 (Sansó, Aragó and Carrion, 2004) keeps the test valid for fat-tailed returns, where the normal-error version of Brown, Durbin and Evans rejects far too often. Stability is rejected at 5% when the p-value is below 0.05 (or the CUSUM above its critical value).
@@ -1587,19 +1587,19 @@ z_{t} = \frac{e_{t}}{\sigma_{t}}
 $$
 
 $$
-z_{t}^{2} = c_{0} + c_{1} \cdot S_{neg}(t-1) + c_{2} \cdot S_{neg}(t-1) \cdot e(t-1) + c_{3} \cdot S_{pos}(t-1) \cdot e(t-1) + u_{t}
+z_{t}^{2} = c_{0} + c_{1} \cdot S_{\text{neg},t-1} + c_{2} \cdot S_{\text{neg},t-1} \cdot e_{t-1} + c_{3} \cdot S_{\text{pos},t-1} \cdot e_{t-1} + u_{t}
 $$
 
 $$
-S_{neg}(t-1) = 1 \;\text{if} \;e(t-1) < 0
+S_{\text{neg},t-1} = 1 \quad \text{if } e_{t-1} < 0
 $$
 
 $$
-S_{neg}(t-1) = 0 \;\text{if} \;e(t-1) \geq 0
+S_{\text{neg},t-1} = 0 \quad \text{if } e_{t-1} \geq 0
 $$
 
 $$
-S_{pos}(t-1) = 1 - S_{neg}(t-1)
+S_{\text{pos},t-1} = 1 - S_{\text{neg},t-1}
 $$
 
 $$
@@ -1698,7 +1698,7 @@ u_{t} = F(z_{t})
 $$
 
 $$
-\text{Pearson Statistic} = \operatorname{sum}\left(i = 1 \ldots g,\; \frac{\left(n_{i} - \frac{n}{g}\right)^{2}}{\frac{n}{g}}\right)
+\text{Pearson Statistic} = \sum_{i=1}^{g} \frac{\left(n_{i} - \frac{n}{g}\right)^{2}}{\frac{n}{g}}
 $$
 
 with $$z_{t}$$ the standardized residuals of the GARCH-family `method` (GARCH(1, 1) by default) with the `distribution` and `mean` model fitted to the returns of `period` (see `toolkit.risk.get_garch`), F the distribution function of the fitted standardized innovation distribution (with its fitted Shape and Skew), $$n_{i}$$ the number of $$u_{t}$$ in the bin from (i - 1) / g (included) to i / g (excluded) and g = `bins` (20 by default). The statistic is chi-squared with g - 1 degrees of freedom.
@@ -1786,19 +1786,19 @@ At the maximum of the likelihood the scores of every parameter (the derivatives 
 The formula is as follows:
 
 $$
-S_{t} = \operatorname{sum}(i = 1 \ldots t,\; s_{i})
+S_{t} = \sum_{i=1}^{t} s_{i}
 $$
 
 $$
-V = \operatorname{sum}(t = 1 \ldots T,\; s_{t} \cdot s_{t}')
+V = \sum_{t=1}^{T} s_{t} \cdot s'_{t}
 $$
 
 $$
-\text{Individual Statistic}_{j} = \frac{\operatorname{sum}(t = 1 \ldots T,\; S_{t,j}^{2})}{T \cdot V_{j,j}}
+\text{Individual Statistic}_{j} = \frac{\sum_{t=1}^{T} S_{t,j}^{2}}{T \cdot V_{j,j}}
 $$
 
 $$
-\text{Joint Statistic} = \frac{\operatorname{sum}(t = 1 \ldots T,\; S_{t}' \cdot V^{- 1} \cdot S_{t})}{T}
+\text{Joint Statistic} = \frac{\sum_{t=1}^{T} S'_{t} \cdot V^{-1} \cdot S_{t}}{T}
 $$
 
 with $$s_{t}$$ the scores of return t: the derivatives of its log-likelihood with respect to the parameters of the GARCH-family `method` (GARCH(1, 1) by default) with the `distribution` and `mean` model fitted to the returns of `period` (see `toolkit.risk.get_garch_parameters`), and T the number of returns in the likelihood. The p-values come from the limiting distribution, the sum of the integrals of $$B_{j} (r)^{2}$$ over k independent Brownian bridges, with $$k = 1$$ for an individual statistic and the number of parameters for the joint statistic, by Imhof's (1961) integral.
@@ -1810,15 +1810,15 @@ r_{t} = \alpha + \beta \cdot b_{t} + e_{t}
 $$
 
 $$
-\text{Score}_{Alpha,t} = e_{t}
+\text{Score}_{\text{Alpha},t} = e_{t}
 $$
 
 $$
-\text{Score}_{Beta,t} = b_{t} \cdot e_{t}
+\text{Score}_{\text{Beta},t} = b_{t} \cdot e_{t}
 $$
 
 $$
-\text{Score}_{Variance,t} = e_{t}^{2} - \frac{\operatorname{sum}(e_{t}^{2})}{T}
+\text{Score}_{\text{Variance},t} = e_{t}^{2} - \frac{\sum e_{t}^{2}}{T}
 $$
 
 fitted by OLS, with $$b_{t}$$ the benchmark returns.
@@ -1923,35 +1923,35 @@ A correctly specified model leaves standardized residuals that are independent d
 The formula is as follows:
 
 $$
-g_{Mean,t} = z_{t}
+g_{\text{Mean},t} = z_{t}
 $$
 
 $$
-g_{Variance,t} = z_{t}^{2} - 1
+g_{\text{Variance},t} = z_{t}^{2} - 1
 $$
 
 $$
-g_{Skewness,t} = z_{t}^{3} - s
+g_{\text{Skewness},t} = z_{t}^{3} - s
 $$
 
 $$
-g_{Kurtosis,t} = z_{t}^{4} - \kappa
+g_{\text{Kurtosis},t} = z_{t}^{4} - \kappa
 $$
 
 $$
-g_{Q2,j,t} = (z_{t}^{2} - 1) \cdot (z(\text{t-j})^{2} - 1)
+g_{\text{Q2},j,t} = \left(z_{t}^{2} - 1\right) \cdot \left(z_{t-j}^{2} - 1\right)
 $$
 
 $$
-g_{Q3,j,t} = (z_{t}^{3} - s) \cdot (z(\text{t-j})^{3} - s)
+g_{\text{Q3},j,t} = \left(z_{t}^{3} - s\right) \cdot \left(z_{t-j}^{3} - s\right)
 $$
 
 $$
-g_{Q4,j,t} = (z_{t}^{4} - \kappa) \cdot (z(\text{t-j})^{4} - \kappa)
+g_{\text{Q4},j,t} = \left(z_{t}^{4} - \kappa\right) \cdot \left(z_{t-j}^{4} - \kappa\right)
 $$
 
 $$
-\operatorname{bar}(g) = \frac{\operatorname{sum}(t = 1 \ldots T,\; g_{t})}{T}
+\bar{g} = \frac{\sum_{t=1}^{T} g_{t}}{T}
 $$
 
 $$
@@ -1959,15 +1959,15 @@ S_{a,b} = m_{a+b} - m_{a} \cdot m_{b}
 $$
 
 $$
-\text{where}\;\; m_{k} = E(z^{k})
+\text{where}\;\; m_{k} = \mathbb{E}\left[z^{k}\right]
 $$
 
 $$
-t \;\text{Statistic}_{i} = \frac{\operatorname{bar}(g_{i})}{\sqrt{\frac{S_{i,i}}{T}}}
+\text{t Statistic}_{i} = \frac{\bar{g}_{i}}{\sqrt{\frac{S_{i,i}}{T}}}
 $$
 
 $$
-Q \;\text{Statistic} = T \cdot \operatorname{bar}(g)' \cdot S^{- 1} \cdot \operatorname{bar}(g)
+\text{Q Statistic} = T \cdot \bar{g}' \cdot S^{-1} \cdot \bar{g}
 $$
 
 with $$z_{t}$$ the standardized residuals of the GARCH-family `method` (GARCH(1, 1) by default) with the `distribution` and `mean` model fitted to the returns of `period` (see `toolkit.risk.get_garch`), and s and kappa the skewness and kurtosis (not excess) of the fitted innovation distribution. Each condition has expectation 0 under the null, with $$j = 1$$, ..., `lags`. $$g_{t}$$ holds the conditions of return t over the T returns after the first `lags`. S is their covariance under the null of independent innovations: $$S_{a , b}$$ between the Mean, Variance, Skewness and Kurtosis conditions (powers a and b), with $$m_{k}$$ the moments of the fitted innovation distribution, $$E (a_{t} \cdot c_{t})^{2}$$ between the products of the centred powers a and c at the same lag, and 0 between different lags and between the moments and the products. The t Statistic has two-sided p-values from the normal distribution. The Q2, Q3 and Q4 Statistics take their `lags` conditions and are chi-squared with `lags` degrees of freedom; the Joint Statistic takes all 4 + 3 * `lags` conditions and is chi-squared with 4 + 3 * `lags` degrees of freedom.
@@ -2099,7 +2099,7 @@ with $$y_{t}$$ the `column` series (Return by default), $$\epsilon_{t}$$ standar
 The formula for the Markov switching autoregression (`ar_order` p above 0) is as follows:
 
 $$
-y_{t} - \mu(S_{t}) = \operatorname{sum}(i = 1 \ldots p,\; \phi_{i} \cdot (y(\text{t-i}) - \mu(S(\text{t-i})))) + \sigma(S_{t}) \cdot \epsilon_{t}
+y_{t} - \mu(S_{t}) = \sum_{i=1}^{p} \phi_{i} \cdot (y_{t-i} - \mu(S_{t-i})) + \sigma(S_{t}) \cdot \epsilon_{t}
 $$
 
 The deviations from the mean of the regime of each date follow an AR(p) whose coefficients every regime shares, the model of Hamilton (1989) for the growth of GNP ($$p = 4$$), fitted with statsmodels' MarkovAutoregression; a shift of the regime moves the mean at once, while a shock fades with the autoregression.
@@ -2189,27 +2189,27 @@ y_{t} = \mu_{t} + \psi_{t} + \epsilon_{t}
 $$
 
 $$
-\mu(t + 1) = \mu_{t} + \eta_{t}
+\mu_{t+1} = \mu_{t} + \eta_{t}
 $$
 
 $$
-\mu(t + 1) = \mu_{t} + \beta_{t} + \eta_{t}
+\mu_{t+1} = \mu_{t} + \beta_{t} + \eta_{t}
 $$
 
 $$
-\mu(t + 1) = \mu_{t} + \beta_{t}
+\mu_{t+1} = \mu_{t} + \beta_{t}
 $$
 
 $$
-\beta(t + 1) = \beta_{t} + \zeta_{t}
+\beta_{t+1} = \beta_{t} + \zeta_{t}
 $$
 
 $$
-\psi(t + 1) = \rho \cdot (\cos(\lambda) \cdot \psi_{t} + \sin(\lambda) \cdot \psi_{star,t}) + \kappa_{t}
+\psi_{t+1} = \rho \cdot \left(\cos\left(\lambda\right) \cdot \psi_{t} + \sin\left(\lambda\right) \cdot \psi_{\text{star},t}\right) + \kappa_{t}
 $$
 
 $$
-\psi_{\text{star}}(t + 1) = \rho \cdot (- \sin(\lambda) \cdot \psi_{t} + \cos(\lambda) \cdot \psi_{star,t}) + \kappa_{star,t}
+\psi_{\text{star},t+1} = \rho \cdot \left(-\sin\left(\lambda\right) \cdot \psi_{t} + \cos\left(\lambda\right) \cdot \psi_{\text{star},t}\right) + \kappa_{\text{star},t}
 $$
 
 $$
@@ -2313,15 +2313,15 @@ y_{t} = \mu_{j} + \epsilon_{t}
 $$
 
 $$
-\operatorname{SSR}(m) = \min(\operatorname{sum}(j = 1 \ldots m + 1,\; \operatorname{sum}((y_{t} - \operatorname{bar}(y_{j}))^{2})))
+\text{SSR}(m) = \min\left(\sum_{j=1}^{m + 1} \sum (y_{t} - \bar{y}_{j})^{2}\right)
 $$
 
 $$
-h = \max(\left\lfloor \text{minimum\_segment} \cdot T \right\rfloor,\; 2)
+h = \max\left(\left\lfloor \texttt{minimum\_segment} \cdot T\right\rfloor, 2\right)
 $$
 
 $$
-\operatorname{BIC}(m) = T \cdot \ln\left(\frac{\operatorname{SSR}(m)}{T}\right) + (2 \cdot m + 1) \cdot \ln(T)
+\text{BIC}(m) = T \cdot \ln\left(\frac{\text{SSR}(m)}{T}\right) + (2 \cdot m + 1) \cdot \ln\left(T\right)
 $$
 
 with $$y_{t}$$ the `column` series (Return by default) on the dates of segment $$j = 1$$, ..., m + 1 and m breaks. The inner sum runs over the dates of segment j and the minimum over the break dates, found exactly by dynamic programming, with every segment at least h observations (`minimum_segment` = 0.15 by default). BIC(m) is computed for $$m = 0$$, ..., `max_breaks` (5 by default) and the m with the lowest BIC is chosen unless `breaks` is given. Per segment come its Start, End, Observations, Mean bar(y_j) and Standard Deviation (ddof=1).
@@ -2393,31 +2393,31 @@ Where `get_structural_breaks` (Bai and Perron) looks for shifts in the mean with
 The formula is as follows, with $$y_{t}$$ the `column` series (Return by default), n observations and a segment s of $$n_{s}$$ observations:
 
 $$
-C(s) = n_{s} \cdot \ln(\operatorname{hat}(\sigma_{s})^{2})
+C(s) = n_{s} \cdot \ln\left(\hat{\sigma}_{s}^{2}\right)
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma_{s})^{2} = \frac{\operatorname{sum}((y_{t} - \operatorname{bar}(y_{s}))^{2})}{n_{s}}
+\text{where}\;\; \hat{\sigma}_{s}^{2} = \frac{\sum (y_{t} - \bar{y}_{s})^{2}}{n_{s}}
 $$
 
 $$
-C(s) = n_{s} \cdot \ln\left(\frac{\operatorname{sum}((y_{t} - \operatorname{bar}(y))^{2})}{n_{s}}\right)
+C(s) = n_{s} \cdot \ln\left(\frac{\sum (y_{t} - \bar{y})^{2}}{n_{s}}\right)
 $$
 
 $$
-C(s) = \frac{\operatorname{sum}((y_{t} - \operatorname{bar}(y_{s}))^{2})}{\operatorname{hat}(\sigma)^{2}}
+C(s) = \frac{\sum (y_{t} - \bar{y}_{s})^{2}}{\hat{\sigma}^{2}}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma) = \frac{\operatorname{MAD}(\Delta y)}{0.6745 \cdot \sqrt{2}}
+\text{where}\;\; \hat{\sigma} = \frac{\text{MAD}(\Delta y)}{0.6745 \cdot \sqrt{2}}
 $$
 
 $$
-\text{Objective} = \operatorname{sum}(C(s)) + \beta \cdot N_{\text{changes}}
+\text{Objective} = \sum C(s) + \beta \cdot N_{\text{changes}}
 $$
 
 $$
-\beta = (p + 1) \cdot \ln(n)
+\beta = (p + 1) \cdot \ln\left(n\right)
 $$
 
 The costs are, in order, the mean and variance cost, the variance cost and the mean cost, with the sums over the dates t of segment s, bar(y) the mean of the whole series and hat(sigma) the robust standard deviation from the changes of the series. The segmentation minimizes the Objective over the N_changes change points, every segment at least `minimum_segment` observations (5 by default). beta is the BIC penalty, with $$p = 2$$ parameters per segment for the mean and variance cost and 1 for the mean or the variance cost plus 1 for the date of the change, unless `penalty` is given. Per segment come its Start, End, Observations, Mean and Standard Deviation (ddof=1).
@@ -2513,11 +2513,11 @@ y_{t} = \alpha_{t} + \beta_{t} \cdot x_{t} + \epsilon_{t}
 $$
 
 $$
-\alpha_{t} = \alpha(t-1) + \eta_{t}
+\alpha_{t} = \alpha_{t-1} + \eta_{t}
 $$
 
 $$
-\beta_{t} = \beta(t-1) + \zeta_{t}
+\beta_{t} = \beta_{t-1} + \zeta_{t}
 $$
 
 with $$y_{t}$$ the asset's and $$x_{t}$$ the independent asset's `column` series (Return by default), on the dates both have, and $$\epsilon_{t}$$, $$\eta_{t}$$ and $$\zeta_{t}$$ normal with mean 0 and variances $$\sigma_{\epsilon}^{2}$$, $$\sigma_{\alpha}^{2}$$ and $$\sigma_{\beta}^{2}$$: alpha and beta are random walks. The variances are fitted by Maximum Likelihood with the Kalman filter (diffusely initialized) on the series divided by their standard deviations, and scaled back. Alpha and Beta are the filtered states given $$y_{1}$$, $$\ldots , y_{t}$$; the Beta Standard Error is the square root of the filtered variance of $$\beta_{t}$$.
@@ -2615,7 +2615,7 @@ Every asset gets its own GARCH(1,1) volatility, and the correlation of the stand
 The formula is as follows:
 
 $$
-z_{i,t} = \frac{r_{i,t} - \operatorname{mean}(r_{i})}{\sigma_{i,t}}
+z_{i,t} = \frac{r_{i,t} - \operatorname{mean}\left(r_{i}\right)}{\sigma_{i,t}}
 $$
 
 $$
@@ -2627,7 +2627,7 @@ $$
 $$
 
 $$
-Q_{t} = (1 - a - b) \cdot \operatorname{bar}(Q) + a \cdot z(t-1) \cdot z(t-1)' + b \cdot Q(t-1)
+Q_{t} = (1 - a - b) \cdot \bar{Q} + a \cdot z_{t-1} \cdot z'_{t-1} + b \cdot Q_{t-1}
 $$
 
 $$
@@ -2635,7 +2635,7 @@ R_{i,j,t} = \frac{Q_{i,j,t}}{\sqrt{Q_{i,i,t} \cdot Q_{j,j,t}}}
 $$
 
 $$
-\text{Log Likelihood} = - 0.5 \cdot \operatorname{sum}(t = 1 \ldots T,\; \ln(\operatorname{Det}(R_{t})) + z_{t}' \cdot R_{t}^{- 1} \cdot z_{t})
+\text{Log Likelihood} = -0.5 \cdot \sum_{t=1}^{T} \left(\ln\left(\text{Det}(R_{t})\right) + z'_{t} \cdot R_{t}^{-1} \cdot z_{t}\right)
 $$
 
 with $$r_{i , t}$$ the `column` series (Return by default) on the dates all assets have and $$\sigma_{i , t}^{2}$$ each asset's GARCH(1,1) variance of the demeaned returns u. bar(Q) is the sample correlation of z and $$Q_{0}$$ = bar(Q). $$R_{t}$$ holds the conditional correlations and Det is the determinant. a and b maximize the correlation log-likelihood, with $$a \geq 0$$, $$b \geq 0$$ and $$a + b < 1$$.
@@ -2721,23 +2721,23 @@ y_{t} = c + h \cdot x_{t} + s_{t}
 $$
 
 $$
-Z_{t} = \frac{s_{t} - \operatorname{mean}(s)}{\operatorname{std}(s)}
+Z_{t} = \frac{s_{t} - \operatorname{mean}\left(s\right)}{\operatorname{std}\left(s\right)}
 $$
 
 $$
-\text{Signal}_{t} = - 1 \;\text{if}\; Z_{t} > \text{entry\_z\_score}
+\text{Signal}_{t} = -1 \quad \text{if } Z_{t} > \texttt{entry\_z\_score}
 $$
 
 $$
-\text{Signal}_{t} = 1 \;\text{if}\; Z_{t} < - \text{entry\_z\_score}
+\text{Signal}_{t} = 1 \quad \text{if } Z_{t} < -\texttt{entry\_z\_score}
 $$
 
 $$
-\Delta s_{t} = a + \lambda \cdot s(t-1) + \epsilon_{t}
+\Delta s_{t} = a + \lambda \cdot s_{t-1} + \epsilon_{t}
 $$
 
 $$
-\text{Half Life} = - \frac{\ln(2)}{\ln(1 + \lambda)}
+\text{Half Life} = -\frac{\ln\left(2\right)}{\ln\left(1 + \lambda\right)}
 $$
 
 with $$y_{t}$$ and $$x_{t}$$ the (log, by default) `column` levels (Adj Close by default) on the dates both have, fitted by OLS: h is the Hedge Ratio, c the Intercept and $$s_{t}$$ the Spread. The Z-Score $$Z_{t}$$ uses the standard deviation with ddof=1, over the full sample or a rolling window. A short signal (-1) holds until $$Z_{t}$$ < `exit_z_score` and a long signal (+1) until $$Z_{t}$$ > -`exit_z_score`, with 0 otherwise (2.0 and 0.5 by default). The Half-Life is infinite when lambda is (nearly) zero or positive. The Cointegration P-Value is that of the Engle-Granger test of $$y_{t}$$ on $$x_{t}$$.
@@ -2819,7 +2819,7 @@ The process is fitted to the log prices by a regression of each on the one befor
 The formula is as follows, with $$p_{t}$$ the log of the `column` (Adj Close by default):
 
 $$
-p_{t} = c + \phi \cdot p(t-1) + \sigma \cdot \epsilon_{t}
+p_{t} = c + \phi \cdot p_{t-1} + \sigma \cdot \epsilon_{t}
 $$
 
 $$
@@ -2827,7 +2827,7 @@ $$
 $$
 
 $$
-\text{Half Life} = - \frac{\ln(2)}{\ln(\phi)}
+\text{Half Life} = -\frac{\ln\left(2\right)}{\ln\left(\phi\right)}
 $$
 
 $$
@@ -2839,15 +2839,15 @@ y_{t} = \frac{p_{t} - p_{0}}{\sigma}
 $$
 
 $$
-y_{t} = (1 - \phi) \cdot \text{Forecast} + \phi \cdot y(t-1) + \epsilon_{t}
+y_{t} = (1 - \phi) \cdot \text{Forecast} + \phi \cdot y_{t-1} + \epsilon_{t}
 $$
 
 $$
-h = \frac{\text{maximum\_threshold}}{\text{grid\_size}}
+h = \frac{\texttt{maximum\_threshold}}{\texttt{grid\_size}}
 $$
 
 $$
-\text{Sharpe Ratio} = \frac{\operatorname{mean}(\text{Gain})}{\operatorname{std}(\text{Gain})}
+\text{Sharpe Ratio} = \frac{\operatorname{mean}\left(\text{Gain}\right)}{\operatorname{std}\left(\text{Gain}\right)}
 $$
 
 The first line is fitted by OLS, with sigma the standard deviation of the residuals (n - 2 degrees of freedom) and $$p_{0}$$ the last log price. The paths of $$y_{t}$$ start at $$y_{0} = 0$$ with standard normal $$\epsilon_{t}$$, for `simulations` paths (10,000 by default) of at most `maximum_holding_period` steps (100 by default). For every profit-taking and stop-loss threshold in h, 2h, ..., `maximum_threshold` (0.5 to 10 by default), the Gain of a path is $$y_{t}$$ at the first t where it is above the profit-taking threshold or below minus the stop-loss, or at the maximum holding period. The standard deviation uses ddof=1; the rule with the highest Sharpe Ratio is reported with its Mean and Standard Deviation (in sigma) and Average Holding Period.
@@ -2959,11 +2959,11 @@ $$
 $$
 
 $$
-\sigma_{t}^{2} = \lambda \cdot \sigma(t-1)^{2} + (1 - \lambda) \cdot r(t-1)^{2}
+\sigma_{t}^{2} = \lambda \cdot \sigma_{t-1}^{2} + (1 - \lambda) \cdot r_{t-1}^{2}
 $$
 
 $$
-d_{t} = L(r_{t}^{2} - f_{a,t}) - L(r_{t}^{2} - f_{b,t})
+d_{t} = L\left(r_{t}^{2} - f_{a,t}\right) - L\left(r_{t}^{2} - f_{b,t}\right)
 $$
 
 $$
@@ -2971,19 +2971,19 @@ L(e) = e^{2}
 $$
 
 $$
-L(e) = \operatorname{abs}(e)
+L(e) = \left\lvert e\right\rvert
 $$
 
 $$
-\text{DM} = \frac{\operatorname{mean}(d)}{\sqrt{\frac{\gamma_{0}}{n}}} \cdot \sqrt{\frac{n - 1}{n}}
+\text{DM} = \frac{\operatorname{mean}\left(d\right)}{\sqrt{\frac{\gamma_{0}}{n}}} \cdot \sqrt{\frac{n - 1}{n}}
 $$
 
 $$
-\gamma_{0} = \frac{\operatorname{sum}(t = 1 \ldots n,\; (d_{t} - \operatorname{mean}(d))^{2})}{n}
+\gamma_{0} = \frac{\sum_{t=1}^{n} \left(d_{t} - \operatorname{mean}\left(d\right)\right)^{2}}{n}
 $$
 
 $$
-P \;\text{Value} = 2 \cdot (1 - T_{n-1}(\operatorname{abs}(\text{DM})))
+\text{P Value} = 2 \cdot \left(1 - T_{n-1}\left(\left\lvert \text{DM}\right\rvert\right)\right)
 $$
 
 with $$\sigma_{t}^{2}$$ the EWMA forecast, lambda = `lambda_` (0.94 by default), so the forecast for t uses returns up to t - 1. The rolling forecast is the sample variance (ddof=1) of the `window` (22 by default) returns up to t - 1. $$f_{a , t}$$ and $$f_{b , t}$$ are the two forecasts, and the loss L is squared ($$e^{2}$$) or absolute (abs(e)). DM includes the Harvey, Leybourne and Newbold (1997) correction for a one-step horizon, and $$T_{n - 1}$$ is the distribution function of the Student-t distribution with n - 1 degrees of freedom.
@@ -3071,19 +3071,19 @@ $$
 $$
 
 $$
-\sigma_{t}^{2} = \lambda \cdot \sigma(t-1)^{2} + (1 - \lambda) \cdot r(t-1)^{2}
+\sigma_{t}^{2} = \lambda \cdot \sigma_{t-1}^{2} + (1 - \lambda) \cdot r_{t-1}^{2}
 $$
 
 $$
-r_{t}^{2} = a + b \cdot \operatorname{hat}(\sigma_{t})^{2} + e_{t}
+r_{t}^{2} = a + b \cdot \hat{\sigma}_{t}^{2} + e_{t}
 $$
 
 $$
-W = D' \cdot \operatorname{cov}(\operatorname{hat}(\beta))^{- 1} \cdot D
+W = D' \cdot \operatorname{cov}\left(\hat{\beta}\right)^{-1} \cdot D
 $$
 
 $$
-\text{where}\;\; D = \operatorname{hat}(\beta) - \beta_{0}
+\text{where}\;\; D = \hat{\beta} - \beta_{0}
 $$
 
 $$
@@ -3168,27 +3168,27 @@ The historical average is the benchmark of return predictability (Welch and Goya
 The formula is as follows:
 
 $$
-\operatorname{hat}(y_{1,t}) = \frac{\operatorname{sum}(i = 1 \ldots \;\text{window},\; r(\text{t-i}))}{\text{window}}
+\hat{y}_{1,t} = \frac{\sum_{i=1}^{\texttt{window}} r_{t-i}}{\texttt{window}}
 $$
 
 $$
-\operatorname{hat}(y_{2,t}) = a + b \cdot r(t-1)
+\hat{y}_{2,t} = a + b \cdot r_{t-1}
 $$
 
 $$
-f_{t} = (r_{t} - \operatorname{hat}(y_{1,t}))^{2} - ((r_{t} - \operatorname{hat}(y_{2,t}))^{2} - (\operatorname{hat}(y_{1,t}) - \operatorname{hat}(y_{2,t}))^{2})
+f_{t} = (r_{t} - \hat{y}_{1,t})^{2} - \left((r_{t} - \hat{y}_{2,t})^{2} - (\hat{y}_{1,t} - \hat{y}_{2,t})^{2}\right)
 $$
 
 $$
-\text{CW} = \frac{\operatorname{mean}(f)}{\operatorname{SE}(\operatorname{mean}(f))}
+\text{CW} = \frac{\operatorname{mean}\left(f\right)}{\text{SE}\left(\operatorname{mean}\left(f\right)\right)}
 $$
 
 $$
-\operatorname{SE}(\operatorname{mean}(f)) = \frac{s}{\sqrt{n}}
+\text{SE}\left(\operatorname{mean}\left(f\right)\right) = \frac{s}{\sqrt{n}}
 $$
 
 $$
-P \;\text{Value} = 1 - \Phi(\text{CW})
+\text{P Value} = 1 - \Phi(\text{CW})
 $$
 
 with hat(y_{1,t}) the historical average of the `window` (252 by default) returns up to t - 1 and hat(y_{2,t}) the AR(1) forecast, with a and b fitted by least squares on the `window` pairs of returns up to t - 1. s is the standard deviation of f (ddof = 1); with `lags` above 0 (0 by default) the standard error is its Newey-West version. The p-value is one-sided, with Phi the standard normal distribution function.
@@ -3267,23 +3267,23 @@ Each horizon has its own regression of the ticker h periods ahead on the shock t
 The formula is as follows:
 
 $$
-y(t + h) = \alpha_{h} + \beta_{h} \cdot s_{t} + \operatorname{sum}(l = 1 \ldots p,\; \gamma_{h,l} \cdot y(\text{t-l}) + \delta_{h,l} \cdot s(\text{t-l})) + \epsilon(t + h)
+y_{t+h} = \alpha_{h} + \beta_{h} \cdot s_{t} + \sum_{l=1}^{p} (\gamma_{h,l} \cdot y_{t-l} + \delta_{h,l} \cdot s_{t-l}) + \epsilon_{t+h}
 $$
 
 $$
-Y(t + h) = \operatorname{sum}(j = 0 \ldots h,\; y(t + j))
+Y_{t+h} = \sum_{j=0}^{h} y_{t+j}
 $$
 
 $$
-\text{Lower Band}_{h} = \beta_{h} - z \cdot \operatorname{SE}(\beta_{h})
+\text{Lower Band}_{h} = \beta_{h} - z \cdot \text{SE}(\beta_{h})
 $$
 
 $$
-\text{Upper Band}_{h} = \beta_{h} + z \cdot \operatorname{SE}(\beta_{h})
+\text{Upper Band}_{h} = \beta_{h} + z \cdot \text{SE}(\beta_{h})
 $$
 
 $$
-z = \Phi_{inv}\left(\frac{1 + \text{confidence}}{2}\right)
+z = \Phi_{\text{inv}}\left(\frac{1 + \texttt{confidence}}{2}\right)
 $$
 
 with y the ticker's `column` (Return by default), s the shock ticker's, $$h = 0$$, ..., H, H = `periods` (10 by default) and p = `lags` (1 by default). The cumulative response puts Y(t+h) on the left instead of y(t+h). The response at horizon h is $$\beta_{h}$$, with SE the Newey-West standard error with h + 1 lags and $$\text{Phi}_{\text{inv}}$$ the standard normal quantile function.
@@ -3371,11 +3371,11 @@ y_{t} = \Delta^{d} \cdot Y_{t}
 $$
 
 $$
-y_{t} - \mu = \operatorname{sum}(i = 1 \ldots p,\; \phi_{i} \cdot (y(\text{t-i}) - \mu)) + \epsilon_{t} + \operatorname{sum}(j = 1 \ldots q,\; \theta_{j} \cdot \epsilon(\text{t-j}))
+y_{t} - \mu = \sum_{i=1}^{p} \phi_{i} \cdot (y_{t-i} - \mu) + \epsilon_{t} + \sum_{j=1}^{q} \theta_{j} \cdot \epsilon_{t-j}
 $$
 
 $$
-\operatorname{hat}(Y_{T+h}) = E(Y_{T+h})
+\hat{Y}_{T+h} = \mathbb{E}\left[Y_{T+h}\right]
 $$
 
 with $$Y_{t}$$ the `column` level (Adj Close by default), differenced d times (d = 1 by default), $$p = q = 1$$ by default and mu the mean ($$d = 0$$) or drift ($$d \geq 1$$) of $$y_{t}$$ when a constant is added, and $$\mu = 0$$ otherwise. The model is fitted by exact Maximum Likelihood via the Kalman filter (statsmodels ARIMA). The forecast is the conditional mean given $$Y_{1}$$, $$\ldots , Y_{T}$$ for $$h = 1$$, ..., `forecast_steps`, in levels.
@@ -3473,11 +3473,11 @@ Exponential smoothing and the Theta method are robust baselines: in the M3 forec
 The formula for simple exponential smoothing is as follows:
 
 $$
-\operatorname{hat}(y_{t+h}) = \ell_{t}
+\hat{y}_{t+h} = \ell_{t}
 $$
 
 $$
-\ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot \ell(t-1)
+\ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot \ell_{t-1}
 $$
 
 with $$y_{t}$$ the `column` series (Adj Close by default).
@@ -3485,21 +3485,21 @@ with $$y_{t}$$ the `column` series (Adj Close by default).
 The formula for Holt's linear trend is as follows:
 
 $$
-\operatorname{hat}(y_{t+h}) = \ell_{t} + h \cdot b_{t}
+\hat{y}_{t+h} = \ell_{t} + h \cdot b_{t}
 $$
 
 $$
-\ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot (\ell(t-1) + b(t-1))
+\ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot (\ell_{t-1} + b_{t-1})
 $$
 
 $$
-b_{t} = \beta \cdot (\ell_{t} - \ell(t-1)) + (1 - \beta) \cdot b(t-1)
+b_{t} = \beta \cdot (\ell_{t} - \ell_{t-1}) + (1 - \beta) \cdot b_{t-1}
 $$
 
 The formula for the damped trend (Gardner and McKenzie, 1985) is as follows:
 
 $$
-\operatorname{hat}(y_{t+h}) = \ell_{t} + \operatorname{sum}(i = 1 \ldots h,\; \phi^{i}) \cdot b_{t}
+\hat{y}_{t+h} = \ell_{t} + \sum_{i=1}^{h} \phi^{i} \cdot b_{t}
 $$
 
 with the trend fading by phi ($$0 < \phi < 1$$) per period.
@@ -3507,11 +3507,11 @@ with the trend fading by phi ($$0 < \phi < 1$$) per period.
 The formula for Holt-Winters (additive season) is as follows:
 
 $$
-\operatorname{hat}(y_{t+h}) = \ell_{t} + h \cdot b_{t} + s(t + \text{h-m})
+\hat{y}_{t+h} = \ell_{t} + h \cdot b_{t} + s_{t+h-m}
 $$
 
 $$
-s_{t} = \gamma \cdot (y_{t} - \ell(t-1) - b(t-1)) + (1 - \gamma) \cdot s(\text{t-m})
+s_{t} = \gamma \cdot (y_{t} - \ell_{t-1} - b_{t-1}) + (1 - \gamma) \cdot s_{t-m}
 $$
 
 with m the periods in a season; the seasonal states start from a classical decomposition of the first years (the heuristic of Hyndman et al., 2008).
@@ -3519,7 +3519,7 @@ with m the periods in a season; the seasonal states start from a classical decom
 The formula for the Theta method (Assimakopoulos and Nikolopoulos, 2000) is as follows:
 
 $$
-\operatorname{hat}(y_{t+h}) = \ell_{t} + \frac{b_{0} \cdot \left(h - 1 + \frac{1}{\alpha} - \frac{(1 - \alpha)^{t}}{\alpha}\right)}{2}
+\hat{y}_{t+h} = \ell_{t} + \frac{b_{0} \cdot \left(h - 1 + \frac{1}{\alpha} - \frac{(1 - \alpha)^{t}}{\alpha}\right)}{2}
 $$
 
 the simple exponential smoothing forecast plus half the slope $$b_{0}$$ of a linear trend fitted by least squares, simple exponential smoothing with drift (Hyndman and Billah, 2003); the series is deseasonalized first (by a classical decomposition, multiplicative for positive data) when the autocorrelation at the season is significant at 10%, and reseasonalized after.
@@ -3613,7 +3613,7 @@ with $$x_{t}$$ the `column` series (Adj Close by default). In the inner loop the
 The formula for MSTL (Bandara, Hyndman and Bergmeir, 2021) is as follows:
 
 $$
-x_{t} = T_{t} + \operatorname{sum}(i = 1 \ldots k,\; S_{i,t}) + R_{t}
+x_{t} = T_{t} + \sum_{i=1}^{k} S_{i,t} + R_{t}
 $$
 
 for seasons of $$m_{1} < \ldots < m_{k}$$ periods: STL for each season in turn, from the shortest, on the series without the other seasonal parts, repeated twice.
@@ -3713,15 +3713,15 @@ A VAR models several series jointly: each ticker's value is regressed on `lags` 
 The formula is as follows:
 
 $$
-Y_{t} = c + \operatorname{sum}(l = 1 \ldots \;\text{lags},\; \Phi_{l} \cdot Y(\text{t-l})) + e_{t}
+Y_{t} = c + \sum_{l=1}^{\texttt{lags}} \Phi_{l} \cdot Y_{t-l} + e_{t}
 $$
 
 $$
-\operatorname{hat}(Y_{T+h}) = c + \operatorname{sum}(l = 1 \ldots \;\text{lags},\; \Phi_{l} \cdot \operatorname{hat}(Y_{T+h-l}))
+\hat{Y}_{T+h} = c + \sum_{l=1}^{\texttt{lags}} \Phi_{l} \cdot \hat{Y}_{T+h-l}
 $$
 
 $$
-\operatorname{hat}(Y_{s}) = Y_{s} \;\text{if}\; s \leq T
+\hat{Y}_{s} = Y_{s} \quad \text{if } s \leq T
 $$
 
 Where $$Y_{t}$$ holds the values of all tickers' `column` (Return by default) at time t, `lags` is 1 by default and each $$\text{Phi}_{l}$$ is a matrix of coefficients. Each equation is an OLS regression on a constant and the `lags` lagged values of all tickers. Because every equation has the same regressors, the model is estimated exactly by a separate OLS regression per ticker. Forecasts are produced by running the fitted equations forward one step at a time, feeding each forecast back in as the most recent lag. The coefficients show how shocks spread between assets; `get_impulse_response_function` and `get_variance_decomposition` summarise that, and `get_granger_causality` tests whether one ticker helps predict another. A VAR assumes stationary series, so returns are generally more suitable than prices (see `get_unit_root_test`).
@@ -3818,7 +3818,7 @@ More lags always fit the sample better but cost $$k^{2}$$ coefficients each, wit
 The formula is as follows, with every order fitted on the same T observations (those after the first `max_lag`) and $$\hat{\Sigma}_{p}$$ = E'E / T the residual covariance of the VAR(p) with a constant on every ticker's `column` (Return by default):
 
 $$
-\operatorname{AIC}(p) = \ln(\operatorname{Det}(\operatorname{hat}(\Sigma_{p}))) + \frac{2 \cdot m}{T}
+\text{AIC}(p) = \ln\left(\text{Det}(\hat{\Sigma}_{p})\right) + \frac{2 \cdot m}{T}
 $$
 
 $$
@@ -3826,15 +3826,15 @@ m = p \cdot k^{2} + k
 $$
 
 $$
-\operatorname{BIC}(p) = \ln(\operatorname{Det}(\operatorname{hat}(\Sigma_{p}))) + \frac{\ln(T) \cdot m}{T}
+\text{BIC}(p) = \ln\left(\text{Det}(\hat{\Sigma}_{p})\right) + \frac{\ln\left(T\right) \cdot m}{T}
 $$
 
 $$
-\operatorname{HQ}(p) = \ln(\operatorname{Det}(\operatorname{hat}(\Sigma_{p}))) + \frac{2 \cdot \ln(\ln(T)) \cdot m}{T}
+\text{HQ}(p) = \ln\left(\text{Det}(\hat{\Sigma}_{p})\right) + \frac{2 \cdot \ln\left(\ln\left(T\right)\right) \cdot m}{T}
 $$
 
 $$
-\operatorname{FPE}(p) = \left(\frac{T + k \cdot p + 1}{T - k \cdot p - 1}\right)^{k} \cdot \operatorname{Det}(\operatorname{hat}(\Sigma_{p}))
+\text{FPE}(p) = \left(\frac{T + k \cdot p + 1}{T - k \cdot p - 1}\right)^{k} \cdot \text{Det}(\hat{\Sigma}_{p})
 $$
 
 with m the coefficients, k the tickers and Det the determinant.
@@ -3906,19 +3906,19 @@ A VAR whose largest root reaches 1 explodes or wanders instead of returning to i
 The formula is as follows, with k the tickers, T the observations of the fit, p its lags and $$u_{t}$$ its residuals, $$C_{j} = \sum_{t} u_{t} u_{t - j}' / T$$ their autocovariances:
 
 $$
-Q = T^{2} \cdot \operatorname{sum}\left(j = 1 \ldots h,\; \frac{\operatorname{Tr}(C_{j}' \cdot C_{0}^{- 1} \cdot C_{j} \cdot C_{0}^{- 1})}{T - j}\right)
+Q = T^{2} \cdot \sum_{j=1}^{h} \frac{\text{Tr}\left(C'_{j} \cdot C_{0}^{-1} \cdot C_{j} \cdot C_{0}^{-1}\right)}{T - j}
 $$
 
 $$
-w_{t} = P^{- 1} \cdot (u_{t} - \operatorname{bar}(u))
+w_{t} = P^{-1} \cdot (u_{t} - \bar{u})
 $$
 
 $$
-\text{JB} = \frac{T \cdot b_{1}' \cdot b_{1}}{6} + \frac{T \cdot b_{2}' \cdot b_{2}}{24}
+\text{JB} = \frac{T \cdot b'_{1} \cdot b_{1}}{6} + \frac{T \cdot b'_{2} \cdot b_{2}}{24}
 $$
 
 $$
-R_{m}^{2} = 1 - \frac{2 \cdot \operatorname{Tr}(\operatorname{hat}(\Omega) \cdot \operatorname{hat}(\Omega_{0})^{- 1})}{k \cdot (k + 1)}
+R_{m}^{2} = 1 - \frac{2 \cdot \text{Tr}\left(\hat{\Omega} \cdot \hat{\Omega}_{0}^{-1}\right)}{k \cdot (k + 1)}
 $$
 
 $$
@@ -4012,11 +4012,11 @@ $$
 $$
 
 $$
-\Psi_{n} = \operatorname{sum}(l = 1 \ldots \min(n,\; p),\; \Phi_{l} \cdot \Psi_{n-l})
+\Psi_{n} = \sum_{l=1}^{\min\left(n, p\right)} \Phi_{l} \cdot \Psi_{n-l}
 $$
 
 $$
-\Sigma_{u} = \frac{\operatorname{hat}(U)' \cdot \operatorname{hat}(U)}{T - k \cdot p - 1}
+\Sigma_{u} = \frac{\hat{U}' \cdot \hat{U}}{T - k \cdot p - 1}
 $$
 
 $$
@@ -4131,7 +4131,7 @@ $$
 $$
 
 $$
-\omega_{i,j}(h) = \frac{\operatorname{sum}(n = 0 \ldots h-1,\; \Theta_{n,i,j}^{2})}{\operatorname{sum}(m = 1 \ldots k,\; \operatorname{sum}(n = 0 \ldots h-1,\; \Theta_{n,i,m}^{2}))}
+\omega_{i,j}(h) = \frac{\sum_{n=0}^{h - 1} \Theta_{n,i,j}^{2}}{\sum_{m=1}^{k} \sum_{n=0}^{h - 1} \Theta_{n,i,m}^{2}}
 $$
 
 with Theta_n the orthogonalized moving-average matrices of `get_impulse_response_function`, from a VAR(p) on every ticker's `column` (Return by default), p = `lags` (1 by default), and Theta_{n,i,j} their (i, j) element. $$\omega_{i , j} (h)$$ is the share of ticker j's shock in ticker i's h-step forecast error variance, for $$h = 1$$, ..., `periods`.
@@ -4219,19 +4219,19 @@ A VAR(`lags`) is fitted on every ticker's `column` (Return by default) and its G
 The formula is as follows:
 
 $$
-\theta_{i,j}(H) = \frac{\operatorname{sum}(h = 0 \ldots H-1,\; (e_{i}' \cdot \Psi_{h} \cdot \Sigma \cdot e_{j})^{2})}{\sigma_{j,j} \cdot \operatorname{sum}(h = 0 \ldots H-1,\; e_{i}' \cdot \Psi_{h} \cdot \Sigma \cdot \Psi_{h}' \cdot e_{i})}
+\theta_{i,j}(H) = \frac{\sum_{h=0}^{H - 1} (e'_{i} \cdot \Psi_{h} \cdot \Sigma \cdot e_{j})^{2}}{\sigma_{j,j} \cdot \sum_{h=0}^{H - 1} e'_{i} \cdot \Psi_{h} \cdot \Sigma \cdot \Psi'_{h} \cdot e_{i}}
 $$
 
 $$
-S_{i,j}(H) = \frac{\theta_{i,j}(H)}{\operatorname{sum}(j = 1 \ldots N,\; \theta_{i,j}(H))}
+S_{i,j}(H) = \frac{\theta_{i,j}(H)}{\sum_{j=1}^{N} \theta_{i,j}(H)}
 $$
 
 $$
-\text{From Others}_{i} = \operatorname{sum}(j = 1 \ldots N,\; S_{i,j}(H)) - S_{i,i}(H)
+\text{From Others}_{i} = \sum_{j=1}^{N} S_{i,j}(H) - S_{i,i}(H)
 $$
 
 $$
-\text{To Others}_{j} = \operatorname{sum}(i = 1 \ldots N,\; S_{i,j}(H)) - S_{j,j}(H)
+\text{To Others}_{j} = \sum_{i=1}^{N} S_{i,j}(H) - S_{j,j}(H)
 $$
 
 $$
@@ -4239,7 +4239,7 @@ $$
 $$
 
 $$
-\text{Total Connectedness} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \text{From Others}_{i})}{N}
+\text{Total Connectedness} = \frac{\sum_{i=1}^{N} \text{From Others}_{i}}{N}
 $$
 
 Where $$\text{Psi}_{h}$$ are the moving-average matrices of the VAR ($$\text{Psi}_{0} = I$$), Sigma the residual covariance matrix with diagonal $$\sigma_{j , j}$$, $$e_{i}$$ the i-th unit vector, $$S_{i , j} (H)$$ the normalized share, H = `periods` and N the number of tickers. Every value is a decimal: a total connectedness of 0.45 means 45% of the forecast error variance comes from shocks to other tickers.
@@ -4318,11 +4318,11 @@ Every window of `window` observations gets its own VAR(`lags`) fit on every tick
 The formula is as follows:
 
 $$
-\text{Total Connectedness}_{t} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \operatorname{sum}(j = 1 \ldots N,\; S_{i,j,t}(H)) - S_{i,i,t}(H))}{N}
+\text{Total Connectedness}_{t} = \frac{\sum_{i=1}^{N} \left(\sum_{j=1}^{N} S_{i,j,t}(H) - S_{i,i,t}(H)\right)}{N}
 $$
 
 $$
-\text{Net}_{i,t} = \operatorname{sum}(j = 1 \ldots N,\; S_{j,i,t}(H) - S_{i,j,t}(H))
+\text{Net}_{i,t} = \sum_{j=1}^{N} (S_{j,i,t}(H) - S_{i,j,t}(H))
 $$
 
 Where $$S_{i , j , t} (H)$$ is the normalized generalized variance share of ticker i's H-step forecast error variance due to shocks to ticker j, from the VAR fitted on the `window` observations up to t, and N the number of tickers. Both are decimals.
@@ -4406,7 +4406,7 @@ A VECM keeps a VAR's short-run dynamics while ALSO letting each asset's price ch
 The formula is as follows:
 
 $$
-\Delta Y_{t} = \alpha \cdot \beta' \cdot Y(t-1) + \operatorname{sum}(i = 1 \ldots k,\; \Gamma_{i} \cdot \Delta Y(\text{t-i})) + c + \epsilon_{t}
+\Delta Y_{t} = \alpha \cdot \beta' \cdot Y_{t-1} + \sum_{i=1}^{k} \Gamma_{i} \cdot \Delta Y_{t-i} + c + \epsilon_{t}
 $$
 
 with $$Y_{t}$$ every ticker's `column` level (Adj Close by default), k = `lags` (1 by default) and c a constant outside the cointegrating relation (statsmodels VECM with an unrestricted constant), fitted by Maximum Likelihood. The rank r, the number of columns of alpha and beta, is the number of leading Johansen trace statistics (with a constant and `lags` lagged differences) that exceed their critical value at `significance` (5% by default); $$r = 0$$ raises an error. The forecast runs the fitted recursion forward `forecast_steps` periods, in levels.
@@ -4496,7 +4496,7 @@ This controller method compares two ASSETS' series directly, treating one as a n
 The formula for the RMSE is as follows:
 
 $$
-\text{RMSE} = \sqrt{\frac{\operatorname{sum}(t = 1 \ldots n,\; (a_{t} - b_{t})^{2})}{n}}
+\text{RMSE} = \sqrt{\frac{\sum_{t=1}^{n} (a_{t} - b_{t})^{2}}{n}}
 $$
 
 with $$a_{t}$$ and $$b_{t}$$ the two tickers' `column` (Return by default) on the n dates where both have data.
@@ -4504,7 +4504,7 @@ with $$a_{t}$$ and $$b_{t}$$ the two tickers' `column` (Return by default) on th
 The formula for the MAE is as follows:
 
 $$
-\text{MAE} = \frac{\operatorname{sum}(t = 1 \ldots n,\; \operatorname{abs}(a_{t} - b_{t}))}{n}
+\text{MAE} = \frac{\sum_{t=1}^{n} \left\lvert a_{t} - b_{t}\right\rvert}{n}
 $$
 
 with $$a_{t}$$ and $$b_{t}$$ the two tickers' `column` (Return by default) on the n dates where both have data.
@@ -4582,15 +4582,15 @@ See `forecast_evaluation_model.get_out_of_sample_validation` for the general har
 The formula is as follows:
 
 $$
-\text{Training Size} = \left\lfloor \text{train\_fraction} \cdot n \right\rfloor
+\text{Training Size} = \left\lfloor \texttt{train\_fraction} \cdot n\right\rfloor
 $$
 
 $$
-\text{RMSE} = \sqrt{\frac{\operatorname{sum}((Y_{t} - \operatorname{hat}(Y_{t}))^{2})}{H}}
+\text{RMSE} = \sqrt{\frac{\sum (Y_{t} - \hat{Y}_{t})^{2}}{H}}
 $$
 
 $$
-\text{MAE} = \frac{\operatorname{sum}(\operatorname{abs}(Y_{t} - \operatorname{hat}(Y_{t})))}{H}
+\text{MAE} = \frac{\sum \left\lvert Y_{t} - \hat{Y}_{t}\right\rvert}{H}
 $$
 
 with the training sample the first observations (80% by default) of the `column` level (Adj Close by default) and the remaining H observations the holdout, over which both sums run. hat(Y_t) is the H-step forecast of the model fitted on the training sample only, an ARIMA(p, d, q) (ARIMA(1, 1, 1) by default) or a VAR(`lags`) on the ticker and `other_tickers`.
@@ -4688,23 +4688,23 @@ $$
 $$
 
 $$
-z_{t} = \Phi_{inv}(\text{PIT}_{t})
+z_{t} = \Phi_{\text{inv}}(\text{PIT}_{t})
 $$
 
 $$
-z_{t} - \mu = \rho \cdot (z(t-1) - \mu) + \epsilon_{t}
+z_{t} - \mu = \rho \cdot (z_{t-1} - \mu) + \epsilon_{t}
 $$
 
 $$
-\text{Berkowitz Statistic} = - 2 \cdot (\ln(L(0,\; 1,\; 0)) - \ln(L(\operatorname{hat}(\mu),\; \operatorname{hat}(\sigma),\; \operatorname{hat}(\rho))))
+\text{Berkowitz Statistic} = -2 \cdot \left(\ln\left(L(0, 1, 0)\right) - \ln\left(L(\hat{\mu}, \hat{\sigma}, \hat{\rho})\right)\right)
 $$
 
 $$
-q = \Phi_{inv}(\alpha)
+q = \Phi_{\text{inv}}(\alpha)
 $$
 
 $$
-\text{Berkowitz}\; \text{Statistic\_alpha} = - 2 \cdot (\ln(L(0,\; 1)) - \ln(L(\operatorname{hat}(\mu),\; \operatorname{hat}(\sigma))))
+\text{Berkowitz Statistic}_{\alpha} = -2 \cdot \left(\ln\left(L(0, 1)\right) - \ln\left(L(\hat{\mu}, \hat{\sigma})\right)\right)
 $$
 
 The PITs come from a GARCH(1, 1) with normal innovations fitted on the 504 returns before t, refitted every 21 returns, and $$\epsilon_{t}$$ is normal with mean 0 and variance $$\sigma^{2}$$. The Berkowitz Statistic is compared with a chi-squared distribution with 3 degrees of freedom. With alpha, every $$z_{t}$$ above q is censored at q, the AR(1) term is left out and the statistic is compared with a chi-squared distribution with 2 degrees of freedom.
@@ -4804,15 +4804,15 @@ $$
 $$
 
 $$
-g_{j}(x_{1},\; x_{2}) = \frac{\operatorname{sum}(K_{h}(x_{1},\; \text{PIT}_{t}) \cdot K_{h}(x_{2},\; \operatorname{PIT}(\text{t-j})))}{n - j}
+g_{j}(x_{1}, x_{2}) = \frac{\sum \left(K_{h}(x_{1}, \text{PIT}_{t}) \cdot K_{h}(x_{2}, \text{PIT}_{t-j})\right)}{n - j}
 $$
 
 $$
-h = S \cdot n^{- \frac{1}{6}}
+h = S \cdot n^{-1/6}
 $$
 
 $$
-M(j) = \operatorname{Integral}((g_{j}(x_{1},\; x_{2}) - 1)^{2})
+M(j) = \text{Integral}\left((g_{j}(x_{1}, x_{2}) - 1)^{2}\right)
 $$
 
 $$
@@ -4820,7 +4820,7 @@ Q(j) = \frac{h \cdot ((n - j) \cdot M(j) - A_{h})}{\sqrt{V_{0}}}
 $$
 
 $$
-W = \frac{\operatorname{sum}(j = 1 \ldots \;\text{lags},\; Q(j))}{\sqrt{\text{lags}}}
+W = \frac{\sum_{j=1}^{\texttt{lags}} Q(j)}{\sqrt{\texttt{lags}}}
 $$
 
 The PITs come from a GARCH(1, 1) with normal innovations fitted on the 504 returns before t, refitted every 21 returns (see `get_berkowitz_test`). $$K_{h}$$ is the boundary-modified quartic kernel and S the standard deviation of the PITs. M(j) is the double integral over $$x_{1}$$ and $$x_{2}$$ on the unit square. Q(j) is computed for $$j = 1$$, ..., `lags` and W is the portmanteau statistic.
@@ -4927,19 +4927,19 @@ A forecast that is right about the sign more than half of the time is not necess
 The formula is as follows (with the default momentum forecast and daily returns, for which the window is 252):
 
 $$
-\text{Forecast}_{t} = \frac{\operatorname{sum}(i = 1 \ldots 252,\; \operatorname{Return}(\text{t-i}))}{252}
+\text{Forecast}_{t} = \frac{\sum_{i=1}^{252} \text{Return}_{t-i}}{252}
 $$
 
 $$
-I_{t} = 1 \;\text{if Forecast}_{t} \cdot \text{Return}_{t} > 0
+I_{t} = 1 \quad \text{if } \text{Forecast}_{t} \cdot \text{Return}_{t} > 0
 $$
 
 $$
-I_{t} = 0 \;\text{if Forecast}_{t} \cdot \text{Return}_{t} \leq 0
+I_{t} = 0 \quad \text{if } \text{Forecast}_{t} \cdot \text{Return}_{t} \leq 0
 $$
 
 $$
-P = \frac{\operatorname{sum}(t = 1 \ldots n,\; I_{t})}{n}
+P = \frac{\sum_{t=1}^{n} I_{t}}{n}
 $$
 
 $$
@@ -4963,23 +4963,23 @@ $$
 $$
 
 $$
-A = \frac{\operatorname{sum}(t = 1 \ldots n,\; \operatorname{sign}(\text{Forecast}_{t}) \cdot \text{Return}_{t})}{n}
+A = \frac{\sum_{t=1}^{n} \operatorname{sign}\left(\text{Forecast}_{t}\right) \cdot \text{Return}_{t}}{n}
 $$
 
 $$
-B = \operatorname{mean}(\operatorname{sign}(\text{Forecast})) \cdot \operatorname{mean}(\text{Return})
+B = \operatorname{mean}\left(\operatorname{sign}\left(\text{Forecast}\right)\right) \cdot \operatorname{mean}\left(\text{Return}\right)
 $$
 
 $$
-V = \frac{4 \cdot p \cdot (1 - p) \cdot \operatorname{sum}(t = 1 \ldots n,\; (\text{Return}_{t} - \operatorname{mean}(\text{Return}))^{2})}{n^{2}}
+V = \frac{4 \cdot p \cdot (1 - p) \cdot \sum_{t=1}^{n} \left(\text{Return}_{t} - \operatorname{mean}\left(\text{Return}\right)\right)^{2}}{n^{2}}
 $$
 
 $$
-p = \frac{1 + \operatorname{mean}(\operatorname{sign}(\text{Forecast}))}{2}
+p = \frac{1 + \operatorname{mean}\left(\operatorname{sign}\left(\text{Forecast}\right)\right)}{2}
 $$
 
 $$
-P \;\text{Value} = 1 - \Phi(\text{Statistic})
+\text{P Value} = 1 - \Phi(\text{Statistic})
 $$
 
 Where $$P_{y}$$ and $$P_{x}$$ are the shares of positive returns and forecasts and Phi is the standard normal distribution function. The autoregressive forecast predicts each return with a + b · Return_(t-1), the least-squares AR(1) over the `window` pairs of returns before it. Both statistics are standard normal under the null hypothesis of no directional predictability; the p-value is one-sided.
@@ -5056,31 +5056,31 @@ The Diebold-Mariano test compares two forecasts; the MCS compares any number of 
 The formula is as follows (with the default max statistic, QLIKE loss and daily returns):
 
 $$
-\text{Loss}_{i,t} = \frac{\text{Return}_{t}^{2}}{\text{Forecast}_{i,t}} + \ln(\text{Forecast}_{i,t})
+\text{Loss}_{i,t} = \frac{\text{Return}_{t}^{2}}{\text{Forecast}_{i,t}} + \ln\left(\text{Forecast}_{i,t}\right)
 $$
 
 $$
-d_{i} = \operatorname{mean}(\text{Loss}_{i}) - \frac{\operatorname{sum}(j = 1 \ldots m,\; \operatorname{mean}(\text{Loss}_{j}))}{m}
+d_{i} = \operatorname{mean}\left(\text{Loss}_{i}\right) - \frac{\sum_{j=1}^{m} \operatorname{mean}\left(\text{Loss}_{j}\right)}{m}
 $$
 
 $$
-t_{i} = \frac{d_{i}}{\sqrt{\operatorname{var}(d_{i})}}
+t_{i} = \frac{d_{i}}{\sqrt{\operatorname{var}\left(d_{i}\right)}}
 $$
 
 $$
-T = \max(t_{i})
+T = \max\left(t_{i}\right)
 $$
 
 $$
-I_{b} = 1 \;\text{if}\; T_{b} \geq T
+I_{b} = 1 \quad \text{if } T_{b} \geq T
 $$
 
 $$
-I_{b} = 0 \;\text{if}\; T_{b} < T
+I_{b} = 0 \quad \text{if } T_{b} < T
 $$
 
 $$
-P \;\text{Value} = \frac{\operatorname{sum}(b = 1 \ldots B,\; I_{b})}{B}
+\text{P Value} = \frac{\sum_{b=1}^{B} I_{b}}{B}
 $$
 
 The squared loss is ($$\text{Return}_{t}^{2}$$ - Forecast_{i,t})^2 instead. The p-value is over B stationary bootstrap resamples. While the p-value is below alpha, the model with the largest $$t_{i}$$ is eliminated and the test repeated; the MCS P-Value of a model is the largest p-value of the steps up to its elimination (1 for the last model).
@@ -5191,43 +5191,43 @@ d_{k,t} = \text{Return}_{k,t} - \text{Benchmark Return}_{t}
 $$
 
 $$
-\operatorname{bar}(d_{k}) = \frac{\operatorname{sum}(t = 1 \ldots n,\; d_{k,t})}{n}
+\bar{d}_{k} = \frac{\sum_{t=1}^{n} d_{k,t}}{n}
 $$
 
 $$
-T = \max\left(\max\left(\frac{\sqrt{n} \cdot \operatorname{bar}(d_{k})}{\operatorname{hat}(\omega_{k})}\right),\; 0\right)
+T = \max\left(\max\left(\frac{\sqrt{n} \cdot \bar{d}_{k}}{\hat{\omega}_{k}}\right), 0\right)
 $$
 
 $$
-T_{b} = \max\left(\max\left(\frac{\sqrt{n} \cdot (\operatorname{bar}(d_{k,b}) - \operatorname{hat}(\mu_{k}))}{\operatorname{hat}(\omega_{k})}\right),\; 0\right)
+T_{b} = \max\left(\max\left(\frac{\sqrt{n} \cdot (\bar{d}_{k,b} - \hat{\mu}_{k})}{\hat{\omega}_{k}}\right), 0\right)
 $$
 
 $$
-I_{b} = 1 \;\text{if}\; T_{b} > T
+I_{b} = 1 \quad \text{if } T_{b} > T
 $$
 
 $$
-I_{b} = 0 \;\text{if}\; T_{b} \leq T
+I_{b} = 0 \quad \text{if } T_{b} \leq T
 $$
 
 $$
-P \;\text{Value} = \frac{\operatorname{sum}(b = 1 \ldots B,\; I_{b})}{B}
+\text{P Value} = \frac{\sum_{b=1}^{B} I_{b}}{B}
 $$
 
 $$
-\operatorname{hat}(\mu_{k}) = \max(\operatorname{bar}(d_{k}),\; 0)
+\hat{\mu}_{k} = \max\left(\bar{d}_{k}, 0\right)
 $$
 
 $$
-\operatorname{hat}(\mu_{k}) = \operatorname{bar}(d_{k}) \;\text{if bar}(d_{k}) \geq - \sqrt{\frac{\operatorname{hat}(\omega_{k})^{2}}{n} \cdot 2 \cdot \ln(\ln(n))}
+\hat{\mu}_{k} = \bar{d}_{k} \quad \text{if } \bar{d}_{k} \geq -\sqrt{\frac{\hat{\omega}_{k}^{2}}{n} \cdot 2 \cdot \ln\left(\ln\left(n\right)\right)}
 $$
 
 $$
-\operatorname{hat}(\mu_{k}) = 0 \;\text{if bar}(d_{k}) < - \sqrt{\frac{\operatorname{hat}(\omega_{k})^{2}}{n} \cdot 2 \cdot \ln(\ln(n))}
+\hat{\mu}_{k} = 0 \quad \text{if } \bar{d}_{k} < -\sqrt{\frac{\hat{\omega}_{k}^{2}}{n} \cdot 2 \cdot \ln\left(\ln\left(n\right)\right)}
 $$
 
 $$
-\operatorname{hat}(\mu_{k}) = \operatorname{bar}(d_{k})
+\hat{\mu}_{k} = \bar{d}_{k}
 $$
 
 with hat(omega_k)^2 the stationary bootstrap variance of sqrt(n) * bar(d_k), bar(d_{k,b}) the average of the b-th bootstrap resample and the inner maximum over the tickers k. hat(mu_k) is $$\max (\text{bar} (d_{k}) , 0)$$ for the Lower test, the two piecewise lines for the Consistent test and bar(d_k) for the Upper test.
@@ -5235,15 +5235,15 @@ with hat(omega_k)^2 the stationary bootstrap variance of sqrt(n) * bar(d_k), bar
 The formula for the Reality Check is as follows:
 
 $$
-V = \max(\sqrt{n} \cdot \operatorname{bar}(d_{k}))
+V = \max\left(\sqrt{n} \cdot \bar{d}_{k}\right)
 $$
 
 $$
-V_{b} = \max(\sqrt{n} \cdot (\operatorname{bar}(d_{k,b}) - \operatorname{bar}(d_{k})))
+V_{b} = \max\left(\sqrt{n} \cdot (\bar{d}_{k,b} - \bar{d}_{k})\right)
 $$
 
 $$
-P \;\text{Value} = \frac{\operatorname{sum}(b = 1 \ldots B,\; I_{b})}{B}
+\text{P Value} = \frac{\sum_{b=1}^{B} I_{b}}{B}
 $$
 
 with $$I_{b} = 1$$ when $$V_{b} > V$$ and 0 otherwise.
@@ -5251,7 +5251,7 @@ with $$I_{b} = 1$$ when $$V_{b} > V$$ and 0 otherwise.
 The formula for the StepM test is as follows:
 
 $$
-c = Q_{1-\alpha}\left(\max\left(\frac{\sqrt{n} \cdot (\operatorname{bar}(d_{k,b}) - \operatorname{bar}(d_{k}))}{\operatorname{hat}(\omega_{k})}\right)\right)
+c = Q_{1-\alpha}\left(\max\left(\frac{\sqrt{n} \cdot (\bar{d}_{k,b} - \bar{d}_{k})}{\hat{\omega}_{k}}\right)\right)
 $$
 
 with $$Q_{1 - \alpha}$$ the 1 - alpha quantile over the B resamples and the maximum over the tickers not yet found. Every ticker not yet found with sqrt(n) * bar(d_k) / hat(omega_k) above c outperforms the benchmark; the step is repeated until it finds no further ticker.
@@ -5348,19 +5348,19 @@ OLS estimates the coefficients that minimise the sum of squared residuals, i.e. 
 The formula is as follows:
 
 $$
-\operatorname{hat}(\beta) = (X' \cdot X)^{- 1} \cdot X' \cdot y
+\hat{\beta} = (X' \cdot X)^{-1} \cdot X' \cdot y
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\beta)) = \operatorname{hat}(\sigma)^{2} \cdot (X' \cdot X)^{- 1}
+\operatorname{cov}\left(\hat{\beta}\right) = \hat{\sigma}^{2} \cdot (X' \cdot X)^{-1}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma)^{2} = \frac{e' \cdot e}{n - k}
+\text{where}\;\; \hat{\sigma}^{2} = \frac{e' \cdot e}{n - k}
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\beta)) = (X' \cdot X)^{- 1} \cdot \operatorname{sum}(t = 1 \ldots n,\; \omega_{t} \cdot x_{t} \cdot x_{t}') \cdot (X' \cdot X)^{- 1}
+\operatorname{cov}\left(\hat{\beta}\right) = (X' \cdot X)^{-1} \cdot \sum_{t=1}^{n} \omega_{t} \cdot x_{t} \cdot x'_{t} \cdot (X' \cdot X)^{-1}
 $$
 
 $$
@@ -5380,11 +5380,11 @@ $$
 $$
 
 $$
-\text{where}\;\; h_{t} = x_{t}' \cdot (X' \cdot X)^{- 1} \cdot x_{t}
+\text{where}\;\; h_{t} = x'_{t} \cdot (X' \cdot X)^{-1} \cdot x_{t}
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\beta)) = (X' \cdot X)^{- 1} \cdot \left(\operatorname{sum}(t = 1 \ldots n,\; g_{t} \cdot g_{t}') + \operatorname{sum}\left(j = 1 \ldots L,\; \left(1 - \frac{j}{L + 1}\right) \cdot \operatorname{sum}(t = j + 1 \ldots n,\; g_{t} \cdot g(\text{t-j})' + g(\text{t-j}) \cdot g_{t}')\right)\right) \cdot (X' \cdot X)^{- 1}
+\operatorname{cov}\left(\hat{\beta}\right) = (X' \cdot X)^{-1} \cdot \left(\sum_{t=1}^{n} g_{t} \cdot g'_{t} + \sum_{j=1}^{L} \left(1 - \frac{j}{L + 1}\right) \cdot \sum_{t=j + 1}^{n} (g_{t} \cdot g'_{t-j} + g_{t-j} \cdot g'_{t})\right) \cdot (X' \cdot X)^{-1}
 $$
 
 $$
@@ -5392,11 +5392,11 @@ $$
 $$
 
 $$
-t = \frac{\operatorname{hat}(\beta_{j})}{\operatorname{SE}(\operatorname{hat}(\beta_{j}))}
+t = \frac{\hat{\beta}_{j}}{\text{SE}(\hat{\beta}_{j})}
 $$
 
 $$
-R^{2} = 1 - \frac{e' \cdot e}{\operatorname{sum}(t = 1 \ldots n,\; (y_{t} - \operatorname{mean}(y))^{2})}
+R^{2} = 1 - \frac{e' \cdot e}{\sum_{t=1}^{n} \left(y_{t} - \operatorname{mean}\left(y\right)\right)^{2}}
 $$
 
 with y the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant column (when a constant is added). The first covariance is the non-robust one; the second is HC0 to HC3, with the four weights $$\omega_{t}$$ in that order; the third is HAC, with L = `lags`. The cluster-robust covariance sums $$g_{t}$$ within each cluster and scales the sandwich by G / (G - 1) * (n - 1) / (n - k), with G the number of clusters. The t-statistics have p-values from a Student-t distribution with n - k degrees of freedom for the non-robust covariance and from the standard normal distribution for the robust estimators (HC0 to HC3, cluster-robust and HAC), which are asymptotic results.
@@ -5515,19 +5515,19 @@ When the error variance differs across observations (heteroskedasticity) with a 
 The formula is as follows:
 
 $$
-\operatorname{hat}(\beta) = (X' \cdot W \cdot X)^{- 1} \cdot X' \cdot W \cdot y
+\hat{\beta} = (X' \cdot W \cdot X)^{-1} \cdot X' \cdot W \cdot y
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\beta)) = \operatorname{hat}(\sigma)^{2} \cdot (X' \cdot W \cdot X)^{- 1}
+\operatorname{cov}\left(\hat{\beta}\right) = \hat{\sigma}^{2} \cdot (X' \cdot W \cdot X)^{-1}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma)^{2} = \frac{\operatorname{sum}(t = 1 \ldots n,\; w_{t} \cdot e_{t}^{2})}{n - k}
+\text{where}\;\; \hat{\sigma}^{2} = \frac{\sum_{t=1}^{n} w_{t} \cdot e_{t}^{2}}{n - k}
 $$
 
 $$
-t = \frac{\operatorname{hat}(\beta_{j})}{\operatorname{SE}(\operatorname{hat}(\beta_{j}))}
+t = \frac{\hat{\beta}_{j}}{\text{SE}(\hat{\beta}_{j})}
 $$
 
 with W the diagonal matrix of the `weights` $$w_{t}$$, the same as OLS of $$\sqrt{w_{t}} \cdot y_{t}$$ on $$\sqrt{w_{t}} \cdot x_{t}$$. y is the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant, on the dates where the returns and `weights` all have data. The covariance is the non-robust one; the t-statistics have p-values from a Student-t distribution with n - k degrees of freedom for it and from the standard normal distribution for the robust estimators; HAC is the Newey-West estimator without a small-sample correction.
@@ -5612,15 +5612,15 @@ GLS generalises WLS to an arbitrary error covariance matrix `Var(e) = sigma^2 * 
 The formula is as follows:
 
 $$
-\operatorname{hat}(\beta) = (X' \cdot \Omega^{- 1} \cdot X)^{- 1} \cdot X' \cdot \Omega^{- 1} \cdot y
+\hat{\beta} = \left(X' \cdot \Omega^{-1} \cdot X\right)^{-1} \cdot X' \cdot \Omega^{-1} \cdot y
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\beta)) = \operatorname{hat}(\sigma)^{2} \cdot (X' \cdot \Omega^{- 1} \cdot X)^{- 1}
+\operatorname{cov}\left(\hat{\beta}\right) = \hat{\sigma}^{2} \cdot \left(X' \cdot \Omega^{-1} \cdot X\right)^{-1}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma)^{2} = \frac{e' \cdot \Omega^{- 1} \cdot e}{n - k}
+\text{where}\;\; \hat{\sigma}^{2} = \frac{e' \cdot \Omega^{-1} \cdot e}{n - k}
 $$
 
 with y the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant (when a constant is added).
@@ -5698,23 +5698,23 @@ The dependent variable is turned into a binary outcome (1 when the return is pos
 The formula for the Logistic Regression is as follows:
 
 $$
-y_{t} = 1 \;\text{if}\; r_{t} > 0
+y_{t} = 1 \quad \text{if } r_{t} > 0
 $$
 
 $$
-y_{t} = 0 \;\text{if}\; r_{t} \leq 0
+y_{t} = 0 \quad \text{if } r_{t} \leq 0
 $$
 
 $$
-p_{t} = \frac{1}{1 + \exp(- x_{t}' \cdot \beta)}
+p_{t} = \frac{1}{1 + \exp\left(-x'_{t} \cdot \beta\right)}
 $$
 
 $$
-\operatorname{hat}(\beta) = \operatorname*{arg\,max}(\operatorname{sum}(y_{t} \cdot \ln(p_{t}) + (1 - y_{t}) \cdot \ln(1 - p_{t})))
+\hat{\beta} = \operatorname*{arg\,max}\left(\sum \left(y_{t} \cdot \ln\left(p_{t}\right) + (1 - y_{t}) \cdot \ln\left(1 - p_{t}\right)\right)\right)
 $$
 
 $$
-\text{Pseudo}\; R^{2} = 1 - \frac{\ln(L(\operatorname{hat}(\beta)))}{\ln(L_{0})}
+\text{Pseudo R}^{2} = 1 - \frac{\ln\left(L(\hat{\beta})\right)}{\ln\left(L_{0}\right)}
 $$
 
 with $$r_{t}$$ the dependent ticker's `column` (Return by default), $$p_{t}$$ the probability that $$y_{t} = 1$$ and $$x_{t}$$ the independent tickers' `column` plus a constant. hat(beta) is solved by Newton-Raphson (statsmodels Logit). The Pseudo $$R^{2}$$ is McFadden's, with $$L_{0}$$ the likelihood of a constant-only model.
@@ -5722,23 +5722,23 @@ with $$r_{t}$$ the dependent ticker's `column` (Return by default), $$p_{t}$$ th
 The formula for the Probit Regression is as follows:
 
 $$
-y_{t} = 1 \;\text{if}\; r_{t} > 0
+y_{t} = 1 \quad \text{if } r_{t} > 0
 $$
 
 $$
-y_{t} = 0 \;\text{if}\; r_{t} \leq 0
+y_{t} = 0 \quad \text{if } r_{t} \leq 0
 $$
 
 $$
-p_{t} = \Phi(x_{t}' \cdot \beta)
+p_{t} = \Phi(x'_{t} \cdot \beta)
 $$
 
 $$
-\operatorname{hat}(\beta) = \operatorname*{arg\,max}(\operatorname{sum}(y_{t} \cdot \ln(p_{t}) + (1 - y_{t}) \cdot \ln(1 - p_{t})))
+\hat{\beta} = \operatorname*{arg\,max}\left(\sum \left(y_{t} \cdot \ln\left(p_{t}\right) + (1 - y_{t}) \cdot \ln\left(1 - p_{t}\right)\right)\right)
 $$
 
 $$
-\text{Pseudo}\; R^{2} = 1 - \frac{\ln(L(\operatorname{hat}(\beta)))}{\ln(L_{0})}
+\text{Pseudo R}^{2} = 1 - \frac{\ln\left(L(\hat{\beta})\right)}{\ln\left(L_{0}\right)}
 $$
 
 with $$r_{t}$$ the dependent ticker's `column` (Return by default), $$p_{t}$$ the probability that $$y_{t} = 1$$, Phi the standard normal distribution function and $$x_{t}$$ the independent tickers' `column` plus a constant. hat(beta) is solved by Newton-Raphson (statsmodels Probit). The Pseudo $$R^{2}$$ is McFadden's, with $$L_{0}$$ the likelihood of a constant-only model.
@@ -5824,11 +5824,11 @@ Where OLS estimates how the average (conditional mean) of the dependent ticker d
 The formula is as follows:
 
 $$
-\operatorname{hat}(\beta_{\tau}) = \operatorname*{arg\,min}(\operatorname{sum}(t = 1 \ldots n,\; \tau \cdot \max(u_{t},\; 0) + (1 - \tau) \cdot \max(- u_{t},\; 0)))
+\hat{\beta}_{\tau} = \operatorname*{arg\,min}\left(\sum_{t=1}^{n} \left(\tau \cdot \max\left(u_{t}, 0\right) + (1 - \tau) \cdot \max\left(-u_{t}, 0\right)\right)\right)
 $$
 
 $$
-\text{where}\;\; u_{t} = y_{t} - x_{t}' \cdot \beta
+\text{where}\;\; u_{t} = y_{t} - x'_{t} \cdot \beta
 $$
 
 with tau = `tau` (0.5 by default), y the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant (when a constant is added). The standard errors come from statsmodels' kernel sandwich estimator (Epanechnikov kernel, Hall-Sheather bandwidth), or, with bootstrap replicates, are the standard deviation (ddof=1) of hat(beta_tau) over the B resampled-pairs fits.
@@ -5916,23 +5916,23 @@ The method runs in two passes:
 The formula is as follows:
 
 $$
-R_{i,t} = \alpha_{i} + \beta_{i}' \cdot F_{t} + e_{i,t}
+R_{i,t} = \alpha_{i} + \beta'_{i} \cdot F_{t} + e_{i,t}
 $$
 
 $$
-R_{i,t} = \gamma_{0,t} + \gamma_{t}' \cdot \beta_{i} + u_{i,t}
+R_{i,t} = \gamma_{0,t} + \gamma'_{t} \cdot \beta_{i} + u_{i,t}
 $$
 
 $$
-\operatorname{hat}(\gamma) = \operatorname{mean}(\gamma_{t})
+\hat{\gamma} = \operatorname{mean}\left(\gamma_{t}\right)
 $$
 
 $$
-\operatorname{SE}(\operatorname{hat}(\gamma)) = \frac{\operatorname{std}(\gamma_{t})}{\sqrt{T}}
+\text{SE}(\hat{\gamma}) = \frac{\operatorname{std}\left(\gamma_{t}\right)}{\sqrt{T}}
 $$
 
 $$
-t = \frac{\operatorname{hat}(\gamma)}{\operatorname{SE}(\operatorname{hat}(\gamma))}
+t = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
 with R the asset tickers' `column` (Return by default) and F the factor tickers' `column` (the Benchmark by default). The first pass runs for each asset i over the full sample, the second for each period t (gamma_{0,t} only when a constant is added). The risk premium hat(gamma) and its standard error (ddof=1) are taken over the T periods, with p-values from a Student-t distribution with T - 1 degrees of freedom.
@@ -6024,23 +6024,23 @@ Fixed Effects removes any purely entity-specific, time-invariant characteristic 
 The formula is as follows:
 
 $$
-Y_{i,t} = y_{i,t} - \operatorname{bar}(y_{i})
+Y_{i,t} = y_{i,t} - \bar{y}_{i}
 $$
 
 $$
-X_{i,t} = x_{i,t} - \operatorname{bar}(x_{i})
+X_{i,t} = x_{i,t} - \bar{x}_{i}
 $$
 
 $$
-\operatorname{hat}(\beta_{\text{FE}}) = (X' \cdot X)^{- 1} \cdot X' \cdot Y
+\hat{\beta}_{\text{FE}} = (X' \cdot X)^{-1} \cdot X' \cdot Y
 $$
 
 $$
-\alpha_{i} = \operatorname{bar}(y_{i}) - \operatorname{bar}(x_{i})' \cdot \operatorname{hat}(\beta_{\text{FE}})
+\alpha_{i} = \bar{y}_{i} - \bar{x}_{i}' \cdot \hat{\beta}_{\text{FE}}
 $$
 
 $$
-\lambda_{t} = \operatorname{mean}(y_{i,t} - x_{i,t}' \cdot \operatorname{hat}(\beta_{\text{FE}}))
+\lambda_{t} = \operatorname{mean}\left(y_{i,t} - x'_{i,t} \cdot \hat{\beta}_{\text{FE}}\right)
 $$
 
 with $$y_{i , t}$$ each dependent ticker's `column` (Return by default) and bar(y_i) and bar(x_i) the means of entity i over its dates (entity effects, the default); time effects also remove each date's mean (two-way fixed effects). The estimate has no separate constant (linearmodels PanelOLS, unadjusted covariance). $$\alpha_{i}$$ is the Entity Effect and $$\lambda_{t}$$ the Time Effect, the mean over the entities of date t.
@@ -6141,11 +6141,11 @@ $$
 $$
 
 $$
-Y_{i,t} = y_{i,t} - \theta_{i} \cdot \operatorname{bar}(y_{i})
+Y_{i,t} = y_{i,t} - \theta_{i} \cdot \bar{y}_{i}
 $$
 
 $$
-X_{i,t} = x_{i,t} - \theta_{i} \cdot \operatorname{bar}(x_{i})
+X_{i,t} = x_{i,t} - \theta_{i} \cdot \bar{x}_{i}
 $$
 
 $$
@@ -6153,7 +6153,7 @@ $$
 $$
 
 $$
-\operatorname{hat}(\beta_{\text{RE}}) = (X' \cdot X)^{- 1} \cdot X' \cdot Y
+\hat{\beta}_{\text{RE}} = (X' \cdot X)^{-1} \cdot X' \cdot Y
 $$
 
 with the Swamy-Arora estimates of the idiosyncratic ($$\sigma_{\epsilon}^{2}$$) and entity ($$\sigma_{u}^{2}$$) variance components, bar(y_i) and bar(x_i) the means of entity i over its $$T_{i}$$ dates and $$y_{i , t}$$ each dependent ticker's `column` (Return by default). The constant column becomes Constant_i and hat(beta_RE) is the OLS fit on the quasi-demeaned data (linearmodels RandomEffects).
@@ -6244,19 +6244,19 @@ Random Effects is more efficient than Fixed Effects but relies on entity effects
 The formula is as follows:
 
 $$
-H = D' \cdot (\operatorname{var}(\operatorname{hat}(\beta_{\text{FE}})) - \operatorname{var}(\operatorname{hat}(\beta_{\text{RE}})))^{- 1} \cdot D
+H = D' \cdot \left(\operatorname{var}\left(\hat{\beta}_{\text{FE}}\right) - \operatorname{var}\left(\hat{\beta}_{\text{RE}}\right)\right)^{-1} \cdot D
 $$
 
 $$
-\text{where}\;\; D = \operatorname{hat}(\beta_{\text{FE}}) - \operatorname{hat}(\beta_{\text{RE}})
+\text{where}\;\; D = \hat{\beta}_{\text{FE}} - \hat{\beta}_{\text{RE}}
 $$
 
 $$
-V_{FE,efficient} = \frac{\operatorname{var}(\operatorname{hat}(\beta_{\text{FE}})) \cdot s_{\text{RE}}^{2}}{s_{\text{FE}}^{2}}
+V_{\text{FE},\text{efficient}} = \frac{\operatorname{var}\left(\hat{\beta}_{\text{FE}}\right) \cdot s_{\text{RE}}^{2}}{s_{\text{FE}}^{2}}
 $$
 
 $$
-V_{RE,consistent} = \frac{\operatorname{var}(\operatorname{hat}(\beta_{\text{RE}})) \cdot s_{\text{FE}}^{2}}{s_{\text{RE}}^{2}}
+V_{\text{RE},\text{consistent}} = \frac{\operatorname{var}\left(\hat{\beta}_{\text{RE}}\right) \cdot s_{\text{FE}}^{2}}{s_{\text{RE}}^{2}}
 $$
 
 over the k slope coefficients the two models share (a pseudo-inverse when the difference is singular). With the efficient variance, var(hat(beta_FE)) is replaced by $$V_{\text{FE} , \text{efficient}}$$, and with the consistent variance var(hat(beta_RE)) by $$V_{\text{RE} , \text{consistent}}$$, so both rest on one disturbance variance (Stata's sigmamore and sigmaless). H is chi-squared with k degrees of freedom; Random Effects is rejected when the p-value is below 0.05. A negative H means that the difference of the variances is not positive definite in the sample: the P-Value and the preference are then NaN, and the efficient or consistent variance gives a statistic. hat(beta_FE) comes from `get_fixed_effects` with entity effects only and hat(beta_RE) from `get_random_effects`.
@@ -6355,15 +6355,15 @@ $$
 $$
 
 $$
-\text{Change Since Start} = \frac{x(T) - x(0)}{\operatorname{abs}(x(0))}
+\text{Change Since Start} = \frac{x(T) - x(0)}{\left\lvert x(0)\right\rvert}
 $$
 
 $$
-\text{Change From Highest} = \frac{x(T) - \max(x)}{\operatorname{abs}(\max(x))}
+\text{Change From Highest} = \frac{x(T) - \max\left(x\right)}{\left\lvert \max\left(x\right)\right\rvert}
 $$
 
 $$
-\text{Change From Lowest} = \frac{x(T) - \min(x)}{\operatorname{abs}(\min(x))}
+\text{Change From Lowest} = \frac{x(T) - \min\left(x\right)}{\left\lvert \min\left(x\right)\right\rvert}
 $$
 
 $$
@@ -6375,11 +6375,11 @@ $$
 $$
 
 $$
-\text{Largest Drawdown} = \min\left(\frac{x(t) - \operatorname{Peak}(t)}{\operatorname{abs}(\operatorname{Peak}(t))}\right)
+\text{Largest Drawdown} = \min\left(\frac{x_{t} - \text{Peak}_{t}}{\left\lvert \text{Peak}_{t}\right\rvert}\right)
 $$
 
 $$
-\text{where}\;\; \operatorname{Peak}(t) = \max(x(s))
+\text{where}\;\; \text{Peak}_{t} = \max\left(x(s)\right)
 $$
 
 with N the number of earlier observations $$s < T$$, N_below, N_equal and N_above those below, equal to and above x(T) (Rank is 1 for the highest of the history), Years the years between the first and the latest date, Peak(t) the highest value up to $$t (s \leq t)$$ and the Largest Drawdown the lowest over every t. The dates and counts are defined as follows:
@@ -6550,15 +6550,15 @@ A return only says how far a price moved, not whether that is a lot for the asse
 The formula is as follows:
 
 $$
-\text{Volatility Multiple}(t) = \frac{\operatorname{Change}(t)}{\sigma(t)}
+\text{Volatility Multiple}_{t} = \frac{\text{Change}_{t}}{\sigma_{t}}
 $$
 
 $$
-\text{VaR Multiple}(t) = \frac{\operatorname{Change}(t)}{\operatorname{abs}(\operatorname{VaR}(t))}
+\text{VaR Multiple}_{t} = \frac{\text{Change}_{t}}{\left\lvert \text{VaR}_{t}\right\rvert}
 $$
 
 $$
-\operatorname{Percentile}(t) = \frac{N_{\text{smaller}}(t) + 0.5 \cdot N_{\text{equal}}(t)}{N(t)}
+\text{Percentile}_{t} = \frac{N_{\text{smaller},t} + 0.5 \cdot N_{\text{equal},t}}{N_{t}}
 $$
 
 with sigma(t) the standard deviation and VaR(t) the `alpha` quantile of the `window` changes Change(t - `window`), ..., Change(t - 1). N(t) is the number of earlier changes $$s < t$$, and N_smaller(t) and N_equal(t) those with an absolute change below and equal to abs(Change(t)). Largest Since(t) is the last $$s < t$$ with Change(s) <= Change(t) when Change(t) < 0, and with Change(s) >= Change(t) when Change(t) > 0.
@@ -6639,7 +6639,7 @@ Where `get_level_significance` measures one window, from the start date to the l
 The formula is as follows:
 
 $$
-\operatorname{Change}(y) = \frac{x(\text{to\_month},\; y) - x(\text{from\_month},\; y)}{\operatorname{abs}(x(\text{from\_month},\; y))}
+\text{Change}(y) = \frac{x(\texttt{to\_month}, y) - x(\texttt{from\_month}, y)}{\left\lvert x(\texttt{from\_month}, y)\right\rvert}
 $$
 
 Rank (y) is the position of Change(y) among the changes of every year, 1 for the largest, and Largest Since (y) the last year $$s < y$$ with Change(s) >= Change(y).
@@ -6725,19 +6725,19 @@ A run is a stretch of consecutive observations with the same sign (positive, neg
 The formula is as follows:
 
 $$
-\operatorname{Sign}(t) = 1 \;\text{if} \;x(t) - \text{Level} > \text{Tolerance}
+\text{Sign}_{t} = 1 \quad \text{if } x_{t} - \text{Level} > \text{Tolerance}
 $$
 
 $$
-\operatorname{Sign}(t) = - 1 \;\text{if} \;x(t) - \text{Level} < - \text{Tolerance}
+\text{Sign}_{t} = -1 \quad \text{if } x_{t} - \text{Level} < -\text{Tolerance}
 $$
 
 $$
-\operatorname{Sign}(t) = 0 \;\text{if abs}(x(t) - \text{Level}) \leq \text{Tolerance}
+\text{Sign}_{t} = 0 \quad \text{if } \left\lvert x_{t} - \text{Level}\right\rvert \leq \text{Tolerance}
 $$
 
 $$
-\text{Tolerance} = \text{1e-9} \cdot \max(1,\; \operatorname{abs}(\text{Level}))
+\text{Tolerance} = 1e-9 \cdot \max\left(1, \left\lvert \text{Level}\right\rvert\right)
 $$
 
 $$
@@ -6852,15 +6852,15 @@ The ADF and PP tests assume the deterministic component of the series (its const
 The formula for the Augmented Dickey-Fuller test is as follows:
 
 $$
-\Delta Y_{t} = \alpha + \gamma \cdot Y(t-1) + \operatorname{sum}(i = 1 \ldots p,\; \delta_{i} \cdot \Delta Y(\text{t-i})) + \epsilon_{t}
+\Delta Y_{t} = \alpha + \gamma \cdot Y_{t-1} + \sum_{i=1}^{p} \delta_{i} \cdot \Delta Y_{t-i} + \epsilon_{t}
 $$
 
 $$
-\text{ADF} = \frac{\operatorname{hat}(\gamma)}{\operatorname{SE}(\operatorname{hat}(\gamma))}
+\text{ADF} = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
 $$
-\text{Default Max Lag} = \min\left(\left\lceil 12 \cdot \left(\frac{n}{100}\right)^{\frac{1}{4}} \right\rceil,\; \left\lfloor \frac{n - 5}{3} \right\rfloor\right)
+\text{Default Max Lag} = \min\left(\left\lceil 12 \cdot \left(\frac{n}{100}\right)^{1/4}\right\rceil, \left\lfloor \frac{n - 5}{3}\right\rfloor\right)
 $$
 
 with $$Y_{t}$$ the `column` level (Adj Close by default) and a constant (the default); the trend version adds a trend beta * t and the version without deterministic terms drops alpha. ADF is compared with MacKinnon (1994, 2010) critical values and p-values. p is the number of lags that minimises the AIC, searched from 0 up to `max_lag`.
@@ -6868,35 +6868,35 @@ with $$Y_{t}$$ the `column` level (Adj Close by default) and a constant (the def
 The formula for the Phillips-Perron test is as follows:
 
 $$
-Y_{t} = \alpha + \rho \cdot Y(t-1) + u_{t}
+Y_{t} = \alpha + \rho \cdot Y_{t-1} + u_{t}
 $$
 
 $$
-t_{\rho} = \frac{\operatorname{hat}(\rho) - 1}{\operatorname{SE}(\operatorname{hat}(\rho))}
+t_{\rho} = \frac{\hat{\rho} - 1}{\text{SE}(\hat{\rho})}
 $$
 
 $$
-\gamma_{0} = \frac{\operatorname{sum}(t = 1 \ldots n,\; \operatorname{hat}(u_{t})^{2})}{n}
+\gamma_{0} = \frac{\sum_{t=1}^{n} \hat{u}_{t}^{2}}{n}
 $$
 
 $$
-s^{2} = \frac{\operatorname{sum}(t = 1 \ldots n,\; \operatorname{hat}(u_{t})^{2})}{n - k}
+s^{2} = \frac{\sum_{t=1}^{n} \hat{u}_{t}^{2}}{n - k}
 $$
 
 $$
-\lambda^{2} = \gamma_{0} + 2 \cdot \operatorname{sum}\left(j = 1 \ldots l,\; \left(1 - \frac{j}{l + 1}\right) \cdot \gamma_{j}\right)
+\lambda^{2} = \gamma_{0} + 2 \cdot \sum_{j=1}^{l} \left(1 - \frac{j}{l + 1}\right) \cdot \gamma_{j}
 $$
 
 $$
-\text{where}\;\; \gamma_{j} = \frac{\operatorname{sum}(t = j + 1 \ldots n,\; \operatorname{hat}(u_{t}) \cdot \operatorname{hat}(u(\text{t-j})))}{n}
+\text{where}\;\; \gamma_{j} = \frac{\sum_{t=j + 1}^{n} \hat{u}_{t} \cdot \hat{u}_{t-j}}{n}
 $$
 
 $$
-\text{Default Lags} = \left\lfloor 12 \cdot \left(\frac{n}{100}\right)^{\frac{1}{4}} \right\rfloor
+\text{Default Lags} = \left\lfloor 12 \cdot \left(\frac{n}{100}\right)^{1/4}\right\rfloor
 $$
 
 $$
-Z_{t} = \sqrt{\frac{\gamma_{0}}{\lambda^{2}}} \cdot t_{\rho} - \frac{\lambda^{2} - \gamma_{0}}{2 \cdot \lambda \cdot s} \cdot n \cdot \operatorname{SE}(\operatorname{hat}(\rho))
+Z_{t} = \sqrt{\frac{\gamma_{0}}{\lambda^{2}}} \cdot t_{\rho} - \frac{\lambda^{2} - \gamma_{0}}{2 \cdot \lambda \cdot s} \cdot n \cdot \text{SE}(\hat{\rho})
 $$
 
 with the regression fitted by OLS on the `column` level (Adj Close by default), with a constant (the default); the trend version adds a trend beta * t. k is the number of coefficients and l = `lags`, with the default above. The p-value is the MacKinnon (1994) approximation of the Dickey-Fuller distribution and the unit root is rejected at 5% when it is below 0.05, as in the ADF test; the critical values are the finite-sample MacKinnon (2010) ones for the number of observations.
@@ -6904,11 +6904,11 @@ with the regression fitted by OLS on the `column` level (Adj Close by default), 
 The formula for the Zivot-Andrews test is as follows:
 
 $$
-\Delta Y_{t} = \mu + \theta \cdot \text{DU}_{t} + \beta \cdot t + \alpha \cdot Y(t-1) + \operatorname{sum}(i = 1 \ldots p,\; c_{i} \cdot \Delta Y(\text{t-i})) + \epsilon_{t}
+\Delta Y_{t} = \mu + \theta \cdot \text{DU}_{t} + \beta \cdot t + \alpha \cdot Y_{t-1} + \sum_{i=1}^{p} c_{i} \cdot \Delta Y_{t-i} + \epsilon_{t}
 $$
 
 $$
-\text{ZA} = \min\left(\frac{\operatorname{hat}(\alpha)}{\operatorname{SE}(\operatorname{hat}(\alpha))}\right)
+\text{ZA} = \min\left(\frac{\hat{\alpha}}{\text{SE}(\hat{\alpha})}\right)
 $$
 
 with $$Y_{t}$$ the `column` level (Adj Close by default) and $$\text{DU}_{t} 1$$ after the break date $$T_{B}$$ and 0 before it (a level break, the default). A trend break replaces $$\theta \cdot \text{DU}_{t}$$ by $$\gamma \cdot \text{DT}_{t}$$, with $$\text{DT}_{t} = t - T_{B}$$ after the break and 0 before it, and a break in both includes both. ZA takes the minimum over $$T_{B}$$, searching every break date outside the first and last `trim` (15% by default) of the sample. p is the number of lags that minimises the AIC, up to `max_lag` (same default as the ADF test).
@@ -6936,11 +6936,11 @@ $$
 The formula for the DF-GLS test is as follows:
 
 $$
-\Delta y_{d,t} = \gamma \cdot y_{d}(t-1) + \operatorname{sum}(i = 1 \ldots p,\; \delta_{i} \cdot \Delta y_{d}(\text{t-i})) + \epsilon_{t}
+\Delta y_{d,t} = \gamma \cdot y_{d,t-1} + \sum_{i=1}^{p} \delta_{i} \cdot \Delta y_{d,t-i} + \epsilon_{t}
 $$
 
 $$
-\text{DF GLS} = \frac{\operatorname{hat}(\gamma)}{\operatorname{SE}(\operatorname{hat}(\gamma))}
+\text{DF GLS} = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
 with $$y_{d}$$ the GLS-detrended series, the regression without deterministic terms and p = `lags` or chosen by the AIC up to `max_lag` as in the ADF test. With a constant the p-value and critical values are MacKinnon's (1994, 2010) for the Dickey-Fuller test without deterministic terms; with a trend the critical values are those of Elliott, Rothenberg and Stock (1996), Table I, and there is no p-value.
@@ -6948,19 +6948,19 @@ with $$y_{d}$$ the GLS-detrended series, the regression without deterministic te
 The formula for the point-optimal test is as follows:
 
 $$
-\Delta y_{t} = \mu + \beta \cdot t + b_{0} \cdot y(t-1) + \operatorname{sum}(j = 1 \ldots k,\; b_{j} \cdot \Delta y(\text{t-j})) + e_{t}
+\Delta y_{t} = \mu + \beta \cdot t + b_{0} \cdot y_{t-1} + \sum_{j=1}^{k} b_{j} \cdot \Delta y_{t-j} + e_{t}
 $$
 
 $$
-\operatorname{hat}(\omega)^{2} = \frac{\operatorname{hat}(\sigma)^{2}}{(1 - \operatorname{sum}(j = 1 \ldots k,\; \operatorname{hat}(b_{j})))^{2}}
+\hat{\omega}^{2} = \frac{\hat{\sigma}^{2}}{\left(1 - \sum_{j=1}^{k} \hat{b}_{j}\right)^{2}}
 $$
 
 $$
-\text{where}\;\; \operatorname{hat}(\sigma)^{2} = \frac{\operatorname{sum}(\operatorname{hat}(e_{t})^{2})}{n - m}
+\text{where}\;\; \hat{\sigma}^{2} = \frac{\sum \hat{e}_{t}^{2}}{n - m}
 $$
 
 $$
-P_{T} = \frac{S(\operatorname{bar}(\alpha)) - \operatorname{bar}(\alpha) \cdot S(1)}{\operatorname{hat}(\omega)^{2}}
+P_{T} = \frac{S(\bar{\alpha}) - \bar{\alpha} \cdot S(1)}{\hat{\omega}^{2}}
 $$
 
 with the autoregression fitted by OLS, the trend beta * t only with a trend, k = `lags` or chosen by the AIC up to `max_lag` and m the coefficients. $$P_{T}$$ rejects the unit root when it is below the critical values of Elliott, Rothenberg and Stock (1996), Table I.
@@ -6968,19 +6968,19 @@ with the autoregression fitted by OLS, the trend beta * t only with a trend, k =
 The formula for the Ng-Perron tests is as follows:
 
 $$
-\kappa = \frac{\operatorname{sum}(t = 2 \ldots T,\; y_{d}(t-1)^{2})}{T^{2}}
+\kappa = \frac{\sum_{t=2}^{T} y_{d,t-1}^{2}}{T^{2}}
 $$
 
 $$
-\Delta y_{d,t} = b_{0} \cdot y_{d}(t-1) + \operatorname{sum}(j = 1 \ldots k,\; b_{j} \cdot \Delta y_{d}(\text{t-j})) + e_{t}
+\Delta y_{d,t} = b_{0} \cdot y_{d,t-1} + \sum_{j=1}^{k} b_{j} \cdot \Delta y_{d,t-j} + e_{t}
 $$
 
 $$
-s_{\text{AR}}^{2} = \frac{\operatorname{hat}(\sigma_{k})^{2}}{(1 - \operatorname{sum}(j = 1 \ldots k,\; \operatorname{hat}(b_{j})))^{2}}
+s_{\text{AR}}^{2} = \frac{\hat{\sigma}_{k}^{2}}{\left(1 - \sum_{j=1}^{k} \hat{b}_{j}\right)^{2}}
 $$
 
 $$
-\text{MZ}_{\text{alpha}} = \frac{\frac{y_{d,T}^{2}}{T} - s_{\text{AR}}^{2}}{2 \cdot \kappa}
+\text{MZ}_{\alpha} = \frac{\frac{y_{d,T}^{2}}{T} - s_{\text{AR}}^{2}}{2 \cdot \kappa}
 $$
 
 $$
@@ -6988,23 +6988,23 @@ $$
 $$
 
 $$
-\text{MZ}_{t} = \text{MZ}_{\text{alpha}} \cdot \text{MSB}
+\text{MZ}_{t} = \text{MZ}_{\alpha} \cdot \text{MSB}
 $$
 
 $$
-\text{MP}_{T} = \frac{\operatorname{bar}(c)^{2} \cdot \kappa - \frac{\operatorname{bar}(c) \cdot y_{d,T}^{2}}{T}}{s_{\text{AR}}^{2}}
+\text{MP}_{T} = \frac{\bar{c}^{2} \cdot \kappa - \frac{\bar{c} \cdot y_{d,T}^{2}}{T}}{s_{\text{AR}}^{2}}
 $$
 
 $$
-\text{MP}_{T} = \frac{\operatorname{bar}(c)^{2} \cdot \kappa + \frac{(1 - \operatorname{bar}(c)) \cdot y_{d,T}^{2}}{T}}{s_{\text{AR}}^{2}}
+\text{MP}_{T} = \frac{\bar{c}^{2} \cdot \kappa + \frac{(1 - \bar{c}) \cdot y_{d,T}^{2}}{T}}{s_{\text{AR}}^{2}}
 $$
 
 $$
-\operatorname{MAIC}(k) = \ln(\operatorname{hat}(\sigma_{k})^{2}) + \frac{2 \cdot (\tau(k) + k)}{T - k_{max}}
+\text{MAIC}(k) = \ln\left(\hat{\sigma}_{k}^{2}\right) + \frac{2 \cdot (\tau(k) + k)}{T - k_{\text{max}}}
 $$
 
 $$
-\tau(k) = \frac{\operatorname{hat}(b_{0})^{2} \cdot \operatorname{sum}(y_{d}(t-1)^{2})}{\operatorname{hat}(\sigma_{k})^{2}}
+\tau(k) = \frac{\hat{b}_{0}^{2} \cdot \sum y_{d,t-1}^{2}}{\hat{\sigma}_{k}^{2}}
 $$
 
 with $$y_{d}$$ the GLS-detrended series. The first $$\text{MP}_{T}$$ is with a constant, the second with a trend. k minimises MAIC(k), every k up to $$k_{\text{max}}$$ = `max_lag` fitted on the same sample. All four reject the unit root below the asymptotic critical values of Ng and Perron (2001), Table 1; the rejection flag follows $$\text{MZ}_{t}$$.
@@ -7134,15 +7134,15 @@ Y_{t} = \alpha + \beta \cdot t + e_{t}
 $$
 
 $$
-S_{t} = \operatorname{sum}(i = 1 \ldots t,\; \operatorname{hat}(e_{i}))
+S_{t} = \sum_{i=1}^{t} \hat{e}_{i}
 $$
 
 $$
-\text{KPSS} = \frac{\operatorname{sum}(t = 1 \ldots n,\; S_{t}^{2})}{n^{2} \cdot \lambda^{2}}
+\text{KPSS} = \frac{\sum_{t=1}^{n} S_{t}^{2}}{n^{2} \cdot \lambda^{2}}
 $$
 
 $$
-\lambda^{2} = \frac{\operatorname{sum}(t = 1 \ldots n,\; \operatorname{hat}(e_{t})^{2})}{n} + \frac{2}{n} \cdot \operatorname{sum}\left(s = 1 \ldots l,\; \left(1 - \frac{s}{l + 1}\right) \cdot \operatorname{sum}(t = s + 1 \ldots n,\; \operatorname{hat}(e_{t}) \cdot \operatorname{hat}(e(\text{t-s})))\right)
+\lambda^{2} = \frac{\sum_{t=1}^{n} \hat{e}_{t}^{2}}{n} + \left(\frac{2}{n}\right) \cdot \sum_{s=1}^{l} \left(1 - \frac{s}{l + 1}\right) \cdot \sum_{t=s + 1}^{n} \hat{e}_{t} \cdot \hat{e}_{t-s}
 $$
 
 with $$Y_{t}$$ the `column` level (Adj Close by default), fitted by OLS with a constant (the default, the first line) or with a constant and a trend (the second line). l = `lags` or, by default, the Hobijn, Franses and Ooms (2004) automatic bandwidth. The p-value is interpolated from the KPSS (1992) critical value table, so it is bounded between 0.01 and 0.10.
@@ -7233,11 +7233,11 @@ A_{t} = \alpha + \beta \cdot B_{t} + u_{t}
 $$
 
 $$
-\Delta u_{t} = \gamma \cdot u(t-1) + \operatorname{sum}(i = 1 \ldots p,\; \delta_{i} \cdot \Delta u(\text{t-i})) + \epsilon_{t}
+\Delta u_{t} = \gamma \cdot u_{t-1} + \sum_{i=1}^{p} \delta_{i} \cdot \Delta u_{t-i} + \epsilon_{t}
 $$
 
 $$
-\text{EG} = \frac{\operatorname{hat}(\gamma)}{\operatorname{SE}(\operatorname{hat}(\gamma))}
+\text{EG} = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
 Step 1 is the OLS regression of the dependent on the independent `column` level (Adj Close by default); Step 2 an ADF regression without constant on its residuals $$u_{t}$$. EG is compared with the MacKinnon (1994, 2010) cointegration critical values and p-values for two variables. p is the number of lags that minimises the AIC, up to `max_lag` (same default as `get_unit_root_test`).
@@ -7245,39 +7245,39 @@ Step 1 is the OLS regression of the dependent on the independent `column` level 
 The formula for the Phillips-Ouliaris tests is as follows:
 
 $$
-u_{t} = \operatorname{hat}(\rho) \cdot u(t-1) + k_{t}
+u_{t} = \hat{\rho} \cdot u_{t-1} + k_{t}
 $$
 
 $$
-s_{k}^{2} = \frac{\operatorname{sum}(k_{t}^{2})}{n}
+s_{k}^{2} = \frac{\sum k_{t}^{2}}{n}
 $$
 
 $$
-Z_{t} = \frac{(\operatorname{hat}(\rho) - 1) \cdot \sqrt{\operatorname{sum}(u(t-1)^{2})}}{s_{l}} - \frac{0.5 \cdot (s_{l}^{2} - s_{k}^{2})}{s_{l} \cdot \sqrt{\frac{\operatorname{sum}(u(t-1)^{2})}{n^{2}}}}
+Z_{t} = \frac{(\hat{\rho} - 1) \cdot \sqrt{\sum u_{t-1}^{2}}}{s_{l}} - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{s_{l} \cdot \sqrt{\frac{\sum u_{t-1}^{2}}{n^{2}}}}
 $$
 
 $$
-Z_{\alpha} = n \cdot (\operatorname{hat}(\rho) - 1) - \frac{0.5 \cdot (s_{l}^{2} - s_{k}^{2})}{\frac{\operatorname{sum}(u(t-1)^{2})}{n^{2}}}
+Z_{\alpha} = n \cdot (\hat{\rho} - 1) - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{\frac{\sum u_{t-1}^{2}}{n^{2}}}
 $$
 
 $$
-z_{t} = c + \Pi \cdot z(t-1) + \xi_{t}
+z_{t} = c + \Pi \cdot z_{t-1} + \xi_{t}
 $$
 
 $$
-\omega_{c} = \operatorname{hat}(\omega_{1,1}) - \frac{\operatorname{hat}(\omega_{1,2})^{2}}{\operatorname{hat}(\omega_{2,2})}
+\omega_{c} = \hat{\omega}_{1,1} - \frac{\hat{\omega}_{1,2}^{2}}{\hat{\omega}_{2,2}}
 $$
 
 $$
-M = \frac{\operatorname{sum}(z_{d,t} \cdot z_{d,t}')}{T}
+M = \frac{\sum \left(z_{d,t} \cdot z'_{d,t}\right)}{T}
 $$
 
 $$
-P_{u} = \frac{n \cdot \omega_{c}}{\frac{\operatorname{sum}(u_{t}^{2})}{T}}
+P_{u} = \frac{n \cdot \omega_{c}}{\frac{\sum u_{t}^{2}}{T}}
 $$
 
 $$
-P_{z} = n \cdot \operatorname{Tr}(\operatorname{hat}(\Omega) \cdot M^{- 1})
+P_{z} = n \cdot \text{Tr}\left(\hat{\Omega} \cdot M^{-1}\right)
 $$
 
 with the autoregression fitted by OLS on the residuals $$u_{t}$$ of Step 1, $$n = T - 1$$ and $$s_{l}^{2}$$ the Newey-West long-run variance of $$k_{t}$$ with truncation lag l = `lags`. $$Z_{t}$$ takes the MacKinnon p-value and critical values of the Engle-Granger test. hat(Omega) is the long-run covariance of the residuals $$\xi_{t}$$ of the autoregression of the pair $$z_{t} = (A_{t} , B_{t})'$$, with elements hat(omega_{i,j}), M uses the demeaned pair $$z_{d , t}$$ and Tr is the trace. $$Z_{\alpha}$$ rejects below, $$P_{u}$$ and $$P_{z}$$ above the asymptotic critical values of Phillips and Ouliaris (1990) for one regressor with a constant.
@@ -7285,11 +7285,11 @@ with the autoregression fitted by OLS on the residuals $$u_{t}$$ of Step 1, $$n 
 The formula for the Gregory-Hansen test is as follows:
 
 $$
-\phi_{t} = 1 \;\text{if}\; t \geq T_{B}
+\phi_{t} = 1 \quad \text{if } t \geq T_{B}
 $$
 
 $$
-\phi_{t} = 0 \;\text{if}\; t < T_{B}
+\phi_{t} = 0 \quad \text{if } t < T_{B}
 $$
 
 $$
@@ -7305,15 +7305,15 @@ A_{t} = \mu_{1} + \mu_{2} \cdot \phi_{t} + \alpha_{1} \cdot B_{t} + \alpha_{2} \
 $$
 
 $$
-\text{ADF}_{\text{star}} = \min(\operatorname{ADF}(T_{B}))
+\text{ADF}_{\text{star}} = \min\left(\text{ADF}(T_{B})\right)
 $$
 
 $$
-Z_{t,star} = \min(Z_{t}(T_{B}))
+Z_{t,\text{star}} = \min\left(Z_{t}(T_{B})\right)
 $$
 
 $$
-Z_{\alpha,star} = \min(Z_{\alpha}(T_{B}))
+Z_{\alpha,\text{star}} = \min\left(Z_{\alpha}(T_{B})\right)
 $$
 
 for every break date $$T_{B}$$ outside the first and last `trim` (15% by default) of the sample. The three regressions are the level shift, the level shift with trend and the regime shift. $$\text{ADF}_{\text{star}}$$, $$Z_{t , \text{star}}$$ and $$Z_{\alpha , \text{star}}$$ (ADF*, Zt* and Z alpha*) are the smallest ADF statistic (as in Step 2, with the lags chosen once on the residuals without a break), $$Z_{t}$$ and $$Z_{\alpha}$$ of the residuals over the break dates, rejecting no cointegration below the critical values of Gregory and Hansen (1996); the rejection flag and the break date follow $$\text{ADF}_{\text{star}}$$.
@@ -7412,15 +7412,15 @@ The Engle-Granger test only handles two assets and imposes an arbitrary normaliz
 The formula is as follows:
 
 $$
-\Delta Y_{t} = \Pi \cdot Y(t-1) + \operatorname{sum}(i = 1 \ldots k,\; \Gamma_{i} \cdot \Delta Y(\text{t-i})) + \mu + \epsilon_{t}
+\Delta Y_{t} = \Pi \cdot Y_{t-1} + \sum_{i=1}^{k} \Gamma_{i} \cdot \Delta Y_{t-i} + \mu + \epsilon_{t}
 $$
 
 $$
-\operatorname{Trace}(r) = - T \cdot \operatorname{sum}(i = r + 1 \ldots N,\; \ln(1 - \lambda_{i}))
+\text{Trace}(r) = -T \cdot \sum_{i=r + 1}^{N} \ln\left(1 - \lambda_{i}\right)
 $$
 
 $$
-\text{Max Eigenvalue}(r) = - T \cdot \ln(1 - \lambda_{r+1})
+\text{Max Eigenvalue}(r) = -T \cdot \ln\left(1 - \lambda_{r+1}\right)
 $$
 
 with $$Y_{t}$$ the vector of `column` levels (Adj Close by default), k = `lags` (1 by default) and the deterministic term mu: none (Johansen's case 1), an unrestricted constant (the default, case 3) or a linear trend (the levels are linearly detrended before the test, evaluated against the case 5 critical values). $$\lambda_{1} \geq \ldots \geq \lambda_{N}$$ are the eigenvalues of the reduced-rank regression of Delta $$Y_{t}$$ on Y(t-1), both corrected for the lagged differences and mu. Each statistic rejects "rank <= r" at the 5% level when it exceeds its 95% critical value.
@@ -7505,11 +7505,11 @@ The OLS slope of one cointegrated price on another is consistent, but its standa
 The formula for Dynamic OLS is as follows:
 
 $$
-A_{t} = \alpha + \beta \cdot B_{t} + \operatorname{sum}(j = - p \ldots p,\; \gamma_{j} \cdot \Delta B(\text{t-j})) + e_{t}
+A_{t} = \alpha + \beta \cdot B_{t} + \sum_{j=-p}^{p} \gamma_{j} \cdot \Delta B_{t-j} + e_{t}
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\alpha),\; \operatorname{hat}(\beta)) = \operatorname{hat}(\omega)^{2} \cdot (X' \cdot X)^{- 1}
+\operatorname{cov}\left(\hat{\alpha}, \hat{\beta}\right) = \hat{\omega}^{2} \cdot (X' \cdot X)^{-1}
 $$
 
 fitted by OLS, with A the dependent and B the independent ticker's `column` level (Adj Close by default), p = `leads_lags`, or the p from 0 to floor(T^(1/3)) that minimises the BIC on a shared sample, and hat(omega)^2 the Newey-West long-run variance of the residuals.
@@ -7531,23 +7531,23 @@ $$
 The formula for Fully Modified OLS is as follows:
 
 $$
-A_{plus,t} = A_{t} - \frac{\operatorname{hat}(\omega_{1,2})}{\operatorname{hat}(\omega_{2,2})} \cdot \Delta B_{t}
+A_{\text{plus},t} = A_{t} - \left(\frac{\hat{\omega}_{1,2}}{\hat{\omega}_{2,2}}\right) \cdot \Delta B_{t}
 $$
 
 $$
-\operatorname{hat}(\delta_{\text{plus}}) = \operatorname{hat}(\Delta_{2,1}) - \frac{\operatorname{hat}(\Delta_{2,2}) \cdot \operatorname{hat}(\omega_{2,1})}{\operatorname{hat}(\omega_{2,2})}
+\hat{\delta}_{\text{plus}} = \hat{\Delta}_{2,1} - \frac{\hat{\Delta}_{2,2} \cdot \hat{\omega}_{2,1}}{\hat{\omega}_{2,2}}
 $$
 
 $$
-\operatorname{hat}(\theta) = (Z' \cdot Z)^{- 1} \cdot (Z' \cdot A_{\text{plus}} - n \cdot e_{2} \cdot \operatorname{hat}(\delta_{\text{plus}}))
+\hat{\theta} = (Z' \cdot Z)^{-1} \cdot (Z' \cdot A_{\text{plus}} - n \cdot e_{2} \cdot \hat{\delta}_{\text{plus}})
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\theta)) = \omega_{c} \cdot (Z' \cdot Z)^{- 1}
+\operatorname{cov}\left(\hat{\theta}\right) = \omega_{c} \cdot (Z' \cdot Z)^{-1}
 $$
 
 $$
-\text{where}\;\; \omega_{c} = \operatorname{hat}(\omega_{1,1}) - \operatorname{hat}(\omega_{1,2}) \cdot \operatorname{hat}(\omega_{2,2})^{- 1} \cdot \operatorname{hat}(\omega_{2,1})
+\text{where}\;\; \omega_{c} = \hat{\omega}_{1,1} - \hat{\omega}_{1,2} \cdot \hat{\omega}_{2,2}^{-1} \cdot \hat{\omega}_{2,1}
 $$
 
 with hat(theta) = (hat(alpha), hat(beta))', $$Z_{t} = (1 , B_{t})$$, $$e_{2}$$ = (0, 1)' and hat(omega_{i,j}) and hat(Delta_{i,j}) the elements of the long-run and one-sided long-run covariances.
@@ -7555,27 +7555,27 @@ with hat(theta) = (hat(alpha), hat(beta))', $$Z_{t} = (1 , B_{t})$$, $$e_{2}$$ =
 The formula for the Canonical Cointegrating Regression is as follows:
 
 $$
-B_{star,t} = B_{t} - G' \cdot w_{t}
+B_{\text{star},t} = B_{t} - G' \cdot w_{t}
 $$
 
 $$
-\text{where}\;\; G = \operatorname{hat}(\Sigma)^{- 1} \cdot \operatorname{hat}(\Gamma_{2})
+\text{where}\;\; G = \hat{\Sigma}^{-1} \cdot \hat{\Gamma}_{2}
 $$
 
 $$
-A_{star,t} = A_{t} - H' \cdot w_{t}
+A_{\text{star},t} = A_{t} - H' \cdot w_{t}
 $$
 
 $$
-\text{where}\;\; H = G \cdot \operatorname{hat}(\beta_{\text{OLS}}) + \frac{e_{2} \cdot \operatorname{hat}(\omega_{1,2})}{\operatorname{hat}(\omega_{2,2})}
+\text{where}\;\; H = G \cdot \hat{\beta}_{\text{OLS}} + \frac{e_{2} \cdot \hat{\omega}_{1,2}}{\hat{\omega}_{2,2}}
 $$
 
 $$
-\operatorname{hat}(\theta) = (\text{Z\_star'} \cdot Z_{\text{star}})^{- 1} \cdot \text{Z\_star'} \cdot A_{\text{star}}
+\hat{\theta} = (Z'_{\text{star}} \cdot Z_{\text{star}})^{-1} \cdot Z'_{\text{star}} \cdot A_{\text{star}}
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\theta)) = \omega_{c} \cdot (\text{Z\_star'} \cdot Z_{\text{star}})^{- 1}
+\operatorname{cov}\left(\hat{\theta}\right) = \omega_{c} \cdot (Z'_{\text{star}} \cdot Z_{\text{star}})^{-1}
 $$
 
 with hat(Gamma_2) = (hat(Delta_{2,1}), hat(Delta_{2,2}))', $$e_{2}$$ = (0, 1)', $$Z_{\text{star} , t} = (1 , B_{\text{star} , t})$$ and hat(theta) = (hat(alpha), hat(beta))', the OLS regression of $$A_{\text{star}}$$ on $$Z_{\text{star}}$$.
@@ -7663,7 +7663,7 @@ The Engle-Granger and Johansen tests need both series to be integrated of order 
 The formula is as follows:
 
 $$
-\Delta y_{t} = c_{0} + c_{1} \cdot t + \pi_{y} \cdot y(t-1) + \pi_{x} \cdot x(t-1) + \operatorname{sum}(i = 1 \ldots p-1,\; \phi_{i} \cdot \Delta y(\text{t-i})) + \operatorname{sum}(j = 0 \ldots q-1,\; \psi_{j} \cdot \Delta x(\text{t-j})) + u_{t}
+\Delta y_{t} = c_{0} + c_{1} \cdot t + \pi_{y} \cdot y_{t-1} + \pi_{x} \cdot x_{t-1} + \sum_{i=1}^{p - 1} \phi_{i} \cdot \Delta y_{t-i} + \sum_{j=0}^{q - 1} \psi_{j} \cdot \Delta x_{t-j} + u_{t}
 $$
 
 $$
@@ -7671,11 +7671,11 @@ F = \frac{\frac{\text{SSR}_{\text{restricted}} - \text{SSR}}{2}}{\frac{\text{SSR
 $$
 
 $$
-t = \frac{\operatorname{hat}(\pi_{y})}{\operatorname{SE}(\operatorname{hat}(\pi_{y}))}
+t = \frac{\hat{\pi}_{y}}{\text{SE}(\hat{\pi}_{y})}
 $$
 
 $$
-\theta = - \frac{\operatorname{hat}(\pi_{x})}{\operatorname{hat}(\pi_{y})}
+\theta = -\frac{\hat{\pi}_{x}}{\hat{\pi}_{y}}
 $$
 
 The first line is the conditional error correction form of an ARDL(p, q), fitted by OLS, with the trend $$c_{1} \cdot t$$ only when one is included, y the dependent and x the independent ticker's `column` level (Adj Close by default). p = `lags` and q = `exogenous_lags`, or the pair from 1 to `max_lag` (4 by default) that minimises the AIC on a shared sample. F is the Wald F-statistic of $$\pi_{y} = 0$$ and $$\pi_{x} = 0$$, and t guards against a degenerate relation with $$\pi_{y} = 0$$. theta is the long-run coefficient and hat(pi_y) the speed of adjustment. The pair is cointegrated when F is above its upper bound and t below its upper bound, not cointegrated when F is below its lower bound or t above its lower bound, and inconclusive otherwise, at 5% with the asymptotic bounds of Pesaran, Shin and Smith (2001) for one regressor (case III with a constant, case V with a constant and trend).
@@ -7759,19 +7759,19 @@ Once `get_johansen_cointegration` finds r long-run relations among the prices, t
 The formula is as follows:
 
 $$
-S_{i,j} = \frac{\operatorname{sum}(t = 1 \ldots T,\; R_{i,t} \cdot R_{j,t}')}{T}
+S_{i,j} = \frac{\sum_{t=1}^{T} R_{i,t} \cdot R'_{j,t}}{T}
 $$
 
 $$
-\operatorname{Det}(\lambda_{U} \cdot S_{1,1} - S_{1,0} \cdot S_{0,0}^{- 1} \cdot S_{0,1}) = 0
+\text{Det}\left(\lambda_{U} \cdot S_{1,1} - S_{1,0} \cdot S_{0,0}^{-1} \cdot S_{0,1}\right) = 0
 $$
 
 $$
-\operatorname{Det}(\lambda_{R} \cdot H' \cdot S_{1,1} \cdot H - H' \cdot S_{1,0} \cdot S_{0,0}^{- 1} \cdot S_{0,1} \cdot H) = 0
+\text{Det}\left(\lambda_{R} \cdot H' \cdot S_{1,1} \cdot H - H' \cdot S_{1,0} \cdot S_{0,0}^{-1} \cdot S_{0,1} \cdot H\right) = 0
 $$
 
 $$
-\text{LR} = T \cdot \operatorname{sum}\left(j = 1 \ldots r,\; \ln\left(\frac{1 - \lambda_{R,j}}{1 - \lambda_{U,j}}\right)\right)
+\text{LR} = T \cdot \sum_{j=1}^{r} \ln\left(\frac{1 - \lambda_{R,j}}{1 - \lambda_{U,j}}\right)
 $$
 
 with $$R_{0 , t}$$ and $$R_{1 , t}$$ the residuals of Delta $$Y_{t}$$ and Y(t-1) on Delta Y(t-1), ..., Delta Y(t-k) and the deterministic terms, Y the `column` levels (Adj Close by default), k = `lags` and Det the determinant. The unrestricted eigenvalues $$\lambda_{U , 1} \geq \ldots \geq \lambda_{U , N}$$ solve the first problem; the third line is the exclusion of ticker i (beta = H * phi, H the identity without column i). For the weak exogeneity of ticker i (alpha = A * psi, A the identity without column i), the restricted eigenvalues $$\lambda_{R}$$ solve the same problem with $$S_{0 , 0}$$, $$S_{0 , 1}$$ and $$S_{1 , 1}$$ corrected for $$R_{0 , t}$$ of ticker i, and $$S_{0 , 0}$$ and $$S_{0 , 1}$$ reduced to the other tickers. LR is chi-squared with r degrees of freedom under the restriction, with r = `rank`, or the rank of the Johansen trace test at 5% by default.
@@ -7854,11 +7854,11 @@ On daily data a significant result can reflect trading hours rather than informa
 The formula is as follows:
 
 $$
-A_{t} = c + \operatorname{sum}(i = 1 \ldots p,\; a_{i} \cdot A(\text{t-i})) + e_{t}
+A_{t} = c + \sum_{i=1}^{p} a_{i} \cdot A_{t-i} + e_{t}
 $$
 
 $$
-A_{t} = c + \operatorname{sum}(i = 1 \ldots p,\; a_{i} \cdot A(\text{t-i})) + \operatorname{sum}(i = 1 \ldots p,\; b_{i} \cdot B(\text{t-i})) + u_{t}
+A_{t} = c + \sum_{i=1}^{p} a_{i} \cdot A_{t-i} + \sum_{i=1}^{p} b_{i} \cdot B_{t-i} + u_{t}
 $$
 
 $$
@@ -7940,19 +7940,19 @@ $$
 $$
 
 $$
-\omega_{k} = - \frac{\omega_{k-1} \cdot (d - k + 1)}{k}
+\omega_{k} = -\frac{\omega_{k-1} \cdot (d - k + 1)}{k}
 $$
 
 $$
-\text{FFD}_{t} = \operatorname{sum}(k = 0 \ldots L,\; \omega_{k} \cdot X(\text{t-k}))
+\text{FFD}_{t} = \sum_{k=0}^{L} \omega_{k} \cdot X_{t-k}
 $$
 
 $$
-\text{Expanding}_{t} = \operatorname{sum}(k = 0 \ldots t,\; \omega_{k} \cdot X(\text{t-k}))
+\text{Expanding}_{t} = \sum_{k=0}^{t} \omega_{k} \cdot X_{t-k}
 $$
 
 $$
-\text{Weight Loss}_{t} = \frac{\operatorname{sum}(j = t + 1 \ldots n-1,\; \operatorname{abs}(\omega_{j}))}{\operatorname{sum}(j = 0 \ldots n-1,\; \operatorname{abs}(\omega_{j}))}
+\text{Weight Loss}_{t} = \frac{\sum_{j=t + 1}^{n - 1} \left\lvert \omega_{j}\right\rvert}{\sum_{j=0}^{n - 1} \left\lvert \omega_{j}\right\rvert}
 $$
 
 with $$\omega_{k}$$ the binomial weights of (1 - L)^d (Hosking, 1981). The fixed-width window (FFD) sums up to L, the last lag whose weight is at least the threshold (1e-5 by default) in absolute value, so every date has the same weights. The expanding window sums over the whole history up to t and is kept from the first date at which the Weight Loss, the share of the weight that falls before the start of the series, is at most the threshold (0.01 by default). $$d = 0$$ returns the log prices, $$d = 1$$ the log returns.
@@ -8040,11 +8040,11 @@ Calculate the minimum order of fractional differentiation d that makes the log p
 The formula is as follows, with $$X_{t}$$ the log of the `column` (Adj Close by default):
 
 $$
-X_{d} = \operatorname{FFD}(X,\; d)
+X_{d} = \text{FFD}(X, d)
 $$
 
 $$
-\text{Correlation} = \operatorname{corr}(X_{d},\; X)
+\text{Correlation} = \operatorname{corr}\left(X_{d}, X\right)
 $$
 
 for $$d = 0$$, 0.1, ..., 1 (`step`), with FFD of `get_fractional_difference` with the weight threshold (0.01 by default), and the ADF test on $$X_{d}$$ with `get_unit_root_test` (constant, lags by AIC up to `max_lag`, 1 by default), as in López de Prado's Snippet 5.4. The minimum d is the smallest d whose ADF p-value is below 1 - `confidence` (0.05 by default), refined in steps of `step` / 10 between the last d that fails and the first that passes. The Correlation is taken over the dates of $$X_{d}$$: the memory kept.
@@ -8137,27 +8137,27 @@ The ADF test looks for mean reversion (a left tail); these tests look at the rig
 The formula is as follows, with $$y_{t}$$ the log of the `column` (Adj Close by default) and T observations:
 
 $$
-\Delta y_{t} = \alpha + \beta \cdot y(t-1) + \operatorname{sum}(i = 1 \ldots k,\; \gamma_{i} \cdot \Delta y(\text{t-i})) + \epsilon_{t}
+\Delta y_{t} = \alpha + \beta \cdot y_{t-1} + \sum_{i=1}^{k} \gamma_{i} \cdot \Delta y_{t-i} + \epsilon_{t}
 $$
 
 $$
-\operatorname{ADF}(r_{1},\; r_{2}) = \frac{\operatorname{hat}(\beta)}{\operatorname{SE}(\operatorname{hat}(\beta))}
+\text{ADF}(r_{1}, r_{2}) = \frac{\hat{\beta}}{\text{SE}(\hat{\beta})}
 $$
 
 $$
-w = \left\lfloor \left(0.01 + \frac{1.8}{\sqrt{T}}\right) \cdot T \right\rfloor
+w = \left\lfloor \left(0.01 + \frac{1.8}{\sqrt{T}}\right) \cdot T\right\rfloor
 $$
 
 $$
-\text{SADF} = \max(\operatorname{ADF}(0,\; r_{2}))
+\text{SADF} = \max\left(\text{ADF}(0, r_{2})\right)
 $$
 
 $$
-\text{GSADF} = \max(\operatorname{BSADF}(r_{2}))
+\text{GSADF} = \max\left(\text{BSADF}(r_{2})\right)
 $$
 
 $$
-\operatorname{BSADF}(r_{2}) = \max(\operatorname{ADF}(r_{1},\; r_{2}))
+\text{BSADF}(r_{2}) = \max\left(\text{ADF}(r_{1}, r_{2})\right)
 $$
 
 with the regression on the observations $$r_{1}$$ to $$r_{2}$$, k = `lag_order` and w the minimum window of PSY (2015). SADF takes the maximum over $$r_{2} \geq w - 1$$, GSADF over $$r_{2}$$ and BSADF over $$r_{1} \leq r_{2} - w + 1$$. The critical values and the p-value come from `simulations` random walks $$y_{t}$$ = y(t-1) + $$1 / T + \epsilon_{t}$$, with standard normal $$\epsilon_{t}$$ and the same T, w and k: the 90%, 95% and 99% quantiles of the simulated statistic and the share of simulated statistics at least as large.
@@ -8260,15 +8260,15 @@ For every date, the BSADF statistic is the largest ADF statistic of the windows 
 The formula is as follows, with $$y_{t}$$ the log of the `column` (Adj Close by default) and the $$\text{ADF} (r_{1} , r_{2})$$ statistics and minimum window w of `get_bubble_test`:
 
 $$
-\operatorname{BSADF}(r_{2}) = \max(\operatorname{ADF}(r_{1},\; r_{2}))
+\text{BSADF}(r_{2}) = \max\left(\text{ADF}(r_{1}, r_{2})\right)
 $$
 
 $$
-\operatorname{Bubble}(r_{2}) = 1 \;\text{if BSADF}(r_{2}) > \operatorname{CV}(r_{2})
+\text{Bubble}(r_{2}) = 1 \quad \text{if } \text{BSADF}(r_{2}) > \text{CV}(r_{2})
 $$
 
 $$
-\text{Minimum Duration} = \max(1,\; \operatorname{Round}(\ln(T)))
+\text{Minimum Duration} = \max\left(1, \text{Round}\left(\ln\left(T\right)\right)\right)
 $$
 
 with the maximum over $$r_{1} \leq r_{2} - w + 1$$ (the backward sequence); the forward sequence takes ADF(0, $$r_{2}$$) instead. $$\text{CV} (r_{2})$$ is the `confidence` quantile (95% by default) of the same statistic at $$r_{2}$$ over `simulations` random walks $$y_{t}$$ = y(t-1) + $$1 / T + \epsilon_{t}$$. An episode is a run of bubble dates of at least `minimum_duration` observations, by default the rounded ln(T) (delta * log(T) with $$\delta = 1$$ in PSY, 2015).
@@ -8367,23 +8367,23 @@ The regression lets the log prices follow a random walk up to a break date and a
 The formula is as follows, with $$y_{t}$$ the log of the `column` (Adj Close by default) minus its first value, so the test does not depend on the level of the prices:
 
 $$
-\Delta y_{t} = \delta \cdot y(t-1) \cdot D_{t}(\tau) + \epsilon_{t}
+\Delta y_{t} = \delta \cdot y_{t-1} \cdot D_{t}(\tau) + \epsilon_{t}
 $$
 
 $$
-D_{t}(\tau) = 1 \;\text{if}\; t > \tau
+D_{t}(\tau) = 1 \quad \text{if } t > \tau
 $$
 
 $$
-D_{t}(\tau) = 0 \;\text{if}\; t \leq \tau
+D_{t}(\tau) = 0 \quad \text{if } t \leq \tau
 $$
 
 $$
-\operatorname{DFC}(\tau) = \frac{\operatorname{hat}(\delta)}{\operatorname{SE}(\operatorname{hat}(\delta))}
+\text{DFC}(\tau) = \frac{\hat{\delta}}{\text{SE}(\hat{\delta})}
 $$
 
 $$
-\text{SDFC} = \max(\operatorname{DFC}(\tau))
+\text{SDFC} = \max\left(\text{DFC}(\tau)\right)
 $$
 
 with tau the break date and SE from the residuals of all T - 1 changes. SDFC is the supremum over the break dates (Andrews, 1993), over tau from floor(`trim` * T) to T - 1 - floor(`trim` * T). The critical values and the p-value come from `simulations` Gaussian random walks of the same length started at zero.
@@ -8472,7 +8472,7 @@ A fractionally integrated series $$(1 - L)^{d} \cdot x_{t} = u_{t}$$ has autocor
 The formula for the GPH test (Geweke and Porter-Hudak, 1983) is as follows:
 
 $$
-I(\lambda_{j}) = \frac{\operatorname{abs}(\operatorname{sum}(t = 1 \ldots n,\; (x_{t} - \operatorname{bar}(x)) \cdot \exp(- i \cdot \lambda_{j} \cdot t)))^{2}}{2 \cdot \pi \cdot n}
+I(\lambda_{j}) = \frac{\left\lvert \sum_{t=1}^{n} (x_{t} - \bar{x}) \cdot \exp\left(-i \cdot \lambda_{j} \cdot t\right)\right\rvert^{2}}{2 \cdot \pi \cdot n}
 $$
 
 $$
@@ -8480,11 +8480,11 @@ $$
 $$
 
 $$
-m = \left\lfloor n^{\text{power}} \right\rfloor
+m = \left\lfloor n^{\texttt{power}}\right\rfloor
 $$
 
 $$
-\ln(I(\lambda_{j})) = c + d \cdot \left(- \ln\left(4 \cdot \sin\left(\frac{\lambda_{j}}{2}\right)^{2}\right)\right) + u_{j}
+\ln\left(I(\lambda_{j})\right) = c + d \cdot \left(-\ln\left(4 \cdot \sin\left(\frac{\lambda_{j}}{2}\right)^{2}\right)\right) + u_{j}
 $$
 
 $$
@@ -8500,11 +8500,11 @@ with I the periodogram at the Fourier frequencies $$\lambda_{j}$$, $$j = 1$$, ..
 The formula for the local Whittle test (Robinson, 1995b) is as follows:
 
 $$
-R(d) = \ln\left(\frac{\operatorname{sum}(j = 1 \ldots m,\; \lambda_{j}^{2 \cdot d} \cdot I(\lambda_{j}))}{m}\right) - \frac{2 \cdot d}{m} \cdot \operatorname{sum}(j = 1 \ldots m,\; \ln(\lambda_{j}))
+R(d) = \ln\left(\frac{\sum_{j=1}^{m} \lambda_{j}^{2 \cdot d} \cdot I(\lambda_{j})}{m}\right) - \left(\frac{2 \cdot d}{m}\right) \cdot \sum_{j=1}^{m} \ln\left(\lambda_{j}\right)
 $$
 
 $$
-\operatorname{hat}(d) = \operatorname*{arg\,min}(R(d))
+\hat{d} = \operatorname*{arg\,min}\left(R(d)\right)
 $$
 
 $$
@@ -8512,7 +8512,7 @@ $$
 $$
 
 $$
-\text{Statistic} = \frac{\operatorname{hat}(d)}{\text{Standard Error}}
+\text{Statistic} = \frac{\hat{d}}{\text{Standard Error}}
 $$
 
 with the minimum over $$- 0.5 < d < 1$$, the same frequencies and a two-sided p-value.
@@ -8520,27 +8520,27 @@ with the minimum over $$- 0.5 < d < 1$$, the same frequencies and a two-sided p-
 The formula for the modified rescaled range test (Lo, 1991) is as follows:
 
 $$
-V = \frac{\max(S_{k}) - \min(S_{k})}{\operatorname{hat}(\sigma_{q}) \cdot \sqrt{n}}
+V = \frac{\max\left(S_{k}\right) - \min\left(S_{k}\right)}{\hat{\sigma}_{q} \cdot \sqrt{n}}
 $$
 
 $$
-\text{where}\;\; S_{k} = \operatorname{sum}(j = 1 \ldots k,\; x_{j} - \operatorname{bar}(x))
+\text{where}\;\; S_{k} = \sum_{j=1}^{k} (x_{j} - \bar{x})
 $$
 
 $$
-\operatorname{hat}(\sigma_{q})^{2} = \operatorname{hat}(\gamma_{0}) + 2 \cdot \operatorname{sum}\left(j = 1 \ldots q,\; \left(1 - \frac{j}{q + 1}\right) \cdot \operatorname{hat}(\gamma_{j})\right)
+\hat{\sigma}_{q}^{2} = \hat{\gamma}_{0} + 2 \cdot \sum_{j=1}^{q} \left(1 - \frac{j}{q + 1}\right) \cdot \hat{\gamma}_{j}
 $$
 
 $$
-q = \left\lfloor \left(\frac{3 \cdot n}{2}\right)^{\frac{1}{3}} \cdot \left(\frac{2 \cdot \operatorname{abs}(\operatorname{hat}(\rho))}{1 - \operatorname{hat}(\rho)^{2}}\right)^{\frac{2}{3}} \right\rfloor
+q = \left\lfloor \left(\frac{3 \cdot n}{2}\right)^{1/3} \cdot \left(\frac{2 \cdot \left\lvert \hat{\rho}\right\rvert}{1 - \hat{\rho}^{2}}\right)^{2/3}\right\rfloor
 $$
 
 $$
-F(v) = 1 + 2 \cdot \operatorname{sum}(k = 1 \ldots \;\text{Infinity},\; (1 - 4 \cdot k^{2} \cdot v^{2}) \cdot \exp(- 2 \cdot k^{2} \cdot v^{2}))
+F(v) = 1 + 2 \cdot \sum_{k=1}^{\infty} \left(1 - 4 \cdot k^{2} \cdot v^{2}\right) \cdot \exp\left(-2 \cdot k^{2} \cdot v^{2}\right)
 $$
 
 $$
-P \;\text{Value} = 2 \cdot \min(F(V),\; 1 - F(V))
+\text{P Value} = 2 \cdot \min\left(F(V), 1 - F(V)\right)
 $$
 
 with the maximum and minimum over k. hat(sigma_q)^2 is the Newey-West variance with the autocovariances hat(gamma_j) (n in the denominator), so short-term autocorrelation alone does not reject; q comes from the first autocorrelation hat(rho) (Andrews, 1991) unless `lags` is given. Without long memory V follows the range of a Brownian bridge, with distribution function F, and the p-value is two-sided (V below 0.809 or above 1.862 rejects at 5%).
@@ -8627,23 +8627,23 @@ Over every window, a straight line is fitted through the prices by ordinary leas
 The formula is as follows, with time $$x = 0$$, ..., window - 1 from the oldest price of the window to the latest:
 
 $$
-b_{1} = \frac{\operatorname{sum}((x - \operatorname{mean}(x)) \cdot (\text{Close} - \operatorname{mean}(\text{Close})))}{\operatorname{sum}((x - \operatorname{mean}(x))^{2})}
+b_{1} = \frac{\sum \left(\left(x - \operatorname{mean}\left(x\right)\right) \cdot \left(\text{Close} - \operatorname{mean}\left(\text{Close}\right)\right)\right)}{\sum \left(x - \operatorname{mean}\left(x\right)\right)^{2}}
 $$
 
 $$
-b_{0} = \operatorname{mean}(\text{Close}) - b_{1} \cdot \operatorname{mean}(x)
+b_{0} = \operatorname{mean}\left(\text{Close}\right) - b_{1} \cdot \operatorname{mean}\left(x\right)
 $$
 
 $$
-\text{Linear Regression} = b_{0} + b_{1} \cdot (\text{window} - 1)
+\text{Linear Regression} = b_{0} + b_{1} \cdot (\texttt{window} - 1)
 $$
 
 $$
-\text{Time Series Forecast} = b_{0} + b_{1} \cdot \text{window}
+\text{Time Series Forecast} = b_{0} + b_{1} \cdot \texttt{window}
 $$
 
 $$
-\text{Angle} = \frac{\operatorname{arctan}(b_{1}) \cdot 180}{\pi}
+\text{Angle} = \frac{\arctan\left(b_{1}\right) \cdot 180}{\pi}
 $$
 
 with the Slope $$b_{1}$$ and the Intercept $$b_{0}$$, the line at the oldest period of the window. The Linear Regression is the line at the latest period, the Time Series Forecast the line one period ahead and the Angle is in degrees.
@@ -8729,11 +8729,11 @@ The slope is the rise over the run between the price a window ago and the latest
 The formula is as follows:
 
 $$
-\text{Slope} = \frac{\text{Close} - \operatorname{Close}(\text{t-window})}{\text{window}}
+\text{Slope} = \frac{\text{Close} - \text{Close}_{t-\text{window}}}{\texttt{window}}
 $$
 
 $$
-\text{Angle} = \frac{\operatorname{arctan}(\text{Slope}) \cdot 180}{\pi}
+\text{Angle} = \frac{\arctan\left(\text{Slope}\right) \cdot 180}{\pi}
 $$
 
 The slope over one period is the change from the previous close. Only the two ends of the window count: the least-squares slope, which uses every price of the window, is the Slope of `get_linear_regression`.
@@ -8817,7 +8817,7 @@ The correlation is +1 when the two series move up and down together in a straigh
 The formula is as follows:
 
 $$
-\text{Correlation} = \frac{\operatorname{Covariance}(X,\; Y)}{\operatorname{StdDev}(X) \cdot \operatorname{StdDev}(Y)}
+\text{Correlation} = \frac{\text{Covariance}(X, Y)}{\text{StdDev}(X) \cdot \text{StdDev}(Y)}
 $$
 
 with X the `column` series of each asset and Y that of `against`, over the whole sample or over every rolling window.
@@ -8919,7 +8919,7 @@ The rolling median is a moving average that a single outlier, such as one day wi
 The formula is as follows, per method, with n the number of observations of the whole sample or of the rolling window:
 
 $$
-\text{Position} = \text{percentile} \cdot (n - 1)
+\text{Position} = \texttt{percentile} \cdot (n - 1)
 $$
 
 $$
@@ -8927,7 +8927,7 @@ $$
 $$
 
 $$
-\text{where}\;\; j = \left\lfloor \text{Position} \right\rfloor
+\text{where}\;\; j = \left\lfloor \text{Position}\right\rfloor
 $$
 
 $$
@@ -8935,7 +8935,7 @@ $$
 $$
 
 $$
-\text{where}\;\; k = \left\lceil \text{percentile} \cdot n \right\rceil
+\text{where}\;\; k = \left\lceil \texttt{percentile} \cdot n\right\rceil
 $$
 
 with $$y_{0} \leq \ldots \leq y_{n - 1}$$ the sorted values, positions counted from 0. Linear interpolates between the two values around the position (Hyndman and Fan's definition 7); the 0.5 percentile is the median, the middle value or the mean of the two middle values. Nearest Rank is the k-th smallest value (Hyndman and Fan's definition 1).
@@ -9030,15 +9030,15 @@ A Percent Rank of 1 means the price is above every earlier price, a new high for
 The formula is as follows:
 
 $$
-\text{Percent Rank} = \frac{\operatorname{sum}(i = 1 \ldots \;\text{window},\; I_{i})}{\text{window}}
+\text{Percent Rank} = \frac{\sum_{i=1}^{\texttt{window}} I_{i}}{\texttt{window}}
 $$
 
 $$
-I_{i} = 1 \;\text{if Close}(t - i) < \operatorname{Close}(t)
+I_{i} = 1 \quad \text{if } \text{Close}_{t-i} < \text{Close}_{t}
 $$
 
 $$
-I_{i} = 0 \;\text{if Close}(t - i) \geq \operatorname{Close}(t)
+I_{i} = 0 \quad \text{if } \text{Close}_{t-i} \geq \text{Close}_{t}
 $$
 
 with `window` = n - 1, every earlier observation, over the full history.
@@ -9124,7 +9124,7 @@ A rolling Z-Score of 2 puts the price two standard deviations above its average 
 The formula is as follows:
 
 $$
-\text{Z-Score} = \frac{\text{Close} - \operatorname{Mean}(\text{Close})}{\operatorname{StdDev}(\text{Close})}
+Z - \text{Score} = \frac{\text{Close} - \text{Mean}(\text{Close})}{\text{StdDev}(\text{Close})}
 $$
 
 with the mean and the sample standard deviation (ddof=1) of the full history or of every rolling window.
@@ -9210,7 +9210,7 @@ It measures the dispersion of the prices like the standard deviation, but withou
 The formula is as follows:
 
 $$
-\text{Mean Absolute Deviation} = \frac{\operatorname{sum}(i = 0 \ldots n-1,\; \operatorname{abs}(\operatorname{Close}(t - i) - \operatorname{mean}(\text{Close})))}{n}
+\text{Mean Absolute Deviation} = \frac{\sum_{i=0}^{n - 1} \left\lvert \text{Close}_{t-i} - \operatorname{mean}\left(\text{Close}\right)\right\rvert}{n}
 $$
 
 with n the number of observations of the full history or of the rolling window, and the average of those same observations.
@@ -9301,7 +9301,7 @@ For a rolling window it is the uncertainty of the moving average as an estimate 
 The formula is as follows:
 
 $$
-\text{Standard Error} = \frac{\operatorname{StdDev}(\text{Close})}{\sqrt{n}}
+\text{Standard Error} = \frac{\text{StdDev}(\text{Close})}{\sqrt{n}}
 $$
 
 with the sample standard deviation (ddof=1) and n the number of observations of the full history or of the rolling window.
@@ -9555,7 +9555,7 @@ The returns are encoded into symbols (by default 1 for a rise and 0 for a fall) 
 The formula is as follows:
 
 $$
-\text{Normalized} \;c(N) = \frac{c(N) \cdot \log_{k}(N)}{N}
+\text{Normalized c}(N) = \frac{c(N) \cdot \log_{k}\left(N\right)}{N}
 $$
 
 with c(N) the number of phrases of the Lempel-Ziv (1976) parsing of the N symbols and k the number of possible symbols: 2 for the binary encoding, the number of bins for the quantile encoding and the number of distinct symbols for the sigma encoding.
@@ -9646,15 +9646,15 @@ The Activity is the variance. The Mobility, the standard deviation of the change
 The formula is as follows:
 
 $$
-\text{Activity} = \operatorname{var}(x)
+\text{Activity} = \operatorname{var}\left(x\right)
 $$
 
 $$
-\text{Mobility} = \sqrt{\frac{\operatorname{var}(D_{1})}{\operatorname{var}(x)}}
+\text{Mobility} = \sqrt{\frac{\operatorname{var}\left(D_{1}\right)}{\operatorname{var}\left(x\right)}}
 $$
 
 $$
-\text{Complexity} = \frac{\sqrt{\frac{\operatorname{var}(D_{2})}{\operatorname{var}(D_{1})}}}{\text{Mobility}}
+\text{Complexity} = \frac{\sqrt{\frac{\operatorname{var}\left(D_{2}\right)}{\operatorname{var}\left(D_{1}\right)}}}{\text{Mobility}}
 $$
 
 with $$D_{1}$$ the first and $$D_{2}$$ the second differences of x and var the sample variance (ddof=1). The Zero Crossings are the number of sign changes of x, values of exactly 0 skipped.
@@ -9733,7 +9733,7 @@ The spectral density splits the variance of a series over frequencies, from slow
 The formula for the periodogram (Schuster, 1898) is as follows:
 
 $$
-X_{k} = \operatorname{sum}\left(t = 0 \ldots n-1,\; (x_{t} - \operatorname{bar}(x)) \cdot \exp\left(- \frac{2 \cdot \pi \cdot i \cdot k \cdot t}{n}\right)\right)
+X_{k} = \sum_{t=0}^{n - 1} (x_{t} - \bar{x}) \cdot \exp\left(-\frac{2 \cdot \pi \cdot i \cdot k \cdot t}{n}\right)
 $$
 
 $$
@@ -9741,7 +9741,7 @@ f_{k} = \frac{k}{n}
 $$
 
 $$
-P(f_{k}) = \frac{2 \cdot \operatorname{abs}(X_{k})^{2}}{n}
+P(f_{k}) = \frac{2 \cdot \left\lvert X_{k}\right\rvert^{2}}{n}
 $$
 
 for $$k = 0$$, ..., floor(n / 2), with $$x_{t}$$ the `column` series (Return by default) and i the imaginary unit. The density is one-sided (the frequency 0 and, for an even n, 0.5 are not doubled), so the density summed over the frequencies and divided by n equals the variance (with n in the denominator).
@@ -9753,7 +9753,7 @@ w_{t} = 0.5 - 0.5 \cdot \cos\left(\frac{2 \cdot \pi \cdot t}{L}\right)
 $$
 
 $$
-P(f_{k}) = \frac{2}{S \cdot \operatorname{sum}(t = 0 \ldots L-1,\; w_{t}^{2})} \cdot \operatorname{sum}\left(s = 1 \ldots S,\; \operatorname{abs}\left(\operatorname{sum}\left(t = 0 \ldots L-1,\; w_{t} \cdot (x_{t} - \operatorname{bar}(x_{s})) \cdot \exp\left(- \frac{2 \cdot \pi \cdot i \cdot k \cdot t}{L}\right)\right)\right)^{2}\right)
+P(f_{k}) = \frac{2}{S \cdot \sum_{t=0}^{L - 1} w_{t}^{2}} \cdot \sum_{s=1}^{S} \left\lvert \sum_{t=0}^{L - 1} w_{t} \cdot (x_{t} - \bar{x}_{s}) \cdot \exp\left(-\frac{2 \cdot \pi \cdot i \cdot k \cdot t}{L}\right)\right\rvert^{2}
 $$
 
 $$
@@ -9838,15 +9838,15 @@ Two series can be unrelated from day to day and still share their slow cycles, o
 The formula is as follows:
 
 $$
-S_{xy}(f_{k}) = \frac{2}{S \cdot \operatorname{sum}(w_{t}^{2})} \cdot \operatorname{sum}(s = 1 \ldots S,\; \operatorname{Conj}(X_{s}(f_{k})) \cdot Y_{s}(f_{k}))
+S_{\text{xy}}(f_{k}) = \frac{2}{S \cdot \sum w_{t}^{2}} \cdot \sum_{s=1}^{S} \text{Conj}(X_{s}(f_{k})) \cdot Y_{s}(f_{k})
 $$
 
 $$
-\operatorname{Coherence}(f) = \frac{\operatorname{abs}(S_{xy}(f))^{2}}{S_{xx}(f) \cdot S_{yy}(f)}
+\text{Coherence}(f) = \frac{\left\lvert S_{\text{xy}}(f)\right\rvert^{2}}{S_{\text{xx}}(f) \cdot S_{\text{yy}}(f)}
 $$
 
 $$
-\operatorname{Phase}(f) = \operatorname{Arg}(S_{xy}(f))
+\text{Phase}(f) = \text{Arg}(S_{\text{xy}}(f))
 $$
 
 with $$S_{\text{xx}}$$, $$S_{\text{yy}}$$ and $$S_{\text{xy}}$$ Welch's (1967) estimates of the spectral densities of x (the series, `column`, Return by default) and y (the series it is compared with) and of their cross-spectrum, over the S segments of L values (`segment_length`) that overlap by half, each with its mean removed and tapered by a Hann window $$w_{t}$$; Conj is the complex conjugate. The coherence lies between 0 and 1 and the phase, the angle Arg of the cross-spectrum, is in radians between -pi and pi.
@@ -9923,7 +9923,7 @@ The test checks the null hypothesis that two samples come from distributions wit
 The formula is as follows:
 
 $$
-t = \frac{\operatorname{bar}(x_{a}) - \operatorname{bar}(x_{b})}{\sqrt{\frac{s_{a}^{2}}{n_{a}} + \frac{s_{b}^{2}}{n_{b}}}}
+t = \frac{\bar{x}_{a} - \bar{x}_{b}}{\sqrt{\frac{s_{a}^{2}}{n_{a}} + \frac{s_{b}^{2}}{n_{b}}}}
 $$
 
 $$
@@ -9931,7 +9931,7 @@ $$
 $$
 
 $$
-t = \frac{\operatorname{bar}(x_{a}) - \operatorname{bar}(x_{b})}{s_{p} \cdot \sqrt{\frac{1}{n_{a}} + \frac{1}{n_{b}}}}
+t = \frac{\bar{x}_{a} - \bar{x}_{b}}{s_{p} \cdot \sqrt{\frac{1}{n_{a}} + \frac{1}{n_{b}}}}
 $$
 
 $$
@@ -10136,7 +10136,7 @@ As with `get_f_test`, a "restricted" and an "unrestricted" OLS regression of `de
 The formula is as follows:
 
 $$
-\text{LR} = - 2 \cdot (\ln(L_{\text{restricted}}) - \ln(L_{\text{unrestricted}}))
+\text{LR} = -2 \cdot \left(\ln\left(L_{\text{restricted}}\right) - \ln\left(L_{\text{unrestricted}}\right)\right)
 $$
 
 $$
@@ -10214,11 +10214,11 @@ A single OLS regression is fitted internally and the test checks the null hypoth
 The formula is as follows:
 
 $$
-W = D' \cdot (R \cdot \operatorname{cov}(\operatorname{hat}(\beta)) \cdot R')^{- 1} \cdot D
+W = D' \cdot \left(R \cdot \operatorname{cov}\left(\hat{\beta}\right) \cdot R'\right)^{-1} \cdot D
 $$
 
 $$
-\text{where}\;\; D = R \cdot \operatorname{hat}(\beta) - r
+\text{where}\;\; D = R \cdot \hat{\beta} - r
 $$
 
 $$
@@ -10226,7 +10226,7 @@ F = \frac{W}{q}
 $$
 
 $$
-\operatorname{cov}(\operatorname{hat}(\beta)) = \operatorname{hat}(\sigma)^{2} \cdot (X' \cdot X)^{- 1}
+\operatorname{cov}\left(\hat{\beta}\right) = \hat{\sigma}^{2} \cdot (X' \cdot X)^{-1}
 $$
 
 F is F-distributed with q and n - k degrees of freedom. hat(beta) and its classical covariance come from the OLS regression of the dependent ticker's `column` (Return by default), with a constant when one is added.
@@ -10325,11 +10325,11 @@ X_{t} = \pi_{0} + \pi' \cdot Z_{t} + \delta' \cdot W_{t} + v_{t}
 $$
 
 $$
-y_{t} = \beta_{0} + \beta_{1} \cdot X_{t} + \rho \cdot \operatorname{hat}(v_{t}) + \gamma' \cdot W_{t} + \epsilon_{t}
+y_{t} = \beta_{0} + \beta_{1} \cdot X_{t} + \rho \cdot \hat{v}_{t} + \gamma' \cdot W_{t} + \epsilon_{t}
 $$
 
 $$
-t = \frac{\operatorname{hat}(\rho)}{\operatorname{SE}(\operatorname{hat}(\rho))}
+t = \frac{\hat{\rho}}{\text{SE}(\hat{\rho})}
 $$
 
 The first stage is the OLS regression of `suspect_ticker` (X) on a constant, the instruments (Z) and `other_independent_tickers` (W), keeping the residuals hat(v_t); the second the OLS regression of `dependent_ticker` (y). t uses the classical OLS standard error and a Student-t distribution with n - k degrees of freedom; endogeneity is flagged when the p-value is below 0.05. All variables are the tickers' `column` (Return by default).
@@ -10406,7 +10406,7 @@ e_{t}^{2} = a_{0} + a' \cdot x_{t} + v_{t}
 $$
 
 $$
-\text{LM} = n \cdot R_{aux}^{2}
+\text{LM} = n \cdot R_{\text{aux}}^{2}
 $$
 
 with the auxiliary regression of $$e_{t}$$, the OLS residuals, on $$x_{t}$$, the independent tickers' `column` (Return by default), and $$R_{\text{aux}}^{2}$$ its R-squared (Koenker's studentized form, the statsmodels default).
@@ -10414,11 +10414,11 @@ with the auxiliary regression of $$e_{t}$$, the OLS residuals, on $$x_{t}$$, the
 The formula for White's test is as follows:
 
 $$
-e_{t}^{2} = a_{0} + \operatorname{sum}(a_{i} \cdot x_{i,t}) + \operatorname{sum}(b_{i} \cdot x_{i,t}^{2}) + \operatorname{sum}(c_{i,j} \cdot x_{i,t} \cdot x_{j,t}) + v_{t}
+e_{t}^{2} = a_{0} + \sum \left(a_{i} \cdot x_{i,t}\right) + \sum \left(b_{i} \cdot x_{i,t}^{2}\right) + \sum \left(c_{i,j} \cdot x_{i,t} \cdot x_{j,t}\right) + v_{t}
 $$
 
 $$
-\text{LM} = n \cdot R_{aux}^{2}
+\text{LM} = n \cdot R_{\text{aux}}^{2}
 $$
 
 with $$e_{t}$$ the OLS residuals, $$x_{i , t}$$ the independent tickers' `column` (Return by default), the cross products over $$i < j$$ and $$R_{\text{aux}}^{2}$$ the R-squared of the auxiliary regression. LM is chi-squared with as many degrees of freedom as the auxiliary regression has terms besides $$a_{0}$$.
@@ -10428,7 +10428,7 @@ The Goldfeld-Quandt test instead splits the sample in time: it fits the regressi
 The formula for the Goldfeld-Quandt test is as follows:
 
 $$
-n_{1} = \left\lfloor \frac{n}{2} \right\rfloor
+n_{1} = \left\lfloor \frac{n}{2}\right\rfloor
 $$
 
 $$
@@ -10520,7 +10520,7 @@ OLS standard errors assume that the residuals of consecutive periods are uncorre
 The formula is as follows:
 
 $$
-\text{DW} = \frac{\operatorname{sum}(t = 2 \ldots n,\; (e_{t} - e(t-1))^{2})}{\operatorname{sum}(t = 1 \ldots n,\; e_{t}^{2})}
+\text{DW} = \frac{\sum_{t=2}^{n} (e_{t} - e_{t-1})^{2}}{\sum_{t=1}^{n} e_{t}^{2}}
 $$
 
 with $$e_{t}$$ the residuals of the OLS regression of the dependent ticker's `column` (Return by default) on the independent tickers' `column`. A DW below 1.5 makes positive autocorrelation likely, above 2.5 negative autocorrelation; in between there is no strong evidence.
@@ -10621,11 +10621,11 @@ Two explanations of the same returns, such as a sector ETF against the market, o
 The formula for the J test is as follows:
 
 $$
-y = X_{A} \cdot a + \delta \cdot \operatorname{hat}(y_{B}) + u
+y = X_{A} \cdot a + \delta \cdot \hat{y}_{B} + u
 $$
 
 $$
-t = \frac{\operatorname{hat}(\delta)}{\operatorname{SE}(\operatorname{hat}(\delta))}
+t = \frac{\hat{\delta}}{\text{SE}(\hat{\delta})}
 $$
 
 fitted by OLS, with hat(y_B) the fitted values of model B: model A is rejected when model B's fit adds to it.
@@ -10645,27 +10645,27 @@ fitted by OLS, with $$Z_{B}$$ the regressors of model B that model A does not ha
 The formula for the Cox test is as follows:
 
 $$
-\operatorname{hat}(\sigma_{A})^{2} = \frac{\text{SSR}_{A}}{n}
+\hat{\sigma}_{A}^{2} = \frac{\text{SSR}_{A}}{n}
 $$
 
 $$
-\operatorname{hat}(\sigma_{B})^{2} = \frac{\text{SSR}_{B}}{n}
+\hat{\sigma}_{B}^{2} = \frac{\text{SSR}_{B}}{n}
 $$
 
 $$
-M_{B} = I - X_{B} \cdot (X_{B}' \cdot X_{B})^{- 1} \cdot X_{B}'
+M_{B} = I - X_{B} \cdot (X'_{B} \cdot X_{B})^{-1} \cdot X'_{B}
 $$
 
 $$
-\operatorname{hat}(\sigma_{\text{BA}})^{2} = \operatorname{hat}(\sigma_{A})^{2} + \frac{\operatorname{hat}(\beta_{A})' \cdot X_{A}' \cdot M_{B} \cdot X_{A} \cdot \operatorname{hat}(\beta_{A})}{n}
+\hat{\sigma}_{\text{BA}}^{2} = \hat{\sigma}_{A}^{2} + \frac{\hat{\beta}_{A}' \cdot X'_{A} \cdot M_{B} \cdot X_{A} \cdot \hat{\beta}_{A}}{n}
 $$
 
 $$
-c = \frac{n}{2} \cdot \ln\left(\frac{\operatorname{hat}(\sigma_{B})^{2}}{\operatorname{hat}(\sigma_{\text{BA}})^{2}}\right)
+c = \left(\frac{n}{2}\right) \cdot \ln\left(\frac{\hat{\sigma}_{B}^{2}}{\hat{\sigma}_{\text{BA}}^{2}}\right)
 $$
 
 $$
-v = \frac{\operatorname{hat}(\sigma_{A})^{2}}{\operatorname{hat}(\sigma_{\text{BA}})^{4}} \cdot \operatorname{hat}(\beta_{A})' \cdot X_{A}' \cdot M_{B} \cdot M_{A} \cdot M_{B} \cdot X_{A} \cdot \operatorname{hat}(\beta_{A})
+v = \left(\frac{\hat{\sigma}_{A}^{2}}{\hat{\sigma}_{\text{BA}}^{4}}\right) \cdot \hat{\beta}_{A}' \cdot X'_{A} \cdot M_{B} \cdot M_{A} \cdot M_{B} \cdot X_{A} \cdot \hat{\beta}_{A}
 $$
 
 $$
@@ -10817,7 +10817,7 @@ If the true relationship is non-linear, or a relevant transformation or variable
 The formula is as follows:
 
 $$
-y_{t} = x_{t}' \cdot \beta + \operatorname{sum}(j = 2 \ldots \;\text{power},\; \gamma_{j} \cdot \operatorname{hat}(y_{t})^{j}) + u_{t}
+y_{t} = x'_{t} \cdot \beta + \sum_{j=2}^{\texttt{power}} \gamma_{j} \cdot \hat{y}_{t}^{j} + u_{t}
 $$
 
 $$
@@ -10833,11 +10833,11 @@ The Rainbow test fits the regression on the central half of the sample and asks 
 The formula for the Rainbow test is as follows:
 
 $$
-\text{Start} = \left\lceil \frac{n}{4} \right\rceil
+\text{Start} = \left\lceil \frac{n}{4}\right\rceil
 $$
 
 $$
-n_{c} = \left\lfloor \frac{n}{2} \right\rfloor
+n_{c} = \left\lfloor \frac{n}{2}\right\rfloor
 $$
 
 $$
@@ -10849,11 +10849,11 @@ with the central fit on the $$n_{c}$$ observations from Start on, and $$F F (n -
 The formula for the Harvey-Collier test is as follows:
 
 $$
-w_{t} = \frac{y_{t} - x_{t}' \cdot \operatorname{hat}(b(t-1))}{\sqrt{1 + x_{t}' \cdot (X(t-1)' \cdot X(t-1))^{- 1} \cdot x_{t}}}
+w_{t} = \frac{y_{t} - x'_{t} \cdot \hat{b}_{t-1}}{\sqrt{1 + x'_{t} \cdot (X'_{t-1} \cdot X_{t-1})^{-1} \cdot x_{t}}}
 $$
 
 $$
-t = \frac{\sqrt{m} \cdot \operatorname{bar}(w)}{s_{w}}
+t = \frac{\sqrt{m} \cdot \bar{w}}{s_{w}}
 $$
 
 $$
@@ -10951,7 +10951,7 @@ The Quandt-Andrews test is the Chow test for a break at an unknown date: it comp
 The formula for the Quandt-Andrews test is as follows:
 
 $$
-\text{Sup}\; F = \max(F(\tau))
+\text{Sup F} = \max\left(F(\tau)\right)
 $$
 
 $$
@@ -10959,15 +10959,15 @@ $$
 $$
 
 $$
-\pi_{0} = \text{trim}
+\pi_{0} = \texttt{trim}
 $$
 
 $$
-c = k \cdot \text{Sup}\; F
+c = k \cdot \text{Sup F}
 $$
 
 $$
-P \;\text{Value} = \min\left(1,\; \frac{c^{\frac{k}{2}} \cdot \exp\left(- \frac{c}{2}\right)}{2^{\frac{k}{2}} \cdot \Gamma\left(\frac{k}{2}\right)} \cdot \left(\left(1 - \frac{k}{c}\right) \cdot \ln(\lambda) + \frac{2}{c}\right)\right)
+\text{P Value} = \min\left(1, \frac{c^{k/2} \cdot \exp\left(-\frac{c}{2}\right)}{2^{k/2} \cdot \Gamma\left(\frac{k}{2}\right)} \cdot \left(\left(1 - \frac{k}{c}\right) \cdot \ln\left(\lambda\right) + \frac{2}{c}\right)\right)
 $$
 
 with F(tau) the Chow F-statistic with the break at tau, for every tau / n from `trim` to 1 - `trim` (0.15 by default), and the date of the maximum the estimated break. c is the sup-Wald statistic and the P Value approximates the tail of the supremum of a squared Bessel process of order k (Andrews, 1993), with Gamma the gamma function.

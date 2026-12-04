@@ -846,11 +846,11 @@ Stock, J. H., & Watson, M. W. (1999). Forecasting Inflation. Journal of Monetary
 The formula is as follows, with Weight_i the weight and Indicator_i the standardized value of each of the 85 indicators, and CFNAI(t-1) the index of the month before:
 
 $$
-\text{CFNAI} = \operatorname{sum}(i = 1 \ldots 85,\; \text{Weight}_{i} \cdot \text{Indicator}_{i})
+\text{CFNAI} = \sum_{i=1}^{85} \text{Weight}_{i} \cdot \text{Indicator}_{i}
 $$
 
 $$
-\text{Three Month Moving Average} = \frac{\text{CFNAI} + \operatorname{CFNAI}(t-1) + \operatorname{CFNAI}(t-2)}{3}
+\text{Three Month Moving Average} = \frac{\text{CFNAI} + \text{CFNAI}_{t-1} + \text{CFNAI}_{t-2}}{3}
 $$
 
 The data is the Federal Reserve Bank of Chicago's, retrieved from FRED, which republishes it with attribution to the Chicago Fed; it requires a FRED API key. The index is revised every month as the underlying indicators are.
@@ -2867,7 +2867,7 @@ The debt-to-GDP ratio d follows $$d (t) = d (t - 1)$$ x (1 + r) / (1 + g) - pb(t
 The Effective Interest Rate is the interest of the year over the debt at the end of the year before, with Debt to GDP(t-1) the ratio of the year before. The formula is as follows:
 
 $$
-\text{Effective Interest Rate} = \frac{\text{Interest to GDP} \cdot (1 + \text{Nominal GDP Growth})}{\text{Debt to GDP}(t-1)}
+\text{Effective Interest Rate} = \frac{\text{Interest to GDP} \cdot (1 + \text{Nominal GDP Growth})}{\text{Debt to GDP}_{t-1}}
 $$
 
 $$
@@ -2879,7 +2879,7 @@ $$
 $$
 
 $$
-\text{Debt Stabilizing Primary Balance} = \frac{\text{Interest Growth Differential}}{1 + \text{Nominal GDP Growth}} \cdot \text{Debt to GDP}(t-1)
+\text{Debt Stabilizing Primary Balance} = \frac{\text{Interest Growth Differential}}{1 + \text{Nominal GDP Growth}} \cdot \text{Debt to GDP}_{t-1}
 $$
 
 $$
@@ -3445,7 +3445,7 @@ Aswath Damodaran (NYU Stern) estimates it at the start of every month since Sept
 The formula is as follows, with Index Level the level of the S&P 500 and r the expected return that solves the first line:
 
 $$
-\text{Index Level} = \operatorname{sum}\left(t = 1 \ldots 5,\; \frac{\text{Cash Flow} \cdot (1 + g)^{t}}{(1 + r)^{t}}\right) + \frac{\text{Cash Flow} \cdot (1 + g)^{5} \cdot (1 + \text{Treasury Bond Rate})}{(r - \text{Treasury Bond Rate}) \cdot (1 + r)^{5}}
+\text{Index Level} = \sum_{t=1}^{5} \frac{\text{Cash Flow} \cdot (1 + g)^{t}}{(1 + r)^{t}} + \frac{\text{Cash Flow} \cdot (1 + g)^{5} \cdot (1 + \text{Treasury Bond Rate})}{(r - \text{Treasury Bond Rate}) \cdot (1 + r)^{5}}
 $$
 
 $$
@@ -3550,7 +3550,7 @@ $$
 $$
 
 $$
-\text{Trailing Inflation} = \left(\frac{\text{CPI}}{\operatorname{CPI}(t-120)}\right)^{\frac{1}{10}} - 1
+\text{Trailing Inflation} = \left(\frac{\text{CPI}}{\text{CPI}_{t-120}}\right)^{1/10} - 1
 $$
 
 $$
@@ -3955,11 +3955,11 @@ Sahm (2019) found that every US recession since 1970 began within a few months o
 The Prior Low is the lowest Three Month Average of the twelve months before (t - 12 to t - 1), and the Recession Signal is 1 when the Sahm Rule reaches `threshold` and 0 otherwise. The formula is as follows:
 
 $$
-\text{Three Month Average} = \frac{\text{Unemployment Rate} + \text{Unemployment Rate}(t-1) + \text{Unemployment Rate}(t-2)}{3}
+\text{Three Month Average} = \frac{\text{Unemployment Rate} + \text{Unemployment Rate}_{t-1} + \text{Unemployment Rate}_{t-2}}{3}
 $$
 
 $$
-\text{Prior Low} = \min(\text{Three Month Average}(t-1),\; 12)
+\text{Prior Low} = \text{Min}(\text{Three Month Average}_{t-1}, 12)
 $$
 
 $$
@@ -3967,11 +3967,11 @@ $$
 $$
 
 $$
-\text{Recession Signal} = 1 \;\text{if Sahm Rule} \geq \text{threshold}
+\text{Recession Signal} = 1 \quad \text{if } \text{Sahm Rule} \geq \texttt{threshold}
 $$
 
 $$
-\text{Recession Signal} = 0 \;\text{if Sahm Rule} < \text{threshold}
+\text{Recession Signal} = 0 \quad \text{if } \text{Sahm Rule} < \texttt{threshold}
 $$
 
 Min(X, 12) is the lowest value of X over 12 months. The Three Month Average and Prior Low are the columns Three-Month Average and Prior Twelve-Month Low.
@@ -4148,11 +4148,11 @@ $$
 $$
 
 $$
-\text{Potential Growth} = - \frac{\text{Intercept}}{\text{Okun Coefficient}}
+\text{Potential Growth} = -\frac{\text{Intercept}}{\text{Okun Coefficient}}
 $$
 
 $$
-R \;\text{Squared} = 1 - \frac{\operatorname{sum}(t = 1 \ldots T,\; \text{Error}_{t}^{2})}{\operatorname{sum}(t = 1 \ldots T,\; (\text{Unemployment Change}_{t} - \operatorname{bar}(\text{Unemployment Change}))^{2})}
+\text{R Squared} = 1 - \frac{\sum_{t=1}^{T} \text{Error}_{t}^{2}}{\sum_{t=1}^{T} \left(\text{Unemployment Change}_{t} - \overline{\text{Unemployment Change}}\right)^{2}}
 $$
 
 Both changes are over a year: on quarterly data the change of the unemployment rate and the growth of real GDP on the same quarter a year earlier (overlapping, as Ball, Leigh and Loungani's annual changes measured every quarter), on yearly data on the year before. The coefficients are the ordinary least squares estimates on the periods both series have within the date range. Quarterly data comes from get_unemployment_rate (the OECD) and get_gross_domestic_product_growth (year over year), yearly data from the Global Macro Database (the unemployment rate and real GDP).
@@ -4320,7 +4320,7 @@ See definitions: [https://www.bls.gov/ces/](https://www.bls.gov/ces/){:target="_
 The formula is as follows, with Wage(t-n) the wage a year earlier (n = 12 months, 4 quarters or 1 year):
 
 $$
-\text{Wage Growth} = \frac{\text{Wage}}{\operatorname{Wage}(\text{t-n})} - 1
+\text{Wage Growth} = \frac{\text{Wage}}{\text{Wage}_{t-n}} - 1
 $$
 
 $$
@@ -5116,11 +5116,11 @@ Each week is dated by the Saturday it ends, the week the claims were filed. With
 The formula is as follows, with Claims_w the claims of week w of the N weeks ending in the month:
 
 $$
-\text{Average Monthly Claims} = \frac{\operatorname{sum}(w = 1 \ldots N,\; \text{Claims}_{w})}{N}
+\text{Average Monthly Claims} = \frac{\sum_{w=1}^{N} \text{Claims}_{w}}{N}
 $$
 
 $$
-\text{Highest Monthly Claims} = \max(\text{Claims}_{w})
+\text{Highest Monthly Claims} = \max\left(\text{Claims}_{w}\right)
 $$
 
 The first line is the average (the default), the second the highest week.
@@ -5211,11 +5211,11 @@ Each week is dated by the Saturday ending the week of unemployment the claims co
 The formula is as follows, with Claims_w the continued claims of week w of the N weeks ending in the month:
 
 $$
-\text{Average Monthly Claims} = \frac{\operatorname{sum}(w = 1 \ldots N,\; \text{Claims}_{w})}{N}
+\text{Average Monthly Claims} = \frac{\sum_{w=1}^{N} \text{Claims}_{w}}{N}
 $$
 
 $$
-\text{Highest Monthly Claims} = \max(\text{Claims}_{w})
+\text{Highest Monthly Claims} = \max\left(\text{Claims}_{w}\right)
 $$
 
 The first line is the average (the default), the second the highest week.
@@ -5547,11 +5547,11 @@ The growth is the source's own figure, published in percent and divided by 100 h
 The formula is as follows, the first line quarter on quarter (the default) and the second year over year:
 
 $$
-\text{GDP Growth} = \frac{\text{Real GDP}}{\text{Real GDP}(t-1)} - 1
+\text{GDP Growth} = \frac{\text{Real GDP}}{\text{Real GDP}_{t-1}} - 1
 $$
 
 $$
-\text{GDP Growth} = \frac{\text{Real GDP}}{\text{Real GDP}(t-4)} - 1
+\text{GDP Growth} = \frac{\text{Real GDP}}{\text{Real GDP}_{t-4}} - 1
 $$
 
 Where Real GDP is the seasonally and calendar adjusted GDP in chain-linked volumes.
@@ -7438,15 +7438,15 @@ Countries that publish their consumer prices quarterly, such as Australia and Ne
 The monthly rate is the annual rate of change for every month, the yearly rate the Global Macro Database's annual figure and the annualized rate the change over a horizon of h months. The formula is as follows:
 
 $$
-\text{Monthly Inflation Rate} = \frac{\text{CPI}}{\operatorname{CPI}(t-12)} - 1
+\text{Monthly Inflation Rate} = \frac{\text{CPI}}{\text{CPI}_{t-12}} - 1
 $$
 
 $$
-\text{Yearly Inflation Rate} = \frac{\text{CPI}}{\operatorname{CPI}(t-1)} - 1
+\text{Yearly Inflation Rate} = \frac{\text{CPI}}{\text{CPI}_{t-1}} - 1
 $$
 
 $$
-\text{Annualized Inflation Rate} = \left(\frac{\text{Price Index}}{\text{Price Index}(\text{t-h})}\right)^{\frac{12}{h}} - 1
+\text{Annualized Inflation Rate} = \left(\frac{\text{Price Index}}{\text{Price Index}_{t-h}}\right)^{12/h} - 1
 $$
 
 Where CPI(t-12) is the index 12 months earlier, CPI(t-1) the index a year earlier on yearly data and Price Index(t-h) the index h months earlier.
@@ -7545,15 +7545,15 @@ Bryan, M. F., & Cecchetti, S. G. (1994). Measuring Core Inflation. In N. G. Mank
 The Cleveland Fed publishes each measure as a seasonally adjusted index (December 1982 = 100), from which the changes are calculated. The formula for each change of the index I in month t is as follows:
 
 $$
-\text{Year over Year} = \frac{I(t)}{I(t - 12)} - 1
+\text{Year over Year} = \frac{I_{t}}{I_{t-12}} - 1
 $$
 
 $$
-\text{Monthly} = \frac{I(t)}{I(t - 1)} - 1
+\text{Monthly} = \frac{I_{t}}{I_{t-1}} - 1
 $$
 
 $$
-\text{Annualized} = \left(\frac{I(t)}{I(t - 1)}\right)^{12} - 1
+\text{Annualized} = \left(\frac{I_{t}}{I_{t-1}}\right)^{12} - 1
 $$
 
 The data is the Federal Reserve Bank of Cleveland's, retrieved from FRED, which republishes it with attribution to the Cleveland Fed; it requires a FRED API key.
@@ -8611,7 +8611,7 @@ $$
 $$
 
 $$
-\text{Excess Money Growth} = \frac{\text{Money Supply}}{\text{Money Supply}(t-1)} - \frac{\text{Nominal GDP}}{\text{Nominal GDP}(t-1)}
+\text{Excess Money Growth} = \frac{\text{Money Supply}}{\text{Money Supply}_{t-1}} - \frac{\text{Nominal GDP}}{\text{Nominal GDP}_{t-1}}
 $$
 
 **Also known as:** M1, M2, M3, monetary aggregate, velocity of money, income velocity, money velocity, excess money growth, quantity theory of money.
@@ -8977,7 +8977,7 @@ The rates are returned as decimal fractions per annum (0.0244 for 2.44%). Weekly
 Cumulatively, the rates are compounded day by day into the growth of 1 deposited on the first day of the date range, the method of the compounded €STR index of the European Central Bank and the SOFR Index of the New York Fed. The formula is as follows:
 
 $$
-\text{Growth} = \operatorname{Growth}(t-1) \cdot \left(1 + \frac{\text{Overnight Rate}(t-1) \cdot \operatorname{Days}(t-1)}{\text{Day Count}}\right)
+\text{Growth} = \text{Growth}_{t-1} \cdot \left(1 + \frac{\text{Overnight Rate}_{t-1} \cdot \text{Days}_{t-1}}{\text{Day Count}}\right)
 $$
 
 Days(t-1) is the number of calendar days the previous rate applies to (three over a weekend) and the Day Count is that of each money market: 360 for €STR and SOFR (ACT/360) and 365 for SONIA and TONA (ACT/365). The value on a day includes the interest up to that day, so the first day is 1, and weekly and monthly periods take the value on the last day of each period. It is the cash return of money deposited at the overnight rate, before costs and taxes.
@@ -9279,7 +9279,7 @@ $$
 The formula for the inertial rule is as follows, with Balanced Approach Rate the rate of the balanced-approach rule and Policy Rate(t-1) the policy rate of the previous period:
 
 $$
-\text{Taylor Rule Rate} = \text{Smoothing}^{4} \cdot \text{Policy Rate}(t-1) + (1 - \text{Smoothing}^{4}) \cdot \text{Balanced Approach Rate}
+\text{Taylor Rule Rate} = \text{Smoothing}^{4} \cdot \text{Policy Rate}_{t-1} + \left(1 - \text{Smoothing}^{4}\right) \cdot \text{Balanced Approach Rate}
 $$
 
 The inputs are yearly, as the output gap is: the inflation rate is the annual CPI inflation of the Global Macro Database, the output gap the OECD Economic Outlook's estimate (as a fraction of potential GDP, with the OECD's projection for the current year) and the policy rate the average over the year of the daily central bank policy rates of the Bank for International Settlements (the year to date for the current year), with the ECB's rate for the members of the euro area from the year they adopted the euro. The smoothing is a weight per quarter, so a year of four quarterly adjustments puts Smoothing ^ 4 on the previous year's policy rate (0.52 at 0.85). The Policy Rate Gap is the policy rate minus the Taylor rule rate: negative when policy is looser than the rule. Every value is a decimal (0.05 for 5%).
@@ -9367,7 +9367,7 @@ $$
 $$
 
 $$
-\text{Recession Probability}(t + 12) = N(- 0.5333 - 0.6330 \cdot \text{Term Spread})
+\text{Recession Probability}_{t+12} = N(-0.5333 - 0.6330 \cdot \text{Term Spread})
 $$
 
 Each row holds the probability of a recession twelve months after that month (the New York Fed dates it in the month it forecasts). With a FRED API key the rates are the New York Fed's own: the monthly average 10-year constant maturity yield (GS10) and the 3-month bill secondary market rate (TB3MS), converted from its discount basis, from 1934. Without one they are the monthly averages of the U.S. Department of the Treasury's daily par yield curve from 1990, whose 3-month yield is already bond-equivalent and runs up to about 0.07 percentage points above the converted secondary market rate, about 0.01 of probability. The current month is the average of its days so far. Yields and the spread are decimals (0.01 for 1%) and the probability is between 0 and 1.
@@ -9526,11 +9526,11 @@ See the data: [https://www.fhfa.gov/data/national-mortgage-database-aggregate-st
 With `cumulative`, the share below X% (4, 5 or 6) adds up the published buckets below it, with Share Below_3 the share below 3% and Share_k the share from k% up to (k + 1)%. The Market Rate is the average of the weekly 30-year fixed mortgage rates Rate_w surveyed in the quarter. The formula is as follows:
 
 $$
-\text{Share Below}_{X} = \text{Share Below}_{3} + \operatorname{sum}(k = 3 \ldots X-1,\; \text{Share}_{k})
+\text{Share Below}_{X} = \text{Share Below}_{3} + \sum_{k=3}^{X - 1} \text{Share}_{k}
 $$
 
 $$
-\text{Market Rate} = \operatorname{mean}(\text{Rate}_{w})
+\text{Market Rate} = \operatorname{mean}\left(\text{Rate}_{w}\right)
 $$
 
 $$
@@ -10785,11 +10785,11 @@ Spending follows new borrowing, not the stock of debt, so GDP growth moves with 
 The formula is as follows, with X(t-4) the value four quarters earlier:
 
 $$
-\text{New Credit} = \text{Credit} - \operatorname{Credit}(t-4)
+\text{New Credit} = \text{Credit} - \text{Credit}_{t-4}
 $$
 
 $$
-\text{Credit Impulse} = \frac{\text{New Credit}}{\text{GDP}} - \frac{\text{New Credit}(t-4)}{\operatorname{GDP}(t-4)}
+\text{Credit Impulse} = \frac{\text{New Credit}}{\text{GDP}} - \frac{\text{New Credit}_{t-4}}{\text{GDP}_{t-4}}
 $$
 
 The new credit is that of the last year, against the GDP of that year, and the impulse compares it with the year before, the year-over-year impulse of Biggs. Credit is the Bank for International Settlements' total credit to the non-financial sector (get_credit_to_gdp_ratio) in national currency, adjusted for breaks, from all lenders; GDP is the sum of the last four quarters that the BIS divides it by, taken from its credit-to-GDP ratio, which it rounds to a tenth of a percentage point, so GDP is exact to about a twentieth of a percent. Quarterly, for around 45 economies.

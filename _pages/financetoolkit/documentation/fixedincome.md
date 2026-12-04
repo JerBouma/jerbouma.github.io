@@ -51,11 +51,11 @@ The fields are:
 The sums run over the remaining payment times t in years, with coupons of 100 * Coupon / 2 and the principal repaid with the last coupon. The formula is as follows:
 
 $$
-\operatorname{PV}(t) = \frac{\text{Cash Flow}(t)}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t}}
+\text{PV}_{t} = \frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t}}
 $$
 
 $$
-\text{Dirty Price} = \operatorname{sum}(\operatorname{PV}(t))
+\text{Dirty Price} = \sum \text{PV}_{t}
 $$
 
 $$
@@ -67,7 +67,7 @@ $$
 $$
 
 $$
-\text{Macaulay Duration} = \frac{\operatorname{sum}(t \cdot \operatorname{PV}(t))}{\text{Dirty Price}}
+\text{Macaulay Duration} = \frac{\sum \left(t \cdot \text{PV}_{t}\right)}{\text{Dirty Price}}
 $$
 
 $$
@@ -83,7 +83,7 @@ $$
 $$
 
 $$
-\text{DV}_{01} = \frac{\operatorname{Price}(\text{YTM} - 0.0001) - \operatorname{Price}(\text{YTM} + 0.0001)}{2}
+\text{DV}_{01} = \frac{\text{Price}(\text{YTM} - 0.0001) - \text{Price}(\text{YTM} + 0.0001)}{2}
 $$
 
 $$
@@ -91,11 +91,11 @@ $$
 $$
 
 $$
-\text{Present Value} = \operatorname{sum}\left(\frac{\text{Cash Flow}(t)}{\left(1 + \frac{\text{Spot Rate}(t)}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
+\text{Present Value} = \sum \left(\frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{Spot Rate}_{t}}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
 $$
 
 $$
-\text{Price} = \operatorname{sum}\left(\frac{\text{Cash Flow}(t)}{\left(1 + \frac{\text{Spot Rate}(t) + Z \;\text{Spread}}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
+\text{Price} = \sum \left(\frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{Spot Rate}_{t} + \text{Z Spread}}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
 $$
 
 The Z Spread is the spread that solves the last line and $$\text{DV}_{01}$$ is the DV01. Spot Rate(t) is the Treasury zero-coupon rate of `get_zero_coupon_curve`, restated from annual to semi-annual compounding, interpolated linearly between the bills and the half-yearly coupon dates of the bootstrap, on which every par bond of the par yield curve prices at par. Bills pay no coupon and their yield is the bond-equivalent yield (see `get_bond_equivalent_yield`), simple interest up to half a year, so their durations and convexity follow from that pricing: a modified duration of t / (1 + YTM * t) up to half a year rather than t / (1 + YTM / 2). TIPS are priced on their inflation-adjusted principal, so their yield is a real yield and they have no present value or Z-spread on the nominal curve. Floating rate notes are left out.
@@ -181,7 +181,7 @@ For a Treasury the two differ by how far the issue trades off the curve; for a c
 The present value is the clean price. The formula is as follows, over the remaining coupons $$i = 1$$ to n:
 
 $$
-\text{Dirty Price} = \operatorname{sum}\left(i = 1 \ldots n,\; \frac{C}{\left(1 + \frac{s(t_{i})}{2}\right)^{2 \cdot t_{i}}}\right) + \frac{F}{\left(1 + \frac{s(t_{n})}{2}\right)^{2 \cdot t_{n}}}
+\text{Dirty Price} = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{s(t_{i})}{2}\right)^{2 \cdot t_{i}}} + \frac{F}{\left(1 + \frac{s(t_{n})}{2}\right)^{2 \cdot t_{n}}}
 $$
 
 $$
@@ -293,15 +293,15 @@ These duration measures can be used to estimate the sensitivity of a bond's pric
 The sum runs over the remaining payment times t in years on the actual coupon dates, with coupons of 100 * Coupon / 2 and the principal repaid with the last coupon. The formula is as follows (the default is the modified duration):
 
 $$
-\operatorname{PV}(t) = \frac{\text{Cash Flow}(t)}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t}}
+\text{PV}_{t} = \frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t}}
 $$
 
 $$
-\text{Dirty Price} = \operatorname{sum}(\operatorname{PV}(t))
+\text{Dirty Price} = \sum \text{PV}_{t}
 $$
 
 $$
-\text{Macaulay Duration} = \frac{\operatorname{sum}(t \cdot \operatorname{PV}(t))}{\text{Dirty Price}}
+\text{Macaulay Duration} = \frac{\sum \left(t \cdot \text{PV}_{t}\right)}{\text{Dirty Price}}
 $$
 
 $$
@@ -388,7 +388,7 @@ Calculates the yield to maturity of individual bonds from their market price: th
 The formula is as follows, solved for YTM over the remaining coupons $$i = 1$$ to n:
 
 $$
-\text{Price} + C \cdot a = \operatorname{sum}\left(i = 1 \ldots n,\; \frac{C}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t_{i}}}\right) + \frac{F}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t_{n}}}
+\text{Price} + C \cdot a = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t_{i}}} + \frac{F}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t_{n}}}
 $$
 
 where:
@@ -483,7 +483,7 @@ Unlike a simple yield spread (the bond's yield to maturity minus a Treasury yiel
 The formula is as follows, solved for the Z-Spread with the secant method:
 
 $$
-\text{Price} = \operatorname{sum}\left(\frac{\text{Cash Flow}(t)}{\left(1 + \frac{\text{Spot Rate}(t) + Z \;\text{Spread}}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
+\text{Price} = \sum \left(\frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{Spot Rate}_{t} + \text{Z Spread}}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
 $$
 
 Where each coupon is 100 * Coupon / 2, the principal is repaid with the last coupon, t is each remaining payment time in years on the bond's actual coupon dates and Spot Rate(t) is the Treasury zero-coupon rate of the price date (`get_zero_coupon_curve`), restated from annual to semi-annual compounding, interpolated linearly between the bills and the half-yearly coupon dates of the bootstrap and held flat beyond its first and last maturity.
@@ -563,11 +563,11 @@ Summing the key rate durations across every maturity of the curve approximately 
 The formula is as follows:
 
 $$
-\text{Dirty Price} = \operatorname{sum}\left(\frac{\text{Cash Flow}(t)}{\left(1 + \frac{\text{Spot Rate}(t)}{2}\right)^{2 \cdot t}}\right)
+\text{Dirty Price} = \sum \left(\frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{Spot Rate}_{t}}{2}\right)^{2 \cdot t}}\right)
 $$
 
 $$
-\text{Key Rate Duration} = - \frac{\text{Dirty Price}(\text{Key Rate} + \Delta y) - \text{Dirty Price}(\text{Key Rate} - \Delta y)}{2 \cdot \text{Dirty Price} \cdot \Delta y}
+\text{Key Rate Duration} = -\frac{\text{Dirty Price}(\text{Key Rate} + \Delta y) - \text{Dirty Price}(\text{Key Rate} - \Delta y)}{2 \cdot \text{Dirty Price} \cdot \Delta y}
 $$
 
 Where each coupon is 100 * Coupon / 2, the principal is repaid with the last coupon, t is each remaining payment time in years on the bond's actual coupon dates, Spot Rate(t) is the Treasury zero-coupon rate of the price date (`get_zero_coupon_curve`), restated from annual to semi-annual compounding and interpolated linearly between the maturities the Treasury quotes (the key rates), and Delta y is the shock applied to the key rate only (1 basis point by default).
@@ -651,7 +651,7 @@ Where `get_key_rate_duration` shocks a zero-coupon rate with a tent around it, t
 For the par-rate delta one par yield of the Treasury par curve rises by a basis point and the zero-coupon curve is bootstrapped again, so the deltas are the sensitivities to the notes and bonds of each maturity: a par bond maturing at a quoted maturity has a delta to that maturity only. They follow from the chain rule through the par-to-zero Jacobian of the bootstrap (see `curve_risk_model.get_par_rate_delta`):
 
 $$
-\text{PV} = \sum(\operatorname{CF}(t) \cdot (1 + \text{Zero Rate}(t))^{- t})
+\text{PV} = \text{SUM}\left(\text{CF}_{t} \cdot (1 + \text{Zero Rate}_{t})^{-t}\right)
 $$
 
 $$
@@ -661,7 +661,7 @@ $$
 For the forward-rate delta the continuously compounded instantaneous forward rate between two neighbouring quoted maturities rises by a basis point, which moves every discount factor beyond it as well (see `curve_risk_model.get_forward_rate_delta`):
 
 $$
-\text{Forward Rate} \;\Delta(i) = \sum(\operatorname{CF}(t) \cdot (1 + \text{Zero Rate}(t))^{- t} \cdot - \operatorname{Overlap}(t,\; i)) \cdot 0.0001
+\text{Forward Rate Delta}(i) = \text{SUM}\left(\text{CF}_{t} \cdot (1 + \text{Zero Rate}_{t})^{-t} \cdot -\text{Overlap}(t, i)\right) \cdot 0.0001
 $$
 
 Where CF(t) are the bond's coupons (100 * Coupon / 2) and principal on its actual coupon dates, Zero Rate(t) is the Treasury zero-coupon curve of the price date (annually compounded, bootstrapped from the par yields with the zero rate of every coupon date, see `get_zero_coupon_curve`, and interpolated linearly), and Overlap(t, i) is the part of the bucket of maturity i (from the previous quoted maturity to i, the first from today and the last without an end) before t. The par yields are bond-equivalent yields, compounded twice a year beyond a year. The bump of the differences is 1 basis point by default; the deltas are always per +1 basis point, in dollars per 100 of par, negative for a long position. Summed over the maturities they give the change for a parallel shift of the par curve (par) or of the continuously compounded zero rates (forward). The bonds are discounted on the Treasury curve without a spread and selected as in `collect_bond_statistics`; TIPS have no delta on the nominal curve. For cash flows or a curve of your own, use `curve_risk_model`.
@@ -736,19 +736,19 @@ Calculates the parallel shift ladder of individual bonds on the Treasury zero-co
 The formula is as follows:
 
 $$
-\operatorname{PV}(\text{Shift}) = \operatorname{sum}(\operatorname{CF}(t) \cdot (1 + \text{Zero Rate}(t) + \text{Shift})^{- t})
+\text{PV}(\text{Shift}) = \sum \left(\text{CF}_{t} \cdot (1 + \text{Zero Rate}_{t} + \text{Shift})^{-t}\right)
 $$
 
 $$
-\operatorname{PL}(\text{Shift}) = \operatorname{PV}(\text{Shift}) - \operatorname{PV}(0)
+\text{PL}(\text{Shift}) = \text{PV}(\text{Shift}) - \text{PV}(0)
 $$
 
 $$
-\Delta = \frac{\operatorname{PV}(h) - \operatorname{PV}(- h)}{2 \cdot h}
+\Delta = \frac{\text{PV}(h) - \text{PV}(-h)}{2 \cdot h}
 $$
 
 $$
-\Gamma = \frac{\operatorname{PV}(h) - 2 \cdot \operatorname{PV}(0) + \operatorname{PV}(- h)}{h^{2}}
+\Gamma = \frac{\text{PV}(h) - 2 \cdot \text{PV}(0) + \text{PV}(-h)}{h^{2}}
 $$
 
 Where CF(t) are the bond's coupons (100 * Coupon / 2) and principal on its actual coupon dates, Zero Rate(t) is the Treasury zero-coupon curve of the price date (annually compounded, see `get_zero_coupon_curve`, interpolated linearly), so Shift moves annually compounded zero rates, PL(Shift) is the profit and loss and h is 1 basis point. Delta and Gamma are per unit of rate, so PL(Shift) ≈ $$\text{Delta} \cdot \text{Shift} + 0.5 \cdot \text{Gamma} \cdot \text{Shift}^{2}$$ with Shift as a decimal: a Delta of -700 loses 0.07 for a 1 basis point rise. The bonds are discounted on the Treasury curve without a spread and selected as in `collect_bond_statistics`; TIPS have no ladder on the nominal curve. For cash flows or a curve of your own, and the delta and gamma at every shift, use `curve_risk_model.get_parallel_shift_ladder`.
@@ -824,7 +824,7 @@ Modified duration alone only captures the first-order (linear) relationship betw
 The formula is as follows:
 
 $$
-\text{Modified Duration} = \frac{\frac{\operatorname{sum}(t \cdot \operatorname{PV}(t))}{\text{Dirty Price}}}{1 + \frac{\text{YTM}}{2}}
+\text{Modified Duration} = \frac{\frac{\sum \left(t \cdot \text{PV}_{t}\right)}{\text{Dirty Price}}}{1 + \frac{\text{YTM}}{2}}
 $$
 
 $$
@@ -832,7 +832,7 @@ $$
 $$
 
 $$
-\text{Price Change} = - \text{Modified Duration} \cdot \Delta y + 0.5 \cdot \text{Convexity} \cdot \Delta y^{2}
+\text{Price Change} = -\text{Modified Duration} \cdot \Delta y + 0.5 \cdot \text{Convexity} \cdot \Delta y^{2}
 $$
 
 Where the modified duration is that of `get_duration`, YTM is the bond's yield to maturity at its market price, compounded twice a year (see `get_yield_to_maturity`), Delta y is the yield change (0.01 by default) and Price Change is the approximate change of the full (dirty) price as a decimal. The bonds are selected as in `collect_bond_statistics`. For terms of your own, use `bond_model.get_taylor_price_change`.
@@ -938,11 +938,11 @@ $$
 $$
 
 $$
-\text{BEY} = \frac{365 \cdot \text{Discount Yield}}{360 - \text{Days to Maturity} \cdot \text{Discount Yield}} \;\text{if Days to Maturity} \leq 182.5
+\text{BEY} = \frac{365 \cdot \text{Discount Yield}}{360 - \text{Days to Maturity} \cdot \text{Discount Yield}} \quad \text{if } \text{Days to Maturity} \leq 182.5
 $$
 
 $$
-\text{BEY} = \frac{- 2 \cdot t + 2 \cdot \sqrt{t^{2} - (2 \cdot t - 1) \cdot \left(1 - \frac{100}{\text{Price}}\right)}}{2 \cdot t - 1} \;\text{if Days to Maturity} > 182.5
+\text{BEY} = \frac{-2 \cdot t + 2 \cdot \sqrt{t^{2} - (2 \cdot t - 1) \cdot \left(1 - \frac{100}{\text{Price}}\right)}}{2 \cdot t - 1} \quad \text{if } \text{Days to Maturity} > 182.5
 $$
 
 $$
@@ -1541,7 +1541,7 @@ By default the matrix is withdrawal-adjusted, the convention of the agencies' ow
 The formula of the probabilities is as follows:
 
 $$
-\text{Transition}\; \text{Probability}_{i,j} = \frac{\text{Count}_{i,j}}{\operatorname{sum}(\text{Count}_{i,k})}
+\text{Transition Probability}_{i,j} = \frac{\text{Count}_{i,j}}{\sum \text{Count}_{i,k}}
 $$
 
 where i is the rating at the start, j the category at the end and the sum runs over every end category k: the ratings and default, plus "Withdrawals" only when they are kept.
@@ -1756,19 +1756,19 @@ Each spread is read as a bond that trades at par: its coupon is the par yield of
 The formula is as follows:
 
 $$
-D_{s}(t) = P(t) \cdot \left(1 + \frac{s_{i}}{2}\right)^{- 2 \cdot t}
+D_{s,t} = P_{t} \cdot \left(1 + \frac{s_{i}}{2}\right)^{-2 \cdot t}
 $$
 
 $$
-c_{i} = \frac{2 \cdot (1 - D_{s}(T_{i}))}{\operatorname{sum}(D_{s}(t_{k}))}
+c_{i} = \frac{2 \cdot (1 - D_{s}(T_{i}))}{\sum D_{s}(t_{k})}
 $$
 
 $$
-\frac{c_{i}}{2} \cdot \operatorname{sum}(P(t_{k}) \cdot Q(t_{k})) + P(T_{i}) \cdot Q(T_{i}) + R \cdot \operatorname{Integral}(0,\; T_{i},\; P(t) \cdot \lambda(t) \cdot Q(t)) = 1
+\frac{c_{i}}{2} \cdot \sum \left(P(t_{k}) \cdot Q(t_{k})\right) + P(T_{i}) \cdot Q(T_{i}) + R \cdot \text{Integral}(0, T_{i}, P_{t} \cdot \lambda_{t} \cdot Q_{t}) = 1
 $$
 
 $$
-Q(t) = \exp(- \operatorname{sum}(j = 1 \ldots i,\; \lambda_{j} \cdot \max(\min(t,\; T_{j}) - T_{j-1},\; 0)))
+Q_{t} = \exp\left(-\sum_{j=1}^{i} \lambda_{j} \cdot \max\left(\min\left(t, T_{j}\right) - T_{j-1}, 0\right)\right)
 $$
 
 where the third line is solved for the hazard rate $$\lambda_{i}$$ up to $$T_{i}$$ with the earlier ones fixed, $$D_{s}$$ is the discount factor of the spread curve, $$c_{i}$$ the par coupon, Integral(a, b, f) the integral of f over t from a to b (lambda(t) * Q(t) * dt = -dQ(t)), $$s_{i}$$ is the option-adjusted spread of maturity $$T_{i}$$, compounded twice a year as ICE adds it to the semi-annual Treasury rates (an option-adjusted spread is a Z-spread once the call options are taken out), P(t) = (1 + r(t))^(-t) the discount factor of the annually compounded US Treasury zero-coupon curve (see `get_zero_coupon_curve`), $$t_{k}$$ the semi-annual coupon dates and R the recovery rate. The default integral is exact on the grid of the curve, hazard rate and coupon dates (ISDA CDS Standard Model). The credit triangle $$\lambda \approx s / (1 - R)$$ of `get_implied_default_probability` is its first-order version.
@@ -1860,11 +1860,11 @@ The swaps follow the ISDA CDS Standard Model: the premium is paid quarterly on a
 The formula is as follows:
 
 $$
-\text{RPV}_{01} = \operatorname{sum}(\tau_{k} \cdot P(t_{k}) \cdot Q(t_{k})) + \frac{365}{360} \cdot \operatorname{sum}(\operatorname{Integral}(t_{k-1},\; t_{k},\; (t - t_{k-1}) \cdot P(t) \cdot \lambda(t) \cdot Q(t)))
+\text{RPV}_{01} = \sum \left(\tau_{k} \cdot P(t_{k}) \cdot Q(t_{k})\right) + \frac{365}{360} \cdot \sum \text{Integral}(t_{k-1}, t_{k}, (t - t_{k-1}) \cdot P_{t} \cdot \lambda_{t} \cdot Q_{t})
 $$
 
 $$
-\text{Protection Leg} = (1 - R) \cdot \operatorname{Integral}(0,\; T,\; P(t) \cdot \lambda(t) \cdot Q(t))
+\text{Protection Leg} = (1 - R) \cdot \text{Integral}(0, T, P_{t} \cdot \lambda_{t} \cdot Q_{t})
 $$
 
 $$
@@ -1951,11 +1951,11 @@ Monthly values are the averages over the month, as Moody's publishes them; weekl
 The formula of the spreads is as follows:
 
 $$
-\text{Aaa} = \text{Aaa Yield} - \text{Treasury}\; \text{Yield}_{10}
+\text{Aaa} = \text{Aaa Yield} - \text{Treasury Yield}_{10}
 $$
 
 $$
-\text{Baa} = \text{Baa Yield} - \text{Treasury}\; \text{Yield}_{10}
+\text{Baa} = \text{Baa Yield} - \text{Treasury Yield}_{10}
 $$
 
 $$
@@ -2225,7 +2225,7 @@ It follows from no-arbitrage pricing rather than being a forecast of future rate
 The formula is as follows:
 
 $$
-\text{Forward Rate} = \left(\frac{(1 + r_{2})^{t}_{2}}{(1 + r_{1})^{t}_{1}}\right)^{\frac{1}{t_{2} - t_{1}}} - 1
+\text{Forward Rate} = \left(\frac{(1 + r_{2})^{t_{2}}}{(1 + r_{1})^{t_{1}}}\right)^{1/(t_{2} - t_{1})} - 1
 $$
 
 where:
@@ -2323,11 +2323,11 @@ The government bond yield curve quotes par yields at its own maturities; this gi
 The formula is as follows, over the remaining coupons $$i = 1$$ to n:
 
 $$
-\operatorname{DF}(t) = \frac{1}{\left(1 + \frac{\text{Spot Rate}\left(\frac{t}{\text{Frequency}}\right)}{\text{Frequency}}\right)^{t}}
+\text{DF}_{t} = \frac{1}{\left(1 + \frac{\text{Spot Rate}\left(\frac{t}{\text{Frequency}}\right)}{\text{Frequency}}\right)^{t}}
 $$
 
 $$
-\text{Par Yield} = \frac{\text{Frequency} \cdot (1 - \operatorname{DF}(t_{n}))}{\operatorname{sum}(i = 1 \ldots n,\; \operatorname{DF}(t_{i})) - a}
+\text{Par Yield} = \frac{\text{Frequency} \cdot (1 - \text{DF}(t_{n}))}{\sum_{i=1}^{n} \text{DF}(t_{i}) - a}
 $$
 
 where DF(t) is the discount factor of a cash flow after t coupon periods, Spot Rate(τ) is the zero-coupon rate of `get_zero_coupon_curve` at $$\tau$$ years, restated from annual compounding to the country's coupon frequency (twice a year, once for Sweden and Norway) and interpolated linearly between the bills and the coupon dates of the bootstrap (or read with another interpolation, see below), a is the elapsed fraction of the current coupon period (0 on a coupon date) and $$t_{i} = i - a$$ is the time of the i-th coupon in periods. With an interpolation other than linear par the zero-coupon curve is bootstrapped with that interpolation (see `get_zero_coupon_curve`), so every quoted par yield reprices exactly and the maturities in between follow the interpolation. The par yield is a nominal annual coupon rate paid at the coupon frequency, like the government bond yield curve. For a curve of your own, use `yieldcurve_model.get_par_yield`.
@@ -2402,15 +2402,15 @@ Calculates the instantaneous forward curve of a country's zero-coupon curve on a
 The formula is as follows:
 
 $$
-f(t) = - \frac{P_{d}(t)}{P(t)}
+f_{t} = -\frac{P_{d,t}}{P_{t}}
 $$
 
 $$
-f(t) = r(t) + t \cdot r_{d}(t)
+f_{t} = r_{t} + t \cdot r_{d,t}
 $$
 
 $$
-r(t) = \frac{\operatorname{Integral}(0,\; t,\; f(s))}{t}
+r_{t} = \frac{\text{Integral}(0, t, f(s))}{t}
 $$
 
 where $$P_{d} (t)$$ and $$r_{d} (t)$$ are the derivatives of P(t) and r(t) in t, Integral(0, t, f(s)) the integral of f(s) over s from 0 to t, P(t) is the discount factor and r(t) the continuously compounded zero rate of maturity t, read from the zero-coupon curve of `get_zero_coupon_curve` (bootstrapped from the par yields) with the interpolation. As the forward rate is the slope of r(t) t, it shows every kink of the interpolation: it jumps at every maturity of the linear zero and linear par interpolations and is flat between those of the log-linear one. The default, Hagan and West's (2006) monotone convex method, gives a continuous forward curve that keeps the discrete forwards between the maturities and does not oscillate, which is why it is the default here (the other curve methods default to linear par, the curve of `get_zero_coupon_curve`). At a maturity of the curve itself the forward is that of the interval that starts there; beyond the last maturity the zero rate, and so the forward, is held at the last zero rate.
@@ -2487,23 +2487,23 @@ Insurers and pension funds discount liabilities of 50 to 100 years with such a c
 The formula is as follows:
 
 $$
-P(t) = \exp(- \omega \cdot t) + \operatorname{sum}(j = 1 \ldots N,\; \zeta_{j} \cdot W(t,\; u_{j}))
+P_{t} = \exp\left(-\omega \cdot t\right) + \sum_{j=1}^{N} \zeta_{j} \cdot W(t, u_{j})
 $$
 
 $$
-W(t,\; u) = \exp(- \omega \cdot (t + u)) \cdot (\alpha \cdot \min(t,\; u) - 0.5 \cdot \exp(- \alpha \cdot \max(t,\; u)) \cdot (\exp(\alpha \cdot \min(t,\; u)) - \exp(- \alpha \cdot \min(t,\; u))))
+W(t, u) = \exp\left(-\omega \cdot (t + u)\right) \cdot \left(\alpha \cdot \min\left(t, u\right) - 0.5 \cdot \exp\left(-\alpha \cdot \max\left(t, u\right)\right) \cdot \left(\exp\left(\alpha \cdot \min\left(t, u\right)\right) - \exp\left(-\alpha \cdot \min\left(t, u\right)\right)\right)\right)
 $$
 
 $$
-\zeta = C' \cdot (C \cdot W \cdot C')^{- 1} \cdot (m - C \cdot \mu)
+\zeta = C' \cdot (C \cdot W \cdot C')^{-1} \cdot (m - C \cdot \mu)
 $$
 
 $$
-\text{where}\;\; \mu_{j} = \exp(- \omega \cdot u_{j})
+\text{where}\;\; \mu_{j} = \exp\left(-\omega \cdot u_{j}\right)
 $$
 
 $$
-\omega = \ln(1 + \text{UFR})
+\omega = \ln\left(1 + \text{UFR}\right)
 $$
 
 where zeta is the vector of the N coefficients $$\zeta_{j}$$, W the matrix of $$W (u_{j} , u_{k})$$, C' the transpose of C, alpha the convergence speed, $$u_{j}$$ are the cash flow times of the instruments, C their cash flows and m their prices. The instruments are the curve's quotes of the day up to the last liquid point: the bills (a year or less) as zero-coupon bonds whose price follows from their yield in the country's quote convention, and the longer maturities as par bonds paying their par yield in coupons twice a year (once for Sweden and Norway) at a price of par. The Euro Area and German curves are zero-coupon curves, so every maturity is a zero-coupon bond.
@@ -2589,7 +2589,7 @@ A positive spread indicates a "normal" upward-sloping curve, while a negative sp
 The formula is as follows:
 
 $$
-\text{Yield Curve Spread} = \text{Long-Term Yield} - \text{Short-Term Yield}
+\text{Yield Curve Spread} = \text{Long} - \text{Term Yield} - \text{Short} - \text{Term Yield}
 $$
 
 Where both yields are the par yields of `get_government_bond_yield_curve`, as the Treasury and FRED (T10Y2Y, T10Y3M) calculate the spreads, interpolated linearly for a maturity the curve does not quote. They keep the source's quote convention: for the United States bond-equivalent yields, compounded twice a year beyond a year and simple interest for the bill maturities up to half a year, so a spread against a bill yield mixes the two conventions, as the published spreads do. With `period` the spreads come per date between the start and end date instead, a column per pair ("10Y-2Y"), for the history of the slope; for yields of your own, use `yieldcurve_model.get_yield_curve_spread`.
@@ -3208,7 +3208,7 @@ $$
 $$
 
 $$
-\text{Roll Down Approximation} = - D \cdot (z(T - h) - z(T))
+\text{Roll Down Approximation} = -D \cdot (z(T - h) - z(T))
 $$
 
 **Also known as:** bond carry, rolldown, roll yield, horizon return on an unchanged curve.
@@ -3513,7 +3513,7 @@ Gürkaynak, R. S., Sack, B., & Wright, J. H. (2010). The TIPS Yield Curve and In
 The formula for the continuously compounded zero-coupon yield y at a maturity of m years is as follows:
 
 $$
-y(m) = \beta_{0} + \frac{\beta_{1} \cdot \left(1 - \exp\left(- \frac{m}{\tau_{1}}\right)\right)}{\frac{m}{\tau_{1}}} + \beta_{2} \cdot \left(\frac{1 - \exp\left(- \frac{m}{\tau_{1}}\right)}{\frac{m}{\tau_{1}}} - \exp\left(- \frac{m}{\tau_{1}}\right)\right) + \beta_{3} \cdot \left(\frac{1 - \exp\left(- \frac{m}{\tau_{2}}\right)}{\frac{m}{\tau_{2}}} - \exp\left(- \frac{m}{\tau_{2}}\right)\right)
+y(m) = \beta_{0} + \frac{\beta_{1} \cdot \left(1 - \exp\left(-\frac{m}{\tau_{1}}\right)\right)}{\frac{m}{\tau_{1}}} + \beta_{2} \cdot \left(\frac{1 - \exp\left(-\frac{m}{\tau_{1}}\right)}{\frac{m}{\tau_{1}}} - \exp\left(-\frac{m}{\tau_{1}}\right)\right) + \beta_{3} \cdot \left(\frac{1 - \exp\left(-\frac{m}{\tau_{2}}\right)}{\frac{m}{\tau_{2}}} - \exp\left(-\frac{m}{\tau_{2}}\right)\right)
 $$
 
 where $$\beta_{0}$$ to $$\beta_{3}$$ are Beta 0 to Beta 3 and $$\tau_{1}$$ and $$\tau_{2}$$ are Tau 1 and Tau 2.
@@ -3804,7 +3804,7 @@ f_{i} = \frac{(1 + K(i))^{i}}{(1 + K(i - 1))^{i - 1}} - 1
 $$
 
 $$
-\text{Year on Year Inflation Swap Rate} = \frac{\operatorname{sum}(i = 1 \ldots T,\; P(i) \cdot f_{i})}{\operatorname{sum}(i = 1 \ldots T,\; P(i))}
+\text{Year on Year Inflation Swap Rate} = \frac{\sum_{i=1}^{T} P(i) \cdot f_{i}}{\sum_{i=1}^{T} P(i)}
 $$
 
 where K(T) is the zero-coupon inflation swap rate, $$f_{i}$$ the forward year-on-year rate, n(T) and r(T) are the annually compounded nominal and real zero-coupon rates of maturity T and P(i) = (1 + n(i))^(-i) the nominal discount factor. The nominal zero rates are bootstrapped from the government par yield curve (see `get_zero_coupon_curve`), the real ones from the real par yields of the inflation-linked bonds with their coupons (twice a year for TIPS, once for German inflation-linked German federal securities), held at the shortest quoted real yield before its maturity. Every rate is annually compounded. The year-on-year rates carry no convexity adjustment, which needs the volatilities of real and nominal rates: it is a few basis points up to ten years.
@@ -3884,7 +3884,7 @@ The zero-coupon inflation swap rates fix the growth of the index over whole year
 The formula is as follows:
 
 $$
-I(m) = \frac{I(0) \cdot \left(1 + K\left(\frac{m}{12}\right)\right)^{\frac{m}{12}} \cdot S_{M}}{S_{B}}
+I(m) = \frac{I(0) \cdot \left(1 + K\left(\frac{m}{12}\right)\right)^{m/12} \cdot S_{M}}{S_{B}}
 $$
 
 $$
@@ -3896,11 +3896,11 @@ s_{k} = \text{Mean}_{k}\left(\ln\left(\frac{I_{t}}{I_{t-1}}\right)\right) - \ope
 $$
 
 $$
-C_{k} = \operatorname{sum}(j = 1 \ldots k,\; s_{j})
+C_{k} = \sum_{j=1}^{k} s_{j}
 $$
 
 $$
-S_{k} = \exp\left(C_{k} - \frac{\operatorname{sum}(j = 1 \ldots 12,\; C_{j})}{12}\right)
+S_{k} = \exp\left(C_{k} - \frac{\sum_{j=1}^{12} C_{j}}{12}\right)
 $$
 
 where Mean_k is the mean over the months of calendar month k, so the twelve $$S_{k}$$ multiply to 1, $$S_{M}$$ is the seasonal factor of the calendar month of m, $$S_{B}$$ that of the base month, I(0) is the CPI of the base month, m the months after it, K the annually compounded zero-coupon inflation swap rate (interpolated linearly between whole years), n and r the annually compounded nominal and real zero rates of the Treasury and TIPS curves and S the seasonal factors (all 1 without seasonality). The base month is the third month before the date's month, the CPI the reference CPI of TIPS starts from on the first of the month (31 CFR 356), so the breakevens price the inflation from it on.
@@ -3983,11 +3983,11 @@ Calculates the monthly payment of a new 30-year fixed-rate mortgage at every wee
 The loan is an annuity, repaid in equal payments. The formula is as follows:
 
 $$
-\text{Payment} = \frac{L \cdot r}{1 - (1 + r)^{- n}} \;\text{if}\; r \neq 0
+\text{Payment} = \frac{L \cdot r}{1 - (1 + r)^{-n}} \quad \text{if } r \neq 0
 $$
 
 $$
-\text{Payment} = \frac{L}{n} \;\text{if}\; r = 0
+\text{Payment} = \frac{L}{n} \quad \text{if } r = 0
 $$
 
 $$
@@ -4076,11 +4076,11 @@ Calculates the loan a fixed monthly payment carries at every weekly US mortgage 
 The loan is an annuity, repaid in equal payments. The formula is as follows:
 
 $$
-\text{Affordable Loan} = \frac{P \cdot (1 - (1 + r)^{- n})}{r} \;\text{if}\; r \neq 0
+\text{Affordable Loan} = \frac{P \cdot \left(1 - (1 + r)^{-n}\right)}{r} \quad \text{if } r \neq 0
 $$
 
 $$
-\text{Affordable Loan} = P \cdot n \;\text{if}\; r = 0
+\text{Affordable Loan} = P \cdot n \quad \text{if } r = 0
 $$
 
 $$
@@ -4161,19 +4161,19 @@ Calculates the amortization schedule of a new 30-year fixed-rate mortgage at the
 The formula is as follows:
 
 $$
-\operatorname{Interest}(k) = \operatorname{Balance}(k - 1) \cdot r
+\text{Interest}(k) = \text{Balance}(k - 1) \cdot r
 $$
 
 $$
-\operatorname{Principal}(k) = \text{Payment} - \operatorname{Interest}(k)
+\text{Principal}(k) = \text{Payment} - \text{Interest}(k)
 $$
 
 $$
-\operatorname{Balance}(k) = \operatorname{Balance}(k - 1) - \operatorname{Principal}(k)
+\text{Balance}(k) = \text{Balance}(k - 1) - \text{Principal}(k)
 $$
 
 $$
-\operatorname{Balance}(0) = L
+\text{Balance}(0) = L
 $$
 
 Where L is the principal, r = Rate / payments per year the rate per payment and Payment the annuity payment of `get_loan_payment`. US mortgage rates are quoted as a nominal annual rate compounded monthly. The rate is the weekly average 30-year fixed rate of Freddie Mac's Primary Mortgage Market Survey on the date (the last survey on or before it), from FRED when a FRED API key is set and from Freddie Mac otherwise. For a rate of your own, use `loan_model.get_amortization_schedule`.
@@ -4298,7 +4298,7 @@ $$
 $$
 
 $$
-\text{Price} + \text{Accrued Interest} = \operatorname{sum}\left(i = 1 \ldots n,\; \frac{C}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{i}}}\right) + \frac{100}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{n}}}
+\text{Price} + \text{Accrued Interest} = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{i}}} + \frac{100}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{n}}}
 $$
 
 $$
@@ -4306,7 +4306,7 @@ $$
 $$
 
 $$
-G \;\text{Spread} = y - \text{Treasury Par Yield}(T)
+\text{G Spread} = y - \text{Treasury Par Yield}(T)
 $$
 
 The price is a clean price per 100 of par. The second line is solved for the yield to maturity y (see `get_yield_to_maturity`), with $$C = 100 \cdot \text{Coupon} / 2$$ the half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years; the Macaulay Duration is that of `get_duration`, and the G Spread (G-Spread) is taken over the Treasury par yield at the bond's maturity T on the bond's Price Date.
@@ -4415,7 +4415,7 @@ Compares the credit spreads of bond issuers at the same maturities: the G-Spread
 The formula is as follows:
 
 $$
-\operatorname{Spread}(T) = s(a) + \frac{(s(b) - s(a)) \cdot (T - a)}{b - a}
+\text{Spread}(T) = s(a) + \frac{(s(b) - s(a)) \cdot (T - a)}{b - a}
 $$
 
 for each issuer, where a and b are the years to maturity of the issuer's bonds closest below and above T and s their G-Spreads (see `get_bond_universe`). Bonds of the same maturity count with their average spread, and a maturity outside the range of the issuer's bonds has no spread, as a spread curve is not extrapolated.
@@ -4489,7 +4489,7 @@ Where the Treasury par yield curve gives one yield per constant maturity, this l
 The formula is as follows:
 
 $$
-\text{Price} + \text{Accrued Interest} = \operatorname{sum}\left(i = 1 \ldots n,\; \frac{C}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{i}}}\right) + \frac{100}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{n}}}
+\text{Price} + \text{Accrued Interest} = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{i}}} + \frac{100}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{n}}}
 $$
 
 $$
@@ -4591,11 +4591,11 @@ The curve minimizes the weighted squared differences between the bonds' prices a
 The formula is as follows:
 
 $$
-\text{Objective} = \operatorname{sum}(i = 1 \ldots N,\; w_{i} \cdot (\text{Model Price}_{i} - P_{i})^{2})
+\text{Objective} = \sum_{i=1}^{N} w_{i} \cdot (\text{Model Price}_{i} - P_{i})^{2}
 $$
 
 $$
-\text{Model Price}_{i} = \operatorname{sum}(\text{CF}_{i,k} \cdot d(t_{i,k}))
+\text{Model Price}_{i} = \sum \left(\text{CF}_{i,k} \cdot d(t_{i,k})\right)
 $$
 
 $$
@@ -4696,15 +4696,15 @@ $$
 $$
 
 $$
-\text{Accrued Interest} = \operatorname{sum}\left(\frac{100 \cdot \max(r_{j} + s,\; 0)}{360}\right)
+\text{Accrued Interest} = \sum \left(\frac{100 \cdot \max\left(r_{j} + s, 0\right)}{360}\right)
 $$
 
 $$
-\text{Price} + \text{Accrued Interest} = \operatorname{sum}\left(i = 1 \ldots n,\; \frac{A_{i}}{\operatorname{prod}\left(k = 1 \ldots i,\; 1 + \frac{(r + m) \cdot (T_{k} - T_{k-1})}{360}\right)}\right)
+\text{Price} + \text{Accrued Interest} = \sum_{i=1}^{n} \frac{A_{i}}{\prod_{k=1}^{i} \left(1 + \frac{(r + m) \cdot (T_{k} - T_{k-1})}{360}\right)}
 $$
 
 $$
-A_{i} = \frac{100 \cdot \max(r + s,\; 0)}{360} \cdot (T_{i} - T_{i-1})
+A_{i} = \frac{100 \cdot \max\left(r + s, 0\right)}{360} \cdot (T_{i} - T_{i-1})
 $$
 
 $$
@@ -4815,7 +4815,7 @@ $$
 $$
 
 $$
-\text{Price} + \text{Accrued Interest} = \operatorname{sum}\left(i = 1 \ldots n,\; \frac{C}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{i}}}\right) + \frac{100}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{n}}}
+\text{Price} + \text{Accrued Interest} = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{i}}} + \frac{100}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{n}}}
 $$
 
 $$
@@ -4903,7 +4903,7 @@ Calculates the forward price of every US Treasury bill, note and bond: the price
 The formula is as follows:
 
 $$
-\text{Forward Price} = (P + \text{AI}_{0}) \cdot \left(1 + \frac{r \cdot d}{360}\right) - \operatorname{sum}\left(c_{k} \cdot \left(1 + \frac{r \cdot (d - d_{k})}{360}\right)\right) - \text{AI}_{T}
+\text{Forward Price} = (P + \text{AI}_{0}) \cdot \left(1 + \frac{r \cdot d}{360}\right) - \sum \left(c_{k} \cdot \left(1 + \frac{r \cdot (d - d_{k})}{360}\right)\right) - \text{AI}_{T}
 $$
 
 $$
@@ -5000,31 +5000,31 @@ $$
 $$
 
 $$
-\text{where}\;\; a = \frac{1}{1.03^{\frac{v}{6}}}
+\text{where}\;\; a = \frac{1}{1.03^{v/6}}
 $$
 
 $$
-\text{where}\;\; b = \frac{\frac{c}{2} \cdot (6 - v)}{6}
+\text{where}\;\; b = \frac{\left(\frac{c}{2}\right) \cdot (6 - v)}{6}
 $$
 
 $$
-\text{where}\;\; C = \frac{1}{1.03^{2 \cdot n}} \;\text{if}\; z < 7
+\text{where}\;\; C = \frac{1}{1.03^{2 \cdot n}} \quad \text{if } z < 7
 $$
 
 $$
-\text{where}\;\; C = \frac{1}{1.03^{2 \cdot n + 1}} \;\text{if}\; z \geq 7
+\text{where}\;\; C = \frac{1}{1.03^{2 \cdot n + 1}} \quad \text{if } z \geq 7
 $$
 
 $$
-\text{where}\;\; d = \frac{c}{0.06} \cdot (1 - C)
+\text{where}\;\; d = \left(\frac{c}{0.06}\right) \cdot (1 - C)
 $$
 
 $$
-\text{where}\;\; v = z \;\text{if}\; z < 7
+\text{where}\;\; v = z \quad \text{if } z < 7
 $$
 
 $$
-\text{where}\;\; v = z - 6 \;\text{if}\; z \geq 7
+\text{where}\;\; v = z - 6 \quad \text{if } z \geq 7
 $$
 
 $$
@@ -5044,7 +5044,7 @@ $$
 $$
 
 $$
-\text{Implied Repo Rate} = \frac{F \cdot \text{CF} + \text{AI}_{T} + \operatorname{sum}(c_{k}) - (P + \text{AI}_{0})}{\frac{(P + \text{AI}_{0}) \cdot \text{Days}}{360} - \operatorname{sum}\left(\frac{c_{k} \cdot (\text{Days} - d_{k})}{360}\right)}
+\text{Implied Repo Rate} = \frac{F \cdot \text{CF} + \text{AI}_{T} + \sum c_{k} - (P + \text{AI}_{0})}{\frac{(P + \text{AI}_{0}) \cdot \text{Days}}{360} - \sum \left(\frac{c_{k} \cdot (\text{Days} - d_{k})}{360}\right)}
 $$
 
 where the conversion factor CF is the price per 1 of par at a 6% yield on the first day of the delivery month (CME Group, "Calculating U.S. Treasury Futures Conversion Factors"), rounded to four decimals, with n and z the whole years and months to maturity, and the carry is the coupon income less the repo cost to delivery (see `get_treasury_forward_prices`). Here c is the coupon, P the clean price (FedInvest), F the futures price, $$\text{AI}_{0}$$ and $$\text{AI}_{T}$$ the accrued interest on the price date and the delivery date, Days the days to the delivery date and $$c_{k}$$ the coupons paid before it, $$d_{k}$$ days from the price date. The months to maturity are rounded down to whole quarters for the 10-year (ZN), Ultra 10-year (TN), bond (ZB) and Ultra bond (UB) contracts and to whole months for the 2-year (ZT) and 5-year (ZF) ones. Rates are simple interest on actual/360. The cheapest to deliver has the highest implied repo rate and the lowest net basis.
@@ -5579,23 +5579,23 @@ c_{i} = K \cdot \tau_{i}
 $$
 
 $$
-\operatorname{sum}(i = 1 \ldots n,\; c_{i} \cdot P(T,\; T_{i},\; x_{\text{star}})) = 1
+\sum_{i=1}^{n} c_{i} \cdot P(T, T_{i}, x_{\text{star}}) = 1
 $$
 
 $$
-X_{i} = P(T,\; T_{i},\; x_{\text{star}})
+X_{i} = P(T, T_{i}, x_{\text{star}})
 $$
 
 $$
-\text{Payer Swaption} = \operatorname{sum}(c_{i} \cdot \operatorname{ZBP}(T,\; T_{i},\; X_{i}))
+\text{Payer Swaption} = \sum \left(c_{i} \cdot \text{ZBP}(T, T_{i}, X_{i})\right)
 $$
 
 $$
-\text{Receiver Swaption} = \operatorname{sum}(c_{i} \cdot \operatorname{ZBC}(T,\; T_{i},\; X_{i}))
+\text{Receiver Swaption} = \sum \left(c_{i} \cdot \text{ZBC}(T, T_{i}, X_{i})\right)
 $$
 
 $$
-\text{Option} = \max(E(\text{Option Next}) \cdot \exp(- r \cdot \Delta t),\; \text{Exercise Value})
+\text{Option} = \max\left(\mathbb{E}\left[\text{Option Next}\right] \cdot \exp\left(-r \cdot \Delta t\right), \text{Exercise Value}\right)
 $$
 
 $$
@@ -5692,7 +5692,7 @@ On a single curve, which both projects the floating rate and discounts, a floati
 The formula is as follows:
 
 $$
-\text{Annuity} = \operatorname{sum}(i = 1 \ldots n,\; \tau_{i} \cdot P(t_{i}))
+\text{Annuity} = \sum_{i=1}^{n} \tau_{i} \cdot P(t_{i})
 $$
 
 $$
@@ -5867,11 +5867,11 @@ In a par asset swap the investor pays par for the bond and the swap together, an
 The formula is as follows:
 
 $$
-\text{Curve Price} = 100 \cdot \left(\operatorname{sum}\left(\frac{c}{2} \cdot P(t_{i})\right) + P(t_{n})\right)
+\text{Curve Price} = 100 \cdot \left(\sum \left(\frac{c}{2} \cdot P(t_{i})\right) + P(t_{n})\right)
 $$
 
 $$
-\text{Annuity} = \operatorname{sum}(\delta_{j} \cdot P(s_{j}))
+\text{Annuity} = \sum \left(\delta_{j} \cdot P(s_{j})\right)
 $$
 
 $$
@@ -5960,7 +5960,7 @@ Calculates the I-spread (interpolated spread) of US dollar corporate bonds: the 
 The formula is as follows:
 
 $$
-\text{I-Spread} = \text{Yield to Maturity} - \text{Swap Rate}(T)
+I - \text{Spread} = \text{Yield to Maturity} - \text{Swap Rate}(T)
 $$
 
 where the Yield to Maturity is that of `get_bond_universe` (a nominal annual rate compounded twice a year) and Swap Rate(T) the par swap rate of `get_swap_rate` for the bond's years to maturity T on the 30/360 Bond Basis, with semi-annual fixed payments so that both rates are compounded alike (a short first period when T is not a whole number of half years). The swap rate is priced on the annually compounded US dollar zero curve of the bond's Price Date.

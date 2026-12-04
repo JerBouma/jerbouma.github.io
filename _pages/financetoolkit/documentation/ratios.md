@@ -551,7 +551,7 @@ The days sales in inventory ratio (DSI) is calculated by dividing the average in
 The formula is as follows:
 
 $$
-\text{Days Sales in Inventory Ratio} = \frac{\text{Average Inventory}}{\text{Cost of Goods Sold}} \cdot \text{Days}
+\text{Days Sales in Inventory Ratio} = \left(\frac{\text{Average Inventory}}{\text{Cost of Goods Sold}}\right) \cdot \text{Days}
 $$
 
 The averages are those of the opening and closing balance of the period; with `trailing`, the flows are summed over the `trailing` periods and the balances averaged over the `trailing` + 1 period ends that open and close them.
@@ -638,7 +638,7 @@ The days of sales outstanding (DSO) ratio is calculated by dividing the average 
 The formula is as follows:
 
 $$
-\text{Days of Sales Outstanding Ratio} = \frac{\text{Average Accounts Receivable}}{\text{Revenue}} \cdot \text{Days}
+\text{Days of Sales Outstanding Ratio} = \left(\frac{\text{Average Accounts Receivable}}{\text{Revenue}}\right) \cdot \text{Days}
 $$
 
 The averages are those of the opening and closing balance of the period; with `trailing`, the flows are summed over the `trailing` periods and the balances averaged over the `trailing` + 1 period ends that open and close them.
@@ -892,7 +892,7 @@ The days payables outstanding (DPO) ratio is used to assess how efficiently a co
 The formula is as follows:
 
 $$
-\text{Days Payables Outstanding} = \frac{\text{Average Accounts Payable}}{\text{Cost of Goods Sold}} \cdot \text{Days}
+\text{Days Payables Outstanding} = \left(\frac{\text{Average Accounts Payable}}{\text{Cost of Goods Sold}}\right) \cdot \text{Days}
 $$
 
 The averages are those of the opening and closing balance of the period; with `trailing`, the flows are summed over the `trailing` periods and the balances averaged over the `trailing` + 1 period ends that open and close them.
@@ -1591,7 +1591,7 @@ $$
 In the formulas below, RD are the research and development expenses and RD(t-k) those k years earlier. The formula for the R&D capital to assets of Li (2011) is as follows:
 
 $$
-\text{RD Capital} = \text{RD} + 0.8 \cdot \operatorname{RD}(t-1) + 0.6 \cdot \operatorname{RD}(t-2) + 0.4 \cdot \operatorname{RD}(t-3) + 0.2 \cdot \operatorname{RD}(t-4)
+\text{RD Capital} = \text{RD} + 0.8 \cdot \text{RD}_{t-1} + 0.6 \cdot \text{RD}_{t-2} + 0.4 \cdot \text{RD}_{t-3} + 0.2 \cdot \text{RD}_{t-4}
 $$
 
 $$
@@ -1605,19 +1605,19 @@ $$
 $$
 
 $$
-\text{RD Growth} = \frac{\text{RD}}{\operatorname{RD}(t-1)} - 1
+\text{RD Growth} = \frac{\text{RD}}{\text{RD}_{t-1}} - 1
 $$
 
 $$
-\text{RD to Assets Growth} = \frac{\text{RD to Assets}}{\text{RD to Assets}(t-1)} - 1
+\text{RD to Assets Growth} = \frac{\text{RD to Assets}}{\text{RD to Assets}_{t-1}} - 1
 $$
 
 $$
-\text{RD Surprise} = 1 \;\text{if} \;\min\left(\frac{\text{RD}}{\text{Revenue}},\; \text{RD to Assets},\; \text{RD Growth},\; \text{RD to Assets Growth}\right) > 0.05
+\text{RD Surprise} = 1 \quad \text{if } \min\left(\frac{\text{RD}}{\text{Revenue}}, \text{RD to Assets}, \text{RD Growth}, \text{RD to Assets Growth}\right) > 0.05
 $$
 
 $$
-\text{RD Surprise} = 0 \;\text{if} \;\min\left(\frac{\text{RD}}{\text{Revenue}},\; \text{RD to Assets},\; \text{RD Growth},\; \text{RD to Assets Growth}\right) \leq 0.05
+\text{RD Surprise} = 0 \quad \text{if } \min\left(\frac{\text{RD}}{\text{Revenue}}, \text{RD to Assets}, \text{RD Growth}, \text{RD to Assets Growth}\right) \leq 0.05
 $$
 
 A ratio with a denominator of zero or less does not exceed the threshold.
@@ -2036,7 +2036,7 @@ Capex intensity shows how capital-heavy a business is: utilities, telecoms, semi
 The formula is as follows:
 
 $$
-\text{Capex Intensity} = \frac{\operatorname{abs}(\text{Capital Expenditure})}{\text{Revenue}}
+\text{Capex Intensity} = \frac{\left\lvert \text{Capital Expenditure}\right\rvert}{\text{Revenue}}
 $$
 
 Capital expenditure is reported as a negative cash outflow, so its magnitude is used. A revenue of zero or less gives NaN.
@@ -2113,7 +2113,7 @@ Depreciation and amortization approximate the investment needed to keep the asse
 The formula is as follows:
 
 $$
-\text{Capex to Depreciation} = \frac{\operatorname{abs}(\text{Capital Expenditure})}{\text{Depreciation and Amortization}}
+\text{Capex to Depreciation} = \frac{\left\lvert \text{Capital Expenditure}\right\rvert}{\text{Depreciation and Amortization}}
 $$
 
 Capital expenditure is reported as a negative cash outflow, so its magnitude is used. Depreciation and amortization of zero or less gives NaN.
@@ -2198,7 +2198,7 @@ What is not reinvested is the free cash flow, so one minus this ratio is the fre
 The formula is as follows:
 
 $$
-\text{Capex to Operating Cash Flow} = \frac{\operatorname{abs}(\text{Capital Expenditure})}{\text{Cash Flow from Operations}}
+\text{Capex to Operating Cash Flow} = \frac{\left\lvert \text{Capital Expenditure}\right\rvert}{\text{Cash Flow from Operations}}
 $$
 
 Capital expenditure is reported as a negative cash outflow, so its magnitude is used. A cash flow from operations of zero or less gives NaN. It is the inverse of the capital expenditure coverage ratio (get_capex_coverage_ratio).
@@ -2528,7 +2528,7 @@ Depreciation and amortization approximate the investment needed to keep the asse
 The formula is as follows:
 
 $$
-\text{Net Capital Expenditure} = \operatorname{abs}(\text{Capital Expenditure}) - \text{Depreciation and Amortization}
+\text{Net Capital Expenditure} = \left\lvert \text{Capital Expenditure}\right\rvert - \text{Depreciation and Amortization}
 $$
 
 Capital expenditure is reported as a negative cash outflow, so its magnitude is used.
@@ -2794,11 +2794,11 @@ CE is the capital expenditure over revenue and CE(t-k) its value k years earlier
 The formula is as follows:
 
 $$
-\text{CE} = \frac{\operatorname{abs}(\text{Capital Expenditure})}{\text{Revenue}}
+\text{CE} = \frac{\left\lvert \text{Capital Expenditure}\right\rvert}{\text{Revenue}}
 $$
 
 $$
-\text{Abnormal Capital Investment} = \frac{\text{CE}}{\frac{\operatorname{CE}(t-1) + \operatorname{CE}(t-2) + \operatorname{CE}(t-3)}{3}} - 1
+\text{Abnormal Capital Investment} = \frac{\text{CE}}{\frac{\text{CE}_{t-1} + \text{CE}_{t-2} + \text{CE}_{t-3}}{3}} - 1
 $$
 
 **Also known as:** abnormal capital expenditure, abnormal investment, CI.
@@ -2882,7 +2882,7 @@ Companies that invest more earn lower returns, as a lower cost of capital makes 
 The formula is as follows:
 
 $$
-\text{Investment to Assets} = \frac{\text{Delta PPE} + \text{Delta Inventory}}{\text{Beginning Total Assets}}
+\text{Investment to Assets} = \frac{\Delta\text{PPE} + \Delta\text{Inventory}}{\text{Beginning Total Assets}}
 $$
 
 PPE is the property, plant and equipment and Delta the change over a year (four quarters with quarterly data); the beginning total assets are those a year earlier.
@@ -2890,7 +2890,7 @@ PPE is the property, plant and equipment and Delta the change over a year (four 
 The formula for the inventory investment of Thomas and Zhang (2002) is as follows:
 
 $$
-\text{Inventory Investment} = \frac{\text{Delta Inventory}}{\text{Average Total Assets}}
+\text{Inventory Investment} = \frac{\Delta\text{Inventory}}{\text{Average Total Assets}}
 $$
 
 The average total assets are those at the start and the end of the year. Thomas and Zhang find that the inventory changes drive most of the accrual anomaly: companies that build up inventory earn lower returns afterwards. Thomas, J. K. and H. Zhang (2002). "Inventory Changes and Future Returns." Review of Accounting Studies, 7(2-3), 163-187.
@@ -2980,7 +2980,7 @@ Mauboussin and Callahan argue that capital allocation is the most important job 
 The formula is as follows:
 
 $$
-\text{Capital Expenditure} = \operatorname{abs}(\text{Capital Expenditure})
+\text{Capital Expenditure} = \left\lvert \text{Capital Expenditure}\right\rvert
 $$
 
 $$
@@ -2988,23 +2988,23 @@ $$
 $$
 
 $$
-\text{Acquisitions} = \max(- \text{Acquisitions},\; 0)
+\text{Acquisitions} = \max\left(-\text{Acquisitions}, 0\right)
 $$
 
 $$
-\text{Working Capital} = \max(- \text{Change in Working Capital},\; 0)
+\text{Working Capital} = \max\left(-\text{Change in Working Capital}, 0\right)
 $$
 
 $$
-\text{Dividends} = \operatorname{abs}(\text{Dividends Paid})
+\text{Dividends} = \left\lvert \text{Dividends Paid}\right\rvert
 $$
 
 $$
-\text{Share Repurchases} = \operatorname{abs}(\text{Common Stock Repurchased})
+\text{Share Repurchases} = \left\lvert \text{Common Stock Repurchased}\right\rvert
 $$
 
 $$
-\text{Share}_{i} = \frac{\text{Use}_{i}}{\operatorname{sum}(j = 1 \ldots 6,\; \text{Use}_{j})}
+\text{Share}_{i} = \frac{\text{Use}_{i}}{\sum_{j=1}^{6} \text{Use}_{j}}
 $$
 
 With `relative`, each of the six uses ($$\text{Use}_{i}$$) is returned as its share of their sum (Share_i). The cash flow statement reports the outflows as negatives. Research and development is expensed, so it comes from the income statement. Acquisitions are net of disposals as reported and the change in working capital is a net figure, so a net inflow (a divestiture or a release of working capital) is a source of capital rather than a use and counts as zero, as does an item the company does not report. The repurchases are gross: shares issued to employees are a source, not a smaller use.
@@ -3186,7 +3186,7 @@ $$
 The formula for the average age is as follows:
 
 $$
-\text{Average Age} = \frac{\operatorname{abs}(\text{Accumulated Depreciation})}{\text{Depreciation and Amortization}}
+\text{Average Age} = \frac{\left\lvert \text{Accumulated Depreciation}\right\rvert}{\text{Depreciation and Amortization}}
 $$
 
 The formula for the useful life is as follows:
@@ -3377,11 +3377,11 @@ Lev and Thiagarajan collected the signals analysts use to judge the quality of e
 The formula is as follows:
 
 $$
-\text{Expected}\; X = \frac{X(t-1) + X(t-2)}{2}
+\text{Expected X} = \frac{X_{t-1} + X_{t-2}}{2}
 $$
 
 $$
-\text{Change}\; X = \frac{X - \text{Expected}\; X}{\text{Expected}\; X}
+\text{Change X} = \frac{X - \text{Expected X}}{\text{Expected X}}
 $$
 
 $$
@@ -3401,7 +3401,7 @@ $$
 $$
 
 $$
-\text{Effective Tax Rate} = \frac{\left(\frac{\operatorname{ETR}(t-1) + \operatorname{ETR}(t-2) + \operatorname{ETR}(t-3)}{3} - \text{ETR}\right) \cdot (\text{EPS} - \operatorname{EPS}(t-1))}{\operatorname{Price}(t-1)}
+\text{Effective Tax Rate} = \frac{\left(\frac{\text{ETR}_{t-1} + \text{ETR}_{t-2} + \text{ETR}_{t-3}}{3} - \text{ETR}\right) \cdot (\text{EPS} - \text{EPS}_{t-1})}{\text{Price}_{t-1}}
 $$
 
 $$
@@ -6816,7 +6816,7 @@ Ball et al. show that cash-based operating profitability predicts stock returns 
 The formula is as follows:
 
 $$
-\text{Cash Based Operating Profitability} = \frac{\text{Revenue} - \text{Cost of Goods Sold} - \text{SGA Expenses} - \text{Delta Receivables} - \text{Delta Inventory} - \text{Delta Prepaids} + \text{Delta Deferred Revenue} + \text{Delta Accounts Payable} + \text{Delta Accrued Expenses}}{\text{Beginning Total Assets}}
+\text{Cash Based Operating Profitability} = \frac{\text{Revenue} - \text{Cost of Goods Sold} - \text{SGA Expenses} - \Delta\text{Receivables} - \Delta\text{Inventory} - \Delta\text{Prepaids} + \Delta\text{Deferred Revenue} + \Delta\text{Accounts Payable} + \Delta\text{Accrued Expenses}}{\text{Beginning Total Assets}}
 $$
 
 SGA Expenses are the selling, general and administrative expenses and Delta the change of a balance. The selling, general and administrative expenses are without research and development (Compustat XSGA - XRD in the paper), the receivables are the total (trade and other) receivables and the deferred revenue the current and non-current deferred revenue. Each change is that of the balance over the window of the flows (a year with annual data, the year before the quarter with quarterly data), and the total assets are those at the start of the window: the end of the year before with annual data, the quarter four quarters back with quarterly data. Ball et al. (2016) scale by these lagged total assets, unlike the end-of-year assets of Ball et al. (2015) and Novy-Marx (2013); Chen and Zimmermann note this in their replication and Wang (2020) defines the measure on lagged total assets as well. It is an annual measure, so with quarterly data the flows are those of the trailing twelve months by default.
@@ -7143,7 +7143,7 @@ Sloan (1996) scaled the accruals by total assets, which mostly sorts companies b
 The formula is as follows:
 
 $$
-\text{Percent Accruals} = \frac{\text{Net Income} - \text{Cash Flow from Operations}}{\operatorname{abs}(\text{Net Income})}
+\text{Percent Accruals} = \frac{\text{Net Income} - \text{Cash Flow from Operations}}{\left\lvert \text{Net Income}\right\rvert}
 $$
 
 The paper takes the income before extraordinary items, which is the net income here. A net income of zero gives NaN. It is an annual measure, so with quarterly data the flows are those of the trailing twelve months by default.
@@ -7317,7 +7317,7 @@ A rising tax expense signals a rise in the taxable income, which is harder to ma
 The formula is as follows:
 
 $$
-\text{Tax Expense Surprise} = \frac{\text{Income Tax Expense} - \text{Income Tax Expense}(t-1)}{\text{Total Assets}(t-1)}
+\text{Tax Expense Surprise} = \frac{\text{Income Tax Expense} - \text{Income Tax Expense}_{t-1}}{\text{Total Assets}_{t-1}}
 $$
 
 Income Tax Expense(t-1) and Total Assets(t-1) are those of a year earlier. Thomas and Zhang use quarterly data, comparing a quarter with the same quarter a year earlier; with annual data the years are compared. Total assets of zero or less give NaN.
@@ -7395,13 +7395,13 @@ Under clean surplus accounting the book equity grows by the net income less the 
 The formula is as follows:
 
 $$
-\text{Dirty Surplus} = \frac{\text{Delta Total Shareholder Equity} - (\text{Net Income} - \operatorname{abs}(\text{Dividends Paid}) + \text{Common Stock Issued} - \operatorname{abs}(\text{Common Stock Repurchased}))}{\text{Total Shareholder Equity}(t-1)}
+\text{Dirty Surplus} = \frac{\Delta\text{Total Shareholder Equity} - \left(\text{Net Income} - \left\lvert \text{Dividends Paid}\right\rvert + \text{Common Stock Issued} - \left\lvert \text{Common Stock Repurchased}\right\rvert\right)}{\text{Total Shareholder Equity}_{t-1}}
 $$
 
 The formula for the other comprehensive income is as follows:
 
 $$
-\text{Other Comprehensive Income} = \frac{\text{Delta Accumulated Other Comprehensive Income}}{\text{Total Shareholder Equity}(t-1)}
+\text{Other Comprehensive Income} = \frac{\Delta\text{Accumulated Other Comprehensive Income}}{\text{Total Shareholder Equity}_{t-1}}
 $$
 
 Delta is the change over a year (four quarters with quarterly data), with the flows of that year, and Total Shareholder Equity(t-1) the equity a year earlier. A book equity of zero or less gives NaN.
@@ -8440,13 +8440,13 @@ The capex coverage ratio evaluates a company's ability to fund its capital expen
 The formula is as follows:
 
 $$
-\text{Capital Expenditure Coverage Ratio} = \frac{\text{Cash Flow from Operations}}{\operatorname{abs}(\text{Capital Expenditure})}
+\text{Capital Expenditure Coverage Ratio} = \frac{\text{Cash Flow from Operations}}{\left\lvert \text{Capital Expenditure}\right\rvert}
 $$
 
 The formula for the reinvestment ratio of the CFA Institute is as follows:
 
 $$
-\text{Reinvestment Ratio} = \frac{\text{Cash Flow from Operations}}{\operatorname{abs}(\text{Capital Expenditure}) + \max(- \text{Acquisitions},\; 0)}
+\text{Reinvestment Ratio} = \frac{\text{Cash Flow from Operations}}{\left\lvert \text{Capital Expenditure}\right\rvert + \max\left(-\text{Acquisitions}, 0\right)}
 $$
 
 The reinvestment ratio counts the cash paid for long-term assets, bought one by one or as businesses, so a company that grows through acquisitions does not look self-funding (CFA Institute, International Financial Statement Analysis, chapter on cash flow ratios). Acquisitions are net of disposals as reported; a net inflow from disposals counts as zero.
@@ -8530,13 +8530,13 @@ The capex dividend coverage ratio assesses whether a company's cash flow from op
 The formula is as follows:
 
 $$
-\text{Dividend Paid and Capital Expenditure Coverage Ratio} = \frac{\text{Cash Flow from Operations}}{\operatorname{abs}(\text{Capital Expenditure}) + \operatorname{abs}(\text{Dividends Paid})}
+\text{Dividend Paid and Capital Expenditure Coverage Ratio} = \frac{\text{Cash Flow from Operations}}{\left\lvert \text{Capital Expenditure}\right\rvert + \left\lvert \text{Dividends Paid}\right\rvert}
 $$
 
 The formula for the cash dividend coverage ratio of the CFA Institute is as follows:
 
 $$
-\text{Cash Dividend Coverage Ratio} = \frac{\text{Cash Flow from Operations}}{\operatorname{abs}(\text{Dividends Paid})}
+\text{Cash Dividend Coverage Ratio} = \frac{\text{Cash Flow from Operations}}{\left\lvert \text{Dividends Paid}\right\rvert}
 $$
 
 The cash dividend coverage ratio shows how many times the operating cash flow pays the dividend, before any investment (CFA Institute, International Financial Statement Analysis, chapter on cash flow ratios, where it is the dividend payment ratio). A company that pays no dividends gives NaN.
@@ -8956,7 +8956,7 @@ Calculate the preferred dividend coverage ratio, a solvency ratio that measures 
 The formula is as follows:
 
 $$
-\text{Preferred Dividend Coverage Ratio} = \frac{\text{Net Income}}{\operatorname{abs}(\text{Preferred Dividends Paid})}
+\text{Preferred Dividend Coverage Ratio} = \frac{\text{Net Income}}{\left\lvert \text{Preferred Dividends Paid}\right\rvert}
 $$
 
 **Also known as:** preferred dividend cover.
@@ -9190,7 +9190,7 @@ Moody's uses this coverage in its rating methodologies for capital-intensive sec
 The formula is as follows:
 
 $$
-\text{EBITDA Minus Capex Interest Coverage} = \frac{\text{Operating Income} + \text{Depreciation and Amortization} - \operatorname{abs}(\text{Capital Expenditure})}{\text{Interest Expense}}
+\text{EBITDA Minus Capex Interest Coverage} = \frac{\text{Operating Income} + \text{Depreciation and Amortization} - \left\lvert \text{Capital Expenditure}\right\rvert}{\text{Interest Expense}}
 $$
 
 Capital expenditure is reported as a negative cash outflow, so its magnitude is deducted. A zero interest expense gives NaN.
@@ -9450,7 +9450,7 @@ Where FFO to debt (`get_funds_from_operations_to_debt_ratio`) measures the cash 
 The formula is as follows:
 
 $$
-\text{DCF} = \text{Cash Flow from Operations} - \operatorname{abs}(\text{Capital Expenditure}) - \operatorname{abs}(\text{Dividends Paid}) - \operatorname{abs}(\text{Common Stock Purchased})
+\text{DCF} = \text{Cash Flow from Operations} - \left\lvert \text{Capital Expenditure}\right\rvert - \left\lvert \text{Dividends Paid}\right\rvert - \left\lvert \text{Common Stock Purchased}\right\rvert
 $$
 
 $$
@@ -9535,7 +9535,7 @@ FOCF to debt is one of the supplementary ratios S&P Global Ratings uses next to 
 The formula is as follows:
 
 $$
-\text{FOCF} = \text{Cash Flow from Operations} - \operatorname{abs}(\text{Capital Expenditure})
+\text{FOCF} = \text{Cash Flow from Operations} - \left\lvert \text{Capital Expenditure}\right\rvert
 $$
 
 $$
@@ -9784,11 +9784,11 @@ Operating leverage comes from fixed operating costs: when revenue rises, the fix
 The formula is as follows:
 
 $$
-\text{Operating Income Growth} = \frac{\text{Operating Income} - \text{Operating Income}(t-1)}{\operatorname{abs}(\text{Operating Income}(t-1))}
+\text{Operating Income Growth} = \frac{\text{Operating Income} - \text{Operating Income}_{t-1}}{\left\lvert \text{Operating Income}_{t-1}\right\rvert}
 $$
 
 $$
-\text{Revenue Growth} = \frac{\text{Revenue} - \operatorname{Revenue}(t-1)}{\operatorname{abs}(\operatorname{Revenue}(t-1))}
+\text{Revenue Growth} = \frac{\text{Revenue} - \text{Revenue}_{t-1}}{\left\lvert \text{Revenue}_{t-1}\right\rvert}
 $$
 
 $$
@@ -9868,11 +9868,11 @@ Financial leverage comes from fixed financing costs, mostly interest: when opera
 The formula is as follows:
 
 $$
-\text{Net Income Growth} = \frac{\text{Net Income} - \text{Net Income}(t-1)}{\operatorname{abs}(\text{Net Income}(t-1))}
+\text{Net Income Growth} = \frac{\text{Net Income} - \text{Net Income}_{t-1}}{\left\lvert \text{Net Income}_{t-1}\right\rvert}
 $$
 
 $$
-\text{Operating Income Growth} = \frac{\text{Operating Income} - \text{Operating Income}(t-1)}{\operatorname{abs}(\text{Operating Income}(t-1))}
+\text{Operating Income Growth} = \frac{\text{Operating Income} - \text{Operating Income}_{t-1}}{\left\lvert \text{Operating Income}_{t-1}\right\rvert}
 $$
 
 $$
@@ -9954,11 +9954,11 @@ The DTL is the product of the degree of operating leverage (`get_degree_of_opera
 The formula is as follows:
 
 $$
-\text{Net Income Growth} = \frac{\text{Net Income} - \text{Net Income}(t-1)}{\operatorname{abs}(\text{Net Income}(t-1))}
+\text{Net Income Growth} = \frac{\text{Net Income} - \text{Net Income}_{t-1}}{\left\lvert \text{Net Income}_{t-1}\right\rvert}
 $$
 
 $$
-\text{Revenue Growth} = \frac{\text{Revenue} - \operatorname{Revenue}(t-1)}{\operatorname{abs}(\operatorname{Revenue}(t-1))}
+\text{Revenue Growth} = \frac{\text{Revenue} - \text{Revenue}_{t-1}}{\left\lvert \text{Revenue}_{t-1}\right\rvert}
 $$
 
 $$
@@ -10139,7 +10139,7 @@ The earnings per share (EPS) is a widely used financial metric that helps invest
 The formula is as follows:
 
 $$
-\text{Earnings per Share} = \frac{\text{Net Income} - \operatorname{abs}(\text{Preferred Dividends Paid})}{\text{Weighted Average Shares}}
+\text{Earnings per Share} = \frac{\text{Net Income} - \left\lvert \text{Preferred Dividends Paid}\right\rvert}{\text{Weighted Average Shares}}
 $$
 
 Weighted Average Shares are the diluted weighted average shares with `diluted` (the default) and the basic ones otherwise.
@@ -10392,11 +10392,11 @@ Graham and Dodd (1934) advised valuing a company on its average earnings over "n
 The formula is as follows:
 
 $$
-\text{Real EPS}(\text{t-k}) = \frac{\operatorname{EPS}(\text{t-k}) \cdot \text{CPI}}{\operatorname{CPI}(\text{t-k})}
+\text{Real EPS}_{t-k} = \frac{\text{EPS}_{t-k} \cdot \text{CPI}}{\text{CPI}_{t-k}}
 $$
 
 $$
-\text{CAPE} = \frac{\text{Share Price}}{\frac{\operatorname{sum}(k = 0 \ldots n-1,\; \text{Real EPS}(\text{t-k}))}{n}}
+\text{CAPE} = \frac{\text{Share Price}}{\frac{\sum_{k=0}^{n - 1} \text{Real EPS}_{t-k}}{n}}
 $$
 
 EPS(t-k) and CPI(t-k) are the earnings per share and the consumer price index k years earlier, CPI the index of the period and n the number of `years`. Without `inflation_adjusted`, Real EPS is the EPS itself.
@@ -11582,7 +11582,7 @@ This dividend yield ratio takes into account the (diluted) weighted average shar
 The formula is as follows:
 
 $$
-\text{Weighted Dividend Yield} = \frac{\frac{\operatorname{abs}(\text{Dividends Paid})}{\text{Weighted Average Shares}}}{\text{Share Price}}
+\text{Weighted Dividend Yield} = \frac{\frac{\left\lvert \text{Dividends Paid}\right\rvert}{\text{Weighted Average Shares}}}{\text{Share Price}}
 $$
 
 Weighted Average Shares are the diluted weighted average shares with `diluted` (the default) and the basic ones otherwise.
@@ -11665,17 +11665,17 @@ Lintner (1956) found that managers smooth dividends and raise them only when the
 The formula is as follows:
 
 $$
-\text{Dividend Growth} = \left(\frac{\text{Dividends per Share}}{\text{Dividends per Share}(\text{t-n})}\right)^{\frac{1}{n}} - 1
+\text{Dividend Growth} = \left(\frac{\text{Dividends per Share}}{\text{Dividends per Share}_{t-n}}\right)^{1/n} - 1
 $$
 
 Dividends per Share(t-n) are those n `years` earlier. The dividend streak counts the consecutive years up to the period in which the dividends per share were higher than the year before, with Dividends per Share(t-1) those of a year earlier. The formula for the dividend streak is as follows:
 
 $$
-\text{Dividend Streak} = \text{Dividend Streak}(t-1) + 1 \;\text{if Dividends per Share} > \text{Dividends per Share}(t-1)
+\text{Dividend Streak} = \text{Dividend Streak}_{t-1} + 1 \quad \text{if } \text{Dividends per Share} > \text{Dividends per Share}_{t-1}
 $$
 
 $$
-\text{Dividend Streak} = 0 \;\text{if Dividends per Share} \leq \text{Dividends per Share}(t-1)
+\text{Dividend Streak} = 0 \quad \text{if } \text{Dividends per Share} \leq \text{Dividends per Share}_{t-1}
 $$
 
 The dividends per share are those paid in the fiscal year up to each period (the trailing twelve months with quarterly data), as in get_dividend_yield, adjusted for splits. A special dividend counts too, so the year after one shows a fall. Dividends of zero or less n years earlier give a NaN growth.
@@ -12032,7 +12032,7 @@ Market cap is a point-in-time value, so the price is the close on the last tradi
 When the Toolkit analyses the tickers as a basket, a "Total" row (a column with daily values) adds up their market caps, for example to compare a group of companies with a country (see get_market_cap_to_gdp); the total of a period adds the market caps at each ticker's own fiscal period end. The total of a period is left empty when a ticker has no market cap in it, as the sum of the others would understate the basket. With the share option, each ticker is its share of that total (a decimal, the Total is 1). Market caps are summed in the currency the tickers are listed in, so a basket of tickers listed in different currencies is refused. The formula for the basket of N tickers is as follows:
 
 $$
-\text{Basket Market Capitalization} = \operatorname{sum}(i = 1 \ldots N,\; \text{Market Capitalization}_{i})
+\text{Basket Market Capitalization} = \sum_{i=1}^{N} \text{Market Capitalization}_{i}
 $$
 
 $$
@@ -12573,7 +12573,7 @@ The payout ratio is a financial metric that helps investors assess the portion o
 The formula is as follows:
 
 $$
-\text{Dividend Payout Ratio} = \frac{\operatorname{abs}(\text{Dividends Paid})}{\text{Net Income}}
+\text{Dividend Payout Ratio} = \frac{\left\lvert \text{Dividends Paid}\right\rvert}{\text{Net Income}}
 $$
 
 Dividends paid are reported as a negative cash outflow, so their magnitude is used.
@@ -12583,13 +12583,13 @@ The payout ratio shows how much room a company has to keep or raise its dividend
 The formula for the total payout ratio of Grullon and Michaely (2002) is as follows:
 
 $$
-\text{Total Payout Ratio} = \frac{\operatorname{abs}(\text{Dividends Paid}) + \operatorname{abs}(\text{Common Stock Repurchased})}{\text{Net Income}}
+\text{Total Payout Ratio} = \frac{\left\lvert \text{Dividends Paid}\right\rvert + \left\lvert \text{Common Stock Repurchased}\right\rvert}{\text{Net Income}}
 $$
 
 The formula for the net total payout ratio is as follows:
 
 $$
-\text{Net Total Payout Ratio} = \frac{\operatorname{abs}(\text{Dividends Paid}) + \operatorname{abs}(\text{Common Stock Repurchased}) - \text{Common Stock Issued}}{\text{Net Income}}
+\text{Net Total Payout Ratio} = \frac{\left\lvert \text{Dividends Paid}\right\rvert + \left\lvert \text{Common Stock Repurchased}\right\rvert - \text{Common Stock Issued}}{\text{Net Income}}
 $$
 
 Share repurchases have overtaken dividends as the main way US companies pay out cash (Grullon and Michaely, 2002), so the dividend payout ratio understates what a company returns. The net total payout ratio subtracts the shares issued, mostly to employees, as Boudoukh, Michaely, Richardson and Roberts (2007) do for the net payout yield.
@@ -13138,7 +13138,7 @@ A positive buyback yield means the company is a net repurchaser of its own stock
 The formula is as follows:
 
 $$
-\text{Buyback Yield} = - \frac{\text{Common Stock Purchased} + \text{Common Stock Issued}}{\text{Market Capitalization}}
+\text{Buyback Yield} = -\frac{\text{Common Stock Purchased} + \text{Common Stock Issued}}{\text{Market Capitalization}}
 $$
 
 The buyback yield is net of shares issued, which matters for companies that pay much of their staff in shares: their gross buybacks can be large while the net yield is small, because the buybacks mainly offset the dilution from stock-based compensation. Buybacks are more flexible than dividends and vary with the share price and the cash available, so the yield is best read over several years and added to the dividend yield (`get_shareholder_yield`).
@@ -13227,7 +13227,7 @@ The buyback yield is net of the shares issued, so the shareholder yield is the n
 The formula for the gross payout yield of Boudoukh, Michaely, Richardson and Roberts (2007) is as follows:
 
 $$
-\text{Gross Payout Yield} = \text{Dividend Yield} + \frac{\operatorname{abs}(\text{Common Stock Repurchased})}{\text{Market Capitalization}}
+\text{Gross Payout Yield} = \text{Dividend Yield} + \frac{\left\lvert \text{Common Stock Repurchased}\right\rvert}{\text{Market Capitalization}}
 $$
 
 The gross payout yield counts the repurchases without subtracting the shares issued, as the payout yield of the paper does.
@@ -13390,7 +13390,7 @@ The dividend payout ratio (`get_dividend_payout_ratio`) compares the dividends w
 The formula is as follows:
 
 $$
-\text{Free Cash Flow Payout Ratio} = \frac{\operatorname{abs}(\text{Dividends Paid})}{\text{Free Cash Flow}}
+\text{Free Cash Flow Payout Ratio} = \frac{\left\lvert \text{Dividends Paid}\right\rvert}{\text{Free Cash Flow}}
 $$
 
 Dividends are reported as a negative cash outflow, so their magnitude is used. A free cash flow of zero or less gives NaN.
@@ -13635,7 +13635,7 @@ Pontiff and Woodgate show that companies that issue shares earn lower returns ov
 The formula is as follows:
 
 $$
-\text{Net Share Issuance} = \ln\left(\frac{\text{Shares}}{\operatorname{Shares}(t-1)}\right)
+\text{Net Share Issuance} = \ln\left(\frac{\text{Shares}}{\text{Shares}_{t-1}}\right)
 $$
 
 The shares are the weighted average shares of the period, which the statements report adjusted for later stock splits, so only issuance and repurchases change them. The paper takes the shares outstanding at a date; the weighted average moves with them but spreads a change over the period it occurs in. The shares a year earlier, Shares(t-1), are those of the year before with annual data and four quarters back with quarterly data. Shares of zero or less give NaN.
@@ -14179,7 +14179,7 @@ Lakonishok, Shleifer and Vishny find that investors extrapolate past growth: com
 The formula is as follows:
 
 $$
-\text{Revenue Growth Rank} = \frac{\operatorname{sum}(k = 0 \ldots n-1,\; (n - k) \cdot \operatorname{Rank}(\text{t-k}))}{\operatorname{sum}(k = 1 \ldots n,\; k)}
+\text{Revenue Growth Rank} = \frac{\sum_{k=0}^{n - 1} (n - k) \cdot \text{Rank}_{t-k}}{\sum_{k=1}^{n} k}
 $$
 
 Rank(t-k) is the percentile rank of the revenue growth k years earlier among the companies and n the number of `years`. With $$n = 5$$ the weights are 5, 4, 3, 2 and 1 over 15. The percentile ranks run from 1 / N to 1 for N companies with a growth that year. A company without a growth in one of the years is NaN. With quarterly data the growth is that of the trailing twelve months over a year earlier, ranked every quarter.
@@ -14267,11 +14267,11 @@ $$
 The recent IPO flag is 1 when the IPO took place 6 to 36 months before the period end, so when the firm age lies between 0.5 and 3 years, and 0 otherwise. The formula for the recent IPO flag is as follows:
 
 $$
-\text{Recent IPO} = 1 \;\text{if abs}(\text{Firm Age} - 1.75) \leq 1.25
+\text{Recent IPO} = 1 \quad \text{if } \left\lvert \text{Firm Age} - 1.75\right\rvert \leq 1.25
 $$
 
 $$
-\text{Recent IPO} = 0 \;\text{if abs}(\text{Firm Age} - 1.75) > 1.25
+\text{Recent IPO} = 0 \quad \text{if } \left\lvert \text{Firm Age} - 1.75\right\rvert > 1.25
 $$
 
 The difference between the dates is in days. The IPO date is the one of the company profile; the period end is the end of the fiscal period. A period that ends before the listing, or a company without an IPO date, is NaN.
@@ -14355,23 +14355,23 @@ Paid is 1 in a month with a dividend and 0 otherwise, Paid(t-j) the same j month
 The formula is as follows:
 
 $$
-\text{Paid Before} = \operatorname{sum}(j = 1 \ldots 24,\; \operatorname{Paid}(\text{t-j}))
+\text{Paid Before} = \sum_{j=1}^{24} \text{Paid}_{t-j}
 $$
 
 $$
-\text{Initiation} = 1 \;\text{if Paid} > \text{Paid Before}
+\text{Initiation} = 1 \quad \text{if } \text{Paid} > \text{Paid Before}
 $$
 
 $$
-\text{Initiation} = 0 \;\text{if Paid} \leq \text{Paid Before}
+\text{Initiation} = 0 \quad \text{if } \text{Paid} \leq \text{Paid Before}
 $$
 
 $$
-\text{Expected Month} = 1 \;\text{if Months Since} = k
+\text{Expected Month} = 1 \quad \text{if } \text{Months Since} = k
 $$
 
 $$
-\text{Expected Month} = 0 \;\text{if Months Since} \neq k
+\text{Expected Month} = 0 \quad \text{if } \text{Months Since} \neq k
 $$
 
 $$
@@ -14379,7 +14379,7 @@ $$
 $$
 
 $$
-\text{Expected Yield} = \frac{\text{Expected Month} \cdot \text{Last Dividend}}{\operatorname{Close}(t-1)}
+\text{Expected Yield} = \frac{\text{Expected Month} \cdot \text{Last Dividend}}{\text{Close}_{t-1}}
 $$
 
 So an initiation is a dividend after none in the 24 months before, and an omission an expected month without a dividend. The dividends are those of the price data (by ex-dividend date, adjusted for splits), summed per month. A month without enough history (24 months for the initiation, two dividends for the others) is NaN, as is the yield of an expected month with a close of zero or less.
@@ -14471,27 +14471,27 @@ Here $$f_{i , t}$$ is the ratio of ticker i at the end of period t, $$R_{i , t +
 The formula is as follows:
 
 $$
-\text{IC}_{t} = \operatorname{Spearman}(f_{i,t},\; R_{i,t+h})
+\text{IC}_{t} = \text{Spearman}(f_{i,t}, R_{i,t+h})
 $$
 
 $$
-\text{Demeaned}\; R_{i,t+h} = R_{i,t+h} - \frac{\operatorname{sum}(j = 1 \ldots N,\; R_{j,t+h})}{N}
+\text{Demeaned R}_{i,t+h} = R_{i,t+h} - \frac{\sum_{j=1}^{N} R_{j,t+h}}{N}
 $$
 
 $$
-\operatorname{bar}(f_{t}) = \frac{\operatorname{sum}(j = 1 \ldots N,\; f_{j,t})}{N}
+\bar{f}_{t} = \frac{\sum_{j=1}^{N} f_{j,t}}{N}
 $$
 
 $$
-w_{i,t} = \frac{f_{i,t} - \operatorname{bar}(f_{t})}{\operatorname{sum}(j = 1 \ldots N,\; \operatorname{abs}(f_{j,t} - \operatorname{bar}(f_{t})))}
+w_{i,t} = \frac{f_{i,t} - \bar{f}_{t}}{\sum_{j=1}^{N} \left\lvert f_{j,t} - \bar{f}_{t}\right\rvert}
 $$
 
 $$
-R_{F,t} = \operatorname{sum}(i = 1 \ldots N,\; w_{i,t} \cdot R_{i,t+h})
+R_{F,t} = \sum_{i=1}^{N} w_{i,t} \cdot R_{i,t+h}
 $$
 
 $$
-R_{U,t} = \frac{\operatorname{sum}(i = 1 \ldots N,\; R_{i,t+h})}{N}
+R_{U,t} = \frac{\sum_{i=1}^{N} R_{i,t+h}}{N}
 $$
 
 $$
@@ -14499,7 +14499,7 @@ R_{F,t} = \alpha + \beta \cdot R_{U,t} + \epsilon_{t}
 $$
 
 $$
-\text{Annualized Alpha} = (1 + \alpha)^{\frac{P}{h}} - 1
+\text{Annualized Alpha} = (1 + \alpha)^{P/h} - 1
 $$
 
 $$
@@ -14507,7 +14507,7 @@ $$
 $$
 
 $$
-\text{Mean Return Per Period} = (1 + \text{Mean Return})^{\frac{1}{h}} - 1
+\text{Mean Return Per Period} = (1 + \text{Mean Return})^{1/h} - 1
 $$
 
 $$
@@ -14671,11 +14671,11 @@ w_{i,t} = \frac{1}{N_{q,t}}
 $$
 
 $$
-w_{i,t} = \frac{\text{ME}_{i,t-1}}{\operatorname{sum}(j = 1 \ldots N_{q,t},\; \text{ME}_{j,t-1})}
+w_{i,t} = \frac{\text{ME}_{i,t-1}}{\sum_{j=1}^{N_{q,t}} \text{ME}_{j,t-1}}
 $$
 
 $$
-R_{q,t} = \operatorname{sum}(i = 1 \ldots N_{q,t},\; w_{i,t} \cdot R_{i,t})
+R_{q,t} = \sum_{i=1}^{N_{q,t}} w_{i,t} \cdot R_{i,t}
 $$
 
 $$
@@ -14683,11 +14683,11 @@ $$
 $$
 
 $$
-S = \gamma_{0} + 2 \cdot \operatorname{sum}\left(l = 1 \ldots L,\; \left(1 - \frac{l}{L + 1}\right) \cdot \gamma_{l}\right)
+S = \gamma_{0} + 2 \cdot \sum_{l=1}^{L} \left(1 - \frac{l}{L + 1}\right) \cdot \gamma_{l}
 $$
 
 $$
-T \;\text{Statistic} = \frac{\text{Mean Return}}{\sqrt{\frac{S}{T}}}
+\text{T Statistic} = \frac{\text{Mean Return}}{\sqrt{\frac{S}{T}}}
 $$
 
 $$
@@ -14695,19 +14695,19 @@ $$
 $$
 
 $$
-\Delta_{k} = \operatorname{mean}(R_{k+1}) - \operatorname{mean}(R_{k})
+\Delta_{k} = \operatorname{mean}\left(R_{k+1}\right) - \operatorname{mean}\left(R_{k}\right)
 $$
 
 $$
-J = \min(\Delta_{k})
+J = \min\left(\Delta_{k}\right)
 $$
 
 $$
-\text{Drifted}\; \text{Weight}_{i,t-1} = \frac{w_{i,t-1} \cdot (1 + R_{i,t-1})}{\operatorname{sum}(j = 1 \ldots N,\; w_{j,t-1} \cdot (1 + R_{j,t-1}))}
+\text{Drifted Weight}_{i,t-1} = \frac{w_{i,t-1} \cdot (1 + R_{i,t-1})}{\sum_{j=1}^{N} w_{j,t-1} \cdot (1 + R_{j,t-1})}
 $$
 
 $$
-\text{Turnover}_{q,t} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \operatorname{abs}(w_{i,t} - \text{Drifted}\; \text{Weight}_{i,t-1}))}{2}
+\text{Turnover}_{q,t} = \frac{\sum_{i=1}^{N} \left\lvert w_{i,t} - \text{Drifted Weight}_{i,t-1}\right\rvert}{2}
 $$
 
 The first weight is the equal weight and the second the value weight. S is the Newey-West long-run variance of a return series with Bartlett weights over L lags (the Newey and West, 1994, rule), $$\gamma_{l}$$ its autocovariance at lag l, T the number of periods and P the periods per year. J is the monotonic relation test of Patton and Timmermann: the minimum runs over the neighbouring quantiles k from 1 to n - 1, $$R_{k}$$ are the returns of quantile k and the p-value comes from a stationary bootstrap. The turnover compares the weights with the previous weights drifted by the returns, with the sums over the N tickers in quantile q in period t or t - 1.

@@ -251,7 +251,7 @@ The Beta of each period is estimated from the daily returns over the `beta_windo
 Three measures put the Residual in context. The Residual Value is the Residual in money: the market value the asset's own move added or took away, the Residual times the market capitalization at the close before the period. The Residual Percentile and the Residual Largest Since measure the Residual against the earlier residuals, as `get_move_significance` does for the return itself: the Percentile is the share of the earlier residuals that were smaller in size and Largest Since the date of the last residual at least as large in the same direction ("the largest stock-specific fall since"), so the whole history counts without returning it. The formula for these measures is as follows:
 
 $$
-\text{Residual Value} = \text{Residual} \cdot \text{Market Cap}(t-1)
+\text{Residual Value} = \text{Residual} \cdot \text{Market Cap}_{t-1}
 $$
 
 $$
@@ -450,7 +450,7 @@ $$
 $$
 
 $$
-\text{Factor Asset Correlation} = \operatorname{corr}(\text{Excess Return},\; \text{Factor Return})
+\text{Factor Asset Correlation} = \operatorname{corr}\left(\text{Excess Return}, \text{Factor Return}\right)
 $$
 
 Where RF is the daily risk free rate of the Fama and French dataset, corr the Pearson correlation and the factor returns the daily Fama and French 5 Factor returns, all within each period (such as each year).
@@ -531,7 +531,7 @@ Optionally, it is also possible to see the correlation between the risk-free rat
 The formula is as follows:
 
 $$
-\text{Factor Correlation} = \operatorname{corr}(\text{Factor}\; A \;\text{Return},\; \text{Factor}\; B \;\text{Return})
+\text{Factor Correlation} = \operatorname{corr}\left(\text{Factor A Return}, \text{Factor B Return}\right)
 $$
 
 Where corr is the Pearson correlation of the daily Fama and French 5 Factor returns within each period (such as each year).
@@ -758,31 +758,31 @@ Each ticker's daily excess return is regressed on the factors, as in `get_fama_a
 The formula is as follows:
 
 $$
-r_{i,t} - \text{RF}_{t} = \alpha_{i} + \beta_{i}' \cdot f_{t} + \epsilon_{i,t}
+r_{i,t} - \text{RF}_{t} = \alpha_{i} + \beta'_{i} \cdot f_{t} + \epsilon_{i,t}
 $$
 
 $$
-\operatorname{hat}(\Sigma) = \frac{\operatorname{hat}(\epsilon)' \cdot \operatorname{hat}(\epsilon)}{T}
+\hat{\Sigma} = \frac{\hat{\epsilon}' \cdot \hat{\epsilon}}{T}
 $$
 
 $$
-\operatorname{hat}(\Omega) = \frac{\operatorname{sum}(t = 1 \ldots T,\; d_{t} \cdot d_{t}')}{T}
+\hat{\Omega} = \frac{\sum_{t=1}^{T} d_{t} \cdot d'_{t}}{T}
 $$
 
 $$
-\text{where}\;\; d_{t} = f_{t} - \operatorname{bar}(f)
+\text{where}\;\; d_{t} = f_{t} - \bar{f}
 $$
 
 $$
-\text{GRS} = \frac{\frac{T - N - L}{N} \cdot \operatorname{hat}(\alpha)' \cdot \operatorname{hat}(\Sigma)^{- 1} \cdot \operatorname{hat}(\alpha)}{1 + \operatorname{bar}(f)' \cdot \operatorname{hat}(\Omega)^{- 1} \cdot \operatorname{bar}(f)}
+\text{GRS} = \frac{\frac{T - N - L}{N} \cdot \hat{\alpha}' \cdot \hat{\Sigma}^{-1} \cdot \hat{\alpha}}{1 + \bar{f}' \cdot \hat{\Omega}^{-1} \cdot \bar{f}}
 $$
 
 $$
-\operatorname{hat}(\theta_{p})^{2} = \operatorname{bar}(f)' \cdot \operatorname{hat}(\Omega)^{- 1} \cdot \operatorname{bar}(f)
+\hat{\theta}_{p}^{2} = \bar{f}' \cdot \hat{\Omega}^{-1} \cdot \bar{f}
 $$
 
 $$
-\operatorname{hat}(\theta)^{2} = \operatorname{hat}(\theta_{p})^{2} + \operatorname{hat}(\alpha)' \cdot \operatorname{hat}(\Sigma)^{- 1} \cdot \operatorname{hat}(\alpha)
+\hat{\theta}^{2} = \hat{\theta}_{p}^{2} + \hat{\alpha}' \cdot \hat{\Sigma}^{-1} \cdot \hat{\alpha}
 $$
 
 The first line is fitted by least squares for each ticker i on the T days all tickers and factors have, with $$f_{t}$$ the factors (by default Mkt-RF, SMB, HML, RMW and CMA) and RF the risk-free rate of the Fama and French dataset. hat(Sigma) is the covariance of the residuals and hat(Omega) the covariance of the factors. GRS is F-distributed with N and T - N - L degrees of freedom, for N tickers and L factors. hat(theta_p)^2 is the squared (daily) Sharpe ratio of the factors and hat(theta)^2 that of the factors and tickers together: the GRS statistic is large when adding the tickers improves the best Sharpe ratio.
@@ -1051,7 +1051,7 @@ $$
 $$
 
 $$
-\text{Annualized Return} = \operatorname{prod}(i = 1 \ldots N,\; 1 + \text{Daily Return}_{i})^{\frac{\text{Observations per Year}}{N}} - 1
+\text{Annualized Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i})^{\frac{\text{Observations per Year}}{N}} - 1
 $$
 
 Where N is the number of daily returns and the observations per year are 252 (365 for a ticker that trades on weekends, such as a cryptocurrency). The benchmark is annualized over the dates from the first to the last return of each ticker, so a ticker listed later is compared over its own history.
@@ -1280,7 +1280,7 @@ $$
 By default one Sharpe ratio is reported per `period`, computed from the **daily** excess returns falling inside that period. For a given period, for example monthly, the formula is as follows:
 
 $$
-\text{Sharpe Ratio} = \frac{\operatorname{mean}(\text{Daily Excess Return})}{\operatorname{std}(\text{Daily Excess Return})}
+\text{Sharpe Ratio} = \frac{\operatorname{mean}\left(\text{Daily Excess Return}\right)}{\operatorname{std}\left(\text{Daily Excess Return}\right)}
 $$
 
 Where the mean and the standard deviation run over the daily excess returns within the month.
@@ -1288,7 +1288,7 @@ Where the mean and the standard deviation run over the daily excess returns with
 For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns. The formula for a rolling period is as follows:
 
 $$
-\text{Sharpe Ratio} = \frac{\operatorname{mean}(\text{Excess Return})}{\operatorname{std}(\text{Excess Return})}
+\text{Sharpe Ratio} = \frac{\operatorname{mean}\left(\text{Excess Return}\right)}{\operatorname{std}\left(\text{Excess Return}\right)}
 $$
 
 Where the mean and the standard deviation run over the excess returns of the window.
@@ -1302,7 +1302,7 @@ The plain Sharpe ratio only looks at the mean and standard deviation of returns,
 The Smart Sharpe ratio of quantstats divides the Sharpe ratio by an autocorrelation penalty so that serially correlated returns (whose standard deviation understates the risk over several periods) no longer flatter it. The formula for the Smart Sharpe ratio is as follows:
 
 $$
-\text{Smart Sharpe Ratio} = \frac{\text{SR}}{\sqrt{1 + 2 \cdot \operatorname{sum}\left(k = 1 \ldots n-1,\; \frac{n - k}{n} \cdot \operatorname{abs}(\rho)^{k}\right)}}
+\text{Smart Sharpe Ratio} = \frac{\text{SR}}{\sqrt{1 + 2 \cdot \sum_{k=1}^{n - 1} \frac{n - k}{n} \cdot \left\lvert \rho\right\rvert^{k}}}
 $$
 
 Where n is the number of excess returns and rho their first order autocorrelation (see `performance_model.get_autocorrelation_penalty`). It is a simplification of the Sharpe ratio of Lo (2002), which uses the autocorrelation at every lag rather than powers of the first one, and unlike that one it is only annualized on request.
@@ -1310,11 +1310,11 @@ Where n is the number of excess returns and rho their first order autocorrelatio
 The annualized Sharpe ratio of Lo (2002) corrects the annualization for serially correlated returns. SQRT(q) * SR assumes independent returns; with autocorrelated returns (smoothed prices of illiquid assets, hedge funds, momentum or mean reversion) the variance of a yearly return is no longer q times the variance of one return. The formula for the yearly Sharpe ratio is as follows:
 
 $$
-\operatorname{SR}(q) = \eta(q) \cdot \text{SR}
+\text{SR}(q) = \eta(q) \cdot \text{SR}
 $$
 
 $$
-\eta(q) = \frac{q}{\sqrt{q + 2 \cdot \operatorname{sum}(k = 1 \ldots q-1,\; (q - k) \cdot \rho_{k})}}
+\eta(q) = \frac{q}{\sqrt{q + 2 \cdot \sum_{k=1}^{q - 1} (q - k) \cdot \rho_{k}}}
 $$
 
 Where q is the number of observations in a year and $$\rho_{k}$$ the sample autocorrelation of the excess returns at lag k. Positive autocorrelation lowers the annualized ratio below SQRT(q) * SR, negative autocorrelation raises it. Sample autocorrelations at lags close to the sample size rest on a handful of pairs, so the sum runs over `lags` lags and takes the autocorrelations beyond them as 0. Each $$\rho_{k}$$ is corrected for its small-sample bias −(n − k) / (n · (n − 1)) (Moran, 1948), which the (q − k) weights would otherwise turn into an overstated ratio on short samples, and fewer than 30 observations give NaN: a week or a month of daily returns, or a rolling window below 30, so use quarterly or yearly periods or a longer window. The result is always annualized.
@@ -1328,17 +1328,17 @@ $$
 The Probabilistic Sharpe Ratio (PSR) is the probability that the true (population) Sharpe ratio exceeds `benchmark_sharpe_ratio`, folding the skewness and (non-excess) kurtosis of the underlying returns into the standard error of the Sharpe ratio so that a short, lumpy sample no longer looks more convincing than it is. The formula for the PSR is as follows:
 
 $$
-\operatorname{PSR}(\text{SR}_{\text{star}}) = \Phi\left(\frac{(\operatorname{hat}(\text{SR}) - \text{SR}_{\text{star}}) \cdot \sqrt{n - 1}}{\sqrt{1 - \gamma_{3} \cdot \operatorname{hat}(\text{SR}) + \frac{\gamma_{4} - 1}{4} \cdot \operatorname{hat}(\text{SR})^{2}}}\right)
+\text{PSR}(\text{SR}_{\text{star}}) = \Phi\left(\frac{\left(\widehat{\text{SR}} - \text{SR}_{\text{star}}\right) \cdot \sqrt{n - 1}}{\sqrt{1 - \gamma_{3} \cdot \widehat{\text{SR}} + \frac{\gamma_{4} - 1}{4} \cdot \widehat{\text{SR}}^{2}}}\right)
 $$
 
 The Deflated Sharpe Ratio (DSR) is the Probabilistic Sharpe Ratio corrected for the fact that a reported Sharpe ratio is often the best of many strategy variations, parameter combinations, or lookback windows tried during a backtest (multiple testing / selection bias / "backtest overfitting"). It estimates the Sharpe ratio one would expect to observe purely by chance as the maximum of `n_trials` independent trials under the null hypothesis of no skill, and uses that expected maximum as the benchmark $$\text{SR}_{\text{star}}$$ in the Probabilistic Sharpe Ratio formula instead of a naive benchmark such as 0. The formula for the DSR is as follows:
 
 $$
-\text{SR}_{\text{star}} = \sqrt{\operatorname{Var}(\text{SR Trials})} \cdot \left((1 - \gamma) \cdot \Phi_{inv}\left(1 - \frac{1}{N}\right) + \gamma \cdot \Phi_{inv}\left(1 - \frac{1}{N \cdot e}\right)\right)
+\text{SR}_{\text{star}} = \sqrt{\text{Var}(\text{SR Trials})} \cdot \left((1 - \gamma) \cdot \Phi_{\text{inv}}\left(1 - \frac{1}{N}\right) + \gamma \cdot \Phi_{\text{inv}}\left(1 - \frac{1}{N \cdot e}\right)\right)
 $$
 
 $$
-\text{DSR} = \operatorname{PSR}(\text{SR}_{\text{star}})
+\text{DSR} = \text{PSR}(\text{SR}_{\text{star}})
 $$
 
 Where hat(SR) is the observed Sharpe ratio, $$S (\gamma_{3})$$ is the skewness and $$K (\gamma_{4})$$ the non-excess (raw) kurtosis of the same returns, n is the number of return observations, N is `n_trials`, Var(SR Trials) is the variance of the Sharpe ratios observed across those N trials, $$\gamma \approx 0.5772$$ is the Euler-Mascheroni constant, Phi is the standard normal CDF and $$\text{Phi}_{\text{inv}}$$ its inverse. As the DSR is the PSR against $$\text{SR}_{\text{star}}$$, it is always less than or equal to the Probabilistic Sharpe Ratio computed against a benchmark of 0.
@@ -1494,13 +1494,13 @@ $$
 $$
 
 $$
-\text{Downside Deviation} = \sqrt{\frac{\operatorname{sum}(i = 1 \ldots N,\; \min(\text{Excess Return}_{i},\; 0)^{2})}{N}}
+\text{Downside Deviation} = \sqrt{\frac{\sum_{i=1}^{N} \min\left(\text{Excess Return}_{i}, 0\right)^{2}}{N}}
 $$
 
 Where N is the *total* number of observations, not just the negative ones, following Sortino & Price (1994). By default one Sortino ratio is reported per `period`, computed from the **daily** excess returns falling inside that period. For a given period, for example monthly, the formula is as follows:
 
 $$
-\text{Sortino Ratio} = \frac{\operatorname{mean}(\text{Daily Excess Return})}{\text{Downside Deviation}}
+\text{Sortino Ratio} = \frac{\operatorname{mean}\left(\text{Daily Excess Return}\right)}{\text{Downside Deviation}}
 $$
 
 Where the mean and the Downside Deviation run over the daily excess returns within the month.
@@ -1508,7 +1508,7 @@ Where the mean and the Downside Deviation run over the daily excess returns with
 For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns. The formula for a rolling period is as follows:
 
 $$
-\text{Sortino Ratio} = \frac{\operatorname{mean}(\text{Excess Return})}{\text{Downside Deviation}}
+\text{Sortino Ratio} = \frac{\operatorname{mean}\left(\text{Excess Return}\right)}{\text{Downside Deviation}}
 $$
 
 Where the mean and the Downside Deviation run over the excess returns of the window.
@@ -1524,7 +1524,7 @@ The `method` parameter selects a variant of the same ratio.
 The Smart Sortino ratio of quantstats is the Sortino ratio divided by the autocorrelation penalty that also gives the Smart Sharpe ratio, so that serially correlated returns no longer flatter it (see `performance_model.get_autocorrelation_penalty`). The formula for the Smart Sortino ratio is as follows:
 
 $$
-\text{Smart Sortino Ratio} = \frac{\text{Sortino Ratio}}{\sqrt{1 + 2 \cdot \operatorname{sum}\left(k = 1 \ldots n-1,\; \frac{n - k}{n} \cdot \operatorname{abs}(\rho)^{k}\right)}}
+\text{Smart Sortino Ratio} = \frac{\text{Sortino Ratio}}{\sqrt{1 + 2 \cdot \sum_{k=1}^{n - 1} \frac{n - k}{n} \cdot \left\lvert \rho\right\rvert^{k}}}
 $$
 
 Where n is the number of excess returns and rho their first order autocorrelation.
@@ -1648,7 +1648,7 @@ Roy (1952) argues that an investor first of all wants to avoid a disaster, a ret
 The formula is as follows:
 
 $$
-\text{Safety-First Ratio} = \frac{\operatorname{Mean}(\text{Return}) - \text{MAR per Observation}}{\text{Standard Deviation}(\text{Return})}
+\text{Safety} - \text{First Ratio} = \frac{\text{Mean}(\text{Return}) - \text{MAR per Observation}}{\text{Standard Deviation}(\text{Return})}
 $$
 
 $$
@@ -1743,11 +1743,11 @@ $$
 $$
 
 $$
-\text{Upside Potential} = \frac{1}{N} \cdot \sum(\max(\text{Excess Return},\; 0))
+\text{Upside Potential} = \left(\frac{1}{N}\right) \cdot \text{SUM}(\text{MAX}(\text{Excess Return}, 0))
 $$
 
 $$
-\text{Downside Deviation} = \sqrt{\frac{1}{N} \cdot \sum(\min(\text{Excess Return},\; 0)^{2})}
+\text{Downside Deviation} = \text{SQRT}\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MIN}(\text{Excess Return}, 0)^{2}\right)\right)
 $$
 
 Where N is the *total* number of observations in both, as the paper weighs every outcome by its probability, and the Excess Return is the return minus the risk-free rate, the MAR of `get_sortino_ratio` (whose Downside Deviation this is). By default one ratio is reported per `period`, computed from the **daily** excess returns falling inside that period. For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns.
@@ -1759,7 +1759,7 @@ As with the Sortino Ratio, the result is a ratio of the observations within the 
 Farinelli and Tibiletti (2008) generalize the ratio with free orders for the gains (p) and the losses (q), of which the Upside Potential Ratio is the case $$p = 1$$ and $$q = 2$$. A higher p rewards large gains more and a higher q penalizes large losses more, so investors who fear crashes rank assets with a high q:
 
 $$
-\text{Farinelli-Tibiletti Ratio} = \frac{\left(\frac{1}{N} \cdot \sum(\max(\text{Excess Return},\; 0)^{p})\right)^{\frac{1}{p}}}{\left(\frac{1}{N} \cdot \sum(\max(- \text{Excess Return},\; 0)^{q})\right)^{\frac{1}{q}}}
+\text{Farinelli} - \text{Tibiletti Ratio} = \frac{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(\text{Excess Return}, 0)^{p}\right)\right)^{1/p}}{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(-\text{Excess Return}, 0)^{q}\right)\right)^{1/q}}
 $$
 
 **Also known as:** UPR, Farinelli-Tibiletti ratio, one-sided variability ratio.
@@ -1852,7 +1852,7 @@ $$
 $$
 
 $$
-\text{Ulcer Index} = \sqrt{\operatorname{mean}(\text{Drawdown}_{t}^{2})}
+\text{Ulcer Index} = \sqrt{\operatorname{mean}\left(\text{Drawdown}_{t}^{2}\right)}
 $$
 
 Where each day's Drawdown_t is measured from the highest value since the start of the period (Martin's definition), or of the trailing `rolling` days within the period.
@@ -1940,17 +1940,17 @@ The Calmar Ratio is a risk-adjusted return metric that divides the return of an 
 The formula is as follows:
 
 $$
-\text{Calmar Ratio} = \frac{\text{Return}}{\operatorname{abs}(\text{Maximum Drawdown})}
+\text{Calmar Ratio} = \frac{\text{Return}}{\left\lvert \text{Maximum Drawdown}\right\rvert}
 $$
 
 With the annualized method it is the definition of the reference libraries instead, one value per ticker over the whole date range. The formula for the annualized method is as follows:
 
 $$
-\text{Calmar Ratio} = \frac{\text{Annualized Return}}{\operatorname{abs}(\text{Maximum Drawdown})}
+\text{Calmar Ratio} = \frac{\text{Annualized Return}}{\left\lvert \text{Maximum Drawdown}\right\rvert}
 $$
 
 $$
-\text{Annualized Return} = \operatorname{prod}(i = 1 \ldots N,\; 1 + \text{Daily Return}_{i})^{\frac{\text{Observations per Year}}{N}} - 1
+\text{Annualized Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i})^{\frac{\text{Observations per Year}}{N}} - 1
 $$
 
 Where both are measured over the daily returns of the whole date range, N is their number and the observations per year are 252 (365 for a ticker that trades on weekends, such as a cryptocurrency). Young (1991) measured it over the last 36 months.
@@ -2054,11 +2054,11 @@ The Sterling Ratio is a risk-adjusted return metric that divides the return of a
 The formula is as follows (Bacon, 2008):
 
 $$
-\text{Sterling Ratio} = \frac{\text{Return}}{\operatorname{abs}(D_{Lar}) + \text{Adjustment}}
+\text{Sterling Ratio} = \frac{\text{Return}}{\left\lvert D_{\text{Lar}}\right\rvert + \text{Adjustment}}
 $$
 
 $$
-D_{Lar} = \frac{\operatorname{sum}(j = 1 \ldots d,\; \text{Trough}_{j})}{d}
+D_{\text{Lar}} = \frac{\sum_{j=1}^{d} \text{Trough}_{j}}{d}
 $$
 
 Where Trough_j is the depth of the j-th of the d = `largest_drawdowns` deepest drawdowns.
@@ -2068,11 +2068,11 @@ Where each drawdown runs from a peak to the trough before wealth is back at that
 With the annualized method the ratio is taken once over the whole date range instead, one value per ticker. The formula for the annualized method is as follows:
 
 $$
-\text{Sterling Ratio} = \frac{\text{Annualized Return}}{\operatorname{abs}(D_{Lar}) + \text{Adjustment}}
+\text{Sterling Ratio} = \frac{\text{Annualized Return}}{\left\lvert D_{\text{Lar}}\right\rvert + \text{Adjustment}}
 $$
 
 $$
-\text{Annualized Return} = \operatorname{prod}(i = 1 \ldots N,\; 1 + \text{Daily Return}_{i})^{\frac{\text{Observations per Year}}{N}} - 1
+\text{Annualized Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i})^{\frac{\text{Observations per Year}}{N}} - 1
 $$
 
 Where both are measured over the daily returns of the whole date range, N is their number and the observations per year are 252 (365 for a ticker that trades on weekends). With one largest drawdown, $$D_{\text{Lar}}$$ is the Maximum Drawdown, which gives the SterlingRatio of PerformanceAnalytics.
@@ -2177,7 +2177,7 @@ The Burke Ratio is a risk-adjusted return metric that divides the excess return 
 The formula is as follows:
 
 $$
-\text{Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\operatorname{sum}(d = 1 \ldots D,\; \text{Drawdown}_{d}^{2})}}
+\text{Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\sum_{d=1}^{D} \text{Drawdown}_{d}^{2}}}
 $$
 
 Where Drawdown_d is the drawdown from the running peak at every one of the D observations on which the asset is below that peak, which by default is every such day within the period. This weighs the time spent under water as well as the depth, so the ratio differs from the version that sums one drawdown per episode.
@@ -2185,7 +2185,7 @@ Where Drawdown_d is the drawdown from the running peak at every one of the D obs
 The modified Burke ratio of Bacon (2008) divides by the root mean square drawdown instead, so that it does not shrink as the number of observations N grows. The formula for the modified Burke ratio is as follows:
 
 $$
-\text{Modified Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\frac{\operatorname{sum}(d = 1 \ldots D,\; \text{Drawdown}_{d}^{2})}{N}}}
+\text{Modified Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\frac{\sum_{d=1}^{D} \text{Drawdown}_{d}^{2}}{N}}}
 $$
 
 Which equals the Burke Ratio times sqrt(N).
@@ -2286,7 +2286,7 @@ $$
 $$
 
 $$
-\text{Pain Index} = \frac{\operatorname{sum}(t = 1 \ldots N,\; \operatorname{abs}(\text{Drawdown}_{t}))}{N}
+\text{Pain Index} = \frac{\sum_{t=1}^{N} \left\lvert \text{Drawdown}_{t}\right\rvert}{N}
 $$
 
 $$
@@ -2381,7 +2381,7 @@ Calculate the M2 Ratio (Modigliani-Modigliani Measure): the return an asset woul
 The formula is as follows:
 
 $$
-M \;\text{Squared} = \text{Risk Free Rate} + \frac{\text{Portfolio Return} - \text{Risk Free Rate}}{\text{Portfolio Standard Deviation}} \cdot \text{Benchmark Standard Deviation}
+\text{M Squared} = \text{Risk Free Rate} + \frac{\text{Portfolio Return} - \text{Risk Free Rate}}{\text{Portfolio Standard Deviation}} \cdot \text{Benchmark Standard Deviation}
 $$
 
 Where M Squared is the M2 Ratio.
@@ -2391,7 +2391,7 @@ This rescales the (dimensionless) Sharpe ratio back into return-space by asking 
 With the Sortino method it is the M2 for Sortino of Bacon (2008), which matches the downside risk of the benchmark instead of its total risk. The formula for the M2 for Sortino is as follows:
 
 $$
-M \;\text{Squared for Sortino} = \text{Risk Free Rate} + \text{Sortino Ratio} \cdot \text{Benchmark Downside Deviation}
+\text{M Squared for Sortino} = \text{Risk Free Rate} + \text{Sortino Ratio} \cdot \text{Benchmark Downside Deviation}
 $$
 
 $$
@@ -2403,11 +2403,11 @@ Where the downside deviations are those of the daily excess returns within the p
 With `excess` the result is the M2 excess return, the M2 measure above the benchmark's return (Bacon, 2008). The formula for the M2 excess return is as follows:
 
 $$
-\text{Arithmetic}\; M \;\text{Squared Excess Return} = M \;\text{Squared} - \text{Benchmark Return}
+\text{Arithmetic M Squared Excess Return} = \text{M Squared} - \text{Benchmark Return}
 $$
 
 $$
-\text{Geometric}\; M \;\text{Squared Excess Return} = \frac{1 + M \;\text{Squared}}{1 + \text{Benchmark Return}} - 1
+\text{Geometric M Squared Excess Return} = \frac{1 + \text{M Squared}}{1 + \text{Benchmark Return}} - 1
 $$
 
 **See definition:** [https://en.wikipedia.org/wiki/Modigliani_risk-adjusted_performance](https://en.wikipedia.org/wiki/Modigliani_risk-adjusted_performance){:target="_blank"}
@@ -2504,7 +2504,7 @@ Calculate the Tracking Error: the volatility of the difference between an asset'
 The formula is as follows:
 
 $$
-\text{Tracking Error} = \operatorname{std}(\text{Portfolio Returns} - \text{Benchmark Returns})
+\text{Tracking Error} = \operatorname{std}\left(\text{Portfolio Returns} - \text{Benchmark Returns}\right)
 $$
 
 By default one Tracking Error is reported per `period`, computed from the daily returns within that period, so it is a daily figure: multiply by SQRT(252) to compare it with the annualized tracking error funds report. With `rolling`, the returns of `period` itself are used instead.
@@ -2590,7 +2590,7 @@ Calculate the Information Ratio (IR): the return an asset earns above its benchm
 The formula is as follows:
 
 $$
-\text{Information Ratio} = \frac{\operatorname{mean}(\text{Portfolio Return} - \text{Benchmark Return})}{\text{Tracking Error}}
+\text{Information Ratio} = \frac{\operatorname{mean}\left(\text{Portfolio Return} - \text{Benchmark Return}\right)}{\text{Tracking Error}}
 $$
 
 By default it is computed from the daily returns within each period and is not annualized: multiply by SQRT(252) to compare it with the annualized figures in the literature, where an IR of 0.5 is considered good. With `rolling`, the returns of `period` itself are used instead.
@@ -2680,7 +2680,7 @@ $$
 $$
 
 $$
-\text{Geometric Average Return} = (\operatorname{PRODUCT}(1 + \text{Return}))^{\frac{1}{n}} - 1
+\text{Geometric Average Return} = (\text{PRODUCT}(1 + \text{Return}))^{1/n} - 1
 $$
 
 Where the up periods are the observations (days within each period) with a positive benchmark return and n is their number, following Morningstar's definition. Geometric rather than arithmetic averages make the ratio reflect the compounded return captured, so it does not depend on how volatile the returns within the up periods were.
@@ -2785,7 +2785,7 @@ $$
 $$
 
 $$
-\text{Geometric Average Return} = (\operatorname{PRODUCT}(1 + \text{Return}))^{\frac{1}{n}} - 1
+\text{Geometric Average Return} = (\text{PRODUCT}(1 + \text{Return}))^{1/n} - 1
 $$
 
 Where the down periods are the observations (days within each period) with a negative benchmark return and n is their number, following Morningstar's definition. As with the Upside Capture Ratio, both ratios are computed from the daily returns within each period, while fund factsheets usually use monthly returns over three to five years.
@@ -2887,11 +2887,11 @@ $$
 $$
 
 $$
-\text{Upside Capture Ratio} = \frac{\text{Average}\; \text{Return\_Up}}{\text{Average Benchmark}\; \text{Return\_Up}}
+\text{Upside Capture Ratio} = \frac{\text{Average Return}_{\text{Up}}}{\text{Average Benchmark Return}_{\text{Up}}}
 $$
 
 $$
-\text{Downside Capture Ratio} = \frac{\text{Average}\; \text{Return\_Down}}{\text{Average Benchmark}\; \text{Return\_Down}}
+\text{Downside Capture Ratio} = \frac{\text{Average Return}_{\text{Down}}}{\text{Average Benchmark Return}_{\text{Down}}}
 $$
 
 $$
@@ -2899,23 +2899,23 @@ $$
 $$
 
 $$
-\text{Average Return} = \operatorname{prod}(i = 1 \ldots n,\; 1 + \text{Return}_{i})^{\frac{1}{n}} - 1
+\text{Average Return} = \prod_{i=1}^{n} (1 + \text{Return}_{i})^{1/n} - 1
 $$
 
 $$
-\text{Up Number} = \frac{N_{Up,Gain}}{N_{Up}}
+\text{Up Number} = \frac{N_{\text{Up},\text{Gain}}}{N_{\text{Up}}}
 $$
 
 $$
-\text{Down Number} = \frac{N_{Down,Loss}}{N_{\text{Down}}}
+\text{Down Number} = \frac{N_{\text{Down},\text{Loss}}}{N_{\text{Down}}}
 $$
 
 $$
-\text{Up Percent} = \frac{N_{Up,Beat}}{N_{Up}}
+\text{Up Percent} = \frac{N_{\text{Up},\text{Beat}}}{N_{\text{Up}}}
 $$
 
 $$
-\text{Down Percent} = \frac{N_{Down,Beat}}{N_{\text{Down}}}
+\text{Down Percent} = \frac{N_{\text{Down},\text{Beat}}}{N_{\text{Down}}}
 $$
 
 The Capture Ratio averages over every day, the Upside Capture Ratio (Up) over the days the benchmark rose and the Downside Capture Ratio (Down) over the days it fell (see `get_upside_capture_ratio` and `get_downside_capture_ratio`); the Up Down Capture Ratio is the Up/Down Capture Ratio column. $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Down}}$$ below 0; $$N_{\text{Up} , \text{Gain}}$$ counts those up days with a Return above 0, $$N_{\text{Down} , \text{Loss}}$$ the down days with a Return below 0, and $$N_{\text{Up} , \text{Beat}}$$ and $$N_{\text{Down} , \text{Beat}}$$ the up and down days with a Return above the Benchmark Return.
@@ -3017,7 +3017,7 @@ Calculate the Win Rate of an investment portfolio or asset against its benchmark
 The formula is as follows:
 
 $$
-\text{Win Rate} = \frac{N_{Win}}{N}
+\text{Win Rate} = \frac{N_{\text{Win}}}{N}
 $$
 
 Where N is the number of days within each period (such as each year) with both an asset and a benchmark return and $$N_{\text{Win}}$$ the number of those days with an Asset Return above the Benchmark Return, as a decimal (0.55 = 55%). Days on which the asset or the benchmark has no return are left out of both counts rather than counted as losses.
@@ -3027,7 +3027,7 @@ In up or down markets only the days the benchmark rose or fell are counted, the 
 The formula for the up market win rate is as follows:
 
 $$
-\text{Up Market Win Rate} = \frac{N_{Up,Win}}{N_{Up}}
+\text{Up Market Win Rate} = \frac{N_{\text{Up},\text{Win}}}{N_{\text{Up}}}
 $$
 
 Where $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Up} , \text{Win}}$$ the number of those days with an Asset Return above the Benchmark Return; the down market win rate counts the days with a Benchmark Return below 0 instead.
@@ -3117,7 +3117,7 @@ Calculate the probability of outperformance of an investment portfolio or asset:
 The formula is as follows:
 
 $$
-\text{Window Return} = \operatorname{prod}(i = 1 \ldots W,\; 1 + \text{Return}_{i}) - 1
+\text{Window Return} = \prod_{i=1}^{W} (1 + \text{Return}_{i}) - 1
 $$
 
 $$
@@ -3202,11 +3202,11 @@ Calculate the bull and bear market Beta and Alpha and the Timing Ratio of an inv
 The formulas are as follows:
 
 $$
-\text{Excess Return} = \text{Bull Alpha} + \text{Bull Beta} \cdot \text{Benchmark Excess Return if Market} > 0
+\text{Excess Return} = \text{Bull Alpha} + \text{Bull Beta} \cdot \text{Benchmark Excess Return} \quad \text{if } \text{Market} > 0
 $$
 
 $$
-\text{Excess Return} = \text{Bear Alpha} + \text{Bear Beta} \cdot \text{Benchmark Excess Return if Market} < 0
+\text{Excess Return} = \text{Bear Alpha} + \text{Bear Beta} \cdot \text{Benchmark Excess Return} \quad \text{if } \text{Market} < 0
 $$
 
 $$
@@ -3312,15 +3312,15 @@ Calculate the beta fragility heuristic of an investment portfolio or asset, the 
 The formula is as follows:
 
 $$
-H = w_{low} \cdot \text{Return\_low} + w_{\text{high}} \cdot \text{Return\_high} - \text{Return\_middle}
+H = w_{\text{low}} \cdot \text{Return}_{\text{low}} + w_{\text{high}} \cdot \text{Return}_{\text{high}} - \text{Return}_{\text{middle}}
 $$
 
 $$
-w_{low} = \frac{\text{Benchmark\_high} - \text{Benchmark\_middle}}{\text{Benchmark\_high} - \text{Benchmark\_low}}
+w_{\text{low}} = \frac{\text{Benchmark}_{\text{high}} - \text{Benchmark}_{\text{middle}}}{\text{Benchmark}_{\text{high}} - \text{Benchmark}_{\text{low}}}
 $$
 
 $$
-w_{\text{high}} = \frac{\text{Benchmark\_middle} - \text{Benchmark\_low}}{\text{Benchmark\_high} - \text{Benchmark\_low}}
+w_{\text{high}} = \frac{\text{Benchmark}_{\text{middle}} - \text{Benchmark}_{\text{low}}}{\text{Benchmark}_{\text{high}} - \text{Benchmark}_{\text{low}}}
 $$
 
 Where the daily returns within each period are sorted by the benchmark return, and low, middle and high are the days with the lowest, the median (position n // 2) and the highest benchmark return. H compares the asset's return on the median day with the straight line through its returns on the two extreme days. A negative H means the returns are concave in the market's (fragile: the losses accelerate in a large fall), a positive H that they are convex (antifragile).
@@ -3400,11 +3400,11 @@ Calculate the stability of the returns of an investment portfolio or asset: how 
 The formula is as follows:
 
 $$
-\text{Cumulative Log Return}_{t} = \operatorname{sum}(s = 0 \ldots t,\; \ln(1 + \text{Return}_{s}))
+\text{Cumulative Log Return}_{t} = \sum_{s=0}^{t} \ln\left(1 + \text{Return}_{s}\right)
 $$
 
 $$
-\text{Stability} = R \;\text{Squared}(\text{Cumulative Log Return}_{t},\; t)
+\text{Stability} = \text{R Squared}(\text{Cumulative Log Return}_{t}, t)
 $$
 
 Where t counts the returns (0, 1, 2, ...) and R Squared(y, x) is the R squared of the least squares regression of y on x. A value close to 1 means the asset grew (or fell) at a steady rate; a value close to 0 means its path wandered without a trend. The measure says nothing about the direction: a steady decline is as stable as a steady rise, so read it together with the return.
@@ -3492,7 +3492,7 @@ Calculate the R-squared of an investment portfolio or asset against its benchmar
 The formula is as follows:
 
 $$
-R \;\text{Squared} = \frac{\operatorname{cov}(\text{Returns},\; \text{Benchmark Returns})^{2}}{\operatorname{var}(\text{Returns}) \cdot \operatorname{var}(\text{Benchmark Returns})}
+\text{R Squared} = \frac{\operatorname{cov}\left(\text{Returns}, \text{Benchmark Returns}\right)^{2}}{\operatorname{var}\left(\text{Returns}\right) \cdot \operatorname{var}\left(\text{Benchmark Returns}\right)}
 $$
 
 With one regressor this is the squared correlation with the benchmark. An R-squared close to 1 means the asset moves almost entirely with the market, so its Beta and Alpha describe it well; a low R-squared means most of its risk is its own (see `get_risk_decomposition`), and a Beta or Treynor ratio says little about it. Funds that hug their index have an R-squared above 0.95.
@@ -3574,7 +3574,7 @@ Calculate the risk-return ratio of an investment portfolio or asset: its mean re
 The formula is as follows:
 
 $$
-\text{Risk-Return Ratio} = \frac{\operatorname{Mean}(\text{Returns})}{\text{Standard Deviation}(\text{Returns})}
+\text{Risk} - \text{Return Ratio} = \frac{\text{Mean}(\text{Returns})}{\text{Standard Deviation}(\text{Returns})}
 $$
 
 Computed from the daily returns within each period (or the period returns over a rolling window), per observation; annualizing multiplies it by the square root of the observations in a year (252 daily returns, 365 for a ticker that trades on weekends, or 52, 12, 4 or 1 for rolling weekly, monthly, quarterly or yearly returns). Leaving out the risk free rate makes it comparable across currencies and rate environments, but it overstates the reward of a low-risk asset that earns little more than cash; `get_sharpe_ratio` subtracts the risk free rate.
@@ -3759,15 +3759,15 @@ Calculate the Capital Market Line and Security Market Line of the benchmark and 
 The formulas are as follows:
 
 $$
-\text{Capital Market Line Slope} = \frac{\operatorname{mean}(\text{Benchmark Excess Return})}{\operatorname{std}(\text{Benchmark Return})}
+\text{Capital Market Line Slope} = \frac{\operatorname{mean}\left(\text{Benchmark Excess Return}\right)}{\operatorname{std}\left(\text{Benchmark Return}\right)}
 $$
 
 $$
-\text{Capital Market Line Return} = \operatorname{mean}(\text{Risk Free Rate}) + \text{Capital Market Line Slope} \cdot \operatorname{std}(\text{Return})
+\text{Capital Market Line Return} = \operatorname{mean}\left(\text{Risk Free Rate}\right) + \text{Capital Market Line Slope} \cdot \operatorname{std}\left(\text{Return}\right)
 $$
 
 $$
-\text{Security Market Line Slope} = \operatorname{mean}(\text{Benchmark Excess Return})
+\text{Security Market Line Slope} = \operatorname{mean}\left(\text{Benchmark Excess Return}\right)
 $$
 
 $$
@@ -3867,15 +3867,15 @@ $$
 $$
 
 $$
-\text{Daily Risk Free Rate} = (1 + \text{Annual Risk Free Rate})^{\frac{1}{252}} - 1
+\text{Daily Risk Free Rate} = (1 + \text{Annual Risk Free Rate})^{1/252} - 1
 $$
 
 $$
-\text{LPM} = \operatorname{mean}(\max(- \text{Daily Excess Return},\; 0)^{\text{order}})
+\text{LPM} = \operatorname{mean}\left(\max\left(-\text{Daily Excess Return}, 0\right)^{\texttt{order}}\right)
 $$
 
 $$
-\text{Kappa Ratio} = \frac{\operatorname{mean}(\text{Daily Excess Return})}{\text{LPM}^{\frac{1}{\text{order}}}}
+\text{Kappa Ratio} = \frac{\operatorname{mean}\left(\text{Daily Excess Return}\right)}{\text{LPM}^{\frac{1}{\texttt{order}}}}
 $$
 
 Where LPM is the Lower Partial Moment, averaged over all days in the period (days with a non-negative excess return count as 0), and `order` defaults to 3. The ratio is per period and not annualized. For a ticker that trades on weekends the risk free rate is compounded over the calendar days since the previous return, on 365 days a year.
@@ -3883,7 +3883,7 @@ Where LPM is the Lower Partial Moment, averaged over all days in the period (day
 For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns, the risk free rate subtracted from each. The formula for a rolling period is as follows:
 
 $$
-\text{Kappa Ratio} = \frac{\operatorname{mean}(\text{Excess Return})}{\text{LPM}^{\frac{1}{\text{order}}}}
+\text{Kappa Ratio} = \frac{\operatorname{mean}\left(\text{Excess Return}\right)}{\text{LPM}^{\frac{1}{\texttt{order}}}}
 $$
 
 Where the mean and the LPM run over the excess returns of the window.
@@ -3970,7 +3970,7 @@ The Omega Ratio is a risk-return measure that divides the sum of gains above a m
 The formula is as follows:
 
 $$
-\text{Omega Ratio} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \max(\text{Return}_{i} - \text{MAR},\; 0))}{\operatorname{sum}(i = 1 \ldots N,\; \max(\text{MAR} - \text{Return}_{i},\; 0))}
+\text{Omega Ratio} = \frac{\sum_{i=1}^{N} \max\left(\text{Return}_{i} - \text{MAR}, 0\right)}{\sum_{i=1}^{N} \max\left(\text{MAR} - \text{Return}_{i}, 0\right)}
 $$
 
 Where the sums run over the N returns, so the numerator adds the gains above the MAR and the denominator the losses below it.
@@ -4063,7 +4063,7 @@ $$
 $$
 
 $$
-\operatorname{MRAR}(\gamma) = \left(\frac{\operatorname{sum}(t = 1 \ldots T,\; (1 + \text{Geometric Excess Return}_{t})^{- \gamma})}{T}\right)^{- \frac{12}{\gamma}} - 1
+\text{MRAR}(\gamma) = \left(\frac{\sum_{t=1}^{T} (1 + \text{Geometric Excess Return}_{t})^{-\gamma}}{T}\right)^{-12/\gamma} - 1
 $$
 
 With T the number of months. With a gamma of 0 it is the annualized geometric mean of the excess returns, Morningstar Return.
@@ -4155,7 +4155,7 @@ Calculate Morningstar Risk, the return a risk-averse investor would give up to r
 The formula is as follows:
 
 $$
-\text{Morningstar Risk} = \operatorname{MRAR}(0) - \operatorname{MRAR}(\gamma)
+\text{Morningstar Risk} = \text{MRAR}(0) - \text{MRAR}(\gamma)
 $$
 
 with MRAR the Morningstar Risk-Adjusted Return (see get_morningstar_risk_adjusted_return) and MRAR(0) Morningstar Return.
@@ -4241,13 +4241,13 @@ The Gain-to-Pain Ratio, popularized by Jack Schwager, divides the sum of all ret
 The formula is as follows:
 
 $$
-\text{Gain to Pain Ratio} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \text{Return}_{i})}{\operatorname{sum}(i = 1 \ldots N,\; \operatorname{abs}(\min(\text{Return}_{i},\; 0)))}
+\text{Gain to Pain Ratio} = \frac{\sum_{i=1}^{N} \text{Return}_{i}}{\sum_{i=1}^{N} \left\lvert \min\left(\text{Return}_{i}, 0\right)\right\rvert}
 $$
 
 Measured against a minimum acceptable return (MAR) it is the Omega-Sharpe ratio of Kazemi, Schneeweis and Gupta (2004), which is the Omega Ratio (see `get_omega_ratio`) minus 1. The formula for the Omega-Sharpe ratio is as follows:
 
 $$
-\text{Omega Sharpe Ratio} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \text{Return}_{i} - \text{MAR})}{\operatorname{sum}(i = 1 \ldots N,\; \max(\text{MAR} - \text{Return}_{i},\; 0))}
+\text{Omega Sharpe Ratio} = \frac{\sum_{i=1}^{N} (\text{Return}_{i} - \text{MAR})}{\sum_{i=1}^{N} \max\left(\text{MAR} - \text{Return}_{i}, 0\right)}
 $$
 
 For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns.
@@ -4339,7 +4339,7 @@ Calculate the d ratio of an investment portfolio or asset's returns, the size of
 The formula is as follows:
 
 $$
-d \;\text{Ratio} = \frac{n_{d} \cdot \operatorname{sum}(i = 1 \ldots N,\; \operatorname{abs}(\min(\text{Return}_{i},\; 0)))}{n_{u} \cdot \operatorname{sum}(i = 1 \ldots N,\; \max(\text{Return}_{i},\; 0))}
+\text{d Ratio} = \frac{n_{d} \cdot \sum_{i=1}^{N} \left\lvert \min\left(\text{Return}_{i}, 0\right)\right\rvert}{n_{u} \cdot \sum_{i=1}^{N} \max\left(\text{Return}_{i}, 0\right)}
 $$
 
 Where the sums run over the N daily returns, $$n_{d}$$ is the number of negative and $$n_{u}$$ the number of positive daily returns within the period. It is the inverse of the gain-loss (Bernardo-Ledoit) ratio weighted by the frequencies of the losses and gains. Lower is better: 0 means there was no loss at all, and a value above 1 means the losses weigh more than the gains.
@@ -4423,11 +4423,11 @@ Calculate the Prospect Ratio of an investment portfolio or asset's returns, a So
 The formula is as follows:
 
 $$
-\text{Prospect Ratio} = \frac{\frac{\operatorname{sum}(i = 1 \ldots N,\; \max(\text{Return}_{i},\; 0) + \lambda \cdot \min(\text{Return}_{i},\; 0))}{N} - \text{MAR}}{\text{Downside Deviation}}
+\text{Prospect Ratio} = \frac{\frac{\sum_{i=1}^{N} \left(\max\left(\text{Return}_{i}, 0\right) + \lambda \cdot \min\left(\text{Return}_{i}, 0\right)\right)}{N} - \text{MAR}}{\text{Downside Deviation}}
 $$
 
 $$
-\text{Downside Deviation} = \sqrt{\frac{\operatorname{sum}(i = 1 \ldots N,\; \min(\text{Return}_{i} - \text{MAR},\; 0)^{2})}{N}}
+\text{Downside Deviation} = \sqrt{\frac{\sum_{i=1}^{N} \min\left(\text{Return}_{i} - \text{MAR}, 0\right)^{2}}{N}}
 $$
 
 Where N is the number of daily returns within the period, MAR the minimum acceptable return per day and lambda the loss aversion (2.25, Tversky and Kahneman, 1992). Like the Sortino ratio it is a per-observation ratio, not annualized.
@@ -4608,15 +4608,15 @@ $$
 $$
 
 $$
-\text{Kelly} = \frac{\operatorname{mean}(\text{Excess Return})}{\operatorname{var}(\text{Excess Return})}
+\text{Kelly} = \frac{\operatorname{mean}\left(\text{Excess Return}\right)}{\operatorname{var}\left(\text{Excess Return}\right)}
 $$
 
 $$
-\text{Win Rate} = \frac{N_{Pos}}{N_{Pos} + N_{Neg}}
+\text{Win Rate} = \frac{N_{\text{Pos}}}{N_{\text{Pos}} + N_{\text{Neg}}}
 $$
 
 $$
-\text{Payoff Ratio} = \frac{\text{Average Positive Return}}{\operatorname{abs}(\text{Average Negative Return})}
+\text{Payoff Ratio} = \frac{\text{Average Positive Return}}{\left\lvert \text{Average Negative Return}\right\rvert}
 $$
 
 The first line is the discrete Kelly criterion and the second the continuous one. $$N_{\text{Pos}}$$ is the number of positive and $$N_{\text{Neg}}$$ the number of negative returns, so the Win Rate counts the non-zero returns.
@@ -4711,23 +4711,23 @@ Calculate the statistics traders report about the returns of an investment portf
 The formulas are as follows:
 
 $$
-\text{Win Rate} = \frac{N_{Pos}}{N_{Pos} + N_{Neg}}
+\text{Win Rate} = \frac{N_{\text{Pos}}}{N_{\text{Pos}} + N_{\text{Neg}}}
 $$
 
 $$
-\text{Average Win} = \frac{\operatorname{sum}(i = 1 \ldots n,\; \max(\text{Return}_{i},\; 0))}{N_{Pos}}
+\text{Average Win} = \frac{\sum_{i=1}^{n} \max\left(\text{Return}_{i}, 0\right)}{N_{\text{Pos}}}
 $$
 
 $$
-\text{Average Loss} = \frac{\operatorname{sum}(i = 1 \ldots n,\; \min(\text{Return}_{i},\; 0))}{N_{Neg}}
+\text{Average Loss} = \frac{\sum_{i=1}^{n} \min\left(\text{Return}_{i}, 0\right)}{N_{\text{Neg}}}
 $$
 
 $$
-\text{Payoff Ratio} = \frac{\text{Average Win}}{\operatorname{abs}(\text{Average Loss})}
+\text{Payoff Ratio} = \frac{\text{Average Win}}{\left\lvert \text{Average Loss}\right\rvert}
 $$
 
 $$
-\text{Profit Factor} = \frac{\operatorname{sum}(i = 1 \ldots n,\; \max(\text{Return}_{i},\; 0))}{\operatorname{abs}(\operatorname{sum}(i = 1 \ldots n,\; \min(\text{Return}_{i},\; 0)))}
+\text{Profit Factor} = \frac{\sum_{i=1}^{n} \max\left(\text{Return}_{i}, 0\right)}{\left\lvert \sum_{i=1}^{n} \min\left(\text{Return}_{i}, 0\right)\right\rvert}
 $$
 
 $$
@@ -4735,7 +4735,7 @@ $$
 $$
 
 $$
-\text{Recovery Factor} = \frac{\text{Cumulative Return}}{\operatorname{abs}(\text{Maximum Drawdown})}
+\text{Recovery Factor} = \frac{\text{Cumulative Return}}{\left\lvert \text{Maximum Drawdown}\right\rvert}
 $$
 
 $$
@@ -4743,19 +4743,19 @@ $$
 $$
 
 $$
-\text{Tail Ratio} = \frac{\operatorname{abs}(Q_{95})}{\operatorname{abs}(Q_{5})}
+\text{Tail Ratio} = \frac{\left\lvert Q_{95}\right\rvert}{\left\lvert Q_{5}\right\rvert}
 $$
 
 $$
-\text{Best Return} = \max(\text{Return}_{i})
+\text{Best Return} = \max\left(\text{Return}_{i}\right)
 $$
 
 $$
-\text{Worst Return} = \min(\text{Return}_{i})
+\text{Worst Return} = \min\left(\text{Return}_{i}\right)
 $$
 
 $$
-\text{Exposure} = \frac{N_{Pos} + N_{Neg}}{n}
+\text{Exposure} = \frac{N_{\text{Pos}} + N_{\text{Neg}}}{n}
 $$
 
 $$
@@ -4763,7 +4763,7 @@ $$
 $$
 
 $$
-\text{Profit Ratio} = \frac{\frac{\text{Average Win}}{N_{Pos}}}{\frac{\operatorname{abs}(\text{Average Loss})}{N_{Neg}}}
+\text{Profit Ratio} = \frac{\frac{\text{Average Win}}{N_{\text{Pos}}}}{\frac{\left\lvert \text{Average Loss}\right\rvert}{N_{\text{Neg}}}}
 $$
 
 $$
@@ -4783,23 +4783,23 @@ $$
 $$
 
 $$
-\text{Annualized Return} = \operatorname{prod}(i = 1 \ldots n,\; 1 + \text{Return}_{i})^{\frac{P}{n}} - 1
+\text{Annualized Return} = \prod_{i=1}^{n} (1 + \text{Return}_{i})^{P/n} - 1
 $$
 
 $$
-\text{Mean Return} = \frac{\operatorname{sum}(i = 1 \ldots n,\; \text{Return}_{i})}{n}
+\text{Mean Return} = \frac{\sum_{i=1}^{n} \text{Return}_{i}}{n}
 $$
 
 $$
-\text{Standard Error} = \frac{\operatorname{std}(\text{Return})}{\sqrt{n}}
+\text{Standard Error} = \frac{\operatorname{std}\left(\text{Return}\right)}{\sqrt{n}}
 $$
 
 $$
-\text{Lower Confidence Limit} = \text{Mean Return} - t\left(1 - \frac{1 - c}{2},\; n - 1\right) \cdot \text{Standard Error}
+\text{Lower Confidence Limit} = \text{Mean Return} - t\left(1 - \frac{1 - c}{2}, n - 1\right) \cdot \text{Standard Error}
 $$
 
 $$
-\text{Upper Confidence Limit} = \text{Mean Return} + t\left(1 - \frac{1 - c}{2},\; n - 1\right) \cdot \text{Standard Error}
+\text{Upper Confidence Limit} = \text{Mean Return} + t\left(1 - \frac{1 - c}{2}, n - 1\right) \cdot \text{Standard Error}
 $$
 
 Where n is the number of returns, $$N_{\text{Pos}}$$ the number of positive and $$N_{\text{Neg}}$$ the number of negative returns, $$Q_{k}$$ the k-th percentile of the returns, c the confidence level and t the quantile of Student's t distribution. The Max Consecutive Wins (Losses) is the longest run of positive (negative) returns. The Annualized Return compounds the returns with P the returns in a year (252 daily returns, 365 for a ticker that trades on weekends such as a cryptocurrency, or 52, 12, 4 or 1 for weekly, monthly, quarterly or yearly returns). The confidence limits show how far the true mean return can lie from the measured one: when they straddle 0, the history does not tell a positive mean return from luck.
@@ -5006,11 +5006,11 @@ The period Return is obtained by compounding the daily returns within each perio
 The formula is as follows:
 
 $$
-\text{Period Return} = \operatorname{prod}(i = 1 \ldots N,\; 1 + \text{Daily Return}_{i}) - 1
+\text{Period Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i}) - 1
 $$
 
 $$
-\text{Cumulative Return} = \operatorname{prod}(j = 1 \ldots M,\; 1 + \text{Period Return}_{j})
+\text{Cumulative Return} = \prod_{j=1}^{M} (1 + \text{Period Return}_{j})
 $$
 
 Where N is the number of daily returns in the period and M the number of periods so far. The compounding starts at 1 at the beginning of the date range, so the first value is 1 plus the return of the first period.
@@ -5022,11 +5022,11 @@ A period without any daily return for a ticker (before it listed, or a gap in it
 Logarithmic returns are log (continuously compounded) returns, which add up over time where simple returns compound. The formula for the logarithmic returns is as follows:
 
 $$
-\text{Log Return} = \ln(1 + \text{Period Return})
+\text{Log Return} = \ln\left(1 + \text{Period Return}\right)
 $$
 
 $$
-\text{Cumulative Log Return} = \ln(\text{Cumulative Return})
+\text{Cumulative Log Return} = \ln\left(\text{Cumulative Return}\right)
 $$
 
 Where the Cumulative Log Return equals the sum of the log returns.
@@ -5034,7 +5034,7 @@ Where the Cumulative Log Return equals the sum of the log returns.
 With unsmoothing the period returns are unsmoothed with Geltner's filter first, for assets whose reported returns are smoothed (appraisal-based real estate, private equity, illiquid funds), which shows up as positive autocorrelation and understates the volatility. The formula for the unsmoothed returns is as follows:
 
 $$
-\text{Unsmoothed Return}_{t} = \frac{\text{Period Return}_{t} - \rho_{1} \cdot \text{Period Return}(t-1)}{1 - \rho_{1}}
+\text{Unsmoothed Return}_{t} = \frac{\text{Period Return}_{t} - \rho_{1} \cdot \text{Period Return}_{t-1}}{1 - \rho_{1}}
 $$
 
 Where $$\rho_{1}$$ is the first order autocorrelation of each ticker's period returns over the date range; the first period has no predecessor and is NaN. See `get_smoothing_index` to measure the smoothing.
@@ -5126,11 +5126,11 @@ The Excess Return is defined as the period Return minus the risk free rate earne
 The formula is as follows:
 
 $$
-\text{Period Return} = \operatorname{prod}(i = 1 \ldots N,\; 1 + \text{Daily Return}_{i}) - 1
+\text{Period Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i}) - 1
 $$
 
 $$
-\text{Daily Risk Free Rate} = (1 + \text{Annual Risk Free Rate})^{\frac{1}{252}} - 1
+\text{Daily Risk Free Rate} = (1 + \text{Annual Risk Free Rate})^{1/252} - 1
 $$
 
 $$
@@ -5138,7 +5138,7 @@ $$
 $$
 
 $$
-\text{Period Risk Free Rate} = \operatorname{prod}(i = 1 \ldots N,\; 1 + \text{Daily Risk Free Rate}_{i}) - 1
+\text{Period Risk Free Rate} = \prod_{i=1}^{N} (1 + \text{Daily Risk Free Rate}_{i}) - 1
 $$
 
 $$
@@ -5146,7 +5146,7 @@ $$
 $$
 
 $$
-\text{Cumulative Excess Return} = \operatorname{prod}(j = 1 \ldots M,\; 1 + \text{Excess Return}_{j})
+\text{Cumulative Excess Return} = \prod_{j=1}^{M} (1 + \text{Excess Return}_{j})
 $$
 
 Where the Annual Risk Free Rate is the Treasury yield of each day, the second Daily Risk Free Rate line applies to a ticker that trades on weekends, with the calendar days since the previous return, and M is the number of periods so far. The Period Risk Free Rate runs over the same N days as the Period Return, so a period the data covers in part (such as the current year) earns the risk free rate of the days it covers.
@@ -5239,7 +5239,7 @@ The `period` sets the return frequency, and with it the number of observations: 
 The formula is as follows:
 
 $$
-\operatorname{Correlation}(A,\; B) = \frac{\operatorname{cov}(\text{Return}_{A},\; \text{Return}_{B})}{\sigma_{A} \cdot \sigma_{B}}
+\text{Correlation}(A, B) = \frac{\operatorname{cov}\left(\text{Return}_{A}, \text{Return}_{B}\right)}{\sigma_{A} \cdot \sigma_{B}}
 $$
 
 Where $$\sigma_{A}$$ and $$\sigma_{B}$$ are the standard deviations: the Pearson correlation of the period returns (such as monthly) within the Toolkit's date range, using the overlapping (pairwise complete) observations of each pair.
@@ -5301,7 +5301,7 @@ Unlike `get_covariance`, which relates a single asset to the benchmark, this com
 The formula is as follows:
 
 $$
-\operatorname{Covariance}(A,\; B) = \frac{\operatorname{sum}(i = 1 \ldots N,\; (\text{Return}_{A,i} - \operatorname{mean}(\text{Return}_{A})) \cdot (\text{Return}_{B,i} - \operatorname{mean}(\text{Return}_{B})))}{N - 1}
+\text{Covariance}(A, B) = \frac{\sum_{i=1}^{N} \left(\text{Return}_{A,i} - \operatorname{mean}\left(\text{Return}_{A}\right)\right) \cdot \left(\text{Return}_{B,i} - \operatorname{mean}\left(\text{Return}_{B}\right)\right)}{N - 1}
 $$
 
 Which is the sample covariance (with N - 1 in the denominator) of the N period returns (such as monthly) within the Toolkit's date range, per period and not annualized, using the overlapping (pairwise complete) observations of each pair.
@@ -5482,11 +5482,11 @@ Jensen's Alpha alone conflates two very different sources of excess return: genu
 The formulas are as follows:
 
 $$
-\text{Selectivity} = \text{Asset Return} - \text{Risk Free Rate} - \frac{\sigma_{\text{Portfolio}}}{\sigma_{\text{Market}}} \cdot (\text{Benchmark Return} - \text{Risk Free Rate})
+\text{Selectivity} = \text{Asset Return} - \text{Risk Free Rate} - \frac{\Sigma_{\text{Portfolio}}}{\Sigma_{\text{Market}}} \cdot (\text{Benchmark Return} - \text{Risk Free Rate})
 $$
 
 $$
-\text{Diversification} = \left(\frac{\sigma_{\text{Portfolio}}}{\sigma_{\text{Market}}} - \text{Beta}\right) \cdot (\text{Benchmark Return} - \text{Risk Free Rate})
+\text{Diversification} = \left(\frac{\Sigma_{\text{Portfolio}}}{\Sigma_{\text{Market}}} - \text{Beta}\right) \cdot (\text{Benchmark Return} - \text{Risk Free Rate})
 $$
 
 Where the Diversification is the difference of the two CAPM-implied returns, Risk Free Rate + (Sigma_Portfolio / Sigma_Market) * (Benchmark Return - Risk Free Rate) minus Risk Free Rate + Beta * (Benchmark Return - Risk Free Rate).
@@ -5578,7 +5578,7 @@ The Sharpe ratio penalizes upside and downside volatility equally via the standa
 The formula is as follows:
 
 $$
-\text{STARR Ratio} = \frac{\text{Excess Return}}{\operatorname{abs}(\operatorname{CVaR}(\alpha))}
+\text{STARR Ratio} = \frac{\text{Excess Return}}{\left\lvert \text{CVaR}(\alpha)\right\rvert}
 $$
 
 For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns: the excess return of the window, compounded and less the risk free rate compounded over the same periods, over the CVaR of its returns scaled to the window with the square root of `rolling`.
@@ -5768,7 +5768,7 @@ Gamma > 0 indicates positive market-timing ability; Gamma <= 0 indicates no timi
 The Henriksson-Merton model models timing as a piecewise (rather than quadratic) change in Beta: a "down-market" Beta and an "up-market" Beta. The formula is as follows:
 
 $$
-\text{Excess Return} = \text{Alpha} + \text{Beta} \cdot \text{Benchmark Excess Return} + \text{Up Market Beta} \cdot \max(\text{Benchmark Excess Return},\; 0) + \text{Residuals}
+\text{Excess Return} = \text{Alpha} + \text{Beta} \cdot \text{Benchmark Excess Return} + \text{Up Market Beta} \cdot \max\left(\text{Benchmark Excess Return}, 0\right) + \text{Residuals}
 $$
 
 Beta is the "down-market" Beta (the portfolio's market exposure when the benchmark excess return is negative), and Beta + Up Market Beta is the "up-market" Beta. Up Market Beta > 0 indicates positive market-timing ability; Up Market Beta <= 0 indicates no timing ability.
@@ -5858,35 +5858,35 @@ The summary has a row per metric and horizon with the mean IC, its standard devi
 The formula is as follows:
 
 $$
-\text{IC}_{t} = \operatorname{Spearman}(f_{i,t},\; R_{i,t})
+\text{IC}_{t} = \text{Spearman}(f_{i,t}, R_{i,t})
 $$
 
 $$
-\text{Demeaned}\; \text{Return}_{i,t} = R_{i,t} - \operatorname{mean}(R_{j,t})
+\text{Demeaned Return}_{i,t} = R_{i,t} - \operatorname{mean}\left(R_{j,t}\right)
 $$
 
 $$
-w_{i,t} = \frac{f_{i,t} - \operatorname{mean}(f_{t})}{\operatorname{sum}(j = 1 \ldots N,\; \operatorname{abs}(f_{j,t} - \operatorname{mean}(f_{t})))}
+w_{i,t} = \frac{f_{i,t} - \operatorname{mean}\left(f_{t}\right)}{\sum_{j=1}^{N} \left\lvert f_{j,t} - \operatorname{mean}\left(f_{t}\right)\right\rvert}
 $$
 
 $$
-R_{F}(t) = \operatorname{sum}(i = 1 \ldots N,\; w_{i,t} \cdot R_{i,t})
+R_{F,t} = \sum_{i=1}^{N} w_{i,t} \cdot R_{i,t}
 $$
 
 $$
-R_{F}(t) = \alpha + \beta \cdot R_{U}(t) + \epsilon(t)
+R_{F,t} = \alpha + \beta \cdot R_{U,t} + \epsilon_{t}
 $$
 
 $$
-R_{U}(t) = \operatorname{mean}(R_{i,t})
+R_{U,t} = \operatorname{mean}\left(R_{i,t}\right)
 $$
 
 $$
-\text{Annualized Alpha} = (1 + \alpha)^{\frac{P}{h}} - 1
+\text{Annualized Alpha} = (1 + \alpha)^{P/h} - 1
 $$
 
 $$
-\text{Mean Return per Period} = (1 + \text{Mean Return})^{\frac{1}{h}} - 1
+\text{Mean Return per Period} = (1 + \text{Mean Return})^{1/h} - 1
 $$
 
 $$
@@ -6156,23 +6156,23 @@ $$
 $$
 
 $$
-\text{where}\;\; c_{a} = (\gamma_{a} - \mu_{a}^{2})^{\frac{3}{2}}
+\text{where}\;\; c_{a} = \left(\gamma_{a} - \mu_{a}^{2}\right)^{3/2}
 $$
 
 $$
-\text{where}\;\; c_{b} = (\gamma_{b} - \mu_{b}^{2})^{\frac{3}{2}}
+\text{where}\;\; c_{b} = \left(\gamma_{b} - \mu_{b}^{2}\right)^{3/2}
 $$
 
 $$
-\Psi = \frac{n}{n - 4} \cdot \left(\Gamma_{0} + \operatorname{sum}\left(j = 1 \ldots L,\; \left(1 - \frac{j}{L + 1}\right) \cdot (\Gamma_{j} + \Gamma_{j}')\right)\right)
+\Psi = \frac{n}{n - 4} \cdot \left(\Gamma_{0} + \sum_{j=1}^{L} \left(1 - \frac{j}{L + 1}\right) \cdot (\Gamma_{j} + \Gamma'_{j})\right)
 $$
 
 $$
-\Gamma_{j} = \frac{\operatorname{sum}(t = j + 1 \ldots n,\; y_{t} \cdot y(\text{t-j})')}{n}
+\Gamma_{j} = \frac{\sum_{t=j + 1}^{n} y_{t} \cdot y'_{t-j}}{n}
 $$
 
 $$
-P \;\text{Value} = 2 \cdot (1 - \Phi(\operatorname{abs}(z)))
+\text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert z\right\rvert\right)\right)
 $$
 
 The first z line is the test of Memmel (2003), the second that of Ledoit and Wolf (2008). G is the gradient of Delta = f(v) in the four moments, $$G = (\gamma_{a} / c_{a} , - \gamma_{b} / c_{b} , - \mu_{a} / (2 \cdot c_{a}) , \mu_{b} / (2 \cdot c_{b}))$$, and $$y_{t} = (r_{a} (t) - \mu_{a} , r_{b} (t) - \mu_{b} , r_{a} (t)^{2} - \gamma_{a} , r_{b} (t)^{2} - \gamma_{b})$$ the moment conditions of date t.
@@ -6349,11 +6349,11 @@ Calculate the co-skewness of each asset with the benchmark: how the asset's retu
 The formulas are as follows:
 
 $$
-\text{Co Skewness} = \frac{E((r_{i} - \mu_{i}) \cdot (r_{m} - \mu_{m})^{2})}{\sigma_{i} \cdot \sigma_{m}^{2}}
+\text{Co Skewness} = \frac{\mathbb{E}\left[(r_{i} - \mu_{i}) \cdot (r_{m} - \mu_{m})^{2}\right]}{\sigma_{i} \cdot \sigma_{m}^{2}}
 $$
 
 $$
-\beta_{\text{SKD}} = \frac{E(\epsilon_{i} \cdot \epsilon_{m}^{2})}{\sqrt{E(\epsilon_{i}^{2})} \cdot E(\epsilon_{m}^{2})}
+\beta_{\text{SKD}} = \frac{\mathbb{E}\left[\epsilon_{i} \cdot \epsilon_{m}^{2}\right]}{\sqrt{\mathbb{E}\left[\epsilon_{i}^{2}\right]} \cdot \mathbb{E}\left[\epsilon_{m}^{2}\right]}
 $$
 
 $$
@@ -6444,11 +6444,11 @@ Calculate the co-kurtosis of each asset with the benchmark: how the asset's retu
 The formulas are as follows:
 
 $$
-\text{Co Kurtosis} = \frac{E((r_{i} - \mu_{i}) \cdot (r_{m} - \mu_{m})^{3})}{\sigma_{i} \cdot \sigma_{m}^{3}}
+\text{Co Kurtosis} = \frac{\mathbb{E}\left[(r_{i} - \mu_{i}) \cdot (r_{m} - \mu_{m})^{3}\right]}{\sigma_{i} \cdot \sigma_{m}^{3}}
 $$
 
 $$
-\text{Residual Co Kurtosis} = \frac{E(\epsilon_{i} \cdot \epsilon_{m}^{3})}{\sqrt{E(\epsilon_{i}^{2})} \cdot E(\epsilon_{m}^{2})^{\frac{3}{2}}}
+\text{Residual Co Kurtosis} = \frac{\mathbb{E}\left[\epsilon_{i} \cdot \epsilon_{m}^{3}\right]}{\sqrt{\mathbb{E}\left[\epsilon_{i}^{2}\right]} \cdot \mathbb{E}\left[\epsilon_{m}^{2}\right]^{3/2}}
 $$
 
 $$
@@ -6539,11 +6539,11 @@ Calculate the Serenity Index (Serenity Ratio) of an investment portfolio or asse
 The formula is as follows:
 
 $$
-\text{Ulcer Index} = \sqrt{\operatorname{mean}(\text{Drawdown}_{t}^{2})}
+\text{Ulcer Index} = \sqrt{\operatorname{mean}\left(\text{Drawdown}_{t}^{2}\right)}
 $$
 
 $$
-\text{Pitfall Indicator} = \frac{\operatorname{abs}(\text{CDaR})}{\text{Volatility}}
+\text{Pitfall Indicator} = \frac{\left\lvert \text{CDaR}\right\rvert}{\text{Volatility}}
 $$
 
 $$
@@ -6637,7 +6637,7 @@ Calculate the mean excess return per unit of any risk measure of the risk module
 The formula is as follows:
 
 $$
-\text{Risk Measure Ratio} = \frac{\operatorname{Mean}(\text{Daily Return} - \text{Daily Risk Free Rate})}{\text{Risk Measure}(\text{Daily Returns})}
+\text{Risk Measure Ratio} = \frac{\text{Mean}(\text{Daily Return} - \text{Daily Risk Free Rate})}{\text{Risk Measure}(\text{Daily Returns})}
 $$
 
 The risk measures are those of `toolkit.risk`, as a positive number:
@@ -6756,11 +6756,11 @@ Calculate the Probabilistic Momentum of Varadi (2014): the confidence that an as
 The formula is as follows:
 
 $$
-\text{Information Ratio} = \frac{\operatorname{Mean}(\text{Asset Return} - \text{Benchmark Return})}{\text{Standard Deviation}(\text{Asset Return} - \text{Benchmark Return})}
+\text{Information Ratio} = \frac{\text{Mean}(\text{Asset Return} - \text{Benchmark Return})}{\text{Standard Deviation}(\text{Asset Return} - \text{Benchmark Return})}
 $$
 
 $$
-\text{Probabilistic Momentum} = T(\text{Information Ratio} \cdot \sqrt{N},\; N - 1)
+\text{Probabilistic Momentum} = T(\text{Information Ratio x SQRT}(N), N - 1)
 $$
 
 Where N is the number of return differences and T the cumulative Student's t distribution with N - 1 degrees of freedom. It is computed from the daily returns within each period, or with `rolling` from the returns of `period` over every rolling window of that many periods (e.g. daily returns and a rolling window of 60 for Varadi's 60-day lookback). A value above 0.5 means the asset did better than the benchmark, and the more returns and the steadier the difference, the closer it gets to 1. Varadi switches between two assets only when the confidence passes a threshold such as 0.6, rather than on the sign of the return difference alone, which cuts the number of trades a momentum strategy makes on noise.
@@ -6845,7 +6845,7 @@ Investors who like lottery-like payoffs overpay for stocks with extreme positive
 The formula is as follows:
 
 $$
-\max(\text{top}) = \frac{\operatorname{sum}(k = 1 \ldots \;\text{top},\; R_{k})}{\text{top}}
+\text{MAX}(\texttt{top}) = \frac{\sum_{k=1}^{\texttt{top}} R_{k}}{\texttt{top}}
 $$
 
 Where $$R_{k}$$ is the k-th largest daily return within the period.
@@ -6927,7 +6927,7 @@ Investors anchor on the 52-week high: near it they are reluctant to bid the pric
 The formula is as follows:
 
 $$
-\text{High Ratio} = \frac{\text{Close}_{t}}{\max(\text{Close},\; 252)}
+\text{High Ratio} = \frac{\text{Close}_{t}}{\text{Max}(\text{Close}, 252)}
 $$
 
 Where High Ratio is the 52-Week High Ratio and Max(Close, 252) the highest close of the last 252 trading days, day t included. The ratio is at most 1, which is a new 52-week high. Each period shows the ratio of its last trading day, as George and Hwang rank the stocks at the end of every month.
@@ -7008,11 +7008,11 @@ Investors pay less attention to a series of small changes than to a few dramatic
 The formula is as follows:
 
 $$
-\text{PRET} = \operatorname{prod}(i = 1 \ldots W,\; 1 + \text{Return}_{i}) - 1
+\text{PRET} = \prod_{i=1}^{W} (1 + \text{Return}_{i}) - 1
 $$
 
 $$
-\text{Information Discreteness} = \operatorname{sign}(\text{PRET}) \cdot (\text{Negative Share} - \text{Positive Share})
+\text{Information Discreteness} = \operatorname{sign}\left(\text{PRET}\right) \cdot (\text{Negative Share} - \text{Positive Share})
 $$
 
 Where the product runs over the W daily returns of the formation period, the 252 trading days up to the date without the most recent 21 (the past 12 months without the last month, as for momentum), and the Negative Share and Positive Share are the shares of its daily returns below and above zero. A negative value means continuous information: a past winner that rose on most of its days, or a past loser that fell on most of them. Each period shows the value of its last trading day.
@@ -7094,11 +7094,11 @@ Where cross-sectional momentum compares assets with each other, time series mome
 The formula is as follows:
 
 $$
-\text{Excess Return} = \operatorname{prod}(i = 1 \ldots 252,\; 1 + \text{Return}_{i}) - \operatorname{prod}(i = 1 \ldots 252,\; 1 + \text{Risk Free Return}_{i})
+\text{Excess Return} = \prod_{i=1}^{252} (1 + \text{Return}_{i}) - \prod_{i=1}^{252} (1 + \text{Risk Free Return}_{i})
 $$
 
 $$
-\sigma_{t}^{2} = \text{Observations per Year} \cdot \operatorname{sum}(i = 0 \ldots \;\text{Infinity},\; (1 - \delta) \cdot \delta^{i} \cdot (\operatorname{Return}(\text{t-i}) - \text{EWMA Mean}_{t})^{2})
+\sigma_{t}^{2} = \text{Observations per Year} \cdot \sum_{i=0}^{\infty} (1 - \delta) \cdot \delta^{i} \cdot (\text{Return}_{t-i} - \text{EWMA Mean}_{t})^{2}
 $$
 
 $$
@@ -7106,7 +7106,7 @@ $$
 $$
 
 $$
-\text{Time Series Momentum} = \frac{\operatorname{sign}(\text{Excess Return}) \cdot 0.4}{\sigma_{t}}
+\text{Time Series Momentum} = \frac{\operatorname{sign}\left(\text{Excess Return}\right) \cdot 0.4}{\sigma_{t}}
 $$
 
 Where the products run over the last 252 days, $$\sigma_{t}$$ is the annualized exponentially weighted volatility of the daily returns with a center of mass of 60 days, the ex ante volatility of the paper, and 0.4 the 40% target volatility the paper scales a single position to. A position of 0.5 is long half the capital and -2 short twice the capital. Each period shows the position at its last trading day, the one held over the next period.
@@ -7197,7 +7197,7 @@ $$
 $$
 
 $$
-\text{Residual Momentum} = \frac{\operatorname{sum}(s = 1 \ldots F,\; \epsilon_{s})}{\operatorname{std}(\epsilon_{s})}
+\text{Residual Momentum} = \frac{\sum_{s=1}^{F} \epsilon_{s}}{\operatorname{std}\left(\epsilon_{s}\right)}
 $$
 
 Where $$\text{MKT}_{t}$$ is the market factor (Mkt-RF), the regression is ordinary least squares on the monthly excess returns of the 36 months up to and including the month shown, and the sum and the standard deviation run over the F formation months, the last 12 months without the most recent one (months t-12 to t-2 for a signal used in month t). The standard deviation has n - 1 in the denominator.
@@ -7380,15 +7380,15 @@ $$
 $$
 
 $$
-\text{Leverage Factor}_{t} = \text{Delta Log Leverage}_{t} - \operatorname{mean}(\text{Delta Log Leverage}_{s})
+\text{Leverage Factor}_{t} = \Delta\text{Log Leverage}_{t} - \operatorname{mean}\left(\Delta\text{Log Leverage}_{s}\right)
 $$
 
 $$
-\text{Excess Return}_{t} = c + \beta_{Lev} \cdot \text{Leverage Factor}_{t} + \epsilon_{t}
+\text{Excess Return}_{t} = c + \beta_{\text{Lev}} \cdot \text{Leverage Factor}_{t} + \epsilon_{t}
 $$
 
 $$
-\text{Intermediary Beta} = \beta_{Lev}
+\text{Intermediary Beta} = \beta_{\text{Lev}}
 $$
 
 Where Delta Log Leverage_t is the log change of the leverage and the mean runs over the quarters $$s \leq t$$ in the same quarter of the year.
@@ -7476,39 +7476,39 @@ Stocks that rose most over the past year, leaving out the most recent month, kep
 With month t the month the signal predicts, the month after the last one used, the formula is as follows:
 
 $$
-\operatorname{Return}(a,\; b) = \operatorname{prod}(m = b \ldots a,\; 1 + R_{t-m}) - 1
+\text{Return}(a, b) = \prod_{m=b}^{a} (1 + R_{t-m}) - 1
 $$
 
 $$
-\text{Momentum}_{12,2} = \operatorname{Return}(12,\; 2)
+\text{Momentum}_{12,2} = \text{Return}(12, 2)
 $$
 
 $$
-\text{Momentum}_{6,2} = \operatorname{Return}(6,\; 2)
+\text{Momentum}_{6,2} = \text{Return}(6, 2)
 $$
 
 $$
-\text{Intermediate Momentum} = \operatorname{Return}(12,\; 7)
+\text{Intermediate Momentum} = \text{Return}(12, 7)
 $$
 
 $$
-\text{Short Term Reversal} = \operatorname{Return}(1,\; 1)
+\text{Short Term Reversal} = \text{Return}(1, 1)
 $$
 
 $$
-\text{Medium Term Reversal} = \operatorname{Return}(18,\; 13)
+\text{Medium Term Reversal} = \text{Return}(18, 13)
 $$
 
 $$
-\text{Long Term Reversal} = \operatorname{Return}(60,\; 13)
+\text{Long Term Reversal} = \text{Return}(60, 13)
 $$
 
 $$
-\text{Seasonal} = \frac{\operatorname{sum}(k = K_{1} \ldots K_{2},\; R_{t-12k})}{K_{2} - K_{1} + 1}
+\text{Seasonal} = \frac{\sum_{k=K_{1}}^{K_{2}} R_{t-12k}}{K_{2} - K_{1} + 1}
 $$
 
 $$
-\text{Off Season} = \frac{\operatorname{sum}(m = 12 \cdot K_{1} - 11 \ldots 12 \cdot K_{2},\; R_{t-m}) - \text{Seasonal} \cdot (K_{2} - K_{1} + 1)}{11 \cdot (K_{2} - K_{1} + 1)}
+\text{Off Season} = \frac{\sum_{m=12 \cdot K_{1} - 11}^{12 \cdot K_{2}} R_{t-m} - \text{Seasonal} \cdot (K_{2} - K_{1} + 1)}{11 \cdot (K_{2} - K_{1} + 1)}
 $$
 
 Where $$R_{t - m}$$ is the monthly return of month t-m, so Return(a, b) compounds months t-a to t-b, and ($$K_{1} , K_{2}$$) are the first and last year of `years`. The Seasonal signal averages the returns of the same calendar month in those years and the Off Season signal the returns of the other months of those years. The value of a month is the signal at its end, which predicts the next month's return.
@@ -7673,11 +7673,11 @@ Calculate the calendar returns of every ticker: the return of every month with t
 The formula is as follows:
 
 $$
-\text{Month Return} = \operatorname{prod}(i = 1 \ldots N,\; 1 + \text{Daily Return}_{i}) - 1
+\text{Month Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i}) - 1
 $$
 
 $$
-\text{Year Return} = \operatorname{prod}(m = 1 \ldots 12,\; 1 + \text{Month Return}_{m}) - 1
+\text{Year Return} = \prod_{m=1}^{12} (1 + \text{Month Return}_{m}) - 1
 $$
 
 Where N is the number of daily returns in the month. A month without any return (before the start date or a listing, or after the end date) is NaN, and the Year compounds the months it has, so a partial first or last year is the return over the months covered. The returns use the dividend-adjusted close, so they are total returns.
@@ -7756,19 +7756,19 @@ Every simulation draws a history of as many daily returns as the date range hold
 The formula is as follows, for every simulation:
 
 $$
-\text{Cumulative Return} = \operatorname{prod}(t = 1 \ldots N,\; 1 + \text{Return}_{t}) - 1
+\text{Cumulative Return} = \prod_{t=1}^{N} (1 + \text{Return}_{t}) - 1
 $$
 
 $$
-\text{Annualized Return} = (1 + \text{Cumulative Return})^{\frac{P}{N}} - 1
+\text{Annualized Return} = (1 + \text{Cumulative Return})^{P/N} - 1
 $$
 
 $$
-\text{Annualized Volatility} = \operatorname{std}(\text{Return}) \cdot \sqrt{P}
+\text{Annualized Volatility} = \operatorname{std}\left(\text{Return}\right) \cdot \sqrt{P}
 $$
 
 $$
-\text{Sharpe Ratio} = \frac{\operatorname{mean}(\text{Excess Return})}{\operatorname{std}(\text{Excess Return})} \cdot \sqrt{P}
+\text{Sharpe Ratio} = \frac{\operatorname{mean}\left(\text{Excess Return}\right)}{\operatorname{std}\left(\text{Excess Return}\right)} \cdot \sqrt{P}
 $$
 
 $$
@@ -7776,11 +7776,11 @@ $$
 $$
 
 $$
-\text{Wealth}_{t} = \operatorname{prod}(s = 1 \ldots t,\; 1 + \text{Return}_{s})
+\text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Return}_{s})
 $$
 
 $$
-\text{Peak}_{t} = \max(\operatorname{Peak}(t-1),\; \text{Wealth}_{t})
+\text{Peak}_{t} = \max\left(\text{Peak}_{t-1}, \text{Wealth}_{t}\right)
 $$
 
 Where the wealth and its running peak start at 1 (Peak_0 = 1), N is the number of daily returns and P the daily returns in a year (252, or 365 for a ticker that trades on weekends such as a cryptocurrency). The excess return of each day (the return minus the daily risk-free rate) is drawn together with the return. Each statistic is summarized by the mean, the median, the standard deviation and the 5th, 25th, 75th and 95th percentiles over the resamples; the 5th to 95th percentile is a 90% bootstrap interval.
@@ -7857,19 +7857,19 @@ Calculate a forecast cone of the growth of 1 over the coming trading days, boots
 Every simulation draws `horizon` daily returns with replacement from the returns in the date range and compounds them into a path of wealth that starts at 1. The formula is as follows:
 
 $$
-\text{Wealth}_{t} = \operatorname{prod}(s = 1 \ldots t,\; 1 + \text{Simulated Return}_{s})
+\text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Simulated Return}_{s})
 $$
 
 $$
-\text{Mean}_{t} = \operatorname{mean}(\text{Wealth}_{t})
+\text{Mean}_{t} = \operatorname{mean}\left(\text{Wealth}_{t}\right)
 $$
 
 $$
-\text{Upper}_{k,t} = \text{Mean}_{t} + k \cdot \operatorname{std}(\text{Wealth}_{t})
+\text{Upper}_{k,t} = \text{Mean}_{t} + k \cdot \operatorname{std}\left(\text{Wealth}_{t}\right)
 $$
 
 $$
-\text{Lower}_{k,t} = \text{Mean}_{t} - k \cdot \operatorname{std}(\text{Wealth}_{t})
+\text{Lower}_{k,t} = \text{Mean}_{t} - k \cdot \operatorname{std}\left(\text{Wealth}_{t}\right)
 $$
 
 Where the mean and the standard deviation run over the simulations and k is the number of standard deviations of a bound.
@@ -7954,15 +7954,15 @@ $$
 $$
 
 $$
-I_{c} = 1 \;\text{if}\; \lambda_{c} \leq 0
+I_{c} = 1 \quad \text{if } \lambda_{c} \leq 0
 $$
 
 $$
-I_{c} = 0 \;\text{if}\; \lambda_{c} > 0
+I_{c} = 0 \quad \text{if } \lambda_{c} > 0
 $$
 
 $$
-\text{PBO} = \frac{\operatorname{sum}(c = 1 \ldots C,\; I_{c})}{C}
+\text{PBO} = \frac{\sum_{c=1}^{C} I_{c}}{C}
 $$
 
 Where Rank_c is the rank of the selected ticker's out-of-sample Sharpe ratio among the N tickers and C the number of combinations.
@@ -8036,7 +8036,7 @@ Calculate the Smoothing Index of Getmansky, Lo and Makarov (2004), how much the 
 The formula is as follows:
 
 $$
-\text{Observed Return}_{t} = \theta_{0} \cdot \text{True Return}_{t} + \theta_{1} \cdot \text{True Return}(t-1) + \theta_{2} \cdot \text{True Return}(t-2)
+\text{Observed Return}_{t} = \theta_{0} \cdot \text{True Return}_{t} + \theta_{1} \cdot \text{True Return}_{t-1} + \theta_{2} \cdot \text{True Return}_{t-2}
 $$
 
 $$
@@ -8117,19 +8117,19 @@ Calculate the Variability-Weighted Return (VWR) of an investment portfolio or as
 The formula is as follows:
 
 $$
-\operatorname{bar}(r) = \operatorname{mean}(\ln(1 + \text{Return}))
+\bar{r} = \operatorname{mean}\left(\ln\left(1 + \text{Return}\right)\right)
 $$
 
 $$
-\text{Annualized Return} = \exp(\operatorname{bar}(r) \cdot P) - 1
+\text{Annualized Return} = \exp\left(\bar{r} \cdot P\right) - 1
 $$
 
 $$
-\text{Deviation}_{i} = \frac{V_{i}}{V_{0} \cdot \exp(\operatorname{bar}(r) \cdot i)} - 1
+\text{Deviation}_{i} = \frac{V_{i}}{V_{0} \cdot \exp\left(\bar{r} \cdot i\right)} - 1
 $$
 
 $$
-\text{VWR} = \text{Annualized Return} \cdot \left(1 - \left(\frac{\operatorname{Std}(\text{Deviation})}{\text{maximum\_deviation}}\right)^{\text{tau}}\right)
+\text{VWR} = \text{Annualized Return} \cdot \left(1 - \left(\frac{\text{Std}(\text{Deviation})}{\texttt{maximum\_deviation}}\right)^{\texttt{tau}}\right)
 $$
 
 Where bar(r) is the average log return, V the growth of $$1 (V_{0} = 1)$$, i runs from 1 to N, P is the number of returns in a year (252 daily returns, 365 for a ticker that trades on weekends such as a cryptocurrency, or 52, 12, 4 or 1 for weekly, monthly, quarterly or yearly returns), N the number of returns and Std the sample standard deviation (with n - 1 in the denominator). The Annualized Return compounds continuously from the average log return, which equals the compounded annual growth over the returns.
@@ -8223,11 +8223,11 @@ Calculate the concentration of the returns of an investment portfolio or asset, 
 The formula is as follows:
 
 $$
-h = \frac{\operatorname{sum}(j = 1 \ldots N,\; w_{j}^{2}) - \frac{1}{N}}{1 - \frac{1}{N}}
+h = \frac{\sum_{j=1}^{N} w_{j}^{2} - \frac{1}{N}}{1 - \frac{1}{N}}
 $$
 
 $$
-\text{where}\;\; w_{j} = \frac{x_{j}}{\operatorname{sum}(k = 1 \ldots N,\; x_{k})}
+\text{where}\;\; w_{j} = \frac{x_{j}}{\sum_{k=1}^{N} x_{k}}
 $$
 
 Where $$x_{1}$$ to $$x_{N}$$ are N values. The Positive Concentration is h of the returns of 0 or more, the Negative Concentration h of the returns below 0 and the Time Concentration h of the number of returns in each calendar month.
@@ -8302,39 +8302,39 @@ Calculate the strategy risk of López de Prado for an investment portfolio or as
 The formula is as follows:
 
 $$
-p = \frac{N_{Pos}}{N}
+p = \frac{N_{\text{Pos}}}{N}
 $$
 
 $$
-\pi_{\text{plus}} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \max(\text{Return}_{i},\; 0))}{N_{Pos}}
+\pi_{\text{plus}} = \frac{\sum_{i=1}^{N} \max\left(\text{Return}_{i}, 0\right)}{N_{\text{Pos}}}
 $$
 
 $$
-\pi_{m i \nu s} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \min(\text{Return}_{i},\; 0))}{N - N_{Pos}}
+\pi_{\text{minus}} = \frac{\sum_{i=1}^{N} \min\left(\text{Return}_{i}, 0\right)}{N - N_{\text{Pos}}}
 $$
 
 $$
-\text{Binomial Sharpe Ratio} = \frac{(\pi_{\text{plus}} - \pi_{m i \nu s}) \cdot p + \pi_{m i \nu s}}{(\pi_{\text{plus}} - \pi_{m i \nu s}) \cdot \sqrt{p \cdot (1 - p)}} \cdot \sqrt{n}
+\text{Binomial Sharpe Ratio} = \frac{(\pi_{\text{plus}} - \pi_{\text{minus}}) \cdot p + \pi_{\text{minus}}}{(\pi_{\text{plus}} - \pi_{\text{minus}}) \cdot \sqrt{p \cdot (1 - p)}} \cdot \sqrt{n}
 $$
 
 $$
-p_{\text{star}} = \frac{- b + \sqrt{b^{2} - 4 \cdot a \cdot c}}{2 \cdot a}
+p_{\text{star}} = \frac{-b + \sqrt{b^{2} - 4 \cdot a \cdot c}}{2 \cdot a}
 $$
 
 $$
-\text{where}\;\; a = (n + \theta^{2}) \cdot (\pi_{\text{plus}} - \pi_{m i \nu s})^{2}
+\text{where}\;\; a = \left(n + \theta^{2}\right) \cdot (\pi_{\text{plus}} - \pi_{\text{minus}})^{2}
 $$
 
 $$
-\text{where}\;\; b = (2 \cdot n \cdot \pi_{m i \nu s} - \theta^{2} \cdot (\pi_{\text{plus}} - \pi_{m i \nu s})) \cdot (\pi_{\text{plus}} - \pi_{m i \nu s})
+\text{where}\;\; b = \left(2 \cdot n \cdot \pi_{\text{minus}} - \theta^{2} \cdot (\pi_{\text{plus}} - \pi_{\text{minus}})\right) \cdot (\pi_{\text{plus}} - \pi_{\text{minus}})
 $$
 
 $$
-\text{where}\;\; c = n \cdot \pi_{m i \nu s}^{2}
+\text{where}\;\; c = n \cdot \pi_{\text{minus}}^{2}
 $$
 
 $$
-n_{\text{star}} = \frac{\theta^{2} \cdot (\pi_{\text{plus}} - \pi_{m i \nu s})^{2} \cdot p \cdot (1 - p)}{((\pi_{\text{plus}} - \pi_{m i \nu s}) \cdot p + \pi_{m i \nu s})^{2}}
+n_{\text{star}} = \frac{\theta^{2} \cdot (\pi_{\text{plus}} - \pi_{\text{minus}})^{2} \cdot p \cdot (1 - p)}{((\pi_{\text{plus}} - \pi_{\text{minus}}) \cdot p + \pi_{\text{minus}})^{2}}
 $$
 
 $$

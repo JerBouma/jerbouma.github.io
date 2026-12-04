@@ -954,15 +954,15 @@ A turnover of 0.1 on a day means that a tenth of the portfolio's value was bough
 The formula is as follows, with Volume_k and Price_k the units and price of each of the K transactions of the day and Value_i the value of each of the N positions:
 
 $$
-\text{Traded Value}_{t} = \operatorname{sum}(k = 1 \ldots K,\; \operatorname{abs}(\text{Volume}_{k} \cdot \text{Price}_{k}))
+\text{Traded Value}_{t} = \sum_{k=1}^{K} \left\lvert \text{Volume}_{k} \cdot \text{Price}_{k}\right\rvert
 $$
 
 $$
-\text{Gross Value}_{t} = \operatorname{sum}(i = 1 \ldots N,\; \operatorname{abs}(\text{Value}_{i}))
+\text{Gross Value}_{t} = \sum_{i=1}^{N} \left\lvert \text{Value}_{i}\right\rvert
 $$
 
 $$
-\text{Turnover}_{t} = \frac{\text{Traded Value}_{t}}{\frac{\text{Gross Value}_{t} + \text{Gross}\; \text{Value}_{t-1}}{2}}
+\text{Turnover}_{t} = \frac{\text{Traded Value}_{t}}{\frac{\text{Gross Value}_{t} + \text{Gross Value}_{t-1}}{2}}
 $$
 
 The traded value can also be divided by the net value of the positions that day instead. Over weeks, months, quarters or years the traded values and the daily turnovers are added up and the value is that at the end of the period.
@@ -1056,7 +1056,7 @@ Calculate the gross leverage of the portfolio, the value of its long and short p
 The formula is as follows, with Value_i the value of each of the N positions:
 
 $$
-\text{Gross Leverage} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \operatorname{abs}(\text{Value}_{i}))}{\operatorname{sum}(i = 1 \ldots N,\; \text{Value}_{i})}
+\text{Gross Leverage} = \frac{\sum_{i=1}^{N} \left\lvert \text{Value}_{i}\right\rvert}{\sum_{i=1}^{N} \text{Value}_{i}}
 $$
 
 A portfolio of long positions has a gross leverage of 1; short positions raise it, e.g. to 1.6 for a 130/30 portfolio. Over weeks, months, quarters or years the values at the end of the period are shown. The measure is defined in pyfolio (Quantopian).
@@ -1149,7 +1149,7 @@ $$
 $$
 
 $$
-\text{Costs} = \frac{\operatorname{abs}(\text{Entry Costs}) \cdot \text{Size}}{\operatorname{abs}(\text{Entry Volume})} + \frac{\operatorname{abs}(\text{Exit Costs}) \cdot \text{Size}}{\operatorname{abs}(\text{Exit Volume})}
+\text{Costs} = \frac{\left\lvert \text{Entry Costs}\right\rvert \cdot \text{Size}}{\left\lvert \text{Entry Volume}\right\rvert} + \frac{\left\lvert \text{Exit Costs}\right\rvert \cdot \text{Size}}{\left\lvert \text{Exit Volume}\right\rvert}
 $$
 
 $$
@@ -1620,35 +1620,35 @@ How many trades there were, how many made money, how much they made and lost, th
 The formula is as follows, with $$\text{PnL}_{i}$$ the PnL of each of the N closed trades, of which $$N_{\text{Win}}$$ made a profit and $$N_{\text{Loss}}$$ a loss:
 
 $$
-\text{Win Rate} = \frac{N_{Win}}{N}
+\text{Win Rate} = \frac{N_{\text{Win}}}{N}
 $$
 
 $$
-\text{Average Win} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \max(\text{PnL}_{i},\; 0))}{N_{Win}}
+\text{Average Win} = \frac{\sum_{i=1}^{N} \max\left(\text{PnL}_{i}, 0\right)}{N_{\text{Win}}}
 $$
 
 $$
-\text{Average Loss} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \min(\text{PnL}_{i},\; 0))}{N_{\text{Loss}}}
+\text{Average Loss} = \frac{\sum_{i=1}^{N} \min\left(\text{PnL}_{i}, 0\right)}{N_{\text{Loss}}}
 $$
 
 $$
-\text{Payoff Ratio} = \frac{\text{Average Win}}{\operatorname{abs}(\text{Average Loss})}
+\text{Payoff Ratio} = \frac{\text{Average Win}}{\left\lvert \text{Average Loss}\right\rvert}
 $$
 
 $$
-\text{Profit Factor} = \frac{\operatorname{sum}(i = 1 \ldots N,\; \max(\text{PnL}_{i},\; 0))}{\operatorname{abs}(\operatorname{sum}(i = 1 \ldots N,\; \min(\text{PnL}_{i},\; 0)))}
+\text{Profit Factor} = \frac{\sum_{i=1}^{N} \max\left(\text{PnL}_{i}, 0\right)}{\left\lvert \sum_{i=1}^{N} \min\left(\text{PnL}_{i}, 0\right)\right\rvert}
 $$
 
 $$
-\text{Expectancy} = \text{Win Rate} \cdot \text{Average Win} - \frac{N_{\text{Loss}}}{N} \cdot \operatorname{abs}(\text{Average Loss})
+\text{Expectancy} = \text{Win Rate} \cdot \text{Average Win} - \frac{N_{\text{Loss}}}{N} \cdot \left\lvert \text{Average Loss}\right\rvert
 $$
 
 $$
-\text{Expectancy Ratio} = \frac{\text{Expectancy}}{\operatorname{abs}(\text{Average Loss})}
+\text{Expectancy Ratio} = \frac{\text{Expectancy}}{\left\lvert \text{Average Loss}\right\rvert}
 $$
 
 $$
-\text{SQN} = \frac{\sqrt{N} \cdot \operatorname{mean}(\text{PnL}_{i})}{\operatorname{std}(\text{PnL}_{i})}
+\text{SQN} = \frac{\sqrt{N} \cdot \operatorname{mean}\left(\text{PnL}_{i}\right)}{\operatorname{std}\left(\text{PnL}_{i}\right)}
 $$
 
 $$
@@ -1773,23 +1773,23 @@ How often each position was flattened (sold to zero) or flipped (from long to sh
 The formula is as follows, with $$p_{t}$$ the position on date t, t the calendar days since the first date and Closed_t the units closed on date t:
 
 $$
-\text{Average Entry Time}_{t} = \frac{\text{Average Entry}\; \text{Time}_{t-1} \cdot \operatorname{abs}(p_{t-1}) + t \cdot \operatorname{abs}(p_{t} - p_{t-1})}{\operatorname{abs}(p_{t})} \;\text{if} \;(p_{t} - p_{t-1}) \cdot p_{t-1} \geq 0
+\text{Average Entry Time}_{t} = \frac{\text{Average Entry Time}_{t-1} \cdot \left\lvert p_{t-1}\right\rvert + t \cdot \left\lvert p_{t} - p_{t-1}\right\rvert}{\left\lvert p_{t}\right\rvert} \quad \text{if } (p_{t} - p_{t-1}) \cdot p_{t-1} \geq 0
 $$
 
 $$
-\text{Average Entry Time}_{t} = t \;\text{if}\; p_{t} \cdot p_{t-1} < 0
+\text{Average Entry Time}_{t} = t \quad \text{if } p_{t} \cdot p_{t-1} < 0
 $$
 
 $$
-\text{Closed}_{t} = \min(\operatorname{abs}(p_{t} - p_{t-1}),\; \operatorname{abs}(p_{t-1})) \;\text{if} \;(p_{t} - p_{t-1}) \cdot p_{t-1} < 0
+\text{Closed}_{t} = \min\left(\left\lvert p_{t} - p_{t-1}\right\rvert, \left\lvert p_{t-1}\right\rvert\right) \quad \text{if } (p_{t} - p_{t-1}) \cdot p_{t-1} < 0
 $$
 
 $$
-\text{Closed}_{t} = 0 \;\text{if} \;(p_{t} - p_{t-1}) \cdot p_{t-1} \geq 0
+\text{Closed}_{t} = 0 \quad \text{if } (p_{t} - p_{t-1}) \cdot p_{t-1} \geq 0
 $$
 
 $$
-\text{Average Holding Period} = \frac{\operatorname{sum}(t = 1 \ldots T,\; (t - \text{Average Entry}\; \text{Time}_{t-1}) \cdot \text{Closed}_{t})}{\operatorname{sum}(t = 1 \ldots T,\; \text{Closed}_{t})}
+\text{Average Holding Period} = \frac{\sum_{t=1}^{T} (t - \text{Average Entry Time}_{t-1}) \cdot \text{Closed}_{t}}{\sum_{t=1}^{T} \text{Closed}_{t}}
 $$
 
 The first line applies when the position grows or opens from flat (and not when it ends flat), the second when it flips; a position that shrinks keeps its average entry time.

@@ -352,8 +352,9 @@ def _name(words: list[str]) -> tuple[str, bool]:
     if words[0] in ("ln", "log", "exp") and len(words) == 2:
         return _OPERATORS[words[0]] + " " + _symbol(words[1])[0], False
     pieces, text = [], []
-    for w in words:
-        if w in GREEK:
+    for k, w in enumerate(words):
+        # Delta Cash is a change and sigma a symbol, but Omega Ratio and Gamma Exposure are names
+        if w in GREEK and (w.islower() or (w == "Delta" and k == 0 and words[1] not in GREEK)):
             if text:
                 pieces.append(r"\text{" + " ".join(text) + " }")
                 text = []
@@ -407,7 +408,8 @@ class _Renderer(_Parser):
                 factors.append(right)
                 continue
             num = self._product(factors)
-            if self.inline_frac:
+            # in an exponent or a lag a short fraction stays a slash: x^{1/10}, t-n/2
+            if self.inline_frac and r"\text" not in num.tex + right.tex:
                 factors = [_Node(num.tex + "/" + right.tex, "prod")]
             else:
                 factors = [_Node(r"\frac{" + _unwrap(num) + "}{" + _unwrap(right) + "}", "frac")]
@@ -520,9 +522,17 @@ class _Renderer(_Parser):
                 self.take(")")
                 big = (index, lower, upper, body)
             else:
+                # Close(t - `window`) and I(t - 12), written with spaces, are lags too
+                spaced_lag = (self.peek(1)[1] == "t" and self.peek(2)[1] in ("+", "-")
+                              and not (len(words) == 1 and first in FUNCTIONS))
                 self.take("(")
+                self.inline_frac += spaced_lag
                 call = self.args()
+                self.inline_frac -= spaced_lag
                 self.take(")")
+                if spaced_lag and len(call) == 1:
+                    lag = call[0].tex.replace(" - ", "-").replace(" + ", "+")
+                    call = None
         prime = ""
         if self.peek()[1] == "'":
             self.take()
@@ -555,7 +565,8 @@ class _Renderer(_Parser):
         if name == "sqrt":
             tex = r"\sqrt{" + joined + "}"
         elif name == "abs":
-            tex = r"\left|" + joined + r"\right|"
+            # \lvert, not |: a bare pipe can make kramdown read the line as a table
+            tex = r"\left\lvert " + joined + r"\right\rvert"
         elif name == "floor":
             tex = r"\left\lfloor " + joined + r"\right\rfloor"
         elif name == "ceil":
