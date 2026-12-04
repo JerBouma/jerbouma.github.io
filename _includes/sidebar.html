@@ -15,6 +15,13 @@
         {% if s.text %}{{ s.text | markdownify }}{% endif %}
         {% if s.nav %}{% include nav_list nav=s.nav %}{% endif %}
       {% endfor %}
+      {% if page.sidebar.cta %}{% assign cta = page.sidebar.cta %}
+        <a class="sidebar-cta" href="{{ cta.url }}" target="_blank" rel="noopener">
+          <span class="sidebar-cta__icon"><i class="{{ cta.icon | default: 'fas fa-plug' }}" aria-hidden="true"></i></span>
+          <span class="sidebar-cta__text"><strong>{{ cta.label }}</strong>{% if cta.note %}<span>{{ cta.note }}</span>{% endif %}</span>
+          <i class="fas fa-arrow-right sidebar-cta__arrow" aria-hidden="true"></i>
+        </a>
+      {% endif %}
       {% if page.sidebar.nav %}
         {% include nav_list nav=page.sidebar.nav %}
       {% endif %}

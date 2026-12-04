@@ -12,6 +12,11 @@ redirect_from:
   - /projects/financetoolkit/mcp-architecture
 sidebar:
   nav: "financetoolkit-mcp"
+  cta:
+    label: Add to Claude
+    note: One-click install
+    url: https://claude.ai/directory/financetoolkit
+    icon: fas fa-robot
 image: /assets/images/projects/FinanceToolkitMCP.jpg
 ---
 

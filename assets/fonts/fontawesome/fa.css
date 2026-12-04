@@ -364,17 +364,11 @@ readers do not read off random characters that represent icons */
 .fa-circle-notch {
   --fa: "\f1ce"; }
 
-.fa-cloud {
-  --fa: "\f0c2"; }
-
 .fa-table {
   --fa: "\f0ce"; }
 
 .fa-compass {
   --fa: "\f14e"; }
-
-.fa-laptop-code {
-  --fa: "\f5fc"; }
 
 .fa-bars {
   --fa: "\f0c9"; }
@@ -432,9 +426,6 @@ readers do not read off random characters that represent icons */
 
 .fa-star {
   --fa: "\f005"; }
-
-.fa-mouse-pointer {
-  --fa: "\f245"; }
 
 .fa-shuffle {
   --fa: "\f074"; }
@@ -946,7 +937,7 @@ readers do not read off random characters that represent icons */
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("fa-solid-900.woff2?v=39bb092993") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=fa74c8282d") format("woff2"); }
 
 .fas,
 .fa-solid {
@@ -962,7 +953,7 @@ readers do not read off random characters that represent icons */
   font-family: 'Font Awesome 5 Free';
   font-display: block;
   font-weight: 900;
-  src: url("fa-solid-900.woff2?v=39bb092993") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=fa74c8282d") format("woff2"); }
 
 @font-face {
   font-family: 'Font Awesome 5 Free';
@@ -973,7 +964,7 @@ readers do not read off random characters that represent icons */
 @font-face {
   font-family: 'FontAwesome';
   font-display: block;
-  src: url("fa-solid-900.woff2?v=39bb092993") format("woff2"); }
+  src: url("fa-solid-900.woff2?v=fa74c8282d") format("woff2"); }
 
 @font-face {
   font-family: 'FontAwesome';
