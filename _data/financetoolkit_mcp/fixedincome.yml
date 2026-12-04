@@ -470,3 +470,18 @@ get_treasury_forward_prices:
     security_type: Note
     maturity_start: '2036-01-01'
     maturity_end: '2036-12-31'
+get_federal_reserve_yield_curve:
+  question: What were the 1, 2, 5, 10, 20 and 30-year zero-coupon yields of the Federal Reserve's fitted Treasury yield curve at the end of each month from May to October 2026?
+  tool: rates
+  arguments:
+    period: monthly
+    maturity_years: 1,2,5,10,20,30
+    start_date: "2026-05-01"
+    end_date: "2026-10-31"
+get_federal_reserve_svensson_parameters:
+  question: What were the Svensson parameters of the Federal Reserve's fitted Treasury yield curve at the end of each month from May to October 2026?
+  tool: rates
+  arguments:
+    period: monthly
+    start_date: "2026-05-01"
+    end_date: "2026-10-31"

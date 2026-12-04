@@ -994,3 +994,176 @@ get_factor_portfolios:
     quantiles: 4
     detail: statistics
     show_columns: Annualized Mean Return,t-Statistic,P-Value,Sharpe Ratio,Mean Turnover
+get_cash_turnover_ratio:
+  question: How much revenue did Apple, Microsoft, Coca-Cola and ExxonMobil make per dollar of cash and short-term investments from 2021 to 2025?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_abnormal_capital_investment:
+  question: How far did the capital expenditure of Apple, Microsoft, Meta and ExxonMobil, relative to sales, lie above its average of the three years before, from 2018 to 2025?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,META,XOM
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+get_investment_to_assets:
+  question: How much did Apple, Microsoft, Meta and ExxonMobil invest in property, plant and equipment and inventory relative to their total assets from 2021 to 2025?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,META,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_capital_allocation:
+  question: How did Apple and Microsoft split their spending between capital expenditure, R&D, acquisitions, working capital, dividends and buybacks from 2021 to 2025?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_operating_leverage:
+  question: What was the operating leverage of Apple, Microsoft, Coca-Cola and ExxonMobil, their operating costs relative to total assets, from 2021 to 2025?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_fixed_asset_age:
+  question: How many years of useful life did the property, plant and equipment of Apple, Microsoft, Coca-Cola and ExxonMobil have left from 2021 to 2025?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    method: remaining_life
+get_net_long_term_asset_turnover:
+  question: How much revenue did Apple, Microsoft, Coca-Cola and ExxonMobil make per dollar of net long-term assets from 2021 to 2025?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_fundamental_signals:
+  question: Did the inventory, receivables, gross margin, overhead and tax rate of Apple and Microsoft point to earnings that would not last from 2018 to 2025, by the fundamental signals of Lev and Thiagarajan?
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+get_cash_to_assets_ratio:
+  question: What share of their assets did Apple, Microsoft, Coca-Cola and ExxonMobil hold as cash and short-term investments from 2021 to 2025?
+  tool: liquidity
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_asset_liquidity:
+  question: What was the liquidation value of the assets of Apple, Microsoft, Coca-Cola and ExxonMobil as a share of their total assets from 2021 to 2025?
+  tool: liquidity
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_cash_return_on_equity:
+  question: How much operating cash flow did Apple, Microsoft and Coca-Cola earn per dollar of shareholder equity from 2021 to 2025?
+  tool: profitability
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_tax_to_book_income_ratio:
+  question: How did the taxable income of Apple, Microsoft, Coca-Cola and ExxonMobil compare with the net income they reported to shareholders from 2021 to 2025?
+  tool: profitability
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_tax_expense_surprise:
+  question: How much did the income tax expense of Apple, Microsoft, Coca-Cola and ExxonMobil change against a year earlier, relative to total assets, from 2021 to 2025?
+  tool: profitability
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_dirty_surplus:
+  question: How large was the dirty surplus of Apple, Microsoft, Coca-Cola and ExxonMobil, the change in book equity that net income and shareholder transactions do not explain, from 2021 to 2025?
+  tool: profitability
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_free_operating_cash_flow_to_debt_ratio:
+  question: What was the free operating cash flow to debt ratio of Apple, Microsoft, Coca-Cola and ExxonMobil from 2021 to 2025?
+  tool: solvency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_short_term_debt_ratio:
+  question: What share of the debt of Apple, Microsoft, Coca-Cola and ExxonMobil was due within a year from 2021 to 2025?
+  tool: solvency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_debt_to_enterprise_value_ratio:
+  question: What share of the enterprise value of Apple, Microsoft, Coca-Cola and ExxonMobil was debt from 2021 to 2025?
+  tool: solvency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_dividend_growth:
+  question: For how many consecutive years had Coca-Cola, Procter & Gamble and Johnson & Johnson raised their dividend, in each year from 2011 to 2025?
+  tool: valuation
+  arguments:
+    tickers: KO,PG,JNJ
+    start_date: "2011-01-01"
+    end_date: "2025-12-31"
+    method: streak
+get_composite_debt_issuance:
+  question: What was the composite debt issuance of Apple, Microsoft, Coca-Cola and ExxonMobil, the log growth of their total debt over five years, from 2016 to 2025?
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+get_cash_productivity:
+  question: What was the cash productivity of Apple, Microsoft, Coca-Cola and ExxonMobil, the market value beyond their assets per dollar of cash, from 2021 to 2025?
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_enterprise_book_to_price:
+  question: What was the enterprise book-to-price of Apple, Microsoft, Coca-Cola and ExxonMobil, their net operating assets against the market value of the firm, from 2021 to 2025?
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_revenue_growth_rank:
+  question: How did the revenue growth of Apple, Microsoft, Coca-Cola, ExxonMobil, Nvidia and Procter & Gamble rank against each other over three-year windows from 2018 to 2025?
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM,NVDA,PG
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+    years: 3
+get_firm_age:
+  question: How many years had Apple, Microsoft, Airbnb and Snowflake been listed at the end of each year from 2021 to 2025?
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,ABNB,SNOW
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_dividend_events:
+  question: What dividend yield could investors expect from Apple, Microsoft and Coca-Cola in each month of the second half of 2025, with data from 2023?
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: "2023-01-01"
+    end_date: "2025-12-31"
+    method: expected_yield
+    limit: -6

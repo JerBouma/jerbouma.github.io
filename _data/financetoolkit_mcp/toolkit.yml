@@ -90,13 +90,13 @@ get_market_risk_premium:
   arguments:
     show_columns: United States,Germany,Japan,Brazil,India,South Africa
 get_commitment_of_traders:
-  question: How many long and short gold futures positions did non-commercial traders hold in the last five weekly reports of 2025?
+  question: How many long and short gold futures positions did non-commercial traders hold in the last five weekly reports of 2025, and what was their net position, also as a share of open interest?
   tool: market_data
   arguments:
     tickers: GC
     start_date: "2025-01-01"
     end_date: "2025-12-31"
-    show_columns: Non-Commercial Long,Non-Commercial Short
+    show_columns: Non-Commercial Long,Non-Commercial Short,Non-Commercial Net,% OI Non-Commercial Net
     limit: -5
 get_executives:
   question: Who are JPMorgan Chase's key executives, with their title and year of birth?
@@ -226,13 +226,13 @@ get_exchange_rates:
     end_date: "2025-12-31"
     limit: -10
 get_earnings_surprise:
-  question: By how much did Nvidia beat or miss its earnings and revenue estimates at each announcement from mid-2024 to 2025, and how did the stock react?
+  question: By how much did Nvidia beat its earnings estimates at each announcement from mid-2024 to 2025, how long was its streak of beats, and how did the stock react beyond the market?
   tool: market_data
   arguments:
     tickers: NVDA
     start_date: "2024-06-01"
     end_date: "2025-12-31"
-    show_columns: "EPS Surprise,Revenue Surprise,SUE,Reaction,Abnormal Reaction"
+    show_columns: EPS Surprise,SUE,Surprise Streak,Forecast Error,Abnormal Reaction
 get_institutional_ownership:
   question: How did institutional ownership of Apple change in each quarter of 2025?
   tool: market_data
@@ -278,3 +278,42 @@ get_short_interest:
     tickers: GME
     start_date: '2026-08-01'
     end_date: '2026-11-27'
+get_esg_ratings:
+  question: What ESG risk rating did Apple and Microsoft have in each year from 2020 to 2025?
+  tool: environment
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2020-01-01"
+    end_date: "2025-12-31"
+    show_columns: ESG Risk Rating
+get_congressional_trades:
+  question: Which members of the US Congress traded Apple shares from July to November 2026, and what did they trade?
+  tool: market_data
+  arguments:
+    tickers: AAPL
+    start_date: "2026-07-01"
+    end_date: "2026-11-30"
+    show_columns: Chamber,Name,Type,Amount
+get_beneficial_ownership:
+  question: Who filed beneficial ownership reports on Apple from 2025 to November 2026, and what share of the stock did they own?
+  tool: market_data
+  arguments:
+    tickers: AAPL
+    start_date: "2025-01-01"
+    end_date: "2026-11-30"
+    show_columns: Reporting Person,Percent of Class
+get_mutual_fund_holders:
+  question: Which five mutual funds and ETFs held the most Apple shares in their latest 2026 filings, and how did their positions change?
+  tool: market_data
+  arguments:
+    tickers: AAPL
+    start_date: "2026-01-01"
+    end_date: "2026-11-30"
+    limit: 5
+get_analyst_consensus:
+  question: How many analysts rate Apple, Nvidia and Microsoft a buy, hold or sell, and what is the consensus for each?
+  tool: market_data
+  arguments:
+    tickers: AAPL,NVDA,MSFT
+    start_date: "2026-01-01"
+    end_date: "2026-11-30"

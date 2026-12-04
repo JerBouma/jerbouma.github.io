@@ -635,3 +635,40 @@ get_pain_index:
     tickers: BA,AIR.PA
     start_date: '2021-01-01'
     end_date: '2025-12-31'
+get_absorption_ratio:
+  question: How much of the variance of the nine original Select Sector SPDR ETFs did their main factors absorb on each trading day from 1 to 11 April 2025, and how fast was that share shifting, with data from 2021?
+  tool: systemic_risk
+  arguments:
+    tickers: XLB,XLE,XLF,XLI,XLK,XLP,XLU,XLV,XLY
+    start_date: "2021-01-01"
+    end_date: "2025-04-11"
+    limit: -9
+get_financial_turbulence:
+  question: How turbulent were the daily returns of the nine original Select Sector SPDR ETFs on each trading day from 1 to 11 April 2025, split into magnitude and correlation surprises, with data from 2018?
+  tool: systemic_risk
+  arguments:
+    tickers: XLB,XLE,XLF,XLI,XLK,XLP,XLU,XLV,XLY
+    start_date: "2018-01-01"
+    end_date: "2025-04-11"
+    limit: -9
+get_idiosyncratic_skewness:
+  question: How skewed were the daily returns of Apple, Tesla and Coca-Cola beyond the Fama-French three factors in each month of the first half of 2025?
+  tool: market_liquidity
+  arguments:
+    tickers: AAPL,TSLA,KO
+    start_date: "2025-01-01"
+    end_date: "2025-06-30"
+get_zero_trading_days:
+  question: On what share of trading days did Snap, Etsy and Lyft not move or not trade in each month of the first half of 2025?
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: "2025-01-01"
+    end_date: "2025-06-30"
+get_price_delay:
+  question: How slowly did the share prices of Apple, Snap and Etsy respond to market news in each year from 2020 to 2025, by the price delay of Hou and Moskowitz?
+  tool: market_liquidity
+  arguments:
+    tickers: AAPL,SNAP,ETSY
+    start_date: "2020-01-01"
+    end_date: "2025-12-31"

@@ -212,3 +212,30 @@ get_industry_statistics:
     dataset: cost_of_capital
     region: Europe
     show_columns: "Beta,Cost of Equity,After-tax Cost of Debt,D/(D+E),Cost of Capital"
+get_congressional_trades_latest:
+  question: What are the five latest stock trades disclosed by members of the House and the five latest by members of the Senate, with the date, member, type and amount?
+  tool: discovery
+  arguments:
+    limit: 5
+    show_columns: Transaction Date,Chamber,Name,Type,Amount
+get_exchange_market_hours:
+  question: What are the opening and closing hours of the first five exchanges by exchange code, from AMEX to the ASX, and which of them are open right now?
+  tool: discovery
+  arguments:
+    show_columns: Name,Opening Hour,Closing Hour,Is Market Open
+    limit: 5
+get_exchange_holidays:
+  question: On which holidays is the New York Stock Exchange closed or closing early in 2026?
+  tool: discovery
+  arguments:
+    exchange: NYSE
+    start_date: "2026-01-01"
+    end_date: "2026-12-31"
+    show_columns: Name,Is Closed,Adjusted Close Time
+get_esg_benchmark:
+  question: What was the average ESG score of advertising agencies in each quarter and the full year of 2024, and of aerospace and defense companies in the third quarter?
+  tool: discovery
+  arguments:
+    year: 2024
+    show_columns: Period,ESG Score
+    limit: 5

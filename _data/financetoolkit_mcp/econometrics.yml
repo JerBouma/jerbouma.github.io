@@ -381,13 +381,14 @@ get_window_change_by_year:
     start_date: "2019-01-01"
     end_date: "2026-10-31"
 get_streaks:
-  question: How long have China's producer price inflation and consumer price inflation been positive or negative in a row, by month, from June 2021 to October 2026?
+  question: Since 1997, in which runs of months was euro area inflation above, at or below 3.7 percent, and how high or low did it get in each?
   tool: econometrics
   arguments:
-    series: "macroeconomics:get_economic_calendar:China:Producer Price Index YoY; macroeconomics:get_economic_calendar:China:Inflation Rate YoY"
-    period: monthly
-    start_date: "2021-06-01"
-    end_date: "2026-11-09"
+    series: macroeconomics:get_inflation_rate:Euro Area
+    start_date: "1997-01-01"
+    end_date: "2026-11-30"
+    level: 0.037
+    runs: true
 get_level_significance:
   question: How unusual were the long-term interest rates of the United States, Germany and Japan in October 2026, compared with their monthly levels since 2000?
   tool: econometrics
@@ -663,3 +664,156 @@ get_move_significance:
     start_date: '2025-01-01'
     end_date: '2026-11-10'
     limit: -1
+get_normality_test:
+  question: Were the monthly returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF normally distributed from 2021 to 2025, by the Anderson-Darling test?
+  tool: statistical_tests
+  arguments:
+    tickers: ^GSPC,BTCUSD,TLT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    period: monthly
+    method: anderson_darling
+get_runs_test:
+  question: Did the daily returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF switch between gains and losses more or less often than chance from 2021 to 2025, by a runs test?
+  tool: statistical_tests
+  arguments:
+    tickers: ^GSPC,BTCUSD,TLT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    cutoff: zero
+get_bds_test:
+  question: Were the daily returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF independent from 2021 to 2025, by the BDS test with an embedding dimension of 3?
+  tool: statistical_tests
+  arguments:
+    tickers: ^GSPC,BTCUSD,TLT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    dimension: 3
+get_mincer_zarnowitz_test:
+  question: Were the forecasts of an autoregressive model with five lags unbiased for the daily returns of ExxonMobil, Chevron, Shell and BP from 2021 to 2025, by the Mincer-Zarnowitz test?
+  tool: statistical_tests
+  arguments:
+    tickers: XOM,CVX,SHEL,BP
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    lags: 5
+get_clark_west_test:
+  question: Did a forecasting model beat a random walk for the weekly returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF from 2016 to 2025, by the Clark-West test with a two-year rolling window?
+  tool: statistical_tests
+  arguments:
+    tickers: ^GSPC,BTCUSD,TLT
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+    period: weekly
+    window: 104
+get_local_projections:
+  question: How did the weekly return of the iShares 20+ Year Treasury Bond ETF respond in the four weeks after a move in the S&P 500 ETF, by local projections on data from 2016 to 2025?
+  tool: econometrics
+  arguments:
+    tickers: TLT
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+    period: weekly
+    periods: 4
+get_exponential_smoothing_forecast:
+  question: What is the damped trend exponential smoothing forecast of Apple's share price for the next five trading days after 2025, with its confidence band, on data from 2021?
+  tool: econometrics
+  arguments:
+    tickers: AAPL
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    method: damped
+get_seasonal_decomposition:
+  question: What were the trend, seasonal swing and seasonally adjusted level of Germany's monthly consumer price index in each month of 2025, from an STL decomposition of the data since 2015?
+  tool: econometrics
+  arguments:
+    series: macroeconomics:get_consumer_price_index:Germany
+    period: monthly
+    start_date: "2015-01-01"
+    end_date: "2025-12-31"
+    limit: -12
+get_var_lag_order:
+  question: How many lags should a VAR of the VIX and the three-month VIX levels have, by the AIC, BIC, HQ and FPE criteria up to five lags, on data from 2021 to 2025?
+  tool: econometrics
+  arguments:
+    tickers: ^VIX,^VIX3M
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    column: Adj Close
+    max_lag: 5
+get_var_diagnostics:
+  question: Is a VAR of the returns of the VIX and the three-month VIX, with its lags chosen by the BIC, stable and are its residuals free of autocorrelation, on data from 2021 to 2025?
+  tool: statistical_tests
+  arguments:
+    tickers: ^VIX,^VIX3M
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    lags: bic
+get_data_snooping_test:
+  question: Did the best of the nine Select Sector SPDR ETFs (technology, financials, energy, health care, consumer discretionary, consumer staples, industrials, utilities and materials) beat the S&P 500 ETF from 2016 to 2025 once the search for the best is taken into account, by Hansen's SPA test?
+  tool: statistical_tests
+  arguments:
+    tickers: XLK,XLF,XLE,XLV,XLY,XLP,XLI,XLU,XLB
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+get_cointegrating_regression:
+  question: What is the long-run relation between the share prices of Coca-Cola and PepsiCo from 2021 to 2025, by fully modified OLS, each regressed on the other?
+  tool: econometrics
+  arguments:
+    tickers: KO,PEP
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    method: fully_modified_ols
+    show_columns: Intercept,Slope,Slope Standard Error,Slope P-Value
+get_ardl_bounds_test:
+  question: Were the weekly share prices of Coca-Cola and PepsiCo cointegrated from 2021 to 2025 by the ARDL bounds test, and what was the long-run coefficient?
+  tool: statistical_tests
+  arguments:
+    tickers: KO,PEP
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    period: weekly
+    show_columns: F Statistic,F Upper Bound 5%,Bounds Decision (5%),Long-Run Coefficient
+get_johansen_restriction_test:
+  question: With one cointegrating relation between the share prices of Coca-Cola and PepsiCo from 2021 to 2025, can either be left out of it, and is either weakly exogenous, by Johansen's restriction tests?
+  tool: statistical_tests
+  arguments:
+    tickers: KO,PEP
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    rank: 1
+    show_columns: Exclusion Statistic,Exclusion P-Value,Weak Exogeneity Statistic,Weak Exogeneity P-Value
+get_long_memory_test:
+  question: Did the daily returns of Apple and Microsoft have long memory from 2016 to 2025, and what were their fractional differencing parameter and Hurst exponent?
+  tool: statistical_tests
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+get_spectral_density:
+  question: What was the Welch spectral density of the weekly returns of Apple and Microsoft from 2016 to 2025 at the five lowest frequencies?
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+    method: welch
+    period: weekly
+    limit: 5
+get_coherence:
+  question: How strongly did the weekly returns of Apple move with the S&P 500 ETF at the five longest cycles, and which one led, with one-year segments on data from 2016 to 2025?
+  tool: econometrics
+  arguments:
+    tickers: AAPL
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+    period: weekly
+    segment_length: 52
+    limit: 5
+get_non_nested_test:
+  question: Were ExxonMobil's daily returns in 2025 better explained by the Energy Select Sector SPDR ETF or by the S&P 500 ETF, by the J test?
+  tool: statistical_tests
+  arguments:
+    tickers: XOM,XLE
+    start_date: "2025-01-01"
+    end_date: "2025-12-31"

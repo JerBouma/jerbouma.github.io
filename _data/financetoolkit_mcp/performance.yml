@@ -517,3 +517,71 @@ get_variability_weighted_return:
     tickers: AAPL,MSFT,KO
     start_date: "2021-01-01"
     end_date: "2025-12-31"
+get_grs_test:
+  question: Did the Fama-French three factors explain the daily returns of the technology, financials, energy, health care, utilities and consumer staples Select Sector SPDR ETFs from 2021 to 2025, by the GRS test of their alphas?
+  tool: performance
+  arguments:
+    tickers: XLK,XLF,XLE,XLV,XLU,XLP
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    factors_to_calculate: Mkt-RF,SMB,HML
+get_maximum_daily_return:
+  question: What was the largest daily return of Apple, Tesla and Coca-Cola in each month of the first half of 2025?
+  tool: performance
+  arguments:
+    tickers: AAPL,TSLA,KO
+    start_date: "2025-01-01"
+    end_date: "2025-06-30"
+get_52_week_high_ratio:
+  question: How close did Apple, Tesla and Coca-Cola trade to their 52-week high at the end of each month from December 2024 to June 2025?
+  tool: performance
+  arguments:
+    tickers: AAPL,TSLA,KO
+    start_date: "2024-01-01"
+    end_date: "2025-06-30"
+get_information_discreteness:
+  question: Did the momentum of Apple, Tesla and Coca-Cola over the past year come in many small daily moves or a few large ones, at the end of each month in the first half of 2025, by the frog-in-the-pan measure?
+  tool: performance
+  arguments:
+    tickers: AAPL,TSLA,KO
+    start_date: "2024-01-01"
+    end_date: "2025-06-30"
+get_time_series_momentum:
+  question: What time series momentum positions, scaled to a target volatility, did the Invesco QQQ Trust, the iShares 20+ Year Treasury Bond ETF and the SPDR Gold Shares ETF have at the end of each month in the first half of 2025?
+  tool: performance
+  arguments:
+    tickers: QQQ,TLT,GLD
+    start_date: "2024-01-01"
+    end_date: "2025-06-30"
+get_residual_momentum:
+  question: What was the residual momentum of Apple, Microsoft and Coca-Cola, beyond the Fama-French three factors, in each month of the first half of 2025, with data from 2020?
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: "2020-01-01"
+    end_date: "2025-06-30"
+    limit: -6
+get_liquidity_beta:
+  question: How much did the returns of Apple, Microsoft and Coca-Cola move with the Pastor-Stambaugh market liquidity factor in each month of the second half of 2025, with data from 2015?
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: "2015-01-01"
+    end_date: "2025-12-31"
+    limit: -6
+get_intermediary_beta:
+  question: How much did the returns of Apple, Microsoft and Coca-Cola move with the leverage of US broker-dealers in each quarter of 2024 and 2025, with data from 2010?
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: "2010-01-01"
+    end_date: "2025-12-31"
+    limit: -8
+get_momentum:
+  question: What was the 12-month momentum, leaving out the latest month, of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each of the last five months of 2025?
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: "2024-01-01"
+    end_date: "2025-12-31"
+    limit: -5

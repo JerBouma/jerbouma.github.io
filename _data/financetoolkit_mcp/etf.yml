@@ -82,3 +82,11 @@ get_return_excluding:
     end_date: "2026-10-31"
     benchmark_ticker: None
     exclude: "NVDA,MSFT"
+get_holders:
+  question: Which five ETFs and funds held the most Apple shares in their latest 2026 filings, with the weight of Apple in each and the market value of the stake?
+  tool: etf
+  arguments:
+    tickers: AAPL
+    start_date: "2026-01-01"
+    end_date: "2026-11-30"
+    limit: 5

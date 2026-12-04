@@ -269,7 +269,7 @@ get_h_model:
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_justified_multiples:
-  question: Which P/E and P/B ratios did Coca-Cola's payout and return on equity justify from 2021 to 2025, and how do they compare with its actual multiples?
+  question: Which P/E, P/B and P/S ratios did Coca-Cola's payout, return on equity and growth justify from 2021 to 2025, and how do they compare with its actual multiples?
   tool: models
   arguments:
     tickers: KO
@@ -450,12 +450,13 @@ get_unlevered_beta:
     end_date: "2025-12-31"
     show_columns: Unlevered Beta
 get_implied_cost_of_capital:
-  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025?
+  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025, averaged over the implied cost of capital models?
   tool: cost_of_capital
   arguments:
     tickers: KO,PEP,MDLZ
-    start_date: '2021-01-01'
-    end_date: '2025-12-31'
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    method: average
 get_synthetic_credit_rating:
   question: What synthetic credit rating, default spread and pre-tax cost of debt did the interest coverage of Ford, Apple and AT&T give in each year from 2021 to 2025?
   tool: distress_models
@@ -463,3 +464,127 @@ get_synthetic_credit_rating:
     tickers: F,AAPL,T
     start_date: '2021-01-01'
     end_date: '2025-12-31'
+get_value_score:
+  question: How cheap were Apple, Microsoft, Alphabet, Meta, Nvidia, Intel, IBM and Oracle against each other on their valuation yields from 2021 to 2025?
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT,GOOGL,META,NVDA,INTC,IBM,ORCL
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    show_columns: Value Score
+get_accrual_components:
+  question: Which balance sheet changes made up the total accruals of Apple and Microsoft from 2021 to 2025, by the accrual components of Richardson, Sloan, Soliman and Tuna?
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_accounting_conservatism:
+  question: How conservative was the accounting of Apple and Microsoft from 2021 to 2025, by the accumulated negative accruals of Givoly and Hayn, with data from 2017?
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2017-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+get_benford_score:
+  question: Did the first digits of the numbers in the financial statements of Apple and Microsoft follow Benford's law from 2021 to 2025?
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_earnings_consistency:
+  question: For how many years in a row did the earnings per share of Apple and Microsoft rise from 2021 to 2025, and how consistent was their growth, with data from 2016?
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+get_optimal_capital_structure:
+  question: At which debt ratio would Coca-Cola's cost of capital have been lowest, and what credit rating would each debt ratio have given, based on 2021 to 2025?
+  tool: cost_of_capital
+  arguments:
+    tickers: KO
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    show_columns: Rating,Weighted Average Cost of Capital,Optimal
+get_frankel_lee_value:
+  question: What was the Frankel-Lee intrinsic value of Apple, Microsoft and Coca-Cola as a ratio of their share price from 2021 to 2025?
+  tool: models
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    show_columns: Value to Price
+get_equity_duration:
+  question: What was the implied equity duration of Apple, Microsoft, Coca-Cola and ExxonMobil from 2021 to 2025?
+  tool: models
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_analyst_growth_forecast:
+  question: What earnings per share growth do the analysts expect for Apple, Microsoft, Coca-Cola and Nvidia next year and per year up to the furthest year they cover?
+  tool: models
+  arguments:
+    tickers: AAPL,MSFT,KO,NVDA
+    start_date: "2022-01-01"
+    end_date: "2026-12-31"
+    show_columns: Furthest Period,Short-Term Growth,Long-Term Growth,Growth Disparity
+get_analyst_forecast_dispersion:
+  question: How far apart were the analysts' earnings per share estimates for Apple, Microsoft, Coca-Cola and ASML for each fiscal year from 2026 onward?
+  tool: models
+  arguments:
+    tickers: AAPL,MSFT,KO,ASML.AS
+    start_date: "2026-01-01"
+    end_date: "2026-12-31"
+get_normalized_earnings:
+  question: What were the normalized operating incomes of U.S. Steel, Nucor and Steel Dynamics over the business cycle from 2021 to 2025, with data from 2016?
+  tool: models
+  arguments:
+    tickers: X,NUE,STLD
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+    show_columns: Normalized Operating Income
+    limit: -5
+get_relative_valuation:
+  question: Given their growth, payout and beta, which P/E should Coca-Cola, PepsiCo, Mondelez, Hershey, General Mills, Kraft Heinz, Kellanova and Campbell's have traded at in 2024, and how mispriced was each?
+  tool: models
+  arguments:
+    tickers: KO,PEP,MDLZ,HSY,GIS,KHC,K,CPB
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    show_columns: "2024"
+get_bottom_up_beta:
+  question: What were the bottom-up betas of Apple, Microsoft, Coca-Cola and ASML from 2021 to 2025, from their industry's unlevered beta and their own debt to equity?
+  tool: cost_of_capital
+  arguments:
+    tickers: AAPL,MSFT,KO,ASML.AS
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_fama_french_cost_of_equity:
+  question: What cost of equity did the Fama-French three-factor model give for Apple, Microsoft, Coca-Cola and ExxonMobil from 2021 to 2025, with data from 2016?
+  tool: cost_of_capital
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: "2016-01-01"
+    end_date: "2025-12-31"
+    show_columns: Cost of Equity
+    limit: -5
+get_organization_capital:
+  question: How much organization capital did Microsoft build up with its SG&A spending from 2022 to 2025, as an amount and against its total assets, counting from 2015?
+  tool: models
+  arguments:
+    tickers: MSFT
+    start_date: "2015-01-01"
+    end_date: "2025-12-31"
+    limit: -4
+get_adjusted_present_value:
+  question: What were Coca-Cola, PepsiCo and AT&T worth per share by the adjusted present value, the value without debt plus the value of the interest tax shields, based on 2021 to 2025?
+  tool: models
+  arguments:
+    tickers: KO,PEP,T
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"

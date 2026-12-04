@@ -1203,3 +1203,74 @@ get_calendar_effects:
     end_date: '2025-12-31'
     effect: turn_of_month
     benchmark_ticker: None
+get_time_segmented_volume:
+  question: What were Apple's time segmented volume and its signal line over the last five trading days of 2025, with data from 2021?
+  tool: breadth
+  arguments:
+    tickers: AAPL
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+    benchmark_ticker: None
+get_reflex_oscillator:
+  question: What was Ehlers' Reflex oscillator for Apple, Microsoft and the S&P 500 ETF over the last five trading days of 2025, with data from 2021?
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+get_cyber_cycle:
+  question: What were Ehlers' Cyber Cycle of Apple's share price and its trigger line over the last five trading days of 2025, with data from 2021?
+  tool: momentum
+  arguments:
+    tickers: AAPL
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+    benchmark_ticker: None
+get_random_walk_index:
+  question: Did Apple's share price trend up or down more than a random walk would over the last five trading days of 2025, by the Random Walk Index on data from 2021?
+  tool: momentum
+  arguments:
+    tickers: AAPL
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+    benchmark_ticker: None
+get_elder_impulse:
+  question: What did the Elder Impulse System signal for Apple, Microsoft and the S&P 500 ETF over the last five trading days of 2025, with data from 2021?
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+get_trend_intensity_index:
+  question: What were Microsoft's Trend Intensity Index and its signal line over the last five trading days of 2025, with data from 2021?
+  tool: momentum
+  arguments:
+    tickers: MSFT
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+    benchmark_ticker: None
+get_williams_alligator:
+  question: Where were the jaw, teeth and lips of the Williams Alligator for Apple, and how wide were the gator's upper and lower bars, over the last five trading days of 2025, with data from 2021?
+  tool: overlap
+  arguments:
+    tickers: AAPL
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    limit: -5
+    benchmark_ticker: None
+get_fair_value_gaps:
+  question: Which fair value gaps did Apple's share price leave from 25 November to the end of 2025, with the top and bottom of each gap and the low of its order block, on data from the start of 2025?
+  tool: overlap
+  arguments:
+    tickers: AAPL
+    start_date: "2025-01-01"
+    end_date: "2025-12-31"
+    show_columns: Fair Value Gap,Gap Top,Gap Bottom,Order Block Low
+    benchmark_ticker: None
+    limit: -25
