@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: What data jeroenbouma.com and my own tools collect, including my YouTube uploader that uses the YouTube API Services, and how to reach me about it.
+description: What data jeroenbouma.com and my own tools collect, including the hosted Finance Toolkit MCP server and my YouTube uploader that uses the YouTube API Services, and how to reach me about it.
 permalink: /privacy
 redirect_from:
   - /privacy-policy
@@ -9,9 +9,9 @@ classes: custom-document
 author_profile: false
 ---
 
-**Effective date:** 4 November 2026
+**Effective date:** 4 December 2026
 
-This page explains what data this website (jeroenbouma.com) and my own tools collect and what I do with it. In short: the site has no accounts, forms or comments, I don't sell or share data, and my YouTube uploader only works with my own channel.
+This page explains what data this website (jeroenbouma.com) and my own tools collect and what I do with it. In short: the site has no accounts, forms or comments, the Finance Toolkit MCP server keeps no accounts and stores no API keys, I don't sell or share data, and my YouTube uploader only works with my own channel.
 
 ## This website
 
@@ -26,6 +26,17 @@ This page explains what data this website (jeroenbouma.com) and my own tools col
 **Your browser.** The site remembers whether you chose the light or dark theme in your browser's local storage. That setting never leaves your device.
 
 **Affiliate link.** The link at jeroenbouma.com/fmp sends you to Financial Modeling Prep with my discount code. Plausible counts that visit; after that, Financial Modeling Prep's own privacy policy applies.
+
+## Finance Toolkit MCP Server
+
+The hosted [Finance Toolkit MCP server](/projects/financetoolkit/mcp) at financetoolkit.jeroenbouma.com/mcp lets AI assistants such as Claude calculate financial data with the Finance Toolkit. It works with your own API keys and keeps no accounts.
+
+- **What it accesses.** You sign in through an OAuth page where you enter your Financial Modeling Prep API key and, optionally, a FRED API key. During sign-in the keys stay in the server's memory for at most 5 minutes. After that they only travel inside your access and refresh tokens, encrypted with a server secret. The server writes no keys to disk. Access tokens last 24 hours and refresh tokens 90 days.
+- **What it stores.** Usage counts: the calls and failures per tool and indicator, and the calls per day. Per user it keeps a call count and the date of the first call, under a pseudonym: a keyed hash of the Financial Modeling Prep key, from which the key can't be recovered. It stores no IP addresses, client names, tickers or other arguments. Public data fetched from FRED, the OECD, Yahoo Finance and other open sources is cached and shared between users. Financial Modeling Prep data is fetched live with your own key and isn't cached to disk.
+- **Logs.** The web server logs each request with the client's IP address, the path and the status. Keys are redacted from all logs. Tool arguments are sent in the request body and aren't logged. Requests reach the server through [Cloudflare](https://www.cloudflare.com/privacypolicy/), which processes your IP address to deliver them and protect the server against abuse.
+- **Public statistics.** [financetoolkit.jeroenbouma.com/stats](https://financetoolkit.jeroenbouma.com/stats) shows totals only: the total number of calls, the number of users, the calls per day and the most used tools. It has no figures per user.
+- **Third parties.** Your Financial Modeling Prep key and the tickers you ask about go to Financial Modeling Prep, and your FRED key goes to the Federal Reserve Bank of St. Louis. Tickers and series go to Yahoo Finance and the official statistics sources without any key. Nothing is sold or shared for any other purpose.
+- **Deleting your data.** There is no account to delete. Removing the connector in your AI assistant ends the access, and the tokens expire on their own.
 
 ## YouTube API Services
 
