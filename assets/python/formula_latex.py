@@ -361,8 +361,8 @@ def _name(words: list[str]) -> tuple[str, bool]:
         else:
             text.append(w)
     if text:
-        pieces.append(r"\text{" + (" " if pieces else "") + " ".join(text) + "}")
-    return " ".join(pieces) if len(pieces) > 1 else pieces[0], False
+        pieces.append(r"\text{" + " ".join(text) + "}")
+    return "".join(pieces), False  # Delta Cash -> \Delta\text{Cash}
 
 
 def _lag(text: str) -> str:

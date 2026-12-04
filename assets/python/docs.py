@@ -12,6 +12,9 @@ import unicodedata
 
 import requests
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from formula_latex import to_latex  # noqa: E402  (the strict formula grammar)
+
 # ── Compiled regexes (module-level, compiled once) ────────────────────────────
 _RE_URL = re.compile(r"https?://\S+")
 _RE_ARG_LABEL = re.compile(r"\w+ \([^)]+\):")
@@ -881,6 +884,11 @@ def _is_math_clause(clause: str) -> bool:
 
 def _formula_to_latex(line: str) -> str:
     """Convert one plain-text formula bullet into a $$ display-math block."""
+    # A line in the Finance Toolkit formula grammar renders strictly; anything
+    # else goes through the heuristics below.
+    strict = to_latex(line.replace("&#124;", "|"))
+    if strict is not None:
+        return "$$\n" + strict.replace("{{", "{ {").replace("{%", "{ %") + "\n$$"
     formula = line.lstrip("- ").rstrip().rstrip(".")
     formula = formula.replace("&#124;", "|")
 
