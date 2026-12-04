@@ -69,67 +69,56 @@ document.addEventListener("DOMContentLoaded", function () {
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    // the other clients sit in a select box: show the chosen one, or the prompt
-    group.querySelectorAll(".ft-tabs__select").forEach(function (sel) {
-      var listed = !!sel.querySelector('option[value="' + details.id + '"]');
-      sel.value = listed ? details.id : "";
-      sel.closest(".ft-tabs__others").classList.toggle("is-active", listed);
-    });
+    group.classList.add("has-active");
+    var sel = group.querySelector(".ft-tabs__select");
+    if (sel) sel.value = details.id;
   }
 
   document.querySelectorAll(".ft-tabs").forEach(function (group) {
     var cards = group.querySelectorAll(":scope > details");
     if (!cards.length) return;
+    // guides: a select box picks the client; nothing shows until one is chosen
+    if (group.classList.contains("ft-tabs--guides")) {
+      var label = document.createElement("label");
+      label.className = "ft-tabs__bar ft-tabs__pick";
+      label.innerHTML = '<span>' + (group.dataset.label || "Steps for") + '</span>';
+      var select = document.createElement("select");
+      select.className = "ft-tabs__select";
+      select.innerHTML = '<option value="">Choose a client</option>';
+      cards.forEach(function (d) {
+        var o = document.createElement("option");
+        o.value = d.id;
+        o.textContent = d.querySelector("summary h3").textContent;
+        select.appendChild(o);
+      });
+      select.addEventListener("change", function () {
+        var d = select.value && document.getElementById(select.value);
+        if (d) { activateTab(d); return; }
+        cards.forEach(function (c) { c.open = false; c.classList.remove("is-active"); });
+        group.classList.remove("has-active");
+      });
+      label.appendChild(select);
+      group.insertBefore(label, cards[0]);
+      group.classList.add("is-tabbed");
+      cards.forEach(function (c) { c.open = false; });
+      return;
+    }
     var bar = document.createElement("div");
     bar.className = "ft-tabs__bar";
     bar.setAttribute("role", "tablist");
-    var hasFeatured = !!group.querySelector(":scope > details[data-featured]");
-    var featured = document.createElement("div");
-    var select = document.createElement("select");
-    select.className = "ft-tabs__select";
-    select.setAttribute("aria-label", "Other clients");
-    select.innerHTML = '<option value="">Choose a client</option>';
     cards.forEach(function (d) {
-      var name = d.querySelector("summary h3").textContent;
-      // with featured clients (Claude, ChatGPT), every other client goes into the select box
-      if (hasFeatured && !d.hasAttribute("data-featured")) {
-        var o = document.createElement("option");
-        o.value = d.id;
-        o.textContent = name;
-        select.appendChild(o);
-        return;
-      }
       var icon = d.querySelector("summary i");
       var b = document.createElement("button");
       b.type = "button";
       b.className = "ft-tabs__tab";
       b.setAttribute("role", "tab");
       b.dataset.target = d.id;
-      var effort = d.dataset.effort;
-      b.innerHTML = '<span class="ft-tabs__icon">' + (icon ? icon.outerHTML : "") + '</span>' +
-        '<span class="ft-tabs__text"><span class="ft-tabs__name">' + name + '</span>' +
-        (effort ? '<span class="ft-tabs__effort">' + effort + '</span>' : "") + '</span>';
-      if (effort) b.classList.add("has-effort");
-      if (/^one.click/i.test(effort || "")) b.classList.add("is-quick");
+      b.innerHTML = (icon ? icon.outerHTML + " " : "") + d.querySelector("summary h3").textContent;
       b.addEventListener("click", function () { activateTab(d); });
-      (hasFeatured ? featured : bar).appendChild(b);
+      bar.appendChild(b);
     });
-    if (hasFeatured) {
-      featured.className = "ft-tabs__featured";
-      var others = document.createElement("label");
-      others.className = "ft-tabs__others";
-      others.innerHTML = '<span class="ft-tabs__others-label">Using another client?</span>';
-      others.appendChild(select);
-      select.addEventListener("change", function () {
-        var d = select.value && document.getElementById(select.value);
-        if (d) activateTab(d);
-      });
-      bar.appendChild(featured);
-      bar.appendChild(others);
-    }
     group.insertBefore(bar, cards[0]);
     group.classList.add("is-tabbed");
-    if (bar.querySelector(".has-effort")) bar.classList.add("ft-tabs__bar--tiles");
     activateTab(cards[0]); // Claude Desktop is the default
   });
 
@@ -149,6 +138,19 @@ document.addEventListener("DOMContentLoaded", function () {
     var el; try { el = document.querySelector(new URL(a.href).hash); } catch (err) { return; }
     var d = el && el.closest(".ft-tabs > details");
     if (d) activateTab(d);
+  });
+
+  // copy buttons on the install cards
+  document.querySelectorAll(".mcp-copy[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var label = b.querySelector(".mcp-copy__label");
+      var done = function () {
+        b.classList.add("is-copied");
+        if (label) { label.dataset.text = label.dataset.text || label.innerHTML; label.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied'; }
+        setTimeout(function () { b.classList.remove("is-copied"); if (label) label.innerHTML = label.dataset.text; }, 1600);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
+    });
   });
 
   window.addEventListener("hashchange", revealHashTarget);
