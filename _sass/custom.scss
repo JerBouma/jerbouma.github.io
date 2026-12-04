@@ -6402,6 +6402,36 @@ body.ft-overview .page__content {
   }
 }
 
+// a one-click action at the top of a page's sidebar (page.sidebar.cta)
+.sidebar a.sidebar-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-color) 10%, var(--card-bg));
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  &:hover { border-color: var(--accent-color); transform: translateY(-1px); }
+  .sidebar-cta__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 14px;
+  }
+  .sidebar-cta__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  strong { font-size: 0.9rem; }
+  .sidebar-cta__text span { color: var(--text-muted); font-size: 0.74rem; }
+  .sidebar-cta__arrow { margin-left: auto; color: var(--accent-color); font-size: 0.8rem; }
+}
+
 // small credit line under an image taken from another source
 .page__content p.image-credit {
   margin: -0.6em auto 1.6em !important;
