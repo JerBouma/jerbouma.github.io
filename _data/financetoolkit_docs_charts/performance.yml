@@ -640,3 +640,62 @@ get_variability_weighted_return:
   format: percent
   title: Variability-Weighted Return
   subtitle: Annualized return reduced by how far the value strays from a steady growth path, per year
+
+get_grs_test:
+  chart: none
+  reason: One test result, read as a table
+
+get_maximum_daily_return:
+  chart: bar
+  format: percent
+  title: Maximum Daily Return
+  subtitle: The largest one-day return within each month
+
+get_52_week_high_ratio:
+  chart: line
+  format: percent
+  levels: [1]
+  title: 52-Week High Ratio
+  subtitle: Price as a share of its highest price of the past year
+
+get_information_discreteness:
+  chart: line
+  format: ratio
+  levels: [0]
+  title: Information Discreteness
+  subtitle: Negative when the past year's momentum return came in many small moves, positive when it came in a few large ones
+
+get_time_series_momentum:
+  chart: line
+  format: ratio
+  levels: [0]
+  title: Time-Series Momentum
+  subtitle: Long (above 0) after a positive excess return over the past year, short after a negative one, scaled to a target volatility
+
+get_residual_momentum:
+  chart: line
+  format: ratio
+  levels: [0]
+  title: Residual Momentum
+  subtitle: Momentum of the returns the Fama-French three factors don't explain, standardized by its volatility
+
+get_liquidity_beta:
+  chart: line
+  format: ratio
+  levels: [0]
+  title: Liquidity Beta
+  subtitle: How much returns move with shocks to the liquidity of the US stock market
+
+get_intermediary_beta:
+  chart: line
+  format: ratio
+  levels: [0]
+  title: Intermediary Beta
+  subtitle: How much returns move with the leverage of US securities broker-dealers
+
+get_momentum:
+  chart: line
+  format: percent
+  levels: [0]
+  title: Momentum
+  subtitle: Return over a window of past months

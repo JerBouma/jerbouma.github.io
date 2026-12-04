@@ -1,0 +1,1 @@
+{"charts":{"get_clark_west_test":{"title":"Clark-West Test","type":"bar","x":["^GSPC","BTCUSD","TLT"],"series":[{"name":"Clark-West Statistic","data":[-1.0092,1.7101,-0.279]},{"name":"1.645","data":[1.645,1.645,1.645],"reference":true}],"format":"ratio","subtitle":"Above the dashed line, the larger model forecasts better at 5%"}}}

@@ -39,7 +39,7 @@ performance:
       | 2025   |  0.7315 |  0.0595 |  2.3471 |  -0.0457 |
     match:
       - 'The Sharpe ratio is calculated as the difference'
-      - '- The Adjusted Sharpe Ratio'
+      - 'The Adjusted Sharpe Ratio (ASR'
       - text: 'Where SR is the Sharpe ratio and S and K are the skewness and the non-excess (raw) kurtosis of the same returns, so K - 3 is the excess kurtosis.'
   get_sharpe_ratio--probabilistic:
     argument: 'method="probabilistic"'
@@ -55,7 +55,7 @@ performance:
     drop: [annualize] # a probability can't be annualized
     match:
       - 'The Sharpe ratio is calculated as the difference'
-      - '- The Probabilistic Sharpe Ratio'
+      - 'The Probabilistic Sharpe Ratio (PSR)'
       - text: 'Where $$\widehat{\text{SR}}$$ is the observed Sharpe ratio, $$\text{SR}^{*}$$ the benchmark Sharpe ratio, $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the non-excess (raw) kurtosis of the same returns, n the number of return observations and $$\Phi$$ the standard normal CDF.'
   get_sharpe_ratio--deflated:
     argument: 'method="deflated"'
@@ -71,8 +71,8 @@ performance:
     drop: [annualize] # a probability can't be annualized
     match:
       - 'The Sharpe ratio is calculated as the difference'
-      - '- The Deflated Sharpe Ratio'
-      - 'Where $$\widehat{\text{SR}}$$ is the observed'
+      - 'The Deflated Sharpe Ratio (DSR)'
+      - 'Where hat(SR) is the observed'
       - 'This codebase does not track'
 
   get_sharpe_ratio--smart:
@@ -88,8 +88,8 @@ performance:
     refs: ["smart_sharpe", "autocorr_penalty"]
     match:
       - 'The Sharpe ratio is calculated as the difference'
-      - '- The Smart Sharpe ratio'
-      - 'where n is the number of excess returns'
+      - 'The Smart Sharpe ratio of quantstats'
+      - 'Where n is the number of excess returns'
   get_sharpe_ratio--lo:
     argument: 'method="lo"'
     output: |
@@ -104,8 +104,8 @@ performance:
     drop: [annualize] # always annualized
     match:
       - 'The Sharpe ratio is calculated as the difference'
-      - '- The annualized Sharpe ratio of Lo'
-      - 'where q is the number of observations in a year'
+      - 'The annualized Sharpe ratio of Lo'
+      - 'Where q is the number of observations in a year'
 risk:
   get_volatility:
     refs: []
@@ -146,7 +146,7 @@ risk:
       - 'Volatility measures the amount of dispersion'
       - '- Garman-Klass - '
       - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close and Mean the average over the days in the period:'
-      - '{Garman-Klass Variance} ='
+      - '{Garman Klass Variance} ='
   get_volatility--rogers-satchell:
     argument: 'method="rogers_satchell"'
     refs: ["Rogers, L.C.G.", "TTR (R)"]
@@ -163,7 +163,7 @@ risk:
       - 'Volatility measures the amount of dispersion'
       - '- Rogers-Satchell - '
       - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close and Mean the average over the days in the period:'
-      - '{Rogers-Satchell Variance} ='
+      - '{Rogers Satchell Variance} ='
   get_volatility--yang-zhang:
     argument: 'method="yang_zhang"'
     refs: ["Yang, D.", "Rogers, L.C.G.", "TTR (R)"]
@@ -180,9 +180,9 @@ risk:
       - 'Volatility measures the amount of dispersion'
       - '- Yang-Zhang - '
       - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{- 1}$$ the previous Close, Mean the average and Var the sample variance over the days in the period:'
-      - '{Yang-Zhang Variance} ='
+      - '{Yang Zhang Variance} ='
       - 'k = \frac{0.34}'
-      - '{Rogers-Satchell Variance} ='
+      - '{Rogers Satchell Variance} ='
   get_volatility--garman-klass-yang-zhang:
     argument: 'method="garman_klass_yang_zhang"'
     output: |
@@ -199,7 +199,7 @@ risk:
       - 'Volatility measures the amount of dispersion'
       - '- Garman-Klass Yang-Zhang - '
       - text: "The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{- 1}$$ the previous Close and Mean the average over the days in the period:"
-      - '{Garman-Klass Yang-Zhang Variance} ='
+      - '{Garman Klass Yang Zhang Variance} ='
   get_volatility--compounded:
     argument: 'method="compounded"'
     output: |

@@ -145,3 +145,11 @@ get_return_excluding:
   format: percent
   title: Return With and Without NVDA and MSFT
   subtitle: The fund's return and the return of its other holdings
+
+get_holders:
+  chart: hbar
+  columns: [Weight]
+  format: percent
+  sort: desc
+  title: Funds Holding the ETF
+  subtitle: Share of each fund's portfolio in this ETF

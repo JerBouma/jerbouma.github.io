@@ -596,3 +596,24 @@ get_treasury_inflation_protected_securities:
   format: percent
   title: TIPS Real Yields and Breakeven Inflation
   subtitle: Per TIPS, by maturity
+
+get_federal_reserve_yield_curve:
+  chart: line
+  format: percent
+  title: Federal Reserve Zero-Coupon Yield Curve
+  subtitle: Fitted zero-coupon yields per maturity, end of each month
+
+get_federal_reserve_svensson_parameters:
+  chart: tabs
+  title: Svensson Parameters
+  tabs:
+    - label: Betas
+      chart: line
+      columns: [Beta 0, Beta 1, Beta 2, Beta 3]
+      format: decimal
+      subtitle: Level, slope and the two curvature terms of the fitted curve
+    - label: Taus
+      chart: line
+      columns: [Tau 1, Tau 2]
+      format: number
+      subtitle: Decay parameters in years

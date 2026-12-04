@@ -213,3 +213,19 @@ get_sec_filings_8k:
 get_insider_trading_latest:
   chart: none
   reason: A list of insider transactions, read as a table
+
+get_congressional_trades_latest:
+  chart: none
+  reason: A list of trades, read as a table
+
+get_exchange_market_hours:
+  chart: none
+  reason: Opening hours per exchange, read as a table
+
+get_exchange_holidays:
+  chart: none
+  reason: A calendar of holidays, read as a table
+
+get_esg_benchmark:
+  chart: none
+  reason: Average ESG scores per industry, read as a table

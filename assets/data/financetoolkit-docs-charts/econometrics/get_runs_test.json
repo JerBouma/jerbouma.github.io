@@ -1,0 +1,1 @@
+{"charts":{"get_runs_test":{"title":"Runs Test","type":"bar","x":["^GSPC","BTCUSD","TLT"],"series":[{"name":"Z-Statistic","data":[0.4362,2.8338,1.17]},{"name":"-1.96","data":[-1.96,-1.96,-1.96],"reference":true},{"name":"1.96","data":[1.96,1.96,1.96],"reference":true}],"format":"ratio","subtitle":"Z-statistic per series; outside the dashed lines, randomness is rejected at 5%"}}}

@@ -399,3 +399,32 @@ get_short_interest:
       columns: [Days to Cover]
       format: ratio
       subtitle: Days of average volume the open short positions amount to
+
+get_esg_ratings:
+  chart: none
+  reason: Letter ratings, read as a table
+
+get_congressional_trades:
+  chart: none
+  reason: A list of trades, read as a table
+
+get_beneficial_ownership:
+  chart: none
+  reason: A list of filings, read as a table
+
+get_mutual_fund_holders:
+  chart: hbar
+  columns: [Weight]
+  format: percent
+  sort: desc
+  title: Mutual Fund Holders
+  subtitle: Share of each fund's portfolio held in the stock
+
+get_analyst_consensus:
+  chart: bar
+  transpose: true
+  columns: [Strong Buy, Buy, Hold, Sell, Strong Sell]
+  stack: true
+  format: number
+  title: Analyst Consensus
+  subtitle: Number of analysts per recommendation
