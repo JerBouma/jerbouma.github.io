@@ -6209,27 +6209,33 @@ body.ft-overview .page__content {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px 10px;
   margin-top: 12px;
 
-  @media (max-width: 760px) {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    &::-webkit-scrollbar { display: none; }
+  .ft-tabs__others-label { color: var(--text-muted); font-size: 13.5px; font-weight: 600; }
+  .ft-tabs__select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 220px;
+    padding: 7px 34px 7px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2394a3b8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover { border-color: var(--card-hover-border); }
+    &:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    option { background: var(--card-bg, #0f172a); color: var(--text-primary); }
   }
-
-  .ft-tabs__others-label { flex: 0 0 auto; margin-right: 4px; color: var(--text-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
-  .ft-tabs__bar--tiles & .ft-tabs__tab {
-    flex: 0 0 auto;
-    gap: 7px;
-    padding: 5px 11px 5px 6px;
-    border-radius: 999px;
-    &:hover { transform: none; }
+  &.is-active .ft-tabs__select {
+    border-color: var(--accent-color);
+    background-color: color-mix(in srgb, var(--accent-color) 10%, var(--card-bg));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 16%, transparent);
   }
-  .ft-tabs__icon { flex-basis: 24px; width: 24px; height: 24px; border-radius: 50%; i { font-size: 11px; } }
-  .ft-tabs__name { font-size: 13px; }
-  .ft-tabs__effort { display: none; }
+  @media (max-width: 560px) { .ft-tabs__select { flex: 1 1 100%; min-width: 0; } }
 }
 
 // Numbered steps in a client's panel read as a timeline

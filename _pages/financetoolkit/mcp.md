@@ -184,7 +184,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 
 </details>
 
-<details class="ft-details" id="remote-vs-code" data-short="VS Code" data-effort="Command Palette" markdown="1">
+<details class="ft-details" id="remote-vs-code" data-effort="Command Palette" markdown="1">
   <summary><i class="fab fa-microsoft"></i> <h3>VS Code and GitHub Copilot</h3></summary>
 
   1. Open the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **MCP: Add Server**.
@@ -214,7 +214,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 
 </details>
 
-<details class="ft-details" id="remote-windsurf" data-short="Devin (Windsurf)" data-effort="Config file" markdown="1">
+<details class="ft-details" id="remote-windsurf" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-wind"></i> <h3>Devin Desktop (Windsurf)</h3></summary>
 
   Devin Desktop is the new name of Windsurf.
@@ -363,7 +363,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
 
 </details>
 
-<details class="ft-details" id="local-vs-code" data-short="VS Code" data-effort="Config file" markdown="1">
+<details class="ft-details" id="local-vs-code" data-effort="Config file" markdown="1">
   <summary><i class="fab fa-microsoft"></i> <h3>VS Code and GitHub Copilot</h3></summary>
 
   **Workspace**: create or edit `.vscode/mcp.json` in your workspace root. This file uses `servers` as the top-level key (not `mcpServers`):
@@ -430,7 +430,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
 
 </details>
 
-<details class="ft-details" id="local-windsurf" data-short="Devin (Windsurf)" data-effort="Config file" markdown="1">
+<details class="ft-details" id="local-windsurf" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-wind"></i> <h3>Devin Desktop (Windsurf)</h3></summary>
 
   Edit `~/.config/devin/mcp_config.json` (`%APPDATA%\devin\mcp_config.json` on Windows; create it if needed), then switch the server on under **Customize → MCPs → This computer**:
