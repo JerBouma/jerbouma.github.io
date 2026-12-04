@@ -235,6 +235,8 @@ financetoolkit-docs:
         url: /projects/financetoolkit/docs#get_revenue_product_segmentation
       - title: "ESG Scores"
         url: /projects/financetoolkit/docs#get_esg_scores
+      - title: "ESG Ratings"
+        url: /projects/financetoolkit/docs#get_esg_ratings
       - title: "Employee Count"
         url: /projects/financetoolkit/docs#get_employee_count
       - title: "Listed Notes"
@@ -247,6 +249,8 @@ financetoolkit-docs:
         url: /projects/financetoolkit/docs#get_price_target_history
       - title: Analyst Recommendations
         url: /projects/financetoolkit/docs#get_analyst_recommendations
+      - title: "Analyst Consensus"
+        url: /projects/financetoolkit/docs#get_analyst_consensus
   - title: Insiders & Ownership
     children:
       - title: "Key Executives"
@@ -259,6 +263,12 @@ financetoolkit-docs:
         url: /projects/financetoolkit/docs#get_shares_float
       - title: Institutional Ownership
         url: /projects/financetoolkit/docs#get_institutional_ownership
+      - title: "Congressional Trades"
+        url: /projects/financetoolkit/docs#get_congressional_trades
+      - title: "Beneficial Ownership"
+        url: /projects/financetoolkit/docs#get_beneficial_ownership
+      - title: "Mutual Fund Holders"
+        url: /projects/financetoolkit/docs#get_mutual_fund_holders
   - title: Statements
     children:
       - title: "Balance Sheet Statements"
@@ -413,6 +423,14 @@ financetoolkit-docs-discovery:
       url: /projects/financetoolkit/docs/discovery#get_sec_filings_8k
     - title: Latest Insider Trades
       url: /projects/financetoolkit/docs/discovery#get_insider_trading_latest
+    - title: "Latest Congressional Trades"
+      url: /projects/financetoolkit/docs/discovery#get_congressional_trades_latest
+    - title: "Exchange Market Hours"
+      url: /projects/financetoolkit/docs/discovery#get_exchange_market_hours
+    - title: "Exchange Holidays"
+      url: /projects/financetoolkit/docs/discovery#get_exchange_holidays
+    - title: "ESG Benchmark"
+      url: /projects/financetoolkit/docs/discovery#get_esg_benchmark
   - title: Sector & Industry
     children:
     - title: Sector Performance
@@ -472,6 +490,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_asset_turnover_ratio
       - title: Inventory Turnover Ratio
         url: /projects/financetoolkit/docs/ratios#get_inventory_turnover_ratio
+      - title: "Cash Turnover Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_cash_turnover_ratio
       - title: Days of Inventory Outstanding
         url: /projects/financetoolkit/docs/ratios#get_days_of_inventory_outstanding
       - title: Days of Sales Outstanding
@@ -514,6 +534,20 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_asset_growth
       - title: Net Operating Assets
         url: /projects/financetoolkit/docs/ratios#get_net_operating_assets
+      - title: "Abnormal Capital Investment"
+        url: /projects/financetoolkit/docs/ratios#get_abnormal_capital_investment
+      - title: "Investment to Assets"
+        url: /projects/financetoolkit/docs/ratios#get_investment_to_assets
+      - title: "Capital Allocation"
+        url: /projects/financetoolkit/docs/ratios#get_capital_allocation
+      - title: "Operating Leverage"
+        url: /projects/financetoolkit/docs/ratios#get_operating_leverage
+      - title: "Fixed Asset Age"
+        url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age
+      - title: "Net Long-Term Asset Turnover"
+        url: /projects/financetoolkit/docs/ratios#get_net_long_term_asset_turnover
+      - title: "Fundamental Signals"
+        url: /projects/financetoolkit/docs/ratios#get_fundamental_signals
       - title: Net Capital Expenditure
         url: /projects/financetoolkit/docs/ratios#get_net_capital_expenditure
       - title: "Capex to Operating Cash Flow Ratio"
@@ -542,6 +576,10 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_short_term_coverage_ratio
       - title: Defensive Interval Ratio
         url: /projects/financetoolkit/docs/ratios#get_defensive_interval_ratio
+      - title: "Cash to Assets Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_cash_to_assets_ratio
+      - title: "Asset Liquidity"
+        url: /projects/financetoolkit/docs/ratios#get_asset_liquidity
   - title: Profitability Ratios
     children:
       - title: All Profitability Ratios
@@ -562,6 +600,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_return_on_assets
       - title: Return on Equity (RoE)
         url: /projects/financetoolkit/docs/ratios#get_return_on_equity
+      - title: "Cash Return on Equity"
+        url: /projects/financetoolkit/docs/ratios#get_cash_return_on_equity
       - title: Return on Invested Capital (RoIC)
         url: /projects/financetoolkit/docs/ratios#get_return_on_invested_capital
       - title: Income Quality Ratio
@@ -598,6 +638,12 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_free_cash_flow_to_ebitda_ratio
       - title: Percent Accruals
         url: /projects/financetoolkit/docs/ratios#get_percent_accruals
+      - title: "Tax to Book Income Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_tax_to_book_income_ratio
+      - title: "Tax Expense Surprise"
+        url: /projects/financetoolkit/docs/ratios#get_tax_expense_surprise
+      - title: "Dirty Surplus"
+        url: /projects/financetoolkit/docs/ratios#get_dirty_surplus
       - title: Return on Net Operating Assets (RNOA)
         url: /projects/financetoolkit/docs/ratios#get_return_on_net_operating_assets
       - title: Net Borrowing Cost
@@ -652,6 +698,12 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_funds_from_operations_to_debt_ratio
       - title: Discretionary Cash Flow to Debt
         url: /projects/financetoolkit/docs/ratios#get_discretionary_cash_flow_to_debt_ratio
+      - title: "Free Operating Cash Flow to Debt Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_free_operating_cash_flow_to_debt_ratio
+      - title: "Short-Term Debt Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_short_term_debt_ratio
+      - title: "Debt to Enterprise Value Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_debt_to_enterprise_value_ratio
       - title: Degree of Operating Leverage (DOL)
         url: /projects/financetoolkit/docs/ratios#get_degree_of_operating_leverage
       - title: Degree of Financial Leverage (DFL)
@@ -696,6 +748,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_dividend_yield
       - title: Weighted Dividend Yield
         url: /projects/financetoolkit/docs/ratios#get_weighted_dividend_yield
+      - title: "Dividend Growth"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_growth
       - title: Price to Cash Flow Ratio (P/CF)
         url: /projects/financetoolkit/docs/ratios#get_price_to_cash_flow_ratio
       - title: Price to Free Cash Flow Ratio (P/FCF)
@@ -742,8 +796,20 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_net_share_issuance
       - title: Composite Equity Issuance
         url: /projects/financetoolkit/docs/ratios#get_composite_equity_issuance
+      - title: "Composite Debt Issuance"
+        url: /projects/financetoolkit/docs/ratios#get_composite_debt_issuance
       - title: Net External Financing
         url: /projects/financetoolkit/docs/ratios#get_net_external_financing
+      - title: "Cash Productivity"
+        url: /projects/financetoolkit/docs/ratios#get_cash_productivity
+      - title: "Enterprise Book to Price"
+        url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price
+      - title: "Revenue Growth Rank"
+        url: /projects/financetoolkit/docs/ratios#get_revenue_growth_rank
+      - title: "Firm Age"
+        url: /projects/financetoolkit/docs/ratios#get_firm_age
+      - title: "Dividend Events"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_events
       - title: Cyclically Adjusted P/E Ratio (CAPE)
         url: /projects/financetoolkit/docs/ratios#get_cyclically_adjusted_price_to_earnings_ratio
       - title: Dividend-Adjusted PEG Ratio (PEGY)
@@ -883,6 +949,8 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_return_decomposition
       - title: Quality Score (QMJ)
         url: /projects/financetoolkit/docs/models#get_quality_score
+      - title: "Value Score"
+        url: /projects/financetoolkit/docs/models#get_value_score
       - title: Factor Analysis
         url: /projects/financetoolkit/docs/models#get_factor_analysis
       - title: Kaplan-Zingales Index
@@ -895,10 +963,30 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_nissim_penman_decomposition
       - title: Discretionary Accruals
         url: /projects/financetoolkit/docs/models#get_discretionary_accruals
+      - title: "Accrual Components"
+        url: /projects/financetoolkit/docs/models#get_accrual_components
+      - title: "Accounting Conservatism"
+        url: /projects/financetoolkit/docs/models#get_accounting_conservatism
+      - title: "Benford's Law Score"
+        url: /projects/financetoolkit/docs/models#get_benford_score
+      - title: "Earnings Consistency"
+        url: /projects/financetoolkit/docs/models#get_earnings_consistency
+      - title: "Optimal Capital Structure"
+        url: /projects/financetoolkit/docs/models#get_optimal_capital_structure
       - title: Implied Cost of Capital
         url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital
+      - title: "Frankel-Lee Value"
+        url: /projects/financetoolkit/docs/models#get_frankel_lee_value
+      - title: "Equity Duration"
+        url: /projects/financetoolkit/docs/models#get_equity_duration
+      - title: "Analyst Growth Forecast"
+        url: /projects/financetoolkit/docs/models#get_analyst_growth_forecast
+      - title: "Analyst Forecast Dispersion"
+        url: /projects/financetoolkit/docs/models#get_analyst_forecast_dispersion
       - title: Graham Intrinsic Value
         url: /projects/financetoolkit/docs/models#get_graham_intrinsic_value
+      - title: "Adjusted Present Value"
+        url: /projects/financetoolkit/docs/models#get_adjusted_present_value
       - title: "Shumway Hazard Model"
         url: /projects/financetoolkit/docs/models#get_shumway_score
       - title: "Fundamental Growth Rate"
@@ -915,10 +1003,22 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_return_on_incremental_invested_capital
       - title: "Owner Earnings"
         url: /projects/financetoolkit/docs/models#get_owner_earnings
+      - title: "Normalized Earnings"
+        url: /projects/financetoolkit/docs/models#get_normalized_earnings
+      - title: "Lintner Dividend Model"
+        url: /projects/financetoolkit/docs/models#get_lintner_dividend_model
+      - title: "Relative Valuation"
+        url: /projects/financetoolkit/docs/models#get_relative_valuation
       - title: "Unlevered Beta"
         url: /projects/financetoolkit/docs/models#get_unlevered_beta
+      - title: "Bottom-Up Beta"
+        url: /projects/financetoolkit/docs/models#get_bottom_up_beta
+      - title: "Fama-French Cost of Equity"
+        url: /projects/financetoolkit/docs/models#get_fama_french_cost_of_equity
       - title: "Capitalized R&D"
         url: /projects/financetoolkit/docs/models#get_capitalized_research_and_development
+      - title: "Organization Capital"
+        url: /projects/financetoolkit/docs/models#get_organization_capital
       - title: "Cash Flow Return on Investment (CFROI)"
         url: /projects/financetoolkit/docs/models#get_cash_flow_return_on_investment
 financetoolkit-docs-options:
@@ -1146,6 +1246,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_ease_of_movement
       - title: Market Breadth
         url: /projects/financetoolkit/docs/technicals#get_market_breadth
+      - title: "Time Segmented Volume"
+        url: /projects/financetoolkit/docs/technicals#get_time_segmented_volume
       - title: Price Volume Trend (PVT)
         url: /projects/financetoolkit/docs/technicals#get_price_volume_trend
       - title: "Negative and Positive Volume Index"
@@ -1286,6 +1388,12 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_trend_detection_index
       - title: "DV Intermediate Oscillator (DVI)"
         url: /projects/financetoolkit/docs/technicals#get_dv_intermediate_oscillator
+      - title: "Random Walk Index"
+        url: /projects/financetoolkit/docs/technicals#get_random_walk_index
+      - title: "Elder Impulse"
+        url: /projects/financetoolkit/docs/technicals#get_elder_impulse
+      - title: "Trend Intensity Index"
+        url: /projects/financetoolkit/docs/technicals#get_trend_intensity_index
   - title: Overlap Indicators
     children:
       - title: All Overlap Indicators
@@ -1316,6 +1424,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_zigzag
       - title: "Guppy Multiple Moving Averages (GMMA)"
         url: /projects/financetoolkit/docs/technicals#get_guppy_multiple_moving_averages
+      - title: "Williams Alligator"
+        url: /projects/financetoolkit/docs/technicals#get_williams_alligator
   - title: Volatility Indicators
     children:
       - title: All Volatility Indicators
@@ -1384,6 +1494,10 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_detrended_synthetic_price
       - title: "Center of Gravity Oscillator (CG)"
         url: /projects/financetoolkit/docs/technicals#get_center_of_gravity_oscillator
+      - title: "Reflex Oscillator"
+        url: /projects/financetoolkit/docs/technicals#get_reflex_oscillator
+      - title: "Cyber Cycle"
+        url: /projects/financetoolkit/docs/technicals#get_cyber_cycle
   - title: Seasonality
     children:
       - title: Seasonality
@@ -1408,6 +1522,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_td_sequential
       - title: "Liquidity Sweep"
         url: /projects/financetoolkit/docs/technicals#get_liquidity_sweep
+      - title: "Fair Value Gaps"
+        url: /projects/financetoolkit/docs/technicals#get_fair_value_gaps
   - title: Labeling
     children:
       - title: "Event Filter"
@@ -1495,6 +1611,10 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_marginal_expected_shortfall
       - title: SRISK
         url: /projects/financetoolkit/docs/risk#get_srisk
+      - title: "Absorption Ratio"
+        url: /projects/financetoolkit/docs/risk#get_absorption_ratio
+      - title: "Financial Turbulence"
+        url: /projects/financetoolkit/docs/risk#get_financial_turbulence
       - title: "Entropic Risk Measure (ERM)"
         url: /projects/financetoolkit/docs/risk#get_entropic_risk_measure
       - title: "Higher Moment Coherent Risk (HMCR)"
@@ -1553,6 +1673,8 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_volatility--compounded
       - title: Idiosyncratic Volatility
         url: /projects/financetoolkit/docs/risk#get_idiosyncratic_volatility
+      - title: "Idiosyncratic Skewness"
+        url: /projects/financetoolkit/docs/risk#get_idiosyncratic_skewness
       - title: "Upside Deviation"
         url: /projects/financetoolkit/docs/risk#get_upside_deviation
       - title: "Volatility Skewness"
@@ -1640,6 +1762,10 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_bekker_parkinson_volatility
       - title: "Volume-Synchronized Probability of Informed Trading (VPIN)"
         url: /projects/financetoolkit/docs/risk#get_vpin
+      - title: "Zero Trading Days"
+        url: /projects/financetoolkit/docs/risk#get_zero_trading_days
+      - title: "Price Delay"
+        url: /projects/financetoolkit/docs/risk#get_price_delay
   - title: Factor Analysis
     children:
       - title: Factor Analysis
@@ -1687,6 +1813,8 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_capital_asset_pricing_model
       - title: "Fama and French Model (FF)"
         url: /projects/financetoolkit/docs/performance#get_fama_and_french_model
+      - title: "GRS Test (Gibbons-Ross-Shanken)"
+        url: /projects/financetoolkit/docs/performance#get_grs_test
       - title: "Carhart Four-Factor Model"
         url: /projects/financetoolkit/docs/performance#get_carhart_four_factor_model
       - title: "Factor Asset Correlations"
@@ -1767,6 +1895,22 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_risk_measure_ratio
       - title: "Probabilistic Momentum"
         url: /projects/financetoolkit/docs/performance#get_probabilistic_momentum
+      - title: "Maximum Daily Return"
+        url: /projects/financetoolkit/docs/performance#get_maximum_daily_return
+      - title: "52-Week High Ratio"
+        url: /projects/financetoolkit/docs/performance#get_52_week_high_ratio
+      - title: "Information Discreteness"
+        url: /projects/financetoolkit/docs/performance#get_information_discreteness
+      - title: "Time-Series Momentum"
+        url: /projects/financetoolkit/docs/performance#get_time_series_momentum
+      - title: "Residual Momentum"
+        url: /projects/financetoolkit/docs/performance#get_residual_momentum
+      - title: "Liquidity Beta"
+        url: /projects/financetoolkit/docs/performance#get_liquidity_beta
+      - title: "Intermediary Beta"
+        url: /projects/financetoolkit/docs/performance#get_intermediary_beta
+      - title: "Momentum"
+        url: /projects/financetoolkit/docs/performance#get_momentum
       - title: "Bootstrap Statistics"
         url: /projects/financetoolkit/docs/performance#get_bootstrap_statistics
       - title: "Probability of Backtest Overfitting (PBO)"
@@ -1926,6 +2070,10 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_treasury_securities
     - title: Term Premium
       url: /projects/financetoolkit/docs/fixedincome#get_term_premium
+    - title: "Federal Reserve Yield Curve"
+      url: /projects/financetoolkit/docs/fixedincome#get_federal_reserve_yield_curve
+    - title: "Federal Reserve Svensson Parameters"
+      url: /projects/financetoolkit/docs/fixedincome#get_federal_reserve_svensson_parameters
     - title: "Fitted Bond Curve"
       url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve
     - title: "Treasury Floating Rate Notes (FRNs)"
@@ -2101,12 +2249,20 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_bubble_episodes
       - title: "Chow-Dickey-Fuller Test"
         url: /projects/financetoolkit/docs/econometrics#get_chow_dickey_fuller_test
+      - title: "Long Memory Test"
+        url: /projects/financetoolkit/docs/econometrics#get_long_memory_test
   - title: Cointegration & Causality
     children:
       - title: Engle-Granger Cointegration
         url: /projects/financetoolkit/docs/econometrics#get_engle_granger_cointegration
       - title: Johansen Cointegration
         url: /projects/financetoolkit/docs/econometrics#get_johansen_cointegration
+      - title: "Cointegrating Regression"
+        url: /projects/financetoolkit/docs/econometrics#get_cointegrating_regression
+      - title: "ARDL Bounds Test"
+        url: /projects/financetoolkit/docs/econometrics#get_ardl_bounds_test
+      - title: "Johansen Restriction Test"
+        url: /projects/financetoolkit/docs/econometrics#get_johansen_restriction_test
       - title: Granger Causality
         url: /projects/financetoolkit/docs/econometrics#get_granger_causality
       - title: Pairs Trading
@@ -2159,12 +2315,20 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_arch_lm_test
       - title: Jarque-Bera Test
         url: /projects/financetoolkit/docs/econometrics#get_jarque_bera_test
+      - title: "Normality Test"
+        url: /projects/financetoolkit/docs/econometrics#get_normality_test
+      - title: "Runs Test"
+        url: /projects/financetoolkit/docs/econometrics#get_runs_test
+      - title: "BDS Test"
+        url: /projects/financetoolkit/docs/econometrics#get_bds_test
       - title: Ljung-Box Test
         url: /projects/financetoolkit/docs/econometrics#get_ljung_box_test
       - title: CUSUM Test
         url: /projects/financetoolkit/docs/econometrics#get_cusum_test
       - title: Durbin-Watson Test
         url: /projects/financetoolkit/docs/econometrics#get_durbin_watson_test
+      - title: "Non-Nested Test"
+        url: /projects/financetoolkit/docs/econometrics#get_non_nested_test
       - title: Variance Inflation Factor (VIF)
         url: /projects/financetoolkit/docs/econometrics#get_vif
       - title: "Sign Bias Test"
@@ -2219,12 +2383,24 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_lempel_ziv_complexity
       - title: "Hjorth Parameters"
         url: /projects/financetoolkit/docs/econometrics#get_hjorth_parameters
+      - title: "Spectral Density"
+        url: /projects/financetoolkit/docs/econometrics#get_spectral_density
+      - title: "Coherence"
+        url: /projects/financetoolkit/docs/econometrics#get_coherence
   - title: Time Series Forecasting
     children:
       - title: ARIMA Forecast
         url: /projects/financetoolkit/docs/econometrics#get_arima_forecast
+      - title: "Exponential Smoothing Forecast"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast
+      - title: "Seasonal Decomposition"
+        url: /projects/financetoolkit/docs/econometrics#get_seasonal_decomposition
       - title: VAR Forecast
         url: /projects/financetoolkit/docs/econometrics#get_var_forecast
+      - title: "VAR Lag Order Selection"
+        url: /projects/financetoolkit/docs/econometrics#get_var_lag_order
+      - title: "VAR Diagnostics"
+        url: /projects/financetoolkit/docs/econometrics#get_var_diagnostics
       - title: VECM Forecast
         url: /projects/financetoolkit/docs/econometrics#get_vecm_forecast
       - title: Impulse Response Function (IRF)
@@ -2241,6 +2417,12 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_out_of_sample_validation
       - title: Diebold-Mariano Test
         url: /projects/financetoolkit/docs/econometrics#get_diebold_mariano_test
+      - title: "Mincer-Zarnowitz Test"
+        url: /projects/financetoolkit/docs/econometrics#get_mincer_zarnowitz_test
+      - title: "Clark-West Test"
+        url: /projects/financetoolkit/docs/econometrics#get_clark_west_test
+      - title: "Local Projections"
+        url: /projects/financetoolkit/docs/econometrics#get_local_projections
       - title: "Forecast Error"
         url: /projects/financetoolkit/docs/econometrics#get_forecast_error
       - title: "Berkowitz Test"
@@ -2251,6 +2433,8 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_directional_accuracy_test
       - title: "Model Confidence Set"
         url: /projects/financetoolkit/docs/econometrics#get_model_confidence_set
+      - title: "Data Snooping Test"
+        url: /projects/financetoolkit/docs/econometrics#get_data_snooping_test
   - title: Event Study
     children:
       - title: Event Study
@@ -2259,6 +2443,8 @@ financetoolkit-docs-econometrics:
     children:
       - title: Markov Regime Switching
         url: /projects/financetoolkit/docs/econometrics#get_markov_regime_switching
+      - title: "Unobserved Components"
+        url: /projects/financetoolkit/docs/econometrics#get_unobserved_components
       - title: Structural Breaks (Bai-Perron)
         url: /projects/financetoolkit/docs/econometrics#get_structural_breaks
       - title: "Change Points"
@@ -2368,12 +2554,16 @@ financetoolkit-docs-economics:
       url: /projects/financetoolkit/docs/economics#get_government_expenditure_by_function
     - title: Expenditure by Function to GDP
       url: /projects/financetoolkit/docs/economics#get_government_expenditure_by_function_to_gdp_ratio
+    - title: "Government Debt Dynamics"
+      url: /projects/financetoolkit/docs/economics#get_government_debt_dynamics
     - title: Trust in Government
       url: /projects/financetoolkit/docs/economics#get_trust_in_government
     - title: Real GDP per Capita
       url: /projects/financetoolkit/docs/economics#get_real_gross_domestic_product_per_capita
     - title: Output Gap
       url: /projects/financetoolkit/docs/economics#get_output_gap
+    - title: "Corporate Profits"
+      url: /projects/financetoolkit/docs/economics#get_corporate_profits
     - title: Trade Balance
       url: /projects/financetoolkit/docs/economics#get_trade_balance
     - title: Net International Investment Position
@@ -2384,6 +2574,8 @@ financetoolkit-docs-economics:
       url: /projects/financetoolkit/docs/economics#get_foreign_exchange_reserves
     - title: Reserves Import Cover
       url: /projects/financetoolkit/docs/economics#get_reserves_import_cover
+    - title: "Underlying Inflation"
+      url: /projects/financetoolkit/docs/economics#get_underlying_inflation
   - title: Economy
     children:
       - title: Consumer Price Index
@@ -2412,6 +2604,8 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_export_price_index
       - title: Import Price Index
         url: /projects/financetoolkit/docs/economics#get_import_price_index
+      - title: "Terms of Trade"
+        url: /projects/financetoolkit/docs/economics#get_terms_of_trade
       - title: Real Effective Exchange Rate
         url:  /projects/financetoolkit/docs/economics#get_real_effective_exchange_rate
       - title: Household Savings Rate
@@ -2436,12 +2630,20 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_commodity_term_structure
       - title: Commodity Prices
         url: /projects/financetoolkit/docs/economics#get_commodity_prices
+      - title: "Taylor Rule"
+        url: /projects/financetoolkit/docs/economics#get_taylor_rule
+      - title: "Yield Curve Recession Probability"
+        url: /projects/financetoolkit/docs/economics#get_yield_curve_recession_probability
       - title: Recession Indicator
         url:  /projects/financetoolkit/docs/economics#get_recession_indicator
       - title: Economic Calendar
         url:  /projects/financetoolkit/docs/economics#get_economic_calendar
       - title: Global Supply Chain Pressure Index
         url: /projects/financetoolkit/docs/economics#get_supply_chain_pressure_index
+      - title: "National Activity Index"
+        url: /projects/financetoolkit/docs/economics#get_national_activity_index
+      - title: "GDP Nowcast"
+        url: /projects/financetoolkit/docs/economics#get_gdp_nowcast
       - title: Chokepoint Transits
         url: /projects/financetoolkit/docs/economics#get_chokepoint_transits
       - title: Capacity Utilization
@@ -2468,6 +2670,16 @@ financetoolkit-docs-economics:
       url:  /projects/financetoolkit/docs/economics#get_breakeven_inflation_expectations
     - title: Yield Decomposition
       url: /projects/financetoolkit/docs/economics#get_yield_decomposition
+    - title: "Model Inflation Expectations"
+      url: /projects/financetoolkit/docs/economics#get_model_inflation_expectations
+    - title: "Central Bank Balance Sheet"
+      url: /projects/financetoolkit/docs/economics#get_central_bank_balance_sheet
+    - title: "Net Liquidity"
+      url: /projects/financetoolkit/docs/economics#get_net_liquidity
+    - title: "Natural Rate of Interest"
+      url: /projects/financetoolkit/docs/economics#get_natural_rate_of_interest
+    - title: "Consumer Inflation Expectations"
+      url: /projects/financetoolkit/docs/economics#get_consumer_inflation_expectations
     - title: Survey Inflation Expectations
       url:  /projects/financetoolkit/docs/economics#get_inflation_expectations
     - title: 30-Year Mortgage Rate
@@ -2480,6 +2692,8 @@ financetoolkit-docs-economics:
       url:  /projects/financetoolkit/docs/economics#get_asset_class_proxies
     - title: Credit-to-GDP Ratio
       url: /projects/financetoolkit/docs/economics#get_credit_to_gdp_ratio
+    - title: "Credit Impulse"
+      url: /projects/financetoolkit/docs/economics#get_credit_impulse
     - title: Credit-to-GDP Gap
       url: /projects/financetoolkit/docs/economics#get_credit_to_gdp_gap
     - title: Debt Service Ratio
@@ -2516,6 +2730,16 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_initial_jobless_claims
       - title: Job Vacancy Rate
         url: /projects/financetoolkit/docs/economics#get_job_vacancy_rate
+      - title: "Okun's Law"
+        url: /projects/financetoolkit/docs/economics#get_okuns_law
+      - title: "Labour Market Tightness"
+        url: /projects/financetoolkit/docs/economics#get_labour_market_tightness
+      - title: "Wage Growth"
+        url: /projects/financetoolkit/docs/economics#get_wage_growth
+      - title: "Labour Force Participation"
+        url: /projects/financetoolkit/docs/economics#get_labour_force_participation
+      - title: "Labour Share"
+        url: /projects/financetoolkit/docs/economics#get_labour_share
       - title: Unit Labour Costs
         url: /projects/financetoolkit/docs/economics#get_unit_labour_costs
       - title: Continuing Jobless Claims
@@ -2536,12 +2760,28 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_long_run_asset_returns
       - title: Shiller Stock Market Data
         url: /projects/financetoolkit/docs/economics#get_shiller_stock_market_data
+      - title: "Implied Equity Risk Premium"
+        url: /projects/financetoolkit/docs/economics#get_implied_equity_risk_premium
+      - title: "Excess CAPE Yield"
+        url: /projects/financetoolkit/docs/economics#get_excess_cape_yield
+      - title: "Equity-Bond Yield Gap"
+        url: /projects/financetoolkit/docs/economics#get_equity_bond_yield_gap
+      - title: "Sahm Rule"
+        url: /projects/financetoolkit/docs/economics#get_sahm_rule
       - title: Millennium of UK Macro Data
         url: /projects/financetoolkit/docs/economics#get_millennium_of_macroeconomic_data
   - title: Scenarios & Stress Tests
     children:
       - title: Stress Test Scenarios
         url: /projects/financetoolkit/docs/economics#get_stress_test_scenario
+      - title: "OFR Financial Stress Index"
+        url: /projects/financetoolkit/docs/economics#get_ofr_financial_stress_index
+      - title: "Financial Conditions Index"
+        url: /projects/financetoolkit/docs/economics#get_financial_conditions_index
+      - title: "Economic Policy Uncertainty"
+        url: /projects/financetoolkit/docs/economics#get_economic_policy_uncertainty
+      - title: "Geopolitical Risk Index"
+        url: /projects/financetoolkit/docs/economics#get_geopolitical_risk_index
       - title: Regulatory Scenario Set
         url: /projects/financetoolkit/docs/economics#get_scenario_set
 
@@ -2582,6 +2822,8 @@ financetoolkit-docs-etf:
     children:
       - title: Holdings
         url: /projects/financetoolkit/docs/etf#get_holdings
+      - title: "ETF Holders"
+        url: /projects/financetoolkit/docs/etf#get_holders
       - title: Country Weightings
         url: /projects/financetoolkit/docs/etf#get_country_weightings
       - title: Sector Weightings

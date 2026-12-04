@@ -834,3 +834,188 @@ get_import_price_index:
     lag: 12
     start_date: "2025-10-01"
     end_date: "2026-09-30"
+get_national_activity_index:
+  question: What did the Chicago Fed National Activity Index, its three-month average and its diffusion index show for each month from May to October 2026?
+  tool: macroeconomics
+  arguments:
+    start_date: "2026-05-01"
+    end_date: "2026-10-31"
+get_gdp_nowcast:
+  question: What annualized real GDP growth did the Atlanta Fed GDPNow model give for each quarter from the third quarter of 2025 to the fourth quarter of 2026?
+  tool: macroeconomics
+  arguments:
+    start_date: "2025-07-01"
+    end_date: "2026-12-31"
+get_government_debt_dynamics:
+  question: How did the interest rate on Italy's government debt compare with its nominal GDP growth from 2019 to 2024, and what primary balance would have kept its debt ratio stable?
+  tool: government
+  arguments:
+    countries: Italy
+    start_date: "2019-01-01"
+    end_date: "2024-12-31"
+get_implied_equity_risk_premium:
+  question: What equity risk premium did the S&P 500 imply each month in 2026, against the Treasury bond rate, and what expected return did that give?
+  tool: macroeconomics
+  arguments:
+    start_date: "2026-01-01"
+    end_date: "2026-12-31"
+    show_columns: S&P 500,Treasury Bond Rate,Implied Equity Risk Premium,Expected Return
+get_excess_cape_yield:
+  question: What was the excess CAPE yield of the US stock market, the CAPE earnings yield over the real bond yield, each month from January to November 2026?
+  tool: macroeconomics
+  arguments:
+    start_date: "2026-01-01"
+    end_date: "2026-11-30"
+get_equity_bond_yield_gap:
+  question: How did the earnings yield of the S&P 500 compare with the 10-year Treasury yield each month in 2025?
+  tool: macroeconomics
+  arguments:
+    start_date: "2025-01-01"
+    end_date: "2025-12-31"
+get_sahm_rule:
+  question: Did the Sahm rule signal a US recession in any month of 2024?
+  tool: jobs
+  arguments:
+    countries: United States
+    start_date: "2024-01-01"
+    end_date: "2024-12-31"
+get_okuns_law:
+  question: How much did unemployment change with economic growth in the United States, Germany, Japan and Spain from 2000 to 2019, by Okun's law on yearly data?
+  tool: jobs
+  arguments:
+    countries: United States,Germany,Japan,Spain
+    period: yearly
+    start_date: "2000-01-01"
+    end_date: "2019-12-31"
+get_labour_market_tightness:
+  question: How many job vacancies were there per unemployed person in the United States, the euro area, Germany and the Netherlands each quarter from 2024 to mid-2026?
+  tool: jobs
+  arguments:
+    countries: United States,Euro Area,Germany,Netherlands
+    start_date: "2024-01-01"
+    end_date: "2026-06-30"
+get_wage_growth:
+  question: How fast did hourly wages in the euro area, Germany, the Netherlands and Spain grow after inflation, by the labour cost index, each quarter from 2024 to mid-2026?
+  tool: jobs
+  arguments:
+    countries: Euro Area,Germany,Netherlands,Spain
+    measure: labour_cost
+    real: true
+    start_date: "2024-01-01"
+    end_date: "2026-06-30"
+get_labour_force_participation:
+  question: What share of the working-age population took part in the labour force in the United States, Germany, Japan and India each year from 2018 to 2025?
+  tool: jobs
+  arguments:
+    countries: United States,Germany,Japan,India
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+get_labour_share:
+  question: What share of national income went to workers in the United States, Germany, Japan and Mexico each year from 2018 to 2024?
+  tool: jobs
+  arguments:
+    countries: United States,Germany,Japan,Mexico
+    start_date: "2018-01-01"
+    end_date: "2024-12-31"
+get_corporate_profits:
+  question: How large were US corporate profits, before and after tax, as a share of gross domestic income each quarter from 2025 to the third quarter of 2026?
+  tool: macroeconomics
+  arguments:
+    share_of_income: true
+    start_date: "2025-01-01"
+    end_date: "2026-09-30"
+get_underlying_inflation:
+  question: What were the Cleveland Fed's median CPI and trimmed-mean CPI inflation each month from May to October 2026?
+  tool: macroeconomics
+  arguments:
+    start_date: "2026-05-01"
+    end_date: "2026-10-31"
+get_terms_of_trade:
+  question: How did the terms of trade of the euro area, Germany, Spain and Japan develop each year from 2021 to 2025?
+  tool: macroeconomics
+  arguments:
+    countries: Euro Area,Germany,Spain,Japan
+    period: yearly
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+get_taylor_rule:
+  question: How did the US policy rate compare with the rate the Taylor rule prescribed each year from 2018 to 2025?
+  tool: rates
+  arguments:
+    countries: United States
+    start_date: "2018-01-01"
+    end_date: "2025-12-31"
+get_yield_curve_recession_probability:
+  question: What chance of a US recession within a year did the spread between the 10-year and 3-month Treasury yields give each month from January to October 2026?
+  tool: rates
+  arguments:
+    start_date: "2026-01-01"
+    end_date: "2026-10-31"
+get_model_inflation_expectations:
+  question: What inflation did the Cleveland Fed's model expect over the next 1, 2, 5, 10, 20 and 30 years, each month from May to November 2026?
+  tool: rates
+  arguments:
+    start_date: "2026-05-01"
+    end_date: "2026-11-30"
+get_central_bank_balance_sheet:
+  question: How large were the balance sheets of the central banks of the United States, the euro area, Japan, the United Kingdom, Canada and Australia, in their own currencies, each quarter from 2024 to mid-2025?
+  tool: rates
+  arguments:
+    period: quarterly
+    start_date: "2024-01-01"
+    end_date: "2025-06-30"
+get_net_liquidity:
+  question: What was US net liquidity, the Fed's total assets less the Treasury General Account and the overnight reverse repo, on each business day in the second half of November 2026?
+  tool: rates
+  arguments:
+    start_date: "2026-11-16"
+    end_date: "2026-11-30"
+get_natural_rate_of_interest:
+  question: What was the natural rate of interest in the United States, Canada and the euro area each quarter from 2025 to mid-2026?
+  tool: rates
+  arguments:
+    start_date: "2025-01-01"
+    end_date: "2026-06-30"
+    show_columns: Natural Rate
+get_consumer_inflation_expectations:
+  question: What inflation did the median US consumer expect one, three and five years ahead, each month from May to October 2026?
+  tool: rates
+  arguments:
+    start_date: "2026-05-01"
+    end_date: "2026-10-31"
+    show_columns: Median
+get_credit_impulse:
+  question: What was the credit impulse of the United States, the euro area, China and Japan each quarter in 2024 and 2025?
+  tool: macroeconomics
+  arguments:
+    countries: United States,Euro Area,China,Japan
+    start_date: "2024-01-01"
+    end_date: "2025-12-31"
+get_ofr_financial_stress_index:
+  question: What did the OFR Financial Stress Index and its credit, equity valuation, safe assets, funding and volatility parts show at the end of each month from May to October 2026?
+  tool: macroeconomics
+  arguments:
+    period: monthly
+    start_date: "2026-05-01"
+    end_date: "2026-10-31"
+    show_columns: Financial Stress Index,Credit,Equity Valuation,Safe Assets,Funding,Volatility
+get_financial_conditions_index:
+  question: What did the Chicago Fed's National Financial Conditions Index, its adjusted version and its risk, credit and leverage parts show each month from May to October 2026?
+  tool: macroeconomics
+  arguments:
+    period: monthly
+    start_date: "2026-05-01"
+    end_date: "2026-10-31"
+get_economic_policy_uncertainty:
+  question: How high was economic policy uncertainty in the United States, the United Kingdom, Germany, China and the world each month from February to July 2026?
+  tool: macroeconomics
+  arguments:
+    countries: United States,United Kingdom,Germany,China,World
+    start_date: "2026-02-01"
+    end_date: "2026-07-31"
+get_geopolitical_risk_index:
+  question: How high was geopolitical risk in the world, split into threats and acts, each month from June to November 2026?
+  tool: macroeconomics
+  arguments:
+    start_date: "2026-06-01"
+    end_date: "2026-11-30"

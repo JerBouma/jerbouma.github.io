@@ -260,23 +260,47 @@ Which returns:
 ## get_portfolio_risk_metrics
 Calculate the return and risk of a portfolio with given weights over the Toolkit's date range, next to the benchmark.
 
-The portfolio's return in each period is the weighted return of its assets, $$r_{p,t} = \sum w_{i} r_{i,t}$$, which holds the weights constant by rebalancing to them every period. The measures use the formulas of the Performance and Risk modules:
+The portfolio's return in each period is the weighted return of its assets, $$r_{p,t} = \sum w_{i} r_{i,t}$$, which holds the weights constant by rebalancing to them every period. The measures use the formulas of the Performance and Risk modules.
+
+The formula is as follows, with $$r_{t}$$ the portfolio return of each of the T periods, P the periods per year, Excess_t = $$r_{t}$$ - Risk Free Rate / P and Peak_0 = 1:
 
 $$
-\text{Annualized Return:}\;\; \text{the geometric average},\;\; \prod(1 + r_{t})^{\frac{P}{T}} - 1,\;\; \text{with } P \text{ the periods per year and } T \text{ the number of periods}
+\text{Annualized Return} = \prod_{t=1}^{T} (1 + r_{t})^{P/T} - 1
 $$
 
-- Annualized Volatility: the standard deviation (ddof=1) times $$\sqrt{P}$$.
+$$
+\text{Annualized Volatility} = \operatorname{std}\left(r_{t}\right) \cdot \sqrt{P}
+$$
 
-- Sharpe Ratio: the average return above the risk free rate over its standard deviation, annualized with $$\sqrt{P}$$ (Sharpe, 1966).
+$$
+\text{Sharpe Ratio} = \frac{\operatorname{mean}\left(\text{Excess}_{t}\right)}{\operatorname{std}\left(\text{Excess}_{t}\right)} \cdot \sqrt{P}
+$$
 
-- Sortino Ratio: the average return above the risk free rate over its downside deviation below zero, annualized with $$\sqrt{P}$$ (Sortino and Price, 1994).
+$$
+\text{Sortino Ratio} = \frac{\operatorname{mean}\left(\text{Excess}_{t}\right)}{\sqrt{\frac{\sum_{t=1}^{T} \min\left(\text{Excess}_{t}, 0\right)^{2}}{T}}} \cdot \sqrt{P}
+$$
 
-- Maximum Drawdown: the largest fall of the compounded value from its peak.
+$$
+\text{Wealth}_{t} = \prod_{s=1}^{t} (1 + r_{s})
+$$
 
-- Value at Risk: the $$\alpha$$ quantile of the returns per period (historical).
+$$
+\text{Peak}_{t} = \max\left(\text{Peak}_{t-1}, \text{Wealth}_{t}\right)
+$$
 
-- Conditional Value at Risk: the average return at or below the Value at Risk per period (historical).
+$$
+\text{Maximum Drawdown} = \min\left(\frac{\text{Wealth}_{t}}{\text{Peak}_{t}} - 1\right)
+$$
+
+$$
+\text{Value at Risk} = Q_{\alpha}(r_{t})
+$$
+
+$$
+\text{Conditional Value at Risk} = \frac{\sum_{t=1}^{T} I_{t} \cdot r_{t}}{\sum_{t=1}^{T} I_{t}}
+$$
+
+The standard deviations take ddof=1 (Sharpe, 1966; Sortino and Price, 1994) and the Sortino ratio's downside deviation is that below zero. The Maximum Drawdown is the largest fall of the compounded value from its peak, the minimum over every period. $$Q_{\alpha}$$ is the historical alpha quantile of the returns per period, with linear interpolation, and $$I_{t}$$ is 1 when $$r_{t}$$ <= Value at Risk and 0 otherwise.
 
 Losses, drawdowns, the Value at Risk and the Conditional Value at Risk are negative returns, as in the Risk module.
 
@@ -397,7 +421,7 @@ and a Total row that sums to the portfolio value.
 
 InvalidArgumentError: When the assets are listed in different currencies
 (pence and pounds count as different ones), as their amounts cannot be added
-up to one portfolio value.
+up to one portfolio value. A Toolkit with a currency has all prices in it.
 
 **As an example:**
 
@@ -918,21 +942,25 @@ Fit the Marčenko-Pastur distribution to the eigenvalues of the correlation matr
 
 The eigenvalues of the correlation matrix of T periods of N unrelated returns with variance $$\sigma^{2}$$ fall between the edges $$\lambda -$$ and $$\lambda +$$ of the Marčenko-Pastur distribution; an eigenvalue above $$\lambda +$$ is signal (the market, sectors, styles), the ones below it are indistinguishable from noise and are what the denoised covariance estimators average, remove or shrink (López de Prado, 2020, chapter 2).
 
-The formula is as follows:
+The formula is as follows, with $$q = T / N$$, $$x_{j}$$ the 1,000 points between lambda_minus and $$\lambda_{\text{plus}}$$ and k a Gaussian kernel density of the eigenvalues (bandwidth 0.01):
 
 $$
-f(\lambda) = \frac{q}{(2 \pi \sigma^{2} \lambda) \sqrt{(\lambda + - \lambda) (\lambda - \lambda -)}} \;\text{for}\; \lambda - \leq \lambda \leq \lambda +,\;\; \text{with}\;\; q = \frac{T}{N}
-$$
-
-$$
-\lambda \pm = \sigma^{2}\left(1 \pm \sqrt{\frac{1}{q}}\right)^{2}
+f(\lambda) = \frac{q}{2 \cdot \pi \cdot \sigma^{2} \cdot \lambda} \cdot \sqrt{(\lambda_{\text{plus}} - \lambda) \cdot (\lambda - \lambda_{\text{minus}})}
 $$
 
 $$
-\sigma^{2} \;\text{minimizes}\; \Sigma_{x} (f(x) - k(x))^{2} \;\text{over}\; \text{1,000} \;\text{points}\; x \;\text{between}\; \lambda - \text{and}\; \lambda +,\;\; \text{with } k \text{ a Gaussian kernel density of the eigenvalues (bandwidth 0.01)},\;\; \text{from}\; \sigma^{2} = 0.5 \;\text{and between}\; 0.00001 \;\text{and}\; 0.99999 (\text{López} \,\mathrm{d}e \;\text{Prado},\; 2020,\; \text{section}\; 2.4)
+\lambda_{\text{plus}} = \sigma^{2} \cdot \left(1 + \sqrt{\frac{1}{q}}\right)^{2}
 $$
 
-- signal eigenvalues: $$\lambda_{k} > \lambda +$$
+$$
+\lambda_{\text{minus}} = \sigma^{2} \cdot \left(1 - \sqrt{\frac{1}{q}}\right)^{2}
+$$
+
+$$
+\text{Fit Error} = \sum_{j=1}^{1000} (f(x_{j}) - k(x_{j}))^{2}
+$$
+
+The density holds for $$\lambda$$ between lambda_minus and $$\lambda_{\text{plus}}$$. The noise variance $$\sigma^{2}$$ minimizes the Fit Error, from $$\sigma^{2} = 0.5$$ and between 0.00001 and 0.99999 (López de Prado, 2020, section 2.4), and the signal eigenvalues are those above $$\lambda_{\text{plus}}$$.
 
 **Also known as:** Marchenko-Pastur, Marcenko-Pastur fit, random matrix theory, RMT, eigenvalue spectrum, noise eigenvalues, signal eigenvalues.
 
@@ -1245,19 +1273,33 @@ Calculate the coskewness matrix M3 of the assets, the third co-moments of their 
 
 The skewness of a portfolio with weights w is w'M3(w ⊗ w) / σ_p³, so M3 is the input of mean-variance-skewness optimizations and the modified (Cornish-Fisher) VaR of a portfolio.
 
-The formula is as follows:
+The formula is as follows, with $$r_{t , i}$$ the return of asset i in each of the T periods, $$\mu_{i}$$ its average return and $$w_{t}$$ the weight of period t:
 
 $$
-m_{ijk} = \Sigma_{t} w_{t} (r_{ti} - \mu_{i}) (r_{tj} - \mu_{j}) (r_{tk} - \mu_{k})
-$$
-
-$$
-\text{Sample:}\;\; w_{t} = \frac{1}{T};\;\; \text{exponential:}\;\; w_{t} = \frac{\lambda^{T - t}}{\sum \lambda^{T - s}} \;\text{with}\; \lambda = 1 - \frac{2}{\text{span} + 1};\;\; \text{semi:}\;\; w_{t} = 1 / T \;\text{with} \;\min(r_{ti} - \mu_{i},\; 0) \;\text{in place of every deviation} \;(\text{only returns below the average count});\;\; \text{CCC-GARCH:}\;\; w_{t} = \frac{1}{T \;\text{on the standardized residuals of the CCC-GARCH}(1,\; 1) \;\text{model at the next-period volatilities}},\;\; z_{i,t} \sigma_{i,T} + \frac{1}{s(z_{i}) (\text{Bollerslev},\; 1990 ; \;\text{see}\; \text{get\_covariance\_estimate})},\;\; \text{the next-period coskewness of the model}
+m_{i,j,k} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i}) \cdot (r_{t,j} - \mu_{j}) \cdot (r_{t,k} - \mu_{k})
 $$
 
 $$
-\text{standardized:}\;\; \frac{m_{ijk}}{\sigma_{i} \sigma_{j} \sigma_{k}} \;\text{with}\; \sigma^{2} = \Sigma_{t} w_{t} (r_{t} - \mu)^{2}
+\text{Standardized m}_{i,j,k} = \frac{m_{i,j,k}}{\sigma_{i} \cdot \sigma_{j} \cdot \sigma_{k}}
 $$
+
+$$
+\text{where}\;\; \sigma_{i}^{2} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i})^{2}
+$$
+
+$$
+w_{t} = \frac{1}{T}
+$$
+
+$$
+w_{t} = \frac{\lambda^{T - t}}{\sum_{s=1}^{T} \lambda^{T - s}}
+$$
+
+$$
+\text{where}\;\; \lambda = 1 - \frac{2}{\texttt{span} + 1}
+$$
+
+The first weights are those of the sample, semi and CCC-GARCH estimators and the second those of the exponential one. The semi estimator puts $$\min (r_{t , i} - \mu_{i} , 0)$$ in place of every deviation (only returns below the average count). The CCC-GARCH estimator takes the standardized residuals of the CCC-GARCH(1, 1) model at the next-period volatilities, $$z_{i,t} \sigma_{i,T} + 1 / s (z_{i})$$, as the returns (Bollerslev, 1990; see get_covariance_estimate), the next-period coskewness of the model.
 
 **Also known as:** coskewness, third co-moment matrix, M3.
 
@@ -1335,19 +1377,33 @@ Calculate the cokurtosis matrix M4 of the assets, the fourth co-moments of their
 
 The kurtosis of a portfolio with weights w is w'M4(w ⊗ w ⊗ w) / σ_p⁴, the input of kurtosis-aware optimizations and the modified (Cornish-Fisher) VaR of a portfolio.
 
-The formula is as follows:
+The formula is as follows, with $$r_{t , i}$$ the return of asset i in each of the T periods, $$\mu_{i}$$ its average return and $$w_{t}$$ the weight of period t:
 
 $$
-m_{\text{ijkl}} = \Sigma_{t} w_{t} (r_{ti} - \mu_{i}) (r_{tj} - \mu_{j}) (r_{tk} - \mu_{k}) (r_{tl} - \mu_{l})
-$$
-
-$$
-\text{Sample:}\;\; w_{t} = \frac{1}{T};\;\; \text{exponential:}\;\; w_{t} = \frac{\lambda^{T - t}}{\sum \lambda^{T - s}} \;\text{with}\; \lambda = 1 - \frac{2}{\text{span} + 1};\;\; \text{semi:}\;\; w_{t} = 1 / T \;\text{with} \;\min(r_{ti} - \mu_{i},\; 0) \;\text{in place of every deviation},\;\; \text{the lower semi cokurtosis};\;\; \text{CCC-GARCH:}\;\; w_{t} = \frac{1}{T \;\text{on the standardized residuals of the CCC-GARCH}(1,\; 1) \;\text{model at the next-period volatilities}} \;(\text{see}\; \text{get\_coskewness\_matrix}),\;\; \text{the next-period cokurtosis of the model}
+m_{i,j,k,l} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i}) \cdot (r_{t,j} - \mu_{j}) \cdot (r_{t,k} - \mu_{k}) \cdot (r_{t,l} - \mu_{l})
 $$
 
 $$
-\text{standardized:}\;\; \frac{m_{\text{ijkl}}}{\sigma_{i} \sigma_{j} \sigma_{k} \sigma_{l}} \;\text{with}\; \sigma^{2} = \Sigma_{t} w_{t} (r_{t} - \mu)^{2}
+\text{Standardized m}_{i,j,k,l} = \frac{m_{i,j,k,l}}{\sigma_{i} \cdot \sigma_{j} \cdot \sigma_{k} \cdot \sigma_{l}}
 $$
+
+$$
+\text{where}\;\; \sigma_{i}^{2} = \sum_{t=1}^{T} w_{t} \cdot (r_{t,i} - \mu_{i})^{2}
+$$
+
+$$
+w_{t} = \frac{1}{T}
+$$
+
+$$
+w_{t} = \frac{\lambda^{T - t}}{\sum_{s=1}^{T} \lambda^{T - s}}
+$$
+
+$$
+\text{where}\;\; \lambda = 1 - \frac{2}{\texttt{span} + 1}
+$$
+
+The first weights are those of the sample, semi and CCC-GARCH estimators and the second those of the exponential one. The semi estimator puts $$\min (r_{t , i} - \mu_{i} , 0)$$ in place of every deviation, the lower semi cokurtosis. The CCC-GARCH estimator takes the standardized residuals of the CCC-GARCH(1, 1) model at the next-period volatilities as the returns (see get_coskewness_matrix), the next-period cokurtosis of the model.
 
 **Also known as:** cokurtosis, fourth co-moment matrix, M4, semi cokurtosis.
 
@@ -1908,6 +1964,13 @@ The prices are retrieved for each scenario, so the scenarios do not have to fall
 
 **Also known as:** historical scenario analysis, crisis replay, what-if analysis.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>weights (dict[str, float] &#124; None, optional):</u> The weight per asset; weights that sum to less than one hold the rest, $$1 - \Sigma w$$, as cash at the risk
@@ -1978,6 +2041,14 @@ Calculate a portfolio's exposure after looking through its funds.
 An ETF's weight is spread over its own sectors, countries or holdings, a stock counts fully towards its own sector, country or itself, and everything is summed. It shows, for example, that a portfolio of a technology ETF and Apple holds far more Apple and technology than either position suggests. The benchmark's exposure and the difference (the active exposure) are shown next to it when the benchmark is a fund.
 
 **Also known as:** look-through analysis, underlying exposure, X-ray.
+
+**References:**
+
+- source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
+- source | FinancialModelingPrep, [ETF Sector Weighting](https://site.financialmodelingprep.com/developer/docs/stable/sector-weighting){:target="_blank"} (etf/sector-weightings)
+- source | FinancialModelingPrep, [ETF & Fund Country Allocation](https://site.financialmodelingprep.com/developer/docs/stable/country-weighting){:target="_blank"} (etf/country-weightings)
+- source | FinancialModelingPrep, [ETF & Mutual Fund Information](https://site.financialmodelingprep.com/developer/docs/stable/information){:target="_blank"} (etf/info)
+- source | FinancialModelingPrep, [Company Profile Data](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"} (profile)
 
 **Args:**
 
@@ -2057,7 +2128,7 @@ The portfolio's sector returns come from its holdings (buy and hold from the sta
 
 With a period, the range is split into sub-periods (weeks, months, quarters or years). Every sub-period gets its own attribution with the weights at its start, and the effects are linked into effects over the whole range that add up to the compounded excess return. The holdings are bought at the start and held without rebalancing, so the portfolio's weights drift with the returns of its assets; the benchmark's sector weights drift with the returns of the sector funds in the same way. The compounded returns of the sub-periods therefore equal the returns of the attribution without a period, and only the effects differ: they reflect the weights held in each sub-period rather than those at the start.
 
-The formula is as follows:
+The formula is as follows, with $$w_{p , t}$$ and $$w_{b , t}$$ the portfolio and benchmark weights of a segment in sub-period t, $$r_{p , t}$$ and $$r_{b , t}$$ its portfolio and benchmark returns, $$R_{t}$$ and $$B_{t}$$ the portfolio and benchmark returns of the sub-period, and R and B those compounded over all T sub-periods:
 
 $$
 \text{Allocation}_{t} = (w_{p,t} - w_{b,t}) \cdot (r_{b,t} - B_{t})
@@ -2072,12 +2143,42 @@ $$
 $$
 
 $$
-\text{Cariño:}\;\; \text{Linked Effect} = \Sigma_{t} \left(\frac{k_{t}}{K}\right) \cdot \text{Effect}_{t},\;\; \text{with}\;\; k_{t} = \frac{\ln(1 + R_{t}) - \ln(1 + B_{t})}{R_{t} - B_{t}}\;\;\text{and}\;\; K = \frac{\ln(1 + R) - \ln(1 + B)}{R - B},\;\; \text{or}\;\; \frac{1}{1 + R_{t}} \;\text{and} \;\frac{1}{1 + R} \;\text{when the returns are equal}
+\text{Linked Effect} = \sum_{t=1}^{T} \frac{k_{t}}{K} \cdot \text{Effect}_{t}
 $$
 
 $$
-\text{Menchero:}\;\; \text{Linked Effect} = \Sigma_{t} (M + \alpha_{t}) \cdot \text{Effect}_{t},\;\; \text{with}\;\; M = \frac{\frac{R - B}{T}}{(1 + R)^{\frac{1}{T}} - (1 + B)^{\frac{1}{T}}}\;\;\text{and}\;\; \alpha_{t} = \frac{R - B - M x \Sigma_{s} (R_{s} - B_{s})}{\Sigma_{s} (R_{s} - B_{s})^{2} x (R_{t} - B_{t})}
+k_{t} = \frac{\ln\left(1 + R_{t}\right) - \ln\left(1 + B_{t}\right)}{R_{t} - B_{t}} \quad \text{if } R_{t} \neq B_{t}
 $$
+
+$$
+k_{t} = \frac{1}{1 + R_{t}} \quad \text{if } R_{t} = B_{t}
+$$
+
+$$
+K = \frac{\ln\left(1 + R\right) - \ln\left(1 + B\right)}{R - B} \quad \text{if } R \neq B
+$$
+
+$$
+K = \frac{1}{1 + R} \quad \text{if } R = B
+$$
+
+$$
+\text{Linked Effect} = \sum_{t=1}^{T} (M + \alpha_{t}) \cdot \text{Effect}_{t}
+$$
+
+$$
+M = \frac{\frac{R - B}{T}}{(1 + R)^{1/T} - (1 + B)^{1/T}} \quad \text{if } R \neq B
+$$
+
+$$
+M = (1 + R)^{(T - 1)/T} \quad \text{if } R = B
+$$
+
+$$
+\alpha_{t} = \frac{R - B - M \cdot \sum_{s=1}^{T} (R_{s} - B_{s})}{\sum_{s=1}^{T} (R_{s} - B_{s})^{2}} \cdot (R_{t} - B_{t})
+$$
+
+The first Linked Effect, with $$k_{t}$$ and K, is Cariño's linking and the second, with M and $$\alpha_{t}$$, Menchero's.
 
 Here $$w_{p,t}$$ and $$w_{b,t}$$ are the sector weights at the start of sub-period t, $$r_{p,t}$$ and $$r_{b,t}$$ the sector returns, $$R_{t}$$ and $$B_{t}$$ the portfolio and benchmark returns in the sub-period, R and B those returns compounded over all T sub-periods. Without a period the first three lines apply once to the whole range.
 
@@ -2180,12 +2281,31 @@ Attribute the return of a portfolio in every period to factors, by default the f
 
 It shows the part of the return its exposure to each factor explains, and the specific return that is left. The loadings of the assets on the factors come from a regression over the whole period (see get_factor_loadings), and the portfolio's exposure to a factor is the weighted sum of its assets' loadings.
 
-- Exposure_f,t = $$\sum_{i} w_{i,t} \beta_{i,f}$$
-- Contribution_f,t = Exposure_f,t × Factor Return_f,t
-- Common Return = $$\sum_{f}$$ Contribution_f,t
-- Specific Return = Total Return - Common Return
-- Tilt Return = $$\sum_{f}$$ Average Exposure_f × Factor Return_f,t
-- Timing Return = Common Return - Tilt Return
+The formula is as follows, with $$w_{i , t}$$ the weight of each of the N assets in period t, $$\beta_{i , f}$$ its loading on each of the K factors f and Average Exposure_f the average exposure over the periods:
+
+$$
+\text{Exposure}_{f,t} = \sum_{i=1}^{N} w_{i,t} \cdot \beta_{i,f}
+$$
+
+$$
+\text{Contribution}_{f,t} = \text{Exposure}_{f,t} \cdot \text{Factor Return}_{f,t}
+$$
+
+$$
+\text{Common Return}_{t} = \sum_{f=1}^{K} \text{Contribution}_{f,t}
+$$
+
+$$
+\text{Specific Return}_{t} = \text{Total Return}_{t} - \text{Common Return}_{t}
+$$
+
+$$
+\text{Tilt Return}_{t} = \sum_{f=1}^{K} \text{Average Exposure}_{f} \cdot \text{Factor Return}_{f,t}
+$$
+
+$$
+\text{Timing Return}_{t} = \text{Common Return}_{t} - \text{Tilt Return}_{t}
+$$
 
 The Specific Return holds the alphas of the assets (and the risk free rate, as the Fama and French factors are excess returns) and their residual returns. The Tilt Return is what the average exposure earned and the Timing Return what moving the exposures around it added, which is zero for weights that stay the same.
 
@@ -3184,19 +3304,25 @@ Calculate the Schur Complementary Allocation weights, which run from Hierarchica
 
 HRP splits every cluster between its two halves by their own variances and ignores how the two halves move together; the minimum variance portfolio uses exactly that, through the Schur complements of the inverse covariance matrix, but becomes unstable when the covariance matrix is noisy. Schur Complementary Allocation augments the covariance block of each half with a share $$\gamma$$ of what the other half tells about it, and then splits as HRP does on the augmented blocks.
 
-For a cluster split into halves with covariance blocks A and D and the block B between them, the formula is as follows:
+For a cluster split into halves with covariance blocks A and D and the block B between them, M the step-up matrix that spreads the assets of the other half over those of this one (the identity for halves of equal size), 1 a vector of ones and $$\operatorname{Var}_{\text{IV}}$$ the variance of the inverse variance portfolio of a block, the formula is as follows:
 
 $$
-A_{c} = A - \gamma B D^{- 1} B'
-$$
-
-$$
-\tilde{A} = (I - \gamma B D^{- 1} M')^{- 1} A_{c},\;\; \text{made symmetric, with } M \text{ the step-up matrix that spreads the assets of the other half over those of this one (the identity for halves of equal size)},\;\; \text{so that}\; \tilde{A}^{- 1} 1 = A_{c}^{- 1}(1 - \gamma B D^{- 1} \;\text{M'1}),\;\; \text{the minimum variance weights of the half up to a scale}
+A_{c} = A - \gamma \cdot B \cdot D^{-1} \cdot B'
 $$
 
 $$
-\alpha = 1 - \frac{\nu(\tilde{A})}{\nu(\tilde{A}) + \nu(\tilde{D})},\;\; \text{the share of the first half, with } \nu \text{ the variance of the inverse variance portfolio of a block}
+A_{\text{tilde}} = \left(I - \gamma \cdot B \cdot D^{-1} \cdot M'\right)^{-1} \cdot A_{c}
 $$
+
+$$
+A_{\text{tilde}}^{-1} \cdot 1 = A_{c}^{-1} \cdot \left(1 - \gamma \cdot B \cdot D^{-1} \cdot M' \cdot 1\right)
+$$
+
+$$
+\alpha = 1 - \frac{\text{Var}_{\text{IV}}(A_{\text{tilde}})}{\text{Var}_{\text{IV}}(A_{\text{tilde}}) + \text{Var}_{\text{IV}}(D_{\text{tilde}})}
+$$
+
+A_tilde is made symmetric, and by the third line its inverse gives the minimum variance weights of the half up to a scale. D_tilde is the same for the other half and $$\alpha$$ is the share of the first half.
 
 The halves are then split further on Ã and D̃. The assets are clustered and ordered as in Hierarchical Risk Parity, so $$\gamma = 0$$ gives its weights.
 
@@ -3324,13 +3450,13 @@ Calculate the weights of a stacked portfolio.
 
 Several optimizers each give their portfolio, and a final optimizer divides the weight over those portfolios as if they were assets, judged by the returns each earns out of sample. Each optimizer has its own strengths (inverse volatility is robust, maximum diversification spreads the risk, HRP avoids inverting the covariance matrix, minimum CVaR guards the tail); stacking combines them by how they hold up rather than choosing one.
 
-The formula is as follows:
+The formula is as follows, with W the N by K matrix whose column k holds the weights of method k optimized on all periods, and v the weights the final method gives the K portfolios:
 
 $$
-w = W v,\;\; \text{with } W \text{ the } N \times K \text{ matrix whose column } k \text{ holds the weights of method } k \text{ optimized on all periods, and } v \text{ the weights the final method gives the } K \text{ portfolios}
+w = W \cdot v
 $$
 
-- The final method is optimized on the returns of the K portfolios. With folds, the periods are cut into that many consecutive blocks; for each block the methods are optimized on the other periods and their portfolios earn the block's returns, so every return the final method sees is out of sample (a K-fold cross-validation without shuffling). Without folds it uses the in-sample returns R W, which favours the methods that fit the past best.
+The final method is optimized on the returns of the K portfolios. With folds, the periods are cut into that many consecutive blocks; for each block the methods are optimized on the other periods and their portfolios earn the block's returns, so every return the final method sees is out of sample (a K-fold cross-validation without shuffling). Without folds it uses the in-sample returns R W, which favours the methods that fit the past best.
 
 **Also known as:** stacking, stacked generalization, ensemble optimization.
 
@@ -4008,15 +4134,10 @@ The risk measures $$\rho (w)$$ of the portfolio's returns $$X_{t} = r_{t}' w$$ o
 
 The drawdowns $$D_{t} = u_{t} - Y_{t}$$ are those of the uncompounded cumulative return $$Y_{t} = \sum_{s \leq t} X_{s}$$ below its running peak $$u_{t} = \max (0 , \max_{s \leq t} Y_{s})$$, from $$u_{0} = 0$$.
 
-The objectives are:
+There are two objectives.
 
-$$
-\text{The minimum risk:}\;\; \text{minimize } \rho (w),\;\; \text{at the target return}\; \mu' w = \text{target when given}
-$$
-
-$$
-\text{The maximum ratio:}\;\; \frac{\text{maximize} \;(\mu - r_{f}) \;\text{'w}}{\rho(w)} \;\text{with the Charnes-Cooper transformation}\; y = \kappa w,\;\; \kappa > 0 \;(\text{Charnes and Cooper},\; 1962) \;\text{:} \;\text{maximize} \;(\mu - r_{f}) \;\text{'y} \;\text{subject to} \;\rho(y) \leq 1 \;\text{and the weight constraints},\;\; \text{then}\; w = \frac{y}{\kappa}
-$$
+- The minimum risk: minimize $$\rho (w)$$, at the target return $$\mu' w$$ = target when given.
+- The maximum ratio: maximize $$(\mu - r_{f})' w / \rho (w)$$ with the Charnes-Cooper transformation $$y = \kappa w$$, $$\kappa > 0$$ (Charnes and Cooper, 1962): maximize $$(\mu - r_{f})' y$$ subject to $$\rho (y) \leq 1$$ and the weight constraints, then $$w = y / \kappa$$.
 
 The mean absolute deviation, the lower partial moment, the worst realization, the ranges, the CVaR range, the CVaR and the drawdown measures are solved exactly as linear programmes with HiGHS. The Gini mean difference and the Tail Gini measures are ordered weighted averages of the sorted returns, convex because their weights rise with the rank (Cajas, 2021), and are solved exactly with cutting planes (Kelley, 1960) stabilized as in Ben-Ameur and Neto (2007): every sorted order of the returns gives a linear lower bound of the measure, which is added where the linear programme's solution needs it. The semideviation and the Ulcer Index have continuous gradients and are minimized with SLSQP.
 
@@ -4186,14 +4307,14 @@ Calculate the corner portfolios of the efficient frontier with the critical line
 
 These are the exact points where an asset enters or leaves the portfolio. Between two neighbouring corners the efficient weights move along a straight line, so the corners describe the whole long-only (or bounded) frontier without a grid of target returns. The minimum variance portfolio (the last corner) and the maximum Sharpe ratio portfolio follow from them exactly.
 
-Every efficient portfolio minimizes ½ $$w' \Sigma w - \lambda \mu' w$$ subject to the weights summing to one and lying between their bounds, for some $$\lambda \geq 0$$, the risk tolerance (the inverse of the risk aversion). The algorithm starts at the portfolio with the highest expected return ($$\lambda$$ = ∞) and lowers $$\lambda$$. For the assets strictly between their bounds (the free assets F, the others B are at a bound) the first-order conditions are a linear system:
+Every efficient portfolio minimizes ½ $$w' \Sigma w - \lambda \mu' w$$ subject to the weights summing to one and lying between their bounds, for some $$\lambda \geq 0$$, the risk tolerance (the inverse of the risk aversion). The algorithm starts at the portfolio with the highest expected return ($$\lambda$$ = ∞) and lowers $$\lambda$$. For the assets strictly between their bounds (the free assets F, the others B are at a bound) the first-order conditions are a linear system. The formula is as follows, with e a vector of ones:
 
 $$
-\Sigma_{\text{FF}} w_{F} + \gamma 1 = \lambda \mu_{F} - \Sigma_{\text{FB}} w_{B}
+\Sigma_{\text{FF}} \cdot w_{F} + \gamma \cdot e = \lambda \cdot \mu_{F} - \Sigma_{\text{FB}} \cdot w_{B}
 $$
 
 $$
-\text{1'w}_{F} = 1 - \text{1'w}_{B}
+e' \cdot w_{F} = 1 - e' \cdot w_{B}
 $$
 
 so the weights are affine in $$\lambda$$ until a free asset reaches a bound or the gradient $$(\Sigma w)_{j} - \lambda \mu_{j} + \gamma$$ of a bound asset changes sign, which frees it. That $$\lambda$$ is a corner. On the line between two corners the Sharpe ratio has a single stationary point, which gives the maximum Sharpe ratio portfolio in closed form.
@@ -4312,15 +4433,29 @@ Calculate the weights of a worst-case (robust) mean-variance portfolio.
 
 It is the portfolio that is optimal for the least favourable expected returns within a confidence region around the estimates, instead of for the estimates themselves. The expected returns are the noisiest input of a mean-variance optimization, and the worst case penalizes the portfolios whose return rests most on them.
 
-With $$\mu$$ the annualized expected returns, $$\Sigma$$ the annualized covariance matrix, $$\sum_{\mu} = \Sigma$$ × (periods per year) / T the covariance of the annualized average over T periods and $$\alpha$$ the confidence level, the worst-case return R(w) is:
+With $$\mu$$ the annualized expected returns, $$\Sigma$$ the annualized covariance matrix, P the periods per year, $$\sum_{\mu}$$ the covariance of the annualized average over T periods, $$\alpha$$ the confidence level and n the number of assets, the formula of the worst-case return R(w) is as follows:
 
 $$
-\text{An ellipsoid:}\;\; \mu' w - \kappa \sqrt{w' \Sigma_{\mu} w} \;\text{with}\; \kappa^{2} = \chi_{n}^{2}(\alpha),\;\; \text{the lowest return over the joint confidence ellipsoid of the } n \text{ expected returns (Goldfarb and Iyengar, 2003)}
+\text{Ellipsoid Return} = \mu' \cdot w - \kappa \cdot \sqrt{w' \cdot \Sigma_{\mu} \cdot w}
 $$
 
 $$
-\text{A box:}\;\; \mu' w - \delta' \left|w\right| \;\text{with}\; \delta_{i} = \frac{z_{1+\alpha}}{2 \sqrt{\Sigma_{\mu},\; \text{ii}}},\;\; \text{the lowest return when each expected return can lie anywhere in its own confidence interval (Tütüncü and Koenig, 2004)}
+\text{Box Return} = \mu' \cdot w - \delta' \cdot \left\lvert w\right\rvert
 $$
+
+$$
+\text{where}\;\; \Sigma_{\mu} = \frac{\Sigma \cdot P}{T}
+$$
+
+$$
+\text{where}\;\; \kappa^{2} = \text{Chi Sq Inv}(\alpha, n)
+$$
+
+$$
+\text{where}\;\; \delta_{i} = \Phi_{\text{inv}}\left(\frac{1 + \alpha}{2}\right) \cdot \sqrt{\Sigma_{\mu,\text{ii}}}
+$$
+
+The ellipsoid gives the lowest return over the joint confidence ellipsoid of the n expected returns (Goldfarb and Iyengar, 2003), the box the lowest return when each expected return can lie anywhere in its own confidence interval (Tütüncü and Koenig, 2004). Chi Sq Inv(α, n) is the $$\alpha$$ quantile of the chi-squared distribution with n degrees of freedom and $$\text{Phi}_{\text{inv}}$$ the inverse of the standard normal distribution function.
 
 The objectives replace the expected return $$\mu' w$$ by R(w):
 

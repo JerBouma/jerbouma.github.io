@@ -328,12 +328,8 @@ get_window_change_by_year:
   subtitle: United States consumer prices, per year
 
 get_streaks:
-  chart: bar
-  transpose: true
-  columns: [Run Length, Longest Earlier Run Length]
-  format: amount
-  title: Current Run Against the Longest
-  subtitle: Months in a row on the same side of zero
+  chart: none
+  reason: A list of runs with their dates, read as a table
 
 get_kpss_test:
   chart: bar
@@ -686,3 +682,153 @@ get_rolling_connectedness:
       levels: [0]
       format: percent
       subtitle: Spillovers given minus received; above zero a ticker transmits shocks
+
+get_normality_test:
+  chart: bar
+  transpose: true
+  columns: [P-Value]
+  format: ratio
+  levels: [0.05]
+  title: Anderson-Darling Normality Test
+  subtitle: 'P-value per series; below the dashed 5% line, normality is rejected'
+
+get_runs_test:
+  chart: bar
+  transpose: true
+  columns: [Z-Statistic]
+  format: ratio
+  levels: [-1.96, 1.96]
+  title: Runs Test
+  subtitle: 'Z-statistic per series; outside the dashed lines, randomness is rejected at 5%'
+
+get_bds_test:
+  chart: bar
+  transpose: true
+  columns: [BDS Statistic]
+  format: ratio
+  levels: [1.96]
+  title: BDS Test
+  subtitle: Above the dashed line, independence is rejected at 5%
+
+get_unobserved_components:
+  chart: tabs
+  title: Unobserved Components
+  tabs:
+    - label: Trend
+      chart: line
+      columns: [Trend]
+      format: decimal
+      subtitle: The smoothed trend of the log series
+    - label: Cycle
+      chart: bar
+      columns: [Cycle]
+      format: decimal
+      subtitle: Deviation of the series from its trend
+      levels: [0]
+
+get_mincer_zarnowitz_test:
+  chart: bar
+  transpose: true
+  columns: [Slope]
+  format: ratio
+  levels: [1]
+  title: Mincer-Zarnowitz Slope
+  subtitle: A slope of 1 (dashed) and an intercept of 0 mean unbiased forecasts
+
+get_clark_west_test:
+  chart: bar
+  transpose: true
+  columns: [Clark-West Statistic]
+  format: ratio
+  levels: [1.645]
+  title: Clark-West Test
+  subtitle: Above the dashed line, the larger model forecasts better at 5%
+
+get_local_projections:
+  chart: coef
+  coef: Response
+  low: Lower
+  high: Upper
+  format: decimal
+  title: Local Projection Impulse Response
+  subtitle: Response per horizon with its 95% interval
+
+get_exponential_smoothing_forecast:
+  chart: line
+  columns: [Forecast, Lower Bound, Upper Bound]
+  format: price
+  title: Exponential Smoothing Forecast
+  subtitle: Forecast per step ahead with its prediction interval
+
+get_seasonal_decomposition:
+  chart: tabs
+  title: Seasonal Decomposition
+  tabs:
+    - label: Trend
+      chart: line
+      columns: [Trend, Seasonally Adjusted]
+      format: number
+      subtitle: The trend and the seasonally adjusted series
+    - label: Seasonal
+      chart: bar
+      columns: [Seasonal]
+      format: decimal
+      levels: [0]
+      subtitle: The seasonal pattern in index points
+
+get_var_lag_order:
+  chart: line
+  columns: [AIC, BIC, HQ]
+  format: ratio
+  title: VAR Lag Order Selection
+  subtitle: Information criteria per number of lags; the lowest value wins
+
+get_var_diagnostics:
+  chart: none
+  reason: Diagnostic statistics, read as a table
+
+get_data_snooping_test:
+  chart: none
+  reason: One test result, read as a table
+
+get_cointegrating_regression:
+  chart: none
+  reason: Two regressions, read as a table
+
+get_ardl_bounds_test:
+  chart: none
+  reason: Two bounds tests, read as a table
+
+get_johansen_restriction_test:
+  chart: bar
+  columns: [Exclusion P-Value, Weak Exogeneity P-Value]
+  format: ratio
+  levels: [0.05]
+  title: Johansen Restriction Tests
+  subtitle: 'P-values per series; below the dashed 5% line, the restriction is rejected'
+
+get_long_memory_test:
+  chart: bar
+  transpose: true
+  columns: [d]
+  format: ratio
+  levels: [0]
+  title: Fractional Integration (d)
+  subtitle: Above 0, shocks fade slowly (long memory); below 0, the series mean reverts
+
+get_spectral_density:
+  chart: line
+  format: decimal
+  title: Spectral Density
+  subtitle: Variance of weekly returns per frequency (cycles per week)
+
+get_coherence:
+  chart: line
+  columns: [Coherence]
+  format: ratio
+  title: Coherence
+  subtitle: How closely the two series move together at each frequency (cycles per week)
+
+get_non_nested_test:
+  chart: none
+  reason: Two test results, read as a table

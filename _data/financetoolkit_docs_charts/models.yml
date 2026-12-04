@@ -632,3 +632,127 @@ get_unlevered_beta:
   title: Unlevered Beta
   subtitle: Beta without the financial leverage (Hamada); 1 is the market
   levels: [1]
+
+get_value_score:
+  chart: line
+  transpose: true
+  format: ratio
+  levels: [0]
+  title: Value Score
+  subtitle: How cheap each company is against the others on six valuation yields, standardized each year
+
+get_accrual_components:
+  chart: bar
+  ticker: AAPL
+  level: 0
+  transpose: true
+  format: percent
+  levels: [0]
+  title: Accrual Components
+  subtitle: Changes in operating assets and liabilities as a share of average total assets
+
+get_accounting_conservatism:
+  chart: line
+  ticker: Accounting Conservatism
+  transpose: true
+  format: percent
+  title: Accounting Conservatism
+  subtitle: Accumulated negative non-operating accruals (Givoly and Hayn); higher is more conservative
+
+get_benford_score:
+  chart: line
+  ticker: Mean Absolute Deviation
+  transpose: true
+  format: decimal
+  title: Benford's Law Mean Absolute Deviation
+  subtitle: Distance of the first digits of the reported numbers from Benford's law; lower is closer
+
+get_earnings_consistency:
+  chart: bar
+  ticker: Earnings Increase Streak
+  transpose: true
+  format: number
+  title: Earnings Increase Streak
+  subtitle: Periods in a row that earnings per share rose on a year earlier
+
+get_optimal_capital_structure:
+  chart: line
+  columns: [Weighted Average Cost of Capital]
+  format: percent
+  title: Optimal Capital Structure
+  subtitle: The cost of capital at debt ratios from 0% to 90%
+
+get_frankel_lee_value:
+  chart: line
+  transpose: true
+  format: ratio
+  levels: [1]
+  title: Frankel-Lee Value to Price
+  subtitle: Intrinsic value from the analysts' earnings forecasts over the share price; above 1 (dashed), the price is below the value
+
+get_equity_duration:
+  chart: line
+  transpose: true
+  format: number
+  title: Equity Duration
+  subtitle: Weighted average time in years at which shareholders receive the cash flows behind the market value
+
+get_analyst_growth_forecast:
+  chart: bar
+  columns: [Short-Term Growth, Long-Term Growth]
+  format: percent
+  title: Analyst Growth Forecast
+  subtitle: Consensus EPS growth for the next fiscal year and per year over the furthest years covered
+
+get_analyst_forecast_dispersion:
+  chart: line
+  transpose: true
+  format: percent
+  title: Analyst Forecast Dispersion
+  subtitle: Highest minus lowest EPS estimate relative to the consensus, per fiscal year
+
+get_normalized_earnings:
+  chart: bar
+  transpose: true
+  format: compact
+  title: Normalized Operating Income
+  subtitle: What the company earns from operations in a typical year of its business cycle
+
+get_lintner_dividend_model:
+  chart: bar
+  columns: [Target Payout Ratio, Speed of Adjustment]
+  format: ratio
+  title: Lintner Dividend Model
+  subtitle: The payout ratio a company aims for and how fast it adjusts its dividend toward it
+
+get_relative_valuation:
+  chart: none
+  reason: Inputs and predicted multiples per company, read as a table
+
+get_bottom_up_beta:
+  chart: line
+  ticker: Bottom-Up Beta
+  transpose: true
+  format: ratio
+  levels: [1]
+  title: Bottom-Up Beta
+  subtitle: The industry's unlevered beta, relevered at each company's own debt to equity
+
+get_fama_french_cost_of_equity:
+  chart: line
+  transpose: true
+  format: percent
+  title: Fama-French Cost of Equity
+  subtitle: The return the exposure to the market, size and value factors requires
+
+get_organization_capital:
+  chart: line
+  transpose: true
+  columns: [Organization Capital to Assets]
+  format: percent
+  title: Organization Capital to Assets
+  subtitle: Know-how built with selling, general and administrative expenses, as a share of total assets
+
+get_adjusted_present_value:
+  chart: none
+  reason: A valuation breakdown per company, read as a table

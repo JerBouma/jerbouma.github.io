@@ -1,0 +1,1 @@
+{"charts":{"get_long_memory_test":{"title":"Fractional Integration (d)","type":"bar","x":["AAPL","MSFT"],"series":[{"name":"d","data":[-0.0679,-0.0522]},{"name":"0","data":[0,0],"reference":true}],"format":"ratio","subtitle":"Above 0, shocks fade slowly (long memory); below 0, the series mean reverts"}}}

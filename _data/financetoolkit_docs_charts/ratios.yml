@@ -1236,3 +1236,178 @@ get_factor_portfolios:
   format: percent
   title: Price-to-Book Portfolio Returns
   subtitle: Annualized mean return of each quartile, from the lowest to the highest price to book, and the spread
+
+get_cash_turnover_ratio:
+  chart: line
+  transpose: true
+  format: ratio
+  log: true
+  title: Cash Turnover Ratio
+  subtitle: Revenue per unit of cash and short-term investments
+
+get_abnormal_capital_investment:
+  chart: line
+  transpose: true
+  format: percent
+  levels: [0]
+  title: Abnormal Capital Investment
+  subtitle: Capital expenditure to sales relative to its average of the three years before
+
+get_investment_to_assets:
+  chart: line
+  transpose: true
+  format: percent
+  levels: [0]
+  title: Investment to Assets
+  subtitle: Investment in fixed assets and inventory over the year, relative to total assets at its start
+
+get_capital_allocation:
+  chart: bar
+  ticker: AAPL
+  level: 0
+  transpose: true
+  stack: true
+  format: percent
+  title: Capital Allocation
+  subtitle: Each use of capital as a share of what the company spends
+
+get_operating_leverage:
+  chart: line
+  transpose: true
+  format: ratio
+  title: Operating Leverage
+  subtitle: Cost of goods sold plus SG&A relative to total assets
+
+get_fixed_asset_age:
+  chart: line
+  transpose: true
+  format: number
+  title: Remaining Life of Fixed Assets
+  subtitle: Remaining life of property, plant and equipment in years
+
+get_net_long_term_asset_turnover:
+  chart: line
+  transpose: true
+  format: ratio
+  title: Net Long-Term Asset Turnover
+  subtitle: Revenue per unit of long-term assets net of non-interest-bearing long-term liabilities
+
+get_fundamental_signals:
+  chart: none
+  reason: Eight signals per company and year, read as a table
+
+get_cash_to_assets_ratio:
+  chart: line
+  transpose: true
+  format: percent
+  title: Cash to Assets Ratio
+  subtitle: Cash and short-term investments as a share of total assets
+
+get_asset_liquidity:
+  chart: line
+  transpose: true
+  format: percent
+  title: Asset Liquidity
+  subtitle: Liquidation value of the assets as a share of total assets
+
+get_cash_return_on_equity:
+  chart: line
+  transpose: true
+  format: percent
+  title: Cash Return on Equity
+  subtitle: Operating cash flow per unit of shareholders' equity
+
+get_tax_to_book_income_ratio:
+  chart: line
+  transpose: true
+  format: ratio
+  levels: [1]
+  title: Tax to Book Income Ratio
+  subtitle: Income reported to the tax authority against the net income reported to shareholders
+
+get_tax_expense_surprise:
+  chart: bar
+  transpose: true
+  format: percent
+  levels: [0]
+  title: Tax Expense Surprise
+  subtitle: Change in income tax expense on a year earlier, scaled by total assets
+
+get_dirty_surplus:
+  chart: bar
+  transpose: true
+  format: percent
+  levels: [0]
+  title: Dirty Surplus
+  subtitle: Change in book equity not explained by net income and shareholder transactions, relative to starting equity
+
+get_free_operating_cash_flow_to_debt_ratio:
+  chart: line
+  transpose: true
+  format: ratio
+  title: Free Operating Cash Flow to Debt
+  subtitle: Cash flow left after capital expenditure as a share of debt
+
+get_short_term_debt_ratio:
+  chart: line
+  transpose: true
+  format: percent
+  title: Short-Term Debt Ratio
+  subtitle: Share of total debt due within a year
+
+get_debt_to_enterprise_value_ratio:
+  chart: line
+  transpose: true
+  format: percent
+  title: Debt to Enterprise Value
+  subtitle: Debt as a share of the market value of the whole firm
+
+get_dividend_growth:
+  chart: line
+  transpose: true
+  format: number
+  title: Dividend Growth Streak
+  subtitle: Consecutive years of a higher dividend
+
+get_composite_debt_issuance:
+  chart: line
+  transpose: true
+  format: ratio
+  levels: [0]
+  title: Composite Debt Issuance
+  subtitle: Log growth of total debt over five years
+
+get_cash_productivity:
+  chart: line
+  transpose: true
+  format: ratio
+  levels: [0]
+  title: Cash Productivity
+  subtitle: The market value beyond the assets, per unit of cash held
+
+get_enterprise_book_to_price:
+  chart: line
+  transpose: true
+  format: ratio
+  title: Enterprise Book to Price
+  subtitle: Net operating assets against the market value of the whole firm
+
+get_revenue_growth_rank:
+  chart: line
+  transpose: true
+  format: percent
+  title: Revenue Growth Rank
+  subtitle: Rank of revenue growth among the companies over the past three years, the latest weighted most
+
+get_firm_age:
+  chart: bar
+  transpose: true
+  format: number
+  title: Firm Age
+  subtitle: Years since the initial public offering
+
+get_dividend_events:
+  chart: bar
+  format: percent
+  title: Expected Dividend Yield
+  subtitle: Expected dividend yield in each month

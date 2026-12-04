@@ -235,12 +235,12 @@ module DocsMetricPages
 
   # docs.py ends a description with "**References:**" and one line per source:
   # "- paper | <citation>" or "- library | Referenced against X's [Y](url)".
-  REFERENCES = /\n*\*\*References:\*\*\n\n(?:- (?:paper|library) \| .*(?:\n|\z))+/
+  REFERENCES = /\n*\*\*References:\*\*\n\n(?:- (?:paper|library|source) \| .*(?:\n|\z))+/
 
   # The papers and libraries as one labelled list, for the method pages (with
   # a heading) and for the functions left on the module pages (without).
   def references_list(refs)
-    items = refs.scan(/^- (paper|library) \| (.*)$/).map do |kind, text|
+    items = refs.scan(/^- (paper|library|source) \| (.*)$/).map do |kind, text|
       %(- <span class="docs-refs__kind">#{kind.capitalize}</span> #{text})
     end
     items.join("\n") + "\n{: .docs-refs}\n\n"
@@ -490,7 +490,7 @@ module DocsMetricPages
     cards = [
       module_card,
       ["fas fa-comment-dots", "Ask It in Plain English", asked ? "Connect the Finance Toolkit MCP to Claude or ChatGPT and ask the question above yourself." : "Connect the Finance Toolkit MCP to Claude or ChatGPT and ask for any metric in plain English.", "/projects/financetoolkit/mcp"],
-      ["fab fa-python", "Build with Python", "Install the Finance Toolkit library and use this method and 1100+ others in your own code.", "/projects/financetoolkit"],
+      ["fab fa-python", "Build with Python", "Install the Finance Toolkit library and use this method and 1400+ others in your own code.", "/projects/financetoolkit"],
     ]
     links = cards.map do |icon, title, text, url|
       %(<a class="docs-next__card" href="#{url}"><i class="#{icon}" aria-hidden="true"></i><span class="docs-next__title">#{title}</span><span class="docs-next__text">#{text}</span></a>)
@@ -875,7 +875,7 @@ module DocsMetricPages
         close = math.find { |j| j > nxt }
         text += "\n\n" + lines[nxt..close].join("\n")
       end
-      bullet = text.start_with?("- ") && !text.match?(/\A- (paper|library) \| /)
+      bullet = text.start_with?("- ") && !text.match?(/\A- (paper|library|source) \| /)
       text = text.sub(/\A- (?:paper \| )?(.+\(\d{4}\)\..*)\z/m, 'Source: \\1')
                  .sub(/\A- (?:`"[^"]+"`|[A-Z][\w-]*(?: [A-Z][\w-]*)*) - /, "")
                  .sub(/\A- /, "")

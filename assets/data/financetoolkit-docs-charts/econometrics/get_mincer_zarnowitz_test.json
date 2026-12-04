@@ -1,0 +1,1 @@
+{"charts":{"get_mincer_zarnowitz_test":{"title":"Mincer-Zarnowitz Slope","type":"bar","x":["XOM","CVX","SHEL","BP"],"series":[{"name":"Slope","data":[0.4378,0.6155,0.1938,0.2136]},{"name":"1","data":[1,1,1,1],"reference":true}],"format":"ratio","subtitle":"A slope of 1 (dashed) and an intercept of 0 mean unbiased forecasts"}}}

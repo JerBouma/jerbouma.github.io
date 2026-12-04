@@ -1,0 +1,1 @@
+{"charts":{"get_bds_test":{"title":"BDS Test","type":"bar","x":["^GSPC","BTCUSD","TLT"],"series":[{"name":"BDS Statistic","data":[7.7837,5.947,5.1111]},{"name":"1.96","data":[1.96,1.96,1.96],"reference":true}],"format":"ratio","subtitle":"Above the dashed line, independence is rejected at 5%"}}}

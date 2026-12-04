@@ -33,6 +33,18 @@ List the classic portfolios that ship with the Finance Toolkit, to use with `Por
 
 Each is defined with real funds and the source of its allocation: the 60/40, Ray Dalio's All Weather, Harry Browne's Permanent Portfolio, the Golden Butterfly, the Bogleheads three-fund portfolio, Warren Buffett's 90/10, Nassim Taleb's barbell, a target-date glide path and more.
 
+**References:**
+
+- paper | Vanguard (2026). "Vanguard Balanced Index Fund Summary Prospectus." 28 April 2026, p. 1 (60/40): [https://personal1.vanguard.com/pub/Pdf/sp502.pdf](https://personal1.vanguard.com/pub/Pdf/sp502.pdf){:target="_blank"}
+- paper | Vanguard (2026). "Vanguard Target Retirement Funds Prospectus." 28 January 2026, p. 111 (target-date glide path): [https://personal1.vanguard.com/pub/Pdf/p308.pdf](https://personal1.vanguard.com/pub/Pdf/p308.pdf){:target="_blank"}
+- paper | Bogleheads wiki, "Three-fund portfolio" (three-fund portfolio): [https://web.archive.org/web/20250806074811/https://www.bogleheads.org/wiki/Three-fund_portfolio](https://web.archive.org/web/20250806074811/https://www.bogleheads.org/wiki/Three-fund_portfolio){:target="_blank"}
+- paper | Portfolio Charts, "Golden Butterfly" (Golden Butterfly): [https://portfoliocharts.com/portfolios/golden-butterfly-portfolio/](https://portfoliocharts.com/portfolios/golden-butterfly-portfolio/){:target="_blank"}
+- paper | Robbins, A. (2014). "MONEY: Master the Game." Simon & Schuster (All Weather).
+- paper | Browne, H. (1999). "Fail-Safe Investing." St. Martin's Press (Permanent Portfolio).
+- paper | Buffett, W.E. (2014). "Berkshire Hathaway Inc. 2013 Shareholder Letter." p. 20 (90/10): [https://www.berkshirehathaway.com/letters/2013ltr.pdf](https://www.berkshirehathaway.com/letters/2013ltr.pdf){:target="_blank"}
+- paper | Taleb, N.N. (2007). "The Black Swan: The Impact of the Highly Improbable." Random House (barbell).
+- paper | Fama, E.F. and French, K.R. (1992). "The Cross-Section of Expected Stock Returns." The Journal of Finance, 47(2), 427-465 (small-cap value tilt).
+
 **Returns:**
 
 pd.DataFrame: Per preset (by identifier) its Name, Description, Holdings,
@@ -111,7 +123,7 @@ PortfolioDefinition: The definition.
 ## toolkit
 Converts the Portfolio to a Finance Toolkit object.
 
-This method converts the Portfolio object to a Finance Toolkit object, enabling the use of the Toolkit's 1100+ financial methods for the portfolio's assets. If the historical data of the assets or the benchmark cannot be collected, an empty DataFrame is returned instead.
+This method converts the Portfolio object to a Finance Toolkit object, enabling the use of the Toolkit's 1400+ financial methods for the portfolio's assets. If the historical data of the assets or the benchmark cannot be collected, an empty DataFrame is returned instead.
 
 The Toolkit holds the historical data of every asset, the benchmark as "Benchmark", and the Portfolio itself as the "Portfolio" ticker: its daily time-weighted total return, every day each position's total return with its weight at the previous close (purchases and sales change the weights and are no return themselves), with Close, Adj Close and Cumulative Return as an index that starts at 1 on the first day something is held. The risk metrics (volatility, Value at Risk, drawdowns and the other measures of the return distribution), the performance metrics (the Sharpe, Sortino and Treynor ratios, Beta, Jensen's Alpha, the Information Ratio, the capture ratios and the others, with the excess returns over the risk free rate and the benchmark of the Portfolio), the statistical tests of the econometrics and the technical indicators of the close are calculated on that series, so they include how the holdings move together: a stock next to its inverse fund has a low volatility and a Sharpe ratio of its own, not the average of two. The ratios of the financial statements are the weighted average of the assets' results with the portfolio weights of each period.
 
@@ -259,6 +271,13 @@ This method retrieves historical benchmark data (daily and weekly) for the portf
 
 The method can retrieve data for a single benchmark ticker or for multiple benchmarks depending on the portfolio tickers. The resulting benchmark data is returned in a structured DataFrame.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>benchmark_ticker (str &#124; None):</u> The benchmark ticker symbol. Another ticker than the current
@@ -349,6 +368,13 @@ This method retrieves historical price data (daily and weekly) for the portfolio
 
 The method uses the Toolkit class to fetch historical price data and the Currency Toolkit to handle currency conversions if the portfolio’s transaction currency does not match the historical data's currency.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>rounding (int &#124; None, optional):</u> An optional integer specifying the number of decimal places to round the
@@ -425,6 +451,13 @@ A transaction booked on a day without a price, such as a weekend or an exchange 
 This method computes an overview of the portfolio's positions by calculating important statistics and performance metrics based on the historical data and transactions. If necessary data has not been collected, it will trigger the collection of historical and benchmark data using the `collect_historical_data` and `collect_benchmark_historical_data` methods. Additionally, it will compute an overview of transactions using the `get_transactions_overview` method.
 
 The resulting overview includes information about the positions, such as the value, performance, and other key metrics. The data is rounded to the specified precision before being returned.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -519,6 +552,13 @@ When recalculating these numbers, it is important to note that results are calcu
 
 This method computes a detailed overview of the portfolio, calculating various key statistics such as performance, costs, and returns. If necessary data has not been collected, it will automatically trigger data collection using the `collect_historical_data` and `collect_benchmark_historical_data` methods. The portfolio overview is generated based on the portfolio dataset and benchmark data, and is rounded to the specified precision before being returned.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>include_portfolio (bool):</u> A boolean flag indicating whether the portfolio itself should be included
@@ -584,6 +624,13 @@ Calculate portfolio performance metrics for a specified period: each position at
 The Return is the total return on the capital deployed since the purchase, as of the end of the period, not the return within the period (`get_return_contributions` gives that per period, for each position and the Portfolio).
 
 This method calculates key performance metrics, such as returns, for the portfolio over a specified period, from daily to yearly. It uses the positions overview dataset for these calculations. If the necessary data has not been collected, it triggers the collection of historical and benchmark data.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -652,6 +699,13 @@ Which returns:
 Calculate and collect transaction overview ratios based on the provided data.
 
 This method calculates various transaction overview ratios, such as returns, costs, and profit & loss (PnL), based on the transaction dataset. The calculated ratios are added as new columns to the portfolio dataset. It also provides the option to use different methods for calculating PnL (FIFO, LIFO, or AVERAGE). The method ensures that necessary historical and benchmark data is available before performing calculations.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -746,6 +800,13 @@ This method calculates per asset and period how the units bought in that period 
 - Alpha: Return minus Benchmark Return.
 
 Sales are reported but left out of the return: the units sold in a period were usually bought in an earlier one, and their proceeds would credit this period's purchases with the gains of earlier ones. Units are valued at the traded closing price and receive their dividends as cash.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -890,9 +951,19 @@ Calculate the turnover of the portfolio, the value traded as a share of the valu
 
 A turnover of 0.1 on a day means that a tenth of the portfolio's value was bought or sold.
 
-- Traded Value = Σ &#124;volume × price&#124; of the day's transactions
-- Gross Value = Σ &#124;value of every position&#124;
-- Turnover = Traded Value / ((Gross Value_t + Gross Value_t-1) / 2)
+The formula is as follows, with Volume_k and Price_k the units and price of each of the K transactions of the day and Value_i the value of each of the N positions:
+
+$$
+\text{Traded Value}_{t} = \sum_{k=1}^{K} \left\lvert \text{Volume}_{k} \cdot \text{Price}_{k}\right\rvert
+$$
+
+$$
+\text{Gross Value}_{t} = \sum_{i=1}^{N} \left\lvert \text{Value}_{i}\right\rvert
+$$
+
+$$
+\text{Turnover}_{t} = \frac{\text{Traded Value}_{t}}{\frac{\text{Gross Value}_{t} + \text{Gross Value}_{t-1}}{2}}
+$$
 
 The traded value can also be divided by the net value of the positions that day instead. Over weeks, months, quarters or years the traded values and the daily turnovers are added up and the value is that at the end of the period.
 
@@ -980,10 +1051,12 @@ Which returns:
 ---
 
 ## get_gross_leverage
-Calculate the gross leverage of the portfolio, the value of its long and short positions together as a multiple of its net value:
+Calculate the gross leverage of the portfolio, the value of its long and short positions together as a multiple of its net value.
+
+The formula is as follows, with Value_i the value of each of the N positions:
 
 $$
-\text{Gross Leverage} = \frac{\sum\left|\text{value of every position}\right|}{\sum \;\text{value of every position}}
+\text{Gross Leverage} = \frac{\sum_{i=1}^{N} \left\lvert \text{Value}_{i}\right\rvert}{\sum_{i=1}^{N} \text{Value}_{i}}
 $$
 
 A portfolio of long positions has a gross leverage of 1; short positions raise it, e.g. to 1.6 for a 130/30 portfolio. Over weeks, months, quarters or years the values at the end of the period are shown. The measure is defined in pyfolio (Quantopian).
@@ -1069,11 +1142,29 @@ Calculate the trade list of the portfolio.
 
 Its round trips, every lot a transaction opened paired with the transaction that closed it, with its profit and loss, return and duration, and the lots still held marked to the latest closing price. The trades follow from the same lot matching as the realized profit and loss of `get_transactions_overview`: a sale closes the oldest lots first (FIFO) or the newest (LIFO). A sale that closes part of a lot splits it, so a purchase sold in two parts is two trades, and a sale of more units than are held opens a short trade that later purchases close. The costs of a transaction are spread over its units, so a trade carries the share of the costs of its entry and exit that belongs to its units.
 
-- Gross PnL = Size × (Exit Price − Entry Price) × Direction, with Direction 1 for a long and −1 for a short trade
-- Costs = &#124;Entry Costs&#124; × Size / &#124;Entry Volume&#124; + &#124;Exit Costs&#124; × Size / &#124;Exit Volume&#124;
-- PnL = Gross PnL − Costs
-- Return = PnL / (Size × Entry Price)
-- Duration (Days) = Exit Date − Entry Date in calendar days, Duration (Periods) the number of trading days from the entry to the exit
+The formula is as follows, with Direction 1 for a long and -1 for a short trade:
+
+$$
+\text{Gross PnL} = \text{Size} \cdot (\text{Exit Price} - \text{Entry Price}) \cdot \text{Direction}
+$$
+
+$$
+\text{Costs} = \frac{\left\lvert \text{Entry Costs}\right\rvert \cdot \text{Size}}{\left\lvert \text{Entry Volume}\right\rvert} + \frac{\left\lvert \text{Exit Costs}\right\rvert \cdot \text{Size}}{\left\lvert \text{Exit Volume}\right\rvert}
+$$
+
+$$
+\text{PnL} = \text{Gross PnL} - \text{Costs}
+$$
+
+$$
+\text{Return} = \frac{\text{PnL}}{\text{Size} \cdot \text{Entry Price}}
+$$
+
+$$
+\text{Duration Days} = \text{Exit Date} - \text{Entry Date}
+$$
+
+Duration Days is the column Duration (Days), in calendar days, and Duration (Periods) is the number of trading days from the entry to the exit.
 
 **Also known as:** round trips, closed trades, trade log, trade blotter.
 
@@ -1526,14 +1617,53 @@ Calculate the statistics of the trades of the portfolio (`get_trades`).
 
 How many trades there were, how many made money, how much they made and lost, the profit factor, expectancy, System Quality Number and Kelly fraction, how long they lasted, the longest winning and losing streaks and how much of the time a trade was held. Every statistic but the counts, the Open PnL and the coverage is calculated on the closed trades, in the order they closed.
 
-- Win Rate = W = number of trades with $$\text{PnL} > 0$$ / number of closed trades
-- Payoff Ratio = R = mean(PnL⁺) / $$\vert \text{mean} (\text{PnL}^{-}) \vert$$
-- Profit Factor = $$\sum \text{PnL}^{+} / \vert \sum \text{PnL}^{-} \vert$$
-- Expectancy = W × mean(PnL⁺) − $$L \times \vert \text{mean} (\text{PnL}^{-}) \vert$$, with L the share of losing trades, the mean PnL per trade
-- Expectancy Ratio = $$\text{Expectancy} / \vert \text{mean} (\text{PnL}^{-}) \vert$$, the expectancy in multiples of the average loss
-- SQN = $$\sqrt{n}$$ × mean(PnL) / std(PnL), with n closed trades and ddof=1
-- Kelly Criterion = W − (1 − W) / R
-- Coverage = share of trading days since the first transaction with at least one trade held, Overlap Coverage = share of those days with more than one
+The formula is as follows, with $$\text{PnL}_{i}$$ the PnL of each of the N closed trades, of which $$N_{\text{Win}}$$ made a profit and $$N_{\text{Loss}}$$ a loss:
+
+$$
+\text{Win Rate} = \frac{N_{\text{Win}}}{N}
+$$
+
+$$
+\text{Average Win} = \frac{\sum_{i=1}^{N} \max\left(\text{PnL}_{i}, 0\right)}{N_{\text{Win}}}
+$$
+
+$$
+\text{Average Loss} = \frac{\sum_{i=1}^{N} \min\left(\text{PnL}_{i}, 0\right)}{N_{\text{Loss}}}
+$$
+
+$$
+\text{Payoff Ratio} = \frac{\text{Average Win}}{\left\lvert \text{Average Loss}\right\rvert}
+$$
+
+$$
+\text{Profit Factor} = \frac{\sum_{i=1}^{N} \max\left(\text{PnL}_{i}, 0\right)}{\left\lvert \sum_{i=1}^{N} \min\left(\text{PnL}_{i}, 0\right)\right\rvert}
+$$
+
+$$
+\text{Expectancy} = \text{Win Rate} \cdot \text{Average Win} - \frac{N_{\text{Loss}}}{N} \cdot \left\lvert \text{Average Loss}\right\rvert
+$$
+
+$$
+\text{Expectancy Ratio} = \frac{\text{Expectancy}}{\left\lvert \text{Average Loss}\right\rvert}
+$$
+
+$$
+\text{SQN} = \frac{\sqrt{N} \cdot \operatorname{mean}\left(\text{PnL}_{i}\right)}{\operatorname{std}\left(\text{PnL}_{i}\right)}
+$$
+
+$$
+\text{Kelly Criterion} = \text{Win Rate} - \frac{1 - \text{Win Rate}}{\text{Payoff Ratio}}
+$$
+
+$$
+\text{Coverage} = \frac{N_{\text{Held}}}{N_{\text{Days}}}
+$$
+
+$$
+\text{Overlap Coverage} = \frac{N_{\text{Overlap}}}{N_{\text{Held}}}
+$$
+
+The Expectancy equals the mean PnL per trade (in multiples of the average loss for the Expectancy Ratio) and the standard deviation takes ddof=1. Of the $$N_{\text{Days}}$$ trading days since the first transaction, $$N_{\text{Held}}$$ have at least one trade held and N_Overlap more than one.
 
 Tharp defines the expectancy and the System Quality Number on R-multiples, the PnL of every trade divided by the risk taken on it. A trade list has no stops, so the PnL in currency takes its place: the SQN is the same for any constant risk per trade, and with the average loss as the risk the Expectancy Ratio is the expectancy in R. Tharp's later scoring caps n at $$100 (\sqrt{\min (n , 100)})$$; here n is the number of trades, as in vectorbt and backtesting.py, while backtrader divides the standard deviation by n rather than n − 1. The Expectancy is vectorbt's, in currency; backtesting.py's "Expectancy [%]" is the mean trade return, the Average Trade here, and its profit factor uses the trade returns rather than the PnL.
 
@@ -1640,8 +1770,29 @@ Calculate the timing of the positions of the portfolio as López de Prado descri
 
 How often each position was flattened (sold to zero) or flipped (from long to short or back), the number of bets these end, and the average holding period of its units. A bet is a position held from the moment it opens until it is flattened or flipped, so the number of bets counts the independent positions taken in a ticker; a position still held ends a bet on the latest date. The average holding period weighs the time every unit was held by the units: each purchase moves the average entry time of the position towards its date, and each sale closes units held since that average entry time.
 
-- Average Entry Time_t = (Average Entry Time_t-1 × $$\vert p_{t} - 1 \vert + t \times \vert \Delta p_{t} \vert$$) / &#124;p_t&#124; when the position grows
-- Average Holding Period = $$\Sigma$$ (t − Average Entry Time) × &#124;units closed at $$t \vert / \sum$$ &#124;units closed&#124;
+The formula is as follows, with $$p_{t}$$ the position on date t, t the calendar days since the first date and Closed_t the units closed on date t:
+
+$$
+\text{Average Entry Time}_{t} = \frac{\text{Average Entry Time}_{t-1} \cdot \left\lvert p_{t-1}\right\rvert + t \cdot \left\lvert p_{t} - p_{t-1}\right\rvert}{\left\lvert p_{t}\right\rvert} \quad \text{if } (p_{t} - p_{t-1}) \cdot p_{t-1} \geq 0
+$$
+
+$$
+\text{Average Entry Time}_{t} = t \quad \text{if } p_{t} \cdot p_{t-1} < 0
+$$
+
+$$
+\text{Closed}_{t} = \min\left(\left\lvert p_{t} - p_{t-1}\right\rvert, \left\lvert p_{t-1}\right\rvert\right) \quad \text{if } (p_{t} - p_{t-1}) \cdot p_{t-1} < 0
+$$
+
+$$
+\text{Closed}_{t} = 0 \quad \text{if } (p_{t} - p_{t-1}) \cdot p_{t-1} \geq 0
+$$
+
+$$
+\text{Average Holding Period} = \frac{\sum_{t=1}^{T} (t - \text{Average Entry Time}_{t-1}) \cdot \text{Closed}_{t}}{\sum_{t=1}^{T} \text{Closed}_{t}}
+$$
+
+The first line applies when the position grows or opens from flat (and not when it ends flat), the second when it flips; a position that shrinks keeps its average entry time.
 
 **Also known as:** bet frequency, holding period, flattening and flips.
 

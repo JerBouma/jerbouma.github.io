@@ -1780,3 +1780,104 @@ get_calendar_effects:
   format: percent
   title: Turn-of-the-Month Effect
   subtitle: Average daily return of Apple on the last day and first three days of a month, on the other days and the difference
+
+get_time_segmented_volume:
+  chart: ta
+  price: "AAPL"
+  price_name: Apple
+  lower:
+    series:
+      - {column: "Time Segmented Volume", color: "#38bdf8", bar: true, signed: true}
+      - {column: "Signal Line", color: "#f97316"}
+    format: compact
+    levels: [0]
+  zoom: 252
+  title: Time Segmented Volume
+
+get_reflex_oscillator:
+  chart: ta
+  ticker: AAPL
+  price: "AAPL"
+  price_name: Apple
+  lower:
+    series:
+      - {column: "AAPL", name: "Reflex", color: "#38bdf8"}
+    format: ratio
+    levels: [0]
+  zoom: 252
+  title: Reflex Oscillator
+
+get_cyber_cycle:
+  chart: ta
+  price: "AAPL"
+  price_name: Apple
+  lower:
+    series:
+      - {column: "Cyber Cycle", color: "#38bdf8"}
+      - {column: "Trigger", color: "#f97316"}
+    format: decimal
+    levels: [0]
+  zoom: 252
+  title: Cyber Cycle
+
+get_random_walk_index:
+  chart: ta
+  price: "AAPL"
+  price_name: Apple
+  lower:
+    series:
+      - {column: "RWI High", color: "#22c55e"}
+      - {column: "RWI Low", color: "#ef4444"}
+    format: ratio
+    levels: [1]
+  zoom: 252
+  title: Random Walk Index
+
+get_elder_impulse:
+  chart: ta
+  price: "MSFT"
+  price_name: Microsoft
+  lower:
+    series:
+      - {column: "MSFT", name: "Impulse", color: "#38bdf8", bar: true, signed: true}
+    format: number
+    min: -1
+    max: 1
+  zoom: 252
+  title: Elder Impulse System
+
+get_trend_intensity_index:
+  chart: ta
+  price: "MSFT"
+  price_name: Microsoft
+  lower:
+    series:
+      - {column: "Trend Intensity Index", color: "#38bdf8"}
+      - {column: "Signal Line", color: "#f97316"}
+    format: number
+    levels: [20, 80]
+    min: 0
+    max: 100
+  zoom: 252
+  title: Trend Intensity Index
+
+get_williams_alligator:
+  chart: ta
+  price: "AAPL"
+  price_name: Apple
+  overlays:
+    - {column: "Jaw", name: "Jaw", color: "#3b82f6"}
+    - {column: "Teeth", name: "Teeth", color: "#ef4444"}
+    - {column: "Lips", name: "Lips", color: "#22c55e"}
+  lower:
+    series:
+      - {column: "Gator Upper", name: "Gator", color: "#22c55e", bar: true}
+      - {column: "Gator Lower", name: "Gator", color: "#ef4444", bar: true}
+    format: ratio
+    levels: [0]
+  zoom: 252
+  title: Williams Alligator
+
+get_fair_value_gaps:
+  chart: none
+  reason: Gaps on specific days, read as a table

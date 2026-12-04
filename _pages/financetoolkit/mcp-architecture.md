@@ -2,8 +2,8 @@
 permalink: /projects/financetoolkit/mcp/architecture
 title: Finance Toolkit MCP Architecture
 seo_title: Finance Toolkit MCP Server Architecture
-excerpt: "How the Finance Toolkit MCP server is built: the router pattern that packs 1100+ methods into 25 categorical tools, the startup sequence, dispatch categories, OAuth 2.1 with PKCE and API key handling."
-description: "How the open-source Finance Toolkit MCP server works: the router pattern behind its 25 categorical tools, startup sequence, OAuth 2.1 and API key handling."
+excerpt: "How the Finance Toolkit MCP server is built: the router pattern that packs 1400+ methods into 33 categorical tools, the startup sequence, dispatch categories, OAuth 2.1 with PKCE and API key handling."
+description: "How the open-source Finance Toolkit MCP server works: the router pattern behind its 33 categorical tools, startup sequence, OAuth 2.1 and API key handling."
 classes: wide-sidebar
 author_profile: false
 layout: single
@@ -17,7 +17,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
 
 <div class="page-header-action notebook-viewer-actions"><a href="https://github.com/JerBouma/FinanceToolkit/tree/main/financetoolkit/mcp_server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
-The MCP server lives entirely inside `financetoolkit/mcp_server/` and is structured around a **router pattern**: rather than exposing every one of the 1100+ Finance Toolkit methods as a separate MCP tool (which would overwhelm an LLM's tool list), the server groups them into 25 categorical master tools. Each master tool accepts an `indicator` parameter that selects the exact metric at call time.
+The MCP server lives entirely inside `financetoolkit/mcp_server/` and is structured around a **router pattern**: rather than exposing every one of the 1400+ Finance Toolkit methods as a separate MCP tool (which would overwhelm an LLM's tool list), the server groups them into 33 categorical master tools. Each master tool accepts an `indicator` parameter that selects the exact metric at call time.
 
 **For developers.** If you just want to use the Finance Toolkit through your assistant, the [Finance Toolkit MCP Server](/projects/financetoolkit/mcp) page covers installation, example prompts and the available tools. Everything below is implementation detail for those who want to extend or contribute to the server.
 {: .notice--info}

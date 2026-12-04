@@ -1,0 +1,1 @@
+{"charts":{"get_okuns_law":{"title":"Okun Coefficient","type":"bar","x":["United States","Germany","Japan","Spain"],"series":[{"name":"Okun Coefficient","data":[-0.5892,-0.1601,-0.1282,-0.8619]}],"format":"ratio","subtitle":"Change in the unemployment rate per point of GDP growth above potential"}}}

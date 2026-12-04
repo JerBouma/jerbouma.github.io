@@ -1,0 +1,1 @@
+{"charts":{"get_lintner_dividend_model":{"title":"Lintner Dividend Model","type":"bar","x":["JNJ","KO","PG"],"series":[{"name":"Target Payout Ratio","data":[-0.1091,-0.4907,0.2843]},{"name":"Speed of Adjustment","data":[0.007,-0.009,0.0482]}],"format":"ratio","subtitle":"The payout ratio a company aims for and how fast it adjusts its dividend toward it"}}}

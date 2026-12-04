@@ -611,3 +611,45 @@ get_jump_test:
   format: ratio
   title: Jump Test p-Value
   subtitle: Below 0.05 the day had a significant jump in the price
+
+get_absorption_ratio:
+  chart: tabs
+  title: Absorption Ratio
+  tabs:
+    - label: Absorption Ratio
+      chart: line
+      columns: [Absorption Ratio]
+      format: percent
+      subtitle: Share of the total variance a few common drivers explain
+    - label: Standardized Shift
+      chart: line
+      columns: [Standardized Shift]
+      format: ratio
+      levels: [0, 1]
+      subtitle: Short-term absorption ratio against its longer average, in standard deviations
+
+get_financial_turbulence:
+  chart: line
+  columns: [Turbulence]
+  format: ratio
+  title: Financial Turbulence
+  subtitle: How unusual the day's returns are given their history
+
+get_idiosyncratic_skewness:
+  chart: bar
+  format: ratio
+  levels: [0]
+  title: Idiosyncratic Skewness
+  subtitle: Skewness of the returns the factors don't explain, per month
+
+get_zero_trading_days:
+  chart: bar
+  format: percent
+  title: Zero Trading Days
+  subtitle: Share of trading days in the month with a zero return or no volume
+
+get_price_delay:
+  chart: line
+  format: ratio
+  title: Price Delay
+  subtitle: How much of the market's news the price takes up only in the weeks after

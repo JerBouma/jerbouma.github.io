@@ -1,0 +1,1 @@
+{"charts":{"get_local_projections":{"title":"Local Projection Impulse Response","type":"coef","x":["0","1","2","3","4"],"coef":[-0.0408,-0.0202,0.0008,0.0124,0.0031],"low":[-0.1418,-0.1361,-0.0896,-0.064,-0.0752],"high":[0.0603,0.0957,0.0912,0.0888,0.0814],"p":[0.0,0.0,0.0,0.0,0.0],"format":"decimal","subtitle":"Response per horizon with its 95% interval"}}}

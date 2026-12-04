@@ -4,7 +4,7 @@ title: Finance Toolkit MCP Server
 seo_title: "Finance Toolkit MCP Server: Financial Data for Claude and AI"
 seo_title_suffix: false
 excerpt: "Connect Claude, ChatGPT, Cursor, VS Code or any other MCP client to the Finance Toolkit, hosted or on your own machine, and analyze stocks, financial statements, technical indicators and macro data in plain English."
-description: "Open-source MCP server for stock analysis: 1100+ financial methods, valuation models, technical indicators and macro data in Claude, ChatGPT or Cursor."
+description: "Open-source MCP server for stock analysis: 1400+ financial methods, valuation models, technical indicators and macro data in Claude, ChatGPT or Cursor."
 classes: wide-sidebar
 author_profile: false
 layout: single
@@ -23,12 +23,12 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
   <div class="mcp-video-wrapper ft-hero__video">
     <video class="mcp-demo-video" autoplay muted playsinline controls preload="auto" width="1920" height="1080"
            poster="/assets/images/projects/financetoolkit-mcp-launch.jpg"
-           aria-label="Questions answered with charts by the Finance Toolkit MCP server: every answer fully transparent and reproducible, 1100+ metrics, and it works with Claude, Copilot, Cursor and any other MCP client.">
+           aria-label="Questions answered with charts by the Finance Toolkit MCP server: every answer fully transparent and reproducible, 1400+ metrics, and it works with Claude, Copilot, Cursor and any other MCP client.">
       <source src="/assets/video/financetoolkit-mcp-launch.mp4" type="video/mp4">
     </video>
   </div>
   <div class="mcp-facts ft-hero__facts">
-    <div class="mcp-fact"><strong>1100+</strong><span>metrics in 25 tools, plus 3 for search</span></div>
+    <div class="mcp-fact"><strong>1400+</strong><span>metrics in 33 tools, plus 3 for search</span></div>
     <div class="mcp-fact"><strong>Calculated</strong><span>not recalled: the same number in any model</span></div>
     <div class="mcp-fact"><strong>Free</strong><span>hosted, or run locally; MIT-licensed</span></div>
     <div class="mcp-fact"><strong>Any client</strong><span>Claude, ChatGPT, Copilot, Cursor and more</span></div>
@@ -37,7 +37,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
 
 Ask an AI assistant for Apple's return on invested capital and you will usually get a number. Whether it is right depends on what the model remembers from its training data, which of the several definitions it picked and whether the arithmetic held up along the way. Ask twice and you may get two different answers.
 
-The Finance Toolkit MCP server takes the calculation out of the model's hands. It is an open-source [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) server that connects Claude, ChatGPT, GitHub Copilot, Cursor, Gemini and other assistants to the [Finance Toolkit](/projects/financetoolkit): current financial statements and market data, and 1100+ documented methods that turn them into ratios, valuations, risk metrics, technical indicators and macroeconomic series. The assistant decides what to calculate and explains the result; the numbers themselves come from code you can read.
+The Finance Toolkit MCP server takes the calculation out of the model's hands. It is an open-source [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) server that connects Claude, ChatGPT, GitHub Copilot, Cursor, Gemini and other assistants to the [Finance Toolkit](/projects/financetoolkit): current financial statements and market data, and 1400+ documented methods that turn them into ratios, valuations, risk metrics, technical indicators and macroeconomic series. The assistant decides what to calculate and explains the result; the numbers themselves come from code you can read.
 
 ## Why the Finance Toolkit MCP
 
@@ -56,7 +56,7 @@ There is a growing number of MCP servers for financial data, from the official F
 </table>
 </div>
 
-The Finance Toolkit behind the server has been downloaded over 600,000 times and every formula is in the [documentation](/projects/financetoolkit/docs), so a number from a chat can be traced back to its calculation. I designed the 25 categorical tools so that small and large models alike use them reliably.
+The Finance Toolkit behind the server has been downloaded over 600,000 times and every formula is in the [documentation](/projects/financetoolkit/docs), so a number from a chat can be traced back to its calculation. I designed the 33 categorical tools so that small and large models alike use them reliably.
 
 If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
 
@@ -459,7 +459,7 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 
 Four questions of the kind an analyst or portfolio manager would ask, each answered by Claude through the server. None of them is a single lookup: Claude decides which calculations it needs, chains them across tools and builds its conclusion on the results. Every number and chart below comes from a Finance Toolkit calculation, with data up to October 2, 2026.
 
-The server returns the same calculated data to every model, and I designed its 25 categorical tools to be simple enough for smaller models as well: GPT-5 mini, Claude Haiku and similar models pick the right tools and report the same numbers. A larger model mostly adds depth, such as the follow-up calculations and caveats you see here.
+The server returns the same calculated data to every model, and I designed its 33 categorical tools to be simple enough for smaller models as well: GPT-5 mini, Claude Haiku and similar models pick the right tools and report the same numbers. A larger model mostly adds depth, such as the follow-up calculations and caveats you see here.
 
 A shorter, silent loop of the server at work:
 
@@ -496,7 +496,7 @@ A shorter, silent loop of the server at work:
 <div class="mcp-show" id="ex-bank-solvency">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which of Europe's largest banks is the most solid, and does the market pay for it?</p></div>
 <div class="mcp-show__meta"><span><b>5</b> tool calls</span><span><b>8</b> banks</span><span><b>100+</b> calculated values</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What Claude calculated</summary><ol><li><code>models</code><span>Equity multiplier (total assets per unit of equity), 2021 to 2025</span></li><li><code>solvency</code><span>Debt to equity and debt service coverage</span></li><li><code>profitability</code><span>Return on equity, 2023 to 2025</span></li><li><code>valuation</code><span>Price to book, 2023 to 2025</span></li><li><code>market_data</code><span>Balance sheets, converted to US dollars</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What Claude calculated</summary><ol><li><code>quality_models</code><span>Equity multiplier (total assets per unit of equity), 2021 to 2025</span></li><li><code>solvency</code><span>Debt to equity and debt service coverage</span></li><li><code>profitability</code><span>Return on equity, 2023 to 2025</span></li><li><code>valuation</code><span>Price to book, 2023 to 2025</span></li><li><code>market_data</code><span>Balance sheets, converted to US dollars</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell">{% include ft-chart.html id="mcp-banks-lev" src="/assets/data/article-charts.json" label="Equity multiplier of eight European banks" %}</div>
@@ -641,7 +641,7 @@ The questions that come up most often about the server, its data sources and how
 <details class="ft-details" id="faq-tools" markdown="1">
   <summary><h3>Which tools does the server expose?</h3></summary>
 
-  The 1100+ Finance Toolkit methods are grouped into 25 categorical tools, each taking an `indicator` parameter that selects the exact metric (e.g. `valuation` with `indicator='get_price_to_earnings_ratio'`), plus three search tools to navigate them. You never pick these by hand: the assistant chooses the tool and indicator from your plain-English question. Equity tools accept `tickers` (e.g. `'AAPL,MSFT'`), macro tools accept `countries` (e.g. `'United States,Germany'`), and all accept `start_date`, `end_date` and `quarterly`. `indicator` also takes a list of up to five indicators of the same tool, each answered under its own name as if it were asked alone. When the assistant asks a tool for an indicator that belongs to another tool, the tool that has it answers, with a note.
+  The 1400+ Finance Toolkit methods are grouped into 33 categorical tools, each taking an `indicator` parameter that selects the exact metric (e.g. `valuation` with `indicator='get_price_to_earnings_ratio'`), plus three search tools to navigate them. You never pick these by hand: the assistant chooses the tool and indicator from your plain-English question. Equity tools accept `tickers` (e.g. `'AAPL,MSFT'`), macro tools accept `countries` (e.g. `'United States,Germany'`), and all accept `start_date`, `end_date` and `quarterly`. `indicator` also takes a list of up to five indicators of the same tool, each answered under its own name as if it were asked alone. When the assistant asks a tool for an indicator that belongs to another tool, the tool that has it answers, with a note.
 
 | Category | Tool | Description |
 |:---|:---|:---|
@@ -649,18 +649,26 @@ The questions that come up most often about the server, its data sources and how
 | Fundamentals | `market_data` | Historical prices, financial statements, company profile, real-time quote |
 | Fundamentals | `environment` | ESG scores, carbon footprint, renewable energy usage |
 | Fundamentals | `performance` | Sharpe ratio, Sortino ratio, Alpha, Beta, CAPM, Fama-French, Carhart, market timing, minimum track record length |
-| Fundamentals | `risk` | Value at Risk, CVaR, GARCH/GJR-GARCH, max drawdown, copulas, realized volatility |
+| Fundamentals | `risk` | Value at Risk, CVaR, VaR backtests, drawdowns, skewness, kurtosis, L-moments, tail indexes, Hurst exponent |
+| Fundamentals | `volatility_models` | GARCH models with forecasts and simulations, realized variance and jump tests, HAR-RV forecast, EWMA volatility |
+| Fundamentals | `market_liquidity` | Amihud illiquidity, price impact, Roll and bid-ask spreads, share turnover, VPIN, idiosyncratic volatility |
+| Fundamentals | `systemic_risk` | Copulas, tail dependence, CoVaR, marginal expected shortfall, SRISK, absorption ratio, financial turbulence |
 | Fundamentals | `options` | Black-Scholes pricing, binomial tree, Greeks, implied volatility, exotic options |
 | Portfolios and ETFs | `etf` | ETF holdings, sector and country weightings, overlap, concentration, tracking error, premium or discount to NAV |
 | Portfolios and ETFs | `portfolio` | Optimal weights (minimum variance, maximum Sharpe, risk parity, HRP, HERC, nested clustered optimization, Black-Litterman, Michaud resampling and more), efficient frontier, walk-forward backtests, discrete allocation, stress tests, look-through exposure, Brinson attribution |
 | Portfolios and ETFs | `portfolio_performance` | Value, returns, positions and money-weighted return of a portfolio from its transactions, holdings, weights or a classic preset such as 60/40 |
-| Econometrics | `econometrics` | Regression (OLS/WLS/GLS, logit, probit, quantile, Fama-MacBeth), panel data, causal inference (IV-2SLS, difference-in-differences, regression discontinuity, propensity score matching, synthetic control), unit root and cointegration tests, Granger causality, ARIMA/VAR/VECM forecasting, event studies, and how unusual a level, a move or a streak is, also for the indicators of other tools |
+| Econometrics | `econometrics` | Regression (OLS to panels, IV, Fama-MacBeth, cointegrating), VAR with lag selection, VECM, ARIMA and exponential smoothing forecasts, seasonal and trend-cycle decompositions, spectral density, local projections, regimes, connectedness, and how unusual a level, a move or a streak is, also for the indicators of other tools |
+| Econometrics | `statistical_tests` | Unit root, bubble and cointegration tests, Granger causality, normality, runs, BDS, variance ratio and long memory tests, structural breaks, forecast comparisons and specification tests |
+| Econometrics | `causal_inference` | Difference-in-differences, event studies, synthetic control, regression discontinuity, propensity score matching |
 | Ratios and Models | `efficiency` | Asset/inventory turnover, days of sales outstanding, cash conversion cycle |
 | Ratios and Models | `liquidity` | Current ratio, quick ratio, cash ratio, working capital |
 | Ratios and Models | `profitability` | Gross/net/operating margin, ROE, ROA, ROIC, ROCE |
 | Ratios and Models | `solvency` | Debt-to-equity, interest coverage, net debt to EBITDA |
 | Ratios and Models | `valuation` | P/E, EPS, EV/EBITDA, P/B, P/S, dividend yield, free cash flow yield, market cap to GDP |
-| Ratios and Models | `models` | WACC, DuPont analysis, Altman Z-Score, Piotroski F-Score, intrinsic value, FCFF/FCFE, Tobin's Q, bankruptcy and distress scores with their zones |
+| Ratios and Models | `models` | DCF and other valuation models (dividend discount, residual income, APV, reverse DCF), EVA, Tobin's Q, normalized earnings, relative valuation, analyst forecasts, FCFF/FCFE |
+| Ratios and Models | `cost_of_capital` | WACC, optimal capital structure, unlevered and bottom-up beta, Fama-French cost of equity, implied cost of capital |
+| Ratios and Models | `distress_models` | Altman Z-Score, Ohlson O-Score, Merton distance to default, synthetic credit rating, financial constraint indexes, with their zones |
+| Ratios and Models | `quality_models` | Piotroski F-Score, Beneish M-Score, Quality Minus Junk, accruals and earnings quality, DuPont analysis, growth rates, magic formula, rule of 40 |
 | Technical Indicators | `momentum` | RSI, MACD, Stochastic oscillator, Williams %R, Aroon |
 | Technical Indicators | `overlap` | Moving averages (simple, exponential, weighted, Hull and more), Bollinger Bands, Keltner Channels |
 | Technical Indicators | `volatility` | Average True Range, True Range, volatility series |
@@ -689,7 +697,7 @@ The questions that come up most often about the server, its data sources and how
   - `show_columns` keeps only the fields you name, in any casing.
   - `sample` (`weekly`, `monthly`, `quarterly` or `yearly`) keeps the last row of every period of a daily answer, so a 200-day moving average can be read once a week. It works together with `limit`.
   - `rebase_to` indexes a time series to 100 at its average over a base period: a year, a month, a day or a range such as `'2019-2020'`.
-  - The `performance`, `risk`, `models` and `portfolio` tools take `risk_free_rate`: the US Treasury yield to use, `13w` (the 13-week bill), `5y`, `10y` (the default) or `30y`.
+  - The `performance`, `risk`, `volatility_models`, `market_liquidity`, `systemic_risk`, `models`, `cost_of_capital`, `distress_models`, `quality_models` and `portfolio` tools take `risk_free_rate`: the US Treasury yield to use, `13w` (the 13-week bill), `5y`, `10y` (the default) or `30y`.
   - An answer over 60,000 characters is cut to its most recent rows, with a note on how to narrow the request.
   - Earnings call transcripts come back in full, one company and one fiscal period per call.
   - Parameters that make a call very large are capped, such as 10,000 simulated draws or a backtest lookback of 504 days; a call over a limit is refused with the limit. On the hosted server a call stops after 180 seconds and each user has at most three calls running at a time.
@@ -704,7 +712,7 @@ The questions that come up most often about the server, its data sources and how
 <details class="ft-details" markdown="1">
   <summary><h3>How is this different from the Financial Modeling Prep or Yahoo Finance MCP servers?</h3></summary>
 
-  Those servers return raw data and leave the calculations to the language model. The Finance Toolkit MCP computes 1100+ metrics, ratios, models and indicators with the open-source [Finance Toolkit](/projects/financetoolkit) code, so the numbers are consistent, documented and reproducible regardless of which model you use. [Why the Finance Toolkit MCP](#why-the-finance-toolkit-mcp) goes into this in more depth.
+  Those servers return raw data and leave the calculations to the language model. The Finance Toolkit MCP computes 1400+ metrics, ratios, models and indicators with the open-source [Finance Toolkit](/projects/financetoolkit) code, so the numbers are consistent, documented and reproducible regardless of which model you use. [Why the Finance Toolkit MCP](#why-the-finance-toolkit-mcp) goes into this in more depth.
 
 </details>
 
@@ -782,7 +790,7 @@ The questions that come up most often about the server, its data sources and how
       "name": "Which tools does the server expose?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The 1100+ Finance Toolkit methods are grouped into 25 categorical tools, each taking an indicator parameter that selects the exact metric, plus three search tools to navigate them: discovery, market_data, environment, performance, risk, options, econometrics, etf, portfolio, portfolio_performance, efficiency, liquidity, profitability, solvency, valuation, models, momentum, overlap, volatility, breadth, macroeconomics, government, jobs, rates, fixed_income, search_metric_categories, search_by_category and search_metrics. The assistant chooses the tool and indicator from your plain-English question; equity tools accept tickers, macro tools accept countries, and all accept start_date, end_date and quarterly. indicator also takes a list of up to five indicators of the same tool, and an indicator asked of the wrong tool is answered by the tool that has it, with a note. Looking up a ticker by name or ISIN is left to the Finance Database MCP server."
+        "text": "The 1400+ Finance Toolkit methods are grouped into 33 categorical tools, each taking an indicator parameter that selects the exact metric, plus three search tools to navigate them: discovery, market_data, environment, performance, risk, volatility_models, market_liquidity, systemic_risk, options, econometrics, statistical_tests, causal_inference, etf, portfolio, portfolio_performance, efficiency, liquidity, profitability, solvency, valuation, models, cost_of_capital, distress_models, quality_models, momentum, overlap, volatility, breadth, macroeconomics, government, jobs, rates, fixed_income, search_metric_categories, search_by_category and search_metrics. The assistant chooses the tool and indicator from your plain-English question; equity tools accept tickers, macro tools accept countries, and all accept start_date, end_date and quarterly. indicator also takes a list of up to five indicators of the same tool, and an indicator asked of the wrong tool is answered by the tool that has it, with a note. Looking up a ticker by name or ISIN is left to the Finance Database MCP server."
       }
     },
     {
@@ -798,7 +806,7 @@ The questions that come up most often about the server, its data sources and how
       "name": "How is this different from the Financial Modeling Prep or Yahoo Finance MCP servers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Those servers return raw data and leave the calculations to the language model. The Finance Toolkit MCP computes 1100+ metrics, ratios, models and indicators with the open-source Finance Toolkit code, so the numbers are consistent, documented and reproducible regardless of which model you use. Why the Finance Toolkit MCP goes into this in more depth."
+        "text": "Those servers return raw data and leave the calculations to the language model. The Finance Toolkit MCP computes 1400+ metrics, ratios, models and indicators with the open-source Finance Toolkit code, so the numbers are consistent, documented and reproducible regardless of which model you use. Why the Finance Toolkit MCP goes into this in more depth."
       }
     }
   ]
@@ -827,9 +835,9 @@ The questions that come up most often about the server, its data sources and how
     "name": "Jeroen Bouma",
     "url": "https://www.jeroenbouma.com"
   },
-  "description": "Open-source Model Context Protocol server that gives Claude, ChatGPT, Cursor, VS Code and other AI assistants access to 1100+ financial analysis methods: ratios, valuation models, technical indicators, risk metrics and macroeconomic data.",
+  "description": "Open-source Model Context Protocol server that gives Claude, ChatGPT, Cursor, VS Code and other AI assistants access to 1400+ financial analysis methods: ratios, valuation models, technical indicators, risk metrics and macroeconomic data.",
   "featureList": [
-    "1100+ financial methods, models and indicators",
+    "1400+ financial methods, models and indicators",
     "Hosted server, no installation required",
     "OAuth 2.1 with PKCE, API key never stored",
     "Macroeconomic data for 60+ countries",

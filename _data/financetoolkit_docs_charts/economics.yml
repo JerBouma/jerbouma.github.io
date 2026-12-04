@@ -1126,3 +1126,209 @@ get_market_risk_premium:
   - Mature market premium
   - Country Risk Premium
   stack: true
+
+get_national_activity_index:
+  chart: line
+  columns: [CFNAI, CFNAI-MA3]
+  format: ratio
+  levels: [0, -0.7]
+  title: Chicago Fed National Activity Index
+  subtitle: 0 is growth at trend; a 3-month average below -0.7 (dashed) has marked recessions
+
+get_gdp_nowcast:
+  chart: bar
+  format: percent
+  title: GDP Nowcast
+  subtitle: Real GDP growth for the quarter, annualized
+
+get_government_debt_dynamics:
+  chart: line
+  transpose: true
+  columns: [Effective Interest Rate, Nominal GDP Growth, Primary Balance]
+  format: percent
+  levels: [0]
+  title: Government Debt Dynamics
+  subtitle: The interest rate on the debt against nominal growth, and the primary balance (share of GDP)
+
+get_implied_equity_risk_premium:
+  chart: line
+  columns: [Implied Equity Risk Premium, Treasury Bond Rate, Expected Return]
+  format: percent
+  title: Implied Equity Risk Premium
+  subtitle: The return the S&P 500 price implies, over the 10-year Treasury yield
+
+get_excess_cape_yield:
+  chart: line
+  columns: [CAPE Yield, Real Bond Yield, Excess CAPE Yield]
+  format: percent
+  title: Excess CAPE Yield
+  subtitle: The earnings yield of the cyclically adjusted P/E over the real 10-year bond yield
+
+get_equity_bond_yield_gap:
+  chart: line
+  columns: [Earnings Yield, Bond Yield, Equity-Bond Yield Gap]
+  format: percent
+  levels: [0]
+  title: Equity-Bond Yield Gap
+  subtitle: The S&P 500 earnings yield minus the 10-year Treasury yield
+
+get_sahm_rule:
+  chart: bar
+  columns: [Sahm Rule]
+  format: percent
+  levels: [0.005]
+  title: Sahm Rule
+  subtitle: 'Rise of the 3-month average unemployment rate over its 12-month low; dashed: the 0.5 point recession signal'
+
+get_okuns_law:
+  chart: bar
+  columns: [Okun Coefficient]
+  format: ratio
+  title: Okun Coefficient
+  subtitle: Change in the unemployment rate per point of GDP growth above potential
+
+get_labour_market_tightness:
+  chart: line
+  format: ratio
+  levels: [1]
+  title: Labour Market Tightness
+  subtitle: Job vacancies per unemployed person; above 1 (dashed), more vacancies than job seekers
+
+get_wage_growth:
+  chart: line
+  format: percent
+  levels: [0]
+  title: Real Wage Growth
+  subtitle: Growth of labour costs on a year earlier, after inflation
+
+get_labour_force_participation:
+  chart: line
+  format: percent
+  title: Labour Force Participation
+  subtitle: Share of the working-age population that works or looks for work
+
+get_labour_share:
+  chart: line
+  format: percent
+  title: Labour Share
+  subtitle: Share of national income paid to workers
+
+get_corporate_profits:
+  chart: line
+  format: percent
+  title: Corporate Profits
+  subtitle: US corporate profits as a share of national income
+
+get_underlying_inflation:
+  chart: line
+  format: percent
+  title: Underlying Inflation
+  subtitle: Median and 16% trimmed-mean CPI of the Cleveland Fed, on a year earlier
+
+get_terms_of_trade:
+  chart: line
+  format: number
+  levels: [100]
+  title: Terms of Trade
+  subtitle: Export prices relative to import prices, as an index
+
+get_taylor_rule:
+  chart: line
+  columns: [Policy Rate, Taylor Rule Rate]
+  format: percent
+  title: Taylor Rule
+  subtitle: The policy rate against the rate the Taylor rule prescribes
+
+get_yield_curve_recession_probability:
+  chart: tabs
+  title: Yield Curve Recession Probability
+  tabs:
+    - label: Probability
+      chart: area
+      columns: [Recession Probability]
+      format: percent
+      subtitle: Probability of a recession within 12 months from the 10-year minus 3-month spread
+    - label: Term Spread
+      chart: line
+      columns: [Term Spread]
+      format: percent
+      levels: [0]
+      subtitle: 10-year minus 3-month Treasury yield
+
+get_model_inflation_expectations:
+  chart: line
+  format: percent
+  title: Model Inflation Expectations
+  subtitle: Expected inflation per horizon from the Cleveland Fed model
+
+get_central_bank_balance_sheet:
+  chart: line
+  columns: [United States, Euro Area, United Kingdom, Canada, Australia]
+  format: compact
+  title: Central Bank Balance Sheets
+  subtitle: Total assets in millions of national currency
+
+get_net_liquidity:
+  chart: line
+  columns: [Net Liquidity]
+  format: compact
+  title: Net Liquidity
+  subtitle: Fed total assets minus the Treasury General Account and the overnight reverse repo, millions of dollars
+
+get_natural_rate_of_interest:
+  chart: line
+  format: percent
+  levels: [0]
+  title: Natural Rate of Interest
+  subtitle: Real short-term rate consistent with output at potential and stable inflation, New York Fed estimate
+
+get_consumer_inflation_expectations:
+  chart: line
+  format: percent
+  title: Consumer Inflation Expectations
+  subtitle: Median expected inflation per horizon, New York Fed Survey of Consumer Expectations
+
+get_credit_impulse:
+  chart: bar
+  format: percent
+  levels: [0]
+  title: Credit Impulse
+  subtitle: Change in new credit as a share of GDP
+
+get_ofr_financial_stress_index:
+  chart: tabs
+  title: OFR Financial Stress Index
+  tabs:
+    - label: Index
+      chart: line
+      columns: [Financial Stress Index]
+      format: number
+      levels: [0]
+      subtitle: Above 0, stress is above average
+    - label: Components
+      chart: bar
+      columns: [Credit, Equity Valuation, Safe Assets, Funding, Volatility]
+      stack: true
+      format: number
+      subtitle: Contribution of each category to the index
+
+get_financial_conditions_index:
+  chart: line
+  columns: [NFCI, ANFCI]
+  format: ratio
+  levels: [0]
+  title: Chicago Fed Financial Conditions Index
+  subtitle: Above 0, conditions are tighter than average; ANFCI adjusts for the economic cycle
+
+get_economic_policy_uncertainty:
+  chart: line
+  format: number
+  levels: [100]
+  title: Economic Policy Uncertainty
+  subtitle: Newspaper-based index of Baker, Bloom and Davis, 100 is the average of each country's base period
+
+get_geopolitical_risk_index:
+  chart: line
+  format: number
+  title: Geopolitical Risk Index
+  subtitle: Newspaper-based index of Caldara and Iacoviello
