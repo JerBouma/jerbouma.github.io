@@ -86,7 +86,7 @@ This section is an introduction to the Finance Toolkit. The documentation contai
 
 [Find the Documentation](/projects/financetoolkit/docs){: .btn .btn--warning .btn--large .align-center}
 
-The sections below follow one analysis of the semiconductor sector from start to finish, where each step answers the question the previous one raises: which companies make up the sector, how their shares did, what drives their profits, how much risk came with the returns, what the option market expects next, how the economy shaped all of it, whether a fund is the better way in and how the sector fits into a diversified portfolio. Every module of the Finance Toolkit appears once, but each holds far more than shown here: 1100+ methods in total, all described with examples in the [documentation](/projects/financetoolkit/docs).
+The sections below follow one analysis of the semiconductor sector from start to finish, where each step answers the question the previous one raises: which companies make up the sector, how their shares did, what drives their profits, how much risk came with the returns, what the option market expects next, how the economy shaped all of it, whether a fund is the better way in and how the sector fits into a diversified portfolio. Every module of the Finance Toolkit appears once, but each holds far more than shown here: 1100+ methods in total, all described with examples in the [documentation](/projects/financetoolkit/docs). The full analysis, with the reasoning behind each step, is in the article [Semiconductor Sector Analysis: How NVIDIA Overtook Intel](/articles/semiconductor-sector-analysis-finance-toolkit).
 
 ### Discovering the Sector
 
@@ -126,6 +126,8 @@ For example, the five largest companies the screener returns are shown below.
 And below all of them are ranked by market cap.
 
 {% include ft-chart.html id="discovery" label="Market capitalization of US semiconductor companies worth more than $100 billion" %}
+
+More in the [Discovery](/projects/financetoolkit/docs/discovery) documentation, including the methods used here: [`get_stock_screener`](/projects/financetoolkit/docs/discovery#get_stock_screener).
 
 ### Following the Market
 
@@ -172,6 +174,8 @@ For example, the highest weekly RSI of each year is shown below.
 And below the cumulative returns of all three are plotted against the S&P 500, with the RSI in the second tab.
 
 {% include ft-chart.html id="historical" label="Cumulative returns and 14-week RSI of Nvidia, AMD, Intel and the S&P 500" %}
+
+More in the [Toolkit](/projects/financetoolkit/docs) and [Technicals](/projects/financetoolkit/docs/technicals) documentation, including the methods used here: [`get_historical_data`](/projects/financetoolkit/docs#get_historical_data), [`get_relative_strength_index`](/projects/financetoolkit/docs/technicals#get_relative_strength_index).
 
 ### Zooming in on Competitors
 
@@ -226,6 +230,8 @@ And below each component is shown for every fiscal year, multiplying into the re
 
 Other models include the [Weighted Average Cost of Capital](/projects/financetoolkit/docs/models#get_weighted_average_cost_of_capital), [Altman Z-Score](/projects/financetoolkit/docs/models#get_altman_z_score), [Piotroski F-Score](/projects/financetoolkit/docs/models#get_piotroski_score) and [Intrinsic Valuation](/projects/financetoolkit/docs/models#get_intrinsic_valuation). Almost every function also accepts `growth=True` for the growth from one period to the next, `trailing=4` for trailing twelve-month figures, `standardize=True` for Z-Scores and `transform=` for time series steps on the result, applied in order, such as `"yoy"`, `"sma:4"`, `"zscore:20"` or `"hp_trend"` (Hodrick-Prescott).
 
+More in the [Ratios](/projects/financetoolkit/docs/ratios) and [Models](/projects/financetoolkit/docs/models) documentation, including the methods used here: [`collect_profitability_ratios`](/projects/financetoolkit/docs/ratios#collect_profitability_ratios), [`get_dupont_analysis`](/projects/financetoolkit/docs/models#get_dupont_analysis).
+
 ### Weighing Risk and Return
 
 Strong businesses do not make for smooth shares. The market data feeds the [performance](/projects/financetoolkit/docs/performance) and [risk](/projects/financetoolkit/docs/risk) modules, which calculate their metrics for any period, from intraday to yearly:
@@ -260,6 +266,8 @@ And below both are plotted for each year, the maximum drawdown together with the
 
 Together the two modules cover 140+ metrics, such as [Value at Risk](/projects/financetoolkit/docs/risk#get_value_at_risk), [GARCH](/projects/financetoolkit/docs/risk#get_garch), [L-moments](/projects/financetoolkit/docs/risk#get_l_moment), [Jensen's Alpha](/projects/financetoolkit/docs/performance#get_alpha), the [Capital Asset Pricing Model](/projects/financetoolkit/docs/performance#get_capital_asset_pricing_model) and the [Fama-French factors](/projects/financetoolkit/docs/performance#get_fama_and_french_model). Most of them also accept `rolling=<n>` for a value that moves through time.
 
+More in the [Risk](/projects/financetoolkit/docs/risk) and [Performance](/projects/financetoolkit/docs/performance) documentation, including the methods used here: [`get_maximum_drawdown`](/projects/financetoolkit/docs/risk#get_maximum_drawdown), [`get_sharpe_ratio`](/projects/financetoolkit/docs/performance#get_sharpe_ratio).
+
 ### What the Option Market Expects
 
 The past shows how much risk came with the returns; the option market puts a price on the risk ahead. The [options](/projects/financetoolkit/docs/options) module prices options with Black-Scholes, the Binomial Model and others, calculates the Greeks up to the third order and reads the live option chains: the put-call ratio, max pain, dealer gamma exposure, the volatility skew and term structure, the implied move and the risk-neutral skewness and kurtosis, also as a SKEW index for any ticker. As the chains are those of today, the Toolkit below runs up to today:
@@ -283,6 +291,8 @@ The implied volatility is model-free, read with the method behind the VIX from a
 Options usually price more risk than follows, as their sellers want to be paid for taking it on, and here they priced far more turbulence for the coming month than the past month delivered: Nvidia's options implied 1.7 times the volatility its shares showed. And below the implied and realized volatility of each company are plotted next to each other.
 
 {% include ft-chart.html id="options" label="Implied and realized volatility of Nvidia, AMD and Intel" %}
+
+More in the [Options](/projects/financetoolkit/docs/options) documentation, including the methods used here: [`get_volatility_risk_premium`](/projects/financetoolkit/docs/options#get_volatility_risk_premium).
 
 ### The Economic Environment
 
@@ -318,6 +328,8 @@ For example, the yield curve at the end of each year is shown below.
 The curve went from almost zero at the short end in 2021 to above 4% across all maturities a year later, and when short-term yields lie above long-term ones, as at the end of 2022 and 2023, the curve is inverted. And below the yield curve at the end of each year is plotted.
 
 {% include ft-chart.html id="economics" label="U.S. Treasury yield curve at each year end" %}
+
+More in the [Economics](/projects/financetoolkit/docs/economics) and [Fixed Income](/projects/financetoolkit/docs/fixedincome) documentation, including the methods used here: [`get_inflation_rate`](/projects/financetoolkit/docs/economics#get_inflation_rate), [`get_central_bank_policy_rate`](/projects/financetoolkit/docs/economics#get_central_bank_policy_rate), [`get_treasury_rates`](/projects/financetoolkit/docs/fixedincome#get_treasury_rates).
 
 ### Economic Relations
 
@@ -370,6 +382,8 @@ A rise of 0.1 percentage point in the real yield went with a monthly return abou
 
 The module also covers unit root and cointegration tests, fractional differentiation, bubble tests (SADF, GSADF) with the dates of each bubble, Granger causality, panel data, causal inference, ARIMA, VAR and VECM forecasts, regime switching, a time-varying beta and pairs trading.
 
+More in the [Economics](/projects/financetoolkit/docs/economics) and [Econometrics](/projects/financetoolkit/docs/econometrics) documentation, including the methods used here: [`get_real_yield_curve`](/projects/financetoolkit/docs/economics#get_real_yield_curve), [`get_breakeven_inflation_expectations`](/projects/financetoolkit/docs/economics#get_breakeven_inflation_expectations), [`get_ols`](/projects/financetoolkit/docs/econometrics#get_ols).
+
 ### Comparing the Sector's ETFs
 
 Rather than picking three companies, a fund holds the whole industry. The [ETF](/projects/financetoolkit/docs/etf) module analyzes the holdings, sector and country weightings, tracking, concentration, overlap, valuation and liquidity of any fund. Below it compares six semiconductor funds: three focused on the United States (SOXX, XSD and PSI), one global fund (SMH) and two that hold a single country, China (SMHC) and South Korea (KCHP):
@@ -407,9 +421,11 @@ The three US funds and SMH largely hold the same companies, with SOXX and SMH sh
 
 {% include ft-chart.html id="etf" label="Country weights of six semiconductor funds and the overlap between them" %}
 
+More in the [ETF](/projects/financetoolkit/docs/etf) documentation, including the methods used here: [`get_country_weightings`](/projects/financetoolkit/docs/etf#get_country_weightings), [`get_concentration`](/projects/financetoolkit/docs/etf#get_concentration), [`get_overlap`](/projects/financetoolkit/docs/etf#get_overlap).
+
 ### Building a Diversified Portfolio
 
-A fund spreads the risk over the sector, but the sector still moves as one. The [portfolio](/projects/financetoolkit/docs/portfolio-optimization) module builds portfolios from the tickers of any Toolkit: minimum variance, maximum Sharpe ratio, mean-variance, risk parity, Hierarchical Risk Parity, minimum CVaR and Black-Litterman weights, the efficient frontier, risk contributions, stress tests and attribution. Below the semiconductor fund is combined with health care (XLV), energy (XLE), long-term Treasuries (TLT) and gold (GLD):
+A fund spreads the risk over the sector, but the sector still moves as one. The [portfolio optimization](/projects/financetoolkit/docs/portfolio-optimization) module builds portfolios from the tickers of any Toolkit: minimum variance, maximum Sharpe ratio, mean-variance, risk parity, Hierarchical Risk Parity, minimum CVaR and Black-Litterman weights, the efficient frontier, risk contributions, stress tests and attribution. Below the semiconductor fund is combined with health care (XLV), energy (XLE), long-term Treasuries (TLT) and gold (GLD):
 
 ```python
 # Initialize the Toolkit for funds across sectors and asset classes from 2021 to 2025
@@ -445,6 +461,8 @@ For example, the risk parity portfolio is shown below. Returns and volatilities 
 And below the efficient frontier is plotted with both portfolios and each asset on its own, with the weights of both portfolios in the second tab.
 
 {% include ft-chart.html id="optimization" label="Efficient frontier and the weights of the maximum Sharpe ratio and risk parity portfolios" %}
+
+More in the [Portfolio Optimization](/projects/financetoolkit/docs/portfolio-optimization) documentation, including the methods used here: [`get_efficient_frontier`](/projects/financetoolkit/docs/portfolio-optimization#get_efficient_frontier), [`get_maximum_sharpe_weights`](/projects/financetoolkit/docs/portfolio-optimization#get_maximum_sharpe_weights), [`get_risk_parity_weights`](/projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights).
 
 ### Following the Portfolio
 
@@ -484,6 +502,8 @@ And below the return of each position is plotted against the return of the bench
 {% include ft-chart.html id="portfolio" label="Return of each position against the benchmark" %}
 
 With `portfolio.toolkit` the portfolio, the time-weighted sum of all positions, is loaded into the Toolkit, so every metric above can be calculated for it as well.
+
+More in the [Portfolio](/projects/financetoolkit/docs/portfolio) documentation, including the methods used here: [`get_portfolio_overview`](/projects/financetoolkit/docs/portfolio#get_portfolio_overview).
 
 ## Questions & Answers
 {: .heading-as-h1}
