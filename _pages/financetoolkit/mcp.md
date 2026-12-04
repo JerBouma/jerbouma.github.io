@@ -123,7 +123,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
     <li><i class="fas fa-plug" aria-hidden="true"></i><span>Click <b>Connect</b></span></li>
     <li><i class="fas fa-key" aria-hidden="true"></i><span>Enter your FMP key once</span></li>
   </ol>
-  <a class="btn btn--warning btn--large mcp-quick__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Connect the Finance Toolkit in Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  <a class="btn btn--warning mcp-quick__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Connect in Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
 </div>
 
 <details class="mcp-manual" markdown="1">
@@ -290,7 +290,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
     <li><i class="fas fa-mouse-pointer" aria-hidden="true"></i><span>Double-click it</span></li>
     <li><i class="fas fa-key" aria-hidden="true"></i><span>Enter your FMP key</span></li>
   </ol>
-  <a class="btn btn--warning btn--large mcp-quick__btn" href="https://github.com/JerBouma/FinanceToolkit/releases/latest/download/financetoolkit.mcpb" target="_blank" rel="noopener">Download the Finance Toolkit bundle <i class="fas fa-download" aria-hidden="true"></i></a>
+  <a class="btn btn--warning mcp-quick__btn" href="https://github.com/JerBouma/FinanceToolkit/releases/latest/download/financetoolkit.mcpb" target="_blank" rel="noopener">Download the bundle <i class="fas fa-download" aria-hidden="true"></i></a>
 </div>
 
 <details class="mcp-manual" markdown="1">

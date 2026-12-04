@@ -6390,14 +6390,26 @@ body.ft-overview .page__content {
     }
   }
 
+  // a compact button beside the text, not a bar across the panel
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  .mcp-quick__text { grid-column: 1; grid-row: 1; }
+  ol.mcp-quick__steps { grid-column: 1 / -1; grid-row: 2; }
   a.mcp-quick__btn {
-    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
+    gap: 8px;
     margin: 0 !important;
-    box-sizing: border-box;
+    padding: 0.6em 1.1em !important;
+    border-radius: 10px;
+    font-size: 0.9rem !important;
+    white-space: nowrap;
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    a.mcp-quick__btn { grid-column: 1; grid-row: 3; justify-self: start; }
   }
 }
 
