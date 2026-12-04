@@ -550,6 +550,9 @@ readers do not read off random characters that represent icons */
 .fa-coins {
   --fa: "\f51e"; }
 
+.fa-sliders {
+  --fa: "\f1de"; }
+
 .fa-sliders-h {
   --fa: "\f1de"; }
 

@@ -79,6 +79,28 @@
     return { header, btn };
   }
 
+  // A method page's Python example is followed by its parameters table, folded
+  // away (_plugins/docs_metric_pages.rb): a Parameters button left of Copy opens it,
+  // and a link to #parameters opens it too
+  function addParamsButton(container, header, copyBtn) {
+    const panel = container.nextElementSibling;
+    if (!panel || !panel.classList.contains('docs-params--panel')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-params-button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', panel.id);
+    btn.innerHTML = '<i class="fas fa-sliders" aria-hidden="true"></i><span>Parameters</span>';
+    header.insertBefore(btn, copyBtn);
+    const set = (open) => {
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    btn.addEventListener('click', () => set(panel.hidden));
+    if (location.hash === '#' + panel.id) set(true);
+    window.addEventListener('hashchange', () => { if (location.hash === '#' + panel.id) set(true); });
+  }
+
   function injectHeaders() {
     document.querySelectorAll('div.highlighter-rouge').forEach((container) => {
       if (container.querySelector(':scope > .code-header')) return;
@@ -87,6 +109,7 @@
       const { header, btn } = createHeader(lang);
       container.insertBefore(header, container.firstChild);
       wireCopyButton(btn, () => getCodeText(container));
+      addParamsButton(container, header, btn);
     });
   }
 
