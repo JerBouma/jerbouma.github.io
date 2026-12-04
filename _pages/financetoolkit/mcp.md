@@ -65,23 +65,6 @@ The Finance Toolkit behind the server has been downloaded over 600,000 times and
 
 If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
 
-## What You Can Ask
-
-You never have to name a tool or an indicator: ask in plain English and the assistant picks the right one. A few examples of what that covers:
-
-<div class="mcp-uses">
-  <div class="mcp-use"><i class="fas fa-building" aria-hidden="true"></i><h3>Company fundamentals</h3><p>"Which is more profitable, Apple or Microsoft, and does that change when you look at return on capital?"</p><span>profitability, efficiency, liquidity, solvency</span></div>
-  <div class="mcp-use"><i class="fas fa-scale-balanced" aria-hidden="true"></i><h3>Valuation and credit</h3><p>"What growth is priced into Nvidia's share price based on a discounted cash flow?"</p><span>valuation, models (DCF, WACC, DuPont, Altman Z)</span></div>
-  <div class="mcp-use"><i class="fas fa-shield-halved" aria-hidden="true"></i><h3>Performance and risk</h3><p>"Compare the Value at Risk and maximum drawdown of Berkshire Hathaway, Visa and Costco since 2020."</p><span>performance, risk, options</span></div>
-  <div class="mcp-use"><i class="fas fa-chart-line" aria-hidden="true"></i><h3>Technical analysis</h3><p>"Is the semiconductor sector overbought? Check the RSI and moving averages of NVDA, AMD and ASML."</p><span>momentum, overlap, volatility, breadth</span></div>
-  <div class="mcp-use"><i class="fas fa-earth-europe" aria-hidden="true"></i><h3>Macro and rates</h3><p>"How do real interest rates in the US and the Eurozone compare since the inflation peak?"</p><span>macroeconomics, rates, jobs, government, fixed income</span></div>
-  <div class="mcp-use"><i class="fas fa-square-root-variable" aria-hidden="true"></i><h3>Econometrics</h3><p>"Regress Apple's weekly returns on its suppliers and peers. Which coefficients are significant?"</p><span>econometrics</span></div>
-</div>
-
-The [example conversations](#example-conversations) below show what that looks like for four larger questions, from an investment case to the economic cycle. For a single metric, its page in the [documentation](/projects/financetoolkit/docs) gives the formula behind it and a question to ask. To see more answers before you set anything up, the [Playground](/projects/mcp-chat?server=ft) has hundreds of example prompts with the answers the server gave, from a single ratio to a full comparison.
-
-
-
 ## Installation
 
 The hosted server needs nothing installed: pick your assistant below, and the first time it uses the Finance Toolkit a browser page asks for your [FMP API key](/fmp){:target="_blank"}, once. To run it on your own machine instead, see the [local server](#local-clients) further down.
