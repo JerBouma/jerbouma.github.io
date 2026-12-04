@@ -91,6 +91,12 @@ Market caps are in each listing's own currency in "Market Cap" and in US dollars
 
 **Also known as:** filter stocks, financial criteria screener.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Screener](https://site.financialmodelingprep.com/developer/docs/stable/search-company-screener){:target="_blank"} (company-screener)
+- source | FinancialModelingPrep, [Available Exchanges](https://site.financialmodelingprep.com/developer/docs/stable/available-exchanges){:target="_blank"} (available-exchanges)
+- source | FinancialModelingPrep, [Stock Batch Quote](https://site.financialmodelingprep.com/developer/docs/stable/batch-quote){:target="_blank"} (batch-quote)
+
 **Args:**
 
 - <u>market_cap_higher (int &#124; None):</u> The minimum market capitalization of the stock in US dollars
@@ -186,6 +192,10 @@ Get the complete list of stock symbols that can be used in the Finance Toolkit, 
 
 These are over 60.000 symbols.
 
+**References:**
+
+- source | FinancialModelingPrep, [Company Symbols List](https://site.financialmodelingprep.com/developer/docs/stable/company-symbols-list){:target="_blank"} (stock-list)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -231,6 +241,10 @@ Which returns:
 Get the shares float of every company: the number of shares available for trading next to the shares outstanding.
 
 The shares float is the number of shares available for trading for each company. It also includes the number of shares outstanding and the date. The free float is the share of the outstanding shares that is available for trading, as a decimal (0.85 is 85%).
+
+**References:**
+
+- source | FinancialModelingPrep, [All Shares Float](https://site.financialmodelingprep.com/developer/docs/stable/all-shares-float){:target="_blank"} (shares-float-all)
 
 **Args:**
 
@@ -278,6 +292,10 @@ Returns the historical performance of every sector, one column per sector.
 The values are the average change of the companies in that sector listed on an exchange (NASDAQ by default) on that date, as a decimal (0.0125 is +1.25%). One API call is made per sector.
 
 Without a date range the API hands back only the earliest days it holds, so the last year up to today is retrieved unless a start and end date say otherwise.
+
+**References:**
+
+- source | FinancialModelingPrep, [Historical Market Sector Performance](https://site.financialmodelingprep.com/developer/docs/stable/historical-sector-performance){:target="_blank"} (historical-sector-performance)
 
 **Args:**
 
@@ -330,6 +348,10 @@ Get the stocks whose price rose the most today.
 
 This includes the symbol, the name, the price, the change and the change percentage. The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 
+**References:**
+
+- source | FinancialModelingPrep, [Biggest Stock Gainers](https://site.financialmodelingprep.com/developer/docs/stable/biggest-gainers){:target="_blank"} (biggest-gainers)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -374,6 +396,10 @@ Which returns:
 Get the stocks whose price fell the most today.
 
 This includes the symbol, the name, the price, the change and the change percentage. The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
+
+**References:**
+
+- source | FinancialModelingPrep, [Biggest Stock Losers](https://site.financialmodelingprep.com/developer/docs/stable/biggest-losers){:target="_blank"} (biggest-losers)
 
 **Args:**
 
@@ -420,6 +446,10 @@ Get the stocks traded the most today.
 
 This includes the symbol, the name, the price, the change and the change percentage. The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
 
+**References:**
+
+- source | FinancialModelingPrep, [Top Traded Stocks](https://site.financialmodelingprep.com/developer/docs/stable/most-active){:target="_blank"} (most-actives)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -464,6 +494,10 @@ Which returns:
 The delisted stocks function returns a page of delisted stocks including the IPO and delisted date.
 
 The endpoint hands out at most 100 rows per call, so this is one page of the list rather than the whole of it. Walk the pages upwards until an empty frame comes back to collect everything.
+
+**References:**
+
+- source | FinancialModelingPrep, [Delisted Companies](https://site.financialmodelingprep.com/developer/docs/stable/delisted-companies){:target="_blank"} (delisted-companies)
 
 **Args:**
 
@@ -512,6 +546,10 @@ Get the complete list of cryptocurrency symbols that can be used in the Finance 
 
 These are over 4.000 symbols.
 
+**References:**
+
+- source | FinancialModelingPrep, [Cryptocurrency List](https://site.financialmodelingprep.com/developer/docs/stable/cryptocurrency-list){:target="_blank"} (cryptocurrency-list)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -557,6 +595,10 @@ Get the complete list of currency pair symbols that can be used in the Finance T
 
 These are over 1.000 symbols.
 
+**References:**
+
+- source | FinancialModelingPrep, [Forex List](https://site.financialmodelingprep.com/developer/docs/stable/forex-list){:target="_blank"} (forex-list)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -599,6 +641,10 @@ Which returns:
 
 ## get_commodity_list
 The commodity list function returns a complete list of all commodity symbols that can be used in the Finance Toolkit.
+
+**References:**
+
+- source | FinancialModelingPrep, [Commodities List](https://site.financialmodelingprep.com/developer/docs/stable/commodities-list){:target="_blank"} (commodities-list)
 
 **Args:**
 
@@ -643,6 +689,10 @@ Which returns:
 ## get_etf_list
 The etf list function returns a complete list of all etf symbols that can be used in the Finance Toolkit.
 
+**References:**
+
+- source | FinancialModelingPrep, [ETF Symbol Search](https://site.financialmodelingprep.com/developer/docs/stable/etfs-list){:target="_blank"} (etf-list)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -685,6 +735,10 @@ Which returns:
 
 ## get_index_list
 The index list function returns a complete list of all index symbols that can be used in the Finance Toolkit.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Market Indexes List](https://site.financialmodelingprep.com/developer/docs/stable/indexes-list){:target="_blank"} (index-list)
 
 **Args:**
 
@@ -734,6 +788,15 @@ Returns the constituents of an index (the S&P 500, the NASDAQ 100 or the Dow Jon
 Today's members alone bias any history computed from them: the companies removed from the index since, often after falling behind, are left out (survivorship bias), the more so the further back it goes. With a date, the members on that date are returned instead: today's members with every later change undone, from the newest back, using the dated changes of `get_index_constituent_changes`. A company added since is taken out and a company removed since is put back, with the date it left the index ('Date Removed'), so a backtest can hold each company only while it was a member.
 
 **Also known as:** index members, index constituents, S&P 500 components, survivorship-free index membership, point-in-time index constituents.
+
+**References:**
+
+- source | FinancialModelingPrep, [S&P 500 Index](https://site.financialmodelingprep.com/developer/docs/stable/sp-500){:target="_blank"} (sp500-constituent)
+- source | FinancialModelingPrep, [Nasdaq Index](https://site.financialmodelingprep.com/developer/docs/stable/nasdaq){:target="_blank"} (nasdaq-constituent)
+- source | FinancialModelingPrep, [Dow Jones Index](https://site.financialmodelingprep.com/developer/docs/stable/dow-jones){:target="_blank"} (dowjones-constituent)
+- source | FinancialModelingPrep, [Historical S&P 500](https://site.financialmodelingprep.com/developer/docs/stable/historical-sp-500){:target="_blank"} (historical-sp500-constituent)
+- source | FinancialModelingPrep, [Historical Nasdaq](https://site.financialmodelingprep.com/developer/docs/stable/historical-nasdaq){:target="_blank"} (historical-nasdaq-constituent)
+- source | FinancialModelingPrep, [Historical Dow Jones](https://site.financialmodelingprep.com/developer/docs/stable/historical-dow-jones){:target="_blank"} (historical-dowjones-constituent)
 
 **Args:**
 
@@ -802,6 +865,12 @@ These are the changes `get_index_constituents` undoes to reconstruct the members
 
 **Also known as:** index additions and deletions, index rebalancing history, S&P 500 changes.
 
+**References:**
+
+- source | FinancialModelingPrep, [Historical S&P 500](https://site.financialmodelingprep.com/developer/docs/stable/historical-sp-500){:target="_blank"} (historical-sp500-constituent)
+- source | FinancialModelingPrep, [Historical Nasdaq](https://site.financialmodelingprep.com/developer/docs/stable/historical-nasdaq){:target="_blank"} (historical-nasdaq-constituent)
+- source | FinancialModelingPrep, [Historical Dow Jones](https://site.financialmodelingprep.com/developer/docs/stable/historical-dow-jones){:target="_blank"} (historical-dowjones-constituent)
+
 **Args:**
 
 - <u>index (str, optional):</u> The index. Options are: "S&P 500" (the S&P 500), "NASDAQ 100" (the NASDAQ 100),
@@ -867,6 +936,10 @@ This includes the ticker symbol (when applicable), publisher, title, a short sni
 
 **Also known as:** stock news feed, market news headlines.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock News](https://site.financialmodelingprep.com/developer/docs/stable/stock-news){:target="_blank"} (news/stock-latest)
+
 **Args:**
 
 - <u>pages (int, optional):</u> The number of pages to collect, each page is a
@@ -913,6 +986,10 @@ Returns the latest general news articles, spanning macroeconomic and broad marke
 
 **Also known as:** general market news, macro news feed.
 
+**References:**
+
+- source | FinancialModelingPrep, [General News](https://site.financialmodelingprep.com/developer/docs/stable/general-news){:target="_blank"} (news/general-latest)
+
 **Args:**
 
 - <u>pages (int, optional):</u> The number of pages to collect, each page is a
@@ -955,6 +1032,10 @@ Which returns:
 Returns the latest official company press releases, such as earnings announcements, mergers, and other corporate communications.
 
 **Also known as:** corporate announcements, company press releases.
+
+**References:**
+
+- source | FinancialModelingPrep, [Press Releases](https://site.financialmodelingprep.com/developer/docs/stable/press-releases){:target="_blank"} (news/press-releases-latest)
 
 **Args:**
 
@@ -1002,6 +1083,10 @@ Returns the latest cryptocurrency news articles.
 
 **Also known as:** crypto news feed, digital asset news.
 
+**References:**
+
+- source | FinancialModelingPrep, [Crypto News](https://site.financialmodelingprep.com/developer/docs/stable/crypto-news){:target="_blank"} (news/crypto-latest)
+
 **Args:**
 
 - <u>pages (int, optional):</u> The number of pages to collect, each page is a
@@ -1044,6 +1129,10 @@ Which returns:
 Returns the latest forex news articles.
 
 **Also known as:** forex news feed, currency market news.
+
+**References:**
+
+- source | FinancialModelingPrep, [Forex News](https://site.financialmodelingprep.com/developer/docs/stable/forex-news){:target="_blank"} (news/forex-latest)
 
 **Args:**
 
@@ -1285,6 +1374,10 @@ A date range longer than 90 days is retrieved in parts of 90 days, one request e
 
 **Also known as:** IPO pipeline, upcoming listings.
 
+**References:**
+
+- source | FinancialModelingPrep, [IPOs Calendar](https://site.financialmodelingprep.com/developer/docs/stable/ipos-calendar){:target="_blank"} (ipos-calendar)
+
 **Args:**
 
 - <u>start_date (str &#124; None, optional):</u> The start date to filter data with.
@@ -1329,6 +1422,10 @@ Get the regulatory filings companies make ahead of an initial public offering (I
 Returns IPO disclosure filings - the regulatory filings made ahead of an IPO, including filing dates, effectiveness dates, and CIK numbers, with direct links to the official SEC documents.
 
 **Also known as:** pre-IPO SEC filings, IPO regulatory disclosures.
+
+**References:**
+
+- source | FinancialModelingPrep, [IPOs Disclosure](https://site.financialmodelingprep.com/developer/docs/stable/ipos-disclosure){:target="_blank"} (ipos-disclosure)
 
 **Args:**
 
@@ -1375,6 +1472,10 @@ Returns IPO prospectus filings, including public offering price, discounts and c
 
 **Also known as:** IPO pricing details, S-1/424B4 filings.
 
+**References:**
+
+- source | FinancialModelingPrep, [IPOs Prospectus](https://site.financialmodelingprep.com/developer/docs/stable/ipos-prospectus){:target="_blank"} (ipos-prospectus)
+
 **Args:**
 
 - <u>start_date (str &#124; None, optional):</u> The start date to filter data with.
@@ -1418,6 +1519,10 @@ Same calendar pattern as the earnings and dividend calendars.
 A date range longer than 90 days is retrieved in parts of 90 days, one request each.
 
 **Also known as:** split schedule, upcoming stock splits.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Splits Calendar](https://site.financialmodelingprep.com/developer/docs/stable/splits-calendar){:target="_blank"} (splits-calendar)
 
 **Args:**
 
@@ -1463,6 +1568,11 @@ Get the average daily price change of the companies in each sector of an exchang
 Pass a date (a snapshot across all sectors on that date) or a sector (the historical time series for one sector), not both. Without either, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 
 **Also known as:** sector performance snapshot, sector performance history, sector trend.
+
+**References:**
+
+- source | FinancialModelingPrep, [Market Sector Performance Snapshot](https://site.financialmodelingprep.com/developer/docs/stable/sector-performance-snapshot){:target="_blank"} (sector-performance-snapshot)
+- source | FinancialModelingPrep, [Historical Market Sector Performance](https://site.financialmodelingprep.com/developer/docs/stable/historical-sector-performance){:target="_blank"} (historical-sector-performance)
 
 **Args:**
 
@@ -1527,6 +1637,11 @@ Pass a date (a snapshot across all industries on that date) or an industry (the 
 
 **Also known as:** industry performance snapshot, industry performance history, industry trend.
 
+**References:**
+
+- source | FinancialModelingPrep, [Industry Performance Snapshot](https://site.financialmodelingprep.com/developer/docs/stable/industry-performance-snapshot){:target="_blank"} (industry-performance-snapshot)
+- source | FinancialModelingPrep, [Historical Industry Performance](https://site.financialmodelingprep.com/developer/docs/stable/historical-industry-performance){:target="_blank"} (historical-industry-performance)
+
 **Args:**
 
 - <u>date (str, optional):</u> The date to retrieve a snapshot for, e.g. "2024-02-01". Defaults to None,
@@ -1587,6 +1702,11 @@ Get the price-to-earnings (P/E) ratio of the companies in each sector of an exch
 Pass a date (a snapshot across all sectors on that date) or a sector (the historical time series for one sector), not both. Without either, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 
 **Also known as:** sector P/E snapshot, sector P/E history, sector valuation trend.
+
+**References:**
+
+- source | FinancialModelingPrep, [Sector PE Snapshot](https://site.financialmodelingprep.com/developer/docs/stable/sector-pe-snapshot){:target="_blank"} (sector-pe-snapshot)
+- source | FinancialModelingPrep, [Historical Sector PE](https://site.financialmodelingprep.com/developer/docs/stable/historical-sector-pe){:target="_blank"} (historical-sector-pe)
 
 **Args:**
 
@@ -1650,6 +1770,11 @@ Get the price-to-earnings (P/E) ratio of the companies in each industry of an ex
 Pass a date (a snapshot across all industries on that date) or an industry (the historical time series for one industry), not both. Without either, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 
 **Also known as:** industry P/E snapshot, industry P/E history, industry valuation trend.
+
+**References:**
+
+- source | FinancialModelingPrep, [Industry PE Snapshot](https://site.financialmodelingprep.com/developer/docs/stable/industry-pe-snapshot){:target="_blank"} (industry-pe-snapshot)
+- source | FinancialModelingPrep, [Historical Industry PE](https://site.financialmodelingprep.com/developer/docs/stable/historical-industry-pe){:target="_blank"} (historical-industry-pe)
 
 **Args:**
 
@@ -1802,6 +1927,10 @@ Returns the most recent mergers and acquisitions deal announcements, including t
 
 **Also known as:** M&A feed, deal announcements.
 
+**References:**
+
+- source | FinancialModelingPrep, [Latest Mergers & Acquisitions](https://site.financialmodelingprep.com/developer/docs/stable/latest-mergers-acquisitions){:target="_blank"} (mergers-acquisitions-latest)
+
 **Args:**
 
 - <u>limit (int, optional):</u> The number of results to return. Defaults to 100.
@@ -1851,6 +1980,11 @@ The EPS and revenue figures are in the currency the source reports them in for e
 The source returns at most 4,000 releases per request, so a range that holds more is retrieved in parts, one request each; a long range takes many.
 
 **Also known as:** earnings season, earnings release dates, upcoming earnings.
+
+**References:**
+
+- source | FinancialModelingPrep, [Earnings Calendar](https://site.financialmodelingprep.com/developer/docs/stable/earnings-calendar){:target="_blank"} (earnings-calendar)
+- source | FinancialModelingPrep, [Stock Batch Quote](https://site.financialmodelingprep.com/developer/docs/stable/batch-quote){:target="_blank"} (batch-quote)
 
 **Args:**
 
@@ -1913,6 +2047,10 @@ Companies file an 8-K to announce a material event between their periodic report
 
 **Also known as:** current reports, material event filings, SEC filings.
 
+**References:**
+
+- source | FinancialModelingPrep, [Latest 8-K SEC Filings](https://site.financialmodelingprep.com/developer/docs/stable/8k-latest){:target="_blank"} (sec-filings-8k)
+
 **Args:**
 
 - <u>start_date (str, optional):</u> The start date to filter data with. Defaults to None,
@@ -1961,6 +2099,10 @@ Returns the most recent trades by company insiders (officers, directors and shar
 
 **Also known as:** insider trades, Form 4 filings, insider transactions.
 
+**References:**
+
+- source | FinancialModelingPrep, [Latest Insider Trading](https://site.financialmodelingprep.com/developer/docs/stable/latest-insider-trade){:target="_blank"} (insider-trading/latest)
+
 **Args:**
 
 - <u>date (str, optional):</u> Only return the trades filed on this date. Defaults to None,
@@ -1997,6 +2139,227 @@ Which returns:
 | NTRA     | Sheena Jonathan  | S-Sale             |                     962 | 408.258  |
 | NTRA     | Sheena Jonathan  | S-Sale             |                     627 | 409.893  |
 | NTRA     | Sheena Jonathan  | S-Sale             |                     605 | 411.317  |
+
+---
+
+## get_congressional_trades_latest
+Get the most recent trades members of the United States Congress disclosed, across every company.
+
+Under the STOCK Act of 2012, members of the Senate and the House of Representatives, their spouses and dependent children disclose every trade over $1,000 within 45 days. This lists the latest disclosures of either chamber: who traded which security, when, which way and for how much. The amount is disclosed as a range (such as $1,001 - $15,000), which Amount Low and Amount High give as numbers. The trades of specific companies over a date range come from the Toolkit's get_congressional_trades.
+
+**Also known as:** congress trades, senate trades, house trades, politician trades, STOCK Act disclosures.
+
+**References:**
+
+- source | FinancialModelingPrep, [Latest Senate Financial Disclosures](https://site.financialmodelingprep.com/developer/docs/stable/senate-latest){:target="_blank"} (senate-latest)
+- source | FinancialModelingPrep, [Latest House Financial Disclosures](https://site.financialmodelingprep.com/developer/docs/stable/house-latest){:target="_blank"} (house-latest)
+
+**Args:**
+
+- <u>chamber (str, optional):</u> The chamber whose members' trades to get. Options are: "senate" (the Senate),
+"house" (the House of Representatives), "both" (the trades of both). Defaults to "both".
+- <u>limit (int, optional):</u> The number of trades to return per chamber. Defaults to 100.
+- <u>page (int, optional):</u> The page number to retrieve. Defaults to 0.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The latest trades indexed by symbol, the latest disclosures first, with the Transaction
+Date, Disclosure Date, Chamber, the member's Name and District, the Owner, Asset Description and Asset
+Type, the Type of trade, the Amount as disclosed with its lower (Amount Low) and upper (Amount High)
+bound in US dollars, and the Link to the disclosure.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+trades = discovery.get_congressional_trades_latest(limit=5)
+
+trades[["Transaction Date", "Chamber", "Name", "Type", "Amount"]]
+```
+
+Which returns:
+
+| Symbol   | Transaction Date    | Chamber   | Name                 | Type           | Amount              |
+|:---------|:--------------------|:----------|:---------------------|:---------------|:--------------------|
+| HD       | 2026-11-24 00:00:00 | House     | David Taylor         | Sale           | $1,001 - $15,000    |
+| LRCX     | 2026-11-24 00:00:00 | House     | David Taylor         | Purchase       | $1,001 - $15,000    |
+| PG       | 2026-11-24 00:00:00 | House     | David Taylor         | Sale           | $1,001 - $15,000    |
+| FWONK    | 2026-11-09 00:00:00 | Senate    | John W. Hickenlooper | Sale (Partial) | $100,001 - $250,000 |
+| SIRI     | 2026-11-04 00:00:00 | Senate    | John W. Hickenlooper | Sale (Partial) | $50,001 - $100,000  |
+| SIRI     | 2026-10-29 00:00:00 | Senate    | John W. Hickenlooper | Sale (Full)    | $100,001 - $250,000 |
+|          | 2026-11-04 00:00:00 | House     | Suzan K. DelBene     | Purchase       | $15,001 - $50,000   |
+| NVDA     | 2026-11-07 00:00:00 | Senate    | Rand Paul            | Purchase       | $1,001 - $15,000    |
+| NVDA     | 2026-11-05 00:00:00 | Senate    | Rand Paul            | Purchase       | $1,001 - $15,000    |
+| ABT      | 2026-09-08 00:00:00 | House     | Harriet Hageman      | Purchase       | $1,001 - $15,000    |
+
+---
+
+## get_exchange_market_hours
+Get the regular trading hours of the stock exchanges of the world and whether each is open right now.
+
+The opening and closing hours are local times with their offset to UTC (such as 09:30 AM -05:00 for New York in winter), so the sessions of exchanges in different time zones can be compared, e.g. to see when Europe and the United States trade at the same time. The holidays and shortened days of an exchange come from get_exchange_holidays.
+
+**Also known as:** trading hours, market hours, is the market open, exchange sessions.
+
+**References:**
+
+- source | FinancialModelingPrep, [Global Exchange Market Hours](https://site.financialmodelingprep.com/developer/docs/stable/exchange-market-hours){:target="_blank"} (exchange-market-hours)
+- source | FinancialModelingPrep, [All Exchange Market Hours](https://site.financialmodelingprep.com/developer/docs/stable/all-exchange-market-hours){:target="_blank"} (all-exchange-market-hours)
+
+**Args:**
+
+- <u>exchange (str &#124; None, optional):</u> The exchange, such as "NASDAQ", "NYSE", "LSE" or "XETRA". Defaults to
+None, which returns every exchange.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Name, Opening Hour and Closing Hour (local, with the UTC offset), Timezone and whether
+the market Is Market Open now, indexed by exchange.
+
+**Notes:**
+
+The hours are the regular session; pre-market and after-hours trading are not included. Whether a
+market is open is kept for a minute in the cache.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+discovery.get_exchange_market_hours()[["Name", "Opening Hour", "Closing Hour", "Is Market Open"]].head()
+```
+
+Which returns:
+
+| Exchange   | Name                           | Opening Hour    | Closing Hour    | Is Market Open   |
+|:-----------|:-------------------------------|:----------------|:----------------|:-----------------|
+| AMEX       | New York Stock Exchange Arca   | 09:30 AM -05:00 | 04:00 PM -05:00 | False            |
+| AMS        | Euronext Amsterdam             | 09:00 AM +01:00 | 05:30 PM +01:00 | False            |
+| AQS        | Aquis Stock Exchange           | 08:00 AM +00:00 | 04:30 PM +00:00 | False            |
+| ASE        | American Stock Exchange        | 09:30 AM -05:00 | 04:00 PM -05:00 | False            |
+| ASX        | Australian Securities Exchange | 10:00 AM +11:00 | 04:00 PM +11:00 | True             |
+
+---
+
+## get_exchange_holidays
+Get the holidays of a stock exchange: the days it is closed and the days it opens late or closes early.
+
+A closed day has no trading at all, while a shortened day (such as the day after Thanksgiving on the New York exchanges, which close at 13:00) has an adjusted opening or closing time. Knowing them matters for anything that counts trading days, such as settlement dates, option expiries and the number of days in a return series.
+
+**Also known as:** market holidays, trading holidays, early closes, half days, exchange calendar.
+
+**References:**
+
+- source | FinancialModelingPrep, [Holidays By Exchange](https://site.financialmodelingprep.com/developer/docs/stable/holidays-by-exchange){:target="_blank"} (holidays-by-exchange)
+
+**Args:**
+
+- <u>exchange (str, optional):</u> The exchange, such as "NYSE", "NASDAQ", "LSE" or "XETRA". Defaults to "NYSE".
+- <u>start_date (str &#124; None, optional):</u> The first date, written as YYYY-MM-DD. Defaults to None, which is
+today.
+- <u>end_date (str &#124; None, optional):</u> The last date, written as YYYY-MM-DD. Defaults to None, which is a year
+after the start date.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The holidays indexed by date, with the Exchange, the Name of the holiday, whether the
+exchange Is Closed, and the Adjusted Open Time and Adjusted Close Time (local) of a shortened day.
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+holidays = discovery.get_exchange_holidays(exchange="NYSE", start_date="2026-01-01", end_date="2026-12-31")
+
+holidays[["Name", "Is Closed", "Adjusted Close Time"]]
+```
+
+Which returns:
+
+| Date                | Name                                 | Is Closed   | Adjusted Close Time   |
+|:--------------------|:-------------------------------------|:------------|:----------------------|
+| 2026-01-19 00:00:00 | Martin Luther King, Jr. Day          | True        | nan                   |
+| 2026-02-16 00:00:00 | Washington's Birthday                | True        | nan                   |
+| 2026-04-03 00:00:00 | Good Friday                          | True        | nan                   |
+| 2026-05-25 00:00:00 | Memorial Day                         | True        | nan                   |
+| 2026-06-19 00:00:00 | Juneteenth                           | True        | nan                   |
+| 2026-07-03 00:00:00 | Independence Day                     | True        | nan                   |
+| 2026-09-07 00:00:00 | Labor Day                            | True        | nan                   |
+| 2026-11-26 00:00:00 | Thanksgiving Day                     | True        | nan                   |
+| 2026-11-27 00:00:00 | Day after Thanksgiving (early close) | False       | 13:00                 |
+| 2026-12-24 00:00:00 | Christmas Eve (early close)          | False       | 13:00                 |
+| 2026-12-25 00:00:00 | Christmas                            | True        | nan                   |
+
+---
+
+## get_esg_benchmark
+Get the average Environmental, Social, Governance and ESG scores of each sector, the benchmark to compare a company's ESG scores with.
+
+ESG scores differ widely between sectors, as the environmental and social risks of an oil producer are not those of a software company, so a company's scores (the Toolkit's get_esg_scores) read best against the average of its own sector, as its ESG rating's industry rank (get_esg_ratings) does.
+
+**Also known as:** ESG sector averages, ESG industry benchmark, average ESG score.
+
+**References:**
+
+- source | FinancialModelingPrep, [ESG Benchmark Comparison](https://site.financialmodelingprep.com/developer/docs/stable/esg-benchmark){:target="_blank"} (esg-benchmark)
+
+**Args:**
+
+- <u>year (int &#124; None, optional):</u> The fiscal year, such as 2024. Defaults to None, which returns every year.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Period of the averages and the average Environmental Score, Social Score, Governance
+Score and ESG Score (0 to 100), indexed by fiscal year and sector.
+
+**Notes:**
+
+The sectors are Financial Modeling Prep's ESG sectors, which are finer than the sectors of the company
+profiles (such as "LUXURY GOODS").
+
+**As an example:**
+
+```python
+from financetoolkit import Discovery
+
+discovery = Discovery(api_key="FINANCIAL_MODELING_PREP_KEY")
+
+discovery.get_esg_benchmark(year=2024)[["Period", "ESG Score"]].head()
+```
+
+Which returns:
+
+|                                | Period   |   ESG Score |
+|:-------------------------------|:---------|------------:|
+| (2024, 'ADVERTISING AGENCIES') | Q1       |       66.31 |
+| (2024, 'ADVERTISING AGENCIES') | Q3       |       67.02 |
+| (2024, 'ADVERTISING AGENCIES') | FY       |       63.89 |
+| (2024, 'ADVERTISING AGENCIES') | Q2       |       65.86 |
+| (2024, 'AEROSPACE & DEFENSE')  | Q3       |       65.74 |
 
 ---
 

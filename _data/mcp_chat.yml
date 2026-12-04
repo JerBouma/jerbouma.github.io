@@ -62,7 +62,7 @@
   - /projects/financetoolkit/docs/ratios/return-on-equity-roe
   - /projects/financetoolkit/docs/ratios/price-to-book-ratio-pb
   tools:
-  - tool: models
+  - tool: quality_models
     detail: Equity multiplier (total assets per unit of equity), 2021 to 2025
   - tool: solvency
     detail: Debt to equity and debt service coverage

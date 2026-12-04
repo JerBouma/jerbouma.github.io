@@ -1,8 +1,8 @@
 ---
 title: Documentation
 seo_title: Finance Toolkit Documentation
-excerpt: This the documentation of the FinanceToolkit. This is an open-source toolkit in which 1100+ financial methods are written down in the most simplistic way allowing for complete transparency of the calculation method.
-description: "Documentation for the Finance Toolkit, an open-source Python package with 1100+ transparent financial methods: a reference for every module and function."
+excerpt: This the documentation of the FinanceToolkit. This is an open-source toolkit in which 1400+ financial methods are written down in the most simplistic way allowing for complete transparency of the calculation method.
+description: "Documentation for the Finance Toolkit, an open-source Python package with 1400+ transparent financial methods: a reference for every module and function."
 author_profile: false
 permalink: /projects/financetoolkit/docs
 classes: wide-sidebar
@@ -17,7 +17,7 @@ sidebar:
     nav: "financetoolkit-docs"
 ---
 
-These pages document the Finance Toolkit, an open-source toolkit in which all relevant financial methods (1100+) are written down in the most simplistic way allowing for complete transparency of the calculation method. Each class has an introduction page like this one, and the sidebar leads to a page for every function that shows how to use it through the [Finance Toolkit MCP](/projects/financetoolkit/mcp) in an AI assistant and in Python. The [Playground](/projects/mcp-chat?server=ft) shows what that looks like in an assistant, with saved answers to hundreds of example prompts. The Python examples are also embedded in the code. For simplicity sake, only the controller modules are included here given that the models themselves should be relatively straightforward. Make sure to also have a look at the [Getting Started](#getting-started) section below and the one that opens every module page.
+These pages document the Finance Toolkit, an open-source toolkit in which all relevant financial methods (1400+) are written down in the most simplistic way allowing for complete transparency of the calculation method. Each class has an introduction page like this one, and the sidebar leads to a page for every function that shows how to use it through the [Finance Toolkit MCP](/projects/financetoolkit/mcp) in an AI assistant and in Python. The [Playground](/projects/mcp-chat?server=ft) shows what that looks like in an assistant, with saved answers to hundreds of example prompts. The Python examples are also embedded in the code. For simplicity sake, only the controller modules are included here given that the models themselves should be relatively straightforward. Make sure to also have a look at the [Getting Started](#getting-started) section below and the one that opens every module page.
 
 The Toolkit Module is a collection of functions that collect and parse data, including historical data, fundamental data (balance, income and cash flow statements) and metrics from Financial Modeling Prep such as enterprise values, company profiles and more. From this module you can access all related sub-modules.
 
@@ -416,6 +416,8 @@ This module contains a wide variety of economic data obtained from OECD. These i
 
 Note that this class can also be directly accessed by importing the Economics class directly via from financetoolkit import Economics. This is useful if you only want to use the Economics class and not the other classes within the Toolkit module.
 
+A Toolkit created with point_in_time=True gives an Economics module with point_in_time=True: the US series from FRED as first published, indexed by the day they were published, and the other methods left out (see the Economics class).
+
 See the following link for more information: [https://www.jeroenbouma.com/projects/financetoolkit/docs/economics](https://www.jeroenbouma.com/projects/financetoolkit/docs/economics){:target="_blank"}
 
 
@@ -447,6 +449,10 @@ Get the profile of every ticker: what the company is, where it is listed and how
 These include important metrics such as the beta, market capitalization, currency, isin, industry, and ipo date that give an overall understanding about the company.
 
 **Also known as:** company description, sector, industry, CEO, employee count.
+
+**References:**
+
+- source | FinancialModelingPrep, [Company Profile Data](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"} (profile)
 
 **Args:**
 
@@ -493,6 +499,10 @@ Get the quote of the specified tickers: the price and its change, the day's open
 
 **Also known as:** real-time price, current stock price, live quote.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Quote](https://site.financialmodelingprep.com/developer/docs/stable/quote){:target="_blank"} (quote)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -532,23 +542,21 @@ Which returns:
 ## get_rating
 Get the rating of the specified tickers: a letter rating and an overall score based on six scores from 1 (weak) to 5 (strong).
 
-These scores are categorized as follows:
+These scores are:
 
 - An overall rating (the letter rating and the Rating Score)
-
 - Discounted Cash Flow (DCF)
-
 - Return on Equity (ROE)
-
 - Return on Assets (ROA)
-
 - Debt to Equity (DE)
-
 - Price Earnings (PE)
-
 - Price to Book (PB)
 
 **Also known as:** stock rating, fundamental score, quantitative rating.
+
+**References:**
+
+- source | FinancialModelingPrep, [Historical Ratings](https://site.financialmodelingprep.com/developer/docs/stable/historical-ratings){:target="_blank"} (ratings-historical)
 
 **Args:**
 
@@ -595,6 +603,10 @@ Note that this information requires a Premium FMP subscription.
 
 **Also known as:** earnings estimates, revenue estimates, analyst consensus.
 
+**References:**
+
+- source | FinancialModelingPrep, [Financial Estimates](https://site.financialmodelingprep.com/developer/docs/stable/financial-estimates){:target="_blank"} (analyst-estimates)
+
 **Args:**
 
 - <u>overwrite (bool, optional):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -617,6 +629,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pandas.DataFrame: The analyst estimates for the specified tickers.
+
+**Notes:**
+
+- FinancialModelingPrep keeps the latest estimate for every fiscal year, so the fiscal
+years already reported show today's estimates and look ahead: they are not the estimates
+known before those years were reported.
+- With point_in_time, only the fiscal years after each ticker's last period filed by the
+end date are kept, and only with an end date within the last 7 days; with an earlier end
+date the estimates are empty (see "Point in time" on the Toolkit).
 
 **As an example:**
 
@@ -658,6 +679,10 @@ Note that this information requires a Premium FMP subscription.
 The surprise is the reported EPS against the estimate, usually as a percentage of the estimate. Most companies report above the consensus, so a small beat is the norm, and the share price tends to react to the size of the surprise, to revenue against its estimate and to the guidance given on the call rather than to a beat as such.
 
 **Also known as:** earnings dates, earnings schedule, reporting date.
+
+**References:**
+
+- source | FinancialModelingPrep, [Earnings Report](https://site.financialmodelingprep.com/developer/docs/stable/earnings-company){:target="_blank"} (earnings)
 
 **Args:**
 
@@ -712,6 +737,8 @@ Calculate how far each reported EPS and revenue came in above or below the analy
 - The SUE (standardized unexpected earnings) divides the EPS surprise (reported - estimate) by the sample standard deviation of the EPS surprises of the announcements in the SUE window before it. Only surprises known at the time are used, so it can be compared across companies and over time. This follows Livnat and Mendenhall (2006), "Comparing the Post-Earnings Announcement Drift for Surprises Calculated from Analyst and Time Series Forecasts", with the analyst consensus as the expectation. Bernard and Thomas (1989), "Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?", scale a time-series surprise the same way and show that shares keep drifting in the direction of the SUE for weeks after the announcement.
 - The Reaction compounds the share's (dividend-adjusted) returns over the trading days from window days before to window days after the announcement. Day 0 is the announcement date or, when that isn't a trading day, the next one.
 - The Benchmark Reaction is the benchmark's return between the same dates, and the Abnormal Reaction is the Reaction minus the Benchmark Reaction (a market-adjusted return). Both need the Toolkit's benchmark_ticker.
+- The Analyst Optimism is (estimate - reported) / P and the Forecast Error &#124;estimate - reported&#124; / P, with P the share price at the close before day 0 (Frankel and Lee, 1998). A positive optimism is a consensus that was too high; scaled by the price, both compare across companies.
+- The Surprise Streak counts the announcements in a row that beat (+1, +2, ...) or missed (-1, -2, ...) the consensus, the earnings streak of Loh and Warachka (2012), who find that investors underreact to a streak of surprises of the same sign.
 
 The source doesn't say whether a company reported before the open or after the close. The default window of 1 covers days -1, 0 and +1, so the reaction is captured either way: on day 0 for a report before the open and on day +1 for one after the close. This is the three-day window of the post-earnings drift literature.
 
@@ -719,7 +746,17 @@ Each ticker's own trading days are used. An announcement too close to the start 
 
 Note that this information requires a Premium FMP subscription.
 
-**Also known as:** earnings surprise, earnings beat or miss, standardized unexpected earnings, SUE, earnings reaction, post-earnings announcement drift (PEAD).
+**Also known as:** earnings surprise, earnings beat or miss, standardized unexpected earnings, SUE, earnings reaction, post-earnings announcement drift (PEAD), analyst optimism, forecast error, forecast accuracy, earnings streak, beat streak.
+
+**References:**
+
+- paper | Livnat, J., and Mendenhall, R. R. (2006). "Comparing the Post-Earnings Announcement Drift for Surprises Calculated from Analyst and Time Series Forecasts." Journal of Accounting Research, 44(1), 177-205.
+- paper | Bernard, V. L., and Thomas, J. K. (1989). "Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?" Journal of Accounting Research, 27 (Supplement), 1-36.
+- paper | Loh, R. K., and Warachka, M. (2012). "Streaks in Earnings Surprises and the Cross-Section of Stock Returns." Management Science, 58(7), 1305-1321.
+- source | FinancialModelingPrep, [Earnings Report](https://site.financialmodelingprep.com/developer/docs/stable/earnings-company){:target="_blank"} (earnings)
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -737,8 +774,9 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: Per reported announcement the EPS, Estimated EPS, EPS Surprise,
-Revenue, Estimated Revenue, Revenue Surprise, SUE, Reaction, Benchmark Reaction
-and Abnormal Reaction. The surprises and reactions are decimals (0.05 is 5%).
+Revenue, Estimated Revenue, Revenue Surprise, SUE, Reaction, Analyst Optimism,
+Forecast Error, Surprise Streak, Benchmark Reaction and Abnormal Reaction. The
+surprises, reactions, optimism and error are decimals (0.05 is 5%).
 
 **As an example:**
 
@@ -753,20 +791,20 @@ toolkit = Toolkit(
 )
 
 toolkit.get_earnings_surprise(
-    show_columns=["EPS Surprise", "Revenue Surprise", "SUE", "Reaction", "Abnormal Reaction"]
+    show_columns=["EPS Surprise", "SUE", "Surprise Streak", "Forecast Error", "Abnormal Reaction"]
 )
 ```
 
 Which returns:
 
-| date                |   EPS Surprise |   Revenue Surprise |    SUE |   Reaction |   Abnormal Reaction |
-|:--------------------|---------------:|-------------------:|-------:|-----------:|--------------------:|
-| 2024-08-28 00:00:00 |         0.0543 |             0.0438 | 1.123  |    -0.0701 |             -0.0657 |
-| 2024-11-20 00:00:00 |         0.08   |             0.0581 | 2.2513 |     0.0466 |              0.0372 |
-| 2025-02-26 00:00:00 |         0.0495 |             0.0323 | 2.0736 |    -0.0778 |             -0.0574 |
-| 2025-05-28 00:00:00 |         0.0991 |             0.0168 | 4.8777 |     0.0602 |              0.0413 |
-| 2025-08-27 00:00:00 |         0.0396 |             0.0151 | 3.3169 |     0.002  |             -0.008  |
-| 2025-11-19 00:00:00 |         0.0317 |             0.0372 | 3.0966 |    -0.0319 |             -0.0122 |
+| date                |   EPS Surprise |    SUE |   Surprise Streak |   Forecast Error |   Abnormal Reaction |
+|:--------------------|---------------:|-------:|------------------:|-----------------:|--------------------:|
+| 2024-08-28 00:00:00 |         0.0625 | 1.2834 |                 7 |           0.0003 |             -0.0658 |
+| 2024-11-20 00:00:00 |         0.08   | 2.2478 |                 8 |           0.0004 |              0.0371 |
+| 2025-02-26 00:00:00 |         0.0495 | 2.1    |                 9 |           0.0003 |             -0.0574 |
+| 2025-05-28 00:00:00 |         0.0991 | 5.0616 |                10 |           0.0005 |              0.0413 |
+| 2025-08-27 00:00:00 |         0.0396 | 3.6518 |                11 |           0.0002 |             -0.008  |
+| 2025-11-19 00:00:00 |         0.0317 | 3.322  |                12 |           0.0002 |             -0.0122 |
 
 ---
 
@@ -778,6 +816,12 @@ Qualitative companion to the toolkit's quantitative data. Automatically filtered
 Each ticker is matched with the right news feed. A currency pair such as EURUSD or EURUSD=X is searched in the forex news. Any other ticker is searched in both the stock and the crypto news, since a ticker such as BTCUSD cannot be told apart from a stock by its format; the feed it does not belong to simply returns nothing.
 
 **Also known as:** ticker news, company news feed, crypto news, forex news.
+
+**References:**
+
+- source | FinancialModelingPrep, [Search Stock News](https://site.financialmodelingprep.com/developer/docs/stable/search-stock-news){:target="_blank"} (news/stock)
+- source | FinancialModelingPrep, [Search Crypto News](https://site.financialmodelingprep.com/developer/docs/stable/search-crypto-news){:target="_blank"} (news/crypto)
+- source | FinancialModelingPrep, [Search Forex News](https://site.financialmodelingprep.com/developer/docs/stable/search-forex-news){:target="_blank"} (news/forex)
 
 **Args:**
 
@@ -829,6 +873,10 @@ Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** corporate announcements, company press release feed.
 
+**References:**
+
+- source | FinancialModelingPrep, [Search Press Releases](https://site.financialmodelingprep.com/developer/docs/stable/search-press-releases){:target="_blank"} (news/press-releases)
+
 **Args:**
 
 - <u>pages (int, optional):</u> The number of pages to collect, each page is a
@@ -878,6 +926,10 @@ Obtain revenue by geographic segmentation (e.g. United States, Europe, Asia).
 Note that this information requires a Premium FMP subscription.
 
 **Also known as:** revenue by region, geographic revenue breakdown.
+
+**References:**
+
+- source | FinancialModelingPrep, [Revenue Geographic Segments](https://site.financialmodelingprep.com/developer/docs/stable/revenue-geographic-segments){:target="_blank"} (revenue-geographic-segmentation)
 
 **Args:**
 
@@ -929,6 +981,10 @@ Obtain revenue by product segmentation (e.g. iPad, Advertisement, Windows).
 Note that this information requires a Premium FMP subscription.
 
 **Also known as:** revenue by product, product segment revenue.
+
+**References:**
+
+- source | FinancialModelingPrep, [Revenue Product Segmentation](https://site.financialmodelingprep.com/developer/docs/stable/revenue-product-segmentation){:target="_blank"} (revenue-product-segmentation)
 
 **Args:**
 
@@ -996,6 +1052,13 @@ If a benchmark ticker is selected, it also calculates the benchmark ticker toget
 Important to note is that when an API key is included in the Toolkit initialization that the data collection defaults to FinancialModelingPrep which is a more stable source and utilises your subscription. However, if this is undesired, it can be disabled by enforcing Yahoo Finance as the source. If data collection fails from FinancialModelingPrep it automatically reverts back to YahooFinance.
 
 **Also known as:** OHLCV, price history, open high low close volume.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -1088,6 +1151,15 @@ Please note that this functionality is only available through Financial Modeling
 
 **Also known as:** tick data, minute data, intraday price history.
 
+**References:**
+
+- source | FinancialModelingPrep, [1 Min Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-1-min){:target="_blank"} (historical-chart/1min)
+- source | FinancialModelingPrep, [5 Min Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-5-min){:target="_blank"} (historical-chart/5min)
+- source | FinancialModelingPrep, [15 Min Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-15-min){:target="_blank"} (historical-chart/15min)
+- source | FinancialModelingPrep, [30 Min Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-30-min){:target="_blank"} (historical-chart/30min)
+- source | FinancialModelingPrep, [1 Hour Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-1-hour){:target="_blank"} (historical-chart/1hour)
+- source | FinancialModelingPrep, [4 Hour Interval Stock Chart](https://site.financialmodelingprep.com/developer/docs/stable/intraday-4-hour){:target="_blank"} (historical-chart/4hour)
+
 **Args:**
 
 - <u>period (str, optional):</u> The intraday interval to fetch. Options are: "1min" (1 minute), "5min"
@@ -1155,6 +1227,10 @@ If a company does not pay any dividend, the function will mention that it was no
 Filtered to this Toolkit instance's start and end date; when the end date is today or later (the default), the dividends scheduled after today are included too.
 
 **Also known as:** dividend dates, ex-dividend date, dividend history.
+
+**References:**
+
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
 
 **Args:**
 
@@ -1225,6 +1301,10 @@ ESG scores provide investors with a holistic view of a company's sustainability 
 
 **Also known as:** environmental social governance, sustainability, ESG rating.
 
+**References:**
+
+- source | FinancialModelingPrep, [ESG Investment Search](https://site.financialmodelingprep.com/developer/docs/stable/esg-search){:target="_blank"} (esg-disclosures)
+
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -1271,6 +1351,68 @@ Which returns:
 
 ---
 
+## get_esg_ratings
+Get the ESG risk rating of each company per fiscal year: a letter rating, the industry the company is rated in and its rank within that industry.
+
+Where get_esg_scores gives the Environmental, Social and Governance scores themselves, the rating places the company on a letter scale and ranks it against the companies of its own industry, which is how ESG scores are best compared: what counts as a good environmental record differs between an oil producer and a software company.
+
+Automatically filtered to this Toolkit instance's start and end date, by fiscal year.
+
+**Also known as:** ESG rating, ESG risk rating, sustainability rating, ESG industry rank.
+
+**References:**
+
+- source | FinancialModelingPrep, [ESG Ratings](https://site.financialmodelingprep.com/developer/docs/stable/esg-ratings){:target="_blank"} (esg-ratings)
+
+**Args:**
+
+- <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The ESG Risk Rating (a letter), the Industry Rank (text such as "5 out of 7") and the
+Industry per fiscal year (rows),
+with the measure and the ticker as column levels (only the measure for a single ticker).
+
+**Notes:**
+
+The ratings are Financial Modeling Prep's, so they can differ from other ESG rating providers' ratings,
+which often disagree (Berg, Kölbel and Rigobon, 2022, "Aggregate Confusion: The Divergence of ESG
+Ratings"). The average scores per sector come from Discovery's get_esg_benchmark. A company
+without a rating returns no data, which is logged; it is not removed from the Toolkit instance.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL", "MSFT"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2020-01-01",
+    end_date="2025-12-31",
+)
+
+toolkit.get_esg_ratings(show_columns="ESG Risk Rating")
+```
+
+Which returns:
+
+| Fiscal Year   | AAPL   | MSFT   |
+|:--------------|:-------|:-------|
+| 2020          | B      | B      |
+| 2021          | B      | B      |
+| 2022          | B      | B      |
+| 2023          | B      | B      |
+| 2024          | B      | B      |
+| 2025          | B      | B      |
+
+---
+
 ## get_market_risk_premium
 Get the equity risk premium of every country, the extra return investors require there for holding equities.
 
@@ -1279,6 +1421,10 @@ Obtains the equity risk premium by country -- the equity risk premium of a matur
 In a cost of equity the premium is applied in one of two common ways: beta times the Total Equity Risk Premium, or beta times the mature market premium with the Country Risk Premium added on top. For a company that earns its revenue in several countries the premium is often weighted by where the revenue comes from rather than by where the company is listed.
 
 **Also known as:** country risk premium, Damodaran equity risk premium.
+
+**References:**
+
+- source | FinancialModelingPrep, [Market Risk Premium](https://site.financialmodelingprep.com/developer/docs/stable/market-risk-premium){:target="_blank"} (market-risk-premium)
 
 **Args:**
 
@@ -1337,7 +1483,35 @@ Note that this data is only available for CFTC-tracked futures markets. Tickers 
 
 Positioning is usually read from the net position of the non-commercial traders (long minus short), often as a share of open interest and against its own history: an extreme reading means a crowded trade. Commercial traders are mostly hedgers whose positions mirror their physical business, so a large commercial net short in a commodity is normal rather than a bearish view. The report shows the positions of Tuesday and is published on Friday.
 
-**Also known as:** COT report, CFTC positioning data, speculator/hedger positioning.
+Next to the long and short positions of every group, the report gives each group's net position and the net of the non-commercial and commercial traders as a share of open interest. The shares of open interest are decimals (0.559 is 55.9%). The spread positions of the non-commercial traders (long and short in the same market) cancel out, so they are not part of the net, and the three net positions add up to zero, as every long contract has a short side.
+
+The formula is as follows, with the names spaced where the columns have a hyphen (Non-Commercial Net) and OI Non Commercial Net and OI Commercial Net the columns % OI Non-Commercial Net and % OI Commercial Net:
+
+$$
+\text{Non Commercial Net} = \text{Non Commercial Long} - \text{Non Commercial Short}
+$$
+
+$$
+\text{Commercial Net} = \text{Commercial Long} - \text{Commercial Short}
+$$
+
+$$
+\text{Non Reportable Net} = \text{Non Reportable Long} - \text{Non Reportable Short}
+$$
+
+$$
+\text{OI Non Commercial Net} = \frac{\text{Non Commercial Net}}{\text{Open Interest}}
+$$
+
+$$
+\text{OI Commercial Net} = \frac{\text{Commercial Net}}{\text{Open Interest}}
+$$
+
+**Also known as:** COT report, CFTC positioning data, speculator/hedger positioning, net speculative position, managed money positioning.
+
+**References:**
+
+- source | FinancialModelingPrep, [COT Report](https://site.financialmodelingprep.com/developer/docs/stable/cot-report){:target="_blank"} (commitment-of-traders-report)
 
 **Args:**
 
@@ -1368,18 +1542,20 @@ toolkit = Toolkit(
     end_date="2025-12-31",
 )
 
-toolkit.get_commitment_of_traders()[["Non-Commercial Long", "Non-Commercial Short"]].tail()
+toolkit.get_commitment_of_traders(
+    show_columns=["Non-Commercial Long", "Non-Commercial Short", "Non-Commercial Net", "% OI Non-Commercial Net"]
+).tail()
 ```
 
 Which returns:
 
-| date                |   Non-Commercial Long |   Non-Commercial Short |
-|:--------------------|----------------------:|-----------------------:|
-| 2025-12-02 00:00:00 |                261331 |                  43771 |
-| 2025-12-09 00:00:00 |                268485 |                  44599 |
-| 2025-12-16 00:00:00 |                280920 |                  46942 |
-| 2025-12-23 00:00:00 |                290161 |                  49461 |
-| 2025-12-30 00:00:00 |                275592 |                  44419 |
+| date                |   Non-Commercial Long |   Non-Commercial Short |   Non-Commercial Net |   % OI Non-Commercial Net |
+|:--------------------|----------------------:|-----------------------:|---------------------:|--------------------------:|
+| 2025-12-02 00:00:00 |                261331 |                  43771 |               217560 |                  0.519869 |
+| 2025-12-09 00:00:00 |                268485 |                  44599 |               223886 |                  0.517573 |
+| 2025-12-16 00:00:00 |                280920 |                  46942 |               233978 |                  0.496671 |
+| 2025-12-23 00:00:00 |                290161 |                  49461 |               240700 |                  0.489125 |
+| 2025-12-30 00:00:00 |                275592 |                  44419 |               231173 |                  0.479745 |
 
 ---
 
@@ -1389,6 +1565,10 @@ Obtain the key executives of each company: their title, pay, gender, year of bir
 This shows who leads the company and how the leadership team is composed, which is useful when assessing management quality or when following a change at the top.
 
 **Also known as:** management team, company officers, leadership.
+
+**References:**
+
+- source | FinancialModelingPrep, [Company Executives](https://site.financialmodelingprep.com/developer/docs/stable/company-executives){:target="_blank"} (key-executives)
 
 **Args:**
 
@@ -1445,6 +1625,10 @@ Automatically filtered to the years of this Toolkit instance's start and end dat
 
 **Also known as:** executive pay, management compensation, proxy statement compensation.
 
+**References:**
+
+- source | FinancialModelingPrep, [Executive Compensation](https://site.financialmodelingprep.com/developer/docs/stable/executive-compensation){:target="_blank"} (governance-executive-compensation)
+
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -1490,6 +1674,10 @@ Obtain the securities other than common stock that each company has registered f
 The list can include notes that have since matured or been redeemed and other securities such as depositary shares of preferred stock, so it shows which debt a company has listed rather than what is outstanding today.
 
 **Also known as:** listed debt, bonds issued, debt securities.
+
+**References:**
+
+- source | FinancialModelingPrep, [Company Notes](https://site.financialmodelingprep.com/developer/docs/stable/company-notes){:target="_blank"} (company-notes)
 
 **Args:**
 
@@ -1542,6 +1730,10 @@ The most recent row is the current employee count and the rows before it show ho
 Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** headcount, number of employees, workforce size.
+
+**References:**
+
+- source | FinancialModelingPrep, [Historical Employee Count](https://site.financialmodelingprep.com/developer/docs/stable/historical-employee-count){:target="_blank"} (historical-employee-count)
 
 **Args:**
 
@@ -1601,6 +1793,10 @@ A low free float means few shares change hands, which tends to make a stock less
 
 **Also known as:** free float, float shares, public float, share liquidity.
 
+**References:**
+
+- source | FinancialModelingPrep, [Company Share Float and Liquidity](https://site.financialmodelingprep.com/developer/docs/stable/shares-float){:target="_blank"} (shares-float)
+
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -1646,6 +1842,11 @@ The search uses the company name from the profile, so the profile is retrieved f
 Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** M&A, acquisitions, mergers, takeovers.
+
+**References:**
+
+- source | FinancialModelingPrep, [Search Mergers & Acquisitions](https://site.financialmodelingprep.com/developer/docs/stable/search-mergers-acquisitions){:target="_blank"} (mergers-acquisitions-search)
+- source | FinancialModelingPrep, [Company Profile Data](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"} (profile)
 
 **Args:**
 
@@ -1693,6 +1894,10 @@ Splits change the number of shares but not the value of the company, which is wh
 Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** share splits, reverse splits, split history.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Split Details](https://site.financialmodelingprep.com/developer/docs/stable/splits-company){:target="_blank"} (splits)
 
 **Args:**
 
@@ -1745,6 +1950,10 @@ Insiders know their company best, so heavy buying can signal confidence while pe
 Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** insider trading, insider transactions, Form 4 statistics.
+
+**References:**
+
+- source | FinancialModelingPrep, [Insider Trade Statistics](https://site.financialmodelingprep.com/developer/docs/stable/insider-trade-statistics){:target="_blank"} (insider-trading/statistics)
 
 **Args:**
 
@@ -1805,6 +2014,11 @@ Institutional ownership shows how widely professional investors hold a company. 
 Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** 13F holdings, institutional holders, institutional investors, ownership concentration.
+
+**References:**
+
+- source | FinancialModelingPrep, [Positions Summary](https://site.financialmodelingprep.com/developer/docs/stable/positions-summary){:target="_blank"} (institutional-ownership/symbol-positions-summary)
+- source | FinancialModelingPrep, [Filings Extract With Analytics By Holder](https://site.financialmodelingprep.com/developer/docs/stable/filings-extract-with-analytics-by-holder){:target="_blank"} (institutional-ownership/extract-analytics/holder)
 
 **Args:**
 
@@ -1869,6 +2083,208 @@ Which returns:
 
 ---
 
+## get_congressional_trades
+Get the trades members of the United States Congress disclosed in each company: who traded, when, which way and for how much.
+
+Under the STOCK Act of 2012, members of the Senate and the House of Representatives, their spouses and dependent children disclose every trade over $1,000 in a Periodic Transaction Report within 45 days. The amount is disclosed as a range (such as $1,001 - $15,000), which Amount Low and Amount High give as numbers. Studies of these trades disagree on whether they beat the market: Ziobrowski, Cheng, Boyd and Ziobrowski (2004) found that senators' purchases outperformed by about 12% a year in 1993-1998, while Eggers and Hainmueller (2013) found that the portfolios of members of Congress lagged the market in 2004-2008. They do show which companies lawmakers, who vote on the rules those companies work under, buy and sell.
+
+Automatically filtered to this Toolkit instance's start and end date, by the transaction date.
+
+**Also known as:** congress trades, senate trades, house trades, politician trades, STOCK Act disclosures.
+
+**References:**
+
+- source | FinancialModelingPrep, [Senate Trading Activity](https://site.financialmodelingprep.com/developer/docs/stable/senate-trading){:target="_blank"} (senate-trades)
+- source | FinancialModelingPrep, [U.S. House Trades](https://site.financialmodelingprep.com/developer/docs/stable/house-trading){:target="_blank"} (house-trades)
+
+**Args:**
+
+- <u>chamber (str):</u> The chamber whose members' trades to get. Options are: "senate" (the Senate), "house" (the
+House of Representatives), "both" (the trades of both). Defaults to "both".
+- <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The trades per ticker, indexed by transaction date, with the Disclosure Date, the Chamber,
+the member's Name and District, the Owner (the member, a spouse, a child or a joint account), the
+Asset Description and Asset Type, the Type of trade (a purchase, a full or partial sale or an exchange),
+the Amount as disclosed with its lower (Amount Low) and upper (Amount High) bound in US dollars, and
+the Link to the disclosure. An open-ended amount such as "Over $50,000,000" has no upper
+bound (NaN).
+
+**Notes:**
+
+A company no member traded in the date range returns no data, which is logged; it is not removed from
+the Toolkit instance.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2026-07-01",
+    end_date="2026-11-30",
+)
+
+toolkit.get_congressional_trades(show_columns=["Chamber", "Name", "Type", "Amount"])
+```
+
+Which returns:
+
+| Transaction Date    | Chamber   | Name                 | Type           | Amount              |
+|:--------------------|:----------|:---------------------|:---------------|:--------------------|
+| 2026-07-21 00:00:00 | Senate    | Shelley Moore Capito | Sale (Partial) | $1,001 - $15,000    |
+| 2026-07-30 00:00:00 | House     | Rich McCormick       | Sale           | $1,001 - $15,000    |
+| 2026-08-13 00:00:00 | House     | Cleo Fields          | Purchase       | $1,001 - $15,000    |
+| 2026-08-13 00:00:00 | House     | Ed Case              | Purchase       | $1,001 - $15,000    |
+| 2026-08-18 00:00:00 | House     | John J. McGuire      | Sale (Partial) | $1,001 - $15,000    |
+| 2026-08-20 00:00:00 | House     | Scott Franklin       | Sale           | $1,001 - $15,000    |
+| 2026-08-20 00:00:00 | House     | Scott Franklin       | Sale           | $1,001 - $15,000    |
+| 2026-09-04 00:00:00 | House     | Ro Khanna            | Sale           | $1,001 - $15,000    |
+| 2026-09-08 00:00:00 | House     | Cleo Fields          | Purchase       | $1,001 - $15,000    |
+| 2026-09-08 00:00:00 | House     | Kevin Hern           | Sale           | $1,001 - $15,000    |
+| 2026-09-08 00:00:00 | House     | Kevin Hern           | Sale           | $1,001 - $15,000    |
+| 2026-09-08 00:00:00 | House     | Kevin Hern           | Sale           | $1,001 - $15,000    |
+| 2026-09-08 00:00:00 | House     | Kevin Hern           | Sale           | $1,001 - $15,000    |
+| 2026-09-08 00:00:00 | House     | Kevin Hern           | Sale           | $1,001 - $15,000    |
+| 2026-09-22 00:00:00 | House     | Pete Sessions        | Sale           | $100,001 - $250,000 |
+| 2026-10-02 00:00:00 | House     | Ro Khanna            | Purchase       | $15,001 - $50,000   |
+| 2026-10-02 00:00:00 | House     | Pete Sessions        | Sale           | $250,001 - $500,000 |
+| 2026-10-14 00:00:00 | House     | Harriet Hageman      | Sale           | $1,001 - $15,000    |
+| 2026-10-21 00:00:00 | Senate    | Shelley Moore Capito | Sale (Partial) | $1,001 - $15,000    |
+| 2026-11-16 00:00:00 | House     | Ed Case              | Purchase       | $1,001 - $15,000    |
+
+---
+
+## get_beneficial_ownership
+Get the major shareholders of each company: the investors that own more than 5% of a class of its shares, from their Schedule 13D and 13G filings.
+
+Anyone who comes to own more than 5% of a class of a company's voting shares files with the SEC within days (Section 13(d) of the Securities Exchange Act): a Schedule 13D, or the short Schedule 13G for passive investors such as index funds, and an amendment when the holding changes materially. Each filing gives the shares the investor owns, the power to vote and to sell them, alone or shared with others, and its percentage of the class. A new 13D in particular can announce an activist investor, which comes with positive abnormal returns around the filing (Brav, Jiang, Partnoy and Thomas, 2008, "Hedge Fund Activism, Corporate Governance, and Firm Performance").
+
+Automatically filtered to this Toolkit instance's start and end date, by the filing date.
+
+**Also known as:** 13D filings, 13G filings, major holders, 5% holders, blockholders, activist stakes.
+
+**References:**
+
+- source | FinancialModelingPrep, [Acquisition Ownership](https://site.financialmodelingprep.com/developer/docs/stable/acquisition-ownership){:target="_blank"} (acquisition-of-beneficial-ownership)
+
+**Args:**
+
+- <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>rounding (int):</u> Defines the number of decimal places to round the data to. Defaults to None, which uses the
+rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The filings per ticker, indexed by filing date, with the Reporting Person, its Type (such as
+IA for an investment adviser), Citizenship or Place of Organization, the Amount Beneficially Owned
+(shares), the Percent of Class (a decimal), the Sole and Shared Voting Power and Sole and Shared
+Dispositive Power (shares), the Accepted Date, the CUSIP and the URL of the filing.
+
+**Notes:**
+
+A filing names one reporting person per row; a group that files together has a row per member. A
+company without filings in the date range returns no data, which is logged; it is not removed from the
+Toolkit instance.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2025-01-01",
+    end_date="2026-11-30",
+)
+
+toolkit.get_beneficial_ownership(show_columns=["Reporting Person", "Percent of Class"])
+```
+
+Which returns:
+
+| Filing Date         | Reporting Person            |   Percent of Class |
+|:--------------------|:----------------------------|-------------------:|
+| 2025-07-29 00:00:00 | The Vanguard Group          |             0.0947 |
+| 2026-03-26 00:00:00 | The Vanguard Group          |             0      |
+| 2026-04-29 00:00:00 | Vanguard Capital Management |             0.0748 |
+
+---
+
+## get_mutual_fund_holders
+Get the mutual funds that hold each company: the shares each fund holds, how that changed since its previous disclosure and how much of the fund the company makes up.
+
+Registered funds disclose their portfolio holdings every quarter in Form N-PORT. Where get_institutional_ownership sums up the 13F filings of every investment manager, this lists the funds themselves, largest holding first, with the change in shares since the fund's previous report showing which funds are buying and which are selling.
+
+The holders are those of each fund's latest disclosure, whatever this Toolkit instance's dates; Date Reported is the date of the positions, which differs between funds.
+
+**Also known as:** fund holders, mutual fund ownership, N-PORT holdings.
+
+**References:**
+
+- source | FinancialModelingPrep, [Mutual Fund & ETF Disclosure](https://site.financialmodelingprep.com/developer/docs/stable/latest-disclosures){:target="_blank"} (funds/disclosure-holders-latest)
+
+**Args:**
+
+- <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>rounding (int):</u> Defines the number of decimal places to round the data to. Defaults to None, which uses the
+rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The holders per ticker, indexed by fund (Holder) with the most shares first, with the Shares
+held, the Change in shares since the fund's previous disclosure, the Weight of the company in the fund
+(a decimal), the Date Reported and the fund's CIK.
+
+**Notes:**
+
+A company without fund holders returns no data, which is logged; it is not removed from the Toolkit
+instance. The ETFs that hold a company come from toolkit.etf.get_holders.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2026-01-01",
+    end_date="2026-11-30",
+)
+
+toolkit.get_mutual_fund_holders().head()
+```
+
+Which returns:
+
+| Holder                        |     Shares |   Change |   Weight | Date Reported   |        CIK |
+|:------------------------------|-----------:|---------:|---------:|:----------------|-----------:|
+| VANGUARD INDEX FUNDS          | 1010329645 | -6668424 |   0.0618 | 2026-09-30      | 0000036405 |
+| iSHARES TRUST                 |  334481010 | -8103745 |   0.0277 | 2026-09-30      | 0001100663 |
+| FIDELITY CONCORD STREET TRUST |  252647178 |  3579909 |   0.0566 | 2026-08-31      | 0000819118 |
+| SPDR S&P 500 ETF TRUST        |  179068000 |  1101954 |   0.0737 | 2026-09-30      | 0000884394 |
+| INVESCO QQQ TRUST, SERIES 1   |  110420418 | -2511990 |   0.0733 | 2026-09-30      | 0001067839 |
+
+---
+
 ## get_short_volume
 Get the daily short sale volume of each company.
 
@@ -1881,6 +2297,10 @@ FINRA publishes one file per trading day, from August 2018, covering securities 
 The z-score is (ratio − mean) / sample standard deviation of the trading days of the window before each day, so a day is not part of its own comparison, and it is empty for the first days of the window. Research finds that heavy short selling predicts lower returns in the following weeks, see Boehmer, Jones and Zhang (2008), "Which Shorts Are Informed?", Journal of Finance 63(2), and Diether, Lee and Werner (2009), "Short-Sale Strategies and Return Predictability", Review of Financial Studies 22(2).
 
 **Also known as:** short sale volume, short volume ratio, daily short volume, Reg SHO short volume.
+
+**References:**
+
+- source | FINRA, [Daily Short Sale Volume Files, Consolidated NMS](https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files){:target="_blank"} (CNMSshvol)
 
 **Args:**
 
@@ -2032,6 +2452,10 @@ Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** analyst ratings, upgrades and downgrades, analyst grades.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Grades](https://site.financialmodelingprep.com/developer/docs/stable/grades){:target="_blank"} (grades)
+
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -2111,6 +2535,13 @@ The targets are today's: they are not filtered to this Toolkit instance's start 
 
 **Also known as:** analyst price target, consensus price target, target upside, stale price targets.
 
+**References:**
+
+- source | FinancialModelingPrep, [Price Target Consensus](https://site.financialmodelingprep.com/developer/docs/stable/price-target-consensus){:target="_blank"} (price-target-consensus)
+- source | FinancialModelingPrep, [Price Target Summary](https://site.financialmodelingprep.com/developer/docs/stable/price-target-summary){:target="_blank"} (price-target-summary)
+- source | FinancialModelingPrep, [Price Target News](https://site.financialmodelingprep.com/developer/docs/stable/price-target-news){:target="_blank"} (price-target-news)
+- source | FinancialModelingPrep, [Stock Quote](https://site.financialmodelingprep.com/developer/docs/stable/quote){:target="_blank"} (quote)
+
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -2187,6 +2618,10 @@ Automatically filtered to this Toolkit instance's start and end date; the previo
 
 **Also known as:** price target changes, analyst target revisions, price target news.
 
+**References:**
+
+- source | FinancialModelingPrep, [Price Target News](https://site.financialmodelingprep.com/developer/docs/stable/price-target-news){:target="_blank"} (price-target-news)
+
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -2259,6 +2694,11 @@ Automatically filtered to this Toolkit instance's start and end date.
 
 **Also known as:** analyst consensus, buy/hold/sell ratings, recommendation trends.
 
+**References:**
+
+- paper | Barber, B., Lehavy, R., McNichols, M., and Trueman, B. (2001). "Can Investors Profit from the Prophets? Security Analyst Recommendations and Stock Returns." Journal of Finance, 56(2), 531-563.
+- source | FinancialModelingPrep, [Historical Stock Grades](https://site.financialmodelingprep.com/developer/docs/stable/historical-grades){:target="_blank"} (grades-historical)
+
 **Args:**
 
 - <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
@@ -2315,6 +2755,86 @@ Which returns:
 
 ---
 
+## get_analyst_consensus
+Get how many analysts recommend each company as a strong buy, buy, hold, sell or strong sell today, and the consensus of those recommendations.
+
+Next to the counts come the number of analysts, the share of them recommending a (strong) buy, the mean recommendation on the conventional scale from 1 (strong buy) to 5 (strong sell), as used by I/B/E/S and Zacks, and the consensus Financial Modeling Prep draws from the counts (such as "Buy"). Analysts' recommendations, and the changes in them, predict returns (Womack, 1996; Barber, Lehavy, McNichols and Trueman, 2001).
+
+The consensus is today's, whatever this Toolkit instance's dates; get_analyst_recommendations gives the counts per month.
+
+The formula is as follows:
+
+$$
+\text{Analysts} = \text{Strong Buy} + \text{Buy} + \text{Hold} + \text{Sell} + \text{Strong Sell}
+$$
+
+$$
+\text{Buy Share} = \frac{\text{Strong Buy} + \text{Buy}}{\text{Analysts}}
+$$
+
+$$
+\text{Mean Recommendation} = \frac{1 \cdot \text{Strong Buy} + 2 \cdot \text{Buy} + 3 \cdot \text{Hold} + 4 \cdot \text{Sell} + 5 \cdot \text{Strong Sell}}{\text{Analysts}}
+$$
+
+**Also known as:** analyst ratings, consensus rating, buy/hold/sell counts, street consensus.
+
+**References:**
+
+- paper | Barber, B., Lehavy, R., McNichols, M., and Trueman, B. (2001). "Can Investors Profit from the Prophets? Security Analyst Recommendations and Stock Returns." Journal of Finance, 56(2), 531-563.
+- source | FinancialModelingPrep, [Stock Grades Summary](https://site.financialmodelingprep.com/developer/docs/stable/grades-summary){:target="_blank"} (grades-consensus)
+
+**Args:**
+
+- <u>overwrite (bool):</u> Defines whether to overwrite the existing data. Defaults to False.
+- <u>rounding (int):</u> Defines the number of decimal places to round the data to. Defaults to None, which uses the
+rounding of the Toolkit (4 unless set otherwise).
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Strong Buy, Buy, Hold, Sell and Strong Sell counts, the number of Analysts, the Buy
+Share (a decimal), the Mean Recommendation and the Consensus (rows) per ticker (columns).
+
+**Notes:**
+
+The counts are those of the analysts covered by Financial Modeling Prep, so they can differ from other
+data providers' counts. A company without analyst coverage returns no data, which is logged; it is
+not removed from the Toolkit instance.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL", "NVDA", "MSFT"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2026-01-01",
+    end_date="2026-11-30",
+)
+
+toolkit.get_analyst_consensus()
+```
+
+Which returns:
+
+|                     | AAPL   | NVDA   | MSFT   |
+|:--------------------|:-------|:-------|:-------|
+| Strong Buy          | 1.0    | 2.0    | 0.0    |
+| Buy                 | 70.0   | 53.0   | 68.0   |
+| Hold                | 32.0   | 24.0   | 15.0   |
+| Sell                | 9.0    | 3.0    | 0.0    |
+| Strong Sell         | 0.0    | 0.0    | 0.0    |
+| Analysts            | 112.0  | 82.0   | 83.0   |
+| Buy Share           | 0.6339 | 0.6707 | 0.8193 |
+| Mean Recommendation | 2.4375 | 2.3415 | 2.1807 |
+| Consensus           | Buy    | Buy    | Buy    |
+
+---
+
 ## get_earnings_call_transcripts
 Obtain the earnings call transcripts of each company: the full text of the call, with management's prepared remarks followed by the questions of analysts and the answers.
 
@@ -2323,6 +2843,11 @@ Transcripts explain the numbers in the financial statements in management's own 
 A transcript is long (often 40,000 to 60,000 characters) and every quarter is a separate request. By default only the most recent transcript is retrieved. With a fiscal period (e.g. 2025Q4) the call of that fiscal quarter is retrieved, and beyond the latest every transcript between this Toolkit instance's start and end date. A fiscal period without a transcript is logged together with the most recent periods that do have one. Each transcript is cached on its own, since a published transcript does not change, so a quarter is only retrieved once.
 
 **Also known as:** earnings call, conference call transcript, earnings transcript.
+
+**References:**
+
+- source | FinancialModelingPrep, [Search Transcripts](https://site.financialmodelingprep.com/developer/docs/stable/search-transcripts){:target="_blank"} (earning-call-transcript)
+- source | FinancialModelingPrep, [Transcripts Dates By Symbol](https://site.financialmodelingprep.com/developer/docs/stable/transcripts-dates-by-symbol){:target="_blank"} (earning-call-transcript-dates)
 
 **Args:**
 
@@ -2384,6 +2909,11 @@ This is especially useful to understand why certain tickers might fluctuate more
 
 **Also known as:** listing details, instrument information, exchange and currency.
 
+**References:**
+
+- source | Yahoo Finance, [history metadata](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_history_metadata.html){:target="_blank"} (Ticker.get_history_metadata)
+- source | FinancialModelingPrep, [Company Profile Data](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"} (profile)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -2431,6 +2961,11 @@ With the default division by 100 the yields are returned as decimals (0.042 is 4
 A week, month, quarter or year holds the first (Open), highest, lowest and last (Close) yield of the period. The risk free rate the Performance, Risk and Models modules use for such a period is instead the average of the daily yields within it, which approximates what a holder earned over the period rather than where the yield happened to close at its end.
 
 **Also known as:** US Treasury yields, yield curve, treasury rates.
+
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -2515,6 +3050,11 @@ Important to note is that when an API key is included in the Toolkit initializat
 
 **Also known as:** currency exchange, FX rates, foreign exchange rates.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>period (str):</u> The interval at which the exchange rates should be returned. Options are: "daily"
@@ -2595,6 +3135,14 @@ With currency conversion, the statement is converted to the currency of the hist
 
 **Also known as:** assets, liabilities, shareholders equity, financial position.
 
+**References:**
+
+- paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
+- source | FinancialModelingPrep, [Balance Sheet Statement](https://site.financialmodelingprep.com/developer/docs/stable/balance-sheet-statement){:target="_blank"} (balance-sheet-statement)
+- source | Yahoo Finance, [balance sheet](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_balance_sheet.html){:target="_blank"} (Ticker.get_balance_sheet)
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>enforce_source (str &#124; None, optional):</u> Forces this specific call to use a given
@@ -2662,6 +3210,14 @@ As the income statement covers a period, trailing results are available for this
 With currency conversion, the statement is converted to the currency of the historical data at the average exchange rate of each period, as IAS 21.39-40 does for income and expenses. EPS and EPS Diluted are converted as well; share counts and ratios are not.
 
 **Also known as:** profit and loss, revenue, net income, earnings, P&L statement.
+
+**References:**
+
+- paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
+- source | FinancialModelingPrep, [Income Statement](https://site.financialmodelingprep.com/developer/docs/stable/income-statement){:target="_blank"} (income-statement)
+- source | Yahoo Finance, [income statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html){:target="_blank"} (Ticker.get_income_stmt)
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -2735,6 +3291,15 @@ As the cash flow statement covers a period, trailing results are available for t
 With currency conversion, the cash flows are converted to the currency of the historical data at the average exchange rate of each period (IAS 7.25), Cash End of Period at the closing rate of the period and Cash Beginning of Period at the closing rate of the period before, so it equals the Cash End of Period before it. Net Change in Cash is the change in the converted cash and Forex Changes on Cash holds the effect of the exchange rate changes on the cash held (IAS 7.28).
 
 **Also known as:** operating cash flow, investing activities, financing activities.
+
+**References:**
+
+- paper | International Accounting Standards Board. IAS 7 "Statement of Cash Flows", paragraphs 25-28. IFRS Foundation.
+- paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
+- source | FinancialModelingPrep, [Cash Flow Statement](https://site.financialmodelingprep.com/developer/docs/stable/cashflow-statement){:target="_blank"} (cash-flow-statement)
+- source | Yahoo Finance, [cash flow statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_cashflow.html){:target="_blank"} (Ticker.get_cashflow)
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -2810,6 +3375,15 @@ With currency conversion, the Toolkit uses the reported currency to convert the 
 Note that this also obtains the balance sheet statement at the same time given that it's the same API call. This is done to reduce the number of API calls to FinancialModelingPrep.
 
 **Also known as:** filing details, reporting metadata, reported currency.
+
+**References:**
+
+- source | FinancialModelingPrep, [Balance Sheet Statement](https://site.financialmodelingprep.com/developer/docs/stable/balance-sheet-statement){:target="_blank"} (balance-sheet-statement)
+- source | FinancialModelingPrep, [Income Statement](https://site.financialmodelingprep.com/developer/docs/stable/income-statement){:target="_blank"} (income-statement)
+- source | FinancialModelingPrep, [Cash Flow Statement](https://site.financialmodelingprep.com/developer/docs/stable/cashflow-statement){:target="_blank"} (cash-flow-statement)
+- source | Yahoo Finance, [balance sheet](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_balance_sheet.html){:target="_blank"} (Ticker.get_balance_sheet)
+- source | Yahoo Finance, [income statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html){:target="_blank"} (Ticker.get_income_stmt)
+- source | Yahoo Finance, [cash flow statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_cashflow.html){:target="_blank"} (Ticker.get_cashflow)
 
 **Args:**
 

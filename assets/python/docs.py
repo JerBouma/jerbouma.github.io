@@ -1498,8 +1498,9 @@ def _dedent_block(text: str) -> str:
     return "\n".join(dedented).strip("\n")
 
 
-_RE_REF_LEAD = re.compile(r"^(For more information[^:]*:|References:|Referenced against:|Shares similar logic:)$")
-_REF_RELATIONS = {"Referenced against:": "Referenced against", "Shares similar logic:": "Shares similar logic as"}
+_RE_REF_LEAD = re.compile(r"^(For more information[^:]*:|References:|Referenced against:|Shares similar logic:|Data source:)$")
+_REF_RELATIONS = {"Referenced against:": "Referenced against", "Shares similar logic:": "Shares similar logic as",
+                  "Data source:": "Data source"}
 
 
 def _extract_references(text: str) -> tuple[str, list[tuple[str, str]]]:
@@ -1555,8 +1556,17 @@ def _references_block(refs: list[tuple[str, str]]) -> str:
     out = []
     for relation, item in refs:
         item = item.replace("—", "-")
+        source = re.match(r"^(.+?), (.+?)(?: \(([^()]+)\))?:? (https?://\S+)$", item) if relation == "Data source" else None
         match = re.match(r"^(.+?), (.+): (https?://\S+)$", item)
-        if relation and match:
+        if relation == "Data source":
+            if source:
+                publisher, series, code, url = source.groups()
+                url, _ = _trim_url(url)
+                code = f" ({_escape_pipes(code)})" if code else ""
+                out.append(f'- source | {_escape_pipes(publisher)}, [{_escape_pipes(series)}]({url}){{:target="_blank"}}{code}')
+            else:
+                out.append(f"- source | {_linkify(_escape_pipes(item))}")
+        elif relation and match:
             library, functions, url = match.groups()
             url, _ = _trim_url(url)
             name, _, qualifier = functions.partition(" (")
@@ -1835,8 +1845,8 @@ PAGES = [
         "location": "_pages/financetoolkit/documentation/docs.md",
         "header": f"""---
 title: Documentation
-excerpt: This the documentation of the FinanceToolkit. This is an open-source toolkit in which 1100+ financial methods are written down in the most simplistic way allowing for complete transparency of the calculation method.
-description: This the documentation of the FinanceToolkit. This is an open-source toolkit in which 1100+ financial methods are written down in the most simplistic way allowing for complete transparency of the calculation method.
+excerpt: This the documentation of the FinanceToolkit. This is an open-source toolkit in which 1400+ financial methods are written down in the most simplistic way allowing for complete transparency of the calculation method.
+description: This the documentation of the FinanceToolkit. This is an open-source toolkit in which 1400+ financial methods are written down in the most simplistic way allowing for complete transparency of the calculation method.
 author_profile: false
 permalink: /projects/financetoolkit/docs
 classes: wide-sidebar
@@ -1847,7 +1857,7 @@ sidebar:
     nav: "financetoolkit-docs"
 ---
 
-These pages document the Finance Toolkit, an open-source toolkit in which all relevant financial methods (1100+) are written down in the most simplistic way allowing for complete transparency of the calculation method. Each class has an introduction page like this one, and the sidebar leads to a page for every function that shows how to use it through the [Finance Toolkit MCP](/projects/financetoolkit/mcp) in an AI assistant and in Python. The [Playground](/projects/mcp-chat?server=ft) shows what that looks like in an assistant, with saved answers to hundreds of example prompts. The Python examples are also embedded in the code. For simplicity sake, only the controller modules are included here given that the models themselves should be relatively straightforward. Make sure to also have a look at the [Getting Started](#getting-started) section below and the one that opens every module page.
+These pages document the Finance Toolkit, an open-source toolkit in which all relevant financial methods (1400+) are written down in the most simplistic way allowing for complete transparency of the calculation method. Each class has an introduction page like this one, and the sidebar leads to a page for every function that shows how to use it through the [Finance Toolkit MCP](/projects/financetoolkit/mcp) in an AI assistant and in Python. The [Playground](/projects/mcp-chat?server=ft) shows what that looks like in an assistant, with saved answers to hundreds of example prompts. The Python examples are also embedded in the code. For simplicity sake, only the controller modules are included here given that the models themselves should be relatively straightforward. Make sure to also have a look at the [Getting Started](#getting-started) section below and the one that opens every module page.
 
 The Toolkit Module is a collection of functions that collect and parse data, including historical data, fundamental data (balance, income and cash flow statements) and metrics from Financial Modeling Prep such as enterprise values, company profiles and more. From this module you can access all related sub-modules.
 

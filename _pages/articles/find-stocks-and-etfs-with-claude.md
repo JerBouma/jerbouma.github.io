@@ -37,7 +37,7 @@ It pairs well with the [Finance Toolkit MCP server](/projects/financetoolkit/mcp
 <div class="ca-strip">
   <div><strong>2 connectors</strong><span>one to find, one to analyze, in the same conversation</span></div>
   <div><strong>300,000+</strong><span>stocks, ETFs, indices, currencies and cryptos to search</span></div>
-  <div><strong>1100+</strong><span>financial methods to run on what you find</span></div>
+  <div><strong>1400+</strong><span>financial methods to run on what you find</span></div>
   <div><strong>Free</strong><span>hosted servers, open-source code</span></div>
 </div>
 
@@ -98,7 +98,7 @@ Below are six real questions, answered through both servers on October 12, 2026,
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Find Europe's mid and small-cap drinks makers. Which one is the best business? Compare their return on equity and what drives it, their debt, their valuation and how the shares did since 2021.</p></div>
 <div class="mcp-show__meta"><span><b>12</b> companies found</span><span><b>8</b> tool calls</span><span><b>2</b> servers</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>equities</code><span>Finance Database: industry Beverages, Mid and Small Cap, European countries, primary listings</span></li><li><code>profitability</code><span>Return on equity, operating margin and net margin, fiscal 2025</span></li><li><code>efficiency</code><span>Asset turnover, fiscal 2025</span></li><li><code>models</code><span>DuPont analysis: the equity multiplier (assets per unit of equity)</span></li><li><code>solvency</code><span>Net debt to EBITDA, fiscal 2025</span></li><li><code>valuation</code><span>EV/EBITDA, fiscal 2025</span></li><li><code>performance</code><span>Total return since January 2021, dividends included</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
+<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> The steps behind the answer</summary><ol><li><code>equities</code><span>Finance Database: industry Beverages, Mid and Small Cap, European countries, primary listings</span></li><li><code>profitability</code><span>Return on equity, operating margin and net margin, fiscal 2025</span></li><li><code>efficiency</code><span>Asset turnover, fiscal 2025</span></li><li><code>quality_models</code><span>DuPont analysis: the equity multiplier (assets per unit of equity)</span></li><li><code>solvency</code><span>Net debt to EBITDA, fiscal 2025</span></li><li><code>valuation</code><span>EV/EBITDA, fiscal 2025</span></li><li><code>performance</code><span>Total return since January 2021, dividends included</span></li><li><code>risk</code><span>Maximum drawdown since January 2021</span></li></ol></details>
 
 <div class="mcp-show__grid">
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="fdb-drinks-roe" src="/assets/data/article-charts.json" label="Return on equity of Europe's mid and small-cap drinks makers and its three drivers" %}</div>

@@ -37,17 +37,21 @@ Every line of the fund is kept, also those that are not a security: Security is 
 
 Every fund lists its holdings largest first (with merge_share_classes, a merged issuer moves to the place of its combined weight). Cumulative Weight is the running sum of the weights from the fund's largest holding down to this one, over all of the fund's lines and before the limit, so it stays the same for a negative limit (the smallest holdings). The weight of the smallest holdings follows from it: the n smallest weigh the fund's total weight (the Cumulative Weight of its smallest holding, about 1) minus the Cumulative Weight of the holding just above them. That says, for example, how many of the smallest holdings weigh as much as the largest one.
 
-The formula is as follows:
+The formula is as follows, with the N lines of a fund ranked from the largest (1) to the smallest (N) and Smallest Weight_n the weight of the n smallest:
 
 $$
-\text{Cumulative Weight}\; i = \sum \;\text{Weight}\; j \;\text{over the holdings}\; j \;\text{at least as large as holding}\; i
+\text{Cumulative Weight}_{i} = \operatorname{sum}(j = 1 \ldots i,\; \text{Weight}_{j})
 $$
 
 $$
-\text{Weight of the}\; n \;\text{smallest} = \text{Total Weight} - \text{Cumulative Weight of the} \;(n + 1) \;\text{th smallest}
+\text{Smallest Weight}_{n} = \text{Total Weight} - \text{Cumulative}\; \text{Weight}_{N-n}
 $$
 
 **Also known as:** fund holdings, ETF constituents, fund portfolio.
+
+**References:**
+
+- source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
 
 **Args:**
 
@@ -106,6 +110,65 @@ Which returns:
 
 ---
 
+## get_holders
+Get the ETFs and funds that hold each ticker: the shares and market value each holds and how much of it the ticker makes up, the most shares first. It is the reverse of get_holdings.
+
+This shows how much of a company is held through index and other exchange traded funds, and so how much of its trading follows their flows rather than news about the company itself: stocks held more by ETFs are more volatile (Ben-David, Franzoni and Moussawi, 2018, "Do ETFs Increase Volatility?").
+
+The tickers are the holdings here (companies, or funds held by other funds), not the funds: a ticker that no ETF or fund holds returns no data, which is logged. They are not removed from the Toolkit instance.
+
+The holders are those of the latest holdings Financial Modeling Prep publishes, whatever the Toolkit's dates.
+
+**Also known as:** ETF holders, ETF exposure, ETF ownership, which ETFs hold a stock, reverse ETF lookup.
+
+**References:**
+
+- paper | Ben-David, I., Franzoni, F. and Moussawi, R. (2018). "Do ETFs Increase Volatility?" The Journal of Finance, 73(6), 2471-2535.
+- source | FinancialModelingPrep, [ETF Asset Exposure](https://site.financialmodelingprep.com/developer/docs/stable/etf-asset-exposure){:target="_blank"} (etf/asset-exposure)
+
+**Args:**
+
+- <u>overwrite (bool, optional):</u> Whether to retrieve the holders again. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the shares, weights and market values
+to. Defaults to None, which uses the rounding of the Toolkit.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame &#124; None: The holders per ticker, indexed by fund with the most Shares first (only by fund for
+a single ticker), with the Shares the fund holds, the Weight of the ticker in the fund (a decimal) and
+the Market Value of the position in the fund's own currency. None without an API key.
+
+**As an example:**
+
+```python
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(
+    ["AAPL"],
+    api_key="FINANCIAL_MODELING_PREP_KEY",
+    start_date="2026-01-01",
+    end_date="2026-11-30",
+)
+
+toolkit.etf.get_holders().head()
+```
+
+Which returns:
+
+| Fund      |      Shares |   Weight |   Market Value |
+|:----------|------------:|---------:|---------------:|
+| 189400.KS | 5.05495e+13 |   0.0503 |    3.71057e+08 |
+| VOO       | 3.87821e+08 |   0.0769 |    1.33655e+11 |
+| VFINX     | 3.87821e+08 |   0.0769 |    1.33655e+11 |
+| VFIAX     | 3.87821e+08 |   0.0769 |    1.33655e+11 |
+| VFFSX     | 3.87821e+08 |   0.0769 |    1.33655e+11 |
+
+---
+
 ## get_information
 Get everything Financial Modeling Prep publishes about every fund.
 
@@ -114,6 +177,10 @@ Get everything Financial Modeling Prep publishes about every fund: its name, ide
 Tickers that are not an ETF or fund return no data. They are not removed from the Toolkit instance.
 
 **Also known as:** fund profile, ETF profile, fund information.
+
+**References:**
+
+- source | FinancialModelingPrep, [ETF & Mutual Fund Information](https://site.financialmodelingprep.com/developer/docs/stable/information){:target="_blank"} (etf/info)
 
 **Args:**
 
@@ -175,6 +242,10 @@ Tickers that are not an ETF or fund return no data, which is logged. They are no
 
 **Also known as:** country allocation, geographic exposure, country exposure.
 
+**References:**
+
+- source | FinancialModelingPrep, [ETF & Fund Country Allocation](https://site.financialmodelingprep.com/developer/docs/stable/country-weighting){:target="_blank"} (etf/country-weightings)
+
 **Args:**
 
 - <u>overwrite (bool, optional):</u> Whether to retrieve the weightings again. Defaults to
@@ -224,6 +295,10 @@ This shows whether a fund that looks broad is in fact concentrated in a few sect
 Tickers that are not an ETF or fund return no data, which is logged. They are not removed from the Toolkit instance.
 
 **Also known as:** sector allocation, sector exposure, sector breakdown.
+
+**References:**
+
+- source | FinancialModelingPrep, [ETF Sector Weighting](https://site.financialmodelingprep.com/developer/docs/stable/sector-weighting){:target="_blank"} (etf/sector-weightings)
 
 **Args:**
 
@@ -279,6 +354,14 @@ Get the profile of every fund: who issues it, what it holds, what it costs and h
 Get the profile of every fund: its name, issuer, asset class, domicile, inception date, expense ratio, assets under management, net asset value (NAV), latest price and the premium or discount of that price to the NAV, the number of holdings and the average daily volume and dollar volume (in US dollars, at the exchange rate of every day for a fund listed in another currency). The expense ratio is what holding the fund costs every year; a premium means buying it costs more than the holdings are worth, which happens in stress for funds of less liquid assets such as bonds. The NAV is the latest Financial Modeling Prep publishes and the NAV Date the New York close it was struck at (the last 16:00 close before its update), so the premium compares the close on the NAV Date with the NAV (SEC Rule 6c-11), not the latest Price. It is empty without a close within three days before the NAV Date (an end date in the past), when the NAV is in another currency than the listing (a close in pence, GBp or GBX, is compared in pounds) and, with a logged warning, when it exceeds 50% either way, which is a data error rather than a price. Including a stale NAV, the premium is given however old the NAV is: it compares the NAV with the last close on or before the NAV Date, or with the latest close when the prices end before the NAV Date or the NAV has no date. A NAV days older than the close then mostly shows how the market moved since, not what the fund trades at.
 
 **Also known as:** ETF profile, expense ratio, assets under management, premium discount.
+
+**References:**
+
+- source | FinancialModelingPrep, [ETF & Mutual Fund Information](https://site.financialmodelingprep.com/developer/docs/stable/information){:target="_blank"} (etf/info)
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 
@@ -347,6 +430,14 @@ A fund listed in another currency than the Benchmark (a London listing of an S&P
 
 **Also known as:** tracking difference, tracking error, index tracking.
 
+**References:**
+
+- paper | Roll, R. (1992). "A Mean/Variance Analysis of Tracking Error." The Journal of Portfolio Management, 18(4), 13-22.
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>period (str, optional):</u> The return frequency. Options are: "daily" (daily returns), "weekly"
@@ -405,15 +496,21 @@ The holdings are the latest Financial Modeling Prep publishes, whatever the Tool
 
 **Also known as:** fund concentration, top 10 weight, Herfindahl index, effective number of holdings.
 
-The formula for the Herfindahl-Hirschman index is as follows:
+The formula for the Herfindahl-Hirschman index is as follows, with $$w_{i}$$ the weight of each of the N holdings:
 
 $$
-\text{Herfindahl-Hirschman Index} = \sum\left(\frac{w}{\sum w}\right)^{2},\;\; \text{with } w \text{ the weight of every holding}
+\text{Herfindahl Hirschman Index} = \operatorname{sum}\left(i = 1 \ldots N,\; \left(\frac{w_{i}}{\operatorname{sum}(j = 1 \ldots N,\; w_{j})}\right)^{2}\right)
 $$
 
 $$
-\text{Effective Number of Holdings} = \frac{1}{\text{Herfindahl-Hirschman Index}}
+\text{Effective Number of Holdings} = \frac{1}{\text{Herfindahl Hirschman Index}}
 $$
+
+**References:**
+
+- paper | Hirschman, A.O. (1964). "The Paternity of an Index." The American Economic Review, 54(5), 761.
+- paper | Laakso, M. and Taagepera, R. (1979). "'Effective' Number of Parties: A Measure with Application to West Europe." Comparative Political Studies, 12(1), 3-27.
+- source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
 
 **Args:**
 
@@ -470,6 +567,11 @@ The holdings are the latest Financial Modeling Prep publishes, whatever the Tool
 
 **Also known as:** ETF overlap, portfolio overlap, holdings overlap.
 
+**References:**
+
+- paper | Cremers, K.J.M., & Petajisto, A. (2009). "How Active Is Your Fund Manager? A New Measure That Predicts Performance." Review of Financial Studies, 22(9), 3329-3365.
+- source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
+
 **Args:**
 
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
@@ -511,10 +613,10 @@ Against an index fund it shows how far a fund departs from the index: an active 
 
 **Also known as:** active share, portfolio difference, deviation from the benchmark.
 
-The formula is as follows:
+The formula is as follows, over the N holdings of either fund:
 
 $$
-\text{Active Share} = \frac{1}{2} \cdot \sum(\left|\text{Weight Fund}\; i - \text{Weight Other Fund}\; i\right|)
+\text{Active Share} = \frac{1}{2} \cdot \operatorname{sum}(i = 1 \ldots N,\; \operatorname{abs}(\text{Weight Fund}_{i} - \text{Weight Other Fund}_{i}))
 $$
 
 **References:**
@@ -575,6 +677,12 @@ Value every fund through its holdings: the price-to-earnings, price-to-book, pri
 The ratios are the trailing twelve month ratios Financial Modeling Prep calculates for every holding.
 
 **Also known as:** look-through valuation, fund P/E, weighted average P/E, portfolio valuation.
+
+**References:**
+
+- paper | Baker, M. and Ruback, R.S. (1999). "Estimating Industry Multiples." Working paper, Harvard University.
+- source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
+- source | FinancialModelingPrep, [Financial Ratios TTM](https://site.financialmodelingprep.com/developer/docs/stable/metrics-ratios-ttm){:target="_blank"} (ratios-ttm)
 
 **Args:**
 
@@ -678,6 +786,15 @@ A fund publishes only its current holdings, so the weights are those of the clos
 
 **Also known as:** contribution to return, index contribution, attribution of an index move, points contribution, sector contribution.
 
+**References:**
+
+- paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
+- source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
+
 **Args:**
 
 - <u>group_by (str, optional):</u> What the contribution is given for. Options are: "holding" (every
@@ -753,6 +870,15 @@ Calculate the return a fund would have had without some of its holdings or secto
 The contributions come from get_contribution: weights rolled back from the fund's current holdings to the start of the period, price returns from the close before the start date to the close on the end date. The same caveats apply: the longer the period, the more the rolled back weights drift from the fund's actual weights. Only the priced holdings count: what get_contribution puts in the Remainder (cash, holdings without a price and that drift) would otherwise all fall on the holdings that remain and, once most of the fund is excluded, dominate their return. The Priced Holdings Return, the same calculation without excluding anything, is therefore the like-for-like comparison; for a stock index fund it is close to the fund's own Return.
 
 **Also known as:** index ex technology, equal footing return, return without the largest holdings, ex-sector return.
+
+**References:**
+
+- paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
+- source | FinancialModelingPrep, [ETF & Fund Holdings](https://site.financialmodelingprep.com/developer/docs/stable/holdings){:target="_blank"} (etf/holdings)
+- source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
+- source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
 **Args:**
 

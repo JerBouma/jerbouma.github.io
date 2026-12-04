@@ -1,13 +1,13 @@
 get_arch_lm_test:
   question: Did the daily returns of Bitcoin, the S&P 500 and the euro against the dollar show volatility clustering from 2021 to 2025, according to the ARCH-LM test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: BTCUSD,^GSPC,EURUSD
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_jarque_bera_test:
   question: Were the monthly returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF (TLT) normally distributed from 2021 to 2025, according to the Jarque-Bera test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: ^GSPC,BTCUSD,TLT
     start_date: "2021-01-01"
@@ -15,35 +15,35 @@ get_jarque_bera_test:
     period: monthly
 get_ljung_box_test:
   question: Were the daily returns of Walmart, Costco and Target autocorrelated up to ten lags from 2021 to 2025, according to the Ljung-Box test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: WMT,COST,TGT
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_variance_ratio_test:
   question: Did the energy, financials and technology sector ETFs (XLE, XLF and XLK) follow a random walk from 2021 to 2025, according to the variance ratio test on their daily returns?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: XLE,XLF,XLK
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_cusum_test:
   question: Was the mean daily return of Boeing and Airbus stable from 2021 to 2025, according to the CUSUM test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: BA,AIR.PA
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_kpss_test:
   question: Were the S&P 500 and the Nikkei 225 stationary from 2021 to 2025, according to the KPSS test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: ^GSPC,^N225
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_engle_granger_cointegration:
   question: Were the share prices of Coca-Cola and PepsiCo cointegrated from 2021 to 2025, according to the Engle-Granger test at the 5% level?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: KO,PEP
     start_date: "2021-01-01"
@@ -51,21 +51,21 @@ get_engle_granger_cointegration:
     show_columns: Engle-Granger Statistic,P-Value,Critical Value 5%,Cointegrated (5%)
 get_johansen_cointegration:
   question: Were the share prices of Visa and Mastercard cointegrated from 2021 to 2025, according to the Johansen trace test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: V,MA
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_granger_causality:
   question: Did the daily returns of WTI crude oil help predict those of the Energy Select Sector SPDR (XLE) from 2021 to 2025, or the other way around?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: CLUSD,XLE
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_diebold_mariano_test:
   question: Did an EWMA volatility forecast beat a rolling-window forecast for ExxonMobil, Chevron, Shell and BP from 2021 to 2025, according to the Diebold-Mariano test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: XOM,CVX,SHEL,BP
     start_date: "2021-01-01"
@@ -115,14 +115,14 @@ get_fama_macbeth_regression:
     period: monthly
 get_two_sample_t_test:
   question: Were the mean daily returns of Microsoft, Oracle and SAP different from each other from 2021 to 2025?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: MSFT,ORCL,SAP
     start_date: "2021-01-01"
     end_date: "2025-12-31"
 get_f_test:
   question: Did adding the S&P 500 to a regression of Apple's weekly returns on Microsoft's improve the fit from 2021 to 2025, according to an F-test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: AAPL,MSFT
     start_date: "2021-01-01"
@@ -133,7 +133,7 @@ get_f_test:
     period: weekly
 get_likelihood_ratio_test:
   question: Did adding the S&P 500 to a regression of Apple's weekly returns on Microsoft's improve the fit from 2021 to 2025, according to a likelihood ratio test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: AAPL,MSFT
     start_date: "2021-01-01"
@@ -144,7 +144,7 @@ get_likelihood_ratio_test:
     period: weekly
 get_hausman_wu_test:
   question: Were Nvidia's daily returns endogenous in a regression of Super Micro Computer's returns in 2025, with TSMC as the instrument?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: SMCI,NVDA,TSM
     start_date: "2025-01-01"
@@ -154,7 +154,7 @@ get_hausman_wu_test:
     instrument_tickers: TSM
 get_durbin_watson_test:
   question: Did a regression of Home Depot's daily returns on Lowe's have autocorrelated residuals in 2025, according to Durbin-Watson?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: HD,LOW
     start_date: "2025-01-01"
@@ -168,14 +168,14 @@ get_vif:
     end_date: "2025-12-31"
 get_ramsey_reset_test:
   question: Was a regression of Nike's daily returns on Adidas' well specified in 2025, according to the Ramsey RESET test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: NKE,ADS.DE
     start_date: "2025-01-01"
     end_date: "2025-12-31"
 get_chow_test:
   question: Did the relationship between Nvidia's daily returns and the S&P 500 break on 30 November 2022, the launch of ChatGPT, measured from 2021 to 2025?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: NVDA
     start_date: "2021-01-01"
@@ -194,7 +194,7 @@ get_iv_2sls:
     instrument_tickers: TSM
 get_difference_in_differences:
   question: Did Nvidia's monthly returns rise relative to Intel's after 1 June 2023, measured from 2021 to 2025?
-  tool: econometrics
+  tool: causal_inference
   arguments:
     tickers: NVDA,INTC
     start_date: "2021-01-01"
@@ -205,7 +205,7 @@ get_difference_in_differences:
     period: monthly
 get_regression_discontinuity:
   question: Did Coinbase's daily return jump at the point where Bitcoin's daily return turned positive, from 2022 to 2025?
-  tool: econometrics
+  tool: causal_inference
   arguments:
     tickers: COIN,BTCUSD
     start_date: "2022-01-01"
@@ -215,7 +215,7 @@ get_regression_discontinuity:
     cutoff: 0
 get_propensity_score_matching:
   question: On days the United States Oil Fund (USO) rose more than 2%, how much more did ExxonMobil return than on comparable days with the same S&P 500 move, from 2021 to 2025?
-  tool: econometrics
+  tool: causal_inference
   arguments:
     tickers: XOM,USO
     start_date: "2021-01-01"
@@ -226,7 +226,7 @@ get_propensity_score_matching:
     treatment_threshold: 0.02
 get_synthetic_control:
   question: Did Boeing's daily returns change from 8 January 2024, the 737 MAX 9 grounding, compared with a synthetic Boeing built from Airbus, Lockheed Martin, General Dynamics, RTX and Northrop Grumman (2023 to 2024)?
-  tool: econometrics
+  tool: causal_inference
   arguments:
     tickers: BA,AIR.PA,LMT,GD,RTX,NOC
     start_date: "2023-01-01"
@@ -251,7 +251,7 @@ get_random_effects:
     independent_tickers: Benchmark
 get_hausman_test:
   question: Should a weekly panel of Apple, Microsoft and Amazon returns on trading volume from 2021 to 2025 use fixed or random effects, according to the Hausman test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: AAPL,MSFT,AMZN
     start_date: "2021-01-01"
@@ -313,7 +313,7 @@ get_out_of_sample_validation:
     q: 1
 get_event_study:
   question: What was Nvidia's cumulative abnormal return around its earnings release on 25 May 2023?
-  tool: econometrics
+  tool: causal_inference
   arguments:
     tickers: NVDA
     start_date: "2022-01-01"
@@ -329,7 +329,7 @@ get_markov_regime_switching:
     period: weekly
 get_structural_breaks:
   question: At which dates did the mean of yearly US inflation shift from 1960 to 2025, allowing for up to three breaks?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     series: macroeconomics:get_inflation_rate:United States
     start_date: "1960-01-01"
@@ -362,7 +362,7 @@ get_pairs_trading:
     rolling: 60
 get_wald_test:
   question: Are the coefficients on Microsoft and the S&P 500 jointly zero in a regression of Apple's weekly returns from 2021 to 2025, according to a Wald test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: AAPL,MSFT
     start_date: "2021-01-01"
@@ -406,7 +406,7 @@ get_binary_choice_regression:
     include_benchmark: true
 get_bubble_episodes:
   question: When did the weekly share prices of Nvidia and Coca-Cola go through explosive, bubble-like episodes from 2016 to 2025?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: NVDA,KO
     start_date: "2016-01-01"
@@ -414,7 +414,7 @@ get_bubble_episodes:
     period: weekly
 get_bubble_test:
   question: Did the weekly share prices of Nvidia and Coca-Cola show a bubble from 2016 to 2025, according to the GSADF test of Phillips, Shi and Yu?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: NVDA,KO
     start_date: "2016-01-01"
@@ -422,7 +422,7 @@ get_bubble_test:
     period: weekly
 get_change_points:
   question: When did the volatility of the monthly returns of the Invesco QQQ and iShares 20+ Year Treasury Bond (TLT) ETFs shift from 2016 to 2025?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: QQQ,TLT
     start_date: "2016-01-01"
@@ -431,7 +431,7 @@ get_change_points:
     cost: variance
 get_chow_dickey_fuller_test:
   question: Did the share prices of Nvidia and Coca-Cola switch from a random walk to explosive growth at some date from 2016 to 2025, according to the Chow-type Dickey-Fuller test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: NVDA,KO
     start_date: "2016-01-01"
@@ -447,7 +447,7 @@ get_correlation:
     limit: -5
 get_directional_accuracy_test:
   question: Did a 12-month momentum signal predict the direction of the monthly returns of the Invesco QQQ, iShares 20+ Year Treasury Bond (TLT), SPDR Gold Shares (GLD) and United States Oil Fund (USO) ETFs from 2010 to 2025, according to the Pesaran-Timmermann test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: QQQ,TLT,GLD,USO
     start_date: "2010-01-01"
@@ -474,7 +474,7 @@ get_forecast_error:
     include_benchmark: true
 get_gmm_moment_test:
   question: Did a GARCH model with Student-t errors capture the mean, variance, skewness and kurtosis of the daily returns of the S&P 500 and SPDR Gold Shares (GLD) from 2016 to 2025, according to the GMM moment test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: ^GSPC,GLD
     start_date: "2016-01-01"
@@ -482,7 +482,7 @@ get_gmm_moment_test:
     distribution: t
 get_heteroskedasticity_test:
   question: Was the residual variance of a regression of Caterpillar's daily returns on Deere's constant in 2025, according to the Breusch-Pagan test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: CAT,DE
     start_date: "2025-01-01"
@@ -529,14 +529,14 @@ get_minimum_fractional_difference:
     end_date: "2025-12-31"
 get_model_confidence_set:
   question: Which of the EWMA, rolling, GARCH and GJR-GARCH volatility models belong to the 90% model confidence set of the Invesco QQQ and iShares 20+ Year Treasury Bond (TLT) ETFs from 2019 to 2025?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: QQQ,TLT
     start_date: "2019-01-01"
     end_date: "2025-12-31"
 get_nyblom_test:
   question: Were the GARCH parameters of the daily returns of the S&P 500 and SPDR Gold Shares (GLD) stable from 2016 to 2025, according to the Nyblom test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: ^GSPC,GLD
     start_date: "2016-01-01"
@@ -550,7 +550,7 @@ get_optimal_trading_rule:
     end_date: "2025-12-31"
 get_pearson_goodness_of_fit_test:
   question: Did a GARCH model with Student-t errors fit the distribution of the daily returns of the S&P 500 and SPDR Gold Shares (GLD) from 2016 to 2025, according to Pearson's goodness-of-fit test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: ^GSPC,GLD
     start_date: "2016-01-01"
@@ -576,7 +576,7 @@ get_percentile:
     limit: -5
 get_sign_bias_test:
   question: Did good and bad news move the volatility of the S&P 500 and SPDR Gold Shares (GLD) differently than a GARCH model allows from 2016 to 2025, according to the Engle-Ng sign bias test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: ^GSPC,GLD
     start_date: "2016-01-01"
@@ -601,7 +601,7 @@ get_standard_error:
     limit: -5
 get_unit_root_test:
   question: Did the euro, the yen and the pound against the dollar have a unit root from 2021 to 2025, according to the augmented Dickey-Fuller test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: EURUSD,USDJPY,GBPUSD
     start_date: "2021-01-01"
@@ -617,14 +617,14 @@ get_z_score:
     limit: -5
 get_berkowitz_test:
   question: Did the one-day-ahead return distributions of a GARCH model match what happened to the Invesco QQQ Trust, the iShares 20+ Year Treasury Bond ETF (TLT) and SPDR Gold Shares (GLD) from 2019 to 2025, according to the Berkowitz test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: QQQ,TLT,GLD
     start_date: "2019-01-01"
     end_date: "2025-12-31"
 get_hong_li_test:
   question: Did the one-day-ahead return densities of a GARCH model have the right shape and dependence for the Invesco QQQ Trust, the iShares 20+ Year Treasury Bond ETF (TLT) and SPDR Gold Shares (GLD) from 2019 to 2025, according to the Hong-Li test?
-  tool: econometrics
+  tool: statistical_tests
   arguments:
     tickers: QQQ,TLT,GLD
     start_date: "2019-01-01"

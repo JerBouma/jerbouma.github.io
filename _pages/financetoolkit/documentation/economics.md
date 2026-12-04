@@ -39,6 +39,10 @@ An indicator above 100 signals a boost in the consumers’ confidence towards th
 
 **Also known as:** consumer sentiment, spending outlook.
 
+**References:**
+
+- source | OECD, [Consumer confidence indicator](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_CLI, CCICP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -47,8 +51,10 @@ An indicator above 100 signals a boost in the consumers’ confidence towards th
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -100,6 +106,10 @@ Numbers above 100 suggest an increased confidence in near future business perfor
 
 **Also known as:** BCI, business sentiment.
 
+**References:**
+
+- source | OECD, [Business confidence indicator](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_CLI, BCICP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -108,8 +118,10 @@ Numbers above 100 suggest an increased confidence in near future business perfor
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -163,6 +175,10 @@ The CLI is read for its direction and turning points rather than its level: a re
 
 **Also known as:** CLI, leading economic indicator.
 
+**References:**
+
+- source | OECD, [Composite leading indicator](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_CLI, LI)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -171,8 +187,10 @@ The CLI is read for its direction and turning points rather than its level: a re
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -228,6 +246,10 @@ This is an index based on 2015 = 100.
 
 **Also known as:** stock market index, equity index, market performance.
 
+**References:**
+
+- source | OECD, [Share prices](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, SHARE)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -239,8 +261,10 @@ the Economics class was initialized with quarterly=True and monthly otherwise.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -294,10 +318,10 @@ Retail Sales measures nominal spending at retail and food-service establishments
 
 The series is monthly, in millions of US dollars, seasonally adjusted, and covers retail trade and food services. It is nominal, so its growth mixes volume and price changes together. Adjusted for inflation, the sales are deflated by the US Consumer Price Index for All Urban Consumers, all items, of the same month (see get_consumer_price_index), in the money of its latest month, so their growth is the real change: the change in volume. The growth is taken of the deflated level, so the real growth equals (1 + nominal growth) / (1 + CPI growth) - 1 over the same months. The index is not seasonally adjusted, so the real change is best read over 12 months (a lag of 12), and a month without a published index, such as October 2025 or a month whose index is not released yet, has no real value.
 
-The formula is as follows:
+The formula is as follows, with CPI_Latest the index of the latest month:
 
 $$
-\text{Real Retail Sales} \;(t) = \frac{\text{Retail Sales} \;(t) \cdot \text{CPI} \;(\text{latest month})}{\text{CPI} \;(t)}
+\text{Real Retail Sales} = \frac{\text{Retail Sales} \cdot \text{CPI}_{\text{Latest}}}{\text{CPI}}
 $$
 
 Without a FRED API key the data comes from the Census Bureau directly, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
@@ -306,11 +330,19 @@ Without a FRED API key the data comes from the Census Bureau directly, which giv
 
 **Also known as:** retail trade, consumer spending (proxy).
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Advance Retail Sales: Retail Trade and Food Services](https://fred.stlouisfed.org/series/RSAFS){:target="_blank"} (RSAFS)
+- source | U.S. Census Bureau, [Advance Monthly Retail Trade and Food Services](https://www.census.gov/retail/marts/www/adv44X72.txt){:target="_blank"} (adv44X72)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0)
+- source | Bank for International Settlements, [Consumer prices, United States](https://data.bis.org/topics/CPI){:target="_blank"} (WS_LONG_CPI)
+
 **Args:**
 
 - <u>inflation_adjusted (bool, optional):</u> Whether to return the sales deflated by the US
 consumer price index (real sales, in the money of the index's latest month)
-instead of the nominal sales. Defaults to False.
+instead of the nominal sales; not available with point_in_time, as the latest
+month's prices were not known before. Defaults to False.
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
 moving average). Defaults to None.
 - <u>trailing (int, optional):</u> The trailing window size to use for summing the data over
@@ -318,8 +350,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -374,6 +408,11 @@ Without a FRED API key the data comes from the Federal Reserve's G.17 release di
 
 **Also known as:** IP index, industrial output.
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Industrial Production: Total Index](https://fred.stlouisfed.org/series/INDPRO){:target="_blank"} (INDPRO)
+- source | Federal Reserve Board, [G.17 Industrial Production, total index](https://www.federalreserve.gov/releases/g17/Current/ipdisk/ip_sa.txt){:target="_blank"} (B50001)
+
 **Args:**
 
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
@@ -383,8 +422,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -448,6 +489,11 @@ See definitions: [https://www.federalreserve.gov/releases/g17/About.htm](https:/
 
 **Also known as:** capacity utilisation, plant utilization, TCU, industrial slack.
 
+**References:**
+
+- source | Federal Reserve Board, [G.17 Capacity Utilization, total industry](https://www.federalreserve.gov/releases/g17/Current/ipdisk/utl_sa.txt){:target="_blank"} (B50001)
+- source | Eurostat, [Current level of capacity utilization in manufacturing](https://ec.europa.eu/eurostat/databrowser/view/ei_bsin_q_r2/default/table){:target="_blank"} (ei_bsin_q_r2, BS-ICU-PC)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -461,8 +507,10 @@ with a warning.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -520,6 +568,11 @@ Without a FRED API key the data comes from the Census Bureau directly, which giv
 
 **Also known as:** new residential construction.
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [New Privately-Owned Housing Units Started: Total Units](https://fred.stlouisfed.org/series/HOUST){:target="_blank"} (HOUST)
+- source | U.S. Census Bureau, [New Residential Construction, housing units started](https://www.census.gov/construction/nrc/xls/starts_cust.xlsx){:target="_blank"} (starts_cust)
+
 **Args:**
 
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
@@ -529,8 +582,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -584,6 +639,11 @@ Without a FRED API key the data comes from the Bureau of Economic Analysis direc
 
 **Also known as:** RPI less transfers, NBER real income indicator.
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Real personal income excluding current transfer receipts](https://fred.stlouisfed.org/series/W875RX1){:target="_blank"} (W875RX1)
+- source | U.S. Bureau of Economic Analysis, [Real personal income excluding current transfer receipts](https://apps.bea.gov/national/Release/TXT/NipaDataM.txt){:target="_blank"} (W875RX)
+
 **Args:**
 
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
@@ -593,8 +653,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -649,6 +711,11 @@ Without a FRED API key the data comes from the NBER's business cycle dates direc
 
 **Also known as:** USREC, NBER recession dummy, business cycle indicator.
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [NBER based Recession Indicators for the United States](https://fred.stlouisfed.org/series/USREC){:target="_blank"} (USREC)
+- source | National Bureau of Economic Research, [US Business Cycle Expansions and Contractions](https://data.nber.org/cycles/business_cycle_dates.json){:target="_blank"} (business_cycle_dates)
+
 **Args:**
 
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
@@ -658,8 +725,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -712,6 +781,10 @@ The index is the first principal component of the series after removing the part
 
 **Also known as:** GSCPI, supply chain pressure, supply chain index, shipping and delivery pressure.
 
+**References:**
+
+- source | Federal Reserve Bank of New York, [Global Supply Chain Pressure Index](https://www.newyorkfed.org/research/policy/gscpi){:target="_blank"} (GSCPI)
+
 **Args:**
 
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
@@ -719,8 +792,10 @@ moving average). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -761,6 +836,154 @@ Which returns:
 
 ---
 
+## get_national_activity_index
+Get the Chicago Fed National Activity Index (CFNAI): whether the US economy grows faster or slower than its trend, monthly from 1967, with its three-month moving average and diffusion index.
+
+The CFNAI is a weighted average of 85 monthly indicators of US economic activity in four groups: production and income; employment, unemployment and hours; personal consumption and housing; and sales, orders and inventories. It is the common factor of the indicators, as Stock and Watson built it, with each indicator made stationary and standardized, so the index is in standard deviations: zero is growth at the trend rate, a positive value growth above trend and a negative value growth below it. Since the monthly index is volatile, the Chicago Fed reads its three-month moving average: values below -0.70 have historically come with economic contractions, and values above +0.70 more than two years into an expansion with rising inflation. The diffusion index, also averaged over three months, measures how widely a change in the index is spread over its 85 indicators; values below -0.35 have historically come with contractions.
+
+Stock, J. H., & Watson, M. W. (1999). Forecasting Inflation. Journal of Monetary Economics, 44(2), 293-335.
+
+The formula is as follows, with Weight_i the weight and Indicator_i the standardized value of each of the 85 indicators, and CFNAI(t-1) the index of the month before:
+
+$$
+\text{CFNAI} = \operatorname{sum}(i = 1 \ldots 85,\; \text{Weight}_{i} \cdot \text{Indicator}_{i})
+$$
+
+$$
+\text{Three Month Moving Average} = \frac{\text{CFNAI} + \operatorname{CFNAI}(t-1) + \operatorname{CFNAI}(t-2)}{3}
+$$
+
+The data is the Federal Reserve Bank of Chicago's, retrieved from FRED, which republishes it with attribution to the Chicago Fed; it requires a FRED API key. The index is revised every month as the underlying indicators are.
+
+**See definition:** [https://www.chicagofed.org/research/data/cfnai/current-data](https://www.chicagofed.org/research/data/cfnai/current-data){:target="_blank"}
+
+**Also known as:** CFNAI, CFNAI-MA3, Chicago Fed National Activity Index, national activity.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed National Activity Index](https://fred.stlouisfed.org/series/CFNAI){:target="_blank"} (CFNAI)
+- source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed National Activity Index: Three Month Moving Average](https://fred.stlouisfed.org/series/CFNAIMA3){:target="_blank"} (CFNAIMA3)
+- source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed National Activity Index: Diffusion Index](https://fred.stlouisfed.org/series/CFNAIDIFF){:target="_blank"} (CFNAIDIFF)
+
+**Args:**
+
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 1967, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The index ("CFNAI"), its three-month moving average ("CFNAI-MA3") and the
+diffusion index ("Diffusion Index"), in standard deviations, indexed by month.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(
+    start_date='2026-05-01', end_date='2026-10-31', fred_api_key="your_fred_api_key"
+)
+
+economics.get_national_activity_index()
+```
+
+Which returns:
+
+|         |   CFNAI |   CFNAI-MA3 |   Diffusion Index |
+|:--------|--------:|------------:|------------------:|
+| 2026-05 |   -0.08 |       -0.03 |              0.03 |
+| 2026-06 |    0.03 |        0.02 |              0.11 |
+| 2026-07 |    0.13 |        0.02 |              0.13 |
+| 2026-08 |   -0.13 |        0.01 |              0.08 |
+| 2026-09 |    0.05 |        0.01 |              0.04 |
+| 2026-10 |   -0.06 |       -0.05 |             -0.02 |
+
+---
+
+## get_gdp_nowcast
+Get the Atlanta Fed's GDPNow nowcast: the US real GDP growth of the running quarter as the data released so far point to, before the Bureau of Economic Analysis publishes it.
+
+GDPNow forecasts each of the 13 subcomponents of GDP the BEA adds up (such as consumer spending on goods and services, business investment, residential investment, government spending, net exports and inventories) from the monthly data released during the quarter, with a dynamic factor model and bridge equations, and aggregates them as the BEA does (a bottom-up nowcast). It is updated six or seven times a month after major releases, so the latest quarter changes until the BEA's advance estimate; for a quarter the BEA has published, the value is the final nowcast before that estimate. It is a model estimate, not an official forecast of the Atlanta Fed.
+
+Higgins, P. C. (2014). GDPNow: A Model for GDP "Nowcasting". Federal Reserve Bank of Atlanta Working Paper 2014-7.
+
+The data is the Federal Reserve Bank of Atlanta's, retrieved from FRED, which republishes it with attribution to the Atlanta Fed; it requires a FRED API key.
+
+**See definition:** [https://www.atlantafed.org/research-and-data/data/gdpnow](https://www.atlantafed.org/research-and-data/data/gdpnow){:target="_blank"}
+
+**Also known as:** GDPNow, GDP nowcast, Atlanta Fed GDPNow, real-time GDP estimate.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [GDPNow (Federal Reserve Bank of Atlanta)](https://fred.stlouisfed.org/series/GDPNOW){:target="_blank"} (GDPNOW)
+
+**Args:**
+
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 2011, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The nowcast of the seasonally adjusted annualized growth rate of real GDP as a decimal, indexed
+by quarter with a single "United States" column.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(
+    start_date='2025-07-01', end_date='2026-12-31', fred_api_key="your_fred_api_key"
+)
+
+economics.get_gdp_nowcast()
+```
+
+Which returns:
+
+|        |   United States |
+|:-------|----------------:|
+| 2025Q3 |          0.0347 |
+| 2025Q4 |          0.0424 |
+| 2026Q1 |          0.0124 |
+| 2026Q2 |          0.0154 |
+| 2026Q3 |          0.0327 |
+| 2026Q4 |          0.031  |
+
+---
+
 ## get_chokepoint_transits
 Get IMF PortWatch's daily ship transits through the world's maritime chokepoints from 2019: how much shipping passes the Strait of Hormuz, the Suez Canal and 26 other straits and canals.
 
@@ -773,6 +996,10 @@ PortWatch reads the transits from the Automatic Identification System (AIS) sign
 With period, the days are summed by week (Monday to Sunday), month, quarter or year. Only complete periods are returned, since PortWatch adds the latest days once a week.
 
 **Also known as:** shipping traffic, strait of Hormuz tanker traffic, Suez Canal transits, Red Sea shipping, maritime trade disruptions, oil flows.
+
+**References:**
+
+- source | IMF PortWatch (UN Global Platform), [Daily Chokepoint Transit Calls and Trade Volume Estimates](https://portwatch.imf.org/pages/chokepoints){:target="_blank"} (Daily_Chokepoints_Data)
 
 **Args:**
 
@@ -795,8 +1022,10 @@ Defaults to False.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -854,6 +1083,10 @@ Returned as time series, the releases give the Actual value of every event by th
 Without a start date and end date the dates this Economics instance was created with are used, and without those the last 90 days. The endpoint returns at most 90 days per request, so a longer range is retrieved in 90-day windows. This requires a FinancialModelingPrep API key, passed when initializing.
 
 **Also known as:** economic calendar, macro calendar, economic releases.
+
+**References:**
+
+- source | FinancialModelingPrep, [Economic Data Releases Calendar](https://site.financialmodelingprep.com/developer/docs/stable/economics-calendar){:target="_blank"} (economic-calendar)
 
 **Args:**
 
@@ -931,6 +1164,10 @@ With growth the change is that of each column over the lag in trading days: of a
 
 **Also known as:** futures term structure, forward curve, generic futures, nearby futures.
 
+**References:**
+
+- source | Yahoo Finance, [futures contracts on NYMEX, COMEX and CBOT](https://finance.yahoo.com/markets/commodities/){:target="_blank"} (CL, NG, GC, SI, HG, ZC, ZW, ZS; e.g. CLZ26.NYM)
+
 **Args:**
 
 - <u>commodity (str &#124; list[str] &#124; None, optional):</u> The commodity, or a list of them, to retrieve the curve for.
@@ -1002,9 +1239,23 @@ Next to the front contract, the calendar spread compares it with the last contra
 
 The far contract is the furthest one delivering less than 12 months after the front: for a December 2026 front of a monthly listed commodity (crude oil, natural gas, the metals) the November 2027 contract, 11 months later, and for corn's December 2026 front the September 2027 contract, 9 months later.
 
-The formulas are as follows:
+The formula is as follows, with Months the months between the front and the far contract:
 
-Spread = Front - Far Slope = Far / Front - 1 Roll Yield = ln(Front / Far) x 12 / Months Roll Return = Front / Next - 1
+$$
+\text{Spread} = \text{Front} - \text{Far}
+$$
+
+$$
+\text{Slope} = \frac{\text{Far}}{\text{Front}} - 1
+$$
+
+$$
+\text{Roll Yield} = \frac{\ln\left(\frac{\text{Front}}{\text{Far}}\right) \cdot 12}{\text{Months}}
+$$
+
+$$
+\text{Roll Return} = \frac{\text{Front}}{\text{Next}} - 1
+$$
 
 The spread follows the exchange quote of a calendar spread, nearby minus deferred, so it is positive in backwardation, and its widest backwardation is its maximum. The slope is the percentage the far contract lies above the front (negative in backwardation). The roll yield is the annualised log basis of Fama and French (1987) and Szymanowska, De Roon, Nijman and Van den Goorbergh (2014): the continuously compounded yearly return a long position earns from the shape of the curve alone, positive in backwardation and negative in contango, with Months the months between both delivery months. The roll return is the simple return of one roll, not annualised (Erb and Harvey, 2006): what a long position earns by selling the front and buying the next contract when the curve keeps its shape until the next contract becomes the front, positive in backwardation and negative in contango. It covers the months between the front and the next contract (one for crude oil, two or three for corn and the other grains).
 
@@ -1081,6 +1332,10 @@ This indicator is the renewable share of total primary energy supply, returned a
 
 **Also known as:** clean energy, green energy, renewable energy share.
 
+**References:**
+
+- source | OECD, [How's Life? Well-being, renewable energy share of total energy supply](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HSL%40DF_HSL_FWB&df[ag]=OECD.WISE.WDP){:target="_blank"} (DSD_HSL@DF_HSL_FWB, 12_10)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -1089,8 +1344,10 @@ This indicator is the renewable share of total primary energy supply, returned a
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1148,6 +1405,10 @@ This series currently ends in 2020, so a date range that starts after that retur
 
 **Also known as:** CO2 emissions, carbon emissions, greenhouse gas.
 
+**References:**
+
+- source | OECD, [How's Life? Well-being, carbon footprint per person](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HSL%40DF_HSL_FWB&df[ag]=OECD.WISE.WDP){:target="_blank"} (DSD_HSL@DF_HSL_FWB, 12_9)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -1156,8 +1417,10 @@ This series currently ends in 2020, so a date range that starts after that retur
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1213,6 +1476,10 @@ The price is the average of the day's auctions of general allowances, in euro pe
 
 **Also known as:** EU ETS price, EUA price, CO2 price, emission allowance price.
 
+**References:**
+
+- source | European Energy Exchange, [EUA Primary Auction Report, auction price of general allowances](https://www.eex.com/en/markets/environmental-markets/eu-ets-auctions){:target="_blank"} (T3PA)
+
 **Args:**
 
 - <u>period (str, optional):</u> The frequency of the data. Options are: "daily" (daily data), "weekly"
@@ -1224,8 +1491,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1282,6 +1551,10 @@ The data is the Phase 5 vintage (November 2024), hosted by IIASA. The NGFS licen
 **See definition:** [https://www.ngfs.net/ngfs-scenarios-portal/](https://www.ngfs.net/ngfs-scenarios-portal/){:target="_blank"}
 
 **Also known as:** NGFS scenarios, climate stress test scenarios, transition risk, physical risk, carbon price path.
+
+**References:**
+
+- source | NGFS, [NGFS Climate Scenarios Phase 5](https://www.ngfs.net/ngfs-scenarios-portal/){:target="_blank"} (NiGEM and REMIND-MAgPIE, GCAM, MESSAGEix-GLOBIOM)
 
 **Args:**
 
@@ -1360,6 +1633,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** national debt, sovereign debt.
 
+**References:**
+
+- source | Global Macro Database, [Government debt, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govdebt, gen_govdebt, cgovdebt)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -1372,8 +1649,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1433,13 +1712,19 @@ The ratio is expressed as a decimal fraction (1.3173 for 131.73% of GDP).
 
 The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
 
+The debt and the GDP are those of the level of government selected (the consolidated government by default).
+
 The formula is as follows:
 
 $$
-\text{Government Debt to GDP Ratio} = \frac{\text{Gross Government Debt}}{\text{Nominal GDP}},\;\; \text{using the level of government selected (the consolidated government by default)}
+\text{Government Debt to GDP Ratio} = \frac{\text{Gross Government Debt}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** debt-to-GDP ratio, fiscal sustainability.
+
+**References:**
+
+- source | Global Macro Database, [Government debt to GDP, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govdebt_GDP, gen_govdebt_GDP, cgovdebt_GDP)
 
 **Args:**
 
@@ -1453,8 +1738,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1512,6 +1799,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** government income, public revenue.
 
+**References:**
+
+- source | Global Macro Database, [Government revenue, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govrev, gen_govrev, cgovrev)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -1524,8 +1815,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1579,13 +1872,19 @@ The ratio is expressed as a decimal fraction (0.3104 for 31.04% of GDP).
 
 The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
 
+The revenue is that of the level of government selected (the consolidated government by default).
+
 The formula is as follows:
 
 $$
-\text{Government Revenue to GDP Ratio} = \frac{\text{Government Revenue}}{\text{Nominal GDP}},\;\; \text{using the level of government selected (the consolidated government by default)}
+\text{Government Revenue to GDP Ratio} = \frac{\text{Government Revenue}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** revenue to GDP ratio.
+
+**References:**
+
+- source | Global Macro Database, [Government revenue to GDP, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govrev_GDP, gen_govrev_GDP, cgovrev_GDP)
 
 **Args:**
 
@@ -1599,8 +1898,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1658,6 +1959,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** tax revenue, fiscal revenue.
 
+**References:**
+
+- source | Global Macro Database, [Government tax revenue, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govtax, gen_govtax, cgovtax)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -1670,8 +1975,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1729,13 +2036,19 @@ The ratio is expressed as a decimal fraction (0.1022 for 10.22% of GDP).
 
 The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
 
+The tax revenue is that of the level of government selected (the consolidated government by default).
+
 The formula is as follows:
 
 $$
-\text{Government Tax Revenue to GDP Ratio} = \frac{\text{Government Tax Revenue}}{\text{Nominal GDP}},\;\; \text{using the level of government selected (the consolidated government by default)}
+\text{Government Tax Revenue to GDP Ratio} = \frac{\text{Government Tax Revenue}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** tax burden, tax to GDP ratio.
+
+**References:**
+
+- source | Global Macro Database, [Government tax revenue to GDP, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govtax_GDP, gen_govtax_GDP, cgovtax_GDP)
 
 **Args:**
 
@@ -1749,8 +2062,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1809,6 +2124,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** government spending, public expenditure.
 
+**References:**
+
+- source | Global Macro Database, [Government expenditure, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govexp, gen_govexp, cgovexp)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -1821,8 +2140,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1880,13 +2201,19 @@ The ratio is expressed as a decimal fraction (0.3708 for 37.08% of GDP).
 
 The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
 
+The expenditure is that of the level of government selected (the consolidated government by default).
+
 The formula is as follows:
 
 $$
-\text{Government Expenditure to GDP Ratio} = \frac{\text{Government Expenditure}}{\text{Nominal GDP}},\;\; \text{using the level of government selected (the consolidated government by default)}
+\text{Government Expenditure to GDP Ratio} = \frac{\text{Government Expenditure}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** government spending to GDP.
+
+**References:**
+
+- source | Global Macro Database, [Government expenditure to GDP, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govexp_GDP, gen_govexp_GDP, cgovexp_GDP)
 
 **Args:**
 
@@ -1900,8 +2227,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1962,6 +2291,10 @@ The series is signed as a fiscal balance rather than as a deficit, in millions o
 
 **Also known as:** budget deficit, fiscal deficit.
 
+**References:**
+
+- source | Global Macro Database, [Government deficit, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govdef, gen_govdef, cgovdef)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -1974,8 +2307,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2037,13 +2372,19 @@ The series is signed as a fiscal balance rather than as a deficit, and expressed
 
 The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
 
+The revenue and expenditure are those of the level of government selected (the consolidated government by default).
+
 The formula is as follows:
 
 $$
-\text{Government Deficit to GDP Ratio} = \frac{\text{Government Revenue} - \text{Government Expenditure}}{\text{Nominal GDP}},\;\; \text{using the level of government selected (the consolidated government by default)}
+\text{Government Deficit to GDP Ratio} = \frac{\text{Government Revenue} - \text{Government Expenditure}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** deficit-to-GDP, fiscal balance.
+
+**References:**
+
+- source | Global Macro Database, [Government deficit to GDP, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govdef_GDP, gen_govdef_GDP, cgovdef_GDP)
 
 **Args:**
 
@@ -2057,8 +2398,10 @@ security), "central" (central government only). Defaults to "consolidated".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2122,6 +2465,10 @@ Data comes from the IMF's Quarterly Government Finance Statistics, further infor
 
 **Also known as:** interest payments, debt service cost, interest outlays, cost of government debt.
 
+**References:**
+
+- source | International Monetary Fund, [Quarterly Government Finance Statistics, general government interest](https://data.imf.org/en/datasets/IMF.STA:QGFS){:target="_blank"} (QGFS, G24_T_XDC)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -2133,8 +2480,10 @@ published.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2191,13 +2540,21 @@ The interest is general government interest payable, on an accrual basis and bef
 
 The ratio is expressed as a decimal fraction (0.0402 for 4.02% of GDP).
 
+The interest and the GDP are both summed over the last four quarters for quarterly data (an annual ratio without seasonal swings) or over the year for yearly data.
+
 The formula is as follows:
 
 $$
-\text{Government Interest Expenditure to GDP Ratio} = \frac{\text{Interest Payable}}{\text{Nominal GDP}},\;\; \text{both summed over the last four quarters for quarterly data (an annual ratio without seasonal swings) or over the year for yearly data}
+\text{Government Interest Expenditure to GDP Ratio} = \frac{\text{Interest Payable}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** interest burden, interest to GDP, debt service to GDP.
+
+**References:**
+
+- source | International Monetary Fund, [Quarterly Government Finance Statistics, general government interest](https://data.imf.org/en/datasets/IMF.STA:QGFS){:target="_blank"} (QGFS, G24_T_XDC)
+- source | International Monetary Fund, [Quarterly National Economic Accounts, nominal GDP](https://data.imf.org/en/datasets/IMF.STA:QNEA){:target="_blank"} (QNEA, B1GQ)
+- source | International Monetary Fund, [Annual National Economic Accounts, nominal GDP](https://data.imf.org/en/datasets/IMF.STA:ANEA){:target="_blank"} (ANEA, B1GQ)
 
 **Args:**
 
@@ -2210,8 +2567,10 @@ None, which is quarterly, the highest frequency published.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2266,13 +2625,19 @@ The share of revenue that goes to interest is the measure rating agencies use fo
 
 The ratio is expressed as a decimal fraction (0.1351 for 13.51% of revenue).
 
+The interest and the revenue are both summed over the last four quarters for quarterly data (an annual ratio without the seasonal swings of tax receipts) or over the year for yearly data.
+
 The formula is as follows:
 
 $$
-\text{Government Interest Expenditure to Revenue Ratio} = \frac{\text{Interest Payable}}{\text{Government Revenue}},\;\; \text{both summed over the last four quarters for quarterly data (an annual ratio without the seasonal swings of tax receipts) or over the year for yearly data}
+\text{Government Interest Expenditure to Revenue Ratio} = \frac{\text{Interest Payable}}{\text{Government Revenue}}
 $$
 
 **Also known as:** interest to revenue, interest burden on revenue, debt affordability.
+
+**References:**
+
+- source | International Monetary Fund, [Quarterly Government Finance Statistics, general government interest and revenue](https://data.imf.org/en/datasets/IMF.STA:QGFS){:target="_blank"} (QGFS, G24_T_XDC, G1_T_XDC)
 
 **Args:**
 
@@ -2285,8 +2650,10 @@ None, which is quarterly, the highest frequency published.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2344,6 +2711,10 @@ Data comes from the IMF's Government Finance Statistics, further information can
 
 **Also known as:** COFOG, government spending by function, defence spending, military spending, health spending, education spending, social spending.
 
+**References:**
+
+- source | International Monetary Fund, [Government Finance Statistics, expenditure by function of government (COFOG)](https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG){:target="_blank"} (GFS_COFOG, G2MF)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -2355,8 +2726,10 @@ or "Total". Defaults to None, which returns the ten divisions.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2412,13 +2785,17 @@ For the interest itself, get_government_interest_expenditure_to_gdp_ratio uses t
 
 The data is yearly, for around 180 countries; the most recent year is usually one or two years back. The ratio is the IMF's own figure, published in percent and divided by 100 here, so it is a decimal fraction (0.0311 for 3.11% of GDP).
 
-The formula is as follows:
+The formula is as follows, with Function Expenditure the expenditure on the function:
 
 $$
-\text{Government Expenditure by Function to GDP Ratio} = \frac{\text{Expenditure on the Function}}{\text{Nominal GDP}}
+\text{Government Expenditure by Function to GDP Ratio} = \frac{\text{Function Expenditure}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** defence spending to GDP, military spending to GDP, health spending to GDP, education spending to GDP, social spending to GDP, COFOG to GDP.
+
+**References:**
+
+- source | International Monetary Fund, [Government Finance Statistics, expenditure by function of government in percent of GDP](https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG){:target="_blank"} (GFS_COFOG, G2MF, POGDP_PT)
 
 **Args:**
 
@@ -2431,8 +2808,10 @@ or "Total". Defaults to None, which returns the ten divisions.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2480,6 +2859,96 @@ Which returns:
 
 ---
 
+## get_government_debt_dynamics
+Get the government debt dynamics of a variety of countries: the interest-growth differential (r - g) and the primary balance that keeps the debt-to-GDP ratio stable, next to the primary balance the government ran.
+
+The debt-to-GDP ratio d follows $$d (t) = d (t - 1)$$ x (1 + r) / (1 + g) - pb(t), with r the effective interest rate on the debt, g the growth of nominal GDP and pb the primary balance (the budget balance before interest). When r is below g, as Blanchard (2019) documents for most of US history, debt shrinks relative to GDP without a primary surplus and a primary deficit can still keep the ratio stable; when r exceeds g, a primary surplus is needed. The Primary Balance Gap is the primary balance minus the one that stabilizes the debt: negative when the debt-to-GDP ratio rises.
+
+The Effective Interest Rate is the interest of the year over the debt at the end of the year before, with Debt to GDP(t-1) the ratio of the year before. The formula is as follows:
+
+$$
+\text{Effective Interest Rate} = \frac{\text{Interest to GDP} \cdot (1 + \text{Nominal GDP Growth})}{\text{Debt to GDP}(t-1)}
+$$
+
+$$
+\text{Interest Growth Differential} = \text{Effective Interest Rate} - \text{Nominal GDP Growth}
+$$
+
+$$
+\text{Primary Balance} = \text{Budget Balance to GDP} + \text{Interest to GDP}
+$$
+
+$$
+\text{Debt Stabilizing Primary Balance} = \frac{\text{Interest Growth Differential}}{1 + \text{Nominal GDP Growth}} \cdot \text{Debt to GDP}(t-1)
+$$
+
+$$
+\text{Primary Balance Gap} = \text{Primary Balance} - \text{Debt Stabilizing Primary Balance}
+$$
+
+The Interest Growth Differential and Debt Stabilizing Primary Balance are the columns Interest-Growth Differential and Debt-Stabilizing Primary Balance.
+
+The interest is the general government's interest expenditure of the IMF's government finance statistics, as a share of GDP (around 40 economies, see `get_government_interest_expenditure_to_gdp_ratio`); the debt and budget balance to GDP and the nominal GDP come from the Global Macro Database. The interest is gross (before interest received), so the effective interest rate is that of the gross debt. Every value is a decimal (0.03 for 3%, or 3% of GDP), yearly, with a positive primary balance a surplus.
+
+**Also known as:** r - g, r minus g, interest-growth differential, snowball effect, debt-stabilising primary balance, fiscal sustainability gap.
+
+**References:**
+
+- paper | Blanchard, O. (2019). "Public Debt and Low Interest Rates." American Economic Review, 109(4), 1197-1229.
+- paper | International Monetary Fund (2013). "Staff Guidance Note for Public Debt Sustainability Analysis in Market-Access Countries." IMF Policy Paper, 9 May 2013.
+- source | Global Macro Database, [Government debt and deficit to GDP, nominal GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govdebt_GDP, govdef_GDP, nGDP)
+- source | International Monetary Fund, [Government Finance Statistics, general government interest](https://data.imf.org/en/datasets/IMF.STA:QGFS){:target="_blank"} (QGFS, G24_T_XDC)
+- source | International Monetary Fund, [Annual National Economic Accounts, nominal GDP](https://data.imf.org/en/datasets/IMF.STA:ANEA){:target="_blank"} (ANEA, B1GQ)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None,
+which includes every country with interest expenditure and debt.
+- <u>level (str, optional):</u> The government the debt and budget balance cover. Options are: "consolidated" (the
+Global Macro Database's combination of general and central government figures, with the longest
+history), "general" (general government: central, state and local government and social security,
+as the interest expenditure covers), "central" (central government only). Defaults to "general".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "pct_change", "yoy", "zscore:60" or "hp_cycle" (Hodrick-Prescott),
+before growth and the date range, on the history before the start date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The number of periods to lag the growth data by. Defaults to 1.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Effective Interest Rate, Nominal GDP Growth, Interest-Growth Differential, Debt to GDP
+Ratio, Primary Balance, Debt-Stabilizing Primary Balance and Primary Balance Gap per country and year.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2019-01-01', end_date='2024-12-31')
+
+economics.get_government_debt_dynamics(countries=['United States', 'Italy'])['Italy'].T
+```
+
+Which returns:
+
+|                                  |   2019 |    2020 |    2021 |    2022 |    2023 |   2024 |
+|:---------------------------------|-------:|--------:|--------:|--------:|--------:|-------:|
+| Effective Interest Rate          | 0.0252 |  0.0236 |  0.0244 |  0.0304 |  0.0283 | 0.0299 |
+| Nominal GDP Growth               | 0.0148 | -0.0743 |  0.1033 |  0.0844 |  0.0724 | 0.0277 |
+| Interest-Growth Differential     | 0.0104 |  0.098  | -0.0789 | -0.0541 | -0.0441 | 0.0023 |
+| Debt to GDP Ratio                | 1.339  |  1.5438 |  1.4582 |  1.3836 |  1.3394 | 1.3474 |
+| Primary Balance                  | 0.0184 | -0.0598 | -0.0548 | -0.0402 | -0.0345 | 0.005  |
+| Debt-Stabilizing Primary Balance | 0.0138 |  0.1417 | -0.1103 | -0.0727 | -0.0569 | 0.0029 |
+| Primary Balance Gap              | 0.0046 | -0.2015 |  0.0555 |  0.0325 |  0.0224 | 0.0021 |
+
+---
+
 ## get_trust_in_government
 Get the trust in government of a variety of countries: the share of people who have confidence in their national government.
 
@@ -2493,6 +2962,10 @@ The sample is ex ante designed to be nationally representative of the population
 
 **Also known as:** political trust, institutional trust.
 
+**References:**
+
+- source | OECD, [How's Life? Well-being, trust in the national government](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HSL%40DF_HSL_FWB&df[ag]=OECD.WISE.WDP){:target="_blank"} (DSD_HSL@DF_HSL_FWB, 14_3)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -2501,8 +2974,10 @@ The sample is ex ante designed to be nationally representative of the population
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2573,6 +3048,10 @@ The database is licensed under CC BY-NC-SA 4.0: it may be used for non-commercia
 
 **Also known as:** rate of return on everything, long-run returns, JST macrohistory, historical equity premium.
 
+**References:**
+
+- source | Jordà-Schularick-Taylor Macrohistory Database, [JST Macrohistory Database](https://www.macrohistory.net/database/){:target="_blank"} (R6)
+
 **Args:**
 
 - <u>asset_class (str, optional):</u> The asset class. Options are: "equity" (dividends reinvested),
@@ -2592,8 +3071,10 @@ moving average). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2653,11 +3134,20 @@ The dataset is not updated anymore. The workbook is large (around 28 MB), so it 
 
 Deflated with a country's prices, every series is in real terms: in the money of the latest year of that country's yearly consumer price index up to the end date (see get_consumer_price_index), such as the dollar oil price ("$ Oil prices") in 2025 dollars deflated with the United States, which compares the oil price of 1864 with that of 2008. A year before the first year of the consumer price index has no real value. Only deflate series in money, such as prices, in the currency of that country: rates, indices and growth rates are not amounts of money.
 
-- Real Value (t) = Value (t) * CPI (latest year) / CPI (t)
+The formula is as follows, with CPI_Latest the index of the latest year:
+
+$$
+\text{Real Value} = \frac{\text{Value} \cdot \text{CPI}_{\text{Latest}}}{\text{CPI}}
+$$
 
 **See definition:** [https://www.bankofengland.co.uk/statistics/research-datasets](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}
 
 **Also known as:** three centuries of macroeconomic data, BoE millennium dataset, long run UK data.
+
+**References:**
+
+- source | Bank of England, [A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"} (A1. Headline series)
+- source | Global Macro Database, [Consumer price index](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CPI)
 
 **Args:**
 
@@ -2673,8 +3163,10 @@ moving average). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -2731,6 +3223,10 @@ By default the distribution per year is returned: the quantiles of the 20,000 sc
 **See definition:** [https://www.dnb.nl/voor-de-sector/open-boek-toezicht/sectoren/pensioenfondsen/](https://www.dnb.nl/voor-de-sector/open-boek-toezicht/sectoren/pensioenfondsen/){:target="_blank"}
 
 **Also known as:** DNB scenarioset, uniform scenario set, CP2022 scenarios, P-set, Q-set, regulatory economic scenario generator.
+
+**References:**
+
+- source | De Nederlandsche Bank, [Scenario set for pension funds, P and Q scenario sets](https://www.dnb.nl/voor-de-sector/open-boek-toezicht/sectoren/pensioenfondsen/){:target="_blank"} (cp2022 scenarioset-20k)
 
 **Args:**
 
@@ -2806,6 +3302,12 @@ Returns are the change of the dividend-adjusted price over each period, as decim
 
 **Also known as:** private market proxies, listed private equity, alternative asset returns, hedge fund replication.
 
+**References:**
+
+- source | FinancialModelingPrep, [Stock Price and Volume Data, PSP, IGF, QAI, MNA, BIZD, VNQ, LQD and HYG](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
+- source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
+- source | Yahoo Finance, [historical prices](https://finance.yahoo.com/quote/PSP/history/){:target="_blank"} (PSP, IGF, QAI, MNA, BIZD, VNQ, LQD, HYG)
+
 **Args:**
 
 - <u>asset_classes (list[str] &#124; str &#124; None, optional):</u> The asset classes to include. Options are:
@@ -2821,8 +3323,10 @@ moving average). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result.
 Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
@@ -2878,6 +3382,10 @@ Shiller, R. J. (2015). Irrational Exuberance (3rd ed.). Princeton University Pre
 
 **Also known as:** Shiller data, CAPE, Shiller PE, long-run stock returns.
 
+**References:**
+
+- source | Robert Shiller (Yale), [U.S. Stock Markets 1871-Present and CAPE Ratio](https://shillerdata.com/){:target="_blank"} (ie_data)
+
 **Args:**
 
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
@@ -2890,8 +3398,10 @@ values. Defaults to False.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -2927,6 +3437,256 @@ Which returns:
 
 ---
 
+## get_implied_equity_risk_premium
+Get the implied equity risk premium of the US stock market: the return above the 10-year Treasury bond rate that investors expect from the S&P 500 at its current level, given the cash it is expected to pay out.
+
+Aswath Damodaran (NYU Stern) estimates it at the start of every month since September 2008 and at the end of every year since 1960. Rather than averaging past returns, which depends on the period chosen and moves the wrong way (a crash lowers the historical premium just when investors demand more), it solves for the discount rate at which the expected cash flows to shareholders, dividends and buybacks, are worth the index today. It rises when prices fall for the same cash flows, as in late 2008 (above 6%), and falls in a rally.
+
+The formula is as follows, with Index Level the level of the S&P 500 and r the expected return that solves the first line:
+
+$$
+\text{Index Level} = \operatorname{sum}\left(t = 1 \ldots 5,\; \frac{\text{Cash Flow} \cdot (1 + g)^{t}}{(1 + r)^{t}}\right) + \frac{\text{Cash Flow} \cdot (1 + g)^{5} \cdot (1 + \text{Treasury Bond Rate})}{(r - \text{Treasury Bond Rate}) \cdot (1 + r)^{5}}
+$$
+
+$$
+\text{Implied Equity Risk Premium} = r - \text{Treasury Bond Rate}
+$$
+
+The Cash Flow is the dividends and buybacks of the trailing twelve months in index points and g the expected growth of the earnings over the next five years (the analysts' consensus), after which the cash flows grow at the Treasury bond rate. The variants replace the trailing cash flow by one that the company can sustain (the earnings times the payout that the expected growth leaves, 1 - g / ROE), by the average of the last ten years (normalized), or the ten-year average payout with the average growth of the last ten years (smoothed); the yearly series also has the premium of the dividends alone. The Expected Return is the Treasury bond rate plus the premium.
+
+Damodaran, A. (2025). "Equity Risk Premiums (ERP): Determinants, Estimation and Implications." SSRN Working Paper 5168609, updated yearly.
+
+**See definition:** [https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/implpr.html](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/implpr.html){:target="_blank"}
+
+**Also known as:** implied ERP, forward-looking equity risk premium, market risk premium.
+
+**References:**
+
+- source | Aswath Damodaran (NYU Stern), [Implied Equity Risk Premiums for the US market](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/implpr.html){:target="_blank"} (ERPbymonth, histimpl)
+
+**Args:**
+
+- <u>period (str &#124; None, optional):</u> The frequency. Options are: "monthly" (the start of each month,
+since September 2008), "yearly" (the end of each year, since 1960). Defaults to None, which is
+"monthly".
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the growth data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The S&P 500, the Treasury Bond Rate, the Cash Flow, the Expected Growth Rate, the
+Implied Equity Risk Premium and its variants and, monthly, the Expected Return, as decimals, indexed
+by month or year.
+
+**Notes:**
+
+- The monthly figures are those of the first day of the month, the yearly ones of the last day of the
+year. Damodaran keeps each estimate as he made it, with the cash flows and growth known then, so the
+series has no look-ahead.
+- Not every column goes back as far: yearly, the Cash Flow with buybacks and the premium with a
+sustainable payout start in 2001 and the Expected Growth Rate in 1985, while the premium itself starts
+in 1961; monthly, the Cash Flow and Expected Growth Rate start in January 2009, the smoothed premium in
+2012, the normalized one in October 2015 and the one with a sustainable payout in 2016.
+- The premium is the one a company in the United States (a mature market) uses in the Capital Asset
+Pricing Model; get_market_risk_premium adds the country risk premium of other countries.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date="2026-01-01", end_date="2026-12-31")
+
+economics.get_implied_equity_risk_premium(
+    show_columns=["S&P 500", "Treasury Bond Rate", "Implied Equity Risk Premium", "Expected Return"]
+)
+```
+
+Which returns:
+
+|         |   S&P 500 |   Treasury Bond Rate |   Implied Equity Risk Premium |   Expected Return |
+|:--------|----------:|---------------------:|------------------------------:|------------------:|
+| 2026-01 |   6846    |               0.0418 |                        0.0423 |            0.0841 |
+| 2026-02 |   6939    |               0.0426 |                        0.0425 |            0.0851 |
+| 2026-03 |   6879    |               0.0395 |                        0.0437 |            0.0832 |
+| 2026-04 |   6528    |               0.0432 |                        0.0477 |            0.0909 |
+| 2026-05 |   7209    |               0.044  |                        0.0436 |            0.0876 |
+| 2026-06 |   7580    |               0.0444 |                        0.0431 |            0.0875 |
+| 2026-07 |   7499    |               0.0445 |                        0.042  |            0.0865 |
+| 2026-08 |   7490    |               0.0474 |                        0.0423 |            0.0897 |
+| 2026-09 |   7686.14 |               0.0475 |                        0.0409 |            0.0884 |
+| 2026-10 |   7652    |               0.0529 |                        0.037  |            0.0899 |
+| 2026-11 |   7580    |               0.0494 |                        0.0379 |            0.0873 |
+| 2026-12 |   7345    |               0.0496 |                        0.0397 |            0.0893 |
+TABLE
+
+---
+
+## get_excess_cape_yield
+Get the Excess CAPE Yield of the US stock market: the earnings yield of the cyclically adjusted price-earnings ratio (CAPE) above the real 10-year Treasury yield, how much more stocks earn than bonds after inflation.
+
+Shiller, Black and Jivraj (2020) introduced the Excess CAPE Yield because the CAPE alone ignores the level of interest rates: a high CAPE is less stretched when real bond yields are low. It tracks the subsequent ten years of US stock returns over bonds more closely than the CAPE does. The real bond yield takes the annualized inflation of the previous ten years as the expected inflation.
+
+The formula is as follows, with CPI(t-120) the index of 120 months earlier:
+
+$$
+\text{CAPE Yield} = \frac{1}{\text{CAPE}}
+$$
+
+$$
+\text{Trailing Inflation} = \left(\frac{\text{CPI}}{\operatorname{CPI}(t-120)}\right)^{\frac{1}{10}} - 1
+$$
+
+$$
+\text{Real Bond Yield} = \text{Long Interest Rate} - \text{Trailing Inflation}
+$$
+
+$$
+\text{Excess CAPE Yield} = \text{CAPE Yield} - \text{Real Bond Yield}
+$$
+
+The inputs are those of `get_shiller_stock_market_data`: the CAPE of the S&P Composite, the consumer price index and the 10-year Treasury yield (GS10, a monthly average of bond-equivalent yields), monthly from 1881, when ten years of inflation are available. The result equals the Excess CAPE Yield column of Shiller's own file. Every value is a decimal (0.03 for 3%), and the trailing inflation is annually compounded.
+
+**Also known as:** ECY, excess CAPE yield, CAPE yield spread, real equity risk premium.
+
+**References:**
+
+- paper | Shiller, R. J., Black, L. and Jivraj, F. (2020). "CAPE and the COVID-19 Pandemic Effect." Project Syndicate, November 2020.
+- source | Robert Shiller (Yale), [U.S. Stock Markets 1871-Present and CAPE Ratio](https://shillerdata.com/){:target="_blank"} (ie_data)
+
+**Args:**
+
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "pct_change", "yoy", "zscore:60" or "hp_cycle" (Hodrick-Prescott),
+before growth and the date range, on the history before the start date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The number of periods to lag the growth data by. Defaults to 1.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The CAPE Yield, Trailing Inflation, Real Bond Yield and Excess CAPE Yield per month.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2026-01-01', end_date='2026-11-30')
+
+economics.get_excess_cape_yield()
+```
+
+Which returns:
+
+|         |   CAPE Yield |   Trailing Inflation |   Real Bond Yield |   Excess CAPE Yield |
+|:--------|-------------:|---------------------:|------------------:|--------------------:|
+| 2026-01 |       0.0252 |               0.0322 |            0.0099 |              0.0153 |
+| 2026-02 |       0.0256 |               0.0326 |            0.0087 |              0.0169 |
+| 2026-03 |       0.027  |               0.0332 |            0.0093 |              0.0177 |
+| 2026-04 |       0.0262 |               0.0336 |            0.0096 |              0.0166 |
+| 2026-05 |       0.0248 |               0.0339 |            0.0109 |              0.0139 |
+| 2026-06 |       0.0248 |               0.0332 |            0.0115 |              0.0132 |
+| 2026-07 |       0.0248 |               0.0333 |            0.0127 |              0.0121 |
+| 2026-08 |       0.0243 |               0.0335 |            0.0133 |              0.0111 |
+| 2026-09 |       0.0248 |               0.0341 |            0.0158 |              0.009  |
+| 2026-10 |       0.0249 |               0.0343 |            0.017  |              0.008  |
+| 2026-11 |       0.0254 |               0.0347 |            0.0141 |              0.0113 |
+
+---
+
+## get_equity_bond_yield_gap
+Get the equity-bond yield gap of the US stock market: the earnings yield of the S&P Composite minus the 10-year Treasury yield, the comparison known as the Fed model.
+
+The comparison of the earnings yield with the nominal bond yield became known as the Fed model after the Federal Reserve's Humphrey-Hawkins report of July 1997, which noted that the two had moved together. Asness (2003) showed that it compares a real yield (earnings grow with inflation) with a nominal one and does not predict long-term stock returns; the Excess CAPE Yield (`get_excess_cape_yield`) compares with a real bond yield instead.
+
+The earnings are those of the twelve months up to the month. The formula is as follows, with Equity Bond Yield Gap the column Equity-Bond Yield Gap:
+
+$$
+\text{Earnings Yield} = \frac{\text{Earnings}}{\text{Price}}
+$$
+
+$$
+\text{Equity Bond Yield Gap} = \text{Earnings Yield} - \text{Long Interest Rate}
+$$
+
+The inputs are those of `get_shiller_stock_market_data`: the S&P Composite's monthly average price, its trailing twelve-month earnings (the latest months are not published yet, so they are empty) and the 10-year Treasury yield (GS10, a monthly average of bond-equivalent yields). Every value is a decimal (0.05 for 5%).
+
+**Also known as:** Fed model, equity risk premium proxy, earnings yield gap, yield gap.
+
+**References:**
+
+- paper | Asness, C. S. (2003). "Fight the Fed Model." The Journal of Portfolio Management, 30(1), 11-24.
+- source | Robert Shiller (Yale), [U.S. Stock Markets 1871-Present and CAPE Ratio](https://shillerdata.com/){:target="_blank"} (ie_data)
+
+**Args:**
+
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "pct_change", "yoy", "zscore:60" or "hp_cycle" (Hodrick-Prescott),
+before growth and the date range, on the history before the start date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The number of periods to lag the growth data by. Defaults to 1.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Earnings Yield, Bond Yield and Equity-Bond Yield Gap per month.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2025-01-01', end_date='2025-12-31')
+
+economics.get_equity_bond_yield_gap()
+```
+
+Which returns:
+
+|         |   Earnings Yield |   Bond Yield |   Equity-Bond Yield Gap |
+|:--------|-----------------:|-------------:|------------------------:|
+| 2025-01 |           0.0355 |       0.0463 |                 -0.0108 |
+| 2025-02 |           0.0355 |       0.0445 |                 -0.009  |
+| 2025-03 |           0.0381 |       0.0428 |                 -0.0047 |
+| 2025-04 |           0.0407 |       0.0428 |                 -0.0021 |
+| 2025-05 |           0.038  |       0.0442 |                 -0.0062 |
+| 2025-06 |           0.0369 |       0.0438 |                 -0.0069 |
+| 2025-07 |           0.036  |       0.0439 |                 -0.0079 |
+| 2025-08 |           0.036  |       0.0426 |                 -0.0066 |
+| 2025-09 |           0.0357 |       0.0412 |                 -0.0055 |
+| 2025-10 |           0.035  |       0.0406 |                 -0.0056 |
+| 2025-11 |           0.035  |       0.0409 |                 -0.0059 |
+| 2025-12 |           0.0344 |       0.0414 |                 -0.007  |
+
+---
+
 ## get_household_savings_rate
 Get the gross household savings rate of a variety of countries from the OECD's Household Dashboard: the share of household disposable income that is saved rather than spent.
 
@@ -2937,6 +3697,10 @@ The rate is seasonally adjusted and returned as a decimal fraction of adjusted g
 **See definition:** [https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC){:target="_blank"}
 
 **Also known as:** household savings ratio, personal savings rate.
+
+**References:**
+
+- source | OECD, [Household dashboard, household net saving rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC&df[ag]=OECD.SDD.NAD){:target="_blank"} (DSD_HHDASH@DF_HHDASH_INDIC, B8GS1M_B6GA)
 
 **Args:**
 
@@ -2949,8 +3713,10 @@ highest frequency the OECD publishes.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3005,6 +3771,10 @@ It is a standard household-leverage indicator used in financial-stability analys
 
 **Also known as:** household leverage ratio, debt-to-income ratio.
 
+**References:**
+
+- source | OECD, [Household dashboard, household debt to net disposable income](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC&df[ag]=OECD.SDD.NAD){:target="_blank"} (DSD_HHDASH@DF_HHDASH_INDIC, LES1M_FD4)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -3016,8 +3786,10 @@ highest frequency the OECD publishes.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3082,7 +3854,27 @@ With monthly data (unless the GMDB is chosen as the source) the euro area and th
 
 Both sources return a decimal fraction (0.036 for 3.6%).
 
-**Also known as:** jobless rate, labor market, unemployment level.
+The unemployment gap is the unemployment rate minus its natural rate, the labour market slack that Phillips curves and Taylor rules use: a negative gap means a labour market tighter than its sustainable level. The natural rate is the Congressional Budget Office's noncyclical rate of unemployment (FRED series NROU), the rate that arises from all sources except fluctuations in aggregate demand, which the CBO estimates as part of its potential output (Shackleton, 2018). It is published quarterly for the United States, so each month takes the rate of its quarter and a year the average of its quarters; it needs a FRED API key, and other countries, which have no such published estimate, are left out with a warning (transform "hp_cycle" gives the deviation from a statistical trend for any country).
+
+The formula for the unemployment gap is as follows:
+
+$$
+\text{Unemployment Gap} = \text{Unemployment Rate} - \text{Natural Rate of Unemployment}
+$$
+
+**Also known as:** jobless rate, labor market, unemployment level, unemployment gap, labour market slack, NAIRU gap.
+
+**References:**
+
+- paper | Shackleton, R. (2018). "Estimating and Projecting Potential Output Using CBO's Forecasting Growth Model." Congressional Budget Office Working Paper 2018-03.
+- paper | Staiger, D., Stock, J. H., & Watson, M. W. (1997). "The NAIRU, Unemployment and Monetary Policy." Journal of Economic Perspectives, 11(1), 33-49.
+- source | Eurostat, [Unemployment by sex and age, monthly data](https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table){:target="_blank"} (une_rt_m)
+- source | Office for National Statistics, [Unemployment rate, aged 16 and over, seasonally adjusted](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms){:target="_blank"} (MGSX)
+- source | IBGE (Brazilian Institute of Geography and Statistics), [PNAD Contínua unemployment rate](https://sidra.ibge.gov.br/tabela/6381){:target="_blank"} (6381, 4099)
+- source | OECD, [Infra-annual labour statistics, unemployment rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_LFS%40DF_IALFS_UNE_M&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_LFS@DF_IALFS_UNE_M, UNE_LF_M)
+- source | U.S. Bureau of Labor Statistics, [Unemployment rate, seasonally adjusted](https://data.bls.gov/timeseries/LNS14000000){:target="_blank"} (LNS14000000)
+- source | Global Macro Database, [Unemployment rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (unemp)
+- source | FRED (Federal Reserve Bank of St. Louis), [Noncyclical Rate of Unemployment (CBO)](https://fred.stlouisfed.org/series/NROU){:target="_blank"} (NROU)
 
 **Args:**
 
@@ -3092,6 +3884,8 @@ Both sources return a decimal fraction (0.036 for 3.6%).
 Economics class was initialized with quarterly=True and monthly otherwise. Countries the OECD
 publishes quarterly only, such as New Zealand, are not in the monthly data; a warning names them when
 they are requested.
+- <u>gap (bool, optional):</u> Whether to return the unemployment gap, the rate minus the Congressional Budget
+Office's natural rate of unemployment, for the United States with a FRED API key. Defaults to False.
 - <u>gmdb_source (bool &#124; None, optional):</u> Whether to get the data from the Global Macro Database (GMDB).
 Defaults to None, which uses the GMDB for yearly data when gmdb_source is True on the Economics class (its default) and the OECD otherwise.
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
@@ -3099,8 +3893,10 @@ Defaults to None, which uses the GMDB for yearly data when gmdb_source is True o
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3142,12 +3938,108 @@ Which returns:
 | 2021Q1 |    0.039  |          0.0623 |  0.0287 |
 | 2021Q2 |    0.037  |          0.0593 |  0.029  |
 | 2021Q3 |    0.0343 |          0.0507 |  0.0277 |
-| 2021Q4 |    0.0337 |          0.0417 |  0.0273 |
+| 2021Q4 |    0.034  |          0.0417 |  0.0273 |
 | 2022Q1 |    0.0323 |          0.0387 |  0.027  |
 | 2022Q2 |    0.031  |          0.0363 |  0.026  |
 | 2022Q3 |    0.031  |          0.0353 |  0.0253 |
 | 2022Q4 |    0.031  |          0.0357 |  0.0253 |
 | 2023Q1 |    0.0303 |          0.0353 |  0.026  |
+
+---
+
+## get_sahm_rule
+Get the Sahm rule recession indicator of a variety of countries: how far the three-month average unemployment rate has risen above its low of the previous twelve months, a recession signal at 0.5 percentage points.
+
+Sahm (2019) found that every US recession since 1970 began within a few months of the three-month average unemployment rate rising 0.5 percentage points above its low of the previous year, with no false signal outside recessions over that period. The rule was calibrated on the United States; for other countries it is a gauge of how fast unemployment rises, and a threshold that fits their labour markets may differ.
+
+The Prior Low is the lowest Three Month Average of the twelve months before (t - 12 to t - 1), and the Recession Signal is 1 when the Sahm Rule reaches `threshold` and 0 otherwise. The formula is as follows:
+
+$$
+\text{Three Month Average} = \frac{\text{Unemployment Rate} + \text{Unemployment Rate}(t-1) + \text{Unemployment Rate}(t-2)}{3}
+$$
+
+$$
+\text{Prior Low} = \min(\text{Three Month Average}(t-1),\; 12)
+$$
+
+$$
+\text{Sahm Rule} = \text{Three Month Average} - \text{Prior Low}
+$$
+
+$$
+\text{Recession Signal} = 1 \;\text{if Sahm Rule} \geq \text{threshold}
+$$
+
+$$
+\text{Recession Signal} = 0 \;\text{if Sahm Rule} < \text{threshold}
+$$
+
+Min(X, 12) is the lowest value of X over 12 months. The Three Month Average and Prior Low are the columns Three-Month Average and Prior Twelve-Month Low.
+
+The unemployment rate is the monthly one of `get_unemployment_rate` (the OECD, Eurostat, the ONS, the IBGE and the Bureau of Labor Statistics), as a decimal, so a Sahm Rule of 0.005 is 0.5 percentage points. Countries that publish their unemployment rate quarterly only, such as New Zealand, are not included. The low leaves the current month out, so the indicator turns negative when the average falls to a new low. A month without a figure (the US October 2025, not published during the government shutdown) is left out of the three-month average, which then covers the other two months.
+
+The figures use the unemployment rates as currently published, so they equal the Federal Reserve Bank of St. Louis' SAHMCURRENT for the United States. Its real-time version (SAHMREALTIME) uses the rates as first published each month, which differ from the revised ones by up to a few hundredths of a percentage point.
+
+**Also known as:** Sahm recession indicator, real-time recession signal, unemployment trigger.
+
+**References:**
+
+- paper | Sahm, C. (2019). "Direct Stimulus Payments to Individuals." In Recession Ready: Fiscal Policies to Stabilize the American Economy, The Hamilton Project and the Washington Center for Equitable Growth.
+- source | Eurostat, [Unemployment by sex and age, monthly data](https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table){:target="_blank"} (une_rt_m)
+- source | Office for National Statistics, [Unemployment rate, aged 16 and over, seasonally adjusted](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms){:target="_blank"} (MGSX)
+- source | IBGE (Brazilian Institute of Geography and Statistics), [PNAD Contínua unemployment rate](https://sidra.ibge.gov.br/tabela/6381){:target="_blank"} (6381, 4099)
+- source | OECD, [Infra-annual labour statistics, unemployment rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_LFS%40DF_IALFS_UNE_M&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_LFS@DF_IALFS_UNE_M, UNE_LF_M)
+- source | U.S. Bureau of Labor Statistics, [Unemployment rate, seasonally adjusted](https://data.bls.gov/timeseries/LNS14000000){:target="_blank"} (LNS14000000)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None,
+which includes every country with a monthly unemployment rate.
+- <u>threshold (float, optional):</u> The rise of the three-month average above its low that signals a
+recession, as a decimal. Defaults to 0.005 (0.5 percentage points, Sahm's threshold).
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "pct_change", "yoy", "zscore:60" or "hp_cycle" (Hodrick-Prescott),
+before growth and the date range, on the history before the start date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The number of periods to lag the growth data by. Defaults to 1.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Three-Month Average, Prior Twelve-Month Low, Sahm Rule and Recession Signal per country
+and month.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2024-01-01', end_date='2024-12-31')
+
+economics.get_sahm_rule(countries=['United States', 'Germany'])['United States']
+```
+
+Which returns:
+
+|         |   Three-Month Average |   Prior Twelve-Month Low |   Sahm Rule |   Recession Signal |
+|:--------|----------------------:|-------------------------:|------------:|-------------------:|
+| 2024-01 |                0.0373 |                   0.035  |      0.0023 |                  0 |
+| 2024-02 |                0.038  |                   0.035  |      0.003  |                  0 |
+| 2024-03 |                0.0383 |                   0.035  |      0.0033 |                  0 |
+| 2024-04 |                0.039  |                   0.035  |      0.004  |                  0 |
+| 2024-05 |                0.039  |                   0.035  |      0.004  |                  0 |
+| 2024-06 |                0.0397 |                   0.0353 |      0.0043 |                  0 |
+| 2024-07 |                0.0407 |                   0.0357 |      0.005  |                  1 |
+| 2024-08 |                0.0417 |                   0.036  |      0.0057 |                  1 |
+| 2024-09 |                0.0417 |                   0.0363 |      0.0053 |                  1 |
+| 2024-10 |                0.0413 |                   0.0373 |      0.004  |                  0 |
+| 2024-11 |                0.0413 |                   0.0373 |      0.004  |                  0 |
+| 2024-12 |                0.0413 |                   0.0373 |      0.004  |                  0 |
 
 ---
 
@@ -3175,6 +4067,12 @@ See definitions: [https://ec.europa.eu/eurostat/cache/metadata/en/jvs_esms.htm](
 
 **Also known as:** vacancy rate, job openings rate, JOLTS, labour demand.
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Job Openings: Total Nonfarm, rate](https://fred.stlouisfed.org/series/JTSJOR){:target="_blank"} (JTSJOR)
+- source | U.S. Bureau of Labor Statistics, [JOLTS job openings rate, total nonfarm](https://data.bls.gov/timeseries/JTS000000000000000JOR){:target="_blank"} (JTS000000000000000JOR)
+- source | Eurostat, [Job vacancy statistics by NACE Rev. 2, quarterly data](https://ec.europa.eu/eurostat/databrowser/view/jvs_q_r21/default/table){:target="_blank"} (jvs_q_r21, JVR)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -3188,8 +4086,10 @@ with a warning.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3236,13 +4136,437 @@ Which returns:
 
 ---
 
-## get_misery_index
-Get the Misery Index of a variety of countries: the unemployment rate plus the inflation rate, a gauge of the economic discomfort households feel.
+## get_okuns_law
+Get Okun's law of a variety of countries: how many percentage points the unemployment rate moves for each percentage point of real GDP growth, and the growth at which it stays unchanged.
+
+Okun (1962) found that US unemployment rose by about a third of a point for every point output grew less than its potential. Ball, Leigh and Loungani (2017) estimate the difference version of the law, the change in the unemployment rate on the growth of real GDP, for twenty advanced economies and find it holds in every one of them, with coefficients from about -0.15 (Japan) to -0.85 (Spain) that differ with the labour market institutions of each country. The growth at which the unemployment rate is unchanged is an estimate of the potential growth of the economy.
+
+The formula is as follows, with Unemployment Change the change in the unemployment rate, bar(Unemployment Change) its average over the T periods and Error_t the residuals:
+
+$$
+\text{Unemployment Change} = \text{Intercept} + \text{Okun Coefficient} \cdot \text{Real GDP Growth} + \text{Error}
+$$
+
+$$
+\text{Potential Growth} = - \frac{\text{Intercept}}{\text{Okun Coefficient}}
+$$
+
+$$
+R \;\text{Squared} = 1 - \frac{\operatorname{sum}(t = 1 \ldots T,\; \text{Error}_{t}^{2})}{\operatorname{sum}(t = 1 \ldots T,\; (\text{Unemployment Change}_{t} - \operatorname{bar}(\text{Unemployment Change}))^{2})}
+$$
+
+Both changes are over a year: on quarterly data the change of the unemployment rate and the growth of real GDP on the same quarter a year earlier (overlapping, as Ball, Leigh and Loungani's annual changes measured every quarter), on yearly data on the year before. The coefficients are the ordinary least squares estimates on the periods both series have within the date range. Quarterly data comes from get_unemployment_rate (the OECD) and get_gross_domestic_product_growth (year over year), yearly data from the Global Macro Database (the unemployment rate and real GDP).
+
+**Also known as:** Okun's coefficient, Okun's law, unemployment-output relationship, growth-unemployment trade-off.
+
+**References:**
+
+- paper | Okun, A. M. (1962). "Potential GNP: Its Measurement and Significance." Proceedings of the Business and Economic Statistics Section of the American Statistical Association, 98-104.
+- paper | Ball, L., Leigh, D., & Loungani, P. (2017). "Okun's Law: Fit at 50?" Journal of Money, Credit and Banking, 49(7), 1413-1441.
+- source | OECD, [Infra-annual labour statistics, unemployment rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_LFS%40DF_IALFS_UNE_M&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_LFS@DF_IALFS_UNE_M, UNE_LF_M)
+- source | Eurostat, [GDP and main components, quarterly, chain linked volumes](https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table){:target="_blank"} (namq_10_gdp, B1GQ)
+- source | Office for National Statistics, [GDP quarter on quarter growth, chained volume measures](https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna){:target="_blank"} (IHYQ)
+- source | Office for National Statistics, [GDP year on year growth, chained volume measures](https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyr/qna){:target="_blank"} (IHYR)
+- source | OECD, [Quarterly GDP growth, expenditure approach](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN1%40DF_QNA_EXPENDITURE_GROWTH_OECD&df[ag]=OECD.SDD.NAD){:target="_blank"} (DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD, B1GQ)
+- source | Global Macro Database, [Unemployment rate and real GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (unemp, rGDP)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "quarterly" (quarterly data),
+"yearly" (yearly data). Defaults to None, which is quarterly.
+- <u>window (int &#124; None, optional):</u> The number of periods of a rolling regression, which estimates the law at
+every period from the window of periods up to it. Defaults to None, which estimates it once from
+every period in the date range.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Okun Coefficient, Intercept, Potential Growth, R Squared and Observations per country,
+or with a window, per period with a (Country, statistic) column each.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2000-01-01', end_date='2019-12-31')
+
+economics.get_okuns_law(countries=['United States', 'Germany', 'Japan', 'Spain'], period='yearly')
+```
+
+Which returns:
+
+|               |   Okun Coefficient |   Intercept |   Potential Growth |   R Squared |   Observations |
+|:--------------|-------------------:|------------:|-------------------:|------------:|---------------:|
+| United States |            -0.5892 |      0.0124 |             0.0211 |      0.6689 |             20 |
+| Germany       |            -0.1601 |     -0.0006 |            -0.0035 |      0.2569 |             20 |
+| Japan         |            -0.1282 |     -0      |            -0      |      0.4795 |             20 |
+| Spain         |            -0.8619 |      0.0152 |             0.0176 |      0.7144 |             20 |
+
+---
+
+## get_labour_market_tightness
+Get the labour market tightness of a variety of countries: the number of job vacancies per unemployed person, above one when there are more open jobs than people looking for one.
+
+The ratio of vacancies to unemployment (V/U) is the measure of tightness of search and matching models and the one the Federal Reserve watches for wage pressure: it peaked at two vacancies per unemployed person in the United States in 2022. Beveridge (1944) defined full employment as more vacant jobs than unemployed persons; Barlevy, Faberman, Hobijn and Şahin (2024) show how the Beveridge curve, vacancies against unemployment, shifted in the recovery from the pandemic.
 
 The formula is as follows:
 
 $$
-\text{Misery Index} \;(\text{year}) = \text{Unemployment Rate} \;(\text{year}) + \text{Inflation Rate} \;(\text{year}),\;\; \text{with the annual unemployment rate from the Global Macro Database (or the OECD as the source) and the Global Macro Database's annual CPI inflation}
+\text{Vacancies per Occupied Post} = \frac{\text{Job Vacancy Rate}}{1 - \text{Job Vacancy Rate}}
+$$
+
+$$
+\text{Employed per Unemployed} = \frac{1 - \text{Unemployment Rate}}{\text{Unemployment Rate}}
+$$
+
+$$
+\text{Labour Market Tightness} = \text{Vacancies per Occupied Post} \cdot \text{Employed per Unemployed}
+$$
+
+The job vacancy rate (get_job_vacancy_rate: Eurostat's job vacancy statistics and, for the United States, the JOLTS job openings rate) is the vacancies over the occupied posts plus the vacancies, and the unemployment rate (get_unemployment_rate) the unemployed over the employed plus the unemployed, so their product is the vacancies per unemployed person when the occupied posts equal the employed persons. The occupied posts of the surveys leave out parts of the economy (agriculture, and for Eurostat in some countries the public sector), so the ratio is somewhat lower than the vacancies over the unemployed counted directly; for the United States the two differ by the gap between payroll and household survey employment, a few percent. The quarterly unemployment rate is the average of its months, for complete quarters only.
+
+**Also known as:** V/U ratio, vacancies to unemployment, job openings per unemployed, Beveridge curve, labor market tightness.
+
+**References:**
+
+- paper | Beveridge, W. H. (1944). Full Employment in a Free Society. George Allen & Unwin.
+- paper | Barlevy, G., Faberman, R. J., Hobijn, B., & Şahin, A. (2024). "The Shifting Reasons for Beveridge Curve Shifts." Journal of Economic Perspectives, 38(2), 83-106.
+- source | FRED (Federal Reserve Bank of St. Louis), [Job Openings: Total Nonfarm, rate](https://fred.stlouisfed.org/series/JTSJOR){:target="_blank"} (JTSJOR)
+- source | U.S. Bureau of Labor Statistics, [JOLTS job openings rate, total nonfarm](https://data.bls.gov/timeseries/JTS000000000000000JOR){:target="_blank"} (JTS000000000000000JOR)
+- source | Eurostat, [Job vacancy statistics by NACE Rev. 2, quarterly data](https://ec.europa.eu/eurostat/databrowser/view/jvs_q_r21/default/table){:target="_blank"} (jvs_q_r21, JVR)
+- source | Eurostat, [Unemployment by sex and age, monthly data](https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table){:target="_blank"} (une_rt_m)
+- source | Office for National Statistics, [Unemployment rate, aged 16 and over, seasonally adjusted](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms){:target="_blank"} (MGSX)
+- source | IBGE (Brazilian Institute of Geography and Statistics), [PNAD Contínua unemployment rate](https://sidra.ibge.gov.br/tabela/6381){:target="_blank"} (6381, 4099)
+- source | OECD, [Infra-annual labour statistics, unemployment rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_LFS%40DF_IALFS_UNE_M&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_LFS@DF_IALFS_UNE_M, UNE_LF_M)
+- source | U.S. Bureau of Labor Statistics, [Unemployment rate, seasonally adjusted](https://data.bls.gov/timeseries/LNS14000000){:target="_blank"} (LNS14000000)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "monthly" (monthly data, the United
+States only), "quarterly" (quarterly data). Defaults to None, which is monthly when only the United
+States is requested and quarterly otherwise (and quarterly when the Economics class was initialized
+with quarterly=True).
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average).
+Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least two years of monthly and three years of quarterly data before the
+start date, so a longer window needs an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The job vacancies per unemployed person, a column per country.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2024-01-01', end_date='2026-06-30')
+
+economics.get_labour_market_tightness(countries=['United States', 'Euro Area', 'Germany', 'Netherlands'])
+```
+
+Which returns:
+
+|        |   United States |   Euro Area |   Germany |   Netherlands |
+|:-------|----------------:|------------:|----------:|--------------:|
+| 2024Q1 |          1.3389 |      0.4167 |    1.1059 |        1.2207 |
+| 2024Q2 |          1.1674 |      0.3904 |    0.9696 |        1.1917 |
+| 2024Q3 |          1.067  |      0.3814 |    0.9392 |        1.1805 |
+| 2024Q4 |          1.0929 |      0.4039 |    0.9598 |        1.1694 |
+| 2025Q1 |          1.059  |      0.3501 |    0.7503 |        1.0998 |
+| 2025Q2 |          1.0332 |      0.3346 |    0.6948 |        1.0823 |
+| 2025Q3 |          0.9839 |      0.3346 |    0.682  |        1.0535 |
+| 2025Q4 |        nan      |      0.3501 |    0.6899 |        1      |
+| 2026Q1 |          0.9839 |      0.3308 |    0.6578 |      nan      |
+| 2026Q2 |          1.0491 |      0.3137 |    0.6208 |      nan      |
+
+---
+
+## get_wage_growth
+Get the wage growth of a variety of countries: how fast pay rises on the same period a year earlier, before or after inflation.
+
+Wage growth is what central banks watch for second-round effects of inflation: pay rising faster than productivity growth plus the inflation target pushes up unit labour costs (get_unit_labour_costs) and, in time, prices. Real wage growth, after consumer price inflation, shows whether households' purchasing power rises.
+
+The measures:
+
+- Average hourly earnings for the United States: the average hourly earnings of all employees on private nonfarm payrolls from the Bureau of Labor Statistics' Current Employment Statistics, monthly and seasonally adjusted (series CES0500000003). The BLS API returns about the last three years; with a FRED API key the history from March 2006 comes from FRED. As an average over all employees it moves with the mix of jobs: it jumped in 2020 when lower-paid jobs were lost first.
+- The labour cost index for the euro area, the European Union and around 30 European countries: Eurostat's index of wages and salaries per hour worked in industry, construction and services (Regulation (EC) No 450/2003), quarterly, seasonally and calendar adjusted, which keeps the mix of industries fixed.
+
+See definitions: [https://www.bls.gov/ces/](https://www.bls.gov/ces/){:target="_blank"} and [https://ec.europa.eu/eurostat/cache/metadata/en/lci_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/lci_esms.htm){:target="_blank"}
+
+The formula is as follows, with Wage(t-n) the wage a year earlier (n = 12 months, 4 quarters or 1 year):
+
+$$
+\text{Wage Growth} = \frac{\text{Wage}}{\operatorname{Wage}(\text{t-n})} - 1
+$$
+
+$$
+\text{Real Wage Growth} = \frac{1 + \text{Wage Growth}}{1 + \text{Inflation Rate}} - 1
+$$
+
+The inflation rate is the change of the consumer price index of get_consumer_price_index over the same year (the harmonised index for the countries of Eurostat), averaged to quarters and years from its months for complete periods only. Quarterly and yearly wages are the average of their months (or quarters), for complete periods only. The result is a decimal (0.04 for 4%).
+
+**Also known as:** wage inflation, earnings growth, pay growth, real wages, average hourly earnings, labour cost index, compensation growth.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Average Hourly Earnings of All Employees, Total Private](https://fred.stlouisfed.org/series/CES0500000003){:target="_blank"} (CES0500000003)
+- source | U.S. Bureau of Labor Statistics, [Average hourly earnings of all employees, total private](https://data.bls.gov/timeseries/CES0500000003){:target="_blank"} (CES0500000003)
+- source | Eurostat, [Labour cost index, wages and salaries, quarterly data](https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table){:target="_blank"} (lc_lci_r2_q, D11)
+- source | Eurostat, [HICP, monthly data (index)](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table){:target="_blank"} (prc_hicp_minr)
+- source | Bank for International Settlements, [Consumer prices](https://data.bis.org/topics/CPI){:target="_blank"} (WS_LONG_CPI)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>measure (str, optional):</u> The wage measure. Options are: "hourly_earnings" (average hourly earnings, the
+United States), "labour_cost" (the labour cost index of wages and salaries, the countries of
+Eurostat). Defaults to "hourly_earnings".
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "monthly" (monthly data, average
+hourly earnings only), "quarterly" (quarterly data), "yearly" (yearly data). Defaults to None, which is
+the highest frequency of the measure: monthly for average hourly earnings and quarterly for the labour
+cost index (quarterly when the Economics class was initialized with quarterly=True).
+- <u>real (bool, optional):</u> Whether to return the growth after consumer price inflation. Defaults to False.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average).
+Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of monthly and two years of quarterly growth before the
+start date, so a longer window needs an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The wage growth as a decimal, a column per country.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2024-01-01', end_date='2026-06-30')
+
+economics.get_wage_growth(
+    countries=['Euro Area', 'Germany', 'Netherlands', 'Spain'], measure='labour_cost', real=True
+)
+```
+
+Which returns:
+
+|        |   Euro Area |   Germany |   Netherlands |   Spain |
+|:-------|------------:|----------:|--------------:|--------:|
+| 2024Q1 |      0.0244 |    0.0382 |        0.027  |  0.0105 |
+| 2024Q2 |      0.0232 |    0.0269 |        0.0275 |  0.0048 |
+| 2024Q3 |      0.0242 |    0.0204 |        0.02   |  0.0232 |
+| 2024Q4 |      0.0213 |    0.02   |        0.0165 |  0.0116 |
+| 2025Q1 |      0.0107 |    0.0047 |        0.0259 |  0.0073 |
+| 2025Q2 |      0.0163 |    0.023  |        0.0312 |  0.0128 |
+| 2025Q3 |      0.0143 |    0.018  |        0.0252 | -0.0052 |
+| 2025Q4 |      0.0143 |    0.0129 |        0.0176 |  0.0045 |
+| 2026Q1 |      0.0126 |    0.0098 |        0.0152 |  0.0212 |
+| 2026Q2 |      0.0014 |    0.0021 |        0.0016 |  0.0062 |
+
+---
+
+## get_labour_force_participation
+Get the labour force participation rate or the employment-to-population ratio of a variety of countries: the share of the working-age population that works or looks for work, or that works.
+
+The unemployment rate only counts the people looking for work, so it falls when discouraged job seekers stop looking. The participation rate and the employment-to-population ratio show the labour supply itself: an ageing population lowers participation, and the employment-to-population ratio fell in the United States after 2008 while the unemployment rate recovered.
+
+The data is the International Labour Organization's modelled estimates as the World Bank publishes them in the World Development Indicators, yearly from 1991 for around 190 countries, for the population aged 15 and over. The ILO harmonises national labour force surveys to its definitions and estimates the years and countries without a survey, so the figures are comparable across countries; they differ from national figures with other age limits, such as the US civilian participation rate of the population aged 16 and over.
+
+The formula is as follows, with Population the population aged 15 and over:
+
+$$
+\text{Labour Force Participation Rate} = \frac{\text{Employed} + \text{Unemployed}}{\text{Population}}
+$$
+
+$$
+\text{Employment to Population Ratio} = \frac{\text{Employed}}{\text{Population}}
+$$
+
+**See definition:** [https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/](https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/){:target="_blank"}
+
+**Also known as:** participation rate, labor force participation, LFPR, employment rate, employment to population ratio, EPOP, labour supply.
+
+**References:**
+
+- source | World Bank, [Labor force participation rate, total (% of total population ages 15+, modeled ILO estimate)](https://data.worldbank.org/indicator/SL.TLF.CACT.ZS){:target="_blank"} (SL.TLF.CACT.ZS)
+- source | World Bank, [Employment to population ratio, 15+, total (%, modeled ILO estimate)](https://data.worldbank.org/indicator/SL.EMP.TOTL.SP.ZS){:target="_blank"} (SL.EMP.TOTL.SP.ZS)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>measure (str, optional):</u> The measure. Options are: "participation" (the labour force participation rate),
+"employment_to_population" (the employment-to-population ratio). Defaults to "participation".
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average).
+Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods.
+Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+full history from 1991, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The rate as a decimal (0.62 for 62%), indexed by year with a column per country.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2018-01-01', end_date='2025-12-31')
+
+economics.get_labour_force_participation(countries=['United States', 'Germany', 'Japan', 'India'])
+```
+
+Which returns:
+
+|      |   United States |   Germany |   Japan |   India |
+|:-----|----------------:|----------:|--------:|--------:|
+| 2018 |          0.6259 |    0.6086 |  0.6145 |  0.5248 |
+| 2019 |          0.6285 |    0.6131 |  0.6201 |  0.5228 |
+| 2020 |          0.6156 |    0.6048 |  0.6195 |  0.5155 |
+| 2021 |          0.615  |    0.604  |  0.6205 |  0.5252 |
+| 2022 |          0.6179 |    0.6084 |  0.625  |  0.5359 |
+| 2023 |          0.6208 |    0.6105 |  0.629  |  0.547  |
+| 2024 |          0.6196 |    0.6092 |  0.633  |  0.5564 |
+| 2025 |          0.617  |    0.6057 |  0.6345 |  0.5566 |
+
+---
+
+## get_labour_share
+Get the labour income share of a variety of countries: the part of GDP that goes to labour as wages, salaries and the labour income of the self-employed, rather than to capital.
+
+A falling labour share means profits and capital income take a larger part of what the economy produces; a rising one squeezes profit margins, often late in a business cycle when the labour market is tight. Counting the compensation of employees alone understates the labour share where many people are self-employed, so the International Labour Organization adds the part of the self-employed's mixed income that pays for their work, imputed from the earnings of employees with similar characteristics.
+
+The formula is as follows, with Self Employed Labour Income the labour income of the self-employed:
+
+$$
+\text{Labour Income Share} = \frac{\text{Compensation of Employees} + \text{Self Employed Labour Income}}{\text{GDP}}
+$$
+
+The data is the ILO's modelled estimates (ILOSTAT, indicator LAP_2GDP_NOC_RT_A, yearly from 2004 for around 190 countries), GDP at basic prices less taxes on production; the latest years are estimates the ILO revises. Source: ILOSTAT, International Labour Organization, [https://ilostat.ilo.org](https://ilostat.ilo.org){:target="_blank"} (CC BY 4.0).
+
+**See definition:** [https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-income-share-and-distribution/](https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-income-share-and-distribution/){:target="_blank"}
+
+**Also known as:** labour share, labor share of income, wage share, factor shares, labour income share.
+
+**References:**
+
+- paper | International Labour Organization (2019). "The Global Labour Income Share and Distribution." ILO Department of Statistics, Methodological description.
+- source | International Labour Organization (ILOSTAT), [Labour income share as a percent of GDP, ILO modelled estimates](https://rplumber.ilo.org/data/indicator/?id=LAP_2GDP_NOC_RT_A&format=.csv){:target="_blank"} (LAP_2GDP_NOC_RT_A)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average).
+Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+full history from 2004, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The labour income share as a decimal (0.56 for 56% of GDP), indexed by year with a column per
+country.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2018-01-01', end_date='2024-12-31')
+
+economics.get_labour_share(countries=['United States', 'Germany', 'Japan', 'Mexico'])
+```
+
+Which returns:
+
+|      |   United States |   Germany |   Japan |   Mexico |
+|:-----|----------------:|----------:|--------:|---------:|
+| 2018 |          0.584  |    0.6219 |  0.5436 |   0.3134 |
+| 2019 |          0.582  |    0.6267 |  0.551  |   0.3218 |
+| 2020 |          0.5909 |    0.6302 |  0.5632 |   0.3383 |
+| 2021 |          0.5793 |    0.6146 |  0.5622 |   0.3448 |
+| 2022 |          0.5616 |    0.6014 |  0.5632 |   0.3546 |
+| 2023 |          0.5538 |    0.6053 |  0.5435 |   0.3641 |
+| 2024 |          0.5545 |    0.6204 |  0.5481 |   0.3778 |
+
+---
+
+## get_misery_index
+Get the Misery Index of a variety of countries: the unemployment rate plus the inflation rate, a gauge of the economic discomfort households feel.
+
+The unemployment rate is the annual one from the Global Macro Database (or the OECD as the source) and the inflation rate the Global Macro Database's annual CPI inflation.
+
+The formula is as follows:
+
+$$
+\text{Misery Index} = \text{Unemployment Rate} + \text{Inflation Rate}
 $$
 
 The Unemployment Rate and Inflation Rate are both retrieved as annual decimal fractions (0.05 for 5%) whichever source is used, so they line up directly for the addition and the result is itself a decimal fraction (0.0774 for a Misery Index of 7.74).
@@ -3250,6 +4574,11 @@ The Unemployment Rate and Inflation Rate are both retrieved as annual decimal fr
 A higher Misery Index indicates a more uncomfortable economic climate for the average household, while a lower value indicates a more comfortable one. It was originally popularized by economist Arthur Okun.
 
 **Also known as:** economic discomfort index, Okun's misery index.
+
+**References:**
+
+- source | Global Macro Database, [Inflation rate and unemployment rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (infl, unemp)
+- source | OECD, [Infra-annual labour statistics, unemployment rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_LFS%40DF_IALFS_UNE_M&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_LFS@DF_IALFS_UNE_M, UNE_LF_M)
 
 **Args:**
 
@@ -3262,8 +4591,10 @@ back to the gmdb_source set on the Economics class (True by default).
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3318,15 +4649,21 @@ The level is reported in US dollars per hour worked at constant prices (currentl
 
 The level is the OECD's own figure (the source's calculation).
 
+The real GDP is at constant prices in PPP-converted US dollars and the hours are the total hours worked by all persons engaged in production.
+
 The formula is as follows:
 
 $$
-\text{Labour Productivity} = \frac{\text{Real GDP} \;(\text{constant prices},\; \text{PPP-converted US dollars})}{\text{Total Hours Worked by all persons engaged in production}}
+\text{Labour Productivity} = \frac{\text{Real GDP}}{\text{Total Hours Worked}}
 $$
 
 **See definition:** [https://data.oecd.org/lprdty/gdp-per-hour-worked.htm](https://data.oecd.org/lprdty/gdp-per-hour-worked.htm){:target="_blank"}
 
 **Also known as:** labor productivity, output per worker.
+
+**References:**
+
+- source | OECD, [Productivity database, GDP per hour worked](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PDB%40DF_PDB&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_PDB@DF_PDB, GDPHRS)
 
 **Args:**
 
@@ -3336,8 +4673,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3400,6 +4739,10 @@ $$
 
 **Also known as:** unit labor costs, ULC, labour cost per unit of output.
 
+**References:**
+
+- source | OECD, [Unit labour costs, quarterly](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PDB%40DF_PDB_ULC_Q&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_PDB@DF_PDB_ULC_Q, ULCE)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -3408,8 +4751,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3468,6 +4813,10 @@ One Gini coefficient is returned per country, for the total population and on th
 
 **Also known as:** Gini coefficient, income distribution.
 
+**References:**
+
+- source | OECD, [Income Distribution Database, Gini coefficient of disposable income](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_WISE_IDD%40DF_IDD&df[ag]=OECD.WISE.INE){:target="_blank"} (DSD_WISE_IDD@DF_IDD, INC_DISP_GINI)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -3476,8 +4825,10 @@ One Gini coefficient is returned per country, for the total population and on th
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3546,6 +4897,11 @@ By default the data comes from the Global Macro Database (GMDB), which returns a
 
 **Also known as:** demographic data, census data.
 
+**References:**
+
+- source | Global Macro Database, [Population](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (pop)
+- source | OECD, [Historical population data](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_POPULATION%40DF_POP_HIST&df[ag]=OECD.ELS.SAE){:target="_blank"} (DSD_POPULATION@DF_POP_HIST, POP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -3556,8 +4912,10 @@ Defaults to None, which falls back to the gmdb_source set on the Economics class
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3616,6 +4974,10 @@ However, two countries with the same poverty rates may differ in terms of the re
 
 **Also known as:** poverty rate, income poverty.
 
+**References:**
+
+- source | OECD, [Income Distribution Database, poverty rate after taxes and transfers](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_WISE_IDD%40DF_IDD&df[ag]=OECD.WISE.INE){:target="_blank"} (DSD_WISE_IDD@DF_IDD, PR_INC_DISP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -3624,8 +4986,10 @@ However, two countries with the same poverty rates may differ in terms of the re
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3681,6 +5045,11 @@ Without a FRED API key the data comes from the Bureau of Labor Statistics' API, 
 
 **Also known as:** NFP, nonfarm employment, the "jobs report".
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [All Employees, Total Nonfarm](https://fred.stlouisfed.org/series/PAYEMS){:target="_blank"} (PAYEMS)
+- source | U.S. Bureau of Labor Statistics, [All employees, total nonfarm, seasonally adjusted](https://data.bls.gov/timeseries/CES0000000001){:target="_blank"} (CES0000000001)
+
 **Args:**
 
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
@@ -3690,8 +5059,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3742,15 +5113,17 @@ Initial Jobless Claims counts the number of individuals filing for unemployment 
 
 Each week is dated by the Saturday it ends, the week the claims were filed. With a monthly, quarterly or yearly period the weeks are combined into that period: by default their average, as FRED converts its weekly series, or the highest, lowest or last week of the period.
 
-The formula is as follows:
+The formula is as follows, with Claims_w the claims of week w of the N weeks ending in the month:
 
 $$
-\text{Monthly Claims} \;(\text{mean}) = \frac{\text{Sum of the weekly claims of the weeks ending in the month}}{\text{Number of those weeks}}
+\text{Average Monthly Claims} = \frac{\operatorname{sum}(w = 1 \ldots N,\; \text{Claims}_{w})}{N}
 $$
 
 $$
-\text{Monthly Claims} \;(\max) = \text{the highest weekly claims of the weeks ending in the month}
+\text{Highest Monthly Claims} = \max(\text{Claims}_{w})
 $$
+
+The first line is the average (the default), the second the highest week.
 
 A week belongs to the month, quarter or year its Saturday falls in, as FRED aggregates the weekly series, so a month has four or five weeks. A period is only returned once all of its weeks are published, so the month that is still running is left out rather than shown as the average of its first weeks. The rolling, trailing, growth and lag options work on the combined series, e.g. the growth over a lag of 12 on monthly data gives the change on the same month a year earlier.
 
@@ -3759,6 +5132,11 @@ Without a FRED API key the data comes from the Department of Labor's weekly clai
 **See definition:** [https://fred.stlouisfed.org/series/ICSA](https://fred.stlouisfed.org/series/ICSA){:target="_blank"}
 
 **Also known as:** initial claims, new unemployment claims, jobless claims, monthly average of initial claims.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Initial Claims](https://fred.stlouisfed.org/series/ICSA){:target="_blank"} (ICSA)
+- source | U.S. Department of Labor, [Unemployment Insurance Weekly Claims, initial claims](https://oui.doleta.gov/unemploy/wkclaims/report.asp){:target="_blank"} (ETA 539)
 
 **Args:**
 
@@ -3776,8 +5154,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3828,15 +5208,17 @@ Continued claims count the people who already receive unemployment insurance and
 
 Each week is dated by the Saturday ending the week of unemployment the claims count, as FRED dates CCSA and the Department of Labor's weekly claims report does. That week lies a week before the week the claims are filed, so the weekly news release reports the continued claims a week behind the initial claims: a release with the initial claims of the week ending November 14 gives the continued claims of the week ending November 7. With a monthly, quarterly or yearly period the weeks are combined into that period as in `get_initial_jobless_claims`: by default their average, or the highest, lowest or last week.
 
-The formula is as follows:
+The formula is as follows, with Claims_w the continued claims of week w of the N weeks ending in the month:
 
 $$
-\text{Monthly Claims} \;(\text{mean}) = \frac{\text{Sum of the weekly continued claims of the weeks ending in the month}}{\text{Number of those weeks}}
+\text{Average Monthly Claims} = \frac{\operatorname{sum}(w = 1 \ldots N,\; \text{Claims}_{w})}{N}
 $$
 
 $$
-\text{Monthly Claims} \;(\max) = \text{the highest weekly continued claims of the weeks ending in the month}
+\text{Highest Monthly Claims} = \max(\text{Claims}_{w})
 $$
+
+The first line is the average (the default), the second the highest week.
 
 A week belongs to the month, quarter or year its Saturday falls in, and a period is only returned once all of its weeks are published. The rolling, trailing, growth and lag options work on the combined series.
 
@@ -3845,6 +5227,11 @@ Without a FRED API key the data comes from the Department of Labor's weekly clai
 **See definition:** [https://fred.stlouisfed.org/series/CCSA](https://fred.stlouisfed.org/series/CCSA){:target="_blank"}
 
 **Also known as:** continuing claims, continued claims, insured unemployment, ongoing jobless claims.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Continued Claims (Insured Unemployment)](https://fred.stlouisfed.org/series/CCSA){:target="_blank"} (CCSA)
+- source | U.S. Department of Labor, [Unemployment Insurance Weekly Claims, continued claims](https://oui.doleta.gov/unemploy/wkclaims/report.asp){:target="_blank"} (ETA 539)
 
 **Args:**
 
@@ -3862,8 +5249,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3928,6 +5317,11 @@ Without a FRED API key the data comes from the Department of Labor's weekly clai
 
 **Also known as:** IUR, insured unemployment rate, covered unemployment rate.
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Insured Unemployment Rate](https://fred.stlouisfed.org/series/IURSA){:target="_blank"} (IURSA)
+- source | U.S. Department of Labor, [Unemployment Insurance Weekly Claims, insured unemployment rate](https://oui.doleta.gov/unemploy/wkclaims/report.asp){:target="_blank"} (ETA 539)
+
 **Args:**
 
 - <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "weekly" (weekly data), "monthly"
@@ -3944,8 +5338,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -3999,6 +5395,10 @@ The measures are the probability of dying within the year (qx), the probability 
 For countries outside Europe the UN World Population Prospects publish life tables for every country (bulk files at population.un.org/wpp), and the Human Mortality Database long national histories (with free registration).
 
 **Also known as:** mortality table, qx table, survival table, actuarial table.
+
+**References:**
+
+- source | Eurostat, [Life table by age and sex](https://ec.europa.eu/eurostat/databrowser/view/demo_mlifetable/default/table){:target="_blank"} (demo_mlifetable)
 
 **Args:**
 
@@ -4065,6 +5465,11 @@ The inflation adjusted and US dollar figures are only available from the Global 
 
 **Also known as:** GDP, national income, economic growth, real GDP, real GDP in USD, cross-country comparable GDP.
 
+**References:**
+
+- source | Global Macro Database, [Nominal and real GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (nGDP, rGDP, nGDP_USD, rGDP_USD)
+- source | OECD, [Annual GDP per head, US dollars, current PPPs](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN10%40DF_TABLE1_EXPENDITURE_HCPC&df[ag]=OECD.SDD.NAD){:target="_blank"} (DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_HCPC, B1GQ_POP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4076,8 +5481,10 @@ The inflation adjusted and US dollar figures are only available from the Global 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4137,14 +5544,14 @@ Every country comes from the most current source: Eurostat for the euro area and
 
 The growth is the source's own figure, published in percent and divided by 100 here.
 
-The formula is as follows:
+The formula is as follows, the first line quarter on quarter (the default) and the second year over year:
 
 $$
-\text{GDP Growth} \;(\text{quarter on quarter}) = \frac{\text{Real GDP} \;(t)}{\text{Real GDP} \;(t-1)} - 1
+\text{GDP Growth} = \frac{\text{Real GDP}}{\text{Real GDP}(t-1)} - 1
 $$
 
 $$
-\text{GDP Growth} \;(\text{year over year}) = \frac{\text{Real GDP} \;(t)}{\text{Real GDP} \;(t-4)} - 1
+\text{GDP Growth} = \frac{\text{Real GDP}}{\text{Real GDP}(t-4)} - 1
 $$
 
 Where Real GDP is the seasonally and calendar adjusted GDP in chain-linked volumes.
@@ -4152,6 +5559,13 @@ Where Real GDP is the seasonally and calendar adjusted GDP in chain-linked volum
 The growth is expressed as a decimal fraction (0.006 for 0.6%).
 
 **Also known as:** GDP growth, real GDP growth, economic growth, quarter-on-quarter growth.
+
+**References:**
+
+- source | Eurostat, [GDP and main components, quarterly, chain linked volumes](https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table){:target="_blank"} (namq_10_gdp, B1GQ)
+- source | Office for National Statistics, [GDP quarter on quarter growth, chained volume measures](https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna){:target="_blank"} (IHYQ)
+- source | Office for National Statistics, [GDP year on year growth, chained volume measures](https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyr/qna){:target="_blank"} (IHYR)
+- source | OECD, [Quarterly GDP growth, expenditure approach](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN1%40DF_QNA_EXPENDITURE_GROWTH_OECD&df[ag]=OECD.SDD.NAD){:target="_blank"} (DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD, B1GQ)
 
 **Args:**
 
@@ -4163,8 +5577,10 @@ year earlier instead of on the previous quarter. Defaults to False.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4217,6 +5633,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** GDP deflator, implicit price deflator.
 
+**References:**
+
+- source | Global Macro Database, [GDP deflator](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (deflator)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4225,8 +5645,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4280,15 +5702,21 @@ Get the real GDP per capita of a variety of countries from the Global Macro Data
 
 This uses the Global Macro Database's own precomputed per-capita series (the source's figure) rather than dividing GDP by population manually, which avoids subtle mismatches that can arise from differences in population coverage or timing between the two underlying series.
 
+The GDP is in national currency at constant prices, or in US dollars as converted by the Global Macro Database.
+
 The formula is as follows:
 
 $$
-\text{Real GDP per Capita} = \frac{\text{Real Gross Domestic Product}}{\text{Population}},\;\; \text{in national currency at constant prices, or in US dollars as converted by the Global Macro Database}
+\text{Real GDP per Capita} = \frac{\text{Real Gross Domestic Product}}{\text{Population}}
 $$
 
 Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** real GDP per capita, real income per capita, standard of living.
+
+**References:**
+
+- source | Global Macro Database, [Real GDP per capita](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (rGDP_pc, rGDP_pc_USD)
 
 **Args:**
 
@@ -4299,8 +5727,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4358,10 +5788,10 @@ A positive output gap indicates the economy is running above its long-run potent
 
 The output gap is the OECD's own estimate (the source's figure, divided by 100 here).
 
-The formula is as follows:
+Both GDP measures are in real terms. The formula is as follows:
 
 $$
-\text{Output Gap} = \frac{\text{Actual GDP} - \text{Potential GDP}}{\text{Potential GDP}},\;\; \text{with both GDP measures in real terms}
+\text{Output Gap} = \frac{\text{Actual GDP} - \text{Potential GDP}}{\text{Potential GDP}}
 $$
 
 This data is only available on a yearly basis, since the OECD Economic Outlook is published as a set of annual projections and estimates.
@@ -4374,6 +5804,10 @@ Potential output cannot be observed, so the gap is an estimate, and the estimate
 
 **Also known as:** business cycle gap, GDP gap.
 
+**References:**
+
+- source | OECD, [Economic Outlook, output gap of the total economy](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EO%40DF_EO&df[ag]=OECD.ECO.MAD){:target="_blank"} (DSD_EO@DF_EO, GAP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -4382,8 +5816,10 @@ Potential output cannot be observed, so the gap is an estimate, and the estimate
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4434,6 +5870,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** final consumption expenditure, household consumption, private consumption, government consumption.
 
+**References:**
+
+- source | Global Macro Database, [Total, household and government consumption, GDP deflator](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (cons, hcons, gcons, cons_USD, deflator)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4447,8 +5887,10 @@ them), "government" (the government). Defaults to "total".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4507,13 +5949,19 @@ The ratio is expressed as a decimal fraction (0.8100 for 81.00% of GDP).
 
 The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
 
+The consumption is the total (households, the non-profit institutions serving them and the government), household or government part selected (the total by default).
+
 The formula is as follows:
 
 $$
-\text{Consumption to GDP Ratio} = \frac{\text{Final Consumption Expenditure}}{\text{Nominal GDP}},\;\; \text{with the total (households, the non-profit institutions serving them and the government), household or government part selected (the total by default)}
+\text{Consumption to GDP Ratio} = \frac{\text{Final Consumption Expenditure}}{\text{Nominal GDP}}
 $$
 
 **Also known as:** consumption share of GDP.
+
+**References:**
+
+- source | Global Macro Database, [Total, household and government consumption to GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (cons_GDP, hcons_GDP, gcons_GDP)
 
 **Args:**
 
@@ -4526,8 +5974,10 @@ them), "government" (the government). Defaults to "total".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4584,6 +6034,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** total investment, capital formation.
 
+**References:**
+
+- source | Global Macro Database, [Investment](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (inv, inv_USD)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4593,8 +6047,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4658,10 +6114,18 @@ The ratio is the Global Macro Database's own figure, published in percent and di
 The formula is as follows:
 
 $$
-\text{Investment to GDP Ratio} = \frac{\text{Gross Capital Formation}}{\text{Nominal GDP}},\;\; \text{with}\;\; \text{Gross Capital Formation} = \text{Gross Fixed Capital Formation} + \text{Change in Inventories}
+\text{Investment to GDP Ratio} = \frac{\text{Gross Capital Formation}}{\text{Nominal GDP}}
+$$
+
+$$
+\text{where}\;\; \text{Gross Capital Formation} = \text{Gross Fixed Capital Formation} + \text{Change in Inventories}
 $$
 
 **Also known as:** investment rate.
+
+**References:**
+
+- source | Global Macro Database, [Investment to GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (inv_GDP)
 
 **Args:**
 
@@ -4671,8 +6135,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4728,6 +6194,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** gross fixed capital formation, capital investment.
 
+**References:**
+
+- source | Global Macro Database, [Gross fixed capital formation](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (finv, finv_USD)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4737,8 +6207,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4801,6 +6273,10 @@ $$
 
 **Also known as:** investment to GDP ratio.
 
+**References:**
+
+- source | Global Macro Database, [Gross fixed capital formation to GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (finv_GDP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4809,8 +6285,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4869,6 +6347,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** exports, trade exports.
 
+**References:**
+
+- source | Global Macro Database, [Exports](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (exports, exports_USD)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4878,8 +6360,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -4945,6 +6429,10 @@ $$
 
 **Also known as:** exports to GDP ratio, trade openness.
 
+**References:**
+
+- source | Global Macro Database, [Exports to GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (exports_GDP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -4953,8 +6441,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5012,6 +6502,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** imports, trade imports.
 
+**References:**
+
+- source | Global Macro Database, [Imports](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (imports, imports_USD)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -5021,8 +6515,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5093,6 +6589,10 @@ $$
 
 **Also known as:** imports to GDP ratio.
 
+**References:**
+
+- source | Global Macro Database, [Imports to GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (imports_GDP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -5101,8 +6601,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5156,15 +6658,104 @@ Which returns:
 
 ---
 
+## get_corporate_profits
+Get the US corporate profits of the national accounts: what all US corporations earn from current production, before and after tax, in billions of dollars or as a share of national income, the profit cycle.
+
+Corporate profits with inventory valuation and capital consumption adjustments are the national accounts' measure of profits from current production: the inventory valuation adjustment takes out the gains and losses from holding inventories at changing prices, and the capital consumption adjustment replaces the depreciation the tax code allows with depreciation at current cost over the assets' economic lives. Profits before tax leave both adjustments out, so they follow company accounts and the S&P 500's earnings more closely. Profits as a share of gross domestic income, the profit share, rise in recoveries and peak before recessions, when labour costs and interest squeeze margins.
+
+- U.S. Bureau of Economic Analysis. NIPA Handbook: Concepts and Methods of the U.S. National Income and Product Accounts, chapter 13, "Corporate Profits".
+
+The formula is as follows:
+
+$$
+\text{Corporate Profits} = \text{Profits Before Tax} + \text{Inventory Valuation Adjustment} + \text{Capital Consumption Adjustment}
+$$
+
+$$
+\text{Profits After Tax} = \text{Corporate Profits} - \text{Taxes on Corporate Income}
+$$
+
+$$
+\text{Profit Share} = \frac{\text{Profits}}{\text{Gross Domestic Income}}
+$$
+
+The data is the Bureau of Economic Analysis's (NIPA table 1.12, lines 13, 15 and 43, and table 1.10, line 1), quarterly from 1947, seasonally adjusted at annual rates (a quarter's profits times four); a year is the average of its quarters, for complete years only. Profits include those the rest of the world pays US corporations and exclude those US subsidiaries of foreign companies send abroad.
+
+**See definition:** [https://www.bea.gov/data/income-saving/corporate-profits](https://www.bea.gov/data/income-saving/corporate-profits){:target="_blank"}
+
+**Also known as:** corporate earnings, national accounts profits, profits with IVA and CCAdj, NIPA profits, profit share, profit margin of the economy.
+
+**References:**
+
+- source | U.S. Bureau of Economic Analysis, [NIPA corporate profits and gross domestic income](https://www.bea.gov/data/income-saving/corporate-profits){:target="_blank"} (A051RC, A053RC, A551RC, A261RC)
+
+**Args:**
+
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "quarterly" (quarterly data),
+"yearly" (yearly data). Defaults to None, which is quarterly.
+- <u>share_of_income (bool, optional):</u> Whether to return the profits as a share of gross domestic income
+instead of in billions of dollars. Defaults to False.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average).
+Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods.
+Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+full history from 1947, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Corporate Profits, Profits Before Tax and Profits After Tax, in billions of dollars at
+an annual rate or as decimals of gross domestic income, indexed by quarter or year.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2025-01-01', end_date='2026-09-30')
+
+economics.get_corporate_profits(share_of_income=True)
+```
+
+Which returns:
+
+|        |   Corporate Profits |   Profits Before Tax |   Profits After Tax |
+|:-------|--------------------:|---------------------:|--------------------:|
+| 2025Q1 |              0.1286 |               0.1313 |              0.1085 |
+| 2025Q2 |              0.1272 |               0.1305 |              0.1071 |
+| 2025Q3 |              0.13   |               0.1361 |              0.1092 |
+| 2025Q4 |              0.1348 |               0.1412 |              0.1133 |
+| 2026Q1 |              0.1349 |               0.1458 |              0.1123 |
+| 2026Q2 |              0.1439 |               0.1562 |              0.1185 |
+| 2026Q3 |              0.1479 |               0.1598 |              0.1212 |
+
+---
+
 ## get_trade_balance
 Get the trade balance of a variety of countries from the Global Macro Database (GMDB): the exports of goods and services minus the imports, a surplus when positive and a deficit when negative.
 
 A positive trade balance (a "trade surplus") means a country exports more than it imports, while a negative trade balance (a "trade deficit") means a country imports more than it exports.
 
+Both are the Global Macro Database's figures in millions of national currency (or of US dollars).
+
 The formula is as follows:
 
 $$
-\text{Trade Balance} = \text{Exports of Goods and Services} - \text{Imports of Goods and Services},\;\; \text{both the Global Macro Database's figures in millions of national currency (or of US dollars)}
+\text{Trade Balance} = \text{Exports of Goods and Services} - \text{Imports of Goods and Services}
 $$
 
 The balance is annual and expressed in millions of national currency, with a negative value marking a trade deficit and a positive value a surplus.
@@ -5172,6 +6763,10 @@ The balance is annual and expressed in millions of national currency, with a neg
 Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** net exports, balance of trade.
+
+**References:**
+
+- source | Global Macro Database, [Exports and imports](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (exports, imports, exports_USD, imports_USD)
 
 **Args:**
 
@@ -5182,8 +6777,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5234,6 +6831,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** current account, trade balance, balance of payments.
 
+**References:**
+
+- source | Global Macro Database, [Current account balance](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CA, CA_USD)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -5243,8 +6844,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5312,6 +6915,10 @@ $$
 
 **Also known as:** current account to GDP.
 
+**References:**
+
+- source | Global Macro Database, [Current account balance to GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CA_GDP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -5320,8 +6927,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5380,10 +6989,12 @@ Where the current account is the flow, the international investment position is 
 
 The position follows the IMF's Balance of Payments and International Investment Position Manual, sixth edition (BPM6), and is published by the IMF in millions of US dollars, converted at the exchange rate at the end of the period, for about 130 economies quarterly and 175 yearly, and the euro area. A negative value marks a net debtor, a positive value a net creditor.
 
+The position is taken at the end of the quarter (quarterly data) or the year (yearly data).
+
 The formula is as follows:
 
 $$
-\text{Net International Investment Position} = \text{External Financial Assets} - \text{External Liabilities},\;\; \text{at the end of the quarter (quarterly data) or the year (yearly data)}
+\text{Net International Investment Position} = \text{External Financial Assets} - \text{External Liabilities}
 $$
 
 **Also known as:** NIIP, net foreign assets, net external position, net external assets.
@@ -5404,8 +7015,10 @@ quarterly, the highest frequency published.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5462,13 +7075,15 @@ The IMF publishes the position in US dollars only, converted at the exchange rat
 
 The ratio is expressed as a decimal fraction (-0.35 for -35% of GDP).
 
+The assets and liabilities are in US dollars, the Exchange Rate is the national currency per US dollar at the end of the period and the Nominal GDP is in national currency.
+
 The formula is as follows:
 
 $$
-\text{Net International Investment Position to GDP Ratio} = \frac{(\text{External Financial Assets} - \text{External Liabilities}) \;\text{in US Dollars} \cdot \text{National Currency per US Dollar at the End of the Period}}{\text{Nominal GDP in National Currency}}
+\text{Net International Investment Position to GDP Ratio} = \frac{(\text{External Financial Assets} - \text{External Liabilities}) \cdot \text{Exchange Rate}}{\text{Nominal GDP}}
 $$
 
-- The position is the stock at the end of the quarter or year; the GDP is summed over the four quarters up to and including that quarter (not seasonally adjusted) for quarterly data or over the calendar year for yearly data
+The position is the stock at the end of the quarter or year; the GDP is summed over the four quarters up to and including that quarter (not seasonally adjusted) for quarterly data or over the calendar year for yearly data.
 
 **Also known as:** NIIP to GDP, net foreign assets to GDP, net external position.
 
@@ -5489,8 +7104,10 @@ quarterly, the highest frequency published.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5549,6 +7166,10 @@ The reserves are the end-of-year stock in millions of current US dollars, so a c
 
 **Also known as:** international reserves, FX reserves, official reserve assets.
 
+**References:**
+
+- source | World Bank, [Total reserves (includes gold, current US$)](https://data.worldbank.org/indicator/FI.RES.TOTL.CD){:target="_blank"} (FI.RES.TOTL.CD)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -5557,8 +7178,10 @@ The reserves are the end-of-year stock in millions of current US dollars, so a c
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5624,6 +7247,10 @@ $$
 
 **Also known as:** import cover, reserves in months of imports, reserve adequacy.
 
+**References:**
+
+- source | World Bank, [Total reserves in months of imports](https://data.worldbank.org/indicator/FI.RES.TOTL.MO){:target="_blank"} (FI.RES.TOTL.MO)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -5632,8 +7259,10 @@ $$
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5697,6 +7326,17 @@ Further information about the Global Macro Database (GMDB) variable can be found
 
 **Also known as:** CPI, cost of living index, core CPI, CPI components, energy prices, food prices, shelter costs.
 
+**References:**
+
+- source | Eurostat, [HICP, monthly data (index)](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table){:target="_blank"} (prc_hicp_minr)
+- source | Office for National Statistics, [CPI index 00: all items](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23){:target="_blank"} (D7BT)
+- source | Statistics Bureau of Japan, [Consumer Price Index, all items](https://www.stat.go.jp/data/cpi/){:target="_blank"} (zmiYYYYaa)
+- source | Bank for International Settlements, [Consumer prices](https://data.bis.org/topics/CPI){:target="_blank"} (WS_LONG_CPI)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items and components, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0, CUUR0000SA0L1E, CUUR0000SA0E, CUUR0000SAF1, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | FRED (Federal Reserve Bank of St. Louis), [CPI-U, all items and components, not seasonally adjusted](https://fred.stlouisfed.org/series/CPIAUCNS){:target="_blank"} (CPIAUCNS, CPILFENS, CPIENGNS, CPIUFDNS, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | OECD, [Key economic indicators, consumer price index](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_KEI%40DF_KEI&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_KEI@DF_KEI, CP)
+- source | Global Macro Database, [Consumer price index](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CPI)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -5718,8 +7358,10 @@ first period of the date range instead of the index. Defaults to False.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5781,6 +7423,10 @@ With monthly data, the default, the annual rate of change is returned for every 
 
 The measure parameter selects the inflation of the core index (all items less energy and food; Eurostat also leaves out alcohol and tobacco) or a component: energy, food (Eurostat includes alcohol and tobacco, the BLS does not), goods, services and, for the United States, shelter. These are monthly, from Eurostat (the euro area and the European Economic Area) and the Bureau of Labor Statistics for the United States (CPI-U, not seasonally adjusted, 1982-84 = 100; the full history through FRED when a FRED API key is set, the last three years otherwise). Other countries have all items only.
 
+The measure also selects the inflation of the price index of personal consumption expenditures (PCE) and of PCE excluding food and energy (core PCE), the measures the Federal Reserve's 2% target refers to, from the Bureau of Economic Analysis (NIPA table 2.8.4, chain-type, seasonally adjusted, 2017 = 100, monthly from 1959), for the United States only. PCE covers what households and the non-profits serving them buy and what is bought on their behalf (such as medical care paid by insurers and the government), with weights that follow spending each month, so it usually runs a few tenths of a percentage point below CPI inflation (U.S. Bureau of Economic Analysis, NIPA Handbook, chapter 5, "Personal Consumption Expenditures").
+
+The horizon annualizes the inflation over fewer months, the inflation momentum the Federal Reserve and markets follow (the three and six-month annualized rates), from seasonally adjusted indices only: the PCE indices and, for all items and the core index, the US CPI-U, seasonally adjusted (BLS, the last three years; the full history through FRED when a FRED API key is set). Other countries publish indices that are not seasonally adjusted, whose seasonal pattern the annualization would compound, so they are left out with a warning.
+
 The US index of the BIS is the BLS's CPI-U rebased to 2010 = 100, which the BIS publishes a few days after the BLS. The months the BLS has published since are added to it, so a release appears the same day.
 
 The result is a decimal fraction (0.041166 for 4.1166%), like every other rate in the Finance Toolkit.
@@ -5789,19 +7435,39 @@ The rates are the sources' own figures (published in percent and divided by 100 
 
 Countries that publish their consumer prices quarterly, such as Australia and New Zealand, have a value in the last month of each quarter only.
 
-The formula is as follows:
+The monthly rate is the annual rate of change for every month, the yearly rate the Global Macro Database's annual figure and the annualized rate the change over a horizon of h months. The formula is as follows:
 
 $$
-\text{Monthly Inflation Rate} \;(t) = \frac{\text{CPI} \;(t)}{\text{CPI} \;(t-12 \;\text{months})} - 1,\;\; \text{the annual rate of change for every month}
+\text{Monthly Inflation Rate} = \frac{\text{CPI}}{\operatorname{CPI}(t-12)} - 1
 $$
 
 $$
-\text{Yearly Inflation Rate} \;(t) = \frac{\text{CPI} \;(t)}{\text{CPI} \;(t-1 \;\text{year})} - 1,\;\; \text{the Global Macro Database's annual figure}
+\text{Yearly Inflation Rate} = \frac{\text{CPI}}{\operatorname{CPI}(t-1)} - 1
 $$
+
+$$
+\text{Annualized Inflation Rate} = \left(\frac{\text{Price Index}}{\text{Price Index}(\text{t-h})}\right)^{\frac{12}{h}} - 1
+$$
+
+Where CPI(t-12) is the index 12 months earlier, CPI(t-1) the index a year earlier on yearly data and Price Index(t-h) the index h months earlier.
 
 Headline inflation is what most central banks target, usually at 2% a year, but they read it together with core inflation, which excludes energy and food, to see past temporary price shocks. Year-on-year rates react to base effects: a large price jump a year earlier lowers today's rate once it drops out of the comparison. The Eurostat figures are the harmonised index (HICP), which differs from national CPIs, for example in leaving out the costs of owner-occupied housing.
 
-**Also known as:** CPI-based inflation, price increases, consumer prices, core inflation, energy inflation, food inflation, services inflation, shelter inflation.
+**Also known as:** CPI-based inflation, price increases, consumer prices, core inflation, energy inflation, food inflation, services inflation, shelter inflation, PCE inflation, core PCE, PCE deflator, three-month annualized inflation, inflation momentum.
+
+**References:**
+
+- source | Eurostat, [HICP, monthly data (annual rate of change)](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table){:target="_blank"} (prc_hicp_minr)
+- source | Office for National Statistics, [CPI annual rate 00: all items](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23){:target="_blank"} (D7G7)
+- source | Statistics Bureau of Japan, [Consumer Price Index, all items](https://www.stat.go.jp/data/cpi/){:target="_blank"} (zmiYYYYaa)
+- source | Bank for International Settlements, [Consumer prices](https://data.bis.org/topics/CPI){:target="_blank"} (WS_LONG_CPI)
+- source | International Monetary Fund, [Consumer Price Index, year-over-year change](https://data.imf.org/en/datasets/IMF.STA:CPI){:target="_blank"} (CPI, YOY_PCH_PA_PT)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items and components, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0, CUUR0000SA0L1E, CUUR0000SA0E, CUUR0000SAF1, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | FRED (Federal Reserve Bank of St. Louis), [CPI-U, all items and components, not seasonally adjusted](https://fred.stlouisfed.org/series/CPIAUCNS){:target="_blank"} (CPIAUCNS, CPILFENS, CPIENGNS, CPIUFDNS, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | FRED (Federal Reserve Bank of St. Louis), [CPI-U, all items and core, seasonally adjusted](https://fred.stlouisfed.org/series/CPIAUCSL){:target="_blank"} (CPIAUCSL, CPILFESL)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items and core, seasonally adjusted](https://data.bls.gov/timeseries/CUSR0000SA0){:target="_blank"} (CUSR0000SA0, CUSR0000SA0L1E)
+- source | U.S. Bureau of Economic Analysis, [PCE and core PCE price indices](https://apps.bea.gov/national/Release/TXT/NipaDataM.txt){:target="_blank"} (DPCERG, DPCCRG)
+- source | Global Macro Database, [Inflation rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (infl)
 
 **Args:**
 
@@ -5810,14 +7476,21 @@ Headline inflation is what most central banks target, usually at 2% a year, but 
 (yearly data). Defaults to None, which is the monthly data.
 - <u>measure (str, optional):</u> The basket of the index. Options are: "all" (all items), "core" (all items less
 food and energy), "energy" (energy), "food" (food), "goods" (goods), "services" (services), "shelter"
-(shelter, United States only). Other measures than "all" are monthly. Defaults to "all".
+(shelter, United States only), "pce" (the PCE price index, United States only), "core_pce" (the PCE
+price index excluding food and energy, United States only). Other measures than "all" are monthly.
+Defaults to "all".
+- <u>horizon (int, optional):</u> The number of months the inflation is measured over and annualized, from 1 to
+12. A horizon below 12 is monthly and for the United States (the measures "all", "core", "pce" and
+"core_pce"), as it needs a seasonally adjusted index. Defaults to 12, the year-over-year rate.
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
 - <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -5862,6 +7535,92 @@ Which returns:
 
 ---
 
+## get_underlying_inflation
+Get the median CPI and the 16% trimmed-mean CPI of the Federal Reserve Bank of Cleveland: how fast US prices rise once the components with the most extreme price changes of the month are set aside, monthly from 1983.
+
+Core inflation leaves out food and energy by decision; these measures leave out whatever moved most in the month. Every month the Cleveland Fed ranks the monthly price changes of the components of the Consumer Price Index by size, each with its expenditure weight in the CPI. The median CPI is the price change of the component at the middle of the weights, and the 16% trimmed-mean CPI the weighted average of the components left after the 8% of the weights with the smallest changes and the 8% with the largest are cut off. Bryan and Cecchetti found such measures to track the trend of inflation better than the CPI and core CPI, as single prices with large moves (weather, oil, tax changes) no longer drive them.
+
+Bryan, M. F., & Cecchetti, S. G. (1994). Measuring Core Inflation. In N. G. Mankiw (Ed.), Monetary Policy (pp. 195-219). University of Chicago Press. [https://www.nber.org/papers/w4303](https://www.nber.org/papers/w4303){:target="_blank"}
+
+The Cleveland Fed publishes each measure as a seasonally adjusted index (December 1982 = 100), from which the changes are calculated. The formula for each change of the index I in month t is as follows:
+
+$$
+\text{Year over Year} = \frac{I(t)}{I(t - 12)} - 1
+$$
+
+$$
+\text{Monthly} = \frac{I(t)}{I(t - 1)} - 1
+$$
+
+$$
+\text{Annualized} = \left(\frac{I(t)}{I(t - 1)}\right)^{12} - 1
+$$
+
+The data is the Federal Reserve Bank of Cleveland's, retrieved from FRED, which republishes it with attribution to the Cleveland Fed; it requires a FRED API key.
+
+**See definition:** [https://www.clevelandfed.org/indicators-and-data/median-cpi](https://www.clevelandfed.org/indicators-and-data/median-cpi){:target="_blank"}
+
+**Also known as:** median CPI, trimmed-mean CPI, Cleveland Fed median CPI, underlying inflation, trend inflation.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Median Consumer Price Index (Federal Reserve Bank of Cleveland)](https://fred.stlouisfed.org/series/MEDCPIM094SFRBCLE){:target="_blank"} (MEDCPIM094SFRBCLE)
+- source | FRED (Federal Reserve Bank of St. Louis), [16% Trimmed-Mean Consumer Price Index (Federal Reserve Bank of Cleveland)](https://fred.stlouisfed.org/series/TRMMEANCPIM094SFRBCLE){:target="_blank"} (TRMMEANCPIM094SFRBCLE)
+
+**Args:**
+
+- <u>change (str, optional):</u> The change of the index. Options are: "year_over_year" (the change on the same
+month a year earlier), "monthly" (the change on the month before, the figure the Cleveland Fed leads
+with), "annualized" (the change on the month before at an annual rate). Defaults to "year_over_year".
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 1983, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The inflation as decimals, indexed by month with the columns "Median CPI" and "16%
+Trimmed-Mean CPI".
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(
+    start_date='2026-05-01', end_date='2026-10-31', fred_api_key="your_fred_api_key"
+)
+
+economics.get_underlying_inflation()
+```
+
+Which returns:
+
+|         |   Median CPI |   16% Trimmed-Mean CPI |
+|:--------|-------------:|-----------------------:|
+| 2026-05 |       0.0285 |                 0.0291 |
+| 2026-06 |       0.0271 |                 0.0263 |
+| 2026-07 |       0.0269 |                 0.026  |
+| 2026-08 |       0.0258 |                 0.0257 |
+| 2026-09 |       0.0261 |                 0.0266 |
+| 2026-10 |       0.028  |                 0.0289 |
+
+---
+
 ## get_purchasing_power
 Get the purchasing power of the currencies of a variety of countries: what 100 units of money at the start of the date range buy in every later period.
 
@@ -5869,19 +7628,33 @@ Purchasing Power is what 100 units of a currency at the start of the date range 
 
 Deposited at the overnight rate, the 100 is not held as banknotes but deposited at the overnight rate of its currency, compounded day by day (see the cumulative get_overnight_rate): €STR for the Euro Area and its members, SONIA for the United Kingdom, TONA for Japan and SOFR for the United States. The result is the real value of cash, which stays above 100 only when the interest outpaced inflation. Countries without an overnight rate are left out with a note. A euro member earns €STR over the whole range, also before it adopted the euro.
 
-The formula is as follows:
+The formula is as follows, with CPI_Start the index in the first period of the date range:
 
 $$
-\text{Purchasing Power} \;(t) = \frac{100 \cdot \text{CPI} \;(\text{start})}{\text{CPI} \;(t)}
+\text{Purchasing Power} = \frac{100 \cdot \text{CPI}_{\text{Start}}}{\text{CPI}}
 $$
 
 $$
-\text{Purchasing Power of Cash} \;(t) = \frac{100 \cdot \text{Overnight Rate Growth} \;(t) \cdot \text{CPI} \;(\text{start})}{\text{CPI} \;(t)}
+\text{Purchasing Power of Cash} = \frac{100 \cdot \text{Overnight Rate Growth} \cdot \text{CPI}_{\text{Start}}}{\text{CPI}}
 $$
 
 CPI (start) is each country's index in the first period of the date range (its own first period when it starts later). The cash growth starts at 1 on the first day of the range and every month takes it on the last day of the month, next to the index of that same month (the reference month). The index of a month is published some weeks after it ends, so the latest months of the cash growth are left out until their index is published rather than paired with older prices.
 
 **Also known as:** real value of money, value of money, real value of cash, real return on cash, inflation erosion.
+
+**References:**
+
+- source | Eurostat, [HICP, monthly data (index)](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table){:target="_blank"} (prc_hicp_minr)
+- source | Office for National Statistics, [CPI index 00: all items](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23){:target="_blank"} (D7BT)
+- source | Statistics Bureau of Japan, [Consumer Price Index, all items](https://www.stat.go.jp/data/cpi/){:target="_blank"} (zmiYYYYaa)
+- source | Bank for International Settlements, [Consumer prices](https://data.bis.org/topics/CPI){:target="_blank"} (WS_LONG_CPI)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items and components, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0, CUUR0000SA0L1E, CUUR0000SA0E, CUUR0000SAF1, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | FRED (Federal Reserve Bank of St. Louis), [CPI-U, all items and components, not seasonally adjusted](https://fred.stlouisfed.org/series/CPIAUCNS){:target="_blank"} (CPIAUCNS, CPILFENS, CPIENGNS, CPIUFDNS, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | Global Macro Database, [Consumer price index](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CPI)
+- source | European Central Bank, [Euro short-term rate (€STR)](https://data.ecb.europa.eu/data/datasets/EST){:target="_blank"} (EST/B.EU000A2X2A25.WT)
+- source | Bank of England, [Sterling Overnight Index Average (SONIA)](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (IUDSOIA)
+- source | Bank of Japan, [Uncollateralized overnight call rate (TONA)](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (FM01, STRDCLUCON)
+- source | Federal Reserve Bank of New York, [Secured Overnight Financing Rate](https://www.newyorkfed.org/markets/reference-rates/sofr){:target="_blank"} (SOFR)
 
 **Args:**
 
@@ -5940,17 +7713,9 @@ Because producers tend to pass rising input costs on to their customers with a l
 
 Each country's headline index comes monthly from its official publisher:
 
-$$
-\text{Eurostat for the euro area, the European Union and around 35 European countries:}\;\; \text{the industrial producer prices on the domestic market (industry except construction, sewerage and waste management)},\;\; 2021 = 100
-$$
-
-$$
-\text{The Bureau of Labor Statistics for the United States:}\;\; \text{the PPI for final demand},\;\; \text{November}\; 2009 = 100.\;\; \text{The BLS API returns about the last three years};\;\; \text{with a FRED API key the full history comes from FRED, which republishes it}
-$$
-
-$$
-\text{The Bank of Japan for Japan:}\;\; \text{the Corporate Goods Price Index (domestic)},\;\; 2020 = 100,\;\; \text{from 1960}
-$$
+- Eurostat for the euro area, the European Union and around 35 European countries: the industrial producer prices on the domestic market (industry except construction, sewerage and waste management), indexed to 100 in 2021.
+- The Bureau of Labor Statistics for the United States: the PPI for final demand, indexed to 100 in November 2009. The BLS API returns about the last three years; with a FRED API key the full history comes from FRED, which republishes it.
+- The Bank of Japan for Japan: the Corporate Goods Price Index (domestic), indexed to 100 in 2020, from 1960.
 
 China is not included: the National Bureau of Statistics of China publishes its producer prices as changes rather than as an index, and its database refuses automated requests. Its monthly year-on-year figure is in get_economic_calendar.
 
@@ -5959,6 +7724,13 @@ All indices are not seasonally adjusted, so changes are best taken year over yea
 **See definition:** [https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
 
 **Also known as:** PPI, wholesale prices, factory gate prices, upstream inflation.
+
+**References:**
+
+- source | Eurostat, [Producer prices in industry, domestic market, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inppd_m/default/table){:target="_blank"} (sts_inppd_m)
+- source | FRED (Federal Reserve Bank of St. Louis), [Producer price index, United States](https://fred.stlouisfed.org/series/PPIFID){:target="_blank"} (PPIFID)
+- source | U.S. Bureau of Labor Statistics, [Producer price index, United States](https://data.bls.gov/timeseries/WPUFD4){:target="_blank"} (WPUFD4)
+- source | Bank of Japan, [Corporate Goods Price Index, producer price index](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (PR01, PRCG20_2200000000)
 
 **Args:**
 
@@ -5971,8 +7743,10 @@ Economics class was initialized with quarterly=True and monthly otherwise.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6030,23 +7804,22 @@ Together with the Import Price Index it gives the terms of trade, and it shows h
 
 Each country's index comes monthly from its official publisher:
 
-$$
-\text{Eurostat for the euro area, the European Union and around 35 European countries:}\;\; \text{the industrial producer prices on the non-domestic market (industry except construction, sewerage and waste management)},\;\; 2021 = 100.\;\; \text{For the euro area these include sales to other members}
-$$
-
-$$
-\text{The Bureau of Labor Statistics for the United States:}\;\; \text{the export price index of all commodities},\;\; 2000 = 100.\;\; \text{The BLS API returns about the last three years};\;\; \text{with a FRED API key the full history comes from FRED}
-$$
-
-$$
-\text{The Bank of Japan for Japan:}\;\; \text{the export price index in yen},\;\; 2020 = 100,\;\; \text{from 1960}
-$$
+- Eurostat for the euro area, the European Union and around 35 European countries: the industrial producer prices on the non-domestic market (industry except construction, sewerage and waste management), indexed to 100 in 2021. For the euro area these include sales to other members.
+- The Bureau of Labor Statistics for the United States: the export price index of all commodities, indexed to 100 in 2000. The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- The Bank of Japan for Japan: the export price index in yen, indexed to 100 in 2020, from 1960.
 
 All indices are not seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), which returns them as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels. Quarterly and yearly values are the average of the months, for complete periods only.
 
 **See definition:** [https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
 
 **Also known as:** export prices, XPI, trade prices.
+
+**References:**
+
+- source | Eurostat, [Producer prices in industry, non-domestic market, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inppnd_m/default/table){:target="_blank"} (sts_inppnd_m)
+- source | FRED (Federal Reserve Bank of St. Louis), [Export price index, United States](https://fred.stlouisfed.org/series/IQ){:target="_blank"} (IQ)
+- source | U.S. Bureau of Labor Statistics, [Export price index, United States](https://data.bls.gov/timeseries/EIUIQ){:target="_blank"} (EIUIQ)
+- source | Bank of Japan, [Corporate Goods Price Index, export price index](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (PR01, PRCG20_2400000000)
 
 **Args:**
 
@@ -6059,8 +7832,10 @@ Economics class was initialized with quarterly=True and monthly otherwise.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6118,23 +7893,22 @@ It shows how foreign price shocks and currency moves reach the domestic economy,
 
 Each country's index comes monthly from its official publisher:
 
-$$
-\text{Eurostat for the euro area, the European Union and around 20 European countries:}\;\; \text{the import prices of industrial products (mining, manufacturing and energy supply)},\;\; 2021 = 100.\;\; \text{For the euro area these include imports from other members}
-$$
-
-$$
-\text{The Bureau of Labor Statistics for the United States:}\;\; \text{the import price index of all commodities},\;\; 2000 = 100.\;\; \text{The BLS API returns about the last three years};\;\; \text{with a FRED API key the full history comes from FRED}
-$$
-
-$$
-\text{The Bank of Japan for Japan:}\;\; \text{the import price index in yen},\;\; 2020 = 100,\;\; \text{from 1960}
-$$
+- Eurostat for the euro area, the European Union and around 20 European countries: the import prices of industrial products (mining, manufacturing and energy supply), indexed to 100 in 2021. For the euro area these include imports from other members.
+- The Bureau of Labor Statistics for the United States: the import price index of all commodities, indexed to 100 in 2000. The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- The Bank of Japan for Japan: the import price index in yen, indexed to 100 in 2020, from 1960.
 
 All indices are not seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), which returns them as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels. Quarterly and yearly values are the average of the months, for complete periods only.
 
 **See definition:** [https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
 
 **Also known as:** import prices, MPI, trade prices.
+
+**References:**
+
+- source | Eurostat, [Import prices in industry, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inpi_m/default/table){:target="_blank"} (sts_inpi_m)
+- source | FRED (Federal Reserve Bank of St. Louis), [Import price index, United States](https://fred.stlouisfed.org/series/IR){:target="_blank"} (IR)
+- source | U.S. Bureau of Labor Statistics, [Import price index, United States](https://data.bls.gov/timeseries/EIUIR){:target="_blank"} (EIUIR)
+- source | Bank of Japan, [Corporate Goods Price Index, import price index](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (PR01, PRCG20_2600000000)
 
 **Args:**
 
@@ -6147,8 +7921,10 @@ Economics class was initialized with quarterly=True and monthly otherwise.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6199,6 +7975,92 @@ Which returns:
 
 ---
 
+## get_terms_of_trade
+Get the terms of trade of a variety of countries: the prices a country receives for its exports relative to the prices it pays for its imports, how many imports a unit of exports buys.
+
+Rising terms of trade raise a country's real income without any change in what it produces: an oil exporter gains when oil prices rise, an energy importer such as the euro area loses, as in 2022. They move the current account and, for commodity exporters, the exchange rate.
+
+The formula is as follows:
+
+$$
+\text{Terms of Trade} = \frac{\text{Export Price Index}}{\text{Import Price Index}} \cdot 100
+$$
+
+The export and import price indices are those of get_export_price_index and get_import_price_index, monthly from each country's official publisher: Eurostat for the euro area, the European Union and around 35 European countries (industrial producer prices on the non-domestic market over the import prices of industrial products, both 2021 = 100), the Bureau of Labor Statistics for the United States (the export and import price indices of all commodities, 2000 = 100; the last three years without a FRED API key) and the Bank of Japan for Japan (in yen, 2020 = 100). Both indices of a country have the same base year, so the terms of trade are 100 in that year; they cover goods (for Eurostat industrial goods), not services. The indices are not seasonally adjusted, which matters little for their ratio. Quarterly and yearly values are the ratio of the averages of the months, for complete periods only.
+
+**See definition:** [https://www.imf.org/external/np/sta/tegeipi/](https://www.imf.org/external/np/sta/tegeipi/){:target="_blank"}
+
+**Also known as:** terms of trade index, TOT, export to import price ratio, net barter terms of trade.
+
+**References:**
+
+- paper | International Monetary Fund (2009). Export and Import Price Index Manual: Theory and Practice. Chapter 18, "Terms of Trade and Real Gross Domestic Income".
+- source | Eurostat, [Producer prices in industry, non-domestic market, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inppnd_m/default/table){:target="_blank"} (sts_inppnd_m)
+- source | FRED (Federal Reserve Bank of St. Louis), [Export price index, United States](https://fred.stlouisfed.org/series/IQ){:target="_blank"} (IQ)
+- source | U.S. Bureau of Labor Statistics, [Export price index, United States](https://data.bls.gov/timeseries/EIUIQ){:target="_blank"} (EIUIQ)
+- source | Bank of Japan, [Corporate Goods Price Index, export price index](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (PR01, PRCG20_2400000000)
+- source | Eurostat, [Import prices in industry, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inpi_m/default/table){:target="_blank"} (sts_inpi_m)
+- source | FRED (Federal Reserve Bank of St. Louis), [Import price index, United States](https://fred.stlouisfed.org/series/IR){:target="_blank"} (IR)
+- source | U.S. Bureau of Labor Statistics, [Import price index, United States](https://data.bls.gov/timeseries/EIUIR){:target="_blank"} (EIUIR)
+- source | Bank of Japan, [Corporate Goods Price Index, import price index](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (PR01, PRCG20_2600000000)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "monthly" (monthly data),
+"quarterly" (quarterly data), "yearly" (yearly data). Defaults to None, which is quarterly when the
+Economics class was initialized with quarterly=True and monthly otherwise.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average).
+Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods.
+Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least two years of monthly and three years of quarterly
+data before the start date, so a longer window needs an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The terms of trade as an index (100 in the base year of the price indices), a column per
+country.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2021-01-01', end_date='2025-12-31')
+
+economics.get_terms_of_trade(
+    countries=['Euro Area', 'Germany', 'Spain', 'Japan'], period='yearly'
+)
+```
+
+Which returns:
+
+|      |   Euro Area |   Germany |    Spain |   Japan |
+|:-----|------------:|----------:|---------:|--------:|
+| 2021 |     99.9833 |  100      | 100.008  | 89.0671 |
+| 2022 |     93.6775 |   92.9962 |  93.4469 | 74.4419 |
+| 2023 |     99.769  |  100.381  |  96.8774 | 81.2096 |
+| 2024 |    101.58   |  102.155  |  97.3472 | 84.6061 |
+| 2025 |    102.809  |  103.835  |  98.9871 | 87.777  |
+
+---
+
 ## get_house_prices
 Get the house price index of a variety of countries: how the prices of residential property move over time.
 
@@ -6210,9 +8072,27 @@ In the OECD data, the real house price index is given by the ratio of the nomina
 
 Both are an index based on 2015 = 100.
 
+The measure also selects two of the OECD's analytical house price indicators that value housing against fundamentals: the price-to-income ratio, house prices over the nominal disposable income per head, and the price-to-rent ratio, house prices over rents, the housing counterpart of a price-earnings ratio. Both are indices with 2015 = 100, so a value of 120 means housing is 20% more expensive relative to incomes or rents than in 2015; a ratio far above its long-term average points to overvaluation. They come from the OECD's analytical house price indicators (dataflow DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES, quarterly or annual), for its members and some partner countries, not from the GMDB or the BIS.
+
+The formula for each ratio is as follows, with Income Index the nominal disposable income per head index and the names the columns Price-to-Income Ratio and Price-to-Rent Ratio:
+
+$$
+\text{Price to Income Ratio} = \frac{\text{Nominal House Price Index}}{\text{Income Index}} \cdot 100
+$$
+
+$$
+\text{Price to Rent Ratio} = \frac{\text{Nominal House Price Index}}{\text{Rent Price Index}} \cdot 100
+$$
+
 **See definition:** [https://data.oecd.org/price/housing-prices.htm](https://data.oecd.org/price/housing-prices.htm){:target="_blank"}
 
-**Also known as:** real estate prices, property prices, housing index.
+**Also known as:** real estate prices, property prices, housing index, price to income ratio, price to rent ratio, housing affordability, housing valuation.
+
+**References:**
+
+- source | OECD, [Analytical house prices indicators, nominal and real house prices and the price-to-income and price-to-rent ratios](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_AN_HOUSE_PRICES%40DF_HOUSE_PRICES&df[ag]=OECD.ECO.MPD){:target="_blank"} (DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES, HPI, RHP, HPI_YDH, HPI_RPI)
+- source | Bank for International Settlements, [Selected residential property prices, China](https://data.bis.org/topics/RPP){:target="_blank"} (WS_SPP)
+- source | Global Macro Database, [House price index, nominal and real](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (HPI, rHPI)
 
 **Args:**
 
@@ -6222,6 +8102,9 @@ annual data (False). Defaults to None, which returns the quarterly data, the
 highest frequency the OECD publishes.
 - <u>inflation_adjusted (bool, optional):</u> Whether to return the inflation adjusted data or the nominal data.
 Defaults to False.
+- <u>measure (str, optional):</u> The measure. Options are: "index" (the house price index), "price_to_income"
+(the price-to-income ratio), "price_to_rent" (the price-to-rent ratio). The ratios come from the
+OECD and are the same in real terms, so they do not take inflation_adjusted. Defaults to "index".
 - <u>gmdb_source (bool &#124; None, optional):</u> Whether to get the data from the Global Macro Database (GMDB),
 which is annual. Defaults to None, which uses the OECD for quarterly data and the GMDB for
 annual data; asking for the GMDB together with quarterly data logs a warning.
@@ -6230,8 +8113,10 @@ annual data; asking for the GMDB together with quarterly data logs a warning.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6293,6 +8178,10 @@ This is an index based on 2015 = 100.
 
 **Also known as:** rental prices, housing costs, rent index.
 
+**References:**
+
+- source | OECD, [Analytical house prices indicators, rent prices](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_AN_HOUSE_PRICES%40DF_HOUSE_PRICES&df[ag]=OECD.ECO.MPD){:target="_blank"} (DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES, RPI)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -6304,8 +8193,10 @@ highest frequency the OECD publishes.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6361,6 +8252,11 @@ See definitions: [https://data.bis.org/topics/CPP](https://data.bis.org/topics/C
 
 **Also known as:** commercial property price index, CRE price index.
 
+**References:**
+
+- source | Bank for International Settlements, [Commercial property prices](https://data.bis.org/topics/CPP){:target="_blank"} (WS_CPP)
+- source | FRED (Federal Reserve Bank of St. Louis), [Commercial Real Estate Prices for United States](https://fred.stlouisfed.org/series/COMREPUSQ159N){:target="_blank"} (COMREPUSQ159N)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -6371,8 +8267,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6422,21 +8320,32 @@ With currency, the prices are in another currency than the US dollar, such as th
 
 With both, the prices are converted first and deflated after, so the deflating country is the country whose money the currency is, e.g. euros deflated with the Euro Area for prices in euros of the latest month of the euro area consumer price index.
 
-The formula is as follows:
+The formula is as follows, with CPI_Latest the index of the latest month:
 
 $$
-\text{Price in Currency} \;(t) = \text{Price in US Dollars} \;(t) \cdot \text{Exchange Rate} \;(t)
+\text{Price in Currency} = \text{Price in US Dollars} \cdot \text{Exchange Rate}
 $$
 
 $$
-\text{Real Price} \;(t) = \frac{\text{Price} \;(t) \cdot \text{CPI} \;(\text{latest month})}{\text{CPI} \;(t)}
+\text{Real Price} = \frac{\text{Price} \cdot \text{CPI}_{\text{Latest}}}{\text{CPI}}
 $$
 
-Where the Exchange Rate (t) is the average of month t in units of the currency per US dollar (e.g. 0.854 euro per US dollar, an EUR/USD rate of 1.171) and the Price (t) is the price in US dollars, or in the currency when one is given.
+Where the Exchange Rate is the average of the month in units of the currency per US dollar (e.g. 0.854 euro per US dollar, an EUR/USD rate of 1.171) and the Price is the price in US dollars, or in the currency when one is given.
 
 The units are those of the World Bank: US dollars per barrel ($/bbl) for crude oil, per million British thermal units ($/mmbtu) for natural gas, per troy ounce ($/troy oz) for gold, silver and platinum, per metric ton ($/mt) for coal, base metals, grains, oils and fertilizers, per kilogram ($/kg) for cocoa, coffee, tea, sugar, meat, fruit, cotton and rubber, per dry metric ton unit ($/dmtu) for iron ore, per cubic meter for logs and sawnwood and cents per sheet for plywood. The Natural gas index is an index (2010=100). With currency, the same units hold in that currency (euros per barrel, euro cents per sheet of plywood), except for the Natural gas index.
 
 **Also known as:** Pink Sheet, commodity price history, long-run gold price, real gold price, real oil price, inflation-adjusted commodity prices, oil price in euros, gold price in local currency.
+
+**References:**
+
+- source | World Bank, [Commodity Price Data (The Pink Sheet), monthly prices](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"} (CMO-Historical-Data-Monthly)
+- source | Bank for International Settlements, [US dollar exchange rates, monthly averages](https://data.bis.org/topics/XRU){:target="_blank"} (WS_XRU)
+- source | Eurostat, [HICP, monthly data (index)](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table){:target="_blank"} (prc_hicp_minr)
+- source | Office for National Statistics, [CPI index 00: all items](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23){:target="_blank"} (D7BT)
+- source | Statistics Bureau of Japan, [Consumer Price Index, all items](https://www.stat.go.jp/data/cpi/){:target="_blank"} (zmiYYYYaa)
+- source | Bank for International Settlements, [Consumer prices](https://data.bis.org/topics/CPI){:target="_blank"} (WS_LONG_CPI)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items and components, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0, CUUR0000SA0L1E, CUUR0000SA0E, CUUR0000SAF1, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | FRED (Federal Reserve Bank of St. Louis), [CPI-U, all items and components, not seasonally adjusted](https://fred.stlouisfed.org/series/CPIAUCNS){:target="_blank"} (CPIAUCNS, CPILFENS, CPIENGNS, CPIUFDNS, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
 
 **Args:**
 
@@ -6462,8 +8371,10 @@ Defaults to False.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -6530,6 +8441,12 @@ Both are averages over each period. For daily and weekly rates, or the rate at t
 
 **Also known as:** currency exchange, FX rates, foreign exchange rates.
 
+**References:**
+
+- source | Bank for International Settlements, [US dollar exchange rates](https://data.bis.org/topics/XRU){:target="_blank"} (WS_XRU)
+- source | Global Macro Database, [Exchange rate against the US dollar](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (USDfx)
+- source | OECD, [Financial market statistics, exchange rates](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, CC)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -6546,8 +8463,10 @@ quarter or year instead of its average. Defaults to False.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6605,6 +8524,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** REER, trade-weighted exchange rate, currency competitiveness index.
 
+**References:**
+
+- source | Global Macro Database, [Real effective exchange rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (REER)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -6613,8 +8536,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6677,7 +8602,25 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 The aggregates are annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are. Not every country publishes every aggregate; the ones it does not are NaN.
 
-**Also known as:** M1, M2, M3, monetary aggregate.
+The method also turns each aggregate into the velocity of money, nominal GDP over the money supply, how many times a year money turns over (Friedman, 1956), or the excess money growth, the growth of the money supply minus that of nominal GDP: money that is not absorbed by the growth of spending at a stable velocity, which the P-star model of Hallman, Porter and Small (1991) reads as pressure on the price level. Nominal GDP is the Global Macro Database's, in the same national currency.
+
+The formula for the velocity of money and the excess money growth is as follows:
+
+$$
+\text{Velocity of Money} = \frac{\text{Nominal GDP}}{\text{Money Supply}}
+$$
+
+$$
+\text{Excess Money Growth} = \frac{\text{Money Supply}}{\text{Money Supply}(t-1)} - \frac{\text{Nominal GDP}}{\text{Nominal GDP}(t-1)}
+$$
+
+**Also known as:** M1, M2, M3, monetary aggregate, velocity of money, income velocity, money velocity, excess money growth, quantity theory of money.
+
+**References:**
+
+- paper | Friedman, M. (1956). "The Quantity Theory of Money: A Restatement." In Studies in the Quantity Theory of Money, University of Chicago Press.
+- paper | Hallman, J. J., Porter, R. D., & Small, D. H. (1991). "Is the Price Level Tied to the M2 Monetary Aggregate in the Long Run?" American Economic Review, 81(4), 841-858.
+- source | Global Macro Database, [Money supply and nominal GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (M0, M1, M2, M3, M4, nGDP)
 
 **Args:**
 
@@ -6686,13 +8629,19 @@ The aggregates are annual and expressed in millions of national currency, so lev
 bank reserves), "M1" (narrow money), "M2" (M1 plus savings, money market and small time deposits),
 "M3" (broad money), "M4" (M3 plus all other financial assets). Defaults to None, which returns all
 five with the aggregate as the first level of the column index.
+- <u>method (str, optional):</u> What to return for each aggregate. Options are: "level" (the money supply in
+millions of national currency), "velocity" (the velocity of money, nominal GDP over the money supply),
+"excess_growth" (the growth of the money supply minus the growth of nominal GDP, as a decimal).
+Defaults to "level".
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
 - <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6759,6 +8708,13 @@ The result is a decimal fraction per annum (0.05375 for 5.375%), like every othe
 
 **Also known as:** policy rate, benchmark rate, base rate.
 
+**References:**
+
+- source | Bank for International Settlements, [Central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} (WS_CBPOL)
+- source | Bank of England, [Official Bank Rate](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (IUDBEDR)
+- source | European Central Bank, [Deposit facility rate](https://data.ecb.europa.eu/data/datasets/FM){:target="_blank"} (FM/D.U2.EUR.4F.KR.DFR.LEV)
+- source | Global Macro Database, [Central bank policy rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (cbrate)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -6771,8 +8727,10 @@ was initialized with quarterly=True and otherwise the highest frequency availabl
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6830,6 +8788,11 @@ Both sources return the rate as a decimal fraction per annum (0.0513 for 5.13%),
 
 **Also known as:** 3-month rate, money market rate, short-term yield.
 
+**References:**
+
+- source | Global Macro Database, [Short-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (strate)
+- source | OECD, [Financial market statistics, 3-month interbank rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IR3TIB)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -6843,8 +8806,10 @@ Defaults to None, which uses the GMDB for yearly data when gmdb_source is True o
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6916,6 +8881,15 @@ A few countries report a national long-term rate to the OECD that is not a 10-ye
 
 **Also known as:** 10-year yield, government bond rate, long-term yield.
 
+**References:**
+
+- source | U.S. Department of the Treasury, [Daily Treasury Par Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"} (par-yield-curve-rates)
+- source | Bank of England, [10 year nominal par yield](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (IUDMNPY)
+- source | Japan Ministry of Finance, [Interest Rate of Japanese Government Bonds, 10-year](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/){:target="_blank"} (jgbcme)
+- source | European Central Bank, [Euro area yield curve, 10-year spot rate of all central government bonds](https://data.ecb.europa.eu/data/datasets/YC){:target="_blank"} (YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y)
+- source | Global Macro Database, [Long-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (ltrate)
+- source | OECD, [Financial market statistics, long-term government bond yield](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IRLT)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -6933,8 +8907,10 @@ Defaults to None, which uses the GMDB for yearly data when gmdb_source is True o
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -6998,15 +8974,22 @@ Each currency has its own benchmark, published by its central bank:
 
 The rates are returned as decimal fractions per annum (0.0244 for 2.44%). Weekly and monthly periods take the rate on the last day of each period (weeks end on Friday).
 
-Cumulatively, the rates are compounded day by day into the growth of 1 deposited on the first day of the date range, the method of the compounded €STR index of the European Central Bank and the SOFR Index of the New York Fed:
+Cumulatively, the rates are compounded day by day into the growth of 1 deposited on the first day of the date range, the method of the compounded €STR index of the European Central Bank and the SOFR Index of the New York Fed. The formula is as follows:
 
 $$
-\text{Growth} \;(t) = \text{Growth} \;(t-1) \cdot \left(1 + \frac{\text{Overnight Rate} \;(t-1) \cdot \text{Days} \;(t-1)}{\text{Day Count}}\right)
+\text{Growth} = \operatorname{Growth}(t-1) \cdot \left(1 + \frac{\text{Overnight Rate}(t-1) \cdot \operatorname{Days}(t-1)}{\text{Day Count}}\right)
 $$
 
-Days (t-1) is the number of calendar days the previous rate applies to (three over a weekend) and the Day Count is that of each money market: 360 for €STR and SOFR (ACT/360) and 365 for SONIA and TONA (ACT/365). The value on a day includes the interest up to that day, so the first day is 1, and weekly and monthly periods take the value on the last day of each period. It is the cash return of money deposited at the overnight rate, before costs and taxes.
+Days(t-1) is the number of calendar days the previous rate applies to (three over a weekend) and the Day Count is that of each money market: 360 for €STR and SOFR (ACT/360) and 365 for SONIA and TONA (ACT/365). The value on a day includes the interest up to that day, so the first day is 1, and weekly and monthly periods take the value on the last day of each period. It is the cash return of money deposited at the overnight rate, before costs and taxes.
 
 **Also known as:** €STR, ESTR, SONIA, TONA, SOFR, overnight interbank rate, risk-free rate.
+
+**References:**
+
+- source | European Central Bank, [Euro short-term rate (€STR)](https://data.ecb.europa.eu/data/datasets/EST){:target="_blank"} (EST/B.EU000A2X2A25.WT)
+- source | Bank of England, [Sterling Overnight Index Average (SONIA)](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (IUDSOIA)
+- source | Bank of Japan, [Uncollateralized overnight call rate (TONA)](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (FM01, STRDCLUCON)
+- source | Federal Reserve Bank of New York, [Secured Overnight Financing Rate](https://www.newyorkfed.org/markets/reference-rates/sofr){:target="_blank"} (SOFR)
 
 **Args:**
 
@@ -7021,8 +9004,10 @@ Defaults to False.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7065,10 +9050,12 @@ Which returns:
 ## get_real_interest_rate
 Get the real interest rate of a variety of countries: the nominal interest rate minus inflation, the true cost of borrowing or return on savings.
 
+The nominal rate is the Long Term Interest Rate by default and the inflation rate the year-over-year change in consumer prices.
+
 The formula is as follows (the Fisher equation, approximation):
 
 $$
-\text{Real Interest Rate} = \text{Nominal Interest Rate} - \text{Inflation Rate},\;\; \text{with the nominal rate the Long Term Interest Rate by default and the inflation rate the year-over-year change in consumer prices}
+\text{Real Interest Rate} = \text{Nominal Interest Rate} - \text{Inflation Rate}
 $$
 
 The nominal interest rate is the Long Term Interest Rate (the 10-year government bond yield), the Short Term Interest Rate (the 3-month money market rate) or the Central Bank Policy Rate, selected as the rate type.
@@ -7083,7 +9070,35 @@ A negative real interest rate means that, after inflation, savers are effectivel
 
 This is the ex post real rate: the nominal rate minus the inflation that was realised in the same year, not the inflation investors expected when the rate was set. It shows how savers and borrowers actually fared, but for valuation or the stance of monetary policy practitioners use the ex ante real rate, such as the yield on inflation-linked bonds (get_real_yield_curve) or the nominal rate minus survey or breakeven inflation expectations (get_inflation_expectations, get_breakeven_inflation_expectations).
 
-**Also known as:** real yield, inflation-adjusted interest rate.
+The gap to the natural rate of interest (r-star) shows the stance of monetary policy: a real policy rate above the natural rate restrains the economy, one below it stimulates (Holston, Laubach and Williams, 2017). The natural rate is the New York Fed's one-sided Holston-Laubach-Williams estimate (get_natural_rate_of_interest) for the United States, Canada and the euro area, quarterly, so a month takes the estimate of its quarter and a year the average of its quarters; the months after the latest estimate are empty. Their own real rate is the policy rate minus expected inflation (a moving average of past core inflation), where this one subtracts the inflation of the same year, so the two differ when inflation turns.
+
+The formula for the gap to the natural rate is as follows:
+
+$$
+\text{Real Interest Rate Gap} = \text{Real Interest Rate} - \text{Natural Rate of Interest}
+$$
+
+**Also known as:** real yield, inflation-adjusted interest rate, real rate gap, policy stance, r-star gap.
+
+**References:**
+
+- paper | Holston, K., Laubach, T., & Williams, J. C. (2017). Measuring the Natural Rate of Interest: International Trends and Determinants. Journal of International Economics, 108, S59-S75.
+- source | Bank for International Settlements, [Central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} (WS_CBPOL)
+- source | Bank of England, [Official Bank Rate](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (IUDBEDR)
+- source | European Central Bank, [Deposit facility rate](https://data.ecb.europa.eu/data/datasets/FM){:target="_blank"} (FM/D.U2.EUR.4F.KR.DFR.LEV)
+- source | Global Macro Database, [Short-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (strate)
+- source | OECD, [Financial market statistics, 3-month interbank rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IR3TIB)
+- source | Global Macro Database, [Long-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (ltrate)
+- source | OECD, [Financial market statistics, long-term government bond yield](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IRLT)
+- source | Global Macro Database, [Central bank policy rate and inflation rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (cbrate, infl)
+- source | Eurostat, [HICP, monthly data (annual rate of change)](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table){:target="_blank"} (prc_hicp_minr)
+- source | Office for National Statistics, [CPI annual rate 00: all items](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23){:target="_blank"} (D7G7)
+- source | Statistics Bureau of Japan, [Consumer Price Index, all items](https://www.stat.go.jp/data/cpi/){:target="_blank"} (zmiYYYYaa)
+- source | Bank for International Settlements, [Consumer prices](https://data.bis.org/topics/CPI){:target="_blank"} (WS_LONG_CPI)
+- source | International Monetary Fund, [Consumer Price Index, year-over-year change](https://data.imf.org/en/datasets/IMF.STA:CPI){:target="_blank"} (CPI, YOY_PCH_PA_PT)
+- source | U.S. Bureau of Labor Statistics, [CPI-U, all items and components, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0, CUUR0000SA0L1E, CUUR0000SA0E, CUUR0000SAF1, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | FRED (Federal Reserve Bank of St. Louis), [CPI-U, all items and components, not seasonally adjusted](https://fred.stlouisfed.org/series/CPIAUCNS){:target="_blank"} (CPIAUCNS, CPILFENS, CPIENGNS, CPIUFDNS, CUUR0000SAC, CUUR0000SAS, CUUR0000SAH1)
+- source | Federal Reserve Bank of New York, [Holston-Laubach-Williams and Laubach-Williams estimates of the natural rate of interest](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"} (Holston_Laubach_Williams_current_estimates, Laubach_Williams_current_estimates)
 
 **Args:**
 
@@ -7093,6 +9108,9 @@ government bond yield), "short_term" (3-month money market rate), "policy" (cent
 rate). Defaults to "long_term".
 - <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "monthly" (monthly data), "yearly"
 (yearly data). Defaults to None, which is the monthly data.
+- <u>natural_rate_gap (bool, optional):</u> Whether to return the real interest rate minus the natural rate of
+interest of Holston, Laubach and Williams, for the United States, Canada and the euro area. Defaults
+to False.
 - <u>gmdb_source (bool &#124; None, optional):</u> Whether to get the yearly long or short-term
 rate from the Global Macro Database (GMDB) instead of the OECD. Defaults to
 None, which falls back to the gmdb_source set on the Economics class (True by
@@ -7102,8 +9120,10 @@ default).
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7155,10 +9175,12 @@ Which returns:
 ## get_yield_curve_slope
 Get the yield curve slope of a variety of countries: the 10-year government bond yield minus the 3-month money market rate, the shape of the yield curve in one number.
 
+Both rates are from the OECD at the requested frequency (monthly by default), or both annual from the Global Macro Database.
+
 The formula is as follows:
 
 $$
-\text{Yield Curve Slope} \;(t) = \text{Long Term Interest Rate} \;(t) - \text{Short Term Interest Rate} \;(t),\;\; \text{both from the OECD at the requested frequency (monthly by default), or both annual from the Global Macro Database}
+\text{Yield Curve Slope} = \text{Long Term Interest Rate} - \text{Short Term Interest Rate}
 $$
 
 A positive (upward-sloping) yield curve is the historical norm and reflects investors demanding a premium for locking up money for longer. A negative (inverted) yield curve, where short-term rates exceed long-term rates, has historically been one of the more reliable leading indicators of an upcoming recession, as it signals that markets expect the central bank to cut rates in response to a weakening economy.
@@ -7166,6 +9188,13 @@ A positive (upward-sloping) yield curve is the historical norm and reflects inve
 Both legs are decimal fractions (0.05 for 5%) whichever source is used, so the result is itself a decimal fraction (-0.0122 for an inversion of 1.22 percentage points), matching the convention used by get_misery_index and get_real_interest_rate.
 
 **Also known as:** term spread, 10Y-3M spread, curve inversion, inverted yield curve.
+
+**References:**
+
+- source | Global Macro Database, [Long-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (ltrate)
+- source | OECD, [Financial market statistics, long-term government bond yield](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IRLT)
+- source | Global Macro Database, [Short-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (strate)
+- source | OECD, [Financial market statistics, 3-month interbank rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IR3TIB)
 
 **Args:**
 
@@ -7183,8 +9212,10 @@ False always the OECD.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the growth data. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7228,6 +9259,180 @@ Which returns:
 
 ---
 
+## get_taylor_rule
+Get the Taylor rule rate of a variety of countries: the policy rate that inflation and the output gap call for, next to the policy rate the central bank set.
+
+Taylor (1993) described US monetary policy from 1987 to 1992 with a rule that sets the nominal policy rate at the neutral real rate plus inflation, raised by half of the gap of inflation to its target and by half of the output gap. The balanced-approach rule (Yellen, 2012) weighs the output gap fully, and the inertial rule, as the Federal Reserve Board shows it, moves the policy rate only part of the way from where it was to the balanced-approach rate, as central banks adjust gradually.
+
+The formula for the original Taylor rule is as follows:
+
+$$
+\text{Taylor Rule Rate} = \text{Neutral Rate} + \text{Inflation Rate} + 0.5 \cdot (\text{Inflation Rate} - \text{Inflation Target}) + 0.5 \cdot \text{Output Gap}
+$$
+
+The formula for the balanced-approach rule is as follows:
+
+$$
+\text{Taylor Rule Rate} = \text{Neutral Rate} + \text{Inflation Rate} + 0.5 \cdot (\text{Inflation Rate} - \text{Inflation Target}) + 1.0 \cdot \text{Output Gap}
+$$
+
+The formula for the inertial rule is as follows, with Balanced Approach Rate the rate of the balanced-approach rule and Policy Rate(t-1) the policy rate of the previous period:
+
+$$
+\text{Taylor Rule Rate} = \text{Smoothing}^{4} \cdot \text{Policy Rate}(t-1) + (1 - \text{Smoothing}^{4}) \cdot \text{Balanced Approach Rate}
+$$
+
+The inputs are yearly, as the output gap is: the inflation rate is the annual CPI inflation of the Global Macro Database, the output gap the OECD Economic Outlook's estimate (as a fraction of potential GDP, with the OECD's projection for the current year) and the policy rate the average over the year of the daily central bank policy rates of the Bank for International Settlements (the year to date for the current year), with the ECB's rate for the members of the euro area from the year they adopted the euro. The smoothing is a weight per quarter, so a year of four quarterly adjustments puts Smoothing ^ 4 on the previous year's policy rate (0.52 at 0.85). The Policy Rate Gap is the policy rate minus the Taylor rule rate: negative when policy is looser than the rule. Every value is a decimal (0.05 for 5%).
+
+Taylor's inputs were the GDP deflator over the previous four quarters and a 2% neutral real rate and inflation target; the Federal Reserve Board uses core PCE inflation and estimates of the neutral rate below 2%. The rule has no lower bound, so it can call for a negative policy rate.
+
+**Also known as:** Taylor rule, monetary policy rule, rule-implied policy rate, balanced-approach rule.
+
+**References:**
+
+- paper | Taylor, J. B. (1993). "Discretion versus Policy Rules in Practice." Carnegie-Rochester Conference Series on Public Policy, 39, 195-214.
+- paper | Yellen, J. L. (2012). "Perspectives on Monetary Policy." Speech at the Boston Economic Club, 6 June 2012.
+- paper | Board of Governors of the Federal Reserve System. "Policy Rules and How Policymakers Use Them." [https://www.federalreserve.gov/monetarypolicy/policy-rules-and-how-policymakers-use-them.htm](https://www.federalreserve.gov/monetarypolicy/policy-rules-and-how-policymakers-use-them.htm){:target="_blank"}
+- source | Global Macro Database, [Inflation rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (infl)
+- source | OECD, [Economic Outlook, output gap of the total economy](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EO%40DF_EO&df[ag]=OECD.ECO.MAD){:target="_blank"} (DSD_EO@DF_EO, GAP)
+- source | Bank for International Settlements, [Central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} (WS_CBPOL)
+- source | Bank of England, [Official Bank Rate](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (IUDBEDR)
+- source | European Central Bank, [Deposit facility rate](https://data.ecb.europa.eu/data/datasets/FM){:target="_blank"} (FM/D.U2.EUR.4F.KR.DFR.LEV)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None,
+which includes every country with an inflation rate and an output gap.
+- <u>method (str, optional):</u> The rule. Options are: "original" (Taylor's 1993 rule), "balanced" (the
+balanced-approach rule), "inertial" (the inertial rule). Defaults to "original".
+- <u>neutral_rate (float, optional):</u> The neutral real policy rate, as a decimal. Defaults to 0.02.
+- <u>inflation_target (float, optional):</u> The inflation target, as a decimal. Defaults to 0.02.
+- <u>smoothing (float, optional):</u> The weight of the previous quarter's policy rate in the inertial rule,
+between 0 and 1. Only applies to the inertial rule. Defaults to 0.85.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "pct_change", "yoy", "zscore:60" or "hp_cycle" (Hodrick-Prescott),
+before growth and the date range, on the history before the start date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The number of periods to lag the growth data by. Defaults to 1.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Inflation Rate, Output Gap, Policy Rate, Taylor Rule Rate and Policy Rate Gap per
+country and year.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2018-01-01', end_date='2025-12-31')
+
+economics.get_taylor_rule(countries=['United States', 'Germany'])['United States']
+```
+
+Which returns:
+
+|      |   Inflation Rate |   Output Gap |   Policy Rate |   Taylor Rule Rate |   Policy Rate Gap |
+|:-----|-----------------:|-------------:|--------------:|-------------------:|------------------:|
+| 2018 |           0.0244 |       0.0002 |        0.0178 |             0.0467 |           -0.0289 |
+| 2019 |           0.0181 |       0.0015 |        0.0216 |             0.038  |           -0.0164 |
+| 2020 |           0.0125 |      -0.0422 |        0.0041 |             0.0077 |           -0.0035 |
+| 2021 |           0.0468 |      -0.0073 |        0.0012 |             0.0766 |           -0.0753 |
+| 2022 |           0.0799 |      -0.0066 |        0.0174 |             0.1266 |           -0.1092 |
+| 2023 |           0.0413 |      -0.002  |        0.0507 |             0.0709 |           -0.0202 |
+| 2024 |           0.0295 |       0.0014 |        0.0519 |             0.055  |           -0.0031 |
+| 2025 |           0.0271 |      -0.0006 |        0.0425 |             0.0503 |           -0.0078 |
+
+---
+
+## get_yield_curve_recession_probability
+Get the yield curve recession probability: the chance of a US recession twelve months ahead that the spread of the 10-year Treasury yield over the 3-month Treasury bill implies, as the New York Fed calculates it.
+
+Estrella and Mishkin (1996, 1998) showed that the term spread predicts US recessions two to six quarters ahead better than other financial and macroeconomic indicators. The Federal Reserve Bank of New York publishes the probability each month from a probit fitted on the monthly average spread (Estrella and Trubin, 2006), with an intercept of -0.5333 and a slope of -0.6330 on the spread in percentage points, the coefficients that reproduce every probability of its published file.
+
+The 3-month yield is the bond-equivalent yield of the 3-month bill, both yields are monthly averages and the term spread is in percentage points. N is the standard normal cumulative distribution function, Bill Yield and Bill Discount Rate are those of the 3-month bill and Bond Yield the 10-year yield. The formula is as follows:
+
+$$
+\text{Bill Yield} = \frac{365 \cdot \text{Bill Discount Rate}}{360 - 91 \cdot \text{Bill Discount Rate}}
+$$
+
+$$
+\text{Term Spread} = \text{Bond Yield} - \text{Bill Yield}
+$$
+
+$$
+\text{Recession Probability}(t + 12) = N(- 0.5333 - 0.6330 \cdot \text{Term Spread})
+$$
+
+Each row holds the probability of a recession twelve months after that month (the New York Fed dates it in the month it forecasts). With a FRED API key the rates are the New York Fed's own: the monthly average 10-year constant maturity yield (GS10) and the 3-month bill secondary market rate (TB3MS), converted from its discount basis, from 1934. Without one they are the monthly averages of the U.S. Department of the Treasury's daily par yield curve from 1990, whose 3-month yield is already bond-equivalent and runs up to about 0.07 percentage points above the converted secondary market rate, about 0.01 of probability. The current month is the average of its days so far. Yields and the spread are decimals (0.01 for 1%) and the probability is between 0 and 1.
+
+**Also known as:** recession probability, yield curve model, term spread probit, New York Fed recession probability.
+
+**References:**
+
+- paper | Estrella, A. and Mishkin, F. S. (1996). "The Yield Curve as a Predictor of U.S. Recessions." Current Issues in Economics and Finance, 2(7), Federal Reserve Bank of New York.
+- paper | Estrella, A. and Mishkin, F. S. (1998). "Predicting U.S. Recessions: Financial Variables as Leading Indicators." Review of Economics and Statistics, 80(1), 45-61.
+- paper | Estrella, A. and Trubin, M. R. (2006). "The Yield Curve as a Leading Indicator: Some Practical Issues." Current Issues in Economics and Finance, 12(5), Federal Reserve Bank of New York.
+- paper | Federal Reserve Bank of New York. "The Yield Curve as a Leading Indicator." [https://www.newyorkfed.org/research/capital_markets/ycfaq](https://www.newyorkfed.org/research/capital_markets/ycfaq){:target="_blank"}
+- source | FRED (Federal Reserve Bank of St. Louis), [Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity](https://fred.stlouisfed.org/series/GS10){:target="_blank"} (GS10)
+- source | FRED (Federal Reserve Bank of St. Louis), [3-Month Treasury Bill Secondary Market Rate, Discount Basis](https://fred.stlouisfed.org/series/TB3MS){:target="_blank"} (TB3MS)
+- source | U.S. Department of the Treasury, [Daily Treasury Par Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"} (par-yield-curve-rates)
+
+**Args:**
+
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "pct_change", "yoy", "zscore:60" or "hp_cycle" (Hodrick-Prescott),
+before growth and the date range, on the history before the start date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The number of periods to lag the growth data by. Defaults to 1.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The 10-Year Yield, 3-Month Yield, Term Spread and Recession Probability per month.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(
+    start_date='2026-01-01',
+    end_date='2026-10-31',
+    fred_api_key='FRED_API_KEY',
+)
+
+economics.get_yield_curve_recession_probability()
+```
+
+Which returns:
+
+|         |   10-Year Yield |   3-Month Yield |   Term Spread |   Recession Probability |
+|:--------|----------------:|----------------:|--------------:|------------------------:|
+| 2026-01 |          0.0421 |          0.0365 |        0.0056 |                  0.1878 |
+| 2026-02 |          0.0413 |          0.0368 |        0.0045 |                  0.2073 |
+| 2026-03 |          0.0425 |          0.0369 |        0.0056 |                  0.188  |
+| 2026-04 |          0.0432 |          0.0369 |        0.0063 |                  0.1763 |
+| 2026-05 |          0.0448 |          0.0368 |        0.008  |                  0.1498 |
+| 2026-06 |          0.0447 |          0.0375 |        0.0072 |                  0.1606 |
+| 2026-07 |          0.046  |          0.0382 |        0.0078 |                  0.1519 |
+| 2026-08 |          0.0468 |          0.0381 |        0.0087 |                  0.1388 |
+| 2026-09 |          0.0499 |          0.0403 |        0.0096 |                  0.1276 |
+| 2026-10 |          0.0513 |          0.0415 |        0.0098 |                  0.1242 |
+
+---
+
 ## get_mortgage_rate_30_year
 Get the weekly average 30-year fixed mortgage rate in the United States (Freddie Mac's Primary Mortgage Market Survey): what new home buyers pay to borrow.
 
@@ -7241,6 +9446,11 @@ Without a FRED API key the data comes from Freddie Mac's Primary Mortgage Market
 
 **Also known as:** 30-year mortgage rate, Freddie Mac PMMS rate.
 
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [30-Year Fixed Rate Mortgage Average in the United States](https://fred.stlouisfed.org/series/MORTGAGE30US){:target="_blank"} (MORTGAGE30US)
+- source | Freddie Mac, [Primary Mortgage Market Survey, 30-year fixed rate](https://www.freddiemac.com/pmms/docs/PMMS_history.csv){:target="_blank"} (PMMS_history)
+
 **Args:**
 
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
@@ -7250,8 +9460,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7311,14 +9523,14 @@ See the data: [https://www.fhfa.gov/data/national-mortgage-database-aggregate-st
 
 **Also known as:** mortgage rate lock-in, outstanding mortgage rate distribution, share of mortgages below 3%, 4%, 5% or 6%, NMDB outstanding residential mortgage statistics.
 
-The formula is as follows:
+With `cumulative`, the share below X% (4, 5 or 6) adds up the published buckets below it, with Share Below_3 the share below 3% and Share_k the share from k% up to (k + 1)%. The Market Rate is the average of the weekly 30-year fixed mortgage rates Rate_w surveyed in the quarter. The formula is as follows:
 
 $$
-\text{Share Below}\; \text{X\%} = \text{Share Below}\; 3\% + \ldots + \text{Share} \;(X - 1) \% \;\text{to}\; \text{X\%},\;\; \text{the sum of the published buckets below } X \text{\% (cumulative)}
+\text{Share Below}_{X} = \text{Share Below}_{3} + \operatorname{sum}(k = 3 \ldots X-1,\; \text{Share}_{k})
 $$
 
 $$
-\text{Market Rate} = \operatorname{AVERAGE}(\text{weekly}\; \text{30-year} \;\text{fixed mortgage rates surveyed in the quarter})
+\text{Market Rate} = \operatorname{mean}(\text{Rate}_{w})
 $$
 
 $$
@@ -7351,8 +9563,10 @@ moving average). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7432,6 +9646,12 @@ Yields are returned as a decimal fraction per annum (0.0174 for 1.74%), with one
 
 **Also known as:** TIPS yield curve, real Treasury yield curve, index-linked gilt curve, Bund linker real yields, inflation-linked bond yields.
 
+**References:**
+
+- source | U.S. Department of the Treasury, [Daily Treasury Par Real Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve){:target="_blank"} (par-real-yield-curve-rates)
+- source | Bank of England, [UK real and implied inflation spot curves](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"} (yield curve archive)
+- source | Deutsche Bundesbank, [yields of inflation-linked federal securities and the term structure](https://www.bundesbank.de/en/statistics/money-and-capital-markets){:target="_blank"} (BBSIS, BBSSY)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to retrieve, from
@@ -7446,8 +9666,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7509,6 +9731,13 @@ Investors compare breakeven inflation with their own inflation view to choose be
 
 **Also known as:** breakeven inflation rate, market-implied inflation expectations, UK implied inflation, euro area breakeven inflation, Bund linker breakeven.
 
+**References:**
+
+- source | U.S. Department of the Treasury, [Daily Treasury Par Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"} (par-yield-curve-rates)
+- source | U.S. Department of the Treasury, [Daily Treasury Par Real Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve){:target="_blank"} (par-real-yield-curve-rates)
+- source | Bank of England, [UK real and implied inflation spot curves](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"} (yield curve archive)
+- source | Deutsche Bundesbank, [yields of inflation-linked federal securities and the term structure](https://www.bundesbank.de/en/statistics/money-and-capital-markets){:target="_blank"} (BBSIS, BBSSY)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to retrieve, from
@@ -7523,8 +9752,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7584,6 +9815,13 @@ The changes are the difference with the previous period the country has a curve 
 
 **Also known as:** real yield and breakeven split, nominal yield decomposition, inflation compensation, real rate versus inflation.
 
+**References:**
+
+- source | U.S. Department of the Treasury, [Daily Treasury Par Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"} (par-yield-curve-rates)
+- source | U.S. Department of the Treasury, [Daily Treasury Par Real Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve){:target="_blank"} (par-real-yield-curve-rates)
+- source | Bank of England, [UK real and implied inflation spot curves](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"} (yield curve archive)
+- source | Deutsche Bundesbank, [yields of inflation-linked federal securities and the term structure](https://www.bundesbank.de/en/statistics/money-and-capital-markets){:target="_blank"} (BBSIS, BBSSY)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries, from the United
@@ -7593,6 +9831,11 @@ States, the United Kingdom and Germany. Defaults to None, which is all three.
 - <u>period (str, optional):</u> The frequency of the data: the curve on the last trading day of
 each week or month. Options are: "daily" (daily data), "weekly" (weekly data), "monthly" (monthly
 data). Defaults to "daily".
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "pct_change", "yoy", "zscore:60" or "hp_cycle" (Hodrick-Prescott),
+before growth and the date range, on the history before the start date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int &#124; list[int], optional):</u> The number of periods to lag the growth data by. Defaults to 1.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the class (4 unless set otherwise).
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -7632,6 +9875,77 @@ Which returns:
 
 ---
 
+## get_model_inflation_expectations
+Get the US inflation expected over the next 1 to 30 years by the model of the Federal Reserve Bank of Cleveland, which combines Treasury yields, inflation data, inflation swaps and survey forecasts, monthly from 1982.
+
+Breakeven inflation (`get_breakeven_inflation_expectations`) is the gap between nominal and real Treasury yields, which also holds an inflation risk premium and the liquidity premium of TIPS; survey forecasts (`get_inflation_expectations`) hold neither but come from a few forecasters a few times a year. The Cleveland Fed's model splits the nominal Treasury yields into the expected inflation, the inflation risk premium, the real risk premium and the real interest rate, with the expected inflation of each horizon the average yearly inflation over the next 1 to 30 years.
+
+Haubrich, J., Pennacchi, G., & Ritchken, P. (2012). Inflation Expectations, Real Rates, and Risk Premia: Evidence from Inflation Swaps. The Review of Financial Studies, 25(5), 1588-1629. [https://doi.org/10.1093/rfs/hhs003](https://doi.org/10.1093/rfs/hhs003){:target="_blank"}
+
+Rates are returned as a decimal fraction (0.0304 for 3.04%), the average yearly CPI inflation over each horizon. The data is the Federal Reserve Bank of Cleveland's, retrieved from FRED, one series per horizon; it requires a FRED API key.
+
+**See definition:** [https://www.clevelandfed.org/indicators-and-data/inflation-expectations](https://www.clevelandfed.org/indicators-and-data/inflation-expectations){:target="_blank"}
+
+**Also known as:** Cleveland Fed inflation expectations, model-based inflation expectations, expected inflation term structure.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Expected Inflation, 1 to 30 years (Federal Reserve Bank of Cleveland)](https://fred.stlouisfed.org/series/EXPINF1YR){:target="_blank"} (EXPINF1YR to EXPINF30YR)
+
+**Args:**
+
+- <u>maturity_years (list[int] &#124; str &#124; None, optional):</u> The horizons in years, from 1 to 30, e.g. [1, 5, 10]
+(or "1,5,10"). Defaults to None, which retrieves 1, 2, 5, 10, 20 and 30 years.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 1982, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The expected inflation as decimals, indexed by month with a column per horizon ("1Y" to
+"30Y").
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(
+    start_date='2026-05-01', end_date='2026-11-30', fred_api_key="your_fred_api_key"
+)
+
+economics.get_model_inflation_expectations()
+```
+
+Which returns:
+
+|         |     1Y |     2Y |     5Y |    10Y |    20Y |    30Y |
+|:--------|-------:|-------:|-------:|-------:|-------:|-------:|
+| 2026-05 | 0.0354 | 0.0298 | 0.026  | 0.0249 | 0.0249 | 0.0252 |
+| 2026-06 | 0.0304 | 0.0276 | 0.0253 | 0.0247 | 0.0249 | 0.0252 |
+| 2026-07 | 0.0239 | 0.0244 | 0.0243 | 0.0244 | 0.0249 | 0.0253 |
+| 2026-08 | 0.024  | 0.0247 | 0.0249 | 0.025  | 0.0254 | 0.0257 |
+| 2026-09 | 0.0266 | 0.0264 | 0.026  | 0.0258 | 0.026  | 0.0261 |
+| 2026-10 | 0.0298 | 0.0288 | 0.0278 | 0.0274 | 0.0271 | 0.027  |
+| 2026-11 | 0.0304 | 0.0287 | 0.0272 | 0.0267 | 0.0265 | 0.0266 |
+
+---
+
 ## get_inflation_expectations
 Get the inflation professional forecasters expect over the longer term, from surveys.
 
@@ -7648,6 +9962,11 @@ Rates are returned as a decimal fraction (0.0223 for 2.23%), with one column per
 
 **Also known as:** survey-based inflation expectations, long-term inflation expectations, Consensus Economics inflation forecasts, Survey of Professional Forecasters.
 
+**References:**
+
+- source | Deutsche Bundesbank, [survey-based inflation expectations](https://www.bundesbank.de/en/statistics/money-and-capital-markets){:target="_blank"} (BBSEI)
+- source | European Central Bank, [Survey of Professional Forecasters, longer-term HICP inflation expectations](https://data.ecb.europa.eu/data/datasets/SPF){:target="_blank"} (SPF/Q.U2.HICP.POINT.LT.Q.AVG)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to retrieve, from
@@ -7663,8 +9982,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7705,6 +10026,335 @@ Which returns:
 
 ---
 
+## get_central_bank_balance_sheet
+Get the total assets of the central banks: how large the balance sheets are that they expanded with asset purchases and lending, and shrink with quantitative tightening.
+
+Each balance sheet comes from the central bank's own publication, in millions of its currency, at the frequency it publishes:
+
+- United States: the Federal Reserve's total assets on Wednesday of every week, from the consolidated statement of condition of all Federal Reserve Banks in the H.4.1 release, from December 2002.
+- Euro Area: the total assets of the Eurosystem (the ECB and the national central banks of the euro area) in its weekly consolidated financial statement, drawn up each Friday, from 1999.
+- Japan: the Bank of Japan's total assets at the end of every month, from the Bank of Japan Accounts, from April 1998.
+- United Kingdom: the total assets of the Bank of England's consolidated balance sheet at the end of every quarter from September 2013, published about five quarters after the quarter ends.
+- Canada: the Bank of Canada's total assets on Wednesday of every week, from December 1980.
+- Australia: the Reserve Bank of Australia's total assets on Wednesday of every week (statistical table A1), from July 2013.
+
+Longer periods take the balance sheet at the end of each period: the last week, month or quarter published in it. Levels are in different currencies, so compare countries through growth=True.
+
+**See definition:** [https://www.federalreserve.gov/releases/h41/](https://www.federalreserve.gov/releases/h41/){:target="_blank"}
+
+**Also known as:** central bank assets, Fed balance sheet, WALCL, H.4.1, Eurosystem balance sheet, quantitative easing, quantitative tightening.
+
+**References:**
+
+- source | Federal Reserve Board, [H.4.1 Factors Affecting Reserve Balances, total assets](https://www.federalreserve.gov/releases/h41/){:target="_blank"} (RESPPMA_N.WW)
+- source | European Central Bank, [Eurosystem weekly financial statement, total assets](https://data.ecb.europa.eu/data/datasets/ILM){:target="_blank"} (ILM/W.U2.C.T000000.Z5.Z01)
+- source | Bank of Japan, [Bank of Japan Accounts, total assets](https://www.stat-search.boj.or.jp/index_en.html){:target="_blank"} (BS01, MABJMTA)
+- source | Bank of England, [Bank of England balance sheet, total assets](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (RPQB75A)
+- source | Bank of Canada, [Assets and liabilities, total assets](https://www.bankofcanada.ca/valet/observations/V36610/json){:target="_blank"} (V36610)
+- source | Reserve Bank of Australia, [Reserve Bank of Australia Liabilities and Assets, total assets](https://www.rba.gov.au/statistics/tables/csv/a1-data.csv){:target="_blank"} (A1, ARBAATAW)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to retrieve, from "United States", "Euro Area",
+"Japan", "United Kingdom", "Canada" and "Australia". Defaults to None, which retrieves every country.
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "weekly" (weekly data), "monthly"
+(monthly data), "quarterly" (quarterly data), "yearly" (yearly data). Defaults to None, which is
+weekly when every country asked for publishes weekly and monthly otherwise, or quarterly when the
+Economics class was initialized with quarterly=True.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history of each balance sheet, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The total assets in millions of each country's currency, indexed by week, month, quarter or
+year with a column per country.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2024-01-01', end_date='2025-06-30')
+
+economics.get_central_bank_balance_sheet(period='quarterly')
+```
+
+Which returns:
+
+|        |   United States |   Euro Area |     Japan |   United Kingdom |   Canada |   Australia |
+|:-------|----------------:|------------:|----------:|-----------------:|---------:|------------:|
+| 2024Q1 |         7484739 |     6619689 | 756423100 |           939418 |   306791 |      531303 |
+| 2024Q2 |         7231163 |     6522003 | 753670900 |           933372 |   272975 |      425914 |
+| 2024Q3 |         7080059 |     6398397 | 753299200 |           903340 |   278711 |      428716 |
+| 2024Q4 |         6885963 |     6357247 | 747992000 |           855095 |   280744 |      418331 |
+| 2025Q1 |         6740253 |     6246998 | 729766900 |           861868 |   250021 |      423310 |
+| 2025Q2 |         6662200 |     6232169 | 717494200 |           855389 |   245352 |      401165 |
+
+---
+
+## get_net_liquidity
+Get US net liquidity: the Federal Reserve's total assets less the Treasury General Account and the overnight reverse repo, the part of the Fed's balance sheet that reaches banks and markets, daily with each component.
+
+The Federal Reserve's assets are matched on the liability side mainly by bank reserves, currency, the Treasury General Account (TGA, the Treasury's cash account at the Fed) and overnight reverse repurchase agreements (ON RRP, cash money market funds and others place with the Fed overnight). Money in the TGA and the ON RRP facility is drained from the banking system, so a rising TGA or ON RRP lowers bank reserves even when the balance sheet does not change, as the H.4.1 release's factors supplying and absorbing reserve balances show. Market practitioners track the difference as a measure of the dollar liquidity available to markets. It is a market convention, not an official statistic, followed widely since 2021-2022, when the TGA and the ON RRP facility each swung by more than a trillion dollars while the Fed's assets grew and then shrank.
+
+Board of Governors of the Federal Reserve System. Factors Affecting Reserve Balances (H.4.1), table 1.
+
+The formula is as follows:
+
+$$
+\text{Net Liquidity} = \text{Federal Reserve Total Assets} - \text{Treasury General Account} - \text{Overnight Reverse Repo}
+$$
+
+Every component comes from its publisher:
+
+- Federal Reserve Total Assets: the Wednesday level of the consolidated statement of condition of all Federal Reserve Banks in the weekly H.4.1 release (the series FRED republishes as WALCL), held from each Wednesday until the next. The release follows on Thursday, so the latest days use the last Wednesday published.
+- Treasury General Account: the closing balance of the Treasury's account at the Federal Reserve in the Daily Treasury Statement, published the next business day.
+- Overnight Reverse Repo: the amount accepted in the New York Fed's overnight reverse repo operations of the day, published the same afternoon; zero before the facility opened in 2013.
+
+The data starts in October 2005, with the Daily Treasury Statement, and ends on the last business day every component is published for. Weekly, monthly, quarterly and yearly periods take the last business day of each period.
+
+**See definition:** [https://www.federalreserve.gov/releases/h41/](https://www.federalreserve.gov/releases/h41/){:target="_blank"}
+
+**Also known as:** Fed net liquidity, dollar liquidity, liquidity plumbing, TGA, Treasury General Account, ON RRP, overnight reverse repo, reverse repurchase agreements, WALCL.
+
+**References:**
+
+- source | Federal Reserve Board, [H.4.1 Factors Affecting Reserve Balances, total assets](https://www.federalreserve.gov/releases/h41/){:target="_blank"} (RESPPMA_N.WW)
+- source | U.S. Department of the Treasury, [Daily Treasury Statement, Treasury General Account closing balance](https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/){:target="_blank"} (operating_cash_balance)
+- source | Federal Reserve Bank of New York, [Overnight reverse repurchase agreements, amount accepted](https://www.newyorkfed.org/markets/desk-operations/reverse-repo){:target="_blank"} (rp/results)
+
+**Args:**
+
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "daily" (daily data), "weekly"
+(weekly data), "monthly" (monthly data), "quarterly" (quarterly data), "yearly" (yearly data).
+Defaults to None, which is daily, or quarterly when the Economics class was initialized with
+quarterly=True.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 2005, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The Federal Reserve's total assets ("Fed Total Assets"), the "Treasury General Account", the
+"Overnight Reverse Repo" and the "Net Liquidity" in millions of US dollars, indexed by business day (or
+period).
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2026-11-16', end_date='2026-11-30')
+
+economics.get_net_liquidity()
+```
+
+Which returns:
+
+|            |   Fed Total Assets |   Treasury General Account |   Overnight Reverse Repo |   Net Liquidity |
+|:-----------|-------------------:|---------------------------:|-------------------------:|----------------:|
+| 2026-11-16 |            6758867 |                     895774 |                      182 |         5862911 |
+| 2026-11-17 |            6758867 |                     921222 |                      351 |         5837294 |
+| 2026-11-18 |            6741452 |                     892310 |                      331 |         5848811 |
+| 2026-11-19 |            6741452 |                     891223 |                      405 |         5849824 |
+| 2026-11-20 |            6741452 |                     880764 |                      401 |         5860287 |
+| 2026-11-23 |            6741452 |                     898796 |                      350 |         5842306 |
+| 2026-11-24 |            6741452 |                     958390 |                      301 |         5782761 |
+| 2026-11-25 |            6732044 |                     923563 |                      300 |         5808181 |
+| 2026-11-27 |            6732044 |                     965602 |                      350 |         5766092 |
+| 2026-11-30 |            6732044 |                    1031763 |                      242 |         5700039 |
+
+---
+
+## get_natural_rate_of_interest
+Get the natural rate of interest (r-star): the real short-term interest rate that neither stimulates nor restrains the economy once it grows at its potential with stable inflation, as the New York Fed estimates it every quarter.
+
+The natural rate cannot be observed, so Laubach and Williams (2003) estimate it with a Kalman filter together with potential output and its trend growth: output above potential raises inflation (a Phillips curve), and a real rate above the natural rate lowers output relative to potential (an IS curve). The natural rate is the trend growth rate plus other determinants (such as savings and the demand for safe assets), which follow a random walk. Holston, Laubach and Williams (2017) apply the model to the United States, Canada and the euro area, and since 2023 account for the COVID-19 pandemic with a time-varying volatility and a supply shock indicator. The New York Fed publishes the one-sided estimates, which use only the data up to each quarter, and re-estimates the whole history with every quarter's data, so past values are revised.
+
+Laubach, T., & Williams, J. C. (2003). Measuring the Natural Rate of Interest. Review of Economics and Statistics, 85(4), 1063-1070.
+
+Holston, K., Laubach, T., & Williams, J. C. (2017). Measuring the Natural Rate of Interest: International Trends and Determinants. Journal of International Economics, 108, S59-S75.
+
+Holston, K., Laubach, T., & Williams, J. C. (2023). Measuring the Natural Rate of Interest after COVID-19. Federal Reserve Bank of New York Staff Reports, no. 1063.
+
+The formula is as follows:
+
+$$
+\text{Natural Rate} = \text{Trend Growth} + \text{Other Determinants}
+$$
+
+$$
+\text{Output Gap} = \text{Log Real GDP} - \text{Log Potential Real GDP}
+$$
+
+The estimates are the Federal Reserve Bank of New York's (Measuring the Natural Rate of Interest, [https://www.newyorkfed.org/research/policy/rstar](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"}), not official forecasts of the New York Fed. Trend growth is annualized; every component is a decimal (0.01 for 1%). With growth=True the change is the relative change of each component, which a rate near zero makes large: lag-differences are often more telling (transform="diff").
+
+**See definition:** [https://www.newyorkfed.org/research/policy/rstar](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"}
+
+**Also known as:** r-star, r*, neutral rate of interest, neutral real rate, equilibrium real interest rate, Laubach-Williams, Holston-Laubach-Williams, HLW, LW.
+
+**References:**
+
+- source | Federal Reserve Bank of New York, [Holston-Laubach-Williams and Laubach-Williams estimates of the natural rate of interest](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"} (Holston_Laubach_Williams_current_estimates, Laubach_Williams_current_estimates)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to retrieve, from "United States", "Canada"
+and "Euro Area" (only the United States for the Laubach-Williams model). Defaults to None, which
+retrieves every country the model covers.
+- <u>model (str, optional):</u> The model of the estimates. Options are: "holston_laubach_williams" (Holston,
+Laubach and Williams, for the United States, Canada and the euro area), "laubach_williams" (Laubach
+and Williams, for the United States). Defaults to "holston_laubach_williams".
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 1961, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The natural rate, trend growth, other determinants and output gap as decimals, indexed by
+quarter with a (Country, Component) column each.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2025-01-01', end_date='2026-06-30')
+
+economics.get_natural_rate_of_interest().xs('Natural Rate', axis=1, level='Component')
+```
+
+Which returns:
+
+|        |   United States |   Canada |   Euro Area |
+|:-------|----------------:|---------:|------------:|
+| 2025Q1 |          0.0079 |   0.0203 |      0.0027 |
+| 2025Q2 |          0.0091 |   0.0191 |      0.0017 |
+| 2025Q3 |          0.0105 |   0.0192 |      0.0021 |
+| 2025Q4 |          0.0089 |   0.0181 |      0.0008 |
+| 2026Q1 |          0.0109 |   0.0172 |      0      |
+| 2026Q2 |          0.0101 |   0.0176 |      0.0009 |
+
+---
+
+## get_consumer_inflation_expectations
+Get the inflation US households expect one, three and five years ahead, monthly from the New York Fed's Survey of Consumer Expectations: the median, the spread of the expectations and the typical point prediction.
+
+The Survey of Consumer Expectations asks a rotating panel of about 1,300 US household heads every month how likely they think each range of inflation is over the next twelve months and over the twelve months starting two (and, from 2022, four) years from now. The New York Fed fits a distribution to each respondent's probabilities and reports the median across respondents of the mean of those distributions, with the 25th and 75th percentile across respondents as a measure of disagreement; the point prediction is the single number a respondent gives when asked directly. Household expectations run above those of professional forecasters (`get_inflation_expectations`) and of the bond market (`get_breakeven_inflation_expectations`), and react more to the prices households pay often, such as food and gasoline.
+
+Armantier, O., Topa, G., van der Klaauw, W., & Zafar, B. (2017). An Overview of the Survey of Consumer Expectations. Federal Reserve Bank of New York Economic Policy Review, 23(2), 51-72.
+
+Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at [http://www.newyorkfed.org/microeconomics/sce](http://www.newyorkfed.org/microeconomics/sce){:target="_blank"} and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.
+
+Quarterly and yearly periods take the last month of each period. The three-year-ahead expectation is the inflation over the twelve months two years from now, and the five-year-ahead one over the twelve months four years from now, not the average over the years until then.
+
+**See definition:** [https://www.newyorkfed.org/microeconomics/sce](https://www.newyorkfed.org/microeconomics/sce){:target="_blank"}
+
+**Also known as:** SCE, household inflation expectations, consumer inflation expectations, New York Fed survey, expected inflation one year ahead.
+
+**References:**
+
+- source | Survey of Consumer Expectations, [New York Fed, one, three and five-year-ahead inflation expectations](https://www.newyorkfed.org/microeconomics/sce){:target="_blank"} (frbny-sce-data)
+
+**Args:**
+
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "monthly" (monthly data),
+"quarterly" (quarterly data), "yearly" (yearly data). Defaults to None, which is monthly, or quarterly
+when the Economics class was initialized with quarterly=True.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 2013, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The expected inflation as decimals, indexed by month (or period) with a (Statistic, Horizon)
+column each: the "Median", "25th Percentile" and "75th Percentile" across respondents and the "Median
+Point Prediction", one, three and five years ahead ("1Y", "3Y", "5Y").
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2026-05-01', end_date='2026-10-31')
+
+economics.get_consumer_inflation_expectations(show_columns='Median')
+```
+
+Which returns:
+
+|         |     1Y |     3Y |     5Y |
+|:--------|-------:|-------:|-------:|
+| 2026-05 | 0.0346 | 0.0313 | 0.0302 |
+| 2026-06 | 0.0367 | 0.0334 | 0.03   |
+| 2026-07 | 0.0363 | 0.0326 | 0.0302 |
+| 2026-08 | 0.0358 | 0.0319 | 0.0301 |
+| 2026-09 | 0.039  | 0.0325 | 0.03   |
+| 2026-10 | 0.0391 | 0.0329 | 0.03   |
+
+---
+
 ## get_sovereign_debt_crisis
 Get the sovereign debt crisis dummy of a variety of countries from the Global Macro Database (GMDB): whether a country was in a sovereign debt crisis in each year.
 
@@ -7716,6 +10366,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** sovereign default, debt crisis dummy.
 
+**References:**
+
+- source | Global Macro Database, [Sovereign debt crisis](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (SovDebtCrisis)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -7724,8 +10378,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the Economics class.
 - <u>gmdb_forecasts (bool, optional):</u> Whether to include the years the Global Macro
@@ -7776,6 +10432,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** currency collapse, exchange rate crisis dummy.
 
+**References:**
+
+- source | Global Macro Database, [Currency crisis](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CurrencyCrisis)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -7784,8 +10444,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the Economics class.
 - <u>gmdb_forecasts (bool, optional):</u> Whether to include the years the Global Macro
@@ -7834,6 +10496,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 
 **Also known as:** banking panic, financial crisis dummy, systemic banking crisis.
 
+**References:**
+
+- source | Global Macro Database, [Banking crisis](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (BankingCrisis)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> A list of countries or a single country to include in the results. Defaults to None.
@@ -7842,8 +10508,10 @@ Data comes from the Global Macro Database (GMDB), further information about the 
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
 Defaults to None, which uses the rounding of the Economics class.
 - <u>gmdb_forecasts (bool, optional):</u> Whether to include the years the Global Macro
@@ -7910,6 +10578,10 @@ The credit is all credit to households and non-financial corporations from all l
 
 **Also known as:** credit gap, Basel gap, credit-to-GDP deviation from trend.
 
+**References:**
+
+- source | Bank for International Settlements, [Credit-to-GDP gaps](https://data.bis.org/topics/CREDIT_GAPS){:target="_blank"} (WS_CREDIT_GAP)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -7920,8 +10592,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -7971,6 +10645,10 @@ The ratio is computed by the Bank for International Settlements for the private 
 
 **Also known as:** DSR, debt service burden, debt service-to-income ratio.
 
+**References:**
+
+- source | Bank for International Settlements, [Debt service ratios](https://data.bis.org/topics/DSR){:target="_blank"} (WS_DSR)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -7985,8 +10663,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -8036,6 +10716,10 @@ Unlike bank lending alone, it also counts market and cross-border funding, so it
 
 **Also known as:** total credit to GDP, debt to GDP by sector, private debt to GDP, leverage ratio of the economy.
 
+**References:**
+
+- source | Bank for International Settlements, [Total credit to the non-financial sector](https://data.bis.org/topics/TOTAL_CREDIT){:target="_blank"} (WS_TC)
+
 **Args:**
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
@@ -8051,8 +10735,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -8091,6 +10777,89 @@ Which returns:
 
 ---
 
+## get_credit_impulse
+Get the credit impulse of a variety of countries: the change in the flow of new credit as a share of GDP, a leading indicator of private demand.
+
+Spending follows new borrowing, not the stock of debt, so GDP growth moves with the change in the flow of credit. Biggs, Mayer and Pick (2009) show that this explains recoveries without credit growth: demand recovers once borrowing stops falling, while the stock of credit still shrinks. China's credit impulse is followed as a lead of its demand for commodities and imports.
+
+The formula is as follows, with X(t-4) the value four quarters earlier:
+
+$$
+\text{New Credit} = \text{Credit} - \operatorname{Credit}(t-4)
+$$
+
+$$
+\text{Credit Impulse} = \frac{\text{New Credit}}{\text{GDP}} - \frac{\text{New Credit}(t-4)}{\operatorname{GDP}(t-4)}
+$$
+
+The new credit is that of the last year, against the GDP of that year, and the impulse compares it with the year before, the year-over-year impulse of Biggs. Credit is the Bank for International Settlements' total credit to the non-financial sector (get_credit_to_gdp_ratio) in national currency, adjusted for breaks, from all lenders; GDP is the sum of the last four quarters that the BIS divides it by, taken from its credit-to-GDP ratio, which it rounds to a tenth of a percentage point, so GDP is exact to about a twentieth of a percent. Quarterly, for around 45 economies.
+
+**See definition:** [https://data.bis.org/topics/TOTAL_CREDIT](https://data.bis.org/topics/TOTAL_CREDIT){:target="_blank"}
+
+**Also known as:** credit impulse, change in new credit, credit flow, second derivative of credit, Chinese credit impulse.
+
+**References:**
+
+- paper | Biggs, M., Mayer, T., & Pick, A. (2009). "Credit and Economic Recovery." De Nederlandsche Bank Working Paper No. 218.
+- source | Bank for International Settlements, [Total credit to the non-financial sector](https://data.bis.org/topics/TOTAL_CREDIT){:target="_blank"} (WS_TC)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None.
+- <u>borrowers (str, optional):</u> The borrowing sector. Options are: "private" (households and
+non-financial corporations), "households" (households), "corporations" (non-financial
+corporations), "government" (the government, at nominal value), "non_financial" (all three
+together). Defaults to "private".
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of quarterly impulses before the start date, so a longer
+window needs an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The quarterly credit impulse as a decimal fraction of GDP (0.02 for 2% of GDP), with a
+column per country.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2024-01-01', end_date="2025-12-31")
+
+economics.get_credit_impulse(countries=['United States', 'Euro Area', 'China', 'Japan'])
+```
+
+Which returns:
+
+|        |   United States |   Euro Area |   China |   Japan |
+|:-------|----------------:|------------:|--------:|--------:|
+| 2024Q1 |         -0.0339 |     -0.0333 | -0.0221 |  0.0169 |
+| 2024Q2 |         -0.0123 |     -0.0149 | -0.0248 |  0.015  |
+| 2024Q3 |          0.002  |      0.0043 | -0.0211 | -0.0175 |
+| 2024Q4 |         -0.0043 |      0.0035 | -0.0195 | -0.0074 |
+| 2025Q1 |         -0.0059 |      0.0162 | -0.0172 | -0.0299 |
+| 2025Q2 |         -0.0108 |      0.009  | -0.0102 | -0.0203 |
+| 2025Q3 |         -0.0125 |      0.0094 | -0.0184 |  0.0369 |
+| 2025Q4 |          0.0156 |      0.0068 | -0.0204 |  0.037  |
+
+---
+
 ## get_implied_volatility
 Get the implied volatility the option markets price, by market and time to expiry: the volatility indices of Cboe, STOXX and ICE.
 
@@ -8114,6 +10883,12 @@ The volatility is returned as a decimal fraction per annum (0.155 for a VIX of 1
 
 **Also known as:** VIX, VSTOXX, MOVE index, volatility term structure, implied volatility index, fear index.
 
+**References:**
+
+- source | Cboe, [volatility indices](https://www.cboe.com/us/indices/){:target="_blank"} (VIX9D, VIX, VIX3M, VIX6M, VIX1Y, VXEEM, VVIX, VXTLT, OVX, GVZ)
+- source | STOXX, [VSTOXX sub-indices](https://www.stoxx.com/document/Indices/Current/HistoricalData/h_v6i1.txt){:target="_blank"} (V6I1 to V6I8)
+- source | FinancialModelingPrep, [Index Historical Price, ICE BofA MOVE and S&P/JPX JGB VIX (^MOVE, ^SPJGBV)](https://site.financialmodelingprep.com/developer/docs/stable/index-historical-price-eod-light){:target="_blank"} (historical-price-eod/light)
+
 **Args:**
 
 - <u>markets (list[str] &#124; str &#124; None, optional):</u> The markets to retrieve. Options are:
@@ -8131,8 +10906,10 @@ trailing periods. Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
-"hp_cycle" (Hodrick-Prescott). They run on the full history before growth and
-the date range, so the first periods shown have complete windows. Defaults to None.
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
 - <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -8194,6 +10971,11 @@ Growth rates, inflation, interest rates, spreads and the VIX are decimal fractio
 **See definition:** [https://www.federalreserve.gov/supervisionreg/dfast-archive.htm](https://www.federalreserve.gov/supervisionreg/dfast-archive.htm){:target="_blank"}
 
 **Also known as:** supervisory scenarios, CCAR, DFAST, EBA stress test, adverse scenario, severely adverse scenario.
+
+**References:**
+
+- source | Federal Reserve Board, [Supervisory stress test scenarios](https://www.federalreserve.gov/supervisionreg/dfast-archive.htm){:target="_blank"} (Supervisory_Baseline, Supervisory_Severely_Adverse, Historic)
+- source | European Systemic Risk Board, [EU-wide stress test macro-financial scenario](https://www.esrb.europa.eu/mppa/stress/html/index.en.html){:target="_blank"} (macrofinancialscenario)
 
 **Args:**
 
@@ -8257,6 +11039,10 @@ The same data is available as Toolkit.get_market_risk_premium; both share one ca
 
 **Also known as:** equity risk premium, country risk premium, MRP.
 
+**References:**
+
+- source | FinancialModelingPrep, [Market Risk Premium](https://site.financialmodelingprep.com/developer/docs/stable/market-risk-premium){:target="_blank"} (market-risk-premium)
+
 **Args:**
 
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -8290,6 +11076,345 @@ Which returns:
 | Japan         | Asia          |                 0.0091 |                      0.0514 |
 | Brazil        | South America |                 0.0324 |                      0.0747 |
 | India         | Asia          |                 0.0285 |                      0.0708 |
+
+---
+
+## get_ofr_financial_stress_index
+Get the OFR Financial Stress Index: how stressed global financial markets are, daily from 2000, with the contribution of credit, equity valuation, safe assets, funding and volatility, and of the United States, other advanced economies and emerging markets.
+
+The Office of Financial Research builds the index from 33 financial market variables (yield spreads, valuation measures, interest rates, implied and realized volatilities) with a dynamic factor model, which weights each variable by how it moves with the others, measured against its own history. Zero is average stress, a positive value stress above average and a negative value stress below it; the index is the sum of the contributions of its five categories, and also of its three regions. It peaked at 29 in October 2008 and at 10 in March 2020.
+
+Monin, P. J. (2017). The OFR Financial Stress Index. Office of Financial Research Working Paper 17-04.
+
+Office of Financial Research (2023). The Transition to Alternative Reference Rates in the OFR Financial Stress Index. Office of Financial Research Working Paper.
+
+The formula is as follows:
+
+$$
+\text{Financial Stress Index} = \text{Credit} + \text{Equity Valuation} + \text{Safe Assets} + \text{Funding} + \text{Volatility}
+$$
+
+$$
+\text{Financial Stress Index} = \text{United States} + \text{Other Advanced Economies} + \text{Emerging Markets}
+$$
+
+The categories are credit spreads (Credit), stock valuations (Equity Valuation), how easily financial institutions can fund their activities (Funding), the valuations of assets considered stores of value (Safe Assets), and implied and realized volatility in equity, credit, currency and commodity markets (Volatility). Weekly, monthly, quarterly and yearly periods take the index on the last day of each period.
+
+**See definition:** [https://www.financialresearch.gov/financial-stress-index/](https://www.financialresearch.gov/financial-stress-index/){:target="_blank"}
+
+**Also known as:** OFR FSI, financial stress, market stress, systemic stress.
+
+**References:**
+
+- source | Office of Financial Research, [OFR Financial Stress Index](https://www.financialresearch.gov/financial-stress-index/){:target="_blank"} (fsi)
+
+**Args:**
+
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "daily" (daily data), "weekly"
+(weekly data), "monthly" (monthly data), "quarterly" (quarterly data), "yearly" (yearly data).
+Defaults to None, which is daily, or quarterly when the Economics class was initialized with
+quarterly=True.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 2000, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The index and the contributions to it (index points, zero is average
+stress), indexed by date with a column each.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2026-05-01', end_date='2026-10-31')
+
+economics.get_ofr_financial_stress_index(
+    period='monthly',
+    show_columns=['Financial Stress Index', 'Credit', 'Equity Valuation', 'Safe Assets', 'Funding', 'Volatility'],
+)
+```
+
+Which returns:
+
+|         |   Financial Stress Index |   Credit |   Equity Valuation |   Safe Assets |   Funding |   Volatility |
+|:--------|-------------------------:|---------:|-------------------:|--------------:|----------:|-------------:|
+| 2026-05 |                   -2.976 |   -1.203 |             -0.617 |        -0.346 |    -0.07  |       -0.741 |
+| 2026-06 |                   -2.39  |   -1.166 |             -0.609 |        -0.327 |    -0.036 |       -0.252 |
+| 2026-07 |                   -2.568 |   -1.129 |             -0.57  |        -0.292 |    -0.034 |       -0.542 |
+| 2026-08 |                   -2.767 |   -1.158 |             -0.584 |        -0.318 |    -0.119 |       -0.587 |
+| 2026-09 |                   -2.349 |   -1.032 |             -0.552 |        -0.28  |    -0.153 |       -0.332 |
+| 2026-10 |                   -1.392 |   -0.836 |             -0.47  |        -0.284 |     0.045 |        0.151 |
+
+---
+
+## get_financial_conditions_index
+Get the Chicago Fed National Financial Conditions Index (NFCI): how tight or loose US financial conditions are, weekly from 1971, with the adjusted index (ANFCI) and the risk, credit, leverage and nonfinancial leverage subindexes.
+
+The NFCI is a weighted average of 105 measures of financial activity in money, debt and equity markets and the traditional and shadow banking systems, estimated with a dynamic factor model. It is scaled to an average of zero and a standard deviation of one since 1971: positive values are financial conditions tighter than average, negative values looser than average. The adjusted index (ANFCI) removes from each measure the part explained by economic activity and inflation, so a positive value is conditions tighter than the state of the economy implies. The subindexes cover volatility and funding risk in the financial sector (Risk), credit conditions (Credit), and debt and equity measures of leverage (Leverage); the nonfinancial leverage subindex holds the leverage measures of households and nonfinancial businesses, an early sign of financial imbalances.
+
+Brave, S., & Butters, R. A. (2011). Monitoring Financial Stability: A Financial Conditions Index Approach. Economic Perspectives, 35(1), 22-43. Federal Reserve Bank of Chicago.
+
+Brave, S., & Butters, R. A. (2012). Diagnosing the Financial System: Financial Conditions and Financial Stress. International Journal of Central Banking, 8(2), 191-239.
+
+The data is the Federal Reserve Bank of Chicago's, retrieved from FRED, which republishes it with attribution to the Chicago Fed; it requires a FRED API key. Monthly, quarterly and yearly periods combine the weeks ending in each period (by default their average, as FRED does), once all of its weeks are published.
+
+**See definition:** [https://www.chicagofed.org/research/data/nfci/current-data](https://www.chicagofed.org/research/data/nfci/current-data){:target="_blank"}
+
+**Also known as:** NFCI, ANFCI, financial conditions, Chicago Fed financial conditions index.
+
+**References:**
+
+- source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed National Financial Conditions Index](https://fred.stlouisfed.org/series/NFCI){:target="_blank"} (NFCI)
+- source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed Adjusted National Financial Conditions Index](https://fred.stlouisfed.org/series/ANFCI){:target="_blank"} (ANFCI)
+- source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed NFCI risk, credit, leverage and nonfinancial leverage subindices](https://fred.stlouisfed.org/series/NFCIRISK){:target="_blank"} (NFCIRISK, NFCICREDIT, NFCILEVERAGE, NFCINONFINLEVERAGE)
+
+**Args:**
+
+- <u>period (str &#124; None, optional):</u> The frequency of the data. Options are: "weekly" (weekly data),
+"monthly" (monthly data), "quarterly" (quarterly data), "yearly" (yearly data). Defaults to None,
+which is weekly, or quarterly when the Economics class was initialized with quarterly=True.
+- <u>aggregation (str, optional):</u> How the weeks are combined into a longer period. Options are: "mean"
+(the average of its weeks), "max" (the highest week), "min" (the lowest week), "last" (the last
+week). Defaults to "mean".
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history from 1971, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The indices in standard deviations from their average, indexed by the
+Friday each week ends (or by period), with the columns "NFCI", "ANFCI", "Risk",
+"Credit", "Leverage" and "Nonfinancial Leverage".
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(
+    start_date='2026-05-01', end_date='2026-10-31', fred_api_key="your_fred_api_key"
+)
+
+economics.get_financial_conditions_index(period='monthly')
+```
+
+Which returns:
+
+|         |    NFCI |   ANFCI |    Risk |   Credit |   Leverage |   Nonfinancial Leverage |
+|:--------|--------:|--------:|--------:|---------:|-----------:|------------------------:|
+| 2026-05 | -0.5036 | -0.4782 | -0.589  |  -0.0278 |     0.2278 |                 -0.5846 |
+| 2026-06 | -0.503  | -0.52   | -0.5908 |  -0.0298 |     0.243  |                 -0.567  |
+| 2026-07 | -0.5226 | -0.5432 | -0.603  |  -0.04   |     0.1474 |                 -0.5398 |
+| 2026-08 | -0.5405 | -0.5455 | -0.622  |  -0.0498 |     0.1155 |                 -0.5115 |
+| 2026-09 | -0.5202 | -0.5025 | -0.6075 |  -0.0348 |     0.15   |                 -0.4895 |
+| 2026-10 | -0.475  | -0.4638 | -0.5506 |  -0.0114 |     0.1238 |                 -0.469  |
+
+---
+
+## get_economic_policy_uncertainty
+Get the Economic Policy Uncertainty index of Baker, Bloom and Davis: how much newspapers write about uncertainty over economic policy, monthly for 21 countries and the world.
+
+The index counts the newspaper articles that contain terms about the economy, about policy (such as legislation, deficit, regulation or central bank) and about uncertainty. Each newspaper's monthly count is divided by its number of articles, scaled to a standard deviation of one, averaged over the newspapers and normalized to an average of 100 over a base period (1985 to 2009 for the United States). An index of 200 is twice the attention to policy uncertainty of an average month. In the United States it reached its highest in April 2025, with the tariff increases, above its peak at the start of the COVID-19 pandemic. The world index is the GDP-weighted average of the national indices (Davis, 2016), with GDP at market exchange rates.
+
+Baker, S. R., Bloom, N., & Davis, S. J. (2016). Measuring Economic Policy Uncertainty. The Quarterly Journal of Economics, 131(4), 1593-1636.
+
+Davis, S. J. (2016). An Index of Global Economic Policy Uncertainty. Macroeconomic Review, October.
+
+The Share is that of each newspaper and month, with Articles the articles about the economy, policy and uncertainty; the Scaled Share divides it by the newspaper's standard deviation of the share over the base period (Share Deviation); Average Scaled Share is the average over the newspapers and Base Average its average over the base period. The formula is as follows:
+
+$$
+\text{Share} = \frac{\text{Articles}}{\text{All Articles}}
+$$
+
+$$
+\text{Scaled Share} = \frac{\text{Share}}{\text{Share Deviation}}
+$$
+
+$$
+\text{Economic Policy Uncertainty} = \frac{100 \cdot \text{Average Scaled Share}}{\text{Base Average}}
+$$
+
+Several national indices are built by other authors with the same method, as cited in the data file (such as Arbatli, Davis, Ito and Miake (2019) for Japan and Davis, Liu and Sheng (2019) for China). The United States is the news-based index of the US data file, which is published a few months before the other countries are and holds the latest revision of its recent months; some recent months of other countries are imputed by the authors until their newspapers are complete. The data is licensed under CC BY 4.0.
+
+**See definition:** [https://www.policyuncertainty.com/](https://www.policyuncertainty.com/){:target="_blank"}
+
+**Also known as:** EPU, policy uncertainty, economic uncertainty, global economic policy uncertainty, GEPU.
+
+**References:**
+
+- source | Economic Policy Uncertainty (Baker, [Bloom and Davis), Global and national Economic Policy Uncertainty indices](https://www.policyuncertainty.com/){:target="_blank"} (All_Country_Data, US_Policy_Uncertainty_Data)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include, e.g. 'United States' or
+['Germany', 'World']. Defaults to None, which returns all of them.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The index levels (an average of 100 over the base period), indexed by
+month with a column per country and a "World" column.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2026-02-01', end_date='2026-07-31')
+
+economics.get_economic_policy_uncertainty(
+    countries=['United States', 'United Kingdom', 'Germany', 'China', 'World']
+)
+```
+
+Which returns:
+
+|         |   United States |   United Kingdom |   Germany |   China |   World |
+|:--------|----------------:|-----------------:|----------:|--------:|--------:|
+| 2026-02 |         374.192 |          195.583 |   859.851 | 337.588 | 350.906 |
+| 2026-03 |         374.656 |          346.48  |  1213.87  | 570.774 | 445.854 |
+| 2026-04 |         298.612 |          252.961 |  1067.49  | 330.64  | 342.433 |
+| 2026-05 |         328.46  |          372.71  |   901.629 | 267.232 | 321.59  |
+| 2026-06 |         269.787 |          296.896 |   940.253 | 231.453 | 282.716 |
+| 2026-07 |         222.611 |          288.646 |   720.552 | 217.053 | 241.69  |
+
+---
+
+## get_geopolitical_risk_index
+Get the Geopolitical Risk (GPR) index of Caldara and Iacoviello: how much leading newspapers write about wars, terrorism and tensions between states, monthly from 1985 (or 1900), with its threats and acts and the share of articles about each of 44 countries.
+
+The index counts the articles of ten US, British and Canadian newspapers (three for the historical index from 1900) that mention adverse geopolitical events or risks in eight categories, as a share of all articles. The threats index covers war threats, peace threats, military buildups, nuclear threats and terror threats; the acts index the beginning and escalation of wars and terror acts. The index is normalized to an average of 100 over 1985 to 2019 (1900 to 2019 for the historical index); it peaked after the attacks of 11 September 2001, in the Gulf War of 1991, at the start of the Iraq war in 2003 and at the Russian invasion of Ukraine in 2022. The share per country counts the articles that also mention the country or its largest cities.
+
+Caldara, D., & Iacoviello, M. (2022). Measuring Geopolitical Risk. American Economic Review, 112(4), 1194-1225.
+
+The Share is that of each month, with Articles the articles about geopolitical risk, Base Average the average share over 1985 to 2019 and Country Articles the articles about geopolitical risk that mention the country. The formula is as follows:
+
+$$
+\text{Share} = \frac{\text{Articles}}{\text{All Articles}}
+$$
+
+$$
+\text{Geopolitical Risk Index} = \frac{100 \cdot \text{Share}}{\text{Base Average}}
+$$
+
+$$
+\text{Country Share} = \frac{\text{Country Articles}}{\text{All Articles}}
+$$
+
+The data is downloaded from [https://www.matteoiacoviello.com/gpr.htm](https://www.matteoiacoviello.com/gpr.htm){:target="_blank"} and is open access under the Creative Commons BY license, crediting the authors and the website.
+
+**See definition:** [https://www.matteoiacoviello.com/gpr.htm](https://www.matteoiacoviello.com/gpr.htm){:target="_blank"}
+
+**Also known as:** GPR, geopolitical risk, war risk, geopolitical threats, geopolitical acts.
+
+**References:**
+
+- source | Geopolitical Risk Index (Caldara and Iacoviello), [Geopolitical Risk Index and its country shares](https://www.matteoiacoviello.com/gpr.htm){:target="_blank"} (GPR, GPRH)
+
+**Args:**
+
+- <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the share of articles, e.g.
+'Russia' or ['Israel', 'World']. Defaults to None, which returns all of them. The index has the
+World only.
+- <u>measure (str, optional):</u> What to return. Options are: "index" (the world index with its threats and
+acts), "share" (the share of articles about geopolitical risk, for the world and per country, as a
+decimal). Defaults to "index".
+- <u>historical (bool, optional):</u> Whether to return the historical index from 1900, based on three
+newspapers, rather than the recent index from 1985, based on ten. Defaults to False.
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: the full history, so any window fits. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The index levels (an average of 100 over the base period) with a
+"World", "World Threats" and "World Acts" column, or the shares of articles as
+decimals with a column per country and a "World" column, indexed by month.
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(start_date='2026-06-01', end_date='2026-11-30')
+
+economics.get_geopolitical_risk_index()
+```
+
+Which returns:
+
+|         |   World |   World Threats |   World Acts |
+|:--------|--------:|----------------:|-------------:|
+| 2026-06 | 178     |         212.192 |      184.131 |
+| 2026-07 | 168.686 |         192.279 |      181.617 |
+| 2026-08 | 125.746 |         139.015 |      127.285 |
+| 2026-09 | 156.369 |         181.973 |      154.822 |
+| 2026-10 | 159.205 |         165.463 |      173.762 |
+| 2026-11 | 119.036 |         133.369 |      113.275 |
 
 ---
 
