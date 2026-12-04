@@ -6192,6 +6192,46 @@ body.ft-overview .page__content {
 .ft-tabs__name { color: var(--text-secondary); font-size: 13.5px; font-weight: 600; line-height: 1.25; }
 .ft-tabs__effort { color: var(--text-muted); font-size: 11.5px; font-weight: 500; line-height: 1.2; }
 
+// Featured clients first, as large tiles; the others as a compact row
+.ft-tabs__bar.ft-tabs__bar--tiles:has(.ft-tabs__featured) { display: block; }
+.ft-tabs__bar--tiles .ft-tabs__featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  @media (max-width: 560px) { grid-template-columns: 1fr; }
+
+  .ft-tabs__tab { padding: 14px 16px; gap: 14px; }
+  .ft-tabs__icon { flex-basis: 44px; width: 44px; height: 44px; border-radius: 11px; i { font-size: 19px; } }
+  .ft-tabs__name { font-size: 16px; }
+  .ft-tabs__effort { font-size: 12.5px; }
+}
+.ft-tabs__others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+
+  @media (max-width: 760px) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .ft-tabs__others-label { flex: 0 0 auto; margin-right: 4px; color: var(--text-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .ft-tabs__bar--tiles & .ft-tabs__tab {
+    flex: 0 0 auto;
+    gap: 7px;
+    padding: 5px 11px 5px 6px;
+    border-radius: 999px;
+    &:hover { transform: none; }
+  }
+  .ft-tabs__icon { flex-basis: 24px; width: 24px; height: 24px; border-radius: 50%; i { font-size: 11px; } }
+  .ft-tabs__name { font-size: 13px; }
+  .ft-tabs__effort { display: none; }
+}
+
 // Numbered steps in a client's panel read as a timeline
 .page__content .ft-tabs.is-tabbed > details > ol,
 .page__content .mcp-manual > ol {

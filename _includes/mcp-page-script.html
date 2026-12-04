@@ -77,6 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var bar = document.createElement("div");
     bar.className = "ft-tabs__bar";
     bar.setAttribute("role", "tablist");
+    var featured = document.createElement("div"), others = document.createElement("div");
     cards.forEach(function (d) {
       var icon = d.querySelector("summary i");
       var b = document.createElement("button");
@@ -86,14 +87,24 @@ document.addEventListener("DOMContentLoaded", function () {
       b.dataset.target = d.id;
       var effort = d.dataset.effort;
       b.innerHTML = '<span class="ft-tabs__icon">' + (icon ? icon.outerHTML : "") + '</span>' +
-        '<span class="ft-tabs__text"><span class="ft-tabs__name">' + d.querySelector("summary h3").textContent + '</span>' +
+        '<span class="ft-tabs__text"><span class="ft-tabs__name">' + (!d.hasAttribute("data-featured") && d.dataset.short ? d.dataset.short : d.querySelector("summary h3").textContent) + '</span>' +
         (effort ? '<span class="ft-tabs__effort">' + effort + '</span>' : "") + '</span>';
       if (effort) b.classList.add("has-effort");
       if (effort === "Hosted only") b.classList.add("is-muted");
       if (/^one.click/i.test(effort || "")) b.classList.add("is-quick");
       b.addEventListener("click", function () { activateTab(d); });
-      bar.appendChild(b);
+      (d.hasAttribute("data-featured") ? featured : others).appendChild(b);
     });
+    // featured clients (Claude, ChatGPT) as large tiles, the rest as a row of small ones
+    if (featured.children.length) {
+      featured.className = "ft-tabs__featured";
+      others.className = "ft-tabs__others";
+      others.insertAdjacentHTML("afterbegin", '<span class="ft-tabs__others-label">Other clients</span>');
+      bar.appendChild(featured);
+      bar.appendChild(others);
+    } else {
+      while (others.firstChild) bar.appendChild(others.firstChild);
+    }
     group.insertBefore(bar, cards[0]);
     group.classList.add("is-tabbed");
     if (bar.querySelector(".has-effort")) bar.classList.add("ft-tabs__bar--tiles");

@@ -109,7 +109,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 
 <div class="ft-tabs" markdown="1">
 
-<details class="ft-details" id="remote-claude-desktop" data-effort="One click" markdown="1">
+<details class="ft-details" id="remote-claude-desktop" data-featured data-effort="One click" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop and Claude.ai</h3></summary>
 
 <div class="mcp-quick">
@@ -156,7 +156,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 
 </details>
 
-<details class="ft-details" id="remote-chatgpt" data-effort="In settings" markdown="1">
+<details class="ft-details" id="remote-chatgpt" data-featured data-effort="In settings" markdown="1">
   <summary><i class="fas fa-comment-dots"></i> <h3>ChatGPT</h3></summary>
 
   ChatGPT adds custom MCP servers as plugins. Whether you can add one depends on your plan, and in a Business or Enterprise workspace an admin may need to allow it.
@@ -184,7 +184,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 
 </details>
 
-<details class="ft-details" id="remote-vs-code" data-effort="Command Palette" markdown="1">
+<details class="ft-details" id="remote-vs-code" data-short="VS Code" data-effort="Command Palette" markdown="1">
   <summary><i class="fab fa-microsoft"></i> <h3>VS Code and GitHub Copilot</h3></summary>
 
   1. Open the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **MCP: Add Server**.
@@ -214,7 +214,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 
 </details>
 
-<details class="ft-details" id="remote-windsurf" data-effort="Config file" markdown="1">
+<details class="ft-details" id="remote-windsurf" data-short="Devin (Windsurf)" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-wind"></i> <h3>Devin Desktop (Windsurf)</h3></summary>
 
   Devin Desktop is the new name of Windsurf.
@@ -260,7 +260,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 
 ### Local Clients
 
-The local server runs on your own machine through `uvx` and works with every client that supports the `stdio` transport.
+The local server runs on your own machine through `uvx` and works with every client that can start a local process. Claude.ai and ChatGPT run in the browser and can't, so use the [hosted server](#remote-server) for those.
 
 <div class="mcp-wizard" markdown="1">
 <span class="mcp-quick__tag"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Fastest</span>
@@ -276,7 +276,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
 
 <div class="ft-tabs" markdown="1">
 
-<details class="ft-details" id="local-claude-desktop" data-effort="One-click bundle" markdown="1">
+<details class="ft-details" id="local-claude-desktop" data-featured data-effort="One-click bundle" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
 
 <div class="mcp-quick">
@@ -318,14 +318,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
 
 </details>
 
-<details class="ft-details" id="local-claude-ai" data-effort="Hosted only" markdown="1">
-  <summary><i class="fas fa-globe"></i> <h3>Claude.ai</h3></summary>
-
-  Claude.ai runs in the browser and cannot start a process on your machine, so it only connects to servers over HTTP. Use the [remote server](#remote-claude-desktop) instead, or run the local server with `MCP_TRANSPORT=streamable-http` behind a public URL of your own.
-
-</details>
-
-<details class="ft-details" id="local-claude-code" data-effort="One command" markdown="1">
+<details class="ft-details" id="local-claude-code" data-featured data-effort="One command" markdown="1">
   <summary><i class="fas fa-terminal"></i> <h3>Claude Code</h3></summary>
 
   Run the following command once in your terminal; `--scope user` makes the server available in every project:
@@ -350,13 +343,6 @@ To do it by hand, pick your client below and add the snippet to its config file,
 
 </details>
 
-<details class="ft-details" id="local-chatgpt" data-effort="Hosted only" markdown="1">
-  <summary><i class="fas fa-comment-dots"></i> <h3>ChatGPT</h3></summary>
-
-  ChatGPT only connects to MCP servers over HTTP and cannot start a local process. Use the [remote server](#remote-chatgpt) instead, or run the local server with `MCP_TRANSPORT=streamable-http` behind a public URL of your own.
-
-</details>
-
 <details class="ft-details" id="local-codex" data-effort="One command" markdown="1">
   <summary><i class="fas fa-code"></i> <h3>Codex CLI</h3></summary>
 
@@ -377,7 +363,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
 
 </details>
 
-<details class="ft-details" id="local-vs-code" data-effort="Config file" markdown="1">
+<details class="ft-details" id="local-vs-code" data-short="VS Code" data-effort="Config file" markdown="1">
   <summary><i class="fab fa-microsoft"></i> <h3>VS Code and GitHub Copilot</h3></summary>
 
   **Workspace**: create or edit `.vscode/mcp.json` in your workspace root. This file uses `servers` as the top-level key (not `mcpServers`):
@@ -444,7 +430,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
 
 </details>
 
-<details class="ft-details" id="local-windsurf" data-effort="Config file" markdown="1">
+<details class="ft-details" id="local-windsurf" data-short="Devin (Windsurf)" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-wind"></i> <h3>Devin Desktop (Windsurf)</h3></summary>
 
   Edit `~/.config/devin/mcp_config.json` (`%APPDATA%\devin\mcp_config.json` on Windows; create it if needed), then switch the server on under **Customize → MCPs → This computer**:
