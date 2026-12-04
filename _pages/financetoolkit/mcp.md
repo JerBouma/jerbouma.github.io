@@ -79,28 +79,55 @@ The [example conversations](#example-conversations) below show what that looks l
 
 ## Installation
 
-Pick the [remote server](#remote-server) if you want to get going without installing anything, or the [local server](#local-clients) if you prefer to run the process yourself. Each section lists the same clients, so you can switch between the two at any time.
+Both servers give the same tools and answers. Pick the hosted one to get going without installing anything, or run it yourself on your own machine:
+
+<div class="mcp-paths">
+  <a class="mcp-path mcp-path--main" href="#remote-server">
+    <span class="mcp-path__tag">Recommended</span>
+    <i class="fas fa-cloud" aria-hidden="true"></i>
+    <strong>Hosted server</strong>
+    <span>Nothing to install. Add one URL to your client and enter your FMP API key once, in the browser.</span>
+  </a>
+  <a class="mcp-path" href="#local-clients">
+    <i class="fas fa-laptop-code" aria-hidden="true"></i>
+    <strong>On your own machine</strong>
+    <span>Runs through <code>uvx</code>. A setup wizard finds your client's config file and writes the entry for you.</span>
+  </a>
+</div>
+
+<p class="mcp-needs"><i class="fas fa-key" aria-hidden="true"></i> Either way you need a <a href="/fmp" target="_blank">Financial Modeling Prep API key</a>. A FRED key is optional and adds US macroeconomic series.</p>
 
 ### Remote Server
 
-Point your client at the URL below. On first use it opens an OAuth page asking for your [FMP API key](/fmp){:target="_blank"}; enter it once and the server takes it from there.
+Every client connects to the same URL, and on first use a browser page asks for your FMP API key:
 
 ```
 https://financetoolkit.jeroenbouma.com/mcp
 ```
 
-Pick your client below for the exact steps; most clients accept the URL through their settings or with a single command.
+Pick your client below for the exact steps. In Claude it takes one click from its connector directory; most other clients take the URL in their settings or with a single command.
 
 <div class="ft-tabs" markdown="1">
 
-<details class="ft-details" id="remote-claude-desktop" markdown="1">
+<details class="ft-details" id="remote-claude-desktop" data-effort="One click" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop and Claude.ai</h3></summary>
 
-  The Finance Toolkit is listed in Claude's connector directory, so you can connect it inside Claude Desktop or Claude.ai without copying a URL. Open its directory page and connect it; the first time Claude uses it, a browser window asks for your [FMP API key](/fmp){:target="_blank"}. Connectors are tied to your Claude account, so one connected in Claude.ai shows up in Claude Desktop as well.
+<div class="mcp-quick">
+  <div class="mcp-quick__text">
+    <span class="mcp-quick__tag"><i class="fas fa-bolt" aria-hidden="true"></i> One click</span>
+    <strong>The Finance Toolkit is in Claude's connector directory</strong>
+    <span>Connect it once and it works in Claude.ai and Claude Desktop alike, since connectors belong to your Claude account.</span>
+  </div>
+  <ol class="mcp-quick__steps">
+    <li><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Open the directory page</span></li>
+    <li><i class="fas fa-plug" aria-hidden="true"></i><span>Click <b>Connect</b></span></li>
+    <li><i class="fas fa-key" aria-hidden="true"></i><span>Enter your FMP key once</span></li>
+  </ol>
+  <a class="btn btn--warning btn--large mcp-quick__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Connect the Finance Toolkit in Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</div>
 
-  [Connect the Finance Toolkit in Claude](https://claude.ai/directory/financetoolkit){: .btn .btn--warning .btn--large .align-center target="_blank"}
-
-  Alternatively, add the server by hand as a custom connector:
+<details class="mcp-manual" markdown="1">
+  <summary>Or add it by hand as a custom connector</summary>
 
   1. Open **Claude Desktop** or [claude.ai](https://claude.ai){:target="_blank"} and go to **Customize → Connectors**.
   2. Click **+ Add** and select **Add custom connector**.
@@ -115,7 +142,9 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-<details class="ft-details" id="remote-claude-code" markdown="1">
+</details>
+
+<details class="ft-details" id="remote-claude-code" data-effort="One command" markdown="1">
   <summary><i class="fas fa-terminal"></i> <h3>Claude Code</h3></summary>
 
   1. Run the following command once in your terminal:
@@ -127,7 +156,7 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-<details class="ft-details" id="remote-chatgpt" markdown="1">
+<details class="ft-details" id="remote-chatgpt" data-effort="In settings" markdown="1">
   <summary><i class="fas fa-comment-dots"></i> <h3>ChatGPT</h3></summary>
 
   ChatGPT adds custom MCP servers as plugins. Whether you can add one depends on your plan, and in a Business or Enterprise workspace an admin may need to allow it.
@@ -143,7 +172,7 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-<details class="ft-details" id="remote-codex" markdown="1">
+<details class="ft-details" id="remote-codex" data-effort="One command" markdown="1">
   <summary><i class="fas fa-code"></i> <h3>Codex CLI</h3></summary>
 
   1. Run the following command once in your terminal:
@@ -155,7 +184,7 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-<details class="ft-details" id="remote-vs-code" markdown="1">
+<details class="ft-details" id="remote-vs-code" data-effort="Command Palette" markdown="1">
   <summary><i class="fab fa-microsoft"></i> <h3>VS Code and GitHub Copilot</h3></summary>
 
   1. Open the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **MCP: Add Server**.
@@ -166,7 +195,7 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-<details class="ft-details" id="remote-cursor" markdown="1">
+<details class="ft-details" id="remote-cursor" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-i-cursor"></i> <h3>Cursor</h3></summary>
 
   Add the server to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` in your project, creating the file if needed:
@@ -185,7 +214,7 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-<details class="ft-details" id="remote-windsurf" markdown="1">
+<details class="ft-details" id="remote-windsurf" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-wind"></i> <h3>Devin Desktop (Windsurf)</h3></summary>
 
   Devin Desktop is the new name of Windsurf.
@@ -206,7 +235,7 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 </details>
 
-<details class="ft-details" id="remote-gemini" markdown="1">
+<details class="ft-details" id="remote-gemini" data-effort="One command" markdown="1">
   <summary><i class="fab fa-google"></i> <h3>Gemini CLI</h3></summary>
 
   1. Run the following command once in your terminal:
@@ -231,22 +260,43 @@ Pick your client below for the exact steps; most clients accept the URL through 
 
 ### Local Clients
 
-The local server runs on your own machine through `uvx` and works with every client that supports the `stdio` transport. The setup wizard finds your client's config file and writes the entry, including your API key, for you:
+The local server runs on your own machine through `uvx` and works with every client that supports the `stdio` transport.
+
+<div class="mcp-wizard" markdown="1">
+<span class="mcp-quick__tag"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Fastest</span>
+
+**Let the setup wizard do it.** It finds the config file of each client you use and writes the entry, including your API key. Run it once in your terminal:
 
 ```bash
 uvx --from "financetoolkit[mcp]" financetoolkit-mcp-setup
 ```
+</div>
 
-If you prefer to do it by hand, pick your client below and add the snippet to its config file, replacing `FINANCIAL_MODELING_PREP_KEY` with your [FMP API key](/fmp){:target="_blank"}. The [API keys and environment variables](#local-api-keys) card at the end covers the `.env` file option and the optional FRED key.
+To do it by hand, pick your client below and add the snippet to its config file, replacing `FINANCIAL_MODELING_PREP_KEY` with your [FMP API key](/fmp){:target="_blank"}. The [API keys and environment variables](#local-api-keys) card at the end covers the `.env` file option and the optional FRED key.
 
 <div class="ft-tabs" markdown="1">
 
-<details class="ft-details" id="local-claude-desktop" markdown="1">
+<details class="ft-details" id="local-claude-desktop" data-effort="One-click bundle" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
 
-  **Easiest installation is via the MCPB bundle**, which handles configuration automatically. Download the [Finance Toolkit MCPB bundle](https://github.com/JerBouma/FinanceToolkit/releases/latest/download/financetoolkit.mcpb){:target="_blank"} and double-click it to start installation.
+<div class="mcp-quick">
+  <div class="mcp-quick__text">
+    <span class="mcp-quick__tag"><i class="fas fa-bolt" aria-hidden="true"></i> One click</span>
+    <strong>Install the Finance Toolkit as a Claude Desktop extension</strong>
+    <span>The MCPB bundle sets everything up for you and asks for your FMP API key during installation, so there is no config file to edit.</span>
+  </div>
+  <ol class="mcp-quick__steps">
+    <li><i class="fas fa-download" aria-hidden="true"></i><span>Download the bundle</span></li>
+    <li><i class="fas fa-mouse-pointer" aria-hidden="true"></i><span>Double-click it</span></li>
+    <li><i class="fas fa-key" aria-hidden="true"></i><span>Enter your FMP key</span></li>
+  </ol>
+  <a class="btn btn--warning btn--large mcp-quick__btn" href="https://github.com/JerBouma/FinanceToolkit/releases/latest/download/financetoolkit.mcpb" target="_blank" rel="noopener">Download the Finance Toolkit bundle <i class="fas fa-download" aria-hidden="true"></i></a>
+</div>
 
-  Alternatively, open **Settings → Developer → Edit Config** in Claude Desktop, add the entry inside `mcpServers` of `claude_desktop_config.json` and restart Claude Desktop. The file lives in:
+<details class="mcp-manual" markdown="1">
+  <summary>Or edit the config file by hand</summary>
+
+  Open **Settings → Developer → Edit Config** in Claude Desktop, add the entry inside `mcpServers` of `claude_desktop_config.json` and restart Claude Desktop. The file lives in:
 
   - macOS: `~/Library/Application Support/Claude/`
   - Windows: `%APPDATA%\Claude\`
@@ -266,14 +316,16 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 
 </details>
 
-<details class="ft-details" id="local-claude-ai" markdown="1">
+</details>
+
+<details class="ft-details" id="local-claude-ai" data-effort="Hosted only" markdown="1">
   <summary><i class="fas fa-globe"></i> <h3>Claude.ai</h3></summary>
 
   Claude.ai runs in the browser and cannot start a process on your machine, so it only connects to servers over HTTP. Use the [remote server](#remote-claude-desktop) instead, or run the local server with `MCP_TRANSPORT=streamable-http` behind a public URL of your own.
 
 </details>
 
-<details class="ft-details" id="local-claude-code" markdown="1">
+<details class="ft-details" id="local-claude-code" data-effort="One command" markdown="1">
   <summary><i class="fas fa-terminal"></i> <h3>Claude Code</h3></summary>
 
   Run the following command once in your terminal; `--scope user` makes the server available in every project:
@@ -298,14 +350,14 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 
 </details>
 
-<details class="ft-details" id="local-chatgpt" markdown="1">
+<details class="ft-details" id="local-chatgpt" data-effort="Hosted only" markdown="1">
   <summary><i class="fas fa-comment-dots"></i> <h3>ChatGPT</h3></summary>
 
   ChatGPT only connects to MCP servers over HTTP and cannot start a local process. Use the [remote server](#remote-chatgpt) instead, or run the local server with `MCP_TRANSPORT=streamable-http` behind a public URL of your own.
 
 </details>
 
-<details class="ft-details" id="local-codex" markdown="1">
+<details class="ft-details" id="local-codex" data-effort="One command" markdown="1">
   <summary><i class="fas fa-code"></i> <h3>Codex CLI</h3></summary>
 
   Run the following command once in your terminal:
@@ -325,7 +377,7 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 
 </details>
 
-<details class="ft-details" id="local-vs-code" markdown="1">
+<details class="ft-details" id="local-vs-code" data-effort="Config file" markdown="1">
   <summary><i class="fab fa-microsoft"></i> <h3>VS Code and GitHub Copilot</h3></summary>
 
   **Workspace**: create or edit `.vscode/mcp.json` in your workspace root. This file uses `servers` as the top-level key (not `mcpServers`):
@@ -359,7 +411,7 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 
 </details>
 
-<details class="ft-details" id="local-cursor" markdown="1">
+<details class="ft-details" id="local-cursor" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-i-cursor"></i> <h3>Cursor</h3></summary>
 
   **Workspace**: create or edit `.cursor/mcp.json` in your workspace root:
@@ -392,7 +444,7 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 
 </details>
 
-<details class="ft-details" id="local-windsurf" markdown="1">
+<details class="ft-details" id="local-windsurf" data-effort="Config file" markdown="1">
   <summary><i class="fas fa-wind"></i> <h3>Devin Desktop (Windsurf)</h3></summary>
 
   Edit `~/.config/devin/mcp_config.json` (`%APPDATA%\devin\mcp_config.json` on Windows; create it if needed), then switch the server on under **Customize → MCPs → This computer**:
@@ -411,7 +463,7 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 
 </details>
 
-<details class="ft-details" id="local-gemini" markdown="1">
+<details class="ft-details" id="local-gemini" data-effort="Config file" markdown="1">
   <summary><i class="fab fa-google"></i> <h3>Gemini CLI</h3></summary>
 
   Edit `~/.gemini/settings.json` (create it if needed):

@@ -84,12 +84,19 @@ document.addEventListener("DOMContentLoaded", function () {
       b.className = "ft-tabs__tab";
       b.setAttribute("role", "tab");
       b.dataset.target = d.id;
-      b.innerHTML = (icon ? icon.outerHTML + " " : "") + d.querySelector("summary h3").textContent;
+      var effort = d.dataset.effort;
+      b.innerHTML = '<span class="ft-tabs__icon">' + (icon ? icon.outerHTML : "") + '</span>' +
+        '<span class="ft-tabs__text"><span class="ft-tabs__name">' + d.querySelector("summary h3").textContent + '</span>' +
+        (effort ? '<span class="ft-tabs__effort">' + effort + '</span>' : "") + '</span>';
+      if (effort) b.classList.add("has-effort");
+      if (effort === "Hosted only") b.classList.add("is-muted");
+      if (/^one.click/i.test(effort || "")) b.classList.add("is-quick");
       b.addEventListener("click", function () { activateTab(d); });
       bar.appendChild(b);
     });
     group.insertBefore(bar, cards[0]);
     group.classList.add("is-tabbed");
+    if (bar.querySelector(".has-effort")) bar.classList.add("ft-tabs__bar--tiles");
     activateTab(cards[0]); // Claude Desktop is the default
   });
 
