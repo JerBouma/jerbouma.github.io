@@ -7700,6 +7700,15 @@ body.article-document {
   }
 }
 
+// a method's other names under its description (_plugins/docs_metric_pages.rb)
+.page__content p.docs-aka {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  line-height: 1.55;
+
+  strong { color: inherit; font-weight: 600; }
+}
+
 // The full table laid over a method's chart by its Table button (_includes pattern of the
 // article charts): the panel scrolls, the table keeps its sticky header
 .page__content .docs-result {

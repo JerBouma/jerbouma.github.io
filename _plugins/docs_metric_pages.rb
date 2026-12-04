@@ -681,6 +681,8 @@ module DocsMetricPages
     cls = CLASSES[key]
     out = +""
     description = readable_definition_link(skip_code_opener(parts[:description]))
+    # "Also known as" is a list of names for search, set small and grey under the text
+    description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
     parameters = parameters_for(parts[:arguments])
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
