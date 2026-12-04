@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: What data jeroenbouma.com and my own tools collect, including my YouTube uploader that uses the YouTube API Services, and how to reach me about it.
+description: What data jeroenbouma.com and my own tools collect, including the hosted Finance Toolkit MCP server and my uploader for YouTube (through the YouTube API Services) and Instagram, and how to reach me about it.
 permalink: /privacy
 redirect_from:
   - /privacy-policy
@@ -9,9 +9,9 @@ classes: custom-document
 author_profile: false
 ---
 
-**Effective date:** 4 November 2026
+**Effective date:** 4 December 2026
 
-This page explains what data this website (jeroenbouma.com) and my own tools collect and what I do with it. In short: the site has no accounts, forms or comments, I don't sell or share data, and my YouTube uploader only works with my own channel.
+This page explains what data this website (jeroenbouma.com) and my own tools collect and what I do with it. In short: the site has no accounts, forms or comments, the Finance Toolkit MCP server keeps no accounts and stores no API keys, I don't sell or share data, and my uploader only works with my own YouTube channel and Instagram account.
 
 ## This website
 
@@ -27,15 +27,30 @@ This page explains what data this website (jeroenbouma.com) and my own tools col
 
 **Affiliate link.** The link at jeroenbouma.com/fmp sends you to Financial Modeling Prep with my discount code. Plausible counts that visit; after that, Financial Modeling Prep's own privacy policy applies.
 
-## YouTube API Services
+## Finance Toolkit MCP Server
 
-I publish my own videos to my YouTube channel with a private tool, the Market Watcher uploader, which uses the YouTube API Services. By using it, I agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms), and Google's handling of data through these services is covered by the [Google Privacy Policy](https://policies.google.com/privacy).
+The hosted [Finance Toolkit MCP server](/projects/financetoolkit/mcp) at financetoolkit.jeroenbouma.com/mcp lets AI assistants such as Claude calculate financial data with the Finance Toolkit. It works with your own API keys and keeps no accounts.
 
-- **Who uses it.** Only me. It is not offered to anyone else, and nobody else can sign in to it.
-- **What it accesses.** It signs in with Google OAuth to my own YouTube channel only, with permission to upload videos and read-only access. It uploads my own videos, sets their thumbnails, and reads back the status of an upload and my channel's own list of videos.
-- **What it stores.** Only the OAuth token, which stays on my own server. It collects no data from visitors to this site or from other YouTube users.
+- **What it accesses.** You sign in through an OAuth page where you enter your Financial Modeling Prep API key and, optionally, a FRED API key. During sign-in the keys stay in the server's memory for at most 5 minutes. After that they only travel inside your access and refresh tokens, encrypted with a server secret. The server writes no keys to disk. Access tokens last 24 hours and refresh tokens 90 days.
+- **What it stores.** Usage counts: the calls and failures per tool and indicator, and the calls per day. Per user it keeps a call count and the date of the first call, under a pseudonym: a keyed hash of the Financial Modeling Prep key, from which the key can't be recovered. It stores no IP addresses, client names, tickers or other arguments. Public data fetched from FRED, the OECD, Yahoo Finance and other open sources is cached and shared between users. Financial Modeling Prep data is fetched live with your own key and isn't cached to disk.
+- **Logs.** The web server logs each request with the client's IP address, the path and the status. Keys are redacted from all logs. Tool arguments are sent in the request body and aren't logged. Requests reach the server through [Cloudflare](https://www.cloudflare.com/privacypolicy/), which processes your IP address to deliver them and protect the server against abuse.
+- **Public statistics.** [financetoolkit.jeroenbouma.com/stats](https://financetoolkit.jeroenbouma.com/stats) shows totals only: the total number of calls, the number of users, the calls per day and the most used tools. It has no figures per user.
+- **Third parties.** Your Financial Modeling Prep key and the tickers you ask about go to Financial Modeling Prep, and your FRED key goes to the Federal Reserve Bank of St. Louis. Tickers and series go to Yahoo Finance and the official statistics sources without any key. Nothing is sold or shared for any other purpose.
+- **Deleting your data.** There is no account to delete. Removing the connector in your AI assistant ends the access, and the tokens expire on their own.
+
+## YouTube and Instagram {#youtube-api-services}
+
+I publish the Finance Toolkit's daily videos and weekly posts to its own YouTube channel and Instagram account with a private tool, the Market Watcher uploader. On YouTube it uses the YouTube API Services: by using it, I agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms), and Google's handling of data through these services is covered by the [Google Privacy Policy](https://policies.google.com/privacy). On Instagram it uses the Instagram Graph API through a Meta app, under the [Meta Platform Terms](https://developers.facebook.com/terms/), and Meta's handling of data is covered by the [Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
+
+- **Who uses it.** Only me. It has no login screen, it isn't offered to anyone else, and nobody else can sign in to it.
+- **Which accounts.** On YouTube, only the Finance Toolkit channel, a Brand Account I manage, signed in with Google OAuth. On Instagram, only the professional account @finance.toolkit, through an access token of my own Meta business portfolio.
+- **Permissions.** On YouTube: `youtube.upload`, `youtube.readonly` and `youtube.force-ssl`. On Instagram: `instagram_basic`, `instagram_content_publish` and `public_profile`. The Instagram token also holds `instagram_manage_comments` and `instagram_manage_messages`, which the tool doesn't use.
+- **What it does on YouTube.** On the channel's own videos only, it uploads videos with their title, description, tags, category, privacy setting and publish time, sets thumbnails, creates playlists and adds the uploads to them, makes a private upload public and deletes one of its own uploads when I ask it to. It reads the status of an upload, the channel's list of videos and their public statistics. It also reads YouTube Analytics reports for the channel's own videos: views, watch time, retention, traffic sources and the audience split by country, device type, age group and gender, as percentages.
+- **What it does on Instagram.** It publishes Reels and image posts with their captions, checks whether a post has finished processing and reads its link and time. It reads the account's own username, follower count and post count, and the time and type of its recent posts, so it doesn't post twice, as well as the account's publishing quota.
+- **Data about other people.** It doesn't read comments, messages, subscriber or follower lists, or anything about individual viewers. The analytics and the follower count are totals for my own channel and account.
+- **What it stores.** On my own server: the OAuth token and the Instagram access token, readable only by the tool, the statistics and analytics per video and for the channel, a short record per Instagram post (its ID, link, time and caption) and the video files themselves. A video and its cover are hosted briefly at covers.jeroenbouma.com so Instagram can fetch them, and removed once it has processed them.
 - **Sharing.** It doesn't share, sell or transfer any data to anyone.
-- **Revoking access.** Access can be revoked at any time on Google's security settings page: [myaccount.google.com/permissions](https://myaccount.google.com/permissions).
+- **Revoking access.** YouTube access can be revoked at any time on Google's security settings page, [myaccount.google.com/permissions](https://myaccount.google.com/permissions). Instagram access ends when the access token or the app's access to the account is removed in Meta's Business settings.
 
 ## Questions
 
