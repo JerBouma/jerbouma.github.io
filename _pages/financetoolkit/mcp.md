@@ -110,7 +110,7 @@ Pick your client below for the exact steps. In Claude it takes one click from it
 <div class="ft-tabs" markdown="1">
 
 <details class="ft-details" id="remote-claude-desktop" data-featured data-effort="One click" markdown="1">
-  <summary><i class="fas fa-robot"></i> <h3>Claude Desktop and Claude.ai</h3></summary>
+  <summary><i class="fas fa-robot"></i> <h3>Claude</h3></summary>
 
 <div class="mcp-quick">
   <div class="mcp-quick__text">
@@ -277,7 +277,7 @@ To do it by hand, pick your client below and add the snippet to its config file,
 <div class="ft-tabs" markdown="1">
 
 <details class="ft-details" id="local-claude-desktop" data-featured data-effort="One-click bundle" markdown="1">
-  <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
+  <summary><i class="fas fa-robot"></i> <h3>Claude</h3></summary>
 
 <div class="mcp-quick">
   <div class="mcp-quick__text">
@@ -585,7 +585,7 @@ The questions that come up most often about the server, its data sources and how
 <details class="ft-details" markdown="1">
   <summary><h3>Which AI assistants and clients does it work with?</h3></summary>
 
-  Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop and claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients); other clients work the same way with the URL or the `uvx` command from those cards.
+  Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients); other clients work the same way with the URL or the `uvx` command from those cards.
 
 </details>
 
@@ -768,7 +768,7 @@ The questions that come up most often about the server, its data sources and how
       "name": "Which AI assistants and clients does it work with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop and claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under Remote Server and Local Clients; other clients work the same way with the URL or the uvx command from those cards."
+        "text": "Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under Remote Server and Local Clients; other clients work the same way with the URL or the uvx command from those cards."
       }
     },
     {
