@@ -94,27 +94,15 @@ Pick your client below for the exact steps; most clients accept the URL through 
 <div class="ft-tabs" markdown="1">
 
 <details class="ft-details" id="remote-claude-desktop" markdown="1">
-  <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
+  <summary><i class="fas fa-robot"></i> <h3>Claude Desktop and Claude.ai</h3></summary>
 
-  1. Open **Claude Desktop** and go to **Customize → Connectors**.
-  2. Click **+ Add** and select **Add custom connector**.
-  3. Enter a name, e.g. *Finance Toolkit*, paste the URL and click **Continue**:
-     ```
-     https://financetoolkit.jeroenbouma.com/mcp
-     ```
-  4. Review the detected authentication settings. Claude detects that the server uses OAuth; leave that as it is and click **Continue**.
-  5. Click **Add**. The first time Claude uses the connector, a browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once and the server remembers it.
+  The Finance Toolkit is listed in Claude's connector directory, so you can connect it inside Claude Desktop or Claude.ai without copying a URL. Open its directory page and connect it; the first time Claude uses it, a browser window asks for your [FMP API key](/fmp){:target="_blank"}. Connectors are tied to your Claude account, so one connected in Claude.ai shows up in Claude Desktop as well.
 
-  On a Team or Enterprise plan, an owner adds the connector once under **Organization settings → Connectors** (**Add → Custom → Web**), after which members click **Connect** next to it under **Customize → Connectors**.
+  [Connect the Finance Toolkit in Claude](https://claude.ai/directory/financetoolkit){: .btn .btn--warning .btn--large .align-center target="_blank"}
 
-  Connectors are tied to your Claude account, so one added in Claude.ai shows up in Claude Desktop as well.
+  Alternatively, add the server by hand as a custom connector:
 
-</details>
-
-<details class="ft-details" id="remote-claude-ai" markdown="1">
-  <summary><i class="fas fa-globe"></i> <h3>Claude.ai</h3></summary>
-
-  1. Open [claude.ai](https://claude.ai){:target="_blank"} and go to **Customize → Connectors**.
+  1. Open **Claude Desktop** or [claude.ai](https://claude.ai){:target="_blank"} and go to **Customize → Connectors**.
   2. Click **+ Add** and select **Add custom connector**.
   3. Enter a name, e.g. *Finance Toolkit*, paste the URL and click **Continue**:
      ```
@@ -281,7 +269,7 @@ If you prefer to do it by hand, pick your client below and add the snippet to it
 <details class="ft-details" id="local-claude-ai" markdown="1">
   <summary><i class="fas fa-globe"></i> <h3>Claude.ai</h3></summary>
 
-  Claude.ai runs in the browser and cannot start a process on your machine, so it only connects to servers over HTTP. Use the [remote server](#remote-claude-ai) instead, or run the local server with `MCP_TRANSPORT=streamable-http` behind a public URL of your own.
+  Claude.ai runs in the browser and cannot start a process on your machine, so it only connects to servers over HTTP. Use the [remote server](#remote-claude-desktop) instead, or run the local server with `MCP_TRANSPORT=streamable-http` behind a public URL of your own.
 
 </details>
 
@@ -559,7 +547,7 @@ The questions that come up most often about the server, its data sources and how
 <details class="ft-details" markdown="1">
   <summary><h3>Which AI assistants and clients does it work with?</h3></summary>
 
-  Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop, claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients); other clients work the same way with the URL or the `uvx` command from those cards.
+  Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop and claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients); other clients work the same way with the URL or the `uvx` command from those cards.
 
 </details>
 
@@ -742,7 +730,7 @@ The questions that come up most often about the server, its data sources and how
       "name": "Which AI assistants and clients does it work with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop, claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under Remote Server and Local Clients; other clients work the same way with the URL or the uvx command from those cards."
+        "text": "Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude Desktop and claude.ai, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under Remote Server and Local Clients; other clients work the same way with the URL or the uvx command from those cards."
       }
     },
     {
