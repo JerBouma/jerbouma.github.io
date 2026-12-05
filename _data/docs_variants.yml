@@ -3261,3 +3261,336 @@ options:
       |             25 |       0.7047 |       2.2554 |       3.8182 |
       |             30 |       0.4001 |       1.6113 |       2.9701 |
     block: Kirk Approximation
+
+economics:
+  get_natural_rate_of_interest--laubach-williams:
+    argument: 'model="laubach_williams"'
+    block: Laubach-Williams Natural Rate
+  get_taylor_rule--balanced:
+    argument: 'method="balanced"'
+    block: Balanced Approach Rule
+  get_taylor_rule--inertial:
+    argument: 'method="inertial"'
+    block: Inertial Taylor Rule
+  get_money_supply--velocity:
+    argument: 'method="velocity"'
+    block: Velocity of Money
+  get_money_supply--excess-growth:
+    argument: 'method="excess_growth"'
+    block: Excess Money Growth
+
+portfolio-optimization:
+  get_black_litterman_weights--augmented:
+    argument: 'method="augmented"'
+    block: Augmented Black-Litterman Model
+  get_black_litterman_weights--bayesian:
+    argument: 'method="bayesian"'
+    block: Bayesian Black-Litterman Model
+  get_mean_risk_weights--semideviation:
+    argument: 'risk_measure="semideviation"'
+    block: Semideviation
+  get_mean_risk_weights--lower-partial-moment:
+    argument: 'risk_measure="lower_partial_moment"'
+    block: Lower Partial Moment
+  get_mean_risk_weights--worst-realization:
+    argument: 'risk_measure="worst_realization"'
+    block: Worst Realization
+  get_mean_risk_weights--gini-mean-difference:
+    argument: 'risk_measure="gini_mean_difference"'
+    block: Gini Mean Difference
+  get_mean_risk_weights--tail-gini:
+    argument: 'risk_measure="tail_gini"'
+    block: Tail Gini
+  get_mean_risk_weights--range:
+    argument: 'risk_measure="range"'
+    block: Range
+  get_mean_risk_weights--cvar-range:
+    argument: 'risk_measure="cvar_range"'
+    block: Conditional Value at Risk Range
+  get_mean_risk_weights--tail-gini-range:
+    argument: 'risk_measure="tail_gini_range"'
+    block: Tail Gini Range
+  get_mean_risk_weights--ulcer-index:
+    argument: 'risk_measure="ulcer_index"'
+    block: Ulcer Index
+  get_mean_risk_weights--cvar:
+    argument: 'risk_measure="cvar"'
+    block: Conditional Value at Risk
+  get_mean_risk_weights--cdar:
+    argument: 'risk_measure="cdar"'
+    block: Conditional Drawdown at Risk
+  get_mean_risk_weights--maximum-drawdown:
+    argument: 'risk_measure="maximum_drawdown"'
+    block: Maximum Drawdown
+  get_mean_risk_weights--average-drawdown:
+    argument: 'risk_measure="average_drawdown"'
+    block: Average Drawdown
+  get_risk_parity_weights--mad:
+    argument: 'risk_measure="mad"'
+    block: Mean Absolute Deviation Risk Parity
+  get_risk_parity_weights--semideviation:
+    argument: 'risk_measure="semideviation"'
+    block: Semideviation Risk Parity
+  get_risk_parity_weights--lower-partial-moment:
+    argument: 'risk_measure="lower_partial_moment"'
+    block: Lower Partial Moment Risk Parity
+  get_risk_parity_weights--gini-mean-difference:
+    argument: 'risk_measure="gini_mean_difference"'
+    block: Gini Mean Difference Risk Parity
+  get_risk_parity_weights--tail-gini:
+    argument: 'risk_measure="tail_gini"'
+    block: Tail Gini Risk Parity
+  get_risk_parity_weights--cvar-range:
+    argument: 'risk_measure="cvar_range"'
+    block: Conditional Value at Risk Range Parity
+  get_risk_parity_weights--tail-gini-range:
+    argument: 'risk_measure="tail_gini_range"'
+    block: Tail Gini Range Risk Parity
+  get_risk_parity_weights--ulcer-index:
+    argument: 'risk_measure="ulcer_index"'
+    block: Ulcer Index Risk Parity
+  get_risk_parity_weights--cvar:
+    argument: 'risk_measure="cvar"'
+    block: Conditional Value at Risk Parity
+  get_risk_parity_weights--cdar:
+    argument: 'risk_measure="cdar"'
+    block: Conditional Drawdown at Risk Parity
+  get_asset_clusters--ftca:
+    argument: 'method="ftca"'
+    block: Fast Threshold Clustering Algorithm
+  get_asset_clusters--onc:
+    argument: 'method="onc"'
+    block: Optimal Number of Clusters
+  get_codependence_matrix--spearman:
+    argument: 'method="spearman"'
+    block: Spearman Rank Correlation
+  get_codependence_matrix--kendall:
+    argument: 'method="kendall"'
+    block: Kendall Rank Correlation
+  get_codependence_matrix--gerber:
+    argument: 'method="gerber"'
+    block: Gerber Statistic
+  get_codependence_matrix--detoned:
+    argument: 'method="detoned"'
+    block: Detoned Correlation
+  get_codependence_matrix--distance:
+    argument: 'method="distance"'
+    block: Distance Correlation
+  get_codependence_matrix--mutual-information:
+    argument: 'method="mutual_information"'
+    block: Mutual Information
+  get_codependence_matrix--lower-tail:
+    argument: 'method="lower_tail"'
+    block: Lower Tail Dependence
+  get_codependence_matrix--absolute-angular:
+    argument: 'method="absolute_angular"'
+    block: Absolute Angular Codependence
+  get_codependence_matrix--squared-angular:
+    argument: 'method="squared_angular"'
+    block: Squared Angular Codependence
+  get_codependence_matrix--gnpr:
+    argument: 'method="gnpr"'
+    block: Generic Non-Parametric Representation Codependence
+  get_covariance_estimate--ledoit-wolf:
+    argument: 'method="ledoit_wolf"'
+    block: Ledoit-Wolf Shrinkage
+  get_covariance_estimate--ledoit-wolf-constant-correlation:
+    argument: 'method="ledoit_wolf_constant_correlation"'
+    block: Ledoit-Wolf Constant Correlation Shrinkage
+  get_covariance_estimate--ledoit-wolf-single-factor:
+    argument: 'method="ledoit_wolf_single_factor"'
+    block: Ledoit-Wolf Single Factor Shrinkage
+  get_covariance_estimate--oas:
+    argument: 'method="oas"'
+    block: Oracle Approximating Shrinkage
+  get_covariance_estimate--shrunk:
+    argument: 'method="shrunk"'
+    block: Fixed Shrinkage
+  get_covariance_estimate--semicovariance:
+    argument: 'method="semicovariance"'
+    block: Semicovariance
+  get_covariance_estimate--exponential:
+    argument: 'method="exponential"'
+    block: Exponentially Weighted Covariance
+  get_covariance_estimate--denoised:
+    argument: 'method="denoised"'
+    block: Denoised Covariance
+  get_covariance_estimate--denoised-spectral:
+    argument: 'method="denoised_spectral"'
+    block: Spectral Denoised Covariance
+  get_covariance_estimate--denoised-shrink:
+    argument: 'method="denoised_shrink"'
+    block: Targeted Shrinkage Covariance
+  get_covariance_estimate--gerber:
+    argument: 'method="gerber"'
+    block: Gerber Covariance
+  get_covariance_estimate--detoned:
+    argument: 'method="detoned"'
+    block: Detoned Covariance
+  get_covariance_estimate--factor:
+    argument: 'method="factor"'
+    block: Factor Model Covariance
+  get_covariance_estimate--minimum-covariance-determinant:
+    argument: 'method="minimum_covariance_determinant"'
+    block: Minimum Covariance Determinant
+  get_covariance_estimate--jlogo:
+    argument: 'method="jlogo"'
+    block: j-LoGo Covariance
+  get_covariance_estimate--geodesic:
+    argument: 'method="geodesic"'
+    block: Geodesic Shrinkage
+  get_covariance_estimate--regime-adjusted-ew:
+    argument: 'method="regime_adjusted_ew"'
+    block: Regime Adjusted Exponentially Weighted Covariance
+  get_covariance_estimate--denoised-detoned:
+    argument: 'method="denoised_detoned"'
+    block: Denoised and Detoned Covariance
+  get_covariance_estimate--nercome:
+    argument: 'method="nercome"'
+    block: Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator
+  get_covariance_estimate--ccc-garch:
+    argument: 'method="ccc_garch"'
+    block: Constant Conditional Correlation GARCH Covariance
+  get_covariance_estimate--mm:
+    argument: 'method="mm"'
+    block: MM-Estimator
+  get_covariance_estimate--rocke:
+    argument: 'method="rocke"'
+    block: Rocke S-Estimator
+  get_expected_returns_estimate--mean:
+    argument: 'method="mean"'
+    block: Historical Mean
+  get_expected_returns_estimate--geometric:
+    argument: 'method="geometric"'
+    block: Geometric Mean
+  get_expected_returns_estimate--exponential:
+    argument: 'method="exponential"'
+    block: Exponentially Weighted Mean
+  get_expected_returns_estimate--exponential-geometric:
+    argument: 'method="exponential_geometric"'
+    block: Exponentially Weighted Geometric Mean
+  get_expected_returns_estimate--capm:
+    argument: 'method="capm"'
+    block: CAPM Expected Return
+  get_expected_returns_estimate--bayes-stein:
+    argument: 'method="bayes_stein"'
+    block: Bayes-Stein Shrinkage
+  get_expected_returns_estimate--james-stein:
+    argument: 'method="james_stein"'
+    block: James-Stein Shrinkage
+  get_expected_returns_estimate--bodnar-okhrin-parolya:
+    argument: 'method="bodnar_okhrin_parolya"'
+    block: Bodnar-Okhrin-Parolya Shrinkage
+  get_expected_returns_estimate--centroid:
+    argument: 'method="centroid"'
+    block: Centroid Expected Return
+  get_risk_contributions--cvar:
+    argument: 'risk_measure="cvar"'
+    block: Conditional Value at Risk Contribution
+  get_risk_contributions--semideviation:
+    argument: 'risk_measure="semideviation"'
+    block: Semideviation Contribution
+  get_risk_contributions--mad:
+    argument: 'risk_measure="mad"'
+    block: Mean Absolute Deviation Contribution
+  get_risk_contributions--cdar:
+    argument: 'risk_measure="cdar"'
+    block: Conditional Drawdown at Risk Contribution
+  get_risk_contributions--var:
+    argument: 'risk_measure="var"'
+    block: Value at Risk Contribution
+  get_risk_contributions--evar:
+    argument: 'risk_measure="evar"'
+    block: Entropic Value at Risk Contribution
+  get_risk_contributions--worst-realization:
+    argument: 'risk_measure="worst_realization"'
+    block: Worst Realization Contribution
+  get_risk_contributions--gini-mean-difference:
+    argument: 'risk_measure="gini_mean_difference"'
+    block: Gini Mean Difference Contribution
+  get_risk_contributions--tail-gini:
+    argument: 'risk_measure="tail_gini"'
+    block: Tail Gini Contribution
+  get_risk_contributions--lower-partial-moment:
+    argument: 'risk_measure="lower_partial_moment"'
+    block: Lower Partial Moment Contribution
+  get_risk_contributions--kurtosis:
+    argument: 'risk_measure="kurtosis"'
+    block: Kurtosis Contribution
+  get_risk_contributions--maximum-drawdown:
+    argument: 'risk_measure="maximum_drawdown"'
+    block: Maximum Drawdown Contribution
+  get_risk_contributions--average-drawdown:
+    argument: 'risk_measure="average_drawdown"'
+    block: Average Drawdown Contribution
+  get_risk_contributions--drawdown-at-risk:
+    argument: 'risk_measure="drawdown_at_risk"'
+    block: Drawdown at Risk Contribution
+  get_risk_contributions--entropic-drawdown-at-risk:
+    argument: 'risk_measure="entropic_drawdown_at_risk"'
+    block: Entropic Drawdown at Risk Contribution
+  get_risk_contributions--ulcer-index:
+    argument: 'risk_measure="ulcer_index"'
+    block: Ulcer Index Contribution
+
+ratios:
+  get_dividend_events--expected-month:
+    argument: 'method="expected_month"'
+    block: Expected Dividend Month
+  get_dividend_events--omission:
+    argument: 'method="omission"'
+    block: Dividend Omission
+  get_dividend_events--expected-yield:
+    argument: 'method="expected_yield"'
+    block: Expected Dividend Yield
+  get_firm_age--recent-ipo:
+    argument: 'method="recent_ipo"'
+    block: Recent IPO Indicator
+  get_enterprise_book_to_price--leverage-component:
+    argument: 'method="leverage_component"'
+    block: Leverage Component of Book-to-Price
+  get_enterprise_book_to_price--net-debt-to-price:
+    argument: 'method="net_debt_to_price"'
+    block: Net Debt to Price
+  get_enterprise_book_to_price--assets-to-market:
+    argument: 'method="assets_to_market"'
+    block: Assets to Market
+  get_net_external_financing--equity:
+    argument: 'method="equity"'
+    block: Net Equity Financing
+  get_net_external_financing--debt:
+    argument: 'method="debt"'
+    block: Net Debt Financing
+  get_dividend_payout_ratio--total:
+    argument: 'method="total"'
+    block: Total Payout Ratio
+  get_dividend_growth--streak:
+    argument: 'method="streak"'
+    block: Dividend Streak
+  get_operating_profitability--ball:
+    argument: 'method="ball"'
+    block: Ball Operating Profitability
+  get_asset_liquidity--book:
+    argument: 'method="book"'
+    block: Asset Liquidity
+  get_fixed_asset_age--average-age:
+    argument: 'method="average_age"'
+    block: Average Age of Fixed Assets
+  get_fixed_asset_age--useful-life:
+    argument: 'method="useful_life"'
+    block: Useful Life of Fixed Assets
+  get_fixed_asset_age--remaining-life:
+    argument: 'method="remaining_life"'
+    block: Remaining Life of Fixed Assets
+  get_investment_to_assets--inventory:
+    argument: 'method="inventory"'
+    block: Inventory Investment
+  get_research_and_development_ratio--market-cap:
+    argument: 'method="market_cap"'
+    block: Research and Development to Market Cap
+  get_research_and_development_ratio--capital-to-assets:
+    argument: 'method="capital_to_assets"'
+    block: Research and Development Capital to Assets
+  get_research_and_development_ratio--surprise:
+    argument: 'method="surprise"'
+    block: Research and Development Surprise

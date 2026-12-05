@@ -516,6 +516,12 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_operating_ratio
       - title: Research and Development Ratio
         url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio
+      - title: "Research and Development to Market Cap"
+        url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio--market-cap
+      - title: "Research and Development Capital to Assets"
+        url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio--capital-to-assets
+      - title: "Research and Development Surprise"
+        url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio--surprise
       - title: Selling and Marketing Ratio
         url: /projects/financetoolkit/docs/ratios#get_selling_and_marketing_ratio
       - title: General and Administrative Ratio
@@ -538,12 +544,20 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_abnormal_capital_investment
       - title: "Investment to Assets"
         url: /projects/financetoolkit/docs/ratios#get_investment_to_assets
+      - title: "Inventory Investment"
+        url: /projects/financetoolkit/docs/ratios#get_investment_to_assets--inventory
       - title: "Capital Allocation"
         url: /projects/financetoolkit/docs/ratios#get_capital_allocation
       - title: "Operating Leverage"
         url: /projects/financetoolkit/docs/ratios#get_operating_leverage
       - title: "Fixed Asset Age"
         url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age
+      - title: "Average Age of Fixed Assets"
+        url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age--average-age
+      - title: "Useful Life of Fixed Assets"
+        url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age--useful-life
+      - title: "Remaining Life of Fixed Assets"
+        url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age--remaining-life
       - title: "Net Long-Term Asset Turnover"
         url: /projects/financetoolkit/docs/ratios#get_net_long_term_asset_turnover
       - title: "Fundamental Signals"
@@ -578,8 +592,10 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_defensive_interval_ratio
       - title: "Cash to Assets Ratio"
         url: /projects/financetoolkit/docs/ratios#get_cash_to_assets_ratio
-      - title: "Asset Liquidity"
+      - title: "Asset Tangibility"
         url: /projects/financetoolkit/docs/ratios#get_asset_liquidity
+      - title: "Asset Liquidity"
+        url: /projects/financetoolkit/docs/ratios#get_asset_liquidity--book
   - title: Profitability Ratios
     children:
       - title: All Profitability Ratios
@@ -628,6 +644,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_gross_profitability
       - title: Operating Profitability
         url: /projects/financetoolkit/docs/ratios#get_operating_profitability
+      - title: "Ball Operating Profitability"
+        url: /projects/financetoolkit/docs/ratios#get_operating_profitability--ball
       - title: Cash-Based Operating Profitability
         url: /projects/financetoolkit/docs/ratios#get_cash_based_operating_profitability
       - title: Cash Return on Invested Capital (CROIC)
@@ -750,6 +768,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_weighted_dividend_yield
       - title: "Dividend Growth"
         url: /projects/financetoolkit/docs/ratios#get_dividend_growth
+      - title: "Dividend Streak"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_growth--streak
       - title: Price to Cash Flow Ratio (P/CF)
         url: /projects/financetoolkit/docs/ratios#get_price_to_cash_flow_ratio
       - title: Price to Free Cash Flow Ratio (P/FCF)
@@ -770,6 +790,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_earnings_yield
       - title: Dividend Payout Ratio
         url: /projects/financetoolkit/docs/ratios#get_dividend_payout_ratio
+      - title: "Total Payout Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_payout_ratio--total
       - title: Tangible Asset Value
         url: /projects/financetoolkit/docs/ratios#get_tangible_asset_value
       - title: Net Current Asset Value
@@ -800,16 +822,34 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_composite_debt_issuance
       - title: Net External Financing
         url: /projects/financetoolkit/docs/ratios#get_net_external_financing
+      - title: "Net Equity Financing"
+        url: /projects/financetoolkit/docs/ratios#get_net_external_financing--equity
+      - title: "Net Debt Financing"
+        url: /projects/financetoolkit/docs/ratios#get_net_external_financing--debt
       - title: "Cash Productivity"
         url: /projects/financetoolkit/docs/ratios#get_cash_productivity
       - title: "Enterprise Book to Price"
         url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price
+      - title: "Leverage Component of Book-to-Price"
+        url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price--leverage-component
+      - title: "Net Debt to Price"
+        url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price--net-debt-to-price
+      - title: "Assets to Market"
+        url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price--assets-to-market
       - title: "Revenue Growth Rank"
         url: /projects/financetoolkit/docs/ratios#get_revenue_growth_rank
       - title: "Firm Age"
         url: /projects/financetoolkit/docs/ratios#get_firm_age
+      - title: "Recent IPO Indicator"
+        url: /projects/financetoolkit/docs/ratios#get_firm_age--recent-ipo
       - title: "Dividend Events"
         url: /projects/financetoolkit/docs/ratios#get_dividend_events
+      - title: "Expected Dividend Month"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_events--expected-month
+      - title: "Dividend Omission"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_events--omission
+      - title: "Expected Dividend Yield"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_events--expected-yield
       - title: Cyclically Adjusted P/E Ratio (CAPE)
         url: /projects/financetoolkit/docs/ratios#get_cyclically_adjusted_price_to_earnings_ratio
       - title: Dividend-Adjusted PEG Ratio (PEGY)
@@ -3114,6 +3154,10 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_commodity_prices
       - title: "Taylor Rule"
         url: /projects/financetoolkit/docs/economics#get_taylor_rule
+      - title: "Balanced Approach Rule"
+        url: /projects/financetoolkit/docs/economics#get_taylor_rule--balanced
+      - title: "Inertial Taylor Rule"
+        url: /projects/financetoolkit/docs/economics#get_taylor_rule--inertial
       - title: "Yield Curve Recession Probability"
         url: /projects/financetoolkit/docs/economics#get_yield_curve_recession_probability
       - title: Recession Indicator
@@ -3134,6 +3178,10 @@ financetoolkit-docs-economics:
     children:
     - title: Money Supply
       url:  /projects/financetoolkit/docs/economics#get_money_supply
+    - title: "Velocity of Money"
+      url: /projects/financetoolkit/docs/economics#get_money_supply--velocity
+    - title: "Excess Money Growth"
+      url: /projects/financetoolkit/docs/economics#get_money_supply--excess-growth
     - title: Central Bank Policy Rate
       url:  /projects/financetoolkit/docs/economics#get_central_bank_policy_rate
     - title: Overnight Rate
@@ -3160,6 +3208,8 @@ financetoolkit-docs-economics:
       url: /projects/financetoolkit/docs/economics#get_net_liquidity
     - title: "Natural Rate of Interest"
       url: /projects/financetoolkit/docs/economics#get_natural_rate_of_interest
+    - title: "Laubach-Williams Natural Rate"
+      url: /projects/financetoolkit/docs/economics#get_natural_rate_of_interest--laubach-williams
     - title: "Consumer Inflation Expectations"
       url: /projects/financetoolkit/docs/economics#get_consumer_inflation_expectations
     - title: Survey Inflation Expectations
@@ -3371,14 +3421,100 @@ financetoolkit-docs-portfolio-optimization:
     children:
       - title: "Expected Returns Estimate"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate
+      - title: "Historical Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--mean
+      - title: "Geometric Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--geometric
+      - title: "Exponentially Weighted Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--exponential
+      - title: "Exponentially Weighted Geometric Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--exponential-geometric
+      - title: "CAPM Expected Return"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--capm
+      - title: "Bayes-Stein Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--bayes-stein
+      - title: "James-Stein Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--james-stein
+      - title: "Bodnar-Okhrin-Parolya Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--bodnar-okhrin-parolya
+      - title: "Centroid Expected Return"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--centroid
       - title: "Covariance Estimate"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate
+      - title: "Ledoit-Wolf Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ledoit-wolf
+      - title: "Ledoit-Wolf Constant Correlation Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ledoit-wolf-constant-correlation
+      - title: "Ledoit-Wolf Single Factor Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ledoit-wolf-single-factor
+      - title: "Oracle Approximating Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--oas
+      - title: "Fixed Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--shrunk
+      - title: "Semicovariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--semicovariance
+      - title: "Exponentially Weighted Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--exponential
+      - title: "Denoised Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised
+      - title: "Spectral Denoised Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised-spectral
+      - title: "Targeted Shrinkage Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised-shrink
+      - title: "Gerber Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--gerber
+      - title: "Detoned Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--detoned
+      - title: "Factor Model Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--factor
+      - title: "Minimum Covariance Determinant"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--minimum-covariance-determinant
+      - title: "j-LoGo Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--jlogo
+      - title: "Geodesic Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--geodesic
+      - title: "Regime Adjusted Exponentially Weighted Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--regime-adjusted-ew
+      - title: "Denoised and Detoned Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised-detoned
+      - title: "Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--nercome
+      - title: "Constant Conditional Correlation GARCH Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ccc-garch
+      - title: "MM-Estimator"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--mm
+      - title: "Rocke S-Estimator"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--rocke
       - title: "Random Matrix Statistics"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_random_matrix_statistics
       - title: "Codependence Matrix"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix
+      - title: "Spearman Rank Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--spearman
+      - title: "Kendall Rank Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--kendall
+      - title: "Gerber Statistic"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--gerber
+      - title: "Detoned Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--detoned
+      - title: "Distance Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--distance
+      - title: "Mutual Information"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--mutual-information
+      - title: "Lower Tail Dependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--lower-tail
+      - title: "Absolute Angular Codependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--absolute-angular
+      - title: "Squared Angular Codependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--squared-angular
+      - title: "Generic Non-Parametric Representation Codependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--gnpr
       - title: "Asset Clusters"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_asset_clusters
+      - title: "Fast Threshold Clustering Algorithm"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_asset_clusters--ftca
+      - title: "Optimal Number of Clusters"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_asset_clusters--onc
       - title: "Coskewness Matrix"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_coskewness_matrix
       - title: "Cokurtosis Matrix"
@@ -3397,12 +3533,36 @@ financetoolkit-docs-portfolio-optimization:
         url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_variance_weights
       - title: Risk Parity
         url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights
+      - title: "Mean Absolute Deviation Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--mad
+      - title: "Semideviation Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--semideviation
+      - title: "Lower Partial Moment Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--lower-partial-moment
+      - title: "Gini Mean Difference Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--gini-mean-difference
+      - title: "Tail Gini Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--tail-gini
+      - title: "Conditional Value at Risk Range Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--cvar-range
+      - title: "Tail Gini Range Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--tail-gini-range
+      - title: "Ulcer Index Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--ulcer-index
+      - title: "Conditional Value at Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--cvar
+      - title: "Conditional Drawdown at Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--cdar
       - title: Hierarchical Risk Parity
         url: /projects/financetoolkit/docs/portfolio-optimization#get_hierarchical_risk_parity_weights
       - title: Inverse Volatility
         url: /projects/financetoolkit/docs/portfolio-optimization#get_inverse_volatility_weights
       - title: Black-Litterman
         url: /projects/financetoolkit/docs/portfolio-optimization#get_black_litterman_weights
+      - title: "Augmented Black-Litterman Model"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_black_litterman_weights--augmented
+      - title: "Bayesian Black-Litterman Model"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_black_litterman_weights--bayesian
       - title: Hierarchical Equal Risk Contribution (HERC)
         url: /projects/financetoolkit/docs/portfolio-optimization#get_hierarchical_equal_risk_contribution_weights
       - title: Nested Clustered Optimization (NCO)
@@ -3423,6 +3583,32 @@ financetoolkit-docs-portfolio-optimization:
         url: /projects/financetoolkit/docs/portfolio-optimization#get_stacking_weights
       - title: "Mean-Risk Weights"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights
+      - title: "Mean-Semideviation Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--semideviation
+      - title: "Mean-Lower Partial Moment Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--lower-partial-moment
+      - title: "Mean-Worst Realization Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--worst-realization
+      - title: "Mean-Gini Mean Difference Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--gini-mean-difference
+      - title: "Mean-Tail Gini Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--tail-gini
+      - title: "Mean-Range Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--range
+      - title: "Mean-Conditional Value at Risk Range Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--cvar-range
+      - title: "Mean-Tail Gini Range Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--tail-gini-range
+      - title: "Mean-Ulcer Index Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--ulcer-index
+      - title: "Mean-Conditional Value at Risk Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--cvar
+      - title: "Mean-Conditional Drawdown at Risk Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--cdar
+      - title: "Mean-Maximum Drawdown Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--maximum-drawdown
+      - title: "Mean-Average Drawdown Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--average-drawdown
       - title: "Worst-Case Mean-Variance Weights"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_worst_case_mean_variance_weights
       - title: "Distributionally Robust CVaR Weights"
@@ -3437,6 +3623,38 @@ financetoolkit-docs-portfolio-optimization:
     children:
       - title: Risk Contributions
         url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions
+      - title: "Conditional Value at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--cvar
+      - title: "Semideviation Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--semideviation
+      - title: "Mean Absolute Deviation Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--mad
+      - title: "Conditional Drawdown at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--cdar
+      - title: "Value at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--var
+      - title: "Entropic Value at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--evar
+      - title: "Worst Realization Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--worst-realization
+      - title: "Gini Mean Difference Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--gini-mean-difference
+      - title: "Tail Gini Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--tail-gini
+      - title: "Lower Partial Moment Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--lower-partial-moment
+      - title: "Kurtosis Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--kurtosis
+      - title: "Maximum Drawdown Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--maximum-drawdown
+      - title: "Average Drawdown Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--average-drawdown
+      - title: "Drawdown at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--drawdown-at-risk
+      - title: "Entropic Drawdown at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--entropic-drawdown-at-risk
+      - title: "Ulcer Index Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--ulcer-index
       - title: Portfolio Risk Metrics
         url: /projects/financetoolkit/docs/portfolio-optimization#get_portfolio_risk_metrics
       - title: Diversification Metrics

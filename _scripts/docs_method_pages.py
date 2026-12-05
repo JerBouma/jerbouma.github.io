@@ -118,9 +118,10 @@ def assign(names: list[str], opts: list[tuple[str, str]], default: str | None) -
         labels.setdefault(code, label)
         if label and not labels[code]:
             labels[code] = label
-    pairs = sorted(((score(n, c, l), -i, n, c) for i, n in enumerate(names) for c, l in labels.items()), reverse=True)
+    # ties go to the earlier block, then the earlier option ("book" before "market", both Asset Liquidity)
+    pairs = sorted(((score(n, c, l), -i, -j, n, c) for i, n in enumerate(names) for j, (c, l) in enumerate(labels.items())), reverse=True)
     found: dict[str, str] = {}
-    for points, _, name, code in pairs:
+    for points, _, _, name, code in pairs:
         if points and name not in found and code not in found.values():
             found[name] = code
     left = [n for n in names if n not in found]
