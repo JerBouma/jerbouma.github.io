@@ -7787,7 +7787,22 @@ body.article-document {
 .page__content p.docs-output__count { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; }
 
 // the Parameters button sits left of Copy in the header of a method's Python example
-.page__content .code-header .code-params-button + .copy-code-button { margin-left: 8px !important; }
+.page__content .code-header .code-params-button + .copy-code-button,
+.page__content .code-header .code-params-button + .code-params-button { margin-left: 8px !important; }
+
+// the docstring's Notes under a method's example, folded behind the Notes button:
+// the same rounded box as the parameters table
+.page__content .docs-notes--panel {
+  margin: -6px 0 22px;
+  padding: 14px 18px 2px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  font-size: 0.9em;
+
+  ul { margin: 0 0 12px; padding-left: 1.1em; }
+  li { margin-bottom: 8px; }
+}
 .page__content .code-header .code-params-button[aria-expanded="true"] {
   background: rgba(56, 189, 248, 0.12) !important;
   color: var(--accent-color) !important;

@@ -1797,7 +1797,11 @@ def create_markdown_file(file_url: str, header: str, location: str) -> None:
         arguments = _linkify(raw_arguments) if args_m else ""
         arguments = _escape_pipes(arguments)  # so "int | str" isn't parsed as a table
         arguments = _dedent_block(arguments)
-        arguments = _RE_ARG_LABEL.sub(_underline_arg, arguments)
+        # only the Args part has parameter labels: a line in Returns or Notes that
+        # wraps at "data (initialise the Toolkit ...):" is text, not a parameter
+        tail_at = re.search(r"^(?:Returns|Raises|Notes):", arguments, re.M)
+        head, tail = (arguments[:tail_at.start()], arguments[tail_at.start():]) if tail_at else (arguments, "")
+        arguments = _RE_ARG_LABEL.sub(_underline_arg, head) + tail
         arguments = "\n".join(
             _RE_MULTI_SPACE.sub(" ", line).strip() for line in arguments.split("\n")
         )

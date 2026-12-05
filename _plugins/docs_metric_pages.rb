@@ -459,6 +459,44 @@ module DocsMetricPages
     args.start_with?("- ") ? args : ""
   end
 
+  # the bullets of the Notes block (what to keep in mind when reading or running
+  # the function), without Raises and the example that may follow
+  def notes_for(block)
+    notes = block[/\*\*Notes:\*\*\s*(.*?)(?=\*\*(?:Raises|Returns|As an example|Args):\*\*|\z)/m, 1].to_s.strip
+    notes.empty? ? "" : notes
+  end
+
+  # The note bullets that belong on one page of a function. A note naming one of
+  # the function's methods ("The Lo Adjusted Sharpe Ratio sums ...") goes to that
+  # method's page only; a note naming none goes everywhere. A method is named by the
+  # first word that sets its title apart from the function's ("Lo", "Deflated",
+  # "Gaussian") followed by the function's name, unless another method's word comes
+  # right before it ("Lo Adjusted Sharpe Ratio" names Lo, not Adjusted).
+  def notes_for_page(notes, anchor, family)
+    return notes if notes.empty? || family.size < 2
+    base_words = family.first[1].downcase.scan(/[a-z0-9]+/)
+    marks = family.drop(1).map do |a, title|
+      own = title.sub(/\s*\([^)]*\)\s*/, " ").split.reject { |w| base_words.include?(w.downcase.gsub(/[^a-z0-9]/, "")) }
+      [a, own.first]
+    end.reject { |_, w| w.nil? || w.length < 2 }
+    return notes if marks.empty?
+    firsts = marks.map(&:last).uniq
+    # the method word counts when the function's name follows it, perhaps after a
+    # list of other methods ("kernel VaR", "the Adjusted, Probabilistic and Deflated
+    # Sharpe Ratios"), so "historical return data" does not name Historical VaR
+    names = (base_words.select { |w| w.length >= 3 } - %w[the and of at]).map { |w| Regexp.escape(w) }.join("|")
+    bullets = notes.split(/^(?=- )/)
+    kept = bullets.select do |bullet|
+      named = marks.select do |_, word|
+        others = firsts - [word]
+        behind = others.map { |o| "(?<!#{Regexp.escape(o)} )" }.join
+        bullet.match?(/#{behind}\b(?i:#{Regexp.escape(word)})\b(?:(?:,\s*|\s+(?:and|or)\s+|\s+)[A-Z][\w'-]*){0,4}\s+(?i:#{names})\b/)
+      end.map(&:first)
+      named.empty? || named.include?(anchor)
+    end
+    kept.join.strip
+  end
+
   def related_heading(key, group)
     name = CLASSES[key][:name]
     return "Related #{group}" unless group == name || group == "Finance Toolkit"
@@ -678,6 +716,7 @@ module DocsMetricPages
     # "Also known as" is a list of names for search, set small and grey under the text
     description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
     parameters = parameters_for(parts[:arguments])
+    notes = parts.key?(:notes) ? parts[:notes].to_s : notes_for(parts[:arguments].to_s)
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
     # the text where terms link to their own pages (link_terms, once every page exists)
@@ -712,6 +751,10 @@ module DocsMetricPages
           out << parameters_table(site, fn_name, parameters)
                    .sub('<div class="docs-params">', %(<div class="docs-params docs-params--panel" id="parameters" aria-label="Parameters of #{fn_name}" hidden>)) << "\n"
         end
+        # the docstring's Notes fold away the same way, behind a Notes button
+        unless notes.empty?
+          out << %(<div class="docs-notes docs-notes--panel" id="notes" aria-label="Notes on #{fn_name}" hidden markdown="1">\n\n#{notes}\n\n</div>\n\n)
+        end
       end
       out << mcp.sub("With the [Finance Toolkit MCP]", code.strip.empty? ? "With the [Finance Toolkit MCP]" : "Or, with the [Finance Toolkit MCP]") unless mcp.empty?
       unless result.empty?
@@ -735,6 +778,9 @@ module DocsMetricPages
       out << "## Parameters\n{: #parameters}\n\n"
       out << "`#{fn_name}` accepts the following parameters.\n{: .docs-boilerplate}\n\n"
       out << parameters_table(site, fn_name, parameters) << "\n"
+    end
+    if !notes.empty? && !out.include?('id="notes"')
+      out << "## Notes\n{: #notes}\n\n" << notes << "\n\n"
     end
     out << references_section(parts[:references])
     unless related.empty?
@@ -1203,6 +1249,11 @@ module DocsMetricPages
         summaries[anchor] = summary_for(parts[:description])
         page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
         # a variant's page has no MCP question of its own (the function's asks for the default)
+        # a function's notes split by method: general ones on every page, one that
+        # names a method only on that method's page
+        family = ([base_anchor] + functions.keys.select { |a| a.start_with?("#{base_anchor}--") && urls[a] })
+                 .map { |a| [a, functions[a][:title]] }
+        parts = parts.merge(:notes => notes_for_page(notes_for(parts[:arguments].to_s), anchor, family))
         page.content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
         page.data.merge!(
           "layout"               => "single",
