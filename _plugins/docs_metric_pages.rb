@@ -648,19 +648,32 @@ module DocsMetricPages
   # The page opens with what the metric is: a short "Calculate the X." line in
   # front of a definition paragraph is left out (it stays in the docstring,
   # where IDE tooltips and the MCP server's metric search read it).
-  def skip_code_opener(desc)
+  # Modules whose docstrings open the description with the concept in prose after the
+  # summary line (the rule agreed with the Finance Toolkit); a module joins once its
+  # docstrings follow it.
+  PROSE_MODULES = %w[toolkit discovery etf ratios].freeze
+
+  # The docstring's first line is the summary for help() and code editors ("Calculate the
+  # Sharpe ratio: ..."). In a module whose text follows the rule, the page's title and
+  # search description already say it and the next paragraph defines the concept, so the
+  # page starts there. A summary with nothing readable after it (only a formula, a list or
+  # a note) stays. Other modules keep the older rule: only a short one-line summary goes.
+  def skip_code_opener(desc, key = nil)
     blocks = desc.split(/\n\s*\n/)
     first, second = blocks[0].to_s, blocks[1].to_s
-    single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
-    return desc unless first.match?(CODE_VERB) && single && plain(first).length < 110
-    return desc if second.match?(CODE_VERB) || second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
+    return desc unless first.match?(CODE_VERB)
+    return desc if second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
+    unless PROSE_MODULES.include?(key)
+      single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
+      return desc unless single && plain(first).length < 110 && !second.match?(CODE_VERB)
+    end
     blocks.drop(1).join("\n\n")
   end
 
   def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name, chart_id = fn_name)
     cls = CLASSES[key]
     out = +""
-    description = readable_definition_link(skip_code_opener(parts[:description]))
+    description = readable_definition_link(skip_code_opener(parts[:description], key))
     # "Also known as" is a list of names for search, set small and grey under the text
     description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
     parameters = parameters_for(parts[:arguments])
