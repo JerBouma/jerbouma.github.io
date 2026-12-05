@@ -962,12 +962,14 @@ _INLINE_NAMES = {"sign": r"\operatorname{sign}", "Var": r"\operatorname{Var}",
                  "Cov": r"\operatorname{Cov}", "Std": r"\operatorname{Std}"}
 
 _GREEK_ALT = "|".join(sorted(_GREEK_NAMES, key=len, reverse=True))
-# x_t, σ_p, sigma_(n+1), RSS_r, w0_i, z_alpha: a short symbol with a short subscript.
-# Lowercase snake_case names (end_date, is_etf, beta_lower) are not symbols.
+# x_t, σ_p, sigma_(n+1), RSS_r, w0_i, z_alpha, ES_right, N_Earlier: a short symbol with a
+# subscript of up to nine letters. Lowercase snake_case names (end_date, is_etf, beta_lower)
+# are not symbols, and neither is a library's function after its possessive
+# ("quantstats' r_squared", "Riskfolio-Lib's L_Moment").
 _RE_INLINE_SUB = re.compile(
     # a capitalised word with a period subscript (Return_s, Volatility_{t+1}) is a symbol too
     r"(?<![A-Za-z0-9_])(?:[A-Za-z]\d?|[A-Z][A-Za-z]{1,2}|[A-Z][a-z]{3,}(?=_(?:[a-z](?![A-Za-z0-9_])|\{[a-z0-9+-]+\}))|" + _GREEK_ALT + r"|[α-ωΓ-Ω])"
-    r"[\u0302\u0304']*_(?:[({]|(?:\d+|[A-Za-z]{1,4}|" + _GREEK_ALT + r"|[α-ω])(?![A-Za-z0-9_]))"
+    r"[\u0302\u0304']*_(?:[({]|(?:\d+|[A-Za-z]{1,9}|" + _GREEK_ALT + r"|[α-ω])(?![A-Za-z0-9_]))"
 )
 _RE_INLINE_SIGNAL = re.compile(
     r"[α-ωΓΘΛΠΣΦΨΩ√∑∂\u0302\u0304≈×≤≥≠÷·" + "".join(_SUBSCRIPT_CHARS) + "".join(_SUPERSCRIPT_CHARS)
@@ -984,6 +986,9 @@ _RE_SYMBOL_ATOM = re.compile(
 _AMBIGUOUS = {"a", "A", "I", "x"}
 # Markdown and text that are never part of a formula.
 _RE_INLINE_PROTECTED = re.compile(
+    # a library's function after its possessive ("quantstats' r_squared") is a name; a symbol
+    # with a one-character subscript stays a symbol ("each day's Drawdown_t")
+    r"(?<=' )[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]{2,}|(?<='s )[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]{2,}|"
     r"`[^`\n]*`|\"[a-z][a-z0-9_-]*\"|\[[^\]\n]*\]\((?:[^()\s]|\([^()\s]*\))*\)(?:\{:[^}\n]*\})?|https?://\S+"
     r"|<u>.*?</u>|\*\*[^*\n]+\*\*|^\s*(?:[-*]|\d+\.)\s+"
 )
