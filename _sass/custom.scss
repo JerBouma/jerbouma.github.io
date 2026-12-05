@@ -5706,29 +5706,76 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
 }
 
 // The parameters section of a metric page: name, types, description and an
-// example value. The table scrolls sideways on phones instead of squeezing
-// the description.
+// example value. On a phone each parameter stacks into one block.
 .docs-params {
   margin: 0 0 28px;
 
   // under a method's Python example, opened by the Parameters button in the code header
   &.docs-params--panel { margin: -6px 0 22px; }
 
+  // the same box as the Table view of a method's chart (.docs-output below): a rounded
+  // border, a solid header and compact rows
   .docs-params__table {
     margin-bottom: 16px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-  }
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
 
-  table:not(.highlight) {
-    min-width: 640px;
-    font-size: 0.85rem !important;
-    box-shadow: none !important;
+    .table-scroll { overflow: visible !important; border: 0 !important; margin: 0 !important; border-radius: 0 !important; }
   }
+}
 
-  td { vertical-align: top; }
+// scoped as tightly as the site's own table rules (.page__content table:not(.highlight) ...)
+.page__content .docs-params table:not(.highlight) {
+  display: table !important;
+  width: 100% !important;
+  min-width: 640px;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+
+  thead th { padding: 6px 12px !important; background: var(--masthead-bg) !important; white-space: nowrap; border-radius: 0 !important; }
+  tbody td { padding: 6px 12px !important; text-align: left; vertical-align: top !important; border-radius: 0 !important; }
   td:nth-child(1), td:nth-child(2), td:nth-child(4) { white-space: nowrap; }
   td:nth-child(3) { min-width: 260px; }
+
+  // plain values like the result table: the name in the accent colour, the type and
+  // example muted, no boxes around them (code inside the description keeps its own)
+  td:nth-child(-n+2) > code, td:nth-child(4) > code {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font-size: inherit !important;
+  }
+  td:nth-child(1) > code { color: var(--accent-color) !important; font-weight: 600; }
+  td:nth-child(2) > code, td:nth-child(4) > code { color: var(--text-secondary) !important; }
+
+  // on a phone every parameter is one block: its name, type and example on a line,
+  // the description under it, instead of four columns scrolling sideways
+  @media (max-width: 640px) {
+    display: block !important;
+    min-width: 0;
+
+    thead { display: none; }
+    tbody { display: block; }
+    tbody tr {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      column-gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--card-border);
+      &:last-child { border-bottom: 0; }
+    }
+    tbody td { padding: 0 !important; border: 0 !important; background: none !important; }
+    td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; min-width: 0; margin-top: 4px; white-space: normal; }
+    td:nth-child(4) { text-align: right; overflow: hidden; text-overflow: ellipsis; }
+  }
 }
 
 // The question on a metric page's MCP example
@@ -7720,48 +7767,6 @@ body.article-document {
     > .docs-output { max-height: none; margin: 0 !important; background: var(--card-bg); }
     > p.docs-output__count { box-shadow: none; margin: 8px 0 0 !important; width: auto; color: #e2e8f0; }
   }
-}
-
-// Three cards after a method's example: the module, the MCP server, the Finance Toolkit
-.page__content nav.docs-next {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0 0 2.4em;
-
-  @media (max-width: 900px) { grid-template-columns: 1fr; gap: 8px; }
-
-  .docs-next__card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 12px;
-    row-gap: 4px;
-    align-content: start;
-    padding: 14px 16px;
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    background: var(--card-bg);
-    color: inherit;
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-
-    &:hover { border-color: var(--card-hover-border); transform: translateY(-1px); }
-
-    i {
-      grid-row: span 2;
-      display: inline-grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-color);
-      font-size: 0.9rem;
-    }
-  }
-
-  .docs-next__title { color: var(--text-primary); font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
-  .docs-next__text { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.45; }
 }
 
 // The full result of an example: every row, scrolling in a box with a fixed header

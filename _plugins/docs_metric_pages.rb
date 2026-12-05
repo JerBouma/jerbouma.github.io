@@ -551,27 +551,6 @@ module DocsMetricPages
     n.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
   end
 
-  # Where to go after the example: most visitors land on one method page from a search,
-  # so three cards point to the module (its guide and other methods), the MCP server
-  # and the Python library
-  def next_steps(key, asked)
-    cls = CLASSES[key]
-    module_card = if key == "toolkit"
-                    ["fas fa-book-open", "Finance Toolkit Documentation", "Every module, from ratios and models to risk and technical indicators.", cls[:url]]
-                  else
-                    ["fas fa-layer-group", "The #{cls[:name]} Module", "A guide to the module and every method in it.", cls[:url]]
-                  end
-    cards = [
-      module_card,
-      ["fas fa-comment-dots", "Ask It in Plain English", asked ? "Connect the Finance Toolkit MCP to Claude or ChatGPT and ask the question above yourself." : "Connect the Finance Toolkit MCP to Claude or ChatGPT and ask for any metric in plain English.", "/projects/financetoolkit/mcp"],
-      ["fab fa-python", "Build with Python", "Install the Finance Toolkit library and use this method and 1400+ others in your own code.", "/projects/financetoolkit"],
-    ]
-    links = cards.map do |icon, title, text, url|
-      %(<a class="docs-next__card" href="#{url}"><i class="#{icon}" aria-hidden="true"></i><span class="docs-next__title">#{title}</span><span class="docs-next__text">#{text}</span></a>)
-    end
-    %(<nav class="docs-next" aria-label="Next steps">\n#{links.join("\n")}\n</nav>\n\n)
-  end
-
   # "Example · AAPL, MSFT · 2021 to 2025": the tickers or countries and the
   # years of the docstring example, read from its code
   def example_label(code)
@@ -735,7 +714,6 @@ module DocsMetricPages
         end
       end
       out << "\n</div>\n\n"
-      out << next_steps(key, !mcp.empty?)
       out << own_data(fn_name, parameters) if key == "econometrics"
     end
     if !parameters.empty? && !out.include?('id="parameters"')
@@ -1117,8 +1095,6 @@ module DocsMetricPages
     # the method first, the function's general context after it
     closing = own_aka(blocks[:closing], [block[:name]])
     text = ([block[:text]] + intro + closing).join("\n\n")
-    text += "\n\nIn the Finance Toolkit this is `#{fn_name}` with `#{variant['argument']}`" +
-            (base ? ", the same function as [#{base[:title]}](#{base[:url]})." : ".")
     example = variant["example"] ? variant["example"].strip : variant_example(parts[:example], fn_name, variant["argument"], variant["drop"])
     example += "\n\nWhich returns:\n\n#{variant['output'].strip}" if variant["output"]
     all = blocks[:blocks].map { |b| b[:name] }
@@ -1140,9 +1116,6 @@ module DocsMetricPages
 
   def variant_parts(parts, variant, fn_name, base)
     text = variant_text(parts[:description], variant["match"], variant["intro"])
-    call = "`#{fn_name}` with `#{variant['argument']}`"
-    text += "\n\nIn the Finance Toolkit this is #{call}" +
-            (base ? ", the same function as [#{base[:title]}](#{base[:url]})." : ".")
     example = variant["example"] ? variant["example"].strip : variant_example(parts[:example], fn_name, variant["argument"], variant["drop"])
     example += "\n\nWhich returns:\n\n#{variant['output'].strip}" if variant["output"]
     { :description => text, :arguments => parts[:arguments], :example => example, :references => pick_references(parts[:references], variant["refs"]) }
