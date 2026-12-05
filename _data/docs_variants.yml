@@ -1096,27 +1096,140 @@ risk:
 fixedincome:
   get_fitted_bond_curve--nelson-siegel:
     argument: 'method="nelson_siegel"'
+    output: |
+      |   Maturity |   Zero Rate |   Discount Factor |   Instantaneous Forward Rate |
+      |-----------:|------------:|------------------:|-----------------------------:|
+      |        0.5 |      0.0446 |            0.9784 |                       0.0436 |
+      |        1   |      0.0447 |            0.9573 |                       0.0439 |
+      |        2   |      0.045  |            0.9158 |                       0.0448 |
+      |        3   |      0.0455 |            0.8751 |                       0.0461 |
+      |        5   |      0.0468 |            0.7957 |                       0.0489 |
+      |        7   |      0.0481 |            0.7196 |                       0.0516 |
+      |       10   |      0.0501 |            0.6135 |                       0.0546 |
+      |       20   |      0.0544 |            0.3469 |                       0.0584 |
+      |       30   |      0.0564 |            0.1928 |                       0.0589 |
     block: Nelson-Siegel Model
   get_fitted_bond_curve--exponential-spline:
     argument: 'method="exponential_spline"'
+    output: |
+      |   Maturity |   Zero Rate |   Discount Factor |   Instantaneous Forward Rate |
+      |-----------:|------------:|------------------:|-----------------------------:|
+      |        0.5 |      0.0431 |            0.9791 |                       0.0432 |
+      |        1   |      0.0441 |            0.9577 |                       0.045  |
+      |        2   |      0.0454 |            0.9151 |                       0.0456 |
+      |        3   |      0.0458 |            0.8742 |                       0.0459 |
+      |        5   |      0.0468 |            0.7954 |                       0.0484 |
+      |        7   |      0.0477 |            0.7218 |                       0.0486 |
+      |       10   |      0.0488 |            0.6212 |                       0.0529 |
+      |       20   |      0.0555 |            0.3393 |                       0.0562 |
+      |       30   |      0.0545 |            0.2032 |                       0.0536 |
     block: Vasicek-Fong Exponential Spline
   get_fitted_bond_curve--cubic-spline:
     argument: 'method="cubic_spline"'
+    output: |
+      |   Maturity |   Zero Rate |   Discount Factor |   Instantaneous Forward Rate |
+      |-----------:|------------:|------------------:|-----------------------------:|
+      |        0.5 |      0.043  |            0.9792 |                       0.0435 |
+      |        1   |      0.0443 |            0.9575 |                       0.0452 |
+      |        2   |      0.0453 |            0.9152 |                       0.0459 |
+      |        3   |      0.0459 |            0.8741 |                       0.0465 |
+      |        5   |      0.0467 |            0.7959 |                       0.0487 |
+      |        7   |      0.0477 |            0.7217 |                       0.0488 |
+      |       10   |      0.0489 |            0.6206 |                       0.0524 |
+      |       20   |      0.0553 |            0.3408 |                       0.0551 |
+      |       30   |      0.054  |            0.2063 |                       0.0526 |
     block: McCulloch Cubic Spline
   get_term_premium--kim-wright:
     argument: 'method="kim_wright"'
+    output: |
+      |         |     2Y |     5Y |    10Y |
+      |:--------|-------:|-------:|-------:|
+      | 2026-05 | 0.0031 | 0.0045 | 0.0075 |
+      | 2026-06 | 0.0031 | 0.0043 | 0.007  |
+      | 2026-07 | 0.0039 | 0.0055 | 0.0087 |
+      | 2026-08 | 0.0039 | 0.0056 | 0.0088 |
+      | 2026-09 | 0.0055 | 0.0077 | 0.0108 |
+      | 2026-10 | 0.0044 | 0.0062 | 0.0091 |
     block: Kim-Wright Term Premium
   get_nelson_siegel_svensson--nelson-siegel:
     argument: 'method="nelson_siegel"'
+    output: |
+      |            |   ('Germany', 'Beta 0') |   ('Germany', 'Beta 1') |   ('Germany', 'Beta 2') |   ('Germany', 'Tau 1') |   ('Germany', 'Root Mean Squared Error') |
+      |:-----------|------------------------:|------------------------:|------------------------:|-----------------------:|-----------------------------------------:|
+      | 2026-10-19 |                  0.0413 |                 -0.0115 |                 -0.0111 |                 3.1694 |                                   0.0002 |
+      | 2026-10-20 |                  0      |                  0.0287 |                  0.0776 |                30.3706 |                                   0.0002 |
+      | 2026-10-21 |                  0      |                  0.0288 |                  0.0769 |                30.6432 |                                   0.0002 |
+      | 2026-10-22 |                  0.0017 |                  0.0275 |                  0.0708 |                31.6526 |                                   0.0002 |
+      | 2026-10-23 |                  0.0399 |                 -0.0107 |                 -0.0106 |                 3.1652 |                                   0.0002 |
     block: Nelson-Siegel Model
   get_duration--macaulay:
     argument: 'method="macaulay"'
+    output: |
+      |           | Security Type   |   Coupon | Maturity   |    Price |   Macaulay's Duration |
+      |:----------|:----------------|---------:|:-----------|---------:|----------------------:|
+      | 91282CRU7 | Note            |   0.0462 | 2028-10-31 | 100.312  |                1.9195 |
+      | 91282CLR0 | Note            |   0.0412 | 2029-10-31 |  98.875  |                2.8376 |
+      | 91282CRT0 | Note            |   0.0475 | 2031-10-31 | 100.688  |                4.4973 |
+      | 91282CRV5 | Note            |   0.0488 | 2033-10-31 | 101.062  |                6.0064 |
+      | 91282CRF0 | Note            |   0.0462 | 2036-08-15 |  98.4375 |                7.8771 |
+      | 912810RU4 | Bond            |   0.0288 | 2046-11-15 |  70.0312 |               13.9919 |
+      | 912810UW6 | Bond            |   0.0512 | 2056-08-15 |  98.125  |               15.2706 |
+    example: |
+      ```python
+      from financetoolkit import FixedIncome
+
+      fixedincome = FixedIncome()
+
+      durations = fixedincome.get_duration(method="macaulay", date="2026-11-05")
+
+      durations[["Security Type", "Coupon", "Maturity", "Price", "Macaulay's Duration"]]
+      ```
     block: Macaulay Duration
   get_duration--effective:
     argument: 'method="effective"'
+    output: |
+      |           | Security Type   |   Coupon | Maturity   |    Price |   Effective Duration |
+      |:----------|:----------------|---------:|:-----------|---------:|---------------------:|
+      | 91282CRU7 | Note            |   0.0462 | 2028-10-31 | 100.312  |               1.8779 |
+      | 91282CLR0 | Note            |   0.0412 | 2029-10-31 |  98.875  |               2.7754 |
+      | 91282CRT0 | Note            |   0.0475 | 2031-10-31 | 100.688  |               4.3985 |
+      | 91282CRV5 | Note            |   0.0488 | 2033-10-31 | 101.062  |               5.8738 |
+      | 91282CRF0 | Note            |   0.0462 | 2036-08-15 |  98.4375 |               7.7036 |
+      | 912810RU4 | Bond            |   0.0288 | 2046-11-15 |  70.0312 |              13.7067 |
+      | 912810UW6 | Bond            |   0.0512 | 2056-08-15 |  98.125  |              15.0246 |
+    example: |
+      ```python
+      from financetoolkit import FixedIncome
+
+      fixedincome = FixedIncome()
+
+      durations = fixedincome.get_duration(method="effective", date="2026-11-05")
+
+      durations[["Security Type", "Coupon", "Maturity", "Price", "Effective Duration"]]
+      ```
     block: Effective Duration
   get_duration--dollar:
     argument: 'method="dollar"'
+    output: |
+      |           | Security Type   |   Coupon | Maturity   |    Price |   Dollar Duration |
+      |:----------|:----------------|---------:|:-----------|---------:|------------------:|
+      | 91282CRU7 | Note            |   0.0462 | 2028-10-31 | 100.312  |            1.8847 |
+      | 91282CLR0 | Note            |   0.0412 | 2029-10-31 |  98.875  |            2.7451 |
+      | 91282CRT0 | Note            |   0.0475 | 2031-10-31 | 100.688  |            4.4294 |
+      | 91282CRV5 | Note            |   0.0488 | 2033-10-31 | 101.062  |            5.9349 |
+      | 91282CRF0 | Note            |   0.0462 | 2036-08-15 |  98.4375 |            7.6505 |
+      | 912810RU4 | Bond            |   0.0288 | 2046-11-15 |  70.0312 |            9.7298 |
+      | 912810UW6 | Bond            |   0.0512 | 2056-08-15 |  98.125  |           14.7715 |
+    example: |
+      ```python
+      from financetoolkit import FixedIncome
+
+      fixedincome = FixedIncome()
+
+      durations = fixedincome.get_duration(method="dollar", date="2026-11-05")
+
+      durations[["Security Type", "Coupon", "Maturity", "Price", "Dollar Duration"]]
+      ```
     block: Dollar Duration
   get_federal_reserve_rates:
     cut:

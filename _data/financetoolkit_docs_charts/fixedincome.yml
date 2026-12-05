@@ -624,3 +624,22 @@ get_federal_reserve_svensson_parameters:
       columns: [Tau 1, Tau 2]
       format: number
       subtitle: Decay parameters in years
+
+# method pages: each duration has its own column
+get_duration--macaulay:
+  columns: [Macaulay's Duration]
+  subtitle: In years, per bond by maturity
+
+get_duration--effective:
+  columns: [Effective Duration]
+  subtitle: In years, per bond by maturity
+
+get_duration--dollar:
+  columns: [Dollar Duration]
+  format: amount
+  subtitle: Per bond by maturity
+
+get_nelson_siegel_svensson--nelson-siegel:
+  columns: [Beta 0, Beta 1, Beta 2]
+  title: Nelson-Siegel Model
+  subtitle: Level (Beta 0), slope (Beta 1) and curvature (Beta 2)
