@@ -83,7 +83,7 @@
                   {% if child.url == page.url %}{% assign variants_open = true %}{% endif %}
                   {% for v in child.variants %}{% if v.url == page.url %}{% assign variants_open = true %}{% endif %}{% endfor %}
                   <li class="nav__has-variants{% if variants_open %} is-open{% endif %}">
-                    <span class="nav__variant-head"><a href="{{ child.url | relative_url }}"{% if child.url == page.url %} class="active"{% endif %}>{{ child.title }}</a><button type="button" class="nav__variant-toggle" aria-expanded="{{ variants_open }}" aria-label="{{ child.title }}: show its {{ child.variants | size }} methods" title="{{ child.variants | size }} methods"><span>{{ child.variants | size }}</span></button></span>
+                    <span class="nav__variant-head"><a href="{{ child.url | relative_url }}"{% if child.url == page.url %} class="active"{% endif %}>{{ child.title }}</a><button type="button" class="nav__variant-toggle" aria-expanded="{{ variants_open }}" aria-label="{{ child.title }}: show its {{ child.variants | size }} {% if child.variants.size == 1 %}method{% else %}methods{% endif %}" title="{{ child.variants | size }} {% if child.variants.size == 1 %}method{% else %}methods{% endif %}"><span>{{ child.variants | size }}</span></button></span>
                     <ul class="nav__variants">
                       {% for v in child.variants %}
                         <li><a href="{{ v.url | relative_url }}"{% if v.url == page.url %} class="active"{% endif %}>{{ v.title }}</a></li>
