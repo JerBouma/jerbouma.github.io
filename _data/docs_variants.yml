@@ -112,6 +112,129 @@ performance:
       - 'The annualized Sharpe ratio of Lo'
       - 'Where q is the number of observations in a year'
 risk:
+  get_garch--gjr:
+    argument: 'method="gjr"'
+    block: Glosten-Jagannathan-Runkle GARCH
+  get_garch--egarch:
+    argument: 'method="egarch"'
+    block: Exponential GARCH
+  get_garch--igarch:
+    argument: 'method="igarch"'
+    block: Integrated GARCH
+  get_garch--aparch:
+    argument: 'method="aparch"'
+    block: Asymmetric Power ARCH
+  get_garch--tgarch:
+    argument: 'method="tgarch"'
+    block: Threshold GARCH
+  get_garch--ngarch:
+    argument: 'method="ngarch"'
+    block: Nonlinear GARCH
+  get_garch--avgarch:
+    argument: 'method="avgarch"'
+    block: Absolute Value GARCH
+  get_garch--nagarch:
+    argument: 'method="nagarch"'
+    block: Nonlinear Asymmetric GARCH
+  get_garch--component:
+    argument: 'method="component"'
+    block: Component GARCH
+  get_garch--figarch:
+    argument: 'method="figarch"'
+    block: Fractionally Integrated GARCH
+  get_garch--realized:
+    argument: 'method="realized"'
+    block: Realized GARCH
+  get_conditional_value_at_risk--gaussian:
+    argument: 'method="gaussian"'
+    block: Gaussian CVaR
+  get_conditional_value_at_risk--cornish-fisher:
+    argument: 'method="cornish-fisher"'
+    block: Cornish-Fisher CVaR
+  get_conditional_value_at_risk--studentt:
+    argument: 'method="studentt"'
+    block: Student-T CVaR
+  get_conditional_value_at_risk--laplace:
+    argument: 'method="laplace"'
+    block: Laplace CVaR
+  get_conditional_value_at_risk--logistic:
+    argument: 'method="logistic"'
+    block: Logistic CVaR
+  get_conditional_value_at_risk--evt:
+    argument: 'method="evt"'
+    block: EVT CVaR
+  get_conditional_value_at_risk--kernel:
+    argument: 'method="kernel"'
+    block: Kernel CVaR
+  get_conditional_value_at_risk--garch:
+    argument: 'method="garch"'
+    block: GARCH CVaR
+  get_conditional_value_at_risk--filtered-historic:
+    argument: 'method="filtered_historic"'
+    block: Filtered Historical CVaR
+  get_zero_trading_days--zero-volume:
+    argument: 'method="zero_volume"'
+    block: Zero Volume Days
+  get_zero_trading_days--liu:
+    argument: 'method="liu"'
+    block: Liu Liquidity Measure
+  get_bid_ask_spread--corwin-schultz:
+    argument: 'method="corwin_schultz"'
+    block: Corwin-Schultz Spread
+  get_bid_ask_spread--abdi-ranaldo:
+    argument: 'method="abdi_ranaldo"'
+    block: Abdi-Ranaldo Spread
+  get_bid_ask_spread--fong-holden-trzcinka:
+    argument: 'method="fong_holden_trzcinka"'
+    block: Fong-Holden-Trzcinka Spread
+  get_price_impact--amihud:
+    argument: 'method="amihud"'
+    block: Amihud Lambda
+  get_price_impact--hasbrouck:
+    argument: 'method="hasbrouck"'
+    block: Hasbrouck Lambda
+  get_price_impact--roll:
+    argument: 'method="roll"'
+    block: Roll Impact
+  get_price_impact--pastor-stambaugh:
+    argument: 'method="pastor_stambaugh"'
+    block: Pastor-Stambaugh Liquidity
+  get_price_impact--amivest:
+    argument: 'method="amivest"'
+    block: Amivest Liquidity Ratio
+  get_price_impact--return-to-turnover:
+    argument: 'method="return_to_turnover"'
+    block: Return-to-Turnover Ratio
+  get_price_impact--invariance:
+    argument: 'method="invariance"'
+    block: Invariance Illiquidity
+  get_price_impact--martin:
+    argument: 'method="martin"'
+    block: Martin Liquidity Index
+  get_price_impact--hui-heubel:
+    argument: 'method="hui_heubel"'
+    block: Hui-Heubel Liquidity Ratio
+  get_lyapunov_exponent--eckmann:
+    argument: 'method="eckmann"'
+    block: Eckmann Lyapunov Exponent
+  get_fractal_dimension--katz:
+    argument: 'method="katz"'
+    block: Katz Fractal Dimension
+  get_fractal_dimension--petrosian:
+    argument: 'method="petrosian"'
+    block: Petrosian Fractal Dimension
+  get_hurst_exponent--rescaled-range:
+    argument: 'method="rescaled_range"'
+    block: Rescaled Range Analysis
+  get_hurst_exponent--detrended-fluctuation:
+    argument: 'method="detrended_fluctuation"'
+    block: Detrended Fluctuation Analysis
+  get_hill_estimator--pickands:
+    argument: 'method="pickands"'
+    block: Pickands Estimator
+  get_hill_estimator--moment:
+    argument: 'method="moment"'
+    block: Moment Estimator
   get_value_at_risk--gaussian:
     argument: 'method="gaussian"'
     output: |
