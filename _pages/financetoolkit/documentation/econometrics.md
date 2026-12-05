@@ -143,7 +143,7 @@ $$
 \hat{\delta} = \left(\operatorname{mean}\left(y_{\text{treated},\text{post}}\right) - \operatorname{mean}\left(y_{\text{treated},\text{pre}}\right)\right) - \left(\operatorname{mean}\left(y_{\text{control},\text{post}}\right) - \operatorname{mean}\left(y_{\text{control},\text{pre}}\right)\right)
 $$
 
-The regression is fitted by OLS with classical standard errors on the stacked (ticker, date) panel of `column` (Return by default). Treated_i is 1 for `treated_tickers` and 0 for the control tickers, and Post_t is 1 on or after `treatment_date` and 0 before it.
+The regression is fitted by OLS with classical standard errors on the stacked (ticker, date) panel of `column` (Return by default). $$\text{Treated}_{i}$$ is 1 for `treated_tickers` and 0 for the control tickers, and $$\text{Post}_{t}$$ is 1 on or after `treatment_date` and 0 before it.
 
 **References:**
 
@@ -358,7 +358,7 @@ $$
 \text{SE} = \frac{\operatorname{std}\left(y_{\text{treated}} - y_{\text{control}}\right)}{\sqrt{m}}
 $$
 
-Treatment_t is the treatment ticker's `column` (Return by default) and `treatment_threshold` is 0 by default. The propensity score $$e (x_{t})$$ is a logit of $$D_{t}$$ on the covariate tickers plus a constant. Matching is on the logit ell_t: each treated period, in order, takes the nearest unmatched control period (one-to-one, without replacement) if abs(ell_treated - ell_control) <= caliper, with the default caliper above (standard deviation with ddof=1). The m matched pairs give the ATT; its standard error uses ddof=1 and the t-statistic a Student-t distribution with m - 1 degrees of freedom.
+$$\text{Treatment}_{t}$$ is the treatment ticker's `column` (Return by default) and `treatment_threshold` is 0 by default. The propensity score $$e (x_{t})$$ is a logit of $$D_{t}$$ on the covariate tickers plus a constant. Matching is on the logit ell_t: each treated period, in order, takes the nearest unmatched control period (one-to-one, without replacement) if abs(ell_treated - ell_control) <= caliper, with the default caliper above (standard deviation with ddof=1). The m matched pairs give the ATT; its standard error uses ddof=1 and the t-statistic a Student-t distribution with m - 1 degrees of freedom.
 
 **References:**
 
@@ -4031,7 +4031,7 @@ $$
 \text{Response}_{i,j}(n) = \Theta_{n,i,j}
 $$
 
-with $$\text{Psi}_{n}$$ the moving-average matrices of the VAR(p) fitted on every ticker's `column` (Return by default), p = `lags` (1 by default), and P the lower-triangular Cholesky factor. Theta_n = $$\text{Psi}_{n} \cdot P$$ is orthogonalized (a one-standard-deviation shock); without orthogonalization Theta_n = $$\text{Psi}_{n}$$ (a unit reduced-form shock). The response of ticker i, n periods after a shock to ticker j, is the (i, j) element of Theta_n, for $$n = 0$$, ..., `periods`.
+with $$\text{Psi}_{n}$$ the moving-average matrices of the VAR(p) fitted on every ticker's `column` (Return by default), p = `lags` (1 by default), and P the lower-triangular Cholesky factor. $$\text{Theta}_{n} = \text{Psi}_{n} \cdot P$$ is orthogonalized (a one-standard-deviation shock); without orthogonalization $$\text{Theta}_{n} = \text{Psi}_{n}$$ (a unit reduced-form shock). The response of ticker i, n periods after a shock to ticker j, is the (i, j) element of $$\text{Theta}_{n}$$, for $$n = 0$$, ..., `periods`.
 
 **References:**
 
@@ -4134,7 +4134,7 @@ $$
 \omega_{i,j}(h) = \frac{\sum_{n=0}^{h - 1} \Theta_{n,i,j}^{2}}{\sum_{m=1}^{k} \sum_{n=0}^{h - 1} \Theta_{n,i,m}^{2}}
 $$
 
-with Theta_n the orthogonalized moving-average matrices of `get_impulse_response_function`, from a VAR(p) on every ticker's `column` (Return by default), p = `lags` (1 by default), and Theta_{n,i,j} their (i, j) element. $$\omega_{i , j} (h)$$ is the share of ticker j's shock in ticker i's h-step forecast error variance, for $$h = 1$$, ..., `periods`.
+with $$\text{Theta}_{n}$$ the orthogonalized moving-average matrices of `get_impulse_response_function`, from a VAR(p) on every ticker's `column` (Return by default), p = `lags` (1 by default), and Theta_{n,i,j} their (i, j) element. $$\omega_{i , j} (h)$$ is the share of ticker j's shock in ticker i's h-step forecast error variance, for $$h = 1$$, ..., `periods`.
 
 **References:**
 
@@ -6156,7 +6156,7 @@ $$
 \hat{\beta}_{\text{RE}} = (X' \cdot X)^{-1} \cdot X' \cdot Y
 $$
 
-with the Swamy-Arora estimates of the idiosyncratic ($$\sigma_{\epsilon}^{2}$$) and entity ($$\sigma_{u}^{2}$$) variance components, bar(y_i) and bar(x_i) the means of entity i over its $$T_{i}$$ dates and $$y_{i , t}$$ each dependent ticker's `column` (Return by default). The constant column becomes Constant_i and hat(beta_RE) is the OLS fit on the quasi-demeaned data (linearmodels RandomEffects).
+with the Swamy-Arora estimates of the idiosyncratic ($$\sigma_{\epsilon}^{2}$$) and entity ($$\sigma_{u}^{2}$$) variance components, bar(y_i) and bar(x_i) the means of entity i over its $$T_{i}$$ dates and $$y_{i , t}$$ each dependent ticker's `column` (Return by default). The constant column becomes $$\text{Constant}_{i}$$ and hat(beta_RE) is the OLS fit on the quasi-demeaned data (linearmodels RandomEffects).
 
 **References:**
 
@@ -10006,11 +10006,11 @@ None.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
-- <u>method (str, optional):</u> The test. Options are: "$$t_{\text{test}}$$" (Welch's or Student's
+- <u>method (str, optional):</u> The test. Options are: "t_test" (Welch's or Student's
 t-test), "mann_whitney" (Mann-Whitney U test), "wilcoxon_signed_rank" (Wilcoxon
 signed-rank test, paired by date), "kolmogorov_smirnov" (two-sample
 Kolmogorov-Smirnov test), "levene" (Levene test), "brown_forsythe" (Brown-Forsythe
-test), "bartlett" (Bartlett test). Defaults to "$$t_{\text{test}}$$".
+test), "bartlett" (Bartlett test). Defaults to "t_test".
 
 **Returns:**
 
@@ -10702,8 +10702,8 @@ independent ticker(s) of model A. Defaults to False.
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly).
 Defaults to "daily".
 - <u>column (str, optional):</u> The historical data column to regress on. Defaults to "Return".
-- <u>method (str, optional):</u> The test. Options are: "$$j_{\text{test}}$$" (J test), "encompassing"
-(encompassing test), "cox" (Cox test). Defaults to "$$j_{\text{test}}$$".
+- <u>method (str, optional):</u> The test. Options are: "j_test" (J test), "encompassing"
+(encompassing test), "cox" (Cox test). Defaults to "j_test".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to
 None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched

@@ -262,7 +262,7 @@ Calculate the return and risk of a portfolio with given weights over the Toolkit
 
 The portfolio's return in each period is the weighted return of its assets, $$r_{p,t} = \sum w_{i} r_{i,t}$$, which holds the weights constant by rebalancing to them every period. The measures use the formulas of the Performance and Risk modules.
 
-The formula is as follows, with $$r_{t}$$ the portfolio return of each of the T periods, P the periods per year, Excess_t = $$r_{t}$$ - Risk Free Rate / P and Peak_0 = 1:
+The formula is as follows, with $$r_{t}$$ the portfolio return of each of the T periods, P the periods per year, $$\text{Excess}_{t} = r_{t}$$ - Risk Free Rate / P and Peak_0 = 1:
 
 $$
 \text{Annualized Return} = \prod_{t=1}^{T} (1 + r_{t})^{P/T} - 1
@@ -2281,7 +2281,7 @@ Attribute the return of a portfolio in every period to factors, by default the f
 
 It shows the part of the return its exposure to each factor explains, and the specific return that is left. The loadings of the assets on the factors come from a regression over the whole period (see get_factor_loadings), and the portfolio's exposure to a factor is the weighted sum of its assets' loadings.
 
-The formula is as follows, with $$w_{i , t}$$ the weight of each of the N assets in period t, $$\beta_{i , f}$$ its loading on each of the K factors f and Average Exposure_f the average exposure over the periods:
+The formula is as follows, with $$w_{i , t}$$ the weight of each of the N assets in period t, $$\beta_{i , f}$$ its loading on each of the K factors f and Average $$\text{Exposure}_{f}$$ the average exposure over the periods:
 
 $$
 \text{Exposure}_{f,t} = \sum_{i=1}^{N} w_{i,t} \cdot \beta_{i,f}

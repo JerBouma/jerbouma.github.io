@@ -3158,7 +3158,7 @@ $$
 \tau_{2} = \frac{\lambda_{2}}{\lambda_{1}}
 $$
 
-Where $$\lambda_{k}$$ is the L-moment, $$\tau_{k}$$ the L-moment ratio ($$\tau_{2}$$ the L-CV), Return_i the i-th lowest of the n returns, k the order and C the binomial coefficient. These are Hosking's unbiased sample L-moments, written as an ordered weighted average as in Cajas (2021).
+Where $$\lambda_{k}$$ is the L-moment, $$\tau_{k}$$ the L-moment ratio ($$\tau_{2}$$ the L-CV), $$\text{Return}_{i}$$ the i-th lowest of the n returns, k the order and C the binomial coefficient. These are Hosking's unbiased sample L-moments, written as an ordered weighted average as in Cajas (2021).
 
 **Also known as:** L-moments, L-scale, L-skewness, L-kurtosis, L-CV, linear moments.
 
@@ -3379,7 +3379,7 @@ The Skewness-Kurtosis Ratio (Bacon 2008) divides the skewness by the kurtosis, c
 The formula is as follows:
 
 $$
-\text{Skewness} - \text{Kurtosis Ratio} = \frac{\text{Skewness}}{\text{Kurtosis}}
+\text{Skewness-Kurtosis Ratio} = \frac{\text{Skewness}}{\text{Kurtosis}}
 $$
 
 Where the Skewness is that of `get_skewness` and the Kurtosis that of `get_kurtosis`, Pearson's kurtosis (3 for a normal distribution), both the bias-adjusted sample estimates.
@@ -3503,7 +3503,7 @@ $$
 I_{t} = 0 \quad \text{if } \text{Drawdown}_{t} > \text{DaR}
 $$
 
-Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak (Drawdown_t = $$\text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \Sigma$$ Return_s), the uncompounded drawdown of Chekhlov, Uryasev and Zabarankin (2005). The CDaR is the average of the n drawdowns at or below the DaR.
+Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$), the uncompounded drawdown of Chekhlov, Uryasev and Zabarankin (2005). The CDaR is the average of the n drawdowns at or below the DaR.
 
 **Also known as:** CDaR, uncompounded CDaR, absolute CDaR.
 
@@ -3732,7 +3732,7 @@ $$
 \text{DaR} = \text{Quantile}(\text{Drawdown}, \alpha)
 $$
 
-Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak (Drawdown_t = $$\text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \Sigma$$ Return_s). The result is a negative decimal (0 when the asset was at a high in more than 1 - alpha of the periods).
+Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$). The result is a negative decimal (0 when the asset was at a high in more than 1 - alpha of the periods).
 
 **Also known as:** DaR, drawdown quantile, uncompounded DaR, absolute DaR.
 
@@ -3842,7 +3842,7 @@ $$
 \text{EDaR} = -\min\left(z \cdot \ln\left(\frac{\operatorname{mean}\left(\exp\left(-\frac{\text{Drawdown}_{t}}{z}\right)\right)}{\alpha}\right)\right)
 $$
 
-Where the minimum (the infimum) runs over the risk aversion $$z > 0$$. Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), and Wealth starts at 1, so a decline from the start of the window counts. The bound is minimized over the risk aversion z numerically (on the logarithm of 1 / z, with scipy's brentq). Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak (Drawdown_t = $$\text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \Sigma$$ Return_s). The result is a negative decimal.
+Where the minimum (the infimum) runs over the risk aversion $$z > 0$$. Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), and Wealth starts at 1, so a decline from the start of the window counts. The bound is minimized over the risk aversion z numerically (on the logarithm of 1 / z, with scipy's brentq). Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$). The result is a negative decimal.
 
 **Also known as:** EDaR, entropic drawdown, uncompounded EDaR, absolute EDaR.
 
@@ -3954,7 +3954,7 @@ $$
 \text{Maximum Drawdown} = \min\left(\text{Drawdown}_{t}\right)
 $$
 
-Wealth starts at 1, so a decline from the start of the window counts as well, and the result is a negative decimal (0 when the value never fell below a previous high). Without compounding the drawdowns are measured on the summed returns, as an absolute decline from their peak (Drawdown_t = $$\text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \Sigma$$ Return_s), which is the Maximum Drawdown of Chekhlov, Uryasev and Zabarankin (2005) and Riskfolio-Lib's $$\text{MDD}_{\text{Abs}}$$. With `rolling`, every window starts from a wealth of 1 at its first return, so it is the deepest decline within the trailing window.
+Wealth starts at 1, so a decline from the start of the window counts as well, and the result is a negative decimal (0 when the value never fell below a previous high). Without compounding the drawdowns are measured on the summed returns, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$), which is the Maximum Drawdown of Chekhlov, Uryasev and Zabarankin (2005) and Riskfolio-Lib's $$\text{MDD}_{\text{Abs}}$$. With `rolling`, every window starts from a wealth of 1 at its first return, so it is the deepest decline within the trailing window.
 
 **Also known as:** max drawdown, peak-to-trough decline, rolling maximum drawdown, uncompounded drawdown, absolute drawdown.
 
@@ -4252,7 +4252,7 @@ $$
 \text{Recovery Needed}_{t} = \frac{\text{Peak}_{t}}{\text{Wealth}_{t}} - 1
 $$
 
-The Recovery Needed equals -Drawdown_t / (1 + Drawdown_t), and Deepest Since is, for Drawdown_t < 0, the last date $$s < t$$ with Drawdown_s <= Drawdown_t.
+The Recovery Needed equals $$- \text{Drawdown}_{t} / (1 + \text{Drawdown}_{t})$$, and Deepest Since is, for $$\text{Drawdown}_{t} < 0$$, the last date $$s < t$$ with $$\text{Drawdown}_{s} \leq \text{Drawdown}_{t}$$.
 
 Returns are total returns (Adj Close). Wealth starts at 1 at the first close of the window, so a decline from the start of the window counts as well.
 
@@ -4393,7 +4393,7 @@ $$
 \text{Length Years} = \frac{\text{Length Days}}{365.25}
 $$
 
-Where $$t_{\text{Peak}}$$, t_Trough and t_Recovery are the periods and Date_Peak, Date_Trough and Date_Recovery the dates of the Peak, Trough and Recovery, and To Trough Days, To Recovery Days, Length Days and Length Years are the columns To Trough (Days), To Recovery (Days), Length (Days) and Length (Years). The Drawdown is the drawdown series of `get_drawdown_series`, with its Wealth_t and Peak_t. A drawdown runs from the Peak (the last period at a high) to the Recovery (the first period back at that high), with its Trough at the lowest Drawdown in between. To Trough, To Recovery and Length count periods (trading days for daily data), the columns marked (Days) count calendar days between the same dates (the last day of each period for weekly or longer periods), and Length (Years) is Length (Days) in years of 365.25 days. Calendar time compares assets on exchanges with other holidays, and reads as the time an investor waited. The Recovery Ratio compares the way back with the way down: above 1 the recovery took longer than the decline. The Recovery Return is the gain from the trough to the close of the recovery, which can be more than the Recovery Needed when that close lies above the old peak.
+Where $$t_{\text{Peak}}$$, t_Trough and t_Recovery are the periods and Date_Peak, Date_Trough and Date_Recovery the dates of the Peak, Trough and Recovery, and To Trough Days, To Recovery Days, Length Days and Length Years are the columns To Trough (Days), To Recovery (Days), Length (Days) and Length (Years). The Drawdown is the drawdown series of `get_drawdown_series`, with its $$\text{Wealth}_{t}$$ and $$\text{Peak}_{t}$$. A drawdown runs from the Peak (the last period at a high) to the Recovery (the first period back at that high), with its Trough at the lowest Drawdown in between. To Trough, To Recovery and Length count periods (trading days for daily data), the columns marked (Days) count calendar days between the same dates (the last day of each period for weekly or longer periods), and Length (Years) is Length (Days) in years of 365.25 days. Calendar time compares assets on exchanges with other holidays, and reads as the time an investor waited. The Recovery Ratio compares the way back with the way down: above 1 the recovery took longer than the decline. The Recovery Return is the gain from the trough to the close of the recovery, which can be more than the Recovery Needed when that close lies above the old peak.
 
 Each drawdown is dated by its peak, valley and recovery, so it starts on the peak rather than on the first period below it. The deepest drawdown matches `get_maximum_drawdown`, `get_maximum_drawdown_duration` (To Trough) and `get_maximum_drawdown_recovery_time` (To Recovery).
 
@@ -4529,7 +4529,7 @@ $$
 \text{Active Recovery} = 1 - \frac{\text{Drawdown}_{T}}{\text{Drawdown}_{\text{Trough}}}
 $$
 
-Where Drawdown_t, with its Wealth_t and Peak_t, is the drawdown series of `get_drawdown_series`, Depth_j the depth (the lowest Drawdown) of the j-th of the d drawdowns of `get_drawdown_table`, with $$t_{\text{Peak} , j}$$, $$t_{\text{Trough} , j}$$ and $$t_{\text{Recovery} , j}$$ its periods, n the number of returns, the sums over $$j = 1$$, ..., R run over the R drawdowns that recovered before the end of the window, N_Below is the number of periods with Drawdown_t < 0, T the last period and, for the Active measures, $$t_{\text{Peak}}$$ the last period at the high and t_Trough the period of the lowest Drawdown since. The lengths count periods (trading days for daily data) and Average Length (Days) the calendar days from peak to recovery. Average Drawdown is negative, Drawdown Deviation positive. The Active Recovery is the share of the decline from the peak to the trough that has been made good (0 at the trough, 1 back at the peak).
+Where $$\text{Drawdown}_{t}$$, with its $$\text{Wealth}_{t}$$ and $$\text{Peak}_{t}$$, is the drawdown series of `get_drawdown_series`, $$\text{Depth}_{j}$$ the depth (the lowest Drawdown) of the j-th of the d drawdowns of `get_drawdown_table`, with $$t_{\text{Peak} , j}$$, $$t_{\text{Trough} , j}$$ and $$t_{\text{Recovery} , j}$$ its periods, n the number of returns, the sums over $$j = 1$$, ..., R run over the R drawdowns that recovered before the end of the window, N_Below is the number of periods with $$\text{Drawdown}_{t} < 0$$, T the last period and, for the Active measures, $$t_{\text{Peak}}$$ the last period at the high and t_Trough the period of the lowest Drawdown since. The lengths count periods (trading days for daily data) and Average Length (Days) the calendar days from peak to recovery. Average Drawdown is negative, Drawdown Deviation positive. The Active Recovery is the share of the decline from the peak to the trough that has been made good (0 at the trough, 1 back at the peak).
 
 **Also known as:** drawdown summary, average drawdown, drawdown deviation, average drawdown length, average recovery time, average drawdown days, time under water, current drawdown, open drawdown, recovery duration ratio.
 
@@ -4628,13 +4628,13 @@ $$
 \text{Ulcer Index} = \sqrt{\frac{\sum_{t=1}^{n} \left(\frac{\text{Wealth}_{t} - \text{Highest High}_{t}}{\text{Highest High}_{t}}\right)^{2}}{n}}
 $$
 
-Where Wealth_t compounds the daily returns within each period from a starting value of 1, Highest High_t is the highest Wealth over the trailing 14 observations (the starting value of 1 included while fewer are available) and n is the number of daily returns in the period.
+Where $$\text{Wealth}_{t}$$ compounds the daily returns within each period from a starting value of 1, Highest $$\text{High}_{t}$$ is the highest Wealth over the trailing 14 observations (the starting value of 1 included while fewer are available) and n is the number of daily returns in the period.
 
 Martin measures every drawdown from the highest value so far (no window); the default trailing 14-period high is the variant StockCharts popularised. While fewer than `window` observations are available, the high is taken over the observations so far, so periods shorter than the window still have a value. The result is a decimal (0.05 is a root mean squared drawdown of 5%), where Martin quotes percentages.
 
 The Ulcer Index punishes both the depth and the length of drawdowns, so an asset that falls 10% and stays there for months scores worse than one that drops 10% and recovers within a week, which a volatility figure would not show. It is the risk measure behind the Martin ratio (excess return divided by the Ulcer Index) and is read best relative to peers over the same window, since the default 14-period lookback gives lower values than a since-inception high-water mark.
 
-Without compounding the drawdowns are the absolute declines of 1 plus the summed returns from their high, (Wealth_t - Highest High_t) with Wealth_t = $$1 + \Sigma$$ Return_s, instead of the relative ones.
+Without compounding the drawdowns are the absolute declines of 1 plus the summed returns from their high, ($$\text{Wealth}_{t}$$ - Highest $$\text{High}_{t}$$) with $$\text{Wealth}_{t} = 1 + \sum \text{Return}_{s}$$, instead of the relative ones.
 
 For a rolling period, `period` instead sets the frequency of the returns themselves and the index is computed over a rolling window of `rolling` such returns, each window starting from a wealth of 1 at its first return. The drawdowns are still measured from the high of the last `window` returns within it.
 
@@ -4745,7 +4745,7 @@ $$
 \text{Pain Index} = \frac{\sum_{t=1}^{n} \left\lvert \text{Drawdown}_{t}\right\rvert}{n}
 $$
 
-Where Wealth_t compounds the daily returns within each period from a starting value of 1, so a loss on the first day of the period is a drawdown as well, the drawdowns are measured from the highest wealth since the start of the period and n is the number of daily returns in the period. The result is a positive decimal (0.05 is an average drawdown of 5%). Each ticker is measured over its own trading days, and the days before its first or after its last return (a later listing, a delisting) are no observations of it.
+Where $$\text{Wealth}_{t}$$ compounds the daily returns within each period from a starting value of 1, so a loss on the first day of the period is a drawdown as well, the drawdowns are measured from the highest wealth since the start of the period and n is the number of daily returns in the period. The result is a positive decimal (0.05 is an average drawdown of 5%). Each ticker is measured over its own trading days, and the days before its first or after its last return (a later listing, a delisting) are no observations of it.
 
 For a rolling period, `period` instead sets the frequency of the returns themselves and the index is computed over a rolling window of `rolling` such returns, each window starting from a wealth of 1 at its first return.
 
@@ -4846,13 +4846,13 @@ $$
 \text{Average Drawdown} = \frac{\sum_{j=1}^{d} \text{Trough}_{j}}{d}
 $$
 
-Where Trough_j is the lowest Drawdown of the j-th of the d episodes below a high (one that has not recovered by the end of the window included). The formula for the observation average is as follows:
+Where $$\text{Trough}_{j}$$ is the lowest Drawdown of the j-th of the d episodes below a high (one that has not recovered by the end of the window included). The formula for the observation average is as follows:
 
 $$
 \text{Average Drawdown} = \frac{\sum_{t=1}^{n} \text{Drawdown}_{t}}{n}
 $$
 
-Where n is the number of returns. Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak (Drawdown_t = $$\text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \Sigma$$ Return_s). The result is a negative decimal (0 when the value never fell below a previous high).
+Where n is the number of returns. Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$). The result is a negative decimal (0 when the value never fell below a previous high).
 
 **Also known as:** ADD, average drawdown depth, mean drawdown, uncompounded average drawdown.
 
@@ -5160,7 +5160,7 @@ $$
 \text{Hui Heubel Ratio} = \frac{\frac{\max\left(\text{High}_{t}\right)}{\min\left(\text{Low}_{t}\right)} - 1}{\frac{\sum_{t=1}^{n} \text{DV}_{t}}{\operatorname{mean}\left(S_{t}\right) \cdot \operatorname{mean}\left(P_{t}\right)}} \cdot \texttt{scale}
 $$
 
-Where $$b_{t}$$ is the sign of the day (a day without a change keeps the sign before it), lambda the slope of the regression without an intercept, sigma the standard deviation of $$R_{t}$$ (ddof = 1), $$S_{t}$$ the Weighted Average Shares and $$P_{t}$$ the Close. Delta $$P_{t}$$ is the change of the Close, $$V_{t}$$ the Volume, $$\text{DV}_{t}$$ = Close_t * $$V_{t}$$ the dollar volume and $$r_{t}$$ the log return of the Adjusted Close (continuously compounded) on day t, $$R_{t}$$ its simple return and $$R_{m,t}$$ that of the benchmark; the sums, the covariance (with n - 1 in the denominator) and the mean run over the days within the period. The default `scale` makes the measures of stocks readable: Kyle's lambda is the change of the price per million shares of net buying, Amihud's lambda the absolute log return per billion dollars traded (as `get_amihud_illiquidity` is shown), Hasbrouck's lambda the log return per square root of a dollar times 1,000,000 and the Roll Impact the spread in price units per billion dollars traded a day.
+Where $$b_{t}$$ is the sign of the day (a day without a change keeps the sign before it), lambda the slope of the regression without an intercept, sigma the standard deviation of $$R_{t}$$ (ddof = 1), $$S_{t}$$ the Weighted Average Shares and $$P_{t}$$ the Close. Delta $$P_{t}$$ is the change of the Close, $$V_{t}$$ the Volume, $$\text{DV}_{t} = \text{Close}_{t} \cdot V_{t}$$ the dollar volume and $$r_{t}$$ the log return of the Adjusted Close (continuously compounded) on day t, $$R_{t}$$ its simple return and $$R_{m,t}$$ that of the benchmark; the sums, the covariance (with n - 1 in the denominator) and the mean run over the days within the period. The default `scale` makes the measures of stocks readable: Kyle's lambda is the change of the price per million shares of net buying, Amihud's lambda the absolute log return per billion dollars traded (as `get_amihud_illiquidity` is shown), Hasbrouck's lambda the log return per square root of a dollar times 1,000,000 and the Roll Impact the spread in price units per billion dollars traded a day.
 
 **Also known as:** price impact coefficient, Kyle's lambda, market depth, Amihud's lambda, Hasbrouck's lambda, Roll impact, Pastor-Stambaugh liquidity, return reversal, Amivest liquidity ratio, return-to-turnover ratio, invariance illiquidity, Martin liquidity index, Hui-Heubel ratio.
 
@@ -6102,7 +6102,7 @@ $$
 \text{LM}_{x} = \frac{\left(N_{V} + \frac{\frac{1}{\text{TO}_{x}}}{\text{Deflator}}\right) \cdot 21 \cdot x}{N}
 $$
 
-Where $$N_{R}$$ is the number of days with $$R_{t} = 0$$, $$N_{V}$$ the number of days with $$V_{t} = 0$$, $$\text{LM}_{x}$$ the measure of Liu, N is the number of trading days of the period (or the last `rolling` periods), x the number of months (1, or `rolling` with a monthly period), $$\text{TO}_{x}$$ the sum of the daily turnover $$V_{t}$$ / Weighted Average Shares_t over those months, and the Deflator 480,000 for one month and 11,000 for longer, so that the turnover term stays below one zero-volume day. Liu standardizes the count to 21 trading days a month.
+Where $$N_{R}$$ is the number of days with $$R_{t} = 0$$, $$N_{V}$$ the number of days with $$V_{t} = 0$$, $$\text{LM}_{x}$$ the measure of Liu, N is the number of trading days of the period (or the last `rolling` periods), x the number of months (1, or `rolling` with a monthly period), $$\text{TO}_{x}$$ the sum of the daily turnover $$V_{t}$$ / Weighted Average $$\text{Shares}_{t}$$ over those months, and the Deflator 480,000 for one month and 11,000 for longer, so that the turnover term stays below one zero-volume day. Liu standardizes the count to 21 trading days a month.
 
 **Also known as:** zero returns, Lesmond-Ogden-Trzcinka measure, LOT zeros, zero volume days, Liu liquidity measure, LM12, trading discontinuity.
 
@@ -6301,7 +6301,7 @@ $$
 $$
 
 $$
-\text{Cornish} - \text{Fisher VaR} = \text{Mean} + z_{\text{cf}} \cdot \text{Std}
+\text{Cornish-Fisher VaR} = \text{Mean} + z_{\text{cf}} \cdot \text{Std}
 $$
 
 $$
@@ -6543,7 +6543,7 @@ $$
 \text{Filtered Historical CVaR} = \text{Mu} + \text{Volatility}_{t+1} \cdot \bar{z}_{\alpha}
 $$
 
-Where the Student-T v, Location and Scale are fitted by maximum likelihood (NaN for v <= 1), $$f_{v}$$ and $$T_{\text{inv}}$$ are the density and the quantile of the Student-T with v degrees of freedom, $$p_{j}$$ are 1,000 evenly spaced tail probabilities in (0, alpha), $$\text{ES}_{F} (\alpha) = E [z \vert z \leq F^{-1} (\alpha)]$$ is the expected shortfall of the standardized innovations, bar(z_alpha) the mean of the standardized residuals at or below their empirical alpha quantile, $$z_{\text{cf}}$$ is the Cornish-Fisher quantile of `get_value_at_risk`, and u, xi, Scale_GPD and $$\text{VaR}_{\text{Loss}}$$ are the loss threshold, the fitted Generalized Pareto shape and scale and the EVT VaR as a positive loss (NaN for xi >= 1). The kernel CVaR is the mean return below the kernel VaR of `get_value_at_risk` under a Gaussian kernel density of the returns with Silverman's bandwidth $$h = \operatorname{Std}$$ * (4 / (3 * n))^(1/5) (Scaillet 2004), with $$\Phi$$ and $$\phi$$ the standard normal distribution and density. The GARCH CVaR is the conditional CVaR of the next period, with Mu, Volatility_(t+1) and the standardized innovations z with distribution function F of the GARCH VaR of `get_value_at_risk` (McNeil and Frey 2000). The filtered historical CVaR averages the standardized residuals $$z_{s}$$ = (Return_s - Mu) / Volatility_s of the fit at or below their empirical alpha quantile instead (Barone-Adesi, Giannopoulos and Vosper 1999), see the filtered historical VaR of `get_value_at_risk`.
+Where the Student-T v, Location and Scale are fitted by maximum likelihood (NaN for v <= 1), $$f_{v}$$ and $$T_{\text{inv}}$$ are the density and the quantile of the Student-T with v degrees of freedom, $$p_{j}$$ are 1,000 evenly spaced tail probabilities in (0, alpha), $$\text{ES}_{F} (\alpha) = E [z \vert z \leq F^{-1} (\alpha)]$$ is the expected shortfall of the standardized innovations, bar(z_alpha) the mean of the standardized residuals at or below their empirical alpha quantile, $$z_{\text{cf}}$$ is the Cornish-Fisher quantile of `get_value_at_risk`, and u, xi, Scale_GPD and $$\text{VaR}_{\text{Loss}}$$ are the loss threshold, the fitted Generalized Pareto shape and scale and the EVT VaR as a positive loss (NaN for xi >= 1). The kernel CVaR is the mean return below the kernel VaR of `get_value_at_risk` under a Gaussian kernel density of the returns with Silverman's bandwidth $$h = \operatorname{Std}$$ * (4 / (3 * n))^(1/5) (Scaillet 2004), with $$\Phi$$ and $$\phi$$ the standard normal distribution and density. The GARCH CVaR is the conditional CVaR of the next period, with Mu, Volatility_(t+1) and the standardized innovations z with distribution function F of the GARCH VaR of `get_value_at_risk` (McNeil and Frey 2000). The filtered historical CVaR averages the standardized residuals $$z_{s} = (\text{Return}_{s} - \text{Mu}) / \text{Volatility}_{s}$$ of the fit at or below their empirical alpha quantile instead (Barone-Adesi, Giannopoulos and Vosper 1999), see the filtered historical VaR of `get_value_at_risk`.
 
 With a list of tail probabilities in `alpha`, the result is the Weighted Conditional Value at Risk, the weighted sum of the CVaR at each of the K of them. The formula for it is as follows:
 
@@ -6705,7 +6705,7 @@ $$
 \text{Exceedance Probability} = \frac{N_{u}}{n}
 $$
 
-Where $$y_{i}$$ are the excesses of every Loss_i > u, the shape xi and the scale beta maximize the sum of $$\ln (f (y_{i}))$$, u is the `threshold_percentile` percentile of the losses (linear interpolation) or the given `threshold`, $$N_{u}$$ the number of losses above u and n the number of returns of the asset. The Maximum Likelihood fit maximizes the profile likelihood in $$\theta = \xi / \beta$$ (Grimshaw 1993), and the standard errors are the asymptotic ones of Smith (1987), which hold for $$\xi > - 0.5$$ (NaN below). The resulting EVT VaR at a tail probability alpha is u + (beta / xi) * ((alpha / p)^(-xi) - 1) as a loss, with the exponential limit u - beta * ln(alpha / p) at $$\xi = 0$$.
+Where $$y_{i}$$ are the excesses of every $$\text{Loss}_{i} > u$$, the shape xi and the scale beta maximize the sum of $$\ln (f (y_{i}))$$, u is the `threshold_percentile` percentile of the losses (linear interpolation) or the given `threshold`, $$N_{u}$$ the number of losses above u and n the number of returns of the asset. The Maximum Likelihood fit maximizes the profile likelihood in $$\theta = \xi / \beta$$ (Grimshaw 1993), and the standard errors are the asymptotic ones of Smith (1987), which hold for $$\xi > - 0.5$$ (NaN below). The resulting EVT VaR at a tail probability alpha is u + (beta / xi) * ((alpha / p)^(-xi) - 1) as a loss, with the exponential limit u - beta * ln(alpha / p) at $$\xi = 0$$.
 
 **Also known as:** GPD fit, peaks over threshold, POT, extreme value theory tail fit.
 
@@ -7258,7 +7258,7 @@ $$
 \text{Gaussian Marginal VaR}_{i} = \text{Mean}_{i} + \frac{z_{\alpha} \cdot \operatorname{cov}\left(\text{Return}_{i}, \text{Portfolio Return}\right)}{\operatorname{std}\left(\text{Portfolio Return}\right)}
 $$
 
-An asset with Beta_i > 1 contributes disproportionately to portfolio risk, while Beta_i < 1 (and especially Beta_i < 0) indicates a diversifying holding.
+An asset with $$\text{Beta}_{i} > 1$$ contributes disproportionately to portfolio risk, while $$\text{Beta}_{i} < 1$$ (and especially $$\text{Beta}_{i} < 0$$) indicates a diversifying holding.
 
 **Also known as:** Marginal VaR, MVaR.
 
@@ -7341,7 +7341,7 @@ $$
 \sum_{i=1}^{N} \text{Component VaR}_{i} = \text{Portfolio VaR}
 $$
 
-Where the weights $$w_{i}$$ of the N assets are normalized to sum to 1 and Marginal $$\text{VaR}_{i}$$ is that of `get_marginal_value_at_risk`: Beta_i * Portfolio VaR by default, or the exact derivative with the gaussian method.
+Where the weights $$w_{i}$$ of the N assets are normalized to sum to 1 and Marginal $$\text{VaR}_{i}$$ is that of `get_marginal_value_at_risk`: $$\text{Beta}_{i}$$ * Portfolio VaR by default, or the exact derivative with the gaussian method.
 
 Where Marginal VaR measures each asset's risk *sensitivity*, Component VaR measures its actual *contribution* in the same units as portfolio VaR, making it directly usable to identify which holdings account for the largest share of portfolio risk.
 
@@ -7464,9 +7464,9 @@ $$
 \text{Tick Loss} = \frac{\sum_{t=1}^{n} (\alpha - \text{Breach}_{t}) \cdot (\text{Return}_{t} - \text{VaR}_{t})}{n}
 $$
 
-Where $$\text{VaR}_{t}$$ is the alpha quantile of the 252 returns before t, n is the number of out-of-sample VaR estimates and x the number of breaches. hat(a) and hat(b) are the estimates of the Weibull likelihood and $$a_{0}$$ the estimate with $$b = 1$$. L(pi) is the likelihood of the breach sequence with a single breach probability pi, and $$L (\pi_{01} , \pi_{11})$$ that of a first-order Markov chain in which the breach probability depends on whether the previous period was a breach. L(a, b) is the Weibull likelihood of the number of periods between breaches, with the periods before the first and after the last breach as censored durations, and $$b = 1$$ the exponential distribution of a model without memory ($$b_{\text{hat}}$$ below 1 means breaches cluster). CVaR_t is the Conditional Value at Risk of the same window and distribution and Volatility_t the standard deviation (with n - 1 in the denominator) of the window (the volatility forecast with the GARCH method); the McNeil-Frey p-value is the share of `n_bootstrap` resamples of the residuals less their mean whose statistic is at least as large (one-sided). The Kupiec and Christoffersen statistics are compared with a $$\chi^{2}$$ distribution with one degree of freedom and the conditional coverage statistic with two. The duration p-value is a Monte Carlo p-value, as Christoffersen and Pelletier (2004) use: (1 + the number of statistics at least as large) / 1,000 over 999 random orderings of the same breaches, the exact distribution under the null given the number of breaches (the $$\chi^{2}$$ distribution rejects a correct 5% VaR over 1,000 periods about 9% of the time at 5%).
+Where $$\text{VaR}_{t}$$ is the alpha quantile of the 252 returns before t, n is the number of out-of-sample VaR estimates and x the number of breaches. hat(a) and hat(b) are the estimates of the Weibull likelihood and $$a_{0}$$ the estimate with $$b = 1$$. L(pi) is the likelihood of the breach sequence with a single breach probability pi, and $$L (\pi_{01} , \pi_{11})$$ that of a first-order Markov chain in which the breach probability depends on whether the previous period was a breach. L(a, b) is the Weibull likelihood of the number of periods between breaches, with the periods before the first and after the last breach as censored durations, and $$b = 1$$ the exponential distribution of a model without memory ($$b_{\text{hat}}$$ below 1 means breaches cluster). CVaR_t is the Conditional Value at Risk of the same window and distribution and $$\text{Volatility}_{t}$$ the standard deviation (with n - 1 in the denominator) of the window (the volatility forecast with the GARCH method); the McNeil-Frey p-value is the share of `n_bootstrap` resamples of the residuals less their mean whose statistic is at least as large (one-sided). The Kupiec and Christoffersen statistics are compared with a $$\chi^{2}$$ distribution with one degree of freedom and the conditional coverage statistic with two. The duration p-value is a Monte Carlo p-value, as Christoffersen and Pelletier (2004) use: (1 + the number of statistics at least as large) / 1,000 over 999 random orderings of the same breaches, the exact distribution under the null given the number of breaches (the $$\chi^{2}$$ distribution rejects a correct 5% VaR over 1,000 periods about 9% of the time at 5%).
 
-With the GARCH method, $$\text{VaR}_{t} = \text{Mu}$$ + Volatility_t * $$F^{-1} (\alpha)$$ and CVaR_t = Mu + Volatility_t * $$E [z \vert z \leq F^{-1} (\alpha)]$$ come from the GARCH-family model `garch_method` with innovations `garch_distribution`, refitted every `refit_every` returns on the `window` returns before it (see `get_value_at_risk`).
+With the GARCH method, $$\text{VaR}_{t} = \text{Mu} + \text{Volatility}_{t} \cdot F^{-1} (\alpha)$$ and CVaR_t = $$\text{Mu} + \text{Volatility}_{t} \cdot E [z \vert z \leq F^{-1} (\alpha)]$$ come from the GARCH-family model `garch_method` with innovations `garch_distribution`, refitted every `refit_every` returns on the `window` returns before it (see `get_value_at_risk`).
 
 **Also known as:** VaR validation, VaR backtest, POF test, conditional coverage test, duration test, exceedance residual test, quantile loss.
 
@@ -7539,7 +7539,7 @@ a single sub-period provides. Each asset is rolled over its own available return
 history of one asset does not shorten the others.
 - The conditional coverage statistic adds Kupiec's statistic over all n estimates and
 Christoffersen's over the n - 1 transitions, as rugarch's VaRTest does.
-- rugarch's ESTest tests the unscaled gaps CVaR_t - Return_t with a normal p-value; the McNeil-Frey
+- rugarch's ESTest tests the unscaled gaps CVaR_t - $$\text{Return}_{t}$$ with a normal p-value; the McNeil-Frey
 test here scales them by the volatility forecast and bootstraps the p-value, as in the paper. rugarch's
 VaRloss smooths the breach indicator and reports the loss per period in percentage points; the Tick
 Loss here is the exact average in decimals.
@@ -7583,7 +7583,7 @@ $$
 \text{P Value} = 1 - \Phi\left(\frac{Z_{2}}{\text{Standard Error}}\right)
 $$
 
-Where $$Z_{2}$$ and P Value are the Z2 and P-Value of the result, Phi is the standard normal distribution, $$\text{VaR}_{t}$$ and CVaR_t are estimated from the `window` returns before t (see `get_var_backtest`), Breach_t is 1 if Return_t < $$\text{VaR}_{t}$$ and 0 otherwise, n is the number of estimates and the Standard Error is the sample standard deviation (with n - 1 in the denominator) of Z2 over `n_bootstrap` paired bootstrap resamples. Returns and CVaR are both negative, so Z2 is about 0 for a well-calibrated model and positive when the realized tail losses exceed the CVaR (the opposite sign of the paper, which counts losses as positive).
+Where $$Z_{2}$$ and P Value are the Z2 and P-Value of the result, Phi is the standard normal distribution, $$\text{VaR}_{t}$$ and CVaR_t are estimated from the `window` returns before t (see `get_var_backtest`), $$\text{Breach}_{t}$$ is 1 if $$\text{Return}_{t} < \text{VaR}_{t}$$ and 0 otherwise, n is the number of estimates and the Standard Error is the sample standard deviation (with n - 1 in the denominator) of Z2 over `n_bootstrap` paired bootstrap resamples. Returns and CVaR are both negative, so Z2 is about 0 for a well-calibrated model and positive when the realized tail losses exceed the CVaR (the opposite sign of the paper, which counts losses as positive).
 
 **Also known as:** Acerbi-Szekely test, ES backtest, Z2 test.
 
@@ -8518,7 +8518,7 @@ $$
 r_{n+h} = \text{Mean}_{n+h} + e_{n+h}
 $$
 
-Where n is the last return, $$\sigma_{n + 1}^{2}$$ the one-step-ahead variance of the fitted model, $$\sigma_{n + h + 1}^{2}$$ follows from the variance recursion of the model (see `get_garch`), z is drawn from the fitted innovation distribution and Mean_{n+h} = 0, Mu, Mu + $$\text{AR} (1) \cdot r_{n + h - 1} + \text{MA} (1) \cdot e_{n + h - 1}$$ or Mu + $$\text{Lambda} \cdot \sigma_{n + h}$$ by the mean model (the last return and residual start the ARMA mean; the ARFIMA mean continues its fractional difference over every return). FIGARCH continues its sum over the squared residuals of the returns, and the realized GARCH draws its realized measure from the measurement equation with a normal error u ~ N(0, Sigma $$U^{2}$$). The cumulative return compounds the simulated returns, $$(1 + r_{n + 1}) \cdot \ldots \cdot (1 + r_{n + h}) - 1$$, treating them as simple returns.
+Where n is the last return, $$\sigma_{n + 1}^{2}$$ the one-step-ahead variance of the fitted model, $$\sigma_{n + h + 1}^{2}$$ follows from the variance recursion of the model (see `get_garch`), z is drawn from the fitted innovation distribution and $$\text{Mean}_{n + h} = 0$$, Mu, Mu + $$\text{AR} (1) \cdot r_{n + h - 1} + \text{MA} (1) \cdot e_{n + h - 1}$$ or Mu + $$\text{Lambda} \cdot \sigma_{n + h}$$ by the mean model (the last return and residual start the ARMA mean; the ARFIMA mean continues its fractional difference over every return). FIGARCH continues its sum over the squared residuals of the returns, and the realized GARCH draws its realized measure from the measurement equation with a normal error u ~ N(0, Sigma $$U^{2}$$). The cumulative return compounds the simulated returns, $$(1 + r_{n + 1}) \cdot \ldots \cdot (1 + r_{n + h}) - 1$$, treating them as simple returns.
 
 With bootstrap fits, the bootstrap forecast density of Pascual, Romo and Ruiz (2006) replaces the fitted innovation distribution with the model's own standardized residuals and adds the uncertainty of the estimated parameters:
 

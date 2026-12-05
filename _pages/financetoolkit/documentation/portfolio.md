@@ -951,7 +951,7 @@ Calculate the turnover of the portfolio, the value traded as a share of the valu
 
 A turnover of 0.1 on a day means that a tenth of the portfolio's value was bought or sold.
 
-The formula is as follows, with Volume_k and Price_k the units and price of each of the K transactions of the day and Value_i the value of each of the N positions:
+The formula is as follows, with $$\text{Volume}_{k}$$ and $$\text{Price}_{k}$$ the units and price of each of the K transactions of the day and $$\text{Value}_{i}$$ the value of each of the N positions:
 
 $$
 \text{Traded Value}_{t} = \sum_{k=1}^{K} \left\lvert \text{Volume}_{k} \cdot \text{Price}_{k}\right\rvert
@@ -1053,7 +1053,7 @@ Which returns:
 ## get_gross_leverage
 Calculate the gross leverage of the portfolio, the value of its long and short positions together as a multiple of its net value.
 
-The formula is as follows, with Value_i the value of each of the N positions:
+The formula is as follows, with $$\text{Value}_{i}$$ the value of each of the N positions:
 
 $$
 \text{Gross Leverage} = \frac{\sum_{i=1}^{N} \left\lvert \text{Value}_{i}\right\rvert}{\sum_{i=1}^{N} \text{Value}_{i}}
@@ -1770,7 +1770,7 @@ Calculate the timing of the positions of the portfolio as López de Prado descri
 
 How often each position was flattened (sold to zero) or flipped (from long to short or back), the number of bets these end, and the average holding period of its units. A bet is a position held from the moment it opens until it is flattened or flipped, so the number of bets counts the independent positions taken in a ticker; a position still held ends a bet on the latest date. The average holding period weighs the time every unit was held by the units: each purchase moves the average entry time of the position towards its date, and each sale closes units held since that average entry time.
 
-The formula is as follows, with $$p_{t}$$ the position on date t, t the calendar days since the first date and Closed_t the units closed on date t:
+The formula is as follows, with $$p_{t}$$ the position on date t, t the calendar days since the first date and $$\text{Closed}_{t}$$ the units closed on date t:
 
 $$
 \text{Average Entry Time}_{t} = \frac{\text{Average Entry Time}_{t-1} \cdot \left\lvert p_{t-1}\right\rvert + t \cdot \left\lvert p_{t} - p_{t-1}\right\rvert}{\left\lvert p_{t}\right\rvert} \quad \text{if } (p_{t} - p_{t-1}) \cdot p_{t-1} \geq 0

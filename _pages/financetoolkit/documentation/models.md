@@ -1838,7 +1838,7 @@ Calculate the bankruptcy probability of Shumway's (2001) hazard model, which com
 
 The market variables are the company's size relative to the market, its excess return over the past year and the volatility of its returns that the market does not explain. Shumway estimated it as a discrete-time hazard model (a logit on every firm year), which uses every year a company is observed rather than one per company, and found that the market variables predict bankruptcy better than most accounting ratios.
 
-The model is Table 6 of the paper: Combined H is panel B (the combined model) and Market H panel A (the market model), and H in the probability is the score of the chosen model. NITA is the NI/TA and TLTA the TL/TA. EXRET is the return of the shares over the past twelve months, cumulated from the monthly returns Return_m, minus that of the S&P 500 total return index (Index Return_m), and Index Market Value is the total market value of the S&P 500. SIGMA is the standard deviation of the residuals $$e_{m}$$ of a regression of the twelve monthly returns of the shares on those of the S&P 500 (the standard error of the regression), a monthly figure.
+The model is Table 6 of the paper: Combined H is panel B (the combined model) and Market H panel A (the market model), and H in the probability is the score of the chosen model. NITA is the NI/TA and TLTA the TL/TA. EXRET is the return of the shares over the past twelve months, cumulated from the monthly returns $$\text{Return}_{m}$$, minus that of the S&P 500 total return index (Index $$\text{Return}_{m}$$), and Index Market Value is the total market value of the S&P 500. SIGMA is the standard deviation of the residuals $$e_{m}$$ of a regression of the twelve monthly returns of the shares on those of the S&P 500 (the standard error of the regression), a monthly figure.
 
 The formula is as follows:
 
@@ -3000,7 +3000,7 @@ $$
 \text{Piotroski Score} = \sum_{c=1}^{9} \text{Criteria}_{c}
 $$
 
-ROA is the Return on Assets. Every criterion is 1 when the condition of its line holds and 0 otherwise, and the Piotroski Score adds the nine criteria Criteria_c, so it runs from 0 to 9.
+ROA is the Return on Assets. Every criterion is 1 when the condition of its line holds and 0 otherwise, and the Piotroski Score adds the nine criteria $$\text{Criteria}_{c}$$, so it runs from 0 to 9.
 
 With `trailing`, the flows (net income, operating cash flow, revenue, cost of goods sold and common stock issued) are summed over the trailing periods, while the balance sheet items (total assets, long term debt, current assets and current liabilities) are taken at the end of each period.
 
