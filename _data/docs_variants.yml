@@ -1657,3 +1657,179 @@ technicals:
       | 2025-12-30 | 156.329 |      152.221 |       156.124 |      160.027 |
       | 2025-12-31 | 156.852 |      152.267 |       156.171 |      160.075 |
     block: Moving Average Envelope
+
+econometrics:
+  get_chow_test--quandt-andrews:
+    argument: 'method="quandt_andrews"'
+    block: Quandt-Andrews Test
+  get_ramsey_reset_test--rainbow:
+    argument: 'method="rainbow"'
+    block: Rainbow Test
+  get_ramsey_reset_test--harvey-collier:
+    argument: 'method="harvey_collier"'
+    block: Harvey-Collier Test
+  get_non_nested_test--encompassing:
+    argument: 'method="encompassing"'
+    block: Encompassing Test
+  get_non_nested_test--cox:
+    argument: 'method="cox"'
+    block: Cox Test
+  get_durbin_watson_test--breusch-godfrey:
+    argument: 'method="breusch_godfrey"'
+    block: Breusch-Godfrey Test
+  get_heteroskedasticity_test--white:
+    argument: 'method="white"'
+    block: White Test
+  get_heteroskedasticity_test--goldfeld-quandt:
+    argument: 'method="goldfeld_quandt"'
+    block: Goldfeld-Quandt Test
+  get_two_sample_t_test--mann-whitney:
+    argument: 'method="mann_whitney"'
+    block: Mann-Whitney U Test
+  get_two_sample_t_test--wilcoxon-signed-rank:
+    argument: 'method="wilcoxon_signed_rank"'
+    block: Wilcoxon Signed-Rank Test
+  get_two_sample_t_test--kolmogorov-smirnov:
+    argument: 'method="kolmogorov_smirnov"'
+    block: Kolmogorov-Smirnov Test
+  get_two_sample_t_test--levene:
+    argument: 'method="levene"'
+    block: Levene Test
+  get_two_sample_t_test--brown-forsythe:
+    argument: 'method="brown_forsythe"'
+    block: Brown-Forsythe Test
+  get_two_sample_t_test--bartlett:
+    argument: 'method="bartlett"'
+    block: Bartlett Test
+  get_spectral_density--welch:
+    argument: 'method="welch"'
+    block: Welch Method
+  get_entropy--approximate:
+    argument: 'method="approximate"'
+    block: Approximate Entropy
+  get_entropy--permutation:
+    argument: 'method="permutation"'
+    block: Permutation Entropy
+  get_entropy--spectral:
+    argument: 'method="spectral"'
+    block: Spectral Entropy
+  get_entropy--svd:
+    argument: 'method="svd"'
+    block: Singular Value Decomposition Entropy
+  get_entropy--shannon:
+    argument: 'method="shannon"'
+    block: Shannon Entropy
+  get_entropy--lempel-ziv:
+    argument: 'method="lempel_ziv"'
+    block: Lempel-Ziv Entropy
+  get_entropy--kontoyiannis:
+    argument: 'method="kontoyiannis"'
+    block: Kontoyiannis Entropy
+  get_entropy--share:
+    argument: 'method="share"'
+    block: Share Entropy
+  get_long_memory_test--local-whittle:
+    argument: 'method="local_whittle"'
+    block: Local Whittle Estimator
+  get_long_memory_test--modified-rescaled-range:
+    argument: 'method="modified_rescaled_range"'
+    block: Modified Rescaled Range Test
+  get_cointegrating_regression--fully-modified-ols:
+    argument: 'method="fully_modified_ols"'
+    block: Fully Modified OLS
+  get_cointegrating_regression--canonical-cointegrating-regression:
+    argument: 'method="canonical_cointegrating_regression"'
+    block: Canonical Cointegrating Regression
+  get_engle_granger_cointegration--phillips-ouliaris:
+    argument: 'method="phillips_ouliaris"'
+    block: Phillips-Ouliaris Test
+  get_engle_granger_cointegration--gregory-hansen:
+    argument: 'method="gregory_hansen"'
+    block: Gregory-Hansen Test
+  get_unit_root_test--phillips-perron:
+    argument: 'method="phillips_perron"'
+    block: Phillips-Perron Test
+  get_unit_root_test--zivot-andrews:
+    argument: 'method="zivot_andrews"'
+    block: Zivot-Andrews Test
+  get_unit_root_test--dickey-fuller-gls:
+    argument: 'method="dickey_fuller_gls"'
+    block: DF-GLS Test
+  get_unit_root_test--ers-point-optimal:
+    argument: 'method="ers_point_optimal"'
+    block: ERS Point Optimal Test
+  get_unit_root_test--ng-perron:
+    argument: 'method="ng_perron"'
+    block: Ng-Perron Test
+  get_binary_choice_regression--probit:
+    argument: 'method="probit"'
+    block: Probit Model
+  get_ols--huber:
+    argument: 'method="huber"'
+    block: Huber M-Estimator
+  get_ols--bisquare:
+    argument: 'method="bisquare"'
+    block: Tukey Bisquare M-Estimator
+  get_data_snooping_test--reality-check:
+    argument: 'method="reality_check"'
+    block: Reality Check
+  get_data_snooping_test--stepm:
+    argument: 'method="stepm"'
+    block: Stepwise Multiple Testing Procedure
+  get_directional_accuracy_test--anatolyev-gerko:
+    argument: 'method="anatolyev_gerko"'
+    block: Anatolyev-Gerko Test
+  get_forecast_error--mae:
+    argument: 'method="mae"'
+    block: Mean Absolute Error
+  get_seasonal_decomposition--mstl:
+    argument: 'method="mstl"'
+    block: Multiple Seasonal-Trend Decomposition Based on Loess
+  get_seasonal_decomposition--classical:
+    argument: 'method="classical"'
+    block: Classical Decomposition
+  get_exponential_smoothing_forecast--holt:
+    argument: 'method="holt"'
+    block: Holt Linear Trend Method
+  get_exponential_smoothing_forecast--damped:
+    argument: 'method="damped"'
+    block: Damped Trend Method
+  get_exponential_smoothing_forecast--holt-winters:
+    argument: 'method="holt_winters"'
+    block: Holt-Winters Method
+  get_exponential_smoothing_forecast--theta:
+    argument: 'method="theta"'
+    block: Theta Method
+  get_cusum_test--recursive:
+    argument: 'method="recursive"'
+    block: Recursive CUSUM Test
+  get_cusum_test--chu-stinchcombe-white:
+    argument: 'method="chu_stinchcombe_white"'
+    block: Chu-Stinchcombe-White Test
+  get_cusum_test--cusum-of-squares:
+    argument: 'method="cusum_of_squares"'
+    block: CUSUM of Squares Test
+  get_variance_ratio_test--chow-denning:
+    argument: 'method="chow_denning"'
+    block: Chow-Denning Test
+  get_variance_ratio_test--wright-rank:
+    argument: 'method="wright_rank"'
+    block: Wright Rank Test
+  get_variance_ratio_test--wright-rank-score:
+    argument: 'method="wright_rank_score"'
+    block: Wright Rank Score Test
+  get_variance_ratio_test--wright-sign:
+    argument: 'method="wright_sign"'
+    block: Wright Sign Test
+  get_ljung_box_test--box-pierce:
+    argument: 'method="box_pierce"'
+    block: Box-Pierce Test
+  get_normality_test--anderson-darling:
+    argument: 'method="anderson_darling"'
+    block: Anderson-Darling Test
+  get_normality_test--lilliefors:
+    argument: 'method="lilliefors"'
+    block: Lilliefors Test
+  get_normality_test--dagostino-pearson:
+    argument: 'method="dagostino_pearson"'
+    block: D'Agostino-Pearson Test

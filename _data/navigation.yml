@@ -2461,8 +2461,26 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_kpss_test
       - title: Variance Ratio Test
         url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test
+      - title: "Chow-Denning Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--chow-denning
+      - title: "Wright Rank Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--wright-rank
+      - title: "Wright Rank Score Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--wright-rank-score
+      - title: "Wright Sign Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--wright-sign
       - title: "Unit Root Test"
         url: /projects/financetoolkit/docs/econometrics#get_unit_root_test
+      - title: "Phillips-Perron Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--phillips-perron
+      - title: "Zivot-Andrews Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--zivot-andrews
+      - title: "DF-GLS Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--dickey-fuller-gls
+      - title: "ERS Point Optimal Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--ers-point-optimal
+      - title: "Ng-Perron Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--ng-perron
       - title: "Fractional Difference"
         url: /projects/financetoolkit/docs/econometrics#get_fractional_difference
       - title: "Minimum Fractional Difference"
@@ -2475,14 +2493,26 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_chow_dickey_fuller_test
       - title: "Long Memory Test"
         url: /projects/financetoolkit/docs/econometrics#get_long_memory_test
+      - title: "Local Whittle Estimator"
+        url: /projects/financetoolkit/docs/econometrics#get_long_memory_test--local-whittle
+      - title: "Modified Rescaled Range Test"
+        url: /projects/financetoolkit/docs/econometrics#get_long_memory_test--modified-rescaled-range
   - title: Cointegration & Causality
     children:
       - title: Engle-Granger Cointegration
         url: /projects/financetoolkit/docs/econometrics#get_engle_granger_cointegration
+      - title: "Phillips-Ouliaris Test"
+        url: /projects/financetoolkit/docs/econometrics#get_engle_granger_cointegration--phillips-ouliaris
+      - title: "Gregory-Hansen Test"
+        url: /projects/financetoolkit/docs/econometrics#get_engle_granger_cointegration--gregory-hansen
       - title: Johansen Cointegration
         url: /projects/financetoolkit/docs/econometrics#get_johansen_cointegration
       - title: "Cointegrating Regression"
         url: /projects/financetoolkit/docs/econometrics#get_cointegrating_regression
+      - title: "Fully Modified OLS"
+        url: /projects/financetoolkit/docs/econometrics#get_cointegrating_regression--fully-modified-ols
+      - title: "Canonical Cointegrating Regression"
+        url: /projects/financetoolkit/docs/econometrics#get_cointegrating_regression--canonical-cointegrating-regression
       - title: "ARDL Bounds Test"
         url: /projects/financetoolkit/docs/econometrics#get_ardl_bounds_test
       - title: "Johansen Restriction Test"
@@ -2501,6 +2531,10 @@ financetoolkit-docs-econometrics:
     children:
       - title: Ordinary Least Squares (OLS)
         url: /projects/financetoolkit/docs/econometrics#get_ols
+      - title: "Huber M-Estimator"
+        url: /projects/financetoolkit/docs/econometrics#get_ols--huber
+      - title: "Tukey Bisquare M-Estimator"
+        url: /projects/financetoolkit/docs/econometrics#get_ols--bisquare
       - title: Weighted Least Squares (WLS)
         url: /projects/financetoolkit/docs/econometrics#get_wls
       - title: Generalised Least Squares (GLS)
@@ -2513,6 +2547,8 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_time_varying_beta
       - title: "Binary Choice Regression"
         url: /projects/financetoolkit/docs/econometrics#get_binary_choice_regression
+      - title: "Probit Model"
+        url: /projects/financetoolkit/docs/econometrics#get_binary_choice_regression--probit
   - title: Panel Data
     children:
       - title: Fixed Effects
@@ -2541,18 +2577,38 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_jarque_bera_test
       - title: "Normality Test"
         url: /projects/financetoolkit/docs/econometrics#get_normality_test
+      - title: "Anderson-Darling Test"
+        url: /projects/financetoolkit/docs/econometrics#get_normality_test--anderson-darling
+      - title: "Lilliefors Test"
+        url: /projects/financetoolkit/docs/econometrics#get_normality_test--lilliefors
+      - title: "D'Agostino-Pearson Test"
+        url: /projects/financetoolkit/docs/econometrics#get_normality_test--dagostino-pearson
       - title: "Runs Test"
         url: /projects/financetoolkit/docs/econometrics#get_runs_test
       - title: "BDS Test"
         url: /projects/financetoolkit/docs/econometrics#get_bds_test
       - title: Ljung-Box Test
         url: /projects/financetoolkit/docs/econometrics#get_ljung_box_test
+      - title: "Box-Pierce Test"
+        url: /projects/financetoolkit/docs/econometrics#get_ljung_box_test--box-pierce
       - title: CUSUM Test
         url: /projects/financetoolkit/docs/econometrics#get_cusum_test
+      - title: "Recursive CUSUM Test"
+        url: /projects/financetoolkit/docs/econometrics#get_cusum_test--recursive
+      - title: "Chu-Stinchcombe-White Test"
+        url: /projects/financetoolkit/docs/econometrics#get_cusum_test--chu-stinchcombe-white
+      - title: "CUSUM of Squares Test"
+        url: /projects/financetoolkit/docs/econometrics#get_cusum_test--cusum-of-squares
       - title: Durbin-Watson Test
         url: /projects/financetoolkit/docs/econometrics#get_durbin_watson_test
+      - title: "Breusch-Godfrey Test"
+        url: /projects/financetoolkit/docs/econometrics#get_durbin_watson_test--breusch-godfrey
       - title: "Non-Nested Test"
         url: /projects/financetoolkit/docs/econometrics#get_non_nested_test
+      - title: "Encompassing Test"
+        url: /projects/financetoolkit/docs/econometrics#get_non_nested_test--encompassing
+      - title: "Cox Test"
+        url: /projects/financetoolkit/docs/econometrics#get_non_nested_test--cox
       - title: Variance Inflation Factor (VIF)
         url: /projects/financetoolkit/docs/econometrics#get_vif
       - title: "Sign Bias Test"
@@ -2565,18 +2621,40 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_gmm_moment_test
       - title: "Heteroskedasticity Test"
         url: /projects/financetoolkit/docs/econometrics#get_heteroskedasticity_test
+      - title: "White Test"
+        url: /projects/financetoolkit/docs/econometrics#get_heteroskedasticity_test--white
+      - title: "Goldfeld-Quandt Test"
+        url: /projects/financetoolkit/docs/econometrics#get_heteroskedasticity_test--goldfeld-quandt
   - title: Specification Tests
     children:
       - title: Ramsey RESET Test
         url: /projects/financetoolkit/docs/econometrics#get_ramsey_reset_test
+      - title: "Rainbow Test"
+        url: /projects/financetoolkit/docs/econometrics#get_ramsey_reset_test--rainbow
+      - title: "Harvey-Collier Test"
+        url: /projects/financetoolkit/docs/econometrics#get_ramsey_reset_test--harvey-collier
       - title: Chow Test
         url: /projects/financetoolkit/docs/econometrics#get_chow_test
+      - title: "Quandt-Andrews Test"
+        url: /projects/financetoolkit/docs/econometrics#get_chow_test--quandt-andrews
       - title: Hausman-Wu Test
         url: /projects/financetoolkit/docs/econometrics#get_hausman_wu_test
   - title: Hypothesis Tests
     children:
       - title: Two-Sample t-Test
         url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test
+      - title: "Mann-Whitney U Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--mann-whitney
+      - title: "Wilcoxon Signed-Rank Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--wilcoxon-signed-rank
+      - title: "Kolmogorov-Smirnov Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--kolmogorov-smirnov
+      - title: "Levene Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--levene
+      - title: "Brown-Forsythe Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--brown-forsythe
+      - title: "Bartlett Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--bartlett
       - title: F-Test
         url: /projects/financetoolkit/docs/econometrics#get_f_test
       - title: Likelihood Ratio Test
@@ -2603,12 +2681,30 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_standard_error
       - title: "Entropy"
         url: /projects/financetoolkit/docs/econometrics#get_entropy
+      - title: "Approximate Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--approximate
+      - title: "Permutation Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--permutation
+      - title: "Spectral Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--spectral
+      - title: "Singular Value Decomposition Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--svd
+      - title: "Shannon Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--shannon
+      - title: "Lempel-Ziv Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--lempel-ziv
+      - title: "Kontoyiannis Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--kontoyiannis
+      - title: "Share Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--share
       - title: "Lempel-Ziv Complexity"
         url: /projects/financetoolkit/docs/econometrics#get_lempel_ziv_complexity
       - title: "Hjorth Parameters"
         url: /projects/financetoolkit/docs/econometrics#get_hjorth_parameters
       - title: "Spectral Density"
         url: /projects/financetoolkit/docs/econometrics#get_spectral_density
+      - title: "Welch Method"
+        url: /projects/financetoolkit/docs/econometrics#get_spectral_density--welch
       - title: "Coherence"
         url: /projects/financetoolkit/docs/econometrics#get_coherence
   - title: Time Series Forecasting
@@ -2617,8 +2713,20 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_arima_forecast
       - title: "Exponential Smoothing Forecast"
         url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast
+      - title: "Holt Linear Trend Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--holt
+      - title: "Damped Trend Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--damped
+      - title: "Holt-Winters Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--holt-winters
+      - title: "Theta Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--theta
       - title: "Seasonal Decomposition"
         url: /projects/financetoolkit/docs/econometrics#get_seasonal_decomposition
+      - title: "Multiple Seasonal-Trend Decomposition Based on Loess"
+        url: /projects/financetoolkit/docs/econometrics#get_seasonal_decomposition--mstl
+      - title: "Classical Decomposition"
+        url: /projects/financetoolkit/docs/econometrics#get_seasonal_decomposition--classical
       - title: VAR Forecast
         url: /projects/financetoolkit/docs/econometrics#get_var_forecast
       - title: "VAR Lag Order Selection"
@@ -2649,16 +2757,24 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_local_projections
       - title: "Forecast Error"
         url: /projects/financetoolkit/docs/econometrics#get_forecast_error
+      - title: "Mean Absolute Error"
+        url: /projects/financetoolkit/docs/econometrics#get_forecast_error--mae
       - title: "Berkowitz Test"
         url: /projects/financetoolkit/docs/econometrics#get_berkowitz_test
       - title: "Hong-Li Test"
         url: /projects/financetoolkit/docs/econometrics#get_hong_li_test
       - title: "Directional Accuracy Test"
         url: /projects/financetoolkit/docs/econometrics#get_directional_accuracy_test
+      - title: "Anatolyev-Gerko Test"
+        url: /projects/financetoolkit/docs/econometrics#get_directional_accuracy_test--anatolyev-gerko
       - title: "Model Confidence Set"
         url: /projects/financetoolkit/docs/econometrics#get_model_confidence_set
       - title: "Data Snooping Test"
         url: /projects/financetoolkit/docs/econometrics#get_data_snooping_test
+      - title: "Reality Check"
+        url: /projects/financetoolkit/docs/econometrics#get_data_snooping_test--reality-check
+      - title: "Stepwise Multiple Testing Procedure"
+        url: /projects/financetoolkit/docs/econometrics#get_data_snooping_test--stepm
   - title: Event Study
     children:
       - title: Event Study
