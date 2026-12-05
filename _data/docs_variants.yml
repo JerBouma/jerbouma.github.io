@@ -3007,3 +3007,56 @@ models:
       | Credit Spread          |  0.0148      |  0.0688      |  0.0527      |  0.0942      |  0.0552      |
       | Probability of Default |  0.0291      |  0.1239      |  0.0958      |  0.1587      |  0.0995      |
     block: CreditGrades Model
+
+options:
+  get_volatility_surface--ssvi:
+    argument: 'method="ssvi"'
+    block: Surface SVI Parametrization
+  get_volatility_surface--sabr:
+    argument: 'method="sabr"'
+    block: SABR Model
+  get_asian_option--turnbull-wakeman:
+    argument: 'method="turnbull_wakeman"'
+    block: Turnbull-Wakeman Approximation
+  get_asian_option--curran:
+    argument: 'method="curran"'
+    block: Curran Approximation
+  get_asian_option--monte-carlo:
+    argument: 'method="monte_carlo"'
+    block: Monte Carlo Simulation
+  get_american_option--barone-adesi-whaley:
+    argument: 'method="barone_adesi_whaley"'
+    block: Barone-Adesi-Whaley Approximation
+  get_american_option--ju-zhong:
+    argument: 'method="ju_zhong"'
+    block: Ju-Zhong Approximation
+  get_american_option--qd-fixed-point:
+    argument: 'method="qd_fixed_point"'
+    block: QD Fixed Point Method
+  get_american_option--finite-difference:
+    argument: 'method="finite_difference"'
+    block: Finite Difference Method
+  get_american_option--bjerksund-stensland:
+    argument: 'method="bjerksund_stensland"'
+    block: Bjerksund-Stensland 2002 Approximation
+  get_american_option--bjerksund-stensland-1993:
+    argument: 'method="bjerksund_stensland_1993"'
+    block: Bjerksund-Stensland 1993 Approximation
+  get_binomial_model--jarrow-rudd:
+    argument: 'method="jarrow_rudd"'
+    block: Jarrow-Rudd Tree
+  get_binomial_model--tian:
+    argument: 'method="tian"'
+    block: Tian Tree
+  get_binomial_model--trigeorgis:
+    argument: 'method="trigeorgis"'
+    block: Trigeorgis Tree
+  get_binomial_model--leisen-reimer:
+    argument: 'method="leisen_reimer"'
+    block: Leisen-Reimer Tree
+  get_binomial_model--exact-inversion:
+    argument: 'method="exact_inversion"'
+    block: Exact Inversion Tree
+  get_spread_option--kirk:
+    argument: 'method="kirk"'
+    block: Kirk Approximation

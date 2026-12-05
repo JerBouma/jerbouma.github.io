@@ -3879,11 +3879,11 @@ Which returns:
 ## get_spread_option
 Calculate the price of a European spread option of each ticker over a second asset (the benchmark by default): what an option on how much the ticker gains over the second asset is worth, with the closed-form approximation of Bjerksund and Stensland (2011) or of Kirk (1995).
 
-The option is on one share of the ticker less the units of the second asset worth the same today, so the spread starts at 0 and the call pays max(S1 - S2 - K, 0) at expiration, where S1 - S2 is what the ticker gained over the second asset per share. The strikes run from the strike price range below to the strike price range above a spread of 0, as a share of the ticker's price.
+A spread option pays the difference between two prices less a strike: a call pays max(S1 - S2 - K, 0) at expiration and a put max(K - S1 + S2, 0). Spread options trade on the crack spread between crude oil and its products, the spark spread between power and gas and the calendar spread between futures of two maturities, and on two stocks they price the right to the outperformance of one over the other. The difference of two lognormal prices is not lognormal and can be negative, so a spread option has no exact closed-form price, except at a strike of zero, where it is the option to exchange one asset for the other that Margrabe priced exactly (get_exchange_option). The approximations work on the forward prices of the two assets and are exact at that strike of zero.
 
-The spread of two lognormal prices has no closed-form distribution. Kirk takes F2 + K as one lognormal price, and Bjerksund and Stensland exercise where F1 exceeds a boundary fitted to the exercise region, which gives a lower bound that is closer to the exact price. At a strike of 0 both are Margrabe's exact exchange option (get_exchange_option).
+The Kirk Approximation (Kirk, 1995) treats the second asset's forward price plus the strike as the price of one lognormal asset, which turns the spread option into an option to exchange that asset for the first and prices it with Margrabe's formula. It is the simplest closed form for a spread option.
 
-With $$S_{2} = S_{1}$$ today and $$b = F_{2} / (F_{2} + K)$$, the formula is as follows:
+The formula for the Kirk Approximation starts from the forward prices $$F_{1}$$ and $$F_{2}$$ of the two assets, with $$S_{1}$$ and $$S_{2}$$ their prices today, r the continuously compounded risk free rate, $$q_{1}$$ and $$q_{2}$$ their continuously compounded dividend yields and T the time to expiration in years:
 
 $$
 F_{1} = S_{1} \cdot \exp\left((r - q_{1}) \cdot T\right)
@@ -3893,21 +3893,59 @@ $$
 F_{2} = S_{2} \cdot \exp\left((r - q_{2}) \cdot T\right)
 $$
 
+The volatility $$\sigma_{K}$$ of the ratio of $$F_{1}$$ to $$F_{2} + K$$, with K the strike price, combines the volatilities $$\sigma_{1}$$ and sigma_2 of the two assets and the correlation rho of their returns, with the second volatility weighted by the share b of $$F_{2}$$ in $$F_{2} + K$$:
+
+$$
+b = \frac{F_{2}}{F_{2} + K}
+$$
+
 $$
 \sigma_{K}^{2} = \sigma_{1}^{2} - 2 \cdot \rho \cdot \sigma_{1} \cdot \sigma_{2} \cdot b + \sigma_{2}^{2} \cdot b^{2}
 $$
 
-$$
-\text{Kirk Call} = \exp\left(-r \cdot T\right) \cdot \left(F_{1} \cdot N(d_{1}) - (F_{2} + K) \cdot N\left(d_{1} - \sigma_{K} \cdot \sqrt{T}\right)\right)
-$$
+The call is the exchange option of the first asset for $$F_{2} + K$$, with N the standard normal cumulative distribution function, and the put follows from put-call parity:
 
 $$
 d_{1} = \frac{\ln\left(\frac{F_{1}}{F_{2} + K}\right) + \frac{\sigma_{K}^{2} \cdot T}{2}}{\sigma_{K} \cdot \sqrt{T}}
 $$
 
 $$
-\text{Bjerksund Stensland Call} = \exp\left(-r \cdot T\right) \cdot (F_{1} \cdot N(e_{1}) - F_{2} \cdot N(e_{2}) - K \cdot N(e_{3}))
+d_{2} = d_{1} - \sigma_{K} \cdot \sqrt{T}
 $$
+
+$$
+\text{Call} = \exp\left(-r \cdot T\right) \cdot (F_{1} \cdot N(d_{1}) - (F_{2} + K) \cdot N(d_{2}))
+$$
+
+$$
+\text{Put} = \text{Call} - \exp\left(-r \cdot T\right) \cdot (F_{1} - F_{2} - K)
+$$
+
+At a strike of zero b is 1 and the price is Margrabe's exact value. The further the strike lies from zero, the less $$F_{2} + K$$ behaves like a lognormal price and the larger the error, which becomes large as $$F_{2} + K$$ approaches zero (a strike near minus the second asset's forward price): there the put can be worth several tenths where the exact value is close to zero.
+
+The Bjerksund-Stensland Approximation (Bjerksund and Stensland, 2014) values the spread option as the strategy that exercises when the first asset's forward price at expiration exceeds a boundary in the second asset's forward price, a boundary fitted to the exact exercise region. As that strategy is a feasible one, the price is a lower bound of the exact value, and it lies closer to the exact value than the Kirk Approximation.
+
+The formula for the Bjerksund-Stensland Approximation starts from the forward prices $$F_{1}$$ and $$F_{2}$$ of the two assets, with $$S_{1}$$ and $$S_{2}$$ their prices today, r the continuously compounded risk free rate, $$q_{1}$$ and $$q_{2}$$ their continuously compounded dividend yields and T the time to expiration in years:
+
+$$
+F_{1} = S_{1} \cdot \exp\left((r - q_{1}) \cdot T\right)
+$$
+
+$$
+F_{2} = S_{2} \cdot \exp\left((r - q_{2}) \cdot T\right)
+$$
+
+The volatility $$\sigma_{K}$$ combines the volatilities $$\sigma_{1}$$ and sigma_2 of the two assets and the correlation rho of their returns, with the second volatility weighted by the share b of $$F_{2}$$ in $$F_{2} + K$$, with K the strike price:
+
+$$
+b = \frac{F_{2}}{F_{2} + K}
+$$
+
+$$
+\sigma_{K}^{2} = \sigma_{1}^{2} - 2 \cdot \rho \cdot \sigma_{1} \cdot \sigma_{2} \cdot b + \sigma_{2}^{2} \cdot b^{2}
+$$
+
+The call then has one term for each part of the payoff, the first asset, the second asset and the strike, each with its own probability under the fitted exercise boundary, with N the standard normal cumulative distribution function, and the put follows from put-call parity:
 
 $$
 e_{1} = \frac{\ln\left(\frac{F_{1}}{F_{2} + K}\right) + \left(\frac{\sigma_{1}^{2}}{2} - b \cdot \rho \cdot \sigma_{1} \cdot \sigma_{2} + \frac{b^{2} \cdot \sigma_{2}^{2}}{2}\right) \cdot T}{\sigma_{K} \cdot \sqrt{T}}
@@ -3922,21 +3960,27 @@ e_{3} = \frac{\ln\left(\frac{F_{1}}{F_{2} + K}\right) + \left(-\frac{\sigma_{1}^
 $$
 
 $$
+\text{Call} = \exp\left(-r \cdot T\right) \cdot (F_{1} \cdot N(e_{1}) - F_{2} \cdot N(e_{2}) - K \cdot N(e_{3}))
+$$
+
+$$
 \text{Put} = \text{Call} - \exp\left(-r \cdot T\right) \cdot (F_{1} - F_{2} - K)
 $$
 
-Where S1 is the ticker's price (the traded close on the pricing date), K the strike price, r the continuously compounded risk-free rate, q1 and q2 the dividend yields (ln(1 + dividend yield), continuously compounded), $$\sigma_{1}$$ and $$\sigma_{2}$$ the annualized volatilities (the standard deviation of the daily returns over the trailing 252 trading days of each times √252), $$\rho$$ the correlation of the daily returns of the two over the trailing 252 days on which both traded, T the time to expiration in years (days / 365) and N the cumulative standard normal distribution.
+At a strike of zero the price is Margrabe's exact value. Both approximations take $$F_{2} + K$$ as a lognormal price and lose accuracy as it approaches zero, but the Bjerksund-Stensland Approximation stays close to the exact value there, where the Kirk Approximation can overprice the put by several tenths.
 
-Spread options on prices, strikes and correlations of your own (such as a crack or a calendar spread of futures), are priced by the model function financetoolkit.options.multiasset.multi_asset_model.get_spread_option.
+**Also known as:**
 
-See: Kirk, E. (1995), "Correlation in the Energy Markets", in Managing Energy Price Risk, Risk Publications, 71-78; Bjerksund, P. & Stensland, G. (2014), "Closed Form Spread Option Valuation", Quantitative Finance, 14(10), 1785-1794; Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., chapter 5.
-
-**Also known as:** spread option, relative performance option, Kirk's approximation.
+- Bjerksund-Stensland Approximation: spread option, relative performance option, closed form spread option
+- Kirk Approximation: Kirk's approximation, Kirk's formula, crack spread option, spark spread option
 
 **References:**
 
-- library | Referenced against QuantLib's [BjerksundStenslandSpreadEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_bjerksund_stensland_spread_engine.html){:target="_blank"}
-- library | Referenced against QuantLib's [KirkEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_kirk_engine.html){:target="_blank"}
+- paper | Kirk Approximation: Kirk, E. (1995). "Correlation in the Energy Markets." In Managing Energy Price Risk, Risk Publications, 71-78.
+- paper | Bjerksund-Stensland Approximation: Bjerksund, P. and Stensland, G. (2014). "Closed Form Spread Option Valuation." Quantitative Finance, 14(10), 1785-1794.
+- paper | Kirk Approximation, Bjerksund-Stensland Approximation: Haug, E.G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, chapter 5.
+- library | Referenced against QuantLib's [BjerksundStenslandSpreadEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_bjerksund_stensland_spread_engine.html){:target="_blank"} (Bjerksund-Stensland Approximation)
+- library | Referenced against QuantLib's [KirkEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_kirk_engine.html){:target="_blank"} (Kirk Approximation)
 
 **Args:**
 
@@ -3947,8 +3991,8 @@ Defaults to None, which uses the last date of the historical data.
 - <u>second_ticker (str &#124; None, optional):</u> The second asset, "Benchmark" or one of the tickers (which is
 then left out of the rows). Defaults to None, which uses the benchmark.
 - <u>put_option (bool, optional):</u> Whether the option is a put. Defaults to False.
-- <u>method (str, optional):</u> The approximation. Options are: "bjerksund_stensland" (Bjerksund and Stensland,
-2011, the more accurate), "kirk" (Kirk, 1995). Defaults to "bjerksund_stensland".
+- <u>method (str, optional):</u> The approximation. Options are: "bjerksund_stensland" (Bjerksund-Stensland
+Approximation, the more accurate), "kirk" (Kirk Approximation). Defaults to "bjerksund_stensland".
 - <u>strike_price_range (float):</u> The range of the strike prices around a spread of 0, as a share of the
 ticker's price, at most 0.5 (both approximations take the second asset's forward price plus the strike
 as a lognormal price, which lower strikes bring close to zero). Defaults to 0.25, which gives strikes from -25 to 25 for a price of 100.
@@ -3979,6 +4023,22 @@ index and the expiration dates as the columns.
 InvalidArgumentError: If strike_price_range is not between 0 and 0.5, strike_step_size is not above 0 or
 the method is not one of the two.
 ValueError: If the second asset is not in the historical data.
+
+**Notes:**
+
+- The option is on one share of the ticker less the units of the second asset worth the same today, so
+$$S_{2} = S_{1}$$, the spread starts at 0 and $$S_{1} - S_{2}$$ at expiration is what the ticker gained over the second asset
+per share. The strikes run from the strike price range below to the strike price range above a spread of 0,
+as a share of the ticker's price.
+- $$S_{1}$$ is the ticker's traded close on the pricing date, r the Toolkit's risk free rate converted to continuous
+compounding, $$q_{1}$$ and $$q_{2}$$ the dividend yields as ln(1 + dividend yield), $$\sigma_{1}$$ and sigma_2 the standard
+deviations of the daily returns over the trailing 252 trading days times sqrt(252), rho the correlation of
+the daily returns over the trailing 252 days on which both traded and T the days to expiration divided by
+365.
+- The Bjerksund-Stensland Approximation follows the 2014 article, which was a working paper from 2006 and
+revised in 2011.
+- Spread options on prices, strikes and correlations of your own (such as a crack or a calendar spread of
+futures) are priced by the model function financetoolkit.options.multiasset.multi_asset_model.get_spread_option.
 
 **As an example:**
 
@@ -4169,21 +4229,41 @@ Which returns:
 ## get_binomial_model
 Calculate the Binomial Option Pricing Model: what European and American calls and puts on each ticker are worth at every node of a binomial tree of stock prices, from the payoffs at expiration back to today.
 
-It creates a binomial tree of price paths for the underlying asset and works backwards through the tree to determine the price of the option at each node.
+A binomial tree divides the time to expiration into n steps of equal length and lets the stock price move up by a factor u or down by a factor d in every step, so that after n steps it can end at n + 1 prices. Under the risk-neutral probability p of an up move, the stock earns the risk free rate less its dividend yield on average, and an option is valued backwards from its payoffs at expiration: at every node it is worth the discounted expected value of the two nodes that follow, and an American option at least what exercising it there pays. As the number of steps grows, the prices at expiration approach the lognormal distribution of the Black-Scholes model and the price of a European option converges to its Black-Scholes price. The tree is the standard way to value early exercise, as an American option has no closed-form price. Trees differ in how they choose u, d and p, which sets how fast and how smoothly the price converges as the number of steps grows.
 
-The tree of Cox, Ross and Rubinstein (1979) is the default. The variants choose the up and down movements and the probability differently, which changes how fast and how smoothly the price converges as the number of time steps grows:
+Every tree prices the option in the same way. After j up moves and n - j down moves, the stock price S today has become $$S_{j}$$, where a call with strike price K pays its value above the strike and a put its value below:
 
-- Jarrow-Rudd: equal probabilities of 1/2, with the moves centred on the drift.
-- Tian: matches the first three moments of the lognormal distribution in each step.
-- Trigeorgis: equal steps in the logarithm of the price with the drift in the probability, a tree that keeps its probability between 0 and 1 longer than Cox-Ross-Rubinstein.
-- Leisen-Reimer: centred on the strike so the price converges smoothly at a rate of $$1 / n^{2}$$ instead of oscillating at 1 / n, with the probabilities from the Peizer-Pratt inversion of the normal distribution.
-- Exact inversion: the Leisen-Reimer tree with the exact inverse of the binomial distribution, of which Joshi (2010) takes a fourth order expansion. It prices a European option at its Black-Scholes value at every number of steps and converges fastest for American options.
+$$
+S_{j} = S \cdot u^{j} \cdot d^{n - j}
+$$
 
-The Leisen-Reimer and exact inversion trees need an odd number of time steps; an even number is raised by one (the default of 10 becomes 11).
+$$
+\text{Call Payoff} = \max\left(S_{j} - K, 0\right)
+$$
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
+$$
+\text{Put Payoff} = \max\left(K - S_{j}, 0\right)
+$$
 
-The formula for the Cox-Ross-Rubinstein tree (the default) is as follows:
+Every node before expiration is worth the discounted expected value of the node after an up move, $$V_{u}$$, and after a down move, $$V_{d}$$, with r the continuously compounded risk free rate, Delta t the length of a step and V_European the value of holding the option; an American option is worth the larger of that value and its exercise value at the node, with $$S_{i}$$ the stock price at the node:
+
+$$
+V_{\text{European}} = \exp\left(-r \cdot \Delta t\right) \cdot (p \cdot V_{u} + (1 - p) \cdot V_{d})
+$$
+
+$$
+\text{American Call} = \max\left(S_{i} - K, V_{\text{European}}\right)
+$$
+
+$$
+\text{American Put} = \max\left(K - S_{i}, V_{\text{European}}\right)
+$$
+
+Without dividends and at a non-negative rate, an American call is never exercised early and is worth as much as the European call.
+
+The Cox-Ross-Rubinstein Tree (Cox, Ross and Rubinstein, 1979) is the original binomial option pricing model. Its up and down moves are each other's inverse, so the tree recombines symmetrically around today's price in the logarithm, and their size matches the volatility of the stock over a step; the probability then makes the expected stock price grow at the risk free rate less the dividend yield.
+
+The formula for the Cox-Ross-Rubinstein Tree splits the time to expiration T in years into n steps of length Delta t and sets the up move u and the down move d from the annualized volatility sigma:
 
 $$
 \Delta t = \frac{T}{n}
@@ -4197,11 +4277,27 @@ $$
 d = \frac{1}{u}
 $$
 
+The risk-neutral probability p of an up move makes the expected stock price grow at the continuously compounded risk free rate r less the continuously compounded dividend yield q:
+
 $$
 p = \frac{\exp\left((r - q) \cdot \Delta t\right) - d}{u - d}
 $$
 
-The formula for the Jarrow-Rudd tree is as follows:
+The price converges to the Black-Scholes price at a rate of 1 / n, but not smoothly: it oscillates as the strike falls at a different place between two nodes from one number of steps to the next (Leisen and Reimer, 1996). With few steps and a volatility that is low against r - q, exp((r - q) * Delta t) can exceed u and put p above 1, which leaves the tree without a valid probability.
+
+The Jarrow-Rudd Tree (Jarrow and Rudd, 1983) gives the up and down move equal probabilities of one half and centres both moves on the drift of the logarithm of the stock price, so that every step matches the mean and the variance of the log price.
+
+The formula for the Jarrow-Rudd Tree splits the time to expiration T in years into n steps of length Delta t and takes the drift nu of the log stock price from the continuously compounded risk free rate r, the continuously compounded dividend yield q and the annualized volatility sigma:
+
+$$
+\Delta t = \frac{T}{n}
+$$
+
+$$
+\nu = r - q - \frac{\sigma^{2}}{2}
+$$
+
+The up move u and the down move d lie one standard deviation of the log price above and below that drift, and the probability p of an up move is one half:
 
 $$
 u = \exp\left(\nu \cdot \Delta t + \sigma \cdot \sqrt{\Delta t}\right)
@@ -4215,11 +4311,21 @@ $$
 p = \frac{1}{2}
 $$
 
-The formula for the Tian tree is as follows:
+Its probability can never leave the range of 0 to 1, but in a single step the expected stock price grows at r - q only approximately, and exactly in the limit of small steps. It converges at the same rate of 1 / n as the Cox-Ross-Rubinstein Tree, with the same oscillations.
+
+The Tian Tree (Tian, 1993) chooses the up move, the down move and the probability so that every step matches the first three moments of the lognormal distribution of the stock price, where the Cox-Ross-Rubinstein Tree matches two. Matching the third moment brings the distribution of the prices at expiration closer to the lognormal one when the tree has few steps.
+
+The formula for the Tian Tree splits the time to expiration T in years into n steps of length Delta t and takes the variance factor v of a step from the annualized volatility sigma:
+
+$$
+\Delta t = \frac{T}{n}
+$$
 
 $$
 v = \exp\left(\sigma^{2} \cdot \Delta t\right)
 $$
+
+The up move u and the down move d grow with the carry, the continuously compounded risk free rate r less the continuously compounded dividend yield q, and the probability p of an up move makes the expected stock price grow at that carry:
 
 $$
 u = \frac{\exp\left((r - q) \cdot \Delta t\right) \cdot v}{2} \cdot \left(v + 1 + \sqrt{v^{2} + 2 \cdot v - 3}\right)
@@ -4233,7 +4339,21 @@ $$
 p = \frac{\exp\left((r - q) \cdot \Delta t\right) - d}{u - d}
 $$
 
-The formula for the Trigeorgis tree is as follows:
+As u * d is not 1, the middle of the tree drifts away from today's price. Its price converges at a rate of 1 / n and still oscillates as the number of steps changes.
+
+The Trigeorgis Tree (Trigeorgis, 1991) works in the logarithm of the stock price: it takes equal up and down steps in the log price, sized to match the mean and the variance of the log price over a step, and puts the drift into the probability rather than into the moves.
+
+The formula for the Trigeorgis Tree splits the time to expiration T in years into n steps of length Delta t and takes the drift nu of the log stock price from the continuously compounded risk free rate r, the continuously compounded dividend yield q and the annualized volatility sigma:
+
+$$
+\Delta t = \frac{T}{n}
+$$
+
+$$
+\nu = r - q - \frac{\sigma^{2}}{2}
+$$
+
+The step Delta x in the log price matches the second moment of the change in the log price, the up move u and the down move d are its exponential and the inverse of that, and the probability p of an up move sets the mean change in the log price to nu * Delta t:
 
 $$
 \Delta x = \sqrt{\sigma^{2} \cdot \Delta t + \nu^{2} \cdot \Delta t^{2}}
@@ -4251,7 +4371,31 @@ $$
 p = \frac{1}{2} + \frac{\nu \cdot \Delta t}{2 \cdot \Delta x}
 $$
 
-The formula for the Leisen-Reimer and exact inversion trees is as follows:
+As Delta x is never smaller than the absolute value of nu * Delta t, the probability stays between 0 and 1 for every number of steps, where that of the Cox-Ross-Rubinstein Tree can leave that range with few steps and a low volatility. It converges at a rate of 1 / n, with oscillations.
+
+The Leisen-Reimer Tree (Leisen and Reimer, 1996) centres the tree on the strike: it chooses the probabilities so that the chance of ending above the strike in the tree matches the normal probability of the Black-Scholes model, using the Peizer-Pratt inversion of the binomial distribution. That removes the oscillation of the other trees: the price of a European option converges smoothly at a rate of $$1 / n^{2}$$ instead of 1 / n.
+
+The formula for the Leisen-Reimer Tree starts from the terms $$d_{1}$$ and $$d_{2}$$ of the Black-Scholes model, with S the stock price, K the strike price, r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years:
+
+$$
+d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot T}{\sigma \cdot \sqrt{T}}
+$$
+
+$$
+d_{2} = d_{1} - \sigma \cdot \sqrt{T}
+$$
+
+The Peizer-Pratt inversion h turns a standard normal value z into the probability of an up move for which a tree of n steps, n odd, ends above its middle with about the standard normal probability N(z), with w an intermediate term:
+
+$$
+w = \left(\frac{z}{n + \frac{1}{3} + \frac{0.1}{n + 1}}\right)^{2} \cdot \left(n + \frac{1}{6}\right)
+$$
+
+$$
+h(z) = \frac{1}{2} + \frac{\operatorname{sign}\left(z\right)}{2} \cdot \sqrt{1 - \exp\left(-w\right)}
+$$
+
+The probability p of an up move applies h to $$d_{2}$$, and the up move u and the down move d follow from applying it to $$d_{1}$$ as well, with Delta $$t = T / n$$ the length of a step:
 
 $$
 p = h(d_{2})
@@ -4265,63 +4409,64 @@ $$
 d = \frac{\exp\left((r - q) \cdot \Delta t\right) - p \cdot u}{1 - p}
 $$
 
+The tree is built for one strike, so every strike has its own tree, and it needs an odd number of steps. As the price no longer oscillates, a tree of few steps already gives a close European price, and the price of one number of steps can be compared with that of the next.
+
+The Exact Inversion Tree is the Leisen-Reimer Tree with the Peizer-Pratt inversion replaced by the exact inverse of the binomial distribution: the probability for which a tree of n steps ends above its middle with exactly the normal probability. Joshi (2010) studied this tree and gave a fourth-order expansion of the inverse. It prices a European option at its Black-Scholes value at every odd number of steps and converges fastest of the trees for American options.
+
+The formula for the Exact Inversion Tree starts from the terms $$d_{1}$$ and $$d_{2}$$ of the Black-Scholes model, with S the stock price, K the strike price, r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years:
+
 $$
-\text{where}\;\; h(z) = \frac{1}{2} + \frac{\operatorname{sign}\left(z\right)}{2} \cdot \sqrt{1 - \exp\left(-\left(\frac{z}{n + \frac{1}{3} + \frac{0.1}{n + 1}}\right)^{2} \cdot \left(n + \frac{1}{6}\right)\right)}
+d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot T}{\sigma \cdot \sqrt{T}}
 $$
 
 $$
-\text{where}\;\; I_{h}\left(\frac{n + 1}{2}, \frac{n + 1}{2}\right) = N(z)
+d_{2} = d_{1} - \sigma \cdot \sqrt{T}
 $$
 
-The first where line is the Peizer-Pratt inversion of the Leisen-Reimer tree; the exact inversion tree takes for h(z) the probability that solves the second where line instead. The formula for the tree and the payoffs at expiration is as follows:
+The exact inversion h(z) of a standard normal value z is the probability for which a tree of n steps, n odd, has at least (n + 1) / 2 up moves with the standard normal probability N(z), with $$I_{x} (a , b)$$ the regularized incomplete beta function, which gives that chance for a probability x:
 
 $$
-\text{Stock Price}_{j} = S \cdot u^{j} \cdot d^{n - j}
+I_{h}\left(\frac{n + 1}{2}, \frac{n + 1}{2}\right) = N(z)
 $$
 
-$$
-\text{Call Option Price} = \max\left(S - K, 0\right)
-$$
+The probability p of an up move applies h to $$d_{2}$$, and the up move u and the down move d follow from applying it to $$d_{1}$$ as well, with Delta $$t = T / n$$ the length of a step:
 
 $$
-\text{Put Option Price} = \max\left(K - S, 0\right)
-$$
-
-The formula for the price of a European option at each node is as follows:
-
-$$
-\text{Call Option Price} = (p \cdot C_{u} + (1 - p) \cdot C_{d}) \cdot \exp\left(-r \cdot \Delta t\right)
+p = h(d_{2})
 $$
 
 $$
-\text{Put Option Price} = (p \cdot P_{u} + (1 - p) \cdot P_{d}) \cdot \exp\left(-r \cdot \Delta t\right)
-$$
-
-The formula for the price of an American option at each node is as follows:
-
-$$
-\text{Call Option Price} = \max\left(S - K, (p \cdot C_{u} + (1 - p) \cdot C_{d}) \cdot \exp\left(-r \cdot \Delta t\right)\right)
+u = \frac{\exp\left((r - q) \cdot \Delta t\right) \cdot h(d_{1})}{h(d_{2})}
 $$
 
 $$
-\text{Put Option Price} = \max\left(K - S, (p \cdot P_{u} + (1 - p) \cdot P_{d}) \cdot \exp\left(-r \cdot \Delta t\right)\right)
+d = \frac{\exp\left((r - q) \cdot \Delta t\right) - p \cdot u}{1 - p}
 $$
 
-Where S is the stock price (at the node), K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, T is the time to expiration, $$\Delta t$$ is the length of one time step, u and d are the up and down movements, p is the risk neutral probability, j is the number of up movements, $$\nu = r - q - \sigma^{2} / 2$$, $$d_{1} = (\ln (S / K) + (r - q + \sigma^{2} / 2) \cdot T) / (\sigma \sqrt{T})$$, $$d_{2} = d_{1} - \sigma \sqrt{T}$$, $$I_{x} (a , b)$$ is the regularized incomplete beta function, n is the number of time steps, N is the cumulative standard normal distribution, $$C_{u}$$ is the call option price at the up movement, $$C_{d}$$ is the call option price at the down movement, $$P_{u}$$ is the put option price at the up movement and $$P_{d}$$ is the put option price at the down movement.
+Like the Leisen-Reimer Tree it is built for one strike and needs an odd number of steps.
 
-The resulting output is a DataFrame containing the tickers, strike prices and movements as the index and the time to expiration as the columns. The movements index contains the number of up movements and the number of down movements. The output is the binomial tree displayed in a table. E.g. when using 10 time steps, the table for each strike price from each company will contain the actual binomial tree as also depicted in the image found here: [https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method](https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method){:target="_blank"}
+**Also known as:**
 
-See: Cox, J. C., Ross, S. A., & Rubinstein, M. (1979), "Option Pricing: A Simplified Approach", Journal of Financial Economics, 7(3), 229-263; Jarrow, R., & Rudd, A. (1983), "Option Pricing", Irwin; Trigeorgis, L. (1991), "A Log-Transformed Binomial Numerical Analysis Method for Valuing Complex Multi-Option Investments", Journal of Financial and Quantitative Analysis, 26(3), 309-326; Tian, Y. (1993), "A Modified Lattice Approach to Option Pricing", Journal of Futures Markets, 13(5), 563-577; Leisen, D. P. J., & Reimer, M. (1996), "Binomial Models for Option Valuation - Examining and Improving Convergence", Applied Mathematical Finance, 3(4), 319-346; Joshi, M. S. (2010), "Achieving Higher Order Convergence for the Prices of European Options in Binomial Trees", Mathematical Finance, 20(1), 89-103. The Jarrow-Rudd, Tian, Trigeorgis and Leisen-Reimer trees agree with QuantLib's within 1e-9 and its J4 tree, Joshi's expansion, lies within 1e-6 of the exact inverse at 101 steps. An equal probabilities tree that matches the mean and variance of the log price is the Jarrow-Rudd tree.
-
-**Also known as:** binomial tree, lattice model, option pricing, CRR, Leisen-Reimer, Jarrow-Rudd, Tian tree.
+- Cox-Ross-Rubinstein Tree: CRR, binomial option pricing model, binomial tree, lattice model
+- Jarrow-Rudd Tree: JR tree, equal probabilities tree
+- Tian Tree: moment matching tree, third moment tree
+- Trigeorgis Tree: log-transformed binomial tree
+- Leisen-Reimer Tree: LR tree, Peizer-Pratt tree
+- Exact Inversion Tree: Joshi tree, J4 tree
 
 **References:**
 
-- library | Referenced against QuantLib's [BinomialJRVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Jarrow-Rudd)
-- library | Referenced against QuantLib's [BinomialTianVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Tian)
-- library | Referenced against QuantLib's [BinomialTrigeorgisVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Trigeorgis)
-- library | Referenced against QuantLib's [BinomialLRVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Leisen-Reimer)
-- library | Referenced against QuantLib's [BinomialJ4VanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (exact inversion)
+- paper | Cox-Ross-Rubinstein Tree: Cox, J.C., Ross, S.A. and Rubinstein, M. (1979). "Option Pricing: A Simplified Approach." Journal of Financial Economics, 7(3), 229-263.
+- paper | Jarrow-Rudd Tree: Jarrow, R. and Rudd, A. (1983). "Option Pricing." Irwin.
+- paper | Tian Tree: Tian, Y. (1993). "A Modified Lattice Approach to Option Pricing." Journal of Futures Markets, 13(5), 563-577.
+- paper | Trigeorgis Tree: Trigeorgis, L. (1991). "A Log-Transformed Binomial Numerical Analysis Method for Valuing Complex Multi-Option Investments." Journal of Financial and Quantitative Analysis, 26(3), 309-326.
+- paper | Leisen-Reimer Tree, Exact Inversion Tree: Leisen, D.P.J. and Reimer, M. (1996). "Binomial Models for Option Valuation - Examining and Improving Convergence." Applied Mathematical Finance, 3(4), 319-346.
+- paper | Exact Inversion Tree: Joshi, M.S. (2010). "Achieving Higher Order Convergence for the Prices of European Options in Binomial Trees." Mathematical Finance, 20(1), 89-103.
+- library | Referenced against QuantLib's [BinomialJRVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Jarrow-Rudd Tree)
+- library | Referenced against QuantLib's [BinomialTianVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Tian Tree)
+- library | Referenced against QuantLib's [BinomialTrigeorgisVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Trigeorgis Tree)
+- library | Referenced against QuantLib's [BinomialLRVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Leisen-Reimer Tree)
+- library | Referenced against QuantLib's [BinomialJ4VanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_binomial_vanilla_engine.html){:target="_blank"} (Exact Inversion Tree)
 
 **Args:**
 
@@ -4359,15 +4504,37 @@ time to expiration columns for each ticker and strike price. Defaults to False.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
-- <u>method (str, optional):</u> The tree. Options are: "cox_ross_rubinstein" (Cox-Ross-Rubinstein),
-"jarrow_rudd" (Jarrow-Rudd), "tian" (Tian), "trigeorgis" (Trigeorgis), "leisen_reimer"
-(Leisen-Reimer), "exact_inversion" (exact inversion of the binomial distribution). Defaults to
-"cox_ross_rubinstein".
+- <u>method (str, optional):</u> The tree. Options are: "cox_ross_rubinstein" (Cox-Ross-Rubinstein Tree),
+"jarrow_rudd" (Jarrow-Rudd Tree), "tian" (Tian Tree), "trigeorgis" (Trigeorgis Tree),
+"leisen_reimer" (Leisen-Reimer Tree), "exact_inversion" (Exact Inversion Tree, the exact inverse
+of the binomial distribution). Defaults to "cox_ross_rubinstein".
 
 **Returns:**
 
 pd.DataFrame: Binomial Trees values containing the tickers, strike prices and movements as the index and the
 time steps as the columns.
+
+**Notes:**
+
+- The index holds the tickers, the strike prices and the movements, the up (U) and down (D) moves that lead to
+a node, and the columns the dates of the time steps, so each strike shows the tree as a table, as in
+[https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method](https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method){:target="_blank"}.
+- By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most
+recent date are used; a start date prices the option as of that date instead. The volatility is the
+annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a
+ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative
+to its close, as ln(1 + dividend yield), so an earlier start date only uses what was known on that date.
+- For a date in the first year of the price history, without a full year before it, the volatility is taken
+over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or,
+when no date has a full year before it, that of the latest calendar year in the data. A warning then names
+the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
+- The risk free rate is converted from the semi-annual bond-equivalent quote of the Treasury yield to
+continuous compounding.
+- The Leisen-Reimer and Exact Inversion Trees need an odd number of time steps; an even number is raised by
+one (the default of 10 becomes 11). They are centred on the strike, so show_input_info gives their up and
+down movements and probability per ticker and strike.
+- The Jarrow-Rudd, Tian, Trigeorgis and Leisen-Reimer Trees agree with QuantLib's within 1e-9, and its J4
+tree, Joshi's fourth-order expansion, lies within 1e-6 of the Exact Inversion Tree at 101 steps.
 
 **As an example:**
 
@@ -4826,19 +4993,119 @@ Which returns:
 ## get_american_option
 Calculate American option prices: what calls and puts on each ticker that may be exercised at any time up to expiration are worth, with the method of choice.
 
-The methods are the QD+ method of Li (2010) and Andersen, Lake and Offengenden (2016), the quadratic approximations of Barone-Adesi and Whaley (1987) and Ju and Zhong (1999), the closed-form approximations of Bjerksund and Stensland (2002 and 1993), finite differences, and the exact value from the exercise boundary solved as a fixed point (Andersen, Lake and Offengenden, 2016).
+Listed options on single stocks are American: they can be exercised at any time up to expiration. Exercising early gives up the option's remaining time value but captures the interest on the strike of a put, or the dividends a call holder would miss, which makes an in-the-money put, or a call on a stock with a high dividend yield, worth more than the European option the Black-Scholes model prices. Early exercise pays once the stock price crosses the early exercise boundary, a critical stock price that changes with the time to expiration, and as that boundary has no closed form, neither has the American option. Its price is the European price plus an early exercise premium, which is either approximated in closed form, found from the boundary solved numerically, or found by solving the Black-Scholes equation on a grid. A call on a stock without dividends is never exercised early, and is worth the European price.
 
-Listed options on single stocks are American: they can be exercised at any time up to expiration, which makes an in-the-money put, or a call on a stock with a high dividend yield, worth more than the European option the Black-Scholes model prices. These methods value that early exercise right without a tree:
+The QD+ Approximation (Li, 2010) values the American put as its European value plus the early exercise premium, which Kim (1990) wrote as an integral over the early exercise boundary, and approximates that boundary at every time to expiration with the smooth-pasting condition of the Ju-Zhong form of the premium. Andersen, Lake and Offengenden (2016) combined the two into a fast pricing method: the boundary is solved at the points of the integral, so it is never interpolated.
 
-- QD+ (the default): the European price plus the early exercise premium integrated over the exercise boundary, with the boundary at each time to expiration from the QD+ equation of Li (2010). The most accurate of the approximations, within 0.3% of the exact value across typical inputs, and slower.
-- Barone-Adesi-Whaley: the early exercise premium is a power of S, fitted to the exercise value at the critical stock price S*, found numerically. Fast, and within about 1% of the exact value for most options, but several percent off for maturities of a year or more.
-- Ju-Zhong: Barone-Adesi-Whaley with a correction for the term it drops, which divides the premium by $$1 - \chi (S)$$, a quadratic in ln(S / S*). As fast and within about 0.3% for most options.
-- QD fixed point: the QD+ integral with the boundary that solves the integral equation of Kim (1990), iterated as a fixed point from the QD+ boundary until it changes less than 1e-12. It converges to the exact American value, within about 1e-6 (1e-8 for most options), at about 30 to 150 ms per price, so it is the slowest and best suited to a few strikes and expirations.
-- Finite differences: the Black-Scholes equation solved backwards from expiration with Crank-Nicolson (Rannacher start-up) on a grid of 1,000 steps in ln(S / K) and at least 400 time steps (4 per expiration day beyond 100 days), with the exercise constraint solved at every step by Brennan and Schwartz (1977). As $$V (S , K , \tau) = K \cdot v (S / K , \tau)$$, one solve gives every strike, and the expirations are solved in groups whose longest is at most four times their shortest, each on a grid sized for it, so that an expiration a day away is as precise as one months away: within about 1e-3 of the exact value for a stock price of 100 (7.3e-4 at most from a day to a quarter at volatilities up to 100%; the error scales with the price), see ``finite_difference_model.get_finite_difference_option_values``.
-- Bjerksund-Stensland (2002): a closed form that assumes the early exercise boundary is flat in steps: once the stock price crosses the trigger price, immediate exercise is assumed optimal. The option's life is split at $$t_{1} = \tfrac{1}{2} (\sqrt{5} - 1) \cdot T$$ into two periods, each with its own flat trigger price, which brings the price closer to the exact American value than a single flat trigger.
-- Bjerksund-Stensland (1993): the original version, with one flat trigger price over the option's whole life, which is faster and slightly further below the exact American value.
+The formula for the QD+ Approximation starts from the exponent lambda of the quadratic approximation at a time to expiration tau, with r the continuously compounded risk free rate, q the continuously compounded dividend yield and sigma the annualized volatility:
 
-The formula for the quadratic approximations, QD+ and finite differences is as follows, with $$\phi = 1$$ for a call and -1 for a put:
+$$
+\alpha = \frac{2 \cdot r}{\sigma^{2}}
+$$
+
+$$
+\beta = \frac{2 \cdot (r - q)}{\sigma^{2}}
+$$
+
+$$
+h = 1 - \exp\left(-r \cdot \tau\right)
+$$
+
+$$
+\lambda = \frac{-(\beta - 1) - \sqrt{(\beta - 1)^{2} + \frac{4 \cdot \alpha}{h}}}{2}
+$$
+
+$$
+\lambda_{h} = \frac{\alpha}{h^{2} \cdot \sqrt{(\beta - 1)^{2} + \frac{4 \cdot \alpha}{h}}}
+$$
+
+The exercise boundary B(tau) of a put with strike price K solves the QD+ equation, with p(tau, B) the European Black-Scholes put at a stock price of B, $$p_{\tau}$$ and $$p_{h}$$ its derivatives to tau and h, N the standard normal cumulative distribution function and $$d_{1}$$ and $$d_{2}$$ those of the Black-Scholes model at a time t and a ratio x of the stock price to the boundary or the strike:
+
+$$
+d_{1}(t, x) = \frac{\ln\left(x\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
+$$
+
+$$
+d_{2}(t, x) = d_{1}(t, x) - \sigma \cdot \sqrt{t}
+$$
+
+$$
+p_{h} = \frac{p_{\tau}}{r \cdot \exp\left(-r \cdot \tau\right)}
+$$
+
+$$
+c_{0} = -\frac{(1 - h) \cdot \alpha}{2 \cdot \lambda + \beta - 1} \cdot \left(\frac{p_{h}(B)}{K - B - p(B)} + \frac{1}{h} + \frac{\lambda_{h}}{2 \cdot \lambda + \beta - 1}\right)
+$$
+
+$$
+\left(1 - \exp\left(-q \cdot \tau\right) \cdot N\left(-d_{1}\left(\tau, \frac{B}{K}\right)\right)\right) \cdot B + (\lambda + c_{0}) \cdot (K - B - p(\tau, B)) = 0
+$$
+
+The put at the stock price S is its European value p(S) plus the early exercise premium, the interest on the strike less the dividends given up while the stock lies below the boundary, integrated over the time t up to the time to expiration T in years with Integral(0, T, f) the integral of f over t from 0 to T. Below the boundary the put is worth its exercise value, and the call C follows from the put P by the put-call symmetry of McDonald and Schroder (1998):
+
+$$
+P = p(S) + \text{Integral}\left(0, T, r \cdot K \cdot \exp\left(-r \cdot t\right) \cdot N\left(-d_{2}\left(t, \frac{S}{B(T - t)}\right)\right) - q \cdot S \cdot \exp\left(-q \cdot t\right) \cdot N\left(-d_{1}\left(t, \frac{S}{B(T - t)}\right)\right)\right) \quad \text{if } S > B(T)
+$$
+
+$$
+P = K - S \quad \text{if } S \leq B(T)
+$$
+
+$$
+C(S, K, r, q) = P(K, S, q, r)
+$$
+
+It is the most accurate of the approximations, within about 0.3% of the exact value across typical inputs, and slower than the closed forms as it solves the boundary at every point of the integral.
+
+The Barone-Adesi-Whaley Approximation (Barone-Adesi and Whaley, 1987) writes the early exercise premium as a power of the stock price, which solves the Black-Scholes equation once a term of the equation is left out. The premium is scaled so that the option value meets the exercise value at the critical stock price $$S_{\text{star}}$$, beyond which exercising is optimal.
+
+The formula for the Barone-Adesi-Whaley Approximation starts from the exponent lambda of the premium, with r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility, T the time to expiration in years and phi equal to 1 for a call and -1 for a put:
+
+$$
+\alpha = \frac{2 \cdot r}{\sigma^{2}}
+$$
+
+$$
+\beta = \frac{2 \cdot (r - q)}{\sigma^{2}}
+$$
+
+$$
+h = 1 - \exp\left(-r \cdot T\right)
+$$
+
+$$
+\lambda = \frac{-(\beta - 1) + \phi \cdot \sqrt{(\beta - 1)^{2} + \frac{4 \cdot \alpha}{h}}}{2}
+$$
+
+The critical stock price $$S_{\text{star}}$$, found numerically, is where the European Black-Scholes value $$V_{E}$$ plus the premium equals the exercise value for the strike price K, with N the standard normal cumulative distribution function and $$d_{1}$$ that of the Black-Scholes model at a stock price S:
+
+$$
+d_{1}(S) = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot T}{\sigma \cdot \sqrt{T}}
+$$
+
+$$
+\phi \cdot (S_{\text{star}} - K) = V_{E}(S_{\text{star}}) + \frac{\phi \cdot \left(1 - \exp\left(-q \cdot T\right) \cdot N(\phi \cdot d_{1}(S_{\text{star}}))\right) \cdot S_{\text{star}}}{\lambda}
+$$
+
+The option at the stock price S is its European value plus the premium A, which decays as a power of $$S / S_{\text{star}}$$, and its exercise value beyond $$S_{\text{star}}$$:
+
+$$
+A = \frac{\phi \cdot \left(1 - \exp\left(-q \cdot T\right) \cdot N(\phi \cdot d_{1}(S_{\text{star}}))\right) \cdot S_{\text{star}}}{\lambda}
+$$
+
+$$
+V = V_{E}(S) + A \cdot \left(\frac{S}{S_{\text{star}}}\right)^{\lambda} \quad \text{if } \phi \cdot (S_{\text{star}} - S) > 0
+$$
+
+$$
+V = \phi \cdot (S - K) \quad \text{if } \phi \cdot (S_{\text{star}} - S) \leq 0
+$$
+
+It is fast and within about 1% of the exact value for most options, but several percent off for maturities of a year or more.
+
+The Ju-Zhong Approximation (Ju and Zhong, 1999) corrects the Barone-Adesi-Whaley Approximation for the term it leaves out, the derivative of the early exercise premium to $$h = 1$$ - exp(-rT), which it keeps to first order. That divides the premium by 1 - chi(S), a quadratic in the log distance of the stock price from the critical stock price.
+
+The formula for the Ju-Zhong Approximation starts from the exponent lambda of the premium and its derivative $$\lambda_{h}$$ to h, with r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility, T the time to expiration in years and phi equal to 1 for a call and -1 for a put:
 
 $$
 \alpha = \frac{2 \cdot r}{\sigma^{2}}
@@ -4857,44 +5124,120 @@ $$
 $$
 
 $$
+\lambda_{h} = -\frac{\phi \cdot \alpha}{h^{2} \cdot \sqrt{(\beta - 1)^{2} + \frac{4 \cdot \alpha}{h}}}
+$$
+
+The critical stock price $$S_{\text{star}}$$, found numerically, is that of the Barone-Adesi-Whaley Approximation, with $$V_{E}$$ the European Black-Scholes value, K the strike price, N the standard normal cumulative distribution function and $$d_{1}$$ that of the Black-Scholes model at a stock price S:
+
+$$
+d_{1}(S) = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot T}{\sigma \cdot \sqrt{T}}
+$$
+
+$$
 \phi \cdot (S_{\text{star}} - K) = V_{E}(S_{\text{star}}) + \frac{\phi \cdot \left(1 - \exp\left(-q \cdot T\right) \cdot N(\phi \cdot d_{1}(S_{\text{star}}))\right) \cdot S_{\text{star}}}{\lambda}
 $$
 
+The premium $$A_{h}$$ at $$S_{\text{star}}$$ and the coefficients b and c of the correction follow, with $$V_{E , T}$$ the derivative of the European value to T and $$V_{E , h}$$ its derivative to h at $$S_{\text{star}}$$:
+
 $$
-\text{Barone Adesi Whaley} = V_{E}(S) + \frac{\phi \cdot \left(1 - \exp\left(-q \cdot T\right) \cdot N(\phi \cdot d_{1}(S_{\text{star}}))\right) \cdot S_{\text{star}}}{\lambda} \cdot \left(\frac{S}{S_{\text{star}}}\right)^{\lambda}
+A_{h} = \phi \cdot (S_{\text{star}} - K) - V_{E}(S_{\text{star}})
 $$
 
 $$
-\text{Ju Zhong} = V_{E}(S) + \frac{(\phi \cdot (S_{\text{star}} - K) - V_{E}(S_{\text{star}})) \cdot \left(\frac{S}{S_{\text{star}}}\right)^{\lambda}}{1 - b_{\text{JZ}} \cdot \ln\left(\frac{S}{S_{\text{star}}}\right)^{2} - c_{\text{JZ}} \cdot \ln\left(\frac{S}{S_{\text{star}}}\right)}
+V_{E,h} = \frac{V_{E,T}}{r \cdot \exp\left(-r \cdot T\right)}
 $$
 
 $$
-\text{QD Plus Put} = p(S) + \text{Integral}\left(0, T, r \cdot K \cdot \exp\left(-r \cdot t\right) \cdot N\left(-d_{2}\left(t, \frac{S}{B(T - t)}\right)\right) - q \cdot S \cdot \exp\left(-q \cdot t\right) \cdot N\left(-d_{1}\left(t, \frac{S}{B(T - t)}\right)\right)\right)
+b = \frac{(1 - h) \cdot \alpha \cdot \lambda_{h}}{2 \cdot (2 \cdot \lambda + \beta - 1)}
+$$
+
+$$
+c = -\frac{(1 - h) \cdot \alpha}{2 \cdot \lambda + \beta - 1} \cdot \left(\frac{V_{E,h}(S_{\text{star}})}{A_{h}} + \frac{1}{h} + \frac{\lambda_{h}}{2 \cdot \lambda + \beta - 1}\right)
+$$
+
+The option at the stock price S is its European value plus the corrected premium, and its exercise value beyond $$S_{\text{star}}$$:
+
+$$
+\chi(S) = b \cdot \ln\left(\frac{S}{S_{\text{star}}}\right)^{2} + c \cdot \ln\left(\frac{S}{S_{\text{star}}}\right)
+$$
+
+$$
+V = V_{E}(S) + \frac{A_{h} \cdot \left(\frac{S}{S_{\text{star}}}\right)^{\lambda}}{1 - \chi(S)} \quad \text{if } \phi \cdot (S_{\text{star}} - S) > 0
+$$
+
+$$
+V = \phi \cdot (S - K) \quad \text{if } \phi \cdot (S_{\text{star}} - S) \leq 0
+$$
+
+It is as fast as the Barone-Adesi-Whaley Approximation and within about 0.3% of the exact value for most options, including the longer maturities where the Barone-Adesi-Whaley Approximation is several percent off.
+
+The QD Fixed Point Method (Andersen, Lake and Offengenden, 2016) solves the early exercise boundary rather than approximating it. At the boundary the put is worth its exercise value, which gives an integral equation in the boundary (Kim, 1990) that Andersen, Lake and Offengenden rewrite as a fixed point and iterate from the QD+ boundary until it no longer changes. It converges to the exact American value.
+
+The formula for the QD Fixed Point Method solves the boundary B(tau) of a put with strike price K at every time to expiration tau as the fixed point of their FP-A equation, with r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility, n and N the standard normal density and cumulative distribution function, $$d_{\text{Plus}}$$ and d_Minus the terms of the Black-Scholes model at a time t and a ratio x of two prices, and Integral(0, tau, f) the integral of f over u from 0 to tau:
+
+$$
+d_{\text{Plus}}(t, x) = \frac{\ln\left(x\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
+$$
+
+$$
+d_{\text{Minus}}(t, x) = \frac{\ln\left(x\right) + \left(r - q - \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
+$$
+
+$$
+N_{\text{FP}}(\tau, B) = \frac{n\left(d_{\text{Minus}}\left(\tau, \frac{B(\tau)}{K}\right)\right)}{\sigma \cdot \sqrt{\tau}} + r \cdot \text{Integral}\left(0, \tau, \frac{\exp\left(r \cdot u\right) \cdot n\left(d_{\text{Minus}}\left(\tau - u, \frac{B(\tau)}{B(u)}\right)\right)}{\sigma \cdot \sqrt{\tau - u}}\right)
+$$
+
+$$
+D_{\text{FP}}(\tau, B) = \frac{n\left(d_{\text{Plus}}\left(\tau, \frac{B(\tau)}{K}\right)\right)}{\sigma \cdot \sqrt{\tau}} + N\left(d_{\text{Plus}}\left(\tau, \frac{B(\tau)}{K}\right)\right) + q \cdot \text{Integral}\left(0, \tau, \exp\left(q \cdot u\right) \cdot \left(\frac{n\left(d_{\text{Plus}}\left(\tau - u, \frac{B(\tau)}{B(u)}\right)\right)}{\sigma \cdot \sqrt{\tau - u}} + N\left(d_{\text{Plus}}\left(\tau - u, \frac{B(\tau)}{B(u)}\right)\right)\right)\right)
 $$
 
 $$
 B(\tau) = \frac{K \cdot \exp\left(-(r - q) \cdot \tau\right) \cdot N_{\text{FP}}(\tau, B)}{D_{\text{FP}}(\tau, B)}
 $$
 
+With that boundary, the put at the stock price S is its European value p(S) plus the early exercise premium, integrated over the time t up to the time to expiration T in years. Below the boundary the put is worth its exercise value, and the call C follows from the put P by the put-call symmetry of McDonald and Schroder (1998):
+
 $$
-\text{QD Plus Call}(S, K, r, q) = \text{QD Plus Put}(K, S, q, r)
+P = p(S) + \text{Integral}\left(0, T, r \cdot K \cdot \exp\left(-r \cdot t\right) \cdot N\left(-d_{\text{Minus}}\left(t, \frac{S}{B(T - t)}\right)\right) - q \cdot S \cdot \exp\left(-q \cdot t\right) \cdot N\left(-d_{\text{Plus}}\left(t, \frac{S}{B(T - t)}\right)\right)\right) \quad \text{if } S > B(T)
+$$
+
+$$
+P = K - S \quad \text{if } S \leq B(T)
+$$
+
+$$
+C(S, K, r, q) = P(K, S, q, r)
+$$
+
+It lies within about 1e-6 of the exact American value, and within 1e-8 for most options, at the cost of about 30 to 150 milliseconds per price, which makes it the slowest method and the reference for the others.
+
+The Finite Difference Method solves the Black-Scholes partial differential equation of the option value backwards from the payoff at expiration on a grid of stock prices and times, and holds the value at or above the exercise value at every time step, which is how early exercise enters (Brennan and Schwartz, 1977).
+
+The formula for the Finite Difference Method writes the Black-Scholes equation for the option value V in the log ratio x of the stock price S to the strike price K and the time to expiration tau, with r the continuously compounded risk free rate, q the continuously compounded dividend yield and sigma the annualized volatility, and $$V_{\tau}$$, $$V_{x}$$ and $$V_{\text{xx}}$$ the derivatives of V:
+
+$$
+x = \ln\left(\frac{S}{K}\right)
 $$
 
 $$
 V_{\tau} = \frac{\sigma^{2}}{2} \cdot V_{\text{xx}} + \left(r - q - \frac{\sigma^{2}}{2}\right) \cdot V_{x} - r \cdot V
 $$
 
+The Crank-Nicolson scheme (Crank and Nicolson, 1947) steps it from tau to tau + Delta tau by averaging the discretized operator L of the right-hand side over the two times, with I the identity:
+
 $$
 \left(I - \frac{\Delta \tau}{2} \cdot L\right) \cdot V(\tau + \Delta \tau) = \left(I + \frac{\Delta \tau}{2} \cdot L\right) \cdot V(\tau)
 $$
 
-$$
-V \geq \phi \cdot (S - K)
-$$
+After every step the value is held at or above the exercise value, with phi equal to 1 for a call and -1 for a put:
 
-The critical stock price $$S_{\text{star}}$$ solves the fifth line. Integral(0, T, f) is the integral of f over t from 0 to T. The QD fixed point method iterates the boundary $$B (\tau)$$ of the ninth line at 25 Chebyshev nodes in $$\sqrt{\tau}$$, with $$N_{\text{FP}}$$ and $$D_{\text{FP}}$$ the integrals of the FP-A equation of Andersen, Lake and Offengenden (2016), and prices the put with the integral of QD+. The QD+ call follows from the put by the put-call symmetry of McDonald and Schroder (1998). The last three lines are the finite differences: the Black-Scholes equation on $$x = \ln (S / K)$$, stepped with Crank-Nicolson, where L is the discretized operator of its right-hand side and I the identity, subject to the exercise constraint.
+- $$V \geq \phi \cdot (S - K)$$
 
-The formula for Bjerksund-Stensland (2002) is as follows (for a call, with cost of carry $$b = r - q$$ smaller than r):
+It is a general method rather than a formula for this one option, and its precision depends on the grid: within about 1e-3 of the exact value for a stock price of 100, with an error that scales with the price.
+
+The Bjerksund-Stensland 2002 Approximation (Bjerksund and Stensland, 2002) values the American call as the strategy that exercises once the stock price reaches a flat trigger price. It splits the option's life into two periods, each with its own flat trigger price, which brings the price closer to the exact American value than the single trigger price of their 1993 version. As the strategy is a feasible one, the price is a lower bound of the exact value.
+
+The formula for the Bjerksund-Stensland 2002 Approximation starts from the trigger prices, with K the strike price, r the continuously compounded risk free rate, $$b = r - q$$ the cost of carry with q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years. The trigger price I(t) of a period of length t lies between $$B_{0}$$, the trigger price just before expiration, and B_Infinity, that of a perpetual option, and the life is split at $$t_{1}$$:
 
 $$
 \beta = \left(0.5 - \frac{b}{\sigma^{2}}\right) + \sqrt{\left(\frac{b}{\sigma^{2}} - 0.5\right)^{2} + \frac{2 \cdot r}{\sigma^{2}}}
@@ -4917,6 +5260,10 @@ I_{t} = B_{0} + (B_{\text{Infinity}} - B_{0}) \cdot \left(1 - \exp\left(h_{t}\ri
 $$
 
 $$
+t_{1} = \frac{\sqrt{5} - 1}{2} \cdot T
+$$
+
+$$
 I_{1} = I(t_{1})
 $$
 
@@ -4924,19 +5271,59 @@ $$
 I_{2} = I(T)
 $$
 
+The call at the stock price S is worth S - K at or above $$I_{2}$$, and below it a combination of knock-out claims: Phi(S, t, gamma, H, I), the value of a claim paying $$S^{\gamma}$$ at t that only pays below H and is knocked out at the trigger price I, with N the standard normal cumulative distribution function, and Psi its counterpart over both periods, which uses the bivariate normal distribution:
+
 $$
-\text{Approximation} = S - K \quad \text{if } S \geq I_{2}
+\lambda = \left(-r + \gamma \cdot b + 0.5 \cdot \gamma \cdot (\gamma - 1) \cdot \sigma^{2}\right) \cdot t
 $$
 
 $$
-\text{Call} = \max\left(\text{Approximation}, \text{European Call}, \max\left(S - K, 0\right)\right)
+\kappa = \frac{2 \cdot b}{\sigma^{2}} + (2 \cdot \gamma - 1)
 $$
+
+$$
+d = -\frac{\ln\left(\frac{S}{H}\right) + \left(b + (\gamma - 0.5) \cdot \sigma^{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
+$$
+
+$$
+\Phi(S, t, \gamma, H, I) = \exp\left(\lambda\right) \cdot S^{\gamma} \cdot \left(N(d) - \left(\frac{I}{S}\right)^{\kappa} \cdot N\left(d - \frac{2 \cdot \ln\left(\frac{I}{S}\right)}{\sigma \cdot \sqrt{t}}\right)\right)
+$$
+
+$$
+\alpha_{1} = (I_{1} - K) \cdot I_{1}^{-\beta}
+$$
+
+$$
+\alpha_{2} = (I_{2} - K) \cdot I_{2}^{-\beta}
+$$
+
+$$
+\text{Call} = \alpha_{2} \cdot S^{\beta} - \alpha_{2} \cdot \Phi(S, t_{1}, \beta, I_{2}, I_{2}) + \Phi(S, t_{1}, 1, I_{2}, I_{2}) - \Phi(S, t_{1}, 1, I_{1}, I_{2}) - K \cdot \Phi(S, t_{1}, 0, I_{2}, I_{2}) + K \cdot \Phi(S, t_{1}, 0, I_{1}, I_{2}) + \alpha_{1} \cdot \Phi(S, t_{1}, \beta, I_{1}, I_{2}) - \alpha_{1} \cdot \Psi(S, T, \beta, I_{1}, I_{2}, I_{1}, t_{1}) + \Psi(S, T, 1, I_{1}, I_{2}, I_{1}, t_{1}) - \Psi(S, T, 1, K, I_{2}, I_{1}, t_{1}) - K \cdot \Psi(S, T, 0, I_{1}, I_{2}, I_{1}, t_{1}) + K \cdot \Psi(S, T, 0, K, I_{2}, I_{1}, t_{1})
+$$
+
+The put follows from the call by the put-call transformation of Bjerksund and Stensland, which swaps the stock price and the strike price and turns the rate into r - b and the cost of carry into -b:
 
 $$
 \text{Put}(S, K, T, r, b, \sigma) = \text{Call}(K, S, T, r - b, -b, \sigma)
 $$
 
-Below $$I_{2}$$ the Approximation combines univariate (first period) and bivariate (both periods) normal terms, see ``black_scholes_model.get_bjerksund_stensland``. The European Call is the Black-Scholes call and the put follows from the call by the put-call transformation. The 1993 version keeps one flat trigger price over the option's whole life. The formula for Bjerksund-Stensland (1993) is as follows:
+A call whose cost of carry b is at least r is never exercised early and is worth the Black-Scholes price. The flat trigger prices can undervalue the option when the risk free rate or the cost of carry is negative: they can fall back to the European value while early exercise is worth more.
+
+The Bjerksund-Stensland 1993 Approximation (Bjerksund and Stensland, 1993) is the original version: it values the American call as the strategy that exercises once the stock price reaches one flat trigger price over the option's whole life. It is faster than the 2002 version and lies slightly further below the exact American value.
+
+The formula for the Bjerksund-Stensland 1993 Approximation starts from the trigger price I, with K the strike price, r the continuously compounded risk free rate, $$b = r - q$$ the cost of carry with q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years. The trigger price lies between $$B_{0}$$, the trigger price just before expiration, and B_Infinity, that of a perpetual option:
+
+$$
+\beta = \left(0.5 - \frac{b}{\sigma^{2}}\right) + \sqrt{\left(\frac{b}{\sigma^{2}} - 0.5\right)^{2} + \frac{2 \cdot r}{\sigma^{2}}}
+$$
+
+$$
+B_{\text{Infinity}} = \frac{\beta}{\beta - 1} \cdot K
+$$
+
+$$
+B_{0} = \max\left(K, \frac{r}{r - b} \cdot K\right)
+$$
 
 $$
 h(T) = -\frac{\left(b \cdot T + 2 \cdot \sigma \cdot \sqrt{T}\right) \cdot B_{0}}{B_{\text{Infinity}} - B_{0}}
@@ -4946,36 +5333,72 @@ $$
 I = B_{0} + (B_{\text{Infinity}} - B_{0}) \cdot \left(1 - \exp\left(h(T)\right)\right)
 $$
 
+The call at the stock price S is worth S - K at or above I, and below it a combination of knock-out claims Phi(S, T, gamma, H, I), the value of a claim paying $$S^{\gamma}$$ at T that only pays below H and is knocked out at the trigger price I, with N the standard normal cumulative distribution function:
+
+$$
+\lambda = \left(-r + \gamma \cdot b + 0.5 \cdot \gamma \cdot (\gamma - 1) \cdot \sigma^{2}\right) \cdot T
+$$
+
+$$
+\kappa = \frac{2 \cdot b}{\sigma^{2}} + (2 \cdot \gamma - 1)
+$$
+
+$$
+d = -\frac{\ln\left(\frac{S}{H}\right) + \left(b + (\gamma - 0.5) \cdot \sigma^{2}\right) \cdot T}{\sigma \cdot \sqrt{T}}
+$$
+
+$$
+\Phi(S, T, \gamma, H, I) = \exp\left(\lambda\right) \cdot S^{\gamma} \cdot \left(N(d) - \left(\frac{I}{S}\right)^{\kappa} \cdot N\left(d - \frac{2 \cdot \ln\left(\frac{I}{S}\right)}{\sigma \cdot \sqrt{T}}\right)\right)
+$$
+
 $$
 \alpha = (I - K) \cdot I^{-\beta}
 $$
 
 $$
-\text{Call} = \alpha \cdot S^{\beta} - \alpha \cdot \text{Claim}(S, T, \beta, I, I) + \text{Claim}(S, T, 1, I, I) - \text{Claim}(S, T, 1, K, I) - K \cdot \text{Claim}(S, T, 0, I, I) + K \cdot \text{Claim}(S, T, 0, K, I)
+\text{Call} = \alpha \cdot S^{\beta} - \alpha \cdot \Phi(S, T, \beta, I, I) + \Phi(S, T, 1, I, I) - \Phi(S, T, 1, K, I) - K \cdot \Phi(S, T, 0, I, I) + K \cdot \Phi(S, T, 0, K, I)
 $$
 
-Where Claim is the univariate knock-out claim $$\phi$$ of ``black_scholes_model._phi``. Each formula holds on the side of $$S_{\text{star}}$$ (or of the boundary B(T)) where holding the option is optimal, and the option is worth its exercise value $$\phi \cdot (S - K)$$ beyond it. S is the stock price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365), $$V_{E}$$ and p are the European Black-Scholes prices, $$d_{1}$$ and $$d_{2}$$ are those of the Black-Scholes model, $$b_{\text{JZ}}$$ and $$c_{\text{JZ}}$$ are the Ju-Zhong coefficients (see ``american_model.get_ju_zhong``), N is the cumulative standard normal distribution and $$B (\tau)$$ is the QD+ exercise boundary of a put with $$\tau$$ years to expiration (see ``american_model.get_qd_plus``).
+The put follows from the call by the put-call transformation of Bjerksund and Stensland, which swaps the stock price and the strike price and turns the rate into r - b and the cost of carry into -b:
 
-A call on a stock without dividends is never exercised early and a put at a non-positive rate neither; these are worth the Black-Scholes price, floored at the exercise value. With Bjerksund-Stensland, a call whose cost of carry b is at least r is likewise worth the Black-Scholes price, and where the boundary I2 falls to or below the strike, a 1,000-step binomial tree prices the option instead. At zero days to expiration the value is the exercise value.
+$$
+\text{Put}(S, K, T, r, b, \sigma) = \text{Call}(K, S, T, r - b, -b, \sigma)
+$$
 
-Bjerksund-Stensland can undervalue an option when the risk-free rate or the cost of carry is negative: its flat boundaries can fall back to the European value while early exercise is worth more (with $$r = - 2 \%$$, $$q = - 3 \%$$, $$\sigma = 1 \%$$ and $$T = 1$$, an at-the-money put of 0.0854 against 0.1669 for a 10,000-step binomial tree). A warning names the tickers this applies to; QD+ prices them accurately.
+A call whose cost of carry b is at least r is never exercised early and is worth the Black-Scholes price. Like the 2002 version, the flat trigger price can undervalue the option when the risk free rate or the cost of carry is negative.
 
-See: Barone-Adesi, G., & Whaley, R. E. (1987), "Efficient Analytic Approximation of American Option Values", The Journal of Finance, 42(2), 301-320; Ju, N., & Zhong, R. (1999), "An Approximate Formula for Pricing American Options", The Journal of Derivatives, 7(2), 31-40; Li, M. (2010), "Analytical Approximations for the Critical Stock Prices of American Options: A Performance Comparison", Review of Derivatives Research, 13(1), 75-99; Andersen, L., Lake, M., & Offengenden, D. (2016), "High-Performance American Option Pricing", Journal of Computational Finance, 20(1), 39-87; Kim, I. J. (1990), "The Analytic Valuation of American Options", The Review of Financial Studies, 3(4), 547-572; Brennan, M. J., & Schwartz, E. S. (1977), "The Valuation of American Put Options", The Journal of Finance, 32(2), 449-462; Bjerksund, P., & Stensland, G. (2002), "Closed Form Valuation of American Options", Working paper, NHH; Bjerksund, P., & Stensland, G. (1993), "Closed-Form Approximation of American Options", Scandinavian Journal of Management, 9, S87-S99, both as presented in Haug, E. G. (2007), "The Complete Guide to Option Pricing Formulas" (2nd ed.), sections 3.1.4 and 3.1.3.
+**Also known as:**
 
-**Also known as:** BAW, quadratic approximation, American option price, early exercise premium, QD+, QdFp, BS2002, Bjerksund-Stensland approximation.
+- QD+ Approximation: QD+, QdPlus, Li's approximation, American option price
+- Barone-Adesi-Whaley Approximation: BAW, quadratic approximation, early exercise premium
+- Ju-Zhong Approximation: Ju-Zhong quadratic approximation, corrected quadratic approximation
+- QD Fixed Point Method: QdFp, Andersen-Lake-Offengenden, exact American option price
+- Finite Difference Method: Crank-Nicolson, finite differences, PDE method
+- Bjerksund-Stensland 2002 Approximation: BS2002, Bjerksund-Stensland approximation
+- Bjerksund-Stensland 1993 Approximation: BS1993, flat boundary approximation
 
 **References:**
 
-- library | Referenced against QuantLib's [QdPlusAmericanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_qd_plus_american_engine.html){:target="_blank"} (QD+)
-- library | Referenced against QuantLib's [BaroneAdesiWhaleyApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_barone_adesi_whaley_approximation_engine.html){:target="_blank"} (Barone-Adesi-Whaley)
-- library | Referenced against QuantLib's [JuQuadraticApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_ju_quadratic_approximation_engine.html){:target="_blank"} (Ju-Zhong)
-- library | Referenced against QuantLib's [QdFpAmericanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_qd_fp_american_engine.html){:target="_blank"} (QD fixed point)
-- library | Referenced against QuantLib's [FdBlackScholesVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_fd_black_scholes_vanilla_engine.html){:target="_blank"} (QD fixed point)
-- library | Referenced against QuantLib's [FdBlackScholesVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_fd_black_scholes_vanilla_engine.html){:target="_blank"} (Bjerksund-Stensland 2002)
-- library | Referenced against QuantLib's [BjerksundStenslandApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_bjerksund_stensland_approximation_engine.html){:target="_blank"} (Bjerksund-Stensland 1993)
-- library | Shares similar logic as QuantLib's [FdBlackScholesVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_fd_black_scholes_vanilla_engine.html){:target="_blank"} (finite differences)
-- library | Shares similar logic as FinancePy's [black_scholes_fd](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/finite_difference.py#L318){:target="_blank"} (finite differences)
-- library | Shares similar logic as FinancePy's [baw_value](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/black_scholes_analytic.py#L682){:target="_blank"} (Barone-Adesi-Whaley)
+- paper | QD+ Approximation: Li, M. (2010). "Analytical Approximations for the Critical Stock Prices of American Options: A Performance Comparison." Review of Derivatives Research, 13(1), 75-99.
+- paper | QD+ Approximation, QD Fixed Point Method: Andersen, L., Lake, M. and Offengenden, D. (2016). "High-Performance American Option Pricing." Journal of Computational Finance, 20(1), 39-87.
+- paper | QD+ Approximation, QD Fixed Point Method: Kim, I.J. (1990). "The Analytic Valuation of American Options." Review of Financial Studies, 3(4), 547-572.
+- paper | Barone-Adesi-Whaley Approximation: Barone-Adesi, G. and Whaley, R.E. (1987). "Efficient Analytic Approximation of American Option Values." Journal of Finance, 42(2), 301-320.
+- paper | Ju-Zhong Approximation: Ju, N. and Zhong, R. (1999). "An Approximate Formula for Pricing American Options." Journal of Derivatives, 7(2), 31-40.
+- paper | Finite Difference Method: Brennan, M.J. and Schwartz, E.S. (1977). "The Valuation of American Put Options." Journal of Finance, 32(2), 449-462.
+- paper | Finite Difference Method: Crank, J. and Nicolson, P. (1947). "A Practical Method for Numerical Evaluation of Solutions of Partial Differential Equations of the Heat-Conduction Type." Mathematical Proceedings of the Cambridge Philosophical Society, 43(1), 50-67.
+- paper | Bjerksund-Stensland 2002 Approximation: Bjerksund, P. and Stensland, G. (2002). "Closed Form Valuation of American Options." Working paper, Norwegian School of Economics (NHH).
+- paper | Bjerksund-Stensland 1993 Approximation: Bjerksund, P. and Stensland, G. (1993). "Closed-Form Approximation of American Options." Scandinavian Journal of Management, 9, S87-S99.
+- paper | Bjerksund-Stensland 2002 Approximation, Bjerksund-Stensland 1993 Approximation: Haug, E.G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, sections 3.1.4 and 3.1.3.
+- library | Referenced against QuantLib's [QdPlusAmericanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_qd_plus_american_engine.html){:target="_blank"} (QD+ Approximation)
+- library | Referenced against QuantLib's [BaroneAdesiWhaleyApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_barone_adesi_whaley_approximation_engine.html){:target="_blank"} (Barone-Adesi-Whaley Approximation)
+- library | Referenced against QuantLib's [JuQuadraticApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_ju_quadratic_approximation_engine.html){:target="_blank"} (Ju-Zhong Approximation)
+- library | Referenced against QuantLib's [QdFpAmericanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_qd_fp_american_engine.html){:target="_blank"} (QD Fixed Point Method)
+- library | Referenced against QuantLib's [FdBlackScholesVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_fd_black_scholes_vanilla_engine.html){:target="_blank"} (QD Fixed Point Method)
+- library | Referenced against QuantLib's [FdBlackScholesVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_fd_black_scholes_vanilla_engine.html){:target="_blank"} (Bjerksund-Stensland 2002 Approximation)
+- library | Referenced against QuantLib's [BjerksundStenslandApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_bjerksund_stensland_approximation_engine.html){:target="_blank"} (Bjerksund-Stensland 1993 Approximation)
+- library | Shares similar logic as QuantLib's [FdBlackScholesVanillaEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_fd_black_scholes_vanilla_engine.html){:target="_blank"} (Finite Difference Method)
+- library | Shares similar logic as FinancePy's [black_scholes_fd](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/finite_difference.py#L318){:target="_blank"} (Finite Difference Method)
+- library | Shares similar logic as FinancePy's [baw_value](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/black_scholes_analytic.py#L682){:target="_blank"} (Barone-Adesi-Whaley Approximation)
 
 **Args:**
 
@@ -4985,10 +5408,11 @@ ticker without a price on that day is left out with a warning. Defaults to None,
 last date of the historical data.
 - <u>put_option (bool, optional):</u> Whether to calculate the put option price. Defaults to False which means
 it will calculate the call option price.
-- <u>method (str, optional):</u> The pricing method. Options are: "qd_plus" (QD+), "barone_adesi_whaley"
-(Barone-Adesi-Whaley), "ju_zhong" (Ju-Zhong), "qd_fixed_point" (QD fixed point), "finite_difference"
-(Crank-Nicolson finite differences), "bjerksund_stensland" (Bjerksund-Stensland 2002, two flat trigger
-prices) and "bjerksund_stensland_1993" (Bjerksund-Stensland 1993, one flat trigger price). Defaults to
+- <u>method (str, optional):</u> The pricing method. Options are: "qd_plus" (QD+ Approximation),
+"barone_adesi_whaley" (Barone-Adesi-Whaley Approximation), "ju_zhong" (Ju-Zhong Approximation),
+"qd_fixed_point" (QD Fixed Point Method), "finite_difference" (Finite Difference Method, Crank-Nicolson),
+"bjerksund_stensland" (Bjerksund-Stensland 2002 Approximation, two flat trigger prices) and
+"bjerksund_stensland_1993" (Bjerksund-Stensland 1993 Approximation, one flat trigger price). Defaults to
 "qd_plus".
 - <u>strike_price_range (float):</u> The percentage range to use for the strike prices, between 0 and 1. Defaults to 0.25 which equals
 25% and thus results in strike prices from 75 to 125 if the current stock price is 100.
@@ -5018,6 +5442,37 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: American option values containing the tickers and strike prices as the index and the time
 to expiration as the columns.
+
+**Notes:**
+
+- S is the stock price (the traded close on the pricing date), r the Toolkit's risk free rate converted to
+continuous compounding, q the dividend yield as ln(1 + dividend yield), sigma the standard deviation of the
+daily returns over the trailing 252 trading days times sqrt(252) and T the days to expiration divided by 365.
+At zero days to expiration the value is the exercise value.
+- A call on a stock without dividends and a put at a non-positive rate with $$q \geq r$$ are never exercised early;
+these are worth the Black-Scholes price, floored at the exercise value. A put at a non-positive rate with
+$$q < r$$ (and a call with $$q \leq 0$$ and r < q) is exercised between two boundaries (Battauz, De Donno and Sbuelz,
+2015), which the single boundary of the QD+
+Approximation, the Barone-Adesi-Whaley Approximation, the Ju-Zhong Approximation and the QD Fixed Point
+Method does not describe; these price it on a binomial tree instead, averaged over 1,000 and 1,001 steps.
+- The QD+ Approximation solves the boundary at each of the 64 Gauss-Legendre points of the integral, taken
+over sqrt(t), see american_model.get_qd_plus.
+- The QD Fixed Point Method holds the boundary at 25 Chebyshev nodes in sqrt(tau), starts from the QD+
+boundary and iterates until it changes less than 1e-12, see american_model.get_qd_fixed_point.
+- The Finite Difference Method uses a grid of 1,000 steps in ln(S / K) and at least 400 time steps (4 per
+expiration day beyond 100 days), with a Rannacher start-up of the Crank-Nicolson scheme and the exercise
+constraint solved at every step by the algorithm of Brennan and Schwartz (1977). As V(S, K, tau) =
+K * v(S / K, tau), one solve gives every strike, and the expirations are solved in groups whose longest is at
+most four times their shortest, each on a grid sized for it, so that an expiration a day away is as precise
+as one months away (7.3e-4 at most from a day to a quarter at volatilities up to 100%), see
+finite_difference_model.get_finite_difference_option_values.
+- With the Bjerksund-Stensland Approximations, a call whose cost of carry b is at least r is worth the
+Black-Scholes price, and where the trigger price $$I_{2}$$ (or I) falls to or below the strike, a 1,000-step
+binomial tree prices the option instead. The result is floored at the European price and the exercise value.
+- The Bjerksund-Stensland Approximations can undervalue an option when the risk free rate or the cost of carry
+is negative (with $$r = - 2 \%$$, $$q = - 3 \%$$, $$\sigma = 1 \%$$ and $$T = 1$$, an at-the-money put of 0.0854 against 0.1669 for a
+10,000-step binomial tree). A warning names the tickers this applies to; the QD+ Approximation prices them
+accurately.
 
 **As an example:**
 
@@ -5801,16 +6256,11 @@ Which returns:
 ## get_asian_option
 Calculate the price of an average price Asian option: what an option on each ticker is worth whose payoff depends on the average stock price over its life rather than the price at expiration.
 
-The geometric average is priced in closed form (Kemna & Vorst, 1990) and the arithmetic average, the kind that is traded, with the approximations of Turnbull and Wakeman (1991) or Curran (1994), or a Monte Carlo simulation with the geometric option as control variate.
+An Asian option pays on the average A of the stock price over its life rather than on the price at expiration: a call pays max(A - K, 0) and a put max(K - A, 0), with K the strike price. Averaging makes the payoff harder to move by trading near expiration and lowers its variance, which typically makes an Asian option cheaper than the equivalent vanilla option; commodity and currency hedgers use it to lock in an average price over a period. The average is taken continuously, or over n equally spaced fixings, the first a 1/n-th of the life from now and the last at expiration. The arithmetic average, the kind that is traded, has no known distribution when the price is lognormal, so its price is approximated, while the geometric average of lognormal prices is itself lognormal and has an exact price.
 
-An Asian option's payoff, max(A - K, 0) for a call and max(K - A, 0) for a put, depends on the average A of the stock price rather than its price at expiration, which typically makes it cheaper than the equivalent vanilla option (the averaging reduces variance). The average is taken continuously, or over a number of equally spaced fixings, the first a 1/n-th of the life from now and the last at expiration. The methods are:
+The Geometric Average Option (Kemna and Vorst, 1990) pays on the geometric average G of the stock price. As the logarithm of G is normally distributed, it is a Black-Scholes option on a price with its own mean and variance. The geometric average never exceeds the arithmetic average, so its call is a lower bound for the arithmetic call and its put an upper bound for the arithmetic put, and Kemna and Vorst use it as the control variate for a simulation of the arithmetic option.
 
-- Geometric: the geometric average of a lognormal price is lognormal, so this is a Black-Scholes option on it. It never exceeds the arithmetic average, so it is a lower bound for the arithmetic call and an upper bound for the arithmetic put.
-- Turnbull-Wakeman: takes the arithmetic average to be lognormal with its exact first two moments. Fast and close at low volatilities and short maturities, but it loses accuracy as both grow (off by up to 0.8 on a stock price of 100 at 60% volatility over two years). For a continuous average that starts today, Levy (1992) matches the same two moments with a lognormal and gives the same price; the two differ only for an average that has already started.
-- Curran: conditions on the geometric average, which is exact for the paths on which the geometric average ends above the strike (there A ≥ G ≥ K) and approximates the others. The most accurate of the approximations: within 0.05 of a simulation with 200,000 paths on a stock price of 100 up to 60% volatility and two years, and within 0.002 at 15% volatility.
-- Monte Carlo: simulates the arithmetic average along each path and corrects the simulation error with the geometric option, whose price is known, which makes it about 50 to 100 times more precise than a plain simulation. A continuous average is approximated by a number of fixings.
-
-The formula for the geometric average is as follows:
+The formula for the Geometric Average Option starts from the mean and the variance of the logarithm of G, with S the stock price, $$b = r - q$$ the cost of carry with r the continuously compounded risk free rate and q the continuously compounded dividend yield, sigma the annualized volatility, T the time to expiration in years and n the number of fixings, n = Infinity for a continuous average:
 
 $$
 \mathbb{E}\left[\ln G\right] = \ln\left(S\right) + \frac{\left(b - \frac{\sigma^{2}}{2}\right) \cdot T}{2} \quad \text{if } n = \infty
@@ -5828,9 +6278,7 @@ $$
 \text{Var}(\ln G) = \frac{\sigma^{2} \cdot T \cdot (n + 1) \cdot (2 \cdot n + 1)}{6 \cdot n^{2}} \quad \text{if } n < \infty
 $$
 
-$$
-\text{Call} = \exp\left(-r \cdot T\right) \cdot \left(\exp\left(\mathbb{E}\left[\ln G\right] + \frac{\text{Var}(\ln G)}{2}\right) \cdot N(d_{1}) - K \cdot N(d_{2})\right)
-$$
+The call is the Black-Scholes call on that lognormal average, discounted over T, with K the strike price and N the standard normal cumulative distribution function, and the put its mirror image:
 
 $$
 d_{1} = \frac{\mathbb{E}\left[\ln G\right] - \ln\left(K\right) + \text{Var}(\ln G)}{\sqrt{\text{Var}(\ln G)}}
@@ -5840,35 +6288,19 @@ $$
 d_{2} = d_{1} - \sqrt{\text{Var}(\ln G)}
 $$
 
-Where n = Infinity stands for a continuous average. The formula for Turnbull-Wakeman is as follows:
-
 $$
-M_{1} = \frac{\mathbb{E}\left[A\right]}{S}
+\text{Call} = \exp\left(-r \cdot T\right) \cdot \left(\exp\left(\mathbb{E}\left[\ln G\right] + \frac{\text{Var}(\ln G)}{2}\right) \cdot N(d_{1}) - K \cdot N(d_{2})\right)
 $$
 
 $$
-M_{2} = \frac{\mathbb{E}\left[A^{2}\right]}{S^{2}}
+\text{Put} = \exp\left(-r \cdot T\right) \cdot \left(K \cdot N(-d_{2}) - \exp\left(\mathbb{E}\left[\ln G\right] + \frac{\text{Var}(\ln G)}{2}\right) \cdot N(-d_{1})\right)
 $$
 
-$$
-F_{A} = S \cdot M_{1}
-$$
+The variance of a continuous average is a third of that of the price at expiration, so the option is worth less than the vanilla option. It prices options on a geometric average exactly, but traded Asian options average arithmetically, and their call is worth more than this.
 
-$$
-v = \ln\left(\frac{M_{2}}{M_{1}^{2}}\right)
-$$
+The Turnbull-Wakeman Approximation (Turnbull and Wakeman, 1991) takes the arithmetic average A to be lognormal with its exact first two moments and prices it as a Black-Scholes option on that lognormal price. For a continuous average that starts today, Levy (1992) matches the same two moments and gives the same price.
 
-$$
-\text{Call} = \exp\left(-r \cdot T\right) \cdot (F_{A} \cdot N(d_{1}) - K \cdot N(d_{2}))
-$$
-
-$$
-d_{1} = \frac{\ln\left(\frac{F_{A}}{K}\right) + \frac{v}{2}}{\sqrt{v}}
-$$
-
-$$
-d_{2} = d_{1} - \sqrt{v}
-$$
+The formula for the Turnbull-Wakeman Approximation starts from the first two moments of the arithmetic average A relative to the stock price S, with $$b = r - q$$ the cost of carry with r the continuously compounded risk free rate and q the continuously compounded dividend yield, sigma the annualized volatility, T the time to expiration in years, n the number of fixings at the times $$t_{i} = i \cdot T / n$$, n = Infinity for a continuous average, and Integral(0, T, f) the integral of f over t from 0 to T:
 
 $$
 M_{1} = \frac{\exp\left(b \cdot T\right) - 1}{b \cdot T} \quad \text{if } n = \infty
@@ -5886,7 +6318,39 @@ $$
 M_{2} = \frac{\sum_{i=1}^{n} \sum_{j=1}^{n} \exp\left(b \cdot (t_{i} + t_{j}) + \sigma^{2} \cdot \min\left(t_{i}, t_{j}\right)\right)}{n^{2}} \quad \text{if } n < \infty
 $$
 
-Where $$t_{i} = i \cdot T / n$$ are the fixings and Integral(0, T, f) is the integral of f over t from 0 to T. The formula for Curran is as follows:
+The lognormal price with those moments has the forward price $$F_{A}$$ and the total variance v:
+
+$$
+F_{A} = S \cdot M_{1}
+$$
+
+$$
+v = \ln\left(\frac{M_{2}}{M_{1}^{2}}\right)
+$$
+
+The call is the Black-Scholes call on that price, with K the strike price and N the standard normal cumulative distribution function, and the put follows from put-call parity of the average:
+
+$$
+d_{1} = \frac{\ln\left(\frac{F_{A}}{K}\right) + \frac{v}{2}}{\sqrt{v}}
+$$
+
+$$
+d_{2} = d_{1} - \sqrt{v}
+$$
+
+$$
+\text{Call} = \exp\left(-r \cdot T\right) \cdot (F_{A} \cdot N(d_{1}) - K \cdot N(d_{2}))
+$$
+
+$$
+\text{Put} = \text{Call} - \exp\left(-r \cdot T\right) \cdot (F_{A} - K)
+$$
+
+It is fast and close at low volatilities and short maturities, but loses accuracy as both grow, as the distribution of the arithmetic average moves further from a lognormal one (off by up to 0.8 on a stock price of 100 at 60% volatility over two years).
+
+The Curran Approximation (Curran, 1994) conditions on the geometric average G. On the paths where G ends above the strike, the arithmetic average does too ($$A \geq G \geq K$$), so that part of the price is exact; only the paths where G ends below the strike are approximated. It is the most accurate of the closed-form approximations.
+
+The formula for the Curran Approximation starts from the mean $$\mu_{i}$$ and the variance $$\sigma_{i}^{2}$$ of the log price at each fixing $$t_{i} = i \cdot T / n$$, and the mean $$\mu_{G}$$ and the variance $$\sigma_{G}^{2}$$ of the log of the geometric average, with S the stock price, $$b = r - q$$ the cost of carry with r the continuously compounded risk free rate and q the continuously compounded dividend yield, sigma the annualized volatility, T the time to expiration in years and n the number of fixings:
 
 $$
 \mu_{i} = \ln\left(S\right) + \left(b - \frac{\sigma^{2}}{2}\right) \cdot t_{i}
@@ -5904,6 +6368,8 @@ $$
 \sigma_{G}^{2} = \frac{\sigma^{2} \cdot \sum_{i=1}^{n} \sum_{j=1}^{n} \min\left(t_{i}, t_{j}\right)}{n^{2}}
 $$
 
+The covariance $$\sigma_{i , G}$$ of each log price with the log of the geometric average sets the price the arithmetic average is expected to reach given G, and $$K_{\text{hat}}$$ is the value of G at which that conditional expectation equals the strike price K:
+
 $$
 \sigma_{i,G} = \frac{\sigma^{2} \cdot \sum_{j=1}^{n} \min\left(t_{i}, t_{j}\right)}{n}
 $$
@@ -5912,15 +6378,27 @@ $$
 K_{\text{hat}} = 2 \cdot K - \frac{\sum_{i=1}^{n} \exp\left(\mu_{i} + \frac{\sigma_{i,G}}{\sigma_{G}^{2}} \cdot \left(\ln\left(K\right) - \mu_{G}\right) + \frac{\sigma_{i}^{2} - \frac{\sigma_{i,G}^{2}}{\sigma_{G}^{2}}}{2}\right)}{n}
 $$
 
+The call adds up the expected value of each fixing on the paths where G ends above $$K_{\text{hat}}$$, less the strike, with N the standard normal cumulative distribution function, and the put follows from put-call parity of the average A:
+
 $$
 \text{Call} = \exp\left(-r \cdot T\right) \cdot \left(\frac{\sum_{i=1}^{n} \exp\left(\mu_{i} + \frac{\sigma_{i}^{2}}{2}\right) \cdot N\left(\frac{\mu_{G} - \ln\left(K_{\text{hat}}\right)}{\sigma_{G}} + \frac{\sigma_{i,G}}{\sigma_{G}}\right)}{n} - K \cdot N\left(\frac{\mu_{G} - \ln\left(K_{\text{hat}}\right)}{\sigma_{G}}\right)\right)
 $$
 
-With integrals over [0, T] in place of the sums for a continuous average. The Monte Carlo method simulates n fixings (`time_steps` for a continuous average) and uses the geometric option as control variate. The formula for the Monte Carlo method is as follows:
+$$
+\text{Put} = \text{Call} - \exp\left(-r \cdot T\right) \cdot \left(\mathbb{E}\left[A\right] - K\right)
+$$
+
+For a continuous average the sums become integrals over the time to expiration. It lies within 0.05 of a simulation with 200,000 paths on a stock price of 100 at volatilities up to 60% and maturities up to two years, and within 0.002 at 15% volatility.
+
+The Monte Carlo Simulation simulates paths of the stock price, averages each path arithmetically and discounts the mean payoff. It corrects the simulation error with the Geometric Average Option as control variate (Kemna and Vorst, 1990): its simulated and exact prices differ by an error that is closely correlated with that of the arithmetic option.
+
+The formula for the Monte Carlo Simulation moves the stock price S from one fixing to the next over steps of length Delta t, with $$b = r - q$$ the cost of carry with r the continuously compounded risk free rate and q the continuously compounded dividend yield, sigma the annualized volatility and Z a standard normal draw:
 
 $$
 S(t_{i}) = S(t_{i-1}) \cdot \exp\left(\left(b - \frac{\sigma^{2}}{2}\right) \cdot \Delta t + \sigma \cdot \sqrt{\Delta t} \cdot Z\right)
 $$
+
+Each path gives the discounted payoff Y of the arithmetic average A and X of the geometric average G, with K the strike price and T the time to expiration in years:
 
 $$
 Y = \exp\left(-r \cdot T\right) \cdot \max\left(A - K, 0\right)
@@ -5930,38 +6408,40 @@ $$
 X = \exp\left(-r \cdot T\right) \cdot \max\left(G - K, 0\right)
 $$
 
-$$
-\text{Call} = \operatorname{mean}\left(Y\right) - \beta \cdot \left(\operatorname{mean}\left(X\right) - \text{Geometric Call}\right)
-$$
+The price is the mean of Y corrected by the error of the mean of X against the exact price of the Geometric Average Option, scaled by the coefficient beta of a regression of Y on X across the paths:
 
 $$
 \beta = \frac{\operatorname{cov}\left(Y, X\right)}{\operatorname{var}\left(X\right)}
 $$
 
-Where Y and X are the payoffs per path and cov and var are sample estimates (ddof=1). The geometric put and the Monte Carlo put are priced directly; the other puts follow from put-call parity of the average. The formula for the put is as follows:
-
 $$
-\text{Put} = \text{Call} - \exp\left(-r \cdot T\right) \cdot \left(\mathbb{E}\left[A\right] - K\right)
+\text{Call} = \operatorname{mean}\left(Y\right) - \beta \cdot \left(\operatorname{mean}\left(X\right) - \text{Geometric Call}\right)
 $$
 
-Where S is the stock price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$b = r - q$$ is the cost of carry, $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365), n is the number of fixings, G and A are the geometric and arithmetic average and N is the cumulative standard normal distribution.
+The put is priced the same way with the put payoffs. The control variate makes the price about 50 to 100 times more precise than a plain simulation with the same paths; the remaining standard error falls with the square root of the number of paths.
 
-The Monte Carlo prices are reproducible with a seed, and all strike prices of an expiry are priced on the same paths. Its standard error is around 0.1% of the price with the defaults.
+**Also known as:**
 
-See: Kemna, A. G. Z., & Vorst, A. C. F. (1990), "A Pricing Method for Options Based on Average Asset Values", Journal of Banking & Finance, 14(1), 113-129; Turnbull, S. M., & Wakeman, L. M. (1991), "A Quick Algorithm for Pricing European Average Options", Journal of Financial and Quantitative Analysis, 26(3), 377-389; Levy, E. (1992), "Pricing European Average Rate Currency Options", Journal of International Money and Finance, 11(5), 474-491; Curran, M. (1994), "Valuing Asian and Portfolio Options by Conditioning on the Geometric Mean Price", Management Science, 40(12), 1705-1711; Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., section 4.20.
-
-**Also known as:** Asian option, average rate option, average price option, arithmetic Asian option, geometric Asian option.
+- Geometric Average Option: geometric Asian option, Kemna-Vorst, geometric average rate option
+- Turnbull-Wakeman Approximation: arithmetic Asian option, Levy approximation, average rate option
+- Curran Approximation: Curran's approximation, arithmetic average price option
+- Monte Carlo Simulation: Monte Carlo Asian option, control variate, average price option
 
 **References:**
 
-- library | Referenced against QuantLib's [AnalyticDiscreteGeometricAveragePriceAsianEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_discrete_geometric_average_price_asian_engine.html){:target="_blank"} (geometric, fixings)
-- library | Referenced against QuantLib's [TurnbullWakemanAsianEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_turnbull_wakeman_asian_engine.html){:target="_blank"} (Turnbull-Wakeman)
-- library | Referenced against QuantLib's [ContinuousArithmeticAsianLevyEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_continuous_arithmetic_asian_levy_engine.html){:target="_blank"} (Turnbull-Wakeman, continuous)
-- library | Referenced against QuantLib's [MCDiscreteArithmeticAPEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_m_c_discrete_arithmetic_a_p_engine.html){:target="_blank"} (Curran, Monte Carlo)
-- library | Shares similar logic as QuantLib's [AnalyticContinuousGeometricAveragePriceAsianEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_continuous_geometric_average_price_asian_engine.html){:target="_blank"} (geometric, continuous)
-- library | Shares similar logic as FinancePy's [EquityAsianOption.value_geometric](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/equity/equity_asian_option.py#L180){:target="_blank"} (geometric)
-- library | Shares similar logic as FinancePy's [EquityAsianOption.value_turnbull_wakeman](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/equity/equity_asian_option.py#L332){:target="_blank"} (Turnbull-Wakeman)
-- library | Shares similar logic as FinancePy's [EquityAsianOption.value_curran](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/equity/equity_asian_option.py#L256){:target="_blank"} (Curran)
+- paper | Geometric Average Option, Monte Carlo Simulation: Kemna, A.G.Z. and Vorst, A.C.F. (1990). "A Pricing Method for Options Based on Average Asset Values." Journal of Banking and Finance, 14(1), 113-129.
+- paper | Turnbull-Wakeman Approximation: Turnbull, S.M. and Wakeman, L.M. (1991). "A Quick Algorithm for Pricing European Average Options." Journal of Financial and Quantitative Analysis, 26(3), 377-389.
+- paper | Turnbull-Wakeman Approximation: Levy, E. (1992). "Pricing European Average Rate Currency Options." Journal of International Money and Finance, 11(5), 474-491.
+- paper | Curran Approximation: Curran, M. (1994). "Valuing Asian and Portfolio Options by Conditioning on the Geometric Mean Price." Management Science, 40(12), 1705-1711.
+- paper | Geometric Average Option, Turnbull-Wakeman Approximation, Curran Approximation: Haug, E.G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, section 4.20.
+- library | Referenced against QuantLib's [AnalyticDiscreteGeometricAveragePriceAsianEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_discrete_geometric_average_price_asian_engine.html){:target="_blank"} (Geometric Average Option, fixings)
+- library | Referenced against QuantLib's [TurnbullWakemanAsianEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_turnbull_wakeman_asian_engine.html){:target="_blank"} (Turnbull-Wakeman Approximation)
+- library | Referenced against QuantLib's [ContinuousArithmeticAsianLevyEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_continuous_arithmetic_asian_levy_engine.html){:target="_blank"} (Turnbull-Wakeman Approximation, continuous)
+- library | Referenced against QuantLib's [MCDiscreteArithmeticAPEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_m_c_discrete_arithmetic_a_p_engine.html){:target="_blank"} (Curran Approximation, Monte Carlo Simulation)
+- library | Shares similar logic as QuantLib's [AnalyticContinuousGeometricAveragePriceAsianEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_continuous_geometric_average_price_asian_engine.html){:target="_blank"} (Geometric Average Option, continuous)
+- library | Shares similar logic as FinancePy's [EquityAsianOption.value_geometric](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/equity/equity_asian_option.py#L180){:target="_blank"} (Geometric Average Option)
+- library | Shares similar logic as FinancePy's [EquityAsianOption.value_turnbull_wakeman](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/equity/equity_asian_option.py#L332){:target="_blank"} (Turnbull-Wakeman Approximation)
+- library | Shares similar logic as FinancePy's [EquityAsianOption.value_curran](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/equity/equity_asian_option.py#L256){:target="_blank"} (Curran Approximation)
 
 **Args:**
 
@@ -5971,9 +6451,10 @@ ticker without a price on that day is left out with a warning. Defaults to None,
 last date of the historical data.
 - <u>put_option (bool, optional):</u> Whether to calculate the put option price. Defaults to False which means
 it will calculate the call option price.
-- <u>method (str, optional):</u> The pricing method. Options are: "geometric" (the geometric average),
-"turnbull_wakeman" (Turnbull-Wakeman, arithmetic average), "curran" (Curran, arithmetic average),
-"monte_carlo" (Monte Carlo, arithmetic average). Defaults to "geometric".
+- <u>method (str, optional):</u> The pricing method. Options are: "geometric" (Geometric Average Option),
+"turnbull_wakeman" (Turnbull-Wakeman Approximation, arithmetic average), "curran" (Curran
+Approximation, arithmetic average), "monte_carlo" (Monte Carlo Simulation, arithmetic average). Defaults
+to "geometric".
 - <u>fixings (int &#124; None, optional):</u> The number of equally spaced fixings of the average, at least 1, the last on the
 expiration date. Defaults to None, which averages continuously.
 - <u>strike_price_range (float):</u> The percentage range to use for the strike prices, between 0 and 1. Defaults to 0.25 which equals
@@ -6015,6 +6496,18 @@ expiration as the columns.
 
 InvalidArgumentError: If method is not one of the methods or fixings, simulations or time_steps is not a whole
 number of at least 1.
+
+**Notes:**
+
+- S is the stock price (the traded close on the pricing date), r the Toolkit's risk free rate converted to
+continuous compounding, q the dividend yield as ln(1 + dividend yield), sigma the standard deviation of the
+daily returns over the trailing 252 trading days times sqrt(252) and T the days to expiration divided by 365.
+- The Monte Carlo Simulation simulates n fixings, or time_steps fixings for a continuous average, so it
+approximates a continuous average by discrete fixings. cov and var are sample estimates (ddof=1).
+- The Monte Carlo prices are reproducible with a seed, and all strike prices of an expiry are priced on the
+same paths. Its standard error is around 0.1% of the price with the defaults.
+- The Geometric Average Option and the Monte Carlo Simulation price the put directly; the Turnbull-Wakeman and
+Curran Approximations price it from the call by put-call parity of the average.
 
 **As an example:**
 
@@ -6879,54 +7372,84 @@ Which returns:
 ## get_volatility_surface
 Calibrate an implied volatility surface across multiple expiries: the smooth smile of each expiry that fits the market-implied smile (see `get_implied_volatility`), a raw SVI curve (Gatheral 2004) per expiry, an SSVI surface (Gatheral and Jacquier 2014) across all expiries at once, or a SABR smile (Hagan et al. 2002) per expiry.
 
-A single per-expiry smile only tells you the shape of the market's volatility skew at that one maturity. Stitching several calibrated slices together instead gives a full surface, which is what is needed to price/interpolate options at maturities or strikes that don't trade directly, and to check for term-structure inconsistencies (see Notes).
+The implied volatility of listed options differs by strike and by expiration: the smile, or skew, of one expiry and the term structure across expiries. The market quotes it only at the strikes and expirations that trade, with noise from wide bid-ask spreads, so a parametric model is fitted to the quotes. That gives a smooth surface that prices and interpolates options at strikes and expirations that do not trade, feeds local and stochastic volatility models, and shows where quotes are inconsistent with each other. A useful surface is free of static arbitrage: of butterfly arbitrage, where an option's price would not be convex in the strike, and of calendar-spread arbitrage, where an option of a longer expiry would be worth less than the same option of a shorter one.
 
-The formula for SVI, fitted per expiry, is as follows:
+The Stochastic Volatility Inspired Parametrization (SVI) of Gatheral (2004) describes the smile of one expiry with five parameters. Gatheral derived its form from the large-maturity limit of the Heston stochastic volatility model, and its total variance grows linearly in the log strike in both wings, the steepest growth an arbitrage-free smile allows. Gatheral devised it at Merrill Lynch in 1999.
+
+The formula for the Stochastic Volatility Inspired Parametrization gives the total implied variance w, the implied volatility squared times the time to expiration t in years, at the log-moneyness $$k = \ln (K / F)$$, with K the strike price and F the forward price, $$F = S \cdot \exp ((r - q) \cdot t)$$ with S the price of the underlying, r the continuously compounded risk free rate and q the continuously compounded dividend yield:
 
 $$
 w(k) = a + b \cdot \left(\rho \cdot (k - m) + \sqrt{(k - m)^{2} + \sigma^{2}}\right)
 $$
 
-The formula for SSVI is as follows:
+$$
+\text{Implied Volatility} = \sqrt{\frac{w(k)}{t}}
+$$
+
+Where a sets the overall level of the variance, b the slope of the wings, rho between -1 and 1 their asymmetry (a negative rho, the usual equity skew, makes the left wing steeper), m shifts the smile along the log-moneyness and sigma sets how rounded the smile is at its minimum. Each expiry is fitted on its own, which lets the smile follow the quotes closely, but a single slice can carry butterfly arbitrage and two slices can cross, which is calendar-spread arbitrage. The fit keeps the total variance non-negative through Gatheral's condition $$a + b \cdot \sigma \cdot \sqrt{1 - \rho^{2}} \geq 0$$.
+
+The Surface SVI Parametrization (SSVI) of Gatheral and Jacquier (2014) describes all expiries at once: every slice is an SVI smile whose shape depends only on the at-the-money total variance of its expiry, so three parameters fit the whole surface. Gatheral and Jacquier give conditions on those parameters under which the surface is free of static arbitrage.
+
+The formula for the Surface SVI Parametrization gives the total implied variance w, the implied volatility squared times the time to expiration t in years, at the log-moneyness $$k = \ln (K / F)$$ of an expiry with at-the-money total variance $$\theta_{t}$$, with K the strike price and F the forward price, $$F = S \cdot \exp ((r - q) \cdot t)$$ with S the price of the underlying, r the continuously compounded risk free rate and q the continuously compounded dividend yield. The curvature function phi(theta) is the power law of Gatheral and Jacquier:
+
+$$
+\phi(\theta) = \frac{\eta}{\theta^{\gamma} \cdot (1 + \theta)^{1 - \gamma}}
+$$
 
 $$
 w(k, \theta_{t}) = \frac{\theta_{t}}{2} \cdot \left(1 + \rho \cdot \phi(\theta_{t}) \cdot k + \sqrt{(\phi(\theta_{t}) \cdot k + \rho)^{2} + 1 - \rho^{2}}\right)
 $$
 
 $$
-\phi(\theta) = \frac{\eta}{\theta^{\gamma} \cdot (1 + \theta)^{1 - \gamma}}
+\text{Implied Volatility} = \sqrt{\frac{w(k, \theta_{t})}{t}}
 $$
 
-The formula for SABR, fitted per expiry, is as follows:
+Where rho between -1 and 1 sets the skew of every slice, eta the curvature of the smile and gamma how that curvature falls as the at-the-money variance grows with the expiry. The fit takes $$\theta_{t}$$ from each expiry's at-the-money total variance and keeps eta * (1 + abs(rho)) <= 2 with $$0 < \gamma \leq \tfrac{1}{2}$$, which keeps every slice free of butterfly arbitrage and the surface free of calendar-spread arbitrage when $$\theta_{t}$$ rises with the expiry. With three parameters for the whole surface it follows each smile less closely than the Stochastic Volatility Inspired Parametrization.
+
+The SABR Model (Hagan, Kumar, Lesniewski and Woodward, 2002), short for stochastic alpha, beta, rho, lets the forward price follow a process whose volatility is itself random and correlated with it. Hagan et al. expand the implied volatility of a European option in the time to expiration, which gives a closed formula for the smile of one expiry. It is the standard smile model of the interest rate market and a common alternative for equities, and unlike local volatility it moves the smile in the same direction as the forward.
+
+The formula for the SABR Model gives the implied volatility sigma(K) at the strike price K from the forward price F, $$F = S \cdot \exp ((r - q) \cdot T)$$ with S the price of the underlying, r the continuously compounded risk free rate, q the continuously compounded dividend yield and T the time to expiration in years:
+
+$$
+D = 1 + \frac{(1 - \beta)^{2}}{24} \cdot \ln\left(\frac{F}{K}\right)^{2} + \frac{(1 - \beta)^{4}}{1920} \cdot \ln\left(\frac{F}{K}\right)^{4}
+$$
+
+$$
+z = \frac{\nu}{\alpha} \cdot (F \cdot K)^{(1 - \beta)/2} \cdot \ln\left(\frac{F}{K}\right)
+$$
+
+$$
+x(z) = \ln\left(\frac{\sqrt{1 - 2 \cdot \rho \cdot z + z^{2}} + z - \rho}{1 - \rho}\right)
+$$
+
+$$
+I = \frac{\frac{(1 - \beta)^{2}}{24} \cdot \alpha^{2}}{(F \cdot K)^{1 - \beta}} + \frac{\rho \cdot \beta \cdot \nu \cdot \alpha}{4 \cdot (F \cdot K)^{(1 - \beta)/2}} + \frac{2 - 3 \cdot \rho^{2}}{24} \cdot \nu^{2}
+$$
 
 $$
 \sigma(K) = \frac{\alpha}{(F \cdot K)^{(1 - \beta)/2} \cdot D} \cdot \left(\frac{z}{x(z)}\right) \cdot (1 + I \cdot T)
 $$
 
-Where w is the total implied variance (implied volatility squared times the time to expiration t), k the log-moneyness ln(K / F) with K the strike and F the forward price, $$\theta_{t}$$ the at-the-money total variance of the expiry, $$\phi (\theta)$$ the SSVI curvature and D, z, x(z) and I the terms of Hagan et al. (see `sabr_model.get_sabr_volatility`). The implied volatility is sqrt(w(k) / t) for SVI and SSVI.
+Where alpha is the initial volatility of the forward, beta between 0 and 1 the elasticity that sets the backbone (how the at-the-money volatility moves with the forward, 1 for a lognormal forward), rho the correlation between the forward and its volatility, which sets the skew, and nu the volatility of the volatility, which sets the curvature of the wings. At the money z / x(z) equals 1. The fit fixes beta, sets alpha so that the smile passes through the at-the-money volatility (West, 2005) and fits rho and nu per expiry. The expansion is accurate near the money and for short expirations; far in the wings and for long expirations it can imply a negative density, which is butterfly arbitrage.
 
-- SVI fits five parameters per expiry and follows each smile closely, but a slice can carry butterfly arbitrage and two slices can cross. The fit keeps the total variance non-negative through Gatheral's condition $$a + b \cdot \sigma \cdot \sqrt{1 - \rho^{2}} \geq 0$$.
-- SSVI takes $$\theta_{t}$$ from each expiry's at-the-money total variance and fits three parameters, $$\rho$$, $$\eta$$ and $$\gamma$$, to all expiries together with $$\eta \cdot (1 + \vert \rho \vert) \leq 2$$ and $$0 < \gamma \leq \tfrac{1}{2}$$, which keeps every slice free of butterfly arbitrage and the surface free of calendar-spread arbitrage when $$\theta_{t}$$ rises with the expiry. It follows each smile less closely than SVI.
-- SABR fits $$\rho$$ and $$\nu$$ per expiry with $$\beta$$ fixed and $$\alpha$$ set by the at-the-money volatility (West 2005), the smile model of the rates market and a common alternative for equities.
+**Also known as:**
 
-Before fitting, strikes whose market-implied volatility is a statistical outlier relative to its neighbors (a common symptom of a stale or wide-bid/ask illiquid quote) are dropped via a median-absolute-deviation filter, since a single bad quote can otherwise dominate the least-squares fit for that whole expiry. Every fit is bounded and runs from a fixed grid of starting points, so the same quotes always give the same surface.
-
-The option chains, the price of the underlying quoted with them and the time to expiration (to 16:00 New York time on the expiration date) are live, while the risk free rate and the dividend yield come from the last historical date; a warning is logged when that date lies more than five days before today. The forward price is $$F = S \cdot e^{(r - q) \cdot t}$$ with the continuously compounded rate r and yield q.
-
-See: Gatheral, J. (2004), "A parsimonious arbitrage-free implied volatility parameterization with application to the valuation of volatility derivatives"; Gatheral, J., & Jacquier, A. (2014), "Arbitrage-free SVI volatility surfaces", Quantitative Finance, 14(1), 59-71; Hagan, P. S., Kumar, D., Lesniewski, A. S., & Woodward, D. E. (2002), "Managing smile risk", Wilmott Magazine; West, G. (2005), "Calibration of the SABR model in illiquid markets", Applied Mathematical Finance.
-
-**Also known as:** SVI surface, SSVI surface, SABR smile, implied volatility surface.
-
-Notes: For SVI and SSVI a warning is logged (not raised) if the fitted surface has calendar-spread arbitrage, total implied variance decreasing with time to expiration at some log-moneyness, or butterfly arbitrage, $$g (k) < 0$$ for some slice (see `svi_model.check_butterfly_arbitrage`). These reflect inconsistent market quotes or a slice SVI cannot fit without arbitrage, and are only checked, not corrected; SSVI avoids the butterfly arbitrage by construction.
+- Stochastic Volatility Inspired Parametrization: SVI, raw SVI, SVI surface, implied volatility surface
+- Surface SVI Parametrization: SSVI, SSVI surface, arbitrage-free volatility surface
+- SABR Model: SABR, SABR smile, SABR volatility, Hagan formula
 
 **References:**
 
-- library | Referenced against QuantLib's [sabrVolatility](https://github.com/lballabio/QuantLib/blob/v1.44/ql/termstructures/volatility/sabr.cpp#L163){:target="_blank"} (SABR)
-- library | Referenced against FinancePy's [volatility_fns.g](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/volatility_fns.py#L247){:target="_blank"} (butterfly arbitrage)
-- library | Shares similar logic as QuantLib's [SABRInterpolation](https://www.quantlib.org/reference/class_quant_lib_1_1_s_a_b_r_interpolation.html){:target="_blank"} (SABR)
-- library | Shares similar logic as FinancePy's [SABR](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/sabr.py#L157){:target="_blank"} (SABR)
-- library | Shares similar logic as rateslib's [IRSabrSmile](https://rateslib.com/py/en/2.7.x/api/rateslib.volatility.IRSabrSmile.html){:target="_blank"} (SABR)
-- library | Shares similar logic as FinancePy's [volatility_fns.ssvi](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/volatility_fns.py#L148){:target="_blank"} (SSVI)
+- paper | Stochastic Volatility Inspired Parametrization: Gatheral, J. (2004). "A Parsimonious Arbitrage-Free Implied Volatility Parameterization with Application to the Valuation of Volatility Derivatives." Global Derivatives & Risk Management, Madrid.
+- paper | Stochastic Volatility Inspired Parametrization, Surface SVI Parametrization: Gatheral, J. and Jacquier, A. (2014). "Arbitrage-Free SVI Volatility Surfaces." Quantitative Finance, 14(1), 59-71.
+- paper | SABR Model: Hagan, P.S., Kumar, D., Lesniewski, A.S. and Woodward, D.E. (2002). "Managing Smile Risk." Wilmott Magazine, September, 84-108.
+- paper | SABR Model: West, G. (2005). "Calibration of the SABR Model in Illiquid Markets." Applied Mathematical Finance, 12(4), 371-385.
+- library | Referenced against QuantLib's [sabrVolatility](https://github.com/lballabio/QuantLib/blob/v1.44/ql/termstructures/volatility/sabr.cpp#L163){:target="_blank"} (SABR Model)
+- library | Referenced against FinancePy's [volatility_fns.g](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/volatility_fns.py#L247){:target="_blank"} (Stochastic Volatility Inspired Parametrization, Surface SVI Parametrization)
+- library | Shares similar logic as QuantLib's [SABRInterpolation](https://www.quantlib.org/reference/class_quant_lib_1_1_s_a_b_r_interpolation.html){:target="_blank"} (SABR Model)
+- library | Shares similar logic as FinancePy's [SABR](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/sabr.py#L157){:target="_blank"} (SABR Model)
+- library | Shares similar logic as rateslib's [IRSabrSmile](https://rateslib.com/py/en/2.7.x/api/rateslib.volatility.IRSabrSmile.html){:target="_blank"} (SABR Model)
+- library | Shares similar logic as FinancePy's [volatility_fns.ssvi](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/volatility_fns.py#L148){:target="_blank"} (Surface SVI Parametrization)
 
 **Args:**
 
@@ -6952,8 +7475,9 @@ Defaults to 6.
 deviations from the median implied volatility beyond which a quote
 is treated as an outlier and dropped before fitting. Defaults to
 5.0.
-- <u>method (str, optional):</u> The smile model. Options are: "svi" (raw SVI per expiry), "ssvi"
-(SSVI across the expiries), "sabr" (SABR per expiry). Defaults to "svi".
+- <u>method (str, optional):</u> The smile model. Options are: "svi" (Stochastic Volatility Inspired
+Parametrization, raw SVI per expiry), "ssvi" (Surface SVI Parametrization, across the expiries),
+"sabr" (SABR Model, per expiry). Defaults to "svi".
 - <u>sabr_beta (float, optional):</u> The SABR elasticity $$\beta$$ between 0 and 1, only used
 for the SABR method: 1 is a lognormal backbone, the usual choice for equities.
 Defaults to 1.0.
@@ -6974,6 +7498,29 @@ that expiry's calibration. With show_parameters, the time to expiration (in
 years), the forward price and the fitted parameters (a, b, rho, m and sigma for
 SVI; theta, rho, eta and gamma for SSVI; alpha, beta, rho and nu for SABR),
 indexed by (ticker, expiration date).
+
+**Notes:**
+
+- Before fitting, strikes whose market-implied volatility (see get_implied_volatility) is a statistical
+outlier relative to its neighbors, a common symptom of a stale or illiquid quote, are dropped with a
+median-absolute-deviation filter, since a single bad quote can otherwise dominate the least-squares fit of
+that expiry. Every fit is bounded and runs from a fixed grid of starting points, so the same quotes always give
+the same surface.
+- The option chains, the price of the underlying quoted with them and the time to expiration (to 16:00 New
+York time on the expiration date) are live, while the risk free rate and the dividend yield come from the
+last historical date; a warning is logged when that date lies more than five days before today. The risk free
+rate is converted to continuous compounding and the dividend yield is ln(1 + dividend yield).
+- The Surface SVI Parametrization needs the at-the-money total variance of each expiry, so an expiry whose
+quotes do not straddle the forward price is left out.
+- The SABR Model uses the expansion of Hagan et al. with beta set by sabr_beta and alpha the smallest positive
+root of the cubic of West (2005), see sabr_model.get_sabr_alpha. D, z, x(z) and I are as in
+sabr_model.get_sabr_volatility.
+- For the Stochastic Volatility Inspired and Surface SVI Parametrizations a warning is logged (not raised) if
+the fitted surface has calendar-spread arbitrage, total implied variance decreasing with time to expiration at
+some log-moneyness, or butterfly arbitrage, $$g (k) < 0$$ for some slice (see svi_model.check_butterfly_arbitrage).
+These reflect inconsistent market quotes or a slice the Stochastic Volatility Inspired Parametrization cannot
+fit without arbitrage, and are only checked, not corrected; the Surface SVI Parametrization avoids the
+butterfly arbitrage by construction.
 
 **As an example:**
 
@@ -7068,28 +7615,29 @@ Which returns:
 ## get_local_volatility_surface
 Calculate the Dupire (1994) local volatility surface: the volatility of the stock at each price and time that reproduces the SVI or SSVI implied volatility surface fitted to the option chains (see `get_volatility_surface`).
 
-The local volatility $$\sigma_{\text{loc}} (K , T)$$ is the volatility, as a function of the price of the underlying and the time, of the only diffusion $$dS / S = (r - q) dt + \sigma_{\text{loc}} (S , t) dW$$ that reprices every European option of the surface. Where the implied volatility at a strike is an average of the volatility along the paths to expiration, the local volatility is the instantaneous volatility the market prices for the moment the underlying stands at K at time T. It is the input of local volatility models for pricing path-dependent options consistently with the smile, and it shows the skew more steeply than the implied volatility (about twice as steep near the money).
+The Dupire Local Volatility (Dupire, 1994) is the volatility, as a function of the price of the underlying and the time, of the only diffusion of the stock price that reprices every European option of an implied volatility surface. Dupire showed that the prices of European options at all strikes and expirations determine that function. Where the implied volatility at a strike is an average of the volatility along the paths to expiration, the local volatility is the instantaneous volatility the market prices for the moment the underlying stands at the strike K at the time T. It is the input of local volatility models, which price path-dependent options consistently with the smile, and it shows the skew more steeply than the implied volatility, about twice as steep near the money. The surface it starts from is either the Stochastic Volatility Inspired Parametrization, fitted per expiry, or the Surface SVI Parametrization, fitted to all expiries at once (see get_volatility_surface); the formula is the same for both.
 
-The formula is as follows:
-
-$$
-\sigma_{\text{Loc}}(k, T)^{2} = \frac{w_{T}(k, T)}{g(k)}
-$$
+The formula for the Dupire Local Volatility writes the Dupire equation in the total implied variance w(k, T), the implied volatility squared times the time to expiration T in years, at the log-moneyness $$k = \ln (K / F_{T})$$, with $$F_{T}$$ the forward price of the expiry, $$F_{T} = S \cdot \exp ((r - q) \cdot T)$$ with S the price of the underlying, r the continuously compounded risk free rate and q the continuously compounded dividend yield. With $$w_{k}$$ and $$w_{kk}$$ the first and second derivative of w in k, the function g(k) measures how convex the option prices are in the strike:
 
 $$
 g(k) = 1 - \frac{k}{w} \cdot w_{k} + \frac{1}{4} \cdot \left(-\frac{1}{4} - \frac{1}{w} + \frac{k^{2}}{w^{2}}\right) \cdot w_{k}^{2} + \frac{1}{2} \cdot w_{\text{kk}}
 $$
 
-Where w(k, T) is the total implied variance (implied volatility squared times the time to expiration T) of the fitted surface, $$k = \ln (K / F_{T})$$ the log-moneyness with $$F_{T}$$ the forward price of the expiry, $$w_{k}$$ and $$w_{kk}$$ the first and second derivative of w in k and $$w_{T}$$ its derivative in T. The derivatives in k are analytic per slice and $$w_{T}$$ is taken at fixed k by finite differences between the expiries (three-point for unequal spacing at the inner expiries, one-sided at the first and the last), so the surface needs at least two expiries. The local volatility exists where $$g (k) > 0$$ (no butterfly arbitrage) and $$w_{T} \geq 0$$ (no calendar-spread arbitrage) and is NaN elsewhere, which SSVI avoids by construction where the at-the-money variance rises with the expiry.
+The local variance is the derivative $$w_{T}$$ of the total variance in T, at a fixed log-moneyness, divided by g:
 
-The strikes are an evenly spaced grid around the price of the underlying quoted with the chains, from (1 - strike_price_range) to (1 + strike_price_range) times it, the same for every expiry. The forward price is $$F_{T} = S \cdot e^{(r - q) \cdot T}$$ with the continuously compounded rate r and yield q.
+$$
+\sigma_{\text{Loc}}(k, T)^{2} = \frac{w_{T}(k, T)}{g(k)}
+$$
 
-See: Dupire, B. (1994), "Pricing with a smile", Risk, 7(1), 18-20; Gatheral, J. (2006), "The Volatility Surface: A Practitioner's Guide", Wiley, eq. 1.10; and Gatheral, J., & Jacquier, A. (2014), "Arbitrage-free SVI volatility surfaces", Quantitative Finance, 14(1), 59-71.
+The local volatility exists where $$g (k) > 0$$, no butterfly arbitrage, and $$w_{T} \geq 0$$, no calendar-spread arbitrage. A local volatility that falls as the strike rises is the skew of the implied volatility in local form. As the local volatility depends on derivatives of the fitted surface, it is sensitive to the fit, and the more so in the wings and between expiries far apart.
 
-**Also known as:** Dupire local volatility, local vol surface.
+**Also known as:** Dupire local volatility, local vol surface, Dupire equation, local volatility model.
 
 **References:**
 
+- paper | Dupire Local Volatility: Dupire, B. (1994). "Pricing with a Smile." Risk, 7(1), 18-20.
+- paper | Dupire Local Volatility: Gatheral, J. (2006). "The Volatility Surface: A Practitioner's Guide." Wiley, equation 1.10.
+- paper | Dupire Local Volatility: Gatheral, J. and Jacquier, A. (2014). "Arbitrage-Free SVI Volatility Surfaces." Quantitative Finance, 14(1), 59-71.
 - library | Referenced against QuantLib's [LocalVolSurface](https://www.quantlib.org/reference/class_quant_lib_1_1_local_vol_surface.html){:target="_blank"}
 - library | Referenced against FinancePy's [volatility_fns.ssvi_local_varg](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/volatility_fns.py#L318){:target="_blank"}
 
@@ -7115,7 +7663,8 @@ when `expiration_dates` is not given. Defaults to 6.
 from the median implied volatility beyond which a quote is treated as an
 outlier and dropped before fitting. Defaults to 5.0.
 - <u>method (str, optional):</u> The implied volatility surface to start from. Options are: "svi"
-(raw SVI per expiry), "ssvi" (SSVI across the expiries). Defaults to "svi".
+(Stochastic Volatility Inspired Parametrization, raw SVI per expiry), "ssvi" (Surface SVI
+Parametrization, across the expiries). Defaults to "svi".
 - <u>strike_price_range (float, optional):</u> The range of strikes, as a fraction of the
 price of the underlying in each direction. Defaults to 0.25, from 75% to 125%.
 - <u>number_of_strikes (int, optional):</u> The number of strikes in the grid. Defaults to
@@ -7132,6 +7681,18 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The local volatility, indexed by (ticker, strike price), with one
 column per expiration date; NaN where the fitted surface has arbitrage.
+
+**Notes:**
+
+- The implied volatility surface is fitted as in get_volatility_surface. The derivatives in k are analytic per
+slice and $$w_{T}$$ is taken at fixed k by finite differences between the expiries (three-point for unequal spacing
+at the inner expiries, one-sided at the first and the last), so the surface needs at least two expiries.
+- The local volatility is NaN where $$g (k) \leq 0$$ or $$w_{T} < 0$$, which the Surface SVI Parametrization avoids by
+construction where the at-the-money variance rises with the expiry.
+- The strikes are an evenly spaced grid around the price of the underlying quoted with the chains, from
+(1 - strike_price_range) to (1 + strike_price_range) times it, the same for every expiry, and every expiry
+has its own forward price, so the same strike is another log-moneyness at each expiry.
+- The risk free rate is converted to continuous compounding and the dividend yield is ln(1 + dividend yield).
 
 **As an example:**
 

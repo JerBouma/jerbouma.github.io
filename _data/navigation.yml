@@ -1106,6 +1106,16 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_implied_volatility
       - title: Binomial Model
         url: /projects/financetoolkit/docs/options#get_binomial_model
+      - title: "Jarrow-Rudd Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--jarrow-rudd
+      - title: "Tian Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--tian
+      - title: "Trigeorgis Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--trigeorgis
+      - title: "Leisen-Reimer Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--leisen-reimer
+      - title: "Exact Inversion Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--exact-inversion
       - title: Stock Price Simulation
         url: /projects/financetoolkit/docs/options#get_stock_price_simulation
       - title: Garman-Kohlhagen Model
@@ -1118,10 +1128,20 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_barrier_option
       - title: Asian Option
         url: /projects/financetoolkit/docs/options#get_asian_option
+      - title: "Turnbull-Wakeman Approximation"
+        url: /projects/financetoolkit/docs/options#get_asian_option--turnbull-wakeman
+      - title: "Curran Approximation"
+        url: /projects/financetoolkit/docs/options#get_asian_option--curran
+      - title: "Monte Carlo Asian Option"
+        url: /projects/financetoolkit/docs/options#get_asian_option--monte-carlo
       - title: Put-Call Parity
         url: /projects/financetoolkit/docs/options#get_put_call_parity
       - title: Volatility Surface
         url: /projects/financetoolkit/docs/options#get_volatility_surface
+      - title: "Surface SVI Parametrization"
+        url: /projects/financetoolkit/docs/options#get_volatility_surface--ssvi
+      - title: "SABR Model"
+        url: /projects/financetoolkit/docs/options#get_volatility_surface--sabr
       - title: Risk-Neutral Density
         url: /projects/financetoolkit/docs/options#get_risk_neutral_density
       - title: Strategy Payoff
@@ -1130,8 +1150,22 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_exchange_option
       - title: "Spread Options"
         url: /projects/financetoolkit/docs/options#get_spread_option
+      - title: "Kirk Approximation"
+        url: /projects/financetoolkit/docs/options#get_spread_option--kirk
       - title: "American Options"
         url: /projects/financetoolkit/docs/options#get_american_option
+      - title: "Barone-Adesi-Whaley Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--barone-adesi-whaley
+      - title: "Ju-Zhong Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--ju-zhong
+      - title: "QD Fixed Point Method"
+        url: /projects/financetoolkit/docs/options#get_american_option--qd-fixed-point
+      - title: "Finite Difference Method"
+        url: /projects/financetoolkit/docs/options#get_american_option--finite-difference
+      - title: "Bjerksund-Stensland 2002 Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--bjerksund-stensland
+      - title: "Bjerksund-Stensland 1993 Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--bjerksund-stensland-1993
       - title: "Constant Elasticity of Variance (CEV) Model"
         url: /projects/financetoolkit/docs/options#get_cev_model
       - title: "Black-76 Model"
