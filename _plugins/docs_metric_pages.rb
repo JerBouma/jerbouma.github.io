@@ -1117,8 +1117,6 @@ module DocsMetricPages
     # the method first, the function's general context after it
     closing = own_aka(blocks[:closing], [block[:name]])
     text = ([block[:text]] + intro + closing).join("\n\n")
-    text += "\n\nIn the Finance Toolkit this is `#{fn_name}` with `#{variant['argument']}`" +
-            (base ? ", the same function as [#{base[:title]}](#{base[:url]})." : ".")
     example = variant["example"] ? variant["example"].strip : variant_example(parts[:example], fn_name, variant["argument"], variant["drop"])
     example += "\n\nWhich returns:\n\n#{variant['output'].strip}" if variant["output"]
     all = blocks[:blocks].map { |b| b[:name] }
@@ -1140,9 +1138,6 @@ module DocsMetricPages
 
   def variant_parts(parts, variant, fn_name, base)
     text = variant_text(parts[:description], variant["match"], variant["intro"])
-    call = "`#{fn_name}` with `#{variant['argument']}`"
-    text += "\n\nIn the Finance Toolkit this is #{call}" +
-            (base ? ", the same function as [#{base[:title]}](#{base[:url]})." : ".")
     example = variant["example"] ? variant["example"].strip : variant_example(parts[:example], fn_name, variant["argument"], variant["drop"])
     example += "\n\nWhich returns:\n\n#{variant['output'].strip}" if variant["output"]
     { :description => text, :arguments => parts[:arguments], :example => example, :references => pick_references(parts[:references], variant["refs"]) }
