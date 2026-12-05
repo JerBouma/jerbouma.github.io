@@ -984,7 +984,7 @@ _RE_SYMBOL_ATOM = re.compile(
 _AMBIGUOUS = {"a", "A", "I", "x"}
 # Markdown and text that are never part of a formula.
 _RE_INLINE_PROTECTED = re.compile(
-    r"`[^`\n]*`|\[[^\]\n]*\]\((?:[^()\s]|\([^()\s]*\))*\)(?:\{:[^}\n]*\})?|https?://\S+"
+    r"`[^`\n]*`|\"[a-z][a-z0-9_-]*\"|\[[^\]\n]*\]\((?:[^()\s]|\([^()\s]*\))*\)(?:\{:[^}\n]*\})?|https?://\S+"
     r"|<u>.*?</u>|\*\*[^*\n]+\*\*|^\s*(?:[-*]|\d+\.)\s+"
 )
 

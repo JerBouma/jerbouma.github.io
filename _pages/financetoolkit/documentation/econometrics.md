@@ -10996,11 +10996,11 @@ None.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
-- <u>method (str, optional):</u> The test. Options are: "$$t_{\text{test}}$$" (Two-Sample t-Test, Welch's or
+- <u>method (str, optional):</u> The test. Options are: "t_test" (Two-Sample t-Test, Welch's or
 Student's), "mann_whitney" (Mann-Whitney U Test), "wilcoxon_signed_rank" (Wilcoxon
 Signed-Rank Test, paired by date), "kolmogorov_smirnov" (Kolmogorov-Smirnov Test),
 "levene" (Levene Test), "brown_forsythe" (Brown-Forsythe Test), "bartlett" (Bartlett
-Test). Defaults to "$$t_{\text{test}}$$".
+Test). Defaults to "t_test".
 
 **Returns:**
 
@@ -11757,8 +11757,8 @@ independent ticker(s) of model A. Defaults to False.
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly).
 Defaults to "daily".
 - <u>column (str, optional):</u> The historical data column to regress on. Defaults to "Return".
-- <u>method (str, optional):</u> The test. Options are: "$$j_{\text{test}}$$" (J Test), "encompassing"
-(Encompassing Test), "cox" (Cox Test). Defaults to "$$j_{\text{test}}$$".
+- <u>method (str, optional):</u> The test. Options are: "j_test" (J Test), "encompassing"
+(Encompassing Test), "cox" (Cox Test). Defaults to "j_test".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to
 None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched

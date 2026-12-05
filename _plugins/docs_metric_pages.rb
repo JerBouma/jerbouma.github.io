@@ -1034,7 +1034,7 @@ module DocsMetricPages
       words = rest.split
       # a name ends in a capitalised word ("Kernel VaR", not "Kernel VaR is")
       name = words.size.downto(1).lazy.map { |k| words[0...k].join(" ").sub(/[,:;.]\z/, "") }
-                  .select { |cand| cand.split.last.match?(/\A[^a-z]/) }
+                  .select { |cand| cand.split.last.match?(/[A-Z0-9]/) }  # "t-Test" counts
                   .find { |cand| (0...i).any? { |j| paras[j].lstrip.match?(/\AThe #{Regexp.escape(cand)}(?![\w-])/) } }
       [i, name] if name
     end

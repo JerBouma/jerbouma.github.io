@@ -43,7 +43,7 @@ def blocks(description: str) -> list[str]:
         for k in range(len(words), 0, -1):
             cand = re.sub(r"[,:;.]\Z", "", " ".join(words[:k]))
             # a name ends in a capitalised word ("Kernel VaR", not "Kernel VaR is")
-            if not re.match(r"[^a-z]", cand.split()[-1]):
+            if not re.search(r"[A-Z0-9]", cand.split()[-1]):  # "t-Test" counts
                 continue
             if any(re.match(re.escape(f"The {cand}") + r"(?![\w-])", p) for p in paras[:i]):
                 names.append(cand)
