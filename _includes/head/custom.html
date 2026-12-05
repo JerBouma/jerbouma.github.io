@@ -238,8 +238,9 @@
   {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
   "image": {{ page.image | absolute_url | jsonify }},
   "inLanguage": "en",
+  "keywords": {{ page.docs_keywords | jsonify }},
   "about": {
-    "@type": "Thing",
+    "@type": "DefinedTerm",
     "name": {{ page.title | jsonify }}{% if page.docs_aka.size > 0 %},
     "alternateName": {{ page.docs_aka | jsonify }}{% endif %}
   },

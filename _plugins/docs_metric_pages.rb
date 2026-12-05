@@ -312,10 +312,29 @@ module DocsMetricPages
     text
   end
 
+  # A docstring opens with what the function does ("Calculate the Bollinger
+  # Bands for a given price series."), which reads like a code manual in a
+  # search result. The description starts with what the metric is instead:
+  # the next paragraph when the first one only says "Calculate the X", or
+  # else the first one without the verb ("The Bollinger Bands, ...: bands
+  # around a moving average ...").
+  CODE_VERB = /\A(?:Calculates?|Computes?|Gets?|Retrieves?|Returns?|Obtains?|Fetch(?:es)?|Estimates?|Runs?|Performs?|Fits?|Tests?)\s+/
+
+  def definition_first(paragraphs)
+    first = paragraphs.first.to_s
+    return paragraphs unless first.match?(CODE_VERB)
+    rest = first.sub(CODE_VERB, "")
+    sentences = first.split(/(?<=[.!?])\s+(?=[A-Z(])/)
+    if sentences.size == 1 && rest.length < 110 && paragraphs[1].to_s.length >= 60 && !paragraphs[1].match?(CODE_VERB)
+      return paragraphs.drop(1)
+    end
+    [rest[0].upcase + rest[1..]] + paragraphs.drop(1)
+  end
+
   # First paragraph of the docstring, topped up with the next paragraphs when
   # it is a one-liner ("Calculate the Ljung-Box test for autocorrelation."),
   # and with a line about the page itself when even that stays short.
-  def description_for(desc)
+  def description_for(desc, closings = nil)
     formula = desc.match?(/^\s*\$\$\s*$/) # a display formula, not one inside a sentence
     paragraphs = desc.split(/\n\s*\n/)
                      .reject { |p| p.lstrip.start_with?("- ", "|") || p.match?(/\A\s*\$\$\s*$/) }
@@ -328,6 +347,7 @@ module DocsMetricPages
       lead = p.sub(/(?<=[.!?])\s+[^.!?]*:\z/, "")
       lead == p ? p : lead
     end
+    paragraphs = definition_first(paragraphs)
     text = paragraphs.shift.to_s
     text = "#{text} #{paragraphs.shift}" while text.length < 110 && !paragraphs.empty?
     text = text.sub(/:\z/, ".")
@@ -346,33 +366,86 @@ module DocsMetricPages
       return "#{cut[0, stop].sub(/[,;:]\z/, "")}." if stop
       return "#{cut[0, cut.rindex(" ") || cut.length].sub(/[,;:]\z/, "")}..."
     end
-    closing = [formula ? " Includes the formula, parameters and a Python example." : nil,
-               " Includes the parameters and a Python example."].compact
-                .find { |c| fitted.length + c.length <= 158 && fitted.length < 120 }
+    closing = (closings || [" With an example in Python."])
+                .find { |c| fitted.length + c.length <= 158 && fitted.length < 125 }
     closing ? "#{fitted}#{closing}" : fitted
+  end
+
+  # What people add to a metric's name when they search for it, per kind of
+  # method: "ljung box test p value", "bollinger bands indicator", "cpi
+  # historical data", "sharpe ratio formula". Used for the title, the closing
+  # line of the description and the structured data.
+  # A technical whose name already says what it is (an Index, an Oscillator), or
+  # that is a tool rather than an indicator people chart (labels, sample weights,
+  # candlestick patterns), gets no "Indicator".
+  INDICATOR_WORDS = /\b(?:Indicators?|Index|Oscillator|Averages?|Ratio|Lines?|Signals?|Filter|Transform|Weights|Sizes|Labels|Points|Levels|Patterns|Candles|Summary|Uniqueness|Analysis|Effects|Gaps|Sweep|Components|Mode|Phase|Period)\z/
+
+  def search_profile(name, key, fn_name, formula)
+    short = name.sub(/\s*\([^()]*\)\s*\z/, "")
+    if key == "options" && short.match?(/\A[A-Z][a-z]+\z/)
+      short = "Option #{short}"
+      name = "Option #{name}"
+    end
+    kind = if DATA_CLASSES.include?(key) then :data
+           elsif fn_name.to_s.end_with?("_test") || short.match?(/\bTests?\b/) then :test
+           elsif key == "technicals" then :indicator
+           elsif !formula && %w[economics fixedincome].include?(key) then :series
+           else :metric
+           end
+    # the acronym ranks above "Indicator": "Adaptive Price Zone (APZ)" before
+    # "Adaptive Price Zone Indicator"
+    names = if kind == :indicator && !short.match?(INDICATOR_WORDS) && !name.match?(/\b(?:Index|Indicator|Cone|Profile)\b|RSI\z/)
+              ["#{name} Indicator", name, "#{short} Indicator", short].uniq
+            else
+              [name, short].uniq
+            end
+    hook = if kind == :series then "Definition and Historical Data"
+           elsif formula then "Formula and Interpretation"
+           else "Definition and Interpretation"
+           end
+    closing = case kind
+              when :test then ["With the test statistic, how to read the p-value and an example in Python.", "With how to read the p-value and an example in Python."]
+              when :indicator then ["With the formula, how to read its signals and an example in Python.", "With the formula and an example in Python."]
+              when :series then ["With the historical data and an example in Python."]
+              else formula ? ["With the formula, how to read it and an example in Python.", "With the formula and an example in Python."] : ["With what it means and an example in Python."]
+              end
+    words = case kind
+            when :test then ["test", "p-value", "test statistic", "interpretation", "formula"]
+            when :indicator then ["indicator", "formula", "calculation", "trading signals", "interpretation"]
+            when :series then ["data", "historical data", "definition"] + (key == "economics" ? ["by country"] : [])
+            else ["formula", "calculation", "interpretation", "definition"]
+            end
+    fallback = kind == :series ? "Historical Data" : formula ? "Formula" : "Definition"
+    words = words.reject { |w| short.downcase.include?(w.downcase) }
+    { :kind => kind, :short => short, :names => names, :hook => hook, :fallback => fallback, :closing => closing.map { |c| " #{c}" },
+      :keywords => [short] + words.map { |w| "#{short} #{w}" } + ["#{short} in Python", "Finance Toolkit", "Finance Toolkit MCP"] }
   end
 
   # The theme runs <title> through markdownify, where a bare "|" turns the
   # title into a table, so the separator is written as an entity (as the
   # theme's own title_separator is); lengths are measured with a plain "|".
-  # "Altman Z-Score | Finance Toolkit". When that runs past 60 characters the
-  # bracketed acronym goes first ("Forward Price to Earnings Growth Ratio
-  # (Forward PEG)" loses "(Forward PEG)"), and only then the suffix.
   #
-  # People search for "<metric> python" ("sharpe ratio python", "black scholes
-  # python code"), so a function page says "in Python" whenever it fits:
-  # "Sharpe Ratio in Python | Finance Toolkit". A one-word option Greek gets
-  # "Option" in front ("Option Delta in Python"), and the Economics series get
-  # "Data" ("Unemployment Rate Data in Python").
-  def seo_title_for(name, key = nil)
+  # A method page is read for the theory as much as for the code, so its title
+  # names the metric and what the page explains, without "Python" or "MCP"
+  # (those are in the description and the structured data), with the word
+  # people add for its kind (search_profile):
+  # "Bollinger Bands Indicator: Formula and Interpretation", "Consumer Price
+  # Index: Definition and Historical Data". The data functions (Toolkit,
+  # Discovery, Portfolio) keep "Name | Finance Toolkit". When a title runs past
+  # 60 characters the added word goes first, then the bracketed acronym, then
+  # the part after the colon.
+  def seo_title_for(name, key = nil, formula = false, fn_name = nil)
     short = name.sub(/\s*\([^()]*\)\s*\z/, "")
-    subject = lambda do |n|
-      n = "Option #{n}" if key == "options" && n.match?(/\A[A-Z][a-z]+\z/)
-      n = "#{n} Data" if key == "economics" && !n.match?(/\bData\b/)
-      n
-    end
     candidates = []
-    candidates += ["#{subject.call(name)} in Python | Finance Toolkit", "#{subject.call(short)} in Python | Finance Toolkit"] if key
+    if key && !DATA_CLASSES.include?(key)
+      profile = search_profile(name, key, fn_name, formula)
+      candidates += profile[:names].map { |n| "#{n}: #{profile[:hook]}" }
+      # the acronym is what many people search for ("macd formula"), so a shorter
+      # hook that keeps it beats a longer one without it
+      # "Indicator" only with the full hook: "MACD: Formula" beats "MACD Indicator: Formula"
+      candidates += profile[:names].reject { |n| n.end_with?(" Indicator") && !name.end_with?("Indicator") }.map { |n| "#{n}: #{profile[:fallback]}" }
+      short = profile[:short]
+    end
     candidates += ["#{name} | Finance Toolkit", "#{short} | Finance Toolkit", short]
     title = candidates.find { |t| t.length <= 60 } || short
     title.sub(" | ", " &#124; ")
@@ -592,10 +665,24 @@ module DocsMetricPages
     desc
   end
 
+  # The page opens with what the metric is: a short "Calculate the X." line in
+  # front of a definition paragraph is left out (it stays in the docstring,
+  # where IDE tooltips and the MCP server's metric search read it).
+  def skip_code_opener(desc)
+    blocks = desc.split(/\n\s*\n/)
+    first, second = blocks[0].to_s, blocks[1].to_s
+    single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
+    return desc unless first.match?(CODE_VERB) && single && plain(first).length < 110
+    return desc if second.match?(CODE_VERB) || second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
+    blocks.drop(1).join("\n\n")
+  end
+
   def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name)
     cls = CLASSES[key]
     out = +""
-    description = readable_definition_link(parts[:description])
+    description = readable_definition_link(skip_code_opener(parts[:description]))
+    # "Also known as" is a list of names for search, set small and grey under the text
+    description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
     parameters = parameters_for(parts[:arguments])
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
@@ -615,12 +702,19 @@ module DocsMetricPages
       end
       # the example sits in a card of its own under the description: a quiet
       # label with what it runs on, the code and the question, then the result
-      out << %(<div class="docs-example" markdown="1">\n<p class="docs-example__label">#{example_label(code)}</p>\n\n)
+      # the label is the section's heading, styled as the card's quiet label
+      out << %(<div class="docs-example" markdown="1">\n<h2 class="docs-example__label" id="example">#{example_label(code)}</h2>\n\n)
       # one lead-in with the install, the Python code, then the same question through
       # the Finance Toolkit MCP right under it (no tabs: both are short)
       unless code.strip.empty?
         out << "Install the [Finance Toolkit](/projects/financetoolkit) with `pip install financetoolkit -U`, then call `#{fn_name}`:\n{: .docs-boilerplate}\n\n"
         out << code.rstrip << "\n\n"
+        # the parameters matter to whoever runs the code, so they fold away under
+        # it, behind a Parameters button in the code's header (assets/js/copyCode.js)
+        unless parameters.empty?
+          out << parameters_table(site, fn_name, parameters)
+                   .sub('<div class="docs-params">', %(<div class="docs-params docs-params--panel" id="parameters" aria-label="Parameters of #{fn_name}" hidden>)) << "\n"
+        end
       end
       out << mcp.sub("With the [Finance Toolkit MCP]", code.strip.empty? ? "With the [Finance Toolkit MCP]" : "Or, with the [Finance Toolkit MCP]") unless mcp.empty?
       unless result.empty?
@@ -641,7 +735,7 @@ module DocsMetricPages
       out << next_steps(key, !mcp.empty?)
       out << own_data(fn_name, parameters) if key == "econometrics"
     end
-    unless parameters.empty?
+    if !parameters.empty? && !out.include?('id="parameters"')
       out << "## Parameters\n{: #parameters}\n\n"
       out << "`#{fn_name}` accepts the following parameters.\n{: .docs-boilerplate}\n\n"
       out << parameters_table(site, fn_name, parameters) << "\n"
@@ -989,7 +1083,9 @@ module DocsMetricPages
         group   = pool.equal?(groups[info[:group]]) ? info[:group] : cls[:name]
         related = related_for(anchor, pool, urls).map { |a| { :title => functions[a][:title], :url => urls[a], :group => group } }
 
-        description = unique_description(info[:title], description_for(parts[:description]), seen_descriptions)
+        formula = parts[:description].match?(/^\s*\$\$\s*$/)
+        profile = search_profile(info[:title], key, fn_name, formula)
+        description = unique_description(info[:title], description_for(parts[:description], profile[:closing]), seen_descriptions)
         summaries[anchor] = summary_for(parts[:description])
         page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
         # a variant's page has no MCP question of its own (the function's asks for the default)
@@ -997,7 +1093,7 @@ module DocsMetricPages
         page.data.merge!(
           "layout"               => "single",
           "title"                => info[:title],
-          "seo_title"            => seo_title_for(info[:title], key),
+          "seo_title"            => seo_title_for(info[:title], key, formula, fn_name),
           "seo_title_suffix"     => false,
           "description"          => description,
           "excerpt"              => description,
@@ -1010,6 +1106,8 @@ module DocsMetricPages
           "docs_module_url"      => cls[:url],
           "docs_function"        => fn_name,
           "docs_aka"             => also_known_as(parts[:description]),
+          "docs_formula"         => formula,
+          "docs_keywords"        => (profile[:keywords] + also_known_as(parts[:description])).uniq.join(", "),
           "image"                => "/assets/images/projects/FinanceToolkit.jpg",
           "share"                => true,
           "last_modified_at"     => class_page.data["last_modified_at"],
@@ -1107,7 +1205,7 @@ module DocsMetricPages
       next if same.size < 2
       keep = same.find { |_, key, _| key == "toolkit" } || same.first
       (same - [keep]).each do |page, key, title|
-        page.data["seo_title"] = seo_title_for("#{title} (#{CLASSES[key][:name]})")
+        page.data["seo_title"] = seo_title_for("#{title} (#{CLASSES[key][:name]})", key, page.data["docs_formula"], page.data["docs_function"])
       end
     end
   end

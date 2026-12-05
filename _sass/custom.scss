@@ -3983,7 +3983,7 @@ a.lit-tag {
     }
 
     // Copy button — flex sibling so it's always vertically aligned with the language label
-    .copy-code-button {
+    .copy-code-button, .code-params-button {
       position: static !important;
       margin-left: auto !important;
       margin-top: 0 !important;
@@ -4760,7 +4760,7 @@ body.article-document {
       font-size: 0.65rem !important;
     }
 
-    .copy-code-button {
+    .copy-code-button, .code-params-button {
       padding: 4px 8px !important;
       font-size: 0.7rem !important;
 
@@ -5147,7 +5147,7 @@ table.highlight {
   }
 
   .page__content .code-header {
-    .copy-code-button {
+    .copy-code-button, .code-params-button {
       padding: 3px 6px !important;
     }
   }
@@ -5711,6 +5711,9 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
 .docs-params {
   margin: 0 0 28px;
 
+  // under a method's Python example, opened by the Parameters button in the code header
+  &.docs-params--panel { margin: -6px 0 22px; }
+
   .docs-params__table {
     margin-bottom: 16px;
     overflow-x: auto;
@@ -5764,6 +5767,44 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
   @media (max-width: 1023px) { display: none; }
 }
 
+// a quiet line under it: the same functions in Claude or ChatGPT, without code,
+// through the Finance Toolkit MCP server
+.nav__list .nav__assist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 14px 0 0;
+  padding: 10px 2px 4px;
+  border-top: 1px solid var(--card-border);
+  // opaque, as the list scrolls under it: the colour of the page card behind the sidebar
+  background: #172133;
+  color: var(--text-muted);
+
+  :root[data-theme="light"] & { background: #f9fafc; }
+  font-size: 12.5px;
+  line-height: 1.5;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 1px 8px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    text-decoration: none;
+
+    &:hover { color: var(--accent-color); border-color: rgba(56, 189, 248, 0.4); }
+  }
+
+  // phones: the sidebar is folded behind the menu button, the line sits at its end
+  @media (max-width: 1023px) { position: static; }
+}
+
 .page__content p.docs-browse-hint {
   margin: 0 0 1.4em;
   color: var(--text-secondary);
@@ -5786,76 +5827,6 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
     .docs-browse-hint__wide { display: none; }
     .docs-browse-hint__narrow { display: inline; }
   }
-}
-
-// First-visit card in the docs about the MCP server (_includes/mcp-notice.html).
-// Sits in the bottom-right corner just above the back-to-top arrow.
-// The site's aside styles override the browser's own [hidden] rule, so the
-// hidden state is spelled out here.
-.mcp-notice[hidden] { display: none !important; }
-
-.mcp-notice {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 5.5rem;
-  z-index: 50;
-  width: min(340px, calc(100vw - 2rem));
-  padding: 14px 40px 14px 16px;
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  // the card colours at full opacity: page text must not show through
-  background: rgb(30, 41, 59);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  animation: mcp-notice-in 0.3s ease-out;
-
-  :root[data-theme="light"] & {
-    background: #fff;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-  }
-
-  p { margin: 0; }
-
-  .mcp-notice__title {
-    margin-bottom: 4px;
-    color: var(--text-primary);
-    font-weight: 600;
-  }
-
-  .mcp-notice__text { color: var(--text-secondary); }
-
-  .mcp-notice__close {
-    position: absolute;
-    top: 6px;
-    right: 8px;
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text-secondary);
-    font-size: 1.2rem;
-    line-height: 1;
-    cursor: pointer;
-
-    &:hover { color: var(--text-primary); background: rgba(128, 128, 128, 0.12); }
-  }
-
-  @media (max-width: 600px) {
-    right: 1rem;
-    left: 1rem;
-    bottom: 4.75rem;
-    width: auto;
-  }
-
-  @media (prefers-reduced-motion: reduce) { animation: none; }
-}
-
-@keyframes mcp-notice-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
 }
 
 // ── Docs sidebar (Finance Toolkit documentation) ───────────────────────────
@@ -7713,14 +7684,29 @@ body.article-document {
 
   > :last-child { margin-bottom: 0; }
 
-  p.docs-example__label {
-    margin: 0 0 14px;
+  // an h2 for the outline and search, styled as the card's quiet label (beats the
+  // .page__content h2 sizes, which carry !important on phones)
+  h2.docs-example__label {
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-family: inherit;
+    line-height: 1.5 !important;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 12px !important;
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
   }
+}
+
+// a method's other names under its description (_plugins/docs_metric_pages.rb)
+.page__content p.docs-aka {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  line-height: 1.55;
+
+  strong { color: inherit; font-weight: 600; }
 }
 
 // The full table laid over a method's chart by its Table button (_includes pattern of the
@@ -7794,3 +7780,11 @@ body.article-document {
   th:first-child { text-align: left; }
 }
 .page__content p.docs-output__count { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; }
+
+// the Parameters button sits left of Copy in the header of a method's Python example
+.page__content .code-header .code-params-button + .copy-code-button { margin-left: 8px !important; }
+.page__content .code-header .code-params-button[aria-expanded="true"] {
+  background: rgba(56, 189, 248, 0.12) !important;
+  color: var(--accent-color) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}

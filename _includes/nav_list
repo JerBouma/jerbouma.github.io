@@ -91,6 +91,9 @@
       </li>
     {% endfor %}
   </ul>
+  {%- comment -%} The Finance Toolkit docs: every function also runs in Claude or ChatGPT through the
+  MCP server. It sits at the foot of the sidebar, which keeps it in view while the list scrolls. {%- endcomment -%}
+  {% if docs_nav and page.url contains "/projects/financetoolkit/docs" %}<p class="nav__assist"><span>Ask in plain English:</span> <a href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Claude</a> <a href="/projects/financetoolkit/mcp#remote-chatgpt">ChatGPT</a></p>{% endif %}
 </nav>
 <script>
   // Long docs sidebars: bring the current page's link into view inside the
