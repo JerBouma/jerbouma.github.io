@@ -1,0 +1,1 @@
+{"charts":{"get_cointegrating_regression--fully-modified-ols":{"title":"Fully Modified OLS","type":"coef","x":["KO \u00b7 PEP","PEP \u00b7 KO"],"coef":[0.1397,0.4875],"low":[0.004264,0.009848],"high":[0.275136,0.965152],"p":[0.0431,0.0455],"format":"ratio","subtitle":"The long-run slope per direction of the regression, with its 95% interval"}}}

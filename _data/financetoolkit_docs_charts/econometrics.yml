@@ -890,3 +890,32 @@ get_variance_ratio_test--chow-denning:
 get_ljung_box_test--box-pierce:
   columns: [Box-Pierce Statistic, Critical Value 5%]
   subtitle: Against the 5% critical value of a chi-squared with 10 lags; above it, returns are autocorrelated
+
+get_cointegrating_regression--fully-modified-ols: &cointegrating
+  chart: coef
+  coef: Slope
+  se: Slope Standard Error
+  p: Slope P-Value
+  format: ratio
+  subtitle: The long-run slope per direction of the regression, with its 95% interval
+
+get_cointegrating_regression--canonical-cointegrating-regression: *cointegrating
+
+get_non_nested_test--encompassing:
+  chart: bar
+  columns: [P-Value]
+  levels: [0.05]
+  subtitle: Per tested model; below the dashed line at 0.05 the model is rejected at the 5% level
+
+get_non_nested_test--cox:
+  chart: bar
+  columns: [Cox Statistic]
+  levels: [-1.96, 1.96]
+  subtitle: Per tested model; beyond the dashed lines the model is rejected at the 5% level
+
+get_data_snooping_test--stepm:
+  chart: hbar
+  columns: [Statistic]
+  sort: desc
+  format: ratio
+  subtitle: Studentized average excess return per strategy over the benchmark

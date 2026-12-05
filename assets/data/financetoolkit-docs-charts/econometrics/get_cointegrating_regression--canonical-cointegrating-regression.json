@@ -1,0 +1,1 @@
+{"charts":{"get_cointegrating_regression--canonical-cointegrating-regression":{"title":"Canonical Cointegrating Regression","type":"coef","x":["KO \u00b7 PEP","PEP \u00b7 KO"],"coef":[0.1397,0.4875],"low":[0.00446,0.009848],"high":[0.27494,0.965152],"p":[0.043,0.0455],"format":"ratio","subtitle":"The long-run slope per direction of the regression, with its 95% interval"}}}

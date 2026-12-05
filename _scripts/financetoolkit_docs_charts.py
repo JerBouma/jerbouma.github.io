@@ -374,12 +374,17 @@ def variant_specs(specs: dict) -> dict:
         for anchor, variant in (entries or {}).items():
             function = anchor.split("--")[0]
             base = specs.get(f"{module}.{function}")
-            if "--" not in anchor or not variant.get("argument") or base is None or base.get("chart") == "none":
+            own = specs.get(f"{module}.{anchor}") or {}
+            # a function without a chart (one test result) can still have a chart per method
+            if "--" not in anchor or not variant.get("argument") or base is None or \
+                    (base.get("chart") == "none" and not own.get("chart")):
                 continue
+            if base.get("chart") == "none":
+                base = {k: v for k, v in base.items() if k not in ("chart", "reason")}
             title = re.search(r'- title: "?([^"\n]+?)"?\n\s+url:\s+/projects/financetoolkit/docs/' + module + "#" + re.escape(anchor) + r"\n", nav)
             name = variant.get("block") or (title.group(1) if title else base.get("title"))
             spec = inherited(base, name)
-            spec.update(specs.get(f"{module}.{anchor}") or {})
+            spec.update(own)
             found[f"{module}.{anchor}"] = (function, variant, spec)
     return found
 
