@@ -965,7 +965,8 @@ _GREEK_ALT = "|".join(sorted(_GREEK_NAMES, key=len, reverse=True))
 # x_t, σ_p, sigma_(n+1), RSS_r, w0_i, z_alpha: a short symbol with a short subscript.
 # Lowercase snake_case names (end_date, is_etf, beta_lower) are not symbols.
 _RE_INLINE_SUB = re.compile(
-    r"(?<![A-Za-z0-9_])(?:[A-Za-z]\d?|[A-Z][A-Za-z]{1,2}|" + _GREEK_ALT + r"|[α-ωΓ-Ω])"
+    # a capitalised word with a period subscript (Return_s, Volatility_{t+1}) is a symbol too
+    r"(?<![A-Za-z0-9_])(?:[A-Za-z]\d?|[A-Z][A-Za-z]{1,2}|[A-Z][a-z]{3,}(?=_(?:[a-z](?![A-Za-z0-9_])|\{[a-z0-9+-]+\}))|" + _GREEK_ALT + r"|[α-ωΓ-Ω])"
     r"[\u0302\u0304']*_(?:[({]|(?:\d+|[A-Za-z]{1,4}|" + _GREEK_ALT + r"|[α-ω])(?![A-Za-z0-9_]))"
 )
 _RE_INLINE_SIGNAL = re.compile(
@@ -983,7 +984,7 @@ _RE_SYMBOL_ATOM = re.compile(
 _AMBIGUOUS = {"a", "A", "I", "x"}
 # Markdown and text that are never part of a formula.
 _RE_INLINE_PROTECTED = re.compile(
-    r"`[^`\n]*`|\[[^\]\n]*\]\((?:[^()\s]|\([^()\s]*\))*\)(?:\{:[^}\n]*\})?|https?://\S+"
+    r"`[^`\n]*`|\"[a-z][a-z0-9_-]*\"|\[[^\]\n]*\]\((?:[^()\s]|\([^()\s]*\))*\)(?:\{:[^}\n]*\})?|https?://\S+"
     r"|<u>.*?</u>|\*\*[^*\n]+\*\*|^\s*(?:[-*]|\d+\.)\s+"
 )
 

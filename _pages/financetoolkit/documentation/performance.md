@@ -1648,7 +1648,7 @@ Roy (1952) argues that an investor first of all wants to avoid a disaster, a ret
 The formula is as follows:
 
 $$
-\text{Safety} - \text{First Ratio} = \frac{\text{Mean}(\text{Return}) - \text{MAR per Observation}}{\text{Standard Deviation}(\text{Return})}
+\text{Safety-First Ratio} = \frac{\text{Mean}(\text{Return}) - \text{MAR per Observation}}{\text{Standard Deviation}(\text{Return})}
 $$
 
 $$
@@ -1759,7 +1759,7 @@ As with the Sortino Ratio, the result is a ratio of the observations within the 
 Farinelli and Tibiletti (2008) generalize the ratio with free orders for the gains (p) and the losses (q), of which the Upside Potential Ratio is the case $$p = 1$$ and $$q = 2$$. A higher p rewards large gains more and a higher q penalizes large losses more, so investors who fear crashes rank assets with a high q:
 
 $$
-\text{Farinelli} - \text{Tibiletti Ratio} = \frac{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(\text{Excess Return}, 0)^{p}\right)\right)^{1/p}}{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(-\text{Excess Return}, 0)^{q}\right)\right)^{1/q}}
+\text{Farinelli-Tibiletti Ratio} = \frac{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(\text{Excess Return}, 0)^{p}\right)\right)^{1/p}}{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(-\text{Excess Return}, 0)^{q}\right)\right)^{1/q}}
 $$
 
 **Also known as:** UPR, Farinelli-Tibiletti ratio, one-sided variability ratio.
@@ -1855,7 +1855,7 @@ $$
 \text{Ulcer Index} = \sqrt{\operatorname{mean}\left(\text{Drawdown}_{t}^{2}\right)}
 $$
 
-Where each day's Drawdown_t is measured from the highest value since the start of the period (Martin's definition), or of the trailing `rolling` days within the period.
+Where each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period (Martin's definition), or of the trailing `rolling` days within the period.
 
 It measures the excess return earned per unit of drawdown pain: the depth and the duration of the declines both weigh in, where the Sharpe Ratio treats upward and downward swings alike. Similar to the Sharpe Ratio, a higher UPI is better than a lower one (since investors prefer more return for less risk).
 
@@ -2061,7 +2061,7 @@ $$
 D_{\text{Lar}} = \frac{\sum_{j=1}^{d} \text{Trough}_{j}}{d}
 $$
 
-Where Trough_j is the depth of the j-th of the d = `largest_drawdowns` deepest drawdowns.
+Where $$\text{Trough}_{j}$$ is the depth of the j-th of the d = `largest_drawdowns` deepest drawdowns.
 
 Where each drawdown runs from a peak to the trough before wealth is back at that peak (as in `toolkit.risk.get_drawdown_table`), measured on the daily returns within the period by default (a drawdown that has not recovered by the end of the period included), and d is 3 unless set otherwise, or the number of drawdowns when there are fewer. A period without a drawdown has a $$D_{\text{Lar}}$$ of 0.
 
@@ -2180,7 +2180,7 @@ $$
 \text{Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\sum_{d=1}^{D} \text{Drawdown}_{d}^{2}}}
 $$
 
-Where Drawdown_d is the drawdown from the running peak at every one of the D observations on which the asset is below that peak, which by default is every such day within the period. This weighs the time spent under water as well as the depth, so the ratio differs from the version that sums one drawdown per episode.
+Where $$\text{Drawdown}_{d}$$ is the drawdown from the running peak at every one of the D observations on which the asset is below that peak, which by default is every such day within the period. This weighs the time spent under water as well as the depth, so the ratio differs from the version that sums one drawdown per episode.
 
 The modified Burke ratio of Bacon (2008) divides by the root mean square drawdown instead, so that it does not shrink as the number of observations N grows. The formula for the modified Burke ratio is as follows:
 
@@ -2293,7 +2293,7 @@ $$
 \text{Drawdown}_{t} = \frac{\text{Wealth}_{t}}{\text{Peak}_{t}} - 1
 $$
 
-Where Peak_t is the highest wealth since the first return.
+Where $$\text{Peak}_{t}$$ is the highest wealth since the first return.
 
 Within periods (the default) the observations are the daily returns within each period: N is the number of days in the period, and the wealth and its peak restart from 1 before the first return of every period, so a loss on its first day is a drawdown as well. Over the whole history the observations are the `period` returns (such as the yearly returns) of the full history: N is the number of those periods, and every period's excess return is divided by that one Pain Index, as the Calmar, Sterling and Burke ratios do. Observations at a new high count as a drawdown of 0. The risk-free rate is compounded over the days of the period, so a partial period (such as the current year) earns the rate of the days it covers. Bacon (2013) divides the annualized return minus the risk-free rate; for the yearly period that is the same for every full year, and for other periods the ratio uses the period's own (not annualized) excess return, as the Ulcer Performance Index and the Burke Ratio do.
 
@@ -3574,7 +3574,7 @@ Calculate the risk-return ratio of an investment portfolio or asset: its mean re
 The formula is as follows:
 
 $$
-\text{Risk} - \text{Return Ratio} = \frac{\text{Mean}(\text{Returns})}{\text{Standard Deviation}(\text{Returns})}
+\text{Risk-Return Ratio} = \frac{\text{Mean}(\text{Returns})}{\text{Standard Deviation}(\text{Returns})}
 $$
 
 Computed from the daily returns within each period (or the period returns over a rolling window), per observation; annualizing multiplies it by the square root of the observations in a year (252 daily returns, 365 for a ticker that trades on weekends, or 52, 12, 4 or 1 for rolling weekly, monthly, quarterly or yearly returns). Leaving out the risk free rate makes it comparable across currencies and rate environments, but it overstates the reward of a low-risk asset that earns little more than cash; `get_sharpe_ratio` subtracts the risk free rate.
@@ -6550,7 +6550,7 @@ $$
 \text{Serenity Index} = \frac{\text{Period Return} - \text{Risk Free Rate}}{\text{Ulcer Index} \cdot \text{Pitfall Indicator}}
 $$
 
-Each day's Drawdown_t is measured from the highest value since the start of the period. The Conditional Drawdown at Risk (CDaR) is the average of the worst `alpha` share of the daily drawdowns within the period and the Volatility the standard deviation of the daily returns within the period scaled to the period (times the square root of the trading days in it), so the Pitfall Indicator counts how many standard deviations the worst drawdowns reach. Two assets with the same Ulcer Performance Index get a lower Serenity Index when one of them has the deeper tail of drawdowns.
+Each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period. The Conditional Drawdown at Risk (CDaR) is the average of the worst `alpha` share of the daily drawdowns within the period and the Volatility the standard deviation of the daily returns within the period scaled to the period (times the square root of the trading days in it), so the Pitfall Indicator counts how many standard deviations the worst drawdowns reach. Two assets with the same Ulcer Performance Index get a lower Serenity Index when one of them has the deeper tail of drawdowns.
 
 For a rolling period, `period` instead sets the frequency of the returns themselves and the index is computed over a rolling window of `rolling` such returns: the excess return of the window, compounded and less the risk free rate compounded over the same periods, the Ulcer Index and Conditional Drawdown at Risk of the window (from a wealth of 1 at its start) and the Volatility of its returns scaled to the window with the square root of `rolling`.
 
@@ -7391,7 +7391,7 @@ $$
 \text{Intermediary Beta} = \beta_{\text{Lev}}
 $$
 
-Where Delta Log Leverage_t is the log change of the leverage and the mean runs over the quarters $$s \leq t$$ in the same quarter of the year.
+Where Delta Log $$\text{Leverage}_{t}$$ is the log change of the leverage and the mean runs over the quarters $$s \leq t$$ in the same quarter of the year.
 
 Where the total financial assets and liabilities are those of security brokers and dealers in the Financial Accounts of the United States (Z.1) of the Federal Reserve, the log changes are seasonally adjusted with quarterly dummies estimated on the data up to each quarter (in real time, as in the paper) from 1968, and the regression is ordinary least squares on the quarterly excess returns of the 40 quarters up to and including the quarter shown, with at least 20 of them.
 
@@ -7965,7 +7965,7 @@ $$
 \text{PBO} = \frac{\sum_{c=1}^{C} I_{c}}{C}
 $$
 
-Where Rank_c is the rank of the selected ticker's out-of-sample Sharpe ratio among the N tickers and C the number of combinations.
+Where $$\text{Rank}_{c}$$ is the rank of the selected ticker's out-of-sample Sharpe ratio among the N tickers and C the number of combinations.
 
 A PBO close to 0 means the ticker that looked best kept doing well out of sample; around 0.5 or above, selecting on the past Sharpe ratio adds nothing and the best backtest is likely overfit. The table also gives the Average Out-of-Sample Rank (the mean $$\omega$$, 0.5 for a random choice), the Probability of Loss (the share of combinations in which the selected ticker has a negative out-of-sample Sharpe ratio), the Performance Degradation (the slope of the regression of the selected ticker's out-of-sample Sharpe ratio on its in-sample Sharpe ratio, negative when a high in-sample Sharpe ratio is followed by a low one) and the number of Combinations, C(blocks, blocks / 2).
 

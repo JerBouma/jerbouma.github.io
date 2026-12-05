@@ -3007,7 +3007,7 @@ $$
 \text{Share}_{i} = \frac{\text{Use}_{i}}{\sum_{j=1}^{6} \text{Use}_{j}}
 $$
 
-With `relative`, each of the six uses ($$\text{Use}_{i}$$) is returned as its share of their sum (Share_i). The cash flow statement reports the outflows as negatives. Research and development is expensed, so it comes from the income statement. Acquisitions are net of disposals as reported and the change in working capital is a net figure, so a net inflow (a divestiture or a release of working capital) is a source of capital rather than a use and counts as zero, as does an item the company does not report. The repurchases are gross: shares issued to employees are a source, not a smaller use.
+With `relative`, each of the six uses ($$\text{Use}_{i}$$) is returned as its share of their sum ($$\text{Share}_{i}$$). The cash flow statement reports the outflows as negatives. Research and development is expensed, so it comes from the income statement. Acquisitions are net of disposals as reported and the change in working capital is a net figure, so a net inflow (a divestiture or a release of working capital) is a source of capital rather than a use and counts as zero, as does an item the company does not report. The repurchases are gross: shares issued to employees are a source, not a smaller use.
 
 - Mauboussin, M. J. and D. Callahan (2015). "Capital Allocation, Updated: Evidence, Analytical Methods, and Assessment Guidance." Credit Suisse Global Financial Strategies. Mauboussin, M. J. and D. Callahan (2014). "Capital Allocation: Evidence, Analytical Methods, and Assessment Guidance." Journal of Applied Corporate Finance, 26(4), 48-74.
 
