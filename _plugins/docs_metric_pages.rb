@@ -694,7 +694,8 @@ module DocsMetricPages
   # Modules whose docstrings open the description with the concept in prose after the
   # summary line (the rule agreed with the Finance Toolkit); a module joins once its
   # docstrings follow it.
-  PROSE_MODULES = %w[toolkit discovery etf ratios economics models risk performance technicals econometrics options portfolio-optimization portfolio fixedincome].freeze
+  # modules whose released text opens with the concept (the v2.4.3 docstrings); empty until then
+  PROSE_MODULES = %w[].freeze
 
   # The docstring's first line is the summary for help() and code editors ("Calculate the
   # Sharpe ratio: ..."). In a module whose text follows the rule, the page's title and
