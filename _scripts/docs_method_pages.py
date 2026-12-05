@@ -131,7 +131,7 @@ def main(modules: list[str]) -> None:
             if not names:
                 continue
             opts, default = options(body)
-            main_entry = re.search(r"\n( +)- title: \"?[^\n]*\"?\n +url: /projects/financetoolkit/docs/" + module + "#" + fn.lower() + r"\n", nav)
+            main_entry = re.search(r"\n( +)- title: \"?[^\n]*\"?\n +url: +/projects/financetoolkit/docs/" + module + "#" + fn.lower() + r"\n", nav)
             if not main_entry:
                 print(f"{module}.{fn}: not in the sidebar, skipped")
                 continue
@@ -154,7 +154,7 @@ def main(modules: list[str]) -> None:
                         print(f"{module}.{fn}: {anchor} now uses the block {name}")
                     elif entry.group(2).strip() != name:
                         variants = variants.replace(entry.group(0), f"{entry.group(1)}{name}\n", 1)
-                        nav = re.sub(rf'- title: "?[^"\n]+"?(\n\s+url: /projects/financetoolkit/docs/{module}#{re.escape(anchor)}\n)',
+                        nav = re.sub(rf'- title: "?[^"\n]+"?(\n\s+url: +/projects/financetoolkit/docs/{module}#{re.escape(anchor)}\n)',
                                      lambda m: f'- title: "{name}"{m.group(1)}', nav, count=1)
                         print(f"{module}.{fn}: renamed {entry.group(2).strip()} to {name}")
                     continue

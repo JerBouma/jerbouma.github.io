@@ -85,7 +85,7 @@ module DocsMetricPages
     },
     "models" => {
       "get_gorden_growth_model"      => ["gordon-growth-model-ggm", "get_gordon_growth_model"],
-      "get_extended_dupont_analysis" => ["extended-dupont-analysis", "get_dupont_analysis"],
+      "get_extended_dupont_analysis" => ["extended-dupont-analysis", "get_dupont_analysis--extended"],
     },
     "economics"   => { "get_real_gross_domestic_product_usd" => ["real-gdp-usd", "get_gross_domestic_product"] },
     "fixedincome" => {

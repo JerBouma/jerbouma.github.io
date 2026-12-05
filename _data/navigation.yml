@@ -869,18 +869,32 @@ financetoolkit-docs-models:
     children:
       - title: DuPont Analysis
         url:  /projects/financetoolkit/docs/models#get_dupont_analysis
+      - title: "Extended DuPont Analysis"
+        url: /projects/financetoolkit/docs/models#get_dupont_analysis--extended
       - title: Enterprise Value Breakdown
         url:  /projects/financetoolkit/docs/models#get_enterprise_value_breakdown
       - title: Weighted Average Cost of Capital (WACC)
         url:  /projects/financetoolkit/docs/models#get_weighted_average_cost_of_capital
       - title: Economic Value Added (EVA)
         url:  /projects/financetoolkit/docs/models#get_economic_value_added
+      - title: "Economic Value Added Momentum"
+        url: /projects/financetoolkit/docs/models#get_economic_value_added--momentum
       - title: Intrinsic Valuation
         url:  /projects/financetoolkit/docs/models#get_intrinsic_valuation
       - title: Gordon Growth Model (GGM)
         url:  /projects/financetoolkit/docs/models#get_gordon_growth_model
+      - title: "Total Payout Model"
+        url: /projects/financetoolkit/docs/models#get_gordon_growth_model--total-payout
+      - title: "Walter Model"
+        url: /projects/financetoolkit/docs/models#get_gordon_growth_model--walter
       - title: Altman Z-Score
         url:  /projects/financetoolkit/docs/models#get_altman_z_score
+      - title: "Altman Z'-Score (Private Firms)"
+        url: /projects/financetoolkit/docs/models#get_altman_z_score--private
+      - title: "Altman Z''-Score (Non-Manufacturers)"
+        url: /projects/financetoolkit/docs/models#get_altman_z_score--non-manufacturing
+      - title: "Altman Emerging Market Score"
+        url: /projects/financetoolkit/docs/models#get_altman_z_score--emerging
       - title: Taffler Z-Score
         url: /projects/financetoolkit/docs/models#get_taffler_z_score
       - title: Campbell-Hilscher-Szilagyi Score
@@ -889,6 +903,8 @@ financetoolkit-docs-models:
         url:  /projects/financetoolkit/docs/models#get_piotroski_score
       - title: Beneish M-Score
         url:  /projects/financetoolkit/docs/models#get_beneish_m_score
+      - title: "Five-Variable Beneish M-Score"
+        url: /projects/financetoolkit/docs/models#get_beneish_m_score--five
       - title: Present Value of Growth Opportunities (PVGO)
         url:  /projects/financetoolkit/docs/models#get_present_value_of_growth_opportunities
       - title: Sustainable Growth Rate (SGR)
@@ -927,6 +943,14 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_monte_carlo_intrinsic_valuation
       - title: Merton Distance to Default
         url: /projects/financetoolkit/docs/models#get_merton_distance_to_default
+      - title: "Iterative Distance to Default"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--iterative
+      - title: "Naive Distance to Default"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--naive
+      - title: "Black-Cox Model"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--black-cox
+      - title: "CreditGrades Model"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--creditgrades
       - title: Synthetic Credit Rating
         url: /projects/financetoolkit/docs/models#get_synthetic_credit_rating
       - title: Peer Comparison
@@ -975,6 +999,16 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_optimal_capital_structure
       - title: Implied Cost of Capital
         url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital
+      - title: "Gebhardt-Lee-Swaminathan Model"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--gebhardt-lee-swaminathan
+      - title: "Claus-Thomas Model"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--claus-thomas
+      - title: "Ohlson-Juettner-Nauroth Model"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--ohlson-juettner-nauroth
+      - title: "Gordon Growth Implied Cost of Capital"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--gordon
+      - title: "Average Implied Cost of Capital"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--average
       - title: "Frankel-Lee Value"
         url: /projects/financetoolkit/docs/models#get_frankel_lee_value
       - title: "Equity Duration"
@@ -995,8 +1029,12 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_rule_of_40
       - title: "Accrual Quality"
         url: /projects/financetoolkit/docs/models#get_accrual_quality
+      - title: "McNichols Accrual Quality"
+        url: /projects/financetoolkit/docs/models#get_accrual_quality--mcnichols
       - title: "Earnings Attributes"
         url: /projects/financetoolkit/docs/models#get_earnings_attributes
+      - title: "Leuz Earnings Management Measures"
+        url: /projects/financetoolkit/docs/models#get_earnings_attributes--leuz
       - title: "Graham Criteria"
         url: /projects/financetoolkit/docs/models#get_graham_criteria
       - title: "Return on Incremental Invested Capital (ROIIC)"
@@ -1011,6 +1049,10 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_relative_valuation
       - title: "Unlevered Beta"
         url: /projects/financetoolkit/docs/models#get_unlevered_beta
+      - title: "Harris-Pringle Unlevered Beta"
+        url: /projects/financetoolkit/docs/models#get_unlevered_beta--harris-pringle
+      - title: "Miles-Ezzell Unlevered Beta"
+        url: /projects/financetoolkit/docs/models#get_unlevered_beta--miles-ezzell
       - title: "Bottom-Up Beta"
         url: /projects/financetoolkit/docs/models#get_bottom_up_beta
       - title: "Fama-French Cost of Equity"

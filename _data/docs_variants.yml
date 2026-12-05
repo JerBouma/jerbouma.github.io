@@ -2783,3 +2783,68 @@ econometrics:
       | Kurtosis Z-Score             | -0.1955 |   0.6412 | -0.2703 |
       | P-Value                      |  0.2428 |   0.4461 |  0.7049 |
     block: D'Agostino-Pearson Test
+
+models:
+  get_gordon_growth_model--total-payout:
+    argument: 'method="total_payout"'
+    block: Total Payout Model
+  get_gordon_growth_model--walter:
+    argument: 'method="walter"'
+    block: Walter Model
+  get_economic_value_added--momentum:
+    argument: 'method="momentum"'
+    block: Economic Value Added Momentum
+  get_beneish_m_score--five:
+    argument: 'method="five"'
+    block: Five-Variable Beneish M-Score
+  get_dupont_analysis--extended:
+    argument: 'method="extended"'
+    block: Extended DuPont Analysis
+  get_altman_z_score--private:
+    argument: 'method="private"'
+    block: Altman Z'-Score
+  get_altman_z_score--non-manufacturing:
+    argument: 'method="non-manufacturing"'
+    block: Altman Z''-Score
+  get_altman_z_score--emerging:
+    argument: 'method="emerging"'
+    block: Altman Emerging Market Score
+  get_unlevered_beta--harris-pringle:
+    argument: 'method="harris_pringle"'
+    block: Harris-Pringle Unlevered Beta
+  get_unlevered_beta--miles-ezzell:
+    argument: 'method="miles_ezzell"'
+    block: Miles-Ezzell Unlevered Beta
+  get_implied_cost_of_capital--gebhardt-lee-swaminathan:
+    argument: 'method="gebhardt_lee_swaminathan"'
+    block: Gebhardt-Lee-Swaminathan Model
+  get_implied_cost_of_capital--claus-thomas:
+    argument: 'method="claus_thomas"'
+    block: Claus-Thomas Model
+  get_implied_cost_of_capital--ohlson-juettner-nauroth:
+    argument: 'method="ohlson_juettner_nauroth"'
+    block: Ohlson-Juettner-Nauroth Model
+  get_implied_cost_of_capital--gordon:
+    argument: 'method="gordon"'
+    block: Gordon Growth Model
+  get_implied_cost_of_capital--average:
+    argument: 'method="average"'
+    block: Average Implied Cost of Capital
+  get_earnings_attributes--leuz:
+    argument: 'method="leuz"'
+    block: Leuz Earnings Management Measures
+  get_accrual_quality--mcnichols:
+    argument: 'method="mcnichols"'
+    block: McNichols Accrual Quality
+  get_merton_distance_to_default--iterative:
+    argument: 'method="iterative"'
+    block: Iterative Distance to Default
+  get_merton_distance_to_default--naive:
+    argument: 'method="naive"'
+    block: Naive Distance to Default
+  get_merton_distance_to_default--black-cox:
+    argument: 'method="black_cox"'
+    block: Black-Cox Model
+  get_merton_distance_to_default--creditgrades:
+    argument: 'method="creditgrades"'
+    block: CreditGrades Model
