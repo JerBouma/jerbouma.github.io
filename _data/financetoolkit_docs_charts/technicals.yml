@@ -876,9 +876,9 @@ get_price_transform:
   price: "NVDA"
   price_name: Nvidia
   overlays:
-    - {column: "NVDA", name: "Weighted Close", color: "#f97316"}
+    - {column: "NVDA", name: "Typical Price", color: "#f97316"}
   zoom: 252
-  title: Weighted Close
+  title: Typical Price
 
 get_zigzag:
   chart: ta
@@ -1916,3 +1916,19 @@ get_stochastic_oscillator--rsi:
     max: 100
     format: number
   subtitle: Above 80 is usually read as overbought, below 20 as oversold
+
+# the low-pass filters follow the price, so they are drawn on it
+get_swiss_army_knife_filter--butterworth:
+  lower: null
+  overlays:
+    - {column: "AAPL", name: "Butterworth Filter", color: "#a78bfa"}
+
+get_swiss_army_knife_filter--gaussian:
+  lower: null
+  overlays:
+    - {column: "AAPL", name: "Gaussian Filter", color: "#a78bfa"}
+
+get_swiss_army_knife_filter--decycler:
+  lower: null
+  overlays:
+    - {column: "AAPL", name: "Decycler", color: "#a78bfa"}

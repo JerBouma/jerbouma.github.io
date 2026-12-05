@@ -348,6 +348,23 @@ def variant_code(code: str, function: str, variant: dict) -> str:
     return re.sub(rf"\.{re.escape(function)}\(([^)]*)\)", call, code, count=1)
 
 
+def inherited(base: dict, name: str) -> dict:
+    """The function's spec for one of its methods: titled and labelled after the method, without
+    what only holds for the function's own method (its subtitle, its levels and value range)."""
+    spec = {k: v for k, v in base.items() if k != "subtitle"}
+    spec["title"] = name
+    if len(spec.get("overlays") or []) == 1:
+        spec["overlays"] = [{**spec["overlays"][0], "name": name}]
+    if isinstance(spec.get("lower"), dict):
+        lower = {k: v for k, v in spec["lower"].items() if k not in ("min", "max", "levels")}
+        if spec["lower"].get("levels") == [0]:
+            lower["levels"] = [0]
+        if len(lower.get("series") or []) == 1:
+            lower["series"] = [{**lower["series"][0], "name": name}]
+        spec["lower"] = lower
+    return spec
+
+
 def variant_specs(specs: dict) -> dict:
     """The spec of every variant page: its function's, titled after the method."""
     variants = yaml.safe_load(VARIANTS.read_text()) or {}
@@ -360,7 +377,8 @@ def variant_specs(specs: dict) -> dict:
             if "--" not in anchor or not variant.get("argument") or base is None or base.get("chart") == "none":
                 continue
             title = re.search(r'- title: "?([^"\n]+?)"?\n\s+url:\s+/projects/financetoolkit/docs/' + module + "#" + re.escape(anchor) + r"\n", nav)
-            spec = {**base, "title": variant.get("block") or (title.group(1) if title else base.get("title"))}
+            name = variant.get("block") or (title.group(1) if title else base.get("title"))
+            spec = inherited(base, name)
             spec.update(specs.get(f"{module}.{anchor}") or {})
             found[f"{module}.{anchor}"] = (function, variant, spec)
     return found
