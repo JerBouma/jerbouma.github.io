@@ -499,7 +499,11 @@ module DocsMetricPages
 
   def related_heading(key, group)
     name = CLASSES[key][:name]
-    return "Related #{group}" unless group == name || group == "Finance Toolkit"
+    unless group == name || group == "Finance Toolkit"
+      # a group named by an adjective ("Risk-Adjusted") gets its noun
+      return "Related #{group}" if group.split.last.to_s.match?(/s\z/)
+      return "Related #{group} #{DATA_CLASSES.include?(key) ? 'Functions' : 'Metrics'}"
+    end
     return "Related Models" if key == "models"
     DATA_CLASSES.include?(key) ? "Related #{name} Functions" : "Related #{name} Metrics"
   end
@@ -1389,7 +1393,7 @@ module DocsMetricPages
       url = "#{url}-concept" if taken.include?(url)
       urls[id] = url
     end
-    pill = ->(title, url) { %(<a href="#{url}" class="ft-module-pill">#{CGI.escapeHTML(title)}</a>) }
+    pill = ->(title, url, extra = "") { %(<a href="#{url}" class="ft-module-pill#{extra}">#{CGI.escapeHTML(title)}</a>) }
     concepts.each do |id, c|
       key = c["module"]
       cls = CLASSES[key]
@@ -1409,14 +1413,16 @@ module DocsMetricPages
       Array(c["related"]).each do |name|
         if name.start_with?("concept:")
           other = name.delete_prefix("concept:")
-          related << pill.call(concepts.dig(other, "title"), urls[other]) if urls[other]
+          related << pill.call(concepts.dig(other, "title"), urls[other], " ft-module-pill--concept") if urls[other]
         else
           target = function_urls.dig(key, name.downcase) || function_urls.values.filter_map { |m| m[name.downcase] }.first
           metrics << pill.call(titles[target] || name, target) if target
         end
       end
-      { "Related Metrics" => metrics, "Related Concepts" => related }.each do |heading, pills|
-        next if pills.empty?
+      # one list, the concepts set apart by their colour
+      pills = metrics + related
+      unless pills.empty?
+        heading = metrics.empty? ? "Related Concepts" : related.empty? ? "Related Metrics" : "Related Concepts and Metrics"
         out << "## #{heading}\n\n" << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
       end
       page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
@@ -1483,9 +1489,11 @@ module DocsMetricPages
     built.each do |page, key, title|
       url = page.url.sub(/\.html\z/, "")
       if page.data["docs_concept"]
-        ([title] + Array(page.data["docs_aka"])).each do |name|
+        # a concept's title wins; its other names beat a metric's other names, not a
+        # metric's title ("excess return" stays the Excess Return page)
+        ([title] + Array(page.data["docs_aka"])).each_with_index do |name, i|
           next if name.to_s.length < 3 || excluded.include?(name.downcase)
-          index[name.match?(ACRONYM) ? name : name.downcase] << [url, key, 9]
+          index[name.match?(ACRONYM) ? name : name.downcase] << [url, key, i.zero? ? 9 : 2.5]
         end
         next
       end
@@ -1504,6 +1512,7 @@ module DocsMetricPages
     words = Regexp.union(terms.reject { |t| t.match?(ACRONYM) && t != t.downcase }.map { |t| /#{Regexp.escape(t).gsub('\\ ', '\s+')}/i })
     acronyms = Regexp.union(terms.select { |t| t.match?(ACRONYM) && t != t.downcase })
     pattern = /(?<![\w-])(?:(#{acronyms.source})|(#{words.source}))(?![\w-])/
+    titles = built.to_h { |pg, _, title| [pg.url.sub(/\.html\z/, ""), [title, pg.data["docs_concept"]]] }
     built.each do |page, key, _|
       own_url = page.url.sub(/\.html\z/, "")
       own = ([page.data["title"]] + Array(page.data["docs_aka"])).map(&:downcase).to_set
@@ -1532,6 +1541,34 @@ module DocsMetricPages
           end
         end.join
       end
+      add_text_links_to_related(page, (done - [own_url]).to_a, titles)
+    end
+  end
+
+  # Everything the text links to is also in the page's Related list, in the order the
+  # text mentions it and before the neighbours from the sidebar; concepts carry their
+  # own colour, and with any concept in it the heading is "Related Concepts and Metrics".
+  RELATED = /^## ([^\n]+)\n\n<div class="ft-module-switcher docs-related">\n(.*?)\n<\/div>\n/m
+
+  def add_text_links_to_related(page, targets, titles)
+    pills = targets.filter_map do |url|
+      title, concept = titles[url]
+      next unless title
+      %(<a href="#{url}" class="ft-module-pill#{concept ? ' ft-module-pill--concept' : ''}">#{CGI.escapeHTML(title)}</a>)
+    end
+    return if pills.empty?
+    if (m = page.content.match(RELATED))
+      heading, list = m[1], m[2]
+      existing = list.scan(/href="([^"]+)"/).flatten
+      fresh = pills.reject { |pl| existing.include?(pl[/href="([^"]+)"/, 1]) }
+      all = fresh + list.split("\n").map(&:strip).reject(&:empty?)
+      heading = "Related Concepts and Metrics" if all.any? { |pl| pl.include?("--concept") }
+      page.content = page.content.sub(RELATED) { "## #{heading}\n\n<div class=\"ft-module-switcher docs-related\">\n  #{all.join("\n  ")}\n</div>\n" }
+    else
+      heading = pills.any? { |pl| pl.include?("--concept") } ? "Related Concepts and Metrics" : "Related Metrics"
+      block = "## #{heading}\n\n<div class=\"ft-module-switcher docs-related\">\n  #{pills.join("\n  ")}\n</div>\n\n"
+      at = page.content.index(/^<script /)
+      page.content = at ? page.content.insert(at, block) : page.content + "\n\n" + block
     end
   end
 

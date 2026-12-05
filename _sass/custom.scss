@@ -594,6 +594,17 @@ img[width="1512"] {
     background: rgba(249, 115, 22, 0.1);
     cursor: default;
   }
+
+  // a concept page among the related metrics of a concept page
+  &.ft-module-pill--concept {
+    color: #c4b5fd !important;
+    border-color: rgba(167, 139, 250, 0.45);
+    background: rgba(167, 139, 250, 0.1);
+
+    &:hover { color: #ddd6fe !important; border-color: #a78bfa; }
+    :root[data-theme="light"] & { color: #6d28d9 !important; border-color: rgba(109, 40, 217, 0.35); background: rgba(109, 40, 217, 0.07); }
+    :root[data-theme="light"] &:hover { color: #5b21b6 !important; border-color: #6d28d9; }
+  }
 }
 
 // Sidebar nav — handled inside .nav__list block
