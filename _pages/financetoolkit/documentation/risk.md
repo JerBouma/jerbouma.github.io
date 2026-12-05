@@ -6410,6 +6410,8 @@ Where E is the expected value over the returns and alpha the tail probability (0
 
 - paper | Historical VaR, Gaussian VaR: Jorion, P. (2006). "Value at Risk: The New Benchmark for Managing Financial Risk." 3rd edition, McGraw-Hill.
 - paper | Gaussian VaR: J.P. Morgan and Reuters (1996). "RiskMetrics Technical Document." 4th edition.
+- paper | Cornish-Fisher VaR: Cornish, E.A. and Fisher, R.A. (1938). "Moments and Cumulants in the Specification of Distributions." Revue de l'Institut International de Statistique, 5(4), 307-320.
+- paper | Cornish-Fisher VaR: Favre, L. and Galeano, J.A. (2002). "Mean-Modified Value-at-Risk Optimization with Hedge Funds." Journal of Alternative Investments, 5(2), 21-25.
 - paper | Kernel VaR: Gourieroux, C., Laurent, J.P. and Scaillet, O. (2000). "Sensitivity Analysis of Values at Risk." Journal of Empirical Finance, 7(3-4), 225-245.
 - paper | Kernel VaR: Silverman, B.W. (1986). "Density Estimation for Statistics and Data Analysis." Chapman and Hall.
 - paper | EVT VaR, GARCH VaR: McNeil, A.J. and Frey, R. (2000). "Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach." Journal of Empirical Finance, 7(3-4), 271-300.
@@ -6417,15 +6419,15 @@ Where E is the expected value over the returns and alpha the tail probability (0
 - paper | Filtered Historical VaR: Hull, J. and White, A. (1998). "Incorporating Volatility Updating into the Historical Simulation Method for Value-at-Risk." Journal of Risk, 1(1), 5-19.
 - paper | Expectile VaR: Newey, W.K. and Powell, J.L. (1987). "Asymmetric Least Squares Estimation and Testing." Econometrica, 55(4), 819-847.
 - paper | Expectile VaR: Bellini, F., Klar, B., Müller, A. and Rosazza Gianin, E. (2014). "Generalized Quantiles as Risk Measures." Insurance: Mathematics and Economics, 54, 41-48.
-- library | Referenced against scipy's [gaussian_kde](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html){:target="_blank"} (kernel)
-- library | Referenced against arch's [GARCH](https://bashtage.github.io/arch/univariate/generated/arch.univariate.GARCH.html){:target="_blank"} (GARCH)
-- library | Shares similar logic as PerformanceAnalytics (R)'s [VaR](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/VaR.R#L329){:target="_blank"} (historic, gaussian, Cornish-Fisher)
-- library | Shares similar logic as empyrical's [value_at_risk](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L2095){:target="_blank"} (historic)
-- library | Shares similar logic as quantstats' [value_at_risk](https://github.com/ranaroussi/quantstats/blob/v0.0.86/quantstats/stats.py#L2014){:target="_blank"} (gaussian)
-- library | Shares similar logic as Riskfolio-Lib's [VaR_Hist](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.VaR_Hist){:target="_blank"} (historic)
-- library | Shares similar logic as skfolio's [value_at_risk](https://skfolio.org/generated/skfolio.measures.value_at_risk.html){:target="_blank"} (historic)
-- library | Shares similar logic as empyrical's [gpd_risk_estimates](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L1675){:target="_blank"} (EVT)
-- library | Shares similar logic as rugarch (R)'s [ugarchroll](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-methods.R#L1141){:target="_blank"} (rolling GARCH)
+- library | Referenced against scipy's [gaussian_kde](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html){:target="_blank"} (Kernel VaR)
+- library | Referenced against arch's [GARCH](https://bashtage.github.io/arch/univariate/generated/arch.univariate.GARCH.html){:target="_blank"} (GARCH VaR)
+- library | Shares similar logic as PerformanceAnalytics (R)'s [VaR](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/VaR.R#L329){:target="_blank"} (Historical VaR, Gaussian VaR, Cornish-Fisher VaR)
+- library | Shares similar logic as empyrical's [value_at_risk](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L2095){:target="_blank"} (Historical VaR)
+- library | Shares similar logic as quantstats' [value_at_risk](https://github.com/ranaroussi/quantstats/blob/v0.0.86/quantstats/stats.py#L2014){:target="_blank"} (Gaussian VaR)
+- library | Shares similar logic as Riskfolio-Lib's [VaR_Hist](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.VaR_Hist){:target="_blank"} (Historical VaR)
+- library | Shares similar logic as skfolio's [value_at_risk](https://skfolio.org/generated/skfolio.measures.value_at_risk.html){:target="_blank"} (Historical VaR)
+- library | Shares similar logic as empyrical's [gpd_risk_estimates](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L1675){:target="_blank"} (EVT VaR)
+- library | Shares similar logic as rugarch (R)'s [ugarchroll](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-methods.R#L1141){:target="_blank"} (GARCH VaR)
 
 **Args:**
 

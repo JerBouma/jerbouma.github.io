@@ -15209,11 +15209,11 @@ A close outside the envelope marks a move of more than that share away from the 
 **References:**
 
 - paper | Bollinger Bands: Bollinger, J. (2001). "Bollinger on Bollinger Bands." McGraw-Hill.
-- paper | Price Bands: defined by Brian G. Peterson in TTR's PBands, after the bands of Bollinger (2001).
+- paper | Price Bands: Bollinger, J. (2001). "Bollinger on Bollinger Bands." McGraw-Hill.
 - paper | Moving Average Envelope: StockCharts ChartSchool, "Moving Average Envelopes"; Murphy, J.J. (1999). "Technical Analysis of the Financial Markets." New York Institute of Finance.
-- library | Referenced against TA-Lib's [BBANDS](https://ta-lib.org/functions/bbands.html){:target="_blank"}
+- library | Referenced against TA-Lib's [BBANDS](https://ta-lib.org/functions/bbands.html){:target="_blank"} (Bollinger Bands)
 - library | Referenced against TTR (R)'s [PBands](https://github.com/joshuaulrich/TTR/blob/v0.24.4/R/priceBands.R#L68){:target="_blank"} (Price Bands)
-- library | Shares similar logic as pandas-ta-classic's [bbands](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/volatility/bbands.py#L48){:target="_blank"}
+- library | Shares similar logic as pandas-ta-classic's [bbands](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/volatility/bbands.py#L48){:target="_blank"} (Bollinger Bands)
 
 **Args:**
 
