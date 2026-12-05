@@ -1881,3 +1881,38 @@ get_williams_alligator:
 get_fair_value_gaps:
   chart: none
   reason: Gaps on specific days, read as a table
+
+# method pages whose result has other columns than their function's
+get_keltner_channels--aberration:
+  overlays:
+    - {column: "Upper Band", color: "#818cf8"}
+    - {column: "Middle Band", color: "#f97316", dashed: true}
+    - {column: "Lower Band", color: "#818cf8"}
+  fill: [Upper Band, Lower Band]
+
+get_supertrend--profit-maximizer:
+  derive:
+    Uptrend: "f['PMax'].where(f['Trend Direction'] == 1)"
+    Downtrend: "f['PMax'].where(f['Trend Direction'] == -1)"
+
+get_supertrend--atr-trailing-stop:
+  derive:
+    Uptrend: "f['ATR Trailing Stop'].where(f['Trend Direction'] == 1)"
+    Downtrend: "f['ATR Trailing Stop'].where(f['Trend Direction'] == -1)"
+
+get_pivot_points--demark:
+  overlays:
+    - {column: "Resistance 1", color: "#ef4444", step: true}
+    - {column: "Pivot Point", color: "#f97316", step: true}
+    - {column: "Support 1", color: "#22c55e", step: true}
+
+get_stochastic_oscillator--rsi:
+  lower:
+    series:
+      - {column: "Stochastic RSI %K", color: "#38bdf8"}
+      - {column: "Stochastic RSI %D", color: "#f97316"}
+    levels: [20, 80]
+    min: 0
+    max: 100
+    format: number
+  subtitle: Above 80 is usually read as overbought, below 20 as oversold

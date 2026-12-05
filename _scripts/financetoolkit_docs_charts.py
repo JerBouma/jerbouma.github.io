@@ -341,7 +341,8 @@ def variant_code(code: str, function: str, variant: dict) -> str:
 
     def call(m):
         args = [a.strip() for a in m.group(1).split(",")]
-        args = [a for a in args if a and a.split("=")[0].strip() not in drop]
+        own = variant["argument"].split("=")[0].strip()  # the argument replaces the example's own value
+        args = [a for a in args if a and a.split("=")[0].strip() not in drop | {own}]
         return f".{function}({', '.join([variant['argument']] + args)})"
 
     return re.sub(rf"\.{re.escape(function)}\(([^)]*)\)", call, code, count=1)

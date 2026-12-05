@@ -496,165 +496,613 @@ fixedincome:
 technicals:
   get_keltner_channels--original:
     argument: 'method="original"'
+    output: |
+      | Date       |   Lower Line |   Middle Line |   Upper Line |
+      |:-----------|-------------:|--------------:|-------------:|
+      | 2025-12-24 |        nan   |         nan   |        nan   |
+      | 2025-12-26 |        nan   |         nan   |        nan   |
+      | 2025-12-29 |      23672.8 |       24047.7 |      24422.6 |
+      | 2025-12-30 |      23699.1 |       24081.7 |      24464.3 |
+      | 2025-12-31 |        nan   |         nan   |        nan   |
     block: Original Keltner Channels
   get_keltner_channels--aberration:
     argument: 'method="aberration"'
+    output: |
+      | Date       |   Lower Band |   Middle Band |   Upper Band |
+      |:-----------|-------------:|--------------:|-------------:|
+      | 2025-12-24 |        nan   |         nan   |        nan   |
+      | 2025-12-26 |        nan   |         nan   |        nan   |
+      | 2025-12-29 |      24030.8 |       24258.9 |      24487   |
+      | 2025-12-30 |      24099.9 |       24326.1 |      24552.3 |
+      | 2025-12-31 |        nan   |         nan   |        nan   |
     block: Aberration Bands
   get_chandelier_exit--safezone:
     argument: 'method="safezone"'
+    output: |
+      | Date       |   Long Exit |   Short Exit |
+      |:-----------|------------:|-------------:|
+      | 2025-12-24 |     476.02  |      513.71  |
+      | 2025-12-26 |     470.13  |      512.64  |
+      | 2025-12-29 |     462.556 |      509.395 |
+      | 2025-12-30 |     447.89  |      483.967 |
+      | 2025-12-31 |     441.82  |      475.24  |
     block: SafeZone
   get_supertrend--profit-maximizer:
     argument: 'method="profit_maximizer"'
+    output: |
+      | Date       |    PMax |   Trend Direction |
+      |:-----------|--------:|------------------:|
+      | 2025-12-24 | 172.488 |                -1 |
+      | 2025-12-26 | 172.488 |                -1 |
+      | 2025-12-29 | 172.488 |                -1 |
+      | 2025-12-30 | 172.488 |                -1 |
+      | 2025-12-31 | 172.488 |                -1 |
     block: Profit Maximizer
   get_supertrend--atr-trailing-stop:
     argument: 'method="atr_trailing_stop"'
+    output: |
+      | Date       |   ATR Trailing Stop |   Trend Direction |
+      |:-----------|--------------------:|------------------:|
+      | 2025-12-24 |             150.836 |                 1 |
+      | 2025-12-26 |             153.187 |                 1 |
+      | 2025-12-29 |             153.187 |                 1 |
+      | 2025-12-30 |             153.187 |                 1 |
+      | 2025-12-31 |             153.187 |                 1 |
     block: ATR Trailing Stop
   get_pivot_points--fibonacci:
     argument: 'method="fibonacci"'
+    output: |
+      | Date       |   Pivot Point |   Resistance 1 |   Resistance 2 |   Support 1 |   Support 2 |
+      |:-----------|--------------:|---------------:|---------------:|------------:|------------:|
+      | 2025-12-26 |        1.1785 |         1.1792 |         1.1796 |      1.1779 |      1.1775 |
+      | 2025-12-28 |        1.1776 |         1.179  |         1.1798 |      1.1763 |      1.1755 |
+      | 2025-12-29 |        1.1772 |         1.1781 |         1.1786 |      1.1764 |      1.1759 |
+      | 2025-12-30 |        1.177  |         1.1786 |         1.1795 |      1.1755 |      1.1746 |
+      | 2025-12-31 |        1.1757 |         1.1771 |         1.178  |      1.1743 |      1.1735 |
     block: Fibonacci Pivot Points
   get_pivot_points--camarilla:
     argument: 'method="camarilla"'
+    output: |
+      | Date       |   Pivot Point |   Resistance 1 |   Resistance 2 |   Support 1 |   Support 2 |
+      |:-----------|--------------:|---------------:|---------------:|------------:|------------:|
+      | 2025-12-26 |        1.1785 |         1.1786 |         1.1788 |      1.1783 |      1.1782 |
+      | 2025-12-28 |        1.1776 |         1.1774 |         1.1777 |      1.1768 |      1.1765 |
+      | 2025-12-29 |        1.1772 |         1.1768 |         1.177  |      1.1764 |      1.1762 |
+      | 2025-12-30 |        1.177  |         1.1776 |         1.178  |      1.1769 |      1.1765 |
+      | 2025-12-31 |        1.1757 |         1.1751 |         1.1755 |      1.1745 |      1.1741 |
     block: Camarilla Pivot Points
   get_pivot_points--woodie:
     argument: 'method="woodie"'
+    output: |
+      | Date       |   Pivot Point |   Resistance 1 |   Resistance 2 |   Support 1 |   Support 2 |
+      |:-----------|--------------:|---------------:|---------------:|------------:|------------:|
+      | 2025-12-26 |        1.1785 |         1.1793 |         1.1802 |      1.1776 |      1.1768 |
+      | 2025-12-28 |        1.1775 |         1.1789 |         1.181  |      1.1753 |      1.174  |
+      | 2025-12-29 |        1.1771 |         1.1776 |         1.1792 |      1.1755 |      1.175  |
+      | 2025-12-30 |        1.1771 |         1.1792 |         1.1811 |      1.1753 |      1.1731 |
+      | 2025-12-31 |        1.1755 |         1.1766 |         1.1791 |      1.173  |      1.1718 |
     block: Woodie Pivot Points
   get_pivot_points--demark:
     argument: 'method="demark"'
+    output: |
+      | Date       |   Pivot Point |   Resistance 1 |   Support 1 |
+      |:-----------|--------------:|---------------:|------------:|
+      | 2025-12-26 |        1.1787 |         1.1798 |      1.1781 |
+      | 2025-12-28 |        1.1773 |         1.1784 |      1.1749 |
+      | 2025-12-29 |        1.1771 |         1.1776 |      1.1755 |
+      | 2025-12-30 |        1.1775 |         1.1801 |      1.1761 |
+      | 2025-12-31 |        1.1754 |         1.1764 |      1.1728 |
+    # DeMark's pivots have one resistance and one support
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          tickers=["EURUSD"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      pivot_points = toolkit.technicals.get_pivot_points(method="demark").xs("EURUSD", level=1, axis="columns")
+
+      pivot_points.loc[:, ["Pivot Point", "Resistance 1", "Support 1"]].tail(5)
+      ```
     block: DeMark Pivot Points
   get_midpoint--high-low:
     argument: 'method="high_low"'
+    output: |
+      | Date       |   AMZN |   Benchmark |
+      |:-----------|-------:|------------:|
+      | 2025-12-24 | 226.97 |     674.756 |
+      | 2025-12-26 | 226.99 |     675.168 |
+      | 2025-12-29 | 226.99 |     675.168 |
+      | 2025-12-30 | 226.99 |     675.168 |
+      | 2025-12-31 | 226.99 |     675.168 |
     block: Midpoint Price
   get_price_transform--average:
     argument: 'method="average"'
+    output: |
+      | Date       |    NVDA |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 187.574 |     683.899 |
+      | 2025-12-26 | 189.841 |     685.119 |
+      | 2025-12-29 | 187.212 |     682.336 |
+      | 2025-12-30 | 187.486 |     682.073 |
+      | 2025-12-31 | 187.84  |     679.228 |
     block: Average Price
   get_price_transform--median:
     argument: 'method="median"'
+    output: |
+      | Date       |    NVDA |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 187.312 |     683.973 |
+      | 2025-12-26 | 189.901 |     685.114 |
+      | 2025-12-29 | 186.898 |     682.306 |
+      | 2025-12-30 | 187.521 |     682.242 |
+      | 2025-12-31 | 188.085 |     679.23  |
     block: Median Price
   get_price_transform--weighted-close:
     argument: 'method="weighted_close"'
+    output: |
+      | Date       |    NVDA |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 187.741 |     684.502 |
+      | 2025-12-26 | 189.993 |     685.038 |
+      | 2025-12-29 | 187.339 |     682.413 |
+      | 2025-12-30 | 187.312 |     681.964 |
+      | 2025-12-31 | 187.075 |     677.933 |
     block: Weighted Close Price
   get_moving_average--exponential:
     argument: 'method="exponential"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6769.94 |     668.264 |
+      | 2025-12-26 | 6776.22 |     668.918 |
+      | 2025-12-29 | 6781.29 |     669.452 |
+      | 2025-12-30 | 6785.8  |     669.932 |
+      | 2025-12-31 | 6788.14 |     670.194 |
     block: Exponential Moving Average
   get_moving_average--double-exponential:
     argument: 'method="double_exponential"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6882.72 |     680.078 |
+      | 2025-12-26 | 6890.6  |     680.898 |
+      | 2025-12-29 | 6896.07 |     681.474 |
+      | 2025-12-30 | 6900.41 |     681.943 |
+      | 2025-12-31 | 6900.51 |     681.988 |
     block: Double Exponential Moving Average
   get_moving_average--triple-exponential:
     argument: 'method="triple_exponential"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6853.63 |     677.236 |
+      | 2025-12-26 | 6864.19 |     678.328 |
+      | 2025-12-29 | 6871.08 |     679.045 |
+      | 2025-12-30 | 6876.23 |     679.6   |
+      | 2025-12-31 | 6875.12 |     679.526 |
     block: Triple Exponential Moving Average
   get_moving_average--zero-lag:
     argument: 'method="zero_lag"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6857.53 |     677.606 |
+      | 2025-12-26 | 6875.71 |     679.439 |
+      | 2025-12-29 | 6888.76 |     680.757 |
+      | 2025-12-30 | 6896.55 |     681.582 |
+      | 2025-12-31 | 6897.67 |     681.734 |
     block: Zero Lag Exponential Moving Average
   get_moving_average--triangular:
     argument: 'method="triangular"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6770.88 |     668.316 |
+      | 2025-12-26 | 6772.81 |     668.537 |
+      | 2025-12-29 | 6775.34 |     668.818 |
+      | 2025-12-30 | 6778.46 |     669.157 |
+      | 2025-12-31 | 6781.89 |     669.528 |
     block: Triangular Moving Average
   get_moving_average--weighted:
     argument: 'method="weighted"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6804.19 |     671.864 |
+      | 2025-12-26 | 6809.87 |     672.462 |
+      | 2025-12-29 | 6814.41 |     672.942 |
+      | 2025-12-30 | 6818.35 |     673.368 |
+      | 2025-12-31 | 6820.12 |     673.576 |
     block: Weighted Moving Average
   get_moving_average--hull:
     argument: 'method="hull"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6846.23 |     676.49  |
+      | 2025-12-26 | 6857.6  |     677.644 |
+      | 2025-12-29 | 6869.37 |     678.841 |
+      | 2025-12-30 | 6880.17 |     679.944 |
+      | 2025-12-31 | 6887.9  |     680.745 |
     block: Hull Moving Average
   get_moving_average--sine:
     argument: 'method="sine"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6778.61 |     669.082 |
+      | 2025-12-26 | 6780.95 |     669.343 |
+      | 2025-12-29 | 6783.32 |     669.609 |
+      | 2025-12-30 | 6785.61 |     669.866 |
+      | 2025-12-31 | 6787.79 |     670.113 |
     block: Sine Weighted Moving Average
   get_moving_average--fibonacci:
     argument: 'method="fibonacci"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6888.25 |     680.589 |
+      | 2025-12-26 | 6904.18 |     682.259 |
+      | 2025-12-29 | 6904.77 |     682.358 |
+      | 2025-12-30 | 6901.52 |     682.102 |
+      | 2025-12-31 | 6880.12 |     680.014 |
     block: Fibonacci Weighted Moving Average
   get_moving_average--pascal:
     argument: 'method="pascal"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6691.11 |     660.427 |
+      | 2025-12-26 | 6689.71 |     660.311 |
+      | 2025-12-29 | 6696.01 |     660.955 |
+      | 2025-12-30 | 6709.41 |     662.303 |
+      | 2025-12-31 | 6728.17 |     664.184 |
     block: Pascal Weighted Moving Average
   get_moving_average--kaufman-adaptive:
     argument: 'method="kaufman_adaptive"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6743.38 |     665.777 |
+      | 2025-12-26 | 6747.1  |     666.181 |
+      | 2025-12-29 | 6750.53 |     666.559 |
+      | 2025-12-30 | 6753.18 |     666.853 |
+      | 2025-12-31 | 6754.07 |     666.957 |
     block: Kaufman Adaptive Moving Average
   get_moving_average--t3:
     argument: 'method="t3"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6852.67 |     676.44  |
+      | 2025-12-26 | 6855.25 |     676.724 |
+      | 2025-12-29 | 6857.84 |     677.008 |
+      | 2025-12-30 | 6860.43 |     677.292 |
+      | 2025-12-31 | 6863.01 |     677.577 |
     block: Tillson T3 Moving Average
   get_moving_average--arnaud-legoux:
     argument: 'method="arnaud_legoux"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6825.35 |     674.154 |
+      | 2025-12-26 | 6831.82 |     674.828 |
+      | 2025-12-29 | 6837.33 |     675.405 |
+      | 2025-12-30 | 6842.35 |     675.935 |
+      | 2025-12-31 | 6845.37 |     676.267 |
     block: Arnaud Legoux Moving Average
   get_moving_average--volume-weighted:
     argument: 'method="volume_weighted"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6780.3  |     668.101 |
+      | 2025-12-26 | 6784.18 |     668.476 |
+      | 2025-12-29 | 6789.54 |     669.106 |
+      | 2025-12-30 | 6793.59 |     669.544 |
+      | 2025-12-31 | 6795.34 |     669.759 |
     block: Volume Weighted Moving Average
   get_moving_average--mcginley:
     argument: 'method="mcginley"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6558.46 |     645.936 |
+      | 2025-12-26 | 6564.42 |     646.553 |
+      | 2025-12-29 | 6569.99 |     647.132 |
+      | 2025-12-30 | 6575.37 |     647.693 |
+      | 2025-12-31 | 6579.97 |     648.179 |
     block: McGinley Dynamic
   get_moving_average--variable-index-dynamic:
     argument: 'method="variable_index_dynamic"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6500.75 |     640.842 |
+      | 2025-12-26 | 6506.16 |     641.424 |
+      | 2025-12-29 | 6510.37 |     641.873 |
+      | 2025-12-30 | 6514.84 |     642.371 |
+      | 2025-12-31 | 6520.25 |     642.942 |
     block: Variable Index Dynamic Average
   get_moving_average--fractal-adaptive:
     argument: 'method="fractal_adaptive"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6775.4  |     668.357 |
+      | 2025-12-26 | 6778.41 |     668.71  |
+      | 2025-12-29 | 6780.12 |     668.914 |
+      | 2025-12-30 | 6784.01 |     669.383 |
+      | 2025-12-31 | 6787.72 |     669.839 |
     block: Fractal Adaptive Moving Average
   get_moving_average--holt-winters:
     argument: 'method="holt_winters"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6902.21 |     682.098 |
+      | 2025-12-26 | 6920.61 |     683.972 |
+      | 2025-12-29 | 6930.84 |     685.018 |
+      | 2025-12-30 | 6937.04 |     685.68  |
+      | 2025-12-31 | 6930.48 |     685.065 |
     block: Holt-Winters Moving Average
   get_moving_average--elastic-volume-weighted:
     argument: 'method="elastic_volume_weighted"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6634.42 |     654.187 |
+      | 2025-12-26 | 6637.38 |     654.503 |
+      | 2025-12-29 | 6641.1  |     654.94  |
+      | 2025-12-30 | 6644.43 |     655.259 |
+      | 2025-12-31 | 6647.03 |     655.658 |
     block: Elastic Volume Weighted Moving Average
   get_moving_average--volume-adjusted:
     argument: 'method="volume_adjusted"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6781.97 |     668.193 |
+      | 2025-12-26 | 6786.04 |     668.582 |
+      | 2025-12-29 | 6791.61 |     669.236 |
+      | 2025-12-30 | 6795.85 |     669.693 |
+      | 2025-12-31 | 6797.7  |     669.913 |
     block: Volume Adjusted Moving Average
   get_moving_average--hilbert-trendline:
     argument: 'method="hilbert_trendline"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6839.44 |     675.592 |
+      | 2025-12-26 | 6843.85 |     676.053 |
+      | 2025-12-29 | 6848.51 |     676.534 |
+      | 2025-12-30 | 6852.75 |     676.984 |
+      | 2025-12-31 | 6855.16 |     677.249 |
     block: Hilbert Transform Instantaneous Trendline
   get_efficiency_ratio--polarized-fractal:
     argument: 'method="polarized_fractal"'
+    output: |
+      | Date       |    AAPL |   MSFT |   Benchmark |
+      |:-----------|--------:|-------:|------------:|
+      | 2025-12-24 | -0.5748 | 0.0546 |      0.1217 |
+      | 2025-12-26 | -0.5704 | 0.1661 |      0.1667 |
+      | 2025-12-29 | -0.5663 | 0.2927 |      0.2297 |
+      | 2025-12-30 | -0.5796 | 0.4464 |      0.2732 |
+      | 2025-12-31 | -0.5893 | 0.4729 |      0.2777 |
     block: Polarized Fractal Efficiency
   get_rate_of_change--absolute:
     argument: 'method="absolute"'
+    output: |
+      | Date       |   GCUSD |   SIUSD |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-26 |   217.5 |  13.607 |      3.1462 |
+      | 2025-12-28 |   205.9 |  16.062 |    nan      |
+      | 2025-12-29 |   -30.3 |   3.559 |      8.0362 |
+      | 2025-12-30 |    21.8 |  12.7   |      8.2217 |
+      | 2025-12-31 |   -46.2 |   3.114 |      5.0113 |
     block: Momentum
   get_awesome_oscillator--accelerator:
     argument: 'method="accelerator"'
+    output: |
+      | Date       |   SOLUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |  -0.738  |    nan      |
+      | 2025-12-28 |  -0.3343 |    nan      |
+      | 2025-12-29 |   0.7541 |      3.6645 |
+      | 2025-12-30 |   1.405  |      2.5872 |
+      | 2025-12-31 |   1.9286 |      0.8882 |
     block: Accelerator/Decelerator Oscillator
   get_relative_strength_index--connors:
     argument: 'method="connors"'
+    output: |
+      | Date       |   BTCUSD |   ETHUSD |   Benchmark |
+      |:-----------|---------:|---------:|------------:|
+      | 2025-12-27 |  68.4245 |  69.1082 |    nan      |
+      | 2025-12-28 |  68.2715 |  67.2427 |    nan      |
+      | 2025-12-29 |  28.6675 |  36.2241 |     29.8773 |
+      | 2025-12-30 |  68.4067 |  66.9691 |     30.2245 |
+      | 2025-12-31 |  36.0662 |  48.4168 |     12.3024 |
     block: ConnorsRSI
   get_relative_strength_index--laguerre:
     argument: 'method="laguerre"'
+    output: |
+      | Date       |   BTCUSD |   ETHUSD |   Benchmark |
+      |:-----------|---------:|---------:|------------:|
+      | 2025-12-27 |  40.2501 |  30.1346 |    nan      |
+      | 2025-12-28 |  28.9373 |  13.0039 |    nan      |
+      | 2025-12-29 |  21.1474 |   0      |    100      |
+      | 2025-12-30 |  60.6054 |  41.3081 |    100      |
+      | 2025-12-31 |  36.0991 |  47.8222 |     75.2483 |
     block: Laguerre RSI
   get_relative_strength_index--dynamic:
     argument: 'method="dynamic"'
+    output: |
+      | Date       |   BTCUSD |   ETHUSD |   Benchmark |
+      |:-----------|---------:|---------:|------------:|
+      | 2025-12-27 |  45.2031 |  48.3001 |    nan      |
+      | 2025-12-28 |  45.8245 |  47.9193 |    nan      |
+      | 2025-12-29 |  42.3263 |  48.5729 |     57.8177 |
+      | 2025-12-30 |  43.9817 |  49.4632 |     57.449  |
+      | 2025-12-31 |  54.323  |  43.8665 |     49.6037 |
     block: Dynamic Momentum Index
   get_relative_strength_index--intraday:
     argument: 'method="intraday"'
+    output: |
+      | Date       |   BTCUSD |   ETHUSD |   Benchmark |
+      |:-----------|---------:|---------:|------------:|
+      | 2025-12-27 |  40.8106 |  36.4202 |    nan      |
+      | 2025-12-28 |  48.7046 |  39.992  |    nan      |
+      | 2025-12-29 |  53.3827 |  46.8912 |     48.7126 |
+      | 2025-12-30 |  52.6956 |  50.8039 |     48.3366 |
+      | 2025-12-31 |  56.8644 |  66.977  |     36.4712 |
     block: Intraday Momentum Index
   get_relative_strength_index--momentum:
     argument: 'method="momentum"'
+    output: |
+      | Date       |   BTCUSD |   ETHUSD |   Benchmark |
+      |:-----------|---------:|---------:|------------:|
+      | 2025-12-27 |  33.1855 |  36.7016 |    nan      |
+      | 2025-12-28 |  34.1394 |  36.4208 |    nan      |
+      | 2025-12-29 |  33.5654 |  36.188  |     69.5973 |
+      | 2025-12-30 |  36.3987 |  38.8237 |     70.1157 |
+      | 2025-12-31 |  36.8763 |  40.4352 |     66.7214 |
     block: Relative Momentum Index
   get_stochastic_oscillator--rsi:
     argument: 'method="rsi"'
+    output: |
+      | Date       |   Stochastic RSI %D |   Stochastic RSI %K |
+      |:-----------|--------------------:|--------------------:|
+      | 2025-12-26 |             77.4247 |             66.1144 |
+      | 2025-12-28 |             71.9315 |             65.964  |
+      | 2025-12-29 |             69.4276 |             76.2044 |
+      | 2025-12-30 |             51.1136 |             11.1725 |
+      | 2025-12-31 |             29.1256 |              0      |
     block: Stochastic RSI
   get_force_index--cumulative:
     argument: 'method="cumulative"'
+    output: |
+      | Date       |          TLT |    Benchmark |
+      |:-----------|-------------:|-------------:|
+      | 2025-12-24 | -9.76116e+08 | -7.25881e+09 |
+      | 2025-12-26 | -9.75943e+08 | -7.17338e+09 |
+      | 2025-12-29 | -9.74111e+08 | -7.13125e+09 |
+      | 2025-12-30 | -9.7353e+08  | -7.10392e+09 |
+      | 2025-12-31 | -9.77507e+08 | -7.14965e+09 |
     block: Cumulative Force Index
   get_reflex_oscillator--trendflex:
     argument: 'method="trendflex"'
+    output: |
+      | Date       |    AAPL |   MSFT |   Benchmark |
+      |:-----------|--------:|-------:|------------:|
+      | 2025-12-24 | -0.7219 | 0.2724 |      0.6273 |
+      | 2025-12-26 | -0.6798 | 0.3498 |      0.8686 |
+      | 2025-12-29 | -0.619  | 0.3695 |      0.9684 |
+      | 2025-12-30 | -0.5648 | 0.3602 |      0.9256 |
+      | 2025-12-31 | -0.5497 | 0.3071 |      0.7415 |
     block: Trendflex
   get_swiss_army_knife_filter--high-pass:
     argument: 'method="high_pass"'
+    output: |
+      | Date       |    AAPL |    MSFT |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-24 |  0.9389 |  2.9159 |      6.9742 |
+      | 2025-12-26 |  0.9402 |  2.157  |      6.0521 |
+      | 2025-12-29 |  0.0293 |  0.9036 |      1.973  |
+      | 2025-12-30 | -0.1293 |  1.791  |      1.3778 |
+      | 2025-12-31 | -0.4939 | -0.2998 |     -1.5987 |
     block: High-Pass Filter
   get_swiss_army_knife_filter--two-pole-high-pass:
     argument: 'method="two_pole_high_pass"'
+    output: |
+      | Date       |    AAPL |    MSFT |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-24 |  2.274  | -0.2895 |      2.5265 |
+      | 2025-12-26 |  1.154  | -0.7712 |      0.5101 |
+      | 2025-12-29 | -0.1332 | -1.3746 |     -2.9181 |
+      | 2025-12-30 | -0.2237 | -0.0413 |     -2.0053 |
+      | 2025-12-31 | -0.4146 | -1.5998 |     -3.2924 |
     block: Two-Pole High-Pass Filter
   get_swiss_army_knife_filter--butterworth:
     argument: 'method="butterworth"'
+    output: |
+      | Date       |    AAPL |    MSFT |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-24 | 272.25  | 478.681 |     674.871 |
+      | 2025-12-26 | 272.049 | 479.709 |     676.594 |
+      | 2025-12-29 | 272.097 | 480.557 |     678.352 |
+      | 2025-12-30 | 272.181 | 481.207 |     679.701 |
+      | 2025-12-31 | 272.21  | 481.686 |     680.479 |
     block: Butterworth Filter
   get_swiss_army_knife_filter--gaussian:
     argument: 'method="gaussian"'
+    output: |
+      | Date       |    AAPL |    MSFT |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-24 | 271.985 | 479.752 |     676.565 |
+      | 2025-12-26 | 272.104 | 480.634 |     678.515 |
+      | 2025-12-29 | 272.194 | 481.209 |     679.812 |
+      | 2025-12-30 | 272.233 | 481.776 |     680.663 |
+      | 2025-12-31 | 272.181 | 481.985 |     680.778 |
     block: Gaussian Filter
   get_swiss_army_knife_filter--decycler:
     argument: 'method="decycler"'
+    output: |
+      | Date       |    AAPL |    MSFT |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-24 | 273.501 | 480.671 |     674.039 |
+      | 2025-12-26 | 273.453 | 480.905 |     675.086 |
+      | 2025-12-29 | 273.386 | 481.079 |     675.944 |
+      | 2025-12-30 | 273.28  | 481.262 |     676.575 |
+      | 2025-12-31 | 273.152 | 481.401 |     676.989 |
     block: Decycler
   get_swiss_army_knife_filter--roofing:
     argument: 'method="roofing"'
+    output: |
+      | Date       |    AAPL |   MSFT |   Benchmark |
+      |:-----------|--------:|-------:|------------:|
+      | 2025-12-24 | -5.3471 | 8.11   |      1.3298 |
+      | 2025-12-26 | -4.1219 | 8.3727 |      3.6494 |
+      | 2025-12-29 | -3.0349 | 8.0032 |      4.6882 |
+      | 2025-12-30 | -2.3355 | 7.362  |      4.328  |
+      | 2025-12-31 | -1.9808 | 6.5462 |      2.9508 |
     block: Roofing Filter
   get_hilbert_sine_wave--mesa:
     argument: 'method="mesa"'
+    output: |
+      | Date       |   Lead Sine |    Sine |
+      |:-----------|------------:|--------:|
+      | 2025-12-24 |     -0.0344 |  0.6824 |
+      | 2025-12-26 |      0.5244 |  0.9729 |
+      | 2025-12-29 |     -0.3939 |  0.3714 |
+      | 2025-12-30 |     -0.993  | -0.6187 |
+      | 2025-12-31 |     -0.0523 | -0.7431 |
     block: MESA Sine Wave
   get_volume_index--positive:
     argument: 'method="positive"'
+    output: |
+      | Date       |     SPY |     IWM |
+      |:-----------|--------:|--------:|
+      | 2025-12-24 | 368.614 | 308.325 |
+      | 2025-12-26 | 368.577 | 306.751 |
+      | 2025-12-29 | 367.263 | 304.872 |
+      | 2025-12-30 | 367.263 | 304.872 |
+      | 2025-12-31 | 364.542 | 302.574 |
     block: Positive Volume Index
   get_chaikin_money_flow--twiggs:
     argument: 'method="twiggs"'
+    output: |
+      | Date       |   ETHUSD |   SOLUSD |   Benchmark |
+      |:-----------|---------:|---------:|------------:|
+      | 2025-12-27 |  -0.0654 |  -0.0958 |    nan      |
+      | 2025-12-28 |  -0.0562 |  -0.078  |    nan      |
+      | 2025-12-29 |  -0.0857 |  -0.1147 |      0.1121 |
+      | 2025-12-30 |  -0.0743 |  -0.1026 |      0.0925 |
+      | 2025-12-31 |  -0.0963 |  -0.1121 |      0.0462 |
     block: Twiggs Money Flow
   get_bollinger_bands--price-bands:
     argument: 'method="price_bands"'

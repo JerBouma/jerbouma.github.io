@@ -66,21 +66,22 @@ module DocsMetricPages
   SECTION = /^## (\w+)\n(.*?)(?=^## |\z)/m
 
   # functions the Finance Toolkit removed or renamed: anchor => [the slug of
-  # its old page, the function that replaces it (nil: the class page)]. Old
-  # links and anchors forward there.
+  # its old page, the function that replaces it (nil: the class page), or the
+  # method page that took its place ("get_moving_average--hull")]. Old links and
+  # anchors forward there; a method page under the old slug needs no redirect.
   REMOVED = {
     "technicals"  => {
-      "get_exponential_moving_average"         => ["exponential-moving-average-ema", "get_moving_average"],
-      "get_double_exponential_moving_average"  => ["double-exponential-moving-average-dema", "get_moving_average"],
-      "get_triangular_moving_average"          => ["triangular-moving-average-tma", "get_moving_average"],
-      "get_weighted_moving_average"            => ["weighted-moving-average-wma", "get_moving_average"],
-      "get_hull_moving_average"                => ["hull-moving-average-hma", "get_moving_average"],
+      "get_exponential_moving_average"         => ["exponential-moving-average-ema", "get_moving_average--exponential"],
+      "get_double_exponential_moving_average"  => ["double-exponential-moving-average-dema", "get_moving_average--double-exponential"],
+      "get_triangular_moving_average"          => ["triangular-moving-average-tma", "get_moving_average--triangular"],
+      "get_weighted_moving_average"            => ["weighted-moving-average-wma", "get_moving_average--weighted"],
+      "get_hull_moving_average"                => ["hull-moving-average-hma", "get_moving_average--hull"],
       "simple-moving-average-sma"              => ["simple-moving-average-sma", "get_moving_average"],
       "get_negative_volume_index"              => ["negative-volume-index-nvi", "get_volume_index"],
-      "get_positive_volume_index"              => ["positive-volume-index-pvi", "get_volume_index"],
+      "get_positive_volume_index"              => ["positive-volume-index-pvi", "get_volume_index--positive"],
       "get_percentage_price_oscillator"        => ["percentage-price-oscillator", "get_moving_average_convergence_divergence"],
-      "get_stochastic_relative_strength_index" => ["stochastic-rsi", "get_stochastic_oscillator"],
-      "get_kaufman_adaptive_moving_average"    => ["kaufman-adaptive-moving-average-kama", "get_moving_average"],
+      "get_stochastic_relative_strength_index" => ["stochastic-rsi", "get_stochastic_oscillator--rsi"],
+      "get_kaufman_adaptive_moving_average"    => ["kaufman-adaptive-moving-average-kama", "get_moving_average--kaufman-adaptive"],
     },
     "models" => {
       "get_gorden_growth_model"      => ["gordon-growth-model-ggm", "get_gordon_growth_model"],
@@ -1128,8 +1129,10 @@ module DocsMetricPages
   def variant_example(example, fn_name, argument, drop = [])
     code = example.partition(/^Which returns:/).first.strip
     code = code.sub(/\.#{Regexp.escape(fn_name)}\(([^)]*)\)/) do
+      # the argument replaces the example's own value of it (method="close")
+      own = argument.split("=").first.strip
       inner = Regexp.last_match(1).split(",").map(&:strip)
-                .reject { |a| a.empty? || Array(drop).include?(a.split("=").first.strip) }.join(", ")
+                .reject { |a| a.empty? || a.split("=").first.strip == own || Array(drop).include?(a.split("=").first.strip) }.join(", ")
       ".#{fn_name}(#{argument}#{inner.empty? ? '' : ", #{inner}"})"
     end
     code[/\A```python\n.*?^```/m] || code
@@ -1270,7 +1273,8 @@ module DocsMetricPages
       Array(REMOVED[key]).each do |anchor, (old_slug, replacement)|
         # a replacement in another module is its page's URL, built later
         moved_away = replacement.to_s.start_with?("/")
-        target = moved_away ? replacement : (urls[replacement] || cls[:url])
+        # a method page that isn't built (no release has its block yet) forwards to its function
+        target = moved_away ? replacement : (urls[replacement] || urls[replacement.to_s.split("--").first] || cls[:url])
         forward[anchor] = target unless anchor.include?("-")
         URL_MAP["#{cls[:url]}##{anchor}"] = target
         old = "#{cls[:url]}/#{old_slug}"

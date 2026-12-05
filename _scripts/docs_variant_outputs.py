@@ -7,7 +7,10 @@ appears on the built page and stores what it returns, the same way the
 docstrings show it: rounded to 4 decimals, the last 10 rows of a long table.
 
     set -a; . /etc/personal-brand/finance-toolkit.env; set +a
-    python _scripts/docs_variant_outputs.py _site
+    python _scripts/docs_variant_outputs.py _site [--all]
+
+Variants that already have an output are skipped unless --all is given; a
+variant whose example fails is listed at the end and keeps no output.
 """
 
 import ast
@@ -40,16 +43,21 @@ def run(code: str):
     return eval(compile(ast.Expression(last.value), "<example>", "eval"), scope)
 
 
-def main(site: Path) -> None:
+def main(site: Path, everything: bool = False) -> None:
+    failed = []
     text = DATA.read_text()
     variants = yaml.safe_load(text)
     for module, entries in variants.items():
         for anchor, variant in entries.items():
-            if "argument" not in variant:
+            if "argument" not in variant or ("output" in variant and not everything):
                 continue
-            html = BeautifulSoup(page_for(site, module, anchor).read_text(), "html.parser")
-            code = [c.get_text() for c in html.select(".page__content pre code") if "import" in c.get_text()][0]
-            result = run(code).round(4)
+            try:
+                html = BeautifulSoup(page_for(site, module, anchor).read_text(), "html.parser")
+                code = [c.get_text() for c in html.select(".page__content pre code") if "import" in c.get_text()][0]
+                result = run(code).round(4)
+            except Exception as error:  # noqa: BLE001
+                failed.append(f"{module} {anchor}: {type(error).__name__}: {str(error)[:150]}")
+                continue
             if len(result) > 10:
                 result = result.tail(10)
             table = result.to_markdown()
@@ -62,7 +70,10 @@ def main(site: Path) -> None:
             else:
                 text = re.sub(r"(\n  " + re.escape(anchor) + r":\n    argument: .*\n)", lambda m: m.group(1) + block, text, count=1)
     DATA.write_text(text)
+    for line in failed:
+        print("FAILED", line, file=sys.stderr)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "_site"))
+    args = [a for a in sys.argv[1:] if a != "--all"]
+    main(Path(args[0] if args else "_site"), "--all" in sys.argv)
