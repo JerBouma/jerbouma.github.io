@@ -51,9 +51,25 @@ def blocks(description: str) -> list[str]:
     return names if len(names) >= 2 else []
 
 
-def options(body: str) -> tuple[list[tuple[str, str]], str | None]:
-    """The options of `method` as (code, label), and the default."""
-    m = re.search(r"<u>method \(str[^)]*\):</u>(.*?)(?=\n- <u>|\n\*\*Returns|\Z)", body, re.S)
+PARAMETERS = ("method", "risk_measure", "model")
+
+
+def choice(body: str, names: list[str]) -> tuple[str, list[tuple[str, str]], str | None]:
+    """The argument that picks the method (method, or risk_measure and model where the
+    choice is made there): the one whose option labels name the most blocks."""
+    best = ("method", [], None)
+    best_hits = -1
+    for parameter in PARAMETERS:
+        opts, default = options(body, parameter)
+        hits = sum(1 for _, label in opts if label_name(label) in names)
+        if opts and hits > best_hits:
+            best, best_hits = (parameter, opts, default), hits
+    return best
+
+
+def options(body: str, parameter: str = "method") -> tuple[list[tuple[str, str]], str | None]:
+    """The options of an argument as (code, label), and the default."""
+    m = re.search(rf"<u>{parameter} \(str[^)]*\):</u>(.*?)(?=\n- <u>|\n\*\*Returns|\Z)", body, re.S)
     if not m:
         return [], None
     text = re.sub(r"\s+", " ", m.group(1))
@@ -130,7 +146,7 @@ def main(modules: list[str]) -> None:
             names = blocks(description)
             if not names:
                 continue
-            opts, default = options(body)
+            parameter, opts, default = choice(body, names)
             main_entry = re.search(r"\n( +)- title: \"?[^\n]*\"?\n +url: +/projects/financetoolkit/docs/" + module + "#" + fn.lower() + r"\n", nav)
             if not main_entry:
                 print(f"{module}.{fn}: not in the sidebar, skipped")
@@ -158,7 +174,7 @@ def main(modules: list[str]) -> None:
                                      lambda m: f'- title: "{name}"{m.group(1)}', nav, count=1)
                         print(f"{module}.{fn}: renamed {entry.group(2).strip()} to {name}")
                     continue
-                added.append((anchor, code, name))
+                added.append((anchor, f'{parameter}="{code}"', name))
             if not added:
                 continue
             indent = main_entry.group(1)
@@ -169,13 +185,13 @@ def main(modules: list[str]) -> None:
             at = main_entry.end()
             nav = nav[:at] + lines + nav[at:]
             entries = "".join(
-                f"  {anchor}:\n    argument: 'method=\"{code}\"'\n    block: {name}\n" for anchor, code, name in added
+                f"  {anchor}:\n    argument: '{argument}'\n    block: {name}\n" for anchor, argument, name in added
             )
             if re.search(rf"^{module}:\n", variants, re.M):
                 variants = re.sub(rf"^{module}:\n", lambda m: m.group(0) + entries, variants, count=1, flags=re.M)
             else:
                 variants = variants.rstrip("\n") + f"\n\n{module}:\n" + entries
-            print(f"{module}.{fn}: " + ", ".join(f"{name} ({code})" for _, code, name in added))
+            print(f"{module}.{fn}: " + ", ".join(f"{name} ({argument})" for _, argument, name in added))
     VARIANTS.write_text(variants)
     NAV.write_text(nav)
 
