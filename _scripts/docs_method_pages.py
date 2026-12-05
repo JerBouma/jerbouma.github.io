@@ -72,8 +72,16 @@ def phrase(text: str) -> str:
     return " ".join(w for w in norm(text) if w != "the")
 
 
+def label_name(label: str) -> str:
+    """The block an option names: its label up to the first comma (the agreed layout,
+    "Normalized Average True Range, a decimal of the close")."""
+    return re.split(r",", label or "", maxsplit=1)[0].strip()
+
+
 def score(name: str, code: str, label: str) -> int:
     """How well an option fits a block: its label names the block, its code words are in the name."""
+    if label and label_name(label) == name:
+        return 1000
     points = 0
     if label and phrase(label) == phrase(name):
         points += 100
@@ -138,6 +146,13 @@ def main(modules: list[str]) -> None:
                     continue
                 anchor = f"{fn.lower()}--{code.replace('_', '-')}"
                 if f"#{anchor}\n" in nav:
+                    # a block renamed in the docstring renames its entry and sidebar title
+                    entry = re.search(rf"(\n  {re.escape(anchor)}:\n(?:    .*\n|      .*\n)*?    block: )(.+)\n", variants)
+                    if entry and entry.group(2).strip() != name:
+                        variants = variants.replace(entry.group(0), f"{entry.group(1)}{name}\n", 1)
+                        nav = re.sub(rf'- title: "?[^"\n]+"?(\n\s+url: /projects/financetoolkit/docs/{module}#{re.escape(anchor)}\n)',
+                                     lambda m: f'- title: "{name}"{m.group(1)}', nav, count=1)
+                        print(f"{module}.{fn}: renamed {entry.group(2).strip()} to {name}")
                     continue
                 added.append((anchor, code, name))
             if not added:

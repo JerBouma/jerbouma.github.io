@@ -494,6 +494,88 @@ fixedincome:
       ```
 
 technicals:
+  get_average_true_range--normalized:
+    argument: 'method="normalized"'
+    output: |
+      | Date       |   CLUSD |   NGUSD |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-26 |  0.0212 |  0.0696 |      0.0094 |
+      | 2025-12-28 |  0.0203 |  0.0812 |    nan      |
+      | 2025-12-29 |  0.0203 |  0.078  |      0.0092 |
+      | 2025-12-30 |  0.0199 |  0.0774 |      0.0087 |
+      | 2025-12-31 |  0.0204 |  0.0833 |      0.0088 |
+    block: Normalized Average True Range
+  get_average_true_range--day-range:
+    argument: 'method="day_range"'
+    output: |
+      | Date       |   CLUSD |   NGUSD |   Benchmark |
+      |:-----------|--------:|--------:|------------:|
+      | 2025-12-26 |  1.1771 |  0.2534 |      5.5972 |
+      | 2025-12-28 |  1.0714 |  0.2283 |    nan      |
+      | 2025-12-29 |  1.0964 |  0.2319 |      5.4608 |
+      | 2025-12-30 |  1.1286 |  0.2463 |      5.4033 |
+      | 2025-12-31 |  1.125  |  0.2519 |      5.2624 |
+    block: Average Day Range
+  get_moving_average--wilder:
+    argument: 'method="wilder"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6640.65 |     654.837 |
+      | 2025-12-26 | 6646.44 |     655.44  |
+      | 2025-12-29 | 6651.62 |     655.981 |
+      | 2025-12-30 | 6656.52 |     656.495 |
+      | 2025-12-31 | 6660.3  |     656.898 |
+    block: Wilder's Moving Average
+  get_moving_average--super-smoother:
+    argument: 'method="super_smoother"'
+    output: |
+      | Date       |   ^GSPC |   Benchmark |
+      |:-----------|--------:|------------:|
+      | 2025-12-24 | 6813.99 |     673.016 |
+      | 2025-12-26 | 6819.54 |     673.595 |
+      | 2025-12-29 | 6825.61 |     674.227 |
+      | 2025-12-30 | 6831.78 |     674.869 |
+      | 2025-12-31 | 6837.51 |     675.469 |
+    block: SuperSmoother
+  get_true_strength_index--ergodic:
+    argument: 'method="ergodic"'
+    output: |
+      | Date       |   Histogram |   SMI Ergodic Indicator |   Signal Line |
+      |:-----------|------------:|------------------------:|--------------:|
+      | 2025-12-24 |      5.2671 |                  0.3946 |       -4.8725 |
+      | 2025-12-26 |      4.6455 |                  2.0958 |       -2.5497 |
+      | 2025-12-29 |      3.5372 |                  2.7561 |       -0.7811 |
+      | 2025-12-30 |      2.8851 |                  3.5466 |        0.6615 |
+      | 2025-12-31 |     -0.2061 |                  0.3523 |        0.5584 |
+    block: SMI Ergodic Indicator
+  get_moving_average_convergence_divergence--percentage:
+    argument: 'method="percentage"'
+    output: |
+      | Date       |   Histogram |   Percentage Price Oscillator |   Signal Line |
+      |:-----------|------------:|------------------------------:|--------------:|
+      | 2025-12-17 |      0.0001 |                       -0.0131 |       -0.0132 |
+      | 2025-12-18 |      0.0012 |                       -0.0117 |       -0.0129 |
+      | 2025-12-19 |      0.0022 |                       -0.0101 |       -0.0123 |
+      | 2025-12-22 |      0.0027 |                       -0.0089 |       -0.0116 |
+      | 2025-12-23 |      0.0033 |                       -0.0076 |       -0.0108 |
+      | 2025-12-24 |      0.0037 |                       -0.0062 |       -0.0099 |
+      | 2025-12-26 |      0.0038 |                       -0.0052 |       -0.009  |
+      | 2025-12-29 |      0.0037 |                       -0.0044 |       -0.0081 |
+      | 2025-12-30 |      0.0035 |                       -0.0037 |       -0.0072 |
+      | 2025-12-31 |      0.0028 |                       -0.0037 |       -0.0065 |
+    block: Percentage Price Oscillator
+  get_average_directional_index--rating:
+    argument: 'method="rating"'
+    output: |
+      | Date       |   USDJPY |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-26 |  15.093  |     15.5265 |
+      | 2025-12-28 |  14.1768 |    nan      |
+      | 2025-12-29 |  13.4098 |     15.4615 |
+      | 2025-12-30 |  13.3686 |     15.6433 |
+      | 2025-12-31 |  13.4038 |     15.3675 |
+    block: Average Directional Movement Index Rating
   get_keltner_channels--original:
     argument: 'method="original"'
     output: |
@@ -526,7 +608,7 @@ technicals:
       | 2025-12-29 |     462.556 |      509.395 |
       | 2025-12-30 |     447.89  |      483.967 |
       | 2025-12-31 |     441.82  |      475.24  |
-    block: SafeZone
+    block: SafeZone Stop
   get_supertrend--profit-maximizer:
     argument: 'method="profit_maximizer"'
     output: |
@@ -916,7 +998,7 @@ technicals:
       | 2025-12-29 |   0.7541 |      3.6645 |
       | 2025-12-30 |   1.405  |      2.5872 |
       | 2025-12-31 |   1.9286 |      0.8882 |
-    block: Accelerator/Decelerator Oscillator
+    block: Accelerator Oscillator
   get_relative_strength_index--connors:
     argument: 'method="connors"'
     output: |

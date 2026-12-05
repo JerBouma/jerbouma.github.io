@@ -986,8 +986,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> The variant. Options are: "standard" (the Chaikin Money Flow),
-"twiggs" (Twiggs Money Flow). Defaults to "standard".
+- <u>method (str, optional):</u> The variant. Options are: "standard" (Chaikin Money Flow), "twiggs" (Twiggs Money
+Flow). Defaults to "standard".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
@@ -1185,12 +1185,12 @@ The index starts at a base value, commonly 1,000, so only its direction and its 
 
 **Also known as:**
 
-- NVI: Negative Volume Index, volume index
-- PVI: Positive Volume Index
+- Negative Volume Index: NVI, volume index
+- Positive Volume Index: PVI
 
 **References:**
 
-- paper | NVI, PVI: Fosback, N.G. (1976). "Stock Market Logic: A Sophisticated Approach to Profits on Wall Street." The Institute for Econometric Research.
+- paper | Negative Volume Index, Positive Volume Index: Fosback, N.G. (1976). "Stock Market Logic: A Sophisticated Approach to Profits on Wall Street." The Institute for Econometric Research.
 - library | Referenced against TA-Lib's [NVI](https://ta-lib.org/functions/nvi.html){:target="_blank"} (NVI)
 - library | Referenced against TA-Lib's [PVI](https://ta-lib.org/functions/pvi.html){:target="_blank"} (PVI)
 
@@ -1213,8 +1213,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> The index. Options are: "negative" (the Negative Volume Index),
-"positive" (the Positive Volume Index). Defaults to "negative".
+- <u>method (str, optional):</u> The index. Options are: "negative" (Negative Volume Index), "positive" (Positive
+Volume Index). Defaults to "negative".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
@@ -3604,8 +3604,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> The sine wave. Options are: "standard" (the Hilbert Transform SineWave),
-"mesa" (the MESA Sine Wave over a fixed window). Defaults to "standard".
+- <u>method (str, optional):</u> The sine wave. Options are: "standard" (Hilbert Transform SineWave), "mesa" (MESA
+Sine Wave, over a fixed window). Defaults to "standard".
 - <u>median_price (bool, optional):</u> Whether to filter the median price (High + Low) / 2, as
 Ehlers does, or the close of `close_column`, as Tulip Indicators and
 pandas-ta-classic do. Only used when method="mesa". Defaults to True.
@@ -4082,10 +4082,10 @@ or the close of `close_column`, as TA-Lib's SWAK functions do. Defaults to True.
 and the roofing filter (the longest cycle it keeps) and the centre period of the band-pass filter,
 at least 5. Defaults to None, which uses 48 for the roofing filter, 60 for the decycler and 20 for
 the others, as in Ehlers' listings.
-- <u>method (str, optional):</u> The filter. Options are: "high_pass" (one-pole high-pass filter),
-"two_pole_high_pass" (two-pole high-pass filter), "band_pass" (band-pass filter),
-"butterworth" (two-pole Butterworth low-pass filter), "gaussian" (Gaussian low-pass filter),
-"decycler" (Ehlers' decycler), "roofing" (Ehlers' roofing filter). Defaults to "band_pass", the
+- <u>method (str, optional):</u> The filter. Options are: "high_pass" (High-Pass Filter, one-pole),
+"two_pole_high_pass" (Two-Pole High-Pass Filter), "band_pass" (Band-Pass Filter),
+"butterworth" (Butterworth Filter, a two-pole low-pass filter), "gaussian" (Gaussian Filter, a
+low-pass filter), "decycler" (Decycler), "roofing" (Roofing Filter). Defaults to "band_pass", the
 default of Ehlers' listing.
 - <u>delta (float, optional):</u> The half bandwidth of the band-pass filter as a fraction of its centre
 frequency, above 0 and at most 0.5. Defaults to 0.1.
@@ -6223,8 +6223,8 @@ the closing prices. Defaults to "Adj Close".
 Force Index. Defaults to None, which is 13 with method="standard", Elder's setting
 for the trend (2 is his setting for timing entries), and 10 with
 method="cumulative"; 1 gives the Weighted On-Balance Volume.
-- <u>method (str, optional):</u> The index. Options are: "standard" (the Force Index), "cumulative" (its
-running total from the start date, the Cumulative Force Index). Defaults to "standard".
+- <u>method (str, optional):</u> The index. Options are: "standard" (Force Index), "cumulative" (Cumulative Force
+Index, its running total from the start date). Defaults to "standard".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the indicator values.
@@ -6601,7 +6601,7 @@ Calculate the Average Directional Index (ADX) or its rating (ADXR): how strong a
 
 The Average Directional Index (ADX) measures how strong a trend is, whether prices rise or fall. J. Welles Wilder introduced it in 1978 as part of his Directional Movement System, to tell trending markets, where his trend-following systems work, apart from ranging ones, where they lose. It builds on the directional movement: the part of each period's range that lies beyond the range of the period before, upwards or downwards. When one direction dominates the recent ranges, the market trends; when both are about equal, it moves sideways.
 
-The formula for the ADX starts from the upward and downward move of each period, the rise of the high and the fall of the low against the period before:
+The formula for the Average Directional Index starts from the upward and downward move of each period, the rise of the high and the fall of the low against the period before:
 
 $$
 \text{Up Move} = \text{High} - \text{High}_{t-1}
@@ -6657,7 +6657,7 @@ Wilder used $$n = 14$$. The ADX measures trend strength, not direction: a readin
 
 The Average Directional Movement Index Rating (ADXR) is Wilder's smoothed ADX: the average of the current ADX and the ADX a window earlier. Wilder used it to rate markets on how strongly they trend, to choose the ones to trade with his trend-following systems. It moves more slowly than the ADX and lags it.
 
-The formula for the ADXR starts from the ADX of the last n periods, built as above: the Wilder's moving average of the directional movement index DX, which compares the smoothed upward and downward movement of the high and the low with the smoothed True Range:
+The formula for the Average Directional Movement Index Rating starts from the Average Directional Index (ADX) of the last n periods: Wilder's moving average of the directional movement index DX, which compares the smoothed upward and downward movement of the high and the low with the smoothed True Range:
 
 $$
 \text{ADX} = \text{Wilder MA}(\text{DX}, n)
@@ -6673,12 +6673,12 @@ The ADXR is read like the ADX, above about 25 a trending market and below 20 a r
 
 **Also known as:**
 
-- ADX: Average Directional Index, Average Directional Movement Index, trend strength indicator
-- ADXR: Average Directional Movement Rating, Average Directional Movement Index Rating
+- Average Directional Index: ADX, Average Directional Movement Index, trend strength indicator
+- Average Directional Movement Index Rating: Average Directional Movement Rating, ADXR
 
 **References:**
 
-- paper | ADX, ADXR: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- paper | Average Directional Index, Average Directional Movement Index Rating: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
 - library | Referenced against TA-Lib's [ADX](https://ta-lib.org/functions/adx.html){:target="_blank"} (ADX)
 - library | Referenced against TA-Lib's [ADXR](https://ta-lib.org/functions/adxr.html){:target="_blank"} (ADXR)
 
@@ -6702,7 +6702,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> Options are: "standard" (the ADX), "rating" (the ADXR). Defaults to
+- <u>method (str, optional):</u> Options are: "standard" (Average Directional Index), "rating" (Average
+Directional Movement Index Rating). Defaults to
 "standard".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
@@ -6729,7 +6730,7 @@ the ADX values for each asset in the Toolkit instance.
 ADX seeds its running sums with `window` - 1 values, so the first values differ from
 TA-Lib's until the two converge (within 0.01% after about 120 periods with the default
 window).
-- ADXR: the ADXR starts 3 * `window` — 2 periods after the first price, as in TA-Lib,
+- Average Directional Movement Index Rating: the ADXR starts 3 * `window` — 2 periods after the first price, as in TA-Lib,
 and its first values differ from TA-Lib's ADXR in the same way until the two converge
 (within 0.01% after about 100 to 125 periods with the default window).
 - When growth is requested, the method calculates the growth of the indicator values
@@ -7213,8 +7214,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> The stochastic. Options are: "standard" (of the price), "rsi" (the
-Stochastic RSI). Defaults to "standard".
+- <u>method (str, optional):</u> The stochastic. Options are: "standard" (Stochastic Oscillator, of the price),
+"rsi" (Stochastic RSI). Defaults to "standard".
 - <u>stochastic_window (int, optional):</u> The number of periods of RSI values whose high-low
 range gives %K. Only used when method="rsi". Defaults to 14.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
@@ -7297,7 +7298,7 @@ It is the difference between a fast and a slow moving average, in price units or
 
 The Moving Average Convergence Divergence (MACD) is a trend-following momentum indicator that tracks the gap between a fast and a slow moving average of the price. Gerald Appel developed it in the late 1970s to turn the crossing of two moving averages, a classic but late trend signal, into a line of its own: the gap widens while a trend gains speed and narrows as it loses speed, so the MACD shows the momentum of the trend before the averages cross. Thomas Aspray added the histogram to show that narrowing sooner.
 
-The formula for the MACD starts from the MACD line, the difference between a moving average of the closing price over the last m periods and one over the last n periods, with m shorter than n:
+The formula for the Moving Average Convergence Divergence starts from the MACD line, the difference between a moving average of the closing price over the last m periods and one over the last n periods, with m shorter than n:
 
 $$
 \text{MACD Line} = \text{EMA}(\text{Close}, m) - \text{EMA}(\text{Close}, n)
@@ -7339,17 +7340,17 @@ The Percentage Price Oscillator is read like the MACD: crossings of the signal l
 
 **Also known as:**
 
-- MACD: Moving Average Convergence Divergence, MACD histogram, MACDEXT, MACDFIX, VWMACD, volume weighted MACD, EVMACD, elastic volume weighted MACD, APO, absolute price oscillator, price oscillator
+- Moving Average Convergence Divergence: MACD, MACD histogram, MACDEXT, MACDFIX, VWMACD, volume weighted MACD, EVMACD, elastic volume weighted MACD, APO, absolute price oscillator, price oscillator
 - Percentage Price Oscillator: PPO, PPO signal line, PPO histogram
 
 **References:**
 
-- paper | MACD: Appel, G. (1979). "The Moving Average Convergence-Divergence Trading Method." Signalert Corp.
-- paper | MACD: Aspray, T. (1988). "MACD Momentum." Technical Analysis of Stocks & Commodities, 6(8), 294-297, for the MACD histogram.
-- paper | MACD, Percentage Price Oscillator: Achelis, S.B. (2000). "Technical Analysis from A to Z." 2nd ed. McGraw-Hill.
-- paper | MACD: Appel, G. (2005). "Technical Analysis: Power Tools for Active Investors." FT Press.
-- paper | MACD: Dormeier, B.P. (2011). "Investing with Volume Analysis." FT Press.
-- paper | MACD: Fries, C.P. (2001). "Elastic Moving Averages." Technical Analysis of Stocks & Commodities, 19(6), 52-56 ([https://www.christian-fries.de/evwma/](https://www.christian-fries.de/evwma/){:target="_blank"}).
+- paper | Moving Average Convergence Divergence: Appel, G. (1979). "The Moving Average Convergence-Divergence Trading Method." Signalert Corp.
+- paper | Moving Average Convergence Divergence: Aspray, T. (1988). "MACD Momentum." Technical Analysis of Stocks & Commodities, 6(8), 294-297, for the MACD histogram.
+- paper | Moving Average Convergence Divergence, Percentage Price Oscillator: Achelis, S.B. (2000). "Technical Analysis from A to Z." 2nd ed. McGraw-Hill.
+- paper | Moving Average Convergence Divergence: Appel, G. (2005). "Technical Analysis: Power Tools for Active Investors." FT Press.
+- paper | Moving Average Convergence Divergence: Dormeier, B.P. (2011). "Investing with Volume Analysis." FT Press.
+- paper | Moving Average Convergence Divergence: Fries, C.P. (2001). "Elastic Moving Averages." Technical Analysis of Stocks & Commodities, 19(6), 52-56 ([https://www.christian-fries.de/evwma/](https://www.christian-fries.de/evwma/){:target="_blank"}).
 - library | Referenced against TA-Lib's [MACD](https://ta-lib.org/functions/macd.html){:target="_blank"} (MACD)
 - library | Referenced against TA-Lib's [MACDEXT](https://ta-lib.org/functions/macdext.html){:target="_blank"} (MACD)
 - library | Referenced against TA-Lib's [MACDFIX](https://ta-lib.org/functions/macdfix.html){:target="_blank"} (MACD)
@@ -7403,8 +7404,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> Options are: "absolute" (the MACD in price units), "percentage" (the
-Percentage Price Oscillator, a decimal of the long average). The volume weighted moving averages
+- <u>method (str, optional):</u> Options are: "absolute" (Moving Average Convergence Divergence, in price
+units), "percentage" (Percentage Price Oscillator, a decimal of the long average). The volume weighted moving averages
 and `fixed` apply to the MACD only. Defaults to "absolute".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
@@ -7491,7 +7492,7 @@ Calculate the Relative Strength Index (RSI): the size of the gains against the l
 
 The Relative Strength Index (RSI) is a momentum oscillator that compares the size of the recent gains of a price with the size of its recent losses, on a scale of 0 to 100. J. Welles Wilder introduced it in 1978 to answer two problems of a plain momentum line, the price change over a number of periods: its level cannot be compared between assets or over time, and a single large change entering or leaving the window makes it jump. The RSI solves both by turning the ratio of the average gain to the average loss into a bounded index and by smoothing those averages, so it measures how one-sided the recent moves were rather than how large.
 
-The formula for the RSI starts from the change of the closing price in each period, split into a gain and a loss, each zero when the price moved the other way:
+The formula for the Relative Strength Index starts from the change of the closing price in each period, split into a gain and a loss, each zero when the price moved the other way:
 
 $$
 \text{Gain} = \max\left(\text{Close} - \text{Close}_{t-1}, 0\right)
@@ -7657,7 +7658,7 @@ With $$m = 1$$ the Relative Momentum Index is the RSI. It is read like the RSI, 
 
 **Also known as:**
 
-- RSI: Relative Strength Index, Wilder's RSI, momentum oscillator
+- Relative Strength Index: RSI, Wilder's RSI, momentum oscillator
 - ConnorsRSI: CRSI, Connors RSI
 - Laguerre RSI: LRSI, Ehlers' Laguerre RSI
 - Dynamic Momentum Index: DYMI, Chande's Dynamic Momentum Index, variable-term RSI
@@ -7666,7 +7667,7 @@ With $$m = 1$$ the Relative Momentum Index is the RSI. It is read like the RSI, 
 
 **References:**
 
-- paper | RSI: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- paper | Relative Strength Index: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
 - paper | ConnorsRSI: Connors, L., Alvarez, C. & Radtke, M. (2012). "An Introduction to ConnorsRSI." Connors Research Trading Strategy Series.
 - paper | ConnorsRSI: Connors, L. & Alvarez, C. (2009). "Short Term Trading Strategies That Work." TradingMarkets Publishing.
 - paper | Laguerre RSI: Ehlers, J.F. (2004). "Cybernetic Analysis for Stocks and Futures." John Wiley & Sons, chapter 14, "Time Warp - Without Space Travel."
@@ -7701,10 +7702,9 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> The RSI. Options are: "standard" (Wilder's RSI), "connors" (ConnorsRSI),
-"laguerre" (Ehlers' Laguerre RSI), "dynamic" (Chande's Dynamic Momentum Index),
-"intraday" (Chande's Intraday Momentum Index), "momentum" (Altman's Relative Momentum
-Index). Defaults to "standard".
+- <u>method (str, optional):</u> The RSI. Options are: "standard" (Relative Strength Index), "connors"
+(ConnorsRSI), "laguerre" (Laguerre RSI), "dynamic" (Dynamic Momentum Index), "intraday" (Intraday
+Momentum Index), "momentum" (Relative Momentum Index). Defaults to "standard".
 - <u>streak_window (int, optional):</u> The number of periods of the RSI of the streak. Only
 used when method="connors". Defaults to 2.
 - <u>rank_window (int, optional):</u> The number of previous returns of the percent rank. Only
@@ -7741,7 +7741,7 @@ Relative Strength Index (RSI) values, between 0 and 100.
 
 - The method retrieves historical data based on the specified `period` and calculates the
 RSI for each asset in the Toolkit instance.
-- RSI: the RSI agrees with TA-Lib's RSI. Wilder's moving average starts from the simple average
+- Relative Strength Index: the RSI agrees with TA-Lib's RSI. Wilder's moving average starts from the simple average
 of its first `window` values, as Wilder and TA-Lib start it.
 - ConnorsRSI: equals TA-Lib's CRSI. It starts `rank_window` + 1 periods after the first
 price, the first percent rank of a return.
@@ -7802,7 +7802,7 @@ Both are the double-smoothed price change as a share of the double-smoothed abso
 
 The True Strength Index (TSI) is a momentum oscillator that shows the direction and strength of momentum on a scale of -100 to 100. William Blau designed it to reduce the noise of momentum without the lag of a single long moving average: smoothing the price change twice with exponential moving averages filters out noise while lagging less, and dividing it by the same double smoothing of the absolute change bounds the result, so its level can be compared over time and between assets.
 
-The formula for the TSI starts from the momentum, the change of the closing price over one period:
+The formula for the True Strength Index starts from the momentum, the change of the closing price over one period:
 
 $$
 \text{Momentum} = \text{Close} - \text{Close}_{t-1}
@@ -7858,12 +7858,12 @@ The common parameters are $$r = 20$$, $$s = 5$$ and $$p = 5$$. Blau trades the d
 
 **Also known as:**
 
-- TSI: True Strength Index, double smoothed momentum
+- True Strength Index: TSI, double smoothed momentum
 - SMI Ergodic Indicator: SMI Ergodic, SMIIO, SMI Ergodic Oscillator, ergodic oscillator
 
 **References:**
 
-- paper | TSI, SMI Ergodic Indicator: Blau, W. (1995). "Momentum, Direction, and Divergence." Wiley.
+- paper | True Strength Index, SMI Ergodic Indicator: Blau, W. (1995). "Momentum, Direction, and Divergence." Wiley.
 - library | Referenced against TA-Lib's [TSI](https://ta-lib.org/functions/tsi.html){:target="_blank"} (TSI)
 - library | Referenced against pandas-ta-classic's [smi](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/momentum/smi.py#L13){:target="_blank"} (SMI Ergodic Indicator)
 
@@ -7883,9 +7883,9 @@ to None, which is 13 with method="standard" and 5 with method="ergodic".
 - <u>signal_window (int &#124; None, optional):</u> The number of periods of the EMA of the indicator
 that gives the signal line. Defaults to None, which is 7 with method="standard" and 5
 with method="ergodic".
-- <u>method (str, optional):</u> Options are: "standard" (the True Strength Index and its signal line),
-"ergodic" (the SMI Ergodic Indicator, its signal line and the histogram, the SMI Ergodic
-Oscillator). Defaults to "standard".
+- <u>method (str, optional):</u> Options are: "standard" (True Strength Index, with its signal line), "ergodic"
+(SMI Ergodic Indicator, its signal line and the histogram, the SMI Ergodic Oscillator). Defaults to
+"standard".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the indicator lines.
@@ -8234,9 +8234,9 @@ $$
 
 Williams uses $$m = 5$$ and $$n = 34$$. A positive AO means the recent median prices lie above the longer-term ones, so momentum is upward; a cross of the AO above zero happens exactly when the fast average crosses above the slow one, and vice versa. Williams reads it by the colour of its bars, green for a bar higher than the one before and red for a lower one, and trades three patterns: the zero line cross, the saucer, a dip of two bars within a rise above zero, and the twin peaks, two lows below zero of which the second is higher. Like every momentum measure based on moving averages, it lags the price.
 
-The Accelerator/Decelerator Oscillator (AC) measures how the momentum of the Awesome Oscillator changes, its acceleration. Bill Williams built it on the premise that momentum changes direction before the price does, and acceleration before momentum: the AC turns before the AO, which turns before the price, so it is the earliest warning of the three.
+The Accelerator Oscillator (AC), or Accelerator/Decelerator Oscillator, measures how the momentum of the Awesome Oscillator changes, its acceleration. Bill Williams built it on the premise that momentum changes direction before the price does, and acceleration before momentum: the AC turns before the AO, which turns before the price, so it is the earliest warning of the three.
 
-The formula for the Accelerator/Decelerator Oscillator starts from the median price of each period:
+The formula for the Accelerator Oscillator starts from the median price of each period:
 
 $$
 \text{Median Price} = \frac{\text{High} + \text{Low}}{2}
@@ -8283,8 +8283,8 @@ median price. Defaults to 5.
 median price. Defaults to 34.
 - <u>signal_window (int, optional):</u> The number of periods for the SMA of the Awesome
 Oscillator, with method="accelerator" only. Defaults to 5.
-- <u>method (str, optional):</u> Options are: "standard" (the Awesome Oscillator), "accelerator" (the
-Accelerator Oscillator). Defaults to "standard".
+- <u>method (str, optional):</u> Options are: "standard" (Awesome Oscillator), "accelerator" (Accelerator
+Oscillator). Defaults to "standard".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the oscillator.
@@ -8601,8 +8601,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> Options are: "percentage" (the Rate of Change as a decimal), "absolute" (the
-Momentum in price units). Defaults to "percentage".
+- <u>method (str, optional):</u> Options are: "percentage" (Rate of Change, as a decimal), "absolute" (Momentum, in
+price units). Defaults to "percentage".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
@@ -8825,8 +8825,8 @@ to "daily".
 Defaults to "Adj Close".
 - <u>window (int, optional):</u> The number of periods of the change and the path. Defaults to 10, as Kaufman
 and Hannula use.
-- <u>method (str, optional):</u> The measure. Options are: "standard" (Kaufman's Efficiency Ratio),
-"polarized_fractal" (Hannula's Polarized Fractal Efficiency). Defaults to "standard".
+- <u>method (str, optional):</u> The measure. Options are: "standard" (Efficiency Ratio), "polarized_fractal"
+(Polarized Fractal Efficiency). Defaults to "standard".
 - <u>smooth_window (int, optional):</u> The number of periods of the exponential moving average of the Polarized
 Fractal Efficiency. Only used when method="polarized_fractal". Defaults to 5, as Hannula uses.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
@@ -12263,7 +12263,7 @@ $$
 
 Where Close(t-Lag) is the close Lag periods ago and EMA(x, n) the exponential moving average of x over n periods, with $$\alpha = 2 / (n + 1)$$. The ZLEMA turns with the price, almost without lag, but the extrapolation makes it noisier than the EMA.
 
-Wilder's Moving Average (RMA), also called Wilder's smoothing or the smoothed moving average, is the average J. Welles Wilder (1978) built his Relative Strength Index, Average True Range and Average Directional Index on: an EMA with a smoothing factor of 1 / n instead of 2 / (n + 1).
+The Wilder's Moving Average (RMA), also called Wilder's smoothing or the smoothed moving average, is the average J. Welles Wilder (1978) built his Relative Strength Index, Average True Range and Average Directional Index on: an EMA with a smoothing factor of 1 / n instead of 2 / (n + 1).
 
 The formula for the Wilder's Moving Average is as follows:
 
@@ -12593,7 +12593,7 @@ Where Close(t-i) and Weight(t-i) are the close and the weight i periods ago. Lik
 
 The SuperSmoother of John Ehlers is a low-pass filter that removes the cycles shorter than its critical period n with far less lag than a moving average of the same length. Angles are in degrees.
 
-The formula for the two-pole SuperSmoother (Ehlers, 2013) first sets its coefficients $$a_{2}$$ and $$b_{2}$$ from the critical period n:
+The formula for the SuperSmoother, in its two-pole form (Ehlers, 2013), first sets its coefficients $$a_{2}$$ and $$b_{2}$$ from the critical period n:
 
 $$
 a_{2} = \exp\left(-\frac{\sqrt{2} \cdot \pi}{n}\right)
@@ -12609,7 +12609,7 @@ $$
 \text{Two Pole Filter} = \frac{\left(1 - b_{2} + a_{2}^{2}\right) \cdot (\text{Price} + \text{Price}_{t-1})}{2} + b_{2} \cdot \text{Two Pole Filter}_{t-1} - a_{2}^{2} \cdot \text{Two Pole Filter}_{t-2}
 $$
 
-The formula for the three-pole SuperSmoother (Ehlers, 2004) sets its coefficients $$a_{3}$$ and $$b_{3}$$ from the same critical period n:
+In its three-pole form (Ehlers, 2004), the SuperSmoother sets its coefficients $$a_{3}$$ and $$b_{3}$$ from the same critical period n:
 
 $$
 a_{3} = \exp\left(-\frac{\pi}{n}\right)
@@ -12836,8 +12836,7 @@ Moving Average), "arnaud_legoux" (Arnaud Legoux Moving Average), "volume_weighte
 Weighted Moving Average), "mcginley" (McGinley Dynamic), "variable_index_dynamic" (Variable
 Index Dynamic Average), "fractal_adaptive" (Fractal Adaptive Moving Average),
 "holt_winters" (Holt-Winters Moving Average), "elastic_volume_weighted" (Elastic Volume Weighted
-Moving Average), "volume_adjusted" (Volume Adjusted Moving Average), "super_smoother" (Ehlers'
-SuperSmoother filter), "hilbert_trendline" (Hilbert Transform Instantaneous Trendline). Defaults
+Moving Average), "volume_adjusted" (Volume Adjusted Moving Average), "super_smoother" (SuperSmoother), "hilbert_trendline" (Hilbert Transform Instantaneous Trendline). Defaults
 to "simple".
 - <u>short_window (int, optional):</u> The number of periods that corresponds to the fastest EMA
 constant, used when the Efficiency Ratio is at its maximum (1.0). Only used when
@@ -13202,9 +13201,9 @@ to "daily".
 - <u>close_column (str, optional):</u> The column name for closing prices in the historical data.
 Defaults to "Adj Close", in which case the open, high and low prices are adjusted
 for dividends in the same way.
-- <u>method (str, optional):</u> The price. Options are: "average" (the average of the open, high, low and
-close), "median" (the average of the high and low), "typical" (the average of the high, low and
-close), "weighted_close" (the weighted close, (high + low + 2 × close) / 4). Defaults to
+- <u>method (str, optional):</u> The price. Options are: "average" (Average Price, of the open, high, low and
+close), "median" (Median Price, of the high and low), "typical" (Typical Price, of the high, low
+and close), "weighted_close" (Weighted Close Price, (high + low + 2 × close) / 4). Defaults to
 "typical".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
@@ -13312,8 +13311,8 @@ to "daily".
 Defaults to "Adj Close", in which case the high and low prices are adjusted for
 dividends in the same way.
 - <u>window (int, optional):</u> The number of periods, including the current one. Defaults to 14.
-- <u>method (str, optional):</u> Options are: "close" (the midpoint of the closes, MIDPOINT), "high_low" (the
-midpoint of the highs and lows, MIDPRICE). Defaults to "close".
+- <u>method (str, optional):</u> Options are: "close" (Midpoint, of the closes), "high_low" (Midpoint Price, of
+the highs and lows). Defaults to "close".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the midpoint.
@@ -14113,9 +14112,9 @@ to "daily".
 - <u>close_column (str, optional):</u> The column name for closing prices in the historical data.
 Defaults to "Adj Close", in which case the open, high and low prices are adjusted
 for dividends in the same way.
-- <u>method (str, optional):</u> The pivots. Options are: "classic" (classic floor pivots),
-"fibonacci" (Fibonacci pivots), "camarilla" (Camarilla pivots), "woodie" (Woodie's pivots),
-"demark" (DeMark's pivots). Defaults to "classic".
+- <u>method (str, optional):</u> The pivots. Options are: "classic" (Classic Pivot Points),
+"fibonacci" (Fibonacci Pivot Points), "camarilla" (Camarilla Pivot Points), "woodie" (Woodie
+Pivot Points), "demark" (DeMark Pivot Points). Defaults to "classic".
 - <u>central_pivot_range (bool, optional):</u> Whether to add the Top and Bottom Central Pivot.
 Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
@@ -16013,9 +16012,9 @@ Average), "fibonacci" (Fibonacci Weighted Moving Average), "pascal" (Pascal Weig
 Average). Defaults to "simple", Bollinger's own.
 - <u>short_window (int, optional):</u> The number of periods of the fast moving average, with
 method="price_bands" only. Defaults to 2.
-- <u>method (str, optional):</u> The variant of the bands. Options are: "standard" (the Bollinger Bands),
-"price_bands" (the Price Bands, whose width comes from the fast moving average), "envelope" (the
-Moving Average Envelope, a fixed percentage wide). Defaults to "standard".
+- <u>method (str, optional):</u> The variant of the bands. Options are: "standard" (Bollinger Bands), "price_bands"
+(Price Bands, whose width comes from the fast moving average), "envelope" (Moving Average
+Envelope, a fixed percentage wide). Defaults to "standard".
 - <u>percentage (float, optional):</u> The distance of the bands of the Moving Average Envelope from the
 average, as a decimal (0.025 is 2.5%). Only used when method="envelope". Defaults to 0.025, as on
 StockCharts.
@@ -16293,7 +16292,7 @@ Calculate the Average True Range (ATR), normalised by the close (NATR) or as the
 
 The Average True Range (ATR) measures volatility as the average size of the range of each period, including any gap from the close of the period before. J. Welles Wilder introduced it in 1978 for commodity markets, where prices often open far from the previous close or move by the daily limit: the high-low range of a single period misses those moves, while the True Range, the largest of the range and the distances of the high and the low from the previous close, captures them. The ATR measures how far the price moves, not in which direction.
 
-The formula for the ATR starts from the True Range of each period, the largest of its high-low range and the distances of its high and its low from the previous close:
+The formula for the Average True Range starts from the True Range of each period, the largest of its high-low range and the distances of its high and its low from the previous close:
 
 $$
 \text{TR} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
@@ -16309,7 +16308,7 @@ Wilder used $$n = 14$$. The ATR is in price units, which makes it the common bas
 
 The Normalized Average True Range (NATR) is the Average True Range as a share of the closing price. John Forman proposed it to compare volatility across markets: an ATR of 2 means much more for a stock at 20 than for one at 200, while the NATR gives both as a percentage of their price.
 
-The formula for the NATR starts from the True Range of each period, the largest of its high-low range and the distances of its high and its low from the previous close:
+The formula for the Normalized Average True Range starts from the True Range of each period, the largest of its high-low range and the distances of its high and its low from the previous close:
 
 $$
 \text{TR} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
@@ -16331,7 +16330,7 @@ A NATR of 0.02 means the price moves on average 2% of its value per period. Unli
 
 The Average Day Range (ADR) is the simple average of the high-low range of each period. Unlike the Average True Range it leaves out the gaps between periods, so it measures how far the price moves within a period rather than from one period to the next. Chester Keltner used it for the width of his original channel.
 
-The formula for the ADR is the simple moving average of the high-low range over the last n periods:
+The formula for the Average Day Range is the simple moving average of the high-low range over the last n periods:
 
 $$
 \text{ADR} = \text{SMA}(\text{High} - \text{Low}, n)
@@ -16341,15 +16340,15 @@ The ADR is in price units and serves as a basis for intraday targets and stops, 
 
 **Also known as:**
 
-- ATR: Average True Range, volatility indicator
-- NATR: Normalized Average True Range, ATR percent, ATRP
-- ADR: Average Day Range, average daily range, average high-low range
+- Average True Range: ATR, volatility indicator
+- Normalized Average True Range: NATR, ATR percent, ATRP
+- Average Day Range: ADR, average daily range, average high-low range
 
 **References:**
 
-- paper | ATR: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
-- paper | NATR: Forman, J. (2006). "Cross-Market Evaluations With Normalized Average True Range." Technical Analysis of Stocks & Commodities, 24(5).
-- paper | ADR: Keltner, C.W. (1960). "How to Make Money in Commodities." The Keltner Statistical Service, whose channel is the average day range around the typical price.
+- paper | Average True Range: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- paper | Normalized Average True Range: Forman, J. (2006). "Cross-Market Evaluations With Normalized Average True Range." Technical Analysis of Stocks & Commodities, 24(5).
+- paper | Average Day Range: Keltner, C.W. (1960). "How to Make Money in Commodities." The Keltner Statistical Service, whose channel is the average day range around the typical price.
 - library | Referenced against TA-Lib's [ATR](https://ta-lib.org/functions/atr.html){:target="_blank"} (ATR)
 - library | Referenced against TA-Lib's [NATR](https://ta-lib.org/functions/natr.html){:target="_blank"} (NATR)
 - library | Referenced against TA-Lib's [ADR](https://ta-lib.org/functions/adr.html){:target="_blank"} (ADR)
@@ -16378,8 +16377,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> Options are: "standard" (the ATR), "normalized" (the NATR, a decimal of the
-close), "day_range" (the Average Day Range). Defaults to "standard".
+- <u>method (str, optional):</u> Options are: "standard" (Average True Range), "normalized" (Normalized
+Average True Range, a decimal of the close), "day_range" (Average Day Range). Defaults to "standard".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
@@ -16700,8 +16699,8 @@ Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
 values. Defaults to False.
-- <u>method (str, optional):</u> Options are: "standard" (the Supertrend), "profit_maximizer" (the Profit
-Maximizer, PMax), "atr_trailing_stop" (the ATR Trailing Stop). Defaults to "standard".
+- <u>method (str, optional):</u> Options are: "standard" (Supertrend), "profit_maximizer" (Profit Maximizer, PMax),
+"atr_trailing_stop" (ATR Trailing Stop). Defaults to "standard".
 - <u>atr_window (int, optional):</u> The number of periods of the Average True Range of the
 Profit Maximizer. Only used when method="profit_maximizer". Defaults to 10, as
 defined by Ozbilgic.
@@ -16774,7 +16773,7 @@ Which returns:
 ---
 
 ## get_chandelier_exit
-Calculate the Chandelier Exit or Elder's SafeZone stop: a stop below the highest high or the previous low (or above the lowest low or the previous high) by a multiple of the volatility, which keeps a trade open while the trend lasts.
+Calculate the Chandelier Exit or Elder's SafeZone Stop: a stop below the highest high or the previous low (or above the lowest low or the previous high) by a multiple of the volatility, which keeps a trade open while the trend lasts.
 
 The Chandelier Exit is a trailing stop set a multiple of the Average True Range away from the most extreme price of the recent periods. Chuck Le Beau developed it to let a winning trade run while the trend lasts and to close it once the price falls back by more than its usual volatility: the long exit hangs below the highest high like a chandelier from a ceiling, and the short exit sits above the lowest low. Because the distance is measured in Average True Ranges, the stop is wider in volatile markets and tighter in quiet ones.
 
@@ -16800,9 +16799,9 @@ $$
 
 Le Beau uses $$n = 22$$, about a month of trading days, and $$k = 3$$. A long position is closed when the price closes below the long exit, and a short position when it closes above the short exit. The exit moves with both the highest high and the Average True Range, so it can fall while the high holds when volatility rises. The exits are in price units, so they are compared with the asset's own price rather than across assets.
 
-The SafeZone stop of Alexander Elder places the stop outside the noise of the market instead of a fixed number of Average True Ranges away. In an uptrend, Elder regards the part of a period's low below the previous low, the downside penetration, as noise: the long stop lies below the previous low by a multiple of the average of those penetrations, so that ordinary dips do not reach it. The short stop lies above the previous high by a multiple of the average upside penetration.
+The SafeZone Stop of Alexander Elder places the stop outside the noise of the market instead of a fixed number of Average True Ranges away. In an uptrend, Elder regards the part of a period's low below the previous low, the downside penetration, as noise: the long stop lies below the previous low by a multiple of the average of those penetrations, so that ordinary dips do not reach it. The short stop lies above the previous high by a multiple of the average upside penetration.
 
-The formula for the SafeZone stop starts from the penetrations of each period, the part of the low below the previous low and the part of the high above the previous high, zero when there is none:
+The formula for the SafeZone Stop starts from the penetrations of each period, the part of the low below the previous low and the part of the high above the previous high, zero when there is none:
 
 $$
 \text{Downside Penetration} = \max\left(\text{Low}_{t-1} - \text{Low}, 0\right)
@@ -16855,12 +16854,12 @@ Elder never lowers the stop of a long position, or raises that of a short one, o
 **Also known as:**
 
 - Chandelier Exit: CE, chandelier stop
-- SafeZone Stop: SafeZone, Elder's SafeZone stop, Elder SafeZone
+- SafeZone Stop: SafeZone, Elder's SafeZone Stop, Elder SafeZone
 
 **References:**
 
 - paper | Chandelier Exit: Le Beau, C. & Lucas, D.W. (1992). "Technical Traders Guide to Computer Analysis of the Futures Market." Business One Irwin.
-- paper | Chandelier Exit, SafeZone Stop: Elder, A. (2002). "Come Into My Trading Room." John Wiley & Sons, which popularised the exit and defines the SafeZone stop (chapter 9).
+- paper | Chandelier Exit, SafeZone Stop: Elder, A. (2002). "Come Into My Trading Room." John Wiley & Sons, which popularised the exit and defines the SafeZone Stop (chapter 9).
 - library | Shares similar logic as TA-Lib's [CE](https://ta-lib.org/functions/ce.html){:target="_blank"} (Chandelier Exit)
 
 **Args:**
@@ -16873,15 +16872,15 @@ to "daily".
 Defaults to "Adj Close", in which case the open, high and low prices are adjusted
 for dividends in the same way.
 - <u>window (int &#124; None, optional):</u> The number of periods of the highest high, the lowest low and the
-Average True Range, or of the average penetration of the SafeZone stop. Defaults to None, which
-uses 22, about a month of trading days, as defined by Le Beau, and 10 for the SafeZone stop, as
+Average True Range, or of the average penetration of the SafeZone Stop. Defaults to None, which
+uses 22, about a month of trading days, as defined by Le Beau, and 10 for the SafeZone Stop, as
 Elder uses.
 - <u>multiplier (float &#124; None, optional):</u> The number of Average True Ranges the exits sit from the
 highest high and the lowest low, or of average penetrations from the previous low and high.
-Defaults to None, which uses 3.0, as defined by Le Beau, and 2.0 for the SafeZone stop, as Elder
+Defaults to None, which uses 3.0, as defined by Le Beau, and 2.0 for the SafeZone Stop, as Elder
 uses.
-- <u>method (str, optional):</u> The stop. Options are: "standard" (the Chandelier Exit), "safezone" (Elder's
-SafeZone stop). Defaults to "standard".
+- <u>method (str, optional):</u> The stop. Options are: "standard" (Chandelier Exit), "safezone" (SafeZone Stop).
+Defaults to "standard".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the Long Exit and Short Exit.
@@ -16907,7 +16906,7 @@ pd.Series or pd.DataFrame: The Long Exit and Short Exit, in price units.
 
 **Notes:**
 
-- n is `window` and k `multiplier`; method="safezone" gives the SafeZone stop.
+- n is `window` and k `multiplier`; method="safezone" gives the SafeZone Stop.
 - SafeZone: Elder never lowers the stop of a long position (or raises that of a short one) once a trade is
 open. The exits here are the levels per period; a trade carries the best one forward from its entry. A
 window without any penetration has no average (NaN).
@@ -17045,9 +17044,9 @@ middle line), or of the simple average of the typical price ("original" and
 - <u>multiplier (float, optional):</u> Multiplier for ATR (or, for the original channel, the
 average range) to determine channel width. Defaults to 2; Keltner's original channel
 uses 1. Not used by "aberration", whose bands sit one ATR away.
-- <u>method (str, optional):</u> The channels. Options are: "exponential" (the EMA of the close with ATR
-bands, as StockCharts), "original" (Keltner's simple average of the typical price with average
-range bands), "aberration" (the Aberration bands). Defaults to "exponential".
+- <u>method (str, optional):</u> The channels. Options are: "exponential" (Keltner Channels, the EMA of the close with ATR
+bands, as StockCharts), "original" (Original Keltner Channels, the simple average of the typical price with
+average range bands), "aberration" (Aberration Bands). Defaults to "exponential".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the channels.

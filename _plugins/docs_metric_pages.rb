@@ -79,7 +79,7 @@ module DocsMetricPages
       "simple-moving-average-sma"              => ["simple-moving-average-sma", "get_moving_average"],
       "get_negative_volume_index"              => ["negative-volume-index-nvi", "get_volume_index"],
       "get_positive_volume_index"              => ["positive-volume-index-pvi", "get_volume_index--positive"],
-      "get_percentage_price_oscillator"        => ["percentage-price-oscillator", "get_moving_average_convergence_divergence"],
+      "get_percentage_price_oscillator"        => ["percentage-price-oscillator", "get_moving_average_convergence_divergence--percentage"],
       "get_stochastic_relative_strength_index" => ["stochastic-rsi", "get_stochastic_oscillator--rsi"],
       "get_kaufman_adaptive_moving_average"    => ["kaufman-adaptive-moving-average-kama", "get_moving_average--kaufman-adaptive"],
     },

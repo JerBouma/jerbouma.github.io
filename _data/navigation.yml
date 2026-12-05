@@ -1304,6 +1304,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_detrended_price_oscillator
       - title: Average Directional Index (ADX)
         url: /projects/financetoolkit/docs/technicals#get_average_directional_index
+      - title: "Average Directional Movement Index Rating"
+        url: /projects/financetoolkit/docs/technicals#get_average_directional_index--rating
       - title: Chande Momentum Oscillator (CMO)
         url: /projects/financetoolkit/docs/technicals#get_chande_momentum_oscillator
       - title: Ichimoku Cloud
@@ -1314,6 +1316,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_stochastic_oscillator--rsi
       - title: Moving Average Convergence Divergence (MACD)
         url: /projects/financetoolkit/docs/technicals#get_moving_average_convergence_divergence
+      - title: "Percentage Price Oscillator"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average_convergence_divergence--percentage
       - title: Relative Strength Index (RSI)
         url: /projects/financetoolkit/docs/technicals#get_relative_strength_index
       - title: "ConnorsRSI"
@@ -1330,7 +1334,7 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_balance_of_power
       - title: Awesome Oscillator (AO)
         url: /projects/financetoolkit/docs/technicals#get_awesome_oscillator
-      - title: "Accelerator/Decelerator Oscillator"
+      - title: "Accelerator Oscillator"
         url: /projects/financetoolkit/docs/technicals#get_awesome_oscillator--accelerator
       - title: Rate of Change (ROC)
         url: /projects/financetoolkit/docs/technicals#get_rate_of_change
@@ -1350,6 +1354,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_percentage_volume_oscillator
       - title: True Strength Index (TSI)
         url: /projects/financetoolkit/docs/technicals#get_true_strength_index
+      - title: "SMI Ergodic Indicator"
+        url: /projects/financetoolkit/docs/technicals#get_true_strength_index--ergodic
       - title: Coppock Curve
         url: /projects/financetoolkit/docs/technicals#get_coppock_curve
       - title: "Directional Movement Index (DMI)"
@@ -1424,6 +1430,10 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#collect_overlap_indicators
       - title: Moving Average
         url: /projects/financetoolkit/docs/technicals#get_moving_average
+      - title: "Wilder's Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--wilder
+      - title: "SuperSmoother"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--super-smoother
       - title: "Exponential Moving Average"
         url: /projects/financetoolkit/docs/technicals#get_moving_average--exponential
       - title: "Double Exponential Moving Average"
@@ -1516,6 +1526,10 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_true_range
       - title: Average True Range (ATR)
         url: /projects/financetoolkit/docs/technicals#get_average_true_range
+      - title: "Normalized Average True Range"
+        url: /projects/financetoolkit/docs/technicals#get_average_true_range--normalized
+      - title: "Average Day Range"
+        url: /projects/financetoolkit/docs/technicals#get_average_true_range--day-range
       - title: Keltner Channels
         url: /projects/financetoolkit/docs/technicals#get_keltner_channels
       - title: "Original Keltner Channels"
@@ -1544,7 +1558,7 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_mass_index
       - title: Chandelier Exit
         url: /projects/financetoolkit/docs/technicals#get_chandelier_exit
-      - title: "SafeZone"
+      - title: "SafeZone Stop"
         url: /projects/financetoolkit/docs/technicals#get_chandelier_exit--safezone
       - title: "Chaikin Volatility"
         url: /projects/financetoolkit/docs/technicals#get_chaikin_volatility

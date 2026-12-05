@@ -1932,3 +1932,27 @@ get_swiss_army_knife_filter--decycler:
   lower: null
   overlays:
     - {column: "AAPL", name: "Decycler", color: "#a78bfa"}
+
+get_true_strength_index--ergodic:
+  lower:
+    series:
+      - {column: Histogram, bar: true, signed: true}
+      - {column: "SMI Ergodic Indicator", color: "#38bdf8"}
+      - {column: "Signal Line", color: "#f97316"}
+    levels: [0]
+
+get_moving_average_convergence_divergence--percentage:
+  derive: {}
+  lower:
+    series:
+      - {column: Histogram, bar: true, signed: true}
+      - {column: "Percentage Price Oscillator", color: "#38bdf8"}
+      - {column: "Signal Line", color: "#f97316"}
+    levels: [0]
+    format: percent
+
+get_average_true_range--normalized:
+  lower:
+    series:
+      - {column: "CLUSD", name: "Normalized Average True Range", color: "#38bdf8"}
+    format: percent
