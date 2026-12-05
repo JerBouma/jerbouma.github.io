@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--cdar":{"title":"Conditional Drawdown at Risk Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.6403,0.4856,0.0088,-0.1346]}],"format":"percent","cards":false}}}

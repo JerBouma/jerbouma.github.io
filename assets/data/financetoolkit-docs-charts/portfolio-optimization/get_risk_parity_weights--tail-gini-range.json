@@ -1,0 +1,1 @@
+{"charts":{"get_risk_parity_weights--tail-gini-range":{"title":"Tail Gini Range Risk Parity","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.1937,0.24,0.3,0.2663]},{"name":"Risk Contribution","data":[0.2669,0.2824,0.1578,0.2928]}],"format":"percent","cards":false}}}

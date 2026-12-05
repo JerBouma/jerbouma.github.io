@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--range":{"title":"Range","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.7445,0.1411,0.1143,0.0]}],"format":"percent"}}}

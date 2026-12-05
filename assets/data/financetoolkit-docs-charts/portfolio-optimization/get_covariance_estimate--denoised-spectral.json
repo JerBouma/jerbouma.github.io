@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--denoised-spectral":{"title":"Spectral Denoised Covariance","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0776,0.0716,0.0466,0.0753],[0.0716,0.0661,0.043,0.0695],[0.0466,0.043,0.028,0.0452],[0.0753,0.0695,0.0452,0.073]],"format":"decimal"}}}

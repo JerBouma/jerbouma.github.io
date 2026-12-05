@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--average-drawdown":{"title":"Average Drawdown Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.7373,0.4504,0.0174,-0.2051]}],"format":"percent","cards":false}}}

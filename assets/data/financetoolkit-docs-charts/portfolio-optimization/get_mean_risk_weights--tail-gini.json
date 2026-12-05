@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--tail-gini":{"title":"Tail Gini","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.5377,0.2643,0.198,0.0]}],"format":"percent"}}}

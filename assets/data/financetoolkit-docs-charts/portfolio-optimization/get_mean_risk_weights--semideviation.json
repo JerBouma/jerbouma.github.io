@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--semideviation":{"title":"Semideviation","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.4815,0.3209,0.1943,0.0033]}],"format":"percent"}}}

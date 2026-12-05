@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--jlogo":{"title":"j-LoGo Covariance","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0776,0.0454,0.0071,0.0143],[0.0454,0.0661,0.0032,0.0059],[0.0071,0.0032,0.028,0.006],[0.0143,0.0059,0.006,0.073]],"format":"decimal"}}}

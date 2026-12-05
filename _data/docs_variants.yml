@@ -3350,8 +3350,28 @@ portfolio-optimization:
   get_black_litterman_weights--bayesian:
     argument: 'method="bayesian"'
     output: |
-      | 0   |
-      |-----|
+      |      |   Prior Return |   Black-Litterman Return |   Posterior Volatility |   Weight |
+      |:-----|---------------:|-------------------------:|-----------------------:|---------:|
+      | AAPL |         0.1932 |                   0.2302 |                 0.2822 |   0.0455 |
+      | MSFT |         0.2017 |                   0.2385 |                 0.2605 |   0.3802 |
+      | JNJ  |         0.0977 |                   0.0917 |                 0.1677 |   0      |
+      | XOM  |         0.2911 |                   0.2729 |                 0.2725 |   0.5743 |
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "JNJ", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # The Bayesian model takes its views on the Fama and French factors
+      toolkit.portfolio.get_black_litterman_weights(
+          method="bayesian", factor_views={"HML": 0.03, "SMB-HML": 0.01}
+      )
+      ```
     block: Bayesian Black-Litterman Model
   get_mean_risk_weights--semideviation:
     argument: 'risk_measure="semideviation"'

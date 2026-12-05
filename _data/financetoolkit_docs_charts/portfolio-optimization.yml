@@ -409,3 +409,19 @@ get_worst_case_mean_variance_weights:
   sort: desc
   format: percent
   title: Worst-Case Mean-Variance Weights
+
+# method pages
+get_black_litterman_weights--bayesian:
+  tabs:
+  - label: Weights
+    chart: bar
+    columns: [Weight]
+    cards: false
+    format: percent
+    subtitle: The weights after the views on the factors
+  - label: Returns
+    chart: bar
+    columns: [Prior Return, Black-Litterman Return]
+    cards: false
+    format: percent
+    subtitle: Returns before and after blending in the views on the factors

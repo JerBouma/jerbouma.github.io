@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--mad":{"title":"Mean Absolute Deviation Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.5466,0.3469,0.0667,0.0397]}],"format":"percent","cards":false}}}

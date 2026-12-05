@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--factor":{"title":"Factor Model Covariance","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0776,0.0448,0.0069,0.0128],[0.0448,0.0661,0.0053,0.0073],[0.0069,0.0053,0.028,0.0067],[0.0128,0.0073,0.0067,0.073]],"format":"decimal"}}}

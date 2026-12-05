@@ -1,0 +1,1 @@
+{"charts":{"get_expected_returns_estimate--mean":{"title":"Historical Mean","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Mean","data":[0.1932,0.2017,0.0977,0.2911]}],"format":"percent"}}}

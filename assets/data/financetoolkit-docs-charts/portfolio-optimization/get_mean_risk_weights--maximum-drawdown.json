@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--maximum-drawdown":{"title":"Maximum Drawdown","type":"hbar","x":["XOM","JNJ","MSFT","AAPL"],"series":[{"name":"Weight","data":[0.5955,0.3246,0.0582,0.0217]}],"format":"percent"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_expected_returns_estimate--capm":{"title":"CAPM Expected Return","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"CAPM","data":[0.1798,0.1685,0.0592,0.0977]}],"format":"percent"}}}

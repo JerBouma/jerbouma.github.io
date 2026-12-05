@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--ulcer-index":{"title":"Ulcer Index Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.6855,0.4777,0.0174,-0.1805]}],"format":"percent","cards":false}}}

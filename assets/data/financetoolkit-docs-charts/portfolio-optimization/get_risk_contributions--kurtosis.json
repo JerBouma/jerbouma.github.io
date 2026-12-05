@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--kurtosis":{"title":"Kurtosis Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.5865,0.3194,0.0398,0.0543]}],"format":"percent","cards":false}}}

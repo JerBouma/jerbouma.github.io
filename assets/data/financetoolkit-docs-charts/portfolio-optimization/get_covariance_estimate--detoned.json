@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--detoned":{"title":"Detoned Covariance","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0776,-0.0292,-0.0153,-0.0259],[-0.0292,0.0661,-0.0172,-0.0322],[-0.0153,-0.0172,0.028,0.0002],[-0.0259,-0.0322,0.0002,0.073]],"format":"decimal"}}}

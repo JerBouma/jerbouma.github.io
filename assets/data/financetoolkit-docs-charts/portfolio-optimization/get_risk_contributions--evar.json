@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--evar":{"title":"Entropic Value at Risk Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.5453,0.2662,0.0974,0.0911]}],"format":"percent","cards":false}}}

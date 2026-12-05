@@ -1,0 +1,1 @@
+{"charts":{"get_codependence_matrix--gerber":{"title":"Gerber Statistic","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[1.0,0.4023,0.0951,0.0714],[0.4023,1.0,0.0489,0.0215],[0.0951,0.0489,1.0,0.0917],[0.0714,0.0215,0.0917,1.0]],"format":"ratio","min":0,"max":1}}}

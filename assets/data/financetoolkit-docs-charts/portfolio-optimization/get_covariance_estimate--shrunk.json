@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--shrunk":{"title":"Fixed Shrinkage","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.076,0.0409,0.0064,0.0128],[0.0409,0.0656,0.0029,0.0053],[0.0064,0.0029,0.0313,0.0054],[0.0128,0.0053,0.0054,0.0718]],"format":"decimal"}}}

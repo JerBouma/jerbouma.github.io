@@ -1,0 +1,1 @@
+{"charts":{"get_risk_parity_weights--ulcer-index":{"title":"Ulcer Index Risk Parity","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.1872,0.2312,0.3,0.2816]},{"name":"Risk Contribution","data":[0.2534,0.2652,0.1587,0.3228]}],"format":"percent","cards":false}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_risk_parity_weights--lower-partial-moment":{"title":"Lower Partial Moment Risk Parity","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.2031,0.2355,0.3,0.2613]},{"name":"Risk Contribution","data":[0.2827,0.2768,0.1574,0.2831]}],"format":"percent","cards":false}}}

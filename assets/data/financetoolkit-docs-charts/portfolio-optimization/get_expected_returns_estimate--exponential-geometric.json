@@ -1,0 +1,1 @@
+{"charts":{"get_expected_returns_estimate--exponential-geometric":{"title":"Exponentially Weighted Geometric Mean","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Exponential Geometric","data":[0.3963,0.0365,0.5182,0.2461]}],"format":"percent"}}}

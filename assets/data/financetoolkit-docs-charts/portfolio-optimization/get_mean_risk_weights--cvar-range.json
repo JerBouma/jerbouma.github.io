@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--cvar-range":{"title":"Conditional Value at Risk Range","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.4876,0.2672,0.2452,0.0]}],"format":"percent"}}}

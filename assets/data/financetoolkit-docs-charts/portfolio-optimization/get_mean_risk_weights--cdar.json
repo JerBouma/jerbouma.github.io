@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--cdar":{"title":"Conditional Drawdown at Risk","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.3796,0.3129,0.2503,0.0573]}],"format":"percent"}}}

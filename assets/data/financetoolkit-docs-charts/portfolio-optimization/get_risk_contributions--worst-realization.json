@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--worst-realization":{"title":"Worst Realization Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.5276,0.1931,0.149,0.1302]}],"format":"percent","cards":false}}}

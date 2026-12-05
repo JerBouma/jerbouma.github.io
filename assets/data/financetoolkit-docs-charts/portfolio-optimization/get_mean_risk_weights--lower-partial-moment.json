@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--lower-partial-moment":{"title":"Lower Partial Moment","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.4488,0.3225,0.1911,0.0376]}],"format":"percent"}}}

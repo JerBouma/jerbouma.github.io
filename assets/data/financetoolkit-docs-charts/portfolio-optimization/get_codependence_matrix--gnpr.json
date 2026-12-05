@@ -1,0 +1,1 @@
+{"charts":{"get_codependence_matrix--gnpr":{"title":"Generic Non-Parametric Representation Codependence","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[1.0,0.9027,0.772,0.7797],[0.9027,1.0,0.7607,0.7558],[0.772,0.7607,1.0,0.762],[0.7797,0.7558,0.762,1.0]],"format":"ratio","min":0,"max":1}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_taylor_rule--balanced":{"title":"Balanced Approach Rule","type":"line","x":["2018","2019","2020","2021","2022","2023","2024","2025"],"series":[{"name":"Policy Rate","data":[0.0178,0.0216,0.0041,0.0012,0.0174,0.0507,0.0519,0.0425]},{"name":"Taylor Rule Rate","data":[0.0468,0.0387,-0.0134,0.0729,0.1233,0.0699,0.0557,0.05]}],"format":"percent"}}}

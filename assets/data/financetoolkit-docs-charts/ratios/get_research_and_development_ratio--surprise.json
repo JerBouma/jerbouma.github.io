@@ -1,0 +1,1 @@
+{"charts":{"get_research_and_development_ratio--surprise":{"title":"Research and Development Surprise","type":"line","x":["2021","2022","2023","2024","2025"],"series":[{"name":"AMD","data":[0.0,0.0,1.0,1.0,1.0]},{"name":"INTC","data":[0.0,1.0,0.0,0.0,0.0]},{"name":"NVDA","data":[0.0,1.0,0.0,0.0,null]}],"format":"percent"}}}
