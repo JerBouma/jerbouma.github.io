@@ -1661,6 +1661,27 @@ technicals:
 econometrics:
   get_chow_test--quandt-andrews:
     argument: 'method="quandt_andrews"'
+    output: |
+      |                                 | 0          |
+      |:--------------------------------|:-----------|
+      | Sup-F Statistic                 | 8.776      |
+      | P-Value                         | 0.0043     |
+      | Reject No Structural Break (5%) | True       |
+      | Break Date                      | 2025-03-04 |
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["NVDA"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      # NVDA is dependent and the Benchmark independent; the break date is estimated
+      toolkit.econometrics.get_chow_test(method="quandt_andrews", include_benchmark=True)
+      ```
     block: Quandt-Andrews Test
   get_ramsey_reset_test--rainbow:
     argument: 'method="rainbow"'
@@ -1709,6 +1730,12 @@ econometrics:
     block: Breusch-Godfrey Test
   get_heteroskedasticity_test--white:
     argument: 'method="white"'
+    output: |
+      |                              |      0 |
+      |:-----------------------------|-------:|
+      | White Statistic              | 9.9824 |
+      | P-Value                      | 0.0068 |
+      | Reject Homoskedasticity (5%) | 1      |
     block: White Test
   get_heteroskedasticity_test--goldfeld-quandt:
     argument: 'method="goldfeld_quandt"'
@@ -1913,15 +1940,78 @@ econometrics:
     block: Canonical Cointegrating Regression
   get_engle_granger_cointegration--phillips-ouliaris:
     argument: 'method="phillips_ouliaris"'
+    output: |
+      |               |   Phillips-Ouliaris Statistic |   P-Value |   Critical Value 5% | Cointegrated (5%)   |
+      |:--------------|------------------------------:|----------:|--------------------:|:--------------------|
+      | ('KO', 'PEP') |                       -0.7097 |    0.9456 |              -3.341 | False               |
+      | ('PEP', 'KO') |                       -1.9122 |    0.5738 |              -3.341 | False               |
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["KO", "PEP"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      cointegration = toolkit.econometrics.get_engle_granger_cointegration(method="phillips_ouliaris")
+
+      cointegration[["Phillips-Ouliaris Statistic", "P-Value", "Critical Value 5%", "Cointegrated (5%)"]]
+      ```
     block: Phillips-Ouliaris Test
   get_engle_granger_cointegration--gregory-hansen:
     argument: 'method="gregory_hansen"'
+    output: |
+      |               |   Gregory-Hansen ADF Statistic | Break Date   |   Critical Value 5% | Cointegrated (5%)   |
+      |:--------------|-------------------------------:|:-------------|--------------------:|:--------------------|
+      | ('KO', 'PEP') |                        -4.0891 | 2024-10-23   |               -4.61 | False               |
+      | ('PEP', 'KO') |                        -3.8331 | 2021-11-30   |               -4.61 | False               |
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["KO", "PEP"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      cointegration = toolkit.econometrics.get_engle_granger_cointegration(method="gregory_hansen")
+
+      cointegration[["Gregory-Hansen ADF Statistic", "Break Date", "Critical Value 5%", "Cointegrated (5%)"]]
+      ```
     block: Gregory-Hansen Test
   get_unit_root_test--phillips-perron:
     argument: 'method="phillips_perron"'
+    output: |
+      |                           |    EURUSD |    USDJPY |    GBPUSD |
+      |:--------------------------|----------:|----------:|----------:|
+      | Phillips-Perron Statistic |   -1.9959 |   -1.6963 |   -1.8024 |
+      | P-Value                   |    0.2884 |    0.433  |    0.3793 |
+      | Lags Used                 |   23      |   24      |   23      |
+      | Observations              | 1338      | 1351      | 1343      |
+      | Critical Value 1%         |   -3.4352 |   -3.4352 |   -3.4352 |
+      | Critical Value 5%         |   -2.8637 |   -2.8637 |   -2.8637 |
+      | Critical Value 10%        |   -2.5679 |   -2.5679 |   -2.5679 |
+      | Reject Unit Root (5%)     |    0      |    0      |    0      |
     block: Phillips-Perron Test
   get_unit_root_test--zivot-andrews:
     argument: 'method="zivot_andrews"'
+    output: |
+      |                         |    EURUSD |    USDJPY |    GBPUSD |
+      |:------------------------|----------:|----------:|----------:|
+      | Zivot-Andrews Statistic |   -3.3739 |   -3.8408 |   -4.3905 |
+      | P-Value                 |    0.7561 |    0.4527 |    0.1556 |
+      | Break Index             |  288      |  305      |  297      |
+      | Observations            | 1339      | 1352      | 1344      |
+      | Lags Used               |    2      |    0      |    0      |
+      | Critical Value 1%       |   -5.2764 |   -5.2764 |   -5.2764 |
+      | Critical Value 5%       |   -4.8107 |   -4.8107 |   -4.8107 |
+      | Critical Value 10%      |   -4.5662 |   -4.5662 |   -4.5662 |
+      | Reject Unit Root (5%)   |    0      |    0      |    0      |
     block: Zivot-Andrews Test
   get_unit_root_test--dickey-fuller-gls:
     argument: 'method="dickey_fuller_gls"'

@@ -54,7 +54,12 @@ def main(site: Path, everything: bool = False) -> None:
             try:
                 html = BeautifulSoup(page_for(site, module, anchor).read_text(), "html.parser")
                 code = [c.get_text() for c in html.select(".page__content pre code") if "import" in c.get_text()][0]
-                result = run(code).round(4)
+                result = run(code)
+                # a result that mixes numbers and text (a break date) rounds per value
+                try:
+                    result = result.round(4)
+                except TypeError:
+                    result = result.map(lambda v: round(v, 4) if isinstance(v, float) else v)
             except Exception as error:  # noqa: BLE001
                 failed.append(f"{module} {anchor}: {type(error).__name__}: {str(error)[:150]}")
                 continue

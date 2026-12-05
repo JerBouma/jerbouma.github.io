@@ -1,0 +1,1 @@
+{"index":"","columns":["Bartlett Statistic","P-Value","Standard Deviation A","Standard Deviation B"],"rows":[["('MSFT', 'ORCL')",205.855,0.0,0.0162,0.0244],["('MSFT', 'SAP')",0.9014,0.3424,0.0162,0.0166],["('ORCL', 'SAP')",180.462,0.0,0.0244,0.0166]],"total":3}

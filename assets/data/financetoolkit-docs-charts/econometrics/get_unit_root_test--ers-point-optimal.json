@@ -1,0 +1,1 @@
+{"charts":{"get_unit_root_test--ers-point-optimal":{"title":"ERS Point Optimal Test","type":"bar","x":["EURUSD","USDJPY","GBPUSD"],"series":[{"name":"Point-Optimal Statistic","data":[26.724,90.574,8.5995]},{"name":"Critical Value 5%","data":[3.2451,3.2452,3.2451]}],"format":"ratio","subtitle":"Below the 5% critical value, the unit root is rejected"}}}

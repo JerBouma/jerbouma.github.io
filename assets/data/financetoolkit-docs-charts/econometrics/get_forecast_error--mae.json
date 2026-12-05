@@ -1,0 +1,1 @@
+{"charts":{"get_forecast_error--mae":{"title":"Mean Absolute Error","type":"hbar","x":["IVV \u00b7 VOO","IVV \u00b7 Benchmark","VOO \u00b7 Benchmark"],"series":[{"name":"MAE","data":[0.0002,0.0003,0.0003]}],"format":"percent"}}}
