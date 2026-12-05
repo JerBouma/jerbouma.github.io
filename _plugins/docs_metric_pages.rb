@@ -1185,6 +1185,7 @@ module DocsMetricPages
   def generate(site)
     seen_descriptions = []
     built = []
+    function_urls = {}
     moved = []
     pages = site.pages.each_with_object({}) { |page, map| map[page.url] = page if page.url.start_with?(DOCS_ROOT) }
     toolkit_page = pages[DOCS_ROOT]
@@ -1212,6 +1213,7 @@ module DocsMetricPages
         used[slug] = true
         urls[anchor] = "#{cls[:url]}/#{slug}"
       end
+      function_urls[key] = urls
 
       urls.each do |anchor, url|
         info    = functions[anchor]
@@ -1364,9 +1366,95 @@ module DocsMetricPages
       page = built.find { |pg, _, _| pg.url == target }&.first or raise "No page at #{target} for #{old}"
       page.data["redirect_from"] = Array(page.data["redirect_from"]) | [old, "#{old}/"]
     end
+    generate_concepts(site, function_urls, built, seen_descriptions)
     distinct_titles(built)
     link_terms(site, built)
     rewrite_navigation(site)
+  end
+
+  # Concept pages: terms the docs use that have no metric of their own (backwardation,
+  # the risk-free rate), from the Finance Toolkit's concepts.yaml via docs.py
+  # (_data/financetoolkit_concepts.yml). Each explains the term, shows an example built
+  # from the Toolkit's metrics, cites its sources and links the related metrics and
+  # concepts. They sit in a Concepts group at the end of their module's sidebar.
+  def generate_concepts(site, function_urls, built, seen_descriptions)
+    concepts = site.data["financetoolkit_concepts"] || {}
+    return if concepts.empty?
+    titles = built.to_h { |pg, _, title| [pg.url.sub(/\.html\z/, ""), title] }
+    taken = function_urls.values.flat_map(&:values).to_set
+    urls = {}
+    concepts.each do |id, c|
+      cls = CLASSES[c["module"]] or raise "Concept #{id}: no module #{c['module']}"
+      url = "#{cls[:url]}/#{slugify(c['title'])}"
+      url = "#{url}-concept" if taken.include?(url)
+      urls[id] = url
+    end
+    pill = ->(title, url) { %(<a href="#{url}" class="ft-module-pill">#{CGI.escapeHTML(title)}</a>) }
+    concepts.each do |id, c|
+      key = c["module"]
+      cls = CLASSES[key]
+      url = urls[id]
+      out = +""
+      out << "<!--terms-->\n\n" << c["description"].to_s.strip << "\n\n<!--/terms-->\n\n"
+      code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
+      unless code.strip.empty?
+        out << %(<div class="docs-example" markdown="1">\n<h2 class="docs-example__label" id="example">#{example_label(code)}</h2>\n\n)
+        out << "Install the [Finance Toolkit](/projects/financetoolkit) with `pip install financetoolkit -U`, then:\n{: .docs-boilerplate}\n\n"
+        out << code.strip << "\n\n"
+        out << "Which returns:\n\n" << result.strip << "\n\n" unless result.strip.empty?
+        out << "\n</div>\n\n"
+      end
+      out << references_section(c["references"].to_s)
+      metrics, related = [], []
+      Array(c["related"]).each do |name|
+        if name.start_with?("concept:")
+          other = name.delete_prefix("concept:")
+          related << pill.call(concepts.dig(other, "title"), urls[other]) if urls[other]
+        else
+          target = function_urls.dig(key, name.downcase) || function_urls.values.filter_map { |m| m[name.downcase] }.first
+          metrics << pill.call(titles[target] || name, target) if target
+        end
+      end
+      { "Related Metrics" => metrics, "Related Concepts" => related }.each do |heading, pills|
+        next if pills.empty?
+        out << "## #{heading}\n\n" << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
+      end
+      page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
+      page.content = out
+      seo = ["#{c['title']}: Definition and Interpretation", "#{c['title']}: Definition", c["title"]].find { |s| s.length <= 60 }
+      description = unique_description(c["title"], description_for(c["description"].to_s), seen_descriptions)
+      class_page = site.pages.find { |pg| pg.url == cls[:url] || pg.url == "#{cls[:url]}.html" }
+      page.data.merge!(
+        "layout"           => "single",
+        "title"            => c["title"],
+        "seo_title"        => seo,
+        "seo_title_suffix" => false,
+        "description"      => description,
+        "excerpt"          => description,
+        "permalink"        => url,
+        "classes"          => "wide-sidebar",
+        "author_profile"   => false,
+        "sidebar"          => sidebar_data(cls[:nav], "Every function has its own page #{examples_phrase(key)}. Pick one below."),
+        "redirect_from"    => ["#{url}/"],
+        "docs_module"      => cls[:name],
+        "docs_module_url"  => cls[:url],
+        "docs_concept"     => true,
+        "docs_aka"         => Array(c["also_known_as"]),
+        "docs_keywords"    => ([c["title"]] + Array(c["also_known_as"])).join(", "),
+        "image"            => "/assets/images/projects/FinanceToolkit.jpg",
+        "share"            => true,
+        "last_modified_at" => class_page&.data&.dig("last_modified_at")
+      )
+      site.pages << page
+      GENERATED << page.relative_path
+      built << [page, key, c["title"]]
+    end
+    # a Concepts group at the end of each module's sidebar, A to Z
+    concepts.group_by { |_, c| c["module"] }.each do |key, list|
+      nav = site.data.dig("navigation", CLASSES[key][:nav]) or next
+      children = list.sort_by { |_, c| c["title"] }.map { |id, c| { "title" => c["title"], "url" => urls[id] } }
+      nav << { "title" => "Concepts", "children" => children }
+    end
   end
 
   # Terms in a page's text link to their own page, the first time they appear: a
@@ -1394,6 +1482,13 @@ module DocsMetricPages
     end
     built.each do |page, key, title|
       url = page.url.sub(/\.html\z/, "")
+      if page.data["docs_concept"]
+        ([title] + Array(page.data["docs_aka"])).each do |name|
+          next if name.to_s.length < 3 || excluded.include?(name.downcase)
+          index[name.match?(ACRONYM) ? name : name.downcase] << [url, key, 9]
+        end
+        next
+      end
       plain = title.sub(/\s*\([^)]*\)\s*/, " ").strip
       add.call(title, url, key, 3)
       add.call(plain, url, key, 3)
@@ -1445,6 +1540,8 @@ module DocsMetricPages
     urls = candidates.map(&:first).uniq
     return nil if urls.empty?
     return urls.first if urls.size == 1
+    concept = candidates.select { |_, _, w| w >= 9 }.map(&:first).uniq
+    return concept.first if concept.size == 1
     same = candidates.select { |_, k, _| k == key }.map(&:first).uniq
     return same.first if same.size == 1
     best = candidates.max_by { |_, _, w| w }
