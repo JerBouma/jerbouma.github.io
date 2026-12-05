@@ -3379,7 +3379,7 @@ The Skewness-Kurtosis Ratio (Bacon 2008) divides the skewness by the kurtosis, c
 The formula is as follows:
 
 $$
-\text{Skewness} - \text{Kurtosis Ratio} = \frac{\text{Skewness}}{\text{Kurtosis}}
+\text{Skewness-Kurtosis Ratio} = \frac{\text{Skewness}}{\text{Kurtosis}}
 $$
 
 Where the Skewness is that of `get_skewness` and the Kurtosis that of `get_kurtosis`, Pearson's kurtosis (3 for a normal distribution), both the bias-adjusted sample estimates.
@@ -6282,74 +6282,141 @@ Which returns:
 ## get_value_at_risk
 Calculate the Value at Risk (VaR) of an investment portfolio or asset's returns: the return that a period only falls below with a small probability alpha, a bad-case loss.
 
-Value at Risk (VaR) is a risk management metric that quantifies the maximum potential loss an investment portfolio or asset may experience over a specified time horizon and confidence level. It provides insights into the downside risk associated with an investment and helps investors make informed decisions about risk tolerance.
+The Value at Risk (VaR) is a risk measure: the return that a period only falls below with a small probability alpha, so a 5% VaR of -0.03 means a loss of more than 3% in about one period out of twenty. It is the most widely used measure of downside risk in banking and asset management: risk managers set limits with it and the Basel rules built banks' market-risk capital on it (their current framework uses the Expected Shortfall), because it sums up the risk of a position in one number in the unit that matters, the loss. The VaR is a return (negative for a loss). The methods differ in how they estimate the tail of the returns, from the plain history to fitted distributions and volatility models.
 
-The VaR is calculated as the quantile of the return distribution, representing the loss threshold that is only exceeded with tail probability alpha (e.g., in 5% of the periods for an alpha of 0.05, the 95% confidence level).
+A VaR says how bad a period gets at the chosen confidence level, not how bad the periods beyond it are, so two assets with the same VaR can have very different tails (see the Conditional Value at Risk for that). Compare assets over the same period and confidence level. Scaling a daily VaR to a longer horizon with the square root of time assumes independent returns, which tends to understate risk when volatility clusters.
 
-Value at Risk is a quantile: it says how bad a period gets at the chosen confidence level, not how bad the periods beyond it are, so two assets with the same VaR can have very different tails (see the Conditional Value at Risk for that). Historical VaR depends heavily on the window: one calm year gives a much smaller figure than a window that includes a crisis, so compare assets over the same period and confidence level. Scaling a daily VaR to a longer horizon with the square root of time assumes independent returns, which tends to understate risk when volatility clusters.
+The Historical VaR is the empirical quantile of the returns: no distribution is assumed, the past returns are the distribution.
 
-The formula is as follows (with the default historic method and an alpha of 0.05):
+The formula for the Historical VaR is as follows:
 
 $$
-\text{VaR} = \text{Quantile}(\text{Returns}, \alpha)
+\text{Historical VaR} = \text{Quantile}(\text{Returns}, \alpha)
 $$
 
-The quantile interpolates linearly between the two nearest returns and the VaR is reported as a return (negative for a loss). With `rolling`, the same quantile is taken over each trailing window of `rolling` returns. The other distributions replace the empirical quantile with:
+Where Returns are the past returns and alpha the tail probability (0.05 for the 95% confidence level). The quantile interpolates linearly between the two nearest returns. The Historical VaR depends heavily on the window: one calm year gives a much smaller figure than a window that includes a crisis, and it can never be worse than the worst return in the window.
+
+The Gaussian VaR, also called the parametric or variance-covariance VaR, assumes normally distributed returns.
+
+The formula for the Gaussian VaR is as follows:
 
 $$
 \text{Gaussian VaR} = \text{Mean} + z \cdot \text{Std}
 $$
 
-$$
-\text{Cornish} - \text{Fisher VaR} = \text{Mean} + z_{\text{cf}} \cdot \text{Std}
-$$
+Where Mean and Std are the average and the sample standard deviation of the returns (with n - 1 in the denominator), z the standard normal quantile at alpha and alpha the tail probability (0.05 for the 95% confidence level). It needs only the mean and the standard deviation, but returns have fatter tails than the normal distribution, so at small alphas it tends to understate the loss.
+
+The Cornish-Fisher VaR, also called the modified VaR, corrects the Gaussian VaR for the skewness and excess kurtosis of the returns with the Cornish-Fisher expansion of the quantile.
+
+The formula for the Cornish-Fisher VaR starts from the standard normal quantile z at the tail probability alpha (0.05 for the 95% confidence level) and corrects it for the sample skewness S and the sample excess kurtosis K of the returns:
 
 $$
 z_{\text{cf}} = z + \frac{\left(z^{2} - 1\right) \cdot S}{6} + \frac{\left(z^{3} - 3 \cdot z\right) \cdot K}{24} - \frac{\left(2 \cdot z^{3} - 5 \cdot z\right) \cdot S^{2}}{36}
 $$
 
+The VaR then takes that corrected quantile in place of z in the Gaussian VaR, with Mean and Std the average and the sample standard deviation of the returns (with n - 1 in the denominator):
+
 $$
-\text{Student-T VaR} = \text{Location} + \text{Scale} \cdot t_{v}^{-1} (\alpha)
+\text{Cornish-Fisher VaR} = \text{Mean} + z_{\text{cf}} \cdot \text{Std}
 $$
+
+Negative skewness and fat tails make it worse than the Gaussian VaR; for very skewed or fat-tailed returns the expansion itself becomes unreliable.
+
+The Student-T VaR takes the quantile of a Student-T distribution fitted to the returns, whose fat tails suit financial returns better than the normal distribution.
+
+The formula for the Student-T VaR is as follows:
+
+$$
+\text{Student-T VaR} = \text{Location} + \text{Scale} \cdot \text{InverseStudentT}(\alpha, v)
+$$
+
+Where InverseStudentT is the quantile function of the standard Student-T distribution, alpha the tail probability (0.05 for the 95% confidence level), and the degrees of freedom v, Location and Scale are fitted to the returns by maximum likelihood. The fewer the degrees of freedom, the fatter the tails and the worse the VaR compared with the Gaussian VaR.
+
+The EVT VaR uses Extreme Value Theory: it fits a Generalized Pareto Distribution to the losses beyond a high threshold only (peaks over threshold) and takes the VaR from that tail.
+
+The formula for the EVT VaR is as follows:
 
 $$
 \text{EVT VaR} = -\left(u + \left(\frac{\text{Scale}_{\text{GPD}}}{\xi}\right) \cdot \left(\left(\frac{\alpha}{p}\right)^{-\xi} - 1\right)\right)
 $$
 
-$$
-\text{Kernel VaR solves mean}\left(\Phi\left(\frac{\text{VaR} - \text{Return}_{i}}{h}\right)\right) = \alpha,\;\; \text{with}\;\; h = \text{Std} \cdot \left(\frac{4}{3 \cdot n}\right)^{\frac{1}{5}}
-$$
+Where u is the loss at a high percentile of the losses (the threshold), xi and Scale_GPD the shape and scale of the Generalized Pareto Distribution fitted to the losses above it, p the fraction of losses above it and alpha the tail probability (0.05 for the 95% confidence level). It models the extreme tail directly and suits small alphas, but rests on few observations, so it needs a long history.
+
+The Kernel VaR is a smoothed Historical VaR: the alpha quantile of a Gaussian kernel density of the returns.
+
+The formula for the Kernel VaR first sets the bandwidth h, how far each return is smoothed out, with Silverman's rule from the sample standard deviation Std of the n returns:
 
 $$
-\text{GARCH VaR} = \text{Mu} + \text{Volatility}_{t+1} \cdot F^{-1} (\alpha)
+h = \text{Std} \cdot \left(\frac{4}{3 \cdot n}\right)^{1/5}
 $$
 
-$$
-\text{Filtered historical VaR} = \text{Mu} + \text{Volatility}_{t+1} \cdot \operatorname{Quantile}(z,\; \alpha),\;\; \text{with}\;\; z_{s} = \frac{\text{Return}_{s} - \text{Mu}}{\text{Volatility}_{s}}
-$$
+Each return Return_i then becomes a small normal curve of width h around it, and the Kernel VaR is the level below which these curves together hold the tail probability alpha (0.05 for the 95% confidence level), with NormalCDF the standard normal distribution function:
 
 $$
-\text{Expectile VaR} = e,\;\; \text{such that}\; \alpha \cdot E\left[\max(\text{Return} - e,\; 0)\right] = (1 - \alpha) \cdot E\left[\max(e - \text{Return},\; 0)\right]
+\operatorname{mean}\left(\text{NormalCDF}\left(\frac{\text{Kernel VaR} - \text{Return}_{i}}{h}\right)\right) = \alpha
 $$
 
-Where z is the standard normal quantile at alpha, Std the sample standard deviation (with n - 1 in the denominator), S the sample skewness and K the sample excess kurtosis. The Student-T degrees of freedom v, Location and Scale are fitted by maximum likelihood. For the EVT VaR, u is the loss at `threshold_percentile`, xi and Scale_GPD the shape and scale of the Generalized Pareto Distribution fitted to the losses above it and p the fraction of losses above it. The kernel VaR is the alpha quantile of a Gaussian kernel density of the n returns with Silverman's bandwidth h, a smoothed historical quantile (Gourieroux, Laurent and Scaillet 2000), and $$\Phi$$ the standard normal distribution function.
+It keeps the shape of the history but moves less from one window to the next than the Historical VaR.
 
-The GARCH VaR is the conditional VaR of the next period: Mu is the constant mean and Volatility_(t+1) the one-step volatility forecast of the GARCH-family model `garch_method` with innovations `garch_distribution`, fitted by maximum likelihood (see `get_garch`), and $$F^{-1}$$ the quantile of the standardized innovations with their fitted Shape and Skew. It responds to the latest volatility, where the other distributions weigh every return of the period equally. With `rolling`, the model is refitted every `refit_every` returns on the `rolling` returns before it, and the value at each date is the VaR of the next period given the returns up to that date (McNeil and Frey 2000). The filtered historical simulation takes the empirical quantile of the standardized residuals z of that fit instead of a distribution's quantile (Barone-Adesi, Giannopoulos and Vosper 1999; Hull and White 1998): the tail is that of the history, with its skewness and fat tails, scaled to today's volatility, and `garch_distribution` only serves the fit.
+The GARCH VaR is the conditional VaR of the next period: it scales a quantile with the volatility that a GARCH-family model forecasts from the latest returns.
 
-The expectile VaR weighs how large the losses below it are, not only how often they occur, and is the only risk measure that is both coherent and elicitable (Bellini, Klar, Müller and Rosazza Gianin, 2014). It lies closer to the mean than the quantile at the same alpha: for normal returns the 1% quantile matches about the 0.15% expectile.
+The formula for the GARCH VaR is as follows:
 
-- Newey, W.K. and Powell, J.L. (1987). "Asymmetric Least Squares Estimation and Testing." Econometrica, 55(4), 819-847.
-- Bellini, F., Klar, B., Müller, A. and Rosazza Gianin, E. (2014). "Generalized Quantiles as Risk Measures." Insurance: Mathematics and Economics, 54, 41-48.
+$$
+\text{GARCH VaR} = \text{Mu} + \text{Volatility}_{t+1} \cdot \text{InverseF}(\alpha)
+$$
 
-**Also known as:** VaR, maximum expected loss, portfolio loss risk, expectile VaR, expectile, filtered historical simulation, FHS.
+Where Mu is the constant mean and Volatility_{t+1} the one-step volatility forecast of a GARCH-family model fitted by maximum likelihood, InverseF the quantile function of its standardized innovations (normal, Student-t or skewed) and alpha the tail probability (0.05 for the 95% confidence level). Volatility clusters: a turbulent day tends to follow a turbulent day. The GARCH VaR builds that in, so it responds to the latest volatility where the other methods weigh every return of the period equally: it rises quickly in a turbulent market and falls back as the market calms. That makes it the VaR of tomorrow given today, rather than the VaR of an average day of the period.
+
+The Filtered Historical VaR, from filtered historical simulation (FHS), combines the GARCH VaR with the Historical VaR: it takes the empirical quantile of the standardized residuals of the GARCH fit instead of a distribution's quantile.
+
+The formula for the Filtered Historical VaR starts from a GARCH-family model fitted to the returns, with a constant mean Mu and a fitted volatility Volatility_s for every period s. Dividing each return Return_s by the volatility of its own period filters out the volatility clusters and leaves the standardized residuals $$z_{s}$$:
+
+$$
+z_{s} = \frac{\text{Return}_{s} - \text{Mu}}{\text{Volatility}_{s}}
+$$
+
+The VaR then takes the empirical quantile of these residuals at the tail probability alpha (0.05 for the 95% confidence level) and scales it back up with the model's volatility forecast for the next period, Volatility_{t+1}:
+
+$$
+\text{Filtered Historical VaR} = \text{Mu} + \text{Volatility}_{t+1} \cdot \text{Quantile}(z, \alpha)
+$$
+
+The tail is that of the history, with its skewness and fat tails, scaled to today's volatility: it keeps the strength of the Historical VaR, no assumed distribution, and adds the GARCH VaR's response to the current market.
+
+The Expectile VaR is the alpha expectile of the returns: the level at which the expected gains above it, weighted by alpha, balance the expected losses below it.
+
+The formula for the Expectile VaR is as follows:
+
+$$
+\alpha \cdot \mathbb{E}\left[\max\left(\text{Return} - \text{Expectile VaR}, 0\right)\right] = (1 - \alpha) \cdot \mathbb{E}\left[\max\left(\text{Expectile VaR} - \text{Return}, 0\right)\right]
+$$
+
+Where E is the expected value over the returns and alpha the tail probability (0.05 for the 95% confidence level). It weighs how large the losses below it are, not only how often they occur, and is the only risk measure that is both coherent and elicitable (Bellini, Klar, Müller and Rosazza Gianin, 2014). It lies closer to the mean than the quantile at the same alpha: for normal returns the 1% quantile matches about the 0.15% expectile.
+
+**Also known as:**
+
+- Historical VaR: VaR, value at risk, maximum expected loss, historical simulation VaR
+- Gaussian VaR: parametric VaR, variance-covariance VaR, delta-normal VaR, normal VaR
+- Cornish-Fisher VaR: modified VaR, CF VaR
+- Student-T VaR: Student-t VaR, t VaR
+- EVT VaR: extreme value VaR, peaks over threshold VaR, POT VaR, GPD VaR
+- Kernel VaR: kernel density VaR, smoothed historical VaR
+- GARCH VaR: GARCH-based VaR, volatility-adjusted VaR
+- Filtered Historical VaR: filtered historical simulation, FHS
+- Expectile VaR: expectile, expectile-based VaR
 
 **References:**
 
-- paper | Gourieroux, C., Laurent, J.P. and Scaillet, O. (2000). "Sensitivity Analysis of Values at Risk." Journal of Empirical Finance, 7(3-4), 225-245.
-- paper | Silverman, B.W. (1986). "Density Estimation for Statistics and Data Analysis." Chapman and Hall.
-- paper | McNeil, A.J. and Frey, R. (2000). "Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach." Journal of Empirical Finance, 7(3-4), 271-300.
-- paper | Barone-Adesi, G., Giannopoulos, K. and Vosper, L. (1999). "VaR without Correlations for Portfolios of Derivative Securities." Journal of Futures Markets, 19(5), 583-602.
-- paper | Hull, J. and White, A. (1998). "Incorporating Volatility Updating into the Historical Simulation Method for Value-at-Risk." Journal of Risk, 1(1), 5-19.
+- paper | Historical VaR, Gaussian VaR: Jorion, P. (2006). "Value at Risk: The New Benchmark for Managing Financial Risk." 3rd edition, McGraw-Hill.
+- paper | Gaussian VaR: J.P. Morgan and Reuters (1996). "RiskMetrics Technical Document." 4th edition.
+- paper | Kernel VaR: Gourieroux, C., Laurent, J.P. and Scaillet, O. (2000). "Sensitivity Analysis of Values at Risk." Journal of Empirical Finance, 7(3-4), 225-245.
+- paper | Kernel VaR: Silverman, B.W. (1986). "Density Estimation for Statistics and Data Analysis." Chapman and Hall.
+- paper | EVT VaR, GARCH VaR: McNeil, A.J. and Frey, R. (2000). "Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach." Journal of Empirical Finance, 7(3-4), 271-300.
+- paper | Filtered Historical VaR: Barone-Adesi, G., Giannopoulos, K. and Vosper, L. (1999). "VaR without Correlations for Portfolios of Derivative Securities." Journal of Futures Markets, 19(5), 583-602.
+- paper | Filtered Historical VaR: Hull, J. and White, A. (1998). "Incorporating Volatility Updating into the Historical Simulation Method for Value-at-Risk." Journal of Risk, 1(1), 5-19.
+- paper | Expectile VaR: Newey, W.K. and Powell, J.L. (1987). "Asymmetric Least Squares Estimation and Testing." Econometrica, 55(4), 819-847.
+- paper | Expectile VaR: Bellini, F., Klar, B., Müller, A. and Rosazza Gianin, E. (2014). "Generalized Quantiles as Risk Measures." Insurance: Mathematics and Economics, 54, 41-48.
 - library | Referenced against scipy's [gaussian_kde](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html){:target="_blank"} (kernel)
 - library | Referenced against arch's [GARCH](https://bashtage.github.io/arch/univariate/generated/arch.univariate.GARCH.html){:target="_blank"} (GARCH)
 - library | Shares similar logic as PerformanceAnalytics (R)'s [VaR](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/VaR.R#L329){:target="_blank"} (historic, gaussian, Cornish-Fisher)
@@ -6431,6 +6498,12 @@ pd.Series: VaR values with time as the index.
 - The method retrieves historical return data based on the specified `period` and calculates VaR for each
 asset in the Toolkit instance.
 - With growth, the method calculates the growth of VaR values using the specified `lag`.
+- The VaR is calculated over the whole period, per period with `within_period` or over each trailing
+window of `rolling` returns. With the GARCH and filtered historical methods and `rolling`, the model is
+refitted every `refit_every` returns on the `rolling` returns before it, and the value at each date is
+the VaR of the next period given the returns up to that date (McNeil and Frey 2000). Their model is
+`garch_method` with innovations `garch_distribution` (see `get_garch`); for the filtered historical VaR the
+distribution only serves the fit. The EVT threshold is `threshold_percentile`.
 - The kernel VaR equals the quantile of scipy's gaussian_kde with Silverman's bandwidth. It differs
 from PerformanceAnalytics' kernel VaR, which is the kernel estimator of the component VaR of
 Epperlein and Smillie (2006) and is not defined for a single asset.

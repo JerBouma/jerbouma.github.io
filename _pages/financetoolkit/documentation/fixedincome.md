@@ -2589,7 +2589,7 @@ A positive spread indicates a "normal" upward-sloping curve, while a negative sp
 The formula is as follows:
 
 $$
-\text{Yield Curve Spread} = \text{Long} - \text{Term Yield} - \text{Short} - \text{Term Yield}
+\text{Yield Curve Spread} = \text{Long-Term Yield} - \text{Short-Term Yield}
 $$
 
 Where both yields are the par yields of `get_government_bond_yield_curve`, as the Treasury and FRED (T10Y2Y, T10Y3M) calculate the spreads, interpolated linearly for a maturity the curve does not quote. They keep the source's quote convention: for the United States bond-equivalent yields, compounded twice a year beyond a year and simple interest for the bill maturities up to half a year, so a spread against a bill yield mixes the two conventions, as the published spreads do. With `period` the spreads come per date between the start and end date instead, a column per pair ("10Y-2Y"), for the history of the slope; for yields of your own, use `yieldcurve_model.get_yield_curve_spread`.

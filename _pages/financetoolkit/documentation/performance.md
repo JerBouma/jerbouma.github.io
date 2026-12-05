@@ -1648,7 +1648,7 @@ Roy (1952) argues that an investor first of all wants to avoid a disaster, a ret
 The formula is as follows:
 
 $$
-\text{Safety} - \text{First Ratio} = \frac{\text{Mean}(\text{Return}) - \text{MAR per Observation}}{\text{Standard Deviation}(\text{Return})}
+\text{Safety-First Ratio} = \frac{\text{Mean}(\text{Return}) - \text{MAR per Observation}}{\text{Standard Deviation}(\text{Return})}
 $$
 
 $$
@@ -1759,7 +1759,7 @@ As with the Sortino Ratio, the result is a ratio of the observations within the 
 Farinelli and Tibiletti (2008) generalize the ratio with free orders for the gains (p) and the losses (q), of which the Upside Potential Ratio is the case $$p = 1$$ and $$q = 2$$. A higher p rewards large gains more and a higher q penalizes large losses more, so investors who fear crashes rank assets with a high q:
 
 $$
-\text{Farinelli} - \text{Tibiletti Ratio} = \frac{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(\text{Excess Return}, 0)^{p}\right)\right)^{1/p}}{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(-\text{Excess Return}, 0)^{q}\right)\right)^{1/q}}
+\text{Farinelli-Tibiletti Ratio} = \frac{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(\text{Excess Return}, 0)^{p}\right)\right)^{1/p}}{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(-\text{Excess Return}, 0)^{q}\right)\right)^{1/q}}
 $$
 
 **Also known as:** UPR, Farinelli-Tibiletti ratio, one-sided variability ratio.
@@ -3574,7 +3574,7 @@ Calculate the risk-return ratio of an investment portfolio or asset: its mean re
 The formula is as follows:
 
 $$
-\text{Risk} - \text{Return Ratio} = \frac{\text{Mean}(\text{Returns})}{\text{Standard Deviation}(\text{Returns})}
+\text{Risk-Return Ratio} = \frac{\text{Mean}(\text{Returns})}{\text{Standard Deviation}(\text{Returns})}
 $$
 
 Computed from the daily returns within each period (or the period returns over a rolling window), per observation; annualizing multiplies it by the square root of the observations in a year (252 daily returns, 365 for a ticker that trades on weekends, or 52, 12, 4 or 1 for rolling weekly, monthly, quarterly or yearly returns). Leaving out the risk free rate makes it comparable across currencies and rate environments, but it overstates the reward of a low-risk asset that earns little more than cash; `get_sharpe_ratio` subtracts the risk free rate.
