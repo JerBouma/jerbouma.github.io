@@ -129,8 +129,6 @@ financetoolkit-mcp:
     url: /projects/mcp-chat?server=ft
   - title: "Why this MCP"
     url: /projects/financetoolkit/mcp#why-the-finance-toolkit-mcp
-  - title: "What You Can Ask"
-    url: /projects/financetoolkit/mcp#what-you-can-ask
   - title: "Installation"
     url: /projects/financetoolkit/mcp#installation
     children:
