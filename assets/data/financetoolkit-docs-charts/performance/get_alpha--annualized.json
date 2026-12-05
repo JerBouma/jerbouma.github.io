@@ -1,0 +1,1 @@
+{"charts":{"get_alpha--annualized":{"title":"Active Premium","type":"bar","x":["COST","WMT","TGT"],"series":[{"name":"0","data":[0.0627,0.0568,-0.1645]}],"format":"percent"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_sortino_ratio--probabilistic-adjusted":{"title":"Probabilistic Adjusted Sortino Ratio","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"V","data":[0.5256,0.4775,0.9248,0.8408,0.6615]},{"name":"MA","data":[0.5726,0.4949,0.8652,0.8796,0.6192]},{"name":"AXP","data":[0.9112,0.4385,0.8535,0.9844,0.7941]}],"format":"ratio"}}}

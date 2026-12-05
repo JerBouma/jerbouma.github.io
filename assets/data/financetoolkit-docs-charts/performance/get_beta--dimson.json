@@ -1,0 +1,1 @@
+{"charts":{"get_beta--dimson":{"title":"Dimson Beta","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"NVDA","data":[2.1167,2.182,2.1572,2.2688,1.8158]},{"name":"TSLA","data":[2.086,1.4747,2.3939,1.9589,2.1271]},{"name":"JPM","data":[0.945,0.9952,0.9015,0.9017,1.162]},{"name":"1","data":[1,1,1,1,1],"reference":true}],"format":"ratio"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_sortino_ratio--adjusted":{"title":"Adjusted Sortino Ratio","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"V","data":[0.0041,-0.0036,0.091,0.0644,0.0265]},{"name":"MA","data":[0.0116,-0.0008,0.071,0.0753,0.0193]},{"name":"AXP","data":[0.0865,-0.0098,0.0653,0.1349,0.0513]}],"format":"ratio"}}}

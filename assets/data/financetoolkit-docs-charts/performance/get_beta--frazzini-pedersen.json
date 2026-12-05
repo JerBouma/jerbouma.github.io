@@ -1,0 +1,1 @@
+{"charts":{"get_beta--frazzini-pedersen":{"title":"Frazzini-Pedersen Beta","type":"bar","x":["2023","2024","2025"],"series":[{"name":"NVDA","data":[1.9731,2.1707,1.4986]},{"name":"TSLA","data":[1.8306,2.0067,1.4952]},{"name":"JPM","data":[1.0159,1.0986,0.9169]},{"name":"1","data":[1,1,1],"reference":true}],"format":"ratio"}}}

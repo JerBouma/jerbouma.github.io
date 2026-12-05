@@ -29,78 +29,334 @@
 performance:
   get_momentum--six-minus-one:
     argument: 'method="six_minus_one"'
+    output: |
+      | Date    |    AAPL |    MSFT |   NVDA |      KO |     XOM |
+      |:--------|--------:|--------:|-------:|--------:|--------:|
+      | 2025-08 | -0.1406 |  0.3463 | 0.4241 | -0.0328 |  0.012  |
+      | 2025-09 |  0.0476 |  0.3545 | 0.6072 | -0.0299 | -0.0211 |
+      | 2025-10 |  0.2012 |  0.315  | 0.7132 | -0.0723 |  0.0873 |
+      | 2025-11 |  0.3477 |  0.1266 | 0.4987 | -0.0302 |  0.1283 |
+      | 2025-12 |  0.362  | -0.0074 | 0.1204 |  0.0414 |  0.0948 |
     block: Six-Minus-One Momentum
   get_momentum--intermediate:
     argument: 'method="intermediate"'
+    output: |
+      | Date    |    AAPL |    MSFT |    NVDA |      KO |     XOM |
+      |:--------|--------:|--------:|--------:|--------:|--------:|
+      | 2025-08 |  0.0584 | -0.0445 |  0.0467 | -0.0031 | -0.0398 |
+      | 2025-09 | -0.0446 | -0.1241 | -0.1074 |  0.0116 |  0.0321 |
+      | 2025-10 | -0.0573 | -0.0234 | -0.1794 |  0.1275 | -0.0799 |
+      | 2025-11 | -0.1517 |  0.0913 | -0.0224 |  0.1335 | -0.1169 |
+      | 2025-12 | -0.1787 |  0.1846 |  0.1767 |  0.1529 |  0.0204 |
     block: Intermediate Momentum
   get_momentum--short-term-reversal:
     argument: 'method="short_term_reversal"'
+    output: |
+      | Date    |    AAPL |    MSFT |    NVDA |      KO |     XOM |
+      |:--------|--------:|--------:|--------:|--------:|--------:|
+      | 2025-08 |  0.1196 | -0.0487 | -0.0207 |  0.0162 |  0.0333 |
+      | 2025-09 |  0.0969 |  0.0222 |  0.0713 | -0.0313 | -0.0135 |
+      | 2025-10 |  0.0618 | -0.0003 |  0.0853 |  0.0389 |  0.0143 |
+      | 2025-11 |  0.0324 | -0.048  | -0.1259 |  0.0612 |  0.0225 |
+      | 2025-12 | -0.0251 | -0.0171 |  0.0537 | -0.0372 |  0.0381 |
     block: Short-Term Reversal
   get_momentum--medium-term-reversal:
     argument: 'method="medium_term_reversal"'
+    output: |
+      | Date    |   AAPL |    MSFT |   NVDA |      KO |     XOM |
+      |:--------|-------:|--------:|-------:|--------:|--------:|
+      | 2025-08 | 0.2701 |  0.0121 | 0.5091 |  0.2265 |  0.1467 |
+      | 2025-09 | 0.3622 |  0.0265 | 0.3442 |  0.1918 |  0.0248 |
+      | 2025-10 | 0.3296 |  0.0475 | 0.5368 |  0.0728 |  0.0034 |
+      | 2025-11 | 0.2373 |  0.024  | 0.2613 |  0.041  |  0.0224 |
+      | 2025-12 | 0.1917 | -0.0534 | 0.0872 | -0.0077 | -0.0503 |
     block: Medium-Term Reversal
   get_momentum--long-term-reversal:
     argument: 'method="long_term_reversal"'
+    output: |
+      | Date    |   AAPL |   MSFT |    NVDA |     KO |    XOM |
+      |:--------|-------:|-------:|--------:|-------:|-------:|
+      | 2025-03 | 1.7658 | 1.7659 | 12.7577 | 0.5653 | 2.7302 |
+      | 2025-04 | 1.3777 | 1.2525 | 10.8591 | 0.524  | 2.1009 |
+      | 2025-05 | 1.4765 | 1.3465 | 11.3871 | 0.5263 | 2.1074 |
+      | 2025-06 | 1.3647 | 1.2748 | 12.043  | 0.6107 | 2.1014 |
+      | 2025-07 | 1.14   | 1.1137 | 10.0621 | 0.5974 | 2.3957 |
+      | 2025-08 | 0.816  | 0.9147 |  7.9548 | 0.6544 | 2.5165 |
+      | 2025-09 | 1.0588 | 1.1178 |  8.0004 | 0.6437 | 3.066  |
+      | 2025-10 | 1.1236 | 1.0776 |  9.6247 | 0.5346 | 3.2634 |
+      | 2025-11 | 1.0387 | 1.0465 |  9.3457 | 0.4021 | 2.6272 |
+      | 2025-12 | 0.93   | 0.9605 |  9.3086 | 0.2818 | 2.0603 |
+    # it looks back five years, so the example starts in 2019
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "NVDA", "KO", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2019-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.performance.get_momentum(method="long_term_reversal").tail()
+      ```
     block: Long-Term Reversal
   get_momentum--seasonal:
     argument: 'method="seasonal"'
+    output: |
+      | Date    |    AAPL |    MSFT |    NVDA |      KO |     XOM |
+      |:--------|--------:|--------:|--------:|--------:|--------:|
+      | 2025-03 |  0.0409 |  0.043  | -0.0219 |  0.0344 |  0.0901 |
+      | 2025-04 |  0.0066 |  0.0177 |  0.1666 | -0.0119 |  0.0101 |
+      | 2025-05 |  0.0648 |  0.0443 |  0.0581 | -0.0078 |  0.0015 |
+      | 2025-06 |  0.1079 |  0.0347 |  0.0986 |  0.0399 | -0.0037 |
+      | 2025-07 |  0.0464 |  0.0189 |  0.0739 | -0.0091 | -0.0074 |
+      | 2025-08 | -0.0951 | -0.0699 | -0.0941 | -0.0497 | -0.0227 |
+      | 2025-09 |  0.0264 |  0.0516 |  0.0524 |  0.0313 |  0.0539 |
+      | 2025-10 |  0.0703 |  0.071  |  0.187  |  0.0332 |  0.0325 |
+      | 2025-11 |  0.02   | -0.0028 | -0.0507 |  0.05   |  0.0168 |
+      | 2025-12 |  0.0118 |  0.0145 |  0.1018 | -0.0295 |  0.1006 |
+    # it averages the same month of earlier years, so the example starts in 2019
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "NVDA", "KO", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2019-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.performance.get_momentum(method="seasonal").tail()
+      ```
     block: Return Seasonality
   get_momentum--off-season:
     argument: 'method="off_season"'
+    output: |
+      | Date    |   AAPL |   MSFT |   NVDA |     KO |    XOM |
+      |:--------|-------:|-------:|-------:|-------:|-------:|
+      | 2025-03 | 0.0236 | 0.0218 | 0.0757 | 0.0084 | 0.0267 |
+      | 2025-04 | 0.0231 | 0.0193 | 0.0551 | 0.012  | 0.0293 |
+      | 2025-05 | 0.0188 | 0.0178 | 0.0662 | 0.0116 | 0.0301 |
+      | 2025-06 | 0.0137 | 0.0179 | 0.0638 | 0.0085 | 0.0305 |
+      | 2025-07 | 0.0168 | 0.0177 | 0.0622 | 0.0128 | 0.0329 |
+      | 2025-08 | 0.0254 | 0.0234 | 0.072  | 0.0173 | 0.0351 |
+      | 2025-09 | 0.0171 | 0.0147 | 0.0588 | 0.0098 | 0.0312 |
+      | 2025-10 | 0.0138 | 0.0125 | 0.0504 | 0.0082 | 0.0342 |
+      | 2025-11 | 0.0174 | 0.0188 | 0.0714 | 0.0045 | 0.0315 |
+      | 2025-12 | 0.0168 | 0.0163 | 0.0574 | 0.0097 | 0.0201 |
+    # it averages the other months of earlier years, so the example starts in 2019
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "NVDA", "KO", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2019-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.performance.get_momentum(method="off_season").tail()
+      ```
     block: Off-Season Return
   get_sharpe_ratio_difference_test--ledoit-wolf:
     argument: 'method="ledoit_wolf"'
+    output: |
+      |      |   Sharpe Difference |   Standard Error |   Z-Statistic |   P-Value |
+      |:-----|--------------------:|-----------------:|--------------:|----------:|
+      | 2021 |              0.0088 |           0.0509 |        0.1722 |    0.8633 |
+      | 2022 |             -0.0007 |           0.0326 |       -0.0218 |    0.9826 |
+      | 2023 |              0.016  |           0.0556 |        0.2881 |    0.7733 |
+      | 2024 |             -0.0632 |           0.046  |       -1.3738 |    0.1695 |
+      | 2025 |             -0.0111 |           0.0478 |       -0.2329 |    0.8158 |
     block: Ledoit-Wolf Test
   get_market_timing_model--henriksson-merton:
     argument: 'method="henriksson_merton"'
+    output: |
+      |      |   Alpha |   Beta |   Up Market Beta |   R Squared |
+      |:-----|--------:|-------:|-----------------:|------------:|
+      | 2021 | -0.0037 | 1.4663 |           0.3737 |      0.2926 |
+      | 2022 | -0.0045 | 1.9365 |           0.4372 |      0.5951 |
+      | 2023 |  0.0024 | 2.5638 |          -0.6074 |      0.5297 |
+      | 2024 |  0      | 2.3434 |          -0.4157 |      0.5678 |
+      | 2025 |  0.0007 | 1.9241 |          -0.0948 |      0.6757 |
     block: Henriksson-Merton Model
   get_appraisal_ratio--modified:
     argument: 'method="modified"'
+    output: |
+      | Date   |    ADBE |     CRM |    ORCL |
+      |:-------|--------:|--------:|--------:|
+      | 2020   |  0.2726 |  0.1373 |  0.0593 |
+      | 2021   | -0.1887 | -0.1638 |  0.189  |
+      | 2022   | -0.0923 | -0.1279 |  0.1259 |
+      | 2023   |  0.22   |  0.5553 |  0.0351 |
+      | 2024   | -0.4418 | -0.0422 |  0.1929 |
+      | 2025   | -0.4436 | -0.3834 | -0.0389 |
     block: Modified Jensen Alpha
   get_appraisal_ratio--alternative:
     argument: 'method="alternative"'
+    output: |
+      | Date   |    ADBE |     CRM |    ORCL |
+      |:-------|--------:|--------:|--------:|
+      | 2020   |  0.8147 |  0.4104 |  0.1774 |
+      | 2021   | -1.4525 | -1.2612 |  1.455  |
+      | 2022   | -0.3806 | -0.5274 |  0.5193 |
+      | 2023   |  1.6826 |  4.247  |  0.2681 |
+      | 2024   | -3.5148 | -0.3355 |  1.5344 |
+      | 2025   | -2.2766 | -1.9677 | -0.1995 |
     block: Alternative Jensen Alpha
   get_sortino_ratio--smart:
     argument: 'method="smart"'
+    output: |
+      | Date   |       V |      MA |     AXP |
+      |:-------|--------:|--------:|--------:|
+      | 2021   |  0.0057 |  0.0163 |  0.1202 |
+      | 2022   | -0.005  | -0.0011 | -0.0133 |
+      | 2023   |  0.1271 |  0.0997 |  0.0922 |
+      | 2024   |  0.0906 |  0.1044 |  0.1905 |
+      | 2025   |  0.034  |  0.0255 |  0.0705 |
     block: Smart Sortino Ratio
   get_sortino_ratio--adjusted:
     argument: 'method="adjusted"'
+    output: |
+      | Date   |       V |      MA |     AXP |
+      |:-------|--------:|--------:|--------:|
+      | 2021   |  0.0041 |  0.0116 |  0.0865 |
+      | 2022   | -0.0036 | -0.0008 | -0.0098 |
+      | 2023   |  0.091  |  0.071  |  0.0653 |
+      | 2024   |  0.0644 |  0.0753 |  0.1349 |
+      | 2025   |  0.0265 |  0.0193 |  0.0513 |
     block: Adjusted Sortino Ratio
   get_sortino_ratio--probabilistic:
     argument: 'method="probabilistic"'
+    output: |
+      | Date   |      V |     MA |    AXP |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 0.5361 | 0.602  | 0.9707 |
+      | 2022   | 0.4682 | 0.4928 | 0.4134 |
+      | 2023   | 0.9789 | 0.9393 | 0.9326 |
+      | 2024   | 0.9186 | 0.95   | 0.9988 |
+      | 2025   | 0.7218 | 0.6658 | 0.8778 |
     block: Probabilistic Sortino Ratio
   get_sortino_ratio--probabilistic-adjusted:
     argument: 'method="probabilistic_adjusted"'
+    output: |
+      | Date   |      V |     MA |    AXP |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 0.5256 | 0.5726 | 0.9112 |
+      | 2022   | 0.4775 | 0.4949 | 0.4385 |
+      | 2023   | 0.9248 | 0.8652 | 0.8535 |
+      | 2024   | 0.8408 | 0.8796 | 0.9844 |
+      | 2025   | 0.6615 | 0.6192 | 0.7941 |
     block: Probabilistic Adjusted Sortino Ratio
   get_alpha--annualized:
     argument: 'method="annualized"'
+    output: |
+      |      |       0 |
+      |:-----|--------:|
+      | COST |  0.0627 |
+      | WMT  |  0.0568 |
+      | TGT  | -0.1645 |
     block: Active Premium
   get_alpha--jensen:
     argument: 'method="jensen"'
+    output: |
+      | Date   |    COST |     WMT |     TGT |
+      |:-------|--------:|--------:|--------:|
+      | 2020   |  0.2292 |  0.1382 |  0.3083 |
+      | 2021   |  0.2978 | -0.1269 |  0.0732 |
+      | 2022   | -0.0272 |  0.0584 | -0.1295 |
+      | 2023   |  0.2706 |  0.0026 | -0.2592 |
+      | 2024   |  0.1813 |  0.6352 | -0.1879 |
+      | 2025   | -0.1836 |  0.1275 | -0.4136 |
     block: Jensen Alpha
   get_beta--blume:
     argument: 'method="blume"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 1.6989 | 1.6395 | 0.8912 |
+      | 2022   | 1.8048 | 1.496  | 0.9206 |
+      | 2023   | 1.6837 | 1.8359 | 0.9144 |
+      | 2024   | 2.1113 | 1.9243 | 0.8664 |
+      | 2025   | 1.5849 | 1.827  | 0.9652 |
     block: Blume Adjusted Beta
   get_beta--vasicek:
     argument: 'method="vasicek"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 2.0145 | 1.9162 | 0.8513 |
+      | 2022   | 2.1911 | 1.7351 | 0.8862 |
+      | 2023   | 2      | 2.2038 | 0.8831 |
+      | 2024   | 2.6303 | 2.3478 | 0.8135 |
+      | 2025   | 1.8681 | 2.2075 | 0.953  |
     block: Vasicek Beta
   get_beta--dimson:
     argument: 'method="dimson"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 2.1167 | 2.086  | 0.945  |
+      | 2022   | 2.182  | 1.4747 | 0.9952 |
+      | 2023   | 2.1572 | 2.3939 | 0.9015 |
+      | 2024   | 2.2688 | 1.9589 | 0.9017 |
+      | 2025   | 1.8158 | 2.1271 | 1.162  |
     block: Dimson Beta
   get_beta--scholes-williams:
     argument: 'method="scholes_williams"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 2.109  | 2.0785 | 0.9414 |
+      | 2022   | 2.1841 | 1.4928 | 0.988  |
+      | 2023   | 2.1483 | 2.3842 | 0.8997 |
+      | 2024   | 2.3046 | 1.9979 | 0.8916 |
+      | 2025   | 1.7963 | 2.0906 | 1.2356 |
     block: Scholes-Williams Beta
   get_beta--upside:
     argument: 'method="upside"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 1.6187 | 1.7516 | 0.7879 |
+      | 2022   | 2.33   | 1.413  | 1.1621 |
+      | 2023   | 1.9937 | 2.4069 | 0.6127 |
+      | 2024   | 3.57   | 1.7169 | 1.05   |
+      | 2025   | 1.6952 | 2.3474 | 0.8061 |
     block: Upside Beta
   get_beta--downside:
     argument: 'method="downside"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 2.0932 | 1.618  | 0.7873 |
+      | 2022   | 1.9897 | 1.5862 | 0.793  |
+      | 2023   | 1.9881 | 2.5948 | 1.0424 |
+      | 2024   | 2.0328 | 2.6789 | 0.9223 |
+      | 2025   | 1.8216 | 1.968  | 0.9566 |
     block: Downside Beta
   get_beta--frazzini-pedersen:
     argument: 'method="frazzini_pedersen"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2023   | 1.9731 | 1.8306 | 1.0159 |
+      | 2024   | 2.1707 | 2.0067 | 1.0986 |
+      | 2025   | 1.4986 | 1.4952 | 0.9169 |
     block: Frazzini-Pedersen Beta
   get_beta--fama:
     argument: 'method="fama"'
+    output: |
+      | Date   |   NVDA |   TSLA |    JPM |
+      |:-------|-------:|-------:|-------:|
+      | 2021   | 3.4861 | 4.2357 | 1.6535 |
+      | 2022   | 2.6071 | 2.7503 | 1.2323 |
+      | 2023   | 3.7013 | 4.1338 | 1.5866 |
+      | 2024   | 4.1772 | 5.0518 | 1.8691 |
+      | 2025   | 2.5462 | 3.2581 | 1.2752 |
     block: Fama Beta
   get_sharpe_ratio:
     refs: ["Return.excess", "rolling_sharpe", "[SharpeRatio]", "empyrical", "quantstats' [sharpe]"]

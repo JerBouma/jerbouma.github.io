@@ -1,0 +1,1 @@
+{"charts":{"get_beta--downside":{"title":"Downside Beta","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"NVDA","data":[2.0932,1.9897,1.9881,2.0328,1.8216]},{"name":"TSLA","data":[1.618,1.5862,2.5948,2.6789,1.968]},{"name":"JPM","data":[0.7873,0.793,1.0424,0.9223,0.9566]},{"name":"1","data":[1,1,1,1,1],"reference":true}],"format":"ratio"}}}

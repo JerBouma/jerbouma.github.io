@@ -699,3 +699,23 @@ get_momentum:
   levels: [0]
   title: Momentum
   subtitle: Return over a window of past months
+
+get_market_timing_model--henriksson-merton:
+  tabs:
+    - label: Up Market Beta
+      chart: bar
+      columns: [Up Market Beta]
+      levels: [0]
+      format: ratio
+      subtitle: The extra beta in up markets; above 0 the exposure rose when the market did
+    - label: Alpha
+      chart: bar
+      columns: [Alpha]
+      levels: [0]
+      format: percent
+      subtitle: Return beyond what the market exposure and timing explain, per year
+    - label: R Squared
+      chart: bar
+      columns: [R Squared]
+      format: percent
+      subtitle: Share of the variance of the returns the model explains, per year
