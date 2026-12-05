@@ -12,7 +12,7 @@ require "kramdown"
 # The rendered HTML is read with kramdown's own HTML parser (no extra gem).
 module DocsMarkdownCopies
   SITE_URL = "https://www.jeroenbouma.com"
-  DROP = /docs-next|ft-chart-actions|\bft-chart\b|sr-only|nav__/
+  DROP = /(?:\A|\s)(?:docs-next|ft-chart-actions|ft-chart|sr-only)(?:\s|\z)|nav__/
 
   module_function
 
@@ -25,10 +25,14 @@ module DocsMarkdownCopies
     from = html.index('<section class="page__content') or return nil
     to = html.index("</section>", from) or return nil
     body = html[from..to + 9].gsub(%r{<(script|style|button)\b.*?</\1>}m, "")
-    # a long result (a portfolio's every trade) keeps its first rows: the parser is slow on thousands
+    # a long result (a portfolio's every trade) keeps its first rows
     body = body.gsub(%r{(<tbody[^>]*>)(.*?)(</tbody>)}m) do
-      rows = Regexp.last_match(2).scan(%r{<tr\b.*?</tr>}m)
-      rows.size > 60 ? Regexp.last_match(1) + rows.first(60).join + "<tr><td>… #{rows.size - 60} more rows on the page</td></tr>" + Regexp.last_match(3) : Regexp.last_match(0)
+      whole, open, inner, close = Regexp.last_match.to_a
+      rows = inner.scan(%r{<tr\b.*?</tr>}m)
+      # kramdown's parser slows down fast on wide tables, so the limit counts cells
+      cols = [rows.first.to_s.scan(/<t[dh]\b/).size, 1].max
+      keep = (1500 / cols).clamp(5, 60)
+      rows.size > keep ? open + rows.first(keep).join + "<tr><td>… #{rows.size - keep} more rows on the page</td></tr>" + close : whole
     end
     root = Kramdown::Document.new(body, input: "html", html_to_native: true).root
     out = +"# #{doc.data['title']}\n\nSource: #{SITE_URL}#{doc.url}\n\n"
@@ -63,7 +67,10 @@ module DocsMarkdownCopies
     case el.type
     when :header
       text = inline(el.children).strip
-      text = "Example (#{text.sub(/\AExample\s*·\s*/, '')})" if classes(el).include?("docs-example__label")
+      if classes(el).include?("docs-example__label")
+        detail = text.sub(/\AExample\s*·?\s*/, "")
+        text = detail.empty? ? "Example" : "Example (#{detail})"
+      end
       "\n\n#{'#' * [el.options[:level], 2].max} #{text}\n\n"
     when :p
       "\n\n#{inline(el.children).strip}\n\n"
@@ -93,6 +100,7 @@ module DocsMarkdownCopies
 
   def html_block(el)
     tag = el.value.to_s
+    return table(el) if tag == "table"
     if tag == "pre"
       lang = el.attr["class"].to_s[/language-(\w+)/, 1]
       return "\n\n```#{lang}\n#{plain(el).rstrip}\n```\n\n"
@@ -151,6 +159,8 @@ module DocsMarkdownCopies
           "#{plain(el).strip}:"
         elsif el.value == "i" && classes(el).include?("fa")
           ""
+        elsif el.value == "table"
+          table(el)
         else
           inline(el.children)
         end
@@ -163,7 +173,7 @@ module DocsMarkdownCopies
   def table(el)
     rows = []
     walk = lambda do |e|
-      if e.type == :tr
+      if e.type == :tr || (e.type == :html_element && e.value == "tr")
         rows << e.children.select { |c| c.type == :td || c.type == :th || (c.type == :html_element && %w[td th].include?(c.value)) }
                  .map { |c| inline(c.children).strip.gsub("|", "\\|").gsub(/\s*\n\s*/, " ") }
       else
