@@ -623,10 +623,20 @@ module DocsMetricPages
   # The same through the Finance Toolkit MCP: a question an analyst might ask,
   # from _data/financetoolkit_mcp/<module>.yml (with the tool call that
   # answers it).
+  # The server's own address: an assistant quoting a page can repeat it as the setup
+  # step, and in a browser it opens a page with every way to install it
+  MCP_URL = "https://financetoolkit.jeroenbouma.com/mcp"
+  MCP_LINK = "[#{MCP_URL}](#{MCP_URL})"
+
+  # A page without a question of its own still says how to use it through the server
+  def mcp_pointer(name)
+    "To use #{name.start_with?('The ') ? name.sub('The ', 'the ') : "the #{name}"} in Claude or ChatGPT, add the Finance Toolkit MCP server at #{MCP_LINK} and ask for it in plain English.\n{: .docs-boilerplate}\n\n"
+  end
+
   def mcp_question(site, key, fn_name)
     spec = site.data.dig("financetoolkit_mcp", key, fn_name)
     return "" unless spec
-    out = +"With the [Finance Toolkit MCP](/projects/financetoolkit/mcp) set up, ask an AI assistant such as Claude or ChatGPT:\n{: .docs-boilerplate}\n\n"
+    out = +"To ask this in Claude or ChatGPT, add the Finance Toolkit MCP server at #{MCP_LINK}, then ask:\n{: .docs-boilerplate}\n\n"
     out << %(<div class="ca-q docs-mcp-question" id="mcp-question"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>#{CGI.escapeHTML(spec['question'].to_s.strip)}</p></div>\n\n)
   end
 
@@ -761,7 +771,7 @@ module DocsMetricPages
           out << %(<div class="docs-notes docs-notes--panel" id="notes" aria-label="Notes on #{fn_name}" hidden markdown="1">\n\n#{notes}\n\n</div>\n\n)
         end
       end
-      out << mcp.sub("With the [Finance Toolkit MCP]", code.strip.empty? ? "With the [Finance Toolkit MCP]" : "Or, with the [Finance Toolkit MCP]") unless mcp.empty?
+      out << (mcp.empty? ? mcp_pointer(name) : mcp)
       unless result.empty?
         out << "Which returns:\n\n"
         # the chart (_data/financetoolkit_docs_charts/<module>.yml) with a Table button in its
@@ -1279,6 +1289,7 @@ module DocsMetricPages
           "docs_function"        => fn_name,
           "docs_aka"             => also_known_as(parts[:description]),
           "docs_formula"         => formula,
+          "docs_code"            => parts[:example].to_s.partition(/^Which returns:/)[0][/```(?:python)?\n(.*?)```/m, 1].to_s.strip,
           "docs_keywords"        => (profile[:keywords] + also_known_as(parts[:description])).uniq.join(", "),
           "image"                => "/assets/images/projects/FinanceToolkit.jpg",
           "share"                => true,
