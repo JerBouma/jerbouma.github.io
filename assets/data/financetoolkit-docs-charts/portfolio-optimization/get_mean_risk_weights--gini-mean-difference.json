@@ -1,1 +1,1 @@
-{"charts":{"get_mean_risk_weights--gini-mean-difference":{"title":"Gini Mean Difference","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.4545,0.3082,0.18,0.0573]}],"format":"percent"}}}
+{"charts":{"get_mean_risk_weights--gini-mean-difference":{"title":"Mean-Gini Mean Difference Optimization","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.4545,0.3082,0.18,0.0573]}],"format":"percent"}}}

@@ -280,6 +280,13 @@ def plot(spec: dict, result, scope) -> dict:
     elif kind == "heatmap":
         out.update(type="heatmap", x=list(frame.columns), y=list(frame.index),
                    values=[numbers(frame.loc[i]) for i in frame.index])
+        # the renderer's colours run from -1 to 1 (a correlation); anything else, such as a
+        # covariance matrix, gets a scale from its own values
+        flat = frame.to_numpy(dtype=float).ravel()
+        flat = flat[~np.isnan(flat)]
+        if "min" not in spec and flat.size and (flat.max() > 1 or (np.diag(frame.to_numpy(dtype=float)) != 1).any()
+                                                 if frame.shape[0] == frame.shape[1] else flat.max() > 1):
+            out.update(min=round(float(min(0, flat.min())), 4), max=round(float(flat.max()), 4))
     elif kind == "coef":
         coef = frame[spec.get("coef", "Coefficient")]
         if spec.get("se"):
@@ -382,7 +389,8 @@ def variant_specs(specs: dict) -> dict:
             if base.get("chart") == "none":
                 base = {k: v for k, v in base.items() if k not in ("chart", "reason")}
             title = re.search(r'- title: "?([^"\n]+?)"?\n\s+url:\s+/projects/financetoolkit/docs/' + module + "#" + re.escape(anchor) + r"\n", nav)
-            name = variant.get("block") or (title.group(1) if title else base.get("title"))
+            # the sidebar title, which can differ from the block to keep pages apart (Mean-CVaR Optimization)
+            name = (title.group(1) if title else None) or variant.get("block") or base.get("title")
             spec = inherited(base, name)
             spec.update(own)
             found[f"{module}.{anchor}"] = (function, variant, spec)

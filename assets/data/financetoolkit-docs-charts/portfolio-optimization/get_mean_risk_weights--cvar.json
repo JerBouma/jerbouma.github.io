@@ -1,1 +1,1 @@
-{"charts":{"get_mean_risk_weights--cvar":{"title":"Conditional Value at Risk","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.5299,0.2779,0.1921,0.0]}],"format":"percent"}}}
+{"charts":{"get_mean_risk_weights--cvar":{"title":"Mean-Conditional Value at Risk Optimization","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.5299,0.2779,0.1921,0.0]}],"format":"percent"}}}

@@ -1,1 +1,1 @@
-{"charts":{"get_mean_risk_weights--tail-gini-range":{"title":"Tail Gini Range","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.5224,0.2448,0.2328,0.0]}],"format":"percent"}}}
+{"charts":{"get_mean_risk_weights--tail-gini-range":{"title":"Mean-Tail Gini Range Optimization","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.5224,0.2448,0.2328,0.0]}],"format":"percent"}}}
