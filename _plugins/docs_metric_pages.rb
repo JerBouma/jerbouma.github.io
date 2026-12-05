@@ -1616,10 +1616,26 @@ module DocsMetricPages
           item["url"] = mapped
         end
         walk.call(item["children"]) if item["children"]
+        walk.call(item["variants"]) if item["variants"]
         false
       end
     end
-    Array(site.data["navigation"]&.values).each { |nav| walk.call(nav) }
+    Array(site.data["navigation"]&.values).each { |nav| nest_variants(nav); walk.call(nav) }
+  end
+
+  # a method page ("get_sharpe_ratio--smart") moves under its function's entry as
+  # "variants", which the sidebar folds away behind the function's own link
+  def nest_variants(items)
+    return unless items.is_a?(Array)
+    items.each { |item| nest_variants(item["children"]) if item.is_a?(Hash) }
+    bases = {}
+    items.each { |item| bases[$1] = item if item.is_a?(Hash) && item["url"].to_s =~ /#(\w+)\z/ }
+    items.reject! do |item|
+      next false unless item.is_a?(Hash) && item["url"].to_s =~ /#(\w+)--[\w-]+\z/
+      base = bases[$1] or next false
+      (base["variants"] ||= []) << item
+      true
+    end
   end
 
   # links in page content that still point at an anchor on a class page

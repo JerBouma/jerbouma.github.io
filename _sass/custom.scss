@@ -6036,6 +6036,56 @@ $docs-grey-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
     border-left-color: var(--accent-color);
   }
 
+  // a function's own method pages fold out under its link
+  .nav__variant-head {
+    display: flex;
+    align-items: center;
+
+    > a { flex: 1; min-width: 0; }
+  }
+
+  .nav__variant-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 3px;
+    margin-left: 4px;
+    padding: 1px 5px 1px 7px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(128, 128, 128, 0.12);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: $docs-grey-chevron center / contain no-repeat;
+      transform: rotate(-90deg);
+      transition: transform 0.15s;
+    }
+
+    &:hover { color: var(--text-primary); background: rgba(128, 128, 128, 0.2); }
+  }
+
+  .nav__has-variants.is-open > .nav__variant-head > .nav__variant-toggle::after { transform: none; }
+
+  .nav__variants {
+    display: none;
+    margin: 0 0 2px 14px !important;
+    padding-left: 0 !important;
+    border-left: 1px solid var(--card-border);
+    list-style: none;
+
+    a { font-size: 0.8rem !important; }
+  }
+
+  .nav__has-variants.is-open > .nav__variants { display: block; }
+
   .nav__module-switch > ul a.active {
     color: var(--text-primary) !important;
     font-weight: 600 !important;

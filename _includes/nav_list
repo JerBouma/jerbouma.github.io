@@ -14,7 +14,7 @@
     {% if nav.url == page.url %}{% assign page_has_active = true %}{% endif %}
     {% if nav.children != null and nav.title != "Modules" %}
       {% assign group_count = group_count | plus: 1 %}
-      {% for child in nav.children %}{% if child.url == page.url %}{% assign page_has_active = true %}{% endif %}{% endfor %}
+      {% for child in nav.children %}{% if child.url == page.url %}{% assign page_has_active = true %}{% endif %}{% for v in child.variants %}{% if v.url == page.url %}{% assign page_has_active = true %}{% endif %}{% endfor %}{% endfor %}
     {% endif %}
   {% endfor %}
 {% endif %}
@@ -55,7 +55,7 @@
           {% assign group_open = true %}
           {% if docs_nav %}
             {% assign group_has_active = false %}
-            {% for child in nav.children %}{% if child.url == page.url %}{% assign group_has_active = true %}{% endif %}{% endfor %}
+            {% for child in nav.children %}{% if child.url == page.url %}{% assign group_has_active = true %}{% endif %}{% for v in child.variants %}{% if v.url == page.url %}{% assign group_has_active = true %}{% endif %}{% endfor %}{% endfor %}
             {% unless group_has_active or page_has_active == false and group_count <= 1 %}{% assign group_open = false %}{% endunless %}
           {% endif %}
           {% if nav.title == "Modules" %}{% assign group_open = false %}{% endif %}
@@ -75,7 +75,24 @@
             {% endif %}
             <ul>
               {% for child in nav.children %}
+                {% if child.variants %}
+                  {%- comment -%} A function with method pages of its own (the Sharpe ratio's Smart,
+                    Adjusted, Probabilistic ...): they fold away under the function's link, and open
+                    on the function's page and on each of theirs. {%- endcomment -%}
+                  {% assign variants_open = false %}
+                  {% if child.url == page.url %}{% assign variants_open = true %}{% endif %}
+                  {% for v in child.variants %}{% if v.url == page.url %}{% assign variants_open = true %}{% endif %}{% endfor %}
+                  <li class="nav__has-variants{% if variants_open %} is-open{% endif %}">
+                    <span class="nav__variant-head"><a href="{{ child.url | relative_url }}"{% if child.url == page.url %} class="active"{% endif %}>{{ child.title }}</a><button type="button" class="nav__variant-toggle" aria-expanded="{{ variants_open }}" aria-label="{{ child.title }}: show its {{ child.variants | size }} methods" title="{{ child.variants | size }} methods"><span>{{ child.variants | size }}</span></button></span>
+                    <ul class="nav__variants">
+                      {% for v in child.variants %}
+                        <li><a href="{{ v.url | relative_url }}"{% if v.url == page.url %} class="active"{% endif %}>{{ v.title }}</a></li>
+                      {% endfor %}
+                    </ul>
+                  </li>
+                {% else %}
                 <li><a href="{{ child.url | relative_url }}"{% if child.url == page.url %} class="active"{% endif %}>{{ child.title }}</a></li>
+                {% endif %}
               {% endfor %}
             </ul>
             {% if peek %}<button type="button" class="nav__more" aria-expanded="false">Show all {{ nav.children | size }}</button>{% endif %}
@@ -120,7 +137,14 @@
         var group = button.closest('details');
         var showing = group.classList.toggle('is-peek') === false;
         button.setAttribute('aria-expanded', showing);
-        button.textContent = showing ? 'Show fewer' : 'Show all ' + group.querySelectorAll('li').length;
+        button.textContent = showing ? 'Show fewer' : 'Show all ' + group.querySelectorAll(':scope > ul > li').length;
+      });
+    });
+    // a function's own methods fold out under it
+    nav.querySelectorAll('.nav__variant-toggle').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var open = button.closest('li').classList.toggle('is-open');
+        button.setAttribute('aria-expanded', open);
       });
     });
   })();
