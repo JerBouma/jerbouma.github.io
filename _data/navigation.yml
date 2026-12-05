@@ -2358,7 +2358,7 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_federal_reserve_svensson_parameters
     - title: "Fitted Bond Curve"
       url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve
-    - title: "Nelson-Siegel Model"
+    - title: "Nelson-Siegel Fitted Bond Curve"
       url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--nelson-siegel
     - title: "Vasicek-Fong Exponential Spline"
       url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--exponential-spline
