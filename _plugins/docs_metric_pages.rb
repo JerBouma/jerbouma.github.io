@@ -677,7 +677,7 @@ module DocsMetricPages
     blocks.drop(1).join("\n\n")
   end
 
-  def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name)
+  def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name, chart_id = fn_name)
     cls = CLASSES[key]
     out = +""
     description = readable_definition_link(skip_code_opener(parts[:description]))
@@ -695,7 +695,9 @@ module DocsMetricPages
       result = returns.empty? ? "" : rest.strip
       # the docstring shows the end of a long result; the page shows all of it
       # (_scripts/financetoolkit_docs_charts.py runs the example in full)
-      full = full_output(site, key, fn_name) if mcp_key == fn_name
+      # a method's own page has its chart and table under its anchor (get_value_at_risk--gaussian)
+      charted = mcp_key == fn_name || chart_id != fn_name
+      full = full_output(site, key, chart_id) if charted
       if full
         code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
         result = full
@@ -721,11 +723,11 @@ module DocsMetricPages
         out << "Which returns:\n\n"
         # the chart (_data/financetoolkit_docs_charts/<module>.yml) with a Table button in its
         # top right that lays the full table over it; ft-charts.js adds a Data (CSV) button
-        own = "/assets/data/financetoolkit-docs-charts/#{key}/#{fn_name}.json"
-        if mcp_key == fn_name && File.exist?(File.join(site.source, own))
+        own = "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"
+        if charted && File.exist?(File.join(site.source, own))
           out << %(<div class="ft-chart-box docs-result">\n<div class="ft-chart-actions" role="group" aria-label="This result">)
           out << %(<button type="button" class="ft-chart-action" data-panel="table" aria-expanded="false" title="Every row of the result as a table"><i class="fas fa-table" aria-hidden="true"></i><span>Table</span></button></div>\n)
-          out << %(<div class="ft-chart" data-chart="#{fn_name}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
+          out << %(<div class="ft-chart" data-chart="#{chart_id}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
           out << %(<div class="ft-chart-panel docs-result__table" data-panel="table" hidden markdown="1">\n\n#{result}\n\n</div>\n</div>\n\n)
         else
           out << result << "\n\n"
@@ -1210,7 +1212,7 @@ module DocsMetricPages
         summaries[anchor] = summary_for(parts[:description])
         page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
         # a variant's page has no MCP question of its own (the function's asks for the default)
-        page.content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name)
+        page.content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
         page.data.merge!(
           "layout"               => "single",
           "title"                => info[:title],

@@ -15,7 +15,8 @@ writes what that needs, for every function with blocks:
 The first block whose method is the default stays on the function's own page.
 Existing entries are left as they are, so names can be edited by hand. Run it
 after regenerating the docs, then _scripts/docs_variant_outputs.py for the
-example output of each new page:
+example output of each new page and _scripts/financetoolkit_docs_charts.py
+<module>.<function> for its chart (every method page has one):
 
     python _scripts/docs_method_pages.py [module[.function] ...]
 """

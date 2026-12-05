@@ -408,6 +408,13 @@ get_european_central_bank_rates:
   format: percent
   title: ECB Policy Rates
 
+# the method pages of one rate: that rate alone
+get_european_central_bank_rates--lending:
+  columns: [Lending]
+
+get_european_central_bank_rates--deposit:
+  columns: [Deposit]
+
 get_federal_reserve_rates:
   chart: line
   columns: [Rate, 1st Percentile, 99th Percentile]
