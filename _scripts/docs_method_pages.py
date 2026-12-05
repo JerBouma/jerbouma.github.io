@@ -147,8 +147,12 @@ def main(modules: list[str]) -> None:
                 anchor = f"{fn.lower()}--{code.replace('_', '-')}"
                 if f"#{anchor}\n" in nav:
                     # a block renamed in the docstring renames its entry and sidebar title
-                    entry = re.search(rf"(\n  {re.escape(anchor)}:\n(?:    .*\n|      .*\n)*?    block: )(.+)\n", variants)
-                    if entry and entry.group(2).strip() != name:
+                    entry = re.search(rf"(\n  {re.escape(anchor)}:\n(?:    .*\n|\n)*?    block: )(.+)\n", variants)
+                    if not entry:
+                        # an older entry that cut its text with match: the block takes over
+                        variants = re.sub(rf"(\n  {re.escape(anchor)}:\n)", lambda m: f"{m.group(1)}    block: {name}\n", variants, count=1)
+                        print(f"{module}.{fn}: {anchor} now uses the block {name}")
+                    elif entry.group(2).strip() != name:
                         variants = variants.replace(entry.group(0), f"{entry.group(1)}{name}\n", 1)
                         nav = re.sub(rf'- title: "?[^"\n]+"?(\n\s+url: /projects/financetoolkit/docs/{module}#{re.escape(anchor)}\n)',
                                      lambda m: f'- title: "{name}"{m.group(1)}', nav, count=1)

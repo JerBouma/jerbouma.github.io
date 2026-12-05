@@ -2033,6 +2033,22 @@ financetoolkit-docs-performance:
     children:
       - title: "Beta"
         url: /projects/financetoolkit/docs/performance#get_beta
+      - title: "Blume Adjusted Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--blume
+      - title: "Vasicek Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--vasicek
+      - title: "Dimson Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--dimson
+      - title: "Scholes-Williams Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--scholes-williams
+      - title: "Upside Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--upside
+      - title: "Downside Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--downside
+      - title: "Frazzini-Pedersen Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--frazzini-pedersen
+      - title: "Fama Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--fama
       - title: "Capital Asset Pricing Model (CAPM)"
         url: /projects/financetoolkit/docs/performance#get_capital_asset_pricing_model
       - title: "Fama and French Model (FF)"
@@ -2047,8 +2063,14 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_factor_correlations
       - title: "Alpha"
         url: /projects/financetoolkit/docs/performance#get_alpha
+      - title: "Active Premium"
+        url: /projects/financetoolkit/docs/performance#get_alpha--annualized
+      - title: "Jensen Alpha"
+        url: /projects/financetoolkit/docs/performance#get_alpha--jensen
       - title: "Market Timing Model"
         url: /projects/financetoolkit/docs/performance#get_market_timing_model
+      - title: "Henriksson-Merton Model"
+        url: /projects/financetoolkit/docs/performance#get_market_timing_model--henriksson-merton
       - title: "Fama Decomposition"
         url: /projects/financetoolkit/docs/performance#get_fama_decomposition
       - title: Style Analysis
@@ -2085,12 +2107,24 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_minimum_track_record_length
       - title: "Sortino Ratio"
         url: /projects/financetoolkit/docs/performance#get_sortino_ratio
+      - title: "Smart Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--smart
+      - title: "Adjusted Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--adjusted
+      - title: "Probabilistic Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--probabilistic
+      - title: "Probabilistic Adjusted Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--probabilistic-adjusted
       - title: "Treynor Ratio"
         url: /projects/financetoolkit/docs/performance#get_treynor_ratio
       - title: "M2 Ratio"
         url: /projects/financetoolkit/docs/performance#get_m2_ratio
       - title: "Appraisal Ratio"
         url: /projects/financetoolkit/docs/performance#get_appraisal_ratio
+      - title: "Modified Jensen Alpha"
+        url: /projects/financetoolkit/docs/performance#get_appraisal_ratio--modified
+      - title: "Alternative Jensen Alpha"
+        url: /projects/financetoolkit/docs/performance#get_appraisal_ratio--alternative
       - title: "Kappa Ratio"
         url: /projects/financetoolkit/docs/performance#get_kappa_ratio
       - title: "Omega Ratio"
@@ -2135,6 +2169,20 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_intermediary_beta
       - title: "Momentum"
         url: /projects/financetoolkit/docs/performance#get_momentum
+      - title: "Six-Minus-One Momentum"
+        url: /projects/financetoolkit/docs/performance#get_momentum--six-minus-one
+      - title: "Intermediate Momentum"
+        url: /projects/financetoolkit/docs/performance#get_momentum--intermediate
+      - title: "Short-Term Reversal"
+        url: /projects/financetoolkit/docs/performance#get_momentum--short-term-reversal
+      - title: "Medium-Term Reversal"
+        url: /projects/financetoolkit/docs/performance#get_momentum--medium-term-reversal
+      - title: "Long-Term Reversal"
+        url: /projects/financetoolkit/docs/performance#get_momentum--long-term-reversal
+      - title: "Return Seasonality"
+        url: /projects/financetoolkit/docs/performance#get_momentum--seasonal
+      - title: "Off-Season Return"
+        url: /projects/financetoolkit/docs/performance#get_momentum--off-season
       - title: "Bootstrap Statistics"
         url: /projects/financetoolkit/docs/performance#get_bootstrap_statistics
       - title: "Probability of Backtest Overfitting (PBO)"
@@ -2177,6 +2225,8 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_outperformance_probability
       - title: "Sharpe Ratio Difference Test"
         url: /projects/financetoolkit/docs/performance#get_sharpe_ratio_difference_test
+      - title: "Ledoit-Wolf Test"
+        url: /projects/financetoolkit/docs/performance#get_sharpe_ratio_difference_test--ledoit-wolf
   - title: Returns
     children:
       - title: "Returns"

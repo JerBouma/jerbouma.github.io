@@ -27,11 +27,87 @@
 #             containing one of these texts); [] keeps none, left out keeps all
 # and the page links to the variant pages instead.
 performance:
+  get_momentum--six-minus-one:
+    argument: 'method="six_minus_one"'
+    block: Six-Minus-One Momentum
+  get_momentum--intermediate:
+    argument: 'method="intermediate"'
+    block: Intermediate Momentum
+  get_momentum--short-term-reversal:
+    argument: 'method="short_term_reversal"'
+    block: Short-Term Reversal
+  get_momentum--medium-term-reversal:
+    argument: 'method="medium_term_reversal"'
+    block: Medium-Term Reversal
+  get_momentum--long-term-reversal:
+    argument: 'method="long_term_reversal"'
+    block: Long-Term Reversal
+  get_momentum--seasonal:
+    argument: 'method="seasonal"'
+    block: Return Seasonality
+  get_momentum--off-season:
+    argument: 'method="off_season"'
+    block: Off-Season Return
+  get_sharpe_ratio_difference_test--ledoit-wolf:
+    argument: 'method="ledoit_wolf"'
+    block: Ledoit-Wolf Test
+  get_market_timing_model--henriksson-merton:
+    argument: 'method="henriksson_merton"'
+    block: Henriksson-Merton Model
+  get_appraisal_ratio--modified:
+    argument: 'method="modified"'
+    block: Modified Jensen Alpha
+  get_appraisal_ratio--alternative:
+    argument: 'method="alternative"'
+    block: Alternative Jensen Alpha
+  get_sortino_ratio--smart:
+    argument: 'method="smart"'
+    block: Smart Sortino Ratio
+  get_sortino_ratio--adjusted:
+    argument: 'method="adjusted"'
+    block: Adjusted Sortino Ratio
+  get_sortino_ratio--probabilistic:
+    argument: 'method="probabilistic"'
+    block: Probabilistic Sortino Ratio
+  get_sortino_ratio--probabilistic-adjusted:
+    argument: 'method="probabilistic_adjusted"'
+    block: Probabilistic Adjusted Sortino Ratio
+  get_alpha--annualized:
+    argument: 'method="annualized"'
+    block: Active Premium
+  get_alpha--jensen:
+    argument: 'method="jensen"'
+    block: Jensen Alpha
+  get_beta--blume:
+    argument: 'method="blume"'
+    block: Blume Adjusted Beta
+  get_beta--vasicek:
+    argument: 'method="vasicek"'
+    block: Vasicek Beta
+  get_beta--dimson:
+    argument: 'method="dimson"'
+    block: Dimson Beta
+  get_beta--scholes-williams:
+    argument: 'method="scholes_williams"'
+    block: Scholes-Williams Beta
+  get_beta--upside:
+    argument: 'method="upside"'
+    block: Upside Beta
+  get_beta--downside:
+    argument: 'method="downside"'
+    block: Downside Beta
+  get_beta--frazzini-pedersen:
+    argument: 'method="frazzini_pedersen"'
+    block: Frazzini-Pedersen Beta
+  get_beta--fama:
+    argument: 'method="fama"'
+    block: Fama Beta
   get_sharpe_ratio:
     refs: ["Return.excess", "rolling_sharpe", "[SharpeRatio]", "empyrical", "quantstats' [sharpe]"]
     cut: [["The plain Sharpe ratio only looks at", "**See definition:**"]]
     trim: [" The variants are also known as"]
   get_sharpe_ratio--adjusted:
+    block: Adjusted Sharpe Ratio
     argument: 'method="adjusted"'
     refs: ["AdjustedSharpeRatio"]
     output: |
@@ -47,6 +123,7 @@ performance:
       - 'The Adjusted Sharpe Ratio (ASR'
       - text: 'Where SR is the Sharpe ratio and S and K are the skewness and the non-excess (raw) kurtosis of the same returns, so K - 3 is the excess kurtosis.'
   get_sharpe_ratio--probabilistic:
+    block: Probabilistic Sharpe Ratio
     argument: 'method="probabilistic"'
     refs: ["probabilistic_", "ProbSharpeRatio", "RiskLabAI"]
     output: |
@@ -63,6 +140,7 @@ performance:
       - 'The Probabilistic Sharpe Ratio (PSR)'
       - text: 'Where $$\widehat{\text{SR}}$$ is the observed Sharpe ratio, $$\text{SR}^{*}$$ the benchmark Sharpe ratio, $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the non-excess (raw) kurtosis of the same returns, n the number of return observations and $$\Phi$$ the standard normal CDF.'
   get_sharpe_ratio--deflated:
+    block: Deflated Sharpe Ratio
     argument: 'method="deflated"'
     refs: ["calc_deflated_sharpe_ratio", "calc_expected_max_sharpe"]
     output: |
@@ -81,6 +159,7 @@ performance:
       - 'This codebase does not track'
 
   get_sharpe_ratio--smart:
+    block: Smart Sharpe Ratio
     argument: 'method="smart"'
     output: |
       | Date   |     SPY |     TLT |     GLD |   BTCUSD |
@@ -96,6 +175,7 @@ performance:
       - 'The Smart Sharpe ratio of quantstats'
       - 'Where n is the number of excess returns'
   get_sharpe_ratio--lo:
+    block: Lo Adjusted Sharpe Ratio
     argument: 'method="lo"'
     output: |
       | Date   |     SPY |     TLT |     GLD |   BTCUSD |
