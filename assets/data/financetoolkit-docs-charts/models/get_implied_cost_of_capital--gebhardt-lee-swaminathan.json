@@ -1,0 +1,1 @@
+{"charts":{"get_implied_cost_of_capital--gebhardt-lee-swaminathan":{"title":"Gebhardt-Lee-Swaminathan Model","type":"bar","x":["2023","2024","2025"],"series":[{"name":"KO","data":[0.0921,0.0809,0.1025]},{"name":"MDLZ","data":[0.0644,0.073,0.0599]},{"name":"PEP","data":[0.0993,0.1016,0.0729]}],"format":"percent"}}}

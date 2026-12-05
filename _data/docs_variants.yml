@@ -2787,64 +2787,223 @@ econometrics:
 models:
   get_gordon_growth_model--total-payout:
     argument: 'method="total_payout"'
+    output: |
+      |      |       KO |
+      |:-----|---------:|
+      | 2021 | 121.806  |
+      | 2022 |  73.6543 |
+      | 2023 |  72.3513 |
+      | 2024 | 115.686  |
+      | 2025 | 109.92   |
+      | 2026 | 112.668  |
+      | 2027 | 115.484  |
+      | 2028 | 118.371  |
+      | 2029 | 121.331  |
+      | 2030 | 124.364  |
     block: Total Payout Model
   get_gordon_growth_model--walter:
     argument: 'method="walter"'
+    output: |
+      | Date   |       KO |
+      |:-------|---------:|
+      | 2021   | 199.816  |
+      | 2022   |  95.0211 |
+      | 2023   | 108.497  |
+      | 2024   | 150.565  |
+      | 2025   | 234.362  |
     block: Walter Model
   get_economic_value_added--momentum:
     argument: 'method="momentum"'
+    output: |
+      |    |        2022 |        2023 |        2024 |          2025 |
+      |:---|------------:|------------:|------------:|--------------:|
+      | HD | 1.51588e+10 | 1.23632e+10 | 1.21177e+10 | nan           |
+      | MA | 8.78617e+09 | 9.83479e+09 | 1.15045e+10 |   1.32979e+10 |
+      | V  | 1.14347e+10 | 1.30384e+10 | 1.54647e+10 |   1.53219e+10 |
     block: Economic Value Added Momentum
   get_beneish_m_score--five:
     argument: 'method="five"'
+    output: |
+      |       |    2021 |    2022 |    2023 |    2024 |    2025 |
+      |:------|--------:|--------:|--------:|--------:|--------:|
+      | CMCSA | -2.8717 | -2.9093 | -2.871  | -2.9493 | -2.954  |
+      | DIS   | -2.8712 | -2.9582 | -2.938  | -2.9313 | -2.9478 |
+      | NFLX  | -2.7023 | -2.1258 | -2.8565 | -2.9815 | -2.7459 |
     block: Five-Variable Beneish M-Score
   get_dupont_analysis--extended:
     argument: 'method="extended"'
+    output: |
+      |                         |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:------------------------|-------:|-------:|-------:|-------:|-------:|
+      | Interest Burden Ratio   | 1.1527 | 0.953  | 1.0169 | 1.0661 | 1.2308 |
+      | Tax Burden Ratio        | 0.838  | 0.8408 | 0.8609 | 0.8356 | 0.8322 |
+      | Operating Profit Margin | 0.3055 | 0.2646 | 0.2742 | 0.3211 | 0.3203 |
+      | Asset Turnover          | 0.759  | 0.7807 | 0.8009 | 0.821  | 0.7706 |
+      | Equity Multiplier       | 1.4317 | 1.4269 | 1.4228 | 1.4013 | 1.4122 |
+      | Return on Equity        | 0.3207 | 0.2362 | 0.2736 | 0.3291 | 0.357  |
     block: Extended DuPont Analysis
   get_altman_z_score--private:
     argument: 'method="private"'
+    output: |
+      |      |    2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|--------:|-------:|-------:|-------:|-------:|
+      | MCD  |  1.9413 | 2.0144 | 2.0372 | 2.1366 | 2.0834 |
+      | NFLX |  1.5624 | 1.6423 | 1.8494 | 2.2147 | 2.612  |
+      | UBER | -0.1186 | 0.0886 | 0.5967 | 1.0091 | 1.3303 |
     block: Altman Z'-Score
   get_altman_z_score--non-manufacturing:
     argument: 'method="non-manufacturing"'
+    output: |
+      |      |    2021 |    2022 |    2023 |    2024 |   2025 |
+      |:-----|--------:|--------:|--------:|--------:|-------:|
+      | MCD  |  5.0735 |  5.1966 |  5.1302 |  5.3948 | 5.1966 |
+      | NFLX |  2.379  |  2.8961 |  3.3806 |  4.3943 | 5.2949 |
+      | UBER | -2.0375 | -3.3028 | -1.6181 | -0.0662 | 1.0641 |
     block: Altman Z''-Score
   get_altman_z_score--emerging:
     argument: 'method="emerging"'
+    output: |
+      |      |   2021 |    2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|--------:|-------:|-------:|-------:|
+      | MCD  | 8.3235 |  8.4466 | 8.3802 | 8.6448 | 8.4466 |
+      | NFLX | 5.629  |  6.1461 | 6.6306 | 7.6443 | 8.5449 |
+      | UBER | 1.2125 | -0.0528 | 1.6319 | 3.1838 | 4.3141 |
     block: Altman Emerging Market Score
   get_unlevered_beta--harris-pringle:
     argument: 'method="harris_pringle"'
+    output: |
+      |      |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|-------:|-------:|-------:|
+      | F    | 0.4549 | 0.3568 | 0.3472 | 0.2288 | 0.1996 |
+      | GM   | 0.5557 | 0.4029 | 0.393  | 0.2824 | 0.3221 |
+      | TSLA | 1.94   | 1.7172 | 2.223  | 2.3568 | 2.2226 |
     block: Harris-Pringle Unlevered Beta
   get_unlevered_beta--miles-ezzell:
     argument: 'method="miles_ezzell"'
+    output: |
+      |      |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|-------:|-------:|-------:|
+      | F    | 0.4549 | 0.3568 | 0.3472 | 0.229  | 0.1996 |
+      | GM   | 0.5563 | 0.4032 | 0.3931 | 0.2828 | 0.3222 |
+      | TSLA | 1.9401 | 1.7173 | 2.223  | 2.3569 | 2.2228 |
     block: Miles-Ezzell Unlevered Beta
   get_implied_cost_of_capital--gebhardt-lee-swaminathan:
     argument: 'method="gebhardt_lee_swaminathan"'
+    output: |
+      |      |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|-------:|-------:|-------:|
+      | KO   |    nan |    nan | 0.0921 | 0.0809 | 0.1025 |
+      | MDLZ |    nan |    nan | 0.0644 | 0.073  | 0.0599 |
+      | PEP  |    nan |    nan | 0.0993 | 0.1016 | 0.0729 |
     block: Gebhardt-Lee-Swaminathan Model
   get_implied_cost_of_capital--claus-thomas:
     argument: 'method="claus_thomas"'
+    output: |
+      |      |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|-------:|-------:|-------:|
+      | KO   | 0.0419 | 0.0585 | 0.0652 | 0.071  | 0.0639 |
+      | MDLZ | 0.0344 | 0.0527 | 0.0497 | 0.0653 | 0.0802 |
+      | PEP  | 0.0357 | 0.0514 | 0.0566 | 0.0669 | 0.0694 |
     block: Claus-Thomas Model
   get_implied_cost_of_capital--ohlson-juettner-nauroth:
     argument: 'method="ohlson_juettner_nauroth"'
+    output: |
+      |      |   2021 |   2022 |     2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|---------:|-------:|-------:|
+      | KO   | 0.07   | 0.0687 |   0.0682 | 0.0976 | 0.0703 |
+      | MDLZ | 0.0758 | 0.0668 | nan      | 0.0729 | 0.0974 |
+      | PEP  | 0.0772 | 0.0734 | nan      | 0.0661 | 0.059  |
     block: Ohlson-Juettner-Nauroth Model
   get_implied_cost_of_capital--gordon:
     argument: 'method="gordon"'
+    output: |
+      |      |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|-------:|-------:|-------:|
+      | KO   | 0.0421 | 0.0423 | 0.0484 | 0.048  | 0.0479 |
+      | MDLZ | 0.0442 | 0.0487 | 0.0474 | 0.0485 | 0.0568 |
+      | PEP  | 0.0399 | 0.0418 | 0.048  | 0.0531 | 0.0584 |
     block: Gordon Growth Model
   get_implied_cost_of_capital--average:
     argument: 'method="average"'
+    output: |
+      |      |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|-------:|-------:|-------:|
+      | KO   | 0.0569 | 0.059  | 0.0681 | 0.078  | 0.0705 |
+      | MDLZ | 0.0584 | 0.0584 | 0.0538 | 0.0658 | 0.0777 |
+      | PEP  | 0.0586 | 0.0594 | 0.0679 | 0.0703 | 0.0637 |
     block: Average Implied Cost of Capital
   get_earnings_attributes--leuz:
     argument: 'method="leuz"'
+    output: |
+      |                                                |     2013 |    2014 |    2015 |    2016 |    2017 |    2018 |    2019 |    2020 |    2021 |    2022 |    2023 |    2024 |    2025 |
+      |:-----------------------------------------------|---------:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|--------:|
+      | ('AAPL', 'Operating Earnings Smoothness')      |   0.9287 |  1.1193 |  1.1361 |  1.3123 |  0.8029 |  0.7924 |  0.8087 |  0.5736 |  1.2504 |  1.1876 |  1.2432 |  1.4931 |  0.8859 |
+      | ('AAPL', 'Accruals and Cash Flow Correlation') | nan      | -0.3    |  0.7    |  0      | -0.2    | -0.3    | -0.5    | -0.9    | -0.6    | -0.5    | -0.6    | -0.6    |  0      |
+      | ('AAPL', 'Accruals Magnitude')                 |   0.09   |  0.09   |  0.09   |  0.1399 |  0.1399 |  0.1485 |  0.1399 |  0.1485 |  0.2662 |  0.2662 |  0.1285 |  0.1285 |  0.1285 |
+      | ('MSFT', 'Operating Earnings Smoothness')      |   1.6144 |  1.4797 |  1.3467 |  1.0087 |  1.6694 |  1.3916 |  1.5346 |  1.2483 |  1.2633 |  1.2022 |  1.3468 |  1.0705 |  0.7018 |
+      | ('MSFT', 'Accruals and Cash Flow Correlation') | nan      | -0.2    | -0.4    | -0.7    | -0.5    | -0.2    | -0.3    |  0.7    |  0.6    |  0.8    | -0.2    | -0.5    | -0.7    |
+      | ('MSFT', 'Accruals Magnitude')                 |   0.3056 |  0.2339 |  0.2344 |  0.2339 |  0.2344 |  0.2344 |  0.2344 |  0.2776 |  0.2844 |  0.2844 |  0.2844 |  0.3031 |  0.3053 |
     block: Leuz Earnings Management Measures
   get_accrual_quality--mcnichols:
     argument: 'method="mcnichols"'
+    output: |
+      |      |   2020 |   2021 |   2022 |   2023 |   2024 |   2025 |
+      |:-----|-------:|-------:|-------:|-------:|-------:|-------:|
+      | AAPL | 0.0279 | 0.0254 | 0.0267 | 0.0131 | 0.0124 | 0.0092 |
+      | MSFT | 0.008  | 0.0058 | 0.0133 | 0.0074 | 0.0126 | 0.0108 |
     block: McNichols Accrual Quality
   get_merton_distance_to_default--iterative:
     argument: 'method="iterative"'
+    output: |
+      |                        |        2021 |         2022 |        2023 |         2024 |        2025 |
+      |:-----------------------|------------:|-------------:|------------:|-------------:|------------:|
+      | Equity Value           | 8.37862e+10 |  4.66828e+10 | 4.92598e+10 |  3.98079e+10 | 5.22045e+10 |
+      | Equity Volatility      | 0.4163      |  0.4912      | 0.3551      |  0.3601      | 0.3313      |
+      | Default Point          | 9.3892e+10  |  9.45665e+10 | 9.945e+10   |  1.07294e+11 | 1.1133e+11  |
+      | Asset Value            | 1.76276e+11 |  1.37531e+11 | 1.44969e+11 |  1.42349e+11 | 1.59043e+11 |
+      | Asset Volatility       | 0.1569      |  0.199       | 0.1227      |  0.1182      | 0.0955      |
+      | Asset Drift            | 0.3394      | -0.2308      | 0.0257      | -0.0593      | 0.0922      |
+      | Distance to Default    | 6.0992      |  0.6229      | 3.2207      |  1.8303      | 4.6537      |
+      | Probability of Default | 0           |  0.2667      | 0.0006      |  0.0336      | 0           |
     block: Iterative Distance to Default
   get_merton_distance_to_default--naive:
     argument: 'method="naive"'
+    output: |
+      |                        |          2021 |         2022 |        2023 |         2024 |        2025 |
+      |:-----------------------|--------------:|-------------:|------------:|-------------:|------------:|
+      | Equity Value           |   8.37862e+10 |  4.66828e+10 | 4.92598e+10 |  3.98079e+10 | 5.22045e+10 |
+      | Equity Volatility      |   0.4163      |  0.4912      | 0.3551      |  0.3601      | 0.3313      |
+      | Default Point          |   9.3892e+10  |  9.45665e+10 | 9.945e+10   |  1.07294e+11 | 1.1133e+11  |
+      | Past Return            | nan           | -0.4133      | 0.2301      | -0.131       | 0.405       |
+      | Asset Value            | nan           |  1.41249e+11 | 1.4871e+11  |  1.47101e+11 | 1.63534e+11 |
+      | Asset Volatility       | nan           |  0.278       | 0.2104      |  0.1996      | 0.1962      |
+      | Distance to Default    | nan           | -0.1826      | 2.9005      |  0.8249      | 3.9264      |
+      | Probability of Default | nan           |  0.5724      | 0.0019      |  0.2047      | 0           |
     block: Naive Distance to Default
   get_merton_distance_to_default--black-cox:
     argument: 'method="black_cox"'
+    output: |
+      |                        |        2021 |        2022 |        2023 |        2024 |        2025 |
+      |:-----------------------|------------:|------------:|------------:|------------:|------------:|
+      | Equity Value           | 8.37862e+10 | 4.66828e+10 | 4.92598e+10 | 3.98079e+10 | 5.22045e+10 |
+      | Equity Volatility      | 0.4163      | 0.4912      | 0.3551      | 0.3601      | 0.3313      |
+      | Default Point          | 9.3892e+10  | 9.45665e+10 | 9.945e+10   | 1.07294e+11 | 1.1133e+11  |
+      | Asset Value            | 1.76273e+11 | 1.37643e+11 | 1.44969e+11 | 1.42359e+11 | 1.59043e+11 |
+      | Asset Volatility       | 0.1979      | 0.1675      | 0.1207      | 0.1007      | 0.1088      |
+      | Distance to Default    | 3.1593      | 2.387       | 3.3801      | 3.2055      | 3.6038      |
+      | Probability of Default | 0.0016      | 0.0179      | 0.0008      | 0.0015      | 0.0003      |
     block: Black-Cox Model
   get_merton_distance_to_default--creditgrades:
     argument: 'method="creditgrades"'
+    output: |
+      |                        |         2021 |         2022 |         2023 |         2024 |         2025 |
+      |:-----------------------|-------------:|-------------:|-------------:|-------------:|-------------:|
+      | Equity Value           |  8.37862e+10 |  4.66828e+10 |  4.92598e+10 |  3.98079e+10 |  5.22045e+10 |
+      | Equity Volatility      |  0.4163      |  0.4912      |  0.3551      |  0.3601      |  0.3313      |
+      | Default Point          |  9.3892e+10  |  9.45665e+10 |  9.945e+10   |  1.07294e+11 |  1.1133e+11  |
+      | Debt Per Share         | 34.232       | 34.6211      | 36.9292      | 39.5623      | 41.4149      |
+      | Asset Volatility       |  0.2282      |  0.1974      |  0.1412      |  0.1201      |  0.1285      |
+      | Survival Probability   |  0.9709      |  0.8761      |  0.9042      |  0.8413      |  0.9005      |
+      | Credit Spread          |  0.0148      |  0.0688      |  0.0527      |  0.0942      |  0.0552      |
+      | Probability of Default |  0.0291      |  0.1239      |  0.0958      |  0.1587      |  0.0995      |
     block: CreditGrades Model

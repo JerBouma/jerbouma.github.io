@@ -1,0 +1,1 @@
+{"charts":{"get_implied_cost_of_capital--average":{"title":"Average Implied Cost of Capital","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"KO","data":[0.0569,0.059,0.0681,0.078,0.0705]},{"name":"MDLZ","data":[0.0584,0.0584,0.0538,0.0658,0.0777]},{"name":"PEP","data":[0.0586,0.0594,0.0679,0.0703,0.0637]}],"format":"percent"}}}

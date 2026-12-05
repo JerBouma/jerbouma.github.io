@@ -1,0 +1,1 @@
+{"charts":{"get_implied_cost_of_capital--gordon":{"title":"Gordon Growth Model","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"KO","data":[0.0421,0.0423,0.0484,0.048,0.0479]},{"name":"MDLZ","data":[0.0442,0.0487,0.0474,0.0485,0.0568]},{"name":"PEP","data":[0.0399,0.0418,0.048,0.0531,0.0584]}],"format":"percent"}}}
