@@ -37,7 +37,7 @@ Every line of the fund is kept, also those that are not a security: Security is 
 
 Every fund lists its holdings largest first (with merge_share_classes, a merged issuer moves to the place of its combined weight). Cumulative Weight is the running sum of the weights from the fund's largest holding down to this one, over all of the fund's lines and before the limit, so it stays the same for a negative limit (the smallest holdings). The weight of the smallest holdings follows from it: the n smallest weigh the fund's total weight (the Cumulative Weight of its smallest holding, about 1) minus the Cumulative Weight of the holding just above them. That says, for example, how many of the smallest holdings weigh as much as the largest one.
 
-The formula is as follows, with the N lines of a fund ranked from the largest (1) to the smallest (N) and Smallest Weight_n the weight of the n smallest:
+The formula is as follows, with the N lines of a fund ranked from the largest (1) to the smallest (N) and Smallest $$\text{Weight}_{n}$$ the weight of the n smallest:
 
 $$
 \text{Cumulative Weight}_{i} = \sum_{j=1}^{i} \text{Weight}_{j}

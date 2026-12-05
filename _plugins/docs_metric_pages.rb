@@ -681,6 +681,8 @@ module DocsMetricPages
     cls = CLASSES[key]
     out = +""
     description = readable_definition_link(skip_code_opener(parts[:description]))
+    # "Also known as" is a list of names for search, set small and grey under the text
+    description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
     parameters = parameters_for(parts[:arguments])
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
@@ -805,7 +807,10 @@ module DocsMetricPages
   # the docstring's "Also known as: PE ratio, P/E ratio, ..." names, used as
   # alternate names in the structured data
   def also_known_as(desc)
-    line = desc[/\*\*Also known as:\*\*\s*(.+)/, 1].to_s
+    list = desc[/^\*\*Also known as:\*\*\s*\n\s*\n((?:- .+\n?)+)/, 1]
+    # the list form, one line per method: every method's names
+    return list.lines.flat_map { |l| l.strip.sub(/\A- [^:]+: /, "").sub(/\.\z/, "").split(/,\s*/) }.map(&:strip).reject(&:empty?) if list
+    line = desc[/\*\*Also known as:\*\*[ \t]*(.+)/, 1].to_s
     line.sub(/\.\s*\z/, "").split(/,\s*/).map(&:strip).reject(&:empty?)
   end
 
@@ -1009,6 +1014,115 @@ module DocsMetricPages
     text + "\n\nThe same function with another argument gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page."
   end
 
+  # A docstring with several named methods describes each in a block of its own
+  # (the agreed layout): a paragraph opening "The <Name> is/are ...", then "The
+  # formula for the <Name> is as follows:" with its formulas, then what its
+  # symbols stand for and how to read it. Paragraphs before the first block are
+  # the function's general introduction; "Also known as" and "See definition"
+  # close the text. Returns nil for a function with fewer than two blocks.
+  def method_blocks(desc)
+    paras = desc.split(/\n\s*\n/)
+    # the formula's lead-in starts "The formula for the <Name>" and may go on to
+    # explain its first step ("... starts from the same middle band:"); the name
+    # is the longest run of its words that an earlier paragraph opens with
+    intros = paras.each_index.filter_map do |i|
+      rest = paras[i].strip[/\AThe formula for the (.+)\z/m, 1]
+      next unless rest
+      words = rest.split
+      # a name ends in a capitalised word ("Kernel VaR", not "Kernel VaR is")
+      name = words.size.downto(1).lazy.map { |k| words[0...k].join(" ").sub(/[,:;.]\z/, "") }
+                  .select { |cand| cand.split.last.match?(/\A[^a-z]/) }
+                  .find { |cand| (0...i).any? { |j| paras[j].lstrip.match?(/\AThe #{Regexp.escape(cand)}(?![\w-])/) } }
+      [i, name] if name
+    end
+    return nil if intros.size < 2
+    starts = []
+    intros.each do |i, name|
+      floor = starts.empty? ? 0 : intros[starts.size - 1][0] + 1
+      s = (floor...i).find { |j| paras[j].lstrip.match?(/\AThe #{Regexp.escape(name)}(?![\w-])/) }
+      starts << [s || i, name]
+    end
+    tail = paras.index { |p| p.lstrip.start_with?("**Also known as:**", "**See definition:**") } || paras.size
+    blocks = starts.each_with_index.map do |(s, name), k|
+      e = k + 1 < starts.size ? starts[k + 1][0] : tail
+      { :name => name, :text => paras[s...e].join("\n\n") }
+    end
+    { :intro => paras[0...starts[0][0]], :blocks => blocks, :closing => paras[tail..] || [] }
+  end
+
+  # References of a function with method blocks start with the methods they
+  # belong to ("- paper | EVT VaR, GARCH VaR: McNeil, A.J. ..."). A page keeps
+  # the papers of its own methods, without that prefix, and the papers without
+  # one; the libraries stay on the function's own page, and on a method's page
+  # only when they name it.
+  def block_references(refs, names, all_names, main)
+    return refs if refs.to_s.empty?
+    prefix = /\A- paper \| ((?:#{all_names.map { |n| Regexp.escape(n) }.join('|')})(?:, (?:#{all_names.map { |n| Regexp.escape(n) }.join('|')}))*): /
+    lines = refs.lines.filter_map do |line|
+      if (m = line.match(prefix))
+        owners = m[1].split(", ")
+        next unless (owners & names).any?
+        line.sub(prefix, "- paper | ")
+      elsif line.start_with?("- library | ")
+        # a library that names a method ("(Price Bands)") belongs to that method's page
+        named = all_names.select { |n| line.include?(n) }
+        next line if main && (named.empty? || (named & names).any?)
+        line if (named & names).any?
+      elsif line.start_with?("- ")
+        line
+      end
+    end
+    lines.empty? ? "" : "**References:**\n\n" + lines.join
+  end
+
+  # "Also known as" of a function with method blocks is a list per method
+  # ("- Price Bands: PBands, smoothed Bollinger Bands"); a page keeps the names
+  # of its own methods, on one line like a single method's.
+  def own_aka(closing, names)
+    i = closing.index { |p| p.strip == "**Also known as:**" }
+    return closing unless i && closing[i + 1].to_s.lstrip.start_with?("- ")
+    aka = closing[i + 1].lines.filter_map do |line|
+      m = line.strip.match(/\A- (.+?): (.+)\z/)
+      m[2].sub(/\.\z/, "") if m && names.include?(m[1])
+    end
+    rest = closing[0...i] + closing[(i + 2)..]
+    aka.empty? ? rest : closing[0...i] + ["**Also known as:** #{aka.join(', ')}."] + closing[(i + 2)..]
+  end
+
+  # The function's own page: the general introduction, the blocks no other page
+  # takes (the default method) and links to the methods' own pages.
+  def block_main_parts(parts, blocks, taken, siblings)
+    own = blocks[:blocks].reject { |b| taken.include?(b[:name]) }
+    closing = own_aka(blocks[:closing], own.map { |b| b[:name] })
+    text = (blocks[:intro] + own.map { |b| b[:text] } + closing).join("\n\n")
+    unless siblings.empty?
+      links = siblings.map { |t, u| "[#{t}](#{u})" }
+      list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
+      text += "\n\nThe #{list} #{links.size > 1 ? 'each have a page' : 'has a page'} of #{links.size > 1 ? 'their' : 'its'} own."
+    end
+    all = blocks[:blocks].map { |b| b[:name] }
+    parts.merge(:description => text, :summary => own.map { |b| b[:text] }.join("\n\n"),
+                :references => block_references(parts[:references], own.map { |b| b[:name] }, all, true))
+  end
+
+  # A method's page: the function's general introduction without its "Calculate
+  # the ..." opener, the method's block, the example with its argument.
+  def block_variant_parts(parts, blocks, variant, fn_name, base)
+    block = blocks[:blocks].find { |b| b[:name] == variant["block"] }
+    intro = blocks[:intro].dup
+    intro.shift if intro.first.to_s.match?(CODE_VERB)
+    # the method first, the function's general context after it
+    closing = own_aka(blocks[:closing], [block[:name]])
+    text = ([block[:text]] + intro + closing).join("\n\n")
+    text += "\n\nIn the Finance Toolkit this is `#{fn_name}` with `#{variant['argument']}`" +
+            (base ? ", the same function as [#{base[:title]}](#{base[:url]})." : ".")
+    example = variant["example"] ? variant["example"].strip : variant_example(parts[:example], fn_name, variant["argument"], variant["drop"])
+    example += "\n\nWhich returns:\n\n#{variant['output'].strip}" if variant["output"]
+    all = blocks[:blocks].map { |b| b[:name] }
+    { :description => text, :arguments => parts[:arguments], :example => example, :summary => block[:text],
+      :references => block_references(parts[:references], [block[:name]], all, false) }
+  end
+
   def variant_example(example, fn_name, argument, drop = [])
     code = example.partition(/^Which returns:/).first.strip
     code = code.sub(/\.#{Regexp.escape(fn_name)}\(([^)]*)\)/) do
@@ -1066,7 +1180,15 @@ module DocsMetricPages
         fn_name, body = sections[base_anchor]
         parts   = parse(body)
         variant = site.data.dig("docs_variants", key, anchor)
-        if variant && variant["argument"]
+        blocks = method_blocks(parts[:description])
+        block_variants = (site.data.dig("docs_variants", key) || {}).select { |a, v| a.start_with?("#{base_anchor}--") && v["block"] }
+        if blocks && variant && variant["block"]
+          base = { :title => functions[base_anchor][:title], :url => urls[base_anchor] }
+          parts = block_variant_parts(parts, blocks, variant, fn_name, base)
+        elsif blocks && !block_variants.empty? && anchor == base_anchor
+          siblings = block_variants.keys.select { |a| urls[a] }.map { |a| [functions[a][:title], urls[a]] }
+          parts = block_main_parts(parts, blocks, block_variants.values.map { |v| v["block"] }, siblings)
+        elsif variant && variant["argument"]
           base = anchor == base_anchor ? nil : { :title => functions[base_anchor][:title], :url => urls[base_anchor] }
           parts = variant_parts(parts, variant, fn_name, base)
         elsif variant
@@ -1083,7 +1205,8 @@ module DocsMetricPages
 
         formula = parts[:description].match?(/^\s*\$\$\s*$/)
         profile = search_profile(info[:title], key, fn_name, formula)
-        description = unique_description(info[:title], description_for(parts[:description], profile[:closing]), seen_descriptions)
+        # a method's own block makes the search description, not the function's opener
+        description = unique_description(info[:title], description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
         summaries[anchor] = summary_for(parts[:description])
         page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
         # a variant's page has no MCP question of its own (the function's asks for the default)

@@ -13,6 +13,11 @@
 #   example   optional: the code example, when adding the argument to the
 #             function's own example doesn't read right
 #
+#   block     instead of match: the name of the method's block in a docstring that
+#             describes each method in a block of its own ("The formula for the
+#             <Name> is as follows:"); the function's own page then keeps the
+#             general introduction and the blocks no variant takes
+#
 # The function's own page (the anchor without "--") keeps to the default. Its
 # entry has no argument but:
 #   cut       [from, until] pairs: the lines from the one containing "from" up to
@@ -107,6 +112,94 @@ performance:
       - 'The annualized Sharpe ratio of Lo'
       - 'Where q is the number of observations in a year'
 risk:
+  get_value_at_risk--gaussian:
+    argument: 'method="gaussian"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0679 |  -0.0874 | -0.0125 |     -0.0123 |
+      | 2022 |  -0.0573 |  -0.0769 | -0.0258 |     -0.0258 |
+      | 2023 |  -0.0351 |  -0.0383 | -0.0127 |     -0.0126 |
+      | 2024 |  -0.0435 |  -0.0544 | -0.0122 |     -0.0121 |
+      | 2025 |  -0.036  |  -0.0642 | -0.0188 |     -0.0195 |
+    block: Gaussian VaR
+  get_value_at_risk--cornish-fisher:
+    argument: 'method="cornish-fisher"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0645 |  -0.0829 | -0.0131 |     -0.0129 |
+      | 2022 |  -0.0572 |  -0.0752 | -0.0255 |     -0.0255 |
+      | 2023 |  -0.0278 |  -0.0334 | -0.0127 |     -0.0127 |
+      | 2024 |  -0.0384 |  -0.044  | -0.0131 |     -0.013  |
+      | 2025 |  -0.0341 |  -0.0547 | -0.0103 |     -0.0078 |
+    block: Cornish-Fisher VaR
+  get_value_at_risk--studentt:
+    argument: 'method="studentt"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0662 |  -0.0823 | -0.012  |     -0.0119 |
+      | 2022 |  -0.0509 |  -0.0717 | -0.0256 |     -0.0257 |
+      | 2023 |  -0.0342 |  -0.0374 | -0.0126 |     -0.0126 |
+      | 2024 |  -0.0424 |  -0.0512 | -0.0114 |     -0.0113 |
+      | 2025 |  -0.0342 |  -0.0605 | -0.0141 |     -0.0142 |
+    block: Student-T VaR
+  get_value_at_risk--evt:
+    argument: 'method="evt"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0641 |  -0.0847 | -0.0135 |     -0.0131 |
+      | 2022 |  -0.0588 |  -0.0763 | -0.0268 |     -0.0267 |
+      | 2023 |  -0.032  |  -0.038  | -0.0139 |     -0.0139 |
+      | 2024 |  -0.0415 |  -0.0541 | -0.0136 |     -0.0134 |
+      | 2025 |  -0.0364 |  -0.0583 | -0.0163 |     -0.0167 |
+    block: EVT VaR
+  get_value_at_risk--kernel:
+    argument: 'method="kernel"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0692 |  -0.0863 | -0.0138 |     -0.0136 |
+      | 2022 |  -0.0592 |  -0.0797 | -0.0277 |     -0.0276 |
+      | 2023 |  -0.0335 |  -0.0395 | -0.0141 |     -0.0141 |
+      | 2024 |  -0.0443 |  -0.0556 | -0.0136 |     -0.0136 |
+      | 2025 |  -0.037  |  -0.0631 | -0.0176 |     -0.0177 |
+    block: Kernel VaR
+  get_value_at_risk--garch:
+    argument: 'method="garch"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0504 |  -0.0624 | -0.01   |     -0.0097 |
+      | 2022 |  -0.0444 |  -0.0584 | -0.0267 |     -0.0267 |
+      | 2023 |  -0.0314 |  -0.0376 | -0.0108 |     -0.0107 |
+      | 2024 |  -0.0382 |  -0.0491 | -0.0133 |     -0.0132 |
+      | 2025 |  -0.0268 |  -0.0588 | -0.011  |     -0.0109 |
+    block: GARCH VaR
+  get_value_at_risk--filtered-historic:
+    argument: 'method="filtered_historic"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0508 |  -0.0612 | -0.0092 |     -0.0092 |
+      | 2022 |  -0.0469 |  -0.0635 | -0.0277 |     -0.0272 |
+      | 2023 |  -0.0274 |  -0.0362 | -0.0122 |     -0.012  |
+      | 2024 |  -0.0376 |  -0.0476 | -0.015  |     -0.0146 |
+      | 2025 |  -0.0256 |  -0.0546 | -0.0116 |     -0.0117 |
+    block: Filtered Historical VaR
+  get_value_at_risk--expectile:
+    argument: 'method="expectile"'
+    output: |
+      |      |   BTCUSD |   ETHUSD |   ^GSPC |   Benchmark |
+      |:-----|---------:|---------:|--------:|------------:|
+      | 2021 |  -0.0468 |  -0.0584 | -0.009  |     -0.0089 |
+      | 2022 |  -0.0445 |  -0.0572 | -0.0183 |     -0.0182 |
+      | 2023 |  -0.0218 |  -0.0256 | -0.0089 |     -0.0088 |
+      | 2024 |  -0.0287 |  -0.0361 | -0.0092 |     -0.0092 |
+      | 2025 |  -0.0256 |  -0.0435 | -0.0131 |     -0.0134 |
+    block: Expectile VaR
   get_volatility:
     refs: []
     cut:
@@ -399,3 +492,27 @@ fixedincome:
 
       short_term_interest_rate.loc[:, ["Japan", "United States", "Germany"]]
       ```
+
+technicals:
+  get_bollinger_bands--price-bands:
+    argument: 'method="price_bands"'
+    output: |
+      | Date       |   Close |   Lower Band |   Middle Band |   Upper Band |
+      |:-----------|--------:|-------------:|--------------:|-------------:|
+      | 2025-12-26 | 156.5   |      154.657 |       155.975 |      157.292 |
+      | 2025-12-28 | 156.324 |      154.756 |       156.038 |      157.32  |
+      | 2025-12-29 | 156.031 |      154.835 |       156.073 |      157.311 |
+      | 2025-12-30 | 156.329 |      154.925 |       156.124 |      157.323 |
+      | 2025-12-31 | 156.852 |      154.989 |       156.171 |      157.353 |
+    block: Price Bands
+  get_bollinger_bands--envelope:
+    argument: 'method="envelope"'
+    output: |
+      | Date       |   Close |   Lower Band |   Middle Band |   Upper Band |
+      |:-----------|--------:|-------------:|--------------:|-------------:|
+      | 2025-12-26 | 156.5   |      152.075 |       155.975 |      159.874 |
+      | 2025-12-28 | 156.324 |      152.137 |       156.038 |      159.939 |
+      | 2025-12-29 | 156.031 |      152.171 |       156.073 |      159.975 |
+      | 2025-12-30 | 156.329 |      152.221 |       156.124 |      160.027 |
+      | 2025-12-31 | 156.852 |      152.267 |       156.171 |      160.075 |
+    block: Moving Average Envelope

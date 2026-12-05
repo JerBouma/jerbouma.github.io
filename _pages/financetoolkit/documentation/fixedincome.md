@@ -3903,7 +3903,7 @@ $$
 S_{k} = \exp\left(C_{k} - \frac{\sum_{j=1}^{12} C_{j}}{12}\right)
 $$
 
-where Mean_k is the mean over the months of calendar month k, so the twelve $$S_{k}$$ multiply to 1, $$S_{M}$$ is the seasonal factor of the calendar month of m, $$S_{B}$$ that of the base month, I(0) is the CPI of the base month, m the months after it, K the annually compounded zero-coupon inflation swap rate (interpolated linearly between whole years), n and r the annually compounded nominal and real zero rates of the Treasury and TIPS curves and S the seasonal factors (all 1 without seasonality). The base month is the third month before the date's month, the CPI the reference CPI of TIPS starts from on the first of the month (31 CFR 356), so the breakevens price the inflation from it on.
+where $$\text{Mean}_{k}$$ is the mean over the months of calendar month k, so the twelve $$S_{k}$$ multiply to 1, $$S_{M}$$ is the seasonal factor of the calendar month of m, $$S_{B}$$ that of the base month, I(0) is the CPI of the base month, m the months after it, K the annually compounded zero-coupon inflation swap rate (interpolated linearly between whole years), n and r the annually compounded nominal and real zero rates of the Treasury and TIPS curves and S the seasonal factors (all 1 without seasonality). The base month is the third month before the date's month, the CPI the reference CPI of TIPS starts from on the first of the month (31 CFR 356), so the breakevens price the inflation from it on.
 
 **Also known as:** forward CPI, CPI fixing curve, inflation index curve, seasonal adjustment of inflation swaps.
 

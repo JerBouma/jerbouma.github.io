@@ -1438,6 +1438,10 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_keltner_channels
       - title: Bollinger Bands
         url: /projects/financetoolkit/docs/technicals#get_bollinger_bands
+      - title: Price Bands
+        url: /projects/financetoolkit/docs/technicals#get_bollinger_bands--price-bands
+      - title: Moving Average Envelope
+        url: /projects/financetoolkit/docs/technicals#get_bollinger_bands--envelope
       - title: Donchian Channels
         url: /projects/financetoolkit/docs/technicals#get_donchian_channels
       - title: Volatility Cone
@@ -1583,6 +1587,22 @@ financetoolkit-docs-risk:
     children:
       - title: "Value at Risk (VaR)"
         url: /projects/financetoolkit/docs/risk#get_value_at_risk
+      - title: "Gaussian VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--gaussian
+      - title: "Cornish-Fisher VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--cornish-fisher
+      - title: "Student-T VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--studentt
+      - title: "EVT VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--evt
+      - title: "Kernel VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--kernel
+      - title: "GARCH VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--garch
+      - title: "Filtered Historical VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--filtered-historic
+      - title: "Expectile VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--expectile
       - title: "Conditional Value at Risk (cVaR)"
         url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk
       - title: "Entropic Value at Risk (eVaR)"

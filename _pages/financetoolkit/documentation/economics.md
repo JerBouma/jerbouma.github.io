@@ -843,7 +843,7 @@ The CFNAI is a weighted average of 85 monthly indicators of US economic activity
 
 Stock, J. H., & Watson, M. W. (1999). Forecasting Inflation. Journal of Monetary Economics, 44(2), 293-335.
 
-The formula is as follows, with Weight_i the weight and Indicator_i the standardized value of each of the 85 indicators, and CFNAI(t-1) the index of the month before:
+The formula is as follows, with $$\text{Weight}_{i}$$ the weight and $$\text{Indicator}_{i}$$ the standardized value of each of the 85 indicators, and CFNAI(t-1) the index of the month before:
 
 $$
 \text{CFNAI} = \sum_{i=1}^{85} \text{Weight}_{i} \cdot \text{Indicator}_{i}
@@ -4141,7 +4141,7 @@ Get Okun's law of a variety of countries: how many percentage points the unemplo
 
 Okun (1962) found that US unemployment rose by about a third of a point for every point output grew less than its potential. Ball, Leigh and Loungani (2017) estimate the difference version of the law, the change in the unemployment rate on the growth of real GDP, for twenty advanced economies and find it holds in every one of them, with coefficients from about -0.15 (Japan) to -0.85 (Spain) that differ with the labour market institutions of each country. The growth at which the unemployment rate is unchanged is an estimate of the potential growth of the economy.
 
-The formula is as follows, with Unemployment Change the change in the unemployment rate, bar(Unemployment Change) its average over the T periods and Error_t the residuals:
+The formula is as follows, with Unemployment Change the change in the unemployment rate, bar(Unemployment Change) its average over the T periods and $$\text{Error}_{t}$$ the residuals:
 
 $$
 \text{Unemployment Change} = \text{Intercept} + \text{Okun Coefficient} \cdot \text{Real GDP Growth} + \text{Error}
@@ -5113,7 +5113,7 @@ Initial Jobless Claims counts the number of individuals filing for unemployment 
 
 Each week is dated by the Saturday it ends, the week the claims were filed. With a monthly, quarterly or yearly period the weeks are combined into that period: by default their average, as FRED converts its weekly series, or the highest, lowest or last week of the period.
 
-The formula is as follows, with Claims_w the claims of week w of the N weeks ending in the month:
+The formula is as follows, with $$\text{Claims}_{w}$$ the claims of week w of the N weeks ending in the month:
 
 $$
 \text{Average Monthly Claims} = \frac{\sum_{w=1}^{N} \text{Claims}_{w}}{N}
@@ -5208,7 +5208,7 @@ Continued claims count the people who already receive unemployment insurance and
 
 Each week is dated by the Saturday ending the week of unemployment the claims count, as FRED dates CCSA and the Department of Labor's weekly claims report does. That week lies a week before the week the claims are filed, so the weekly news release reports the continued claims a week behind the initial claims: a release with the initial claims of the week ending November 14 gives the continued claims of the week ending November 7. With a monthly, quarterly or yearly period the weeks are combined into that period as in `get_initial_jobless_claims`: by default their average, or the highest, lowest or last week.
 
-The formula is as follows, with Claims_w the continued claims of week w of the N weeks ending in the month:
+The formula is as follows, with $$\text{Claims}_{w}$$ the continued claims of week w of the N weeks ending in the month:
 
 $$
 \text{Average Monthly Claims} = \frac{\sum_{w=1}^{N} \text{Claims}_{w}}{N}
@@ -9523,7 +9523,7 @@ See the data: [https://www.fhfa.gov/data/national-mortgage-database-aggregate-st
 
 **Also known as:** mortgage rate lock-in, outstanding mortgage rate distribution, share of mortgages below 3%, 4%, 5% or 6%, NMDB outstanding residential mortgage statistics.
 
-With `cumulative`, the share below X% (4, 5 or 6) adds up the published buckets below it, with Share Below_3 the share below 3% and Share_k the share from k% up to (k + 1)%. The Market Rate is the average of the weekly 30-year fixed mortgage rates Rate_w surveyed in the quarter. The formula is as follows:
+With `cumulative`, the share below X% (4, 5 or 6) adds up the published buckets below it, with Share Below_3 the share below 3% and $$\text{Share}_{k}$$ the share from k% up to (k + 1)%. The Market Rate is the average of the weekly 30-year fixed mortgage rates $$\text{Rate}_{w}$$ surveyed in the quarter. The formula is as follows:
 
 $$
 \text{Share Below}_{X} = \text{Share Below}_{3} + \sum_{k=3}^{X - 1} \text{Share}_{k}

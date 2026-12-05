@@ -2639,7 +2639,7 @@ Calculate the Volume Profile (Volume by Price) between the start and end date: h
 
 The Volume Profile is not a series over time but a histogram: it divides the range of the closes between the start and end date into price bins of equal width and adds up the volume traded at a close in each bin, split into the volume of up closes and that of down closes.
 
-The closes are split into `bins` bins between the lowest and highest close, with edges Bin Edge_k for k from 0 to `bins`. Per bin, the Up Volume sums the volume of the periods whose close lies in the bin and rose (Close > Close(t-1)), the Down Volume that of the periods whose close lies in the bin and fell (Close < Close(t-1)), and the Total Volume that of all periods whose close lies in the bin.
+The closes are split into `bins` bins between the lowest and highest close, with edges Bin $$\text{Edge}_{k}$$ for k from 0 to `bins`. Per bin, the Up Volume sums the volume of the periods whose close lies in the bin and rose (Close > Close(t-1)), the Down Volume that of the periods whose close lies in the bin and fell (Close < Close(t-1)), and the Total Volume that of all periods whose close lies in the bin.
 
 The formula is as follows:
 
@@ -4682,7 +4682,7 @@ A profit-taking barrier lies `profit_taking` daily volatilities above the price,
 
 With a `side`, such as the crossovers of `get_signals`, the labels are meta-labels: the returns are those of the bet (multiplied by the side) and the label is 1 when the bet made money and 0 when it did not. A second model trained on them learns when to act on the first model's signals and how much to bet, rather than which side to take.
 
-$$\sigma_{t}$$ is the EWM standard deviation of the returns with `span` up to t, and Side_t is the `side` (1 without a `side`). $$k_{B}$$ is the first k from 1 to `horizon` with $$R_{t , k}$$ > Upper_t or $$R_{t , k}$$ < Lower_t, else `horizon`. The Label is 1 at the upper barrier, -1 at the lower barrier and $$\operatorname{sign} (R_{t , k_{B}})$$ at the vertical barrier; with a `side` it is 1 when $$R_{t , k_{B}} > 0$$, else 0.
+$$\sigma_{t}$$ is the EWM standard deviation of the returns with `span` up to t, and $$\text{Side}_{t}$$ is the `side` (1 without a `side`). $$k_{B}$$ is the first k from 1 to `horizon` with $$R_{t , k} > \text{Upper}_{t}$$ or $$R_{t , k} < \text{Lower}_{t}$$, else `horizon`. The Label is 1 at the upper barrier, -1 at the lower barrier and $$\operatorname{sign} (R_{t , k_{B}})$$ at the vertical barrier; with a `side` it is 1 when $$R_{t , k_{B}} > 0$$, else 0.
 
 The formula is as follows:
 
@@ -5160,7 +5160,7 @@ Calculate the concurrency and the average uniqueness of labels: how many labels 
 
 Labels that span several periods overlap: the triple-barrier labels of two consecutive days share most of their prices, so they are not independent observations. The concurrency of a date is the number of labels whose span includes it, and the average uniqueness of a label is the mean of one over the concurrency across its span: 1 for a label that overlaps no other and 1/10 for a label sharing its whole span with nine others. López de Prado uses it to weigh the labels, to bootstrap them in proportion to their uniqueness (sequential bootstrap) and to set the number of samples a bagging classifier draws.
 
-Open_{i,t} is 1 when label i is open on t (Start_i <= $$t \leq \text{End}_{i}$$, with $$\text{End}_{i}$$ the date `Holding Period` periods after Start_i) and 0 otherwise, the sum runs over the labels i, and the mean of $$u_{i}$$ runs over the dates from Start_i to $$\text{End}_{i}$$.
+Open_{i,t} is 1 when label i is open on t (Start_i <= t <= End_i, with $$\text{End}_{i}$$ the date `Holding Period` periods after $$\text{Start}_{i}$$) and 0 otherwise, the sum runs over the labels i, and the mean of $$u_{i}$$ runs over the dates from $$\text{Start}_{i}$$ to $$\text{End}_{i}$$.
 
 The formula is as follows:
 
@@ -5246,7 +5246,7 @@ Calculate the sample weights of labels for training a model: how much each label
 - Return attribution: the weight by return attribution. Each period's log return is shared among the labels whose span includes it, and a label's weight is the absolute sum of its shares. Labels whose spans saw large moves, and that share them with few other labels, count most, while a label over a flat stretch counts little. The weights add up to the number of labels.
 - Time decay: the weight by time decay. The weights fall linearly with the cumulative average uniqueness from 1 for the newest label to `decay` for the oldest, so that older observations count less, measured in unique information rather than in dates.
 
-The return attribution sums run over the dates t with Start_i < $$t \leq \text{End}_{i}$$ and over the N labels j, with $$c_{t}$$ the concurrency. For the time `decay`, $$x_{i}$$ is the cumulative average uniqueness up to label i and X the total, and the Slope is (1 - `decay`) / X when `decay` >= 0 and 1 / ((`decay` + 1) * X) otherwise.
+The return attribution sums run over the dates t with $$\text{Start}_{i} < t \leq \text{End}_{i}$$ and over the N labels j, with $$c_{t}$$ the concurrency. For the time `decay`, $$x_{i}$$ is the cumulative average uniqueness up to label i and X the total, and the Slope is (1 - `decay`) / X when `decay` >= 0 and 1 / ((`decay` + 1) * X) otherwise.
 
 The formula is as follows:
 
@@ -5349,7 +5349,7 @@ It follows from the sides of the bets a primary model takes and, for the probabi
 - Reserve bet size: the net number of open bets (long minus short) against how many the strategy usually has open, through a mixture of two normal distributions fitted to it with the EF3M algorithm (López de Prado and Foreman, 2014). An unusually large net count gives a bet close to 1 and a usual one a small bet, keeping a reserve for stronger signals.
 - Probability bet size: every bet sized by the probability that it pays off, taken as the hit rate of the bets closed before it was placed (the share whose meta-label is 1), and the sizes averaged over the bets still open. A hit rate of 50% or less gives no bet.
 
-Long Bets_t and Short Bets_t are the bets open on t: placed on or before t and closing after t, `Holding Period` periods after they were placed. F is the mixture of two normal distributions that matches the first five moments of $$c_{t}$$ on the dates bets are placed, and the reserve bet size uses the first of its two lines for $$c_{t} \geq 0$$ and the second otherwise. For the probability bet size, p is the hit rate known when bet i is placed, N the standard normal distribution function, $$m_{i}$$ is 0 when $$p \leq 0.5$$, and $$m_{t}$$ averages $$m_{i}$$ over the bets open on t (0 without an open bet). With a `step_size`, Steps is $$m_{t}$$ / `step_size` rounded to the nearest whole number and the Discrete $$m_{t}$$ is capped at -1 and 1.
+Long $$\text{Bets}_{t}$$ and Short $$\text{Bets}_{t}$$ are the bets open on t: placed on or before t and closing after t, `Holding Period` periods after they were placed. F is the mixture of two normal distributions that matches the first five moments of $$c_{t}$$ on the dates bets are placed, and the reserve bet size uses the first of its two lines for $$c_{t} \geq 0$$ and the second otherwise. For the probability bet size, p is the hit rate known when bet i is placed, N the standard normal distribution function, $$m_{i}$$ is 0 when $$p \leq 0.5$$, and $$m_{t}$$ averages $$m_{i}$$ over the bets open on t (0 without an open bet). With a `step_size`, Steps is $$m_{t}$$ / `step_size` rounded to the nearest whole number and the Discrete $$m_{t}$$ is capped at -1 and 1.
 
 The formula is as follows:
 
@@ -8609,7 +8609,7 @@ Calculate the Know Sure Thing (KST): a weighted sum of four smoothed rates of ch
 
 The Know Sure Thing is a momentum oscillator developed by Martin Pring that combines four smoothed Rate of Change series, each calculated over a progressively longer lookback period, into a single weighted sum. Smoothing each Rate of Change with a Simple Moving Average before combining them reduces noise, while the increasing weights on the longer lookback periods give more influence to the more significant, longer-term price cycles. A signal line (a Simple Moving Average of the KST itself) is used to spot crossovers, in the same way the MACD line is compared to its signal line.
 
-ROC Window_i, SMA Window_i and Weight_i are the i-th values of `roc_windows`, `sma_windows` and `weights`.
+ROC $$\text{Window}_{i}$$, SMA $$\text{Window}_{i}$$ and $$\text{Weight}_{i}$$ are the i-th values of `roc_windows`, `sma_windows` and `weights`.
 
 The formula is as follows:
 
@@ -13219,7 +13219,7 @@ Calculate the Pivot Points: the levels of support and resistance derived from th
 
 Pivot Points are calculated from the previous period's high, low and close prices and are used to identify potential support and resistance levels for the current period. The classic (floor trader) pivots are the default; the Fibonacci, Camarilla, Woodie and DeMark pivots place the levels differently, and the central pivot range adds a zone around the pivot point whose width reflects the previous period's range.
 
-H, L, C and O are the previous period's high, low, close and open, and each method has its own lines. Fibonacci Ratio_n is 0.382, 0.618 and 1.0 and Camarilla Divisor_n is 12, 6, 4 and 2 for $$n = 1$$, 2, 3 (and 4). DeMark X takes the first case for a close below the open, the second for a close above it and the third otherwise.
+H, L, C and O are the previous period's high, low, close and open, and each method has its own lines. Fibonacci $$\text{Ratio}_{n}$$ is 0.382, 0.618 and 1.0 and Camarilla $$\text{Divisor}_{n}$$ is 12, 6, 4 and 2 for $$n = 1$$, 2, 3 (and 4). DeMark X takes the first case for a close below the open, the second for a close above it and the third otherwise.
 
 The formula is as follows:
 
@@ -14670,7 +14670,7 @@ Summarise the history of a technical indicator per ticker in a single row instea
 
 The row holds where the latest value ranks in its own history, the lowest and highest value with their dates, how many periods the indicator spent below or above a threshold, when it last crossed into that zone and how the price did afterwards. This answers questions such as "how oversold is the RSI compared with the last five years, and what happened after the previous times it fell below 30?" without the thousands of daily values behind it.
 
-Each value is ranked against its own history up to that date, so the percentile of a crossing in the past only uses the values known at that time. Count_t is the number of values up to and including date t that are at most the value on t and $$N_{t}$$ the number of values up to t, so a Rank of 1 is the lowest value so far and $$N_{t}$$ the highest. The Forward Return runs from the close of the crossing to the close n trading periods later, on the dividend and split adjusted close.
+Each value is ranked against its own history up to that date, so the percentile of a crossing in the past only uses the values known at that time. $$\text{Count}_{t}$$ is the number of values up to and including date t that are at most the value on t and $$N_{t}$$ the number of values up to t, so a Rank of 1 is the lowest value so far and $$N_{t}$$ the highest. The Forward Return runs from the close of the crossing to the close n trading periods later, on the dividend and split adjusted close.
 
 The formula is as follows:
 
@@ -17074,7 +17074,7 @@ Calculate the Squeeze Momentum (TTM Squeeze): whether the Bollinger Bands lie in
 
 The squeeze compares two volatility bands around the same simple average of the close: Bollinger Bands, which follow the standard deviation, and a Keltner Channel, which follows the average True Range. When the Bollinger Bands contract inside the Keltner Channel, volatility is unusually low and the market is "in a squeeze". Carter trades the release of the squeeze (the first period the bands leave the channel) in the direction of the momentum, LazyBear's linear regression of the close relative to the middle of its recent range and its average.
 
-The Bollinger Bands are the Middle plus and minus the Bollinger Width, and Keltner Channel m the Middle plus and minus the Keltner Width_m. The Squeeze is the number of `keltner_multipliers` m for which the Bollinger Bands lie inside Keltner Channel m. The Momentum is the end point of the least-squares line over the `window`.
+The Bollinger Bands are the Middle plus and minus the Bollinger Width, and Keltner Channel m the Middle plus and minus the Keltner $$\text{Width}_{m}$$. The Squeeze is the number of `keltner_multipliers` m for which the Bollinger Bands lie inside Keltner Channel m. The Momentum is the end point of the least-squares line over the `window`.
 
 The formula is as follows:
 
