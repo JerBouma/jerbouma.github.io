@@ -369,7 +369,7 @@ get_mean_risk_weights:
   columns: [Weight]
   sort: desc
   format: percent
-  title: Maximum Return to Gini Mean Difference Weights
+  title: Maximum Return to Mean Absolute Deviation Weights
 
 get_random_matrix_statistics:
   chart: bar

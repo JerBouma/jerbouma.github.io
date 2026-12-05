@@ -3453,6 +3453,21 @@ portfolio-optimization:
     block: Worst Realization
   get_mean_risk_weights--gini-mean-difference:
     argument: 'risk_measure="gini_mean_difference"'
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "JNJ", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.portfolio.get_mean_risk_weights(
+          risk_measure="gini_mean_difference", objective="maximum_ratio"
+      )[["Weight", "Expected Return", "Gini Mean Difference", "Gini Mean Difference Ratio"]]
+      ```
     output: |
       |           |   Weight |   Expected Return |   Gini Mean Difference |   Gini Mean Difference Ratio |
       |:----------|---------:|------------------:|-----------------------:|-----------------------------:|

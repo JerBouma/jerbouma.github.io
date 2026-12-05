@@ -6348,20 +6348,18 @@ toolkit = Toolkit(
     end_date="2025-12-31",
 )
 
-toolkit.portfolio.get_mean_risk_weights(
-    risk_measure="gini_mean_difference", objective="maximum_ratio"
-)[["Weight", "Expected Return", "Gini Mean Difference", "Gini Mean Difference Ratio"]]
+toolkit.portfolio.get_mean_risk_weights(objective="maximum_ratio")[["Weight", "Expected Return", "MAD", "MAD Ratio"]]
 ```
 
 Which returns:
 
-|           |   Weight |   Expected Return |   Gini Mean Difference |   Gini Mean Difference Ratio |
-|:----------|---------:|------------------:|-----------------------:|-----------------------------:|
-| AAPL      |   0.0562 |            0.1932 |                 0.0185 |                       0.0342 |
-| MSFT      |   0.307  |            0.2017 |                 0.0174 |                       0.0384 |
-| JNJ       |   0.1846 |            0.0987 |                 0.0112 |                       0.0231 |
-| XOM       |   0.4521 |            0.2911 |                 0.0187 |                       0.0545 |
-| Portfolio |   1      |            0.2226 |                 0.0113 |                       0.0662 |
+|           |   Weight |   Expected Return |    MAD |   MAD Ratio |
+|:----------|---------:|------------------:|-------:|------------:|
+| AAPL      |   0.0292 |            0.1932 | 0.0125 |      0.0507 |
+| MSFT      |   0.3378 |            0.2017 | 0.0118 |      0.0567 |
+| JNJ       |   0.1751 |            0.0987 | 0.0076 |      0.0338 |
+| XOM       |   0.4578 |            0.2911 | 0.0129 |      0.079  |
+| Portfolio |   1      |            0.2244 | 0.0078 |      0.0967 |
 
 ---
 
@@ -7428,7 +7426,7 @@ $$
 
 The posterior returns of the assets are the asset part of $$\mu_{a}$$. Factor views are premiums, without the risk free rate; without factor views and with the factors left out, it is the Black-Litterman Model itself.
 
-The Bayesian Black-Litterman Model of Kolm and Ritter (2017) puts the views on the factors of a factor model rather than on the assets: the prior is the factor model itself, with the historical average factor returns as the prior factor premiums, the views update those premiums, and the asset returns follow from the model. It needs factor views and no market weights.
+The Bayesian Black-Litterman Model of Kolm and Ritter (2017) puts the views on the factors of a factor model rather than on the assets: the prior is the factor model itself, with the historical average factor returns as the prior factor premiums, the views update those premiums, and the asset returns follow from the model. It takes views on the factors only, never on the assets, and needs no market weights.
 
 The formula for the Bayesian Black-Litterman Model starts from the prior factor premiums $$\mu_{f}$$, the historical average factor returns with uncertainty $$\tau \cdot \text{Sigma}_{f}$$, and the views on the factors as the rows of P with the view returns Q and the uncertainties Omega; the posterior premiums $$\text{Pi}_{\text{hat}}$$ and their uncertainty $$S_{\text{hat}}$$ are:
 
@@ -7475,7 +7473,8 @@ Without views the expected return of every asset is its average return, $$\alpha
 **Args:**
 
 - <u>views (dict[str, float] &#124; None, optional):</u> The annualized views, absolute views
-as total returns, as described above. Defaults to None, which returns the
+as total returns, as described above, for the standard and augmented models (the
+Bayesian model takes factor views only). Defaults to None, which returns the
 market implied returns.
 - <u>view_confidences (dict[str, float] &#124; None, optional):</u> The confidence per view,
 between 0 and 1. Defaults to None, which sets each view's uncertainty to the
@@ -7491,7 +7490,7 @@ period both annualized by the number of periods in a year. Defaults to
 covariance matrix. Defaults to 0.05.
 - <u>method (str, optional):</u> The model. Options are: "standard" (Black-Litterman Model, views on assets),
 "augmented" (Augmented Black-Litterman Model, views on assets and factors), "bayesian" (Bayesian
-Black-Litterman Model, views on factors of the factor model). Defaults to "standard".
+Black-Litterman Model, views on factors only, given as factor_views). Defaults to "standard".
 - <u>factor_views (dict[str, float] &#124; None, optional):</u> The annualized views on factors, a premium ({"HML":
 0.03}) or the difference of two ({"SMB-HML": 0.01}), for the augmented and Bayesian models. Defaults
 to None.
