@@ -1,0 +1,1 @@
+{"charts":{"get_cusum_test--recursive":{"title":"Recursive CUSUM Test","type":"bar","x":["BA","AIR.PA"],"series":[{"name":"CUSUM Statistic","data":[0.7086,0.3616]},{"name":"Critical Value 5%","data":[0.948,0.948]}],"format":"ratio"}}}

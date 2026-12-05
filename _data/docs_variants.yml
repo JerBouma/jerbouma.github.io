@@ -1664,81 +1664,252 @@ econometrics:
     block: Quandt-Andrews Test
   get_ramsey_reset_test--rainbow:
     argument: 'method="rainbow"'
+    output: |
+      |                                   |      0 |
+      |:----------------------------------|-------:|
+      | Rainbow F-Statistic               | 0.5975 |
+      | P-Value                           | 0.9976 |
+      | Reject Correct Specification (5%) | 0      |
     block: Rainbow Test
   get_ramsey_reset_test--harvey-collier:
     argument: 'method="harvey_collier"'
+    output: |
+      |                                   |      0 |
+      |:----------------------------------|-------:|
+      | Harvey-Collier t-Statistic        | 0.0165 |
+      | P-Value                           | 0.9868 |
+      | Reject Correct Specification (5%) | 0      |
     block: Harvey-Collier Test
   get_non_nested_test--encompassing:
     argument: 'method="encompassing"'
+    output: |
+      |                         |   Encompassing F-Statistic |   P-Value | Reject Tested Model (5%)   |
+      |:------------------------|---------------------------:|----------:|:---------------------------|
+      | Model A against Model B |                    53.3753 |         0 | True                       |
+      | Model B against Model A |                  1103.24   |         0 | True                       |
     block: Encompassing Test
   get_non_nested_test--cox:
     argument: 'method="cox"'
+    output: |
+      |                         |   Cox Statistic |   P-Value | Reject Tested Model (5%)   |
+      |:------------------------|----------------:|----------:|:---------------------------|
+      | Model A against Model B |          5.3152 |         0 | True                       |
+      | Model B against Model A |        -62.9064 |         0 | True                       |
     block: Cox Test
   get_durbin_watson_test--breusch-godfrey:
     argument: 'method="breusch_godfrey"'
+    output: |
+      |                                   |      0 |
+      |:----------------------------------|-------:|
+      | Breusch-Godfrey LM Statistic      | 1.245  |
+      | LM P-Value                        | 0.2645 |
+      | F-Statistic                       | 1.2362 |
+      | F P-Value                         | 0.2673 |
+      | Reject No Serial Correlation (5%) | 0      |
     block: Breusch-Godfrey Test
   get_heteroskedasticity_test--white:
     argument: 'method="white"'
     block: White Test
   get_heteroskedasticity_test--goldfeld-quandt:
     argument: 'method="goldfeld_quandt"'
+    output: |
+      |                              |      0 |
+      |:-----------------------------|-------:|
+      | Goldfeld-Quandt F-Statistic  | 1.4776 |
+      | P-Value                      | 0.0317 |
+      | Reject Homoskedasticity (5%) | 1      |
     block: Goldfeld-Quandt Test
   get_two_sample_t_test--mann-whitney:
     argument: 'method="mann_whitney"'
+    output: |
+      |                  |   Mann-Whitney U Statistic |   P-Value |   Median A |   Median B |
+      |:-----------------|---------------------------:|----------:|-----------:|-----------:|
+      | ('MSFT', 'ORCL') |                     780085 |    0.7335 |     0.0008 |     0.0013 |
+      | ('MSFT', 'SAP')  |                     793689 |    0.682  |     0.0008 |     0.0006 |
+      | ('ORCL', 'SAP')  |                     798896 |    0.4858 |     0.0013 |     0.0006 |
     block: Mann-Whitney U Test
   get_two_sample_t_test--wilcoxon-signed-rank:
     argument: 'method="wilcoxon_signed_rank"'
+    output: |
+      |                  |   Wilcoxon Signed-Rank Statistic |   P-Value |   Median A |   Median B |
+      |:-----------------|---------------------------------:|----------:|-----------:|-----------:|
+      | ('MSFT', 'ORCL') |                           387288 |    0.6314 |     0.0008 |     0.0013 |
+      | ('MSFT', 'SAP')  |                           394160 |    0.9554 |     0.0008 |     0.0006 |
+      | ('ORCL', 'SAP')  |                           399571 |    0.6328 |     0.0013 |     0.0006 |
     block: Wilcoxon Signed-Rank Test
   get_two_sample_t_test--kolmogorov-smirnov:
     argument: 'method="kolmogorov_smirnov"'
+    output: |
+      |                  |   Kolmogorov-Smirnov Statistic |   P-Value |   Median A |   Median B |
+      |:-----------------|-------------------------------:|----------:|-----------:|-----------:|
+      | ('MSFT', 'ORCL') |                         0.0463 |    0.1325 |     0.0008 |     0.0013 |
+      | ('MSFT', 'SAP')  |                         0.0351 |    0.4135 |     0.0008 |     0.0006 |
+      | ('ORCL', 'SAP')  |                         0.0383 |    0.3093 |     0.0013 |     0.0006 |
     block: Kolmogorov-Smirnov Test
   get_two_sample_t_test--levene:
     argument: 'method="levene"'
+    output: |
+      |                  |   Levene Statistic |   P-Value |   Standard Deviation A |   Standard Deviation B |
+      |:-----------------|-------------------:|----------:|-----------------------:|-----------------------:|
+      | ('MSFT', 'ORCL') |            26.8619 |    0      |                 0.0162 |                 0.0244 |
+      | ('MSFT', 'SAP')  |             1.4268 |    0.2324 |                 0.0162 |                 0.0166 |
+      | ('ORCL', 'SAP')  |            18.7287 |    0      |                 0.0244 |                 0.0166 |
     block: Levene Test
   get_two_sample_t_test--brown-forsythe:
     argument: 'method="brown_forsythe"'
+    output: |
+      |                  |   Brown-Forsythe Statistic |   P-Value |   Standard Deviation A |   Standard Deviation B |
+      |:-----------------|---------------------------:|----------:|-----------------------:|-----------------------:|
+      | ('MSFT', 'ORCL') |                    26.8581 |    0      |                 0.0162 |                 0.0244 |
+      | ('MSFT', 'SAP')  |                     1.4266 |    0.2324 |                 0.0162 |                 0.0166 |
+      | ('ORCL', 'SAP')  |                    18.7258 |    0      |                 0.0244 |                 0.0166 |
     block: Brown-Forsythe Test
   get_two_sample_t_test--bartlett:
     argument: 'method="bartlett"'
+    output: |
+      |                  |   Bartlett Statistic |   P-Value |   Standard Deviation A |   Standard Deviation B |
+      |:-----------------|---------------------:|----------:|-----------------------:|-----------------------:|
+      | ('MSFT', 'ORCL') |             205.855  |    0      |                 0.0162 |                 0.0244 |
+      | ('MSFT', 'SAP')  |               0.9014 |    0.3424 |                 0.0162 |                 0.0166 |
+      | ('ORCL', 'SAP')  |             180.462  |    0      |                 0.0244 |                 0.0166 |
     block: Bartlett Test
   get_spectral_density--welch:
     argument: 'method="welch"'
+    output: |
+      |   Frequency |   AAPL |   MSFT |
+      |------------:|-------:|-------:|
+      |  0          | 0.0005 | 0      |
+      |  0.00390625 | 0.0024 | 0.0011 |
+      |  0.0078125  | 0.0012 | 0.0018 |
+      |  0.0117188  | 0.0017 | 0.0009 |
+      |  0.015625   | 0.0035 | 0.0012 |
     block: Welch Method
   get_entropy--approximate:
     argument: 'method="approximate"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 1.0954 | 1.0693 | 1.093  |
+      | 2025-12-26 | 1.0866 | 1.0731 | 1.0986 |
+      | 2025-12-29 | 1.0814 | 1.0707 | 1.0954 |
+      | 2025-12-30 | 1.0805 | 1.0756 | 1.0857 |
+      | 2025-12-31 | 1.0846 | 1.0755 | 1.0819 |
     block: Approximate Entropy
   get_entropy--permutation:
     argument: 'method="permutation"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 0.9984 | 0.9911 | 0.9997 |
+      | 2025-12-26 | 0.998  | 0.9919 | 0.9995 |
+      | 2025-12-29 | 0.9982 | 0.9919 | 0.9993 |
+      | 2025-12-30 | 0.998  | 0.9921 | 0.9992 |
+      | 2025-12-31 | 0.9981 | 0.9919 | 0.9992 |
     block: Permutation Entropy
   get_entropy--spectral:
     argument: 'method="spectral"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 0.9304 | 0.9102 | 0.9039 |
+      | 2025-12-26 | 0.9308 | 0.9106 | 0.9044 |
+      | 2025-12-29 | 0.9318 | 0.9111 | 0.9031 |
+      | 2025-12-30 | 0.9318 | 0.9112 | 0.9031 |
+      | 2025-12-31 | 0.9315 | 0.9104 | 0.904  |
     block: Spectral Entropy
   get_entropy--svd:
     argument: 'method="svd"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 0.9985 | 0.9996 | 0.9961 |
+      | 2025-12-26 | 0.9985 | 0.9996 | 0.9961 |
+      | 2025-12-29 | 0.9985 | 0.9996 | 0.996  |
+      | 2025-12-30 | 0.9985 | 0.9996 | 0.996  |
+      | 2025-12-31 | 0.9985 | 0.9996 | 0.9961 |
     block: Singular Value Decomposition Entropy
   get_entropy--shannon:
     argument: 'method="shannon"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 0.9978 | 0.9963 | 0.9955 |
+      | 2025-12-26 | 0.9984 | 0.9963 | 0.9955 |
+      | 2025-12-29 | 0.9984 | 0.9971 | 0.9963 |
+      | 2025-12-30 | 0.9989 | 0.9963 | 0.9963 |
+      | 2025-12-31 | 0.9989 | 0.9963 | 0.9963 |
     block: Shannon Entropy
   get_entropy--lempel-ziv:
     argument: 'method="lempel_ziv"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 0.2262 | 0.2262 | 0.2222 |
+      | 2025-12-26 | 0.2302 | 0.2302 | 0.2262 |
+      | 2025-12-29 | 0.2302 | 0.2302 | 0.2302 |
+      | 2025-12-30 | 0.2222 | 0.2302 | 0.2302 |
+      | 2025-12-31 | 0.2341 | 0.2262 | 0.2262 |
     block: Lempel-Ziv Entropy
   get_entropy--kontoyiannis:
     argument: 'method="kontoyiannis"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 0.8674 | 0.8479 | 0.8763 |
+      | 2025-12-26 | 0.8658 | 0.8499 | 0.8748 |
+      | 2025-12-29 | 0.8708 | 0.8608 | 0.8757 |
+      | 2025-12-30 | 0.8795 | 0.8557 | 0.8747 |
+      | 2025-12-31 | 0.8736 | 0.8511 | 0.8733 |
     block: Kontoyiannis Entropy
   get_entropy--share:
     argument: 'method="share"'
+    output: |
+      | Date       |   AAPL |   MSFT |   NVDA |
+      |:-----------|-------:|-------:|-------:|
+      | 2025-12-24 | 0.9989 | 0.9989 | 0.9966 |
+      | 2025-12-26 | 0.9988 | 0.9989 | 0.9966 |
+      | 2025-12-29 | 0.9988 | 0.9989 | 0.9966 |
+      | 2025-12-30 | 0.9988 | 0.9989 | 0.9966 |
+      | 2025-12-31 | 0.9988 | 0.9989 | 0.9966 |
     block: Share Entropy
   get_long_memory_test--local-whittle:
     argument: 'method="local_whittle"'
+    output: |
+      |                |      AAPL |      MSFT |
+      |:---------------|----------:|----------:|
+      | d              |   -0.0864 |   -0.0346 |
+      | Standard Error |    0.0707 |    0.0707 |
+      | Statistic      |   -1.2225 |   -0.4897 |
+      | P-Value        |    0.2215 |    0.6244 |
+      | Hurst Exponent |    0.4136 |    0.4654 |
+      | Frequencies    |   50      |   50      |
+      | Observations   | 2513      | 2513      |
     block: Local Whittle Estimator
   get_long_memory_test--modified-rescaled-range:
     argument: 'method="modified_rescaled_range"'
+    output: |
+      |              |      AAPL |      MSFT |
+      |:-------------|----------:|----------:|
+      | Statistic    |    1.1276 |    1.1279 |
+      | P-Value      |    0.7118 |    0.7126 |
+      | Lags         |    3      |    7      |
+      | Observations | 2513      | 2513      |
     block: Modified Rescaled Range Test
   get_cointegrating_regression--fully-modified-ols:
     argument: 'method="fully_modified_ols"'
+    output: |
+      |               |   Intercept |   Slope |   Slope Standard Error |   Slope P-Value |
+      |:--------------|------------:|--------:|-----------------------:|----------------:|
+      | ('KO', 'PEP') |     36.1507 |  0.1397 |                 0.0691 |          0.0431 |
+      | ('PEP', 'KO') |    117.559  |  0.4875 |                 0.2437 |          0.0455 |
     block: Fully Modified OLS
   get_cointegrating_regression--canonical-cointegrating-regression:
     argument: 'method="canonical_cointegrating_regression"'
+    output: |
+      |               |   Intercept |   Slope |   Slope Standard Error |   Slope P-Value |
+      |:--------------|------------:|--------:|-----------------------:|----------------:|
+      | ('KO', 'PEP') |     36.1489 |  0.1397 |                 0.069  |          0.043  |
+      | ('PEP', 'KO') |    117.556  |  0.4875 |                 0.2437 |          0.0455 |
     block: Canonical Cointegrating Regression
   get_engle_granger_cointegration--phillips-ouliaris:
     argument: 'method="phillips_ouliaris"'
@@ -1754,82 +1925,298 @@ econometrics:
     block: Zivot-Andrews Test
   get_unit_root_test--dickey-fuller-gls:
     argument: 'method="dickey_fuller_gls"'
+    output: |
+      |                       |    EURUSD |    USDJPY |    GBPUSD |
+      |:----------------------|----------:|----------:|----------:|
+      | DF-GLS Statistic      |   -0.647  |    0.7844 |   -1.2019 |
+      | P-Value               |    0.4349 |    0.8823 |    0.21   |
+      | Lags Used             |    2      |    0      |    0      |
+      | Observations          | 1336      | 1351      | 1343      |
+      | Critical Value 1%     |   -2.5674 |   -2.5674 |   -2.5674 |
+      | Critical Value 5%     |   -1.9412 |   -1.9412 |   -1.9412 |
+      | Critical Value 10%    |   -1.6166 |   -1.6166 |   -1.6166 |
+      | Reject Unit Root (5%) |    0      |    0      |    0      |
     block: DF-GLS Test
   get_unit_root_test--ers-point-optimal:
     argument: 'method="ers_point_optimal"'
+    output: |
+      |                         |    EURUSD |    USDJPY |    GBPUSD |
+      |:------------------------|----------:|----------:|----------:|
+      | Point-Optimal Statistic |   26.724  |   90.574  |    8.5995 |
+      | Lags Used               |    2      |    0      |    0      |
+      | Observations            | 1339      | 1352      | 1344      |
+      | Critical Value 1%       |    1.9751 |    1.9752 |    1.9751 |
+      | Critical Value 5%       |    3.2451 |    3.2452 |    3.2451 |
+      | Critical Value 10%      |    4.4427 |    4.443  |    4.4428 |
+      | Reject Unit Root (5%)   |    0      |    0      |    0      |
     block: ERS Point Optimal Test
   get_unit_root_test--ng-perron:
     argument: 'method="ng_perron"'
+    output: |
+      |                       |    EURUSD |    USDJPY |    GBPUSD |
+      |:----------------------|----------:|----------:|----------:|
+      | MZt Statistic         |   -0.6466 |    0.7849 |   -1.1462 |
+      | MSB Statistic         |    0.7214 |    1.1732 |    0.4332 |
+      | MPT Statistic         |   25.9715 |   87.3336 |    9.2433 |
+      | MZa Critical Value 5% |   -8.1    |   -8.1    |   -8.1    |
+      | MZt Critical Value 5% |   -1.98   |   -1.98   |   -1.98   |
+      | MSB Critical Value 5% |    0.233  |    0.233  |    0.233  |
+      | MPT Critical Value 5% |    3.17   |    3.17   |    3.17   |
+      | Lags Used             |    2      |    0      |    2      |
+      | Observations          | 1339      | 1352      | 1344      |
+      | Reject Unit Root (5%) |    0      |    0      |    0      |
     block: Ng-Perron Test
   get_binary_choice_regression--probit:
     argument: 'method="probit"'
+    output: |
+      |           |   Coefficient |   Standard Error |   z-Statistic |   P-Value |
+      |:----------|--------------:|-----------------:|--------------:|----------:|
+      | Intercept |       -0.0127 |           0.0896 |       -0.1414 |    0.8876 |
+      | Benchmark |       96.9418 |          13.8148 |        7.0172 |    0      |
     block: Probit Model
   get_ols--huber:
     argument: 'method="huber"'
+    output: |
+      |           |   Coefficient |   Standard Error |   t-Statistic |   P-Value |
+      |:----------|--------------:|-----------------:|--------------:|----------:|
+      | Intercept |        0.0004 |           0.0003 |        1.1536 |    0.2487 |
+      | USO       |        0.4722 |           0.0167 |       28.2315 |    0      |
+      | Benchmark |        0.3632 |           0.0324 |       11.1972 |    0      |
     block: Huber M-Estimator
   get_ols--bisquare:
     argument: 'method="bisquare"'
+    output: |
+      |           |   Coefficient |   Standard Error |   t-Statistic |   P-Value |
+      |:----------|--------------:|-----------------:|--------------:|----------:|
+      | Intercept |        0.0004 |           0.0003 |        1.0325 |    0.3018 |
+      | USO       |        0.4724 |           0.0169 |       27.889  |    0      |
+      | Benchmark |        0.3576 |           0.0328 |       10.8876 |    0      |
     block: Tukey Bisquare M-Estimator
   get_data_snooping_test--reality-check:
     argument: 'method="reality_check"'
+    output: |
+      |                       | Reality Check   |
+      |:----------------------|:----------------|
+      | Best Strategy         | XLK             |
+      | Average Excess Return | 0.0003          |
+      | Statistic             | 0.0164          |
+      | P-Value               | 0.205           |
+      | Strategies            | 9               |
+      | Observations          | 2513            |
     block: Reality Check
   get_data_snooping_test--stepm:
     argument: 'method="stepm"'
+    output: |
+      |     |   Average Excess Return |   Statistic | Outperforms   |   Step |
+      |:----|------------------------:|------------:|:--------------|-------:|
+      | XLK |                  0.0003 |      3.0024 | True          |      1 |
+      | XLU |                  0      |     -0.1316 | False         |    nan |
+      | XLF |                  0      |     -0.1507 | False         |    nan |
+      | XLY |                  0      |     -0.2179 | False         |    nan |
+      | XLE |                 -0.0001 |     -0.2699 | False         |    nan |
+      | XLI |                  0      |     -0.325  | False         |    nan |
+      | XLB |                 -0.0001 |     -0.9878 | False         |    nan |
+      | XLV |                 -0.0002 |     -1.3047 | False         |    nan |
+      | XLP |                 -0.0003 |     -1.9205 | False         |    nan |
     block: Stepwise Multiple Testing Procedure
   get_directional_accuracy_test--anatolyev-gerko:
     argument: 'method="anatolyev_gerko"'
+    output: |
+      |                           |      QQQ |      TLT |      GLD |      USO |
+      |:--------------------------|---------:|---------:|---------:|---------:|
+      | Anatolyev-Gerko Statistic |   0.3523 |   0.3659 |   1.3365 |   0.3972 |
+      | P-Value                   |   0.3623 |   0.3572 |   0.0907 |   0.3456 |
+      | Directional Accuracy      |   0.6313 |   0.4581 |   0.5475 |   0.4637 |
+      | Observations              | 179      | 179      | 179      | 179      |
     block: Anatolyev-Gerko Test
   get_forecast_error--mae:
     argument: 'method="mae"'
+    output: |
+      |                      |    MAE |
+      |:---------------------|-------:|
+      | ('IVV', 'VOO')       | 0.0002 |
+      | ('IVV', 'Benchmark') | 0.0003 |
+      | ('VOO', 'Benchmark') | 0.0003 |
     block: Mean Absolute Error
   get_seasonal_decomposition--mstl:
     argument: 'method="mstl"'
+    output: |
+      |            |   Trend |   Seasonal |   Remainder |   Seasonally Adjusted |
+      |:-----------|--------:|-----------:|------------:|----------------------:|
+      | 2025-03-31 | 131.065 |    -0.083  |      0.0274 |               131.093 |
+      | 2025-04-30 | 131.309 |     0.3888 |     -0.0482 |               131.261 |
+      | 2025-05-31 | 131.553 |     0.3178 |     -0.1104 |               131.442 |
+      | 2025-06-30 | 131.795 |     0.3199 |     -0.2447 |               131.55  |
+      | 2025-07-31 | 132.036 |     0.5444 |     -0.2004 |               131.836 |
+      | 2025-08-31 | 132.277 |     0.3364 |     -0.1431 |               132.134 |
+      | 2025-09-30 | 132.518 |     0.2379 |      0.0146 |               132.532 |
+      | 2025-10-31 | 132.759 |     0.3069 |      0.1041 |               132.863 |
+      | 2025-11-30 | 133.001 |    -0.6749 |      0.3237 |               133.325 |
+      | 2025-12-31 | 133.245 |    -0.413  |     -0.0316 |               133.213 |
     block: Multiple Seasonal-Trend Decomposition Based on Loess
   get_seasonal_decomposition--classical:
     argument: 'method="classical"'
+    output: |
+      |            |   Trend |   Seasonal |   Remainder |   Seasonally Adjusted |
+      |:-----------|--------:|-----------:|------------:|----------------------:|
+      | 2025-03-31 | 131.041 |    -0.0526 |      0.0214 |               131.063 |
+      | 2025-04-30 | 131.293 |     0.2728 |      0.0843 |               131.377 |
+      | 2025-05-31 | 131.555 |     0.3505 |     -0.1455 |               131.41  |
+      | 2025-06-30 | 131.803 |     0.3592 |     -0.2921 |               131.511 |
+      | 2025-07-31 | nan     |     0.648  |    nan      |               131.732 |
+      | 2025-08-31 | nan     |     0.4425 |    nan      |               132.028 |
+      | 2025-09-30 | nan     |     0.4178 |    nan      |               132.352 |
+      | 2025-10-31 | nan     |     0.3873 |    nan      |               132.783 |
+      | 2025-11-30 | nan     |    -0.5926 |    nan      |               133.243 |
+      | 2025-12-31 | nan     |    -0.5672 |    nan      |               133.367 |
     block: Classical Decomposition
   get_exponential_smoothing_forecast--holt:
     argument: 'method="holt"'
+    output: |
+      |   Step |   Forecast |   Lower Bound |   Upper Bound |
+      |-------:|-----------:|--------------:|--------------:|
+      |      1 |    271.032 |       265.025 |       277.038 |
+      |      2 |    271.147 |       262.652 |       279.642 |
+      |      3 |    271.262 |       260.858 |       281.666 |
+      |      4 |    271.378 |       259.364 |       283.392 |
+      |      5 |    271.493 |       258.06  |       284.926 |
     block: Holt Linear Trend Method
   get_exponential_smoothing_forecast--damped:
     argument: 'method="damped"'
+    output: |
+      |   Step |   Forecast |   Lower Bound |   Upper Bound |
+      |-------:|-----------:|--------------:|--------------:|
+      |      1 |    270.916 |       264.906 |       276.926 |
+      |      2 |    270.916 |       262.416 |       279.416 |
+      |      3 |    270.916 |       260.505 |       281.326 |
+      |      4 |    270.916 |       258.895 |       282.937 |
+      |      5 |    270.915 |       257.475 |       284.356 |
     block: Damped Trend Method
   get_exponential_smoothing_forecast--holt-winters:
     argument: 'method="holt_winters"'
+    output: |
+      |   Step |   Forecast |   Lower Bound |   Upper Bound |
+      |-------:|-----------:|--------------:|--------------:|
+      |      1 |    271.836 |       265.833 |       277.839 |
+      |      2 |    269.902 |       261.412 |       278.392 |
+      |      3 |    268.886 |       258.487 |       279.284 |
+      |      4 |    268.199 |       256.192 |       280.207 |
+      |      5 |    265.682 |       252.256 |       279.107 |
     block: Holt-Winters Method
   get_exponential_smoothing_forecast--theta:
     argument: 'method="theta"'
+    output: |
+      |   Step |   Forecast |   Lower Bound |   Upper Bound |
+      |-------:|-----------:|--------------:|--------------:|
+      |      1 |    270.966 |       264.963 |       276.968 |
+      |      2 |    271.015 |       262.526 |       279.504 |
+      |      3 |    271.064 |       260.667 |       281.461 |
+      |      4 |    271.113 |       259.108 |       283.119 |
+      |      5 |    271.163 |       257.74  |       284.585 |
     block: Theta Method
   get_cusum_test--recursive:
     argument: 'method="recursive"'
+    output: |
+      |                       |        BA |    AIR.PA |
+      |:----------------------|----------:|----------:|
+      | CUSUM Statistic       |    0.7086 |    0.3616 |
+      | P-Value               |    0.2377 |    1      |
+      | Observations          | 1254      | 1280      |
+      | Critical Value 1%     |    1.143  |    1.143  |
+      | Critical Value 5%     |    0.948  |    0.948  |
+      | Critical Value 10%    |    0.85   |    0.85   |
+      | Reject Stability (5%) |    0      |    0      |
     block: Recursive CUSUM Test
   get_cusum_test--chu-stinchcombe-white:
     argument: 'method="chu_stinchcombe_white"'
+    output: |
+      |                       |        BA |    AIR.PA |
+      |:----------------------|----------:|----------:|
+      | CUSUM Statistic       |    1.6592 |    1.6711 |
+      | Critical Value 5%     |    2.7962 |    3.1337 |
+      | Observations          | 1254      | 1280      |
+      | Reject Stability (5%) |    0      |    0      |
     block: Chu-Stinchcombe-White Test
   get_cusum_test--cusum-of-squares:
     argument: 'method="cusum_of_squares"'
+    output: |
+      |                       |        BA |       AIR.PA |
+      |:----------------------|----------:|-------------:|
+      | CUSUM Statistic       |    1.7469 |    2.7424    |
+      | P-Value               |    0.0045 |    5.867e-07 |
+      | Observations          | 1254      | 1280         |
+      | Critical Value 1%     |    1.63   |    1.63      |
+      | Critical Value 5%     |    1.36   |    1.36      |
+      | Critical Value 10%    |    1.22   |    1.22      |
+      | Reject Stability (5%) |    1      |    1         |
     block: CUSUM of Squares Test
   get_variance_ratio_test--chow-denning:
     argument: 'method="chow_denning"'
+    output: |
+      |                        |    XLE |     XLF |    XLK |
+      |:-----------------------|-------:|--------:|-------:|
+      | Chow-Denning Statistic | 0.6243 |  0.7226 | 1.4256 |
+      | P-Value                | 0.9522 |  0.921  | 0.4877 |
+      | Horizon                | 2      | 16      | 8      |
     block: Chow-Denning Test
   get_variance_ratio_test--wright-rank:
     argument: 'method="wright_rank"'
+    output: |
+      |                     |    XLE |    XLF |     XLK |
+      |:--------------------|-------:|-------:|--------:|
+      | Variance Ratio      | 1.0335 | 1.0322 |  0.984  |
+      | Wright R1 Statistic | 1.1874 | 1.1387 | -0.5671 |
+      | P-Value             | 0.2395 | 0.263  |  0.5745 |
     block: Wright Rank Test
   get_variance_ratio_test--wright-rank-score:
     argument: 'method="wright_rank_score"'
+    output: |
+      |                     |    XLE |    XLF |     XLK |
+      |:--------------------|-------:|-------:|--------:|
+      | Variance Ratio      | 1.0229 | 1.0229 |  0.9745 |
+      | Wright R2 Statistic | 0.8106 | 0.8103 | -0.9033 |
+      | P-Value             | 0.423  | 0.4185 |  0.3745 |
     block: Wright Rank Score Test
   get_variance_ratio_test--wright-sign:
     argument: 'method="wright_sign"'
+    output: |
+      |                     |    XLE |    XLF |     XLK |
+      |:--------------------|-------:|-------:|--------:|
+      | Variance Ratio      | 1.0526 | 1.0303 |  0.992  |
+      | Wright S1 Statistic | 1.8638 | 1.0731 | -0.2824 |
+      | P-Value             | 0.0795 | 0.3015 |  0.808  |
     block: Wright Sign Test
   get_ljung_box_test--box-pierce:
     argument: 'method="box_pierce"'
+    output: |
+      |                      |     WMT |    COST |     TGT |
+      |:---------------------|--------:|--------:|--------:|
+      | Box-Pierce Statistic | 12.8624 | 11.3191 | 11.9286 |
+      | P-Value              |  0.2315 |  0.3332 |  0.2899 |
     block: Box-Pierce Test
   get_normality_test--anderson-darling:
     argument: 'method="anderson_darling"'
+    output: |
+      |                            |   ^GSPC |   BTCUSD |    TLT |
+      |:---------------------------|--------:|---------:|-------:|
+      | Anderson-Darling Statistic |  0.6091 |   0.5914 | 0.2218 |
+      | P-Value                    |  0.1083 |   0.1174 | 0.8223 |
     block: Anderson-Darling Test
   get_normality_test--lilliefors:
     argument: 'method="lilliefors"'
+    output: |
+      |                      |   ^GSPC |   BTCUSD |    TLT |
+      |:---------------------|--------:|---------:|-------:|
+      | Lilliefors Statistic |  0.1121 |   0.0809 | 0.0599 |
+      | P-Value              |  0.0625 |   0.4293 | 0.8696 |
     block: Lilliefors Test
   get_normality_test--dagostino-pearson:
     argument: 'method="dagostino_pearson"'
+    output: |
+      |                              |   ^GSPC |   BTCUSD |     TLT |
+      |:-----------------------------|--------:|---------:|--------:|
+      | D'Agostino-Pearson Statistic |  2.8308 |   1.6143 |  0.6994 |
+      | Skewness Z-Score             | -1.6711 |   1.0969 |  0.7914 |
+      | Kurtosis Z-Score             | -0.1955 |   0.6412 | -0.2703 |
+      | P-Value                      |  0.2428 |   0.4461 |  0.7049 |
     block: D'Agostino-Pearson Test

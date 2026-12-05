@@ -1,0 +1,1 @@
+{"charts":{"get_cusum_test--chu-stinchcombe-white":{"title":"Chu-Stinchcombe-White Test","type":"bar","x":["BA","AIR.PA"],"series":[{"name":"CUSUM Statistic","data":[1.6592,1.6711]},{"name":"Critical Value 5%","data":[2.7962,3.1337]}],"format":"ratio"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_normality_test--lilliefors":{"title":"Lilliefors Test","type":"bar","x":["^GSPC","BTCUSD","TLT"],"series":[{"name":"P-Value","data":[0.0625,0.4293,0.8696]},{"name":"0.05","data":[0.05,0.05,0.05],"reference":true}],"format":"ratio"}}}

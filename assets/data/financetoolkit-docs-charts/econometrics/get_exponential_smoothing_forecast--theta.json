@@ -1,0 +1,1 @@
+{"charts":{"get_exponential_smoothing_forecast--theta":{"title":"Theta Method","type":"line","x":["1","2","3","4","5"],"series":[{"name":"Forecast","data":[270.966,271.015,271.064,271.113,271.163]},{"name":"Lower Bound","data":[264.963,262.526,260.667,259.108,257.74]},{"name":"Upper Bound","data":[276.968,279.504,281.461,283.119,284.585]}],"format":"price"}}}

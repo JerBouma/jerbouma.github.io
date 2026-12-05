@@ -1279,6 +1279,12 @@ module DocsMetricPages
         URL_MAP["#{cls[:url]}##{anchor}"] = target
         old = "#{cls[:url]}/#{old_slug}"
         next if old == target
+        # a method page now lives under the old slug: it is the page, not a redirect
+        if (same = built.find { |pg, _, _| pg.url == old }&.first)
+          forward[anchor] = same.url unless anchor.include?("-")
+          URL_MAP["#{cls[:url]}##{anchor}"] = same.url
+          next
+        end
         next moved << [old, target] if moved_away
         page = built.find { |pg, _, _| pg.url == target }&.first || class_page
         page.data["redirect_from"] = Array(page.data["redirect_from"]) | [old, "#{old}/"]

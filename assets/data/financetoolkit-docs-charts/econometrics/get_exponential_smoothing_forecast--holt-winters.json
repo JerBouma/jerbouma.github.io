@@ -1,0 +1,1 @@
+{"charts":{"get_exponential_smoothing_forecast--holt-winters":{"title":"Holt-Winters Method","type":"line","x":["1","2","3","4","5"],"series":[{"name":"Forecast","data":[271.836,269.902,268.886,268.199,265.682]},{"name":"Lower Bound","data":[265.833,261.412,258.487,256.192,252.256]},{"name":"Upper Bound","data":[277.839,278.392,279.284,280.207,279.107]}],"format":"price"}}}

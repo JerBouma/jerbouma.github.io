@@ -1,0 +1,1 @@
+{"charts":{"get_exponential_smoothing_forecast--holt":{"title":"Holt Linear Trend Method","type":"line","x":["1","2","3","4","5"],"series":[{"name":"Forecast","data":[271.032,271.147,271.262,271.378,271.493]},{"name":"Lower Bound","data":[265.025,262.652,260.858,259.364,258.06]},{"name":"Upper Bound","data":[277.038,279.642,281.666,283.392,284.926]}],"format":"price"}}}
