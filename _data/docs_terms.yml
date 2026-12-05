@@ -1,0 +1,61 @@
+# Terms in the Finance Toolkit docs link to their own page the first time they
+# appear in a page's text (link_terms in _plugins/docs_metric_pages.rb).
+#
+# exclude: names too general to link, though a page carries them as its title or
+# in its "Also known as" list.
+# local: names that only mean the metric inside its own module (delta is an option
+# Greek in Options, a change elsewhere).
+# concepts: terms without a metric page of their own, linked to their concept page.
+exclude:
+  - returns
+  - return
+  - signals
+  - signal
+  - slope
+  - contribution
+  - population
+  - holdings
+  - liquidity
+  - degrees of freedom
+  - total return
+  - risk contribution
+  - risk-free rate
+  - alpha
+  - lambda
+  - rho
+  - net income
+  - operating cash flow
+  - mean reversion
+  - volatility clustering
+  - cost of carry
+  - cost of debt
+  - new high
+  - log return
+  - extreme returns
+  - estimation error
+  - long-run variance
+  - risk-adjusted performance
+local:
+  - bias
+  - percentile
+  - midpoint
+  - overlap
+  - beta
+  - delta
+  - gamma
+  - theta
+  - vega
+  - speed
+  - color
+  - charm
+  - vanna
+  - vomma
+  - zomma
+  - ultima
+  - veta
+  - turnover
+# pin: names several pages carry, linked to the one that defines them
+pin:
+  expected shortfall: /projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar
+  CVaR: /projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar
+concepts: {}

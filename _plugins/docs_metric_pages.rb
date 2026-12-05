@@ -1,3 +1,4 @@
+require "set"
 require "cgi"
 require "json"
 require "kramdown"
@@ -679,7 +680,8 @@ module DocsMetricPages
     parameters = parameters_for(parts[:arguments])
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
-    out << description << "\n\n"
+    # the text where terms link to their own pages (link_terms, once every page exists)
+    out << "<!--terms-->\n\n" << description << "\n\n<!--/terms-->\n\n"
     # Python, or the same question through the Finance Toolkit MCP: the
     # question asks for exactly what the example's first table shows, so it
     # sits between the code and "Which returns:"
@@ -1312,7 +1314,91 @@ module DocsMetricPages
       page.data["redirect_from"] = Array(page.data["redirect_from"]) | [old, "#{old}/"]
     end
     distinct_titles(built)
+    link_terms(site, built)
     rewrite_navigation(site)
+  end
+
+  # Terms in a page's text link to their own page, the first time they appear: a
+  # metric's name ("Sharpe Ratio"), its abbreviation ("VaR"), a name from its "Also
+  # known as" list of two words or more ("expected shortfall"), a function in code
+  # (`get_quick_ratio`) and the pinned names and concepts of _data/docs_terms.yml. Formulas, code
+  # other than function names, existing links, the "Also known as" line and the
+  # page's own names stay as they are. A name shared by several pages links only
+  # where one of them is in the same module, or the name is one page's title.
+  ACRONYM = /\A[A-Z0-9][A-Za-z0-9\/&'-]*[A-Z][A-Za-z0-9\/&'-]*\z/
+  PROTECTED = /\$\$.*?\$\$|`[^`\n]*`|\[[^\]\n]*\]\([^)\n]*\)(?:\{:[^}\n]*\})?|<[^>\n]+>|https?:\/\/\S+|^\*\*Also known as:\*\*.*$|^\{:[^}\n]*\}$|^#+ .*$/m
+
+  def link_terms(site, built)
+    config = site.data["docs_terms"] || {}
+    excluded = Array(config["exclude"]).map(&:downcase).to_set
+    local = Array(config["local"]).map(&:downcase).to_set
+    index = Hash.new { |h, k| h[k] = [] }      # term (downcased, acronyms as written) => [[url, key, weight]]
+    functions = Hash.new { |h, k| h[k] = [] }  # get_quick_ratio => [[url, key]]
+    add = lambda do |term, url, key, weight|
+      term = term.to_s.strip.sub(/\.\z/, "")
+      return if term.length < 3 || excluded.include?(term.downcase)
+      acronym = term.match?(ACRONYM) && term.length <= 12
+      return unless acronym || term.split.size >= 2 || weight >= 2
+      index[acronym ? term : term.downcase] << [url, key, weight]
+    end
+    built.each do |page, key, title|
+      url = page.url.sub(/\.html\z/, "")
+      plain = title.sub(/\s*\([^)]*\)\s*/, " ").strip
+      add.call(title, url, key, 3)
+      add.call(plain, url, key, 3)
+      title.scan(/\(([^)]+)\)/).flatten.each { |abbr| add.call(abbr, url, key, 2) if abbr.match?(ACRONYM) }
+      Array(page.data["docs_aka"]).each { |name| add.call(name, url, key, 1) }
+      functions[page.data["docs_function"]] << [url, key] if page.data["docs_function"] && !url.include?("--")
+    end
+    (config["pin"] || {}).merge(config["concepts"] || {}).each do |term, url|
+      index[term.match?(ACRONYM) ? term : term.downcase] = [[url, nil, 9]]
+    end
+    return if index.empty?
+    terms = index.keys.sort_by { |t| -t.length }
+    words = Regexp.union(terms.reject { |t| t.match?(ACRONYM) && t != t.downcase }.map { |t| /#{Regexp.escape(t).gsub('\\ ', '\s+')}/i })
+    acronyms = Regexp.union(terms.select { |t| t.match?(ACRONYM) && t != t.downcase })
+    pattern = /(?<![\w-])(?:(#{acronyms.source})|(#{words.source}))(?![\w-])/
+    built.each do |page, key, _|
+      own_url = page.url.sub(/\.html\z/, "")
+      own = ([page.data["title"]] + Array(page.data["docs_aka"])).map(&:downcase).to_set
+      done = Set[own_url]
+      page.content = page.content.gsub(/<!--terms-->(.*?)<!--\/terms-->/m) do
+        text = Regexp.last_match(1)
+        pieces = text.split(/(#{PROTECTED.source})/m)
+        pieces.each_with_index.map do |piece, i|
+          if i.odd?
+            name = piece[/\A`(get_\w+|collect_\w+)`\z/, 1]
+            target = name && pick_target(functions[name].map { |u, k| [u, k, 1] }, key)
+            next piece unless target && !done.include?(target)
+            done << target
+            next "[#{piece}](#{target})"
+          end
+          piece.gsub(pattern) do
+            match = Regexp.last_match(0)
+            next match if own.include?(match.downcase)
+            term = Regexp.last_match(1) ? match : match.downcase.gsub(/\s+/, " ")
+            candidates = index[term]
+            candidates = candidates.select { |_, k, _| k == key } if local.include?(term.downcase)
+            target = pick_target(candidates, key)
+            next match if target.nil? || done.include?(target)
+            done << target
+            "[#{match}](#{target})"
+          end
+        end.join
+      end
+    end
+  end
+
+  # the page a term names: the only one, one in the same module, or the one whose title it is
+  def pick_target(candidates, key)
+    urls = candidates.map(&:first).uniq
+    return nil if urls.empty?
+    return urls.first if urls.size == 1
+    same = candidates.select { |_, k, _| k == key }.map(&:first).uniq
+    return same.first if same.size == 1
+    best = candidates.max_by { |_, _, w| w }
+    top = candidates.select { |_, _, w| w == best[2] }.map(&:first).uniq
+    top.size == 1 ? top.first : nil
   end
 
   # A few names exist in two classes (Historical Data in Toolkit and
