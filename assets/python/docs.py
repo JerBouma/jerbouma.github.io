@@ -1469,11 +1469,17 @@ def _escape_pipes(text: str) -> str:
 
 
 def _linkify(text: str) -> str:
+    """Turn bare URLs into links; a URL that already is a Markdown link stays as written."""
+
     def _replace(match: re.Match) -> str:
-        url, trailing = _trim_url(match.group(0))
+        if match.group("link"):
+            link = match.group("link")
+            return link if "{:" in link else link + '{:target="_blank"}'
+        url, trailing = _trim_url(match.group("url"))
         return f'[{url}]({url}){{:target="_blank"}}{trailing}'
 
-    return _RE_URL.sub(_replace, text)
+    pattern = r"(?P<link>\[[^\]\n]*\]\(https?://[^)\s]+\)(?:\{:[^}\n]*\})?)|(?P<url>" + _RE_URL.pattern + ")"
+    return re.sub(pattern, _replace, text)
 
 
 def _underline_arg(match: re.Match) -> str:
