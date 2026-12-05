@@ -1590,7 +1590,16 @@ def _references_block(refs: list[tuple[str, str]]) -> str:
         elif relation:
             out.append(f"- paper | {relation} {_linkify(_escape_pipes(item))}")
         else:
-            out.append(f"- paper | {_linkify(_escape_pipes(item))}")
+            # a named web reference ("Wikipedia, Sharpe ratio: URL", after an optional method
+            # prefix) links its name rather than showing the bare URL
+            named = re.match(r"^(?:([^:]+): )?([^:,]{2,40}, [^:]{2,80}): (https?://\S+)$", item)
+            if named and not re.search(r"\(\d{4}\)", named.group(2)):
+                prefix, name, url = named.groups()
+                url, _ = _trim_url(url)
+                prefix = f"{_escape_pipes(prefix)}: " if prefix else ""
+                out.append(f'- paper | {prefix}[{_escape_pipes(name)}]({url}){{:target="_blank"}}')
+            else:
+                out.append(f"- paper | {_linkify(_escape_pipes(item))}")
     return "**References:**\n\n" + "\n".join(out)
 
 
