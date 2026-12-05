@@ -1,0 +1,1 @@
+{"charts":{"get_risk_parity_weights--gini-mean-difference":{"title":"Gini Mean Difference Risk Parity","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.2043,0.2371,0.3,0.2586]},{"name":"Risk Contribution","data":[0.2851,0.2799,0.1572,0.2779]}],"format":"percent","cards":false}}}

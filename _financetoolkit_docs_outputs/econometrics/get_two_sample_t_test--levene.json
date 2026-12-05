@@ -1,0 +1,1 @@
+{"index":"","columns":["Levene Statistic","P-Value","Standard Deviation A","Standard Deviation B"],"rows":[["('MSFT', 'ORCL')",26.8619,0.0,0.0162,0.0244],["('MSFT', 'SAP')",1.4268,0.2324,0.0162,0.0166],["('ORCL', 'SAP')",18.7287,0.0,0.0244,0.0166]],"total":3}

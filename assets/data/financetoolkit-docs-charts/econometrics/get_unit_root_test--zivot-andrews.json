@@ -1,0 +1,1 @@
+{"charts":{"get_unit_root_test--zivot-andrews":{"title":"Zivot-Andrews Test","type":"bar","x":["EURUSD","USDJPY","GBPUSD"],"series":[{"name":"Zivot-Andrews Statistic","data":[-3.3739,-3.8408,-4.3905]},{"name":"Critical Value 5%","data":[-4.8107,-4.8107,-4.8107]}],"format":"ratio","subtitle":"Allowing one break; below the 5% critical value, the unit root is rejected"}}}

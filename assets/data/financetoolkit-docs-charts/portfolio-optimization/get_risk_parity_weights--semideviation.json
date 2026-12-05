@@ -1,0 +1,1 @@
+{"charts":{"get_risk_parity_weights--semideviation":{"title":"Semideviation Risk Parity","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.1992,0.2386,0.3,0.2621]},{"name":"Risk Contribution","data":[0.2764,0.2813,0.1575,0.2847]}],"format":"percent","cards":false}}}

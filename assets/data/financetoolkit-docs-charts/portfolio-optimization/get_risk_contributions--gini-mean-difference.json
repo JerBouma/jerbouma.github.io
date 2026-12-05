@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--gini-mean-difference":{"title":"Gini Mean Difference Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.5476,0.3487,0.0621,0.0416]}],"format":"percent","cards":false}}}

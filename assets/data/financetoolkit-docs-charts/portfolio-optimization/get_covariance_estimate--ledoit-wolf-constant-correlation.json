@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--ledoit-wolf-constant-correlation":{"title":"Ledoit-Wolf Constant Correlation Shrinkage","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0776,0.0444,0.0072,0.0143],[0.0444,0.0661,0.0034,0.0062],[0.0072,0.0034,0.028,0.0061],[0.0143,0.0062,0.0061,0.073]],"min":0.0,"max":0.0776,"format":"decimal"}}}

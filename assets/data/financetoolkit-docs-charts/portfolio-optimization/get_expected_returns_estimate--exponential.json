@@ -1,0 +1,1 @@
+{"charts":{"get_expected_returns_estimate--exponential":{"title":"Exponentially Weighted Mean","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Exponential","data":[0.334,0.0358,0.4178,0.2201]}],"format":"percent"}}}

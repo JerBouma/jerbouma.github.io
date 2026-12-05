@@ -1,0 +1,1 @@
+{"charts":{"get_beta--vasicek":{"title":"Vasicek Beta","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"NVDA","data":[2.0145,2.1911,2.0,2.6303,1.8681]},{"name":"TSLA","data":[1.9162,1.7351,2.2038,2.3478,2.2075]},{"name":"JPM","data":[0.8513,0.8862,0.8831,0.8135,0.953]},{"name":"1","data":[1,1,1,1,1],"reference":true}],"format":"ratio"}}}

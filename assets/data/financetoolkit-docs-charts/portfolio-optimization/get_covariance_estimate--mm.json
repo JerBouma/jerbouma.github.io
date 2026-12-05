@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--mm":{"title":"MM-Estimator","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0573,0.0344,0.0059,0.0085],[0.0344,0.0498,0.0035,0.0028],[0.0059,0.0035,0.0208,0.0048],[0.0085,0.0028,0.0048,0.0636]],"min":0.0,"max":0.0636,"format":"decimal"}}}

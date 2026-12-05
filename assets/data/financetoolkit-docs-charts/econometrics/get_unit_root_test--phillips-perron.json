@@ -1,0 +1,1 @@
+{"charts":{"get_unit_root_test--phillips-perron":{"title":"Phillips-Perron Test","type":"bar","x":["EURUSD","USDJPY","GBPUSD"],"series":[{"name":"Phillips-Perron Statistic","data":[-1.9959,-1.6963,-1.8024]},{"name":"Critical Value 5%","data":[-2.8637,-2.8637,-2.8637]}],"format":"ratio","subtitle":"Below the 5% critical value, the unit root is rejected"}}}

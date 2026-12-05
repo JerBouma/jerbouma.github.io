@@ -1,0 +1,1 @@
+{"charts":{"get_long_memory_test--local-whittle":{"title":"Local Whittle Estimator","type":"bar","x":["AAPL","MSFT"],"series":[{"name":"d","data":[-0.0864,-0.0346]},{"name":"0","data":[0,0],"reference":true}],"format":"ratio"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_accrual_quality--mcnichols":{"title":"McNichols Accrual Quality","type":"line","x":["2020","2021","2022","2023","2024","2025"],"series":[{"name":"AAPL","data":[0.0279,0.0254,0.0267,0.0131,0.0124,0.0092]},{"name":"MSFT","data":[0.008,0.0058,0.0133,0.0074,0.0126,0.0108]}],"format":"decimal"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_conditional_value_at_risk--garch":{"title":"GARCH CVaR","type":"hbar","x":["COP","XOM","CVX","Benchmark"],"series":[{"name":"CVaR","data":[-0.0362,-0.025,-0.0235,-0.0139]}],"format":"percent"}}}

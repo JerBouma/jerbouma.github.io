@@ -1,0 +1,1 @@
+{"charts":{"get_codependence_matrix--kendall":{"title":"Kendall Rank Correlation","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[1.0,0.4493,0.1099,0.0908],[0.4493,1.0,0.0689,0.0243],[0.1099,0.0689,1.0,0.0982],[0.0908,0.0243,0.0982,1.0]],"format":"ratio","min":0,"max":1}}}

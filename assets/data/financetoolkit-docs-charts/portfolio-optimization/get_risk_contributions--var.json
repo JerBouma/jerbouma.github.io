@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--var":{"title":"Value at Risk Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.265,0.8181,-0.0569,-0.0262]}],"format":"percent","cards":false}}}

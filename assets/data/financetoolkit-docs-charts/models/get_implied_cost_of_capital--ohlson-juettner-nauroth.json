@@ -1,0 +1,1 @@
+{"charts":{"get_implied_cost_of_capital--ohlson-juettner-nauroth":{"title":"Ohlson-Juettner-Nauroth Model","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"KO","data":[0.07,0.0687,0.0682,0.0976,0.0703]},{"name":"MDLZ","data":[0.0758,0.0668,null,0.0729,0.0974]},{"name":"PEP","data":[0.0772,0.0734,null,0.0661,0.059]}],"format":"percent"}}}

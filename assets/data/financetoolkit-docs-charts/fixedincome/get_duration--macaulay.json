@@ -1,0 +1,1 @@
+{"charts":{"get_duration--macaulay":{"title":"Macaulay Duration","type":"bar","x":["2028-10-31","2029-10-31","2031-10-31","2033-10-31","2036-08-15","2046-11-15","2056-08-15"],"series":[{"name":"Macaulay's Duration","data":[1.9195,2.8376,4.4973,6.0064,7.8771,13.9919,15.2706]}],"format":"number","subtitle":"In years, per bond by maturity","cards":false}}}

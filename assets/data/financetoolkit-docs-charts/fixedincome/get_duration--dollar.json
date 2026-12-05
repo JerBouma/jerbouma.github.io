@@ -1,0 +1,1 @@
+{"charts":{"get_duration--dollar":{"title":"Dollar Duration","type":"bar","x":["2028-10-31","2029-10-31","2031-10-31","2033-10-31","2036-08-15","2046-11-15","2056-08-15"],"series":[{"name":"Dollar Duration","data":[1.8847,2.7451,4.4294,5.9349,7.6505,9.7298,14.7715]}],"format":"amount","subtitle":"Per bond by maturity","cards":false}}}

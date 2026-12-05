@@ -1,0 +1,1 @@
+{"charts":{"get_variance_ratio_test--chow-denning":{"title":"Chow-Denning Test","type":"bar","x":["XLE","XLF","XLK"],"series":[{"name":"P-Value","data":[0.9522,0.921,0.4877]},{"name":"0.05","data":[0.05,0.05,0.05],"reference":true}],"format":"ratio","subtitle":"Below the dashed line at 0.05 the random walk is rejected at the 5% level","cards":false}}}

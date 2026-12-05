@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--tail-gini":{"title":"Tail Gini Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.5314,0.3361,0.0685,0.064]}],"format":"percent","cards":false}}}

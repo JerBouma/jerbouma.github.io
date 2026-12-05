@@ -1,0 +1,1 @@
+{"charts":{"get_mean_risk_weights--ulcer-index":{"title":"Mean-Ulcer Index Optimization","type":"hbar","x":["XOM","MSFT","JNJ","AAPL"],"series":[{"name":"Weight","data":[0.3991,0.3273,0.1378,0.1358]}],"format":"percent"}}}

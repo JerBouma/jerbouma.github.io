@@ -1,0 +1,1 @@
+{"charts":{"get_natural_rate_of_interest--laubach-williams":{"title":"Laubach-Williams Natural Rate","type":"line","x":["2025Q1","2025Q2","2025Q3","2025Q4","2026Q1","2026Q2"],"series":[{"name":"United States","data":[0.0136,0.0152,0.0159,0.0142,0.0162,0.0159]},{"name":"0","data":[0,0,0,0,0,0],"reference":true}],"format":"percent"}}}

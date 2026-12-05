@@ -1,0 +1,1 @@
+{"charts":{"get_implied_cost_of_capital--claus-thomas":{"title":"Claus-Thomas Model","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"KO","data":[0.0419,0.0585,0.0652,0.071,0.0639]},{"name":"MDLZ","data":[0.0344,0.0527,0.0497,0.0653,0.0802]},{"name":"PEP","data":[0.0357,0.0514,0.0566,0.0669,0.0694]}],"format":"percent"}}}

@@ -27,29 +27,507 @@ pip install financetoolkit -U
 ## get_risk_contributions
 Calculate how much each asset contributes to the risk of a portfolio.
 
-The risk is measured as the volatility, expected shortfall (CVaR), semideviation, mean absolute deviation, Conditional Drawdown at Risk (CDaR) or one of the Risk module's tail, dispersion and drawdown measures. The marginal contribution is the change in the portfolio's risk from a small increase in an asset's weight; the risk contribution is the weight times that, and the contributions add up to the portfolio's risk (Euler allocation). A large position in a calm asset can contribute less risk than a small one in a volatile asset.
+The risk contribution of an asset is its weight times its marginal contribution, the change in the risk of the portfolio from a small increase in that weight. Litterman (1997) used this decomposition to find the hot spots of a portfolio, the positions that add most to its risk, and the hedges that reduce it. For a risk measure that doubles when every weight doubles, Euler's theorem makes the contributions add up to the risk of the portfolio (Tasche, 2000), so they split that risk among the assets: the Euler allocation. A large position in a calm asset can contribute less risk than a small one in a volatile asset, and an asset that tends to gain when the portfolio loses contributes a negative amount, as it hedges the rest. The percentage contribution, the risk contribution over the risk of the portfolio, compares directly with the weight: an asset whose share of the risk lies far above its share of the capital is a hot spot.
 
-- The volatility: the marginal contribution is $$(\Sigma w)_{i} / \sigma_{p}$$, with $$\Sigma$$ the annualized covariance matrix. It equals the asset's volatility times its correlation with the portfolio, $$\sigma_{i} \rho_{i,p}$$, so the risk contribution is $$w_{i} \times \sigma_{i} \times \rho_{i,p}$$ (Menchero and Davis, 2011), and both terms are shown.
-- The expected shortfall is the average loss in the periods in which the portfolio's return is at or below its Value at Risk, and the marginal contribution of an asset is its average loss in those same periods, $$- E [r_{i} \vert r_{p} \leq \text{VaR}]$$, so the contributions show which assets lose in the portfolio's worst periods. These are per period (e.g. daily), like the Finance Toolkit's historical CVaR, and not annualized.
-- The semideviation: the downside deviation of the portfolio's return below zero, $$\text{SD}^{-} = \sqrt{\sum \min (r_{p,t} , 0)^{2} / T}$$, with the marginal contribution $$\sum \min (r_{p,t} , 0) r_{i,t} / (T \text{SD}^{-})$$: an asset contributes by losing in the periods in which the portfolio loses. Per period, not annualized.
-- The mean absolute deviation of the portfolio's return, $$\sum \vert r_{p,t} - \mu_{p} \vert / T$$, with the marginal contribution $$\sum \operatorname{sign} (r_{p,t} - \mu_{p}) (r_{i,t} - \mu_{i}) / T$$. Per period, not annualized.
-- The Conditional Drawdown at Risk, the average of the worst $$\alpha$$ share of the drawdowns of the uncompounded cumulative return (the drawdowns the minimum drawdown optimization minimizes). Each drawdown is the sum of the assets' drawdowns from the portfolio's peak, so the marginal contribution of an asset is its average drawdown over the portfolio's worst drawdown periods (Goldberg and Mahmoud, 2017).
-- The other measures: the historical Value at Risk and Entropic Value at Risk, the worst return, the Gini mean difference, the Tail Gini, the first lower partial moment below zero, the square root of the fourth central moment, and the maximum and average drawdown, Drawdown at Risk, Entropic Drawdown at Risk and Ulcer Index of the uncompounded cumulative return, as the Risk module calculates them, losses positive. The marginal contribution is found by central finite differences, $$(\rho (w + h e_{i}) - \rho (w - h e_{i})) / 2 h$$ with $$h = 1 e - 7$$ (1e-4 for the entropic measures); the risk contribution is the weight times that (half of it for the kurtosis measure, whose square root of the fourth moment doubles when the weights double twice over), so the contributions add up to the measure. Per period, not annualized.
+The Volatility Contribution splits the volatility of the portfolio, the standard deviation of its returns from the covariance estimate, among the assets. Menchero and Davis (2011) showed that the marginal contribution equals the volatility of the asset times its correlation with the portfolio, so every contribution reads as exposure times volatility times correlation.
 
-**Also known as:** risk decomposition, marginal contribution to risk, risk budget, component expected shortfall, component CVaR, downside risk contribution, drawdown contribution.
+The formula for the Volatility Contribution starts from the annualized volatility $$\sigma_{p}$$ of the portfolio, with $$w_{i}$$ the weight of asset i of the N assets and Sigma the annualized covariance matrix:
+
+$$
+\sigma_{p} = \sqrt{\sum_{i=1}^{N} \sum_{j=1}^{N} w_{i} \cdot w_{j} \cdot \Sigma_{i,j}}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ is the derivative of $$\sigma_{p}$$ by the weight of asset i, which equals the volatility $$\sigma_{i}$$ of the asset times its correlation $$\rho_{i , p}$$ with the portfolio:
+
+$$
+\text{MC}_{i} = \frac{\sum_{j=1}^{N} \Sigma_{i,j} \cdot w_{j}}{\sigma_{p}}
+$$
+
+$$
+\text{MC}_{i} = \sigma_{i} \cdot \rho_{i,p}
+$$
+
+The risk contribution $$\text{RC}_{i}$$ is the weight times the marginal contribution, and the contributions add up to $$\sigma_{p}$$:
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+A percentage contribution above the weight means the asset adds more than its size to the volatility, through its own volatility, its correlation with the rest or both, and a negative correlation with the portfolio gives a negative contribution. The covariance matrix describes co-movement on average, so these contributions say little about how the assets behave in a crash, which the tail and drawdown contributions address.
+
+The Conditional Value at Risk Contribution splits the expected shortfall (CVaR) of the portfolio, the average loss in its worst periods, among the assets. The expected shortfall doubles when the weights double, and its derivative by the weight of an asset is the average loss of that asset in the worst periods of the portfolio (Tasche, 2000; Scaillet, 2004), so the contributions show which assets lose when the portfolio does.
+
+The formula for the Conditional Value at Risk Contribution starts from the returns $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+It weighs the periods by the tail probabilities $$p_{t}$$ of Rockafellar and Uryasev (2002): 1 / (alpha * T) for each of the floor(alpha * T) lowest returns of the portfolio, what is left of a total of 1 for the next one and zero for the others, with alpha the tail probability:
+
+$$
+\text{CVaR} = -\sum_{t=1}^{T} p_{t} \cdot X_{t}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ is the same average of the returns of asset i, and the risk contribution $$\text{RC}_{i}$$ the weight times it:
+
+$$
+\text{MC}_{i} = -\sum_{t=1}^{T} p_{t} \cdot r_{i,t}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the expected shortfall per period (e.g. daily), not annualized. An asset can have a modest volatility contribution and a large one here when it falls together with the rest in the worst periods. Only the tail share of the periods enters, so the contributions move more from one sample to the next than those of the volatility.
+
+The Semideviation Contribution splits the downside deviation of the portfolio below a return of zero (Sortino and Price, 1994) among the assets. Only the periods in which the portfolio loses count, and an asset contributes by losing in those periods.
+
+The formula for the Semideviation Contribution starts from the returns $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and their semideviation SD:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{SD} = \sqrt{\frac{\sum_{t=1}^{T} \min\left(X_{t}, 0\right)^{2}}{T}}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ is the derivative of SD by the weight of asset i, and the risk contribution $$\text{RC}_{i}$$ the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\sum_{t=1}^{T} \min\left(X_{t}, 0\right) \cdot r_{i,t}}{T \cdot \text{SD}}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the semideviation per period. Gains of the portfolio, however large, do not enter, so an asset that only adds upside swings contributes little.
+
+The Mean Absolute Deviation Contribution splits the mean absolute deviation of the portfolio returns from their average (Konno and Yamazaki, 1991) among the assets. An asset contributes by moving with the deviations of the portfolio from its mean.
+
+The formula for the Mean Absolute Deviation Contribution starts from the returns $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and their mean absolute deviation MAD around their average $$\mu_{p}$$:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{MAD} = \frac{\sum_{t=1}^{T} \left\lvert X_{t} - \mu_{p}\right\rvert}{T}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ weighs the deviations of asset i from its average $$\mu_{i}$$ by the sign of the deviation of the portfolio, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\sum_{t=1}^{T} \operatorname{sign}\left(X_{t} - \mu_{p}\right) \cdot (r_{i,t} - \mu_{i})}{T}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the mean absolute deviation per period. Each deviation counts in proportion to its size rather than its square, so a single extreme period weighs less than in the volatility contribution.
+
+The Conditional Drawdown at Risk Contribution splits the Conditional Drawdown at Risk (CDaR) of the portfolio, the average of its deepest drawdowns (Chekhlov, Uryasev and Zabarankin, 2005), among the assets. Every drawdown of the portfolio is the sum of the falls of the assets since the peak of the portfolio, so the marginal contribution of an asset is its average fall over the worst drawdown periods of the portfolio (Goldberg and Mahmoud, 2017).
+
+The formula for the Conditional Drawdown at Risk Contribution starts from the uncompounded cumulative returns $$C_{i , t}$$ of every asset and $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, both zero before the first period:
+
+$$
+C_{i,t} = \sum_{s=1}^{t} r_{i,s}
+$$
+
+$$
+Y_{t} = \sum_{i=1}^{N} w_{i} \cdot C_{i,t}
+$$
+
+The drawdown $$D_{t}$$ of the portfolio is its distance below its peak, with k the latest period up to t in which the portfolio stood at its highest, and $$d_{i , t}$$ is the part of asset i, its own fall since that peak:
+
+$$
+D_{t} = Y_{k} - Y_{t}
+$$
+
+$$
+d_{i,t} = C_{i,k} - C_{i,t}
+$$
+
+With the tail probabilities $$p_{t}$$ of Rockafellar and Uryasev (2002), 1 / (alpha * T) for each of the floor(alpha * T) deepest of the T drawdowns, what is left of a total of 1 for the next one and zero for the others, with alpha the tail probability, the CDaR, the marginal contribution $$\text{MC}_{i}$$ and the risk contribution $$\text{RC}_{i}$$ are:
+
+$$
+\text{CDaR} = \sum_{t=1}^{T} p_{t} \cdot D_{t}
+$$
+
+$$
+\text{MC}_{i} = \sum_{t=1}^{T} p_{t} \cdot d_{i,t}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the CDaR of the uncompounded cumulative return, per period. They show which assets drove the deepest falls of the portfolio, which matters to an investor who judges a strategy by its drawdowns; the deepest drawdowns often belong to a single episode, so they rest on few independent observations.
+
+The Value at Risk Contribution splits the historical Value at Risk of the portfolio, the loss that only the worst alpha share of the periods exceed, among the assets.
+
+The formula for the Value at Risk Contribution starts from the returns $$X_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and their alpha quantile Q(X, alpha) with the sign turned, with alpha the tail probability:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{VaR} = -Q(X, \alpha)
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of VaR(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{VaR}(w + h \cdot e_{i}) - \text{VaR}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the Value at Risk per period. The quantile rests on the returns of the one or two periods at it, so the marginal contribution of an asset is close to its loss in those periods and jumps when another period takes their place.
+
+The Entropic Value at Risk Contribution splits the Entropic Value at Risk (EVaR) of the portfolio among the assets. Ahmadi-Javid (2012) defined the EVaR as the tightest upper bound on the Value at Risk that the Chernoff inequality gives from the moment generating function of the losses; it lies between the Conditional Value at Risk and the largest loss.
+
+The formula for the Entropic Value at Risk Contribution starts from the returns $$X_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and their EVaR, with E the average over the periods, alpha the tail probability and $$z_{0}$$ the value of $$z > 0$$ at which the bound is lowest:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{EVaR} = z_{0} \cdot \ln\left(\frac{\mathbb{E}\left[\exp\left(-\frac{X_{t}}{z_{0}}\right)\right]}{\alpha}\right)
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of EVaR(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{EVaR}(w + h \cdot e_{i}) - \text{EVaR}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the EVaR per period. Every loss enters with an exponential weight, so the largest losses dominate and the contributions lean towards the assets that fell most in the worst periods.
+
+The Worst Realization Contribution splits the largest loss of the portfolio over the sample, its lowest return with the sign turned (Young, 1998), among the assets.
+
+The formula for the Worst Realization Contribution starts from the returns $$X_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the lowest of them over the periods:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{WR} = -\min\left(X_{t}\right)
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of WR(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{WR}(w + h \cdot e_{i}) - \text{WR}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the worst realization, and as it is a single period, the marginal contribution of every asset is its loss in that period: the decomposition describes one day (or month) and changes completely when another period becomes the worst.
+
+The Gini Mean Difference Contribution splits the Gini mean difference of the portfolio, the average absolute difference between its returns in two periods (Yitzhaki, 1982), among the assets. It measures the dispersion of the returns like the volatility, with absolute rather than squared differences.
+
+The formula for the Gini Mean Difference Contribution starts from the returns $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and their Gini mean difference GMD:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{GMD} = \frac{\sum_{s=1}^{T} \sum_{t=1}^{T} \left\lvert X_{s} - X_{t}\right\rvert}{T \cdot (T - 1)}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of GMD(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{GMD}(w + h \cdot e_{i}) - \text{GMD}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the Gini mean difference per period. Gains and losses count alike, so it splits the dispersion of the portfolio rather than its losses.
+
+The Tail Gini Contribution splits the Tail Gini of the portfolio among the assets. The Tail Gini of Furman, Wang and Zitikis (2017) measures the losses in the worst alpha share of the returns and, unlike the Conditional Value at Risk, also how far those losses spread out; it is a weighted sum of the Conditional Value at Risk at tail probabilities up to alpha (Cajas, 2021).
+
+The formula for the Tail Gini Contribution starts from the Conditional Value at Risk $$\text{CVaR} (\alpha_{j})$$ of the portfolio returns $$X_{t}$$, the sum of the weights $$w_{i}$$ times the returns $$r_{i , t}$$ of the N assets, at $$m = 100$$ tail probabilities $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ spaced evenly from 0.0001, weighed with the coefficients $$c_{j}$$, the middle one for every $$1 < j < m$$:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{TG} = \sum_{j=1}^{m} c_{j} \cdot \text{CVaR}(\alpha_{j})
+$$
+
+$$
+c_{1} = \frac{\alpha_{2} \cdot \alpha_{1}}{\alpha^{2}}
+$$
+
+$$
+c_{j} = \frac{(\alpha_{j+1} - \alpha_{j-1}) \cdot \alpha_{j}}{\alpha^{2}}
+$$
+
+$$
+c_{m} = \frac{\alpha_{m} - \alpha_{m-1}}{\alpha}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of TG(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{TG}(w + h \cdot e_{i}) - \text{TG}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the Tail Gini per period. The worst returns within the tail weigh more than in the Conditional Value at Risk, so the assets that fell most in the very worst periods take a larger share.
+
+The Lower Partial Moment Contribution splits the first lower partial moment of the portfolio below a return of zero, the average shortfall below zero (Bawa, 1975), among the assets.
+
+The formula for the Lower Partial Moment Contribution starts from the returns $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and their first lower partial moment LPM:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{LPM} = \frac{\sum_{t=1}^{T} \max\left(-X_{t}, 0\right)}{T}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of LPM(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{LPM}(w + h \cdot e_{i}) - \text{LPM}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the lower partial moment per period. Unlike in the semideviation, a shortfall counts in proportion to its size rather than its square.
+
+The Kurtosis Contribution splits the kurtosis measure of the portfolio, the square root of the fourth central moment of its returns, among the assets. The fourth power weighs the largest deviations from the mean far more than the variance does, so the measure reacts to fat tails.
+
+The formula for the Kurtosis Contribution starts from the returns $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, their average $$\mu_{p}$$ and the kurtosis measure K:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+K = \sqrt{\frac{\sum_{t=1}^{T} (X_{t} - \mu_{p})^{4}}{T}}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of K(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step. Doubling every weight multiplies K by four, so half of the weight times the marginal contribution gives the risk contribution $$\text{RC}_{i}$$:
+
+$$
+\text{MC}_{i} = \frac{K(w + h \cdot e_{i}) - K(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = \frac{w_{i} \cdot \text{MC}_{i}}{2}
+$$
+
+The contributions add up to the kurtosis measure per period. An asset with rare, large moves contributes more here than to the volatility.
+
+The Maximum Drawdown Contribution splits the maximum drawdown of the uncompounded cumulative return of the portfolio, its largest fall from a peak, among the assets.
+
+The formula for the Maximum Drawdown Contribution starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$ (the highest Y up to t, and at least zero) and the largest of them:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{MDD} = \max\left(D_{t}\right)
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of MDD(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{MDD}(w + h \cdot e_{i}) - \text{MDD}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the maximum drawdown and describe a single episode: the assets that drove the worst fall of the sample.
+
+The Average Drawdown Contribution splits the average drawdown of the uncompounded cumulative return of the portfolio over all periods among the assets.
+
+The formula for the Average Drawdown Contribution starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$ (the highest Y up to t, and at least zero) and their average over the T periods:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{ADD} = \frac{\sum_{t=1}^{T} D_{t}}{T}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of ADD(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{ADD}(w + h \cdot e_{i}) - \text{ADD}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the average drawdown per period. Every drawdown period counts, so long and shallow drawdowns weigh as much as short and deep ones of the same area.
+
+The Drawdown at Risk Contribution splits the Drawdown at Risk (DaR) of the portfolio, the drawdown of the uncompounded cumulative return that only the deepest alpha share of the drawdowns exceed (Chekhlov, Uryasev and Zabarankin, 2005), among the assets.
+
+The formula for the Drawdown at Risk Contribution starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$ (the highest Y up to t, and at least zero) and their 1 - alpha quantile Q(D, 1 - alpha), with alpha the tail probability:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{DaR} = Q(D, 1 - \alpha)
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of DaR(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{DaR}(w + h \cdot e_{i}) - \text{DaR}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the Drawdown at Risk. Like the Value at Risk, it rests on the one or two periods at the quantile, so the contributions jump when another period takes their place.
+
+The Entropic Drawdown at Risk Contribution splits the Entropic Drawdown at Risk (EDaR) of the portfolio, the Entropic Value at Risk of Ahmadi-Javid (2012) applied to the drawdowns of the uncompounded cumulative return, among the assets. It lies between the Conditional Drawdown at Risk and the maximum drawdown.
+
+The formula for the Entropic Drawdown at Risk Contribution starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$ (the highest Y up to t, and at least zero) and their entropic bound, with E the average over the periods, alpha the tail probability and $$z_{0}$$ the value of $$z > 0$$ at which the bound is lowest:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{EDaR} = z_{0} \cdot \ln\left(\frac{\mathbb{E}\left[\exp\left(\frac{D_{t}}{z_{0}}\right)\right]}{\alpha}\right)
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of EDaR(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{EDaR}(w + h \cdot e_{i}) - \text{EDaR}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the EDaR. The deepest drawdowns weigh exponentially more than the others, so the assets behind the worst falls take most of it.
+
+The Ulcer Index Contribution splits the Ulcer Index of the portfolio, the root mean square of the drawdowns of its uncompounded cumulative return (Martin and McCann, 1989), among the assets. Squaring the drawdowns penalizes deep and long drawdowns most.
+
+The formula for the Ulcer Index Contribution starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$ (the highest Y up to t, and at least zero) and their root mean square over the T periods:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{UI} = \sqrt{\frac{\sum_{t=1}^{T} D_{t}^{2}}{T}}
+$$
+
+The marginal contribution $$\text{MC}_{i}$$ follows from central differences of UI(w) at the weights w, with $$e_{i}$$ the vector with 1 for asset i and 0 elsewhere and h a small step, and the risk contribution $$\text{RC}_{i}$$ is the weight times it:
+
+$$
+\text{MC}_{i} = \frac{\text{UI}(w + h \cdot e_{i}) - \text{UI}(w - h \cdot e_{i})}{2 \cdot h}
+$$
+
+$$
+\text{RC}_{i} = w_{i} \cdot \text{MC}_{i}
+$$
+
+The contributions add up to the Ulcer Index per period, and the assets that fall when the portfolio stays under water longest contribute most.
+
+**Also known as:**
+
+- Volatility Contribution: risk decomposition, marginal contribution to risk, MCTR, risk budget
+- Conditional Value at Risk Contribution: component CVaR, component expected shortfall, CVaR contribution
+- Semideviation Contribution: downside risk contribution, downside deviation contribution
+- Mean Absolute Deviation Contribution: MAD contribution
+- Conditional Drawdown at Risk Contribution: CDaR contribution, drawdown contribution
+- Value at Risk Contribution: component VaR, VaR contribution
+- Entropic Value at Risk Contribution: EVaR contribution
+- Worst Realization Contribution: worst loss contribution, minimax contribution
+- Gini Mean Difference Contribution: GMD contribution
+- Tail Gini Contribution: Gini shortfall contribution
+- Lower Partial Moment Contribution: LPM contribution, shortfall contribution
+- Kurtosis Contribution: fourth moment contribution
+- Maximum Drawdown Contribution: MDD contribution
+- Average Drawdown Contribution: ADD contribution
+- Drawdown at Risk Contribution: DaR contribution
+- Entropic Drawdown at Risk Contribution: EDaR contribution
+- Ulcer Index Contribution: UI contribution, ulcer contribution
 
 **References:**
 
-- paper | Litterman, R. (1997). "Hot Spots and Hedges." The Journal of Portfolio Management, 23(5), 52-75.
-- paper | Tasche, D. (2000). "Conditional Expectations as Quantile Derivatives." Working paper, arXiv math/0104190.
-- paper | Scaillet, O. (2004). "Nonparametric Estimation and Sensitivity Analysis of Expected Shortfall." Mathematical Finance, 14(1), 115-129.
-- paper | Sortino, F. A. and Price, L. N. (1994). "Performance Measurement in a Downside Risk Framework." The Journal of Investing, 3(3), 59-64.
-- paper | Konno, H. and Yamazaki, H. (1991). "Mean-Absolute Deviation Portfolio Optimization Model and Its Applications to Tokyo Stock Market." Management Science, 37(5), 519-531.
-- paper | Goldberg, L. R. and Mahmoud, O. (2017). "Drawdown: From Practice to Theory and Back Again." Mathematics and Financial Economics, 11(3), 275-297.
-- paper | Menchero, J. and Davis, B. (2011). "Risk Contribution Is Exposure Times Volatility Times Correlation." The Journal of Portfolio Management, 37(2), 97-106.
-- library | Referenced against Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (CVaR)
+- paper | Volatility Contribution: Litterman, R. (1997). "Hot Spots and Hedges." The Journal of Portfolio Management, 23(5), 52-75.
+- paper | Volatility Contribution: Menchero, J. and Davis, B. (2011). "Risk Contribution Is Exposure Times Volatility Times Correlation." The Journal of Portfolio Management, 37(2), 97-106.
+- paper | Conditional Value at Risk Contribution: Tasche, D. (2000). "Conditional Expectations as Quantile Derivatives." Working paper, arXiv math/0104190.
+- paper | Conditional Value at Risk Contribution: Scaillet, O. (2004). "Nonparametric Estimation and Sensitivity Analysis of Expected Shortfall." Mathematical Finance, 14(1), 115-129.
+- paper | Conditional Value at Risk Contribution, Conditional Drawdown at Risk Contribution: Rockafellar, R. T. and Uryasev, S. (2002). "Conditional Value-at-Risk for General Loss Distributions." Journal of Banking & Finance, 26(7), 1443-1471.
+- paper | Semideviation Contribution: Sortino, F. A. and Price, L. N. (1994). "Performance Measurement in a Downside Risk Framework." The Journal of Investing, 3(3), 59-64.
+- paper | Mean Absolute Deviation Contribution: Konno, H. and Yamazaki, H. (1991). "Mean-Absolute Deviation Portfolio Optimization Model and Its Applications to Tokyo Stock Market." Management Science, 37(5), 519-531.
+- paper | Conditional Drawdown at Risk Contribution, Drawdown at Risk Contribution, Maximum Drawdown Contribution, Average Drawdown Contribution: Chekhlov, A., Uryasev, S. and Zabarankin, M. (2005). "Drawdown Measure in Portfolio Optimization." International Journal of Theoretical and Applied Finance, 8(1), 13-58.
+- paper | Conditional Drawdown at Risk Contribution: Goldberg, L. R. and Mahmoud, O. (2017). "Drawdown: From Practice to Theory and Back Again." Mathematics and Financial Economics, 11(3), 275-297.
+- paper | Entropic Value at Risk Contribution, Entropic Drawdown at Risk Contribution: Ahmadi-Javid, A. (2012). "Entropic Value-at-Risk: A New Coherent Risk Measure." Journal of Optimization Theory and Applications, 155(3), 1105-1123.
+- paper | Worst Realization Contribution: Young, M. R. (1998). "A Minimax Portfolio Selection Rule with Linear Programming Solution." Management Science, 44(5), 673-683.
+- paper | Gini Mean Difference Contribution: Yitzhaki, S. (1982). "Stochastic Dominance, Mean Variance, and Gini's Mean Difference." The American Economic Review, 72(1), 178-185.
+- paper | Tail Gini Contribution: Furman, E., Wang, R. and Zitikis, R. (2017). "Gini-Type Measures of Risk and Variability: Gini Shortfall, Capital Allocations, and Heavy-Tailed Risks." Journal of Banking & Finance, 83, 70-84.
+- paper | Tail Gini Contribution: Cajas, D. (2021). "OWA Portfolio Optimization: A Disciplined Convex Programming Framework." SSRN Working Paper 3988927.
+- paper | Lower Partial Moment Contribution: Bawa, V. S. (1975). "Optimal Rules for Ordering Uncertain Prospects." Journal of Financial Economics, 2(1), 95-121.
+- paper | Ulcer Index Contribution: Martin, P. G. and McCann, B. B. (1989). "The Investor's Guide to Fidelity Funds." John Wiley & Sons, New York.
+- library | Referenced against Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (Conditional Value at Risk Contribution)
 - library | Referenced against Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (other risk measures)
-- library | Shares similar logic as Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (volatility)
+- library | Shares similar logic as Riskfolio-Lib's [Risk_Contribution](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/risk.html#RiskFunctions.Risk_Contribution){:target="_blank"} (Volatility Contribution)
 
 **Args:**
 
@@ -57,14 +535,17 @@ The risk is measured as the volatility, expected shortfall (CVaR), semideviation
 free rate, and weights above one borrow the difference at it
 (cash has no risk and contributes nothing). Defaults to None, which uses the
 latest weights of the Portfolio the Toolkit came from, or equal weights.
-- <u>risk_measure (str, optional):</u> The risk measure. Options are: "volatility" (of the covariance estimate),
-"cvar" (the expected shortfall), "semideviation" (below a return of zero), "mad" (the mean absolute
-deviation), "cdar" (the Conditional Drawdown at Risk), "var" (historical Value at Risk), "evar"
-(Entropic Value at Risk), "worst_realization" (the largest loss), "gini_mean_difference" (Gini mean
-difference), "tail_gini" (Tail Gini), "lower_partial_moment" (first lower partial moment below
-zero), "kurtosis" (square root of the fourth central moment), "maximum_drawdown" (maximum drawdown),
-"average_drawdown" (average drawdown), "drawdown_at_risk" (Drawdown at Risk),
-"entropic_drawdown_at_risk" (Entropic Drawdown at Risk), "ulcer_index" (Ulcer Index). Defaults to
+- <u>risk_measure (str, optional):</u> The risk measure. Options are: "volatility" (Volatility Contribution, of
+the covariance estimate), "cvar" (Conditional Value at Risk Contribution, the expected shortfall),
+"semideviation" (Semideviation Contribution, below a return of zero), "mad" (Mean Absolute Deviation
+Contribution), "cdar" (Conditional Drawdown at Risk Contribution), "var" (Value at Risk Contribution,
+historical), "evar" (Entropic Value at Risk Contribution), "worst_realization" (Worst Realization
+Contribution, the largest loss), "gini_mean_difference" (Gini Mean Difference Contribution),
+"tail_gini" (Tail Gini Contribution), "lower_partial_moment" (Lower Partial Moment Contribution, first
+order below zero), "kurtosis" (Kurtosis Contribution, the square root of the fourth central moment),
+"maximum_drawdown" (Maximum Drawdown Contribution), "average_drawdown" (Average Drawdown
+Contribution), "drawdown_at_risk" (Drawdown at Risk Contribution), "entropic_drawdown_at_risk"
+(Entropic Drawdown at Risk Contribution), "ulcer_index" (Ulcer Index Contribution). Defaults to
 "volatility".
 - <u>alpha (float, optional):</u> The tail probability of the tail measures (the
 expected shortfall, CDaR, VaR, EVaR, Tail Gini, Drawdown at Risk and EDaR),
@@ -128,6 +609,16 @@ without weight does not shorten the sample.
 
 **Notes:**
 
+- The volatility contributions are annualized; the other measures are per period of the chosen frequency
+(e.g. daily), taken of the historical returns, with losses and drawdowns positive.
+- The contributions of the Value at Risk, Entropic Value at Risk, worst realization, Gini mean difference,
+Tail Gini, lower partial moment, kurtosis, maximum and average drawdown, Drawdown at Risk, Entropic
+Drawdown at Risk and Ulcer Index come from central finite differences with a step of 1e-7 (1e-4 for the
+entropic measures, which are found by a numerical minimization of their own). The drawdown measures are
+those of the uncompounded cumulative return (the absolute drawdowns of Riskfolio-Lib), which scale with
+the weights.
+- The semideviation and the lower partial moment stay below a return of zero: another threshold would not
+scale with the weights, and the contributions would not add up.
 - The Value at Risk and Drawdown at Risk are the Risk module's quantiles, interpolated
 between two periods, where Riskfolio-Lib takes a single period (the $$\text{⌈} \alpha T \text{⌉} - th$$ worst), so
 their contributions mix two periods and differ from Riskfolio-Lib's; the other
@@ -621,48 +1112,234 @@ Which returns:
 ## get_expected_returns_estimate
 Estimate the annualized expected return of every asset with every estimator the optimizers take, side by side.
 
-It shows how much the choice moves the input that mean-variance weights are most sensitive to.
+It shows how much the choice moves the input that mean-variance weights are most sensitive to. The expected return of an asset can only be estimated from a short and noisy history: the precision of an average return grows with the length of the history in years, not with the number of periods within them, so even decades of data leave it imprecise. An optimizer that takes such estimates at face value bets most on the assets whose averages happen to be highest in the sample. The estimators differ in how they deal with this: by weighting recent periods, by deriving the returns from a model of risk, by shrinking the averages towards a common value or by using only an ordering of the assets.
 
-- Mean: the historical average return per period times P, the number of periods in a year.
-- Geometric: the compounded average, $$(\Pi (1 + r_{t}))^{P / T} - 1$$ over the T periods.
-- Exponential: the exponentially weighted average with $$\alpha = 2$$ / (span + 1), times P.
-- Exponential Geometric: that average compounded, (1 + m)^P - 1.
-- CAPM: $$r_{f} + \beta_{i} (E [r_{m}] - r_{f})$$ with the benchmark as the market (Sharpe, 1964).
-- Bayes-Stein: the averages shrunk towards the average return of the minimum variance portfolio, $$\mu = (1 - \phi) \hat{\mu} + \phi \mu_{0} 1$$ with $$\phi = (N + 2) / ((N + 2) + T (\hat{\mu} - \mu_{0} 1)' \Sigma^{- 1} (\hat{\mu} - \mu_{0} 1))$$ and $$\Sigma = S (T - 1) / (T - N - 2)$$ (Jorion, 1986).
-- James-Stein: the averages shrunk towards their grand mean $$\bar{\mu}$$, $$\mu = (1 - \beta) \hat{\mu} + \beta \bar{\mu} 1$$ with $$\beta = (\sum \lambda_{k} - 2 \max \lambda_{k}) / (T \text{‖} \hat{\mu} - \bar{\mu} 1 \text{‖}^{2})$$ clipped to [0, 1] and $$\lambda_{k}$$ the eigenvalues of the sample covariance.
-- Bodnar-Okhrin-Parolya: $$\mu = \alpha \hat{\mu} + \beta b$$ with the grand mean as the target b and the weights $$\alpha$$ and $$\beta$$ of Bodnar, Okhrin and Parolya (2019).
-- Centroid: the returns that only an ordering of the assets implies (Almgren and Chriss, 2006), $$\mu_{i} = c_{i} \sigma_{i}$$ with $$\sigma_{i}$$ the annualized volatility and $$c_{i}$$ the expected value of the i-th largest of N standard normal draws, approximated by $$c_{j} = \Phi^{- 1} ((N + 1 - j - \alpha) / (N - 2 \alpha + 1))$$ with $$\alpha = 0.4424 - 0.1185 N^{- 0.21}$$; assets ranked together share the average c of their positions. It takes the ranking, from the highest expected return to the lowest, from anywhere: a view, or the scores of any metric of the Toolkit.
+The Historical Mean is the arithmetic average return per period, scaled to a year. It is the sample estimate of the expected return in the mean-variance analysis of Markowitz (1952), unbiased but noisy.
 
-**Also known as:** shrunk mu, shrinkage expected returns, CAGR, geometric mean return, centroid returns, ranking returns, returns from an ordering.
+The formula for the Historical Mean is as follows:
+
+$$
+\mu_{i} = \frac{P \cdot \sum_{t=1}^{T} r_{i,t}}{T}
+$$
+
+Where $$r_{i , t}$$ is the return of asset i in period t of the T periods and P the number of periods in a year (252 for daily returns). It is the expected return for a single period scaled to a year, without compounding, which is the input mean-variance analysis assumes; a few extreme periods move it as much as many ordinary ones.
+
+The Geometric Mean is the compounded average return over the history: the constant yearly return that turns the first value into the last, also called the compound annual growth rate (CAGR).
+
+The formula for the Geometric Mean is as follows:
+
+$$
+\mu_{i} = \prod_{t=1}^{T} (1 + r_{i,t})^{P/T} - 1
+$$
+
+Where $$r_{i , t}$$ is the return of asset i in period t of the T periods and P the number of periods in a year. It lies below the arithmetic average by about half the variance of the returns, so volatile assets look less attractive than with the Historical Mean; it describes the growth of wealth that was achieved rather than the expected return of a single period.
+
+The Exponentially Weighted Mean is the average return with weights that fall geometrically with the age of a period, so recent periods count most and the estimate follows changes in the trend.
+
+The formula for the Exponentially Weighted Mean starts from the smoothing factor alpha of the span n, the number of periods over which the weights spread:
+
+$$
+\alpha = \frac{2}{n + 1}
+$$
+
+It averages the returns $$r_{i , t}$$ of asset i over the T periods with weights (1 - alpha)^(T - t) and scales the average $$m_{i}$$ to a year with P, the number of periods in a year:
+
+$$
+m_{i} = \frac{\sum_{t=1}^{T} (1 - \alpha)^{T - t} \cdot r_{i,t}}{\sum_{t=1}^{T} (1 - \alpha)^{T - t}}
+$$
+
+$$
+\mu_{i} = P \cdot m_{i}
+$$
+
+A short span reacts quickly to recent returns and is noisier still than the Historical Mean; recent winners get the highest expected returns, a bet on momentum rather than an estimate that is more precise.
+
+The Exponentially Weighted Geometric Mean compounds the Exponentially Weighted Mean over a year, the yearly growth that the recent average return per period implies.
+
+The formula for the Exponentially Weighted Geometric Mean starts from the smoothing factor alpha of the span n, the number of periods over which the weights spread:
+
+$$
+\alpha = \frac{2}{n + 1}
+$$
+
+It averages the returns $$r_{i , t}$$ of asset i over the T periods with weights (1 - alpha)^(T - t) and compounds the average $$m_{i}$$ over P, the number of periods in a year:
+
+$$
+m_{i} = \frac{\sum_{t=1}^{T} (1 - \alpha)^{T - t} \cdot r_{i,t}}{\sum_{t=1}^{T} (1 - \alpha)^{T - t}}
+$$
+
+$$
+\mu_{i} = (1 + m_{i})^{P} - 1
+$$
+
+It reads as a compounded annual return weighted towards the recent past, and lies above the Exponentially Weighted Mean for a positive average, as compounding adds the returns on returns.
+
+The CAPM Expected Return is the return the Capital Asset Pricing Model of Sharpe (1964) requires of an asset for its market risk: the risk free rate plus the asset's beta times the market risk premium, with the benchmark as the market. It replaces the noisy average of each asset by one average, that of the market, and a beta, which is estimated far more precisely.
+
+The formula for the CAPM Expected Return starts from the beta of asset i, the covariance of its returns $$r_{i}$$ with the benchmark returns $$r_{m}$$ over the variance of the benchmark returns:
+
+$$
+\beta_{i} = \frac{\operatorname{cov}\left(r_{i}, r_{m}\right)}{\operatorname{var}\left(r_{m}\right)}
+$$
+
+It adds $$\beta_{i}$$ times the annualized excess return of the benchmark to the annualized risk free rate $$r_{f}$$, with P the number of periods in a year:
+
+$$
+\mu_{i} = r_{f} + \beta_{i} \cdot \left(P \cdot \operatorname{mean}\left(r_{m}\right) - r_{f}\right)
+$$
+
+Assets with the same beta get the same expected return, whatever their own history, so the estimate is as good as the model: assets with a low beta have earned more, and those with a high beta less, than it predicts.
+
+The Bayes-Stein Shrinkage pulls the average returns towards the average return of the minimum variance portfolio, by an intensity that grows as the averages differ less compared to their estimation error. Jorion (1986) derived it as a Bayesian estimator with a prior centred on that common return, which removes much of the estimation error of the averages.
+
+The formula for the Bayes-Stein Shrinkage starts from the sample covariance S (ddof=1) of the T periods of the N assets, rescaled as Jorion proposed, and the average return $$\mu_{0}$$ of the minimum variance portfolio of the averages m, with u a vector of ones:
+
+$$
+\Sigma = \frac{S \cdot (T - 1)}{T - N - 2}
+$$
+
+$$
+\mu_{0} = \frac{u' \cdot \Sigma^{-1} \cdot m}{u' \cdot \Sigma^{-1} \cdot u}
+$$
+
+The shrinkage intensity phi follows from the distance d between the averages and the common return, measured in the units of the covariance:
+
+$$
+d = m - \mu_{0} \cdot u
+$$
+
+$$
+\phi = \frac{N + 2}{(N + 2) + T \cdot d' \cdot \Sigma^{-1} \cdot d}
+$$
+
+The estimate moves every average that share of the way towards $$\mu_{0}$$, scaled to a year with P, the number of periods in a year:
+
+$$
+\mu = P \cdot ((1 - \phi) \cdot m + \phi \cdot \mu_{0} \cdot u)
+$$
+
+A phi close to 1 means the history cannot tell the assets apart, and the estimate gives them almost the same expected return; the minimum variance portfolio then becomes the natural choice.
+
+The James-Stein Shrinkage pulls every average return towards their grand mean, the average of the average returns. James and Stein (1961) showed that for three or more means, this shrinkage lowers the total squared error of the estimates compared to the averages themselves, whatever the true means are.
+
+The formula for the James-Stein Shrinkage starts from the averages $$m_{i}$$ of the N assets over the T periods and their grand mean g:
+
+$$
+g = \frac{\sum_{i=1}^{N} m_{i}}{N}
+$$
+
+The intensity beta compares the noise in the averages, from the eigenvalues $$\lambda_{k}$$ of the sample covariance (ddof=1), with their spread around the grand mean, and is kept between 0 and 1 (the positive-part estimator in the form of Meucci, 2005, for an unknown covariance):
+
+$$
+\beta = \frac{\sum_{k=1}^{N} \lambda_{k} - 2 \cdot \max\left(\lambda_{k}\right)}{T \cdot \sum_{i=1}^{N} (m_{i} - g)^{2}}
+$$
+
+The estimate moves every average that share of the way to the grand mean, scaled to a year with P, the number of periods in a year:
+
+$$
+\mu_{i} = P \cdot ((1 - \beta) \cdot m_{i} + \beta \cdot g)
+$$
+
+The larger the estimation noise compared to the spread of the averages, the closer the estimates lie together; the ranking of the assets stays that of their averages.
+
+The Bodnar-Okhrin-Parolya Shrinkage combines the average returns and a target, their grand mean, with weights that are optimal for the quadratic loss when the number of assets grows with the number of periods (Bodnar, Okhrin and Parolya, 2019). Unlike the James-Stein Shrinkage, the two weights need not add up to one.
+
+The formula for the Bodnar-Okhrin-Parolya Shrinkage starts from the averages m of the N assets over the T periods, the target b, a vector that holds their grand mean, and three quadratic forms with the inverse of the sample covariance S (ddof=1):
+
+$$
+Q_{1} = m' \cdot S^{-1} \cdot m
+$$
+
+$$
+Q_{2} = m' \cdot S^{-1} \cdot b
+$$
+
+$$
+Q_{3} = b' \cdot S^{-1} \cdot b
+$$
+
+The weight a of the averages and c of the target follow from them:
+
+$$
+a = \frac{\left(Q_{1} - \frac{N}{T - N}\right) \cdot Q_{3} - Q_{2}^{2}}{Q_{1} \cdot Q_{3} - Q_{2}^{2}}
+$$
+
+$$
+c = \frac{(1 - a) \cdot Q_{2}}{Q_{3}}
+$$
+
+The estimate combines the two and is scaled to a year with P, the number of periods in a year:
+
+$$
+\mu = P \cdot (a \cdot m + c \cdot b)
+$$
+
+A weight a well below 1 means the averages carry little information beyond their grand mean; the estimate can then lie further from the averages than either of them.
+
+The Centroid Expected Return derives the expected returns from an ordering of the assets alone, from the highest expected return to the lowest (Almgren and Chriss, 2006). The centroid is the centre of the set of all return vectors that respect the ordering, the best estimate given only that ordering, so a view, an analyst ranking or the scores of any metric of the Toolkit can drive the weights without a figure for every return.
+
+The formula for the Centroid Expected Return starts from the expected value $$c_{j}$$ of the j-th largest of N standard normal draws, with InverseNormal the inverse of the standard normal distribution function and a a constant of the approximation:
+
+$$
+a = 0.4424 - 0.1185 \cdot N^{-0.21}
+$$
+
+$$
+c_{j} = \text{InverseNormal}\left(\frac{N + 1 - j - a}{N - 2 \cdot a + 1}\right)
+$$
+
+The expected return of asset i, ranked j-th, scales $$c_{j}$$ by its annualized volatility $$\sigma_{i}$$ (ddof=1):
+
+$$
+\mu_{i} = c_{j} \cdot \sigma_{i}
+$$
+
+Assets ranked together share the average $$c_{j}$$ of the positions they occupy. Every asset's expected return over its volatility is its centroid value, so the ordering sets the Sharpe ratios and the size of the past returns plays no part, which removes their estimation error from the weights.
+
+**Also known as:**
+
+- Historical Mean: mean historical return, arithmetic mean return, sample mean
+- Geometric Mean: CAGR, compound annual growth rate, geometric mean return
+- Exponentially Weighted Mean: EWMA return, exponential mean return
+- Exponentially Weighted Geometric Mean: compounded EWMA return
+- CAPM Expected Return: CAPM return, equilibrium return, beta-implied return
+- Bayes-Stein Shrinkage: Bayes-Stein mean, Jorion estimator, shrunk mu
+- James-Stein Shrinkage: James-Stein mean, shrunk mu, shrinkage expected returns
+- Bodnar-Okhrin-Parolya Shrinkage: BOP estimator, optimal shrinkage mean
+- Centroid Expected Return: centroid returns, ranking returns, returns from an ordering
 
 **References:**
 
-- paper | James, W. and Stein, C. (1961). "Estimation with Quadratic Loss." Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability, 1, 361-379.
-- paper | Jorion, P. (1986). "Bayes-Stein Estimation for Portfolio Analysis." Journal of Financial and Quantitative Analysis, 21(3), 279-292.
-- paper | Bodnar, T., Okhrin, O. and Parolya, N. (2019). "Optimal Shrinkage Estimator for High-Dimensional Mean Vector." Journal of Multivariate Analysis, 170, 63-79.
-- paper | Almgren, R. and Chriss, N. (2006). "Optimal Portfolios from Ordering Information." Journal of Risk, 9(1), 1-47.
-- library | Referenced against PyPortfolioOpt's [mean_historical_return](https://pyportfolioopt.readthedocs.io/en/latest/ExpectedReturns.html#pypfopt.expected_returns.mean_historical_return){:target="_blank"} (geometric average)
-- library | Referenced against PyPortfolioOpt's [ema_historical_return](https://pyportfolioopt.readthedocs.io/en/latest/ExpectedReturns.html#pypfopt.expected_returns.ema_historical_return){:target="_blank"} (exponentially weighted averages)
-- library | Referenced against PyPortfolioOpt's [capm_return](https://pyportfolioopt.readthedocs.io/en/latest/ExpectedReturns.html#pypfopt.expected_returns.capm_return){:target="_blank"} (CAPM return)
-- library | Referenced against Riskfolio-Lib's [mean_vector](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.mean_vector){:target="_blank"} (the exponential recursion)
-- library | Referenced against skfolio's [ShrunkMu](https://skfolio.org/generated/skfolio.moments.ShrunkMu.html){:target="_blank"} (James-Stein)
-- library | Referenced against skfolio's [ShrunkMu](https://skfolio.org/generated/skfolio.moments.ShrunkMu.html){:target="_blank"} (Bodnar-Okhrin)
-- library | Shares similar logic as skfolio's [ShrunkMu](https://skfolio.org/generated/skfolio.moments.ShrunkMu.html){:target="_blank"} (Bayes-Stein)
-- library | Shares similar logic as Riskfolio-Lib's [mean_vector](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.mean_vector){:target="_blank"} (James-Stein)
-- library | Shares similar logic as Riskfolio-Lib's [mean_vector](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.mean_vector){:target="_blank"} (Bodnar-Okhrin-Parolya)
-- library | Shares similar logic as PortfolioAnalytics (R)'s [ac.ranking](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/ac_ranking.R#L31){:target="_blank"} (centroid)
-- library | Shares similar logic as PortfolioAnalytics (R)'s [centroid.complete.mc](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/ac_ranking.R#L97){:target="_blank"} (centroid)
+- paper | Historical Mean: Markowitz, H. (1952). "Portfolio Selection." The Journal of Finance, 7(1), 77-91.
+- paper | CAPM Expected Return: Sharpe, W. F. (1964). "Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk." The Journal of Finance, 19(3), 425-442.
+- paper | James-Stein Shrinkage: James, W. and Stein, C. (1961). "Estimation with Quadratic Loss." Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability, 1, 361-379.
+- paper | James-Stein Shrinkage: Meucci, A. (2005). "Risk and Asset Allocation." Springer.
+- paper | Bayes-Stein Shrinkage: Jorion, P. (1986). "Bayes-Stein Estimation for Portfolio Analysis." Journal of Financial and Quantitative Analysis, 21(3), 279-292.
+- paper | Bodnar-Okhrin-Parolya Shrinkage: Bodnar, T., Okhrin, O. and Parolya, N. (2019). "Optimal Shrinkage Estimator for High-Dimensional Mean Vector." Journal of Multivariate Analysis, 170, 63-79.
+- paper | Centroid Expected Return: Almgren, R. and Chriss, N. (2006). "Optimal Portfolios from Ordering Information." Journal of Risk, 9(1), 1-47.
+- library | Referenced against PyPortfolioOpt's [mean_historical_return](https://pyportfolioopt.readthedocs.io/en/latest/ExpectedReturns.html#pypfopt.expected_returns.mean_historical_return){:target="_blank"} (Geometric Mean)
+- library | Referenced against PyPortfolioOpt's [ema_historical_return](https://pyportfolioopt.readthedocs.io/en/latest/ExpectedReturns.html#pypfopt.expected_returns.ema_historical_return){:target="_blank"} (Exponentially Weighted Mean, Exponentially Weighted Geometric Mean)
+- library | Referenced against PyPortfolioOpt's [capm_return](https://pyportfolioopt.readthedocs.io/en/latest/ExpectedReturns.html#pypfopt.expected_returns.capm_return){:target="_blank"} (CAPM Expected Return)
+- library | Referenced against Riskfolio-Lib's [mean_vector](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.mean_vector){:target="_blank"} (Exponentially Weighted Mean, the recursion)
+- library | Referenced against skfolio's [ShrunkMu](https://skfolio.org/generated/skfolio.moments.ShrunkMu.html){:target="_blank"} (James-Stein Shrinkage)
+- library | Referenced against skfolio's [ShrunkMu](https://skfolio.org/generated/skfolio.moments.ShrunkMu.html){:target="_blank"} (Bodnar-Okhrin-Parolya Shrinkage)
+- library | Shares similar logic as skfolio's [ShrunkMu](https://skfolio.org/generated/skfolio.moments.ShrunkMu.html){:target="_blank"} (Bayes-Stein Shrinkage)
+- library | Shares similar logic as Riskfolio-Lib's [mean_vector](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.mean_vector){:target="_blank"} (James-Stein Shrinkage)
+- library | Shares similar logic as Riskfolio-Lib's [mean_vector](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.mean_vector){:target="_blank"} (Bodnar-Okhrin-Parolya Shrinkage)
+- library | Shares similar logic as PortfolioAnalytics (R)'s [ac.ranking](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/ac_ranking.R#L31){:target="_blank"} (Centroid Expected Return)
+- library | Shares similar logic as PortfolioAnalytics (R)'s [centroid.complete.mc](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/ac_ranking.R#L97){:target="_blank"} (Centroid Expected Return)
 
 **Args:**
 
-- <u>method (str &#124; list[str] &#124; None, optional):</u> The estimators. Options are: "mean" (the historical average),
-"geometric" (the compounded average), "exponential" (the exponentially weighted average, recent
-periods weigh most), "exponential_geometric" (that average compounded over a year), "capm" (the
-returns the Capital Asset Pricing Model implies from each asset's beta to the benchmark, Sharpe,
-1964), "bayes_stein" (the averages shrunk towards that of the minimum variance portfolio, Jorion,
-1986), "james_stein" (the averages shrunk towards their grand mean, James and Stein, 1961),
-"bodnar_okhrin_parolya" (the averages and their grand mean combined with optimal weights, Bodnar,
-Okhrin and Parolya, 2019), "centroid" (the returns an ordering of the assets implies, Almgren and
+- <u>method (str &#124; list[str] &#124; None, optional):</u> The estimators. Options are: "mean" (Historical Mean, the
+arithmetic average), "geometric" (Geometric Mean, the compounded average), "exponential"
+(Exponentially Weighted Mean, recent periods weigh most), "exponential_geometric" (Exponentially
+Weighted Geometric Mean, that average compounded over a year), "capm" (CAPM Expected Return, from each
+asset's beta to the benchmark, Sharpe, 1964), "bayes_stein" (Bayes-Stein Shrinkage, towards the
+average of the minimum variance portfolio, Jorion, 1986), "james_stein" (James-Stein Shrinkage,
+towards the grand mean, James and Stein, 1961), "bodnar_okhrin_parolya" (Bodnar-Okhrin-Parolya
+Shrinkage, the averages and their grand mean combined with optimal weights, Bodnar, Okhrin and
+Parolya, 2019), "centroid" (Centroid Expected Return, from an ordering of the assets, Almgren and
 Chriss, 2006). Defaults to None, all of them (CAPM only when there is a benchmark, Centroid only
 with a ranking).
 - <u>period (str, optional):</u> The frequency of the returns. Options are: "daily" (daily returns), "weekly"
@@ -735,106 +1412,690 @@ Which returns:
 ## get_covariance_estimate
 Estimate the annualized covariance matrix of the assets, with one of the estimators the optimizers take.
 
-Its parameters can be set, and it can be shown as a correlation matrix.
+Its parameters can be set, and it can be shown as a correlation matrix. The covariance matrix holds the variance of every asset and the covariance of every pair, the risk input of the mean-variance analysis of Markowitz (1952). With N assets it holds N (N + 1) / 2 numbers to estimate, and when N is not small compared to the number of periods T, the sample estimate is noisy and ill-conditioned: its smallest eigenvalues come out too small, and an optimizer that inverts it puts large weights on the combinations of assets that only look safe in the sample. The estimators differ in how they deal with this: by shrinking towards a structured target, by cleaning the eigenvalues, by weighting recent periods, by counting only large moves or by resisting outliers. Every estimate is annualized with the number of periods in a year.
 
-- Sample: the sample covariance (ddof=1).
-- Ledoit-Wolf, Ledoit-Wolf constant correlation, Ledoit-Wolf single factor and Oracle Approximating Shrinkage: shrinkage with an estimated intensity (Ledoit and Wolf, 2003, 2004; Chen et al., 2010).
-- Fixed shrinkage: $$\Sigma = (1 - \delta) S + \delta$$ (tr(S) / N) I with a fixed intensity $$\delta$$, the shrinkage.
-- Semicovariance: the co-movement below a zero return (Estrada, 2008).
-- Exponential: exponentially weighted with $$\alpha = 2$$ / (span + 1) (RiskMetrics).
-- Denoised: the eigenvalues of the correlation matrix below the Marčenko-Pastur upper edge averaged (constant residual eigenvalue), set to zero (spectral), or their part of the correlation shrunk towards its diagonal (targeted shrinkage), C_signal + $$\alpha$$ C_noise + ($$1 - \alpha$$) diag(C_noise) with $$\alpha$$ the denoise alpha (López de Prado, 2020).
-- Gerber: $$\Sigma = D G D$$ with G the Gerber statistic of the moves beyond the Gerber threshold in standard deviations: statistic $$0 (n_{c} - n_{d}) / (n_{c} + n_{d})$$, $$1 (n_{c} - n_{d}) / (T - n_{n})$$ or 2 H / √(diag(H) diag(H)') (Gerber et al., 2022).
-- Detoned: the first principal components of the correlation matrix, the market, removed and the rest rescaled to a unit diagonal (López de Prado, 2020). It is singular, so the optimizers do not take it; it suits clustering as the detoned codependence.
-- Factor: $$\Sigma = B \sum_{f} B' + D$$, the covariance a time series factor model implies, with B the loadings of the assets on the factors (the Fama and French five factors by default), $$\sum_{f}$$ the covariance of the factors and D the variances of the residuals, all with ddof=1 (Fama and French, 1993; Connor, 1995). The loadings come from OLS on every factor, a stepwise selection or a principal components regression (see get_factor_loadings), on the periods both the assets and the factors have.
-- Minimum Covariance Determinant: the covariance of the h = ⌈(T + N + 1) / 2⌉ periods whose covariance matrix has the smallest determinant, found with the C-steps of FAST-MCD from random subsets (with the seed), made consistent at the normal distribution and reweighted: the periods with a Mahalanobis distance below the 97.5% quantile of $$\chi_{N}^{2}$$ are kept and their covariance is multiplied by $$c = 0.975 / F_{N + 2} (\chi_{N}^{2} (0.975))$$ (Rousseeuw and Van Driessen, 1999; Croux and Haesbroeck, 1999). Crashes and data errors barely move it.
-- j-LoGo: $$\Sigma = J^{- 1}$$ with $$J = \Sigma_{C} [S_{\text{CC}}]^{- 1} - \Sigma_{S} [S_{\text{SS}}]^{- 1}$$ the sparse inverse covariance over the 4-cliques C and separators S of the Triangulated Maximally Filtered Graph of the similarities $$(1 + \rho) / 2$$, a planar graph with 3(N - 2) links (Massara et al., 2017; Barfuss et al., 2016). With four or fewer assets every pair is linked and it is the sample covariance.
-- Geodesic: $$\Sigma = S^{\tfrac{1}{2}} (S^{- \tfrac{1}{2}} T S^{- \tfrac{1}{2}})^{\delta} S^{\tfrac{1}{2}}$$ with T = (tr(S) / N) I and $$\delta$$ the shrinkage, which keeps the eigenvectors of S and interpolates its eigenvalues geometrically, $$\lambda^{1 - \delta}$$ (tr(S) / N)^δ (Bhatia, 2007; Musolas et al., 2021).
-- Regime adjusted exponentially weighted: $$\phi^{2} S_{T}$$ with $$S_{t} = \lambda S_{t - 1} + (1 - \lambda) r_{t} r_{t}'$$ (around zero, bias-corrected, $$\lambda$$ = 2^(-1 / half_life)) and $$\phi$$ the exponential average (half-life half_life / 2) of $$\vert w' r_{t} \vert / \sqrt{w' S_{t - 1} w} / \sqrt{2 / \pi}$$ for the inverse volatility portfolio w, clipped to [0.7, 1.6] (Paleologo, 2025).
-- Denoised and detoned: the denoised correlation with its first principal components removed and rescaled to a unit diagonal, the order of López de Prado (2020, section 2.6). Singular, like the detoned estimate.
-- NERCOME: $$\Sigma = (1 / M) \sum_{s} P_{1}$$ diag(P_1' $$S_{2} P_{1}$$) P_1' over $$M = 50$$ random splits of the periods into a first part of m and the rest, with $$P_{1}$$ the eigenvectors of the first part's sample covariance and $$S_{2}$$ the second part's: eigenvalues that are not fitted to the same noise as the eigenvectors (Abadir, Distaso and Žikeš, 2014; Lam, 2016). m is chosen from $$2 \sqrt{T}$$, 0.2T, ..., 0.8T, $$T - 2.5 \sqrt{T}$$ and $$T - 1.5 \sqrt{T}$$ by the smallest $$\text{‖} \text{avg} (\sum_{m} - S_{2}) \text{‖}^{2}$$ (Lam, 2016), and the splits drawn with the seed.
-- CCC-GARCH: the next-period covariance of the constant conditional correlation model of Bollerslev (1990), $$\Sigma_{T} + 1 = D R D$$ with D the GARCH(1, 1) volatilities forecast for the next period, $$\sigma_{i,T}^{2} + 1 = \omega_{i} + \alpha_{i} \epsilon_{i,T}^{2} + \beta_{i} \sigma_{i,T}^{2}$$, and R the correlation of the standardized residuals $$\epsilon_{t} / \sigma_{t}$$ of the returns around their average. It follows the volatility now, not its average over the history.
-- MM-estimator: robust to almost half the periods being outliers and 95% as efficient in its shape (the correlations and variance ratios) as the sample covariance for normal returns: an S-estimator with Tukey's bisquare $$\rho (d) = 1 - (1 - (d / c)^{2})^{3}$$ (the scatter with the smallest scale s solving avg $$\rho (d_{t} / \sqrt{s}) = (1 - N / T) / 2$$), followed by a bisquare M-step with a larger c at that scale (Tatsuoka and Tyler, 2000; Salibián-Barrera, Van Aelst and Willems, 2006). Both are iteratively reweighted means and covariances, with weights that fall to zero for periods far from the bulk.
-- Rocke's S-estimator: the translated biweight of Rocke (1996) on the squared distances, $$\rho (x) = ((x - 1) / (4 \gamma)) (3 - ((x - 1) / \gamma)^{2})$$ + ½ within $$\gamma$$ of 1 (0 below, 1 above), with $$\gamma = \min (\chi_{N}^{2} (0.995) / N - 1 , 1)$$, made consistent at the normal distribution through the median distance, which keeps its robustness for many assets (Maronna, Martin, Yohai and Salibián-Barrera, 2019).
+The Sample Covariance is the textbook estimate: the average product of the deviations of two assets' returns from their means.
 
-**Also known as:** covariance estimator, risk model, shrunk covariance, Gerber covariance, denoised covariance, detoned correlation, factor covariance, factor risk model, robust covariance, MCD, FastMCD, TMFG, LoGo, sparse inverse covariance, geodesic shrinkage, regime adjusted EWMA covariance, short-term volatility update, NERCOME, split-sample covariance, CCC-GARCH, constant conditional correlation, MM-estimator, S-estimator, Rocke estimator, translated biweight.
+The formula for the Sample Covariance is as follows:
+
+$$
+S_{i,j} = \frac{\sum_{t=1}^{T} (r_{i,t} - m_{i}) \cdot (r_{j,t} - m_{j})}{T - 1}
+$$
+
+Where $$r_{i , t}$$ is the return of asset i in period t of the T periods and $$m_{i}$$ its average. It is unbiased and suits a history with many more periods than assets; with few periods per asset it understates the risk of the portfolios an optimizer picks, and with fewer periods than assets it cannot be inverted at all.
+
+The Ledoit-Wolf Shrinkage pulls the sample covariance towards the identity matrix scaled by the average variance, with the shrinkage intensity that minimizes the expected squared (Frobenius) distance to the true covariance matrix (Ledoit and Wolf, 2004). The target has no estimation error and the sample covariance no bias, and the mix keeps the matrix well-conditioned.
+
+The formula for the Ledoit-Wolf Shrinkage starts from the sample covariance S of the demeaned returns $$y_{i , t}$$ of the N assets over the T periods, divided by T, and the target F, the identity matrix I times the average variance nu:
+
+$$
+S_{i,j} = \frac{\sum_{t=1}^{T} y_{i,t} \cdot y_{j,t}}{T}
+$$
+
+$$
+\nu = \frac{\sum_{i=1}^{N} S_{i,i}}{N}
+$$
+
+$$
+F = \nu \cdot I
+$$
+
+The intensity delta compares the variance of the entries of S, $$b^{2}$$, with their squared distance from the target, $$d^{2}$$:
+
+$$
+b^{2} = \frac{\sum_{t=1}^{T} \sum_{i=1}^{N} \sum_{j=1}^{N} (y_{i,t} \cdot y_{j,t} - S_{i,j})^{2}}{N \cdot T^{2}}
+$$
+
+$$
+d^{2} = \frac{\sum_{i=1}^{N} \sum_{j=1}^{N} (S_{i,j} - F_{i,j})^{2}}{N}
+$$
+
+$$
+\delta = \frac{\min\left(b^{2}, d^{2}\right)}{d^{2}}
+$$
+
+The estimate moves S that share of the way to the target:
+
+$$
+\Sigma = (1 - \delta) \cdot S + \delta \cdot F
+$$
+
+A delta close to 0 means the sample covariance is precise enough on its own, one close to 1 that the history cannot tell the assets apart. The target treats every asset as equally volatile and unrelated, so it also pulls the correlations towards zero.
+
+The Ledoit-Wolf Constant Correlation Shrinkage pulls the sample covariance towards the matrix that keeps every sample variance and sets every correlation to the average sample correlation (Ledoit and Wolf, 2004, "Honey, I Shrunk the Sample Covariance Matrix"). The target keeps each asset's own variance and the general level of co-movement, so only the differences between the correlations, which are mostly noise, are shrunk.
+
+The formula for the Ledoit-Wolf Constant Correlation Shrinkage starts from the sample covariance S of the demeaned returns $$y_{i , t}$$ of the N assets over the T periods, divided by T, its correlations $$R_{i , j}$$ and their average $$r_{\text{avg}}$$ off the diagonal:
+
+$$
+S_{i,j} = \frac{\sum_{t=1}^{T} y_{i,t} \cdot y_{j,t}}{T}
+$$
+
+$$
+r_{\text{avg}} = \frac{\sum_{i=1}^{N} \sum_{j=1}^{N} R_{i,j} - N}{N \cdot (N - 1)}
+$$
+
+The target F keeps the variances and gives every pair the average correlation:
+
+$$
+F_{i,i} = S_{i,i}
+$$
+
+$$
+F_{i,j} = r_{\text{avg}} \cdot \sqrt{S_{i,i} \cdot S_{j,j}} \quad \text{if } i \neq j
+$$
+
+The intensity follows from the variances $$\pi_{i , j}$$ of the entries of S, their covariances $$\theta_{i , j}$$ with the sample variances, the covariance rho of the target with S, and the squared distance gamma between the target and S:
+
+$$
+\pi_{i,j} = \frac{\sum_{t=1}^{T} (y_{i,t} \cdot y_{j,t} - S_{i,j})^{2}}{T}
+$$
+
+$$
+\theta_{i,j} = \frac{\sum_{t=1}^{T} \left(y_{i,t}^{2} - S_{i,i}\right) \cdot (y_{i,t} \cdot y_{j,t} - S_{i,j})}{T} \quad \text{if } i \neq j
+$$
+
+$$
+\theta_{i,i} = 0
+$$
+
+$$
+\rho = \sum_{i=1}^{N} \pi_{i,i} + r_{\text{avg}} \cdot \sum_{i=1}^{N} \sum_{j=1}^{N} \sqrt{\frac{S_{j,j}}{S_{i,i}}} \cdot \theta_{i,j}
+$$
+
+$$
+\gamma = \sum_{i=1}^{N} \sum_{j=1}^{N} (F_{i,j} - S_{i,j})^{2}
+$$
+
+$$
+\delta = \max\left(0, \min\left(\frac{\sum_{i=1}^{N} \sum_{j=1}^{N} \pi_{i,j} - \rho}{\gamma \cdot T}, 1\right)\right)
+$$
+
+The estimate moves S that share of the way to the target:
+
+$$
+\Sigma = (1 - \delta) \cdot S + \delta \cdot F
+$$
+
+It suits stocks, whose correlations share a common level that the identity target of the Ledoit-Wolf Shrinkage ignores; it keeps the variances of the sample covariance.
+
+The Ledoit-Wolf Single Factor Shrinkage pulls the sample covariance towards the covariance matrix that the market model implies, with the benchmark as the market (Ledoit and Wolf, 2003). Each return is a beta times the market return plus a residual unrelated to the other assets, a target with only 2N + 1 parameters that is estimated precisely, while the sample covariance adds what the factor leaves out.
+
+The formula for the Ledoit-Wolf Single Factor Shrinkage starts from the sample covariance S of the demeaned returns $$y_{i , t}$$ of the N assets over the T periods, divided by T, the covariances $$S_{i , m}$$ of the assets with the benchmark and the variance $$S_{m , m}$$ of the benchmark:
+
+$$
+S_{i,j} = \frac{\sum_{t=1}^{T} y_{i,t} \cdot y_{j,t}}{T}
+$$
+
+The target F keeps the variances and takes the covariances the market model implies, $$\beta_{i} \cdot \beta_{j}$$ times the variance of the market:
+
+$$
+F_{i,i} = S_{i,i}
+$$
+
+$$
+F_{i,j} = \frac{S_{i,m} \cdot S_{j,m}}{S_{m,m}} \quad \text{if } i \neq j
+$$
+
+The intensity follows from the variances $$\pi_{i , j}$$ of the entries of S, the covariance rho of the target with S (the sum of the estimated covariances between the entries of F and those of S, as derived by Ledoit and Wolf, 2003), and the squared distance gamma between the target and S:
+
+$$
+\pi_{i,j} = \frac{\sum_{t=1}^{T} (y_{i,t} \cdot y_{j,t} - S_{i,j})^{2}}{T}
+$$
+
+$$
+\gamma = \sum_{i=1}^{N} \sum_{j=1}^{N} (F_{i,j} - S_{i,j})^{2}
+$$
+
+$$
+\delta = \max\left(0, \min\left(\frac{\sum_{i=1}^{N} \sum_{j=1}^{N} \pi_{i,j} - \rho}{\gamma \cdot T}, 1\right)\right)
+$$
+
+The estimate moves S that share of the way to the target:
+
+$$
+\Sigma = (1 - \delta) \cdot S + \delta \cdot F
+$$
+
+It suits assets that share one dominant factor; the benchmark should be the market the assets belong to, as a target from an unrelated benchmark explains little of their co-movement.
+
+The Oracle Approximating Shrinkage (OAS) pulls the sample covariance towards the identity matrix scaled by the average variance, like the Ledoit-Wolf Shrinkage, with an intensity that Chen, Wiesel, Eldar and Hero (2010) derived for normally distributed returns by iterating towards the oracle intensity. It converges faster and shrinks more when there are few periods.
+
+The formula for the Oracle Approximating Shrinkage starts from the sample covariance S of the demeaned returns $$y_{i , t}$$ of the N assets over the T periods, divided by T, the average variance nu and the average squared entry A:
+
+$$
+S_{i,j} = \frac{\sum_{t=1}^{T} y_{i,t} \cdot y_{j,t}}{T}
+$$
+
+$$
+\nu = \frac{\sum_{i=1}^{N} S_{i,i}}{N}
+$$
+
+$$
+A = \frac{\sum_{i=1}^{N} \sum_{j=1}^{N} S_{i,j}^{2}}{N^{2}}
+$$
+
+The intensity delta and the estimate, with I the identity matrix, are:
+
+$$
+\delta = \min\left(\frac{A + \nu^{2}}{(T + 1) \cdot \left(A - \frac{\nu^{2}}{N}\right)}, 1\right)
+$$
+
+$$
+\Sigma = (1 - \delta) \cdot S + \delta \cdot \nu \cdot I
+$$
+
+It suits short histories of returns that are close to normal; with fat tails, the assumption behind the intensity no longer holds.
+
+The Fixed Shrinkage pulls the sample covariance towards the identity matrix scaled by the average variance, the target of Ledoit and Wolf (2004), by an intensity that is chosen rather than estimated.
+
+The formula for the Fixed Shrinkage is as follows:
+
+$$
+\Sigma = (1 - \delta) \cdot S + \delta \cdot \nu \cdot I
+$$
+
+Where S is the sample covariance (ddof=1), nu the average of its diagonal, the average variance, I the identity matrix and delta the intensity between 0 (the sample covariance) and 1 (the scaled identity). It gives a predictable amount of shrinkage for every sample, where the estimated intensities change with it.
+
+The Semicovariance measures how the assets move together below a return of zero, each return above it counting as zero, for an investor who minds only losses (Estrada, 2008). Markowitz (1959) proposed the semivariance as the measure of downside risk; Estrada made it usable in mean-variance optimizers as a symmetric matrix.
+
+The formula for the Semicovariance is as follows:
+
+$$
+\Sigma_{i,j} = \frac{\sum_{t=1}^{T} \min\left(r_{i,t}, 0\right) \cdot \min\left(r_{j,t}, 0\right)}{T}
+$$
+
+Where $$r_{i , t}$$ is the return of asset i in period t of the T periods. Assets that gain when others lose have small semicovariances with them. The semivariance of a portfolio depends on which periods it loses in, which change with the weights, so the matrix is the heuristic approximation of Estrada (2008) rather than the exact downside risk of every portfolio.
+
+The Exponentially Weighted Covariance weighs the products of the deviations from the mean return by weights that fall geometrically with the age of a period, so recent periods count most and the matrix follows changes in volatility and correlation, the weighting of RiskMetrics (J.P. Morgan/Reuters, 1996).
+
+The formula for the Exponentially Weighted Covariance starts from the smoothing factor alpha of the span n, the number of periods over which the weights spread, and the weights $$w_{t}$$ of the T periods:
+
+$$
+\alpha = \frac{2}{n + 1}
+$$
+
+$$
+w_{t} = \frac{(1 - \alpha)^{T - t}}{\sum_{s=1}^{T} (1 - \alpha)^{T - s}}
+$$
+
+It weighs the products of the deviations of the returns $$r_{i , t}$$ of every pair of assets from their averages $$m_{i}$$:
+
+$$
+\Sigma_{i,j} = \sum_{t=1}^{T} w_{t} \cdot (r_{i,t} - m_{i}) \cdot (r_{j,t} - m_{j})
+$$
+
+A short span reacts quickly to a change in market conditions and is noisier; RiskMetrics uses a decay factor 1 - alpha of 0.94 for daily returns, a span of about 32 periods.
+
+The Denoised Covariance replaces the eigenvalues of the correlation matrix that random returns alone could produce by their average (Laloux, Cizeau, Potters and Bouchaud, 2000; López de Prado, 2020). Random matrix theory gives the range in which the eigenvalues of the correlation matrix of T periods of N unrelated returns fall; the eigenvalues within it carry noise, and those above it the structure of the market.
+
+The formula for the Denoised Covariance starts from the eigenvalues $$\lambda_{k}$$ and eigenvectors $$v_{k}$$ of the sample correlation matrix (ddof=1) and the upper edge $$\lambda_{\text{plus}}$$ of the Marcenko-Pastur distribution, with $$\sigma^{2}$$ the variance of the noise, fitted so that the Marcenko-Pastur density matches the eigenvalues:
+
+$$
+\lambda_{\text{plus}} = \sigma^{2} \cdot \left(1 + \sqrt{\frac{N}{T}}\right)^{2}
+$$
+
+The eigenvalues below the edge are replaced by their average $$l_{\text{avg}}$$, which keeps the trace, the total variance:
+
+$$
+l_{k} = l_{\text{avg}} \quad \text{if } \lambda_{k} < \lambda_{\text{plus}}
+$$
+
+$$
+l_{k} = \lambda_{k} \quad \text{if } \lambda_{k} \geq \lambda_{\text{plus}}
+$$
+
+The correlation matrix G is rebuilt from them and rescaled to a unit diagonal with the sample standard deviations $$s_{i}$$:
+
+$$
+G = \sum_{k=1}^{N} l_{k} \cdot v_{k} \cdot v'_{k}
+$$
+
+$$
+\Sigma_{i,j} = \frac{G_{i,j} \cdot s_{i} \cdot s_{j}}{\sqrt{G_{i,i} \cdot G_{j,j}}}
+$$
+
+The signal eigenvectors and the total variance stay; what goes are the smallest eigenvalues, which make the inverse of the matrix, and with it optimized weights, chase estimation error.
+
+The Spectral Denoised Covariance sets the eigenvalues of the correlation matrix that random returns alone could produce to zero, so only the signal remains (López de Prado, 2020).
+
+The formula for the Spectral Denoised Covariance starts from the eigenvalues $$\lambda_{k}$$ and eigenvectors $$v_{k}$$ of the sample correlation matrix (ddof=1) and the upper edge $$\lambda_{\text{plus}}$$ of the Marcenko-Pastur distribution, with $$\sigma^{2}$$ the variance of the noise, fitted so that the Marcenko-Pastur density matches the eigenvalues:
+
+$$
+\lambda_{\text{plus}} = \sigma^{2} \cdot \left(1 + \sqrt{\frac{N}{T}}\right)^{2}
+$$
+
+The eigenvalues below the edge are set to zero:
+
+$$
+l_{k} = 0 \quad \text{if } \lambda_{k} < \lambda_{\text{plus}}
+$$
+
+$$
+l_{k} = \lambda_{k} \quad \text{if } \lambda_{k} \geq \lambda_{\text{plus}}
+$$
+
+The correlation matrix G is rebuilt from them and rescaled to a unit diagonal with the sample standard deviations $$s_{i}$$:
+
+$$
+G = \sum_{k=1}^{N} l_{k} \cdot v_{k} \cdot v'_{k}
+$$
+
+$$
+\Sigma_{i,j} = \frac{G_{i,j} \cdot s_{i} \cdot s_{j}}{\sqrt{G_{i,i} \cdot G_{j,j}}}
+$$
+
+It keeps only the common factors, so the correlations of the assets come from their exposure to them; it needs at least one eigenvalue above the edge.
+
+The Targeted Shrinkage Covariance shrinks the part of the correlation matrix that random returns alone could produce towards its own diagonal, and leaves the signal part as it is (López de Prado, 2020).
+
+The formula for the Targeted Shrinkage Covariance starts from the eigenvalues $$\lambda_{k}$$ and eigenvectors $$v_{k}$$ of the sample correlation matrix (ddof=1) and the upper edge $$\lambda_{\text{plus}}$$ of the Marcenko-Pastur distribution, with $$\sigma^{2}$$ the variance of the noise, fitted so that the Marcenko-Pastur density matches the eigenvalues:
+
+$$
+\lambda_{\text{plus}} = \sigma^{2} \cdot \left(1 + \sqrt{\frac{N}{T}}\right)^{2}
+$$
+
+It splits the correlation matrix into the signal part $$C_{s}$$ of the K eigenvalues above the edge and the noise part $$C_{n}$$ of the rest:
+
+$$
+C_{s} = \sum_{k=1}^{K} \lambda_{k} \cdot v_{k} \cdot v'_{k}
+$$
+
+$$
+C_{n} = \sum_{k=K + 1}^{N} \lambda_{k} \cdot v_{k} \cdot v'_{k}
+$$
+
+It keeps a share a of the noise part and replaces the rest by its diagonal, Diag(C_n), then rescales to a unit diagonal with the sample standard deviations $$s_{i}$$:
+
+$$
+G = C_{s} + a \cdot C_{n} + (1 - a) \cdot \text{Diag}(C_{n})
+$$
+
+$$
+\Sigma_{i,j} = \frac{G_{i,j} \cdot s_{i} \cdot s_{j}}{\sqrt{G_{i,i} \cdot G_{j,j}}}
+$$
+
+With $$a = 0$$ the noise keeps only its contribution to the variances, with $$a = 1$$ the estimate is the sample covariance itself.
+
+The Gerber Covariance replaces the correlation by the Gerber statistic, which counts only the periods in which returns move beyond a threshold (Gerber, Markowitz, Ernst, Miao, Javid and Sargen, 2022). Small moves, which are mostly noise, do not count, and neither does the size of large ones, so a few extreme returns do not dominate it.
+
+The formula for the Gerber Covariance starts from the indicators $$U_{t , i}$$ of an up move, a return $$r_{t , i}$$ of at least c times the standard deviation $$s_{i}$$ (ddof=1), and $$D_{t , i}$$ of a down move, at most -c times it, with c the threshold, and counts per pair of assets the periods of concordant moves $$n_{c}$$, of discordant moves $$n_{d}$$ and of neither moving $$n_{n}$$:
+
+$$
+n_{c} = \sum_{t=1}^{T} (U_{t,i} \cdot U_{t,j} + D_{t,i} \cdot D_{t,j})
+$$
+
+$$
+n_{d} = \sum_{t=1}^{T} (U_{t,i} \cdot D_{t,j} + D_{t,i} \cdot U_{t,j})
+$$
+
+$$
+n_{n} = \sum_{t=1}^{T} (1 - U_{t,i} - D_{t,i}) \cdot (1 - U_{t,j} - D_{t,j})
+$$
+
+The Gerber statistic $$g_{i , j}$$ takes the concordant minus the discordant moves over the periods in which at least one of the two moved (the default statistic), over those in which both moved (the original statistic), or, with $$H_{i , j} = n_{c} - n_{d}$$, over the square root of its diagonal (the matrix form):
+
+$$
+g_{i,j} = \frac{n_{c} - n_{d}}{T - n_{n}}
+$$
+
+$$
+g_{i,j} = \frac{n_{c} - n_{d}}{n_{c} + n_{d}}
+$$
+
+$$
+g_{i,j} = \frac{H_{i,j}}{\sqrt{H_{i,i} \cdot H_{j,j}}}
+$$
+
+The covariance scales it by the standard deviations:
+
+$$
+\Sigma_{i,j} = g_{i,j} \cdot s_{i} \cdot s_{j}
+$$
+
+Gerber et al. found that it leads to portfolios that did better out of sample than those of the sample covariance, as it is less affected by noise and outliers; the original statistic need not give a positive semidefinite matrix, which is then replaced by the nearest one.
+
+The Detoned Covariance removes the first principal components of the correlation matrix, the market, and rescales the rest to a unit diagonal (López de Prado, 2020). The market component makes all assets look alike; without it, the groups of assets that move together for other reasons stand out.
+
+The formula for the Detoned Covariance starts from the eigenvalues $$\lambda_{k}$$ and eigenvectors $$v_{k}$$ of the sample correlation matrix C (ddof=1), largest first, and removes the first m of them:
+
+$$
+G = C - \sum_{k=1}^{m} \lambda_{k} \cdot v_{k} \cdot v'_{k}
+$$
+
+It rescales the result to a unit diagonal with the sample standard deviations $$s_{i}$$:
+
+$$
+\Sigma_{i,j} = \frac{G_{i,j} \cdot s_{i} \cdot s_{j}}{\sqrt{G_{i,i} \cdot G_{j,j}}}
+$$
+
+The matrix has rank N - m, so it is singular: it suits clustering, as the detoned codependence, but an optimizer cannot invert it.
+
+The Factor Model Covariance is the covariance that a time series factor model implies: every return is a combination of a few factor returns plus a residual that is unrelated to the other assets (Fama and French, 1993; Connor, 1995). A model with K factors needs far fewer numbers than the N (N + 1) / 2 of the sample covariance, so it is estimated more precisely when there are many assets.
+
+The formula for the Factor Model Covariance starts from the regression of the return $$r_{i , t}$$ of every asset on the factor returns $$f_{k , t}$$, with intercept $$a_{i}$$, loadings $$B_{i , k}$$ and residual $$e_{i , t}$$:
+
+$$
+r_{i,t} = a_{i} + \sum_{k=1}^{K} B_{i,k} \cdot f_{k,t} + e_{i,t}
+$$
+
+The covariance combines the loadings B with the covariance matrix $$\text{Sigma}_{f}$$ of the factors and the diagonal matrix D of the residual variances, all with ddof=1:
+
+$$
+\Sigma = B \cdot \Sigma_{f} \cdot B' + D
+$$
+
+Two assets co-move only through their shared factor exposures, so the estimate is as good as the factors: a co-movement the factors miss, such as that of an industry, is left out.
+
+The Minimum Covariance Determinant (MCD) is the covariance of the half of the periods whose covariance matrix has the smallest determinant, the most tightly packed periods, reweighted for efficiency (Rousseeuw and Van Driessen, 1999). Crashes and data errors barely move it, as up to almost half the periods can be outliers.
+
+The formula for the Minimum Covariance Determinant starts from the number of periods h it keeps of the T periods of the N assets:
+
+$$
+h = \left\lceil \frac{T + N + 1}{2}\right\rceil
+$$
+
+The raw estimate, the average $$m_{0}$$ and the covariance Sigma_0 of the h periods with the smallest covariance determinant, made consistent at the normal distribution, gives every period its squared Mahalanobis distance, with $$y_{t} = r_{t} - m_{0}$$ the deviation of its returns:
+
+$$
+d_{t}^{2} = y'_{t} \cdot \Sigma_{0}^{-1} \cdot y_{t}
+$$
+
+The periods with $$d_{t}^{2}$$ at most $$Q_{N} (0.975)$$, the 0.975 quantile of the chi-squared distribution with N degrees of freedom, are kept, and their covariance $$S_{1}$$ (divided by their number) is scaled by the consistency factor c of Croux and Haesbroeck (1999), with $$F_{N + 2}$$ the chi-squared distribution function with N + 2 degrees of freedom:
+
+$$
+c = \frac{0.975}{F_{N+2}(Q_{N}(0.975))}
+$$
+
+$$
+\Sigma = c \cdot S_{1}
+$$
+
+It shows the co-movement of ordinary periods; the periods it leaves out are those a stress test would look at.
+
+The j-LoGo Covariance is the inverse of a sparse precision matrix built on the Triangulated Maximally Filtered Graph (TMFG) of the correlations, a planar graph of 3 (N - 2) links that keeps the strongest co-movements (Massara, Di Matteo and Aste, 2017; Barfuss, Massara, Di Matteo and Aste, 2016). Every asset is linked only to its closest neighbours, so the matrix holds far fewer parameters than the sample covariance.
+
+The formula for the j-LoGo Covariance starts from the K four-asset cliques and the M three-asset separators of the TMFG built on the similarities $$(1 + \rho_{i , j}) / 2$$ of the correlations $$\rho_{i , j}$$, and adds the inverses of the sample covariances of the cliques and subtracts those of the separators, with Inv(S_c) the inverse of the sample covariance of the assets of c placed at their rows and columns and zero elsewhere:
+
+$$
+J = \sum_{c=1}^{K} \text{Inv}(S_{c}) - \sum_{c=1}^{M} \text{Inv}(S_{c})
+$$
+
+The covariance is its inverse:
+
+$$
+\Sigma = J^{-1}
+$$
+
+With four or fewer assets every pair is linked and it is the sample covariance. The precision matrix is zero for pairs that are not linked, so they co-move only through the assets between them.
+
+The Geodesic Shrinkage moves the sample covariance towards the identity matrix scaled by the average variance along the geodesic of the positive definite matrices, the shortest path between the two in their natural geometry, rather than along a straight line (Bhatia, 2007; Musolas, Smith and Marzouk, 2021).
+
+The formula for the Geodesic Shrinkage starts from the sample covariance S (ddof=1) of the N assets and the target F, the identity matrix I times the average variance nu:
+
+$$
+\nu = \frac{\sum_{i=1}^{N} S_{i,i}}{N}
+$$
+
+$$
+F = \nu \cdot I
+$$
+
+It takes the point at the share delta of the way along the geodesic, which keeps the eigenvectors $$v_{k}$$ of S and interpolates its eigenvalues $$\lambda_{k}$$ geometrically:
+
+$$
+\Sigma = S^{1/2} \cdot \left(S^{-1/2} \cdot F \cdot S^{-1/2}\right)^{\delta} \cdot S^{1/2}
+$$
+
+$$
+\Sigma = \sum_{k=1}^{N} \lambda_{k}^{1 - \delta} \cdot \nu^{\delta} \cdot v_{k} \cdot v'_{k}
+$$
+
+The smallest eigenvalues rise and the largest fall in proportion, so the matrix stays positive definite and better conditioned for every delta, where a straight-line shrinkage moves the eigenvalues by the same amount.
+
+The Regime Adjusted Exponentially Weighted Covariance rescales an exponentially weighted covariance by a short-term volatility update: a multiplier that compares the risk the covariance predicted with the risk that followed, so the estimate catches up when volatility changes faster than the exponential average can follow (Paleologo, 2025).
+
+The formula for the Regime Adjusted Exponentially Weighted Covariance starts from the exponentially weighted covariance $$S_{t}$$ after t periods, with lambda the decay of the half-life H in periods, the returns $$r_{t}$$ taken around zero and the recursion started at zero, corrected for that start in $$P_{t}$$:
+
+$$
+\lambda = 2^{-1/H}
+$$
+
+$$
+S_{t} = \lambda \cdot S_{t-1} + (1 - \lambda) \cdot r_{t} \cdot r'_{t}
+$$
+
+$$
+P_{t} = \frac{S_{t}}{1 - \lambda^{t}}
+$$
+
+Every period compares the absolute return of the inverse volatility portfolio $$w_{t}$$ with its predicted volatility, scaled so that it averages 1 when the risk is predicted well, with pi the circle constant:
+
+$$
+z_{t} = \frac{\frac{\left\lvert w'_{t} \cdot r_{t}\right\rvert}{\sqrt{w'_{t} \cdot P_{t-1} \cdot w_{t}}}}{\sqrt{\frac{2}{\pi}}}
+$$
+
+The multiplier phi, the exponential average of $$z_{t}$$ with half-life H / 2, kept between 0.7 and 1.6, scales the covariance after the last period T:
+
+$$
+\Sigma = \phi^{2} \cdot P_{T}
+$$
+
+A phi above 1 means recent returns were larger than predicted, and the estimate raises every variance and covariance by the same factor.
+
+The Denoised and Detoned Covariance first denoises the correlation matrix, replacing the eigenvalues that random returns alone could produce by their average, and then removes its first principal components, the market, in the order of López de Prado (2020, section 2.6).
+
+The formula for the Denoised and Detoned Covariance starts from the denoised correlation matrix $$C_{d}$$, the sample correlation matrix (ddof=1) with its eigenvalues below the Marcenko-Pastur upper edge averaged and rescaled to a unit diagonal, and its eigenvalues $$\mu_{k}$$ and eigenvectors $$u_{k}$$, largest first, and removes the first m of them:
+
+$$
+G = C_{d} - \sum_{k=1}^{m} \mu_{k} \cdot u_{k} \cdot u'_{k}
+$$
+
+It rescales the result to a unit diagonal with the sample standard deviations $$s_{i}$$:
+
+$$
+\Sigma_{i,j} = \frac{G_{i,j} \cdot s_{i} \cdot s_{j}}{\sqrt{G_{i,i} \cdot G_{j,j}}}
+$$
+
+It shows the structure beyond the market with the noise removed; like the Detoned Covariance, it is singular and suits clustering rather than optimization.
+
+The Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator (NERCOME) takes the eigenvectors from one part of the periods and the variances along them from the other, so the eigenvalues are not fitted to the same noise as the eigenvectors (Abadir, Distaso and Žikeš, 2014; Lam, 2016). The sample covariance overstates its largest eigenvalues and understates its smallest because both come from the same periods.
+
+The formula for the Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator splits the periods, in a random order, into a first part of m periods with sample covariance $$S_{1}$$ and eigenvectors $$P_{1}$$ and the rest with sample covariance $$S_{2}$$ (both ddof=1), and keeps the eigenvectors of the first part with the variances the second shows along them, with Diag the diagonal of a matrix:
+
+$$
+\Sigma_{s} = P_{1} \cdot \text{Diag}(P'_{1} \cdot S_{2} \cdot P_{1}) \cdot P'_{1}
+$$
+
+It averages that estimate over $$M = 50$$ random splits:
+
+$$
+\Sigma = \frac{\sum_{s=1}^{M} \Sigma_{s}}{M}
+$$
+
+The split m is the one of a few candidates whose estimates lie closest to the second parts' sample covariances (Lam, 2016). The estimate shrinks the extreme eigenvalues without a model or a target.
+
+The Constant Conditional Correlation GARCH Covariance forecasts the covariance of the next period from a GARCH(1, 1) volatility per asset and a constant correlation between their standardized returns (Bollerslev, 1990). It follows the current level of volatility rather than its average over the history.
+
+The formula for the Constant Conditional Correlation GARCH Covariance starts from the GARCH(1, 1) forecast of the variance of every asset for the next period T + 1, with $$e_{i , T}$$ the last deviation of its return from its average and $$\omega_{i}$$, $$\alpha_{i}$$ and $$\beta_{i}$$ its fitted parameters:
+
+$$
+\sigma_{i,T+1}^{2} = \omega_{i} + \alpha_{i} \cdot e_{i,T}^{2} + \beta_{i} \cdot \sigma_{i,T}^{2}
+$$
+
+The correlations $$R_{i , j}$$ are those of the standardized residuals $$z_{i , t}$$ over the history:
+
+$$
+z_{i,t} = \frac{e_{i,t}}{\sigma_{i,t}}
+$$
+
+$$
+R_{i,j} = \operatorname{corr}\left(z_{i}, z_{j}\right)
+$$
+
+The covariance combines the forecast volatilities with the constant correlations:
+
+$$
+\Sigma_{i,j} = \sigma_{i,T+1} \cdot \sigma_{j,T+1} \cdot R_{i,j}
+$$
+
+After a calm spell it is lower and after a turbulent one higher than the sample covariance; the correlations are held constant, so a rise in correlation during a crisis is not followed.
+
+The MM-Estimator is a robust covariance that stays reliable when almost half the periods are outliers while losing little efficiency for normal returns: an S-estimator of high breakdown followed by an M-step that raises its efficiency to 95% in its shape, the correlations and the ratios of the variances (Tatsuoka and Tyler, 2000; Salibián-Barrera, Van Aelst and Willems, 2006; Maronna, Martin, Yohai and Salibián-Barrera, 2019).
+
+The formula for the MM-Estimator starts from Tukey's bisquare function rho of the Mahalanobis distance d with constant c, and the squared distance of every period for a location m and scatter V, with $$y_{t} = r_{t} - m$$:
+
+$$
+\rho(d) = 1 - \left(1 - \left(\frac{d}{c}\right)^{2}\right)^{3} \quad \text{if } d \leq c
+$$
+
+$$
+\rho(d) = 1 \quad \text{if } d > c
+$$
+
+$$
+d_{t}^{2} = y'_{t} \cdot V^{-1} \cdot y_{t}
+$$
+
+The S-step takes the scatter V with the smallest scale s that solves the equation below for the N assets and T periods, and the M-step then reweights the periods with the same function with a larger c at that scale:
+
+$$
+\operatorname{mean}\left(\rho\left(\frac{d_{t}}{\sqrt{s}}\right)\right) = \frac{1 - \frac{N}{T}}{2}
+$$
+
+Both steps are iteratively reweighted means and covariances, with weights that fall to zero for periods far from the bulk; the estimate describes the ordinary co-movement of the assets and ignores the periods that do not fit it.
+
+The Rocke S-Estimator is a robust covariance that keeps its robustness when there are many assets, where an S-estimator with the bisquare function of the MM-Estimator grows ever more efficient and ever less robust (Rocke, 1996): the translated biweight of Rocke (1996) only counts squared distances near their typical value (Maronna, Martin, Yohai and Salibián-Barrera, 2019).
+
+The formula for the Rocke S-Estimator starts from the width gamma of the translated biweight, with $$Q_{N} (0.995)$$ the 0.995 quantile of the chi-squared distribution with N degrees of freedom:
+
+$$
+\gamma = \min\left(\frac{Q_{N}(0.995)}{N} - 1, 1\right)
+$$
+
+The function rho weighs the squared distance x of a period, scaled so that its median matches that of the normal distribution, by how far it lies from 1, and is 0 below 1 - gamma and 1 above 1 + gamma:
+
+$$
+\rho(x) = \left(\frac{x - 1}{4 \cdot \gamma}\right) \cdot \left(3 - \left(\frac{x - 1}{\gamma}\right)^{2}\right) + \frac{1}{2} \quad \text{if } \left\lvert x - 1\right\rvert \leq \gamma
+$$
+
+The scatter with the smallest scale for that function is the estimate. It suits ten or more assets; with fewer, gamma is 1 and many ordinary periods get low weights, so the MM-Estimator is the more efficient there.
+
+**Also known as:**
+
+- Sample Covariance: covariance matrix, empirical covariance, historical covariance
+- Ledoit-Wolf Shrinkage: Ledoit-Wolf covariance, shrunk covariance, shrinkage towards the identity
+- Ledoit-Wolf Constant Correlation Shrinkage: constant correlation model, Honey I Shrunk the Sample Covariance Matrix
+- Ledoit-Wolf Single Factor Shrinkage: single index shrinkage, market model shrinkage
+- Oracle Approximating Shrinkage: OAS, OAS covariance
+- Fixed Shrinkage: shrunk covariance, constant shrinkage
+- Semicovariance: downside covariance, semivariance matrix
+- Exponentially Weighted Covariance: EWMA covariance, RiskMetrics covariance, exponential covariance
+- Denoised Covariance: constant residual eigenvalue method, random matrix theory cleaning, RMT covariance
+- Spectral Denoised Covariance: eigenvalue clipping, spectral denoising
+- Targeted Shrinkage Covariance: targeted shrinkage denoising
+- Gerber Covariance: Gerber statistic, Gerber matrix
+- Detoned Covariance: detoned correlation, market-removed correlation
+- Factor Model Covariance: factor covariance, factor risk model, Fama-French covariance
+- Minimum Covariance Determinant: MCD, FastMCD, robust covariance
+- j-LoGo Covariance: LoGo, TMFG covariance, sparse inverse covariance
+- Geodesic Shrinkage: geodesic covariance, Riemannian shrinkage
+- Regime Adjusted Exponentially Weighted Covariance: regime adjusted EWMA covariance, short-term volatility update, STVU
+- Denoised and Detoned Covariance: denoised detoned correlation
+- Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator: NERCOME, split-sample covariance
+- Constant Conditional Correlation GARCH Covariance: CCC-GARCH, constant conditional correlation
+- MM-Estimator: MM covariance, robust MM-estimator
+- Rocke S-Estimator: Rocke estimator, translated biweight, S-estimator
 
 **References:**
 
-- paper | Ledoit, O. and Wolf, M. (2004). "A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices." Journal of Multivariate Analysis, 88(2), 365-411.
-- paper | Gerber, S., Markowitz, H. M., Ernst, P. A., Miao, Y., Javid, B. and Sargen, P. (2022). "The Gerber Statistic: A Robust Co-Movement Measure for Portfolio Optimization." The Journal of Portfolio Management, 48(3), 87-102.
-- paper | López de Prado, M. (2020). "Machine Learning for Asset Managers." Cambridge University Press, chapter 2.
-- paper | Fama, E. F. and French, K. R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56.
-- paper | Connor, G. (1995). "The Three Types of Factor Models: A Comparison of Their Explanatory Power." Financial Analysts Journal, 51(3), 42-46.
-- paper | Rousseeuw, P. J. and Van Driessen, K. (1999). "A Fast Algorithm for the Minimum Covariance Determinant Estimator." Technometrics, 41(3), 212-223.
-- paper | Croux, C. and Haesbroeck, G. (1999). "Influence Function and Efficiency of the Minimum Covariance Determinant Scatter Matrix Estimator." Journal of Multivariate Analysis, 71(2), 161-190.
-- paper | Massara, G. P., Di Matteo, T. and Aste, T. (2017). "Network Filtering for Big Data: Triangulated Maximally Filtered Graph." Journal of Complex Networks, 5(2), 161-178.
-- paper | Barfuss, W., Massara, G. P., Di Matteo, T. and Aste, T. (2016). "Parsimonious Modeling with Information Filtering Networks." Physical Review E, 94(6), 062306.
-- paper | Bhatia, R. (2007). "Positive Definite Matrices." Princeton University Press.
-- paper | Musolas, A., Smith, S. T. and Marzouk, Y. (2021). "Geodesically Parameterized Covariance Estimation." SIAM Journal on Matrix Analysis and Applications, 42(2), 528-556.
-- paper | Paleologo, G. A. (2025). "The Elements of Quantitative Investing." Wiley Finance.
-- paper | Abadir, K. M., Distaso, W. and Žikeš, F. (2014). "Design-Free Estimation of Variance Matrices." Journal of Econometrics, 181(2), 165-180.
-- paper | Lam, C. (2016). "Nonparametric Eigenvalue-Regularized Precision or Covariance Matrix Estimator." The Annals of Statistics, 44(3), 928-953.
-- paper | Bollerslev, T. (1990). "Modelling the Coherence in Short-Run Nominal Exchange Rates: A Multivariate Generalized ARCH Model." The Review of Economics and Statistics, 72(3), 498-505.
-- paper | Rocke, D. M. (1996). "Robustness Properties of S-Estimators of Multivariate Location and Shape in High Dimension." The Annals of Statistics, 24(3), 1327-1345.
-- paper | Tatsuoka, K. S. and Tyler, D. E. (2000). "On the Uniqueness of S-Functionals and M-Functionals under Nonelliptical Distributions." The Annals of Statistics, 28(4), 1219-1243.
-- paper | Salibián-Barrera, M., Van Aelst, S. and Willems, G. (2006). "Principal Components Analysis Based on Multivariate MM Estimators with Fast and Robust Bootstrap." Journal of the American Statistical Association, 101(475), 1198-1211.
-- paper | Maronna, R. A., Martin, R. D., Yohai, V. J. and Salibián-Barrera, M. (2019). "Robust Statistics: Theory and Methods (with R)." 2nd edition, Wiley.
-- library | Referenced against scikit-learn's [LedoitWolf](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html){:target="_blank"}
-- library | Referenced against scikit-learn's [OAS](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.OAS.html){:target="_blank"}
-- library | Referenced against PyPortfolioOpt's [CovarianceShrinkage.shrunk_covariance](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.CovarianceShrinkage.shrunk_covariance){:target="_blank"}
-- library | Referenced against PyPortfolioOpt's [semicovariance](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.semicovariance){:target="_blank"}
-- library | Referenced against PyPortfolioOpt's [exp_cov](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.exp_cov){:target="_blank"}
-- library | Referenced against skfolio's [DenoiseCovariance](https://skfolio.org/generated/skfolio.moments.DenoiseCovariance.html){:target="_blank"} (constant residual eigenvalue)
-- library | Referenced against Riskfolio-Lib's [denoiseCov](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.denoiseCov){:target="_blank"} (spectral and targeted shrinkage)
-- library | Referenced against skfolio's [GerberCovariance](https://skfolio.org/generated/skfolio.moments.GerberCovariance.html){:target="_blank"} (statistics 1 and 2)
-- library | Referenced against Riskfolio-Lib's [gerber_cov_stat0](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#GerberStatistic.gerber_cov_stat0){:target="_blank"} (statistic 0)
-- library | Referenced against skfolio's [DetoneCovariance](https://skfolio.org/generated/skfolio.moments.DetoneCovariance.html){:target="_blank"} (sample covariance)
-- library | Referenced against Riskfolio-Lib's [risk_factors](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.risk_factors){:target="_blank"} (factor)
-- library | Referenced against Riskfolio-Lib's [loadings_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.loadings_matrix){:target="_blank"} (backward selection, every factor kept)
-- library | Referenced against scikit-learn's [MinCovDet](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.MinCovDet.html){:target="_blank"}
-- library | Referenced against Riskfolio-Lib's [covar_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.covar_matrix){:target="_blank"} (j-LoGo)
-- library | Referenced against skfolio's [GeodesicShrinkageCovariance](https://skfolio.org/generated/skfolio.moments.GeodesicShrinkageCovariance.html){:target="_blank"}
-- library | Referenced against skfolio's [RegimeAdjustedEWCovariance](https://skfolio.org/generated/skfolio.moments.RegimeAdjustedEWCovariance.html){:target="_blank"} (its defaults)
-- library | Shares similar logic as PyPortfolioOpt's [CovarianceShrinkage.ledoit_wolf](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.CovarianceShrinkage.ledoit_wolf){:target="_blank"}
-- library | Shares similar logic as PyPortfolioOpt's [CovarianceShrinkage.oracle_approximating](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.CovarianceShrinkage.oracle_approximating){:target="_blank"}
-- library | Shares similar logic as scikit-learn's [ShrunkCovariance](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.ShrunkCovariance.html){:target="_blank"}
-- library | Shares similar logic as skfolio's [ShrunkCovariance](https://skfolio.org/generated/skfolio.moments.ShrunkCovariance.html){:target="_blank"}
-- library | Shares similar logic as Riskfolio-Lib's [covar_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.covar_matrix){:target="_blank"} (fixed shrinkage)
-- library | Shares similar logic as RiskLabAI's [denoise_cov](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/data/denoise/denoising.py#L376){:target="_blank"}
-- library | Shares similar logic as Riskfolio-Lib's [gerber_cov_stat1](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#GerberStatistic.gerber_cov_stat1){:target="_blank"} (statistic 1)
-- library | Shares similar logic as Riskfolio-Lib's [gerber_cov_stat2](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#GerberStatistic.gerber_cov_stat2){:target="_blank"} (statistic 2)
-- library | Shares similar logic as skfolio's [FactorModel](https://skfolio.org/generated/skfolio.prior.FactorModel.html){:target="_blank"} (factor)
-- library | Shares similar logic as RiskLabAI's [nercome_denoised_covariance](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/data/denoise/nercome.py#L54){:target="_blank"}
-- library | Shares similar logic as PortfolioAnalytics (R)'s [CCCgarch.MM](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/moment.functions.R#L22){:target="_blank"}
-- library | Shares similar logic as PortfolioAnalytics (R)'s [custom.covRob.MM](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/custom.covRob.R#L29){:target="_blank"}
-- library | Shares similar logic as PortfolioAnalytics (R)'s [custom.covRob.Rocke](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/custom.covRob.R#L57){:target="_blank"}
+- paper | Sample Covariance: Markowitz, H. (1952). "Portfolio Selection." The Journal of Finance, 7(1), 77-91.
+- paper | Ledoit-Wolf Shrinkage, Fixed Shrinkage: Ledoit, O. and Wolf, M. (2004). "A Well-Conditioned Estimator for Large-Dimensional Covariance Matrices." Journal of Multivariate Analysis, 88(2), 365-411.
+- paper | Ledoit-Wolf Constant Correlation Shrinkage: Ledoit, O. and Wolf, M. (2004). "Honey, I Shrunk the Sample Covariance Matrix." The Journal of Portfolio Management, 30(4), 110-119.
+- paper | Ledoit-Wolf Single Factor Shrinkage: Ledoit, O. and Wolf, M. (2003). "Improved Estimation of the Covariance Matrix of Stock Returns with an Application to Portfolio Selection." Journal of Empirical Finance, 10(5), 603-621.
+- paper | Oracle Approximating Shrinkage: Chen, Y., Wiesel, A., Eldar, Y. C. and Hero, A. O. (2010). "Shrinkage Algorithms for MMSE Covariance Estimation." IEEE Transactions on Signal Processing, 58(10), 5016-5029.
+- paper | Semicovariance: Estrada, J. (2008). "Mean-Semivariance Optimization: A Heuristic Approach." Journal of Applied Finance, 18(1), 57-72.
+- paper | Semicovariance: Markowitz, H. (1959). "Portfolio Selection: Efficient Diversification of Investments." John Wiley & Sons, New York.
+- paper | Exponentially Weighted Covariance: J.P. Morgan/Reuters (1996). "RiskMetrics Technical Document." 4th edition, New York.
+- paper | Denoised Covariance: Laloux, L., Cizeau, P., Potters, M. and Bouchaud, J.-P. (2000). "Random Matrix Theory and Financial Correlations." International Journal of Theoretical and Applied Finance, 3(3), 391-397.
+- paper | Denoised Covariance, Spectral Denoised Covariance, Targeted Shrinkage Covariance, Detoned Covariance, Denoised and Detoned Covariance: López de Prado, M. (2020). "Machine Learning for Asset Managers." Cambridge University Press, chapter 2.
+- paper | Gerber Covariance: Gerber, S., Markowitz, H. M., Ernst, P. A., Miao, Y., Javid, B. and Sargen, P. (2022). "The Gerber Statistic: A Robust Co-Movement Measure for Portfolio Optimization." The Journal of Portfolio Management, 48(3), 87-102.
+- paper | Factor Model Covariance: Fama, E. F. and French, K. R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56.
+- paper | Factor Model Covariance: Connor, G. (1995). "The Three Types of Factor Models: A Comparison of Their Explanatory Power." Financial Analysts Journal, 51(3), 42-46.
+- paper | Minimum Covariance Determinant: Rousseeuw, P. J. and Van Driessen, K. (1999). "A Fast Algorithm for the Minimum Covariance Determinant Estimator." Technometrics, 41(3), 212-223.
+- paper | Minimum Covariance Determinant: Croux, C. and Haesbroeck, G. (1999). "Influence Function and Efficiency of the Minimum Covariance Determinant Scatter Matrix Estimator." Journal of Multivariate Analysis, 71(2), 161-190.
+- paper | j-LoGo Covariance: Massara, G. P., Di Matteo, T. and Aste, T. (2017). "Network Filtering for Big Data: Triangulated Maximally Filtered Graph." Journal of Complex Networks, 5(2), 161-178.
+- paper | j-LoGo Covariance: Barfuss, W., Massara, G. P., Di Matteo, T. and Aste, T. (2016). "Parsimonious Modeling with Information Filtering Networks." Physical Review E, 94(6), 062306.
+- paper | Geodesic Shrinkage: Bhatia, R. (2007). "Positive Definite Matrices." Princeton University Press.
+- paper | Geodesic Shrinkage: Musolas, A., Smith, S. T. and Marzouk, Y. (2021). "Geodesically Parameterized Covariance Estimation." SIAM Journal on Matrix Analysis and Applications, 42(2), 528-556.
+- paper | Regime Adjusted Exponentially Weighted Covariance: Paleologo, G. A. (2025). "The Elements of Quantitative Investing." Wiley Finance.
+- paper | Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator: Abadir, K. M., Distaso, W. and Žikeš, F. (2014). "Design-Free Estimation of Variance Matrices." Journal of Econometrics, 181(2), 165-180.
+- paper | Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator: Lam, C. (2016). "Nonparametric Eigenvalue-Regularized Precision or Covariance Matrix Estimator." The Annals of Statistics, 44(3), 928-953.
+- paper | Constant Conditional Correlation GARCH Covariance: Bollerslev, T. (1990). "Modelling the Coherence in Short-Run Nominal Exchange Rates: A Multivariate Generalized ARCH Model." The Review of Economics and Statistics, 72(3), 498-505.
+- paper | Rocke S-Estimator: Rocke, D. M. (1996). "Robustness Properties of S-Estimators of Multivariate Location and Shape in High Dimension." The Annals of Statistics, 24(3), 1327-1345.
+- paper | MM-Estimator: Tatsuoka, K. S. and Tyler, D. E. (2000). "On the Uniqueness of S-Functionals and M-Functionals under Nonelliptical Distributions." The Annals of Statistics, 28(4), 1219-1243.
+- paper | MM-Estimator: Salibián-Barrera, M., Van Aelst, S. and Willems, G. (2006). "Principal Components Analysis Based on Multivariate MM Estimators with Fast and Robust Bootstrap." Journal of the American Statistical Association, 101(475), 1198-1211.
+- paper | MM-Estimator, Rocke S-Estimator: Maronna, R. A., Martin, R. D., Yohai, V. J. and Salibián-Barrera, M. (2019). "Robust Statistics: Theory and Methods (with R)." 2nd edition, Wiley.
+- library | Referenced against scikit-learn's [LedoitWolf](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html){:target="_blank"} (Ledoit-Wolf Shrinkage)
+- library | Referenced against scikit-learn's [OAS](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.OAS.html){:target="_blank"} (Oracle Approximating Shrinkage)
+- library | Referenced against PyPortfolioOpt's [CovarianceShrinkage.shrunk_covariance](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.CovarianceShrinkage.shrunk_covariance){:target="_blank"} (Fixed Shrinkage)
+- library | Referenced against PyPortfolioOpt's [semicovariance](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.semicovariance){:target="_blank"} (Semicovariance)
+- library | Referenced against PyPortfolioOpt's [exp_cov](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.exp_cov){:target="_blank"} (Exponentially Weighted Covariance)
+- library | Referenced against skfolio's [DenoiseCovariance](https://skfolio.org/generated/skfolio.moments.DenoiseCovariance.html){:target="_blank"} (Denoised Covariance)
+- library | Referenced against Riskfolio-Lib's [denoiseCov](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.denoiseCov){:target="_blank"} (Spectral Denoised Covariance, Targeted Shrinkage Covariance)
+- library | Referenced against skfolio's [GerberCovariance](https://skfolio.org/generated/skfolio.moments.GerberCovariance.html){:target="_blank"} (Gerber Covariance, statistics 1 and 2)
+- library | Referenced against Riskfolio-Lib's [gerber_cov_stat0](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#GerberStatistic.gerber_cov_stat0){:target="_blank"} (Gerber Covariance, statistic 0)
+- library | Referenced against skfolio's [DetoneCovariance](https://skfolio.org/generated/skfolio.moments.DetoneCovariance.html){:target="_blank"} (Detoned Covariance)
+- library | Referenced against Riskfolio-Lib's [risk_factors](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.risk_factors){:target="_blank"} (Factor Model Covariance)
+- library | Referenced against Riskfolio-Lib's [loadings_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.loadings_matrix){:target="_blank"} (Factor Model Covariance, backward selection, every factor kept)
+- library | Referenced against scikit-learn's [MinCovDet](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.MinCovDet.html){:target="_blank"} (Minimum Covariance Determinant)
+- library | Referenced against Riskfolio-Lib's [covar_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.covar_matrix){:target="_blank"} (j-LoGo Covariance)
+- library | Referenced against skfolio's [GeodesicShrinkageCovariance](https://skfolio.org/generated/skfolio.moments.GeodesicShrinkageCovariance.html){:target="_blank"} (Geodesic Shrinkage)
+- library | Referenced against skfolio's [RegimeAdjustedEWCovariance](https://skfolio.org/generated/skfolio.moments.RegimeAdjustedEWCovariance.html){:target="_blank"} (Regime Adjusted Exponentially Weighted Covariance, its defaults)
+- library | Shares similar logic as PyPortfolioOpt's [CovarianceShrinkage.ledoit_wolf](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.CovarianceShrinkage.ledoit_wolf){:target="_blank"} (Ledoit-Wolf Shrinkage, Ledoit-Wolf Constant Correlation Shrinkage, Ledoit-Wolf Single Factor Shrinkage)
+- library | Shares similar logic as PyPortfolioOpt's [CovarianceShrinkage.oracle_approximating](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.CovarianceShrinkage.oracle_approximating){:target="_blank"} (Oracle Approximating Shrinkage)
+- library | Shares similar logic as scikit-learn's [ShrunkCovariance](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.ShrunkCovariance.html){:target="_blank"} (Fixed Shrinkage)
+- library | Shares similar logic as skfolio's [ShrunkCovariance](https://skfolio.org/generated/skfolio.moments.ShrunkCovariance.html){:target="_blank"} (Fixed Shrinkage)
+- library | Shares similar logic as Riskfolio-Lib's [covar_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.covar_matrix){:target="_blank"} (Fixed Shrinkage)
+- library | Shares similar logic as RiskLabAI's [denoise_cov](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/data/denoise/denoising.py#L376){:target="_blank"} (Denoised Covariance)
+- library | Shares similar logic as Riskfolio-Lib's [gerber_cov_stat1](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#GerberStatistic.gerber_cov_stat1){:target="_blank"} (Gerber Covariance, statistic 1)
+- library | Shares similar logic as Riskfolio-Lib's [gerber_cov_stat2](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#GerberStatistic.gerber_cov_stat2){:target="_blank"} (Gerber Covariance, statistic 2)
+- library | Shares similar logic as skfolio's [FactorModel](https://skfolio.org/generated/skfolio.prior.FactorModel.html){:target="_blank"} (Factor Model Covariance)
+- library | Shares similar logic as RiskLabAI's [nercome_denoised_covariance](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/data/denoise/nercome.py#L54){:target="_blank"} (Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator)
+- library | Shares similar logic as PortfolioAnalytics (R)'s [CCCgarch.MM](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/moment.functions.R#L22){:target="_blank"} (Constant Conditional Correlation GARCH Covariance)
+- library | Shares similar logic as PortfolioAnalytics (R)'s [custom.covRob.MM](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/custom.covRob.R#L29){:target="_blank"} (MM-Estimator)
+- library | Shares similar logic as PortfolioAnalytics (R)'s [custom.covRob.Rocke](https://github.com/cran/PortfolioAnalytics/blob/2.1.2/R/custom.covRob.R#L57){:target="_blank"} (Rocke S-Estimator)
 
 **Args:**
 
-- <u>method (str, optional):</u> The estimator. Options are: "sample" (the sample covariance, ddof=1),
-"ledoit_wolf" (shrunk towards the scaled identity, Ledoit and Wolf, 2004),
-"ledoit_wolf_constant_correlation" (shrunk towards the average correlation, Ledoit and Wolf, 2004),
-"ledoit_wolf_single_factor" (shrunk towards the covariance that the benchmark as a single factor
-implies, Ledoit and Wolf, 2003), "oas" (Oracle Approximating Shrinkage, Chen et al., 2010), "shrunk"
-(a fixed 10% towards the scaled identity), "semicovariance" (the co-movement below a zero return,
-Estrada, 2008), "exponential" (exponentially weighted, recent periods weigh most, RiskMetrics),
-"denoised" (the eigenvalues of the correlation matrix that random returns could produce averaged,
-Laloux et al., 2000), "denoised_spectral" (those eigenvalues set to zero), "denoised_shrink" (the
-noise correlations shrunk towards their diagonal, López de Prado, 2020), "gerber" (co-movements
-beyond half a standard deviation, Gerber et al., 2022), "detoned" (the correlation without its first
-principal components, López de Prado, 2020), "factor" (the covariance a time series factor model
-implies, Connor, 1995), "minimum_covariance_determinant" (the reweighted covariance of the half of
-the periods with the smallest covariance determinant, robust to outliers, Rousseeuw and Van
-Driessen, 1999), "jlogo" (the sparse inverse covariance on the TMFG planar graph of the
-correlations, Barfuss et al., 2016), "geodesic" (10% towards the scaled identity along the geodesic
-of the positive definite matrices, Bhatia, 2007), "regime_adjusted_ew" (exponentially weighted with
-a half-life of 40 periods, rescaled by the recent realized against predicted risk, Paleologo, 2025),
-"denoised_detoned" (the denoised correlation with its first principal components removed, López de
-Prado, 2020), "nercome" (eigenvectors from one part of the periods and the variances along them from
-the other, averaged over random splits, Lam, 2016), "ccc_garch" (the next-period covariance of
-GARCH(1, 1) volatilities with constant correlations, Bollerslev, 1990), "mm" (the robust
-MM-estimator, Maronna et al., 2019), "rocke" (Rocke's robust S-estimator, Maronna et al., 2019).
-Defaults to "sample".
+- <u>method (str, optional):</u> The estimator. Options are: "sample" (Sample Covariance, ddof=1), "ledoit_wolf"
+(Ledoit-Wolf Shrinkage, towards the scaled identity, Ledoit and Wolf, 2004),
+"ledoit_wolf_constant_correlation" (Ledoit-Wolf Constant Correlation Shrinkage, towards the average
+correlation, Ledoit and Wolf, 2004), "ledoit_wolf_single_factor" (Ledoit-Wolf Single Factor
+Shrinkage, towards the covariance that the benchmark as a single factor implies, Ledoit and Wolf,
+2003), "oas" (Oracle Approximating Shrinkage, Chen et al., 2010), "shrunk" (Fixed Shrinkage, 10%
+towards the scaled identity by default), "semicovariance" (Semicovariance, the co-movement below a
+zero return, Estrada, 2008), "exponential" (Exponentially Weighted Covariance, recent periods weigh
+most, RiskMetrics), "denoised" (Denoised Covariance, the eigenvalues of the correlation matrix that
+random returns could produce averaged, Laloux et al., 2000), "denoised_spectral" (Spectral Denoised
+Covariance, those eigenvalues set to zero), "denoised_shrink" (Targeted Shrinkage Covariance, the
+noise correlations shrunk towards their diagonal, López de Prado, 2020), "gerber" (Gerber Covariance,
+co-movements beyond half a standard deviation, Gerber et al., 2022), "detoned" (Detoned Covariance,
+the correlation without its first principal components, López de Prado, 2020), "factor" (Factor
+Model Covariance, the covariance a time series factor model implies, Connor, 1995),
+"minimum_covariance_determinant" (Minimum Covariance Determinant, the reweighted covariance of the
+half of the periods with the smallest covariance determinant, robust to outliers, Rousseeuw and Van
+Driessen, 1999), "jlogo" (j-LoGo Covariance, the sparse inverse covariance on the TMFG planar graph
+of the correlations, Barfuss et al., 2016), "geodesic" (Geodesic Shrinkage, 10% towards the scaled
+identity along the geodesic of the positive definite matrices by default, Bhatia, 2007),
+"regime_adjusted_ew" (Regime Adjusted Exponentially Weighted Covariance, a half-life of 40 periods
+by default, rescaled by the recent realized against predicted risk, Paleologo, 2025),
+"denoised_detoned" (Denoised and Detoned Covariance, the denoised correlation with its first
+principal components removed, López de Prado, 2020), "nercome" (Nonparametric Eigenvalue-Regularized
+Covariance Matrix Estimator, eigenvectors from one part of the periods and the variances along them
+from the other, Lam, 2016), "ccc_garch" (Constant Conditional Correlation GARCH Covariance, the
+next-period covariance of GARCH volatilities with constant correlations, Bollerslev, 1990), "mm"
+(MM-Estimator, robust, Maronna et al., 2019), "rocke" (Rocke S-Estimator, robust, Maronna et al.,
+2019). Defaults to "sample".
 - <u>period (str, optional):</u> The frequency of the returns. Options are: "daily" (daily returns), "weekly"
 (weekly returns), "monthly" (monthly returns), "quarterly" (quarterly returns), "yearly" (yearly
 returns). Defaults to "daily".
@@ -882,6 +2143,18 @@ periods in which every asset has a return.
 
 **Notes:**
 
+- The three Ledoit-Wolf estimators and the Oracle Approximating Shrinkage shrink the sample covariance
+divided by T, as in their papers; the fixed and geodesic shrinkage start from the one with ddof=1.
+- The variance of the noise of the denoised estimates is the one whose Marčenko-Pastur density is closest to
+a Gaussian kernel density of the eigenvalues (bandwidth 0.01) at 1,000 points between the edges, found
+for a variance between 0.00001 and 0.99999 from 0.5 (López de Prado, 2020, section 2.4).
+- The factor estimate takes its loadings from OLS on every factor, a stepwise selection or a principal
+components regression (see get_factor_loadings), on the periods both the assets and the factors have.
+- The Minimum Covariance Determinant finds its periods with the C-steps of FAST-MCD from random subsets
+drawn with the seed.
+- NERCOME chooses the size of the first part from $$2 \sqrt{T}$$, 0.2T, 0.4T, 0.6T, 0.8T, $$T - 2.5 \sqrt{T}$$ and $$T - 1.5 \sqrt{T}$$
+by the smallest squared Frobenius distance between the average estimate and the second parts' sample
+covariances (Lam, 2016, section 4), and draws its splits with the seed.
 - The Gerber thresholds and D use standard deviations with ddof=1, where skfolio
 and Riskfolio-Lib use ddof=0; their result equals this one with the threshold
 multiplied by $$\sqrt{T / (T - 1)}$$ and the covariance by T / (T - 1).
@@ -1036,46 +2309,271 @@ Which returns:
 ## get_codependence_matrix
 Calculate how much every pair of assets moves together.
 
-It is the codependence that the hierarchical optimizers (HRP, HERC, NCO) and get_asset_clusters take as their codependence, or the distance they cluster on.
+It is the codependence that the hierarchical optimizers (HRP, HERC, NCO) and get_asset_clusters take, or the distance they cluster on. Hierarchical portfolio construction groups the assets by how much they move together and spreads the capital across the groups, so the codependence decides which assets end up together. The Pearson correlation captures only linear co-movement on average; the other codependences capture co-movement in ranks, in large moves only, in any form of dependence or in crashes. Each comes with a distance, zero for assets that move as one, that the clustering works on (Mantegna, 1999).
 
-- Pearson: the correlation of the covariance estimate, distance $$\sqrt{(1 - \rho) / 2}$$.
-- Spearman and Kendall: the rank correlations of the returns, distance $$\sqrt{(1 - \rho) / 2}$$.
-- Gerber: the Gerber statistic (see get_covariance_estimate), distance $$\sqrt{(1 - \rho) / 2}$$.
-- Detoned: the correlation without its first principal components, distance $$\sqrt{(1 - \rho) / 2}$$.
-- Distance correlation: dCor = √(dCov²(x, y) / √(dCov²(x, x) dCov²(y, y))) from the doubly centred distances $$\vert x_{s} - x_{t} \vert$$ (Székely, Rizzo and Bakirov, 2007), zero only for independent returns; distance √(1 - dCor).
-- Mutual information: I(X, Y) / min(H(X), H(Y)) from histograms with the given bins (natural logarithms); distance the variation of information (H(X) + H(Y) - 2 I(X, Y)) / H(X, Y) (Meilă, 2007).
-- Lower tail dependence: $$P (r_{j} \leq q_{j} (\alpha) \vert r_{i} \leq q_{i} (\alpha))$$; distance -ln $$\lambda$$ (λ at least 1e-8).
-- Absolute angular: $$\vert \rho \vert$$ of the Pearson correlation, distance $$\sqrt{1 - \vert \rho \vert}$$ (López de Prado, 2020, chapter 3), and squared angular: $$\rho^{2}$$, distance $$\sqrt{1 - \rho^{2}}$$, the same construction on the squared correlation, which put assets that move strongly against each other close together, as hedges of one another.
-- GNPR: the Generic Non-Parametric Representation distance of Marti et al. (2016), $$d^{2} = \theta d_{1}^{2} + (1 - \theta) d_{0}^{2}$$ with $$\theta$$ the GNPR theta, $$d_{1}^{2} = 3 / (T (T^{2} - 1)) \sum_{t} (R_{i,t} - R_{j,t})^{2}$$ of the ranks R of the returns ($$(1 - \rho_{S}) / 2$$ without ties) and $$d_{0}^{2}$$ = ½ $$\sum_{b} (\sqrt{g_{i,b}} - \sqrt{g_{j,b}})^{2}$$ the squared Hellinger distance between the histograms g of the returns, with bins the GNPR bandwidth wide; codependence $$1 - d^{2}$$. $$\theta = 1$$ compares only how the assets move together, $$\theta = 0$$ only how their returns are distributed.
+The Pearson Correlation is the linear correlation of two assets from the covariance estimate, so a shrinkage or denoised covariance estimator also shapes the clusters.
 
-**Also known as:** codependence, distance correlation, mutual information, variation of information, tail dependence matrix, correlation distance, angular distance, absolute angular distance, squared angular distance, GNPR, copula distance.
+The formula for the Pearson Correlation and its distance $$d_{i , j}$$ (Mantegna, 1999) is as follows:
+
+$$
+\rho_{i,j} = \frac{\Sigma_{i,j}}{\sqrt{\Sigma_{i,i} \cdot \Sigma_{j,j}}}
+$$
+
+$$
+d_{i,j} = \sqrt{\frac{1 - \rho_{i,j}}{2}}
+$$
+
+Where Sigma is the covariance estimate. The distance runs from 0 for perfectly correlated assets to 1 for perfectly opposite ones and is a metric, so it suits hierarchical clustering. A few extreme periods can drive it, and it misses co-movement that is not linear.
+
+The Spearman Rank Correlation is the Pearson correlation of the ranks of the returns (Spearman, 1904): it captures any co-movement in which one asset rises when the other does, linear or not, and the size of an extreme return does not matter beyond its rank.
+
+The formula for the Spearman Rank Correlation is the correlation of the ranks $$R_{i , t}$$ of the returns of the two assets over the T periods, which without ties equals the form with the differences of the ranks; the distance $$d_{i , j}$$ is the correlation distance:
+
+$$
+\rho_{i,j} = \operatorname{corr}\left(R_{i}, R_{j}\right)
+$$
+
+$$
+\rho_{i,j} = 1 - \frac{6 \cdot \sum_{t=1}^{T} (R_{i,t} - R_{j,t})^{2}}{T \cdot \left(T^{2} - 1\right)}
+$$
+
+$$
+d_{i,j} = \sqrt{\frac{1 - \rho_{i,j}}{2}}
+$$
+
+It lies between -1 and 1 like the Pearson Correlation, and the two differ most when a few large returns dominate the latter.
+
+The Kendall Rank Correlation counts the pairs of periods in which two assets move in the same order (concordant) against those in which they move in opposite orders (discordant), the tau-b of Kendall (1938), corrected for ties.
+
+The formula for the Kendall Rank Correlation starts from the number $$n_{0}$$ of pairs of the T periods, with $$n_{c}$$ the concordant and $$n_{d}$$ the discordant pairs and $$n_{1}$$ and $$n_{2}$$ the pairs tied in the first and second asset; the distance $$d_{i , j}$$ is the correlation distance:
+
+$$
+n_{0} = \frac{T \cdot (T - 1)}{2}
+$$
+
+$$
+\tau_{i,j} = \frac{n_{c} - n_{d}}{\sqrt{(n_{0} - n_{1}) \cdot (n_{0} - n_{2})}}
+$$
+
+$$
+d_{i,j} = \sqrt{\frac{1 - \tau_{i,j}}{2}}
+$$
+
+It reads as the probability of concordance minus that of discordance, so it tends to lie closer to zero than the Spearman Rank Correlation for the same returns, and an outlier changes it less than it changes the Pearson Correlation.
+
+The Gerber Statistic counts only the periods in which returns move beyond a threshold, as concordant when both move in the same direction and discordant when they move in opposite ones (Gerber, Markowitz, Ernst, Miao, Javid and Sargen, 2022). Small moves, which are mostly noise, do not count, and neither does the size of large ones.
+
+The formula for the Gerber Statistic starts from the indicators $$U_{t , i}$$ of an up move, a return of at least c times the standard deviation $$s_{i}$$ of asset i (ddof=1), and $$D_{t , i}$$ of a down move, at most -c times it, with c the threshold, and counts per pair the concordant moves $$n_{c}$$, the discordant moves $$n_{d}$$ and the periods $$n_{n}$$ in which neither moved:
+
+$$
+n_{c} = \sum_{t=1}^{T} (U_{t,i} \cdot U_{t,j} + D_{t,i} \cdot D_{t,j})
+$$
+
+$$
+n_{d} = \sum_{t=1}^{T} (U_{t,i} \cdot D_{t,j} + D_{t,i} \cdot U_{t,j})
+$$
+
+$$
+n_{n} = \sum_{t=1}^{T} (1 - U_{t,i} - D_{t,i}) \cdot (1 - U_{t,j} - D_{t,j})
+$$
+
+The statistic $$g_{i , j}$$ takes the concordant minus the discordant moves over the periods in which at least one of the two moved (the default statistic), over those in which both moved (the original statistic), or, with $$H_{i , j} = n_{c} - n_{d}$$, over the square root of its diagonal (the matrix form); the distance $$d_{i , j}$$ is the correlation distance:
+
+$$
+g_{i,j} = \frac{n_{c} - n_{d}}{T - n_{n}}
+$$
+
+$$
+g_{i,j} = \frac{n_{c} - n_{d}}{n_{c} + n_{d}}
+$$
+
+$$
+g_{i,j} = \frac{H_{i,j}}{\sqrt{H_{i,i} \cdot H_{j,j}}}
+$$
+
+$$
+d_{i,j} = \sqrt{\frac{1 - g_{i,j}}{2}}
+$$
+
+A high statistic means the assets make their large moves together; it is robust to outliers and ignores the noise of quiet periods.
+
+The Detoned Correlation is the correlation matrix without its first principal components, the market, rescaled to a unit diagonal (López de Prado, 2020). The market component makes all assets look alike; without it, the clusters of assets that move together for other reasons stand out.
+
+The formula for the Detoned Correlation starts from the eigenvalues $$\lambda_{k}$$ and eigenvectors $$v_{k}$$ of the sample correlation matrix C (ddof=1), largest first, removes the first m of them and rescales the result G to a unit diagonal; the distance $$d_{i , j}$$ is the correlation distance:
+
+$$
+G = C - \sum_{k=1}^{m} \lambda_{k} \cdot v_{k} \cdot v'_{k}
+$$
+
+$$
+\rho_{i,j} = \frac{G_{i,j}}{\sqrt{G_{i,i} \cdot G_{j,j}}}
+$$
+
+$$
+d_{i,j} = \sqrt{\frac{1 - \rho_{i,j}}{2}}
+$$
+
+Assets with a high detoned correlation share something beyond the market, such as an industry or a style; many detoned correlations are negative, as the market no longer lifts them all.
+
+The Distance Correlation measures how much two assets depend on each other, linearly or not: it is zero only when their returns are independent (Székely, Rizzo and Bakirov, 2007), so it also captures the co-movement the Pearson Correlation misses.
+
+The formula for the Distance Correlation starts from the doubly centred distances $$A_{s , t}$$ between the returns of one asset in the periods s and t, the distances $$a_{s , t}$$ = abs(x_s - $$x_{t}$$) minus their row and column averages plus their overall average, and $$B_{s , t}$$ for the other asset:
+
+$$
+V_{x,y} = \frac{\sum_{s=1}^{T} \sum_{t=1}^{T} A_{s,t} \cdot B_{s,t}}{T^{2}}
+$$
+
+The distance correlation $$R_{x , y}$$ scales the squared distance covariance $$V_{x , y}$$ by those of each asset with itself, and the distance $$d_{x , y}$$ follows from it:
+
+$$
+R_{x,y} = \sqrt{\frac{V_{x,y}}{\sqrt{V_{x,x} \cdot V_{y,y}}}}
+$$
+
+$$
+d_{x,y} = \sqrt{1 - R_{x,y}}
+$$
+
+It lies between 0 and 1 and does not show the direction of the dependence: assets that move against each other also count as dependent.
+
+The Mutual Information measures how much knowing the return of one asset tells about the return of the other, from histograms of their returns, linear or not; its distance is the variation of information, the information the two do not share (Meilă, 2007; López de Prado, 2020).
+
+The formula for the Mutual Information starts from the entropy H of each asset and the mutual information I of a pair, with $$p_{a , b}$$ the share of the periods in bin a of X and bin b of Y of the joint histogram of A by B bins and $$p_{a}$$, $$p_{b}$$ its margins:
+
+$$
+H(X) = -\sum_{a=1}^{A} p_{a} \cdot \ln\left(p_{a}\right)
+$$
+
+$$
+I(X, Y) = \sum_{a=1}^{A} \sum_{b=1}^{B} p_{a,b} \cdot \ln\left(\frac{p_{a,b}}{p_{a} \cdot p_{b}}\right)
+$$
+
+The codependence normalizes the mutual information by the smaller entropy, and the distance d is the variation of information over the joint entropy H(X, Y):
+
+$$
+\text{Normalized I}(X, Y) = \frac{I(X, Y)}{\min\left(H(X), H(Y)\right)}
+$$
+
+$$
+H(X, Y) = H(X) + H(Y) - I(X, Y)
+$$
+
+$$
+d = \frac{H(X) + H(Y) - 2 \cdot I(X, Y)}{H(X, Y)}
+$$
+
+The normalized mutual information lies between 0 (independent) and 1, and the distance between 0 (identical) and 1 (independent). It depends on the number of bins, and with few periods per bin it overstates the dependence.
+
+The Lower Tail Dependence measures how often two assets fall into their lowest returns together: the share of the periods in which one asset fell into its lowest alpha share of returns in which the other did too (Embrechts, McNeil and Straumann, 2002). It shows whether assets crash together, which the correlation, an average over all periods, does not.
+
+The formula for the Lower Tail Dependence starts from the indicators $$L_{i , t}$$ of a return of asset i at or below its alpha quantile in period t, with alpha the tail probability, and takes the share of the tail periods of asset i in which asset j is in its tail too, with the distance $$d_{i , j}$$ its negative logarithm:
+
+$$
+\lambda_{i,j} = \frac{\sum_{t=1}^{T} L_{i,t} \cdot L_{j,t}}{\sum_{t=1}^{T} L_{i,t}}
+$$
+
+$$
+d_{i,j} = -\ln\left(\lambda_{i,j}\right)
+$$
+
+A value of 1 means the two always crash together, 0 that they never share a tail period; with a tail of a few periods the estimate moves in large steps.
+
+The Absolute Angular Codependence treats a negative correlation as as close as a positive one of the same size: the absolute value of the Pearson correlation of the covariance estimate (López de Prado, 2020, chapter 3).
+
+The formula for the Absolute Angular Codependence and its distance $$d_{i , j}$$ is as follows:
+
+$$
+c_{i,j} = \left\lvert \rho_{i,j}\right\rvert
+$$
+
+$$
+d_{i,j} = \sqrt{1 - \left\lvert \rho_{i,j}\right\rvert}
+$$
+
+Where $$\rho_{i , j}$$ is the Pearson correlation of the covariance estimate. Assets that move strongly against each other end up close together, as hedges of one another, so a cluster can hold both sides of a hedge.
+
+The Squared Angular Codependence is the squared Pearson correlation of the covariance estimate, the share of the variance of one asset that the other explains, the same construction as the Absolute Angular Codependence on the squared correlation (López de Prado, 2020, chapter 3).
+
+The formula for the Squared Angular Codependence and its distance $$d_{i , j}$$ is as follows:
+
+$$
+c_{i,j} = \rho_{i,j}^{2}
+$$
+
+$$
+d_{i,j} = \sqrt{1 - \rho_{i,j}^{2}}
+$$
+
+Where $$\rho_{i , j}$$ is the Pearson correlation of the covariance estimate. Like the Absolute Angular Codependence it puts strongly negatively correlated assets close together, and it pushes weakly correlated assets further apart.
+
+The Generic Non-Parametric Representation Codependence (GNPR) combines how two assets move together, from the ranks of their returns, with how much their return distributions differ (Marti, Andler, Nielsen and Donnat, 2016). Two assets are close when they move together and their returns are distributed alike.
+
+The formula for the Generic Non-Parametric Representation Codependence starts from the rank distance $$d_{1}^{2}$$ of the ranks $$R_{i , t}$$ of the returns over the T periods, equal to $$(1 - \rho_{S}) / 2$$ with $$\rho_{S}$$ the Spearman correlation when there are no ties, and the squared Hellinger distance $$d_{0}^{2}$$ between the histograms $$g_{i , b}$$ of the returns of the two assets over their bins b:
+
+$$
+d_{1}^{2} = \frac{3 \cdot \sum_{t=1}^{T} (R_{i,t} - R_{j,t})^{2}}{T \cdot \left(T^{2} - 1\right)}
+$$
+
+$$
+d_{0}^{2} = \frac{\sum_{b=1}^{B} \left(\sqrt{g_{i,b}} - \sqrt{g_{j,b}}\right)^{2}}{2}
+$$
+
+The squared distance $$d^{2}$$ weighs the two with theta, and the codependence $$c_{i , j}$$ is one minus it:
+
+$$
+d^{2} = \theta \cdot d_{1}^{2} + (1 - \theta) \cdot d_{0}^{2}
+$$
+
+$$
+c_{i,j} = 1 - d^{2}
+$$
+
+A theta of 1 compares only how the assets move together, 0 only how their returns are distributed. Two assets with the same ranks but a different volatility are close at $$\theta = 1$$ and apart at $$\theta = 0$$.
+
+**Also known as:**
+
+- Pearson Correlation: correlation, linear correlation, correlation distance
+- Spearman Rank Correlation: Spearman's rho, rank correlation
+- Kendall Rank Correlation: Kendall's tau, tau-b
+- Gerber Statistic: Gerber correlation, Gerber co-movement
+- Detoned Correlation: market-removed correlation
+- Distance Correlation: dCor, Brownian correlation
+- Mutual Information: normalized mutual information, variation of information
+- Lower Tail Dependence: tail dependence matrix, lower tail dependence coefficient
+- Absolute Angular Codependence: absolute angular distance
+- Squared Angular Codependence: squared angular distance
+- Generic Non-Parametric Representation Codependence: GNPR, copula distance
 
 **References:**
 
-- paper | Mantegna, R. N. (1999). "Hierarchical Structure in Financial Markets." The European Physical Journal B, 11(1), 193-197.
-- paper | Székely, G. J., Rizzo, M. L. and Bakirov, N. K. (2007). "Measuring and Testing Dependence by Correlation of Distances." The Annals of Statistics, 35(6), 2769-2794.
-- paper | Meilă, M. (2007). "Comparing Clusterings - An Information Based Distance." Journal of Multivariate Analysis, 98(5), 873-895.
-- paper | Marti, G., Andler, S., Nielsen, F. and Donnat, P. (2016). "Clustering Financial Time Series: How Long Is Enough?" Proceedings of the Twenty-Fifth International Joint Conference on Artificial Intelligence (IJCAI-16), 2583-2589.
-- paper | Hacine-Gharbi, A. and Ravier, P. (2018). "A Binning Formula of Bi-histogram for Joint Entropy Estimation Using Mean Square Error Minimization." Pattern Recognition Letters, 101, 21-28.
-- paper | López de Prado, M. (2020). "Machine Learning for Asset Managers." Cambridge University Press, chapter 3.
-- library | Referenced against skfolio's [DistanceCorrelation](https://skfolio.org/generated/skfolio.distance.DistanceCorrelation.html){:target="_blank"}
-- library | Referenced against skfolio's [MutualInformation](https://skfolio.org/generated/skfolio.distance.MutualInformation.html){:target="_blank"}
-- library | Referenced against Riskfolio-Lib's [mutual_info_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.mutual_info_matrix){:target="_blank"} (Hacine-Gharbi bins)
-- library | Referenced against Riskfolio-Lib's [ltdi_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.ltdi_matrix){:target="_blank"}
+- paper | Pearson Correlation: Mantegna, R. N. (1999). "Hierarchical Structure in Financial Markets." The European Physical Journal B, 11(1), 193-197.
+- paper | Spearman Rank Correlation: Spearman, C. (1904). "The Proof and Measurement of Association between Two Things." The American Journal of Psychology, 15(1), 72-101.
+- paper | Kendall Rank Correlation: Kendall, M. G. (1938). "A New Measure of Rank Correlation." Biometrika, 30(1-2), 81-93.
+- paper | Gerber Statistic: Gerber, S., Markowitz, H. M., Ernst, P. A., Miao, Y., Javid, B. and Sargen, P. (2022). "The Gerber Statistic: A Robust Co-Movement Measure for Portfolio Optimization." The Journal of Portfolio Management, 48(3), 87-102.
+- paper | Distance Correlation: Székely, G. J., Rizzo, M. L. and Bakirov, N. K. (2007). "Measuring and Testing Dependence by Correlation of Distances." The Annals of Statistics, 35(6), 2769-2794.
+- paper | Mutual Information: Meilă, M. (2007). "Comparing Clusterings - An Information Based Distance." Journal of Multivariate Analysis, 98(5), 873-895.
+- paper | Mutual Information: Hacine-Gharbi, A. and Ravier, P. (2018). "A Binning Formula of Bi-histogram for Joint Entropy Estimation Using Mean Square Error Minimization." Pattern Recognition Letters, 101, 21-28.
+- paper | Lower Tail Dependence: Embrechts, P., McNeil, A. and Straumann, D. (2002). "Correlation and Dependence in Risk Management: Properties and Pitfalls." In Risk Management: Value at Risk and Beyond, Cambridge University Press, 176-223.
+- paper | Generic Non-Parametric Representation Codependence: Marti, G., Andler, S., Nielsen, F. and Donnat, P. (2016). "Clustering Financial Time Series: How Long Is Enough?" Proceedings of the Twenty-Fifth International Joint Conference on Artificial Intelligence (IJCAI-16), 2583-2589.
+- paper | Detoned Correlation, Mutual Information, Absolute Angular Codependence, Squared Angular Codependence: López de Prado, M. (2020). "Machine Learning for Asset Managers." Cambridge University Press, chapters 2 and 3.
+- library | Referenced against skfolio's [DistanceCorrelation](https://skfolio.org/generated/skfolio.distance.DistanceCorrelation.html){:target="_blank"} (Distance Correlation)
+- library | Referenced against skfolio's [MutualInformation](https://skfolio.org/generated/skfolio.distance.MutualInformation.html){:target="_blank"} (Mutual Information)
+- library | Referenced against Riskfolio-Lib's [mutual_info_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.mutual_info_matrix){:target="_blank"} (Mutual Information, Hacine-Gharbi bins)
+- library | Referenced against Riskfolio-Lib's [ltdi_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.ltdi_matrix){:target="_blank"} (Lower Tail Dependence)
 - library | Shares similar logic as Riskfolio-Lib's [codep_dist](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.codep_dist){:target="_blank"}
-- library | Shares similar logic as skfolio's [CovarianceDistance](https://skfolio.org/generated/skfolio.distance.CovarianceDistance.html){:target="_blank"} (Pearson correlation)
-- library | Shares similar logic as skfolio's [DistanceCorrelation](https://skfolio.org/generated/skfolio.distance.DistanceCorrelation.html){:target="_blank"}
-- library | Shares similar logic as skfolio's [MutualInformation](https://skfolio.org/generated/skfolio.distance.MutualInformation.html){:target="_blank"}
-- library | Shares similar logic as Riskfolio-Lib's [dcorr_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.dcorr_matrix){:target="_blank"}
-- library | Shares similar logic as Riskfolio-Lib's [var_info_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.var_info_matrix){:target="_blank"}
+- library | Shares similar logic as skfolio's [CovarianceDistance](https://skfolio.org/generated/skfolio.distance.CovarianceDistance.html){:target="_blank"} (Pearson Correlation)
+- library | Shares similar logic as skfolio's [DistanceCorrelation](https://skfolio.org/generated/skfolio.distance.DistanceCorrelation.html){:target="_blank"} (Distance Correlation)
+- library | Shares similar logic as skfolio's [MutualInformation](https://skfolio.org/generated/skfolio.distance.MutualInformation.html){:target="_blank"} (Mutual Information)
+- library | Shares similar logic as Riskfolio-Lib's [dcorr_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.dcorr_matrix){:target="_blank"} (Distance Correlation)
+- library | Shares similar logic as Riskfolio-Lib's [var_info_matrix](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/auxiliary.html#AuxFunctions.var_info_matrix){:target="_blank"} (Mutual Information)
 
 **Args:**
 
-- <u>method (str, optional):</u> The codependence. Options are: "pearson" (Pearson correlation), "spearman"
-(Spearman correlation), "kendall" (Kendall correlation), "gerber" (Gerber statistic), "detoned"
-(detoned correlation), "distance" (distance correlation), "mutual_information" (mutual information),
-"lower_tail" (lower tail dependence), "absolute_angular" (absolute angular codependence),
-"squared_angular" (squared angular codependence), "gnpr" (GNPR codependence). Defaults to "pearson".
+- <u>method (str, optional):</u> The codependence. Options are: "pearson" (Pearson Correlation), "spearman"
+(Spearman Rank Correlation), "kendall" (Kendall Rank Correlation), "gerber" (Gerber Statistic),
+"detoned" (Detoned Correlation), "distance" (Distance Correlation), "mutual_information" (Mutual
+Information), "lower_tail" (Lower Tail Dependence), "absolute_angular" (Absolute Angular
+Codependence), "squared_angular" (Squared Angular Codependence), "gnpr" (Generic Non-Parametric
+Representation Codependence). Defaults to "pearson".
 - <u>period (str, optional):</u> The frequency of the returns. Options are: "daily" (daily returns), "weekly"
 (weekly returns), "monthly" (monthly returns), "quarterly" (quarterly returns), "yearly" (yearly
 returns). Defaults to "daily".
@@ -1160,31 +2658,80 @@ Which returns:
 ## get_asset_clusters
 Group the assets into clusters of assets that move together, the clusters that HERC and NCO allocate across.
 
-- Hierarchical clustering: a hierarchical clustering on the distance of the codependence (see get_codependence_matrix), cut into the given number of clusters or, without a number, at the sharpest bend of the within-cluster dispersion (the two-order difference of the gap statistic, Yue, Wang and Wei, 2008), as HERC and NCO do, or at the highest standardized silhouette (López de Prado, 2020).
-- FTCA: the Fast Threshold Clustering Algorithm of Varadi (2013). Among the assets not yet clustered, take the one with the highest average codependence (H) and the lowest (L). If H and L are codependent above the threshold, they form a cluster with every remaining asset whose average codependence with H and L is above it; otherwise H forms a cluster with the remaining assets above the threshold with H, and then L with those above it with L. This repeats until every asset belongs to a cluster. It needs no number of clusters.
-- ONC: the Optimal Number of Clusters algorithm of López de Prado and Lewis (2019). Every asset is the point given by its row of the distance matrix. For $$k = 2$$ to N - 1 clusters, k-means runs ten times (from k-means++ starts drawn with the seed), and the clustering with the highest quality $$E [S] / \sqrt{V} [S]$$ of the silhouette coefficients $$S_{i} = (b_{i} - a_{i}) / \max (a_{i} , b_{i})$$ is kept. The clusters of below-average quality are then clustered again on their own, and their new clusters kept when they raise the average quality above that of the clusters they replace (López de Prado, 2020, snippets 4.1 and 4.2). It finds the number of clusters itself, needs no tree and suits uneven groups of assets.
+Clustering groups the assets by how much they move together, on the distance of a codependence (see get_codependence_matrix), so that a portfolio can spread its risk across groups rather than across individual assets that partly duplicate each other. The methods differ in whether they need a number of clusters and in the shape of the groups they find.
 
-**Also known as:** asset clustering, FTCA, correlation clusters, ONC, optimal number of clusters, k-means clustering.
+The Hierarchical Clustering builds a tree of the assets by merging, step by step, the two closest groups under the chosen linkage, and cuts it into a number of clusters, the clusters that HERC and NCO allocate across. Without a number, the cut is at the sharpest bend of the within-cluster dispersion, the two-order difference of the gap statistic (Yue, Wang and Wei, 2008), or at the highest standardized silhouette (López de Prado, 2020).
+
+The formula for the Hierarchical Clustering choice of the number of clusters starts from the pooled within-cluster dispersion $$W_{k}$$ of the cut into k clusters (Tibshirani, Walther and Hastie, 2001), with $$D_{r}$$ the sum of the squared distances between the $$n_{r}$$ assets of cluster r:
+
+$$
+W_{k} = \sum_{r=1}^{k} \frac{D_{r}}{2 \cdot n_{r}}
+$$
+
+The number of clusters K is the one after the sharpest bend of W:
+
+$$
+K = \operatorname*{arg\,max}\left(W_{k+2} + W_{k} - 2 \cdot W_{k+1}\right) + 1
+$$
+
+The tree shows at which distance groups merge, so a cluster that only joins the others high up is a distinct source of risk. Different linkages give different trees: Ward's method favours compact groups of similar size, single linkage long chains.
+
+The Fast Threshold Clustering Algorithm (FTCA) of Varadi (2013) is a greedy clustering on a codependence threshold that needs no number of clusters. Among the assets not yet clustered it takes the one with the highest average codependence H and the one with the lowest L. If H and L are codependent above the threshold, they form a cluster with every remaining asset whose average codependence with them is above it; otherwise H forms a cluster with the remaining assets above the threshold with H, and then L with those above it with L. This repeats until every asset belongs to a cluster.
+
+The formula for the Fast Threshold Clustering Algorithm starts from the average codependence $$A_{i}$$ of every asset i with the n assets not yet clustered, with $$C_{i , j}$$ the codependence:
+
+$$
+A_{i} = \frac{\sum_{j=1}^{n} C_{i,j}}{n}
+$$
+
+When H and L are codependent above the threshold c, an asset a joins their cluster when its average codependence with the two exceeds c:
+
+- $$(C_{a , H} + C_{a , L}) / 2 > c$$
+
+A high threshold gives many small clusters, a low one a few large ones. It is fast and transparent, but greedy: an asset can end up in the cluster of the first anchor it passes rather than the one it fits best.
+
+The Optimal Number of Clusters (ONC) algorithm of López de Prado and Lewis (2019) finds the number of clusters itself. Every asset is the point given by its row of the distance matrix; for every number of clusters from 2 to N - 1, k-means runs ten times from k-means++ starts, and the clustering with the highest quality is kept. The clusters of below-average quality are then clustered again on their own, and their new clusters kept when they raise the average quality (López de Prado, 2020, snippets 4.1 and 4.2).
+
+The formula for the Optimal Number of Clusters starts from the silhouette $$S_{i}$$ of every asset, with $$a_{i}$$ its average distance to the assets of its own cluster and $$b_{i}$$ that to the assets of the nearest other cluster:
+
+$$
+S_{i} = \frac{b_{i} - a_{i}}{\max\left(a_{i}, b_{i}\right)}
+$$
+
+The quality q of a clustering is the mean of the silhouettes over their standard deviation:
+
+$$
+q = \frac{\operatorname{mean}\left(S\right)}{\operatorname{std}\left(S\right)}
+$$
+
+A silhouette close to 1 means an asset sits well inside its cluster, one below 0 that it lies closer to another cluster. It needs no tree and suits groups of uneven size.
+
+**Also known as:**
+
+- Hierarchical Clustering: agglomerative clustering, correlation clusters, dendrogram
+- Fast Threshold Clustering Algorithm: FTCA, threshold clustering
+- Optimal Number of Clusters: ONC, k-means clustering, silhouette clustering
 
 **References:**
 
-- paper | Varadi, D. (2013). "The Fast Threshold Clustering Algorithm (FTCA)." CSS Analytics.
-- paper | López de Prado, M. and Lewis, M. J. (2019). "Detection of False Investment Strategies Using Unsupervised Learning Methods." Quantitative Finance, 19(9), 1555-1565.
-- paper | Yue, S., Wang, X. and Wei, M. (2008). "Application of Two-Order Difference to Gap Statistic." Transactions of Tianjin University, 14(3), 217-221.
-- paper | López de Prado, M. (2020). "Machine Learning for Asset Managers." Cambridge University Press.
-- library | Referenced against skfolio's [HierarchicalClustering](https://skfolio.org/generated/skfolio.cluster.HierarchicalClustering.html){:target="_blank"} (hierarchical)
-- library | Referenced against ffn's [calc_ftca](https://github.com/pmorissette/ffn/blob/v1.4.1/ffn/core.py#L2297){:target="_blank"}
-- library | Shares similar logic as RiskLabAI's [cluster_k_means_top](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/cluster/clustering.py#L194){:target="_blank"} (López de Prado, Machine Learning for Asset Managers, snippet 4.2)
+- paper | Hierarchical Clustering: Yue, S., Wang, X. and Wei, M. (2008). "Application of Two-Order Difference to Gap Statistic." Transactions of Tianjin University, 14(3), 217-221.
+- paper | Hierarchical Clustering: Tibshirani, R., Walther, G. and Hastie, T. (2001). "Estimating the Number of Clusters in a Data Set via the Gap Statistic." Journal of the Royal Statistical Society B, 63(2), 411-423.
+- paper | Fast Threshold Clustering Algorithm: Varadi, D. (2013). "The Fast Threshold Clustering Algorithm (FTCA)." CSS Analytics.
+- paper | Optimal Number of Clusters: López de Prado, M. and Lewis, M. J. (2019). "Detection of False Investment Strategies Using Unsupervised Learning Methods." Quantitative Finance, 19(9), 1555-1565.
+- paper | Hierarchical Clustering, Optimal Number of Clusters: López de Prado, M. (2020). "Machine Learning for Asset Managers." Cambridge University Press.
+- library | Referenced against skfolio's [HierarchicalClustering](https://skfolio.org/generated/skfolio.cluster.HierarchicalClustering.html){:target="_blank"} (Hierarchical Clustering)
+- library | Referenced against ffn's [calc_ftca](https://github.com/pmorissette/ffn/blob/v1.4.1/ffn/core.py#L2297){:target="_blank"} (Fast Threshold Clustering Algorithm)
+- library | Shares similar logic as RiskLabAI's [cluster_k_means_top](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/cluster/clustering.py#L194){:target="_blank"} (Optimal Number of Clusters, López de Prado, Machine Learning for Asset Managers, snippet 4.2)
 
 **Args:**
 
-- <u>method (str, optional):</u> Options are: "hierarchical" (hierarchical clustering), "ftca" (Fast Threshold
-Clustering Algorithm), "onc" (Optimal Number of Clusters). Defaults to "hierarchical".
+- <u>method (str, optional):</u> The clustering. Options are: "hierarchical" (Hierarchical Clustering), "ftca"
+(Fast Threshold Clustering Algorithm), "onc" (Optimal Number of Clusters). Defaults to "hierarchical".
 - <u>period (str, optional):</u> The frequency of the returns. Options are: "daily" (daily returns), "weekly"
 (weekly returns), "monthly" (monthly returns), "quarterly" (quarterly returns), "yearly" (yearly
 returns). Defaults to "daily".
 - <u>codependence (str, optional):</u> The codependence the assets are clustered on (see
-get_codependence_matrix). Defaults to. Options are: "pearson" (the linear correlation of the
+get_codependence_matrix). Options are: "pearson" (the linear correlation of the
 covariance matrix), "spearman" (the rank correlation of the returns, Spearman, 1904), "kendall" (the
 rank correlation $$\tau_{b}$$ of the returns, Kendall, 1938), "gerber" (co-movements beyond half a standard
 deviation, Gerber et al., 2022), "detoned" (the correlation without the market component, López de
@@ -3015,24 +4562,283 @@ Which returns:
 ## get_risk_parity_weights
 Calculate the risk parity weights: the portfolio in which every asset contributes the same share of the volatility, or the share set by a risk budget.
 
-Volatile assets get smaller weights, and correlated assets share their risk budget, so no single asset dominates the portfolio's risk.
+Volatile assets get smaller weights, and correlated assets share their risk budget, so no single asset dominates the portfolio's risk. Risk parity needs no expected returns, which are the inputs mean-variance analysis is most sensitive to, and spreads the risk where an equally weighted portfolio spreads the capital (Maillard, Roncalli and Teïletche, 2010). The risk contribution of an asset is its weight times the derivative of the risk measure by that weight; for the measures here, which double when every weight doubles, the contributions add up to the risk of the portfolio, and risk parity sets each to its budget, an equal share by default. For a risk measure other than the volatility, the weights are those of the y that minimizes the measure subject to a logarithmic barrier on the budgets, scaled to sum to one (Roncalli, 2013), which makes the problem convex.
 
-The weights solve $$w_{i} (\Sigma w)_{i} / \sigma_{p} = b_{i} \sigma_{p}$$ for every asset, found by minimizing the convex function $$\tfrac{1}{2} w' \Sigma w - \sum b_{i} \ln (w_{i})$$ and scaling the result to sum to one.
+The Volatility Risk Parity gives every asset the same share, or its budgeted share, of the volatility of the portfolio from the covariance estimate. It is the equal risk contribution portfolio of Maillard, Roncalli and Teiletche (2010), whose volatility lies between that of the minimum variance and that of the equally weighted portfolio.
 
-With another risk measure $$\rho$$ of the historical returns, every asset contributes its share of that measure instead, $$w_{i} \partial \rho / \partial w_{i} = b_{i} \rho (w)$$: the solution of $$\min \rho (y)$$ subject to $$\sum b_{i} \ln (y_{i}) \geq 0$$ and $$y \geq 0$$, scaled to $$w = y / \sum y$$ (Roncalli, 2013). The measures that are linear programmes, and the Gini mean difference and Tail Gini measures, are solved exactly with cutting planes (Kelley, 1960): the concave $$\sum b_{i} \ln (y_{i})$$ lies below each of its tangents, which are added as linear constraints where the linear programme's solution needs them. The semideviation and the Ulcer Index are minimized with SLSQP as $$\rho (y) - \sum b_{i} \ln (y_{i})$$. The measures are those of get_mean_risk_weights plus the Conditional Value at Risk (Rockafellar and Uryasev, 2000), and the Conditional Drawdown at Risk of the uncompounded cumulative return (Chekhlov, Uryasev and Zabarankin, 2005), without the worst realization and the range, whose contributions come from a single period.
+The formula for the Volatility Risk Parity sets the risk contribution $$\text{RC}_{i}$$ of every asset, with $$w_{i}$$ its weight, Sigma the annualized covariance matrix and $$\sigma_{p}$$ the volatility of the portfolio of the N assets, to its budget $$b_{i}$$ times $$\sigma_{p}$$:
 
-**Also known as:** equal risk contribution, ERC, risk budgeting.
+$$
+\sigma_{p} = \sqrt{\sum_{i=1}^{N} \sum_{j=1}^{N} w_{i} \cdot w_{j} \cdot \Sigma_{i,j}}
+$$
+
+$$
+\text{RC}_{i} = \frac{w_{i} \cdot \sum_{j=1}^{N} \Sigma_{i,j} \cdot w_{j}}{\sigma_{p}}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \sigma_{p}
+$$
+
+Spinu (2013) showed that the weights follow from the y that minimizes a convex function F, scaled to sum to one:
+
+$$
+F(y) = \frac{\sum_{i=1}^{N} \sum_{j=1}^{N} y_{i} \cdot y_{j} \cdot \Sigma_{i,j}}{2} - \sum_{i=1}^{N} b_{i} \cdot \ln\left(y_{i}\right)
+$$
+
+$$
+w_{i} = \frac{y_{i}}{\sum_{j=1}^{N} y_{j}}
+$$
+
+With equal correlations, the weights are proportional to the inverse volatilities; otherwise assets that correlate with the rest get less.
+
+The Mean Absolute Deviation Risk Parity gives every asset the same share, or its budgeted share, of the mean absolute deviation of the portfolio returns from their mean (Konno and Yamazaki, 1991).
+
+The formula for the Mean Absolute Deviation Risk Parity starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and $$\mu_{p}$$ their average, and sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of MAD by that weight, to its budget $$b_{i}$$ times MAD:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{MAD} = \frac{\sum_{t=1}^{T} \left\lvert X_{t} - \mu_{p}\right\rvert}{T}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{MAD}
+$$
+
+Deviations count in proportion to their size, so the weights depend less on a few extreme periods than those of the Volatility Risk Parity.
+
+The Semideviation Risk Parity gives every asset the same share, or its budgeted share, of the downside deviation of the portfolio below a return of zero (Sortino and Price, 1994), so only the periods in which the portfolio loses count.
+
+The formula for the Semideviation Risk Parity starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of SD by that weight, to its budget $$b_{i}$$ times SD:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{SD} = \sqrt{\frac{\sum_{t=1}^{T} \min\left(X_{t}, 0\right)^{2}}{T}}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{SD}
+$$
+
+Assets that lose when the portfolio loses get smaller weights, while upside swings do not count against an asset.
+
+The Lower Partial Moment Risk Parity gives every asset the same share, or its budgeted share, of the first lower partial moment of the portfolio below a return of zero, its average shortfall (Bawa, 1975).
+
+The formula for the Lower Partial Moment Risk Parity starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of LPM by that weight, to its budget $$b_{i}$$ times LPM:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{LPM} = \frac{\sum_{t=1}^{T} \max\left(-X_{t}, 0\right)}{T}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{LPM}
+$$
+
+Shortfalls count in proportion to their size, so deep losses weigh less than in the Semideviation Risk Parity.
+
+The Gini Mean Difference Risk Parity gives every asset the same share, or its budgeted share, of the Gini mean difference of the portfolio, the average absolute difference between its returns in two periods (Yitzhaki, 1982).
+
+The formula for the Gini Mean Difference Risk Parity starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of GMD by that weight, to its budget $$b_{i}$$ times GMD:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{GMD} = \frac{\sum_{s=1}^{T} \sum_{t=1}^{T} \left\lvert X_{s} - X_{t}\right\rvert}{T \cdot (T - 1)}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{GMD}
+$$
+
+It spreads the dispersion of the returns like the Volatility Risk Parity, with absolute rather than squared differences.
+
+The Tail Gini Risk Parity gives every asset the same share, or its budgeted share, of the Tail Gini of the portfolio, a loss measure of the worst alpha share of the returns that also counts how far the losses within that tail spread out (Furman, Wang and Zitikis, 2017; Cajas, 2021).
+
+The formula for the Tail Gini Risk Parity starts from the Conditional Value at Risk $$\text{CVaR} (\alpha_{j})$$ of the portfolio returns $$X_{t}$$, the sum of the weights $$w_{i}$$ times the returns $$r_{i , t}$$ of the N assets, at $$m = 100$$ tail probabilities $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ spaced evenly from 0.0001, weighed with the coefficients $$c_{j}$$, the middle one for every $$1 < j < m$$, and sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of TG by that weight, to its budget $$b_{i}$$ times TG:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{TG} = \sum_{j=1}^{m} c_{j} \cdot \text{CVaR}(\alpha_{j})
+$$
+
+$$
+c_{1} = \frac{\alpha_{2} \cdot \alpha_{1}}{\alpha^{2}}
+$$
+
+$$
+c_{j} = \frac{(\alpha_{j+1} - \alpha_{j-1}) \cdot \alpha_{j}}{\alpha^{2}}
+$$
+
+$$
+c_{m} = \frac{\alpha_{m} - \alpha_{m-1}}{\alpha}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{TG}
+$$
+
+The assets behind the very worst periods of the portfolio get the smallest weights.
+
+The Conditional Value at Risk Range Parity gives every asset the same share, or its budgeted share, of the Conditional Value at Risk of the losses plus that of the gains of the portfolio, the width of both tails of its returns (Cajas, 2021).
+
+The formula for the Conditional Value at Risk Range Parity starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the tail probabilities $$p_{t}$$ of the lowest returns and $$q_{t}$$ of the highest: 1 / (alpha * T) for each of the floor(alpha * T) returns furthest in the tail, what is left of a total of 1 for the next one and zero for the others, with alpha the tail probability. It sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of the range by that weight, to its budget $$b_{i}$$ times the range:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{CVaR Range} = \sum_{t=1}^{T} q_{t} \cdot X_{t} - \sum_{t=1}^{T} p_{t} \cdot X_{t}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{CVaR Range}
+$$
+
+Extreme gains count against an asset as much as extreme losses.
+
+The Tail Gini Range Risk Parity gives every asset the same share, or its budgeted share, of the Tail Gini of the losses plus that of the gains of the portfolio, the width of both tails with the most extreme returns weighing most (Cajas, 2021).
+
+The formula for the Tail Gini Range Risk Parity starts from the portfolio returns $$X_{t}$$, the sum of the weights $$w_{i}$$ times the returns $$r_{i , t}$$ of the N assets, and the Conditional Value at Risk of the returns and of the returns with the sign turned at $$m = 100$$ tail probabilities $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ spaced evenly from 0.0001, weighed with the coefficients $$c_{j}$$, the middle one for every $$1 < j < m$$, and sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of the range by that weight, to its budget $$b_{i}$$ times the range:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{TG Range} = \sum_{j=1}^{m} c_{j} \cdot (\text{CVaR}(X, \alpha_{j}) + \text{CVaR}(-X, \alpha_{j}))
+$$
+
+$$
+c_{1} = \frac{\alpha_{2} \cdot \alpha_{1}}{\alpha^{2}}
+$$
+
+$$
+c_{j} = \frac{(\alpha_{j+1} - \alpha_{j-1}) \cdot \alpha_{j}}{\alpha^{2}}
+$$
+
+$$
+c_{m} = \frac{\alpha_{m} - \alpha_{m-1}}{\alpha}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{TG Range}
+$$
+
+Like the Conditional Value at Risk Range Parity it counts both tails, with the most extreme returns weighing more.
+
+The Ulcer Index Risk Parity gives every asset the same share, or its budgeted share, of the Ulcer Index of the portfolio, the root mean square of the drawdowns of its uncompounded cumulative return (Martin and McCann, 1989).
+
+The formula for the Ulcer Index Risk Parity starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero, and sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of UI by that weight, to its budget $$b_{i}$$ times UI:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{UI} = \sqrt{\frac{\sum_{t=1}^{T} D_{t}^{2}}{T}}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{UI}
+$$
+
+The assets that keep the portfolio under water longest get the smallest weights.
+
+The Conditional Value at Risk Parity gives every asset the same share, or its budgeted share, of the expected shortfall of the portfolio, the average loss in its worst alpha share of the periods (Rockafellar and Uryasev, 2000).
+
+The formula for the Conditional Value at Risk Parity starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the tail probabilities $$p_{t}$$: 1 / (alpha * T) for each of the floor(alpha * T) lowest returns, what is left of a total of 1 for the next one and zero for the others, with alpha the tail probability. It sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times its average loss in the tail periods, to its budget $$b_{i}$$ times the CVaR:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{CVaR} = -\sum_{t=1}^{T} p_{t} \cdot X_{t}
+$$
+
+$$
+\text{RC}_{i} = -w_{i} \cdot \sum_{t=1}^{T} p_{t} \cdot r_{i,t}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{CVaR}
+$$
+
+Assets that fall together with the rest in the worst periods get smaller weights than the Volatility Risk Parity gives them; the tail rests on few periods, so the weights move more from one sample to the next.
+
+The Conditional Drawdown at Risk Parity gives every asset the same share, or its budgeted share, of the average of the deepest alpha share of the drawdowns of the uncompounded cumulative return of the portfolio (Chekhlov, Uryasev and Zabarankin, 2005).
+
+The formula for the Conditional Drawdown at Risk Parity starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero, and the tail probabilities $$p_{t}$$: 1 / (alpha * T) for each of the floor(alpha * T) deepest drawdowns, what is left of a total of 1 for the next one and zero for the others, with alpha the tail probability. It sets the risk contribution $$\text{RC}_{i}$$ of every asset, its weight times the derivative of CDaR by that weight, to its budget $$b_{i}$$ times CDaR:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{CDaR} = \sum_{t=1}^{T} p_{t} \cdot D_{t}
+$$
+
+$$
+\text{RC}_{i} = b_{i} \cdot \text{CDaR}
+$$
+
+The assets that drove the deepest falls of the portfolio get the smallest weights; the deepest drawdowns often belong to one episode, so the weights rest on few independent observations.
+
+**Also known as:**
+
+- Volatility Risk Parity: equal risk contribution, ERC, risk budgeting, risk parity
+- Mean Absolute Deviation Risk Parity: MAD risk parity, MAD risk budgeting
+- Semideviation Risk Parity: downside risk parity, semideviation risk budgeting
+- Lower Partial Moment Risk Parity: LPM risk parity
+- Gini Mean Difference Risk Parity: GMD risk parity
+- Tail Gini Risk Parity: Tail Gini risk budgeting
+- Conditional Value at Risk Range Parity: CVaR range risk parity
+- Tail Gini Range Risk Parity: Tail Gini range risk budgeting
+- Ulcer Index Risk Parity: drawdown risk parity
+- Conditional Value at Risk Parity: CVaR risk parity, expected shortfall risk parity, CVaR risk budgeting
+- Conditional Drawdown at Risk Parity: CDaR risk parity, drawdown risk budgeting
 
 **References:**
 
-- paper | Maillard, S., Roncalli, T. and Teïletche, J. (2010). "The Properties of Equally Weighted Risk Contribution Portfolios." The Journal of Portfolio Management, 36(4), 60-70.
-- paper | Spinu, F. (2013). "An Algorithm for Computing Risk Parity Weights." SSRN Working Paper.
-- paper | Richard, J.-C. and Roncalli, T. (2019). "Constrained Risk Budgeting Portfolios: Theory, Algorithms, Applications & Puzzles." arXiv:1902.05710.
-- paper | Roncalli, T. (2013). "Introduction to Risk Parity and Budgeting." Chapman & Hall/CRC, Boca Raton.
-- paper | Rockafellar, R. T. and Uryasev, S. (2000). "Optimization of Conditional Value-at-Risk." Journal of Risk, 2(3), 21-41.
-- paper | Chekhlov, A., Uryasev, S. and Zabarankin, M. (2005). "Drawdown Measure in Portfolio Optimization." International Journal of Theoretical and Applied Finance, 8(1), 13-58.
-- paper | Kelley, J. E. (1960). "The Cutting-Plane Method for Solving Convex Programs." Journal of the Society for Industrial and Applied Mathematics, 8(4), 703-712.
-- library | Referenced against skfolio's [RiskBudgeting](https://skfolio.org/generated/skfolio.optimization.RiskBudgeting.html){:target="_blank"} (volatility)
+- paper | Volatility Risk Parity: Maillard, S., Roncalli, T. and Teïletche, J. (2010). "The Properties of Equally Weighted Risk Contribution Portfolios." The Journal of Portfolio Management, 36(4), 60-70.
+- paper | Volatility Risk Parity: Spinu, F. (2013). "An Algorithm for Computing Risk Parity Weights." SSRN Working Paper.
+- paper | Volatility Risk Parity: Richard, J.-C. and Roncalli, T. (2019). "Constrained Risk Budgeting Portfolios: Theory, Algorithms, Applications & Puzzles." arXiv:1902.05710.
+- paper | Mean Absolute Deviation Risk Parity, Semideviation Risk Parity, Lower Partial Moment Risk Parity, Gini Mean Difference Risk Parity, Tail Gini Risk Parity, Conditional Value at Risk Range Parity, Tail Gini Range Risk Parity, Ulcer Index Risk Parity, Conditional Value at Risk Parity, Conditional Drawdown at Risk Parity: Roncalli, T. (2013). "Introduction to Risk Parity and Budgeting." Chapman & Hall/CRC, Boca Raton.
+- paper | Mean Absolute Deviation Risk Parity: Konno, H. and Yamazaki, H. (1991). "Mean-Absolute Deviation Portfolio Optimization Model and Its Applications to Tokyo Stock Market." Management Science, 37(5), 519-531.
+- paper | Semideviation Risk Parity: Sortino, F. A. and Price, L. N. (1994). "Performance Measurement in a Downside Risk Framework." The Journal of Investing, 3(3), 59-64.
+- paper | Lower Partial Moment Risk Parity: Bawa, V. S. (1975). "Optimal Rules for Ordering Uncertain Prospects." Journal of Financial Economics, 2(1), 95-121.
+- paper | Gini Mean Difference Risk Parity: Yitzhaki, S. (1982). "Stochastic Dominance, Mean Variance, and Gini's Mean Difference." The American Economic Review, 72(1), 178-185.
+- paper | Tail Gini Risk Parity: Furman, E., Wang, R. and Zitikis, R. (2017). "Gini-Type Measures of Risk and Variability: Gini Shortfall, Capital Allocations, and Heavy-Tailed Risks." Journal of Banking & Finance, 83, 70-84.
+- paper | Tail Gini Risk Parity, Conditional Value at Risk Range Parity, Tail Gini Range Risk Parity: Cajas, D. (2021). "OWA Portfolio Optimization: A Disciplined Convex Programming Framework." SSRN Working Paper 3988927.
+- paper | Ulcer Index Risk Parity: Martin, P. G. and McCann, B. B. (1989). "The Investor's Guide to Fidelity Funds." John Wiley & Sons, New York.
+- paper | Conditional Value at Risk Parity: Rockafellar, R. T. and Uryasev, S. (2000). "Optimization of Conditional Value-at-Risk." Journal of Risk, 2(3), 21-41.
+- paper | Conditional Drawdown at Risk Parity: Chekhlov, A., Uryasev, S. and Zabarankin, M. (2005). "Drawdown Measure in Portfolio Optimization." International Journal of Theoretical and Applied Finance, 8(1), 13-58.
+- paper | Mean Absolute Deviation Risk Parity, Lower Partial Moment Risk Parity, Gini Mean Difference Risk Parity, Tail Gini Risk Parity, Conditional Value at Risk Range Parity, Tail Gini Range Risk Parity, Conditional Value at Risk Parity, Conditional Drawdown at Risk Parity: Kelley, J. E. (1960). "The Cutting-Plane Method for Solving Convex Programs." Journal of the Society for Industrial and Applied Mathematics, 8(4), 703-712.
+- library | Referenced against skfolio's [RiskBudgeting](https://skfolio.org/generated/skfolio.optimization.RiskBudgeting.html){:target="_blank"} (Volatility Risk Parity)
 - library | Referenced against skfolio's [RiskBudgeting](https://skfolio.org/generated/skfolio.optimization.RiskBudgeting.html){:target="_blank"} (other risk measures)
 - library | Referenced against Riskfolio-Lib's [Portfolio.rp_optimization](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/portfolio.html#Portfolio.Portfolio.rp_optimization){:target="_blank"} (other risk measures)
 
@@ -3084,13 +4890,16 @@ the sector of each asset from its company profile. Defaults to None.
 and maximum total weight per country, named in full or by its two-letter
 code, e.g. {"United States": (0, 0.6)}, with the country of each asset
 from its company profile. Defaults to None.
-- <u>risk_measure (str, optional):</u> The risk the assets share. Options are: "volatility" (of the covariance
-estimator), "mad" (mean absolute deviation, Konno and Yamazaki, 1991), "semideviation" (below a zero
-return), "lower_partial_moment" (below a zero return), "gini_mean_difference" (Yitzhaki, 1982),
-"tail_gini" (Furman et al., 2017), "cvar_range" (the CVaR of the losses and of the gains),
-"tail_gini_range" (the Tail Gini of the losses and of the gains), "ulcer_index" (of the uncompounded
-cumulative return), "cvar" (Rockafellar and Uryasev, 2002), "cdar" (Chekhlov et al., 2005). Defaults
-to "volatility".
+- <u>risk_measure (str, optional):</u> The risk the assets share. Options are: "volatility" (Volatility Risk
+Parity, of the covariance estimator), "mad" (Mean Absolute Deviation Risk Parity, Konno and Yamazaki,
+1991), "semideviation" (Semideviation Risk Parity, below a zero return), "lower_partial_moment" (Lower
+Partial Moment Risk Parity, below a zero return), "gini_mean_difference" (Gini Mean Difference Risk
+Parity, Yitzhaki, 1982), "tail_gini" (Tail Gini Risk Parity, Furman et al., 2017), "cvar_range"
+(Conditional Value at Risk Range Parity, of the losses and of the gains), "tail_gini_range" (Tail
+Gini Range Risk Parity, of the losses and of the gains), "ulcer_index" (Ulcer Index Risk Parity, of
+the uncompounded cumulative return), "cvar" (Conditional Value at Risk Parity, Rockafellar and
+Uryasev, 2002), "cdar" (Conditional Drawdown at Risk Parity, Chekhlov et al., 2005). Defaults to
+"volatility".
 - <u>alpha (float, optional):</u> The tail probability of the CVaR, CDaR, CVaR
 range and Tail Gini measures, e.g. 0.05 for the worst 5% of periods.
 Defaults to 0.05.
@@ -3114,6 +4923,14 @@ and each asset's share of the portfolio's measure, e.g. "CVaR Contribution"
 
 **Notes:**
 
+- The volatility weights minimize $$\tfrac{1}{2} w' \Sigma w - \sum b_{i} \ln (w_{i})$$ and are scaled to sum to one (Spinu, 2013). With
+another risk measure $$\rho$$, the weights solve $$\min \rho (y)$$ subject to $$\sum b_{i} \ln (y_{i}) \geq 0$$ and $$y \geq 0$$, scaled to
+$$w = y$$ / - <u>Σy (Roncalli, 2013):</u> the measures that are linear programmes, and the Gini mean difference and
+Tail Gini measures, exactly with cutting planes (Kelley, 1960), as the concave $$\sum b_{i} \ln (y_{i})$$ lies below
+each of its tangents, which are added as linear constraints where the linear programme's solution needs
+them; the semideviation and the Ulcer Index with SLSQP as $$\rho (y) - \sum b_{i} \ln (y_{i})$$.
+- The worst realization and the range are not risk parity measures, as their contributions come from a
+single period.
 - Weight, sector and country bounds turn it into constrained risk budgeting
 (Richard and Roncalli, 2019): the bounds are linear constraints on $$w = y / \sum y$$,
 so the problem stays convex. Where a bound
@@ -4111,69 +5928,306 @@ Which returns:
 ## get_mean_risk_weights
 Calculate the weights of a mean-risk portfolio with a risk measure other than the volatility.
 
-It is the portfolio with the lowest risk, the lowest risk at a target return, or the highest ratio of the average excess return to the risk.
+It is the portfolio with the lowest risk, the lowest risk at a target return, or the highest ratio of the average excess return to the risk. Mean-variance analysis measures risk by the variance; the mean-risk portfolios keep its trade-off between expected return and risk and measure the risk of the historical portfolio returns in another way. Measures that only count losses leave upside swings unpenalized, the dispersion measures count deviations in proportion to their size rather than their square, and the drawdown measures penalize deep and long falls, which are what investors feel and what ends strategies.
 
-The risk is measured on the historical returns, so measures that only count losses (the semideviation, the lower partial moment, the worst realization, the CVaR, the Tail Gini) leave upside swings unpenalized, and the Ulcer Index and the drawdown measures penalize deep and long drawdowns, which are what investors feel and what ends strategies. The minimum CVaR portfolio only looks at the losses in the tail, so it accounts for skewed and fat-tailed returns; its maximum ratio portfolio is the maximum STARR (CVaR ratio) portfolio of Martin, Rachev and Siboulet (2003), the maximum Sharpe ratio portfolio with the tail loss in place of the volatility.
+There are two objectives. The minimum risk portfolio minimizes the risk measure, at a target expected return when one is given. The maximum ratio portfolio maximizes the expected excess return over the risk measure, with the transformation of Charnes and Cooper (1962) that turns the ratio into a problem of the same kind as the minimum risk one; with the volatility as the measure, it would be the maximum Sharpe ratio portfolio.
 
-The risk measures $$\rho (w)$$ of the portfolio's returns $$X_{t} = r_{t}' w$$ over T periods, with $$\alpha$$ the tail probability and $$\tau$$ the minimum acceptable return, are:
+The Mean Absolute Deviation is the average absolute deviation of the portfolio returns from their mean. Konno and Yamazaki (1991) proposed it as the risk of a portfolio model that a linear programme solves, so that large portfolios can be optimized as linear programmes, and showed that it gives the mean-variance portfolios when returns are normally distributed.
 
-- The mean absolute deviation $$\sum \vert X_{t} - \bar{X} \vert / T$$ (Konno and Yamazaki, 1991).
-- The semideviation: $$\sqrt{\sum \min (X_{t} - \tau , 0)^{2} / T}$$, or $$\sqrt{\sum \min (X_{t} - \bar{X} , 0)^{2} / (T - 1)}$$ below the mean (Markowitz, 1959; Estrada, 2008).
-- The first lower partial moment $$\sum \max (\tau - X_{t} , 0) / T$$ (Bawa, 1975), or below each asset's mean.
-- The worst realization: the largest loss -min $$X_{t}$$ (Young, 1998).
-- The Gini mean difference: the average absolute difference between the returns of two periods, $$\sum_{i} \sum_{j} \vert X_{i} - X_{j} \vert / (T (T - 1))$$ (Yitzhaki, 1982).
-- The Tail Gini: the Tail Gini of the losses beyond the $$\alpha$$ quantile (Furman, Wang and Zitikis, 2017; Cajas, 2021).
-- The range: the largest gain plus the largest loss, $$\max X_{t} - \min X_{t}$$.
-- The CVaR range: the CVaR of the losses plus that of the gains, the average of the best $$\alpha$$ share of the returns minus the average of the worst (Cajas, 2021).
-- The Tail Gini range: the Tail Gini of the losses plus that of the gains.
-- The Ulcer Index: $$\sqrt{\sum D_{t}^{2} / T}$$ with $$D_{t}$$ the drawdowns of the uncompounded cumulative return (Martin and McCann, 1989).
-- The Conditional Value at Risk, the average loss in the worst $$\alpha$$ share of the periods, $$\text{VaR} + \sum \max (0 , - X_{t} - \text{VaR}) / (\alpha T)$$ at its minimum over the VaR (Rockafellar and Uryasev, 2000).
-- The Conditional Drawdown at Risk, the average of the worst $$\alpha$$ share of the drawdowns $$D_{t}$$, $$\zeta + \sum \max (0 , D_{t} - \zeta) / (\alpha T)$$ at its minimum over $$\zeta$$ (Chekhlov, Uryasev and Zabarankin, 2005).
-- The maximum drawdown: the largest drawdown $$\max D_{t}$$.
-- The average drawdown $$\sum D_{t} / T$$.
+The formula for the Mean Absolute Deviation starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and $$\mu_{p}$$ their average:
 
-The drawdowns $$D_{t} = u_{t} - Y_{t}$$ are those of the uncompounded cumulative return $$Y_{t} = \sum_{s \leq t} X_{s}$$ below its running peak $$u_{t} = \max (0 , \max_{s \leq t} Y_{s})$$, from $$u_{0} = 0$$.
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
 
-There are two objectives.
+$$
+\text{MAD} = \frac{\sum_{t=1}^{T} \left\lvert X_{t} - \mu_{p}\right\rvert}{T}
+$$
 
-- The minimum risk: minimize $$\rho (w)$$, at the target return $$\mu' w$$ = target when given.
-- The maximum ratio: maximize $$(\mu - r_{f})' w / \rho (w)$$ with the Charnes-Cooper transformation $$y = \kappa w$$, $$\kappa > 0$$ (Charnes and Cooper, 1962): maximize $$(\mu - r_{f})' y$$ subject to $$\rho (y) \leq 1$$ and the weight constraints, then $$w = y / \kappa$$.
+Each deviation counts in proportion to its size, so single extreme periods weigh less than in the variance, and gains count as much as losses.
 
-The mean absolute deviation, the lower partial moment, the worst realization, the ranges, the CVaR range, the CVaR and the drawdown measures are solved exactly as linear programmes with HiGHS. The Gini mean difference and the Tail Gini measures are ordered weighted averages of the sorted returns, convex because their weights rise with the rank (Cajas, 2021), and are solved exactly with cutting planes (Kelley, 1960) stabilized as in Ben-Ameur and Neto (2007): every sorted order of the returns gives a linear lower bound of the measure, which is added where the linear programme's solution needs it. The semideviation and the Ulcer Index have continuous gradients and are minimized with SLSQP.
+The Semideviation is the deviation of the portfolio returns below a minimum acceptable return, the downside risk that Markowitz (1959) proposed as the semivariance and that Estrada (2008) made practical for portfolio optimization. Returns above the threshold do not count, so the portfolio is not penalized for its upside.
 
-**Also known as:** mean-MAD, mean-semivariance, minimax, mean-Gini, mean-Ulcer, Sortino-optimal or Gini-optimal portfolio, minimum CVaR weights, minimum expected shortfall portfolio, mean-CVaR, tail risk optimization, maximum CVaR ratio weights, maximum STARR, stable tail adjusted return ratio, maximum return-to-CVaR, mean-CVaR tangency portfolio, minimum drawdown weights, minimum CDaR, minimum maximum drawdown, minimum average drawdown, drawdown optimization.
+The formula for the Semideviation starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the minimum acceptable return tau:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{SD} = \sqrt{\frac{\sum_{t=1}^{T} \min\left(X_{t} - \tau, 0\right)^{2}}{T}}
+$$
+
+Below the average return $$\mu_{p}$$ of the portfolio instead of a fixed threshold, it divides by T - 1:
+
+$$
+\text{SD} = \sqrt{\frac{\sum_{t=1}^{T} \min\left(X_{t} - \mu_{p}, 0\right)^{2}}{T - 1}}
+$$
+
+The squares make deep losses weigh most. A threshold of zero penalizes losses only, and the mean as the threshold penalizes every period below average, whose square is about half the variance for symmetric returns.
+
+The Lower Partial Moment is the first lower partial moment of the portfolio returns, the average shortfall below a minimum acceptable return (Bawa, 1975). It counts how much the portfolio falls short of the threshold on average, and nothing for the periods above it.
+
+The formula for the Lower Partial Moment starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the minimum acceptable return tau:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{LPM} = \frac{\sum_{t=1}^{T} \max\left(\tau - X_{t}, 0\right)}{T}
+$$
+
+Unlike the Semideviation, a shortfall counts in proportion to its size rather than its square, so the portfolio that minimizes it accepts an occasional deep loss in exchange for fewer small ones.
+
+The Worst Realization is the largest loss of the portfolio over the sample, the minimax rule of Young (1998): the portfolio is judged by its single worst period.
+
+The formula for the Worst Realization starts from the return $$X_{t}$$ of the portfolio in each of the periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and takes the lowest of them with the sign turned:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{WR} = -\min\left(X_{t}\right)
+$$
+
+It is the most conservative of the measures and rests on a single period, so the weights can change completely when another period becomes the worst; it suits an investor who must survive the worst case seen.
+
+The Gini Mean Difference is the average absolute difference between the portfolio returns of two periods (Yitzhaki, 1982). Shalit and Yitzhaki (1984) built a mean-Gini portfolio theory on it, which ranks portfolios consistently with expected utility for a wider set of return distributions than the variance does.
+
+The formula for the Gini Mean Difference starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{GMD} = \frac{\sum_{s=1}^{T} \sum_{t=1}^{T} \left\lvert X_{s} - X_{t}\right\rvert}{T \cdot (T - 1)}
+$$
+
+It measures dispersion like the volatility, but with absolute rather than squared differences, so it is less sensitive to a few extreme periods; gains and losses count alike.
+
+The Tail Gini is a loss measure of the worst alpha share of the portfolio returns that, unlike the Conditional Value at Risk, also counts how far the losses within that tail spread out (Furman, Wang and Zitikis, 2017). It is a weighted sum of the Conditional Value at Risk at tail probabilities up to alpha, an ordered weighted average of the sorted returns (Cajas, 2021).
+
+The formula for the Tail Gini starts from the Conditional Value at Risk $$\text{CVaR} (\alpha_{j})$$ of the portfolio returns $$X_{t}$$, the sum of the weights $$w_{i}$$ times the returns $$r_{i , t}$$ of the N assets, at $$m = 100$$ tail probabilities $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ spaced evenly from 0.0001, weighed with the coefficients $$c_{j}$$, the middle one for every $$1 < j < m$$:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{TG} = \sum_{j=1}^{m} c_{j} \cdot \text{CVaR}(\alpha_{j})
+$$
+
+$$
+c_{1} = \frac{\alpha_{2} \cdot \alpha_{1}}{\alpha^{2}}
+$$
+
+$$
+c_{j} = \frac{(\alpha_{j+1} - \alpha_{j-1}) \cdot \alpha_{j}}{\alpha^{2}}
+$$
+
+$$
+c_{m} = \frac{\alpha_{m} - \alpha_{m-1}}{\alpha}
+$$
+
+The worst returns within the tail weigh more than in the Conditional Value at Risk, so the portfolio that minimizes it avoids the assets behind the very worst periods.
+
+The Range is the difference between the best and the worst return of the portfolio over the sample, the width of its returns (Cajas, 2021).
+
+The formula for the Range starts from the return $$X_{t}$$ of the portfolio in each of the periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{Range} = \max\left(X_{t}\right) - \min\left(X_{t}\right)
+$$
+
+It rests on two periods only and penalizes the best period as much as the worst, so it suits a search for steady returns rather than a protection against losses.
+
+The Conditional Value at Risk Range is the Conditional Value at Risk of the losses plus that of the gains: the average of the worst alpha share of the returns subtracted from the average of the best alpha share, a measure of the width of both tails (Cajas, 2021).
+
+The formula for the Conditional Value at Risk Range starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the tail probabilities $$p_{t}$$ of the lowest returns and $$q_{t}$$ of the highest: 1 / (alpha * T) for each of the floor(alpha * T) returns furthest in the tail, what is left of a total of 1 for the next one and zero for the others, with alpha the tail probability:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{CVaR Range} = \sum_{t=1}^{T} q_{t} \cdot X_{t} - \sum_{t=1}^{T} p_{t} \cdot X_{t}
+$$
+
+It sits between the Range, which takes a single period in each tail, and a dispersion measure of all periods; a narrow range means neither tail stretches far.
+
+The Tail Gini Range is the Tail Gini of the losses plus that of the gains, the width of both tails of the portfolio returns with the most extreme returns in each weighing most (Cajas, 2021).
+
+The formula for the Tail Gini Range starts from the Tail Gini of the portfolio returns $$X_{t}$$, the sum of the weights $$w_{i}$$ times the returns $$r_{i , t}$$ of the N assets, and the Tail Gini of the returns with the sign turned, each a weighted sum of the Conditional Value at Risk at $$m = 100$$ tail probabilities $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ spaced evenly from 0.0001, with the coefficients $$c_{j}$$, the middle one for every $$1 < j < m$$:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{TG Range} = \sum_{j=1}^{m} c_{j} \cdot (\text{CVaR}(X, \alpha_{j}) + \text{CVaR}(-X, \alpha_{j}))
+$$
+
+$$
+c_{1} = \frac{\alpha_{2} \cdot \alpha_{1}}{\alpha^{2}}
+$$
+
+$$
+c_{j} = \frac{(\alpha_{j+1} - \alpha_{j-1}) \cdot \alpha_{j}}{\alpha^{2}}
+$$
+
+$$
+c_{m} = \frac{\alpha_{m} - \alpha_{m-1}}{\alpha}
+$$
+
+Like the Conditional Value at Risk Range it penalizes extreme gains as much as extreme losses, with the most extreme returns weighing more.
+
+The Ulcer Index is the root mean square of the drawdowns of the uncompounded cumulative return of the portfolio (Martin and McCann, 1989). Squaring the drawdowns penalizes deep and long drawdowns most, which is what makes holding an investment painful.
+
+The formula for the Ulcer Index starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{UI} = \sqrt{\frac{\sum_{t=1}^{T} D_{t}^{2}}{T}}
+$$
+
+A portfolio that recovers quickly from its falls has a low Ulcer Index even with a volatile return.
+
+The Conditional Value at Risk (CVaR) is the average loss in the worst alpha share of the periods, the expected shortfall. Rockafellar and Uryasev (2000) showed that its minimization over the weights is a linear programme over the historical returns, which accounts for skewed and fat-tailed returns without a model of their distribution. Its maximum ratio portfolio is the maximum STARR (stable tail adjusted return ratio) portfolio of Martin, Rachev and Siboulet (2003), the maximum Sharpe ratio portfolio with the tail loss in place of the volatility.
+
+The formula for the Conditional Value at Risk starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and takes, with alpha the tail probability, the value of the expression below at the $$\zeta_{0}$$ that minimizes it, which is the Value at Risk:
+
+$$
+X_{t} = \sum_{i=1}^{N} w_{i} \cdot r_{i,t}
+$$
+
+$$
+\text{CVaR} = \zeta_{0} + \frac{\sum_{t=1}^{T} \max\left(0, -X_{t} - \zeta_{0}\right)}{\alpha \cdot T}
+$$
+
+It only looks at the losses in the tail, which makes it a coherent measure of risk that rewards diversification, but with $$\alpha = 0.05$$ it rests on one period in twenty, so the weights move more from one sample to the next than those of the minimum variance portfolio.
+
+The Conditional Drawdown at Risk (CDaR) is the average of the worst alpha share of the drawdowns of the uncompounded cumulative return of the portfolio (Chekhlov, Uryasev and Zabarankin, 2005), the Conditional Value at Risk applied to the drawdowns rather than to the returns. With alpha close to 0 it approaches the maximum drawdown, with $$\alpha = 1$$ the average drawdown.
+
+The formula for the Conditional Drawdown at Risk starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+It takes, with alpha the tail probability, the value of the expression below at the $$\zeta_{0}$$ that minimizes it, which is the Drawdown at Risk:
+
+$$
+\text{CDaR} = \zeta_{0} + \frac{\sum_{t=1}^{T} \max\left(0, D_{t} - \zeta_{0}\right)}{\alpha \cdot T}
+$$
+
+It suits an investor or manager who is judged on drawdowns; consecutive drawdown periods belong to the same episode, so the tail rests on few independent falls.
+
+The Maximum Drawdown is the largest fall of the uncompounded cumulative return of the portfolio from a peak over the sample.
+
+The formula for the Maximum Drawdown starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{MDD} = \max\left(D_{t}\right)
+$$
+
+It describes a single episode, so the weights fit the worst fall of the sample and can change completely with another sample.
+
+The Average Drawdown is the average drawdown of the uncompounded cumulative return of the portfolio over all periods (Chekhlov, Uryasev and Zabarankin, 2005).
+
+The formula for the Average Drawdown starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero, averaged over the T periods:
+
+$$
+Y_{t} = \sum_{s=1}^{t} \sum_{i=1}^{N} w_{i} \cdot r_{i,s}
+$$
+
+$$
+D_{t} = P_{t} - Y_{t}
+$$
+
+$$
+\text{ADD} = \frac{\sum_{t=1}^{T} D_{t}}{T}
+$$
+
+Every period under water counts, so it penalizes long drawdowns as much as deep ones and rests on more of the sample than the Maximum Drawdown.
+
+**Also known as:**
+
+- Mean Absolute Deviation: MAD, mean-MAD portfolio, mean absolute deviation portfolio
+- Semideviation: semi-deviation, downside deviation, mean-semivariance, Sortino-optimal portfolio
+- Lower Partial Moment: LPM, first lower partial moment
+- Worst Realization: minimax portfolio, worst loss
+- Gini Mean Difference: GMD, mean-Gini, Gini-optimal portfolio
+- Tail Gini: Gini shortfall
+- Range: return range
+- Conditional Value at Risk Range: CVaR range
+- Tail Gini Range: TG range
+- Ulcer Index: mean-Ulcer, UI
+- Conditional Value at Risk: CVaR, expected shortfall, minimum CVaR weights, mean-CVaR, tail risk optimization, maximum CVaR ratio weights, maximum STARR, stable tail adjusted return ratio, mean-CVaR tangency portfolio
+- Conditional Drawdown at Risk: CDaR, minimum CDaR, minimum drawdown weights, drawdown optimization
+- Maximum Drawdown: MDD, minimum maximum drawdown
+- Average Drawdown: minimum average drawdown
 
 **References:**
 
-- paper | Konno, H. and Yamazaki, H. (1991). "Mean-Absolute Deviation Portfolio Optimization Model and Its Applications to Tokyo Stock Market." Management Science, 37(5), 519-531.
-- paper | Markowitz, H. (1959). "Portfolio Selection: Efficient Diversification of Investments." John Wiley & Sons, New York.
-- paper | Estrada, J. (2008). "Mean-Semivariance Optimization: A Heuristic Approach." Journal of Applied Finance, 18(1), 57-72.
-- paper | Bawa, V. S. (1975). "Optimal Rules for Ordering Uncertain Prospects." Journal of Financial Economics, 2(1), 95-121.
-- paper | Young, M. R. (1998). "A Minimax Portfolio Selection Rule with Linear Programming Solution." Management Science, 44(5), 673-683.
-- paper | Yitzhaki, S. (1982). "Stochastic Dominance, Mean Variance, and Gini's Mean Difference." The American Economic Review, 72(1), 178-185.
-- paper | Furman, E., Wang, R. and Zitikis, R. (2017). "Gini-Type Measures of Risk and Variability: Gini Shortfall, Capital Allocations, and Heavy-Tailed Risks." Journal of Banking & Finance, 83, 70-84.
-- paper | Cajas, D. (2021). "OWA Portfolio Optimization: A Disciplined Convex Programming Framework." SSRN Working Paper 3988927.
-- paper | Martin, P. G. and McCann, B. B. (1989). "The Investor's Guide to Fidelity Funds." John Wiley & Sons, New York.
-- paper | Rockafellar, R. T. and Uryasev, S. (2000). "Optimization of Conditional Value-at-Risk." Journal of Risk, 2(3), 21-41.
-- paper | Martin, R. D., Rachev, S. T. and Siboulet, F. (2003). "Phi-Alpha Optimal Portfolios and Extreme Risk Management." Wilmott Magazine, November, 70-83.
-- paper | Chekhlov, A., Uryasev, S. and Zabarankin, M. (2005). "Drawdown Measure in Portfolio Optimization." International Journal of Theoretical and Applied Finance, 8(1), 13-58.
 - paper | Charnes, A. and Cooper, W. W. (1962). "Programming with Linear Fractional Functionals." Naval Research Logistics Quarterly, 9(3-4), 181-186.
-- paper | Kelley, J. E. (1960). "The Cutting-Plane Method for Solving Convex Programs." Journal of the Society for Industrial and Applied Mathematics, 8(4), 703-712.
-- paper | Ben-Ameur, W. and Neto, J. (2007). "Acceleration of Cutting-Plane and Column Generation Algorithms: Applications to Network Design." Networks, 49(1), 3-17.
+- paper | Mean Absolute Deviation: Konno, H. and Yamazaki, H. (1991). "Mean-Absolute Deviation Portfolio Optimization Model and Its Applications to Tokyo Stock Market." Management Science, 37(5), 519-531.
+- paper | Semideviation: Markowitz, H. (1959). "Portfolio Selection: Efficient Diversification of Investments." John Wiley & Sons, New York.
+- paper | Semideviation: Estrada, J. (2008). "Mean-Semivariance Optimization: A Heuristic Approach." Journal of Applied Finance, 18(1), 57-72.
+- paper | Lower Partial Moment: Bawa, V. S. (1975). "Optimal Rules for Ordering Uncertain Prospects." Journal of Financial Economics, 2(1), 95-121.
+- paper | Worst Realization: Young, M. R. (1998). "A Minimax Portfolio Selection Rule with Linear Programming Solution." Management Science, 44(5), 673-683.
+- paper | Gini Mean Difference: Yitzhaki, S. (1982). "Stochastic Dominance, Mean Variance, and Gini's Mean Difference." The American Economic Review, 72(1), 178-185.
+- paper | Gini Mean Difference: Shalit, H. and Yitzhaki, S. (1984). "Mean-Gini, Portfolio Theory, and the Pricing of Risky Assets." The Journal of Finance, 39(5), 1449-1468.
+- paper | Tail Gini: Furman, E., Wang, R. and Zitikis, R. (2017). "Gini-Type Measures of Risk and Variability: Gini Shortfall, Capital Allocations, and Heavy-Tailed Risks." Journal of Banking & Finance, 83, 70-84.
+- paper | Tail Gini, Range, Conditional Value at Risk Range, Tail Gini Range: Cajas, D. (2021). "OWA Portfolio Optimization: A Disciplined Convex Programming Framework." SSRN Working Paper 3988927.
+- paper | Ulcer Index: Martin, P. G. and McCann, B. B. (1989). "The Investor's Guide to Fidelity Funds." John Wiley & Sons, New York.
+- paper | Conditional Value at Risk: Rockafellar, R. T. and Uryasev, S. (2000). "Optimization of Conditional Value-at-Risk." Journal of Risk, 2(3), 21-41.
+- paper | Conditional Value at Risk: Martin, R. D., Rachev, S. T. and Siboulet, F. (2003). "Phi-Alpha Optimal Portfolios and Extreme Risk Management." Wilmott Magazine, November, 70-83.
+- paper | Conditional Drawdown at Risk, Maximum Drawdown, Average Drawdown: Chekhlov, A., Uryasev, S. and Zabarankin, M. (2005). "Drawdown Measure in Portfolio Optimization." International Journal of Theoretical and Applied Finance, 8(1), 13-58.
+- paper | Gini Mean Difference, Tail Gini, Tail Gini Range: Kelley, J. E. (1960). "The Cutting-Plane Method for Solving Convex Programs." Journal of the Society for Industrial and Applied Mathematics, 8(4), 703-712.
+- paper | Gini Mean Difference, Tail Gini, Tail Gini Range: Ben-Ameur, W. and Neto, J. (2007). "Acceleration of Cutting-Plane and Column Generation Algorithms: Applications to Network Design." Networks, 49(1), 3-17.
 - library | Referenced against skfolio's [MeanRisk](https://skfolio.org/generated/skfolio.optimization.MeanRisk.html){:target="_blank"}
 - library | Referenced against Riskfolio-Lib's [Portfolio.optimization](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/portfolio.html#Portfolio.Portfolio.optimization){:target="_blank"}
 - library | Referenced against Riskfolio-Lib's [Portfolio.owa_optimization](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/portfolio.html#Portfolio.Portfolio.owa_optimization){:target="_blank"} (Tail Gini)
 
 **Args:**
 
-- <u>risk_measure (str, optional):</u> The risk measure. Options are: "mad" (mean absolute deviation, Konno and
-Yamazaki, 1991), "semideviation" (below the minimum acceptable return), "lower_partial_moment"
-(first order), "worst_realization" (the worst return), "gini_mean_difference" (Yitzhaki, 1982),
-"tail_gini" (Furman et al., 2017), "range" (the best minus the worst return), "cvar_range" (the CVaR
-of the losses and of the gains), "tail_gini_range" (the Tail Gini of the losses and of the gains),
-"ulcer_index" (of the uncompounded cumulative return), "cvar" (Rockafellar and Uryasev, 2002),
-"cdar" (Chekhlov et al., 2005), "maximum_drawdown" (of the uncompounded cumulative return),
-"average_drawdown" (of the uncompounded cumulative return). Defaults to "mad".
+- <u>risk_measure (str, optional):</u> The risk measure. Options are: "mad" (Mean Absolute Deviation, Konno and
+Yamazaki, 1991), "semideviation" (Semideviation, below the minimum acceptable return),
+"lower_partial_moment" (Lower Partial Moment, first order), "worst_realization" (Worst Realization,
+the worst return), "gini_mean_difference" (Gini Mean Difference, Yitzhaki, 1982), "tail_gini" (Tail
+Gini, Furman et al., 2017), "range" (Range, the best minus the worst return), "cvar_range"
+(Conditional Value at Risk Range, of the losses and of the gains), "tail_gini_range" (Tail Gini
+Range, of the losses and of the gains), "ulcer_index" (Ulcer Index, of the uncompounded cumulative
+return), "cvar" (Conditional Value at Risk, Rockafellar and Uryasev, 2002), "cdar" (Conditional
+Drawdown at Risk, Chekhlov et al., 2005), "maximum_drawdown" (Maximum Drawdown, of the uncompounded
+cumulative return), "average_drawdown" (Average Drawdown, of the uncompounded cumulative return).
+Defaults to "mad".
 - <u>objective (str, optional):</u> Options are: "minimum_risk" (the lowest risk), "maximum_ratio" (the highest
 average excess return per unit of risk). Defaults to "minimum_risk".
 - <u>target_return (float &#124; None, optional):</u> The annualized expected return the
@@ -4252,6 +6306,15 @@ and its ratio (the average excess return per period over the measure, e.g.
 
 **Notes:**
 
+- The mean absolute deviation, the lower partial moment, the worst realization, the ranges, the CVaR range,
+the CVaR and the drawdown measures are solved exactly as linear programmes with HiGHS. The Gini mean
+difference and the Tail Gini measures are ordered weighted averages of the sorted returns, convex because
+their weights rise with the rank (Cajas, 2021), and are solved exactly with cutting planes (Kelley, 1960)
+stabilized as in Ben-Ameur and - <u>Neto (2007):</u> every sorted order of the returns gives a linear lower bound of
+the measure, which is added where the linear programme's solution needs it. The semideviation and the
+Ulcer Index have continuous gradients and are minimized with SLSQP.
+- The maximum ratio maximizes $$(\mu - r_{f})' y$$ subject to $$\rho (y) \leq 1$$ and the weight constraints, with $$y = \kappa w$$ and
+$$\kappa > 0$$, then takes $$w = y / \kappa$$ (Charnes and Cooper, 1962).
 - The risk measures are per period of the chosen frequency and not annualized;
 the drawdowns of the Ulcer Index, the CDaR and the maximum and average drawdown
 are those of the uncompounded cumulative return (the sum of the returns, as in
@@ -4285,20 +6348,18 @@ toolkit = Toolkit(
     end_date="2025-12-31",
 )
 
-toolkit.portfolio.get_mean_risk_weights(
-    risk_measure="gini_mean_difference", objective="maximum_ratio"
-)[["Weight", "Expected Return", "Gini Mean Difference", "Gini Mean Difference Ratio"]]
+toolkit.portfolio.get_mean_risk_weights(objective="maximum_ratio")[["Weight", "Expected Return", "MAD", "MAD Ratio"]]
 ```
 
 Which returns:
 
-|           |   Weight |   Expected Return |   Gini Mean Difference |   Gini Mean Difference Ratio |
-|:----------|---------:|------------------:|-----------------------:|-----------------------------:|
-| AAPL      |   0.0562 |            0.1932 |                 0.0185 |                       0.0342 |
-| MSFT      |   0.307  |            0.2017 |                 0.0174 |                       0.0384 |
-| JNJ       |   0.1846 |            0.0987 |                 0.0112 |                       0.0231 |
-| XOM       |   0.4521 |            0.2911 |                 0.0187 |                       0.0545 |
-| Portfolio |   1      |            0.2226 |                 0.0113 |                       0.0662 |
+|           |   Weight |   Expected Return |    MAD |   MAD Ratio |
+|:----------|---------:|------------------:|-------:|------------:|
+| AAPL      |   0.0292 |            0.1932 | 0.0125 |      0.0507 |
+| MSFT      |   0.3378 |            0.2017 | 0.0118 |      0.0567 |
+| JNJ       |   0.1751 |            0.0987 | 0.0076 |      0.0338 |
+| XOM       |   0.4578 |            0.2911 | 0.0129 |      0.079  |
+| Portfolio |   1      |            0.2244 | 0.0078 |      0.0967 |
 
 ---
 
@@ -5307,39 +7368,113 @@ Which returns:
 ## get_black_litterman_weights
 Calculate the Black-Litterman expected returns and the weights they lead to.
 
-The starting point is the return the market implies through its capitalization weights: the excess return $$\Pi = \delta \Sigma w_{\text{mkt}}$$ at which holding the market is optimal, plus the risk free rate, so the Implied Return is a total return. Views then move these returns towards the investor's expectations, in proportion to the confidence in each view. The result avoids the extreme weights that historical average returns give.
+The model of Black and Litterman (1992) starts from the returns at which holding the market portfolio is optimal and moves them towards the views of the investor, in proportion to the confidence in each. Historical average returns make mean-variance weights extreme and unstable; starting from the market keeps the weights at the market weights without views, and only the views move them away.
 
-Views are absolute ({"AAPL": 0.10}: AAPL returns 10% a year in total, risk free rate included) or relative ({"AAPL-MSFT": 0.02}: AAPL beats MSFT by 2% a year). Without a confidence, a view is as uncertain as the variance of the view portfolio scaled by tau; a confidence c scales that by (1 - c) / c, Idzorek's confidence method in the closed form of Walters (2014). The weights are the mean-variance portfolio of the Black-Litterman returns with the same risk aversion. Without views, or with relative views only, the risk free rate shifts every return by the same amount and leaves the weights unchanged; an absolute view is compared with the implied total return, so there it matters.
+Views are absolute ({"AAPL": 0.10}: AAPL returns 10% a year in total, risk free rate included) or relative ({"AAPL-MSFT": 0.02}: AAPL beats MSFT by 2% a year). Without a confidence, a view is as uncertain as the variance of the view portfolio scaled by tau, the uncertainty of the implied returns relative to the covariance (He and Litterman, 1999); a confidence c scales that by (1 - c) / c, the method of Idzorek (2005) in the closed form of Walters (2014), so a confidence of 0.5 keeps that uncertainty and one close to 1 moves the return all the way to the view. The risk aversion is 2.5 by default, the value He and Litterman (1999) use for the world market, or the one the benchmark implies, its annualized average excess return over its annualized variance. The weights are the mean-variance portfolio of the posterior returns with the same risk aversion. Without views, or with relative views only, the risk free rate shifts every return by the same amount and leaves the weights unchanged; an absolute view is compared with the implied total return, so there it matters.
 
-The risk aversion is 2.5 by default, the value He and Litterman (1999) use for the world market, or the one the benchmark implies: $$\delta = (E [r_{m}] - r_{f}) / \sigma_{m}^{2}$$, the benchmark's annualized average excess return over its annualized variance on the same periods as the assets.
+The Black-Litterman Model combines the implied returns of the market with views on the assets. The implied excess returns are the reverse optimization of the market weights: the returns for which the market portfolio is the mean-variance optimum. A Bayesian update then blends them with the views, each weighed by its uncertainty.
 
-Two variants put views on factors, by default the five factors of Fama and French (Mkt-RF, SMB, HML, RMW and CMA), with loadings from an OLS regression of the assets on the factors (see get_factor_loadings):
+The formula for the Black-Litterman Model starts from the implied returns Pi, with delta the risk aversion, Sigma the annualized covariance matrix of the assets, $$w_{m}$$ the market weights and $$r_{f}$$ the risk free rate, which makes them total returns like the absolute views:
 
-- The augmented model (Cheung, 2009): the assets and the factors form one vector with covariance [$$[\Sigma , B \Sigma_{f}] , [\sum_{f} B' , \sum_{f}]$$] and implied returns [$$\delta \Sigma w ; \delta \Sigma_{f}$$ B'w], the factor premiums the market implies, and the Black-Litterman update takes views on both, so a view on a factor ({"HML": 0.03}, value beats growth by 3% a year) moves every asset through its covariance with that factor. Factor views are premiums, without the risk free rate.
-- The Bayesian model (Kolm and Ritter, 2017): the prior is the factor model itself, the historical average factor returns $$\mu_{f}$$ with uncertainty $$\tau \Sigma_{f}$$, the views on the factors update them to $$\hat{\Pi}$$ with uncertainty Ŝ, and the assets follow: $$\mu = \alpha + B \hat{\Pi}$$ and $$\sum_{\text{post}} = B \Sigma_{f} B' + D$$ + BŜB', with $$\alpha$$ the intercepts and D the residual variances. It needs factor views and no market weights; the Prior Return is $$\alpha + B \mu_{f}$$, the average return of every asset, and the weights are the mean-variance portfolio of $$\mu$$ and $$\sum_{\text{post}}$$.
+$$
+\Pi = \delta \cdot \Sigma \cdot w_{m} + r_{f}
+$$
 
-The Posterior Volatility is the square root of the diagonal of the posterior covariance matrix $$\Sigma + M$$ (He and Litterman, 1999), with $$M = ((\tau \Sigma)^{- 1} + P' \Omega^{- 1} P)^{- 1}$$ the uncertainty that remains in the Black-Litterman returns: the volatility to expect for each asset once the estimation error of its return is counted too. The weights use $$\Sigma$$ itself, so that without views they are the market weights.
+Every view k is a row $$p_{k}$$ of the matrix P, the weights of its view portfolio, with the view return $$Q_{k}$$ and the uncertainty $$\text{Omega}_{k}$$ from tau and the confidence $$c_{k}$$:
 
-**Also known as:** BL model, equilibrium returns with views, augmented Black-Litterman, Bayesian Black-Litterman, factor views.
+$$
+\Omega_{k} = \frac{\tau \cdot p'_{k} \cdot \Sigma \cdot p_{k} \cdot (1 - c_{k})}{c_{k}}
+$$
+
+The posterior returns mu move the implied returns towards the views, and M is the uncertainty that remains in them:
+
+$$
+\mu = \Pi + \tau \cdot \Sigma \cdot P' \cdot (P \cdot \tau \cdot \Sigma \cdot P' + \Omega)^{-1} \cdot (Q - P \cdot \Pi)
+$$
+
+$$
+M = \tau \cdot \Sigma - \tau \cdot \Sigma \cdot P' \cdot (P \cdot \tau \cdot \Sigma \cdot P' + \Omega)^{-1} \cdot P \cdot \tau \cdot \Sigma
+$$
+
+$$
+\Sigma_{\text{Post}} = \Sigma + M
+$$
+
+A view moves not only the assets it names but every asset correlated with them, which is what keeps the weights balanced: a view that AAPL will do well also lifts the expected return of correlated stocks such as MSFT. Without views $$M = \tau$$ * Sigma and the weights are the market weights.
+
+The Augmented Black-Litterman Model of Cheung (2009) takes views on factors next to, or instead of, views on the assets. The assets and the factors, by default the five factors of Fama and French (Mkt-RF, SMB, HML, RMW and CMA) with loadings from an OLS regression of the assets on the factors, form one vector, so a view on a factor ({"HML": 0.03}, value beats growth by 3% a year) moves every asset through its covariance with that factor.
+
+The formula for the Augmented Black-Litterman Model starts from the implied returns Pi of the assets and $$\text{Pi}_{f}$$ of the factors, the factor premiums the market portfolio implies, with delta the risk aversion, Sigma the annualized covariance matrix of the assets, $$\text{Sigma}_{f}$$ that of the factors, B the loadings of the assets on the factors, $$w_{m}$$ the market weights and $$r_{f}$$ the risk free rate:
+
+$$
+\Pi = \delta \cdot \Sigma \cdot w_{m} + r_{f}
+$$
+
+$$
+\Pi_{f} = \delta \cdot \Sigma_{f} \cdot B' \cdot w_{m}
+$$
+
+It stacks the two into $$\text{Pi}_{a}$$, with the covariance $$\text{Sigma}_{a}$$ that holds Sigma, $$B \cdot \text{Sigma}_{f}$$, its transpose and $$\text{Sigma}_{f}$$ as its four blocks, and the views on assets and factors as the rows of $$P_{a}$$ with the view returns Q and the uncertainties $$\text{Omega}_{k}$$ from tau and the confidence $$c_{k}$$:
+
+$$
+\Omega_{k} = \frac{\tau \cdot p'_{k} \cdot \Sigma_{a} \cdot p_{k} \cdot (1 - c_{k})}{c_{k}}
+$$
+
+$$
+\mu_{a} = \Pi_{a} + \tau \cdot \Sigma_{a} \cdot P'_{a} \cdot (P_{a} \cdot \tau \cdot \Sigma_{a} \cdot P'_{a} + \Omega)^{-1} \cdot (Q - P_{a} \cdot \Pi_{a})
+$$
+
+The posterior returns of the assets are the asset part of $$\mu_{a}$$. Factor views are premiums, without the risk free rate; without factor views and with the factors left out, it is the Black-Litterman Model itself.
+
+The Bayesian Black-Litterman Model of Kolm and Ritter (2017) puts the views on the factors of a factor model rather than on the assets: the prior is the factor model itself, with the historical average factor returns as the prior factor premiums, the views update those premiums, and the asset returns follow from the model. It takes views on the factors only, never on the assets, and needs no market weights.
+
+The formula for the Bayesian Black-Litterman Model starts from the prior factor premiums $$\mu_{f}$$, the historical average factor returns with uncertainty $$\tau \cdot \text{Sigma}_{f}$$, and the views on the factors as the rows of P with the view returns Q and the uncertainties Omega; the posterior premiums $$\text{Pi}_{\text{hat}}$$ and their uncertainty $$S_{\text{hat}}$$ are:
+
+$$
+S_{\text{hat}} = \tau \cdot \Sigma_{f} - \tau \cdot \Sigma_{f} \cdot P' \cdot (P \cdot \tau \cdot \Sigma_{f} \cdot P' + \Omega)^{-1} \cdot P \cdot \tau \cdot \Sigma_{f}
+$$
+
+$$
+\Pi_{\text{hat}} = \mu_{f} + \tau \cdot \Sigma_{f} \cdot P' \cdot (P \cdot \tau \cdot \Sigma_{f} \cdot P' + \Omega)^{-1} \cdot (Q - P \cdot \mu_{f})
+$$
+
+The asset returns and their covariance follow from the factor model, with alpha the intercepts, B the loadings and D the residual variances of the assets:
+
+$$
+\mu = \alpha + B \cdot \Pi_{\text{hat}}
+$$
+
+$$
+\Sigma_{\text{Post}} = B \cdot \Sigma_{f} \cdot B' + D + B \cdot S_{\text{hat}} \cdot B'
+$$
+
+Without views the expected return of every asset is its average return, $$\alpha + B \cdot \mu_{f}$$, and the weights are the mean-variance portfolio of mu and Sigma_Post; a view on a factor moves every asset in proportion to its loading on that factor.
+
+**Also known as:**
+
+- Black-Litterman Model: BL model, equilibrium returns with views, implied returns
+- Augmented Black-Litterman Model: augmented Black-Litterman, factor views
+- Bayesian Black-Litterman Model: Bayesian Black-Litterman, BLB, factor model views
 
 **References:**
 
-- paper | Black, F. and Litterman, R. (1992). "Global Portfolio Optimization." Financial Analysts Journal, 48(5), 28-43.
-- paper | He, G. and Litterman, R. (1999). "The Intuition Behind Black-Litterman Model Portfolios." Goldman Sachs Investment Management Research.
-- paper | Idzorek, T. (2005). "A Step-by-Step Guide to the Black-Litterman Model: Incorporating User-Specified Confidence Levels." Working paper.
-- paper | Walters, J. (2014). "The Black-Litterman Model in Detail." [https://ssrn.com/abstract=1314585](https://ssrn.com/abstract=1314585){:target="_blank"}
-- paper | Cheung, W. (2009). "The Augmented Black-Litterman Model: A Ranking-Free Approach to Factor-Based Portfolio Construction and Beyond." [https://ssrn.com/abstract=1347648](https://ssrn.com/abstract=1347648){:target="_blank"}
-- paper | Kolm, P. and Ritter, G. (2017). "On the Bayesian Interpretation of Black-Litterman." European Journal of Operational Research, 258(2), 564-572.
-- library | Referenced against Riskfolio-Lib's [augmented_black_litterman](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.augmented_black_litterman){:target="_blank"}
-- library | Referenced against Riskfolio-Lib's [black_litterman_bayesian](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.black_litterman_bayesian){:target="_blank"}
-- library | Shares similar logic as PyPortfolioOpt's [BlackLittermanModel](https://pyportfolioopt.readthedocs.io/en/latest/BlackLitterman.html#pypfopt.black_litterman.BlackLittermanModel){:target="_blank"} (standard)
-- library | Shares similar logic as Riskfolio-Lib's [black_litterman](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.black_litterman){:target="_blank"} (standard)
+- paper | Black-Litterman Model: Black, F. and Litterman, R. (1992). "Global Portfolio Optimization." Financial Analysts Journal, 48(5), 28-43.
+- paper | Black-Litterman Model: He, G. and Litterman, R. (1999). "The Intuition Behind Black-Litterman Model Portfolios." Goldman Sachs Investment Management Research.
+- paper | Black-Litterman Model: Idzorek, T. (2005). "A Step-by-Step Guide to the Black-Litterman Model: Incorporating User-Specified Confidence Levels." Working paper.
+- paper | Black-Litterman Model: Walters, J. (2014). "The Black-Litterman Model in Detail." [https://ssrn.com/abstract=1314585](https://ssrn.com/abstract=1314585){:target="_blank"}
+- paper | Augmented Black-Litterman Model: Cheung, W. (2009). "The Augmented Black-Litterman Model: A Ranking-Free Approach to Factor-Based Portfolio Construction and Beyond." [https://ssrn.com/abstract=1347648](https://ssrn.com/abstract=1347648){:target="_blank"}
+- paper | Bayesian Black-Litterman Model: Kolm, P. and Ritter, G. (2017). "On the Bayesian Interpretation of Black-Litterman." European Journal of Operational Research, 258(2), 564-572.
+- library | Referenced against Riskfolio-Lib's [augmented_black_litterman](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.augmented_black_litterman){:target="_blank"} (Augmented Black-Litterman Model)
+- library | Referenced against Riskfolio-Lib's [black_litterman_bayesian](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.black_litterman_bayesian){:target="_blank"} (Bayesian Black-Litterman Model)
+- library | Shares similar logic as PyPortfolioOpt's [BlackLittermanModel](https://pyportfolioopt.readthedocs.io/en/latest/BlackLitterman.html#pypfopt.black_litterman.BlackLittermanModel){:target="_blank"} (Black-Litterman Model)
+- library | Shares similar logic as Riskfolio-Lib's [black_litterman](https://riskfolio-lib.readthedocs.io/en/latest/riskfoliolib/parameters.html#ParamsEstimation.black_litterman){:target="_blank"} (Black-Litterman Model)
 - library | Shares similar logic as PyPortfolioOpt's [market_implied_risk_aversion](https://pyportfolioopt.readthedocs.io/en/latest/BlackLitterman.html#pypfopt.black_litterman.market_implied_risk_aversion){:target="_blank"}
 
 **Args:**
 
 - <u>views (dict[str, float] &#124; None, optional):</u> The annualized views, absolute views
-as total returns, as described above. Defaults to None, which returns the
+as total returns, as described above, for the standard and augmented models (the
+Bayesian model takes factor views only). Defaults to None, which returns the
 market implied returns.
 - <u>view_confidences (dict[str, float] &#124; None, optional):</u> The confidence per view,
 between 0 and 1. Defaults to None, which sets each view's uncertainty to the
@@ -5353,8 +7488,9 @@ period both annualized by the number of periods in a year. Defaults to
 2.5.
 - <u>tau (float, optional):</u> The uncertainty of the implied returns relative to the
 covariance matrix. Defaults to 0.05.
-- <u>method (str, optional):</u> Options are: "standard" (views on assets), "augmented" (views on assets and
-factors), "bayesian" (views on factors of the factor model). Defaults to "standard".
+- <u>method (str, optional):</u> The model. Options are: "standard" (Black-Litterman Model, views on assets),
+"augmented" (Augmented Black-Litterman Model, views on assets and factors), "bayesian" (Bayesian
+Black-Litterman Model, views on factors only, given as factor_views). Defaults to "standard".
 - <u>factor_views (dict[str, float] &#124; None, optional):</u> The annualized views on factors, a premium ({"HML":
 0.03}) or the difference of two ({"SMB-HML": 0.01}), for the augmented and Bayesian models. Defaults
 to None.
@@ -5431,6 +7567,13 @@ Market Weight and Implied Return.
 
 **Notes:**
 
+- The Posterior Volatility is the square root of the diagonal of the posterior covariance matrix, $$\Sigma + M$$ for
+the standard and augmented - <u>models (He and Litterman, 1999):</u> the volatility to expect for each asset once
+the estimation error of its return is counted too. The weights use $$\Sigma$$ itself, so that without views they
+are the market weights.
+- The posterior returns are computed as $$\Pi + \tau \Sigma P' (P \tau \Sigma P' + \Omega)^{- 1} (Q - P \Pi)$$, the same as the textbook
+$$((\tau \Sigma)^{- 1} + P' \Omega^{- 1} P)^{- 1} ((\tau \Sigma)^{- 1} \Pi + P' \Omega^{- 1} Q)$$ without inverting Σ or $$\Omega$$, so a singular covariance and a
+view with full confidence work.
 - The risk aversion the market implies is refused when the benchmark earned no more than
 the risk free rate over the period, as that implies no positive risk aversion.
 - The factor models are estimated on the periods in which the assets and the

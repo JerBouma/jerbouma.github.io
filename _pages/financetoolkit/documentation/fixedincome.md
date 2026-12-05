@@ -281,56 +281,80 @@ Which returns:
 ## get_duration
 Calculates the duration of individual bonds at their yield to maturity: how sensitive the price of each bond is to a change in its yield, or how long on average its cash flows take to arrive.
 
-It has the option to calculate the following type of bond durations:
+Duration sums up the interest rate risk of a bond in one number. A bond's price is the present value of its coupons and principal, so when yields rise the price falls, and it falls further the later the cash flows arrive. Duration measures that lateness, or equivalently the sensitivity of the price to the yield, which makes bonds with different coupons and maturities comparable and lets a portfolio's interest rate risk be added up and hedged. All duration measures here are taken at the bond's yield to maturity, the one rate that discounts its cash flows to its market price, compounded twice a year (the bond-equivalent yield the Treasury and US corporate bond markets quote). Every duration is a first-order measure: it treats the price-yield relation as a straight line, so it understates the price for large yield moves in either direction, which convexity corrects, and it assumes the cash flows are fixed.
 
-- Macaulay's Duration: The weighted average time to receive the bond's cash flows.
-- Modified Duration: The Macaulay's duration divided by 1 plus the per-period yield (YTM / 2).
-- Effective Duration: The percentage change in the bond price for a 1% change in the yield to maturity.
-- Dollar Duration: The modified duration multiplied by the bond price, divided by 100.
+The Macaulay Duration is the weighted average time until the bond's cash flows arrive, each weighted by its present value as a share of the price. Macaulay (1938) introduced it to compare the length of bonds with different coupons, as the maturity alone ignores that a high coupon returns much of the money early.
 
-These duration measures can be used to estimate the sensitivity of a bond's price to changes in interest rates as well as to compare the risk of different bonds. The modified duration is particularly useful for estimating the percentage change in the bond price for a 1% change in the yield to maturity. Note that it is a percentage sensitivity and therefore not the same as the dollar duration, the price value of a basis point (PVBP) or the dollar value of a 0.01% change (DV01), which are all expressed as a currency amount instead. The DV01 is part of `collect_bond_statistics`.
-
-The sum runs over the remaining payment times t in years on the actual coupon dates, with coupons of 100 * Coupon / 2 and the principal repaid with the last coupon. The formula is as follows (the default is the modified duration):
+The formula for the Macaulay Duration starts by discounting every remaining cash flow $$\text{CF}_{t}$$, paid t years from today, at the yield to maturity YTM, compounded twice a year:
 
 $$
-\text{PV}_{t} = \frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t}}
+\text{PV}_{t} = \frac{\text{CF}_{t}}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t}}
 $$
+
+These present values add up to the dirty price, the market price plus the accrued interest:
 
 $$
 \text{Dirty Price} = \sum \text{PV}_{t}
 $$
 
+The Macaulay Duration is then the average payment time t, weighted by each cash flow's share of that price:
+
 $$
 \text{Macaulay Duration} = \frac{\sum \left(t \cdot \text{PV}_{t}\right)}{\text{Dirty Price}}
 $$
+
+Where the cash flows $$\text{CF}_{t}$$ are the coupons, 100 times the annual coupon rate divided by 2 per half year, and the principal of 100 repaid with the last coupon, on the bond's actual coupon dates. It is measured in years and never exceeds the maturity: a zero-coupon bond's Macaulay Duration equals its maturity, and the higher the coupon, the shorter the duration. It is also the holding period over which a parallel shift in yields leaves the bond's return about unchanged, as the price change and the reinvestment of the coupons offset each other, which is why it is the target of immunisation.
+
+The Modified Duration is the percentage change in the bond's price for a change in its yield: the elasticity of the price with respect to one plus the per-period yield that Hicks (1939) derived, which turns the Macaulay Duration from a time into a price sensitivity.
+
+The formula for the Modified Duration divides the Macaulay Duration, the present-value weighted average time until the cash flows arrive, by one plus the per-period yield, the yield to maturity YTM, compounded twice a year, divided by the two coupon periods of a year:
 
 $$
 \text{Modified Duration} = \frac{\text{Macaulay Duration}}{1 + \frac{\text{YTM}}{2}}
 $$
 
+This equals minus the derivative of the dirty price with respect to the yield, divided by the dirty price. Modified duration is the first estimate of interest rate risk: a Modified Duration of 7 means the price falls by about 7% if the yield rises by one percentage point, and rises by about as much if it falls. The estimate worsens for larger moves, and it holds only for a bond whose cash flows do not change with the yield.
+
+The Effective Duration measures the same percentage sensitivity by repricing the bond with its yield shifted down and up, rather than from the formula of a fixed set of cash flows (Fabozzi, 2007). For a bond whose cash flows depend on rates, such as a callable bond or a mortgage-backed security, that repricing is done with a model of the embedded option, which is why it is the duration measure for such bonds.
+
+The formula for the Effective Duration is as follows:
+
 $$
 \text{Effective Duration} = \frac{\text{Dirty Price}(\text{YTM} - 0.01) - \text{Dirty Price}(\text{YTM} + 0.01)}{2 \cdot \text{Dirty Price} \cdot 0.01}
 $$
+
+Where Dirty Price is the price plus the accrued interest, Dirty Price(YTM - 0.01) and Dirty Price(YTM + 0.01) the dirty prices with the yield to maturity YTM, compounded twice a year, lowered and raised by one percentage point, and 0.01 that shift. Shifting the yield in both directions cancels most of the curvature of the price-yield relation, so for a bond with fixed cash flows the Effective Duration lies close to the Modified Duration; the gap grows with the convexity of the bond. It reads the same way: an Effective Duration of 7 means a price change of about 7% for a one percentage point move in the yield.
+
+The Dollar Duration is the price change, in currency per 100 of face value, for a one percentage point change in the yield (Fabozzi, 2007). Where the other measures are percentages of the price, it is an amount, so the Dollar Durations of positions add up to the interest rate risk of a portfolio and size a hedge.
+
+The formula for the Dollar Duration is as follows:
 
 $$
 \text{Dollar Duration} = \frac{\text{Modified Duration} \cdot \text{Dirty Price}}{100}
 $$
 
-Where YTM is the bond's yield to maturity at its market price, compounded twice a year (see `get_yield_to_maturity`). The bonds are selected as in `collect_bond_statistics`.
+Where the Modified Duration is the percentage price change for a change in the yield to maturity, compounded twice a year, and the Dirty Price the price plus the accrued interest per 100 of face value. A Dollar Duration of 7 means the price of 100 of face value changes by about 7 for a one percentage point move in the yield; one hundredth of it is the price value of a basis point (PVBP), close to the DV01. Like the Modified Duration it is a first-order estimate that worsens for larger moves.
 
-Modified duration is the first estimate of interest rate risk: a modified duration of 7 means the price falls by about 7% if the yield rises by one percentage point. The estimate worsens for larger moves, which convexity corrects (see `get_taylor_price_change`), and it assumes the cash flows are fixed. For callable bonds the relevant measure is an effective duration from a model that values the embedded option, which this method does not include. For terms of your own, use the duration functions of `bond_model`.
+**Also known as:**
 
-**Also known as:** Macaulay duration, modified duration, bond price sensitivity.
+- Macaulay Duration: Macaulay's duration, weighted average time to cash flows
+- Modified Duration: adjusted duration, bond price sensitivity, volatility of a bond
+- Effective Duration: curve duration, option-adjusted duration, OAD
+- Dollar Duration: money duration
 
 **References:**
 
-- library | Referenced against QuantLib's [BondFunctions.duration](https://www.quantlib.org/reference/struct_quant_lib_1_1_bond_functions.html){:target="_blank"} (modified, macaulay)
+- paper | Macaulay Duration: Macaulay, F.R. (1938). "Some Theoretical Problems Suggested by the Movements of Interest Rates, Bond Yields and Stock Prices in the United States Since 1856." National Bureau of Economic Research.
+- paper | Modified Duration: Hicks, J.R. (1939). "Value and Capital." Oxford University Press.
+- paper | Effective Duration, Dollar Duration: Fabozzi, F.J. (2007). "Fixed Income Analysis." 2nd edition, CFA Institute Investment Series, Wiley.
+- library | Referenced against QuantLib's [BondFunctions.duration](https://www.quantlib.org/reference/struct_quant_lib_1_1_bond_functions.html){:target="_blank"} (Modified Duration, Macaulay Duration)
 
 **Args:**
 
-- <u>method (str, optional):</u> The duration measure. Options are: "modified" (Modified Duration),
-"macaulay" (Macaulay's Duration), "effective" (Effective Duration), "dollar" (Dollar
-Duration). Defaults to "modified".
+- <u>method (str, optional):</u> The duration measure. Options are: "modified" (Modified Duration, the
+percentage sensitivity), "macaulay" (Macaulay Duration, the weighted average time),
+"effective" (Effective Duration, from repricing at shifted yields), "dollar" (Dollar Duration,
+per 100 of face value). Defaults to "modified".
 - <u>bonds (list[str] &#124; str &#124; None, optional):</u> CUSIPs or ISINs, see
 `collect_bond_statistics`. Defaults to None.
 - <u>issuer (list[str] &#124; str &#124; None, optional):</u> Part of an issuer's name, such as
@@ -355,6 +379,20 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: One row per bond with the Issuer, Security Type, Coupon, Maturity,
 Price, Price Date and the duration (in years, or per 100 of par for the dollar
 duration).
+
+**Notes:**
+
+- The bonds are selected as in `collect_bond_statistics`, and the yield to maturity is that of
+`get_yield_to_maturity`, compounded twice a year. The time t of each cash flow is in years on the bond's
+actual coupon dates.
+- A Treasury bill pays once, at maturity, and is priced on its bond-equivalent yield, simple interest up to
+half a year, rather than as a semi-annual bond: its Macaulay Duration is its maturity t (days to maturity
+divided by 365) and its Modified Duration t / (1 + YTM * t) up to half a year.
+- The Macaulay Duration is returned in the column "Macaulay's Duration".
+- The Effective Duration shifts the yield to maturity by 0.01 down and up. It reprices the fixed cash flows,
+so for a callable bond it does not include the embedded option, which needs a model that values the option.
+- Convexity, the second-order correction, is part of `get_taylor_price_change`; the DV01 is part of
+`collect_bond_statistics`. For terms of your own, use the duration functions of `bond_model`.
 
 **As an example:**
 
@@ -3082,26 +3120,65 @@ Which returns:
 ## get_nelson_siegel_svensson
 Fits the Nelson-Siegel-Svensson model to the zero-coupon yield curve of a country on every date: the level, slope and curvature factors that describe each curve with a few parameters.
 
-The model smooths out the noise of individual maturities, gives a yield for any maturity in between and turns the history of curves into a history of a handful of factors. It is the model central banks such as the ECB, the Bundesbank and the Federal Reserve (Gürkaynak, Sack and Wright) publish their curves with.
+A government yield curve is observed at a dozen maturities, each with its own noise. A parametric curve model describes the whole curve with a handful of parameters: it smooths out the noise of individual maturities, gives a yield for any maturity in between and turns the history of curves into a history of a few factors, the level, the slope and the curvature, which move with monetary policy and the economic cycle. The models here are fitted to continuously compounded zero-coupon rates, as central banks fit them, so their parameters are continuously compounded rates that compare with the published ones; the yields they give at chosen maturities are converted to annual compounding.
 
-The Nelson-Siegel model has a level $$\beta_{0}$$ (the yield at an infinite maturity), a slope $$\beta_{1}$$ (the short end minus the long end) and a curvature $$\beta_{2}$$ (a hump that peaks at about $$1.8 \tau_{1}$$ years):
+The Nelson-Siegel-Svensson Model (NSS) is the Nelson-Siegel Model with a second hump. Svensson (1994) added a second curvature term with its own decay, which gives the curve the flexibility to fit the long end and the more complex shapes of the forward curve. It is the model central banks such as the European Central Bank, the Bundesbank and the Federal Reserve (Gürkaynak, Sack and Wright, 2007) publish their curves with.
+
+The formula for the Nelson-Siegel-Svensson Model builds the zero rate at a maturity of m years from the loadings of its factors, the weight each factor gets at that maturity. The slope loading $$L_{1}$$ is 1 at the shortest maturity and decays to 0 at a speed set by the first decay $$\tau_{1}$$:
 
 $$
-y (m) = \beta_{0} + \beta_{1} (1 - e^{- m / \tau_{1}}) / (m / \tau_{1}) + \beta_{2} [(1 - e^{- m / \tau_{1}}) / (m / \tau_{1}) - e^{- m / \tau_{1}}]
+L_{1} = \frac{1 - \exp\left(-\frac{m}{\tau_{1}}\right)}{\frac{m}{\tau_{1}}}
 $$
 
-Svensson adds a second curvature $$\beta_{3}$$ with its own decay $$\tau_{2}$$, which fits the long end better. With the dozen maturities a government curve has, the six Svensson parameters are weakly identified, as the level and the second curvature can offset each other; the Nelson-Siegel model has three factors that read as level, slope and curvature (Diebold and Li, 2006).
+The two curvature loadings are 0 at both ends and peak in between, the first with the decay $$\tau_{1}$$ and the second with its own decay $$\tau_{2}$$:
 
-Given the decays the betas follow exactly from least squares, so the decays are searched on a grid and refined for every date. The second decay is kept at least 1.5 times the first and the first at least a third of the shortest maturity, and the level at or above the lower of zero and the longest yield (as Gürkaynak, Sack and Wright keep it at or above zero), so that the curve extrapolates sensibly beyond the maturities it is fitted to. The curve is the zero-coupon curve of `get_zero_coupon_curve`, so the countries are those it covers that have at least as many maturities as the model has parameters. The model is fitted to the continuously compounded rates, as the ECB, the Bundesbank and the Federal Reserve fit it, so the parameters compare with theirs; the yields at `maturities` are annually compounded, like those of `get_zero_coupon_curve`.
+$$
+C_{1} = L_{1} - \exp\left(-\frac{m}{\tau_{1}}\right)
+$$
 
-**Also known as:** NSS, Svensson curve, Nelson-Siegel curve, yield curve fitting, level slope curvature factors.
+$$
+C_{2} = \frac{1 - \exp\left(-\frac{m}{\tau_{2}}\right)}{\frac{m}{\tau_{2}}} - \exp\left(-\frac{m}{\tau_{2}}\right)
+$$
+
+The continuously compounded zero rate y(m) is the level plus each factor times its loading:
+
+$$
+y(m) = \beta_{0} + \beta_{1} \cdot L_{1} + \beta_{2} \cdot C_{1} + \beta_{3} \cdot C_{2}
+$$
+
+Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the rate at the shortest maturity is $$\beta_{0} + \beta_{1}$$, $$\beta_{2}$$ the first curvature, a hump (or a trough when negative) that peaks at about 1.8 times $$\tau_{1}$$ years, and $$\beta_{3}$$ the second curvature, which peaks at about 1.8 times $$\tau_{2}$$ years. A negative $$\beta_{1}$$ is an upward-sloping curve and a positive $$\beta_{1}$$ an inverted one. With the dozen maturities a government curve has, the six parameters are weakly identified: the level and the second curvature can offset each other, so similar curves can have quite different parameters from one date to the next. The fitted curve is more reliable than its individual parameters, and beyond the longest maturity it tends to the level $$\beta_{0}$$.
+
+The Nelson-Siegel Model is the three-factor curve of Nelson and Siegel (1987): a level, a slope and one hump, a parsimonious form that fits the usual shapes of the yield curve, upward-sloping, inverted and humped, with four parameters. Diebold and Li (2006) showed that its three factors read as the level, slope and curvature of the curve and are a good basis to forecast it.
+
+The formula for the Nelson-Siegel Model builds the zero rate at a maturity of m years from the loadings of its factors. The slope loading $$L_{1}$$ is 1 at the shortest maturity and decays to 0 at a speed set by the decay $$\tau_{1}$$, and the curvature loading $$C_{1}$$ is 0 at both ends and peaks in between:
+
+$$
+L_{1} = \frac{1 - \exp\left(-\frac{m}{\tau_{1}}\right)}{\frac{m}{\tau_{1}}}
+$$
+
+$$
+C_{1} = L_{1} - \exp\left(-\frac{m}{\tau_{1}}\right)
+$$
+
+The continuously compounded zero rate y(m) is the level plus each factor times its loading:
+
+$$
+y(m) = \beta_{0} + \beta_{1} \cdot L_{1} + \beta_{2} \cdot C_{1}
+$$
+
+Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the rate at the shortest maturity is $$\beta_{0} + \beta_{1}$$, and $$\beta_{2}$$ the curvature, a hump (or a trough when negative) that peaks at about 1.8 times $$\tau_{1}$$ years. A negative $$\beta_{1}$$ is an upward-sloping curve and a positive $$\beta_{1}$$ an inverted one. With three factors the parameters are better identified than those of the Nelson-Siegel-Svensson Model, which makes them suited to tracking the level, slope and curvature over time, but a single hump can miss the shape of the long end.
+
+**Also known as:**
+
+- Nelson-Siegel-Svensson Model: NSS, Svensson model, Svensson curve, yield curve fitting
+- Nelson-Siegel Model: NS, Nelson-Siegel curve, level slope curvature factors
 
 **References:**
 
-- paper | Nelson, C.R. and Siegel, A.F. (1987). "Parsimonious Modeling of Yield Curves." The Journal of Business, 60(4), 473-489.
-- paper | Svensson, L.E.O. (1994). "Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994." NBER Working Paper 4871.
-- paper | Diebold, F.X. and Li, C. (2006). "Forecasting the Term Structure of Government Bond Yields." Journal of Econometrics, 130(2), 337-364.
-- paper | Gürkaynak, R.S., Sack, B. and Wright, J.H. (2007). "The U.S. Treasury Yield Curve: 1961 to the Present." Journal of Monetary Economics, 54(8), 2291-2304.
+- paper | Nelson-Siegel Model, Nelson-Siegel-Svensson Model: Nelson, C.R. and Siegel, A.F. (1987). "Parsimonious Modeling of Yield Curves." The Journal of Business, 60(4), 473-489.
+- paper | Nelson-Siegel-Svensson Model: Svensson, L.E.O. (1994). "Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994." NBER Working Paper 4871.
+- paper | Nelson-Siegel Model: Diebold, F.X. and Li, C. (2006). "Forecasting the Term Structure of Government Bond Yields." Journal of Econometrics, 130(2), 337-364.
+- paper | Nelson-Siegel-Svensson Model: Gürkaynak, R.S., Sack, B. and Wright, J.H. (2007). "The U.S. Treasury Yield Curve: 1961 to the Present." Journal of Monetary Economics, 54(8), 2291-2304.
 
 **Args:**
 
@@ -3109,9 +3186,9 @@ Given the decays the betas follow exactly from least squares, so the decays are 
 `get_zero_coupon_curve`. Defaults to "United States".
 - <u>period (str, optional):</u> The frequency of the curves. Options are: "daily", "weekly", "monthly". Defaults to
 "daily".
-- <u>method (str, optional):</u> The model to fit. Options are: "svensson" (the six
-parameters of Svensson, 1994) or "nelson_siegel" (the three factors of Nelson and
-Siegel, 1987). Defaults to "svensson".
+- <u>method (str, optional):</u> The model to fit. Options are: "svensson" (Nelson-Siegel-Svensson
+Model, the six parameters of Svensson, 1994) or "nelson_siegel" (Nelson-Siegel Model, the
+three factors of Nelson and Siegel, 1987). Defaults to "svensson".
 - <u>maturities (list[float &#124; str] &#124; str &#124; None, optional):</u> The maturities, in years or
 as labels such as "3M" and "10Y" (a list or a comma-separated string), to
 return the fitted zero-coupon yields at instead of the parameters. Defaults
@@ -3133,6 +3210,17 @@ pd.DataFrame: Per date, the parameters (Beta 0 to Beta 3 as continuously
 compounded rates, Tau 1 and Tau 2 in years) and the Root Mean Squared Error of the
 fit, or the fitted (annually compounded) yields, with a column per country and
 parameter (or maturity).
+
+**Notes:**
+
+- The curve is the zero-coupon curve of `get_zero_coupon_curve`, so the countries are those it covers that
+have at least as many maturities as the model has parameters. Its annually compounded rates are converted to
+continuous compounding before the fit, and the yields at `maturities` back to annual compounding.
+- Given the decays the betas follow exactly from least squares, so the decays are searched on a grid and
+refined for every date. The second decay is kept at least 1.5 times the first and the first at least a third
+of the shortest maturity, and the level at or above the lower of zero and the longest yield (as Gürkaynak,
+Sack and Wright keep it at or above zero), so that the curve extrapolates sensibly beyond the maturities it is
+fitted to.
 
 **As an example:**
 
@@ -3338,37 +3426,46 @@ Which returns:
 ## get_term_premium
 Retrieves the Treasury term premia: the extra yield investors demand for holding a long Treasury instead of rolling over short ones, daily for maturities of 1 to 10 years from the model of Adrian, Crump and Moench (2013), which the Federal Reserve Bank of New York estimates from 1961, or from the three-factor model of Kim and Wright (2005), which the Federal Reserve Board estimates from 1990.
 
-A Treasury yield is split into the average short rate investors expect over the bond's life and the term premium. The split tells whether a move in long yields comes from expected monetary policy or from compensation for risk, such as inflation and fiscal uncertainty.
+A Treasury yield is split into the average short rate investors expect over the bond's life and the term premium, the compensation for bearing the risk that rates turn out differently over that time. The split tells whether a move in long yields comes from expected monetary policy or from compensation for risk, such as inflation and fiscal uncertainty. Neither part is observed: both are estimates of a term structure model, fitted to the zero-coupon Treasury curve of Gürkaynak, Sack and Wright (2007). Every rate is a continuously compounded zero-coupon rate, as the models are fitted to continuously compounded zero-coupon yields. The term premium is a model estimate rather than an observed price, and the models give different levels with similar movements, so a change over time is more informative than the level of either one.
 
-Adrian, T., Crump, R. K., & Moench, E. (2013). Pricing the Term Structure with Linear Regressions. Journal of Financial Economics, 110(1), 110-138. [https://doi.org/10.1016/j.jfineco.2013.04.009](https://doi.org/10.1016/j.jfineco.2013.04.009){:target="_blank"}
+The Adrian-Crump-Moench Term Premium (ACM) comes from the affine term structure model of Adrian, Crump and Moench (2013), which the Federal Reserve Bank of New York publishes. Where affine models are usually fitted by maximum likelihood, a computationally demanding search, they estimate the model with linear regressions: a vector autoregression of five principal components of Treasury yields, a regression of the excess returns of bonds of many maturities on those factors and their innovations, and a cross-sectional regression that gives the market prices of risk. Setting those prices of risk to zero gives the risk-neutral yields, the yields if investors were indifferent to risk.
 
-Kim, D. H., & Wright, J. H. (2005). An Arbitrage-Free Three-Factor Term Structure Model and the Recent Behavior of Long-Term Yields and Distant-Horizon Forward Rates. Finance and Economics Discussion Series 2005-33, Federal Reserve Board. [https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html](https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html){:target="_blank"}
-
-The Adrian-Crump-Moench model prices the curve with five principal components of yields, estimated by linear regressions; the Kim-Wright model is a three-factor Gaussian affine model that also uses survey forecasts of the short rate, which anchors its expected short rates. Both are fitted to the zero-coupon curve of Gürkaynak, Sack and Wright (2007).
-
-The formula of both models is as follows:
+The formula for the Adrian-Crump-Moench Term Premium is as follows:
 
 $$
 \text{Term Premium} = \text{Fitted Yield} - \text{Expected Short Rate}
 $$
 
-Three components are returned per maturity: the "Term Premium", the "Expected Short Rate" (the risk-neutral yield, the yield if investors were indifferent to risk) and the "Fitted Yield" of the model, which is their sum. Every value is a continuously compounded zero-coupon rate, as both models are fitted to continuously compounded zero-coupon yields, as a decimal fraction (0.0067 for 0.67%). Weekly and monthly periods take the last day of each period, matching the New York Fed's own month-end series.
+Where the Fitted Yield is the model's continuously compounded zero-coupon yield of a maturity, close to the observed yield, and the Expected Short Rate the risk-neutral yield of the same maturity, the average short rate the model expects over the bond's life. A positive term premium means investors demand extra yield to hold the long bond, a negative one that they accept less, for instance when long bonds serve as a hedge against other risks or central bank purchases hold their yields down. The expected short rates come from the yields alone, so how a move in long yields splits into the two parts depends on how persistent the model finds the short rate.
 
-The term premium is a model estimate rather than an observed price, and the two models give different levels with similar movements.
+The Kim-Wright Term Premium comes from the three-factor arbitrage-free model of Kim and Wright (2005), which the Federal Reserve Board publishes. It is a Gaussian affine term structure model with three latent factors, fitted to the yields together with survey forecasts of the short rate. Those forecasts anchor the expected short rates to what forecasters expect, which a model fitted to yields alone pins down poorly, as the short rate is highly persistent.
 
-See definitions: [https://www.newyorkfed.org/research/data_indicators/term-premia-tabs](https://www.newyorkfed.org/research/data_indicators/term-premia-tabs){:target="_blank"} and [https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm](https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm){:target="_blank"}
+The formula for the Kim-Wright Term Premium is as follows:
 
-**Also known as:** ACM term premium, Kim-Wright term premium, Treasury term premium, risk-neutral yield, expected short rate, bond risk premium.
+$$
+\text{Term Premium} = \text{Fitted Yield} - \text{Expected Short Rate}
+$$
+
+Where the Fitted Yield is the model's continuously compounded zero-coupon yield of a maturity and the Expected Short Rate the risk-neutral yield of the same maturity, the average short rate the model expects over the bond's life. A positive term premium means investors demand extra yield to hold the long bond, a negative one that they accept less. Its expected short rates lean on the survey forecasts, so they follow the forecasters' views of the short rate, including their errors.
+
+**Also known as:**
+
+- Adrian-Crump-Moench Term Premium: ACM term premium, ACMTP, New York Fed term premium, Treasury term premium, bond risk premium
+- Kim-Wright Term Premium: KW term premium, Fed Board term premium, three-factor term premium
 
 **References:**
 
+- paper | Adrian-Crump-Moench Term Premium: Adrian, T., Crump, R.K. and Moench, E. (2013). "Pricing the Term Structure with Linear Regressions." Journal of Financial Economics, 110(1), 110-138. [https://doi.org/10.1016/j.jfineco.2013.04.009](https://doi.org/10.1016/j.jfineco.2013.04.009){:target="_blank"}
+- paper | Kim-Wright Term Premium: Kim, D.H. and Wright, J.H. (2005). "An Arbitrage-Free Three-Factor Term Structure Model and the Recent Behavior of Long-Term Yields and Distant-Horizon Forward Rates." Finance and Economics Discussion Series 2005-33, Federal Reserve Board. [https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html](https://www.federalreserve.gov/pubs/feds/2005/200533/200533abs.html){:target="_blank"}
+- paper | Adrian-Crump-Moench Term Premium, Kim-Wright Term Premium: Gürkaynak, R.S., Sack, B. and Wright, J.H. (2007). "The U.S. Treasury Yield Curve: 1961 to the Present." Journal of Monetary Economics, 54(8), 2291-2304.
 - source | Federal Reserve Bank of New York, [Treasury term premia of the Adrian, Crump and Moench model](https://www.newyorkfed.org/research/data_indicators/term-premia-tabs){:target="_blank"} (ACMTermPremium)
 - source | Federal Reserve Board, [Three-factor nominal term structure model of Kim and Wright](https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm){:target="_blank"} (feds200533)
 
 **Args:**
 
-- <u>method (str, optional):</u> The model. Options are: "acm" (Adrian, Crump and Moench, from the Federal Reserve
-Bank of New York), "kim_wright" (Kim and Wright, from the Federal Reserve Board). Defaults to "acm".
+- <u>method (str, optional):</u> The model. Options are: "acm" (Adrian-Crump-Moench Term Premium, from the Federal
+Reserve Bank of New York), "kim_wright" (Kim-Wright Term Premium, from the Federal Reserve Board).
+Defaults to "acm".
 - <u>period (str, optional):</u> The frequency of the data. Options are: "daily", "weekly", "monthly". Defaults to
 "daily".
 - <u>maturity_years (list[int] &#124; str &#124; None, optional):</u> The maturities in years to keep,
@@ -3394,6 +3491,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The rates, indexed by date with a column per component ("Term
 Premium", "Expected Short Rate" and "Fitted Yield") and maturity ("1Y" to "10Y").
+
+**Notes:**
+
+- Three components are returned per maturity: the "Term Premium", the "Expected Short Rate" (the risk-neutral
+yield) and the "Fitted Yield" of the model, which is their sum, each a continuously compounded zero-coupon rate
+as a decimal fraction (0.0067 for 0.67%).
+- Weekly and monthly periods take the last day of each period, matching the New York Fed's own month-end
+series.
 
 **As an example:**
 
@@ -4584,56 +4689,129 @@ Which returns:
 ## get_fitted_bond_curve
 Fits the US Treasury zero-coupon curve to the prices of every Treasury note and bond on a day, from the Treasury's FedInvest prices: the term structure the bonds themselves imply, with each bond's residual showing whether it is rich (priced above the curve) or cheap (below it), the relative value view of a bond desk.
 
-Where `get_zero_coupon_curve` bootstraps the dozen constant maturity par yields of the Treasury's own curve, this takes the roughly 330 notes and bonds themselves, so the curve reflects what trades.
+A constant maturity curve is quoted at a dozen maturities. Fitting the curve to the roughly 330 Treasury notes and bonds themselves gives the term structure that what trades implies, at every maturity, and measures each bond against it: a bond priced above the curve is rich, one priced below it cheap, the basis of relative value trading. The curve is a discount function d(t), the value today of 1 paid t years from now, and the methods differ in the shape they give it, from a parametric curve with a handful of parameters to a spline that follows the prices more closely.
 
-The curve minimizes the weighted squared differences between the bonds' prices and their prices on the curve, with weights inversely proportional to duration, as Gürkaynak, Sack and Wright (2007) fit the Federal Reserve's Treasury curve. A price error is about the duration times the price times the yield error, so the weights reduce the weight of the long bonds' larger price errors, while still giving a basis point of a long bond more weight than one of a short bond (equal weight in yield would need $$1 / D^{2}$$).
+The fit is the same for every discount function. Each bond's price on the curve is its coupons and principal discounted with it:
 
-The formula is as follows:
+$$
+\text{Model Price}_{i} = \sum \left(\text{CF}_{i,k} \cdot d(t_{i,k})\right)
+$$
+
+The parameters of the discount function minimise the weighted squared differences between these prices and the market prices, with weights inversely proportional to duration, as Gürkaynak, Sack and Wright (2007) fit the Federal Reserve's Treasury curve:
 
 $$
 \text{Objective} = \sum_{i=1}^{N} w_{i} \cdot (\text{Model Price}_{i} - P_{i})^{2}
 $$
 
 $$
-\text{Model Price}_{i} = \sum \left(\text{CF}_{i,k} \cdot d(t_{i,k})\right)
-$$
-
-$$
 w_{i} = \frac{1}{D_{i}}
 $$
 
-where the parameters of d(t) minimise the Objective, $$P_{i}$$ is the clean price plus accrued interest of bond i, $$\text{CF}_{i , k}$$ its coupons and principal at times $$t_{i , k}$$ (actual days / 365 from the price date, on its actual coupon dates), $$D_{i}$$ its modified duration and d(t) the discount function of the method:
+Where $$P_{i}$$ is the market price plus the accrued interest of bond i, $$\text{CF}_{i , k}$$ its coupons and principal at times $$t_{i , k}$$ in years, $$D_{i}$$ its modified duration and N the number of bonds. A price error is about the duration times the price times the yield error, so the weights reduce the weight of the long bonds' larger price errors, while still giving a basis point of a long bond more weight than one of a short bond (equal weight in yield would need weights of $$1 / D_{i}^{2}$$). The zero rates of the fitted curve are given annually compounded, while the parametric models are fitted on continuously compounded rates, so their parameters compare with the Federal Reserve's; the instantaneous forward rate is continuously compounded, and the yields of the bonds are bond-equivalent, compounded twice a year, as the Treasury quotes them. A residual is the gap between a bond's market price or yield and that on the curve: a positive price residual (a negative yield residual) marks a rich bond, a negative price residual a cheap one. Residuals reflect more than mispricing, such as the liquidity of the most recently issued bonds and the demand for particular bonds in the repo market.
 
-- Svensson: $$d (t) = e^{- y (t) t}$$, with y(t) the Svensson (1994) zero rate $$\beta_{0} + \beta_{1} (1 - e^{- t / \tau_{1}}) / (t / \tau_{1}) + \beta_{2} [(1 - e^{- t / \tau_{1}}) / (t / \tau_{1}) - e^{- t / \tau_{1}}] + \beta_{3} [(1 - e^{- t / \tau_{2}}) / (t / \tau_{2}) - e^{- t / \tau_{2}}]$$, the model of the Federal Reserve's curve (Gürkaynak, Sack and Wright, 2007)
-- Nelson-Siegel: the same without $$\beta_{3}$$ (Nelson and Siegel, 1987)
-- Exponential spline: $$d (t) = \sum_{k = 1}^{9} a_{k} e^{- k \kappa t}$$ with $$\sum a_{k} = 1$$, the exponential basis of Vasicek and Fong (1982)
-- Cubic spline: d(t) a cubic spline with $$d (0) = 1$$ and about $$\sqrt{n}$$ basis functions for n bonds, with knots at quantiles of the maturities so that as many bonds mature between every two knots (McCulloch, 1975)
+The Svensson Model is the Nelson-Siegel-Svensson zero rate of Svensson (1994): a level, a slope and two humps, with six parameters. It is the model of the Federal Reserve's Treasury curve (Gürkaynak, Sack and Wright, 2007), fitted here to the bonds' prices rather than to a set of yields.
 
-The Nelson-Siegel and Svensson fits are a bounded nonlinear least squares from fixed starts (the model fitted to the bonds' yields at their durations, and its betas with first decays of 0.5, 1, 2 and 5 years), with the bounds of `get_nelson_siegel_svensson`; a fit whose parameters are not identified (a flat ridge of equally good fits) raises an error rather than return an arbitrary point on it. The splines are linear in their coefficients and fitted exactly. As Gürkaynak, Sack and Wright do, bills, TIPS, floating rate notes and notes and bonds within three months of maturity are left out. Each day uses its own prices only. For prices of your own, use `fitted_curve_model.fit_bond_curve`.
+The formula for the Svensson Model builds the continuously compounded zero rate at a maturity of t years from the loadings of its factors. The slope loading $$L_{1}$$ is 1 at the shortest maturity and decays to 0 at a speed set by the first decay $$\tau_{1}$$, and the two curvature loadings are 0 at both ends and peak in between, the first with the decay $$\tau_{1}$$ and the second with its own decay $$\tau_{2}$$:
 
-The fitted zero rates are annually compounded, like those of `get_zero_coupon_curve`, while the models are fitted on continuously compounded rates, so the betas compare with the Federal Reserve's; the instantaneous forward rate is continuously compounded. Yields of the bonds are bond-equivalent (compounded twice a year), as the Treasury quotes them.
+$$
+L_{1} = \frac{1 - \exp\left(-\frac{t}{\tau_{1}}\right)}{\frac{t}{\tau_{1}}}
+$$
 
-**Also known as:** fitted yield curve, Treasury curve fitting, rich cheap analysis, bond relative value, Svensson curve on bond prices, spline curve.
+$$
+C_{1} = L_{1} - \exp\left(-\frac{t}{\tau_{1}}\right)
+$$
+
+$$
+C_{2} = \frac{1 - \exp\left(-\frac{t}{\tau_{2}}\right)}{\frac{t}{\tau_{2}}} - \exp\left(-\frac{t}{\tau_{2}}\right)
+$$
+
+The zero rate y(t) is the level plus each factor times its loading, and the discount function discounts at it continuously:
+
+$$
+y_{t} = \beta_{0} + \beta_{1} \cdot L_{1} + \beta_{2} \cdot C_{1} + \beta_{3} \cdot C_{2}
+$$
+
+$$
+d_{t} = \exp\left(-y_{t} \cdot t\right)
+$$
+
+Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the shortest rate is $$\beta_{0} + \beta_{1}$$, and $$\beta_{2}$$ and $$\beta_{3}$$ the two curvatures. The second hump lets it fit the long end, where the Nelson-Siegel Model often misses, but its six parameters are weakly identified: the level and the second curvature can offset each other, so the curve is more reliable than its parameters. As a smooth curve it leaves the bond-specific deviations in the residuals, which suits rich and cheap analysis.
+
+The Nelson-Siegel Model is the three-factor zero rate of Nelson and Siegel (1987): a level, a slope and one hump, with four parameters, a parsimonious form that fits the usual shapes of the yield curve.
+
+The formula for the Nelson-Siegel Model builds the continuously compounded zero rate at a maturity of t years from the loadings of its factors. The slope loading $$L_{1}$$ is 1 at the shortest maturity and decays to 0 at a speed set by the decay $$\tau_{1}$$, and the curvature loading $$C_{1}$$ is 0 at both ends and peaks in between:
+
+$$
+L_{1} = \frac{1 - \exp\left(-\frac{t}{\tau_{1}}\right)}{\frac{t}{\tau_{1}}}
+$$
+
+$$
+C_{1} = L_{1} - \exp\left(-\frac{t}{\tau_{1}}\right)
+$$
+
+The zero rate y(t) is the level plus each factor times its loading, and the discount function discounts at it continuously:
+
+$$
+y_{t} = \beta_{0} + \beta_{1} \cdot L_{1} + \beta_{2} \cdot C_{1}
+$$
+
+$$
+d_{t} = \exp\left(-y_{t} \cdot t\right)
+$$
+
+Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the shortest rate is $$\beta_{0} + \beta_{1}$$, and $$\beta_{2}$$ the curvature, a hump that peaks at about 1.8 times $$\tau_{1}$$ years. It is the stiffest of the curves: its parameters are well identified and stable from day to day, but a single hump can miss the shape of the long end, which then shows up as a pattern in the residuals of the long bonds.
+
+The Vasicek-Fong Exponential Spline writes the discount function as a sum of exponentials. Vasicek and Fong (1982) observed that a discount function decays roughly exponentially with maturity, so polynomial splines in time fit it poorly and give forward rates that swing at the long end; they fitted splines in an exponential transform of maturity instead, which keeps the forward rates stable.
+
+The formula for the Vasicek-Fong Exponential Spline is as follows:
+
+$$
+d_{t} = \sum_{k=1}^{9} a_{k} \cdot \exp\left(-k \cdot \kappa \cdot t\right)
+$$
+
+$$
+\sum_{k=1}^{9} a_{k} = 1
+$$
+
+Where t is the maturity in years, kappa the decay rate, fitted with the coefficients, and $$a_{k}$$ the coefficients of the nine exponentials, which add up to 1 so that $$d (0) = 1$$. The slowest exponential governs the long end, so the forward rates tend to kappa at long maturities rather than swing. With nine free parameters it follows the prices more closely than the parametric models and leaves smaller residuals, but some of the bond-specific deviations then end up in the curve.
+
+The McCulloch Cubic Spline fits the discount function with a cubic spline, a smooth curve made of cubic pieces joined at knots. McCulloch (1971, 1975) introduced the spline estimate of the term structure: the discount function is linear in the spline's coefficients, so it is fitted to the bond prices by least squares, and the number of knots grows with the number of bonds.
+
+The formula for the McCulloch Cubic Spline is as follows:
+
+$$
+d_{t} = \sum_{j=1}^{J} c_{j} \cdot B_{j,t}
+$$
+
+Where t is the maturity in years, $$B_{j} (t)$$ the cubic B-spline basis functions on the knots, $$c_{j}$$ their coefficients and J the number of basis functions, about the square root of the number of bonds, with $$d (0) = 1$$. The knots lie at quantiles of the maturities, so that as many bonds mature between every two knots, as McCulloch places them. It is the most flexible of the curves and fits the prices closest, but its forward rates can swing between knots and beyond the longest bond, so its residuals understate how rich or cheap a bond is and its long end is less reliable.
+
+**Also known as:**
+
+- Svensson Model: Nelson-Siegel-Svensson, NSS, Svensson curve on bond prices, fitted yield curve, Treasury curve fitting, rich cheap analysis, bond relative value
+- Nelson-Siegel Model: Nelson-Siegel curve, NS
+- Vasicek-Fong Exponential Spline: exponential spline, exponential splines fitting
+- McCulloch Cubic Spline: cubic spline, cubic B-spline, spline curve, regression spline
 
 **References:**
 
-- paper | McCulloch, J.H. (1975). "The Tax-Adjusted Yield Curve." The Journal of Finance, 30(3), 811-830.
-- paper | Vasicek, O.A. and Fong, H.G. (1982). "Term Structure Modeling Using Exponential Splines." The Journal of Finance, 37(2), 339-348.
-- paper | Nelson, C.R. and Siegel, A.F. (1987). "Parsimonious Modeling of Yield Curves." The Journal of Business, 60(4), 473-489.
-- paper | Svensson, L.E.O. (1994). "Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994." NBER Working Paper 4871.
-- paper | Gürkaynak, R.S., Sack, B. and Wright, J.H. (2007). "The U.S. Treasury Yield Curve: 1961 to the Present." Journal of Monetary Economics, 54(8), 2291-2304.
+- paper | McCulloch Cubic Spline: McCulloch, J.H. (1971). "Measuring the Term Structure of Interest Rates." The Journal of Business, 44(1), 19-31.
+- paper | McCulloch Cubic Spline: McCulloch, J.H. (1975). "The Tax-Adjusted Yield Curve." The Journal of Finance, 30(3), 811-830.
+- paper | Vasicek-Fong Exponential Spline: Vasicek, O.A. and Fong, H.G. (1982). "Term Structure Modeling Using Exponential Splines." The Journal of Finance, 37(2), 339-348.
+- paper | Nelson-Siegel Model, Svensson Model: Nelson, C.R. and Siegel, A.F. (1987). "Parsimonious Modeling of Yield Curves." The Journal of Business, 60(4), 473-489.
+- paper | Svensson Model: Svensson, L.E.O. (1994). "Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994." NBER Working Paper 4871.
+- paper | Svensson Model, Nelson-Siegel Model, Vasicek-Fong Exponential Spline, McCulloch Cubic Spline: Gürkaynak, R.S., Sack, B. and Wright, J.H. (2007). "The U.S. Treasury Yield Curve: 1961 to the Present." Journal of Monetary Economics, 54(8), 2291-2304.
 - library | Shares similar logic as QuantLib's [FittedBondDiscountCurve](https://www.quantlib.org/reference/class_quant_lib_1_1_fitted_bond_discount_curve.html){:target="_blank"}
-- library | Shares similar logic as QuantLib's [SvenssonFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_svensson_fitting.html){:target="_blank"} (svensson)
-- library | Shares similar logic as QuantLib's [NelsonSiegelFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_nelson_siegel_fitting.html){:target="_blank"} (nelson_siegel)
-- library | Shares similar logic as QuantLib's [ExponentialSplinesFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_exponential_splines_fitting.html){:target="_blank"} (exponential_spline)
-- library | Shares similar logic as QuantLib's [CubicBSplinesFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_cubic_b_splines_fitting.html){:target="_blank"} (cubic_spline)
+- library | Shares similar logic as QuantLib's [SvenssonFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_svensson_fitting.html){:target="_blank"} (Svensson Model)
+- library | Shares similar logic as QuantLib's [NelsonSiegelFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_nelson_siegel_fitting.html){:target="_blank"} (Nelson-Siegel Model)
+- library | Shares similar logic as QuantLib's [ExponentialSplinesFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_exponential_splines_fitting.html){:target="_blank"} (Vasicek-Fong Exponential Spline)
+- library | Shares similar logic as QuantLib's [CubicBSplinesFitting](https://www.quantlib.org/reference/class_quant_lib_1_1_cubic_b_splines_fitting.html){:target="_blank"} (McCulloch Cubic Spline)
 
 **Args:**
 
-- <u>method (str, optional):</u> The discount function. Options are: "svensson" (the
-Nelson-Siegel-Svensson zero rate), "nelson_siegel" (the Nelson-Siegel zero rate),
-"exponential_spline" (the exponential spline of Vasicek and Fong), "cubic_spline"
-(McCulloch's cubic spline). Defaults to "svensson".
+- <u>method (str, optional):</u> The discount function. Options are: "svensson" (Svensson Model, the
+Nelson-Siegel-Svensson zero rate), "nelson_siegel" (Nelson-Siegel Model, the Nelson-Siegel
+zero rate), "exponential_spline" (Vasicek-Fong Exponential Spline, a sum of exponentials),
+"cubic_spline" (McCulloch Cubic Spline, a cubic B-spline). Defaults to "svensson".
 - <u>maturities (float &#124; str &#124; list &#124; None, optional):</u> The maturities to return the
 curve at, in years or as labels such as '6M' (a list or a comma-separated
 string). Defaults to None, 6 months and 1, 2, 3, 5, 7, 10, 20 and 30 years.
@@ -4657,6 +4835,21 @@ with the residuals, per bond (by CUSIP) its Security Type, Coupon, Maturity,
 Price, Fitted Price (clean, on the curve), Price Residual (Price minus Fitted
 Price, positive for a bond that is rich), Yield to Maturity, Fitted Yield and Yield
 Residual (Yield to Maturity minus Fitted Yield, positive for a bond that is cheap).
+
+**Notes:**
+
+- Where `get_zero_coupon_curve` bootstraps the dozen constant maturity par yields of the Treasury's own
+curve, this takes the notes and bonds themselves. As Gürkaynak, Sack and Wright do, bills, TIPS, floating rate
+notes and notes and bonds within three months of maturity are left out. Each day uses its own prices only.
+- The times $$t_{i , k}$$ are actual days / 365 from the price date, on each bond's actual coupon dates.
+- The Nelson-Siegel and Svensson fits are a bounded nonlinear least squares from fixed starts (the model
+fitted to the bonds' yields at their durations, and its betas with first decays of 0.5, 1, 2 and 5 years),
+with the bounds of `get_nelson_siegel_svensson`; a fit whose parameters are not identified (a flat ridge of
+equally good fits) raises an error rather than return an arbitrary point on it.
+- The exponential spline searches kappa on a grid and refines it, with the coefficients fitted by weighted
+least squares for every kappa; the cubic spline is linear in its coefficients and fitted exactly, with at
+least 5 basis functions.
+- For prices of your own, use `fitted_curve_model.fit_bond_curve`.
 
 **As an example:**
 

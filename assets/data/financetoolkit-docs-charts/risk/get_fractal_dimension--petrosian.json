@@ -1,0 +1,1 @@
+{"charts":{"get_fractal_dimension--petrosian":{"title":"Petrosian Fractal Dimension","type":"hbar","x":["GCUSD","BTCUSD","EURUSD","Benchmark"],"series":[{"name":"Fractal Dimension","data":[1.0269,1.0264,1.0259,1.0257]}],"format":"ratio"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_variance_ratio_test--wright-sign":{"title":"Wright Sign Test","type":"bar","x":["XLE","XLF","XLK"],"series":[{"name":"Variance Ratio","data":[1.0526,1.0303,0.992]},{"name":"1","data":[1,1,1],"reference":true}],"format":"ratio","cards":false}}}

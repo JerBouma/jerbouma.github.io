@@ -1,0 +1,1 @@
+{"charts":{"get_conditional_value_at_risk--evt":{"title":"EVT CVaR","type":"hbar","x":["COP","XOM","Benchmark"],"series":[{"name":"CVaR","data":[-0.0547,-0.0435,-0.0377]}],"format":"percent"}}}

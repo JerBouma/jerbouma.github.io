@@ -1,0 +1,1 @@
+{"charts":{"get_variance_ratio_test--wright-rank-score":{"title":"Wright Rank Score Test","type":"bar","x":["XLE","XLF","XLK"],"series":[{"name":"Variance Ratio","data":[1.0229,1.0229,0.9745]},{"name":"1","data":[1,1,1],"reference":true}],"format":"ratio","cards":false}}}

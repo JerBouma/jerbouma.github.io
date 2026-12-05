@@ -1,0 +1,1 @@
+{"charts":{"get_hill_estimator--pickands":{"title":"Pickands Estimator","type":"bar","x":["BTCUSD","^GSPC","GCUSD","Benchmark"],"series":[{"name":"Pickands Shape (xi)","data":[0.3827,-0.019,-0.4329,-0.144]},{"name":"0","data":[0,0,0,0],"reference":true}],"format":"ratio","subtitle":"Above 0 is a heavy tail, at or below 0 a thin one"}}}

@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--entropic-drawdown-at-risk":{"title":"Entropic Drawdown at Risk Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.6498,0.4242,0.0013,-0.0754]}],"format":"percent","cards":false}}}

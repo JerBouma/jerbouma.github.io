@@ -1,0 +1,1 @@
+{"charts":{"get_dividend_payout_ratio--total":{"title":"Total Payout Ratio","type":"line","x":["2021","2022","2023","2024","2025"],"series":[{"name":"JNJ","data":[0.6939,0.9875,0.4786,1.0134,0.684]},{"name":"MCD","data":[0.6314,1.3054,0.8959,0.9357,0.8374]},{"name":"TXN","data":[0.5704,0.9084,0.7488,1.1987,1.3022]}],"format":"percent"}}}

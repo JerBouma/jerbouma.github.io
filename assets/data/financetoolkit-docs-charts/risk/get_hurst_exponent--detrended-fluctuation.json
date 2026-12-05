@@ -1,0 +1,1 @@
+{"charts":{"get_hurst_exponent--detrended-fluctuation":{"title":"Detrended Fluctuation Analysis","type":"hbar","x":["BTCUSD","GCUSD","Benchmark","EURUSD"],"series":[{"name":"Hurst Exponent","data":[0.5192,0.4782,0.4678,0.4624]}],"format":"ratio"}}}

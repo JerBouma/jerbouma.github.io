@@ -1,0 +1,1 @@
+{"charts":{"get_codependence_matrix--distance":{"title":"Distance Correlation","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[1.0,0.5974,0.1655,0.1473],[0.5974,1.0,0.1174,0.0876],[0.1655,0.1174,1.0,0.1514],[0.1473,0.0876,0.1514,1.0]],"format":"ratio","min":0,"max":1}}}

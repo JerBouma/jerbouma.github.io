@@ -1,0 +1,1 @@
+{"charts":{"get_appraisal_ratio--alternative":{"title":"Alternative Jensen Alpha","type":"bar","x":["2020","2021","2022","2023","2024","2025"],"series":[{"name":"ADBE","data":[0.8147,-1.4525,-0.3806,1.6826,-3.5148,-2.2766]},{"name":"CRM","data":[0.4104,-1.2612,-0.5274,4.247,-0.3355,-1.9677]},{"name":"ORCL","data":[0.1774,1.455,0.5193,0.2681,1.5344,-0.1995]}],"format":"ratio"}}}

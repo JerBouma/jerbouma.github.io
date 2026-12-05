@@ -1,0 +1,1 @@
+{"charts":{"get_codependence_matrix--detoned":{"title":"Detoned Correlation","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[1.0,-0.4082,-0.3284,-0.3445],[-0.4082,1.0,-0.3987,-0.4633],[-0.3284,-0.3987,1.0,0.0047],[-0.3445,-0.4633,0.0047,1.0]],"format":"ratio","min":0,"max":1}}}

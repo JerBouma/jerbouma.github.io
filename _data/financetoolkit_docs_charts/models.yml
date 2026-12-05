@@ -756,3 +756,66 @@ get_organization_capital:
 get_adjusted_present_value:
   chart: none
   reason: A valuation breakdown per company, read as a table
+
+# method pages
+get_dupont_analysis--extended:
+  tabs:
+  - label: Return on Equity
+    chart: bar
+    transpose: true
+    columns: [Return on Equity]
+    format: percent
+    subtitle: Interest burden times tax burden times operating margin times asset turnover times the equity multiplier
+  - label: Operating Profit Margin
+    chart: bar
+    transpose: true
+    columns: [Operating Profit Margin]
+    format: percent
+  - label: Interest and Tax Burden
+    chart: line
+    transpose: true
+    columns: [Interest Burden Ratio, Tax Burden Ratio]
+    format: ratio
+    subtitle: Pre-tax income over operating income, and net income over pre-tax income
+
+get_merton_distance_to_default--creditgrades:
+  tabs:
+  - label: Survival Probability
+    chart: bar
+    transpose: true
+    columns: [Survival Probability]
+    format: percent
+    subtitle: The probability that the asset value stays above the default barrier within the horizon
+  - label: Credit Spread
+    chart: bar
+    transpose: true
+    columns: [Credit Spread]
+    format: percent
+    subtitle: The spread over the risk-free rate that the survival probability implies
+  - label: Asset Volatility
+    chart: line
+    transpose: true
+    columns: [Asset Volatility, Equity Volatility]
+    format: percent
+    subtitle: Volatility of the assets against that of the equity, per year
+
+get_earnings_attributes--leuz:
+  tabs:
+  - label: Operating Earnings Smoothness
+    ticker: Operating Earnings Smoothness
+    transpose: true
+    chart: line
+    format: ratio
+    subtitle: Volatility of operating income over that of operating cash flow; below 1 the earnings are smoother than the cash flows
+  - label: Accruals and Cash Flow Correlation
+    ticker: Accruals and Cash Flow Correlation
+    transpose: true
+    chart: line
+    format: ratio
+    subtitle: Rank correlation of the changes in accruals and in operating cash flow; more negative is more smoothing
+  - label: Accruals Magnitude
+    ticker: Accruals Magnitude
+    transpose: true
+    chart: line
+    format: ratio
+    subtitle: Median of the absolute accruals over the absolute operating cash flow

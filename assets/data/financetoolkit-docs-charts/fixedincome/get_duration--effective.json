@@ -1,0 +1,1 @@
+{"charts":{"get_duration--effective":{"title":"Effective Duration","type":"bar","x":["2028-10-31","2029-10-31","2031-10-31","2033-10-31","2036-08-15","2046-11-15","2056-08-15"],"series":[{"name":"Effective Duration","data":[1.8779,2.7754,4.3985,5.8738,7.7036,13.7067,15.0246]}],"format":"number","subtitle":"In years, per bond by maturity","cards":false}}}

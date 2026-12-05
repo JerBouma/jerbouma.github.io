@@ -1,0 +1,1 @@
+{"charts":{"get_risk_parity_weights--mad":{"title":"Mean Absolute Deviation Risk Parity","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.2075,0.2344,0.3,0.2581]},{"name":"Risk Contribution","data":[0.2902,0.2759,0.1571,0.2768]}],"format":"percent","cards":false}}}

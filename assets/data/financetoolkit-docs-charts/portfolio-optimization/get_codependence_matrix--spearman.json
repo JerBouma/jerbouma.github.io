@@ -1,0 +1,1 @@
+{"charts":{"get_codependence_matrix--spearman":{"title":"Spearman Rank Correlation","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[1.0,0.6164,0.1616,0.1325],[0.6164,1.0,0.1015,0.0371],[0.1616,0.1015,1.0,0.1439],[0.1325,0.0371,0.1439,1.0]],"format":"ratio","min":0,"max":1}}}

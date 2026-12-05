@@ -1,0 +1,1 @@
+{"charts":{"get_cusum_test--cusum-of-squares":{"title":"CUSUM of Squares Test","type":"bar","x":["BA","AIR.PA"],"series":[{"name":"CUSUM Statistic","data":[1.7469,2.7424]},{"name":"Critical Value 5%","data":[1.36,1.36]}],"format":"ratio"}}}

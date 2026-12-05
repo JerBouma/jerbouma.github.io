@@ -66,25 +66,26 @@ module DocsMetricPages
   SECTION = /^## (\w+)\n(.*?)(?=^## |\z)/m
 
   # functions the Finance Toolkit removed or renamed: anchor => [the slug of
-  # its old page, the function that replaces it (nil: the class page)]. Old
-  # links and anchors forward there.
+  # its old page, the function that replaces it (nil: the class page), or the
+  # method page that took its place ("get_moving_average--hull")]. Old links and
+  # anchors forward there; a method page under the old slug needs no redirect.
   REMOVED = {
     "technicals"  => {
-      "get_exponential_moving_average"         => ["exponential-moving-average-ema", "get_moving_average"],
-      "get_double_exponential_moving_average"  => ["double-exponential-moving-average-dema", "get_moving_average"],
-      "get_triangular_moving_average"          => ["triangular-moving-average-tma", "get_moving_average"],
-      "get_weighted_moving_average"            => ["weighted-moving-average-wma", "get_moving_average"],
-      "get_hull_moving_average"                => ["hull-moving-average-hma", "get_moving_average"],
+      "get_exponential_moving_average"         => ["exponential-moving-average-ema", "get_moving_average--exponential"],
+      "get_double_exponential_moving_average"  => ["double-exponential-moving-average-dema", "get_moving_average--double-exponential"],
+      "get_triangular_moving_average"          => ["triangular-moving-average-tma", "get_moving_average--triangular"],
+      "get_weighted_moving_average"            => ["weighted-moving-average-wma", "get_moving_average--weighted"],
+      "get_hull_moving_average"                => ["hull-moving-average-hma", "get_moving_average--hull"],
       "simple-moving-average-sma"              => ["simple-moving-average-sma", "get_moving_average"],
       "get_negative_volume_index"              => ["negative-volume-index-nvi", "get_volume_index"],
-      "get_positive_volume_index"              => ["positive-volume-index-pvi", "get_volume_index"],
-      "get_percentage_price_oscillator"        => ["percentage-price-oscillator", "get_moving_average_convergence_divergence"],
-      "get_stochastic_relative_strength_index" => ["stochastic-rsi", "get_stochastic_oscillator"],
-      "get_kaufman_adaptive_moving_average"    => ["kaufman-adaptive-moving-average-kama", "get_moving_average"],
+      "get_positive_volume_index"              => ["positive-volume-index-pvi", "get_volume_index--positive"],
+      "get_percentage_price_oscillator"        => ["percentage-price-oscillator", "get_moving_average_convergence_divergence--percentage"],
+      "get_stochastic_relative_strength_index" => ["stochastic-rsi", "get_stochastic_oscillator--rsi"],
+      "get_kaufman_adaptive_moving_average"    => ["kaufman-adaptive-moving-average-kama", "get_moving_average--kaufman-adaptive"],
     },
     "models" => {
       "get_gorden_growth_model"      => ["gordon-growth-model-ggm", "get_gordon_growth_model"],
-      "get_extended_dupont_analysis" => ["extended-dupont-analysis", "get_dupont_analysis"],
+      "get_extended_dupont_analysis" => ["extended-dupont-analysis", "get_dupont_analysis--extended"],
     },
     "economics"   => { "get_real_gross_domestic_product_usd" => ["real-gdp-usd", "get_gross_domestic_product"] },
     "fixedincome" => {
@@ -128,13 +129,13 @@ module DocsMetricPages
     },
     "risk" => {
       "get_move_significance" => ["move-significance", "/projects/financetoolkit/docs/econometrics/move-significance"],
-      "get_corwin_schultz_spread" => ["corwin-schultz-spread", "get_bid_ask_spread"],
-      "get_abdi_ranaldo_spread"   => ["abdi-ranaldo-spread", "get_bid_ask_spread"],
+      "get_corwin_schultz_spread" => ["corwin-schultz-spread", "get_bid_ask_spread--corwin-schultz"],
+      "get_abdi_ranaldo_spread"   => ["abdi-ranaldo-spread", "get_bid_ask_spread--abdi-ranaldo"],
       "get_edge_spread"           => ["edge-spread", "get_bid_ask_spread"],
-      "get_gjr_garch"             => ["gjr-garch-volatility-model", "get_garch"],
+      "get_gjr_garch"             => ["gjr-garch-volatility-model", "get_garch--gjr"],
       "get_gjr_garch_forecast"    => ["gjr-garch-volatility-forecast", "get_garch_forecast"],
       "get_gjr_garch_parameters"  => ["gjr-garch-parameters", "get_garch_parameters"],
-      "get_egarch"                => ["egarch-volatility-model", "get_garch"],
+      "get_egarch"                => ["egarch-volatility-model", "get_garch--egarch"],
       "get_egarch_forecast"       => ["egarch-volatility-forecast", "get_garch_forecast"],
       "get_egarch_parameters"     => ["egarch-parameters", "get_garch_parameters"],
     },
@@ -677,7 +678,7 @@ module DocsMetricPages
     blocks.drop(1).join("\n\n")
   end
 
-  def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name)
+  def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name, chart_id = fn_name)
     cls = CLASSES[key]
     out = +""
     description = readable_definition_link(skip_code_opener(parts[:description]))
@@ -695,7 +696,9 @@ module DocsMetricPages
       result = returns.empty? ? "" : rest.strip
       # the docstring shows the end of a long result; the page shows all of it
       # (_scripts/financetoolkit_docs_charts.py runs the example in full)
-      full = full_output(site, key, fn_name) if mcp_key == fn_name
+      # a method's own page has its chart and table under its anchor (get_value_at_risk--gaussian)
+      charted = mcp_key == fn_name || chart_id != fn_name
+      full = full_output(site, key, chart_id) if charted
       if full
         code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
         result = full
@@ -721,11 +724,11 @@ module DocsMetricPages
         out << "Which returns:\n\n"
         # the chart (_data/financetoolkit_docs_charts/<module>.yml) with a Table button in its
         # top right that lays the full table over it; ft-charts.js adds a Data (CSV) button
-        own = "/assets/data/financetoolkit-docs-charts/#{key}/#{fn_name}.json"
-        if mcp_key == fn_name && File.exist?(File.join(site.source, own))
+        own = "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"
+        if charted && File.exist?(File.join(site.source, own))
           out << %(<div class="ft-chart-box docs-result">\n<div class="ft-chart-actions" role="group" aria-label="This result">)
           out << %(<button type="button" class="ft-chart-action" data-panel="table" aria-expanded="false" title="Every row of the result as a table"><i class="fas fa-table" aria-hidden="true"></i><span>Table</span></button></div>\n)
-          out << %(<div class="ft-chart" data-chart="#{fn_name}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
+          out << %(<div class="ft-chart" data-chart="#{chart_id}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(name)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
           out << %(<div class="ft-chart-panel docs-result__table" data-panel="table" hidden markdown="1">\n\n#{result}\n\n</div>\n</div>\n\n)
         else
           out << result << "\n\n"
@@ -807,7 +810,10 @@ module DocsMetricPages
   # the docstring's "Also known as: PE ratio, P/E ratio, ..." names, used as
   # alternate names in the structured data
   def also_known_as(desc)
-    line = desc[/\*\*Also known as:\*\*\s*(.+)/, 1].to_s
+    list = desc[/^\*\*Also known as:\*\*\s*\n\s*\n((?:- .+\n?)+)/, 1]
+    # the list form, one line per method: every method's names
+    return list.lines.flat_map { |l| l.strip.sub(/\A- [^:]+: /, "").sub(/\.\z/, "").split(/,\s*/) }.map(&:strip).reject(&:empty?) if list
+    line = desc[/\*\*Also known as:\*\*[ \t]*(.+)/, 1].to_s
     line.sub(/\.\s*\z/, "").split(/,\s*/).map(&:strip).reject(&:empty?)
   end
 
@@ -1011,11 +1017,122 @@ module DocsMetricPages
     text + "\n\nThe same function with another argument gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page."
   end
 
+  # A docstring with several named methods describes each in a block of its own
+  # (the agreed layout): a paragraph opening "The <Name> is/are ...", then "The
+  # formula for the <Name> is as follows:" with its formulas, then what its
+  # symbols stand for and how to read it. Paragraphs before the first block are
+  # the function's general introduction; "Also known as" and "See definition"
+  # close the text. Returns nil for a function with fewer than two blocks.
+  def method_blocks(desc)
+    paras = desc.split(/\n\s*\n/)
+    # the formula's lead-in starts "The formula for the <Name>" and may go on to
+    # explain its first step ("... starts from the same middle band:"); the name
+    # is the longest run of its words that an earlier paragraph opens with
+    intros = paras.each_index.filter_map do |i|
+      rest = paras[i].strip[/\AThe formula for the (.+)\z/m, 1]
+      next unless rest
+      words = rest.split
+      # a name ends in a capitalised word ("Kernel VaR", not "Kernel VaR is")
+      name = words.size.downto(1).lazy.map { |k| words[0...k].join(" ").sub(/[,:;.]\z/, "") }
+                  .select { |cand| cand.split.last.match?(/[A-Z0-9]/) }  # "t-Test" counts
+                  .find { |cand| (0...i).any? { |j| paras[j].lstrip.match?(/\AThe #{Regexp.escape(cand)}(?![\w-])/) } }
+      [i, name] if name
+    end
+    return nil if intros.size < 2
+    starts = []
+    intros.each do |i, name|
+      floor = starts.empty? ? 0 : intros[starts.size - 1][0] + 1
+      s = (floor...i).find { |j| paras[j].lstrip.match?(/\AThe #{Regexp.escape(name)}(?![\w-])/) }
+      starts << [s || i, name]
+    end
+    tail = paras.index { |p| p.lstrip.start_with?("**Also known as:**", "**See definition:**") } || paras.size
+    blocks = starts.each_with_index.map do |(s, name), k|
+      e = k + 1 < starts.size ? starts[k + 1][0] : tail
+      { :name => name, :text => paras[s...e].join("\n\n") }
+    end
+    { :intro => paras[0...starts[0][0]], :blocks => blocks, :closing => paras[tail..] || [] }
+  end
+
+  # References of a function with method blocks start with the methods they
+  # belong to ("- paper | EVT VaR, GARCH VaR: McNeil, A.J. ..."). A page keeps
+  # the papers of its own methods, without that prefix, and the papers without
+  # one; the libraries stay on the function's own page, and on a method's page
+  # only when they name it.
+  def block_references(refs, names, all_names, main)
+    return refs if refs.to_s.empty?
+    prefix = /\A- paper \| ((?:#{all_names.map { |n| Regexp.escape(n) }.join('|')})(?:, (?:#{all_names.map { |n| Regexp.escape(n) }.join('|')}))*): /
+    lines = refs.lines.filter_map do |line|
+      if (m = line.match(prefix))
+        owners = m[1].split(", ")
+        next unless (owners & names).any?
+        line.sub(prefix, "- paper | ")
+      elsif line.start_with?("- library | ")
+        # a library that names a method ("(Price Bands)") belongs to that method's page
+        named = all_names.select { |n| line.include?(n) }
+        next line if main && (named.empty? || (named & names).any?)
+        line if (named & names).any?
+      elsif line.start_with?("- ")
+        line
+      end
+    end
+    lines.empty? ? "" : "**References:**\n\n" + lines.join
+  end
+
+  # "Also known as" of a function with method blocks is a list per method
+  # ("- Price Bands: PBands, smoothed Bollinger Bands"); a page keeps the names
+  # of its own methods, on one line like a single method's.
+  def own_aka(closing, names)
+    i = closing.index { |p| p.strip == "**Also known as:**" }
+    return closing unless i && closing[i + 1].to_s.lstrip.start_with?("- ")
+    aka = closing[i + 1].lines.filter_map do |line|
+      m = line.strip.match(/\A- (.+?): (.+)\z/)
+      m[2].sub(/\.\z/, "") if m && names.include?(m[1])
+    end
+    rest = closing[0...i] + closing[(i + 2)..]
+    aka.empty? ? rest : closing[0...i] + ["**Also known as:** #{aka.join(', ')}."] + closing[(i + 2)..]
+  end
+
+  # The function's own page: the general introduction, the blocks no other page
+  # takes (the default method) and links to the methods' own pages.
+  def block_main_parts(parts, blocks, taken, siblings)
+    own = blocks[:blocks].reject { |b| taken.include?(b[:name]) }
+    closing = own_aka(blocks[:closing], own.map { |b| b[:name] })
+    text = (blocks[:intro] + own.map { |b| b[:text] } + closing).join("\n\n")
+    unless siblings.empty?
+      links = siblings.map { |t, u| "[#{t}](#{u})" }
+      list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
+      text += "\n\nThe #{list} #{links.size > 1 ? 'each have a page' : 'has a page'} of #{links.size > 1 ? 'their' : 'its'} own."
+    end
+    all = blocks[:blocks].map { |b| b[:name] }
+    parts.merge(:description => text, :summary => own.map { |b| b[:text] }.join("\n\n"),
+                :references => block_references(parts[:references], own.map { |b| b[:name] }, all, true))
+  end
+
+  # A method's page: the function's general introduction without its "Calculate
+  # the ..." opener, the method's block, the example with its argument.
+  def block_variant_parts(parts, blocks, variant, fn_name, base)
+    block = blocks[:blocks].find { |b| b[:name] == variant["block"] }
+    intro = blocks[:intro].dup
+    intro.shift if intro.first.to_s.match?(CODE_VERB)
+    # the method first, the function's general context after it
+    closing = own_aka(blocks[:closing], [block[:name]])
+    text = ([block[:text]] + intro + closing).join("\n\n")
+    text += "\n\nIn the Finance Toolkit this is `#{fn_name}` with `#{variant['argument']}`" +
+            (base ? ", the same function as [#{base[:title]}](#{base[:url]})." : ".")
+    example = variant["example"] ? variant["example"].strip : variant_example(parts[:example], fn_name, variant["argument"], variant["drop"])
+    example += "\n\nWhich returns:\n\n#{variant['output'].strip}" if variant["output"]
+    all = blocks[:blocks].map { |b| b[:name] }
+    { :description => text, :arguments => parts[:arguments], :example => example, :summary => block[:text],
+      :references => block_references(parts[:references], [block[:name]], all, false) }
+  end
+
   def variant_example(example, fn_name, argument, drop = [])
     code = example.partition(/^Which returns:/).first.strip
     code = code.sub(/\.#{Regexp.escape(fn_name)}\(([^)]*)\)/) do
+      # the argument replaces the example's own value of it (method="close")
+      own = argument.split("=").first.strip
       inner = Regexp.last_match(1).split(",").map(&:strip)
-                .reject { |a| a.empty? || Array(drop).include?(a.split("=").first.strip) }.join(", ")
+                .reject { |a| a.empty? || a.split("=").first.strip == own || Array(drop).include?(a.split("=").first.strip) }.join(", ")
       ".#{fn_name}(#{argument}#{inner.empty? ? '' : ", #{inner}"})"
     end
     code[/\A```python\n.*?^```/m] || code
@@ -1068,7 +1185,15 @@ module DocsMetricPages
         fn_name, body = sections[base_anchor]
         parts   = parse(body)
         variant = site.data.dig("docs_variants", key, anchor)
-        if variant && variant["argument"]
+        blocks = method_blocks(parts[:description])
+        block_variants = (site.data.dig("docs_variants", key) || {}).select { |a, v| a.start_with?("#{base_anchor}--") && v["block"] }
+        if blocks && variant && variant["block"]
+          base = { :title => functions[base_anchor][:title], :url => urls[base_anchor] }
+          parts = block_variant_parts(parts, blocks, variant, fn_name, base)
+        elsif blocks && !block_variants.empty? && anchor == base_anchor
+          siblings = block_variants.keys.select { |a| urls[a] }.map { |a| [functions[a][:title], urls[a]] }
+          parts = block_main_parts(parts, blocks, block_variants.values.map { |v| v["block"] }, siblings)
+        elsif variant && variant["argument"]
           base = anchor == base_anchor ? nil : { :title => functions[base_anchor][:title], :url => urls[base_anchor] }
           parts = variant_parts(parts, variant, fn_name, base)
         elsif variant
@@ -1085,11 +1210,12 @@ module DocsMetricPages
 
         formula = parts[:description].match?(/^\s*\$\$\s*$/)
         profile = search_profile(info[:title], key, fn_name, formula)
-        description = unique_description(info[:title], description_for(parts[:description], profile[:closing]), seen_descriptions)
+        # a method's own block makes the search description, not the function's opener
+        description = unique_description(info[:title], description_for(parts[:summary] || parts[:description], profile[:closing]), seen_descriptions)
         summaries[anchor] = summary_for(parts[:description])
         page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
         # a variant's page has no MCP question of its own (the function's asks for the default)
-        page.content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name)
+        page.content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
         page.data.merge!(
           "layout"               => "single",
           "title"                => info[:title],
@@ -1147,11 +1273,18 @@ module DocsMetricPages
       Array(REMOVED[key]).each do |anchor, (old_slug, replacement)|
         # a replacement in another module is its page's URL, built later
         moved_away = replacement.to_s.start_with?("/")
-        target = moved_away ? replacement : (urls[replacement] || cls[:url])
+        # a method page that isn't built (no release has its block yet) forwards to its function
+        target = moved_away ? replacement : (urls[replacement] || urls[replacement.to_s.split("--").first] || cls[:url])
         forward[anchor] = target unless anchor.include?("-")
         URL_MAP["#{cls[:url]}##{anchor}"] = target
         old = "#{cls[:url]}/#{old_slug}"
         next if old == target
+        # a method page now lives under the old slug: it is the page, not a redirect
+        if (same = built.find { |pg, _, _| pg.url == old }&.first)
+          forward[anchor] = same.url unless anchor.include?("-")
+          URL_MAP["#{cls[:url]}##{anchor}"] = same.url
+          next
+        end
         next moved << [old, target] if moved_away
         page = built.find { |pg, _, _| pg.url == target }&.first || class_page
         page.data["redirect_from"] = Array(page.data["redirect_from"]) | [old, "#{old}/"]

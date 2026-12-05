@@ -1,0 +1,1 @@
+{"charts":{"get_risk_contributions--maximum-drawdown":{"title":"Maximum Drawdown Contribution","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.4,0.3,0.2,0.1]},{"name":"Percentage Contribution","data":[0.683,0.3321,-0.0385,0.0234]}],"format":"percent","cards":false}}}

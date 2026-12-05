@@ -1,0 +1,1 @@
+{"charts":{"get_risk_parity_weights--cvar":{"title":"Conditional Value at Risk Parity","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Weight","data":[0.2027,0.2364,0.3,0.2609]},{"name":"Risk Contribution","data":[0.2822,0.2782,0.1573,0.2822]}],"format":"percent","cards":false}}}

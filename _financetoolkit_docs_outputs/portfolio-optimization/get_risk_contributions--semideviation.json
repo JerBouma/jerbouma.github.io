@@ -1,0 +1,1 @@
+{"index":"Asset","columns":["Weight","Marginal Contribution","Risk Contribution","Percentage Contribution"],"rows":[["AAPL",0.4,0.0109,0.0044,0.5522],["MSFT",0.3,0.009,0.0027,0.343],["JNJ",0.2,0.0023,0.0005,0.0582],["XOM",0.1,0.0037,0.0004,0.0467],["Total",1.0,null,0.0079,1.0]],"total":5}

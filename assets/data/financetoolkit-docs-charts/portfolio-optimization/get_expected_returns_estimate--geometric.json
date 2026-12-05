@@ -1,0 +1,1 @@
+{"charts":{"get_expected_returns_estimate--geometric":{"title":"Geometric Mean","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Geometric","data":[0.1672,0.1838,0.0873,0.2898]}],"format":"percent"}}}

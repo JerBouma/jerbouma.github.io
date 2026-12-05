@@ -832,3 +832,90 @@ get_coherence:
 get_non_nested_test:
   chart: none
   reason: Two test results, read as a table
+
+# method pages: the method's own statistic, or its p-value where the statistics differ per pair
+get_two_sample_t_test--mann-whitney: &pvalue
+  columns: [P-Value]
+  levels: [0.05]
+  format: ratio
+  subtitle: Per pair; below the dashed line at 0.05 the test rejects at the 5% level
+
+get_two_sample_t_test--wilcoxon-signed-rank: *pvalue
+get_two_sample_t_test--kolmogorov-smirnov: *pvalue
+get_two_sample_t_test--levene: *pvalue
+get_two_sample_t_test--brown-forsythe: *pvalue
+get_two_sample_t_test--bartlett: *pvalue
+
+get_long_memory_test--modified-rescaled-range:
+  columns: [P-Value]
+  levels: [0.05]
+  subtitle: Below the dashed line at 0.05 the test finds long memory at the 5% level
+
+get_engle_granger_cointegration--phillips-ouliaris:
+  columns: [Phillips-Ouliaris Statistic, Critical Value 5%]
+  subtitle: Per direction of the regression; below the 5% critical value, the pair is cointegrated
+
+get_engle_granger_cointegration--gregory-hansen:
+  columns: [Gregory-Hansen ADF Statistic, Critical Value 5%]
+  subtitle: Per direction of the regression, allowing one break; below the 5% critical value, the pair is cointegrated
+
+get_unit_root_test--phillips-perron:
+  columns: [Phillips-Perron Statistic, Critical Value 5%]
+  subtitle: Below the 5% critical value, the unit root is rejected
+
+get_unit_root_test--zivot-andrews:
+  columns: [Zivot-Andrews Statistic, Critical Value 5%]
+  subtitle: Allowing one break; below the 5% critical value, the unit root is rejected
+
+get_unit_root_test--dickey-fuller-gls:
+  columns: [DF-GLS Statistic, Critical Value 5%]
+  subtitle: Below the 5% critical value, the unit root is rejected
+
+get_unit_root_test--ers-point-optimal:
+  columns: [Point-Optimal Statistic, Critical Value 5%]
+  subtitle: Below the 5% critical value, the unit root is rejected
+
+get_unit_root_test--ng-perron:
+  columns: [MZt Statistic, MZt Critical Value 5%]
+  subtitle: Below the 5% critical value, the unit root is rejected
+
+get_forecast_error--mae:
+  columns: [MAE]
+
+get_variance_ratio_test--chow-denning:
+  columns: [P-Value]
+  levels: [0.05]
+  subtitle: Below the dashed line at 0.05 the random walk is rejected at the 5% level
+
+get_ljung_box_test--box-pierce:
+  columns: [Box-Pierce Statistic, Critical Value 5%]
+  subtitle: Against the 5% critical value of a chi-squared with 10 lags; above it, returns are autocorrelated
+
+get_cointegrating_regression--fully-modified-ols: &cointegrating
+  chart: coef
+  coef: Slope
+  se: Slope Standard Error
+  p: Slope P-Value
+  format: ratio
+  subtitle: The long-run slope per direction of the regression, with its 95% interval
+
+get_cointegrating_regression--canonical-cointegrating-regression: *cointegrating
+
+get_non_nested_test--encompassing:
+  chart: bar
+  columns: [P-Value]
+  levels: [0.05]
+  subtitle: Per tested model; below the dashed line at 0.05 the model is rejected at the 5% level
+
+get_non_nested_test--cox:
+  chart: bar
+  columns: [Cox Statistic]
+  levels: [-1.96, 1.96]
+  subtitle: Per tested model; beyond the dashed lines the model is rejected at the 5% level
+
+get_data_snooping_test--stepm:
+  chart: hbar
+  columns: [Statistic]
+  sort: desc
+  format: ratio
+  subtitle: Studentized average excess return per strategy over the benchmark

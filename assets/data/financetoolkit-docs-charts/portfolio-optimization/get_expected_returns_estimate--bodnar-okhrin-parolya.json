@@ -1,0 +1,1 @@
+{"charts":{"get_expected_returns_estimate--bodnar-okhrin-parolya":{"title":"Bodnar-Okhrin-Parolya Shrinkage","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Bodnar-Okhrin-Parolya","data":[0.1288,0.1222,0.2037,0.052]}],"format":"percent"}}}

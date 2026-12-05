@@ -1,0 +1,1 @@
+{"charts":{"get_codependence_matrix--mutual-information":{"title":"Mutual Information","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[1.0,0.2059,0.13,0.17],[0.2059,1.0,0.1313,0.1361],[0.13,0.1313,1.0,0.1581],[0.17,0.1361,0.1581,1.0]],"format":"ratio","min":0,"max":1}}}

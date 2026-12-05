@@ -1,0 +1,1 @@
+{"index":"","columns":["Wilcoxon Signed-Rank Statistic","P-Value","Median A","Median B"],"rows":[["('MSFT', 'ORCL')",387288.0,0.6314,0.0008,0.0013],["('MSFT', 'SAP')",394160.0,0.9554,0.0008,0.0006],["('ORCL', 'SAP')",399571.0,0.6328,0.0013,0.0006]],"total":3}

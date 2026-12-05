@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--denoised-detoned":{"title":"Denoised and Detoned Covariance","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0776,-0.029,-0.015,-0.0266],[-0.029,0.0661,-0.0139,-0.0246],[-0.015,-0.0139,0.028,-0.0104],[-0.0266,-0.0246,-0.0104,0.073]],"min":-0.029,"max":0.0776,"format":"decimal"}}}

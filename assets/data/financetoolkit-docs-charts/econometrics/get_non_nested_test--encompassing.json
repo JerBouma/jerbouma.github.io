@@ -1,0 +1,1 @@
+{"charts":{"get_non_nested_test--encompassing":{"title":"Encompassing Test","type":"bar","x":["Model A against Model B","Model B against Model A"],"series":[{"name":"P-Value","data":[0.0,0.0]},{"name":"0.05","data":[0.05,0.05],"reference":true}],"format":"ratio","subtitle":"Per tested model; below the dashed line at 0.05 the model is rejected at the 5% level"}}}

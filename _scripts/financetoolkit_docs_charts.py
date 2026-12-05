@@ -12,7 +12,13 @@ docstring may shorten it with .tail(), .head() or a slice of rows) and writes
     FINANCIAL_MODELING_PREP_KEY=... python _scripts/financetoolkit_docs_charts.py --outputs [module.function ...]
 
 The second form writes only the full table of the shortened examples that have no
-spec. FT_DOCS_CHART_SPECS points the script at another folder of specs (for tests).
+spec.
+
+A method's own page (a variant in _data/docs_variants.yml, such as
+get_value_at_risk--gaussian) gets a chart too: its example is the function's with
+the variant's argument, drawn with the function's spec, titled after the method.
+A spec keyed by the variant's anchor overrides keys of the function's spec. Pass
+the anchor (module.get_value_at_risk--gaussian) to run one variant. FT_DOCS_CHART_SPECS points the script at another folder of specs (for tests).
 
 A spec, keyed by function name:
 
@@ -274,6 +280,13 @@ def plot(spec: dict, result, scope) -> dict:
     elif kind == "heatmap":
         out.update(type="heatmap", x=list(frame.columns), y=list(frame.index),
                    values=[numbers(frame.loc[i]) for i in frame.index])
+        # the renderer's colours run from -1 to 1 (a correlation); anything else, such as a
+        # covariance matrix, gets a scale from its own values
+        flat = frame.to_numpy(dtype=float).ravel()
+        flat = flat[~np.isnan(flat)]
+        if "min" not in spec and flat.size and (flat.max() > 1 or (np.diag(frame.to_numpy(dtype=float)) != 1).any()
+                                                 if frame.shape[0] == frame.shape[1] else flat.max() > 1):
+            out.update(min=round(float(min(0, flat.min())), 4), max=round(float(flat.max()), 4))
     elif kind == "coef":
         coef = frame[spec.get("coef", "Coefficient")]
         if spec.get("se"):
@@ -306,9 +319,12 @@ def plot(spec: dict, result, scope) -> dict:
     return out
 
 
-def chart(module: str, function: str, spec: dict):
+def chart(module: str, function: str, spec: dict, variant: dict | None = None):
     """The chart and the full table of one method; the chart is None for chart: none."""
-    result, scope = run(example_code(module, function), spec.get("expr"))
+    code = example_code(module, function)
+    if variant is not None:
+        code = variant_code(code, function, variant)
+    result, scope = run(code, spec.get("expr"))
     rows = table(result)
     if spec.get("chart") == "none":
         return None, rows
@@ -318,6 +334,67 @@ def chart(module: str, function: str, spec: dict):
     if spec.get("chart") == "ta":
         return ta_chart(spec, result, scope), rows
     return plot(spec, result, scope), rows
+
+
+VARIANTS = ROOT / "_data" / "docs_variants.yml"
+NAV = ROOT / "_data" / "navigation.yml"
+
+
+def variant_code(code: str, function: str, variant: dict) -> str:
+    """The function's example with the variant's argument first (as _plugins/docs_metric_pages.rb)."""
+    if variant.get("example"):
+        return re.search(r"```python\n(.*?)```", variant["example"], re.S).group(1)
+    drop = set(variant.get("drop") or [])
+
+    def call(m):
+        args = [a.strip() for a in m.group(1).split(",")]
+        own = variant["argument"].split("=")[0].strip()  # the argument replaces the example's own value
+        args = [a for a in args if a and a.split("=")[0].strip() not in drop | {own}]
+        return f".{function}({', '.join([variant['argument']] + args)})"
+
+    return re.sub(rf"\.{re.escape(function)}\(([^)]*)\)", call, code, count=1)
+
+
+def inherited(base: dict, name: str) -> dict:
+    """The function's spec for one of its methods: titled and labelled after the method, without
+    what only holds for the function's own method (its subtitle, its levels and value range)."""
+    spec = {k: v for k, v in base.items() if k != "subtitle"}
+    spec["title"] = name
+    if len(spec.get("overlays") or []) == 1:
+        spec["overlays"] = [{**spec["overlays"][0], "name": name}]
+    if isinstance(spec.get("lower"), dict):
+        lower = {k: v for k, v in spec["lower"].items() if k not in ("min", "max", "levels")}
+        if spec["lower"].get("levels") == [0]:
+            lower["levels"] = [0]
+        if len(lower.get("series") or []) == 1:
+            lower["series"] = [{**lower["series"][0], "name": name}]
+        spec["lower"] = lower
+    return spec
+
+
+def variant_specs(specs: dict) -> dict:
+    """The spec of every variant page: its function's, titled after the method."""
+    variants = yaml.safe_load(VARIANTS.read_text()) or {}
+    nav = NAV.read_text()
+    found = {}
+    for module, entries in variants.items():
+        for anchor, variant in (entries or {}).items():
+            function = anchor.split("--")[0]
+            base = specs.get(f"{module}.{function}")
+            own = specs.get(f"{module}.{anchor}") or {}
+            # a function without a chart (one test result) can still have a chart per method
+            if "--" not in anchor or not variant.get("argument") or base is None or \
+                    (base.get("chart") == "none" and not own.get("chart")):
+                continue
+            if base.get("chart") == "none":
+                base = {k: v for k, v in base.items() if k not in ("chart", "reason")}
+            title = re.search(r'- title: "?([^"\n]+?)"?\n\s+url:\s+/projects/financetoolkit/docs/' + module + "#" + re.escape(anchor) + r"\n", nav)
+            # the sidebar title, which can differ from the block to keep pages apart (Mean-CVaR Optimization)
+            name = (title.group(1) if title else None) or variant.get("block") or base.get("title")
+            spec = inherited(base, name)
+            spec.update(own)
+            found[f"{module}.{anchor}"] = (function, variant, spec)
+    return found
 
 
 def load_specs() -> dict:
@@ -369,23 +446,25 @@ def outputs(only: list[str], specs: dict) -> None:
 def main(only: list[str]) -> None:
     specs = load_specs()
     failed = []
-    for key, spec in specs.items():
-        module, function = key.split(".")
-        if only and key not in only and module not in only:
+    jobs = [(key, key.split(".")[1], spec, None) for key, spec in specs.items() if "--" not in key]
+    jobs += [(key, function, spec, variant) for key, (function, variant, spec) in variant_specs(specs).items()]
+    for key, function, spec, variant in jobs:
+        module, name = key.split(".")
+        if only and key not in only and module not in only and f"{module}.{function}" not in only:
             continue
         try:
-            data, rows = chart(module, function, spec)
+            data, rows = chart(module, function, spec, variant)
         except Exception as error:  # keep the previous file when a call fails
             failed.append(f"{key}: {type(error).__name__}: {error}")
             continue
-        path = OUTPUT / module / f"{function}.json"
+        path = OUTPUT / module / f"{name}.json"
         if data is None:
             path.unlink(missing_ok=True)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps({"charts": {function: data}}, separators=(",", ":")))
+            path.write_text(json.dumps({"charts": {name: data}}, separators=(",", ":")))
         # the full result, which the docs page shows as its table (the docstring may show a part)
-        full = TABLES / module / f"{function}.json"
+        full = TABLES / module / f"{name}.json"
         full.parent.mkdir(parents=True, exist_ok=True)
         full.write_text(json.dumps(rows, separators=(",", ":")))
         print(f"{key}: {data['type'] if data else 'table only'}, {rows['total']} rows", flush=True)

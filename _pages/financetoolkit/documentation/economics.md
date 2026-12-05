@@ -8588,38 +8588,72 @@ Which returns:
 ## get_money_supply
 Get the money supply of a variety of countries: the amount of money in circulation, from cash to the broader aggregates.
 
-Money Supply is the total amount of money that is in circulation in a country. It includes currency, demand deposits, and other liquid assets that can be easily converted into cash. Money supply is an important economic indicator that the Federal Reserve uses to implement its monetary policy.
+Money is whatever households and companies can spend directly or turn into spending quickly: cash, bank deposits and other liquid assets. Central banks measure it in aggregates from narrow to broad, each adding assets that are a little less liquid than the one before, and watch how it relates to spending and prices, as the quantity theory of money links the growth of money to inflation.
 
-Money supply can be divided into five categories: M0, M1, M2, M3 and M4.
+The Money Supply is the stock of money in circulation in a country, measured in five aggregates from the narrowest, M0, to the broadest, M4. Friedman and Schwartz (1963) traced the money stock of the United States over almost a century and found that its swings went together with those of income and prices, most dramatically when it fell by about a third in the contraction of 1929-1933.
 
-- M0: The total of all physical currency, plus accounts at the central bank that can be exchanged for physical currency.
-- M1: The total of all physical currency part of bank reserves + the amount in demand accounts ("checking" or "current" accounts).
-- M2: M1 + most savings accounts, money market accounts, retail money market mutual funds, and small denomination time deposits.
-- M3: M2 + large time deposits, institutional money market funds, short-term repurchase agreements, and other larger liquid assets.
-- M4: M3 + all other financial assets.
+The formula for the Money Supply starts from the narrowest aggregate, $$M_{0}$$, the physical currency plus the accounts at the central bank that can be exchanged for it:
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+$$
+M_{0} = \text{Currency} + \text{Central Bank Reserves}
+$$
 
-The aggregates are annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are. Not every country publishes every aggregate; the ones it does not are NaN.
+The narrow money, $$M_{1}$$, is the currency held outside the banks plus the demand deposits, the checking or current accounts:
 
-The method also turns each aggregate into the velocity of money, nominal GDP over the money supply, how many times a year money turns over (Friedman, 1956), or the excess money growth, the growth of the money supply minus that of nominal GDP: money that is not absorbed by the growth of spending at a stable velocity, which the P-star model of Hallman, Porter and Small (1991) reads as pressure on the price level. Nominal GDP is the Global Macro Database's, in the same national currency.
+$$
+M_{1} = \text{Currency} + \text{Demand Deposits}
+$$
 
-The formula for the velocity of money and the excess money growth is as follows:
+The broader $$M_{2}$$ adds most savings accounts, money market accounts, retail money market funds and small time deposits:
+
+$$
+M_{2} = M_{1} + \text{Savings Deposits} + \text{Small Time Deposits} + \text{Retail Money Market Funds}
+$$
+
+The broad money, $$M_{3}$$, adds the large time deposits, the institutional money market funds, the short-term repurchase agreements and other larger liquid assets, and $$M_{4}$$ all other financial assets on top:
+
+$$
+M_{3} = M_{2} + \text{Large Time Deposits} + \text{Institutional Money Market Funds} + \text{Repurchase Agreements}
+$$
+
+$$
+M_{4} = M_{3} + \text{Other Financial Assets}
+$$
+
+The exact definitions differ by country. The level is in national currency, so it compares across countries through its growth rather than its size.
+
+The Velocity of Money is how many times a year the money stock turns over to buy what the economy produces: the nominal GDP over the money supply. Fisher (1911) wrote it into the equation of exchange, Money Supply * Velocity of Money = Price Level * Real GDP, and Friedman (1956) treated it as a stable function of a few variables, which made money growth a guide to inflation.
+
+The formula for the Velocity of Money is as follows:
 
 $$
 \text{Velocity of Money} = \frac{\text{Nominal GDP}}{\text{Money Supply}}
 $$
 
+Where Nominal GDP is the value of the output of the year at current prices and Money Supply the aggregate in the same currency. A falling velocity means money is held rather than spent, so money growth passes less into prices; a velocity that is not stable weakens money growth as a guide to inflation.
+
+The Excess Money Growth is how much faster the money supply grows than nominal GDP: the money that is not absorbed by the growth of spending at a stable velocity. Hallman, Porter and Small (1991) build their P-star model on it, reading money in excess of what output at a stable velocity needs as pressure on the price level.
+
+The formula for the Excess Money Growth is as follows:
+
 $$
 \text{Excess Money Growth} = \frac{\text{Money Supply}}{\text{Money Supply}_{t-1}} - \frac{\text{Nominal GDP}}{\text{Nominal GDP}_{t-1}}
 $$
 
-**Also known as:** M1, M2, M3, monetary aggregate, velocity of money, income velocity, money velocity, excess money growth, quantity theory of money.
+Where Money Supply(t-1) and Nominal GDP(t-1) are those of the year before, so both are simple annual growth rates, not compounded or in logs. It is close to minus the growth of the velocity. A positive value means money grows faster than spending, which the monetarist view reads as a signal of future inflation or asset price rises; a negative value means velocity rises or money tightens.
+
+**Also known as:**
+
+- Money Supply: M0, M1, M2, M3, M4, money stock, monetary aggregate, broad money, narrow money
+- Velocity of Money: income velocity, money velocity, velocity of circulation
+- Excess Money Growth: excess money, money growth gap, quantity theory of money
 
 **References:**
 
-- paper | Friedman, M. (1956). "The Quantity Theory of Money: A Restatement." In Studies in the Quantity Theory of Money, University of Chicago Press.
-- paper | Hallman, J. J., Porter, R. D., & Small, D. H. (1991). "Is the Price Level Tied to the M2 Monetary Aggregate in the Long Run?" American Economic Review, 81(4), 841-858.
+- paper | Money Supply: Friedman, M. and A. J. Schwartz (1963). "A Monetary History of the United States, 1867-1960." Princeton University Press.
+- paper | Velocity of Money: Fisher, I. (1911). "The Purchasing Power of Money." Macmillan.
+- paper | Velocity of Money, Excess Money Growth: Friedman, M. (1956). "The Quantity Theory of Money: A Restatement." In Studies in the Quantity Theory of Money, University of Chicago Press.
+- paper | Velocity of Money, Excess Money Growth: Hallman, J. J., Porter, R. D., & Small, D. H. (1991). "Is the Price Level Tied to the M2 Monetary Aggregate in the Long Run?" American Economic Review, 81(4), 841-858.
 - source | Global Macro Database, [Money supply and nominal GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (M0, M1, M2, M3, M4, nGDP)
 
 **Args:**
@@ -8629,10 +8663,10 @@ $$
 bank reserves), "M1" (narrow money), "M2" (M1 plus savings, money market and small time deposits),
 "M3" (broad money), "M4" (M3 plus all other financial assets). Defaults to None, which returns all
 five with the aggregate as the first level of the column index.
-- <u>method (str, optional):</u> What to return for each aggregate. Options are: "level" (the money supply in
-millions of national currency), "velocity" (the velocity of money, nominal GDP over the money supply),
-"excess_growth" (the growth of the money supply minus the growth of nominal GDP, as a decimal).
-Defaults to "level".
+- <u>method (str, optional):</u> What to return for each aggregate. Options are: "level" (Money Supply, in
+millions of national currency), "velocity" (Velocity of Money, nominal GDP over the money supply),
+"excess_growth" (Excess Money Growth, the growth of the money supply minus the growth of nominal
+GDP, as a decimal). Defaults to "level".
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple moving average). Defaults to None.
 - <u>trailing (int, optional):</u> The trailing window size to use for summing the data over trailing periods (e.g. a trailing-4-quarter sum). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
@@ -8661,6 +8695,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Money Supply
+
+**Notes:**
+
+- The aggregates are annual and expressed in millions of national currency, so levels are not
+comparable across countries with different currencies, but growth rates are. Not every country
+publishes every aggregate; the ones it does not are NaN.
+- The nominal GDP of the velocity and the excess money growth is the Global Macro Database's, in
+the same national currency, on the years of the money supply.
 
 **As an example:**
 
@@ -9262,37 +9304,57 @@ Which returns:
 ## get_taylor_rule
 Get the Taylor rule rate of a variety of countries: the policy rate that inflation and the output gap call for, next to the policy rate the central bank set.
 
-Taylor (1993) described US monetary policy from 1987 to 1992 with a rule that sets the nominal policy rate at the neutral real rate plus inflation, raised by half of the gap of inflation to its target and by half of the output gap. The balanced-approach rule (Yellen, 2012) weighs the output gap fully, and the inertial rule, as the Federal Reserve Board shows it, moves the policy rate only part of the way from where it was to the balanced-approach rate, as central banks adjust gradually.
+A monetary policy rule sets the short-term policy rate from a few observable figures, mainly inflation and the output gap, the gap between what the economy produces and what it could produce at full employment without raising inflation. Central banks do not follow such rules mechanically, but they use them as a benchmark: comparing the rate a rule calls for with the policy rate the central bank set shows whether policy is looser or tighter than the rule. Once fully adjusted, the rules raise the policy rate by more than one for one with inflation, so that the real rate rises when inflation does, and lower it when output falls below its potential. They have no lower bound, so they can call for a negative policy rate.
 
-The formula for the original Taylor rule is as follows:
+The Taylor Rule of Taylor (1993) sets the nominal policy rate at the neutral real rate plus inflation, raised by half of the gap of inflation to its target and by half of the output gap. Taylor showed that this simple rule described the federal funds rate from 1987 to 1992 closely.
+
+The formula for the Taylor Rule is as follows:
 
 $$
 \text{Taylor Rule Rate} = \text{Neutral Rate} + \text{Inflation Rate} + 0.5 \cdot (\text{Inflation Rate} - \text{Inflation Target}) + 0.5 \cdot \text{Output Gap}
 $$
 
-The formula for the balanced-approach rule is as follows:
+Where the Neutral Rate is the real policy rate that neither stimulates nor restrains the economy, the Inflation Rate the inflation over the year, the Inflation Target the central bank's target and the Output Gap the output gap as a fraction of potential output, all as annual rates. Taylor used a Neutral Rate and an Inflation Target of 2% and the inflation of the GDP deflator over the previous four quarters. With inflation at target and a closed output gap, the rule calls for a nominal rate of 4%; a policy rate below the rule's rate means policy is looser than the rule.
+
+The Balanced Approach Rule weighs the output gap fully, with a weight of 1.0 instead of 0.5, so that it responds as strongly to a shortfall of output, and so of employment, as to inflation above target. Yellen (2012, 2017) used it to describe the Federal Reserve's balanced approach to its dual mandate of maximum employment and stable prices.
+
+The formula for the Balanced Approach Rule is as follows:
 
 $$
-\text{Taylor Rule Rate} = \text{Neutral Rate} + \text{Inflation Rate} + 0.5 \cdot (\text{Inflation Rate} - \text{Inflation Target}) + 1.0 \cdot \text{Output Gap}
+\text{Balanced Approach Rate} = \text{Neutral Rate} + \text{Inflation Rate} + 0.5 \cdot (\text{Inflation Rate} - \text{Inflation Target}) + 1.0 \cdot \text{Output Gap}
 $$
 
-The formula for the inertial rule is as follows, with Balanced Approach Rate the rate of the balanced-approach rule and Policy Rate(t-1) the policy rate of the previous period:
+Where the Neutral Rate is the real policy rate that neither stimulates nor restrains the economy, the Inflation Rate the inflation over the year, the Inflation Target the central bank's target and the Output Gap the output gap as a fraction of potential output, all as annual rates. In a recession it calls for a lower rate than the Taylor Rule, and in a boom for a higher one.
+
+The Inertial Taylor Rule moves the policy rate only part of the way from where it was to the rate of the Balanced Approach Rule, as central banks adjust their rates in small steps. Clarida, Galí and Gertler (1999) describe this interest rate smoothing, and the Federal Reserve Board shows the inertial rule with a weight of 0.85 on the previous quarter's policy rate.
+
+The formula for the Inertial Taylor Rule starts from the rate of the Balanced Approach Rule, with the Neutral Rate the real policy rate that neither stimulates nor restrains the economy, the Inflation Rate the inflation over the year, the Inflation Target the central bank's target and the Output Gap the output gap as a fraction of potential output, all as annual rates:
 
 $$
-\text{Taylor Rule Rate} = \text{Smoothing}^{4} \cdot \text{Policy Rate}_{t-1} + \left(1 - \text{Smoothing}^{4}\right) \cdot \text{Balanced Approach Rate}
+\text{Balanced Approach Rate} = \text{Neutral Rate} + \text{Inflation Rate} + 0.5 \cdot (\text{Inflation Rate} - \text{Inflation Target}) + 1.0 \cdot \text{Output Gap}
 $$
 
-The inputs are yearly, as the output gap is: the inflation rate is the annual CPI inflation of the Global Macro Database, the output gap the OECD Economic Outlook's estimate (as a fraction of potential GDP, with the OECD's projection for the current year) and the policy rate the average over the year of the daily central bank policy rates of the Bank for International Settlements (the year to date for the current year), with the ECB's rate for the members of the euro area from the year they adopted the euro. The smoothing is a weight per quarter, so a year of four quarterly adjustments puts Smoothing ^ 4 on the previous year's policy rate (0.52 at 0.85). The Policy Rate Gap is the policy rate minus the Taylor rule rate: negative when policy is looser than the rule. Every value is a decimal (0.05 for 5%).
+It then weighs that rate against Policy Rate(t-1), the policy rate of the year before, with rho the weight of the previous quarter's rate. Four quarterly adjustments in a year put $$\rho^{4}$$ on the previous year's rate (0.52 at 0.85):
 
-Taylor's inputs were the GDP deflator over the previous four quarters and a 2% neutral real rate and inflation target; the Federal Reserve Board uses core PCE inflation and estimates of the neutral rate below 2%. The rule has no lower bound, so it can call for a negative policy rate.
+$$
+\text{Inertial Taylor Rule Rate} = \rho^{4} \cdot \text{Policy Rate}_{t-1} + \left(1 - \rho^{4}\right) \cdot \text{Balanced Approach Rate}
+$$
 
-**Also known as:** Taylor rule, monetary policy rule, rule-implied policy rate, balanced-approach rule.
+It stays close to the actual policy rate and follows the other rules with a delay, so a large gap between it and the policy rate means the central bank moved much faster or slower than its usual pace.
+
+**Also known as:**
+
+- Taylor Rule: Taylor rule rate, Taylor (1993) rule, monetary policy rule, rule-implied policy rate
+- Balanced Approach Rule: balanced-approach rule, Taylor (1999) rule
+- Inertial Taylor Rule: inertial rule, interest rate smoothing rule, smoothed Taylor rule
 
 **References:**
 
-- paper | Taylor, J. B. (1993). "Discretion versus Policy Rules in Practice." Carnegie-Rochester Conference Series on Public Policy, 39, 195-214.
-- paper | Yellen, J. L. (2012). "Perspectives on Monetary Policy." Speech at the Boston Economic Club, 6 June 2012.
-- paper | Board of Governors of the Federal Reserve System. "Policy Rules and How Policymakers Use Them." [https://www.federalreserve.gov/monetarypolicy/policy-rules-and-how-policymakers-use-them.htm](https://www.federalreserve.gov/monetarypolicy/policy-rules-and-how-policymakers-use-them.htm){:target="_blank"}
+- paper | Taylor Rule: Taylor, J. B. (1993). "Discretion versus Policy Rules in Practice." Carnegie-Rochester Conference Series on Public Policy, 39, 195-214.
+- paper | Balanced Approach Rule: Yellen, J. L. (2012). "Perspectives on Monetary Policy." Speech at the Boston Economic Club, 6 June 2012.
+- paper | Balanced Approach Rule: Yellen, J. L. (2017). "The Economic Outlook and the Conduct of Monetary Policy." Speech at the Stanford Institute for Economic Policy Research, 19 January 2017.
+- paper | Inertial Taylor Rule: Clarida, R., J. Galí and M. Gertler (1999). "The Science of Monetary Policy: A New Keynesian Perspective." Journal of Economic Literature, 37(4), 1661-1707.
+- paper | Balanced Approach Rule, Inertial Taylor Rule: Board of Governors of the Federal Reserve System. "Policy Rules and How Policymakers Use Them." [https://www.federalreserve.gov/monetarypolicy/policy-rules-and-how-policymakers-use-them.htm](https://www.federalreserve.gov/monetarypolicy/policy-rules-and-how-policymakers-use-them.htm){:target="_blank"}
 - source | Global Macro Database, [Inflation rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (infl)
 - source | OECD, [Economic Outlook, output gap of the total economy](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EO%40DF_EO&df[ag]=OECD.ECO.MAD){:target="_blank"} (DSD_EO@DF_EO, GAP)
 - source | Bank for International Settlements, [Central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} (WS_CBPOL)
@@ -9303,8 +9365,9 @@ Taylor's inputs were the GDP deflator over the previous four quarters and a 2% n
 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to include in the data. Defaults to None,
 which includes every country with an inflation rate and an output gap.
-- <u>method (str, optional):</u> The rule. Options are: "original" (Taylor's 1993 rule), "balanced" (the
-balanced-approach rule), "inertial" (the inertial rule). Defaults to "original".
+- <u>method (str, optional):</u> The rule. Options are: "original" (Taylor Rule, Taylor's 1993 rule),
+"balanced" (Balanced Approach Rule, the full weight on the output gap), "inertial" (Inertial
+Taylor Rule, the balanced approach rule adjusted gradually). Defaults to "original".
 - <u>neutral_rate (float, optional):</u> The neutral real policy rate, as a decimal. Defaults to 0.02.
 - <u>inflation_target (float, optional):</u> The inflation target, as a decimal. Defaults to 0.02.
 - <u>smoothing (float, optional):</u> The weight of the previous quarter's policy rate in the inertial rule,
@@ -9325,6 +9388,20 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The Inflation Rate, Output Gap, Policy Rate, Taylor Rule Rate and Policy Rate Gap per
 country and year.
+
+**Notes:**
+
+- The inputs are yearly, as the output gap is: the inflation rate is the annual CPI inflation of
+the Global Macro Database, the output gap the OECD Economic Outlook's estimate (as a fraction of
+potential GDP, with the OECD's projection for the current year) and the policy rate the average
+over the year of the daily central bank policy rates of the Bank for International Settlements
+(the year to date for the current year), with the ECB's rate for the members of the euro area
+from the year they adopted the euro.
+- The smoothing is a weight per quarter, so the inertial rule puts smoothing ^ 4 on the previous
+year's policy rate. The Taylor Rule Rate column holds the rate of the chosen rule.
+- The Policy Rate Gap is the policy rate minus the Taylor rule rate: negative when policy is
+looser than the rule. Every value is a decimal (0.05 for 5%).
+- The Federal Reserve Board uses core PCE inflation and estimates of the neutral rate below 2%.
 
 **As an example:**
 
@@ -10200,32 +10277,52 @@ Which returns:
 ## get_natural_rate_of_interest
 Get the natural rate of interest (r-star): the real short-term interest rate that neither stimulates nor restrains the economy once it grows at its potential with stable inflation, as the New York Fed estimates it every quarter.
 
-The natural rate cannot be observed, so Laubach and Williams (2003) estimate it with a Kalman filter together with potential output and its trend growth: output above potential raises inflation (a Phillips curve), and a real rate above the natural rate lowers output relative to potential (an IS curve). The natural rate is the trend growth rate plus other determinants (such as savings and the demand for safe assets), which follow a random walk. Holston, Laubach and Williams (2017) apply the model to the United States, Canada and the euro area, and since 2023 account for the COVID-19 pandemic with a time-varying volatility and a supply shock indicator. The New York Fed publishes the one-sided estimates, which use only the data up to each quarter, and re-estimates the whole history with every quarter's data, so past values are revised.
+The natural rate of interest cannot be observed, so it is estimated from what it does: a real rate above the natural rate pushes output below its potential, and output below potential lowers inflation. Central banks use it as the neutral level of the policy rate, for example in the Taylor rule. The estimates are uncertain and are revised as data arrive, so they are better read as a broad trend than as a precise level. The New York Fed publishes the one-sided estimates, which use only the data up to each quarter, and re-estimates the whole history with every quarter's data, so past values are revised.
 
-Laubach, T., & Williams, J. C. (2003). Measuring the Natural Rate of Interest. Review of Economics and Statistics, 85(4), 1063-1070.
+The Laubach-Williams Natural Rate of Laubach and Williams (2003) is estimated with a Kalman filter together with potential output and its trend growth, from an IS curve, in which a real rate above the natural rate lowers output relative to potential, and a Phillips curve, in which output above potential raises inflation. The natural rate follows the trend growth of the economy and other determinants, such as savings and the demand for safe assets, which follow a random walk.
 
-Holston, K., Laubach, T., & Williams, J. C. (2017). Measuring the Natural Rate of Interest: International Trends and Determinants. Journal of International Economics, 108, S59-S75.
-
-Holston, K., Laubach, T., & Williams, J. C. (2023). Measuring the Natural Rate of Interest after COVID-19. Federal Reserve Bank of New York Staff Reports, no. 1063.
-
-The formula is as follows:
-
-$$
-\text{Natural Rate} = \text{Trend Growth} + \text{Other Determinants}
-$$
+The formula for the Laubach-Williams Natural Rate defines the Output Gap as the gap between the log of real GDP and the log of potential real GDP:
 
 $$
 \text{Output Gap} = \text{Log Real GDP} - \text{Log Potential Real GDP}
 $$
 
-The estimates are the Federal Reserve Bank of New York's (Measuring the Natural Rate of Interest, [https://www.newyorkfed.org/research/policy/rstar](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"}), not official forecasts of the New York Fed. Trend growth is annualized; every component is a decimal (0.01 for 1%). With growth=True the change is the relative change of each component, which a rate near zero makes large: lag-differences are often more telling (transform="diff").
+The natural rate moves with the Trend Growth of potential output, at an annual rate and with an estimated weight c, and with the Other Determinants:
+
+$$
+\text{Natural Rate} = c \cdot \text{Trend Growth} + \text{Other Determinants}
+$$
+
+Laubach and Williams found that the natural rate of the United States varied considerably over time and moved with the trend growth rate of output. It covers the United States only.
+
+The Holston-Laubach-Williams Natural Rate of Holston, Laubach and Williams (2017) applies the same model to the United States, Canada and the euro area, with the trend growth entering one for one. Since 2023 it accounts for the COVID-19 pandemic with a time-varying volatility and a supply shock indicator.
+
+The formula for the Holston-Laubach-Williams Natural Rate defines the Output Gap as the gap between the log of real GDP and the log of potential real GDP:
+
+$$
+\text{Output Gap} = \text{Log Real GDP} - \text{Log Potential Real GDP}
+$$
+
+The natural rate is the Trend Growth of potential output, at an annual rate, plus the Other Determinants:
+
+$$
+\text{Natural Rate} = \text{Trend Growth} + \text{Other Determinants}
+$$
+
+Holston, Laubach and Williams find that the natural rate fell to historically low levels in all three economies in the decades before the pandemic, partly with a slower trend growth, and that the declines resemble each other, which points to global forces.
 
 **See definition:** [https://www.newyorkfed.org/research/policy/rstar](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"}
 
-**Also known as:** r-star, r*, neutral rate of interest, neutral real rate, equilibrium real interest rate, Laubach-Williams, Holston-Laubach-Williams, HLW, LW.
+**Also known as:**
+
+- Laubach-Williams Natural Rate: LW, Laubach-Williams r-star, r*, neutral real rate
+- Holston-Laubach-Williams Natural Rate: HLW, r-star, r*, neutral rate of interest, equilibrium real interest rate
 
 **References:**
 
+- paper | Laubach-Williams Natural Rate: Laubach, T., & Williams, J. C. (2003). "Measuring the Natural Rate of Interest." Review of Economics and Statistics, 85(4), 1063-1070.
+- paper | Holston-Laubach-Williams Natural Rate: Holston, K., Laubach, T., & Williams, J. C. (2017). "Measuring the Natural Rate of Interest: International Trends and Determinants." Journal of International Economics, 108, S59-S75.
+- paper | Holston-Laubach-Williams Natural Rate: Holston, K., Laubach, T., & Williams, J. C. (2023). "Measuring the Natural Rate of Interest after COVID-19." Federal Reserve Bank of New York Staff Reports, no. 1063.
 - source | Federal Reserve Bank of New York, [Holston-Laubach-Williams and Laubach-Williams estimates of the natural rate of interest](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"} (Holston_Laubach_Williams_current_estimates, Laubach_Williams_current_estimates)
 
 **Args:**
@@ -10233,9 +10330,10 @@ The estimates are the Federal Reserve Bank of New York's (Measuring the Natural 
 - <u>countries (list[str] &#124; str &#124; None, optional):</u> The countries to retrieve, from "United States", "Canada"
 and "Euro Area" (only the United States for the Laubach-Williams model). Defaults to None, which
 retrieves every country the model covers.
-- <u>model (str, optional):</u> The model of the estimates. Options are: "holston_laubach_williams" (Holston,
-Laubach and Williams, for the United States, Canada and the euro area), "laubach_williams" (Laubach
-and Williams, for the United States). Defaults to "holston_laubach_williams".
+- <u>model (str, optional):</u> The model of the estimates. Options are: "holston_laubach_williams"
+(Holston-Laubach-Williams Natural Rate, for the United States, Canada and the euro area),
+"laubach_williams" (Laubach-Williams Natural Rate, for the United States). Defaults to
+"holston_laubach_williams".
 - <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
 moving average). Defaults to None.
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
@@ -10259,6 +10357,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The natural rate, trend growth, other determinants and output gap as decimals, indexed by
 quarter with a (Country, Component) column each.
+
+**Notes:**
+
+- The estimates are the Federal Reserve Bank of New York's (Measuring the Natural Rate of
+Interest, [https://www.newyorkfed.org/research/policy/rstar](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"}), not official forecasts of the New
+York Fed. Trend growth is annualized; every component is a decimal (0.01 for 1%).
+- With growth=True the change is the relative change of each component, which a rate near zero
+makes large: lag-differences are often more telling (transform="diff").
 
 **As an example:**
 

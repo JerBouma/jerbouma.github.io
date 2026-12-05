@@ -1,0 +1,1 @@
+{"charts":{"get_normality_test--anderson-darling":{"title":"Anderson-Darling Test","type":"bar","x":["^GSPC","BTCUSD","TLT"],"series":[{"name":"P-Value","data":[0.1083,0.1174,0.8223]},{"name":"0.05","data":[0.05,0.05,0.05],"reference":true}],"format":"ratio"}}}

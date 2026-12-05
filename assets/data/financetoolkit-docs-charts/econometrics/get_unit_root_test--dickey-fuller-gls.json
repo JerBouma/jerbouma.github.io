@@ -1,0 +1,1 @@
+{"charts":{"get_unit_root_test--dickey-fuller-gls":{"title":"DF-GLS Test","type":"bar","x":["EURUSD","USDJPY","GBPUSD"],"series":[{"name":"DF-GLS Statistic","data":[-0.647,0.7844,-1.2019]},{"name":"Critical Value 5%","data":[-1.9412,-1.9412,-1.9412]}],"format":"ratio","subtitle":"Below the 5% critical value, the unit root is rejected"}}}

@@ -558,3 +558,16 @@ get_touch_option:
 get_variance_swap:
   chart: none
   reason: Fair variance and volatility per ticker and expiration, read from the table
+
+# method pages: a tree drawn as the value of every node over the steps
+get_binomial_model--jarrow-rudd: &tree
+  chart: line
+  ticker: 70
+  level: 0
+  transpose: true
+  format: price
+  subtitle: Call value per node (U an up move, D a down move) at a strike of 70, five steps
+get_binomial_model--tian: *tree
+get_binomial_model--trigeorgis: *tree
+get_binomial_model--leisen-reimer: *tree
+get_binomial_model--exact-inversion: *tree

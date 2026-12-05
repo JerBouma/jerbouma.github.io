@@ -1,0 +1,1 @@
+{"charts":{"get_covariance_estimate--denoised-shrink":{"title":"Targeted Shrinkage Covariance","type":"heatmap","x":["AAPL","MSFT","JNJ","XOM"],"y":["AAPL","MSFT","JNJ","XOM"],"values":[[0.0776,0.0529,0.0139,0.0255],[0.0529,0.0661,0.0121,0.0222],[0.0139,0.0121,0.028,0.0058],[0.0255,0.0222,0.0058,0.073]],"min":0.0,"max":0.0776,"format":"decimal"}}}

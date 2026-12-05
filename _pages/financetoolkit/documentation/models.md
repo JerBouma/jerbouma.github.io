@@ -582,11 +582,13 @@ Which returns:
 ## get_altman_z_score
 Calculates the Altman Z-Score, a financial metric used to predict the likelihood of a company going bankrupt.
 
-The Altman Z-Score is calculated using several financial ratios, including working capital to total assets, retained earnings to total assets, earnings before interest and taxes (EBIT) to total assets, equity to book value of total liabilities, and (for manufacturers) sales to total assets. Altman estimated four versions, chosen with `model`: the original Z-Score for listed manufacturers, the Z'-Score for private manufacturers, the Z''-Score for non-manufacturers and the Z''-EM score for emerging market companies.
+Edward Altman introduced the Z-Score in 1968 to predict bankruptcy from several accounting ratios at once rather than from one ratio at a time. With multiple discriminant analysis he weighed the ratios of 66 US manufacturers, half of which had filed for bankruptcy, into one score that best separates the companies that failed from those that did not. Every version of the score combines the liquidity, the accumulated and the current profitability and the leverage of a company, each scaled by its total assets or liabilities, and reads the result against two cut-offs: below the lower one companies resembled those that failed (the distress zone), above the upper one those that survived (the safe zone), and in between lies a grey zone.
 
-$$X_{1}$$ is the Working Capital to Total Assets, $$X_{2}$$ the Retained Earnings to Total Assets, $$X_{3}$$ the EBIT to Total Assets, $$X_{4}$$ the Market Value to Total Liabilities in the original model and the Book Value to Total Liabilities in the other models, and $$X_{5}$$ the Sales to Total Assets, which only the original and private models use. Original Z is the original model (Altman 1968), Private Z the private model (Altman 1983), Non Manufacturing Z the non-manufacturing model (Altman, Hartzell and Peck 1995) and Emerging Z the emerging market model (Altman 2005).
+Share buybacks charged to retained earnings and accumulated losses both lower the retained earnings term, so a company that returns most of its earnings scores lower without being closer to distress, which is why the score is best read as a trend and next to its equity term. None of the versions is meant for banks or insurers, whose working capital and sales do not have the meaning the models were estimated on.
 
-The formula is as follows:
+The Altman Z-Score is the original model of Altman (1968), estimated on listed US manufacturers. It measures the equity cushion at the market value of the shares, so a falling share price lowers the score before the accounts show any distress.
+
+The formula for the Altman Z-Score starts from five ratios: $$X_{1}$$ the working capital, $$X_{2}$$ the retained earnings and $$X_{3}$$ the earnings before interest and taxes (EBIT), each over the total assets, $$X_{4}$$ the market value of the equity over the total liabilities and $$X_{5}$$ the sales over the total assets:
 
 $$
 X_{1} = \frac{\text{Working Capital}}{\text{Total Assets}}
@@ -605,6 +607,34 @@ X_{4} = \frac{\text{Market Value of Equity}}{\text{Total Liabilities}}
 $$
 
 $$
+X_{5} = \frac{\text{Sales}}{\text{Total Assets}}
+$$
+
+It weighs them with the coefficients of the discriminant function into the score Z:
+
+$$
+Z = 1.2 \cdot X_{1} + 1.4 \cdot X_{2} + 3.3 \cdot X_{3} + 0.6 \cdot X_{4} + 1.0 \cdot X_{5}
+$$
+
+A score below 1.81 falls in the distress zone, one above 2.99 in the safe zone, and one in between in the grey zone. The model was estimated on listed manufacturers, and its cut-offs are not meant for banks, insurers or most service companies.
+
+The Altman Z'-Score is the version for private manufacturers that Altman (1983) estimated with the book value of the equity in place of its market value, as a private company has no share price. Every coefficient was estimated again, so the score is not the Altman Z-Score with one term replaced.
+
+The formula for the Altman Z'-Score starts from five ratios: $$X_{1}$$ the working capital, $$X_{2}$$ the retained earnings and $$X_{3}$$ the earnings before interest and taxes (EBIT), each over the total assets, $$X_{4}$$ the book value of the equity (the total shareholder equity) over the total liabilities and $$X_{5}$$ the sales over the total assets:
+
+$$
+X_{1} = \frac{\text{Working Capital}}{\text{Total Assets}}
+$$
+
+$$
+X_{2} = \frac{\text{Retained Earnings}}{\text{Total Assets}}
+$$
+
+$$
+X_{3} = \frac{\text{EBIT}}{\text{Total Assets}}
+$$
+
+$$
 X_{4} = \frac{\text{Total Shareholder Equity}}{\text{Total Liabilities}}
 $$
 
@@ -612,51 +642,93 @@ $$
 X_{5} = \frac{\text{Sales}}{\text{Total Assets}}
 $$
 
+It weighs them with the coefficients of the private model into the score Z:
+
 $$
-\text{Original Z} = 1.2 \cdot X_{1} + 1.4 \cdot X_{2} + 3.3 \cdot X_{3} + 0.6 \cdot X_{4} + 1.0 \cdot X_{5}
+Z = 0.717 \cdot X_{1} + 0.847 \cdot X_{2} + 3.107 \cdot X_{3} + 0.420 \cdot X_{4} + 0.998 \cdot X_{5}
+$$
+
+A score below 1.23 falls in the distress zone, one above 2.90 in the safe zone, and one in between in the grey zone. It needs no share price, so it can be calculated for any company with a balance sheet.
+
+The Altman Z''-Score leaves out the sales to total assets ratio, as asset turnover differs most between industries, so that the score fits non-manufacturers and companies outside the United States (Altman, Hartzell and Peck, 1995). It uses the book value of the equity, as the Altman Z'-Score does.
+
+The formula for the Altman Z''-Score starts from four ratios: $$X_{1}$$ the working capital, $$X_{2}$$ the retained earnings and $$X_{3}$$ the earnings before interest and taxes (EBIT), each over the total assets, and $$X_{4}$$ the book value of the equity (the total shareholder equity) over the total liabilities:
+
+$$
+X_{1} = \frac{\text{Working Capital}}{\text{Total Assets}}
 $$
 
 $$
-\text{Private Z} = 0.717 \cdot X_{1} + 0.847 \cdot X_{2} + 3.107 \cdot X_{3} + 0.420 \cdot X_{4} + 0.998 \cdot X_{5}
+X_{2} = \frac{\text{Retained Earnings}}{\text{Total Assets}}
 $$
 
 $$
-\text{Non Manufacturing Z} = 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
+X_{3} = \frac{\text{EBIT}}{\text{Total Assets}}
 $$
 
 $$
-\text{Emerging Z} = 3.25 + 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
+X_{4} = \frac{\text{Total Shareholder Equity}}{\text{Total Liabilities}}
 $$
 
-The first $$X_{4}$$ line is that of the original model, the second that of the other three.
+It weighs them with the coefficients of the non-manufacturing model into the score Z:
 
-The Altman Z-Score can be interpreted with the zones of each model (distress below the lower cut-off, grey zone in between, safe above the upper one):
+$$
+Z = 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
+$$
 
-- Original: distress below 1.81, safe above 2.99.
-- Private: distress below 1.23, safe above 2.90.
-- Non-manufacturing: distress below 1.10, safe above 2.60.
-- Emerging: distress below 4.35, safe above 5.85 (the Z'' zones plus the constant of 3.25, which Altman set so that a score of zero or below matches a bond rated D).
+A score below 1.10 falls in the distress zone, one above 2.60 in the safe zone, and one in between in the grey zone.
 
-The original Z-Score was estimated on US listed manufacturers, and its thresholds are not meant for banks, insurers or most service companies; the Z''-Score drops the sales term, as asset turnover differs most between industries, so that it fits non-manufacturers, and none of the models is meant for banks or insurers. Share buybacks charged to retained earnings and accumulated losses both lower the retained earnings term, so a company that returns most of its earnings scores lower without being closer to distress, which is why the score is best read as a trend and next to the equity term.
+The Altman Emerging Market Score (Z''-EM) is the Altman Z''-Score plus a constant of 3.25, which Altman set so that a score of zero or below matches a bond rated D. With the constant the scores line up with the bond ratings of emerging market companies, so a company can be given the rating whose median score is nearest (Altman, Hartzell and Peck, 1995; Altman, 2005).
 
-**Also known as:** Altman Z-score, Z'-Score, Z''-Score, Z''-EM, emerging market score, bankruptcy prediction, financial distress score.
+The formula for the Altman Emerging Market Score starts from four ratios: $$X_{1}$$ the working capital, $$X_{2}$$ the retained earnings and $$X_{3}$$ the earnings before interest and taxes (EBIT), each over the total assets, and $$X_{4}$$ the book value of the equity (the total shareholder equity) over the total liabilities:
+
+$$
+X_{1} = \frac{\text{Working Capital}}{\text{Total Assets}}
+$$
+
+$$
+X_{2} = \frac{\text{Retained Earnings}}{\text{Total Assets}}
+$$
+
+$$
+X_{3} = \frac{\text{EBIT}}{\text{Total Assets}}
+$$
+
+$$
+X_{4} = \frac{\text{Total Shareholder Equity}}{\text{Total Liabilities}}
+$$
+
+It weighs them with the coefficients of the Altman Z''-Score and adds the constant into the score Z:
+
+$$
+Z = 3.25 + 6.56 \cdot X_{1} + 3.26 \cdot X_{2} + 6.72 \cdot X_{3} + 1.05 \cdot X_{4}
+$$
+
+A score below 4.35 falls in the distress zone, one above 5.85 in the safe zone, and one in between in the grey zone: the cut-offs of the Altman Z''-Score plus the constant.
+
+**Also known as:**
+
+- Altman Z-Score: Z-Score, Altman Z-score, bankruptcy prediction score, financial distress score
+- Altman Z'-Score: Z'-Score, Z prime score, private company Z-Score
+- Altman Z''-Score: Z''-Score, Z double prime score, non-manufacturing Z-Score
+- Altman Emerging Market Score: Z''-EM, EM score, emerging market Z-Score
 
 **References:**
 
-- paper | Altman, E. I. (1968). Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy. The Journal of Finance, 23(4), 589-609.
-- paper | Altman, E. I. (1983). Corporate Financial Distress: A Complete Guide to Predicting, Avoiding, and Dealing with Bankruptcy. John Wiley & Sons.
-- paper | Altman, E. I. (2000). Predicting Financial Distress of Companies: Revisiting the Z-Score and ZETA Models. Working paper, New York University.
-- paper | Altman, E. I., Hartzell, J. and Peck, M. (1995). Emerging Markets Corporate Bonds: A Scoring System. Salomon Brothers.
-- paper | Altman, E. I. (2005). An Emerging Market Credit Scoring System for Corporate Bonds. Emerging Markets Review, 6(4), 311-323.
+- paper | Altman Z-Score: Altman, E. I. (1968). Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy. The Journal of Finance, 23(4), 589-609.
+- paper | Altman Z'-Score, Altman Z''-Score: Altman, E. I. (1983). Corporate Financial Distress: A Complete Guide to Predicting, Avoiding, and Dealing with Bankruptcy. John Wiley & Sons.
+- paper | Altman Z-Score, Altman Z'-Score, Altman Z''-Score: Altman, E. I. (2000). Predicting Financial Distress of Companies: Revisiting the Z-Score and ZETA Models. Working paper, New York University.
+- paper | Altman Z''-Score, Altman Emerging Market Score: Altman, E. I., Hartzell, J. and Peck, M. (1995). Emerging Markets Corporate Bonds: A Scoring System. Salomon Brothers.
+- paper | Altman Emerging Market Score: Altman, E. I. (2005). An Emerging Market Credit Scoring System for Corporate Bonds. Emerging Markets Review, 6(4), 311-323.
 
 **Args:**
 
 - <u>diluted (bool, optional):</u> Whether to use diluted shares outstanding in the market value of equity of
 the "original" model. Defaults to True.
-- <u>method (str, optional):</u> The variant of the Altman Z-Score. Options are: "original" (listed
-manufacturers, market value of equity), "private" (Z', book value of equity), "non-manufacturing"
-(Z'', book value of equity, no sales term) or "emerging" (Z''-EM, Z'' plus 3.25). Defaults to
-"original".
+- <u>method (str, optional):</u> The variant of the Altman Z-Score. Options are: "original" (Altman Z-Score,
+listed manufacturers, market value of equity), "private" (Altman Z'-Score, book value of equity),
+"non-manufacturing" (Altman Z''-Score, book value of equity, no sales term) or "emerging" (Altman
+Emerging Market Score, the Altman Z''-Score plus 3.25). Defaults to "original".
 - <u>rounding (int, optional):</u> The number of decimals to round the results to. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the values. Defaults to False.
 - <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1.
@@ -1426,9 +1498,11 @@ Which returns:
 ## get_merton_distance_to_default
 Calculate the distance to default and probability of default with the Merton (1974) structural credit model.
 
-Equity is seen as a call option on the company's assets with its debt as strike price: shareholders receive what is left after the debt is repaid. The market value V and volatility $$\sigma_{V}$$ of the assets, which cannot be observed, are solved from the market value and volatility of the equity with the first two lines.
+Merton (1974) saw the equity of a company as a call option on its assets with the face value of its debt as strike price: at the horizon the shareholders receive what the assets are worth beyond the debt, and the company defaults when the assets are worth less than the debt. The market value and the volatility of the assets cannot be observed, but they can be solved from those of the shares, which react to news every day, long before a rating changes. The distance to default is the number of standard deviations by which the asset value is expected to lie above the default point at the horizon, and the probability of default the chance that it ends below it. The default point is the short-term debt plus half of the long-term debt, the convention of Moody's KMV (Crosbie and Bohn, 2003), as debt that is not yet due gives a company room to continue for a while with assets below its total liabilities.
 
-The formula is as follows:
+The Merton Distance to Default solves the two equations of the model on the last day of the period for the asset value and the asset volatility, and gives the distance to default, the risk-neutral probability of default, the value and the credit spread of the debt, the recovery rate and the expected loss.
+
+The formula for the Merton Distance to Default first solves the asset value V and the asset volatility $$\sigma_{V}$$ from the market value of the equity E and its volatility $$\sigma_{E}$$, with D the default point, r the risk free rate, T the horizon in years and N the standard normal cumulative distribution function:
 
 $$
 E = V \cdot N(d_{1}) - D \cdot \exp\left(-r \cdot T\right) \cdot N(d_{2})
@@ -1446,6 +1520,8 @@ $$
 \text{where}\;\; d_{2} = d_{1} - \sigma_{V} \cdot \sqrt{T}
 $$
 
+With V and $$\sigma_{V}$$, the distance to default counts the standard deviations between the expected asset value at the horizon and the default point, and the probability of default is the chance of ending below it:
+
 $$
 \text{Distance to Default} = \frac{\ln\left(\frac{V}{D}\right) + \left(r - \frac{\sigma_{V}^{2}}{2}\right) \cdot T}{\sigma_{V} \cdot \sqrt{T}}
 $$
@@ -1453,6 +1529,8 @@ $$
 $$
 \text{Probability of Default} = N(-\text{Distance to Default})
 $$
+
+The debt is a risk-free bond with face value D less a put on the assets, so its value is what the assets are worth beyond the equity, and its credit spread is the yield it pays over the risk free rate, both continuously compounded:
 
 $$
 \text{Debt Value} = V - E
@@ -1462,11 +1540,7 @@ $$
 \text{Credit Spread} = -\frac{\ln\left(\frac{\text{Debt Value}}{D}\right)}{T} - r
 $$
 
-where E is the market capitalization, $$\sigma_{E}$$ the volatility of the share price over the year before, D the default point (short-term debt plus half of the long-term debt, the KMV convention), r the risk free rate, T the time horizon and N the standard normal cumulative distribution function. The distance to default is the number of standard deviations the asset value is above the default point; it reacts to the share price immediately, long before a rating changes. The debt is a risk-free bond with face value D less a put on the assets, so its value is what the assets are worth beyond the equity, and the credit spread is the yield it pays over the risk free rate, both continuously compounded.
-
-With the default method, the Recovery Rate is the average asset value below the default point at the horizon as a share of it, and the Expected Loss the probability of default times the share of the default point lost.
-
-The formula for the Recovery Rate and the Expected Loss is as follows:
+The Recovery Rate is the average asset value below the default point at the horizon as a share of that point, and the Expected Loss the probability of default times the share of the default point lost:
 
 $$
 \text{Recovery Rate} = \frac{V \cdot \exp\left(r \cdot T\right) \cdot N(-d_{1})}{D \cdot N(-d_{2})}
@@ -1476,11 +1550,25 @@ $$
 \text{Expected Loss} = \text{Probability of Default} \cdot (1 - \text{Recovery Rate})
 $$
 
-The other methods are variants of the model.
+A larger distance to default means a safer company. The probability is risk-neutral: it ranks companies by credit risk well but tends to understate the actual default rate of safe ones, and the credit spread of a one-year horizon is close to zero for all but the riskiest companies, well below the spreads their bonds trade at.
 
-Iterative (Crosbie and Bohn, 2003; Vassalou and Xing, 2004): the asset value of every day of the year before follows from that day's market capitalization, and the asset volatility from those asset values, repeated until the volatility changes by less than 0.0001. The distance to default uses the assets' own drift mu (the annualized mean log return of the daily asset values $$V_{t}$$ plus $$\sigma_{V}^{2} / 2$$), so its probability is an actual rather than a risk-neutral one.
+The Iterative Distance to Default is the procedure of Moody's KMV (Crosbie and Bohn, 2003) as Vassalou and Xing (2004) apply it. Instead of solving the two equations on one day, it solves the asset value of every day of the past year from that day's market value of the equity, estimates the asset volatility from those asset values and repeats both steps until the volatility settles. It uses the assets' own expected return, so its probability of default is an actual rather than a risk-neutral one; Vassalou and Xing used it to show that default risk is priced in equity returns.
 
-The formula for the iterative method is as follows:
+The formula for the Iterative Distance to Default starts from the asset value $$V_{t}$$ of every day t of the past year, solved from that day's market value of the equity $$E_{t}$$ with the current estimate of the asset volatility $$\sigma_{V}$$, with D the default point, r the risk free rate of that day, T the horizon in years and N the standard normal cumulative distribution function:
+
+$$
+E_{t} = V_{t} \cdot N(d_{1}) - D \cdot \exp\left(-r \cdot T\right) \cdot N(d_{2})
+$$
+
+$$
+\text{where}\;\; d_{1} = \frac{\ln\left(\frac{V_{t}}{D}\right) + \left(r + \frac{\sigma_{V}^{2}}{2}\right) \cdot T}{\sigma_{V} \cdot \sqrt{T}}
+$$
+
+$$
+\text{where}\;\; d_{2} = d_{1} - \sigma_{V} \cdot \sqrt{T}
+$$
+
+The asset volatility is then re-estimated from the daily log returns of those asset values, annualized over 252 trading days, and both steps repeat until it changes by less than 0.0001; the drift mu of the assets is their annualized mean log return plus half their variance:
 
 $$
 \sigma_{V} = \sqrt{252} \cdot \operatorname{std}\left(\ln\left(\frac{V_{t}}{V_{t-1}}\right)\right)
@@ -1490,29 +1578,51 @@ $$
 \mu = 252 \cdot \operatorname{mean}\left(\ln\left(\frac{V_{t}}{V_{t-1}}\right)\right) + \frac{\sigma_{V}^{2}}{2}
 $$
 
+The distance to default uses that drift in place of the risk free rate, with V the asset value of the last day:
+
 $$
 \text{Distance to Default} = \frac{\ln\left(\frac{V}{D}\right) + \left(\mu - \frac{\sigma_{V}^{2}}{2}\right) \cdot T}{\sigma_{V} \cdot \sqrt{T}}
 $$
 
-Naive (Bharath and Shumway, 2008): no equations are solved. F is the default point and mu the stock's return over the past year. In the paper it forecasts default as well as the solved model.
+$$
+\text{Probability of Default} = N(-\text{Distance to Default})
+$$
 
-The formula for the naive method is as follows:
+A larger distance to default means a safer company. As the drift is the past year's return of the assets, the probability rises after a year of losses and falls after a year of gains.
+
+The Naive Distance to Default of Bharath and Shumway (2008) solves no equations: it takes the market value of the equity plus the face value of the debt as the asset value, and a weighted average of the equity volatility and a debt volatility derived from it as the asset volatility. In their paper it forecasts default as well as the solved model, which suggests that the value of the Merton model lies in the form of its distance to default rather than in solving its equations.
+
+The formula for the Naive Distance to Default takes the market value of the equity E plus the default point F as the asset value, and five percentage points plus a quarter of the equity volatility $$\sigma_{E}$$ as the volatility of the debt:
 
 $$
 \text{Asset Value} = E + F
 $$
 
 $$
-\text{Asset Volatility} = \frac{E}{E + F} \cdot \sigma_{E} + \frac{F}{E + F} \cdot (0.05 + 0.25 \cdot \sigma_{E})
+\text{Debt Volatility} = 0.05 + 0.25 \cdot \sigma_{E}
 $$
+
+The asset volatility weighs the equity and the debt volatility by their shares of the asset value:
+
+$$
+\text{Asset Volatility} = \frac{E}{E + F} \cdot \sigma_{E} + \frac{F}{E + F} \cdot \text{Debt Volatility}
+$$
+
+The distance to default takes the stock's return over the past year mu as the expected return of the assets, with T the horizon in years and N the standard normal cumulative distribution function:
 
 $$
 \text{Distance to Default} = \frac{\ln\left(\frac{E + F}{F}\right) + \left(\mu - \frac{\text{Asset Volatility}^{2}}{2}\right) \cdot T}{\text{Asset Volatility} \cdot \sqrt{T}}
 $$
 
-Black-Cox (Black and Cox, 1976): the assets of the Merton solution default when they first reach the default point at any time before the horizon, not only at it, so the probability is at least the Merton probability. The Distance to Default stays Merton's.
+$$
+\text{Probability of Default} = N(-\text{Distance to Default})
+$$
 
-The formula for the Black-Cox method is as follows:
+A larger distance to default means a safer company. As with the Iterative Distance to Default, the past year's return makes the probability rise after a year of losses and fall after a year of gains.
+
+The Black-Cox Model lets the company default when its assets first reach the default point at any time before the horizon, not only at the horizon, as bond covenants allow the debt holders to force a reorganisation once the assets fall that far (Black and Cox, 1976). It keeps the asset value, the asset volatility and the distance to default of the Merton solution and changes only the probability of default.
+
+The formula for the Black-Cox Model starts from the asset value V and the asset volatility $$\sigma_{V}$$ of the Merton solution, with D the default point, r the risk free rate and T the horizon in years, and takes the log distance x of the assets from the default point and the drift nu of the log asset value:
 
 $$
 x = \ln\left(\frac{V}{D}\right)
@@ -1522,13 +1632,23 @@ $$
 \nu = r - \frac{\sigma_{V}^{2}}{2}
 $$
 
+The probability of default is the chance that the log asset value reaches the default point at any time before T, with N the standard normal cumulative distribution function:
+
 $$
 \text{Probability of Default} = N\left(\frac{-x - \nu \cdot T}{\sigma_{V} \cdot \sqrt{T}}\right) + \left(\frac{D}{V}\right)^{2 \cdot \nu/\sigma_{V}^{2}} \cdot N\left(\frac{-x + \nu \cdot T}{\sigma_{V} \cdot \sqrt{T}}\right)
 $$
 
-CreditGrades (Finger et al., 2002): a first passage model whose default barrier, the share L of the debt per share D recovered, is uncertain ($$\lambda = 0.3 , L = 0.5$$), so short horizons have a spread as well. S is the share price, $$\sigma_{S}$$ its volatility, sigma the asset volatility and t the horizon. The Credit Spread is the premium of a credit default swap to the horizon with a recovery R of 0.5, and H(t) is that of the technical document. The debt is all of the short- and long-term debt.
+The distance to default is that of the Merton model:
 
-The formula for the CreditGrades method is as follows:
+$$
+\text{Distance to Default} = \frac{x + \nu \cdot T}{\sigma_{V} \cdot \sqrt{T}}
+$$
+
+The probability is never below that of the Merton Distance to Default, as a path that ends above the default point can touch it on the way; the gap is largest for volatile companies close to their default point.
+
+The CreditGrades Model of RiskMetrics (Finger et al., 2002) is a first passage model whose default barrier, the debt recovered in default, is uncertain. With a known barrier the assets need time to reach it, so a short horizon has almost no credit risk; an uncertain barrier may lie close to the assets already, so short horizons get a credit spread as well. It was built to give a credit default swap spread from the share price, its volatility and the debt per share, with all of the short- and long-term debt as the debt.
+
+The formula for the CreditGrades Model starts from the asset volatility sigma, derived from the share price S, its volatility $$\sigma_{S}$$ and the debt per share D with an average recovery L of 0.5, and from d, the distance of the assets from the barrier, with $$\lambda = 0.3$$ the uncertainty of the recovery:
 
 $$
 \sigma = \frac{\sigma_{S} \cdot S}{S + L \cdot D}
@@ -1538,6 +1658,8 @@ $$
 d = \frac{S + L \cdot D}{L \cdot D} \cdot \exp\left(\lambda^{2}\right)
 $$
 
+The survival probability to a horizon t follows from A(t), the standard deviation of the log distance to the barrier at t, with N the standard normal cumulative distribution function:
+
 $$
 A_{t} = \sqrt{\sigma^{2} \cdot t + \lambda^{2}}
 $$
@@ -1545,6 +1667,8 @@ $$
 $$
 \text{Survival}_{t} = N\left(-\frac{A_{t}}{2} + \frac{\ln\left(d\right)}{A_{t}}\right) - d \cdot N\left(-\frac{A_{t}}{2} - \frac{\ln\left(d\right)}{A_{t}}\right)
 $$
+
+The credit spread is the premium of a credit default swap to the horizon t with a recovery R of 0.5 and r the risk free rate, with H(t) the term of the technical document that values the default payments:
 
 $$
 \text{Credit Spread} = \frac{r \cdot (1 - R) \cdot (1 - \text{Survival}(0) + H_{t})}{\text{Survival}(0) - \text{Survival}_{t} \cdot \exp\left(-r \cdot t\right) - H_{t}}
@@ -1566,31 +1690,36 @@ $$
 \text{where}\;\; z = \sqrt{\frac{1}{4} + \frac{2 \cdot r}{\sigma^{2}}}
 $$
 
-The market capitalization, the equity volatility and the risk free rate are measured on the last trading day of each fiscal period (the filing day with point_in_time), the date of the balance sheet the default point comes from.
+A lower survival probability and a wider spread mean more credit risk. The spread is in the units of the market's credit default swap spreads, which the model was built to track, so the two can be compared directly; a captive finance arm's debt raises the debt per share and with it the spread.
 
-The risk free rate is the Toolkit's (the 10-year Treasury yield unless set otherwise with `risk_free_rate`) on that day, converted from its semi-annual bond-equivalent quote to continuous compounding, where Vassalou and Xing (2004) and Bharath and Shumway (2008) use the one-year rate for a one-year horizon; the difference moves the distance to default only slightly.
+**Also known as:**
 
-**Also known as:** KMV model, naive distance to default, first passage model, CreditGrades, equity-implied credit spread, structural credit model, expected default frequency, Merton credit spread.
+- Merton Distance to Default: Merton model, distance to default, DD, structural credit model, Merton credit spread, equity-implied credit spread
+- Iterative Distance to Default: KMV model, Moody's KMV, expected default frequency, EDF, default likelihood indicator
+- Naive Distance to Default: Bharath-Shumway distance to default, naive DD
+- Black-Cox Model: first passage model, Black-Cox default probability
+- CreditGrades Model: CreditGrades, CreditGrades credit default swap spread
 
 **References:**
 
-- paper | Merton, R.C. (1974). "On the Pricing of Corporate Debt: The Risk Structure of Interest Rates." The Journal of Finance, 29(2), 449-470.
-- paper | Crosbie, P. and Bohn, J. (2003). "Modeling Default Risk." Moody's KMV.
-- paper | Vassalou, M. and Xing, Y. (2004). "Default Risk in Equity Returns." The Journal of Finance, 59(2), 831-868.
-- paper | Bharath, S.T. and Shumway, T. (2008). "Forecasting Default with the Merton Distance to Default Model." The Review of Financial Studies, 21(3), 1339-1369.
-- paper | Black, F. and Cox, J.C. (1976). "Valuing Corporate Securities: Some Effects of Bond Indenture Provisions." The Journal of Finance, 31(2), 351-367.
-- paper | Finger, C.C., Finkelstein, V., Lardy, J.-P., Pan, G., Ta, T. and Tierney, J. (2002). "CreditGrades Technical Document." RiskMetrics Group.
-- library | Referenced against FinancePy's [MertonFirm.credit_spread](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/merton_firm.py#L124){:target="_blank"}
-- library | Referenced against FinancePy's [MertonFirm.debt_value](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/merton_firm.py#L109){:target="_blank"}
+- paper | Merton Distance to Default: Merton, R.C. (1974). "On the Pricing of Corporate Debt: The Risk Structure of Interest Rates." The Journal of Finance, 29(2), 449-470.
+- paper | Merton Distance to Default, Iterative Distance to Default: Crosbie, P. and Bohn, J. (2003). "Modeling Default Risk." Moody's KMV.
+- paper | Iterative Distance to Default: Vassalou, M. and Xing, Y. (2004). "Default Risk in Equity Returns." The Journal of Finance, 59(2), 831-868.
+- paper | Naive Distance to Default: Bharath, S.T. and Shumway, T. (2008). "Forecasting Default with the Merton Distance to Default Model." The Review of Financial Studies, 21(3), 1339-1369.
+- paper | Black-Cox Model: Black, F. and Cox, J.C. (1976). "Valuing Corporate Securities: Some Effects of Bond Indenture Provisions." The Journal of Finance, 31(2), 351-367.
+- paper | CreditGrades Model: Finger, C.C., Finkelstein, V., Lardy, J.-P., Pan, G., Ta, T. and Tierney, J. (2002). "CreditGrades Technical Document." RiskMetrics Group.
+- library | Referenced against FinancePy's [MertonFirm.credit_spread](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/merton_firm.py#L124){:target="_blank"} (Merton Distance to Default)
+- library | Referenced against FinancePy's [MertonFirm.debt_value](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/merton_firm.py#L109){:target="_blank"} (Merton Distance to Default)
 
 **Args:**
 
-- <u>method (str, optional):</u> The variant of the model. Options are: "merton" (Merton's
-two equations on the last day of the period, with the recovery rate and expected
-loss), "iterative" (the KMV procedure on a year of daily market values), "naive"
-(Bharath and Shumway's closed form), "black_cox" (default at the first passage of
-the default point) and "creditgrades" (an uncertain default barrier, with a credit
-default swap spread). Defaults to "merton".
+- <u>method (str, optional):</u> The variant of the model. Options are: "merton" (Merton Distance to
+Default, Merton's two equations on the last day of the period, with the recovery rate and
+expected loss), "iterative" (Iterative Distance to Default, the KMV procedure on a year of daily
+market values), "naive" (Naive Distance to Default, Bharath and Shumway's closed form),
+"black_cox" (Black-Cox Model, default at the first passage of the default point) and
+"creditgrades" (CreditGrades Model, an uncertain default barrier, with a credit default swap
+spread). Defaults to "merton".
 - <u>time_horizon (float, optional):</u> The horizon in years over which default is
 measured, and the maturity of the CreditGrades spread. Defaults to 1.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
@@ -1629,6 +1758,21 @@ and fall after a year of gains, as in the papers; the other methods are risk-neu
 - The credit spread of a one-year horizon is close to zero for all but the riskiest
 companies, well below the spreads their bonds trade at, a known shortfall of the
 model (Jones, Mason and Rosenfeld, 1984, The Journal of Finance, 39(3)).
+- The market capitalization, the equity volatility and the risk free rate are measured
+on the last trading day of each fiscal period (the filing day with point_in_time), the
+date of the balance sheet the default point comes from. The equity volatility is the
+annualized standard deviation of the daily returns over the 252 trading days (at least
+60) up to that day, and the default point the Short Term Debt plus half of the Long
+Term Debt.
+- The risk free rate is the Toolkit's (the 10-year Treasury yield unless set otherwise
+with `risk_free_rate`) on that day, converted from its semi-annual bond-equivalent
+quote to continuous compounding, where Vassalou and Xing (2004) and Bharath and
+Shumway (2008) use the one-year rate for a one-year horizon; the difference moves the
+distance to default only slightly.
+- The iterative method starts from an asset volatility of $$\sigma_{E} \cdot E / (E + D)$$ and
+solves every day's asset value with that day's risk free rate.
+- The CreditGrades debt per share is all of the Short Term Debt and Long Term Debt over
+the Weighted Average Shares Diluted.
 
 **As an example:**
 
@@ -2065,9 +2209,11 @@ Which returns:
 ## get_dupont_analysis
 Perform a Dupont analysis to breakdown the return on equity (ROE) into its components.
 
-The Dupont analysis is a method used to dissect and understand the factors that drive a company's return on equity (ROE). It breaks down the ROE into three key components: Net Profit Margin, Asset Turnover, and Equity Multiplier. The extended (five-factor) Dupont analysis splits the Net Profit Margin further into three separate drivers - the Tax Burden, the Interest Burden and the Operating Profit Margin - so that the effect of taxation, of financing costs and of operating performance on the return on equity can be read separately.
+The return on equity (ROE) says how much a company earns on the capital of its shareholders, but not how it earns it. The DuPont decomposition, developed at the DuPont Corporation in the early twentieth century, writes the return on equity as a product of ratios that each stand for one driver, so that a change in the return can be traced to the margin, the use of the assets or the leverage behind it. The value of the decomposition is in comparing the factors with peers and over time: a retailer earns its return on equity through asset turnover, a software company through its margin and a bank through leverage. Soliman (2008) found that the components carry information about future profitability that the return on equity alone does not.
 
-The formula for the standard (three-factor) analysis is as follows:
+The DuPont Analysis splits the return on equity into three factors: the Net Profit Margin (profitability), the Asset Turnover (efficiency) and the Equity Multiplier (leverage).
+
+The formula for the DuPont Analysis multiplies the share of revenue kept as net income, the revenue earned per unit of assets and the assets financed per unit of equity, with the Total Assets and the Total Shareholder Equity averaged over the period:
 
 $$
 \text{Net Profit Margin} = \frac{\text{Net Income}}{\text{Revenue}}
@@ -2085,7 +2231,11 @@ $$
 \text{ROE} = \text{Net Profit Margin} \cdot \text{Asset Turnover} \cdot \text{Equity Multiplier}
 $$
 
-The formula for the extended (five-factor) analysis is as follows:
+A rising return on equity driven only by the Equity Multiplier, for example through share buybacks that shrink the equity, is of lower quality than one driven by the margin or the turnover, and with negative equity the decomposition stops being meaningful.
+
+The Extended DuPont Analysis splits the Net Profit Margin of the three-factor analysis further into the Tax Burden, the Interest Burden and the Operating Profit Margin, so that the effect of taxation, of financing costs and of operating performance on the return on equity can be read separately.
+
+The formula for the Extended DuPont Analysis multiplies five factors: the share of operating income left after interest, the share of pre-tax income left after tax, the operating income per unit of revenue, the revenue earned per unit of assets and the assets financed per unit of equity, with the Total Assets and the Total Shareholder Equity averaged over the period:
 
 $$
 \text{Interest Burden Ratio} = \frac{\text{Income Before Tax}}{\text{Operating Income}}
@@ -2111,14 +2261,17 @@ $$
 \text{ROE} = \text{Interest Burden Ratio} \cdot \text{Tax Burden Ratio} \cdot \text{Operating Profit Margin} \cdot \text{Asset Turnover} \cdot \text{Equity Multiplier}
 $$
 
-The value of the decomposition is in comparing the factors with peers and over time: a retailer earns its return on equity through asset turnover, a software company through its margin and a bank through leverage. A rising return on equity driven only by the Equity Multiplier, for example through share buybacks that shrink equity, is of lower quality than one driven by margin or turnover, and with negative equity the decomposition stops being meaningful.
+An Interest Burden Ratio of 1 means no net interest expense, and it falls as interest costs rise; the Tax Burden Ratio is one minus the effective tax rate. The first three factors multiply back to the Net Profit Margin, so both analyses give the same return on equity. As with the three-factor analysis, a return on equity that rises through the Equity Multiplier alone is of lower quality, and with negative equity the decomposition stops being meaningful.
 
-**Also known as:** DuPont, ROE decomposition, three-factor DuPont, extended DuPont, five-factor DuPont, ROE breakdown.
+**Also known as:**
+
+- DuPont Analysis: DuPont, three-factor DuPont, ROE decomposition, ROE breakdown, DuPont identity
+- Extended DuPont Analysis: five-factor DuPont, five-step DuPont, extended ROE decomposition
 
 **References:**
 
-- paper | CFA Institute (2020). "International Financial Statement Analysis." 4th edition, Wiley, chapter "Financial Analysis Techniques".
-- paper | Soliman, M.T. (2008). "The Use of DuPont Analysis by Market Participants." The Accounting Review, 83(3), 823-853.
+- paper | DuPont Analysis, Extended DuPont Analysis: CFA Institute (2020). "International Financial Statement Analysis." 4th edition, Wiley, chapter "Financial Analysis Techniques".
+- paper | DuPont Analysis, Extended DuPont Analysis: Soliman, M.T. (2008). "The Use of DuPont Analysis by Market Participants." The Accounting Review, 83(3), 823-853.
 
 **Args:**
 
@@ -2135,8 +2288,8 @@ period ends that open and close those periods, so trailing=1 equals the default 
 of the opening and closing balance. E.g. 4 with quarterly data gives the trailing twelve
 months (TTM). The window counts calendar periods, so a period without a report makes it
 NaN. Defaults to None.
-- <u>method (str, optional):</u> Options are: "standard" (the three-factor decomposition), "extended" (the
-five-factor decomposition). Defaults to "standard".
+- <u>method (str, optional):</u> Options are: "standard" (DuPont Analysis, the three-factor decomposition),
+"extended" (Extended DuPont Analysis, the five-factor decomposition). Defaults to "standard".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
@@ -3063,9 +3216,13 @@ Which returns:
 ## get_beneish_m_score
 The Beneish M-Score shows how likely it is that a company has manipulated its earnings.
 
-It is a probabilistic model, developed by Messod Beneish, that uses eight financial ratios derived from a company's financial statements to identify whether a company has manipulated its earnings. It is a natural companion to the Altman Z-Score and Piotroski F-Score, using the same normalized financial statements as its input.
+Messod Beneish built the M-Score to tell companies that manipulated their earnings from those that did not, from their financial statements alone. He compared companies known to have manipulated their earnings, most of them through enforcement actions of the SEC, with other companies of the same industries, and found that the manipulators had receivables growing faster than their sales, worsening gross margins, more of their assets in costs carried forward, fast sales growth and large accruals. Each of those signals is an index that compares a ratio with its value a year earlier, so an index of 1 means no change, and a probit model weighs the indices into one score: the higher the score, the more the company looks like the manipulators.
 
-The formula is as follows, where (t-1) is the same period a year earlier (the previous column on yearly data, four quarters back on quarterly data, so quarterly comparisons are year over year):
+Fast-growing companies are flagged more often because sales growth itself raises the score, and the model was estimated without financial companies and is not suited to banks and insurers, so a score above the threshold is a prompt to read the accounts, not a finding.
+
+The Eight-Variable Beneish M-Score is the model of Beneish (1999), which weighs eight indices: the five of the five-variable model and the indices of the overhead costs, the leverage and the total accruals.
+
+The formula for the Eight-Variable Beneish M-Score starts from the eight indices, each comparing a ratio with its value of the same period a year earlier (t-1): the Days Sales in Receivables Index DSRI, the Gross Margin Index GMI, the Asset Quality Index AQI, the Sales Growth Index SGI, the Depreciation Index DEPI, the SG&A Expenses Index SGAI (selling, general and administrative expenses), the Leverage Index LVGI and the Total Accruals to Total Assets TATA, with PPE the property, plant and equipment:
 
 $$
 \text{Receivables to Sales} = \frac{\text{Net Receivables}}{\text{Revenue}}
@@ -3123,34 +3280,77 @@ $$
 \text{TATA} = \frac{\text{Net Income} - \text{Operating Cash Flow}}{\text{Total Assets}}
 $$
 
+The probit model of Beneish (1999) weighs them into the M-Score:
+
 $$
 \text{M Score} = -4.84 + 0.92 \cdot \text{DSRI} + 0.528 \cdot \text{GMI} + 0.404 \cdot \text{AQI} + 0.892 \cdot \text{SGI} + 0.115 \cdot \text{DEPI} - 0.172 \cdot \text{SGAI} + 4.679 \cdot \text{TATA} - 0.327 \cdot \text{LVGI}
 $$
 
-DSRI is the Days Sales in Receivables Index, GMI the Gross Margin Index, AQI the Asset Quality Index, SGI the Sales Growth Index, DEPI the Depreciation Index, SGAI the SG&A Expenses Index (SGA Expenses are the selling, general and administrative expenses), LVGI the Leverage Index, TATA the Total Accruals to Total Assets, PPE the property, plant and equipment and M Score the M-Score.
+A score above -1.78 suggests that the company is likely to be an earnings manipulator, and a score below it that it is unlikely to be one (Beneish, 1999).
 
-With `trailing`, the flows are summed over the trailing periods, while the balance sheet items are taken at the end of each period.
+The Five-Variable Beneish M-Score is the model of Beneish (1997), which weighs only the five indices of the receivables, the gross margin, the asset quality, the sales growth and the depreciation, and leaves out the overhead costs, the leverage and the total accruals.
 
-The formula for the five-variable model of Beneish (1997), which leaves out SGAI, LVGI and TATA, is as follows:
+The formula for the Five-Variable Beneish M-Score starts from the five indices, each comparing a ratio with its value of the same period a year earlier (t-1): the Days Sales in Receivables Index DSRI, the Gross Margin Index GMI, the Asset Quality Index AQI, the Sales Growth Index SGI and the Depreciation Index DEPI, with PPE the property, plant and equipment:
+
+$$
+\text{Receivables to Sales} = \frac{\text{Net Receivables}}{\text{Revenue}}
+$$
+
+$$
+\text{DSRI} = \frac{\text{Receivables to Sales}}{\text{Receivables to Sales}_{t-1}}
+$$
+
+$$
+\text{Gross Margin} = \frac{\text{Revenue} - \text{Cost of Goods Sold}}{\text{Revenue}}
+$$
+
+$$
+\text{GMI} = \frac{\text{Gross Margin}_{t-1}}{\text{Gross Margin}}
+$$
+
+$$
+\text{Asset Quality} = 1 - \frac{\text{Total Current Assets} + \text{PPE}}{\text{Total Assets}}
+$$
+
+$$
+\text{AQI} = \frac{\text{Asset Quality}}{\text{Asset Quality}_{t-1}}
+$$
+
+$$
+\text{SGI} = \frac{\text{Revenue}}{\text{Revenue}_{t-1}}
+$$
+
+$$
+\text{Depreciation Rate} = \frac{\text{Depreciation and Amortization}}{\text{Depreciation and Amortization} + \text{PPE}}
+$$
+
+$$
+\text{DEPI} = \frac{\text{Depreciation Rate}_{t-1}}{\text{Depreciation Rate}}
+$$
+
+The model of Beneish (1997) weighs them into the M-Score:
 
 $$
 \text{M Score} = -6.065 + 0.823 \cdot \text{DSRI} + 0.906 \cdot \text{GMI} + 0.593 \cdot \text{AQI} + 0.717 \cdot \text{SGI} + 0.107 \cdot \text{DEPI}
 $$
 
-The -1.78 threshold belongs to the eight-variable model; the five-variable version uses -2.22. Fast-growing companies are flagged more often because sales growth itself raises the score, and the model was estimated without financial companies and is not suited to banks and insurers, so a score above the threshold is a prompt to read the accounts, not a finding.
+The -1.78 threshold belongs to the eight-variable model and does not carry over, as the constant and the weights differ; -2.22 is the threshold commonly used with the five-variable model.
 
-**Also known as:** Beneish M-Score, earnings manipulation score.
+**Also known as:**
+
+- Eight-Variable Beneish M-Score: Beneish M-Score, M-Score, earnings manipulation score
+- Five-Variable Beneish M-Score: five-factor M-Score, Beneish (1997) model
 
 **References:**
 
-- paper | Beneish, Messod D. "Detecting GAAP Violation: Implications for Assessing Earnings Management among Firms with Extreme Financial Performance." Journal of Accounting and Public Policy, Vol. 16, No. 3, 1997, pp. 271-309.
-- paper | Beneish, Messod D. "The Detection of Earnings Manipulation." Financial Analysts Journal, Vol. 55, No. 5, 1999, pp. 24-36.
-- paper | Beneish, Messod D., Charles M. C. Lee, and D. Craig Nichols. "Earnings Manipulation and Expected Returns." Financial Analysts Journal, Vol. 69, No. 2, 2013, pp. 57-82.
+- paper | Five-Variable Beneish M-Score: Beneish, Messod D. "Detecting GAAP Violation: Implications for Assessing Earnings Management among Firms with Extreme Financial Performance." Journal of Accounting and Public Policy, Vol. 16, No. 3, 1997, pp. 271-309.
+- paper | Eight-Variable Beneish M-Score: Beneish, Messod D. "The Detection of Earnings Manipulation." Financial Analysts Journal, Vol. 55, No. 5, 1999, pp. 24-36.
+- paper | Eight-Variable Beneish M-Score: Beneish, Messod D., Charles M. C. Lee, and D. Craig Nichols. "Earnings Manipulation and Expected Returns." Financial Analysts Journal, Vol. 69, No. 2, 2013, pp. 57-82.
 
 **Args:**
 
-- <u>method (str, optional):</u> The variant of the M-Score. Options are: "eight" (the eight-variable
-model of Beneish, 1999) or "five" (the five-variable model of Beneish, 1997, which returns its
+- <u>method (str, optional):</u> The variant of the M-Score. Options are: "eight" (Eight-Variable Beneish
+M-Score, Beneish, 1999) or "five" (Five-Variable Beneish M-Score, Beneish, 1997, which returns its
 five indices and score). Defaults to "eight".
 - <u>rounding (int, optional):</u> The number of decimals to round the results to. Defaults to None.
 - <u>growth (bool, optional):</u> Whether to calculate the growth of the values. Defaults to False.
@@ -3188,6 +3388,8 @@ year of the results (one period on yearly data, four on quarterly data) has no M
 Beneish, Lee and Nichols (2013), rather than the balance sheet form of Beneish (1999).
 - The Depreciation Index uses Depreciation and Amortization, since statements report the two
 as one line, where Beneish (1999) uses depreciation alone.
+- With `trailing`, the flows are summed over the trailing periods, while the balance sheet
+items are taken at the end of each period.
 
 
 **As an example:**
@@ -3797,39 +3999,56 @@ Which returns:
 ## get_accrual_quality
 Calculate the accrual quality of Dechow and Dichev (2002).
 
-How well a company's working capital accruals map into its operating cash flows of the year before, the year itself and the year after. Accruals anticipate cash flows (a sale on credit is collected next year), so accruals that the cash flows do not explain are estimation errors; their standard deviation measures the quality of the accruals and of the earnings they are part of. A higher value means lower quality. Francis et al. (2005) found that companies with poor accrual quality have a higher cost of capital.
+Accruals anticipate cash flows: a sale on credit is booked as revenue this year and collected next year, and an expense is booked before it is paid. Accruals that the cash flows of the year before, the year itself and the year after do not explain are estimation errors, so the variability of those errors measures the quality of the accruals and of the earnings they are part of. A higher value means lower quality. Francis et al. (2005) found that companies with poor accrual quality have a higher cost of capital.
 
-The regression is estimated per company over the `window` years before the period; the second line is that of McNichols (2002), and the Accrual Quality is the standard deviation of the residuals $$e_{t}$$ (ddof=1).
+The Dechow-Dichev Accrual Quality of Dechow and Dichev (2002) maps the working capital accruals of a company into its operating cash flows of the year before, the year itself and the year after, and takes the variability of what the cash flows leave unexplained.
 
-The formula is as follows:
+The formula for the Dechow-Dichev Accrual Quality starts from a regression, per company over the N years before the period, of the increase in working capital Delta WC on the cash flow from operations CFO of the year before, the year itself and the year after, with coefficients $$b_{0}$$ to $$b_{3}$$ and residual $$e_{t}$$, every variable divided by the average total assets of its year:
 
 $$
 \Delta\text{WC} = b_{0} + b_{1} \cdot \text{CFO}_{t-1} + b_{2} \cdot \text{CFO} + b_{3} \cdot \text{CFO}_{t+1} + e_{t}
 $$
 
-$$
-\Delta\text{WC} = b_{0} + b_{1} \cdot \text{CFO}_{t-1} + b_{2} \cdot \text{CFO} + b_{3} \cdot \text{CFO}_{t+1} + b_{4} \cdot \Delta\text{Revenue} + b_{5} \cdot \text{PPE} + e_{t}
-$$
+The accrual quality is the standard deviation of the residuals:
 
 $$
 \text{Accrual Quality} = \operatorname{std}\left(e_{t}\right)
 $$
 
-with Delta WC the increase in working capital (minus the Change in Working Capital of the cash flow statement: the change in receivables and inventory less the change in payables, taxes payable and other working capital) and every variable divided by the average total assets of its year.
+A larger standard deviation means accruals that turn into cash less predictably, and with them less reliable earnings. Companies with volatile operations, long operating cycles or large accruals tend to have a higher value by their nature, so the measure is best compared within an industry.
 
-**Also known as:** Dechow-Dichev model, accruals quality, AQ, DD model, McNichols model.
+The McNichols Accrual Quality adds the change in revenue and the property, plant and equipment to the regression of Dechow and Dichev. McNichols (2002) proposed to combine the regression with those drivers of accruals from the Jones model, so that the residual no longer counts the accruals that follow from growth and from the asset base as estimation errors.
+
+The formula for the McNichols Accrual Quality starts from a regression, per company over the N years before the period, of the increase in working capital Delta WC on the cash flow from operations CFO of the year before, the year itself and the year after, the change in revenue Delta Revenue and the property, plant and equipment PPE, with coefficients $$b_{0}$$ to $$b_{5}$$ and residual $$e_{t}$$, every variable divided by the average total assets of its year:
+
+$$
+\Delta\text{WC} = b_{0} + b_{1} \cdot \text{CFO}_{t-1} + b_{2} \cdot \text{CFO} + b_{3} \cdot \text{CFO}_{t+1} + b_{4} \cdot \Delta\text{Revenue} + b_{5} \cdot \text{PPE} + e_{t}
+$$
+
+The accrual quality is the standard deviation of the residuals:
+
+$$
+\text{Accrual Quality} = \operatorname{std}\left(e_{t}\right)
+$$
+
+As with the Dechow-Dichev Accrual Quality, a larger value means lower quality. Over the same years it is never above the Dechow-Dichev value of the same company, as the two extra variables can only explain more of the accruals.
+
+**Also known as:**
+
+- Dechow-Dichev Accrual Quality: Dechow-Dichev model, DD model, accruals quality, AQ
+- McNichols Accrual Quality: McNichols model, modified Dechow-Dichev model
 
 **References:**
 
-- paper | Dechow, P. M. and Dichev, I. D. (2002). "The Quality of Accruals and Earnings: The Role of Accrual Estimation Errors." The Accounting Review, 77(Supplement), 35-59.
-- paper | McNichols, M. F. (2002). "Discussion of The Quality of Accruals and Earnings: The Role of Accrual Estimation Errors." The Accounting Review, 77(Supplement), 61-69.
-- paper | Francis, J., LaFond, R., Olsson, P. and Schipper, K. (2005). "The Market Pricing of Accruals Quality." Journal of Accounting and Economics, 39(2), 295-327.
+- paper | Dechow-Dichev Accrual Quality, McNichols Accrual Quality: Dechow, P. M. and Dichev, I. D. (2002). "The Quality of Accruals and Earnings: The Role of Accrual Estimation Errors." The Accounting Review, 77(Supplement), 35-59.
+- paper | McNichols Accrual Quality: McNichols, M. F. (2002). "Discussion of The Quality of Accruals and Earnings: The Role of Accrual Estimation Errors." The Accounting Review, 77(Supplement), 61-69.
+- paper | Dechow-Dichev Accrual Quality, McNichols Accrual Quality: Francis, J., LaFond, R., Olsson, P. and Schipper, K. (2005). "The Market Pricing of Accruals Quality." Journal of Accounting and Economics, 39(2), 295-327.
 
 **Args:**
 
-- <u>method (str, optional):</u> Options are: "dechow_dichev" (Dechow and Dichev, 2002), "mcnichols" (McNichols,
-2002, which adds the change in revenue and the property, plant and equipment). Defaults to
-"dechow_dichev".
+- <u>method (str, optional):</u> Options are: "dechow_dichev" (Dechow-Dichev Accrual Quality, Dechow and
+Dichev, 2002), "mcnichols" (McNichols Accrual Quality, McNichols, 2002, which adds the change in
+revenue and the property, plant and equipment). Defaults to "dechow_dichev".
 - <u>window (int, optional):</u> The number of years every regression is estimated on, at
 least one more than the coefficients it estimates: 5 for the Dechow and Dichev
 model and 7 for the McNichols model. Dechow and Dichev required at least 8 years
@@ -3862,6 +4081,10 @@ Francis et al. (2005) estimate them per industry and year; this rolls a regressi
 company over the window, so the measure is known at each period.
 - On quarterly data the flows are summed over the trailing twelve months and the years of
 the regression are four quarters apart.
+- The increase in working capital is minus the Change in Working Capital of the cash flow
+statement (the change in receivables and inventory less the change in payables, taxes
+payable and other working capital), and the standard deviation of the residuals is a
+sample standard deviation (ddof=1).
 
 **As an example:**
 
@@ -3891,11 +4114,9 @@ Which returns:
 ## get_earnings_attributes
 Calculate the accounting-based earnings attributes of Francis, LaFond, Olsson and Schipper (2004).
 
-These are the persistence, predictability and smoothness of a company's earnings over the past years. Persistent and predictable earnings are more useful to forecast with, and the paper finds that companies with less favourable attributes have a higher cost of equity. Together with the accrual quality (`get_accrual_quality`) they are the paper's accounting attributes.
+The Francis Earnings Attributes are the persistence, predictability and smoothness of a company's earnings over the past years, three of the accounting-based attributes that Francis, LaFond, Olsson and Schipper (2004) relate to the cost of equity; the fourth is the accrual quality. Persistent and predictable earnings are more useful to forecast with, and the paper finds that companies with less favourable attributes have a higher cost of equity.
 
-Persistence is the slope $$\phi_{1}$$ of the regression in the first line, estimated over the N = `window` years up to the period, Predictability the square root of the error variance of that regression, and the standard deviations std are taken over the same years with ddof=1.
-
-The formula is as follows:
+The formula for the Francis Earnings Attributes starts from a regression of the earnings per share EPS on those of the year before over the N years up to the period, with intercept $$\phi_{0}$$, slope $$\phi_{1}$$ and residual $$\nu_{t}$$. The persistence is the slope, and the predictability the standard deviation of the residuals:
 
 $$
 \text{EPS} = \phi_{0} + \phi_{1} \cdot \text{EPS}_{t-1} + \nu_{t}
@@ -3909,15 +4130,23 @@ $$
 \text{Predictability} = \sqrt{\frac{\sum_{t=1}^{N} \nu_{t}^{2}}{N - 2}}
 $$
 
+The smoothness compares how much the earnings vary with how much the cash flows from operations vary, both over the total assets at the start of the year, with std the standard deviation over the same N years:
+
 $$
 \text{Smoothness} = \frac{\operatorname{std}\left(\frac{\text{Net Income}}{\text{Total Assets}_{t-1}}\right)}{\operatorname{std}\left(\frac{\text{Cash Flow from Operations}}{\text{Total Assets}_{t-1}}\right)}
 $$
 
-with EPS the net income from continuing operations (the earnings before extraordinary items of the paper) over the weighted average shares. A persistence near 1 means earnings shocks last; larger predictability and smoothness values mean less predictable and less smooth earnings (as in the paper, larger values are less desirable).
+Where EPS is the net income from continuing operations (the earnings before extraordinary items of the paper) over the weighted average shares, and the net income in the smoothness is that same income. A persistence near 1 means earnings shocks last; larger predictability and smoothness values mean less predictable and less smooth earnings, and as in the paper larger values are less desirable.
 
-The earnings management measures of Leuz, Nanda and Wysocki (2003) show how much management smooths the earnings with accruals instead. Each is taken over the `window` years up to the period: the Operating Earnings Smoothness is below 1 when the reported earnings vary less than the cash flows they come from, the Accruals and Cash Flow Correlation (Spearman the rank correlation, Delta the change from the year before) is strongly negative when accruals absorb the cash flow shocks, and the Accruals Magnitude (Median the median over the years) shows how large the accruals are next to the cash earnings.
+The Leuz Earnings Management Measures show how much management smooths the reported earnings with accruals instead of letting them follow the cash flows. Leuz, Nanda and Wysocki (2003) built them to compare earnings management across countries and found it to be lower where outside investors are better protected.
 
-The formula for them is as follows:
+The formula for the Leuz Earnings Management Measures starts from the accruals of the balance sheet, as in the paper, with Delta the change from the year before:
+
+$$
+\text{Accruals} = (\Delta\text{Current Assets} - \Delta\text{Cash}) - (\Delta\text{Current Liabilities} - \Delta\text{Short Term Debt} - \Delta\text{Taxes Payable}) - \text{Depreciation}
+$$
+
+The three measures compare the operating income, the accruals and the cash flows from operations, each over the total assets at the start of the year, over the N years up to the period, with std the standard deviation, Spearman the rank correlation and Median the median over those years:
 
 $$
 \text{Operating Earnings Smoothness} = \frac{\operatorname{std}\left(\frac{\text{Operating Income}}{\text{Total Assets}_{t-1}}\right)}{\operatorname{std}\left(\frac{\text{Cash Flow from Operations}}{\text{Total Assets}_{t-1}}\right)}
@@ -3931,24 +4160,23 @@ $$
 \text{Accruals Magnitude} = \text{Median}\left(\frac{\left\lvert \text{Accruals}\right\rvert}{\left\lvert \text{Cash Flow from Operations}\right\rvert}\right)
 $$
 
-$$
-\text{Accruals} = (\Delta\text{Current Assets} - \Delta\text{Cash}) - (\Delta\text{Current Liabilities} - \Delta\text{Short Term Debt} - \Delta\text{Taxes Payable}) - \text{Depreciation}
-$$
+The Operating Earnings Smoothness is below 1 when the reported earnings vary less than the cash flows they come from, the Accruals and Cash Flow Correlation is strongly negative when accruals absorb the cash flow shocks, and the Accruals Magnitude shows how large the accruals are next to the cash earnings. Lower smoothness, a more negative correlation and a larger magnitude point at more earnings management.
 
-with the accruals those of the balance sheet, as in the paper. Lower smoothness, a more negative correlation and a larger magnitude point at more earnings management. The paper measures them per country over its companies; here they are per company over the years of the window.
+**Also known as:**
 
-**Also known as:** earnings persistence, earnings predictability, earnings smoothness, earnings quality attributes, Francis LaFond Olsson Schipper, earnings management, income smoothing, Leuz earnings management.
+- Francis Earnings Attributes: earnings persistence, earnings predictability, earnings smoothness, earnings quality attributes, Francis LaFond Olsson Schipper
+- Leuz Earnings Management Measures: earnings management, income smoothing, Leuz earnings management
 
 **References:**
 
-- paper | Francis, J., LaFond, R., Olsson, P. M. and Schipper, K. (2004). "Costs of Equity and Earnings Attributes." The Accounting Review, 79(4), 967-1010.
-- paper | Leuz, C., Nanda, D. and Wysocki, P.D. (2003). "Earnings Management and Investor Protection: An International Comparison." Journal of Financial Economics, 69(3), 505-527.
+- paper | Francis Earnings Attributes: Francis, J., LaFond, R., Olsson, P. M. and Schipper, K. (2004). "Costs of Equity and Earnings Attributes." The Accounting Review, 79(4), 967-1010.
+- paper | Leuz Earnings Management Measures: Leuz, C., Nanda, D. and Wysocki, P.D. (2003). "Earnings Management and Investor Protection: An International Comparison." Journal of Financial Economics, 69(3), 505-527.
 
 **Args:**
 
-- <u>method (str, optional):</u> The set of attributes. Options are: "francis" (the
-persistence, predictability and smoothness of Francis et al., 2004) and "leuz"
-(the earnings management measures of Leuz, Nanda and Wysocki, 2003). Defaults to
+- <u>method (str, optional):</u> The set of attributes. Options are: "francis" (Francis Earnings
+Attributes, the persistence, predictability and smoothness of Francis et al., 2004) and "leuz"
+(Leuz Earnings Management Measures, those of Leuz, Nanda and Wysocki, 2003). Defaults to
 "francis".
 - <u>window (int &#124; None, optional):</u> The number of years of every window, at least 3.
 Defaults to None, which is 10 for "francis" (as in the paper) and 5 for "leuz".
@@ -3979,6 +4207,10 @@ start_date at least `window` + 1 years back.
 statements do not report it.
 - On quarterly data the flows are summed over the trailing twelve months and the years of
 the window are four quarters apart.
+- The windows cover the `window` years up to the period (N in the formulas), and the
+standard deviations are sample standard deviations (ddof=1).
+- Leuz, Nanda and Wysocki measure their earnings management per country over its
+companies; here the measures are per company over the years of the window.
 
 **As an example:**
 
@@ -5227,13 +5459,17 @@ Which returns:
 ## get_implied_cost_of_capital
 Calculate the implied cost of equity capital: the return on equity the share price implies, from the earnings analysts expect.
 
-It is the expected rate of return on equity at which the share price equals the value of the earnings, book value and dividends expected by analysts. Where the Cost of Equity of `get_weighted_average_cost_of_capital` is the return the Capital Asset Pricing Model (CAPM) requires from a beta and a market risk premium, this is the return the market price itself implies (ex-ante). The models differ in what they assume after the years analysts forecast, so the research literature reports several of them and their average (Hou, van Dijk and Zhang, 2012).
+The implied cost of capital is the expected rate of return on equity at which the share price equals the value of the earnings, book value and dividends that analysts expect. Where the cost of equity of the Capital Asset Pricing Model (CAPM) is the return required for a beta and a market risk premium, the implied cost of capital is the return the market price itself implies, an ex-ante estimate that does not rest on past returns. A higher rate means the market pays less for the same expected earnings. The models differ in what they assume after the years analysts forecast, so the research literature reports several of them and their average (Hou, van Dijk and Zhang, 2012). Every rate is a yearly rate, annually compounded.
 
-The formula for Easton's model is as follows:
+The Easton Model of Easton (2004) derives the cost of equity from the growth in the expected earnings from the first to the second forecast year relative to the share price, the idea behind the PEG ratio, and assumes that the abnormal growth in earnings stays constant after the second year. The MPEG rate, which Easton prefers, includes the expected dividends; the PEG rate leaves them out.
+
+The formula for the Easton Model starts from Easton's valuation equation, with $$\text{EPS}_{1}$$ and $$\text{EPS}_{2}$$ the consensus EPS estimates of the first and second fiscal year after the period, $$P_{0}$$ the share price at the end of the period, $$\text{DPS}_{1}$$ the dividends per share of the next year and r the cost of equity:
 
 $$
-r_{\text{PEG}} = \sqrt{\frac{\text{EPS}_{2} - \text{EPS}_{1}}{P_{0}}}
+P_{0} = \frac{\text{EPS}_{1}}{r} + \frac{\text{EPS}_{2} + r \cdot \text{DPS}_{1} - (1 + r) \cdot \text{EPS}_{1}}{r^{2}}
 $$
+
+Its positive root is the MPEG rate:
 
 $$
 r_{\text{MPEG}} = A + \sqrt{A^{2} + \frac{\text{EPS}_{2} - \text{EPS}_{1}}{P_{0}}}
@@ -5243,13 +5479,17 @@ $$
 \text{where}\;\; A = \frac{\text{DPS}_{1}}{2 \cdot P_{0}}
 $$
 
-The first line is the PEG rate, the second the MPEG rate. The MPEG rate is the positive root of Easton's valuation equation $$P_{0} = \text{EPS}_{1} / r + (\text{EPS}_{2} + r \cdot \text{DPS}_{1} - (1 + r) \cdot \text{EPS}_{1}) / r^{2}$$, which assumes the abnormal growth in earnings stays constant after the second year; the PEG rate leaves the dividends out ($$\text{DPS}_{1} = 0$$).
-
-The formula for the Gebhardt, Lee and Swaminathan model is as follows:
+Without the dividends ($$\text{DPS}_{1} = 0$$) the root is the PEG rate:
 
 $$
-P_{0} = B_{0} + \sum_{t=1}^{11} \frac{(\text{FROE}_{t} - r) \cdot B_{t-1}}{(1 + r)^{t}} + \frac{(\text{FROE}_{12} - r) \cdot B_{11}}{r \cdot (1 + r)^{11}}
+r_{\text{PEG}} = \sqrt{\frac{\text{EPS}_{2} - \text{EPS}_{1}}{P_{0}}}
 $$
+
+The rate rises with the expected growth in earnings per unit of price. There is no rate when the earnings are not expected to grow, and as it rests on two years of estimates alone, a revision of either moves it strongly.
+
+The Gebhardt-Lee-Swaminathan Model of Gebhardt, Lee and Swaminathan (2001) is a residual income model: the share price equals the book value plus the discounted earnings above the cost of equity on that book value. The return on equity follows the analysts for three years and then fades to a target return on equity by year twelve, as competition pulls profitability towards that of the industry, after which the residual income stays flat.
+
+The formula for the Gebhardt-Lee-Swaminathan Model forecasts the return on equity FROE_t of every year t up to twelve: the consensus EPS estimate $$\text{EPS}_{t}$$ over the book value per share B of the year before for the first three years, then a linear fade to the Target ROE:
 
 $$
 \text{FROE}_{t} = \frac{\text{EPS}_{t}}{B_{t-1}} \quad \text{if } t \leq 3
@@ -5259,17 +5499,23 @@ $$
 \text{FROE}_{t} = \text{FROE}_{3} + \frac{t - 3}{9} \cdot (\text{Target ROE} - \text{FROE}_{3}) \quad \text{if } t \geq 4
 $$
 
+The book value grows by the earnings retained, with the Payout Ratio the share of the earnings paid out in every forecast year:
+
 $$
 B_{t} = B_{t-1} + \text{FROE}_{t} \cdot B_{t-1} \cdot (1 - \text{Payout Ratio})
 $$
 
-FROE_t is the forecast return on equity of year t, up to year 12.
-
-The formula for the Claus and Thomas model is as follows:
+The cost of equity r is the rate at which the book value per share $$B_{0}$$ plus the discounted residual income equals the share price $$P_{0}$$ at the end of the period, with the residual income of year twelve as a perpetuity:
 
 $$
-P_{0} = B_{0} + \sum_{t=1}^{5} \frac{\text{AE}_{t}}{(1 + r)^{t}} + \frac{\text{AE}_{5} \cdot (1 + g)}{(r - g) \cdot (1 + r)^{5}}
+P_{0} = B_{0} + \sum_{t=1}^{11} \frac{(\text{FROE}_{t} - r) \cdot B_{t-1}}{(1 + r)^{t}} + \frac{(\text{FROE}_{12} - r) \cdot B_{11}}{r \cdot (1 + r)^{11}}
 $$
+
+Most of the value lies beyond the years analysts forecast, so the target return on equity drives the rate: a higher target gives a higher rate for the same price.
+
+The Claus-Thomas Model of Claus and Thomas (2001) is a residual income model over five years of forecasts, after which the abnormal earnings grow at the expected rate of inflation. Claus and Thomas used it to show that the equity premium implied by analysts' forecasts was as low as three percent, well below the historical excess return of equities.
+
+The formula for the Claus-Thomas Model starts from the abnormal earnings $$\text{AE}_{t}$$ of every forecast year t, the consensus EPS estimate $$\text{EPS}_{t}$$ less the cost of equity r on the book value per share B of the year before, with the book value growing by the earnings retained (the Payout Ratio is the share paid out):
 
 $$
 \text{AE}_{t} = \text{EPS}_{t} - r \cdot B_{t-1}
@@ -5279,11 +5525,33 @@ $$
 B_{t} = B_{t-1} + \text{EPS}_{t} \cdot (1 - \text{Payout Ratio})
 $$
 
+After year five the abnormal earnings grow at g, the expected inflation, which Claus and Thomas set at the risk free rate less three percentage points:
+
 $$
 g = \text{Risk Free Rate} - 0.03
 $$
 
-The formula for the Ohlson and Juettner-Nauroth model (as Gode and Mohanram, 2003, implement it) is as follows:
+The cost of equity r is the rate at which the book value per share $$B_{0}$$ plus the discounted abnormal earnings equals the share price $$P_{0}$$ at the end of the period:
+
+$$
+P_{0} = B_{0} + \sum_{t=1}^{5} \frac{\text{AE}_{t}}{(1 + r)^{t}} + \frac{\text{AE}_{5} \cdot (1 + g)}{(r - g) \cdot (1 + r)^{5}}
+$$
+
+It needs five years of estimates, so it is the model most often without a rate.
+
+The Ohlson-Juettner-Nauroth Model of Ohlson and Juettner-Nauroth (2005) values a share by its expected earnings and their abnormal growth, without book values: the growth from the first to the second forecast year decays towards a perpetual growth rate. Gode and Mohanram (2003) derived the closed form for the cost of equity used here.
+
+The formula for the Ohlson-Juettner-Nauroth Model starts from the short-term growth $$g_{2}$$ of the consensus EPS estimates from the first year $$\text{EPS}_{1}$$ to the second $$\text{EPS}_{2}$$, and the perpetual growth g, the expected inflation, which Gode and Mohanram set at the risk free rate less three percentage points:
+
+$$
+g_{2} = \frac{\text{EPS}_{2} - \text{EPS}_{1}}{\text{EPS}_{1}}
+$$
+
+$$
+g = \text{Risk Free Rate} - 0.03
+$$
+
+The cost of equity r follows from the next year's $$\text{EPS}_{1}$$ and dividends per share $$\text{DPS}_{1}$$ over the share price $$P_{0}$$ at the end of the period:
 
 $$
 r = A + \sqrt{A^{2} + \frac{\text{EPS}_{1}}{P_{0}} \cdot (g_{2} - g)}
@@ -5293,46 +5561,55 @@ $$
 \text{where}\;\; A = 0.5 \cdot \left(g + \frac{\text{DPS}_{1}}{P_{0}}\right)
 $$
 
-$$
-\text{where}\;\; g_{2} = \frac{\text{EPS}_{2} - \text{EPS}_{1}}{\text{EPS}_{1}}
-$$
+The rate rises with the short-term growth above the perpetual growth; like the Easton Model it rests on the estimates of two years, so a revision of either moves it.
 
-$$
-g = \text{Risk Free Rate} - 0.03
-$$
+The Gordon Growth Model, as Hou, van Dijk and Zhang (2012) apply it, takes the expected earnings yield of the next year as the cost of equity: with all earnings paid out and no growth, the dividend discount model of Gordon (1962) reduces to the next year's earnings over the price.
 
-The formula for the Gordon growth model (as Hou, van Dijk and Zhang, 2012, apply it) is as follows:
+The formula for the Gordon Growth Model divides the consensus EPS estimate of the next fiscal year $$\text{EPS}_{1}$$ by the share price $$P_{0}$$ at the end of the period:
 
 $$
 r = \frac{\text{EPS}_{1}}{P_{0}}
 $$
 
-The average is the mean of the five rates (Easton, Gebhardt-Lee-Swaminathan, Claus-Thomas, Ohlson-Juettner-Nauroth and Gordon) that are available for a period.
+It needs only one year of estimates, so it has a rate where the other models do not, but it leaves out growth, so for a company that invests at returns above its cost of equity it understates that cost.
 
-Where $$\text{EPS}_{t}$$ is the analyst consensus (average) EPS estimate of the t-th fiscal year after the period, $$P_{0}$$ the share price at the end of the period, $$B_{0}$$ the book value of common equity per share, $$\text{DPS}_{1}$$ the dividends per share of the next year, the Payout Ratio the share of the earnings paid out in every forecast year and g the perpetual growth rate (the expected inflation: the 10-year risk-free rate minus 3%, as Claus and Thomas, 2001, and Gode and Mohanram, 2003, set it). Every rate is a yearly rate, annually compounded.
+The Average Implied Cost of Capital is the mean of the rates of the five models, as Hou, van Dijk and Zhang (2012) report it, so that the errors in the assumptions of each model partly cancel out.
 
-The estimates are the analysts' consensus from FinancialModelingPrep, the same estimates as `get_forward_price_earnings_ratio` of the Ratios module uses, which requires an `api_key` and a Premium FMP subscription. They are fetched once per Toolkit instance. These are the current analyst estimates, also for past periods, so the result of every period, the example below included, changes as analysts revise their estimates.
+The formula for the Average Implied Cost of Capital takes the mean of the rates r of the Easton Model (the MPEG or the PEG rate), the Gebhardt-Lee-Swaminathan Model, the Claus-Thomas Model, the Ohlson-Juettner-Nauroth Model and the Gordon Growth Model:
 
-**Also known as:** implied cost of capital, ICC, PEG / MPEG cost of equity, Easton model, GLS, Claus-Thomas, Ohlson-Juettner, Gode-Mohanram, expected return from analyst forecasts.
+$$
+r_{\text{Average}} = \operatorname{mean}\left(r_{\text{Easton}}, r_{\text{GLS}}, r_{\text{CT}}, r_{\text{OJN}}, r_{\text{Gordon}}\right)
+$$
+
+A model without a rate for a period, because an estimate is missing or no rate solves its equation, is left out of the mean, so the averages of different periods can rest on different models.
+
+**Also known as:**
+
+- Easton Model: PEG cost of equity, MPEG cost of equity, Easton PEG model
+- Gebhardt-Lee-Swaminathan Model: GLS, GLS implied cost of capital
+- Claus-Thomas Model: CT model, Claus-Thomas implied cost of capital
+- Ohlson-Juettner-Nauroth Model: OJ model, Ohlson-Juettner, Gode-Mohanram, abnormal earnings growth model
+- Gordon Growth Model: forward earnings yield, Gordon implied cost of capital
+- Average Implied Cost of Capital: implied cost of capital, ICC, expected return from analyst forecasts
 
 **References:**
 
-- paper | Easton, P. D. (2004). PE Ratios, PEG Ratios, and Estimating the Implied Expected Rate of Return on Equity Capital. The Accounting Review, 79(1), 73-95.
-- paper | Gebhardt, W. R., Lee, C. M. C. and Swaminathan, B. (2001). Toward an Implied Cost of Capital. Journal of Accounting Research, 39(1), 135-176.
-- paper | Claus, J. and Thomas, J. (2001). Equity Premia as Low as Three Percent? Evidence from Analysts' Earnings Forecasts for Domestic and International Stock Markets. The Journal of Finance, 56(5), 1629-1666.
-- paper | Ohlson, J. A. and Juettner-Nauroth, B. E. (2005). Expected EPS and EPS Growth as Determinants of Value. Review of Accounting Studies, 10(2-3), 349-365.
-- paper | Gode, D. and Mohanram, P. (2003). Inferring the Cost of Capital Using the Ohlson-Juettner Model. Review of Accounting Studies, 8(4), 399-431.
-- paper | Gordon, M. J. (1962). The Investment, Financing, and Valuation of the Corporation. Irwin.
-- paper | Hou, K., van Dijk, M. A. and Zhang, Y. (2012). The Implied Cost of Capital: A New Approach. Journal of Accounting and Economics, 53(3), 504-526.
+- paper | Easton Model: Easton, P. D. (2004). PE Ratios, PEG Ratios, and Estimating the Implied Expected Rate of Return on Equity Capital. The Accounting Review, 79(1), 73-95.
+- paper | Gebhardt-Lee-Swaminathan Model: Gebhardt, W. R., Lee, C. M. C. and Swaminathan, B. (2001). Toward an Implied Cost of Capital. Journal of Accounting Research, 39(1), 135-176.
+- paper | Claus-Thomas Model: Claus, J. and Thomas, J. (2001). Equity Premia as Low as Three Percent? Evidence from Analysts' Earnings Forecasts for Domestic and International Stock Markets. The Journal of Finance, 56(5), 1629-1666.
+- paper | Ohlson-Juettner-Nauroth Model: Ohlson, J. A. and Juettner-Nauroth, B. E. (2005). Expected EPS and EPS Growth as Determinants of Value. Review of Accounting Studies, 10(2-3), 349-365.
+- paper | Ohlson-Juettner-Nauroth Model: Gode, D. and Mohanram, P. (2003). Inferring the Cost of Capital Using the Ohlson-Juettner Model. Review of Accounting Studies, 8(4), 399-431.
+- paper | Gordon Growth Model: Gordon, M. J. (1962). The Investment, Financing, and Valuation of the Corporation. Irwin.
+- paper | Gordon Growth Model, Average Implied Cost of Capital: Hou, K., van Dijk, M. A. and Zhang, Y. (2012). The Implied Cost of Capital: A New Approach. Journal of Accounting and Economics, 53(3), 504-526.
 
 **Args:**
 
-- <u>method (str, optional):</u> The model whose implied rate to return. Options are:
-"easton" (Easton's PEG or MPEG rate), "gebhardt_lee_swaminathan" (Gebhardt,
-Lee and Swaminathan's residual income model), "claus_thomas" (Claus and
-Thomas' abnormal earnings model), "ohlson_juettner_nauroth" (Ohlson and
-Juettner-Nauroth's abnormal earnings growth model), "gordon" (the Gordon growth
-model), "average" (the mean of the five). Defaults to "easton".
+- <u>method (str, optional):</u> The model whose implied rate to return. Options are: "easton" (Easton
+Model, the PEG or MPEG rate), "gebhardt_lee_swaminathan" (Gebhardt-Lee-Swaminathan Model, a
+residual income model), "claus_thomas" (Claus-Thomas Model, an abnormal earnings model),
+"ohlson_juettner_nauroth" (Ohlson-Juettner-Nauroth Model, an abnormal earnings growth model),
+"gordon" (Gordon Growth Model, the earnings yield of the next year), "average" (Average Implied
+Cost of Capital, the mean of the five). Defaults to "easton".
 - <u>modified (bool, optional):</u> Whether Easton's rate is the MPEG rate, which includes the
 dividends and is the version Easton prefers, instead of the PEG rate; it applies
 to Easton's model and to the average. Defaults to True.
@@ -5404,6 +5681,13 @@ period is NaN, and with an earlier end date the result is empty.
 only the latest periods have a rate, and the models needing three or five years rarely do.
 - Without daily data from a year before the start date, the dividends of the first periods
 cover less than a year, which is logged.
+- The estimates are the analysts' consensus from FinancialModelingPrep, the same estimates
+as `get_forward_price_earnings_ratio` of the Ratios module uses, which requires an
+`api_key` and a Premium FMP subscription. They are fetched once per Toolkit instance.
+These are the current analyst estimates, also for past periods, so the result of every
+period, the example below included, changes as analysts revise their estimates.
+- The Cost of Equity of `get_weighted_average_cost_of_capital` is the CAPM counterpart of
+these rates.
 
 **As an example:**
 
@@ -5820,9 +6104,11 @@ Which returns:
 ## get_economic_value_added
 Economic Value Added (EVA) shows the value a company creates above the return its capital providers require.
 
-It captures whether a company is generating returns above its true cost of capital, which distinguishes it from purely accounting-based measures such as Net Income.
+Accounting profit charges the cost of debt against the earnings but not the cost of equity, so a company can report a profit while earning less than its shareholders could earn elsewhere at the same risk. Economic profit charges the cost of all the capital, which shows whether a company earns more on its capital than that capital costs. Stewart (1991) made it operational as Economic Value Added, with adjustments to the accounts, as a measure of performance and a basis for management compensation.
 
-The formula is as follows:
+The Economic Value Added (EVA) is the operating profit after tax less a charge for the capital invested to earn it, at the weighted average cost of capital. It is mostly used to compare value creation across business units or companies and over time.
+
+The formula for the Economic Value Added starts from the net operating profit after tax (NOPAT), the earnings before interest and taxes (EBIT) after tax at the Corporate Tax Rate, and the Invested Capital, the equity plus the debt that finance the business:
 
 $$
 \text{NOPAT} = \text{EBIT} \cdot (1 - \text{Corporate Tax Rate})
@@ -5832,6 +6118,8 @@ $$
 \text{Invested Capital} = \text{Total Equity} + \text{Total Debt}
 $$
 
+It compares the return on that capital with its cost, the Weighted Average Cost of Capital (WACC); the difference is the EVA Spread:
+
 $$
 \text{Return on Invested Capital} = \frac{\text{NOPAT}}{\text{Invested Capital}}
 $$
@@ -5840,27 +6128,40 @@ $$
 \text{EVA Spread} = \text{Return on Invested Capital} - \text{Weighted Average Cost of Capital}
 $$
 
+The Economic Value Added charges the cost of the capital against the NOPAT, which equals the EVA Spread times the Invested Capital:
+
 $$
 \text{EVA} = \text{NOPAT} - \text{Weighted Average Cost of Capital} \cdot \text{Invested Capital}
 $$
 
-EVA is mostly used to compare value creation across business units or companies and over time, and as a basis for management compensation. It equals EVA Spread * Invested Capital, that is (Return on Invested Capital - WACC) * Invested Capital, so a company with a high return on capital but a small capital base can create less EVA than a larger, less profitable one.
+A positive Economic Value Added means the company earns more than its capital costs and creates value for its capital providers; a negative one means it destroys value even when it reports a profit. As the EVA is the spread times the capital, a company with a high return on a small capital base can create less EVA than a larger, less profitable one; the EVA Spread compares value creation between companies of different sizes.
 
-The EVA Spread, the return on capital above its cost (Stewart, 1991), compares value creation between companies of different sizes.
+The Economic Value Added Momentum (EVA Momentum) of Stewart (2009) is the change in the Economic Value Added over a year as a share of the revenue of the year before. It rises only when the company creates more value than a year earlier, through margins, capital efficiency or profitable growth, and compares companies of every size because the revenue, unlike the invested capital, is rarely tiny or negative.
 
-EVA Momentum (Stewart, 2009) is the change in the EVA over a year as a share of the revenue of the year before. It rises only when the company creates more value than a year earlier, through margins, capital efficiency or profitable growth, and compares companies of every size because the revenue, unlike the invested capital, is rarely tiny or negative. With t - 1 the same period a year earlier, the formula for EVA Momentum is as follows:
+The formula for the Economic Value Added Momentum starts from the Economic Value Added of the period: the net operating profit after tax (NOPAT, the EBIT after tax) less the Weighted Average Cost of Capital times the Invested Capital (the equity plus the debt):
+
+$$
+\text{EVA} = \text{NOPAT} - \text{Weighted Average Cost of Capital} \cdot \text{Invested Capital}
+$$
+
+It divides the change in the EVA over a year, with t-1 the same period a year earlier, by the revenue of that earlier period:
 
 $$
 \text{EVA Momentum} = \frac{\text{EVA}_{t} - \text{EVA}_{t-1}}{\text{Revenue}_{t-1}}
 $$
 
-**Also known as:** EVA, economic profit, EVA spread, economic spread, ROIC minus WACC, EVA momentum.
+A positive EVA Momentum means growing economic profit, and Stewart presented it as the one ratio a company should maximize, since raising it requires creating more value rather than only being large. A company whose EVA is negative but less negative than a year earlier also has a positive EVA Momentum.
+
+**Also known as:**
+
+- Economic Value Added: EVA, economic profit, EVA spread, economic spread, ROIC minus WACC
+- Economic Value Added Momentum: EVA Momentum
 
 **References:**
 
-- paper | Stewart, G. B. (1991). "The Quest for Value." HarperBusiness.
-- paper | Stern, J. M., Stewart, G. B. and Chew, D. H. (1995). "The EVA Financial Management System." Journal of Applied Corporate Finance, 8(2), 32-46.
-- paper | Stewart, G. B. (2009). "EVA Momentum: The One Ratio That Tells the Whole Story." Journal of Applied Corporate Finance, 21(2), 74-86.
+- paper | Economic Value Added: Stewart, G. B. (1991). "The Quest for Value." HarperBusiness.
+- paper | Economic Value Added: Stern, J. M., Stewart, G. B. and Chew, D. H. (1995). "The EVA Financial Management System." Journal of Applied Corporate Finance, 8(2), 32-46.
+- paper | Economic Value Added Momentum: Stewart, G. B. (2009). "EVA Momentum: The One Ratio That Tells the Whole Story." Journal of Applied Corporate Finance, 21(2), 74-86.
 
 **Args:**
 
@@ -5880,9 +6181,9 @@ it NaN. Defaults to None.
 uses. Defaults to None, which takes the equity risk premium of each company's country
 (Damodaran's Total Equity Risk Premium, see get_market_risk_premium) and, where that is
 not available, the benchmark's average return above the risk-free rate over the data.
-- <u>method (str, optional):</u> The measures to show. Options are: "standard" (the EVA and its
-components), "momentum" (also the Revenue of a year earlier and the EVA Momentum).
-Defaults to "standard".
+- <u>method (str, optional):</u> The measures to show. Options are: "standard" (Economic Value Added, the
+EVA and its components), "momentum" (Economic Value Added Momentum, also the Revenue of a year
+earlier and the EVA Momentum). Defaults to "standard".
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
 "sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
 "yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
@@ -6601,54 +6902,83 @@ Which returns:
 ## get_unlevered_beta
 Calculate the unlevered (asset) beta: the beta each company's shares would have without debt, its business risk apart from its financial leverage, with the formula of Hamada (1972), Harris and Pringle (1985) or Miles and Ezzell (1985).
 
-Unlevered betas can be compared across companies with different amounts of debt, averaged over an industry and relevered at a company's own leverage (Damodaran's bottom-up beta, see `wacc_model.get_relevered_beta`).
+The beta of a company's shares measures the risk of its business and the risk its debt adds on top: the more debt, the more the shareholders' returns swing with those of the business. Removing the effect of the debt gives the unlevered or asset beta, the business risk alone, which can be compared across companies with different amounts of debt, averaged over an industry and relevered at a company's own leverage (Damodaran's bottom-up beta). The formulas differ in what they assume about the debt policy, and with it about the risk of the tax shields the debt brings (Fernandez, 2004). All of them can take a debt beta, the beta of the debt itself, which is close to zero for investment grade debt; a debt beta above zero suits companies whose debt trades well below investment grade, as its holders then share the business risk.
 
-The Levered Beta is the regression beta of the shares against the benchmark over the period. With the default method (Hamada) and debt beta (0), the formula is as follows:
+The Hamada Unlevered Beta assumes a fixed amount of debt, whose tax shields are as risky as the debt itself. Hamada (1972) combined the capital structure theory of Modigliani and Miller with the Capital Asset Pricing Model to separate the business risk from the financial risk in the beta of the shares.
+
+The formula for the Hamada Unlevered Beta starts from the Debt to Equity, the Total Debt over the market value of the equity:
 
 $$
 \text{Debt to Equity} = \frac{\text{Total Debt}}{\text{Market Value of Equity}}
 $$
 
-$$
-\text{Unlevered Beta} = \frac{\text{Levered Beta}}{1 + (1 - \text{Tax Rate}) \cdot \text{Debt to Equity}}
-$$
-
-The methods differ in what they assume about the debt policy, and with it the risk of the tax shields (Fernandez, 2004). Hamada's holds for a fixed amount of debt. A company that keeps its debt at a target share of its value, as most valuations assume, has tax shields as risky as its assets, which Harris and Pringle's formula gives, and when it rebalances once a year, Miles and Ezzell's. The formula of each method, with a debt beta $$\beta_{D}$$ (0 by default) and D / E the Debt to Equity, is as follows:
+It removes the leverage from the Levered Beta, the regression beta of the shares against the benchmark, with the Tax Rate shielding part of the debt and $$\beta_{D}$$ the debt beta:
 
 $$
-\text{Hamada} = \frac{\text{Levered Beta} + \frac{\beta_{D} \cdot (1 - \text{Tax Rate}) \cdot D}{E}}{1 + \frac{(1 - \text{Tax Rate}) \cdot D}{E}}
+\text{Unlevered Beta} = \frac{\text{Levered Beta} + \beta_{D} \cdot (1 - \text{Tax Rate}) \cdot \text{Debt to Equity}}{1 + (1 - \text{Tax Rate}) \cdot \text{Debt to Equity}}
 $$
 
-$$
-\text{Harris Pringle} = \frac{\text{Levered Beta} + \frac{\beta_{D} \cdot D}{E}}{1 + \frac{D}{E}}
-$$
+With a debt beta of zero this is the familiar Unlevered Beta = Levered Beta / (1 + (1 - Tax Rate) * Debt to Equity). Of the three formulas it gives the highest unlevered beta for the same leverage (with a debt beta below the Levered Beta), as it counts the debt net of its tax shield.
+
+The Harris-Pringle Unlevered Beta assumes that the company keeps its debt at a fixed share of its value, as most valuations do, so that the debt and its tax shields rise and fall with the value of the business and the tax shields are as risky as the assets (Harris and Pringle, 1985). The tax rate then drops out.
+
+The formula for the Harris-Pringle Unlevered Beta starts from the Debt to Equity, the Total Debt over the market value of the equity:
 
 $$
-\text{Miles Ezzell} = \frac{\text{Levered Beta} + \frac{\beta_{D} \cdot x \cdot D}{E}}{1 + \frac{x \cdot D}{E}}
+\text{Debt to Equity} = \frac{\text{Total Debt}}{\text{Market Value of Equity}}
 $$
 
+It removes the leverage from the Levered Beta, the regression beta of the shares against the benchmark, with $$\beta_{D}$$ the debt beta:
+
 $$
-\text{where}\;\; x = 1 - \frac{\text{Tax Rate} \cdot \text{Cost of Debt}}{1 + \text{Cost of Debt}}
+\text{Unlevered Beta} = \frac{\text{Levered Beta} + \beta_{D} \cdot \text{Debt to Equity}}{1 + \text{Debt to Equity}}
 $$
 
-Harris-Pringle with $$\beta_{D} = 0$$ is Fernandez's "practitioners'" formula. A debt beta above zero suits companies whose debt trades well below investment grade, as its holders then share the business risk.
+With a debt beta of zero this is the "practitioners'" formula of Fernandez (2004). Of the three formulas it gives the lowest unlevered beta for the same leverage.
 
-**Also known as:** asset beta, unlevered beta, Hamada equation, business risk beta, Harris-Pringle beta, Miles-Ezzell beta, practitioners' beta, Fernandez beta.
+The Miles-Ezzell Unlevered Beta assumes that the company rebalances its debt to a target share of its value once a year: the tax shield of the coming year is known and as risky as the debt, those of later years as risky as the assets (Miles and Ezzell, 1980, 1985).
+
+The formula for the Miles-Ezzell Unlevered Beta starts from the Debt to Equity, the Total Debt over the market value of the equity:
+
+$$
+\text{Debt to Equity} = \frac{\text{Total Debt}}{\text{Market Value of Equity}}
+$$
+
+The tax shield of the coming year enters through x, with the Tax Rate and the Cost of Debt:
+
+$$
+x = 1 - \frac{\text{Tax Rate} \cdot \text{Cost of Debt}}{1 + \text{Cost of Debt}}
+$$
+
+It removes the leverage from the Levered Beta, the regression beta of the shares against the benchmark, with $$\beta_{D}$$ the debt beta:
+
+$$
+\text{Unlevered Beta} = \frac{\text{Levered Beta} + \beta_{D} \cdot x \cdot \text{Debt to Equity}}{1 + x \cdot \text{Debt to Equity}}
+$$
+
+As x lies just below 1, the Miles-Ezzell Unlevered Beta lies between the other two and close to the Harris-Pringle Unlevered Beta.
+
+**Also known as:**
+
+- Hamada Unlevered Beta: Hamada equation, asset beta, unlevered beta, business risk beta
+- Harris-Pringle Unlevered Beta: Harris-Pringle beta, practitioners' beta, Fernandez beta
+- Miles-Ezzell Unlevered Beta: Miles-Ezzell beta
 
 **References:**
 
-- paper | Hamada, R. S. (1972). "The Effect of the Firm's Capital Structure on the Systematic Risk of Common Stocks." The Journal of Finance, 27(2), 435-452.
-- paper | Damodaran, A. (2012). "Investment Valuation." Wiley, 3rd edition, chapter 8.
-- paper | Harris, R. S. and Pringle, J. J. (1985). "Risk-Adjusted Discount Rates: Extensions from the Average-Risk Case." Journal of Financial Research, 8(3), 237-244.
-- paper | Miles, J. A. and Ezzell, J. R. (1985). "Reformulating Tax Shield Valuation: A Note." The Journal of Finance, 40(5), 1485-1492.
-- paper | Fernandez, P. (2004). "The Value of Tax Shields Is NOT Equal to the Present Value of Tax Shields." Journal of Financial Economics, 73(1), 145-165.
+- paper | Hamada Unlevered Beta: Hamada, R. S. (1972). "The Effect of the Firm's Capital Structure on the Systematic Risk of Common Stocks." The Journal of Finance, 27(2), 435-452.
+- paper | Hamada Unlevered Beta: Damodaran, A. (2012). "Investment Valuation." Wiley, 3rd edition, chapter 8.
+- paper | Harris-Pringle Unlevered Beta: Harris, R. S. and Pringle, J. J. (1985). "Risk-Adjusted Discount Rates: Extensions from the Average-Risk Case." Journal of Financial Research, 8(3), 237-244.
+- paper | Miles-Ezzell Unlevered Beta: Miles, J. A. and Ezzell, J. R. (1980). "The Weighted Average Cost of Capital, Perfect Capital Markets, and Project Life: A Clarification." Journal of Financial and Quantitative Analysis, 15(3), 719-730.
+- paper | Miles-Ezzell Unlevered Beta: Miles, J. A. and Ezzell, J. R. (1985). "Reformulating Tax Shield Valuation: A Note." The Journal of Finance, 40(5), 1485-1492.
+- paper | Hamada Unlevered Beta, Harris-Pringle Unlevered Beta, Miles-Ezzell Unlevered Beta: Fernandez, P. (2004). "The Value of Tax Shields Is NOT Equal to the Present Value of Tax Shields." Journal of Financial Economics, 73(1), 145-165.
 
 **Args:**
 
-- <u>method (str, optional):</u> The unlevering formula. Options are: "hamada" (a fixed amount
-of debt), "harris_pringle" (debt at a fixed share of the value), "miles_ezzell" (debt
-rebalanced yearly, with the Cost of Debt of `get_weighted_average_cost_of_capital`).
-Defaults to "hamada".
+- <u>method (str, optional):</u> The unlevering formula. Options are: "hamada" (Hamada Unlevered Beta, a
+fixed amount of debt), "harris_pringle" (Harris-Pringle Unlevered Beta, debt at a fixed share of
+the value), "miles_ezzell" (Miles-Ezzell Unlevered Beta, debt rebalanced yearly, with the Cost of
+Debt of `get_weighted_average_cost_of_capital`). Defaults to "hamada".
 - <u>debt_beta (float, optional):</u> The beta of the debt. Defaults to 0, debt without market
 risk.
 - <u>rounding (int, optional):</u> The number of decimals to round the results to. Defaults to None.
@@ -7647,35 +7977,37 @@ Which returns:
 ## get_gordon_growth_model
 The Gordon Growth Model shows the intrinsic value of a stock from its expected future dividends.
 
-It is also known as the Dividend Discount Model (DDM) with Constant Growth. The model assumes that dividends will grow at a constant rate indefinitely.
+A share is worth the present value of the cash it pays its owners. When the dividends grow at a constant rate forever, that infinite sum of discounted dividends has a closed form: next year's dividend divided by the required rate of return minus the growth rate. Investors use it to compare the intrinsic value of a stock with its market price: an intrinsic value above the price may indicate that the stock is undervalued. The value reacts strongly to both rates when they lie close together, so it suits mature companies whose payouts grow steadily, and is best used together with other valuation methods.
 
-The formula is as follows:
+The Gordon Growth Model, the dividend discount model with constant growth, values a share by its dividends alone. It is named after Gordon (1959), who used it to study how dividends and earnings drive share prices.
+
+The formula for the Gordon Growth Model discounts next year's dividend, this year's Dividends Per Share grown once at the Growth Rate, at the Rate of Return (the return investors require) minus the Growth Rate (the rate at which the dividends grow forever):
 
 $$
 \text{Intrinsic Value} = \frac{\text{Dividends Per Share} \cdot (1 + \text{Growth Rate})}{\text{Rate of Return} - \text{Growth Rate}}
 $$
 
-The formula essentially discounts the future expected dividends to their present value, taking into account the required rate of return and the growth rate. The numerator represents the expected dividend in the next period. The denominator represents the required rate of return minus the growth rate.
+The assumption of constant dividend growth is often unrealistic: dividends may fluctuate or be suspended, and a company that pays no dividend has no value in the model, so other models suit companies whose dividends are irregular or absent.
 
-Investors often use the Gordon Growth Model to compare the intrinsic value of a stock with its current market price. If the intrinsic value is higher than the market price, some investors may interpret it as an indication that the stock is undervalued.
+The Total Payout Model values the dividends plus the net buybacks per share, Damodaran's augmented dividends, as many companies return much of their cash through buybacks instead of dividends.
 
-It's important to note that the Gordon Growth Model is based on several assumptions, including the assumption of constant growth in dividends. It is most applicable to mature companies with stable and predictable dividend growth. If a company's dividend growth is expected to fluctuate or if it does not pay dividends, alternative valuation models may be more appropriate.
-
-The assumption of constant growth of dividends is often unrealistic. In reality, dividends may fluctuate or even be suspended. Therefore, the Gordon Growth Model should be used with caution and in conjunction with other valuation methods.
-
-The Rate of Return must exceed the growth rate; periods where it doesn't are left out with a warning. Within 2 percentage points of it the value is calculated with a warning, as a tenth of a percentage point on either rate then moves it by about 5%.
-
-Companies return much of their cash through buybacks instead of dividends, so the total payout model values the dividends plus the net buybacks per share (Damodaran's augmented dividends). The cash flow statement reports the Common Stock Purchased as a negative amount, hence its size. The formula for the total payout model is as follows:
+The formula for the Total Payout Model first adds to the Dividends Per Share the shares bought back (Common Stock Purchased) less the shares issued (Common Stock Issued), per diluted weighted average share:
 
 $$
 \text{Total Payout per Share} = \text{Dividends Per Share} + \frac{\left\lvert \text{Common Stock Purchased}\right\rvert - \text{Common Stock Issued}}{\text{Weighted Average Shares Diluted}}
 $$
 
+It then discounts next year's payout, this year's grown once at the Growth Rate, at the Rate of Return (the return investors require) minus the Growth Rate (the rate at which the payout grows forever):
+
 $$
 \text{Intrinsic Value} = \frac{\text{Total Payout per Share} \cdot (1 + \text{Growth Rate})}{\text{Rate of Return} - \text{Growth Rate}}
 $$
 
-Walter's model values the dividend and the retained earnings apart, with the retained earnings earning the company's return on equity (r) forever. Retaining earnings adds value when r exceeds the rate of return (k) and destroys it when r is below k. The formula for Walter's model is as follows:
+Buybacks vary more from year to year than dividends, so the value moves more with the year it starts from, and a year of net share issuance lowers the payout, which can turn negative.
+
+The Walter Model values the dividend and the retained earnings apart, with the retained earnings earning the company's return on equity forever (Walter, 1956). It has no growth rate: the growth comes from the earnings that are retained and what they earn.
+
+The formula for the Walter Model adds to the Dividends Per Share the retained earnings per share (the EPS less the Dividends Per Share) scaled by the ratio of the return on equity r to the rate of return k, and capitalizes the sum at k:
 
 $$
 \text{Intrinsic Value} = \frac{\text{Dividends Per Share} + \left(\frac{r}{k}\right) \cdot (\text{EPS} - \text{Dividends Per Share})}{k}
@@ -7685,14 +8017,20 @@ $$
 r = \frac{\text{Net Income}}{\text{Total Equity}}
 $$
 
-**Also known as:** Gordon Growth Model, DDM, dividend discount model, GGM, total payout model, augmented dividend discount model, Walter's model, Walter dividend model.
+Retaining earnings adds value when r exceeds k and destroys it when r is below k; when the two are equal the payout does not matter. With a return on equity far above the rate of return the value runs to many times the share price, so the model suits companies whose return on equity is close to the rate of return.
+
+**Also known as:**
+
+- Gordon Growth Model: GGM, dividend discount model, DDM, constant growth dividend discount model
+- Total Payout Model: total payout, augmented dividend discount model, augmented dividends
+- Walter Model: Walter's model, Walter dividend model
 
 **References:**
 
-- paper | Gordon, M. J. (1959). "Dividends, Earnings, and Stock Prices." The Review of Economics and Statistics, 41(2), 99-105.
-- paper | Walter, J. E. (1956). "Dividend Policies and Common Stock Prices." The Journal of Finance, 11(1), 29-41.
-- paper | Damodaran, A. (2012). "Investment Valuation." Wiley, 3rd edition, chapter 13.
-- paper | Hurley, W. J. and Johnson, L. D. (1994). "A Realistic Dividend Valuation Model." Financial Analysts Journal, 50(4), 50-54.
+- paper | Gordon Growth Model, Total Payout Model: Gordon, M. J. (1959). "Dividends, Earnings, and Stock Prices." The Review of Economics and Statistics, 41(2), 99-105.
+- paper | Walter Model: Walter, J. E. (1956). "Dividend Policies and Common Stock Prices." The Journal of Finance, 11(1), 29-41.
+- paper | Total Payout Model: Damodaran, A. (2012). "Investment Valuation." Wiley, 3rd edition, chapter 13.
+- paper | Gordon Growth Model: Hurley, W. J. and Johnson, L. D. (1994). "A Realistic Dividend Valuation Model." Financial Analysts Journal, 50(4), 50-54.
 
 **Args:**
 
@@ -7707,10 +8045,10 @@ the company's Dividends per Share up to the period valued, kept within 0 and the
 long-run growth rate of 2.5% (2.5% where it has none).
 - <u>project_periods (int, optional):</u> The number of years to project the intrinsic value for, beyond the
 last complete period. Defaults to 5.
-- <u>method (str, optional):</u> What is discounted. Options are: "dividends" (the Dividends per Share),
-"total_payout" (the dividends plus the net buybacks per share), "walter" (Walter's model of
-the dividends and retained earnings, which has no growth rate and no projections). Defaults
-to "dividends".
+- <u>method (str, optional):</u> What is discounted. Options are: "dividends" (Gordon Growth Model, the
+Dividends per Share), "total_payout" (Total Payout Model, the dividends plus the net buybacks per
+share), "walter" (Walter Model, the dividends and retained earnings, with no growth rate and no
+projections). Defaults to "dividends".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
 - <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied to the result in order,
@@ -7750,6 +8088,11 @@ equity, the value runs to many times the share price; the model suits companies 
 equity is close to the rate of return.
 - Hurley and Johnson's (1994) geometric model, in which the dividend grows by g with probability p
 and stays flat otherwise, is the Gordon Growth Model at the growth rate p * g.
+- The Rate of Return must exceed the growth rate; periods where it doesn't are left out with a
+warning. Within 2 percentage points of it the value is calculated with a warning, as a tenth of a
+percentage point on either rate then moves it by about 5%.
+- The cash flow statement reports the Common Stock Purchased as a negative amount, hence its absolute
+value in the total payout.
 
 **As an example:**
 

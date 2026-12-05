@@ -1,0 +1,1 @@
+{"charts":{"get_beta--blume":{"title":"Blume Adjusted Beta","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"NVDA","data":[1.6989,1.8048,1.6837,2.1113,1.5849]},{"name":"TSLA","data":[1.6395,1.496,1.8359,1.9243,1.827]},{"name":"JPM","data":[0.8912,0.9206,0.9144,0.8664,0.9652]},{"name":"1","data":[1,1,1,1,1],"reference":true}],"format":"ratio"}}}

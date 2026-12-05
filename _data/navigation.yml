@@ -516,6 +516,12 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_operating_ratio
       - title: Research and Development Ratio
         url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio
+      - title: "Research and Development to Market Cap"
+        url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio--market-cap
+      - title: "Research and Development Capital to Assets"
+        url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio--capital-to-assets
+      - title: "Research and Development Surprise"
+        url: /projects/financetoolkit/docs/ratios#get_research_and_development_ratio--surprise
       - title: Selling and Marketing Ratio
         url: /projects/financetoolkit/docs/ratios#get_selling_and_marketing_ratio
       - title: General and Administrative Ratio
@@ -538,12 +544,20 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_abnormal_capital_investment
       - title: "Investment to Assets"
         url: /projects/financetoolkit/docs/ratios#get_investment_to_assets
+      - title: "Inventory Investment"
+        url: /projects/financetoolkit/docs/ratios#get_investment_to_assets--inventory
       - title: "Capital Allocation"
         url: /projects/financetoolkit/docs/ratios#get_capital_allocation
       - title: "Operating Leverage"
         url: /projects/financetoolkit/docs/ratios#get_operating_leverage
       - title: "Fixed Asset Age"
         url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age
+      - title: "Average Age of Fixed Assets"
+        url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age--average-age
+      - title: "Useful Life of Fixed Assets"
+        url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age--useful-life
+      - title: "Remaining Life of Fixed Assets"
+        url: /projects/financetoolkit/docs/ratios#get_fixed_asset_age--remaining-life
       - title: "Net Long-Term Asset Turnover"
         url: /projects/financetoolkit/docs/ratios#get_net_long_term_asset_turnover
       - title: "Fundamental Signals"
@@ -578,8 +592,10 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_defensive_interval_ratio
       - title: "Cash to Assets Ratio"
         url: /projects/financetoolkit/docs/ratios#get_cash_to_assets_ratio
-      - title: "Asset Liquidity"
+      - title: "Asset Tangibility"
         url: /projects/financetoolkit/docs/ratios#get_asset_liquidity
+      - title: "Asset Liquidity"
+        url: /projects/financetoolkit/docs/ratios#get_asset_liquidity--book
   - title: Profitability Ratios
     children:
       - title: All Profitability Ratios
@@ -628,6 +644,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_gross_profitability
       - title: Operating Profitability
         url: /projects/financetoolkit/docs/ratios#get_operating_profitability
+      - title: "Ball Operating Profitability"
+        url: /projects/financetoolkit/docs/ratios#get_operating_profitability--ball
       - title: Cash-Based Operating Profitability
         url: /projects/financetoolkit/docs/ratios#get_cash_based_operating_profitability
       - title: Cash Return on Invested Capital (CROIC)
@@ -750,6 +768,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_weighted_dividend_yield
       - title: "Dividend Growth"
         url: /projects/financetoolkit/docs/ratios#get_dividend_growth
+      - title: "Dividend Streak"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_growth--streak
       - title: Price to Cash Flow Ratio (P/CF)
         url: /projects/financetoolkit/docs/ratios#get_price_to_cash_flow_ratio
       - title: Price to Free Cash Flow Ratio (P/FCF)
@@ -770,6 +790,8 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_earnings_yield
       - title: Dividend Payout Ratio
         url: /projects/financetoolkit/docs/ratios#get_dividend_payout_ratio
+      - title: "Total Payout Ratio"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_payout_ratio--total
       - title: Tangible Asset Value
         url: /projects/financetoolkit/docs/ratios#get_tangible_asset_value
       - title: Net Current Asset Value
@@ -800,16 +822,34 @@ financetoolkit-docs-ratios:
         url: /projects/financetoolkit/docs/ratios#get_composite_debt_issuance
       - title: Net External Financing
         url: /projects/financetoolkit/docs/ratios#get_net_external_financing
+      - title: "Net Equity Financing"
+        url: /projects/financetoolkit/docs/ratios#get_net_external_financing--equity
+      - title: "Net Debt Financing"
+        url: /projects/financetoolkit/docs/ratios#get_net_external_financing--debt
       - title: "Cash Productivity"
         url: /projects/financetoolkit/docs/ratios#get_cash_productivity
       - title: "Enterprise Book to Price"
         url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price
+      - title: "Leverage Component of Book-to-Price"
+        url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price--leverage-component
+      - title: "Net Debt to Price"
+        url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price--net-debt-to-price
+      - title: "Assets to Market"
+        url: /projects/financetoolkit/docs/ratios#get_enterprise_book_to_price--assets-to-market
       - title: "Revenue Growth Rank"
         url: /projects/financetoolkit/docs/ratios#get_revenue_growth_rank
       - title: "Firm Age"
         url: /projects/financetoolkit/docs/ratios#get_firm_age
+      - title: "Recent IPO Indicator"
+        url: /projects/financetoolkit/docs/ratios#get_firm_age--recent-ipo
       - title: "Dividend Events"
         url: /projects/financetoolkit/docs/ratios#get_dividend_events
+      - title: "Expected Dividend Month"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_events--expected-month
+      - title: "Dividend Omission"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_events--omission
+      - title: "Expected Dividend Yield"
+        url: /projects/financetoolkit/docs/ratios#get_dividend_events--expected-yield
       - title: Cyclically Adjusted P/E Ratio (CAPE)
         url: /projects/financetoolkit/docs/ratios#get_cyclically_adjusted_price_to_earnings_ratio
       - title: Dividend-Adjusted PEG Ratio (PEGY)
@@ -869,18 +909,32 @@ financetoolkit-docs-models:
     children:
       - title: DuPont Analysis
         url:  /projects/financetoolkit/docs/models#get_dupont_analysis
+      - title: "Extended DuPont Analysis"
+        url: /projects/financetoolkit/docs/models#get_dupont_analysis--extended
       - title: Enterprise Value Breakdown
         url:  /projects/financetoolkit/docs/models#get_enterprise_value_breakdown
       - title: Weighted Average Cost of Capital (WACC)
         url:  /projects/financetoolkit/docs/models#get_weighted_average_cost_of_capital
       - title: Economic Value Added (EVA)
         url:  /projects/financetoolkit/docs/models#get_economic_value_added
+      - title: "Economic Value Added Momentum"
+        url: /projects/financetoolkit/docs/models#get_economic_value_added--momentum
       - title: Intrinsic Valuation
         url:  /projects/financetoolkit/docs/models#get_intrinsic_valuation
       - title: Gordon Growth Model (GGM)
         url:  /projects/financetoolkit/docs/models#get_gordon_growth_model
+      - title: "Total Payout Model"
+        url: /projects/financetoolkit/docs/models#get_gordon_growth_model--total-payout
+      - title: "Walter Model"
+        url: /projects/financetoolkit/docs/models#get_gordon_growth_model--walter
       - title: Altman Z-Score
         url:  /projects/financetoolkit/docs/models#get_altman_z_score
+      - title: "Altman Z'-Score (Private Firms)"
+        url: /projects/financetoolkit/docs/models#get_altman_z_score--private
+      - title: "Altman Z''-Score (Non-Manufacturers)"
+        url: /projects/financetoolkit/docs/models#get_altman_z_score--non-manufacturing
+      - title: "Altman Emerging Market Score"
+        url: /projects/financetoolkit/docs/models#get_altman_z_score--emerging
       - title: Taffler Z-Score
         url: /projects/financetoolkit/docs/models#get_taffler_z_score
       - title: Campbell-Hilscher-Szilagyi Score
@@ -889,6 +943,8 @@ financetoolkit-docs-models:
         url:  /projects/financetoolkit/docs/models#get_piotroski_score
       - title: Beneish M-Score
         url:  /projects/financetoolkit/docs/models#get_beneish_m_score
+      - title: "Five-Variable Beneish M-Score"
+        url: /projects/financetoolkit/docs/models#get_beneish_m_score--five
       - title: Present Value of Growth Opportunities (PVGO)
         url:  /projects/financetoolkit/docs/models#get_present_value_of_growth_opportunities
       - title: Sustainable Growth Rate (SGR)
@@ -927,6 +983,14 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_monte_carlo_intrinsic_valuation
       - title: Merton Distance to Default
         url: /projects/financetoolkit/docs/models#get_merton_distance_to_default
+      - title: "Iterative Distance to Default"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--iterative
+      - title: "Naive Distance to Default"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--naive
+      - title: "Black-Cox Model"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--black-cox
+      - title: "CreditGrades Model"
+        url: /projects/financetoolkit/docs/models#get_merton_distance_to_default--creditgrades
       - title: Synthetic Credit Rating
         url: /projects/financetoolkit/docs/models#get_synthetic_credit_rating
       - title: Peer Comparison
@@ -975,6 +1039,16 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_optimal_capital_structure
       - title: Implied Cost of Capital
         url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital
+      - title: "Gebhardt-Lee-Swaminathan Model"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--gebhardt-lee-swaminathan
+      - title: "Claus-Thomas Model"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--claus-thomas
+      - title: "Ohlson-Juettner-Nauroth Model"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--ohlson-juettner-nauroth
+      - title: "Gordon Growth Implied Cost of Capital"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--gordon
+      - title: "Average Implied Cost of Capital"
+        url: /projects/financetoolkit/docs/models#get_implied_cost_of_capital--average
       - title: "Frankel-Lee Value"
         url: /projects/financetoolkit/docs/models#get_frankel_lee_value
       - title: "Equity Duration"
@@ -995,8 +1069,12 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_rule_of_40
       - title: "Accrual Quality"
         url: /projects/financetoolkit/docs/models#get_accrual_quality
+      - title: "McNichols Accrual Quality"
+        url: /projects/financetoolkit/docs/models#get_accrual_quality--mcnichols
       - title: "Earnings Attributes"
         url: /projects/financetoolkit/docs/models#get_earnings_attributes
+      - title: "Leuz Earnings Management Measures"
+        url: /projects/financetoolkit/docs/models#get_earnings_attributes--leuz
       - title: "Graham Criteria"
         url: /projects/financetoolkit/docs/models#get_graham_criteria
       - title: "Return on Incremental Invested Capital (ROIIC)"
@@ -1011,6 +1089,10 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_relative_valuation
       - title: "Unlevered Beta"
         url: /projects/financetoolkit/docs/models#get_unlevered_beta
+      - title: "Harris-Pringle Unlevered Beta"
+        url: /projects/financetoolkit/docs/models#get_unlevered_beta--harris-pringle
+      - title: "Miles-Ezzell Unlevered Beta"
+        url: /projects/financetoolkit/docs/models#get_unlevered_beta--miles-ezzell
       - title: "Bottom-Up Beta"
         url: /projects/financetoolkit/docs/models#get_bottom_up_beta
       - title: "Fama-French Cost of Equity"
@@ -1064,6 +1146,16 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_implied_volatility
       - title: Binomial Model
         url: /projects/financetoolkit/docs/options#get_binomial_model
+      - title: "Jarrow-Rudd Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--jarrow-rudd
+      - title: "Tian Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--tian
+      - title: "Trigeorgis Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--trigeorgis
+      - title: "Leisen-Reimer Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--leisen-reimer
+      - title: "Exact Inversion Tree"
+        url: /projects/financetoolkit/docs/options#get_binomial_model--exact-inversion
       - title: Stock Price Simulation
         url: /projects/financetoolkit/docs/options#get_stock_price_simulation
       - title: Garman-Kohlhagen Model
@@ -1076,10 +1168,20 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_barrier_option
       - title: Asian Option
         url: /projects/financetoolkit/docs/options#get_asian_option
+      - title: "Turnbull-Wakeman Approximation"
+        url: /projects/financetoolkit/docs/options#get_asian_option--turnbull-wakeman
+      - title: "Curran Approximation"
+        url: /projects/financetoolkit/docs/options#get_asian_option--curran
+      - title: "Monte Carlo Asian Option"
+        url: /projects/financetoolkit/docs/options#get_asian_option--monte-carlo
       - title: Put-Call Parity
         url: /projects/financetoolkit/docs/options#get_put_call_parity
       - title: Volatility Surface
         url: /projects/financetoolkit/docs/options#get_volatility_surface
+      - title: "Surface SVI Parametrization"
+        url: /projects/financetoolkit/docs/options#get_volatility_surface--ssvi
+      - title: "SABR Model"
+        url: /projects/financetoolkit/docs/options#get_volatility_surface--sabr
       - title: Risk-Neutral Density
         url: /projects/financetoolkit/docs/options#get_risk_neutral_density
       - title: Strategy Payoff
@@ -1088,8 +1190,22 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_exchange_option
       - title: "Spread Options"
         url: /projects/financetoolkit/docs/options#get_spread_option
+      - title: "Kirk Approximation"
+        url: /projects/financetoolkit/docs/options#get_spread_option--kirk
       - title: "American Options"
         url: /projects/financetoolkit/docs/options#get_american_option
+      - title: "Barone-Adesi-Whaley Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--barone-adesi-whaley
+      - title: "Ju-Zhong Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--ju-zhong
+      - title: "QD Fixed Point Method"
+        url: /projects/financetoolkit/docs/options#get_american_option--qd-fixed-point
+      - title: "Finite Difference Method"
+        url: /projects/financetoolkit/docs/options#get_american_option--finite-difference
+      - title: "Bjerksund-Stensland 2002 Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--bjerksund-stensland
+      - title: "Bjerksund-Stensland 1993 Approximation"
+        url: /projects/financetoolkit/docs/options#get_american_option--bjerksund-stensland-1993
       - title: "Constant Elasticity of Variance (CEV) Model"
         url: /projects/financetoolkit/docs/options#get_cev_model
       - title: "Black-76 Model"
@@ -1242,6 +1358,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_new_highs_new_lows
       - title: Chaikin Money Flow (CMF)
         url: /projects/financetoolkit/docs/technicals#get_chaikin_money_flow
+      - title: "Twiggs Money Flow"
+        url: /projects/financetoolkit/docs/technicals#get_chaikin_money_flow--twiggs
       - title: Ease of Movement (EMV)
         url: /projects/financetoolkit/docs/technicals#get_ease_of_movement
       - title: Market Breadth
@@ -1252,6 +1370,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_price_volume_trend
       - title: "Negative and Positive Volume Index"
         url: /projects/financetoolkit/docs/technicals#get_volume_index
+      - title: "Positive Volume Index"
+        url: /projects/financetoolkit/docs/technicals#get_volume_index--positive
       - title: "Klinger Volume Oscillator (KVO)"
         url: /projects/financetoolkit/docs/technicals#get_klinger_volume_oscillator
       - title: "Market Facilitation Index (BW MFI)"
@@ -1292,28 +1412,50 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_relative_vigor_index
       - title: Force Index
         url: /projects/financetoolkit/docs/technicals#get_force_index
+      - title: "Cumulative Force Index"
+        url: /projects/financetoolkit/docs/technicals#get_force_index--cumulative
       - title: Ultimate Oscillator
         url: /projects/financetoolkit/docs/technicals#get_ultimate_oscillator
       - title: Detrended Price Oscillator
         url: /projects/financetoolkit/docs/technicals#get_detrended_price_oscillator
       - title: Average Directional Index (ADX)
         url: /projects/financetoolkit/docs/technicals#get_average_directional_index
+      - title: "Average Directional Movement Index Rating"
+        url: /projects/financetoolkit/docs/technicals#get_average_directional_index--rating
       - title: Chande Momentum Oscillator (CMO)
         url: /projects/financetoolkit/docs/technicals#get_chande_momentum_oscillator
       - title: Ichimoku Cloud
         url: /projects/financetoolkit/docs/technicals#get_ichimoku_cloud
       - title: Stochastic Oscillator
         url: /projects/financetoolkit/docs/technicals#get_stochastic_oscillator
+      - title: "Stochastic RSI"
+        url: /projects/financetoolkit/docs/technicals#get_stochastic_oscillator--rsi
       - title: Moving Average Convergence Divergence (MACD)
         url: /projects/financetoolkit/docs/technicals#get_moving_average_convergence_divergence
+      - title: "Percentage Price Oscillator"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average_convergence_divergence--percentage
       - title: Relative Strength Index (RSI)
         url: /projects/financetoolkit/docs/technicals#get_relative_strength_index
+      - title: "ConnorsRSI"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--connors
+      - title: "Laguerre RSI"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--laguerre
+      - title: "Dynamic Momentum Index"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--dynamic
+      - title: "Intraday Momentum Index"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--intraday
+      - title: "Relative Momentum Index"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--momentum
       - title: Balance of Power (BOP)
         url: /projects/financetoolkit/docs/technicals#get_balance_of_power
       - title: Awesome Oscillator (AO)
         url: /projects/financetoolkit/docs/technicals#get_awesome_oscillator
+      - title: "Accelerator Oscillator"
+        url: /projects/financetoolkit/docs/technicals#get_awesome_oscillator--accelerator
       - title: Rate of Change (ROC)
         url: /projects/financetoolkit/docs/technicals#get_rate_of_change
+      - title: "Momentum"
+        url: /projects/financetoolkit/docs/technicals#get_rate_of_change--absolute
       - title: Know Sure Thing (KST)
         url: /projects/financetoolkit/docs/technicals#get_know_sure_thing
       - title: Elder Ray Index
@@ -1328,6 +1470,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_percentage_volume_oscillator
       - title: True Strength Index (TSI)
         url: /projects/financetoolkit/docs/technicals#get_true_strength_index
+      - title: "SMI Ergodic Indicator"
+        url: /projects/financetoolkit/docs/technicals#get_true_strength_index--ergodic
       - title: Coppock Curve
         url: /projects/financetoolkit/docs/technicals#get_coppock_curve
       - title: "Directional Movement Index (DMI)"
@@ -1338,6 +1482,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_qstick
       - title: "Efficiency Ratio (ER)"
         url: /projects/financetoolkit/docs/technicals#get_efficiency_ratio
+      - title: "Polarized Fractal Efficiency"
+        url: /projects/financetoolkit/docs/technicals#get_efficiency_ratio--polarized-fractal
       - title: "Vertical Horizontal Filter (VHF)"
         url: /projects/financetoolkit/docs/technicals#get_vertical_horizontal_filter
       - title: "Fisher Transform"
@@ -1400,6 +1546,52 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#collect_overlap_indicators
       - title: Moving Average
         url: /projects/financetoolkit/docs/technicals#get_moving_average
+      - title: "Wilder's Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--wilder
+      - title: "SuperSmoother"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--super-smoother
+      - title: "Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--exponential
+      - title: "Double Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--double-exponential
+      - title: "Triple Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--triple-exponential
+      - title: "Zero Lag Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--zero-lag
+      - title: "Triangular Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--triangular
+      - title: "Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--weighted
+      - title: "Hull Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--hull
+      - title: "Sine Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--sine
+      - title: "Fibonacci Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--fibonacci
+      - title: "Pascal Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--pascal
+      - title: "Kaufman Adaptive Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--kaufman-adaptive
+      - title: "Tillson T3 Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--t3
+      - title: "Arnaud Legoux Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--arnaud-legoux
+      - title: "Volume Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--volume-weighted
+      - title: "McGinley Dynamic"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--mcginley
+      - title: "Variable Index Dynamic Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--variable-index-dynamic
+      - title: "Fractal Adaptive Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--fractal-adaptive
+      - title: "Holt-Winters Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--holt-winters
+      - title: "Elastic Volume Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--elastic-volume-weighted
+      - title: "Volume Adjusted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--volume-adjusted
+      - title: "Hilbert Transform Instantaneous Trendline"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--hilbert-trendline
       - title: Triple Exponential Moving Average (TRIX)
         url: /projects/financetoolkit/docs/technicals#get_trix
       - title: Volume Weighted Average Price (VWAP)
@@ -1408,14 +1600,30 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_parabolic_sar
       - title: Pivot Points
         url: /projects/financetoolkit/docs/technicals#get_pivot_points
+      - title: "Fibonacci Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--fibonacci
+      - title: "Camarilla Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--camarilla
+      - title: "Woodie Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--woodie
+      - title: "DeMark Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--demark
       - title: Support/Resistance Levels
         url: /projects/financetoolkit/docs/technicals#get_support_resistance_levels
       - title: Fibonacci Retracement Levels
         url: /projects/financetoolkit/docs/technicals#get_fibonacci_retracement_levels
       - title: "Price Transform"
         url: /projects/financetoolkit/docs/technicals#get_price_transform
+      - title: "Average Price"
+        url: /projects/financetoolkit/docs/technicals#get_price_transform--average
+      - title: "Median Price"
+        url: /projects/financetoolkit/docs/technicals#get_price_transform--median
+      - title: "Weighted Close Price"
+        url: /projects/financetoolkit/docs/technicals#get_price_transform--weighted-close
       - title: "Midpoint"
         url: /projects/financetoolkit/docs/technicals#get_midpoint
+      - title: "Midpoint Price"
+        url: /projects/financetoolkit/docs/technicals#get_midpoint--high-low
       - title: "Holt-Winters Channel"
         url: /projects/financetoolkit/docs/technicals#get_holt_winters_channel
       - title: "Gann HiLo Activator"
@@ -1434,22 +1642,40 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_true_range
       - title: Average True Range (ATR)
         url: /projects/financetoolkit/docs/technicals#get_average_true_range
+      - title: "Normalized Average True Range"
+        url: /projects/financetoolkit/docs/technicals#get_average_true_range--normalized
+      - title: "Average Day Range"
+        url: /projects/financetoolkit/docs/technicals#get_average_true_range--day-range
       - title: Keltner Channels
         url: /projects/financetoolkit/docs/technicals#get_keltner_channels
+      - title: "Original Keltner Channels"
+        url: /projects/financetoolkit/docs/technicals#get_keltner_channels--original
+      - title: "Aberration Bands"
+        url: /projects/financetoolkit/docs/technicals#get_keltner_channels--aberration
       - title: Bollinger Bands
         url: /projects/financetoolkit/docs/technicals#get_bollinger_bands
+      - title: Price Bands
+        url: /projects/financetoolkit/docs/technicals#get_bollinger_bands--price-bands
+      - title: Moving Average Envelope
+        url: /projects/financetoolkit/docs/technicals#get_bollinger_bands--envelope
       - title: Donchian Channels
         url: /projects/financetoolkit/docs/technicals#get_donchian_channels
       - title: Volatility Cone
         url: /projects/financetoolkit/docs/technicals#get_volatility_cone
       - title: Supertrend
         url: /projects/financetoolkit/docs/technicals#get_supertrend
+      - title: "Profit Maximizer"
+        url: /projects/financetoolkit/docs/technicals#get_supertrend--profit-maximizer
+      - title: "ATR Trailing Stop"
+        url: /projects/financetoolkit/docs/technicals#get_supertrend--atr-trailing-stop
       - title: "Bollinger %B and BandWidth"
         url: /projects/financetoolkit/docs/technicals#get_bollinger_percent_b_and_bandwidth
       - title: Mass Index
         url: /projects/financetoolkit/docs/technicals#get_mass_index
       - title: Chandelier Exit
         url: /projects/financetoolkit/docs/technicals#get_chandelier_exit
+      - title: "SafeZone Stop"
+        url: /projects/financetoolkit/docs/technicals#get_chandelier_exit--safezone
       - title: "Chaikin Volatility"
         url: /projects/financetoolkit/docs/technicals#get_chaikin_volatility
       - title: "Relative Volatility Index (RVI)"
@@ -1482,12 +1708,26 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_hilbert_phasor_components
       - title: "Hilbert Transform Sine Wave (HT_SINE)"
         url: /projects/financetoolkit/docs/technicals#get_hilbert_sine_wave
+      - title: "MESA Sine Wave"
+        url: /projects/financetoolkit/docs/technicals#get_hilbert_sine_wave--mesa
       - title: "Hilbert Transform Trend vs Cycle Mode (HT_TRENDMODE)"
         url: /projects/financetoolkit/docs/technicals#get_hilbert_trend_mode
       - title: "MESA Adaptive Moving Average (MAMA)"
         url: /projects/financetoolkit/docs/technicals#get_mesa_adaptive_moving_average
       - title: "Swiss Army Knife Filter"
         url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter
+      - title: "High-Pass Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--high-pass
+      - title: "Two-Pole High-Pass Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--two-pole-high-pass
+      - title: "Butterworth Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--butterworth
+      - title: "Gaussian Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--gaussian
+      - title: "Decycler"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--decycler
+      - title: "Roofing Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--roofing
       - title: "Even Better Sinewave"
         url: /projects/financetoolkit/docs/technicals#get_even_better_sinewave
       - title: "Detrended Synthetic Price"
@@ -1496,6 +1736,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_center_of_gravity_oscillator
       - title: "Reflex Oscillator"
         url: /projects/financetoolkit/docs/technicals#get_reflex_oscillator
+      - title: "Trendflex"
+        url: /projects/financetoolkit/docs/technicals#get_reflex_oscillator--trendflex
       - title: "Cyber Cycle"
         url: /projects/financetoolkit/docs/technicals#get_cyber_cycle
   - title: Seasonality
@@ -1583,8 +1825,42 @@ financetoolkit-docs-risk:
     children:
       - title: "Value at Risk (VaR)"
         url: /projects/financetoolkit/docs/risk#get_value_at_risk
+      - title: "Gaussian VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--gaussian
+      - title: "Cornish-Fisher VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--cornish-fisher
+      - title: "Student-T VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--studentt
+      - title: "EVT VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--evt
+      - title: "Kernel VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--kernel
+      - title: "GARCH VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--garch
+      - title: "Filtered Historical VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--filtered-historic
+      - title: "Expectile VaR"
+        url: /projects/financetoolkit/docs/risk#get_value_at_risk--expectile
       - title: "Conditional Value at Risk (cVaR)"
         url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk
+      - title: "Gaussian CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--gaussian
+      - title: "Cornish-Fisher CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--cornish-fisher
+      - title: "Student-T CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--studentt
+      - title: "Laplace CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--laplace
+      - title: "Logistic CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--logistic
+      - title: "EVT CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--evt
+      - title: "Kernel CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--kernel
+      - title: "GARCH CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--garch
+      - title: "Filtered Historical CVaR"
+        url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--filtered-historic
       - title: "Entropic Value at Risk (eVaR)"
         url: /projects/financetoolkit/docs/risk#get_entropic_value_at_risk
       - title: "Conditional Drawdown at Risk (CDaR)"
@@ -1603,6 +1879,10 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_tail_ratio
       - title: "Hill Estimator"
         url: /projects/financetoolkit/docs/risk#get_hill_estimator
+      - title: "Pickands Estimator"
+        url: /projects/financetoolkit/docs/risk#get_hill_estimator--pickands
+      - title: "Moment Estimator"
+        url: /projects/financetoolkit/docs/risk#get_hill_estimator--moment
       - title: "Generalized Pareto Fit (EVT)"
         url: /projects/financetoolkit/docs/risk#get_generalized_pareto_fit
       - title: "Mean Excess Function"
@@ -1687,6 +1967,28 @@ financetoolkit-docs-risk:
     children:
       - title: "GARCH Volatility Model"
         url: /projects/financetoolkit/docs/risk#get_garch
+      - title: "Glosten-Jagannathan-Runkle GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--gjr
+      - title: "Exponential GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--egarch
+      - title: "Integrated GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--igarch
+      - title: "Asymmetric Power ARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--aparch
+      - title: "Threshold GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--tgarch
+      - title: "Nonlinear GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--ngarch
+      - title: "Absolute Value GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--avgarch
+      - title: "Nonlinear Asymmetric GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--nagarch
+      - title: "Component GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--component
+      - title: "Fractionally Integrated GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--figarch
+      - title: "Realized GARCH"
+        url: /projects/financetoolkit/docs/risk#get_garch--realized
       - title: "GARCH Volatility Forecast"
         url: /projects/financetoolkit/docs/risk#get_garch_forecast
       - title: "GARCH Parameters"
@@ -1711,6 +2013,10 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_autocorrelation
       - title: "Hurst Exponent"
         url: /projects/financetoolkit/docs/risk#get_hurst_exponent
+      - title: "Rescaled Range Analysis"
+        url: /projects/financetoolkit/docs/risk#get_hurst_exponent--rescaled-range
+      - title: "Detrended Fluctuation Analysis"
+        url: /projects/financetoolkit/docs/risk#get_hurst_exponent--detrended-fluctuation
       - title: "Best Fitting Copula"
         url: /projects/financetoolkit/docs/risk#get_best_fitting_copula
       - title: "Copula Parameters"
@@ -1721,10 +2027,16 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_tail_dependence_coefficient
       - title: "Fractal Dimension"
         url: /projects/financetoolkit/docs/risk#get_fractal_dimension
+      - title: "Katz Fractal Dimension"
+        url: /projects/financetoolkit/docs/risk#get_fractal_dimension--katz
+      - title: "Petrosian Fractal Dimension"
+        url: /projects/financetoolkit/docs/risk#get_fractal_dimension--petrosian
       - title: "Correlation Dimension"
         url: /projects/financetoolkit/docs/risk#get_correlation_dimension
       - title: "Lyapunov Exponent"
         url: /projects/financetoolkit/docs/risk#get_lyapunov_exponent
+      - title: "Eckmann Lyapunov Exponent"
+        url: /projects/financetoolkit/docs/risk#get_lyapunov_exponent--eckmann
       - title: "Partial Moments"
         url: /projects/financetoolkit/docs/risk#get_partial_moment
       - title: "Central Moments"
@@ -1756,14 +2068,42 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_share_turnover
       - title: "Price Impact"
         url: /projects/financetoolkit/docs/risk#get_price_impact
+      - title: "Amihud Lambda"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--amihud
+      - title: "Hasbrouck Lambda"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--hasbrouck
+      - title: "Roll Impact"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--roll
+      - title: "Pastor-Stambaugh Liquidity"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--pastor-stambaugh
+      - title: "Amivest Liquidity Ratio"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--amivest
+      - title: "Return-to-Turnover Ratio"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--return-to-turnover
+      - title: "Invariance Illiquidity"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--invariance
+      - title: "Martin Liquidity Index"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--martin
+      - title: "Hui-Heubel Liquidity Ratio"
+        url: /projects/financetoolkit/docs/risk#get_price_impact--hui-heubel
       - title: "Bid-Ask Spread"
         url: /projects/financetoolkit/docs/risk#get_bid_ask_spread
+      - title: "Corwin-Schultz Spread"
+        url: /projects/financetoolkit/docs/risk#get_bid_ask_spread--corwin-schultz
+      - title: "Abdi-Ranaldo Spread"
+        url: /projects/financetoolkit/docs/risk#get_bid_ask_spread--abdi-ranaldo
+      - title: "Fong-Holden-Trzcinka Spread"
+        url: /projects/financetoolkit/docs/risk#get_bid_ask_spread--fong-holden-trzcinka
       - title: "Bekker-Parkinson Volatility"
         url: /projects/financetoolkit/docs/risk#get_bekker_parkinson_volatility
       - title: "Volume-Synchronized Probability of Informed Trading (VPIN)"
         url: /projects/financetoolkit/docs/risk#get_vpin
       - title: "Zero Trading Days"
         url: /projects/financetoolkit/docs/risk#get_zero_trading_days
+      - title: "Zero Volume Days"
+        url: /projects/financetoolkit/docs/risk#get_zero_trading_days--zero-volume
+      - title: "Liu Liquidity Measure"
+        url: /projects/financetoolkit/docs/risk#get_zero_trading_days--liu
       - title: "Price Delay"
         url: /projects/financetoolkit/docs/risk#get_price_delay
   - title: Factor Analysis
@@ -1809,6 +2149,22 @@ financetoolkit-docs-performance:
     children:
       - title: "Beta"
         url: /projects/financetoolkit/docs/performance#get_beta
+      - title: "Blume Adjusted Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--blume
+      - title: "Vasicek Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--vasicek
+      - title: "Dimson Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--dimson
+      - title: "Scholes-Williams Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--scholes-williams
+      - title: "Upside Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--upside
+      - title: "Downside Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--downside
+      - title: "Frazzini-Pedersen Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--frazzini-pedersen
+      - title: "Fama Beta"
+        url: /projects/financetoolkit/docs/performance#get_beta--fama
       - title: "Capital Asset Pricing Model (CAPM)"
         url: /projects/financetoolkit/docs/performance#get_capital_asset_pricing_model
       - title: "Fama and French Model (FF)"
@@ -1823,8 +2179,14 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_factor_correlations
       - title: "Alpha"
         url: /projects/financetoolkit/docs/performance#get_alpha
+      - title: "Active Premium"
+        url: /projects/financetoolkit/docs/performance#get_alpha--annualized
+      - title: "Jensen Alpha"
+        url: /projects/financetoolkit/docs/performance#get_alpha--jensen
       - title: "Market Timing Model"
         url: /projects/financetoolkit/docs/performance#get_market_timing_model
+      - title: "Henriksson-Merton Model"
+        url: /projects/financetoolkit/docs/performance#get_market_timing_model--henriksson-merton
       - title: "Fama Decomposition"
         url: /projects/financetoolkit/docs/performance#get_fama_decomposition
       - title: Style Analysis
@@ -1861,12 +2223,24 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_minimum_track_record_length
       - title: "Sortino Ratio"
         url: /projects/financetoolkit/docs/performance#get_sortino_ratio
+      - title: "Smart Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--smart
+      - title: "Adjusted Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--adjusted
+      - title: "Probabilistic Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--probabilistic
+      - title: "Probabilistic Adjusted Sortino Ratio"
+        url: /projects/financetoolkit/docs/performance#get_sortino_ratio--probabilistic-adjusted
       - title: "Treynor Ratio"
         url: /projects/financetoolkit/docs/performance#get_treynor_ratio
       - title: "M2 Ratio"
         url: /projects/financetoolkit/docs/performance#get_m2_ratio
       - title: "Appraisal Ratio"
         url: /projects/financetoolkit/docs/performance#get_appraisal_ratio
+      - title: "Modified Jensen Alpha"
+        url: /projects/financetoolkit/docs/performance#get_appraisal_ratio--modified
+      - title: "Alternative Jensen Alpha"
+        url: /projects/financetoolkit/docs/performance#get_appraisal_ratio--alternative
       - title: "Kappa Ratio"
         url: /projects/financetoolkit/docs/performance#get_kappa_ratio
       - title: "Omega Ratio"
@@ -1911,6 +2285,20 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_intermediary_beta
       - title: "Momentum"
         url: /projects/financetoolkit/docs/performance#get_momentum
+      - title: "Six-Minus-One Momentum"
+        url: /projects/financetoolkit/docs/performance#get_momentum--six-minus-one
+      - title: "Intermediate Momentum"
+        url: /projects/financetoolkit/docs/performance#get_momentum--intermediate
+      - title: "Short-Term Reversal"
+        url: /projects/financetoolkit/docs/performance#get_momentum--short-term-reversal
+      - title: "Medium-Term Reversal"
+        url: /projects/financetoolkit/docs/performance#get_momentum--medium-term-reversal
+      - title: "Long-Term Reversal"
+        url: /projects/financetoolkit/docs/performance#get_momentum--long-term-reversal
+      - title: "Return Seasonality"
+        url: /projects/financetoolkit/docs/performance#get_momentum--seasonal
+      - title: "Off-Season Return"
+        url: /projects/financetoolkit/docs/performance#get_momentum--off-season
       - title: "Bootstrap Statistics"
         url: /projects/financetoolkit/docs/performance#get_bootstrap_statistics
       - title: "Probability of Backtest Overfitting (PBO)"
@@ -1953,6 +2341,8 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_outperformance_probability
       - title: "Sharpe Ratio Difference Test"
         url: /projects/financetoolkit/docs/performance#get_sharpe_ratio_difference_test
+      - title: "Ledoit-Wolf Test"
+        url: /projects/financetoolkit/docs/performance#get_sharpe_ratio_difference_test--ledoit-wolf
   - title: Returns
     children:
       - title: "Returns"
@@ -2030,6 +2420,12 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_present_value
     - title: Duration Metrics
       url: /projects/financetoolkit/docs/fixedincome#get_duration
+    - title: "Macaulay Duration"
+      url: /projects/financetoolkit/docs/fixedincome#get_duration--macaulay
+    - title: "Effective Duration"
+      url: /projects/financetoolkit/docs/fixedincome#get_duration--effective
+    - title: "Dollar Duration"
+      url: /projects/financetoolkit/docs/fixedincome#get_duration--dollar
     - title: Yield to Maturity
       url: /projects/financetoolkit/docs/fixedincome#get_yield_to_maturity
     - title: Par Yield
@@ -2070,12 +2466,20 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_treasury_securities
     - title: Term Premium
       url: /projects/financetoolkit/docs/fixedincome#get_term_premium
+    - title: "Kim-Wright Term Premium"
+      url: /projects/financetoolkit/docs/fixedincome#get_term_premium--kim-wright
     - title: "Federal Reserve Yield Curve"
       url: /projects/financetoolkit/docs/fixedincome#get_federal_reserve_yield_curve
     - title: "Federal Reserve Svensson Parameters"
       url: /projects/financetoolkit/docs/fixedincome#get_federal_reserve_svensson_parameters
     - title: "Fitted Bond Curve"
       url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve
+    - title: "Nelson-Siegel Fitted Bond Curve"
+      url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--nelson-siegel
+    - title: "Vasicek-Fong Exponential Spline"
+      url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--exponential-spline
+    - title: "McCulloch Cubic Spline"
+      url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--cubic-spline
     - title: "Treasury Floating Rate Notes (FRNs)"
       url: /projects/financetoolkit/docs/fixedincome#get_treasury_floating_rate_notes
     - title: "Treasury Inflation-Protected Securities (TIPS)"
@@ -2156,6 +2560,8 @@ financetoolkit-docs-fixedincome:
         url: /projects/financetoolkit/docs/fixedincome#get_zero_coupon_curve
       - title: Nelson-Siegel-Svensson
         url: /projects/financetoolkit/docs/fixedincome#get_nelson_siegel_svensson
+      - title: "Nelson-Siegel Model"
+        url: /projects/financetoolkit/docs/fixedincome#get_nelson_siegel_svensson--nelson-siegel
       - title: Yield Curve Principal Components
         url: /projects/financetoolkit/docs/fixedincome#get_yield_curve_principal_components
       - title: Carry and Roll-Down
@@ -2237,8 +2643,26 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_kpss_test
       - title: Variance Ratio Test
         url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test
+      - title: "Chow-Denning Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--chow-denning
+      - title: "Wright Rank Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--wright-rank
+      - title: "Wright Rank Score Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--wright-rank-score
+      - title: "Wright Sign Test"
+        url: /projects/financetoolkit/docs/econometrics#get_variance_ratio_test--wright-sign
       - title: "Unit Root Test"
         url: /projects/financetoolkit/docs/econometrics#get_unit_root_test
+      - title: "Phillips-Perron Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--phillips-perron
+      - title: "Zivot-Andrews Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--zivot-andrews
+      - title: "DF-GLS Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--dickey-fuller-gls
+      - title: "ERS Point Optimal Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--ers-point-optimal
+      - title: "Ng-Perron Test"
+        url: /projects/financetoolkit/docs/econometrics#get_unit_root_test--ng-perron
       - title: "Fractional Difference"
         url: /projects/financetoolkit/docs/econometrics#get_fractional_difference
       - title: "Minimum Fractional Difference"
@@ -2251,14 +2675,26 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_chow_dickey_fuller_test
       - title: "Long Memory Test"
         url: /projects/financetoolkit/docs/econometrics#get_long_memory_test
+      - title: "Local Whittle Estimator"
+        url: /projects/financetoolkit/docs/econometrics#get_long_memory_test--local-whittle
+      - title: "Modified Rescaled Range Test"
+        url: /projects/financetoolkit/docs/econometrics#get_long_memory_test--modified-rescaled-range
   - title: Cointegration & Causality
     children:
       - title: Engle-Granger Cointegration
         url: /projects/financetoolkit/docs/econometrics#get_engle_granger_cointegration
+      - title: "Phillips-Ouliaris Test"
+        url: /projects/financetoolkit/docs/econometrics#get_engle_granger_cointegration--phillips-ouliaris
+      - title: "Gregory-Hansen Test"
+        url: /projects/financetoolkit/docs/econometrics#get_engle_granger_cointegration--gregory-hansen
       - title: Johansen Cointegration
         url: /projects/financetoolkit/docs/econometrics#get_johansen_cointegration
       - title: "Cointegrating Regression"
         url: /projects/financetoolkit/docs/econometrics#get_cointegrating_regression
+      - title: "Fully Modified OLS"
+        url: /projects/financetoolkit/docs/econometrics#get_cointegrating_regression--fully-modified-ols
+      - title: "Canonical Cointegrating Regression"
+        url: /projects/financetoolkit/docs/econometrics#get_cointegrating_regression--canonical-cointegrating-regression
       - title: "ARDL Bounds Test"
         url: /projects/financetoolkit/docs/econometrics#get_ardl_bounds_test
       - title: "Johansen Restriction Test"
@@ -2277,6 +2713,10 @@ financetoolkit-docs-econometrics:
     children:
       - title: Ordinary Least Squares (OLS)
         url: /projects/financetoolkit/docs/econometrics#get_ols
+      - title: "Huber M-Estimator"
+        url: /projects/financetoolkit/docs/econometrics#get_ols--huber
+      - title: "Tukey Bisquare M-Estimator"
+        url: /projects/financetoolkit/docs/econometrics#get_ols--bisquare
       - title: Weighted Least Squares (WLS)
         url: /projects/financetoolkit/docs/econometrics#get_wls
       - title: Generalised Least Squares (GLS)
@@ -2289,6 +2729,8 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_time_varying_beta
       - title: "Binary Choice Regression"
         url: /projects/financetoolkit/docs/econometrics#get_binary_choice_regression
+      - title: "Probit Model"
+        url: /projects/financetoolkit/docs/econometrics#get_binary_choice_regression--probit
   - title: Panel Data
     children:
       - title: Fixed Effects
@@ -2317,18 +2759,38 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_jarque_bera_test
       - title: "Normality Test"
         url: /projects/financetoolkit/docs/econometrics#get_normality_test
+      - title: "Anderson-Darling Test"
+        url: /projects/financetoolkit/docs/econometrics#get_normality_test--anderson-darling
+      - title: "Lilliefors Test"
+        url: /projects/financetoolkit/docs/econometrics#get_normality_test--lilliefors
+      - title: "D'Agostino-Pearson Test"
+        url: /projects/financetoolkit/docs/econometrics#get_normality_test--dagostino-pearson
       - title: "Runs Test"
         url: /projects/financetoolkit/docs/econometrics#get_runs_test
       - title: "BDS Test"
         url: /projects/financetoolkit/docs/econometrics#get_bds_test
       - title: Ljung-Box Test
         url: /projects/financetoolkit/docs/econometrics#get_ljung_box_test
+      - title: "Box-Pierce Test"
+        url: /projects/financetoolkit/docs/econometrics#get_ljung_box_test--box-pierce
       - title: CUSUM Test
         url: /projects/financetoolkit/docs/econometrics#get_cusum_test
+      - title: "Recursive CUSUM Test"
+        url: /projects/financetoolkit/docs/econometrics#get_cusum_test--recursive
+      - title: "Chu-Stinchcombe-White Test"
+        url: /projects/financetoolkit/docs/econometrics#get_cusum_test--chu-stinchcombe-white
+      - title: "CUSUM of Squares Test"
+        url: /projects/financetoolkit/docs/econometrics#get_cusum_test--cusum-of-squares
       - title: Durbin-Watson Test
         url: /projects/financetoolkit/docs/econometrics#get_durbin_watson_test
+      - title: "Breusch-Godfrey Test"
+        url: /projects/financetoolkit/docs/econometrics#get_durbin_watson_test--breusch-godfrey
       - title: "Non-Nested Test"
         url: /projects/financetoolkit/docs/econometrics#get_non_nested_test
+      - title: "Encompassing Test"
+        url: /projects/financetoolkit/docs/econometrics#get_non_nested_test--encompassing
+      - title: "Cox Test"
+        url: /projects/financetoolkit/docs/econometrics#get_non_nested_test--cox
       - title: Variance Inflation Factor (VIF)
         url: /projects/financetoolkit/docs/econometrics#get_vif
       - title: "Sign Bias Test"
@@ -2341,18 +2803,40 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_gmm_moment_test
       - title: "Heteroskedasticity Test"
         url: /projects/financetoolkit/docs/econometrics#get_heteroskedasticity_test
+      - title: "White Test"
+        url: /projects/financetoolkit/docs/econometrics#get_heteroskedasticity_test--white
+      - title: "Goldfeld-Quandt Test"
+        url: /projects/financetoolkit/docs/econometrics#get_heteroskedasticity_test--goldfeld-quandt
   - title: Specification Tests
     children:
       - title: Ramsey RESET Test
         url: /projects/financetoolkit/docs/econometrics#get_ramsey_reset_test
+      - title: "Rainbow Test"
+        url: /projects/financetoolkit/docs/econometrics#get_ramsey_reset_test--rainbow
+      - title: "Harvey-Collier Test"
+        url: /projects/financetoolkit/docs/econometrics#get_ramsey_reset_test--harvey-collier
       - title: Chow Test
         url: /projects/financetoolkit/docs/econometrics#get_chow_test
+      - title: "Quandt-Andrews Test"
+        url: /projects/financetoolkit/docs/econometrics#get_chow_test--quandt-andrews
       - title: Hausman-Wu Test
         url: /projects/financetoolkit/docs/econometrics#get_hausman_wu_test
   - title: Hypothesis Tests
     children:
       - title: Two-Sample t-Test
         url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test
+      - title: "Mann-Whitney U Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--mann-whitney
+      - title: "Wilcoxon Signed-Rank Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--wilcoxon-signed-rank
+      - title: "Kolmogorov-Smirnov Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--kolmogorov-smirnov
+      - title: "Levene Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--levene
+      - title: "Brown-Forsythe Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--brown-forsythe
+      - title: "Bartlett Test"
+        url: /projects/financetoolkit/docs/econometrics#get_two_sample_t_test--bartlett
       - title: F-Test
         url: /projects/financetoolkit/docs/econometrics#get_f_test
       - title: Likelihood Ratio Test
@@ -2379,12 +2863,30 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_standard_error
       - title: "Entropy"
         url: /projects/financetoolkit/docs/econometrics#get_entropy
+      - title: "Approximate Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--approximate
+      - title: "Permutation Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--permutation
+      - title: "Spectral Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--spectral
+      - title: "Singular Value Decomposition Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--svd
+      - title: "Shannon Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--shannon
+      - title: "Lempel-Ziv Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--lempel-ziv
+      - title: "Kontoyiannis Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--kontoyiannis
+      - title: "Share Entropy"
+        url: /projects/financetoolkit/docs/econometrics#get_entropy--share
       - title: "Lempel-Ziv Complexity"
         url: /projects/financetoolkit/docs/econometrics#get_lempel_ziv_complexity
       - title: "Hjorth Parameters"
         url: /projects/financetoolkit/docs/econometrics#get_hjorth_parameters
       - title: "Spectral Density"
         url: /projects/financetoolkit/docs/econometrics#get_spectral_density
+      - title: "Welch Method"
+        url: /projects/financetoolkit/docs/econometrics#get_spectral_density--welch
       - title: "Coherence"
         url: /projects/financetoolkit/docs/econometrics#get_coherence
   - title: Time Series Forecasting
@@ -2393,8 +2895,20 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_arima_forecast
       - title: "Exponential Smoothing Forecast"
         url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast
+      - title: "Holt Linear Trend Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--holt
+      - title: "Damped Trend Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--damped
+      - title: "Holt-Winters Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--holt-winters
+      - title: "Theta Method"
+        url: /projects/financetoolkit/docs/econometrics#get_exponential_smoothing_forecast--theta
       - title: "Seasonal Decomposition"
         url: /projects/financetoolkit/docs/econometrics#get_seasonal_decomposition
+      - title: "Multiple Seasonal-Trend Decomposition Based on Loess"
+        url: /projects/financetoolkit/docs/econometrics#get_seasonal_decomposition--mstl
+      - title: "Classical Decomposition"
+        url: /projects/financetoolkit/docs/econometrics#get_seasonal_decomposition--classical
       - title: VAR Forecast
         url: /projects/financetoolkit/docs/econometrics#get_var_forecast
       - title: "VAR Lag Order Selection"
@@ -2425,16 +2939,24 @@ financetoolkit-docs-econometrics:
         url: /projects/financetoolkit/docs/econometrics#get_local_projections
       - title: "Forecast Error"
         url: /projects/financetoolkit/docs/econometrics#get_forecast_error
+      - title: "Mean Absolute Error"
+        url: /projects/financetoolkit/docs/econometrics#get_forecast_error--mae
       - title: "Berkowitz Test"
         url: /projects/financetoolkit/docs/econometrics#get_berkowitz_test
       - title: "Hong-Li Test"
         url: /projects/financetoolkit/docs/econometrics#get_hong_li_test
       - title: "Directional Accuracy Test"
         url: /projects/financetoolkit/docs/econometrics#get_directional_accuracy_test
+      - title: "Anatolyev-Gerko Test"
+        url: /projects/financetoolkit/docs/econometrics#get_directional_accuracy_test--anatolyev-gerko
       - title: "Model Confidence Set"
         url: /projects/financetoolkit/docs/econometrics#get_model_confidence_set
       - title: "Data Snooping Test"
         url: /projects/financetoolkit/docs/econometrics#get_data_snooping_test
+      - title: "Reality Check"
+        url: /projects/financetoolkit/docs/econometrics#get_data_snooping_test--reality-check
+      - title: "Stepwise Multiple Testing Procedure"
+        url: /projects/financetoolkit/docs/econometrics#get_data_snooping_test--stepm
   - title: Event Study
     children:
       - title: Event Study
@@ -2632,6 +3154,10 @@ financetoolkit-docs-economics:
         url: /projects/financetoolkit/docs/economics#get_commodity_prices
       - title: "Taylor Rule"
         url: /projects/financetoolkit/docs/economics#get_taylor_rule
+      - title: "Balanced Approach Rule"
+        url: /projects/financetoolkit/docs/economics#get_taylor_rule--balanced
+      - title: "Inertial Taylor Rule"
+        url: /projects/financetoolkit/docs/economics#get_taylor_rule--inertial
       - title: "Yield Curve Recession Probability"
         url: /projects/financetoolkit/docs/economics#get_yield_curve_recession_probability
       - title: Recession Indicator
@@ -2652,6 +3178,10 @@ financetoolkit-docs-economics:
     children:
     - title: Money Supply
       url:  /projects/financetoolkit/docs/economics#get_money_supply
+    - title: "Velocity of Money"
+      url: /projects/financetoolkit/docs/economics#get_money_supply--velocity
+    - title: "Excess Money Growth"
+      url: /projects/financetoolkit/docs/economics#get_money_supply--excess-growth
     - title: Central Bank Policy Rate
       url:  /projects/financetoolkit/docs/economics#get_central_bank_policy_rate
     - title: Overnight Rate
@@ -2678,6 +3208,8 @@ financetoolkit-docs-economics:
       url: /projects/financetoolkit/docs/economics#get_net_liquidity
     - title: "Natural Rate of Interest"
       url: /projects/financetoolkit/docs/economics#get_natural_rate_of_interest
+    - title: "Laubach-Williams Natural Rate"
+      url: /projects/financetoolkit/docs/economics#get_natural_rate_of_interest--laubach-williams
     - title: "Consumer Inflation Expectations"
       url: /projects/financetoolkit/docs/economics#get_consumer_inflation_expectations
     - title: Survey Inflation Expectations
@@ -2889,14 +3421,100 @@ financetoolkit-docs-portfolio-optimization:
     children:
       - title: "Expected Returns Estimate"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate
+      - title: "Historical Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--mean
+      - title: "Geometric Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--geometric
+      - title: "Exponentially Weighted Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--exponential
+      - title: "Exponentially Weighted Geometric Mean"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--exponential-geometric
+      - title: "CAPM Expected Return"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--capm
+      - title: "Bayes-Stein Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--bayes-stein
+      - title: "James-Stein Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--james-stein
+      - title: "Bodnar-Okhrin-Parolya Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--bodnar-okhrin-parolya
+      - title: "Centroid Expected Return"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_expected_returns_estimate--centroid
       - title: "Covariance Estimate"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate
+      - title: "Ledoit-Wolf Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ledoit-wolf
+      - title: "Ledoit-Wolf Constant Correlation Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ledoit-wolf-constant-correlation
+      - title: "Ledoit-Wolf Single Factor Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ledoit-wolf-single-factor
+      - title: "Oracle Approximating Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--oas
+      - title: "Fixed Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--shrunk
+      - title: "Semicovariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--semicovariance
+      - title: "Exponentially Weighted Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--exponential
+      - title: "Denoised Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised
+      - title: "Spectral Denoised Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised-spectral
+      - title: "Targeted Shrinkage Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised-shrink
+      - title: "Gerber Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--gerber
+      - title: "Detoned Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--detoned
+      - title: "Factor Model Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--factor
+      - title: "Minimum Covariance Determinant"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--minimum-covariance-determinant
+      - title: "j-LoGo Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--jlogo
+      - title: "Geodesic Shrinkage"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--geodesic
+      - title: "Regime Adjusted Exponentially Weighted Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--regime-adjusted-ew
+      - title: "Denoised and Detoned Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--denoised-detoned
+      - title: "Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--nercome
+      - title: "Constant Conditional Correlation GARCH Covariance"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--ccc-garch
+      - title: "MM-Estimator"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--mm
+      - title: "Rocke S-Estimator"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_covariance_estimate--rocke
       - title: "Random Matrix Statistics"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_random_matrix_statistics
       - title: "Codependence Matrix"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix
+      - title: "Spearman Rank Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--spearman
+      - title: "Kendall Rank Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--kendall
+      - title: "Gerber Statistic"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--gerber
+      - title: "Detoned Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--detoned
+      - title: "Distance Correlation"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--distance
+      - title: "Mutual Information"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--mutual-information
+      - title: "Lower Tail Dependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--lower-tail
+      - title: "Absolute Angular Codependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--absolute-angular
+      - title: "Squared Angular Codependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--squared-angular
+      - title: "Generic Non-Parametric Representation Codependence"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_codependence_matrix--gnpr
       - title: "Asset Clusters"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_asset_clusters
+      - title: "Fast Threshold Clustering Algorithm"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_asset_clusters--ftca
+      - title: "Optimal Number of Clusters"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_asset_clusters--onc
       - title: "Coskewness Matrix"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_coskewness_matrix
       - title: "Cokurtosis Matrix"
@@ -2915,12 +3533,36 @@ financetoolkit-docs-portfolio-optimization:
         url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_variance_weights
       - title: Risk Parity
         url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights
+      - title: "Mean Absolute Deviation Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--mad
+      - title: "Semideviation Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--semideviation
+      - title: "Lower Partial Moment Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--lower-partial-moment
+      - title: "Gini Mean Difference Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--gini-mean-difference
+      - title: "Tail Gini Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--tail-gini
+      - title: "Conditional Value at Risk Range Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--cvar-range
+      - title: "Tail Gini Range Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--tail-gini-range
+      - title: "Ulcer Index Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--ulcer-index
+      - title: "Conditional Value at Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--cvar
+      - title: "Conditional Drawdown at Risk Parity"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_parity_weights--cdar
       - title: Hierarchical Risk Parity
         url: /projects/financetoolkit/docs/portfolio-optimization#get_hierarchical_risk_parity_weights
       - title: Inverse Volatility
         url: /projects/financetoolkit/docs/portfolio-optimization#get_inverse_volatility_weights
       - title: Black-Litterman
         url: /projects/financetoolkit/docs/portfolio-optimization#get_black_litterman_weights
+      - title: "Augmented Black-Litterman Model"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_black_litterman_weights--augmented
+      - title: "Bayesian Black-Litterman Model"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_black_litterman_weights--bayesian
       - title: Hierarchical Equal Risk Contribution (HERC)
         url: /projects/financetoolkit/docs/portfolio-optimization#get_hierarchical_equal_risk_contribution_weights
       - title: Nested Clustered Optimization (NCO)
@@ -2941,6 +3583,32 @@ financetoolkit-docs-portfolio-optimization:
         url: /projects/financetoolkit/docs/portfolio-optimization#get_stacking_weights
       - title: "Mean-Risk Weights"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights
+      - title: "Mean-Semideviation Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--semideviation
+      - title: "Mean-Lower Partial Moment Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--lower-partial-moment
+      - title: "Mean-Worst Realization Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--worst-realization
+      - title: "Mean-Gini Mean Difference Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--gini-mean-difference
+      - title: "Mean-Tail Gini Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--tail-gini
+      - title: "Mean-Range Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--range
+      - title: "Mean-Conditional Value at Risk Range Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--cvar-range
+      - title: "Mean-Tail Gini Range Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--tail-gini-range
+      - title: "Mean-Ulcer Index Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--ulcer-index
+      - title: "Mean-Conditional Value at Risk Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--cvar
+      - title: "Mean-Conditional Drawdown at Risk Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--cdar
+      - title: "Mean-Maximum Drawdown Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--maximum-drawdown
+      - title: "Mean-Average Drawdown Optimization"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_mean_risk_weights--average-drawdown
       - title: "Worst-Case Mean-Variance Weights"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_worst_case_mean_variance_weights
       - title: "Distributionally Robust CVaR Weights"
@@ -2955,6 +3623,38 @@ financetoolkit-docs-portfolio-optimization:
     children:
       - title: Risk Contributions
         url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions
+      - title: "Conditional Value at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--cvar
+      - title: "Semideviation Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--semideviation
+      - title: "Mean Absolute Deviation Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--mad
+      - title: "Conditional Drawdown at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--cdar
+      - title: "Value at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--var
+      - title: "Entropic Value at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--evar
+      - title: "Worst Realization Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--worst-realization
+      - title: "Gini Mean Difference Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--gini-mean-difference
+      - title: "Tail Gini Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--tail-gini
+      - title: "Lower Partial Moment Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--lower-partial-moment
+      - title: "Kurtosis Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--kurtosis
+      - title: "Maximum Drawdown Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--maximum-drawdown
+      - title: "Average Drawdown Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--average-drawdown
+      - title: "Drawdown at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--drawdown-at-risk
+      - title: "Entropic Drawdown at Risk Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--entropic-drawdown-at-risk
+      - title: "Ulcer Index Contribution"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_risk_contributions--ulcer-index
       - title: Portfolio Risk Metrics
         url: /projects/financetoolkit/docs/portfolio-optimization#get_portfolio_risk_metrics
       - title: Diversification Metrics

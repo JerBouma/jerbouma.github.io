@@ -1,0 +1,1 @@
+{"charts":{"get_research_and_development_ratio--capital-to-assets":{"title":"Research and Development Capital to Assets","type":"line","x":["2024","2025"],"series":[{"name":"AMD","data":[0.2267,0.2515]},{"name":"INTC","data":[0.2478,0.2208]},{"name":"NVDA","data":[0.2433,null]}],"format":"percent"}}}

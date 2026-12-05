@@ -1,0 +1,1 @@
+{"charts":{"get_expected_returns_estimate--bayes-stein":{"title":"Bayes-Stein Shrinkage","type":"bar","x":["AAPL","MSFT","JNJ","XOM"],"series":[{"name":"Bayes-Stein","data":[0.1669,0.1693,0.141,0.1936]}],"format":"percent"}}}

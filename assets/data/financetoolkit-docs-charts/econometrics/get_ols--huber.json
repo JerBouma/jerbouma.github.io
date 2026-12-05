@@ -1,0 +1,1 @@
+{"charts":{"get_ols--huber":{"title":"Huber M-Estimator","type":"coef","x":["USO","Benchmark"],"coef":[0.4722,0.3632],"low":[0.439468,0.299696],"high":[0.504932,0.426704],"p":[0.0,0.0],"format":"ratio"}}}

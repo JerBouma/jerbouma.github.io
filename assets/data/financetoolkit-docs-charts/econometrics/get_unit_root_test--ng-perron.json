@@ -1,0 +1,1 @@
+{"charts":{"get_unit_root_test--ng-perron":{"title":"Ng-Perron Test","type":"bar","x":["EURUSD","USDJPY","GBPUSD"],"series":[{"name":"MZt Statistic","data":[-0.6466,0.7849,-1.1462]},{"name":"MZt Critical Value 5%","data":[-1.98,-1.98,-1.98]}],"format":"ratio","subtitle":"Below the 5% critical value, the unit root is rejected"}}}

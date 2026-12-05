@@ -1,0 +1,1 @@
+{"charts":{"get_ols--bisquare":{"title":"Tukey Bisquare M-Estimator","type":"coef","x":["USO","Benchmark"],"coef":[0.4724,0.3576],"low":[0.439276,0.293312],"high":[0.505524,0.421888],"p":[0.0,0.0],"format":"ratio"}}}

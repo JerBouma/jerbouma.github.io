@@ -1,0 +1,1 @@
+{"charts":{"get_conditional_value_at_risk--gaussian":{"title":"Gaussian CVaR","type":"hbar","x":["COP","CVX","XOM","Benchmark"],"series":[{"name":"CVaR","data":[-0.0438,-0.0311,-0.0298,-0.0246]}],"format":"percent"}}}

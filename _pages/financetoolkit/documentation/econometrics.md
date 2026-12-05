@@ -830,13 +830,17 @@ Which returns:
 ## get_normality_test
 Calculate a normality test of every asset's returns: whether they are normally distributed, by the Shapiro-Wilk, Anderson-Darling, Lilliefors or D'Agostino-Pearson test.
 
-Each test has normality as its null hypothesis, so a low p-value means the returns are not normal, which matters for a Value at Risk or option price that assumes they are. The tests look at different things: the Shapiro-Wilk test at how well the ordered returns line up with normal quantiles (the most powerful in most comparisons), the Anderson-Darling test at the distance between the distributions with the most weight on the tails, the Lilliefors test at their largest distance and the D'Agostino-Pearson test at the skewness and kurtosis, like the Jarque-Bera test but also valid in small samples.
+A normality test asks whether a sample could come from a normal distribution: the null hypothesis is that it does, the alternative that it comes from any other distribution. The question matters because the Gaussian Value at Risk, the Black-Scholes model and many statistical tests assume normally distributed returns, while returns tend to be skewed and fat-tailed. The tests differ in the departure from normality they are most sensitive to. Every one of them reads the same way: a p-value below the chosen significance level (such as 0.05) rejects normality, while a higher p-value only means the sample gives no evidence against it, not that the returns are normal. In a long sample a test rejects even a departure too small to matter, and in a short one it misses a large one.
 
-The formula for the Shapiro-Wilk test is as follows:
+The Shapiro-Wilk Test (Shapiro and Wilk, 1965) compares the sorted returns with the values a normal sample of the same size is expected to have at each rank: it is the share of the variance of the returns that a straight line through the normal quantile plot explains. It was the first test built for normality with an unknown mean and variance, and in most comparisons it is the most powerful normality test against skewed and fat-tailed alternatives.
+
+The formula for the Shapiro-Wilk Test starts from the returns sorted from small to large, $$y_{1}$$ to $$y_{n}$$, and weights $$a_{i}$$ that Royston (1992) approximates from the normal quantiles at (i - 3/8) / (n + 1/4). The statistic W divides the square of the weighted sum of the sorted returns by the sum of the squared deviations of the n returns $$r_{i}$$ from their mean:
 
 $$
 W = \frac{\sum_{i=1}^{n} a_{i} \cdot y_{i}^{2}}{\sum_{i=1}^{n} \left(r_{i} - \operatorname{mean}\left(r\right)\right)^{2}}
 $$
+
+W lies between 0 and 1 and is close to 1 for a normal sample. Royston's (1992) normalizing transformation for 12 or more observations turns ln(1 - W) into a standard normal variable z, with $$\mu_{n}$$ and $$\sigma_{n}$$ his functions of the sample size n, and the p-value is its upper tail, with Phi the standard normal distribution function:
 
 $$
 z = \frac{\ln\left(1 - W\right) - \mu_{n}}{\sigma_{n}}
@@ -846,41 +850,55 @@ $$
 \text{P Value} = 1 - \Phi(z)
 $$
 
-with $$y_{i}$$ the i-th smallest return and $$a_{i}$$ the weights of Royston (1992) from the normal quantiles $$\text{Phi}_{\text{inv}} ((i - \tfrac{3}{8}) / (n + \tfrac{1}{4}))$$. z is Royston's normalising transformation from 12 observations, with Phi the standard normal distribution function.
+A W well below 1, with a p-value below the significance level, rejects normality. The test says that the returns are not normal, not how: the skewness and kurtosis show which departure drives it.
 
-The formula for the Anderson-Darling test is as follows:
+The Anderson-Darling Test (Anderson and Darling, 1952 and 1954) measures the distance between the empirical distribution of the standardized returns and the normal distribution, with weights that grow towards the tails. It improves on the Kolmogorov-Smirnov test, which only looks at the largest gap between the two distributions and is least sensitive in the tails, where returns depart from normality most.
+
+The formula for the Anderson-Darling Test first standardizes the sorted returns $$y_{1}$$ to $$y_{n}$$ with the mean of the returns r and their sample standard deviation s (with n - 1 in the denominator):
 
 $$
 z_{i} = \frac{y_{i} - \operatorname{mean}\left(r\right)}{s}
 $$
 
+The statistic then sums the logarithms of the normal distribution function Phi at the standardized returns, pairing the i-th smallest with the i-th largest so that both tails count:
+
 $$
 A^{2} = -n - \frac{\sum_{i=1}^{n} (2 \cdot i - 1) \cdot \left(\ln\left(\Phi(z_{i})\right) + \ln\left(1 - \Phi(z_{n+1-i})\right)\right)}{n}
 $$
+
+As the mean and the standard deviation are estimated from the same returns, D'Agostino and Stephens (1986) adjust the statistic for the sample size n:
 
 $$
 A_{\text{adj}} = A^{2} \cdot \left(1 + \frac{0.75}{n} + \frac{2.25}{n^{2}}\right)
 $$
 
+They give the p-value of the adjusted statistic in four pieces by its size; the piece for an adjusted statistic of at least 0.6 is:
+
 $$
 \text{P Value} = \exp\left(1.2937 - 5.709 \cdot A_{\text{adj}} + 0.0186 \cdot A_{\text{adj}}^{2}\right) \quad \text{if } A_{\text{adj}} \geq 0.6
 $$
 
-with $$y_{i}$$ the i-th smallest return and s the standard deviation (ddof = 1). The P Value follows from $$A_{\text{adj}}$$ by the formulas of D'Agostino and Stephens (1986), of which the last line is the one for $$A_{\text{adj}} \geq 0.6$$.
+A large statistic, with a p-value below the significance level, rejects normality. Its weight on the tails makes it the test that reacts most to fat tails, so a few extreme returns can decide it.
 
-The formula for the Lilliefors test is as follows:
+The Lilliefors Test (Lilliefors, 1967) is the Kolmogorov-Smirnov test for normality when the mean and the variance are estimated from the sample. The Kolmogorov-Smirnov test assumes a fully specified distribution; with estimated parameters the fitted normal lies closer to the data than the true one, its critical values are far too large and it rarely rejects. Lilliefors tabulated the distribution of the statistic for this case by simulation.
+
+The formula for the Lilliefors Test standardizes the sorted returns $$y_{1}$$ to $$y_{n}$$ with the mean of the returns r and their sample standard deviation s (with n - 1 in the denominator):
+
+$$
+z_{i} = \frac{y_{i} - \operatorname{mean}\left(r\right)}{s}
+$$
+
+The statistic D is the largest gap between the empirical distribution function, which steps from (i - 1) / n to i / n at the i-th smallest return, and the normal distribution function Phi:
 
 $$
 D = \max\left(\max\left(\frac{i}{n} - \Phi(z_{i})\right), \max\left(\Phi(z_{i}) - \frac{i - 1}{n}\right)\right)
 $$
 
-with $$z_{i}$$ as above. The P-Value comes from Dallal and Wilkinson (1986) when that is at most 0.10, otherwise it is the share of 10,000 simulated normal samples of the same size with a larger D.
+A large D, with a p-value below the significance level, rejects normality. The p-value comes from the approximation of Dallal and Wilkinson (1986) where that is at most 0.10 and from simulated normal samples otherwise. The largest gap tends to lie in the middle of the distribution, so the test gives fat tails no extra weight and detects them later than the Anderson-Darling Test.
 
-The formula for the D'Agostino-Pearson test is as follows:
+The D'Agostino-Pearson Test (D'Agostino and Pearson, 1973) combines the skewness and the kurtosis of the returns into one omnibus statistic. Like the Jarque-Bera test it asks whether the returns are as symmetric and as thin-tailed as a normal sample, but it first transforms each moment into a standard normal variable, so it stays valid in small samples where the chi-squared approximation of the Jarque-Bera test does not.
 
-$$
-K^{2} = Z_{1}^{2} + Z_{2}^{2}
-$$
+The formula for the D'Agostino-Pearson Test starts from the sample skewness $$\sqrt{b_{1}}$$ and the sample kurtosis $$b_{2}$$, with $$m_{k}$$ the k-th central moment of the returns (with n in the denominator):
 
 $$
 \sqrt{b_{1}} = \frac{m_{3}}{m_{2}^{3/2}}
@@ -890,25 +908,37 @@ $$
 b_{2} = \frac{m_{4}}{m_{2}^{2}}
 $$
 
-with $$K^{2}$$ chi-squared with 2 degrees of freedom, $$Z_{1}$$ the skewness $$\sqrt{b_{1}}$$ transformed to a standard normal variable (D'Agostino, 1970), $$Z_{2}$$ the kurtosis $$b_{2}$$ transformed likewise (Anscombe and Glynn, 1983) and $$m_{k}$$ the central moments.
+Each moment is then turned into a standard normal variable under normality: the skewness into $$Z_{1}$$ by the transformation of D'Agostino (1970) and the kurtosis into $$Z_{2}$$ by that of Anscombe and Glynn (1983). The statistic $$K^{2}$$ sums their squares:
 
-**Also known as:** Shapiro-Wilk test, Anderson-Darling test, Lilliefors test, Kolmogorov-Smirnov normality test, D'Agostino K-squared test, omnibus normality test.
+$$
+K^{2} = Z_{1}^{2} + Z_{2}^{2}
+$$
+
+Under normality $$K^{2}$$ is chi-squared with 2 degrees of freedom. A large $$K^{2}$$, with a p-value below the significance level, rejects normality, and $$Z_{1}$$ and $$Z_{2}$$ show whether the skewness or the tails cause it. A distribution with the skewness and kurtosis of the normal but another shape passes the test.
+
+**Also known as:**
+
+- Shapiro-Wilk Test: Shapiro-Wilk W test, SW test, normality test
+- Anderson-Darling Test: AD test, Anderson-Darling A-squared test
+- Lilliefors Test: Kolmogorov-Smirnov normality test, KS normality test
+- D'Agostino-Pearson Test: D'Agostino K-squared test, omnibus normality test, normaltest
 
 **References:**
 
-- paper | Shapiro, S.S. and Wilk, M.B. (1965). "An Analysis of Variance Test for Normality (Complete Samples)." Biometrika, 52(3/4), 591-611.
-- paper | Royston, P. (1992). "Approximating the Shapiro-Wilk W-test for non-normality." Statistics and Computing, 2(3), 117-119.
-- paper | Anderson, T.W. and Darling, D.A. (1954). "A Test of Goodness of Fit." Journal of the American Statistical Association, 49(268), 765-769.
-- paper | D'Agostino, R.B. and Stephens, M.A. (1986). "Goodness-of-Fit Techniques." Marcel Dekker, New York.
-- paper | Lilliefors, H.W. (1967). "On the Kolmogorov-Smirnov Test for Normality with Mean and Variance Unknown." Journal of the American Statistical Association, 62(318), 399-402.
-- paper | Dallal, G.E. and Wilkinson, L. (1986). "An Analytic Approximation to the Distribution of Lilliefors's Test Statistic for Normality." The American Statistician, 40(4), 294-296.
-- paper | D'Agostino, R.B. and Pearson, E.S. (1973). "Tests for Departure from Normality. Empirical Results for the Distributions of b₂ and √b₁." Biometrika, 60(3), 613-622.
-- paper | Anscombe, F.J. and Glynn, W.J. (1983). "Distribution of the Kurtosis Statistic b₂ for Normal Samples." Biometrika, 70(1), 227-234.
-- library | Referenced against scipy's [shapiro](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.shapiro.html){:target="_blank"}
-- library | Referenced against statsmodels' [normal_ad](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.normal_ad.html){:target="_blank"}
-- library | Referenced against scipy's [anderson](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.anderson.html){:target="_blank"}
-- library | Referenced against statsmodels' [lilliefors](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.lilliefors.html){:target="_blank"}
-- library | Referenced against scipy's [normaltest](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.normaltest.html){:target="_blank"}
+- paper | Shapiro-Wilk Test: Shapiro, S.S. and Wilk, M.B. (1965). "An Analysis of Variance Test for Normality (Complete Samples)." Biometrika, 52(3/4), 591-611.
+- paper | Shapiro-Wilk Test: Royston, P. (1992). "Approximating the Shapiro-Wilk W-test for non-normality." Statistics and Computing, 2(3), 117-119.
+- paper | Anderson-Darling Test: Anderson, T.W. and Darling, D.A. (1952). "Asymptotic Theory of Certain 'Goodness of Fit' Criteria Based on Stochastic Processes." Annals of Mathematical Statistics, 23(2), 193-212.
+- paper | Anderson-Darling Test: Anderson, T.W. and Darling, D.A. (1954). "A Test of Goodness of Fit." Journal of the American Statistical Association, 49(268), 765-769.
+- paper | Anderson-Darling Test: D'Agostino, R.B. and Stephens, M.A. (1986). "Goodness-of-Fit Techniques." Marcel Dekker, New York.
+- paper | Lilliefors Test: Lilliefors, H.W. (1967). "On the Kolmogorov-Smirnov Test for Normality with Mean and Variance Unknown." Journal of the American Statistical Association, 62(318), 399-402.
+- paper | Lilliefors Test: Dallal, G.E. and Wilkinson, L. (1986). "An Analytic Approximation to the Distribution of Lilliefors's Test Statistic for Normality." The American Statistician, 40(4), 294-296.
+- paper | D'Agostino-Pearson Test: D'Agostino, R.B. and Pearson, E.S. (1973). "Tests for Departure from Normality. Empirical Results for the Distributions of b₂ and √b₁." Biometrika, 60(3), 613-622.
+- paper | D'Agostino-Pearson Test: Anscombe, F.J. and Glynn, W.J. (1983). "Distribution of the Kurtosis Statistic b₂ for Normal Samples." Biometrika, 70(1), 227-234.
+- library | Referenced against scipy's [shapiro](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.shapiro.html){:target="_blank"} (Shapiro-Wilk Test)
+- library | Referenced against statsmodels' [normal_ad](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.normal_ad.html){:target="_blank"} (Anderson-Darling Test)
+- library | Referenced against scipy's [anderson](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.anderson.html){:target="_blank"} (Anderson-Darling Test)
+- library | Referenced against statsmodels' [lilliefors](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.lilliefors.html){:target="_blank"} (Lilliefors Test)
+- library | Referenced against scipy's [normaltest](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.normaltest.html){:target="_blank"} (D'Agostino-Pearson Test)
 
 **Args:**
 
@@ -918,9 +948,9 @@ Defaults to "daily".
 the entire period. Thus whether to look at the test within a specific year (if period = 'yearly')
 or look at the entirety of all years. Defaults to False. Note that this requires intraday data
 when period = 'daily', since a single day only nests observations when intraday data was fetched.
-- <u>method (str, optional):</u> The test. Options are: "shapiro_wilk" (Shapiro-Wilk),
-"anderson_darling" (Anderson-Darling), "lilliefors" (Lilliefors),
-"dagostino_pearson" (D'Agostino-Pearson). Defaults to "shapiro_wilk".
+- <u>method (str, optional):</u> The test. Options are: "shapiro_wilk" (Shapiro-Wilk Test),
+"anderson_darling" (Anderson-Darling Test), "lilliefors" (Lilliefors Test),
+"dagostino_pearson" (D'Agostino-Pearson Test). Defaults to "shapiro_wilk".
 - <u>include_benchmark (bool, optional):</u> Whether to include "Benchmark" among the
 assets tested. Defaults to False.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None.
@@ -1177,57 +1207,84 @@ Which returns:
 ## get_ljung_box_test
 Calculate the Ljung-Box test: whether every asset's returns are autocorrelated up to a number of lags, the Box-Pierce test it refines, or their weighted versions of Fisher and Gallagher (2012).
 
-The test aggregates the squared Autocorrelation Function up to lag `h` into a single statistic that is chi-squared distributed with `h` degrees of freedom under the null hypothesis that the series exhibits no autocorrelation up to that lag. A significant result (low p-value) indicates that the series is autocorrelated, which is relevant both as a standalone diagnostic (e.g. to check whether a return series follows a random walk) and as a residual diagnostic after fitting a model (e.g. checking that GARCH residuals are no longer autocorrelated).
+A portmanteau test asks whether a series is autocorrelated at any of the first h lags at once: the null hypothesis is that every autocorrelation up to lag h is zero, the alternative that at least one is not. Testing the lags one by one would find a significant one by chance among many; a portmanteau test sums the squared autocorrelations into one statistic instead. It serves both as a test of predictability (whether past returns say anything about the next one, as they would not for a random walk) and as a check of a fitted model, whose residuals should no longer be autocorrelated. A p-value below the chosen significance level (such as 0.05) rejects the absence of autocorrelation; a higher p-value means no autocorrelation is found up to that lag.
 
-The formula is as follows:
+The Ljung-Box Test (Ljung and Box, 1978) is the portmanteau test in general use. It refines the Box-Pierce Test, whose statistic is too small in short samples, so that it rejects too rarely: scaling each lag brings the distribution of the statistic close to its chi-squared limit in samples of the size of most return series.
 
-$$
-Q = n \cdot (n + 2) \cdot \sum_{k=1}^{h} \frac{\rho_{k}^{2}}{n - k}
-$$
+The formula for the Ljung-Box Test starts from the sample autocorrelation $$\rho_{k}$$ of the n returns $$r_{t}$$ at lag k, the covariance of each return with the one k periods earlier divided by the variance:
 
 $$
 \rho_{k} = \frac{\sum_{t=k + 1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right) \cdot \left(r_{t-k} - \operatorname{mean}\left(r\right)\right)}{\sum_{t=1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right)^{2}}
 $$
 
+The statistic Q sums the squared autocorrelations up to lag h, each scaled by (n + 2) / (n - k):
+
+$$
+Q = n \cdot (n + 2) \cdot \sum_{k=1}^{h} \frac{\rho_{k}^{2}}{n - k}
+$$
+
+Under the null hypothesis Q is chi-squared with h degrees of freedom. The weighted version of Fisher and Gallagher (2012) gives lag k the weight (h - k + 1) / h, so the first lags count most and a test over many lags is not diluted by the later ones:
+
 $$
 Q_{W} = n \cdot (n + 2) \cdot \sum_{k=1}^{h} \frac{\left(\frac{h - k + 1}{h}\right) \cdot \rho_{k}^{2}}{n - k}
 $$
 
+Its p-value comes from the Gamma distribution with the mean and the variance of $$Q_{W}$$, whose shape and scale are:
+
 $$
-\text{where}\;\; \text{Shape} = \frac{3 \cdot (h + 1)^{2} \cdot h}{4 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}
+\text{Shape} = \frac{3 \cdot (h + 1)^{2} \cdot h}{4 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}
 $$
 
 $$
-\text{where}\;\; \text{Scale} = \frac{2 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}{3 \cdot h \cdot (h + 1)}
+\text{Scale} = \frac{2 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}{3 \cdot h \cdot (h + 1)}
 $$
 
-with $$\rho_{k}$$ the sample autocorrelation of the returns of `period` at lag k and h = `lags` (10 by default). Q is chi-squared with h degrees of freedom. $$Q_{W}$$ is the weighted test, with the p-value from the Gamma distribution with the Shape and Scale above, which has the mean and variance of $$Q_{W}$$.
+A large Q, with a p-value below the significance level, means the returns are autocorrelated. The result depends on h: a few lags miss a slow pattern and many lags dilute a short one, which the weighted version counters. The test only sees linear dependence: returns without autocorrelation can still cluster in volatility, which shows in the test on squared returns or the ARCH LM test.
 
-The formula for the Box-Pierce test is as follows:
+The Box-Pierce Test (Box and Pierce, 1970) is the original portmanteau test, introduced to check the residuals of ARIMA models: if the model has captured the dependence, the residual autocorrelations are small and their squared sum behaves like a chi-squared variable.
+
+The formula for the Box-Pierce Test starts from the sample autocorrelation $$\rho_{k}$$ of the n returns $$r_{t}$$ at lag k, the covariance of each return with the one k periods earlier divided by the variance:
+
+$$
+\rho_{k} = \frac{\sum_{t=k + 1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right) \cdot \left(r_{t-k} - \operatorname{mean}\left(r\right)\right)}{\sum_{t=1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right)^{2}}
+$$
+
+The statistic $$Q_{\text{BP}}$$ is n times the sum of the squared autocorrelations up to lag h:
 
 $$
 Q_{\text{BP}} = n \cdot \sum_{k=1}^{h} \rho_{k}^{2}
 $$
 
+Under the null hypothesis $$Q_{\text{BP}}$$ is chi-squared with h degrees of freedom. The weighted version of Fisher and Gallagher (2012) gives lag k the weight (h - k + 1) / h, so the first lags count most:
+
 $$
 Q_{\text{BP},W} = n \cdot \sum_{k=1}^{h} \left(\frac{h - k + 1}{h}\right) \cdot \rho_{k}^{2}
 $$
 
-$$Q_{\text{BP}}$$ is chi-squared with h degrees of freedom; the weighted version $$Q_{\text{BP} , W}$$ takes the same Gamma p-value as $$Q_{W}$$.
+Its p-value comes from the Gamma distribution with the mean and the variance of $$Q_{\text{BP} , W}$$, whose shape and scale are:
 
-The Box-Pierce statistic is the original portmanteau statistic; the Ljung-Box statistic scales each term by (n + 2) / (n - k), which brings its small-sample distribution closer to the chi-squared one (the Box-Pierce test rejects too rarely in short samples).
+$$
+\text{Shape} = \frac{3 \cdot (h + 1)^{2} \cdot h}{4 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}
+$$
 
-The weighted test of Fisher and Gallagher (2012) gives the first lags the most weight, so a test over many lags is not diluted by the later ones and keeps its power; it is the Ljung-Box test R's rugarch reports for a fitted GARCH model.
+$$
+\text{Scale} = \frac{2 \cdot \left(2 \cdot h^{2} + 3 \cdot h + 1\right)}{3 \cdot h \cdot (h + 1)}
+$$
 
-**Also known as:** Ljung-Box Q test, portmanteau test, weighted Ljung-Box test, Box-Pierce test, Q statistic.
+A large $$Q_{\text{BP}}$$, with a p-value below the significance level, means the returns are autocorrelated. In short samples the statistic is smaller than its chi-squared distribution assumes, so the test rejects too rarely; the Ljung-Box Test corrects that and gives nearly the same value in long samples.
+
+**Also known as:**
+
+- Ljung-Box Test: Ljung-Box Q test, LB test, Q statistic, portmanteau test, weighted Ljung-Box test
+- Box-Pierce Test: Box-Pierce Q test, portmanteau test, weighted Box-Pierce test
 
 **References:**
 
-- paper | Ljung, G.M., & Box, G.E.P. (1978). "On a Measure of Lack of Fit in Time Series Models." Biometrika, 65(2), 297-303.
-- paper | Box, G.E.P. and Pierce, D.A. (1970). "Distribution of Residual Autocorrelations in Autoregressive-Integrated Moving Average Time Series Models." Journal of the American Statistical Association, 65(332), 1509-1526.
-- paper | Fisher, T.J. and Gallagher, C.M. (2012). "New Weighted Portmanteau Statistics for Time Series Goodness of Fit Testing." Journal of the American Statistical Association, 107(498), 777-787.
-- library | Referenced against statsmodels' [acorr_ljungbox](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html){:target="_blank"} (Ljung-Box and Box-Pierce tests)
-- library | Referenced against rugarch (R)'s [Weighted.Box.test](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-tests.R#L1056){:target="_blank"}
+- paper | Ljung-Box Test: Ljung, G.M., & Box, G.E.P. (1978). "On a Measure of Lack of Fit in Time Series Models." Biometrika, 65(2), 297-303.
+- paper | Box-Pierce Test: Box, G.E.P. and Pierce, D.A. (1970). "Distribution of Residual Autocorrelations in Autoregressive-Integrated Moving Average Time Series Models." Journal of the American Statistical Association, 65(332), 1509-1526.
+- paper | Ljung-Box Test, Box-Pierce Test: Fisher, T.J. and Gallagher, C.M. (2012). "New Weighted Portmanteau Statistics for Time Series Goodness of Fit Testing." Journal of the American Statistical Association, 107(498), 777-787.
+- library | Referenced against statsmodels' [acorr_ljungbox](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html){:target="_blank"} (Ljung-Box Test, Box-Pierce Test)
+- library | Referenced against rugarch (R)'s [Weighted.Box.test](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-tests.R#L1056){:target="_blank"} (Ljung-Box Test)
 
 **Args:**
 
@@ -1247,8 +1304,8 @@ items of a financial statement). Names that do not exist are logged, and when no
 exist the result is returned in full. Defaults to None, which keeps every column.
 - <u>weighted (bool, optional):</u> Whether to calculate the weighted test of Fisher and
 Gallagher (2012). Defaults to False.
-- <u>method (str, optional):</u> The statistic. Options are: "ljung_box" (Ljung-Box test),
-"box_pierce" (Box-Pierce test). Defaults to "ljung_box".
+- <u>method (str, optional):</u> The statistic. Options are: "ljung_box" (Ljung-Box Test),
+"box_pierce" (Box-Pierce Test). Defaults to "ljung_box".
 
 **Returns:**
 
@@ -1259,6 +1316,9 @@ per asset.
 
 - The method retrieves historical return data based on the specified `period` and runs the
 Ljung-Box test for each asset in the Toolkit instance.
+- The weighted Ljung-Box test is the one R's rugarch reports for a fitted GARCH model, and h is
+`lags` (10 by default). The degrees of freedom are not reduced for estimated parameters, as the
+test runs on the returns rather than on the residuals of a fitted model.
 
 **As an example:**
 
@@ -1287,19 +1347,17 @@ Which returns:
 ## get_variance_ratio_test
 Calculate the Lo-MacKinlay Variance Ratio test: whether every asset's returns follow a random walk, or trend (momentum) or mean-revert over several periods, or its multiple-horizon (Chow-Denning) and rank and sign (Wright) versions.
 
-The test compares the Variance of `q`-period (overlapping) returns, the sum of `q` consecutive returns, to `q` times the Variance of single-period returns. Under the random walk hypothesis these should be equal, giving a Variance Ratio of 1. A Variance Ratio above 1 with a significant (low) p-value indicates positive autocorrelation (momentum/trending behavior), while a Variance Ratio below 1 with a significant p-value indicates negative autocorrelation (mean-reversion).
+A variance ratio test asks whether prices follow a random walk: if returns are uncorrelated, the variance of returns over q periods is q times the variance of single-period returns, and their ratio is 1. The null hypothesis is that random walk, the alternative that returns are autocorrelated over the horizon. A ratio above 1 means that moves tend to continue (momentum, trending), a ratio below 1 that they tend to reverse (mean reversion). The ratio sums up the autocorrelations of all lags up to q in one number, which makes it more powerful against slow, persistent patterns than a test of a single autocorrelation. A p-value below the chosen significance level (such as 0.05) rejects the random walk; a higher p-value means the returns are consistent with it at that horizon.
 
-The result holds two statistics. The homoskedastic z(q) assumes a constant volatility; daily returns cluster in volatility, and under such heteroskedasticity z(q) rejects the random walk too often. The heteroskedasticity-robust z*(q) of Lo and MacKinlay stays valid when volatility clusters and is the safer reading for returns. `get_arch_lm_test` shows whether a series has that volatility clustering.
+The Lo-MacKinlay Variance Ratio Test (Lo and MacKinlay, 1988) compares the variance of overlapping q-period returns with q times the variance of single-period returns. Lo and MacKinlay use overlapping sums, which keep more observations than adding up non-overlapping blocks, and give a statistic that stays valid when volatility changes over time, where earlier tests of the random walk assumed a constant variance.
 
-The formula is as follows:
-
-$$
-\text{VR}(q) = \frac{\sigma_{q}^{2}}{\sigma_{1}^{2}}
-$$
+The formula for the Lo-MacKinlay Variance Ratio Test starts from the variance of the n single-period returns $$r_{t}$$ around their mean mu:
 
 $$
 \sigma_{1}^{2} = \frac{\sum_{t=1}^{n} (r_{t} - \mu)^{2}}{n - 1}
 $$
+
+It then takes the variance of the overlapping q-period returns, the sums of q consecutive returns, around q times the mean, with the unbiased divisor m of Lo and MacKinlay:
 
 $$
 \sigma_{q}^{2} = \frac{\sum_{t=q}^{n} \left(\sum_{j=0}^{q - 1} r_{t-j} - q \cdot \mu\right)^{2}}{m}
@@ -1309,6 +1367,14 @@ $$
 m = q \cdot (n - q + 1) \cdot \left(1 - \frac{q}{n}\right)
 $$
 
+The variance ratio divides the two:
+
+$$
+\text{VR}(q) = \frac{\sigma_{q}^{2}}{\sigma_{1}^{2}}
+$$
+
+Under a constant volatility the statistic z(q) divides the distance of the ratio from 1 by its asymptotic standard deviation sqrt(phi(q)):
+
 $$
 z(q) = \frac{\text{VR}(q) - 1}{\sqrt{\phi(q)}}
 $$
@@ -1317,8 +1383,10 @@ $$
 \phi(q) = \frac{2 \cdot (2 \cdot q - 1) \cdot (q - 1)}{3 \cdot q \cdot n}
 $$
 
+The heteroskedasticity-robust statistic z*(q), written $$z_{\text{het}} (q)$$, estimates the variance of each autocorrelation at the lags k below q from the products of squared deviations, delta(k), and weighs them into theta(q), so that it stays valid when volatility clusters:
+
 $$
-z_{\text{het}}(q) = \frac{\sqrt{n} \cdot (\text{VR}(q) - 1)}{\sqrt{\theta(q)}}
+\delta(k) = \frac{n \cdot \sum_{t=k + 1}^{n} (r_{t} - \mu)^{2} \cdot (r_{t-k} - \mu)^{2}}{\sum_{t=1}^{n} (r_{t} - \mu)^{2}^{2}}
 $$
 
 $$
@@ -1326,35 +1394,111 @@ $$
 $$
 
 $$
-\delta(k) = \frac{n \cdot \sum_{t=k + 1}^{n} (r_{t} - \mu)^{2} \cdot (r_{t-k} - \mu)^{2}}{\sum_{t=1}^{n} (r_{t} - \mu)^{2}^{2}}
+z_{\text{het}}(q) = \frac{\sqrt{n} \cdot (\text{VR}(q) - 1)}{\sqrt{\theta(q)}}
 $$
+
+Both statistics are standard normal under the null hypothesis, and each p-value is two-sided, with Phi the standard normal distribution function and z either statistic:
 
 $$
 \text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert z\right\rvert\right)\right)
 $$
 
-with mu the mean return, the overlapping q-period sums and the unbiased estimators of Lo & MacKinlay, and $$q = 2$$ by default. $$z_{\text{het}}$$ is the heteroskedasticity-robust statistic z*(q). The p-value takes the same form for both statistics, with Phi the standard normal distribution function.
+A ratio above 1 with a p-value below the significance level points to momentum, a ratio below 1 to mean reversion. Daily returns cluster in volatility, and then z(q) rejects the random walk too often; the robust z*(q) is the safer reading for returns. The answer depends on q: returns can be close to a random walk at one horizon and not at another.
 
-The Chow-Denning test reads the horizons 2, 4, 8 and 16 at once without the multiple-testing bias of picking the best one:
+The Chow-Denning Test (Chow and Denning, 1993) tests the variance ratios of several horizons at once. Running the Lo-MacKinlay Variance Ratio Test at many horizons and keeping the most significant one overstates the evidence, as one of many tests rejects by chance. The Chow-Denning Test controls for that search: its null hypothesis is that the variance ratio is 1 at every horizon, its alternative that it differs from 1 at one or more of them.
+
+The formula for the Chow-Denning Test takes the heteroskedasticity-robust Lo-MacKinlay statistic $$z_{\text{het}} (q)$$ at the horizons q of 2, 4, 8 and 16 periods, where $$z_{\text{het}} (q)$$ is the distance from 1 of the ratio of the variance of q-period returns to q times the variance of single-period returns, divided by its heteroskedasticity-robust standard deviation. The statistic CD is the largest in absolute value:
 
 $$
-\text{CD} = \max \;\text{over}\; q \;\text{in} \;(2,\; 4,\; 8,\; 16) \;\text{of} \;\left|z^{*}(q)\right|,\;\; \text{with}\;\; \text{P-Value} = 1 - (2 \cdot \Phi(\text{CD}) - 1)^{4},\;\; \text{the studentized maximum modulus bound}
+\text{CD} = \max\left(\left\lvert z_{\text{het}}(2)\right\rvert, \left\lvert z_{\text{het}}(4)\right\rvert, \left\lvert z_{\text{het}}(8)\right\rvert, \left\lvert z_{\text{het}}(16)\right\rvert\right)
 $$
 
-Wright's tests replace the returns by their ranks or signs, which makes them exact in finite samples and robust to fat tails:
+Its p-value is the bound of the studentized maximum modulus distribution with four horizons and infinite degrees of freedom, with Phi the standard normal distribution function:
 
-- Rank test: $$r_{1,t} = (\text{rank} (r_{t}) - (n + 1) / 2) / \sqrt{(n - 1) (n + 1) / 12}$$; rank score test: $$r_{2,t} = \Phi^{- 1} (\text{rank} (r_{t}) / (n + 1))$$; sign test: $$s_{t} = 1$$ when $$r_{t} > 0$$ and -1 otherwise
-- Statistic = $$(\sum (x_{t} + \ldots + x_{t -} q_{+ 1})^{2} / (n \cdot q) / (\Sigma x_{t}^{2} / n) - 1) / \sqrt{\phi (q)}$$, with $$x_{t}$$ the ranks or signs
-- P-Value: two-sided, from the exact distribution under independence, simulated with 2,000 random orderings of the ranks (or random signs) with a fixed seed
+$$
+\text{P Value} = 1 - (2 \cdot \Phi(\text{CD}) - 1)^{4}
+$$
 
-**Also known as:** Lo-MacKinlay test, VR test, random walk test, mean reversion test, trending or mean-reverting, Chow-Denning test, multiple variance ratio test, Wright rank test, Wright sign test.
+A p-value below the significance level rejects the random walk at one or more of the horizons; the horizon with the largest statistic shows where, and the sign of its variance ratio whether it is momentum or mean reversion. The bound treats the four statistics as independent, which they are not, so the test is conservative: it rejects less often than the significance level says.
+
+The Wright Rank Test (R1) of Wright (2000) is the variance ratio test on the ranks of the returns instead of the returns themselves. The Lo-MacKinlay Variance Ratio Test relies on a normal approximation that can be poor in small samples and with fat tails. Under independence every ordering of the ranks is equally likely, so the distribution of the statistic is known exactly in any sample, and a few extreme returns cannot dominate it.
+
+The formula for the Wright Rank Test first replaces each of the n returns $$r_{t}$$ by its rank among them, Rank(r_t), from 1 for the smallest to n for the largest, and standardizes the ranks to a mean of 0 and a variance of 1:
+
+$$
+x_{t} = \frac{\text{Rank}(r_{t}) - \frac{n + 1}{2}}{\sqrt{\frac{(n - 1) \cdot (n + 1)}{12}}}
+$$
+
+The statistic $$R_{1}$$ is the variance ratio of these standardized ranks: the variance of the sums of q consecutive values over q times the variance of a single value, minus 1 and divided by its standard deviation sqrt(phi(q)):
+
+$$
+R_{1} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} x_{t-j}^{2}}{n \cdot q}}{\frac{\sum_{t=1}^{n} x_{t}^{2}}{n}} - 1}{\sqrt{\phi(q)}}
+$$
+
+$$
+\phi(q) = \frac{2 \cdot (2 \cdot q - 1) \cdot (q - 1)}{3 \cdot q \cdot n}
+$$
+
+The variance ratio of the ranks is $$1 + R_{1} \cdot \sqrt{\phi (q)}$$. The p-value is two-sided and comes from the exact distribution of $$R_{1}$$ under independence, simulated by ordering the ranks at random. A positive statistic with a p-value below the significance level points to momentum, a negative one to mean reversion. The ranks keep the order of the returns but not their size, so the test is exact only for independent returns with a constant distribution: volatility clustering on its own can lead it to reject.
+
+The Wright Rank Score Test (R2) of Wright (2000) is the variance ratio test on the normal scores of the ranks of the returns: each rank is mapped to the normal quantile at its position. Like the Wright Rank Test it has an exact distribution in any sample and is robust to extreme returns, and the normal scores make it close to the Lo-MacKinlay Variance Ratio Test in power when returns are close to normal.
+
+The formula for the Wright Rank Score Test first replaces each of the n returns $$r_{t}$$ by its rank among them, Rank(r_t), from 1 for the smallest to n for the largest, and maps it to the standard normal quantile at that position, with InverseNormal the inverse of the standard normal distribution function:
+
+$$
+x_{t} = \text{InverseNormal}\left(\frac{\text{Rank}(r_{t})}{n + 1}\right)
+$$
+
+The statistic $$R_{2}$$ is the variance ratio of these scores: the variance of the sums of q consecutive values over q times the variance of a single value, minus 1 and divided by its standard deviation sqrt(phi(q)):
+
+$$
+R_{2} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} x_{t-j}^{2}}{n \cdot q}}{\frac{\sum_{t=1}^{n} x_{t}^{2}}{n}} - 1}{\sqrt{\phi(q)}}
+$$
+
+$$
+\phi(q) = \frac{2 \cdot (2 \cdot q - 1) \cdot (q - 1)}{3 \cdot q \cdot n}
+$$
+
+The variance ratio of the scores is $$1 + R_{2} \cdot \sqrt{\phi (q)}$$. The p-value is two-sided and comes from the exact distribution of $$R_{2}$$ under independence, simulated by ordering the scores at random. A positive statistic with a p-value below the significance level points to momentum, a negative one to mean reversion. Like the Wright Rank Test, it assumes independent returns with a constant distribution, so volatility clustering on its own can lead it to reject.
+
+The Wright Sign Test (S1) of Wright (2000) is the variance ratio test on the signs of the returns. A sign is +1 or -1 whatever the size of the return, so the test is exact in any sample and, unlike the rank tests, stays valid when volatility clusters: it only needs returns that are as likely to rise as to fall, whatever their past.
+
+The formula for the Wright Sign Test first replaces each return $$r_{t}$$ by its sign:
+
+$$
+s_{t} = 1 \quad \text{if } r_{t} > 0
+$$
+
+$$
+s_{t} = -1 \quad \text{if } r_{t} \leq 0
+$$
+
+The statistic $$S_{1}$$ is the variance ratio of the signs over the n periods: the variance of the sums of q consecutive signs over q times the variance of a single sign, minus 1 and divided by its standard deviation sqrt(phi(q)):
+
+$$
+S_{1} = \frac{\frac{\frac{\sum_{t=q}^{n} \sum_{j=0}^{q - 1} s_{t-j}^{2}}{n \cdot q}}{\frac{\sum_{t=1}^{n} s_{t}^{2}}{n}} - 1}{\sqrt{\phi(q)}}
+$$
+
+$$
+\phi(q) = \frac{2 \cdot (2 \cdot q - 1) \cdot (q - 1)}{3 \cdot q \cdot n}
+$$
+
+The variance ratio of the signs is $$1 + S_{1} \cdot \sqrt{\phi (q)}$$. The p-value is two-sided and comes from the exact distribution of $$S_{1}$$ when every sign is +1 or -1 with equal probability, simulated with random signs. A positive statistic with a p-value below the significance level means rises follow rises and falls follow falls more often than chance. The signs ignore the size of the returns, which costs power, and a strong drift, which makes rises more likely than falls, breaks the assumption of equal probabilities.
+
+**Also known as:**
+
+- Lo-MacKinlay Variance Ratio Test: VR test, variance ratio test, Lo-MacKinlay test, random walk test, mean reversion test, trending or mean-reverting
+- Chow-Denning Test: Chow-Denning multiple variance ratio test, multiple variance ratio test, CD test
+- Wright Rank Test: R1 test, Wright's rank test, rank variance ratio test
+- Wright Rank Score Test: R2 test, Wright's rank score test
+- Wright Sign Test: S1 test, Wright's sign test, sign variance ratio test
 
 **References:**
 
-- paper | Lo, A.W., & MacKinlay, A.C. (1988). "Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test." Review of Financial Studies, 1(1), 41-66.
-- paper | Chow, K.V. and Denning, K.C. (1993). "A Simple Multiple Variance Ratio Test." Journal of Econometrics, 58(3), 385-401.
-- paper | Wright, J.H. (2000). "Alternative Variance-Ratio Tests Using Ranks and Signs." Journal of Business & Economic Statistics, 18(1), 1-9.
-- library | Referenced against arch's [VarianceRatio](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.VarianceRatio.html){:target="_blank"}
+- paper | Lo-MacKinlay Variance Ratio Test, Chow-Denning Test: Lo, A.W., & MacKinlay, A.C. (1988). "Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test." Review of Financial Studies, 1(1), 41-66.
+- paper | Chow-Denning Test: Chow, K.V. and Denning, K.C. (1993). "A Simple Multiple Variance Ratio Test." Journal of Econometrics, 58(3), 385-401.
+- paper | Wright Rank Test, Wright Rank Score Test, Wright Sign Test: Wright, J.H. (2000). "Alternative Variance-Ratio Tests Using Ranks and Signs." Journal of Business & Economic Statistics, 18(1), 1-9.
+- library | Referenced against arch's [VarianceRatio](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.VarianceRatio.html){:target="_blank"} (Lo-MacKinlay Variance Ratio Test)
 
 **Args:**
 
@@ -1373,10 +1517,10 @@ assets tested. Defaults to False.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
-- <u>method (str, optional):</u> The test. Options are: "lo_mackinlay" (Lo-MacKinlay test),
-"chow_denning" (Chow-Denning multiple variance ratio test), "wright_rank" (Wright's
-rank test), "wright_rank_score" (Wright's rank score test), "wright_sign" (Wright's
-sign test). Defaults to "lo_mackinlay".
+- <u>method (str, optional):</u> The test. Options are: "lo_mackinlay" (Lo-MacKinlay Variance Ratio
+Test), "chow_denning" (Chow-Denning Test, the horizons 2, 4, 8 and 16 at once), "wright_rank"
+(Wright Rank Test, R1), "wright_rank_score" (Wright Rank Score Test, R2), "wright_sign" (Wright
+Sign Test, S1). Defaults to "lo_mackinlay".
 
 **Returns:**
 
@@ -1389,6 +1533,11 @@ ratio, statistic and p-value.
 
 - The method retrieves historical return data based on the specified `period` and runs the
 Variance Ratio test for each asset in the Toolkit instance.
+- q is `q` (2 by default); the Chow-Denning Test always uses the horizons 2, 4, 8 and 16.
+- The p-values of the Wright tests are simulated with 2,000 random orderings of the ranks (or random
+signs) with a fixed seed, so they repeat exactly.
+- `get_arch_lm_test` shows whether a series has the volatility clustering under which the
+homoskedastic statistic rejects too often.
 
 **As an example:**
 
@@ -1420,86 +1569,139 @@ Which returns:
 ## get_cusum_test
 Calculate a CUSUM test: whether the mean of every asset's returns stayed stable over time or broke at some point.
 
-Four CUSUM tests are available: the CUSUM of the OLS residuals of Ploberger and Krämer (1992), the CUSUM of the recursive residuals of Brown, Durbin and Evans (1975), the CUSUM of the log price of Chu, Stinchcombe and White (1996) and the CUSUM of squares of Brown, Durbin and Evans (1975), which tests whether the variance, not the mean, stayed stable.
+A CUSUM test asks whether a series stayed stable over time: the null hypothesis is that its mean (or its variance) did not change over the sample, the alternative that it changed at some date that is not known in advance. A test at a given date, such as the Chow test, needs that date; a CUSUM test cumulates the deviations from the stable model instead, and a break makes the cumulative sum drift away from where it would stay without one. A break in the mean return, from a change of regime, a merger or a new policy, makes any model fitted over the whole sample describe neither part well.
 
-The CUSUM of the OLS residuals fits a constant-mean model to the returns and cumulates the (scaled) OLS residuals into a path that behaves like a Brownian Bridge under the null hypothesis of a stable mean. A stable mean keeps the path close to zero, while a mean shift partway through the series (a structural break, e.g. a regime change) drags the path away from zero; the test statistic is the maximum absolute value of that path.
+The OLS-CUSUM Test (Ploberger and Krämer, 1992) cumulates the residuals of the model fitted on the whole sample, here the deviations of the returns from their mean. The CUSUM test of Brown, Durbin and Evans (1975) was built on recursive residuals; Ploberger and Krämer showed that the ordinary least squares residuals give a valid test as well, with the supremum of a Brownian bridge as its limit.
 
-The CUSUM of the recursive residuals cumulates the one-step-ahead forecast errors of the mean return, each from the returns before it (the recursive residuals). Under a stable mean they are independent, so their path is a Brownian motion; a break makes the errors after it share a sign and the path drifts out of two lines that widen with time. It reacts to a break later in the sample better than the OLS version, which compares every return with the mean of the whole sample.
-
-The Chu-Stinchcombe-White CUSUM asks whether the log price has risen by more since an earlier date than a random walk with the volatility up to now allows, the structural break test López de Prado (2018) uses on prices. It is one-sided: it detects a rise, such as a breakout or a bubble. It can also give the statistic, its critical value and the verdict per date, each from the returns up to that date only.
-
-The formula is as follows, with $$r_{t}$$ the returns of `period` and n the number of returns:
+The formula for the OLS-CUSUM Test starts from the residuals of the n returns $$r_{t}$$ around their mean and their standard deviation, with n - 1 in the denominator for the one estimated mean:
 
 $$
 \hat{e}_{t} = r_{t} - \operatorname{mean}\left(r\right)
 $$
 
 $$
-\text{CUSUM}_{\text{OLS}} = \frac{\max\left(\left\lvert \sum_{t=1}^{k} \hat{e}_{t}\right\rvert\right)}{\hat{\sigma} \cdot \sqrt{n}}
+\hat{\sigma}^{2} = \frac{\sum_{t=1}^{n} \hat{e}_{t}^{2}}{n - 1}
 $$
 
+The statistic is the largest absolute value, over the dates j, of the cumulative sum of the residuals up to j, scaled by hat(sigma) * sqrt(n):
+
 $$
-\text{where}\;\; \hat{\sigma}^{2} = \frac{\sum \hat{e}_{t}^{2}}{n - 1}
+\text{CUSUM}_{\text{OLS}} = \frac{\max\left(\left\lvert \sum_{t=1}^{j} \hat{e}_{t}\right\rvert\right)}{\hat{\sigma} \cdot \sqrt{n}}
 $$
+
+Under a stable mean the scaled path behaves like a Brownian bridge, which starts and ends at zero, and the p-value is the probability that the largest absolute value of a Brownian bridge exceeds the statistic (the Kolmogorov distribution):
+
+$$
+\text{P Value} = 2 \cdot \sum_{k=1}^{\infty} (-1)^{k - 1} \cdot \exp\left(-2 \cdot k^{2} \cdot \text{CUSUM}_{\text{OLS}}^{2}\right)
+$$
+
+A p-value below the chosen significance level (such as 0.05) rejects a stable mean; so does a statistic above the critical values Ploberger and Krämer (1992) tabulate, 1.63 at 1%, 1.36 at 5% and 1.22 at 10%. The date of the largest deviation points to where the mean shifted. The path returns to zero at the end of the sample, so a break close to the start or the end leaves little trace.
+
+The Recursive CUSUM Test (Brown, Durbin and Evans, 1975) cumulates the recursive residuals: the one-step-ahead forecast errors of the mean return, each made from the returns before it only. Under a stable mean these errors are independent with a constant variance, so their cumulative sum behaves like a Brownian motion; after a break the errors share a sign and the path drifts out of two lines that widen with time. It reacts to a break late in the sample better than the OLS-CUSUM Test, which compares every return with the mean of the whole sample.
+
+The formula for the Recursive CUSUM Test starts from the recursive residual $$w_{t}$$ of every return $$r_{t}$$ from the second on: its distance from M(t-1), the mean of the t - 1 returns before it, scaled by the standard error of that forecast:
 
 $$
 w_{t} = \frac{r_{t} - M_{t-1}}{\sqrt{1 + \frac{1}{t - 1}}}
+$$
+
+The path $$W_{j}$$ cumulates the residuals up to date j and divides them by their standard deviation hat(sigma_w) over the n - 1 residuals:
+
+$$
+\hat{\sigma}_{w}^{2} = \frac{\sum_{t=2}^{n} w_{t}^{2}}{n - 1}
 $$
 
 $$
 W_{j} = \frac{\sum_{t=2}^{j} w_{t}}{\hat{\sigma}_{w}}
 $$
 
-$$
-\text{where}\;\; \hat{\sigma}_{w}^{2} = \frac{\sum_{t=2}^{n} w_{t}^{2}}{n - 1}
-$$
+The statistic is the largest multiple of the boundary sqrt(n - 1) + 2 * (j - 1) / sqrt(n - 1), two lines that widen with time, that the path reaches:
 
 $$
 \text{CUSUM}_{\text{Rec}} = \max\left(\frac{\left\lvert W_{j}\right\rvert}{\sqrt{n - 1} + \frac{2 \cdot (j - 1)}{\sqrt{n - 1}}}\right)
 $$
 
+The p-value is the probability that a Brownian motion crosses the boundary at that multiple, with Phi the standard normal distribution function:
+
 $$
-\text{P Value}_{\text{Rec}} = 2 \cdot \left(1 - \Phi(3 \cdot \text{CUSUM}_{\text{Rec}}) + \exp\left(-4 \cdot \text{CUSUM}_{\text{Rec}}^{2}\right) \cdot \Phi(\text{CUSUM}_{\text{Rec}})\right)
+\text{P Value} = 2 \cdot \left(1 - \Phi(3 \cdot \text{CUSUM}_{\text{Rec}}) + \exp\left(-4 \cdot \text{CUSUM}_{\text{Rec}}^{2}\right) \cdot \Phi(\text{CUSUM}_{\text{Rec}})\right)
 $$
+
+A p-value below the significance level rejects a stable mean; so does a statistic above the critical values of Brown, Durbin and Evans (1975), 1.143 at 1%, 0.948 at 5% and 0.850 at 10%. The first recursive residuals rest on few returns, so the path is noisy at the start of the sample.
+
+The Chu-Stinchcombe-White Test (Chu, Stinchcombe and White, 1996) monitors a series for a structural change as new observations arrive. In the form López de Prado (2018) uses on prices, it asks whether the log price has risen by more since an earlier date than a random walk with the volatility up to now allows. It is one-sided, a test for a rise such as a breakout or a bubble, and as every date only uses the returns up to it, it can be run date by date without look-ahead.
+
+The formula for the Chu-Stinchcombe-White Test starts from the log price $$y_{t}$$, the cumulative sum of the log returns up to date t, with $$r_{i}$$ the returns:
 
 $$
 y_{t} = \sum_{i=1}^{t} \ln\left(1 + r_{i}\right)
 $$
 
+It compares the rise of the log price since each earlier date n with the rise a random walk would show over the t - n periods in between, with hat(sigma_t)^2 the mean of the squared changes of y up to t:
+
 $$
 S_{n,t} = \frac{y_{t} - y_{n}}{\hat{\sigma}_{t} \cdot \sqrt{t - n}}
 $$
+
+The statistic at date t is the largest over the earlier dates n:
 
 $$
 \text{CUSUM}_{\text{CSW}} = \max\left(S_{n,t}\right)
 $$
 
+It is compared with the 5% critical value of Homm and Breitung (2012), which grows slowly with the distance t - n from the earlier date n that gives the maximum:
+
 $$
 \text{Critical Value}_{\text{CSW}} = \sqrt{4.6 + \ln\left(t - n\right)}
 $$
 
-$$
-\text{CUSUM}_{\text{Sq}} = \frac{\max\left(\left\lvert \sum_{i=2}^{j} w_{i}^{2} - \left(\frac{j}{m}\right) \cdot \sum_{i=2}^{n} w_{i}^{2}\right\rvert\right)}{\sqrt{m \cdot \hat{\eta}^{2}}}
-$$
+A statistic above the critical value rejects stability: the log price has risen faster than a random walk allows. The test has no p-value. The 5% holds for each date on its own, so over many dates some cross the critical value by chance.
+
+The CUSUM of Squares Test (Brown, Durbin and Evans, 1975) asks whether the variance, not the mean, stayed stable: the cumulative sum of the squared recursive residuals grows in a straight line when the variance is constant and bends away from it when the variance changes. Brown, Durbin and Evans scale the deviation from that line for normal errors; for fat-tailed returns that version rejects far too often, and the scaling of Sansó, Aragó and Carrion (2004) by the variance of the squared residuals keeps it valid.
+
+The formula for the CUSUM of Squares Test starts from the recursive residual $$w_{t}$$ of every return $$r_{t}$$ from the second on: its distance from M(t-1), the mean of the t - 1 returns before it, scaled by the standard error of that forecast, which leaves $$m = n - 1$$ residuals:
 
 $$
-\text{where}\;\; \hat{\eta}^{2} = \frac{\sum w_{t}^{4}}{m} - \left(\frac{\sum w_{t}^{2}}{m}\right)^{2}
+w_{t} = \frac{r_{t} - M_{t-1}}{\sqrt{1 + \frac{1}{t - 1}}}
 $$
 
-CUSUM_OLS is the CUSUM of the OLS residuals, the maximum over k, with the p-value P(sup abs(B(s)) > CUSUM) for a Brownian Bridge B (the Kolmogorov distribution). CUSUM_Rec is the CUSUM of the recursive residuals $$w_{t}$$ for $$t = 2$$, ..., n, with M(t-1) the mean of $$r_{1}$$, $$\ldots , r_{t - 1}$$ and the maximum over j; its p-value is the probability that a Brownian motion crosses the lines +/- CUSUM * (sqrt(n - 1) + 2 * (j - 1) / sqrt(n - 1)). CUSUM_CSW is the Chu-Stinchcombe-White CUSUM on the log price $$y_{t}$$, with hat(sigma_t)^2 the mean of the squared changes of y up to t and the maximum over $$n < t$$ at the last date t; its 5% critical value is taken at that n. CUSUM_Sq is the CUSUM of squares of the $$m = n - 1$$ recursive residuals, the maximum over j, with the p-value of the OLS CUSUM (the supremum of a Brownian Bridge); scaling by hat(eta)^2 (Sansó, Aragó and Carrion, 2004) keeps the test valid for fat-tailed returns, where the normal-error version of Brown, Durbin and Evans rejects far too often. Stability is rejected at 5% when the p-value is below 0.05 (or the CUSUM above its critical value).
+The variance of the squared residuals, hat(eta)^2, sets the scale:
 
-**Also known as:** CUSUM test, CUSUM of OLS residuals test, Ploberger-Kramer test, recursive CUSUM test, Brown-Durbin-Evans test, Chu-Stinchcombe-White test, CSW CUSUM, CUSUM of squares, CUSUMSQ, variance break test, structural break test.
+$$
+\hat{\eta}^{2} = \frac{\sum_{t=2}^{n} w_{t}^{4}}{m} - \left(\frac{\sum_{t=2}^{n} w_{t}^{2}}{m}\right)^{2}
+$$
+
+The statistic is the largest distance between the cumulative sum of the squared residuals up to the j-th residual and the straight line j / m of their total:
+
+$$
+\text{CUSUM}_{\text{Sq}} = \frac{\max\left(\left\lvert \sum_{i=2}^{j + 1} w_{i}^{2} - \left(\frac{j}{m}\right) \cdot \sum_{i=2}^{n} w_{i}^{2}\right\rvert\right)}{\sqrt{m \cdot \hat{\eta}^{2}}}
+$$
+
+Under a constant variance the scaled path behaves like a Brownian bridge, and the p-value is the probability that the largest absolute value of a Brownian bridge exceeds the statistic:
+
+$$
+\text{P Value} = 2 \cdot \sum_{k=1}^{\infty} (-1)^{k - 1} \cdot \exp\left(-2 \cdot k^{2} \cdot \text{CUSUM}_{\text{Sq}}^{2}\right)
+$$
+
+A p-value below the significance level rejects a constant variance, and the date of the largest distance points to where it changed. The scaling allows for fat tails but not for volatility clustering, which can still make the test reject more often than the significance level says.
+
+**Also known as:**
+
+- OLS-CUSUM Test: CUSUM test, CUSUM of OLS residuals test, Ploberger-Kramer test, structural break test
+- Recursive CUSUM Test: CUSUM of recursive residuals, Brown-Durbin-Evans test, recursive CUSUM test
+- Chu-Stinchcombe-White Test: CSW CUSUM, CSW test, bubble test
+- CUSUM of Squares Test: CUSUMSQ, CUSUM of squares, variance break test
 
 **References:**
 
-- paper | Ploberger, W., & Kramer, W. (1992). "The CUSUM Test with OLS Residuals." Econometrica, 60(2), 271-285.
-- paper | Brown, R.L., Durbin, J. and Evans, J.M. (1975). "Techniques for Testing the Constancy of Regression Relationships over Time." Journal of the Royal Statistical Society, Series B, 37(2), 149-192.
-- paper | Chu, C.-S.J., Stinchcombe, M. and White, H. (1996). "Monitoring Structural Change." Econometrica, 64(5), 1045-1065.
-- paper | Sansó, A., Aragó, V. and Carrion, J.L. (2004). "Testing for Changes in the Unconditional Variance of Financial Time Series." Revista de Economía Financiera, 4, 32-53.
-- paper | Homm, U. and Breitung, J. (2012). "Testing for Speculative Bubbles in Stock Markets: A Comparison of Alternative Methods." Journal of Financial Econometrics, 10(1), 198-231.
-- paper | López de Prado, M. (2018). "Advances in Financial Machine Learning." Wiley, section 17.3 (17.3.2 for the Chu-Stinchcombe-White test).
-- library | Referenced against statsmodels' [breaks_cusumolsresid](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.breaks_cusumolsresid.html){:target="_blank"} (CUSUM of the OLS residuals)
-- library | Shares similar logic as statsmodels' [recursive_olsresiduals](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.recursive_olsresiduals.html){:target="_blank"} (CUSUM of the recursive residuals)
+- paper | OLS-CUSUM Test: Ploberger, W., & Kramer, W. (1992). "The CUSUM Test with OLS Residuals." Econometrica, 60(2), 271-285.
+- paper | Recursive CUSUM Test, CUSUM of Squares Test: Brown, R.L., Durbin, J. and Evans, J.M. (1975). "Techniques for Testing the Constancy of Regression Relationships over Time." Journal of the Royal Statistical Society, Series B, 37(2), 149-192.
+- paper | Chu-Stinchcombe-White Test: Chu, C.-S.J., Stinchcombe, M. and White, H. (1996). "Monitoring Structural Change." Econometrica, 64(5), 1045-1065.
+- paper | CUSUM of Squares Test: Sansó, A., Aragó, V. and Carrion, J.L. (2004). "Testing for Changes in the Unconditional Variance of Financial Time Series." Revista de Economía Financiera, 4, 32-53.
+- paper | Chu-Stinchcombe-White Test: Homm, U. and Breitung, J. (2012). "Testing for Speculative Bubbles in Stock Markets: A Comparison of Alternative Methods." Journal of Financial Econometrics, 10(1), 198-231.
+- paper | Chu-Stinchcombe-White Test: López de Prado, M. (2018). "Advances in Financial Machine Learning." Wiley, section 17.3 (17.3.2 for the Chu-Stinchcombe-White test).
+- library | Referenced against statsmodels' [breaks_cusumolsresid](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.breaks_cusumolsresid.html){:target="_blank"} (OLS-CUSUM Test)
+- library | Shares similar logic as statsmodels' [recursive_olsresiduals](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.recursive_olsresiduals.html){:target="_blank"} (Recursive CUSUM Test)
 
 **Args:**
 
@@ -1517,9 +1719,9 @@ on every column level, or the rows when no column has those names (such as the l
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
 - <u>method (str, optional):</u> The CUSUM test.
-Options are: "ols" (CUSUM of the OLS residuals), "recursive" (CUSUM of the recursive
-residuals), "chu_stinchcombe_white" (Chu-Stinchcombe-White CUSUM of the log price),
-"cusum_of_squares" (CUSUM of squares of the recursive residuals). Defaults to "ols".
+Options are: "ols" (OLS-CUSUM Test, the OLS residuals), "recursive" (Recursive CUSUM Test,
+the recursive residuals), "chu_stinchcombe_white" (Chu-Stinchcombe-White Test, the log
+price), "cusum_of_squares" (CUSUM of Squares Test, the variance). Defaults to "ols".
 - <u>time_series (bool, optional):</u> Whether to return the statistic, its critical value and
 whether stability is rejected per date (method="chu_stinchcombe_white" only, as the
 other two scale their path with the whole sample). Defaults to False.
@@ -3468,80 +3670,139 @@ Which returns:
 ## get_exponential_smoothing_forecast
 Forecast every asset with exponential smoothing or the Theta method: a weighted average of its past values, with weights that fall off exponentially, extended with a trend and a season, and the prediction interval around it.
 
-Exponential smoothing and the Theta method are robust baselines: in the M3 forecasting competition (Makridakis and Hibon, 2000) the Theta method was the most accurate, and damped trend smoothing is hard to beat on business and economic series. The smoothing methods are fitted as ETS state space models with additive errors (Hyndman, Koehler, Ord and Snyder, 2008) by Maximum Likelihood, which gives their prediction intervals in closed form; the Theta method's interval is that of simple exponential smoothing with drift.
+Exponential smoothing forecasts a series with a weighted average of its past values whose weights fall off exponentially with their age, so the latest values count most and old ones fade without ever being cut off. It was developed in the 1950s for inventory and sales forecasting, where it needed little computation and adapted to changes in the level of demand. The methods differ in the parts they track: a level, a trend, a trend that fades and a seasonal pattern. Each is fitted here as a state space model with additive errors (Hyndman, Koehler, Ord and Snyder, 2008) by maximum likelihood, which gives the smoothing parameters and a prediction interval around the forecast that widens with the horizon. Exponential smoothing and the Theta Method serve as baselines that a more elaborate model has to beat. For the price of a liquid asset, which is close to a random walk, the forecasts say little beyond the last price: the prediction interval is the more informative part.
 
-The formula for simple exponential smoothing is as follows:
+The Simple Exponential Smoothing (SES) of Brown (1959) tracks only the level of a series: it suits a series without a trend or season, whose mean wanders over time.
 
-$$
-\hat{y}_{t+h} = \ell_{t}
-$$
+The formula for the Simple Exponential Smoothing updates the level ell_t, the smoothed value of the series $$y_{t}$$, as a weighted average of the newest value and the previous level, with the smoothing parameter alpha between 0 and 1:
 
 $$
 \ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot \ell_{t-1}
 $$
 
-with $$y_{t}$$ the `column` series (Adj Close by default).
-
-The formula for Holt's linear trend is as follows:
+The forecast for every horizon h is the last level:
 
 $$
-\hat{y}_{t+h} = \ell_{t} + h \cdot b_{t}
+\hat{y}_{t+h} = \ell_{t}
 $$
+
+An alpha close to 1 follows the latest value, so the forecast is close to the last observation; an alpha close to 0 averages over a long history. The forecast is flat, so it lags behind a series with a trend.
+
+The Holt Linear Trend Method of Holt (1957) adds a trend to the level, so that the forecast continues the recent direction of the series instead of staying flat.
+
+The formula for the Holt Linear Trend Method updates the level ell_t of the series $$y_{t}$$ as a weighted average of the newest value and the previous level moved on by the previous trend b, with alpha between 0 and 1:
 
 $$
 \ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot (\ell_{t-1} + b_{t-1})
 $$
 
+The trend $$b_{t}$$ is a weighted average of the latest change in the level and the previous trend, with beta between 0 and 1:
+
 $$
 b_{t} = \beta \cdot (\ell_{t} - \ell_{t-1}) + (1 - \beta) \cdot b_{t-1}
 $$
 
-The formula for the damped trend (Gardner and McKenzie, 1985) is as follows:
+The forecast h periods ahead extends the last level along the last trend:
+
+$$
+\hat{y}_{t+h} = \ell_{t} + h \cdot b_{t}
+$$
+
+The forecast is a straight line, which suits a series with a steady trend. Trends rarely last indefinitely, so at long horizons the forecast tends to overshoot.
+
+The Damped Trend Method of Gardner and McKenzie (1985) adds a damping parameter phi to the trend of the Holt Linear Trend Method, so that the trend fades with the horizon. It answers the tendency of a linear trend to overshoot at long horizons.
+
+The formula for the Damped Trend Method updates the level ell_t of the series $$y_{t}$$ as a weighted average of the newest value and the previous level moved on by the damped previous trend b, with alpha between 0 and 1 and phi between 0 and 1:
+
+$$
+\ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot (\ell_{t-1} + \phi \cdot b_{t-1})
+$$
+
+The trend $$b_{t}$$ is a weighted average of the latest change in the level and the damped previous trend, with beta between 0 and 1:
+
+$$
+b_{t} = \beta \cdot (\ell_{t} - \ell_{t-1}) + (1 - \beta) \cdot \phi \cdot b_{t-1}
+$$
+
+The forecast h periods ahead adds the trend damped by phi for every period ahead:
 
 $$
 \hat{y}_{t+h} = \ell_{t} + \sum_{i=1}^{h} \phi^{i} \cdot b_{t}
 $$
 
-with the trend fading by phi ($$0 < \phi < 1$$) per period.
+The forecast follows the trend at short horizons and levels off at ell_t + $$\phi / (1 - \phi) \cdot b_{t}$$ at long ones. A phi close to 1 gives the Holt Linear Trend Method, a phi close to 0 a flat forecast.
 
-The formula for Holt-Winters (additive season) is as follows:
+The Holt-Winters Method of Winters (1960) adds a seasonal pattern of m periods to the level and trend of Holt (1957): the season is additive, a fixed amount above or below the trend at each position in the season.
+
+The formula for the Holt-Winters Method updates the level ell_t as a weighted average of the newest value of the series $$y_{t}$$ without its seasonal part s and the previous level moved on by the previous trend b, with alpha between 0 and 1:
 
 $$
-\hat{y}_{t+h} = \ell_{t} + h \cdot b_{t} + s_{t+h-m}
+\ell_{t} = \alpha \cdot (y_{t} - s_{t-m}) + (1 - \alpha) \cdot (\ell_{t-1} + b_{t-1})
 $$
+
+The trend $$b_{t}$$ is a weighted average of the latest change in the level and the previous trend, with beta between 0 and 1:
+
+$$
+b_{t} = \beta \cdot (\ell_{t} - \ell_{t-1}) + (1 - \beta) \cdot b_{t-1}
+$$
+
+The seasonal part $$s_{t}$$ is a weighted average of the newest deviation from the level and trend and the seasonal part one season of m periods earlier, with gamma between 0 and 1:
 
 $$
 s_{t} = \gamma \cdot (y_{t} - \ell_{t-1} - b_{t-1}) + (1 - \gamma) \cdot s_{t-m}
 $$
 
-with m the periods in a season; the seasonal states start from a classical decomposition of the first years (the heuristic of Hyndman et al., 2008).
+The forecast h periods ahead, up to one season, extends the level along the trend and adds the seasonal part of that position in the season:
 
-The formula for the Theta method (Assimakopoulos and Nikolopoulos, 2000) is as follows:
+$$
+\hat{y}_{t+h} = \ell_{t} + h \cdot b_{t} + s_{t+h-m}
+$$
+
+It suits a series with a stable seasonal pattern, such as monthly sales or energy demand; the prices of liquid assets have little season. A season that grows with the level of the series fits better on its logarithm.
+
+The Theta Method of Assimakopoulos and Nikolopoulos (2000) splits a series into lines of different curvature, the theta lines, forecasts each and combines them. Hyndman and Billah (2003) showed that its standard form is the Simple Exponential Smoothing with a drift of half the slope of a straight line fitted to the series. It was the most accurate method of the M3 forecasting competition (Makridakis and Hibon, 2000).
+
+The formula for the Theta Method smooths the series $$y_{t}$$ with Simple Exponential Smoothing into the level ell_t, with alpha between 0 and 1:
+
+$$
+\ell_{t} = \alpha \cdot y_{t} + (1 - \alpha) \cdot \ell_{t-1}
+$$
+
+The forecast h periods ahead adds half the slope $$b_{0}$$ of a straight line fitted to the series by least squares, with a correction for the t values the smoothing started from:
 
 $$
 \hat{y}_{t+h} = \ell_{t} + \frac{b_{0} \cdot \left(h - 1 + \frac{1}{\alpha} - \frac{(1 - \alpha)^{t}}{\alpha}\right)}{2}
 $$
 
-the simple exponential smoothing forecast plus half the slope $$b_{0}$$ of a linear trend fitted by least squares, simple exponential smoothing with drift (Hyndman and Billah, 2003); the series is deseasonalized first (by a classical decomposition, multiplicative for positive data) when the autocorrelation at the season is significant at 10%, and reseasonalized after.
+The forecast rises or falls with the average slope of the whole sample, so it continues a long trend but reacts slowly when the trend turns. A seasonal series is deseasonalized before the fit and reseasonalized after.
 
-The parameters $$\alpha$$, $$\beta$$, $$\gamma$$ and $$\phi$$ and the initial states are fitted by Maximum Likelihood (statsmodels ETSModel and ThetaModel), and the Lower and Upper Bound are the prediction interval at `confidence` (95% by default).
+**Also known as:**
 
-**Also known as:** ETS, exponential smoothing, simple exponential smoothing, SES, Holt, Holt-Winters, damped trend, Theta method, baseline forecast.
+- Simple Exponential Smoothing: SES, exponential smoothing, ETS(A,N,N), exponentially weighted moving average forecast, baseline forecast
+- Holt Linear Trend Method: Holt's linear trend method, Holt's method, double exponential smoothing, ETS(A,A,N)
+- Damped Trend Method: damped trend exponential smoothing, damped Holt method, ETS(A,Ad,N)
+- Holt-Winters Method: Holt-Winters additive method, triple exponential smoothing, seasonal exponential smoothing, ETS(A,A,A)
+- Theta Method: Theta model, simple exponential smoothing with drift
 
 **References:**
 
-- paper | Hyndman, R.J., Koehler, A.B., Ord, J.K. and Snyder, R.D. (2008). "Forecasting with Exponential Smoothing: The State Space Approach." Springer.
-- paper | Gardner, E.S. and McKenzie, E. (1985). "Forecasting Trends in Time Series." Management Science, 31(10), 1237-1246.
-- paper | Assimakopoulos, V. and Nikolopoulos, K. (2000). "The theta model: a decomposition approach to forecasting." International Journal of Forecasting, 16(4), 521-530.
-- paper | Hyndman, R.J. and Billah, B. (2003). "Unmasking the Theta method." International Journal of Forecasting, 19(2), 287-290.
-- library | Shares similar logic as statsmodels' [ETSModel](https://www.statsmodels.org/stable/generated/statsmodels.tsa.exponential_smoothing.ets.ETSModel.html){:target="_blank"}
-- library | Shares similar logic as statsmodels' [ThetaModel](https://www.statsmodels.org/stable/generated/statsmodels.tsa.forecasting.theta.ThetaModel.html){:target="_blank"}
+- paper | Simple Exponential Smoothing: Brown, R.G. (1959). "Statistical Forecasting for Inventory Control." McGraw-Hill.
+- paper | Holt Linear Trend Method, Holt-Winters Method: Holt, C.C. (1957). "Forecasting Seasonals and Trends by Exponentially Weighted Moving Averages." ONR Memorandum 52, Carnegie Institute of Technology. Reprinted in the International Journal of Forecasting, 20(1), 5-10 (2004).
+- paper | Holt-Winters Method: Winters, P.R. (1960). "Forecasting Sales by Exponentially Weighted Moving Averages." Management Science, 6(3), 324-342.
+- paper | Damped Trend Method: Gardner, E.S. and McKenzie, E. (1985). "Forecasting Trends in Time Series." Management Science, 31(10), 1237-1246.
+- paper | Simple Exponential Smoothing, Holt Linear Trend Method, Damped Trend Method, Holt-Winters Method: Hyndman, R.J., Koehler, A.B., Ord, J.K. and Snyder, R.D. (2008). "Forecasting with Exponential Smoothing: The State Space Approach." Springer.
+- paper | Theta Method: Assimakopoulos, V. and Nikolopoulos, K. (2000). "The theta model: a decomposition approach to forecasting." International Journal of Forecasting, 16(4), 521-530.
+- paper | Theta Method: Hyndman, R.J. and Billah, B. (2003). "Unmasking the Theta method." International Journal of Forecasting, 19(2), 287-290.
+- paper | Theta Method: Makridakis, S. and Hibon, M. (2000). "The M3-Competition: results, conclusions and implications." International Journal of Forecasting, 16(4), 451-476.
+- library | Shares similar logic as statsmodels' [ETSModel](https://www.statsmodels.org/stable/generated/statsmodels.tsa.exponential_smoothing.ets.ETSModel.html){:target="_blank"} (Simple Exponential Smoothing, Holt Linear Trend Method, Damped Trend Method, Holt-Winters Method)
+- library | Shares similar logic as statsmodels' [ThetaModel](https://www.statsmodels.org/stable/generated/statsmodels.tsa.forecasting.theta.ThetaModel.html){:target="_blank"} (Theta Method)
 
 **Args:**
 
-- <u>method (str, optional):</u> The method. Options are: "simple" (simple exponential smoothing),
-"holt" (Holt's linear trend), "damped" (damped trend), "holt_winters" (Holt-Winters additive
-season), "theta" (Theta method). Defaults to "simple".
+- <u>method (str, optional):</u> The method. Options are: "simple" (Simple Exponential Smoothing, a
+level), "holt" (Holt Linear Trend Method, a level and a trend), "damped" (Damped Trend Method,
+a trend that fades), "holt_winters" (Holt-Winters Method, a level, a trend and an additive
+season), "theta" (Theta Method, smoothing with drift). Defaults to "simple".
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly). Defaults to
 "daily".
 - <u>column (str, optional):</u> The historical data column to forecast. Defaults to "Adj Close".
@@ -3568,6 +3829,15 @@ interval, indexed by the steps ahead 1, ..., `forecast_steps`.
 
 - Each asset is fitted on its own history; one without enough data (ten values, or two
 seasons for Holt-Winters) is logged and left out.
+- The series $$y_{t}$$ is `column` (Adj Close by default) and the season m is `seasonal_periods`. The
+parameters alpha, beta, gamma and phi and the initial states are fitted by maximum likelihood
+(statsmodels ETSModel and ThetaModel), and the Lower and Upper Bound are the prediction interval
+at `confidence` (95% by default). The interval of the Theta Method is that of Simple Exponential
+Smoothing with drift.
+- The seasonal states of the Holt-Winters Method start from a classical decomposition of the first
+years (the heuristic of Hyndman et al., 2008). The Theta Method deseasonalizes the series by a
+classical decomposition (multiplicative for positive data) when its autocorrelation at the season is
+significant at 10%.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
 
 **As an example:**
@@ -3600,48 +3870,80 @@ Which returns:
 ## get_seasonal_decomposition
 Decompose every series into its trend, its seasonal pattern and the remainder, and give the seasonally adjusted series: how much of a move is the usual pattern of the time of year (or week) and how much is news.
 
-Seasonal patterns are strong in macroeconomic series published without seasonal adjustment, such as retail sales, employment, energy demand and prices, and weak in prices of liquid assets. The decomposition is additive, x = Trend + Seasonal + Remainder, so a pattern that grows with the level fits better on the log of the series.
+A seasonal decomposition splits a series into a trend, the slow movement of its level; a seasonal part, the pattern that repeats every year, quarter or week; and a remainder, what neither explains. The series without its seasonal part is the seasonally adjusted series, the form in which statistical offices publish most macroeconomic data, as it shows whether a change is more than the usual pattern of the time of year. Seasonal patterns are strong in series published without seasonal adjustment, such as retail sales, employment, energy demand and consumer prices, and weak in the prices of liquid assets. The decompositions here are additive, the parts add up to the series, so a pattern that grows with the level of the series fits better on its logarithm. The trend and the season near the ends of the sample are the least certain and move as new data arrives.
 
-The formula for STL (Cleveland, Cleveland, McRae and Terpenning, 1990) is as follows:
+The Seasonal-Trend Decomposition Based on Loess (STL) of Cleveland, Cleveland, McRae and Terpenning (1990) estimates the trend and the season with local regressions (Loess) in turn. Unlike the Classical Decomposition it lets the seasonal pattern change slowly over the years, gives a trend up to the last date and, in its robust form, keeps outliers from bending the season.
+
+The formula for the Seasonal-Trend Decomposition Based on Loess splits the series $$x_{t}$$ into the trend $$T_{t}$$, the seasonal part $$S_{t}$$ and the remainder $$R_{t}$$:
 
 $$
 x_{t} = T_{t} + S_{t} + R_{t}
 $$
 
-with $$x_{t}$$ the `column` series (Adj Close by default). In the inner loop the series without its trend is smoothed per position in the season by local regression (Loess) into $$S_{t}$$, and the series without $$S_{t}$$ by Loess into $$T_{t}$$. In the outer (robust) loop observations with a large remainder are down-weighted (bisquare weights) and the inner loop is repeated, so outliers do not bend the season; statsmodels' default spans.
+In an inner loop, the series without its trend is smoothed by Loess separately for every position in the season, which gives $$S_{t}$$, and the series without $$S_{t}$$ is smoothed by Loess into $$T_{t}$$. In the outer, robust loop the observations with a large remainder get lower (bisquare) weights and the inner loop runs again, so outliers end up in the remainder rather than in the season. The seasonally adjusted series is $$x_{t} - S_{t}$$.
 
-The formula for MSTL (Bandara, Hyndman and Bergmeir, 2021) is as follows:
+The decomposition is descriptive: it shows how large the seasonal swings are and whether they change, and it makes the seasonally adjusted series comparable from one month (or quarter) to the next. The spans of the Loess smoothers set how fast the trend and the season may change, and a different choice gives a different split.
+
+The Multiple Seasonal-Trend Decomposition Based on Loess (MSTL) of Bandara, Hyndman and Bergmeir (2021) extends STL to a series with several seasonal patterns at once, such as daily data with a weekly and a yearly season.
+
+The formula for the Multiple Seasonal-Trend Decomposition Based on Loess splits the series $$x_{t}$$ into the trend $$T_{t}$$, k seasonal parts $$S_{i , t}$$ of $$m_{1} < \ldots < m_{k}$$ periods and the remainder $$R_{t}$$:
 
 $$
 x_{t} = T_{t} + \sum_{i=1}^{k} S_{i,t} + R_{t}
 $$
 
-for seasons of $$m_{1} < \ldots < m_{k}$$ periods: STL for each season in turn, from the shortest, on the series without the other seasonal parts, repeated twice.
+It runs STL for each season in turn, from the shortest, on the series without the other seasonal parts, and repeats the round twice so that the seasons settle. The seasonally adjusted series is $$x_{t}$$ minus every seasonal part.
 
-The formula for the classical decomposition is as follows:
+Each season has its own part, which shows how much of the variation each pattern explains. Seasons whose lengths are multiples of each other, or a long season with few repetitions in the sample, are hard to separate.
+
+The Classical Decomposition estimates the trend with a centred moving average over one season and the seasonal part with the average deviation from that trend at each position in the season. It is the oldest form of seasonal adjustment and the base of the methods that followed, such as X-11.
+
+The formula for the Classical Decomposition starts from the trend $$T_{t}$$, the centred moving average of the series $$x_{t}$$ over a season of m periods; for an even $$m = 2 \cdot k$$ it is the 2 x m moving average, which gives the two ends half weight:
+
+$$
+T_{t} = \frac{\frac{x_{t-k}}{2} + \sum_{j=1 - k}^{k - 1} x_{t+j} + \frac{x_{t+k}}{2}}{m}
+$$
+
+For an odd $$m = 2 \cdot k + 1$$ it is the plain average of the m values around t:
+
+$$
+T_{t} = \frac{\sum_{j=-k}^{k} x_{t+j}}{m}
+$$
+
+The seasonal part $$S_{t}$$ is the average $$A_{p}$$ of the detrended series $$x_{t} - T_{t}$$ over the dates at the same position p in the season as t, minus the average of those m averages, so the season sums to zero:
+
+$$
+S_{t} = A_{p} - \frac{\sum_{q=1}^{m} A_{q}}{m}
+$$
+
+The remainder is what the trend and the season leave:
 
 $$
 R_{t} = x_{t} - T_{t} - S_{t}
 $$
 
-with $$T_{t}$$ the centred moving average over m periods (2 x m for an even m), missing for the first and last floor(m / 2) dates, and $$S_{t}$$ the average of $$x_{t} - T_{t}$$ over the dates at the same position in the season, minus the average of those m averages, so the season sums to zero.
+The seasonal pattern is the same in every year and the trend is missing for the first and last k dates. The moving average makes the trend smooth but bends it around outliers, which also end up in the season.
 
-The Seasonally Adjusted series is $$x_{t}$$ minus every seasonal part.
+**Also known as:**
 
-**Also known as:** seasonal adjustment, deseasonalize, STL, MSTL, classical decomposition, trend and seasonal component.
+- Seasonal-Trend Decomposition Based on Loess: STL, STL decomposition, seasonal adjustment, deseasonalize, trend and seasonal component
+- Multiple Seasonal-Trend Decomposition Based on Loess: MSTL, multiple seasonal decomposition
+- Classical Decomposition: classical seasonal decomposition, moving average decomposition, seasonal_decompose
 
 **References:**
 
-- paper | Cleveland, R.B., Cleveland, W.S., McRae, J.E. and Terpenning, I. (1990). "STL: A Seasonal-Trend Decomposition Procedure Based on Loess." Journal of Official Statistics, 6(1), 3-73.
-- paper | Bandara, K., Hyndman, R.J. and Bergmeir, C. (2021). "MSTL: A Seasonal-Trend Decomposition Algorithm for Time Series with Multiple Seasonal Patterns." arXiv:2107.13462.
-- library | Shares similar logic as statsmodels' [STL](https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html){:target="_blank"}
-- library | Shares similar logic as statsmodels' [MSTL](https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.MSTL.html){:target="_blank"}
-- library | Referenced against statsmodels' [seasonal_decompose](https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.seasonal_decompose.html){:target="_blank"} (classical)
+- paper | Seasonal-Trend Decomposition Based on Loess: Cleveland, R.B., Cleveland, W.S., McRae, J.E. and Terpenning, I. (1990). "STL: A Seasonal-Trend Decomposition Procedure Based on Loess." Journal of Official Statistics, 6(1), 3-73.
+- paper | Multiple Seasonal-Trend Decomposition Based on Loess: Bandara, K., Hyndman, R.J. and Bergmeir, C. (2021). "MSTL: A Seasonal-Trend Decomposition Algorithm for Time Series with Multiple Seasonal Patterns." arXiv:2107.13462.
+- paper | Classical Decomposition: Hyndman, R.J. and Athanasopoulos, G. (2021). "Forecasting: Principles and Practice." 3rd edition, OTexts, section 3.4.
+- library | Shares similar logic as statsmodels' [STL](https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html){:target="_blank"} (Seasonal-Trend Decomposition Based on Loess)
+- library | Shares similar logic as statsmodels' [MSTL](https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.MSTL.html){:target="_blank"} (Multiple Seasonal-Trend Decomposition Based on Loess)
+- library | Referenced against statsmodels' [seasonal_decompose](https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.seasonal_decompose.html){:target="_blank"} (Classical Decomposition)
 
 **Args:**
 
-- <u>method (str, optional):</u> The method. Options are: "stl" (STL), "mstl" (MSTL, several seasons),
-"classical" (classical moving average decomposition). Defaults to "stl".
+- <u>method (str, optional):</u> The method. Options are: "stl" (Seasonal-Trend Decomposition Based on
+Loess, STL), "mstl" (Multiple Seasonal-Trend Decomposition Based on Loess, several seasons),
+"classical" (Classical Decomposition, moving averages). Defaults to "stl".
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly). Defaults to
 "daily".
 - <u>column (str, optional):</u> The historical data column to decompose. Defaults to "Adj Close".
@@ -3667,6 +3969,8 @@ season with several MSTL seasons), the Remainder and the Seasonally Adjusted ser
 **Notes:**
 
 - A series needs two full seasons; one with fewer values is logged and left out.
+- The series $$x_{t}$$ is `column` (Adj Close by default) and the season m is `seasonal_periods`. STL and
+MSTL use statsmodels' default spans, and `robust` switches their outer loop on or off.
 - The trend and season near the ends of the sample move as new data arrives.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
 
@@ -4491,34 +4795,38 @@ Which returns:
 ## get_forecast_error
 Calculate the forecast error between every pair of tickers: how far apart the two series are in a typical period, as the Root Mean Squared Error or the Mean Absolute Error.
 
-This controller method compares two ASSETS' series directly, treating one as a naive "forecast" proxy for the other -- a simple, tracking-error style measure of how closely two series move together in absolute deviation terms (e.g. a portfolio versus a benchmark, or one asset as a naive stand-in forecast for a similar one). For evaluating an actual FORECASTING MODEL (ARIMA/VAR) rather than one asset as a naive proxy for another, use `get_out_of_sample_validation` instead.
+A forecast error measure sums up how far a forecast lies from the values it forecasts in one number, in the units of the series itself. Here it compares two tickers directly, one taken as the forecast of the other: a simple, tracking-error style measure of how closely two series move together, such as a fund and its index or two listings of the same asset. A lower value means the two series track each other more closely. Both measures are per period, so a daily value is usually multiplied by the square root of 252 to annualize it.
 
-The formula for the RMSE is as follows:
+The Root Mean Squared Error (RMSE) is the square root of the average squared difference between the two series. It is the forecast error measure that least squares minimizes and the one behind most model comparisons.
+
+The formula for the Root Mean Squared Error is as follows:
 
 $$
 \text{RMSE} = \sqrt{\frac{\sum_{t=1}^{n} (a_{t} - b_{t})^{2}}{n}}
 $$
 
-with $$a_{t}$$ and $$b_{t}$$ the two tickers' `column` (Return by default) on the n dates where both have data.
+Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. Squaring the differences makes the Root Mean Squared Error dominated by a few large gaps. For a fund against its index it comes close to the tracking error but is not the same: the tracking error is the standard deviation of the return differences, which leaves out their average, while the Root Mean Squared Error includes it.
 
-The formula for the MAE is as follows:
+The Mean Absolute Error (MAE) is the average absolute difference between the two series: every difference counts in proportion to its size.
+
+The formula for the Mean Absolute Error is as follows:
 
 $$
 \text{MAE} = \frac{\sum_{t=1}^{n} \left\lvert a_{t} - b_{t}\right\rvert}{n}
 $$
 
-with $$a_{t}$$ and $$b_{t}$$ the two tickers' `column` (Return by default) on the n dates where both have data.
+Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. As it does not square the differences, the Mean Absolute Error is less sensitive to occasional outliers than the Root Mean Squared Error, and it is never larger than it: the gap between the two shows how uneven the differences are.
 
-Both are expressed in the units of the series itself (e.g. a return difference) and answer "how far apart are the two series in a typical period"; a lower value means the two tickers track each other more closely. The RMSE squares the differences and is therefore dominated by a few large gaps, while in the MAE every difference counts in proportion to its size, so the MAE is robust to occasional outliers.
+**Also known as:**
 
-For a fund against its index the RMSE comes close to the tracking error but is not the same: the tracking error (`Performance.get_tracking_error`) is the Standard Deviation of the return differences, which leaves out their average, while the RMSE includes it. Both are per period, so a daily RMSE is usually multiplied by the square root of 252 to annualize it.
-
-**Also known as:** RMSE, RMSD (Root Mean Squared Deviation), MAE, MAD (Mean Absolute Deviation), forecast accuracy.
+- Root Mean Squared Error: RMSE, RMSD, root mean squared deviation, forecast accuracy
+- Mean Absolute Error: MAE, MAD, mean absolute deviation
 
 **References:**
 
-- library | Referenced against statsmodels' [rmse](https://www.statsmodels.org/stable/generated/statsmodels.tools.eval_measures.rmse.html){:target="_blank"}
-- library | Referenced against statsmodels' [meanabs](https://www.statsmodels.org/stable/generated/statsmodels.tools.eval_measures.meanabs.html){:target="_blank"}
+- paper | Root Mean Squared Error, Mean Absolute Error: Hyndman, R.J. and Koehler, A.B. (2006). "Another Look at Measures of Forecast Accuracy." International Journal of Forecasting, 22(4), 679-688.
+- library | Referenced against statsmodels' [rmse](https://www.statsmodels.org/stable/generated/statsmodels.tools.eval_measures.rmse.html){:target="_blank"} (Root Mean Squared Error)
+- library | Referenced against statsmodels' [meanabs](https://www.statsmodels.org/stable/generated/statsmodels.tools.eval_measures.meanabs.html){:target="_blank"} (Mean Absolute Error)
 
 **Args:**
 
@@ -4541,6 +4849,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.Series: The RMSE or the MAE (named "RMSE" or "MAE"), indexed by unordered
 `(Ticker A, Ticker B)` pair.
+
+**Notes:**
+
+- The series $$a_{t}$$ and $$b_{t}$$ are the two tickers' `column` (Return by default).
+- The tracking error is `Performance.get_tracking_error`. To evaluate a forecasting model (ARIMA or
+VAR) rather than one asset as a naive forecast of another, use `get_out_of_sample_validation`.
 
 **As an example:**
 
@@ -4922,13 +5236,17 @@ Which returns:
 ## get_directional_accuracy_test
 Calculate a directional accuracy test: whether a return forecast predicts the direction of the next return better than chance, with the Pesaran-Timmermann or the Anatolyev-Gerko test.
 
-A forecast that is right about the sign more than half of the time is not necessarily useful: in a rising market a forecast that is always positive is right on most days. The Pesaran-Timmermann test compares the share of correct signs with the share expected if the forecast and the returns were independent. The Anatolyev-Gerko test weighs each sign by the size of the return: it is the excess return of going long when the forecast is positive and short when it is negative over that of the same share of long positions held at random, so it asks whether the forecast would have made money.
-
-The formula is as follows (with the default momentum forecast and daily returns, for which the window is 252):
+A directional accuracy test asks whether a return forecast predicts the direction of the next return better than chance: the null hypothesis is that the forecast and the return are independent, the one-sided alternative that the forecast gets the direction right more often (or, weighted by size, earns more) than chance. A forecast that is right about the sign more than half of the time is not necessarily useful: in a rising market a forecast that is always positive is right on most days. These tests compare the forecast with what an uninformed forecast with the same share of positive calls would achieve. The forecast is by default time-series momentum (Moskowitz, Ooi and Pedersen, 2012), the average of the w returns before period t, a year of returns by default:
 
 $$
-\text{Forecast}_{t} = \frac{\sum_{i=1}^{252} \text{Return}_{t-i}}{252}
+\text{Forecast}_{t} = \frac{\sum_{i=1}^{w} \text{Return}_{t-i}}{w}
 $$
+
+Every forecast only uses the returns before it. A p-value below the chosen significance level (such as 0.05) means the forecast predicts the direction better than chance; a higher p-value means no such skill is found.
+
+The Pesaran-Timmermann Test (Pesaran and Timmermann, 1992) compares the share of correctly predicted signs with the share expected if the forecasts and the returns were independent. It improves on a plain hit rate, which rewards a forecast for agreeing with the trend of the market, and needs no assumption on the distribution of the returns.
+
+The formula for the Pesaran-Timmermann Test starts from whether each forecast $$\text{Forecast}_{t}$$ has the sign of the return $$\text{Return}_{t}$$ that follows:
 
 $$
 I_{t} = 1 \quad \text{if } \text{Forecast}_{t} \cdot \text{Return}_{t} > 0
@@ -4938,6 +5256,8 @@ $$
 I_{t} = 0 \quad \text{if } \text{Forecast}_{t} \cdot \text{Return}_{t} \leq 0
 $$
 
+The share of correct signs P over the n periods is compared with $$P_{\text{star}}$$, the share expected if forecasts and returns were independent, with $$P_{y}$$ and $$P_{x}$$ the shares of positive returns and of positive forecasts:
+
 $$
 P = \frac{\sum_{t=1}^{n} I_{t}}{n}
 $$
@@ -4945,6 +5265,8 @@ $$
 $$
 P_{\text{star}} = P_{y} \cdot P_{x} + (1 - P_{y}) \cdot (1 - P_{x})
 $$
+
+The variances of the two shares under independence are:
 
 $$
 V(P) = \frac{P_{\text{star}} \cdot (1 - P_{\text{star}})}{n}
@@ -4954,51 +5276,77 @@ $$
 V(P_{\text{star}}) = \frac{(2 \cdot P_{y} - 1)^{2} \cdot P_{x} \cdot (1 - P_{x})}{n} + \frac{(2 \cdot P_{x} - 1)^{2} \cdot P_{y} \cdot (1 - P_{y})}{n} + \frac{4 \cdot P_{y} \cdot P_{x} \cdot (1 - P_{y}) \cdot (1 - P_{x})}{n^{2}}
 $$
 
+The statistic divides the excess share of correct signs by the standard deviation of the difference:
+
 $$
 \text{Pesaran Timmermann Statistic} = \frac{P - P_{\text{star}}}{\sqrt{V(P) - V(P_{\text{star}})}}
 $$
 
+It is standard normal under the null hypothesis, and the p-value is one-sided, with Phi the standard normal distribution function:
+
 $$
-\text{Anatolyev Gerko Statistic} = \frac{A - B}{\sqrt{V}}
+\text{P Value} = 1 - \Phi(\text{Pesaran Timmermann Statistic})
 $$
+
+A positive statistic with a p-value below the significance level means the forecast calls the direction better than chance. Every correct sign counts the same, so a forecast can pass the test by getting many small moves right while missing the large ones that decide its profit.
+
+The Anatolyev-Gerko Test (Anatolyev and Gerko, 2005) weighs every sign by the size of the return: it is the excess return of going long when the forecast is positive and short when it is negative over that of the same share of long positions held at random. It asks whether the forecast would have made money, which the Pesaran-Timmermann Test does not.
+
+The formula for the Anatolyev-Gerko Test starts from the average return A of a position that is long when the forecast $$\text{Forecast}_{t}$$ is positive and short when it is negative, over the n periods with returns $$\text{Return}_{t}$$:
 
 $$
 A = \frac{\sum_{t=1}^{n} \operatorname{sign}\left(\text{Forecast}_{t}\right) \cdot \text{Return}_{t}}{n}
 $$
 
+B is the return expected from the same share of long positions held at random, the average position times the average return:
+
 $$
 B = \operatorname{mean}\left(\operatorname{sign}\left(\text{Forecast}\right)\right) \cdot \operatorname{mean}\left(\text{Return}\right)
 $$
 
-$$
-V = \frac{4 \cdot p \cdot (1 - p) \cdot \sum_{t=1}^{n} \left(\text{Return}_{t} - \operatorname{mean}\left(\text{Return}\right)\right)^{2}}{n^{2}}
-$$
+The variance of the difference under the null hypothesis follows from the share of long positions p and the variance of the returns:
 
 $$
 p = \frac{1 + \operatorname{mean}\left(\operatorname{sign}\left(\text{Forecast}\right)\right)}{2}
 $$
 
 $$
-\text{P Value} = 1 - \Phi(\text{Statistic})
+V = \frac{4 \cdot p \cdot (1 - p) \cdot \sum_{t=1}^{n} \left(\text{Return}_{t} - \operatorname{mean}\left(\text{Return}\right)\right)^{2}}{n^{2}}
 $$
 
-Where $$P_{y}$$ and $$P_{x}$$ are the shares of positive returns and forecasts and Phi is the standard normal distribution function. The autoregressive forecast predicts each return with a + b · Return_(t-1), the least-squares AR(1) over the `window` pairs of returns before it. Both statistics are standard normal under the null hypothesis of no directional predictability; the p-value is one-sided.
+The statistic is the excess return over its standard deviation:
 
-**Also known as:** directional accuracy test, market timing test, sign test, PT test, AG test, DAC test.
+$$
+\text{Anatolyev Gerko Statistic} = \frac{A - B}{\sqrt{V}}
+$$
+
+It is standard normal under the null hypothesis, and the p-value is one-sided, with Phi the standard normal distribution function:
+
+$$
+\text{P Value} = 1 - \Phi(\text{Anatolyev Gerko Statistic})
+$$
+
+A positive statistic with a p-value below the significance level means the forecast's long and short positions earned more than random positions would have. The excess return is before trading costs, and a few large returns can decide it.
+
+**Also known as:**
+
+- Pesaran-Timmermann Test: PT test, directional accuracy test, market timing test, sign test, DAC test
+- Anatolyev-Gerko Test: AG test, excess profitability test, trading test of predictability
 
 **References:**
 
-- paper | Pesaran, M.H. and Timmermann, A. (1992). "A Simple Nonparametric Test of Predictive Performance." Journal of Business & Economic Statistics, 10(4), 461-465.
-- paper | Anatolyev, S. and Gerko, A. (2005). "A Trading Approach to Testing for Predictability." Journal of Business & Economic Statistics, 23(4), 455-461.
-- paper | Moskowitz, T.J., Ooi, Y.H. and Pedersen, L.H. (2012). "Time Series Momentum." Journal of Financial Economics, 104(2), 228-250.
-- library | Referenced against rugarch (R)'s [DACTest](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-tests.R#L384){:target="_blank"}
+- paper | Pesaran-Timmermann Test: Pesaran, M.H. and Timmermann, A. (1992). "A Simple Nonparametric Test of Predictive Performance." Journal of Business & Economic Statistics, 10(4), 461-465.
+- paper | Anatolyev-Gerko Test: Anatolyev, S. and Gerko, A. (2005). "A Trading Approach to Testing for Predictability." Journal of Business & Economic Statistics, 23(4), 455-461.
+- paper | Pesaran-Timmermann Test, Anatolyev-Gerko Test: Moskowitz, T.J., Ooi, Y.H. and Pedersen, L.H. (2012). "Time Series Momentum." Journal of Financial Economics, 104(2), 228-250.
+- library | Referenced against rugarch (R)'s [DACTest](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-tests.R#L384){:target="_blank"} (Pesaran-Timmermann Test, Anatolyev-Gerko Test)
 
 **Args:**
 
 - <u>period (str, optional):</u> The data frequency for returns (daily, weekly, monthly, quarterly or yearly).
 Defaults to "daily".
-- <u>method (str, optional):</u> The test. Options are: "pesaran_timmermann" (Pesaran-Timmermann),
-"anatolyev_gerko" (Anatolyev-Gerko). Defaults to "pesaran_timmermann".
+- <u>method (str, optional):</u> The test. Options are: "pesaran_timmermann" (Pesaran-Timmermann Test,
+the share of correct signs), "anatolyev_gerko" (Anatolyev-Gerko Test, the excess return of trading
+the signs). Defaults to "pesaran_timmermann".
 - <u>forecast (str, optional):</u> The return forecast. Options are: "momentum" (the mean of the previous
 `window` returns), "autoregressive" (the rolling AR(1)). Defaults to "momentum".
 - <u>window (int &#124; None, optional):</u> The number of returns of every forecast window, at least 2.
@@ -5021,6 +5369,9 @@ predicted signs) and the number of observations, per asset.
 
 - Every forecast only uses the returns before it, and each asset uses its own return history.
 - A return or forecast of exactly zero counts as a wrong sign in P and as no position in A.
+- The window w is `window` (a year of returns by default, 252 for daily returns). The
+autoregressive forecast predicts each return with a + b * Return_(t-1), the least-squares AR(1)
+over the `window` pairs of returns before it.
 
 **As an example:**
 
@@ -5182,9 +5533,11 @@ Which returns:
 ## get_data_snooping_test
 Calculate a data-snooping test of the tickers against the benchmark: whether the best of them beats the benchmark once the search for the best is taken into account, with White's Reality Check, Hansen's test for Superior Predictive Ability (SPA) or the stepwise test (StepM) of Romano and Wolf.
 
-Picking the best of many strategies, funds or trading rules and testing it on its own overstates its significance: among enough of them without any edge, one beats the benchmark by chance. These tests treat the tickers as the strategies searched and judge the best one against the bootstrapped distribution of the best of all of them. The null hypothesis is that no ticker beats the benchmark on average, so a small p-value says that the best one still does after the search. The StepM test names every ticker that beats the benchmark, holding the probability of naming one that does not at alpha.
+A data-snooping test asks whether the best of many strategies, funds or trading rules beats a benchmark once the search for the best is taken into account. Picking the best of many and testing it on its own overstates its significance: among enough strategies without any edge, one beats the benchmark by chance. These tests treat the tickers as the strategies searched and judge the best one against the bootstrapped distribution of the best of all of them. The null hypothesis is that no ticker beats the benchmark on average, the alternative that at least one does. The bootstrap draws B resamples of the periods with the stationary bootstrap of Politis and Romano (1994), blocks of consecutive periods of a random length, which keeps the dependence of the returns over time. A p-value below the chosen significance level (such as 0.05) means the best ticker still beats the benchmark after the search; the result only covers the tickers tested, not the strategies tried and discarded before.
 
-The formula is as follows (with the default SPA test):
+The Superior Predictive Ability Test (SPA) of Hansen (2005) refines the Reality Check in two ways: it divides every average excess return by its standard deviation, so a volatile ticker does not dominate the maximum, and it leaves out the tickers that are clearly worse than the benchmark, which would otherwise widen the distribution of the best one and make the test conservative.
+
+The formula for the Superior Predictive Ability Test starts from the excess return $$d_{k , t}$$ of every ticker k over the benchmark in period t and its average over the n periods:
 
 $$
 d_{k,t} = \text{Return}_{k,t} - \text{Benchmark Return}_{t}
@@ -5194,13 +5547,49 @@ $$
 \bar{d}_{k} = \frac{\sum_{t=1}^{n} d_{k,t}}{n}
 $$
 
+The variance of sqrt(n) * bar(d_k) under the stationary bootstrap, hat(omega_k)^2, weighs the autocovariances $$\gamma_{i}$$ of the excess returns at lag i with the weights kappa(n, i) the bootstrap gives them, with q one over the average block length:
+
+$$
+\hat{\omega}_{k}^{2} = \gamma_{0} + 2 \cdot \sum_{i=1}^{n - 1} \kappa(n, i) \cdot \gamma_{i}
+$$
+
+$$
+\kappa(n, i) = \left(1 - \frac{i}{n}\right) \cdot (1 - q)^{i} + \left(\frac{i}{n}\right) \cdot (1 - q)^{n - i}
+$$
+
+The statistic T is the largest studentized average excess return over the tickers k, and 0 when none is positive:
+
 $$
 T = \max\left(\max\left(\frac{\sqrt{n} \cdot \bar{d}_{k}}{\hat{\omega}_{k}}\right), 0\right)
 $$
 
+Each bootstrap resample b gives the average excess return bar(d_{k,b}) of every ticker, recentered by hat(mu_k) to impose the null hypothesis:
+
 $$
 T_{b} = \max\left(\max\left(\frac{\sqrt{n} \cdot (\bar{d}_{k,b} - \hat{\mu}_{k})}{\hat{\omega}_{k}}\right), 0\right)
 $$
+
+The consistent p-value recenters a ticker at its average unless that lies clearly below zero, where it is recentered at 0, which keeps a clearly worse ticker out of the maximum:
+
+$$
+\hat{\mu}_{k} = \bar{d}_{k} \quad \text{if } \bar{d}_{k} \geq -\sqrt{\frac{\hat{\omega}_{k}^{2}}{n} \cdot 2 \cdot \ln\left(\ln\left(n\right)\right)}
+$$
+
+$$
+\hat{\mu}_{k} = 0 \quad \text{if } \bar{d}_{k} < -\sqrt{\frac{\hat{\omega}_{k}^{2}}{n} \cdot 2 \cdot \ln\left(\ln\left(n\right)\right)}
+$$
+
+The lower and upper p-values bound it, with the recentering at $$\max (\text{bar} (d_{k}) , 0)$$ for the lower and at bar(d_k) for the upper:
+
+$$
+\hat{\mu}_{k} = \max\left(\bar{d}_{k}, 0\right)
+$$
+
+$$
+\hat{\mu}_{k} = \bar{d}_{k}
+$$
+
+Each p-value is the share of the B resamples whose statistic exceeds T:
 
 $$
 I_{b} = 1 \quad \text{if } T_{b} > T
@@ -5214,69 +5603,96 @@ $$
 \text{P Value} = \frac{\sum_{b=1}^{B} I_{b}}{B}
 $$
 
+The consistent p-value is the one to read: below the significance level, the best ticker beats the benchmark after the search. The test says whether one does, not which ones; the Stepwise Multiple Testing Procedure names them.
+
+The Reality Check of White (2000) was the first test of the best of many strategies that accounts for the search: it compares the largest average excess return with its bootstrapped distribution when every strategy is exactly as good as the benchmark.
+
+The formula for the Reality Check starts from the excess return $$d_{k , t}$$ of every ticker k over the benchmark in period t and its average over the n periods:
+
 $$
-\hat{\mu}_{k} = \max\left(\bar{d}_{k}, 0\right)
+d_{k,t} = \text{Return}_{k,t} - \text{Benchmark Return}_{t}
 $$
 
 $$
-\hat{\mu}_{k} = \bar{d}_{k} \quad \text{if } \bar{d}_{k} \geq -\sqrt{\frac{\hat{\omega}_{k}^{2}}{n} \cdot 2 \cdot \ln\left(\ln\left(n\right)\right)}
+\bar{d}_{k} = \frac{\sum_{t=1}^{n} d_{k,t}}{n}
 $$
 
-$$
-\hat{\mu}_{k} = 0 \quad \text{if } \bar{d}_{k} < -\sqrt{\frac{\hat{\omega}_{k}^{2}}{n} \cdot 2 \cdot \ln\left(\ln\left(n\right)\right)}
-$$
-
-$$
-\hat{\mu}_{k} = \bar{d}_{k}
-$$
-
-with hat(omega_k)^2 the stationary bootstrap variance of sqrt(n) * bar(d_k), bar(d_{k,b}) the average of the b-th bootstrap resample and the inner maximum over the tickers k. hat(mu_k) is $$\max (\text{bar} (d_{k}) , 0)$$ for the Lower test, the two piecewise lines for the Consistent test and bar(d_k) for the Upper test.
-
-The formula for the Reality Check is as follows:
+The statistic V is the largest scaled average excess return over the tickers k:
 
 $$
 V = \max\left(\sqrt{n} \cdot \bar{d}_{k}\right)
 $$
 
+Each bootstrap resample b gives the average excess return bar(d_{k,b}) of every ticker, recentered at its own average, as if every ticker were exactly as good as the benchmark:
+
 $$
 V_{b} = \max\left(\sqrt{n} \cdot (\bar{d}_{k,b} - \bar{d}_{k})\right)
+$$
+
+The p-value is the share of the B resamples whose statistic exceeds V:
+
+$$
+I_{b} = 1 \quad \text{if } V_{b} > V
+$$
+
+$$
+I_{b} = 0 \quad \text{if } V_{b} \leq V
 $$
 
 $$
 \text{P Value} = \frac{\sum_{b=1}^{B} I_{b}}{B}
 $$
 
-with $$I_{b} = 1$$ when $$V_{b} > V$$ and 0 otherwise.
+A p-value below the significance level means the best ticker beats the benchmark after the search. Recentering every ticker at its average treats a ticker far worse than the benchmark as if it were as good, which widens the distribution of the best one: the test is conservative, and a few poor tickers make it miss a good one. The averages are not studentized, so the most volatile tickers dominate the maximum.
 
-The formula for the StepM test is as follows:
+The Stepwise Multiple Testing Procedure (StepM) of Romano and Wolf (2005) names every ticker that beats the benchmark, not only whether the best one does, while holding the probability of naming any ticker that does not (the familywise error rate) at alpha. Each step tests the tickers not yet found and removes the ones found, which makes it more powerful than testing every ticker against the same critical value.
+
+The formula for the Stepwise Multiple Testing Procedure starts from the excess return $$d_{k , t}$$ of every ticker k over the benchmark in period t and its average over the n periods:
+
+$$
+d_{k,t} = \text{Return}_{k,t} - \text{Benchmark Return}_{t}
+$$
+
+$$
+\bar{d}_{k} = \frac{\sum_{t=1}^{n} d_{k,t}}{n}
+$$
+
+The statistic $$T_{k}$$ of each ticker is its studentized average excess return, with hat(omega_k) the standard deviation of sqrt(n) * bar(d_k) under the stationary bootstrap:
+
+$$
+T_{k} = \frac{\sqrt{n} \cdot \bar{d}_{k}}{\hat{\omega}_{k}}
+$$
+
+In every step the critical value c is the 1 - alpha quantile $$Q_{1 - \alpha}$$, over the B bootstrap resamples with averages bar(d_{k,b}), of the largest recentered statistic among the tickers not yet found:
 
 $$
 c = Q_{1-\alpha}\left(\max\left(\frac{\sqrt{n} \cdot (\bar{d}_{k,b} - \bar{d}_{k})}{\hat{\omega}_{k}}\right)\right)
 $$
 
-with $$Q_{1 - \alpha}$$ the 1 - alpha quantile over the B resamples and the maximum over the tickers not yet found. Every ticker not yet found with sqrt(n) * bar(d_k) / hat(omega_k) above c outperforms the benchmark; the step is repeated until it finds no further ticker.
+Every ticker not yet found with $$T_{k}$$ above c outperforms the benchmark; the step repeats on the remaining tickers until it finds no further one. The tickers found are those that beat the benchmark at the familywise error rate alpha, and the step at which each was found shows how clear its lead is. A ticker not found may still beat the benchmark by too little to tell apart from chance.
 
-The B resamples of the periods are drawn with the stationary bootstrap of Politis and Romano (1994), blocks of a random length with an average of `block_size` periods, which keeps the dependence of the returns over time. $$\hat{\omega}_{k}^{2} = \gamma_{0} + 2 \sum_{i} \kappa (n , i) \cdot \gamma_{i}$$ weighs the autocovariances $$\gamma_{i}$$ of $$d_{k}$$ as that bootstrap does (Hansen 2005), with $$\kappa (n , i)$$ = (1 - i / n)·(1 - q)^i + (i / n)·(1 - q)^(n - i) and $$q = 1$$ / `block_size` (see `forecast_evaluation_model.get_stationary_bootstrap_variance`).
+**Also known as:**
 
-The Reality Check recenters every ticker at its average, as if each were as good as the benchmark, so one far worse than the benchmark still widens the distribution of the best one and makes the test conservative. The SPA test divides every average by its standard deviation, so a volatile ticker does not dominate the maximum, and leaves out the tickers that are clearly worse: the consistent p-value is the one to use, and the lower and upper p-values bound it.
-
-**Also known as:** data snooping, Reality Check, White's Reality Check, Superior Predictive Ability, SPA test, Hansen's SPA, StepM, Romano-Wolf, multiple testing of strategies, best strategy test.
+- Superior Predictive Ability Test: SPA test, Hansen's SPA, data snooping, best strategy test
+- Reality Check: White's Reality Check, RC test, data snooping test
+- Stepwise Multiple Testing Procedure: StepM, Romano-Wolf, multiple testing of strategies
 
 **References:**
 
-- paper | White, H. (2000). "A Reality Check for Data Snooping." Econometrica, 68(5), 1097-1126.
-- paper | Hansen, P.R. (2005). "A Test for Superior Predictive Ability." Journal of Business & Economic Statistics, 23(4), 365-380.
-- paper | Romano, J.P. and Wolf, M. (2005). "Stepwise Multiple Testing as Formalized Data Snooping." Econometrica, 73(4), 1237-1282.
-- paper | Politis, D.N. and Romano, J.P. (1994). "The Stationary Bootstrap." Journal of the American Statistical Association, 89(428), 1303-1313.
-- library | Referenced against arch's [SPA](https://bashtage.github.io/arch/multiple-comparison/generated/arch.bootstrap.SPA.html){:target="_blank"}
-- library | Referenced against arch's [StepM](https://bashtage.github.io/arch/multiple-comparison/generated/arch.bootstrap.StepM.html){:target="_blank"}
+- paper | Reality Check: White, H. (2000). "A Reality Check for Data Snooping." Econometrica, 68(5), 1097-1126.
+- paper | Superior Predictive Ability Test: Hansen, P.R. (2005). "A Test for Superior Predictive Ability." Journal of Business & Economic Statistics, 23(4), 365-380.
+- paper | Stepwise Multiple Testing Procedure: Romano, J.P. and Wolf, M. (2005). "Stepwise Multiple Testing as Formalized Data Snooping." Econometrica, 73(4), 1237-1282.
+- paper | Superior Predictive Ability Test, Reality Check, Stepwise Multiple Testing Procedure: Politis, D.N. and Romano, J.P. (1994). "The Stationary Bootstrap." Journal of the American Statistical Association, 89(428), 1303-1313.
+- library | Referenced against arch's [SPA](https://bashtage.github.io/arch/multiple-comparison/generated/arch.bootstrap.SPA.html){:target="_blank"} (Superior Predictive Ability Test)
+- library | Referenced against arch's [StepM](https://bashtage.github.io/arch/multiple-comparison/generated/arch.bootstrap.StepM.html){:target="_blank"} (Stepwise Multiple Testing Procedure)
 
 **Args:**
 
 - <u>period (str, optional):</u> The data frequency for returns. Options are: "daily", "weekly", "monthly",
 "quarterly", "yearly". Defaults to "daily".
-- <u>method (str, optional):</u> The test. Options are: "spa" (Hansen's Superior Predictive Ability),
-"reality_check" (White's Reality Check), "stepm" (Romano and Wolf's StepM). Defaults to "spa".
+- <u>method (str, optional):</u> The test. Options are: "spa" (Superior Predictive Ability Test, Hansen),
+"reality_check" (Reality Check, White), "stepm" (Stepwise Multiple Testing Procedure, Romano and
+Wolf's StepM). Defaults to "spa".
 - <u>alpha (float, optional):</u> The familywise error rate of the StepM test: the probability of naming a
 ticker that does not beat the benchmark. Defaults to 0.05.
 - <u>n_bootstrap (int, optional):</u> The number of bootstrap resamples B. Defaults to 1000.
@@ -5305,6 +5721,9 @@ the benchmark and the Step at which it was found.
 - The tickers are compared on the periods all of them and the benchmark have a return, so a ticker with
 a short history shortens the sample of every ticker; a ticker without any return in the range is left out.
 - The Average Excess Return is per period (per day with daily returns), not annualized.
+- B is `n_bootstrap` and the average block length of the stationary bootstrap is `block_size`, so
+$$q = 1$$ / `block_size`; hat(omega_k) comes from `forecast_evaluation_model.get_stationary_bootstrap_variance`.
+With `studentize=False` the SPA and StepM tests do not divide by hat(omega_k).
 - The upper p-value of the unstudentized SPA test is the Reality Check. arch's SPA and StepM do not divide
 by $$\hat{\omega}_{k}$$, so they match `studentize=False`; arch's StepM also recenters the consistent way where Romano and
 Wolf recenter every ticker at its average, which gives the same tickers when no ticker is clearly worse
@@ -5343,21 +5762,27 @@ Which returns:
 ## get_ols
 Fit an Ordinary Least Squares (OLS) regression: how the dependent ticker moves with the independent tickers, such as a beta against an index, on the returns by default, or a robust (M-estimation) regression that outliers do not dominate.
 
-OLS estimates the coefficients that minimise the sum of squared residuals, i.e. the line (or plane) that best explains the dependent ticker from the independent tickers.
+A linear regression explains one series, the dependent ticker, with a straight line (or plane) through one or more other series, the independent tickers. Each coefficient is the expected change in the dependent ticker for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this is the familiar way to estimate how strongly one asset moves with others, such as a beta against an index. The estimators differ in how much a single observation may pull the line: least squares squares every residual, the robust M-estimators weight an observation down once its residual is large.
 
-The formula is as follows:
+The Ordinary Least Squares (OLS) regression, which goes back to Legendre and Gauss, chooses the coefficients that minimize the sum of squared residuals. Under the classical assumptions (linearity, no perfect multicollinearity, homoskedastic and uncorrelated errors) it is the best linear unbiased estimator (the Gauss-Markov theorem).
+
+The formula for the Ordinary Least Squares estimate solves the normal equations, with y the dependent series and X the independent series plus a constant column:
 
 $$
 \hat{\beta} = (X' \cdot X)^{-1} \cdot X' \cdot y
+$$
+
+The residuals $$e = y - X$$ * hat(beta) give the residual variance with k coefficients over n observations, and with it the classical covariance of the coefficients:
+
+$$
+\hat{\sigma}^{2} = \frac{e' \cdot e}{n - k}
 $$
 
 $$
 \operatorname{cov}\left(\hat{\beta}\right) = \hat{\sigma}^{2} \cdot (X' \cdot X)^{-1}
 $$
 
-$$
-\text{where}\;\; \hat{\sigma}^{2} = \frac{e' \cdot e}{n - k}
-$$
+The heteroskedasticity-robust (sandwich) covariances of White (1980) replace the constant variance by a weight $$\omega_{t}$$ per observation, with $$x_{t}$$ the regressors of observation t. HC0 to HC3 use the four weights below in that order, the last two with the leverage $$h_{t}$$ of the observation (MacKinnon and White, 1985):
 
 $$
 \operatorname{cov}\left(\hat{\beta}\right) = (X' \cdot X)^{-1} \cdot \sum_{t=1}^{n} \omega_{t} \cdot x_{t} \cdot x'_{t} \cdot (X' \cdot X)^{-1}
@@ -5380,16 +5805,20 @@ $$
 $$
 
 $$
-\text{where}\;\; h_{t} = x'_{t} \cdot (X' \cdot X)^{-1} \cdot x_{t}
+h_{t} = x'_{t} \cdot (X' \cdot X)^{-1} \cdot x_{t}
+$$
+
+The HAC covariance of Newey and West (1987) also allows for autocorrelation up to L lags, from the products $$g_{t}$$ of the regressors and the residuals with weights that fall off linearly with the lag (Bartlett):
+
+$$
+g_{t} = x_{t} \cdot e_{t}
 $$
 
 $$
 \operatorname{cov}\left(\hat{\beta}\right) = (X' \cdot X)^{-1} \cdot \left(\sum_{t=1}^{n} g_{t} \cdot g'_{t} + \sum_{j=1}^{L} \left(1 - \frac{j}{L + 1}\right) \cdot \sum_{t=j + 1}^{n} (g_{t} \cdot g'_{t-j} + g_{t-j} \cdot g'_{t})\right) \cdot (X' \cdot X)^{-1}
 $$
 
-$$
-\text{where}\;\; g_{t} = x_{t} \cdot e_{t}
-$$
+The cluster-robust covariance sums $$g_{t}$$ within each of G clusters and scales the sandwich by G / (G - 1) * (n - 1) / (n - k). Each coefficient's t-statistic divides it by its standard error, and the $$R^{2}$$ is the share of the variance of y the regression explains:
 
 $$
 t = \frac{\hat{\beta}_{j}}{\text{SE}(\hat{\beta}_{j})}
@@ -5399,38 +5828,120 @@ $$
 R^{2} = 1 - \frac{e' \cdot e}{\sum_{t=1}^{n} \left(y_{t} - \operatorname{mean}\left(y\right)\right)^{2}}
 $$
 
-with y the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant column (when a constant is added). The first covariance is the non-robust one; the second is HC0 to HC3, with the four weights $$\omega_{t}$$ in that order; the third is HAC, with L = `lags`. The cluster-robust covariance sums $$g_{t}$$ within each cluster and scales the sandwich by G / (G - 1) * (n - 1) / (n - k), with G the number of clusters. The t-statistics have p-values from a Student-t distribution with n - k degrees of freedom for the non-robust covariance and from the standard normal distribution for the robust estimators (HC0 to HC3, cluster-robust and HAC), which are asymptotic results.
+The p-values come from a Student-t distribution with n - k degrees of freedom for the classical covariance and from the standard normal distribution for the robust ones, which are asymptotic results. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The coefficients stay unbiased when the errors are heteroskedastic, but the classical standard errors do not: a robust covariance such as HC1 (or HC3 in small samples) fixes them, and HAC when the errors are also autocorrelated. Squaring the residuals lets a few extreme returns, such as those of a crash, set the line.
 
-The robust regressions weight each date down once its residual is large, so that a few extreme returns (such as a crash) do not set the coefficients. Huber's weights fall off gradually; Tukey's bisquare ignores residuals beyond about 4.7 standard deviations:
+The Huber M-Estimator of Huber (1964) is a robust regression: it minimizes a loss that is quadratic for small residuals, like least squares, and linear for large ones, so that a few extreme returns do not dominate the coefficients.
 
-$$
-s = \frac{\operatorname{median}(\left|e_{t}\right|)}{0.6745},\;\; w_{t} = \frac{\psi\left(\frac{e_{t}}{s}\right)}{\frac{e_{t}}{s}},\;\; \hat{\beta} = (X' W X)^{- 1} X' W y,\;\; \text{iterated from the OLS fit until} \;\sum \rho\left(\frac{e_{t}}{s}\right) \;\text{changes by less than}\; 10^{- 8}
-$$
+The formula for the Huber M-Estimator starts from the residuals $$e_{t}$$ of the current fit and their robust scale s, the median absolute residual scaled to a standard deviation for normal errors:
 
 $$
-\text{Huber:}\;\; \psi(u) = u \;\text{for} \;\left|u\right| \leq 1.345 \;\text{and}\; 1.345 \cdot \operatorname{sign}(u) \;\text{otherwise};\;\; \text{Tukey bisquare:}\;\; \psi(u) = u \cdot \left(1 - \left(\frac{u}{4.685}\right)^{2}\right)^{2} \;\text{for} \;\left|u\right| \leq 4.685 \;\text{and 0 otherwise} \;(\text{both}\; 95\% \;\text{efficient for normal errors})
+s = \frac{\text{Median}\left(\left\lvert e_{t}\right\rvert\right)}{0.6745}
+$$
+
+Each observation gets a weight $$w_{t}$$ from Huber's psi function of its scaled residual $$u_{t}$$, which leaves residuals within 1.345 scales untouched and caps larger ones at that bound:
+
+$$
+u_{t} = \frac{e_{t}}{s}
 $$
 
 $$
-\operatorname{Cov}(\hat{\beta}) = \frac{K^{2} \cdot s^{2} \cdot \frac{\sum \psi(u_{t})^{2}}{n - k}}{\left(\frac{\sum \;\operatorname{psi'}(u_{t})}{n}\right)^{2}} \cdot (X' X)^{- 1},\;\; \text{with}\;\; u_{t} = \frac{e_{t}}{s}\;\;\text{and}\;\; K = 1 + \frac{\frac{k}{n} \cdot \operatorname{Var}(\operatorname{psi'}(u))}{\operatorname{mean}(\operatorname{psi'}(u))^{2}},\;\; \text{with p-values from the standard normal distribution}
+\psi(u_{t}) = u_{t} \quad \text{if } \left\lvert u_{t}\right\rvert \leq 1.345
 $$
 
-The HAC covariance is the Newey-West (Bartlett) estimator without a small-sample degrees-of-freedom correction (statsmodels' default), so its standard errors are slightly smaller than those of software that scales them by n / (n - k).
+$$
+\psi(u_{t}) = 1.345 \cdot \operatorname{sign}\left(u_{t}\right) \quad \text{if } \left\lvert u_{t}\right\rvert > 1.345
+$$
 
-Each coefficient is the expected change in `dependent_ticker` for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this is the familiar way to estimate how strongly one asset moves with others (e.g. a beta against an index).
+$$
+w_{t} = \frac{\psi(u_{t})}{u_{t}}
+$$
 
-Under the classical assumptions (linearity, no perfect multicollinearity, homoskedastic and uncorrelated errors) OLS is the Best Linear Unbiased Estimator (Gauss-Markov). The coefficients stay unbiased when the errors are heteroskedastic, but the classical standard errors do not: check with `get_heteroskedasticity_test` and, if needed, refit with a robust covariance such as HC1 (or HC3 for small samples), or HAC when the errors are also autocorrelated.
+The coefficients are the weighted least squares fit with the weights in the diagonal matrix W, with y the dependent series and X the independent series plus a constant column, repeated from the OLS fit until the sum of the Huber losses of the scaled residuals stops changing:
 
-**Also known as:** linear regression, least squares regression, robust regression, M-estimation, Huber regression, Tukey bisquare regression, robust beta.
+$$
+\hat{\beta} = (X' \cdot W \cdot X)^{-1} \cdot X' \cdot W \cdot y
+$$
+
+The covariance is Huber's (1981) first covariance, with k coefficients, n observations and $$\psi_{d}$$ the derivative of psi, and every coefficient's z-statistic divides it by its standard error:
+
+$$
+K = 1 + \frac{\left(\frac{k}{n}\right) \cdot \operatorname{var}\left(\psi_{d}(u)\right)}{\operatorname{mean}\left(\psi_{d}(u)\right)^{2}}
+$$
+
+$$
+\operatorname{cov}\left(\hat{\beta}\right) = \frac{K^{2} \cdot s^{2} \cdot \left(\frac{\sum_{t=1}^{n} \psi(u_{t})^{2}}{n - k}\right)}{\left(\frac{\sum_{t=1}^{n} \psi_{d}(u_{t})}{n}\right)^{2}} \cdot (X' \cdot X)^{-1}
+$$
+
+$$
+z = \frac{\hat{\beta}_{j}}{\text{SE}(\hat{\beta}_{j})}
+$$
+
+The z-statistics have p-values from the standard normal distribution. The bound of 1.345 keeps 95% of the efficiency of least squares when the errors are normal. Huber's weights never reach zero, so an extreme outlier keeps some pull, and like every M-estimator it does not protect against an extreme value of an independent ticker (a leverage point).
+
+The Tukey Bisquare M-Estimator of Beaton and Tukey (1974) is a robust regression whose weights fall smoothly to zero: an observation whose residual lies beyond about 4.7 standard deviations is ignored entirely.
+
+The formula for the Tukey Bisquare M-Estimator starts from the residuals $$e_{t}$$ of the current fit and their robust scale s, the median absolute residual scaled to a standard deviation for normal errors:
+
+$$
+s = \frac{\text{Median}\left(\left\lvert e_{t}\right\rvert\right)}{0.6745}
+$$
+
+Each observation gets a weight $$w_{t}$$ from Tukey's bisquare psi function of its scaled residual $$u_{t}$$, which shrinks residuals more the larger they are and sets those beyond 4.685 scales to zero:
+
+$$
+u_{t} = \frac{e_{t}}{s}
+$$
+
+$$
+\psi(u_{t}) = u_{t} \cdot \left(1 - \left(\frac{u_{t}}{4.685}\right)^{2}\right)^{2} \quad \text{if } \left\lvert u_{t}\right\rvert \leq 4.685
+$$
+
+$$
+\psi(u_{t}) = 0 \quad \text{if } \left\lvert u_{t}\right\rvert > 4.685
+$$
+
+$$
+w_{t} = \frac{\psi(u_{t})}{u_{t}}
+$$
+
+The coefficients are the weighted least squares fit with the weights in the diagonal matrix W, with y the dependent series and X the independent series plus a constant column, repeated from the OLS fit until the sum of the bisquare losses of the scaled residuals stops changing:
+
+$$
+\hat{\beta} = (X' \cdot W \cdot X)^{-1} \cdot X' \cdot W \cdot y
+$$
+
+The covariance is Huber's (1981) first covariance, with k coefficients, n observations and $$\psi_{d}$$ the derivative of psi, and every coefficient's z-statistic divides it by its standard error:
+
+$$
+K = 1 + \frac{\left(\frac{k}{n}\right) \cdot \operatorname{var}\left(\psi_{d}(u)\right)}{\operatorname{mean}\left(\psi_{d}(u)\right)^{2}}
+$$
+
+$$
+\operatorname{cov}\left(\hat{\beta}\right) = \frac{K^{2} \cdot s^{2} \cdot \left(\frac{\sum_{t=1}^{n} \psi(u_{t})^{2}}{n - k}\right)}{\left(\frac{\sum_{t=1}^{n} \psi_{d}(u_{t})}{n}\right)^{2}} \cdot (X' \cdot X)^{-1}
+$$
+
+$$
+z = \frac{\hat{\beta}_{j}}{\text{SE}(\hat{\beta}_{j})}
+$$
+
+The z-statistics have p-values from the standard normal distribution. The bound of 4.685 keeps 95% of the efficiency of least squares when the errors are normal. Ignoring the largest residuals makes it the most resistant to outliers of these estimators, but its loss is not convex, so the fit depends on its start and can settle on another solution when the data are far from a straight line.
+
+**Also known as:**
+
+- Ordinary Least Squares: OLS, linear regression, least squares regression, beta regression
+- Huber M-Estimator: Huber regression, robust regression, M-estimation, robust beta
+- Tukey Bisquare M-Estimator: Tukey bisquare regression, Tukey biweight, biweight regression, robust regression
 
 **References:**
 
-- paper | Newey, W.K. & West, K.D. (1987). "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix." Econometrica, 55(3), 703-708.
-- paper | Huber, P.J. (1964). "Robust Estimation of a Location Parameter." Annals of Mathematical Statistics, 35(1), 73-101.
-- paper | Beaton, A.E. and Tukey, J.W. (1974). "The Fitting of Power Series, Meaning Polynomials, Illustrated on Band-Spectroscopic Data." Technometrics, 16(2), 147-185.
-- paper | Huber, P.J. (1981). "Robust Statistics." Wiley, section 7.6.
-- library | Referenced against statsmodels' [OLS](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.html){:target="_blank"}
-- library | Referenced against statsmodels' [RLM](https://www.statsmodels.org/stable/generated/statsmodels.robust.robust_linear_model.RLM.html){:target="_blank"} (robust regressions)
+- paper | Ordinary Least Squares: White, H. (1980). "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity." Econometrica, 48(4), 817-838.
+- paper | Ordinary Least Squares: MacKinnon, J.G. and White, H. (1985). "Some Heteroskedasticity-Consistent Covariance Matrix Estimators with Improved Finite Sample Properties." Journal of Econometrics, 29(3), 305-325.
+- paper | Ordinary Least Squares: Newey, W.K. & West, K.D. (1987). "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix." Econometrica, 55(3), 703-708.
+- paper | Huber M-Estimator: Huber, P.J. (1964). "Robust Estimation of a Location Parameter." Annals of Mathematical Statistics, 35(1), 73-101.
+- paper | Tukey Bisquare M-Estimator: Beaton, A.E. and Tukey, J.W. (1974). "The Fitting of Power Series, Meaning Polynomials, Illustrated on Band-Spectroscopic Data." Technometrics, 16(2), 147-185.
+- paper | Huber M-Estimator, Tukey Bisquare M-Estimator: Huber, P.J. (1981). "Robust Statistics." Wiley, section 7.6.
+- library | Referenced against statsmodels' [OLS](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.html){:target="_blank"} (Ordinary Least Squares)
+- library | Referenced against statsmodels' [RLM](https://www.statsmodels.org/stable/generated/statsmodels.robust.robust_linear_model.RLM.html){:target="_blank"} (Huber M-Estimator, Tukey Bisquare M-Estimator)
 
 **Args:**
 
@@ -5469,15 +5980,27 @@ None.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
-- <u>method (str, optional):</u> The estimator. Options are: "ols" (ordinary least squares),
-"huber" (robust regression with Huber's weights), "bisquare" (robust regression with
-Tukey's bisquare weights). The robust regressions take the default cov_type only.
-Defaults to "ols".
+- <u>method (str, optional):</u> The estimator. Options are: "ols" (Ordinary Least Squares, the
+least squares fit), "huber" (Huber M-Estimator, robust regression with Huber's weights),
+"bisquare" (Tukey Bisquare M-Estimator, robust regression with Tukey's bisquare weights). The
+robust regressions take the default cov_type only. Defaults to "ols".
 
 **Returns:**
 
 pd.DataFrame: A coefficient table (Coefficient, Standard Error, t-Statistic, P-Value),
 indexed by regressor name.
+
+**Notes:**
+
+- The dependent series y is the `column` (Return by default) of `dependent_ticker` and X the
+`column` of `independent_tickers`, plus a constant column when `add_constant` is True.
+- `cov_type` selects the covariance of the Ordinary Least Squares fit, and L is `lags` for HAC.
+The HAC covariance has no small-sample degrees-of-freedom correction (statsmodels' default), so
+its standard errors are slightly smaller than those of software that scales them by n / (n - k).
+- The robust regressions iterate until the sum of the losses changes by less than 1e-8, and their
+z-statistics are reported in the t-Statistic column.
+- `get_heteroskedasticity_test` checks for heteroskedasticity and `get_ljung_box_test` for
+autocorrelation of the residuals.
 
 **As an example:**
 
@@ -5693,9 +6216,11 @@ Which returns:
 ## get_binary_choice_regression
 Fit a binary choice regression: how the probability that the dependent ticker's return is positive depends on the independent tickers, with the Logistic or the Probit Regression.
 
-The dependent variable is turned into a binary outcome (1 when the return is positive, 0 otherwise) and the model estimates the probability of that outcome through a link function that maps any value onto the 0 to 1 range: the logistic (sigmoid) function for the Logit model and the standard normal cumulative distribution function for the Probit model.
+A binary choice regression explains an outcome that is either 1 or 0, here whether the dependent ticker's return is positive, with one or more other series. A linear regression on such an outcome can predict probabilities below 0 or above 1; a binary choice model passes the linear combination of the independent tickers through a distribution function, which maps any value onto the range from 0 to 1. Both models are fitted by maximum likelihood. They answer whether an asset tends to be up when the others move a certain way, rather than by how much, which is what a linear regression estimates. The coefficients are per unit of the independent ticker's return, and a unit is a return of 100%. With returns of the same period as regressors the model describes co-movement and predicts nothing; a forecast needs regressors known in advance, such as the returns of the previous period.
 
-The formula for the Logistic Regression is as follows:
+The Logit Model, introduced by Berkson (1944), uses the logistic function as its link: the log-odds of a positive return are linear in the independent tickers.
+
+The formula for the Logit Model first turns the dependent ticker's return $$r_{t}$$ into the binary outcome $$y_{t}$$:
 
 $$
 y_{t} = 1 \quad \text{if } r_{t} > 0
@@ -5704,22 +6229,30 @@ $$
 $$
 y_{t} = 0 \quad \text{if } r_{t} \leq 0
 $$
+
+The probability $$p_{t}$$ that $$y_{t}$$ is 1 is the logistic function of the independent tickers $$x_{t}$$ (plus a constant) times the coefficients beta:
 
 $$
 p_{t} = \frac{1}{1 + \exp\left(-x'_{t} \cdot \beta\right)}
 $$
 
+The coefficients maximize the log-likelihood of the observed outcomes:
+
 $$
 \hat{\beta} = \operatorname*{arg\,max}\left(\sum \left(y_{t} \cdot \ln\left(p_{t}\right) + (1 - y_{t}) \cdot \ln\left(1 - p_{t}\right)\right)\right)
 $$
+
+McFadden's Pseudo $$R^{2}$$ compares the log-likelihood of the fit, ln(L(hat(beta))), with that of a model with a constant only, $$\ln (L_{0})$$:
 
 $$
 \text{Pseudo R}^{2} = 1 - \frac{\ln\left(L(\hat{\beta})\right)}{\ln\left(L_{0}\right)}
 $$
 
-with $$r_{t}$$ the dependent ticker's `column` (Return by default), $$p_{t}$$ the probability that $$y_{t} = 1$$ and $$x_{t}$$ the independent tickers' `column` plus a constant. hat(beta) is solved by Newton-Raphson (statsmodels Logit). The Pseudo $$R^{2}$$ is McFadden's, with $$L_{0}$$ the likelihood of a constant-only model.
+The coefficients are changes in the log-odds: a one-unit increase in an independent ticker changes the log-odds of a positive return by its coefficient, holding the others fixed, so a positive coefficient means a higher probability of a positive return. A Logit coefficient of 90 on the benchmark means the log-odds of an up period rise by about 0.9 for every 1% the benchmark moves. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The Pseudo $$R^{2}$$ is not on the scale of the $$R^{2}$$ of a linear regression and tends to be much lower for the same fit.
 
-The formula for the Probit Regression is as follows:
+The Probit Model, introduced by Bliss (1934), uses the standard normal distribution function as its link: the outcome is 1 when a latent normal variable, linear in the independent tickers, is positive.
+
+The formula for the Probit Model first turns the dependent ticker's return $$r_{t}$$ into the binary outcome $$y_{t}$$:
 
 $$
 y_{t} = 1 \quad \text{if } r_{t} > 0
@@ -5729,30 +6262,35 @@ $$
 y_{t} = 0 \quad \text{if } r_{t} \leq 0
 $$
 
+The probability $$p_{t}$$ that $$y_{t}$$ is 1 is the standard normal distribution function Phi of the independent tickers $$x_{t}$$ (plus a constant) times the coefficients beta:
+
 $$
 p_{t} = \Phi(x'_{t} \cdot \beta)
 $$
+
+The coefficients maximize the log-likelihood of the observed outcomes:
 
 $$
 \hat{\beta} = \operatorname*{arg\,max}\left(\sum \left(y_{t} \cdot \ln\left(p_{t}\right) + (1 - y_{t}) \cdot \ln\left(1 - p_{t}\right)\right)\right)
 $$
 
+McFadden's Pseudo $$R^{2}$$ compares the log-likelihood of the fit, ln(L(hat(beta))), with that of a model with a constant only, $$\ln (L_{0})$$:
+
 $$
 \text{Pseudo R}^{2} = 1 - \frac{\ln\left(L(\hat{\beta})\right)}{\ln\left(L_{0}\right)}
 $$
 
-with $$r_{t}$$ the dependent ticker's `column` (Return by default), $$p_{t}$$ the probability that $$y_{t} = 1$$, Phi the standard normal distribution function and $$x_{t}$$ the independent tickers' `column` plus a constant. hat(beta) is solved by Newton-Raphson (statsmodels Probit). The Pseudo $$R^{2}$$ is McFadden's, with $$L_{0}$$ the likelihood of a constant-only model.
+A positive coefficient means a higher probability of a positive return, but its size is a shift of the latent normal variable, not a change in the log-odds. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The Probit and Logit Model give very similar fitted probabilities, and their coefficients differ mainly in scale; the Probit Model is the convention in parts of the econometrics literature and underlies two-step estimators such as the Heckman selection correction.
 
-Where `Φ` is the standard normal CDF. Both models are fitted by Maximum Likelihood. Logit coefficients are log-odds: a one-unit increase in an independent ticker changes the log-odds of a positive return by that coefficient, holding the others fixed, so a positive coefficient means a higher probability of a positive return. A positive Probit coefficient also means a higher probability of a positive return, but its size is not a log-odds ratio. In practice Probit and Logit give very similar fitted probabilities; Probit is the convention in parts of the econometrics literature and underlies two-step estimators such as the Heckman selection correction. Both answer "does this asset tend to be up when the others move this way" rather than "by how much", which is what `get_ols` estimates.
+**Also known as:**
 
-The coefficients are per unit of the independent ticker's return, and a unit is a return of 100%: a Logit coefficient of 90 on the benchmark means the log-odds of an up period rise by about 0.9 for every 1% the benchmark moves. With returns of the same period as regressors the model describes co-movement and predicts nothing; a forecast needs regressors known in advance, such as the returns of the previous period.
-
-**Also known as:** logistic regression, logit model, logit regression, probit regression, probit model, binary response model.
+- Logit Model: logistic regression, logit regression, binary response model
+- Probit Model: probit regression, binary response model
 
 **References:**
 
-- paper | Berkson, J. (1944). "Application of the Logistic Function to Bio-Assay." Journal of the American Statistical Association, 39(227), 357-365.
-- paper | Bliss, C.I. (1934). "The Method of Probits." Science, 79(2037), 38-39.
+- paper | Logit Model: Berkson, J. (1944). "Application of the Logistic Function to Bio-Assay." Journal of the American Statistical Association, 39(227), 357-365.
+- paper | Probit Model: Bliss, C.I. (1934). "The Method of Probits." Science, 79(2037), 38-39.
 
 **Args:**
 
@@ -5770,8 +6308,9 @@ explicitly). Defaults to False.
 - <u>column (str, optional):</u> The historical data column to derive returns from. Defaults to
 "Return".
 - <u>add_constant (bool, optional):</u> Whether to include an intercept. Defaults to True.
-- <u>method (str, optional):</u> The link function. Options are: "logit" (Logistic
-Regression), "probit" (Probit Regression). Defaults to "logit".
+- <u>method (str, optional):</u> The link function. Options are: "logit" (Logit Model, the logistic
+function), "probit" (Probit Model, the standard normal distribution function). Defaults to
+"logit".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to
 None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -5789,6 +6328,9 @@ indexed by regressor name.
 - The dependent variable is derived as `1` if the dependent ticker's return in the given
 period is positive, `0` otherwise -- this method predicts the *direction*, not the
 magnitude, of the dependent asset's return.
+- The return $$r_{t}$$ is the `column` (Return by default) of `dependent_ticker` and $$x_{t}$$ the `column` of
+`independent_tickers`, plus a constant when `add_constant` is True. The coefficients are solved by
+Newton-Raphson (statsmodels Logit and Probit).
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
 
 **As an example:**
@@ -6841,31 +7383,33 @@ Which returns:
 ## get_unit_root_test
 Calculate a unit root test per asset: whether the prices wander like a random walk or are stationary and revert to their mean.
 
-Six tests are available: the Augmented Dickey-Fuller (ADF) test, the Phillips-Perron (PP) test, the Zivot-Andrews test, which allows for a single structural break at an unknown (endogenously estimated) date, and three tests on the GLS-detrended series of Elliott, Rothenberg and Stock (1996): the DF-GLS test, the point-optimal test and the Ng-Perron tests.
+A unit root test asks whether a series wanders like a random walk, where every shock moves its level for good, or is stationary and returns to its mean or trend after a shock. The tests share the same null hypothesis, a unit root (a random walk, not mean-reverting), against the alternative that the series is stationary. Testing for it is a standard first step before modelling a price, spread or rate with mean-reverting methods, which assume stationarity, and before regressing one trending series on another, where a unit root in both makes the regression spurious. The tests differ in how they handle autocorrelated errors, structural breaks and the constant and trend, and in their power against a series that reverts only slowly. Not rejecting the unit root does not prove it: on a short sample a slowly reverting series and a random walk are hard to tell apart. The KPSS test swaps the null and the alternative and is the usual complement.
 
-All six test the same null hypothesis: the series has a unit root (is a random walk, not mean-reverting); the alternative is that it is stationary. This is a standard first step before modeling a price series or spread with mean-reverting methods, since those methods assume stationarity. `get_kpss_test` is the complement with the null and the alternative swapped.
+The Augmented Dickey-Fuller Test (ADF) is the standard unit root test. Dickey and Fuller (1979) derived the distribution of the t-statistic of the lagged level in a regression of the change of a series on its level, which under a unit root is not the Student-t distribution but lies further to the left. Said and Dickey (1984) augmented that regression with lagged changes, so that the test stays valid when the errors are autocorrelated, as they are for most economic series.
 
-The ADF test regresses the first difference of the series on its own lagged level and `p` lags of its own first difference. The Phillips-Perron test instead corrects for heteroskedasticity and serial correlation in the errors nonparametrically via a Newey-West long-run variance estimate, rather than by adding lagged-difference terms to the regression, so PP and ADF should broadly agree on the same series.
-
-The ADF and PP tests assume the deterministic component of the series (its constant and/or trend) is stable throughout the sample. If a series instead has a single one-time break -- e.g. a permanent level shift or a change in trend slope, such as a stock split, spin-off, or a structural shift in the business -- the ordinary ADF test is biased towards not rejecting the unit root even for a genuinely (trend-)stationary series with a break. The Zivot-Andrews test corrects for this by adding a break dummy to the ADF regression and choosing, for each asset, the break date that is most favorable to the stationary alternative -- which is why it needs its own (more negative) critical values rather than the ordinary ADF ones.
-
-The formula for the Augmented Dickey-Fuller test is as follows:
+The formula for the Augmented Dickey-Fuller Test starts from a regression, fitted by OLS, of the change of the series on its lagged level, a constant and p lagged changes:
 
 $$
 \Delta Y_{t} = \alpha + \gamma \cdot Y_{t-1} + \sum_{i=1}^{p} \delta_{i} \cdot \Delta Y_{t-i} + \epsilon_{t}
 $$
 
+The statistic is the t-statistic of gamma, the coefficient of the lagged level, which is 0 under a unit root and negative when the series reverts to its mean:
+
 $$
 \text{ADF} = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
+The number of lagged changes p minimises the Akaike information criterion (AIC), searched from 0 up to a maximum that grows with the number of observations n (Schwert, 1989), capped for short samples:
+
 $$
-\text{Default Max Lag} = \min\left(\left\lceil 12 \cdot \left(\frac{n}{100}\right)^{1/4}\right\rceil, \left\lfloor \frac{n - 5}{3}\right\rfloor\right)
+\text{Max Lag} = \min\left(\left\lceil 12 \cdot \left(\frac{n}{100}\right)^{1/4}\right\rceil, \left\lfloor \frac{n - 5}{3}\right\rfloor\right)
 $$
 
-with $$Y_{t}$$ the `column` level (Adj Close by default) and a constant (the default); the trend version adds a trend beta * t and the version without deterministic terms drops alpha. ADF is compared with MacKinnon (1994, 2010) critical values and p-values. p is the number of lags that minimises the AIC, searched from 0 up to `max_lag`.
+Where $$Y_{t}$$ is the level of the series, Delta $$Y_{t}$$ its change from the period before, alpha the constant (the trend version adds beta * t, the version without deterministic terms drops alpha), $$\delta_{i}$$ the coefficients of the lagged changes, $$\epsilon_{t}$$ the error and SE the standard error. ADF is compared with the critical values and p-values of MacKinnon (1994, 2010). The more negative the statistic, the stronger the evidence of mean reversion: the unit root is rejected when the p-value is below the significance level (0.05 for the 5% level), which is when ADF lies below the critical value. The test has little power against a stationary series close to a unit root, such as a slowly reverting spread, and including a trend the series does not have, or leaving out one it has, distorts it.
 
-The formula for the Phillips-Perron test is as follows:
+The Phillips-Perron Test (PP) tests the same null hypothesis as the Augmented Dickey-Fuller Test but treats autocorrelated errors differently. Phillips and Perron (1988) keep the plain Dickey-Fuller regression without lagged changes and correct its t-statistic afterwards with a nonparametric estimate of the long-run variance of the errors, which makes the test robust to general forms of autocorrelation and heteroskedasticity without a choice of lagged changes.
+
+The formula for the Phillips-Perron Test starts from the Dickey-Fuller regression of the level on its own lagged level and a constant, fitted by OLS, and the t-statistic of its slope against 1:
 
 $$
 Y_{t} = \alpha + \rho \cdot Y_{t-1} + u_{t}
@@ -6874,6 +7418,8 @@ $$
 $$
 t_{\rho} = \frac{\hat{\rho} - 1}{\text{SE}(\hat{\rho})}
 $$
+
+It then measures the variance of the residuals hat(u_t) in three ways: the short-run variance $$\gamma_{0}$$, the variance $$s^{2}$$ corrected for the k coefficients, and the long-run variance $$\lambda^{2}$$, which adds the autocovariances $$\gamma_{j}$$ up to the truncation lag l with weights that decline linearly (Newey and West, 1987):
 
 $$
 \gamma_{0} = \frac{\sum_{t=1}^{n} \hat{u}_{t}^{2}}{n}
@@ -6884,56 +7430,70 @@ s^{2} = \frac{\sum_{t=1}^{n} \hat{u}_{t}^{2}}{n - k}
 $$
 
 $$
+\gamma_{j} = \frac{\sum_{t=j + 1}^{n} \hat{u}_{t} \cdot \hat{u}_{t-j}}{n}
+$$
+
+$$
 \lambda^{2} = \gamma_{0} + 2 \cdot \sum_{j=1}^{l} \left(1 - \frac{j}{l + 1}\right) \cdot \gamma_{j}
 $$
 
-$$
-\text{where}\;\; \gamma_{j} = \frac{\sum_{t=j + 1}^{n} \hat{u}_{t} \cdot \hat{u}_{t-j}}{n}
-$$
+The truncation lag follows the same rule as the maximum lag of the Augmented Dickey-Fuller Test:
 
 $$
-\text{Default Lags} = \left\lfloor 12 \cdot \left(\frac{n}{100}\right)^{1/4}\right\rfloor
+l = \min\left(\left\lceil 12 \cdot \left(\frac{n}{100}\right)^{1/4}\right\rceil, \left\lfloor \frac{n - 5}{3}\right\rfloor\right)
 $$
+
+The statistic corrects $$t_{\rho}$$ for the gap between the long-run and the short-run variance, which autocorrelation in the errors opens:
 
 $$
 Z_{t} = \sqrt{\frac{\gamma_{0}}{\lambda^{2}}} \cdot t_{\rho} - \frac{\lambda^{2} - \gamma_{0}}{2 \cdot \lambda \cdot s} \cdot n \cdot \text{SE}(\hat{\rho})
 $$
 
-with the regression fitted by OLS on the `column` level (Adj Close by default), with a constant (the default); the trend version adds a trend beta * t. k is the number of coefficients and l = `lags`, with the default above. The p-value is the MacKinnon (1994) approximation of the Dickey-Fuller distribution and the unit root is rejected at 5% when it is below 0.05, as in the ADF test; the critical values are the finite-sample MacKinnon (2010) ones for the number of observations.
+Where $$Y_{t}$$ is the level of the series, alpha the constant (the trend version adds beta * t), rho the autoregressive coefficient, SE the standard error and n the number of observations. Under the null $$Z_{t}$$ has the same distribution as the ADF statistic: its p-value is the approximation of MacKinnon (1994), its critical values those of MacKinnon (2010), and the unit root is rejected when the p-value is below the significance level (0.05 for the 5% level), the more negative $$Z_{t}$$ the stronger the evidence of mean reversion. The Phillips-Perron Test and the Augmented Dickey-Fuller Test should broadly agree on the same series. It shares the low power of the Augmented Dickey-Fuller Test near a unit root, and with strongly negatively autocorrelated errors (a large negative moving-average term) it rejects the unit root far too often (Schwert, 1989).
 
-The formula for the Zivot-Andrews test is as follows:
+The Zivot-Andrews Test (ZA) is the Augmented Dickey-Fuller Test with room for one structural break at an unknown date. The ordinary test assumes that the constant and trend of a series stay the same throughout the sample. A series that is stationary around a level or trend that shifted once, through a stock split, a spin-off or a change in the business, then looks like a random walk, and the test is biased towards not rejecting the unit root (Perron, 1989). Perron allowed for a break at a known date; Zivot and Andrews (1992) let the data choose the date, the one most favourable to the stationary alternative, which is why the test has its own, more negative, critical values.
+
+The formula for the Zivot-Andrews Test adds a break dummy to the ADF regression with a constant and a trend, for a break date $$T_{B}$$:
 
 $$
 \Delta Y_{t} = \mu + \theta \cdot \text{DU}_{t} + \beta \cdot t + \alpha \cdot Y_{t-1} + \sum_{i=1}^{p} c_{i} \cdot \Delta Y_{t-i} + \epsilon_{t}
 $$
 
+It runs this regression for every candidate break date and keeps the smallest t-statistic of alpha, the date most favourable to the stationary alternative:
+
 $$
 \text{ZA} = \min\left(\frac{\hat{\alpha}}{\text{SE}(\hat{\alpha})}\right)
 $$
 
-with $$Y_{t}$$ the `column` level (Adj Close by default) and $$\text{DU}_{t} 1$$ after the break date $$T_{B}$$ and 0 before it (a level break, the default). A trend break replaces $$\theta \cdot \text{DU}_{t}$$ by $$\gamma \cdot \text{DT}_{t}$$, with $$\text{DT}_{t} = t - T_{B}$$ after the break and 0 before it, and a break in both includes both. ZA takes the minimum over $$T_{B}$$, searching every break date outside the first and last `trim` (15% by default) of the sample. p is the number of lags that minimises the AIC, up to `max_lag` (same default as the ADF test).
+Where $$Y_{t}$$ is the level of the series, Delta $$Y_{t}$$ its change, mu the constant, $$\text{DU}_{t}$$ a dummy that is 1 after the break date $$T_{B}$$ and 0 up to it (a break in the level), beta * t the trend, $$c_{i}$$ the coefficients of the p lagged changes, $$\epsilon_{t}$$ the error and SE the standard error. A break in the trend replaces $$\theta \cdot \text{DU}_{t}$$ by $$\gamma \cdot \text{DT}_{t}$$, with $$\text{DT}_{t} = t - T_{B}$$ after the break and 0 up to it, and a break in both includes both. The minimum runs over every break date outside the first and last 15% of the sample. The unit root is rejected when ZA lies below the critical value of Zivot and Andrews (1992), or its p-value below the significance level (0.05 for the 5% level), and the selected date estimates where the break happened. Its null hypothesis is a unit root without a break, so a random walk whose level jumped once can also lead it to reject.
 
-The ADF and PP tests have little power against a stationary series that is close to a unit root, such as a slowly reverting spread or rate. Removing the constant and trend by GLS at a nearby alternative instead of by OLS (Elliott, Rothenberg and Stock, 1996) raises that power close to the best attainable: the DF-GLS test is the ADF test on the GLS-detrended series, the point-optimal test compares how well a random walk and that nearby alternative fit, and the Ng-Perron tests modify the Phillips-Perron statistics on the GLS-detrended series and choose the lags by a modified AIC, which keeps their size when the errors are strongly autocorrelated.
+The DF-GLS Test of Elliott, Rothenberg and Stock (1996) is the Augmented Dickey-Fuller Test on a series whose constant and trend were removed by generalised least squares (GLS) instead of OLS. The ordinary tests have little power against a stationary series that is close to a unit root, such as a slowly reverting spread or rate. Elliott, Rothenberg and Stock showed that estimating the constant and trend on quasi-differences, at a nearby stationary alternative, raises that power close to the best attainable.
 
-The GLS detrending used by the last three tests is as follows:
-
-$$
-\bar{\alpha} = 1 + \frac{\bar{c}}{T},\;\; \text{with}\;\; \bar{c} = - 7 \;\text{with a constant and} \;\mathord{-} 13.5 \;\text{with a constant and trend}
-$$
+The formula for the DF-GLS Test starts from the quasi-differences of the series at the local alternative bar(alpha), with bar(c) = -7 with a constant and -13.5 with a constant and trend:
 
 $$
-\text{y\_ⓑalpha} = (y_{1},\; y_{2} - \bar{\alpha} \cdot y_{1},\; \ldots,\; y_{T} - \bar{\alpha} \cdot y_{T_{-1}})\;\;\text{and}\;\; z_{t} = 1 \;\text{or} \;(1,\; t) \;\text{quasi-differenced alike}
+\bar{\alpha} = 1 + \frac{\bar{c}}{T}
 $$
 
 $$
-\hat{\delta} = \text{the OLS coefficients of}\; \text{y\_ⓑalpha} \;\text{on}\; \text{z\_ⓑalpha},\;\; \text{with } S \text{(ᾱ) its residual sum of squares},\;\; \text{and}\;\; S(1) \;\text{the same at}\; \bar{\alpha} = 1
+y_{\alpha,1} = y_{1}
 $$
 
 $$
-\tilde{y}_{t} = y_{t} - z_{t}' \hat{\delta}
+y_{\alpha,t} = y_{t} - \bar{\alpha} \cdot y_{t-1}
 $$
 
-The formula for the DF-GLS test is as follows:
+The deterministic terms $$z_{t}$$ (1, or 1 and t with a trend) are quasi-differenced alike into $$Z_{\alpha}$$, the OLS regression of the quasi-differenced series $$Y_{\alpha}$$ on them estimates their coefficients, and the detrended series is the series minus these terms:
+
+$$
+\hat{\delta} = (Z'_{\alpha} \cdot Z_{\alpha})^{-1} \cdot Z'_{\alpha} \cdot Y_{\alpha}
+$$
+
+$$
+y_{d,t} = y_{t} - z'_{t} \cdot \hat{\delta}
+$$
+
+The statistic is the t-statistic of the ADF regression without deterministic terms on the detrended series:
 
 $$
 \Delta y_{d,t} = \gamma \cdot y_{d,t-1} + \sum_{i=1}^{p} \delta_{i} \cdot \Delta y_{d,t-i} + \epsilon_{t}
@@ -6943,33 +7503,81 @@ $$
 \text{DF GLS} = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
-with $$y_{d}$$ the GLS-detrended series, the regression without deterministic terms and p = `lags` or chosen by the AIC up to `max_lag` as in the ADF test. With a constant the p-value and critical values are MacKinnon's (1994, 2010) for the Dickey-Fuller test without deterministic terms; with a trend the critical values are those of Elliott, Rothenberg and Stock (1996), Table I, and there is no p-value.
+Where $$y_{t}$$ is the level of the series, T the number of observations, $$\delta_{i}$$ the coefficients of the p lagged changes, chosen by the AIC as in the Augmented Dickey-Fuller Test, $$\epsilon_{t}$$ the error and SE the standard error. The unit root is rejected when the statistic lies below the critical value, or its p-value below the significance level (0.05 for the 5% level). With a constant the p-value and critical values are those of MacKinnon (1994, 2010) for the Dickey-Fuller test without deterministic terms; with a trend the critical values come from Elliott, Rothenberg and Stock (1996), Table I, and there is no p-value. Its power gain is largest for a series that is only just stationary; like the Augmented Dickey-Fuller Test it rejects too often when the errors have a large negative moving-average term.
 
-The formula for the point-optimal test is as follows:
+The ERS Point Optimal Test of Elliott, Rothenberg and Stock (1996) compares how well a random walk and a nearby stationary alternative fit the series. Where the other tests measure the coefficient of the lagged level, it takes the ratio of the residual variances of the two fits, the test that is most powerful against that one alternative, and close to the most powerful against the others.
+
+The formula for the ERS Point Optimal Test starts from the quasi-differences of the series at the local alternative bar(alpha), with bar(c) = -7 with a constant and -13.5 with a constant and trend:
+
+$$
+\bar{\alpha} = 1 + \frac{\bar{c}}{T}
+$$
+
+$$
+y_{\alpha,1} = y_{1}
+$$
+
+$$
+y_{\alpha,t} = y_{t} - \bar{\alpha} \cdot y_{t-1}
+$$
+
+The deterministic terms $$z_{t}$$ (1, or 1 and t with a trend) are quasi-differenced alike into $$Z_{\alpha}$$, and the OLS regression of the quasi-differenced series $$Y_{\alpha}$$ on them gives the residual sum of squares S(bar(alpha)); S(1) is the same at bar(alpha) = 1, the random walk:
+
+$$
+\hat{\delta} = (Z'_{\alpha} \cdot Z_{\alpha})^{-1} \cdot Z'_{\alpha} \cdot Y_{\alpha}
+$$
+
+$$
+S(\bar{\alpha}) = U' \cdot U
+$$
+
+$$
+\text{where}\;\; U = Y_{\alpha} - Z_{\alpha} \cdot \hat{\delta}
+$$
+
+The long-run variance $$\omega^{2}$$ of the errors comes from an autoregression of the changes, fitted by OLS with k lagged changes:
 
 $$
 \Delta y_{t} = \mu + \beta \cdot t + b_{0} \cdot y_{t-1} + \sum_{j=1}^{k} b_{j} \cdot \Delta y_{t-j} + e_{t}
 $$
 
 $$
-\hat{\omega}^{2} = \frac{\hat{\sigma}^{2}}{\left(1 - \sum_{j=1}^{k} \hat{b}_{j}\right)^{2}}
+\hat{\sigma}^{2} = \frac{\sum \hat{e}_{t}^{2}}{n - m}
 $$
 
 $$
-\text{where}\;\; \hat{\sigma}^{2} = \frac{\sum \hat{e}_{t}^{2}}{n - m}
+\hat{\omega}^{2} = \frac{\hat{\sigma}^{2}}{\left(1 - \sum_{j=1}^{k} \hat{b}_{j}\right)^{2}}
 $$
+
+The statistic compares the two residual sums of squares, scaled by that long-run variance:
 
 $$
 P_{T} = \frac{S(\bar{\alpha}) - \bar{\alpha} \cdot S(1)}{\hat{\omega}^{2}}
 $$
 
-with the autoregression fitted by OLS, the trend beta * t only with a trend, k = `lags` or chosen by the AIC up to `max_lag` and m the coefficients. $$P_{T}$$ rejects the unit root when it is below the critical values of Elliott, Rothenberg and Stock (1996), Table I.
+Where $$y_{t}$$ is the level of the series, T and n the number of observations, beta * t the trend (only in the trend version), k the lagged changes, chosen by the AIC as in the Augmented Dickey-Fuller Test, and m the number of coefficients of the autoregression. A small $$P_{T}$$ means the stationary alternative fits nearly as well as the random walk: the unit root is rejected when $$P_{T}$$ lies below the critical value of Elliott, Rothenberg and Stock (1996), Table I. Only critical values are published, so there is no p-value. Like the DF-GLS Test it has high power for a series that is only just stationary, and its long-run variance estimate makes it sensitive to the lag choice.
 
-The formula for the Ng-Perron tests is as follows:
+The Ng-Perron Test of Ng and Perron (2001) is a set of four statistics, $$\text{MZ}_{\alpha}$$, $$\text{MZ}_{t}$$, MSB and $$\text{MP}_{T}$$, that modify the Phillips-Perron statistics and apply them to the GLS-detrended series of Elliott, Rothenberg and Stock (1996). The unit root tests with good power reject far too often when the errors have a large negative moving-average term; Ng and Perron combined GLS detrending with a modified information criterion for the lag length, which keeps the size close to the nominal level in that case while keeping the power.
+
+The formula for the Ng-Perron Test starts from the GLS-detrended series $$y_{d}$$: the series minus its constant (and trend), estimated on quasi-differences at the local alternative bar(alpha), with bar(c) = -7 with a constant and -13.5 with a constant and trend:
 
 $$
-\kappa = \frac{\sum_{t=2}^{T} y_{d,t-1}^{2}}{T^{2}}
+\bar{\alpha} = 1 + \frac{\bar{c}}{T}
 $$
+
+$$
+y_{\alpha,t} = y_{t} - \bar{\alpha} \cdot y_{t-1}
+$$
+
+$$
+\hat{\delta} = (Z'_{\alpha} \cdot Z_{\alpha})^{-1} \cdot Z'_{\alpha} \cdot Y_{\alpha}
+$$
+
+$$
+y_{d,t} = y_{t} - z'_{t} \cdot \hat{\delta}
+$$
+
+An autoregression of the changes of the detrended series with k lagged changes gives the long-run variance $$s_{\text{AR}}^{2}$$, and kappa sums the squared lagged levels:
 
 $$
 \Delta y_{d,t} = b_{0} \cdot y_{d,t-1} + \sum_{j=1}^{k} b_{j} \cdot \Delta y_{d,t-j} + e_{t}
@@ -6978,6 +7586,12 @@ $$
 $$
 s_{\text{AR}}^{2} = \frac{\hat{\sigma}_{k}^{2}}{\left(1 - \sum_{j=1}^{k} \hat{b}_{j}\right)^{2}}
 $$
+
+$$
+\kappa = \frac{\sum_{t=2}^{T} y_{d,t-1}^{2}}{T^{2}}
+$$
+
+The four statistics combine the last detrended value, kappa and $$s_{\text{AR}}^{2}$$ (the first $$\text{MP}_{T}$$ with a constant, the second with a trend):
 
 $$
 \text{MZ}_{\alpha} = \frac{\frac{y_{d,T}^{2}}{T} - s_{\text{AR}}^{2}}{2 \cdot \kappa}
@@ -6999,29 +7613,42 @@ $$
 \text{MP}_{T} = \frac{\bar{c}^{2} \cdot \kappa + \frac{(1 - \bar{c}) \cdot y_{d,T}^{2}}{T}}{s_{\text{AR}}^{2}}
 $$
 
-$$
-\text{MAIC}(k) = \ln\left(\hat{\sigma}_{k}^{2}\right) + \frac{2 \cdot (\tau(k) + k)}{T - k_{\text{max}}}
-$$
+The lag length k minimises the modified AIC, with every k up to the maximum $$k_{\text{max}}$$ fitted on the same sample:
 
 $$
 \tau(k) = \frac{\hat{b}_{0}^{2} \cdot \sum y_{d,t-1}^{2}}{\hat{\sigma}_{k}^{2}}
 $$
 
-with $$y_{d}$$ the GLS-detrended series. The first $$\text{MP}_{T}$$ is with a constant, the second with a trend. k minimises MAIC(k), every k up to $$k_{\text{max}}$$ = `max_lag` fitted on the same sample. All four reject the unit root below the asymptotic critical values of Ng and Perron (2001), Table 1; the rejection flag follows $$\text{MZ}_{t}$$.
+$$
+\text{MAIC}(k) = \ln\left(\hat{\sigma}_{k}^{2}\right) + \frac{2 \cdot (\tau(k) + k)}{T - k_{\text{max}}}
+$$
 
-**Also known as:** ADF test, augmented Dickey-Fuller test, PP test, Z_t test, ZA test, structural break unit root test, DF-GLS test, ERS test, point-optimal test, P_T test, Ng-Perron test, MZa, MZt, MSB, MPT, stationarity test, mean reversion test, random walk test, trending or mean-reverting.
+Where $$y_{t}$$ is the level of the series, T the number of observations, $$z_{t}$$ the deterministic terms (1, or 1 and t with a trend) and $$Z_{\alpha}$$ and $$Y_{\alpha}$$ their quasi-differences and those of the series, $$b_{j}$$ the coefficients and hat(sigma_k)^2 the residual variance of the autoregression with k lags. All four statistics reject the unit root when they lie below the asymptotic critical values of Ng and Perron (2001), Table 1, and only critical values are published, so there are no p-values. The four usually agree; $$\text{MZ}_{t}$$ is the counterpart of the ADF statistic.
+
+**Also known as:**
+
+- Augmented Dickey-Fuller Test: ADF test, augmented Dickey-Fuller test, Dickey-Fuller test, unit root test, stationarity test, mean reversion test, random walk test, trending or mean-reverting
+- Phillips-Perron Test: PP test, $$Z_{t}$$ test
+- Zivot-Andrews Test: ZA test, structural break unit root test
+- DF-GLS Test: DFGLS, ERS DF-GLS test, GLS-detrended Dickey-Fuller test
+- ERS Point Optimal Test: ERS test, point-optimal test, $$P_{T}$$ test
+- Ng-Perron Test: Ng-Perron tests, MZa, MZt, MSB, MPT, modified unit root tests
 
 **References:**
 
-- paper | Dickey, D.A. and Fuller, W.A. (1979). "Distribution of the Estimators for Autoregressive Time Series with a Unit Root." Journal of the American Statistical Association, 74(366a), 427-431.
-- paper | Phillips, P.C.B., & Perron, P. (1988). "Testing for a Unit Root in Time Series Regression." Biometrika, 75(2), 335-346.
-- paper | Zivot, E., & Andrews, D.W.K. (1992). "Further Evidence on the Great Crash, the Oil-Price Shock, and the Unit-Root Hypothesis." Journal of Business & Economic Statistics, 10(3), 251-270.
-- paper | Perron, P. (1989). "The Great Crash, the Oil Price Shock, and the Unit Root Hypothesis." Econometrica, 57(6), 1361-1401.
-- paper | Elliott, G., Rothenberg, T.J. and Stock, J.H. (1996). "Efficient Tests for an Autoregressive Unit Root." Econometrica, 64(4), 813-836.
-- paper | Ng, S. and Perron, P. (2001). "Lag Length Selection and the Construction of Unit Root Tests with Good Size and Power." Econometrica, 69(6), 1519-1554.
-- library | Referenced against statsmodels' [adfuller](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html){:target="_blank"} (Augmented Dickey-Fuller test)
-- library | Referenced against arch's [PhillipsPerron](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.PhillipsPerron.html){:target="_blank"} (Phillips-Perron test)
-- library | Referenced against arch's [DFGLS](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.DFGLS.html){:target="_blank"} (DF-GLS test)
+- paper | Augmented Dickey-Fuller Test: Dickey, D.A. and Fuller, W.A. (1979). "Distribution of the Estimators for Autoregressive Time Series with a Unit Root." Journal of the American Statistical Association, 74(366a), 427-431.
+- paper | Augmented Dickey-Fuller Test: Said, S.E. and Dickey, D.A. (1984). "Testing for Unit Roots in Autoregressive-Moving Average Models of Unknown Order." Biometrika, 71(3), 599-607.
+- paper | Augmented Dickey-Fuller Test, Phillips-Perron Test, DF-GLS Test: MacKinnon, J.G. (1994). "Approximate Asymptotic Distribution Functions for Unit-Root and Cointegration Tests." Journal of Business & Economic Statistics, 12(2), 167-176.
+- paper | Augmented Dickey-Fuller Test, Phillips-Perron Test: Schwert, G.W. (1989). "Tests for Unit Roots: A Monte Carlo Investigation." Journal of Business & Economic Statistics, 7(2), 147-159.
+- paper | Phillips-Perron Test: Phillips, P.C.B., & Perron, P. (1988). "Testing for a Unit Root in Time Series Regression." Biometrika, 75(2), 335-346.
+- paper | Phillips-Perron Test: Newey, W.K. and West, K.D. (1987). "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix." Econometrica, 55(3), 703-708.
+- paper | Zivot-Andrews Test: Zivot, E., & Andrews, D.W.K. (1992). "Further Evidence on the Great Crash, the Oil-Price Shock, and the Unit-Root Hypothesis." Journal of Business & Economic Statistics, 10(3), 251-270.
+- paper | Zivot-Andrews Test: Perron, P. (1989). "The Great Crash, the Oil Price Shock, and the Unit Root Hypothesis." Econometrica, 57(6), 1361-1401.
+- paper | DF-GLS Test, ERS Point Optimal Test, Ng-Perron Test: Elliott, G., Rothenberg, T.J. and Stock, J.H. (1996). "Efficient Tests for an Autoregressive Unit Root." Econometrica, 64(4), 813-836.
+- paper | Ng-Perron Test: Ng, S. and Perron, P. (2001). "Lag Length Selection and the Construction of Unit Root Tests with Good Size and Power." Econometrica, 69(6), 1519-1554.
+- library | Referenced against statsmodels' [adfuller](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html){:target="_blank"} (Augmented Dickey-Fuller Test)
+- library | Referenced against arch's [PhillipsPerron](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.PhillipsPerron.html){:target="_blank"} (Phillips-Perron Test)
+- library | Referenced against arch's [DFGLS](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.DFGLS.html){:target="_blank"} (DF-GLS Test)
 
 **Args:**
 
@@ -7029,10 +7656,10 @@ with $$y_{d}$$ the GLS-detrended series. The first $$\text{MP}_{T}$$ is with a c
 "daily".
 - <u>column (str, optional):</u> The historical data column to test. Defaults to "Adj Close".
 - <u>method (str, optional):</u> The test. Options are: "augmented_dickey_fuller" (Augmented
-Dickey-Fuller test), "phillips_perron" (Phillips-Perron test), "zivot_andrews"
-(Zivot-Andrews test with a structural break), "dickey_fuller_gls" (DF-GLS test),
-"ers_point_optimal" (point-optimal test of Elliott, Rothenberg and Stock), "ng_perron"
-(Ng-Perron tests). Defaults to "augmented_dickey_fuller".
+Dickey-Fuller Test), "phillips_perron" (Phillips-Perron Test), "zivot_andrews"
+(Zivot-Andrews Test, with a structural break), "dickey_fuller_gls" (DF-GLS Test),
+"ers_point_optimal" (ERS Point Optimal Test), "ng_perron" (Ng-Perron Test, four
+statistics). Defaults to "augmented_dickey_fuller".
 - <u>regression (str, optional):</u> Which deterministic terms to include. For
 "augmented_dickey_fuller" one of "n" (none), "c" (constant) or "ct" (constant and trend);
 for "phillips_perron", "dickey_fuller_gls", "ers_point_optimal" and "ng_perron" one of
@@ -7079,7 +7706,19 @@ asset with fewer than 10 observations has NaN values.
 **Notes:**
 
 - The method retrieves historical price data based on the specified `period` and runs the
-chosen test for each asset in the Toolkit instance.
+chosen test for each asset in the Toolkit instance, on the level of `column` (Adj Close by
+default).
+- `regression` sets the deterministic terms: a constant by default, a constant and trend with
+"ct", and none with "n" (the Augmented Dickey-Fuller Test only). For the Zivot-Andrews Test it
+sets the break instead: the level ("c"), the trend ("t") or both ("ct").
+- The lag searches run up to `max_lag`, or the rule above when it is not given; `lags` sets the
+Phillips-Perron truncation lag, or a fixed number of lagged changes for the DF-GLS Test and the
+ERS Point Optimal Test.
+- The Zivot-Andrews break search leaves out the first and last `trim` (0.15 by default) of the
+sample, and selects the lag length once, reusing it for every break date. Its p-value is the
+approximation that statsmodels' zivot_andrews gives.
+- The Ng-Perron Test reports MZa, MZt, MSB and MPT with their 5% critical values, and its
+rejection flag follows $$\text{MZ}_{t}$$.
 - The Phillips-Perron p-value is MacKinnon's (1994) approximation and its critical values the
 finite-sample MacKinnon (2010) ones.
 - The DF-GLS lag search follows the ADF test (the AIC on the sample of the largest lag), so
@@ -7220,17 +7859,17 @@ Which returns:
 ## get_engle_granger_cointegration
 Calculate the Engle-Granger test for every ordered pair of tickers: whether the two prices are cointegrated, held together by a long-run equilibrium so that the spread reverts.
 
-Two individually non-stationary series (e.g. two stock prices, each following a random walk) are cointegrated if some linear combination of them is stationary, i.e. they share a long-run equilibrium relationship even though each wanders on its own in the short run. This is the classic statistical foundation for pairs-trading: if two assets are cointegrated, deviations of the spread from its equilibrium level tend to revert, making the spread itself tradeable.
+Two individually non-stationary series, such as two stock prices that each follow a random walk, are cointegrated if some linear combination of them is stationary: they share a long-run equilibrium even though each wanders on its own in the short run. This is the statistical foundation of pairs trading. If two assets are cointegrated, the spread between them reverts to its equilibrium level, so the spread itself can be traded, with the slope of the regression of one price on the other as the hedge ratio. A residual-based test of cointegration asks whether the residual of that regression, the spread, has a unit root (no cointegration, the null hypothesis) or is stationary (cointegration, the alternative). The result depends on which ticker is the dependent one, so the two orderings of a pair can disagree; the Johansen test treats the pair without that choice. Cointegration found in one window often breaks down in the next, so a relation is usually tested again on a later sample before it is relied on.
 
-In pairs trading the slope of the regression of the dependent on the independent ticker is the hedge ratio, and its residual is the spread that is traded. Cointegration found in one window often breaks down in the next, so the relationship is usually tested again on a later sample before it is relied on. The result depends on which ticker is the dependent one, so the two orderings can disagree; `get_johansen_cointegration` tests the pair without that choice.
+The Engle-Granger Test (EG) is the two-step test of Engle and Granger (1987): estimate the long-run relation by OLS, then run an Augmented Dickey-Fuller test on its residuals. It is the simplest and most widely used test of cointegration between two series. Because the residuals come from a fitted regression, which makes them look as stationary as possible, the statistic needs its own, more negative, critical values instead of those of the ordinary unit root test.
 
-Two further residual-based tests are available. The Phillips-Ouliaris tests correct the serial correlation of the residuals nonparametrically, with a long-run variance, instead of with lagged differences, and add two statistics ($$\hat{P} u$$ and $$\hat{P} z$$) that compare the variance of the spread with its long-run variance. The Gregory-Hansen test allows the long-run relation to shift once at an unknown date: a pair whose hedge ratio or level changed (a merger, a change in index weights, a new regime) looks not cointegrated to the Engle-Granger test, while it is cointegrated before and after the shift.
-
-The formula for the Engle-Granger test is as follows:
+The formula for the Engle-Granger Test starts with the OLS regression of the dependent price on the independent one, whose residual $$u_{t}$$ is the spread:
 
 $$
 A_{t} = \alpha + \beta \cdot B_{t} + u_{t}
 $$
+
+It then runs an ADF regression without a constant on these residuals and takes the t-statistic of their lagged level:
 
 $$
 \Delta u_{t} = \gamma \cdot u_{t-1} + \sum_{i=1}^{p} \delta_{i} \cdot \Delta u_{t-i} + \epsilon_{t}
@@ -7240,9 +7879,11 @@ $$
 \text{EG} = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
-Step 1 is the OLS regression of the dependent on the independent `column` level (Adj Close by default); Step 2 an ADF regression without constant on its residuals $$u_{t}$$. EG is compared with the MacKinnon (1994, 2010) cointegration critical values and p-values for two variables. p is the number of lags that minimises the AIC, up to `max_lag` (same default as `get_unit_root_test`).
+Where $$A_{t}$$ and $$B_{t}$$ are the prices of the dependent and the independent ticker, alpha the constant, beta the hedge ratio, Delta $$u_{t}$$ the change of the residual, $$\delta_{i}$$ the coefficients of the p lagged changes (chosen by the Akaike information criterion, AIC), $$\epsilon_{t}$$ the error and SE the standard error. EG is compared with the cointegration critical values and p-values of MacKinnon (1994, 2010) for two variables. The more negative EG, the faster the spread reverts: no cointegration is rejected when the p-value is below the significance level (0.05 for the 5% level). The test inherits the low power of the unit root test, so a slowly reverting spread is often not recognised as cointegrated on a short sample, and the hedge ratio's OLS standard errors are not valid for inference.
 
-The formula for the Phillips-Ouliaris tests is as follows:
+The Phillips-Ouliaris Test (PO) is the residual-based test of Phillips and Ouliaris (1990), which corrects the autocorrelation of the residuals nonparametrically, with a long-run variance, as the Phillips-Perron test does for a single series, instead of with lagged differences. It adds two statistics, $$P_{u}$$ and $$P_{z}$$, that compare the variance of the spread with its long-run variance; $$P_{z}$$ does not depend on which ticker is the dependent one.
+
+The formula for the Phillips-Ouliaris Test starts from the residuals $$u_{t}$$ of the OLS regression of the dependent on the independent price, $$A_{t} = \alpha + \beta \cdot B_{t} + u_{t}$$, and fits a first-order autoregression to them by OLS:
 
 $$
 u_{t} = \hat{\rho} \cdot u_{t-1} + k_{t}
@@ -7252,6 +7893,8 @@ $$
 s_{k}^{2} = \frac{\sum k_{t}^{2}}{n}
 $$
 
+The statistics $$Z_{t}$$ and $$Z_{\alpha}$$ correct the t-statistic and the normalised coefficient of that autoregression with the long-run variance $$s_{l}^{2}$$ of its residuals $$k_{t}$$:
+
 $$
 Z_{t} = \frac{(\hat{\rho} - 1) \cdot \sqrt{\sum u_{t-1}^{2}}}{s_{l}} - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{s_{l} \cdot \sqrt{\frac{\sum u_{t-1}^{2}}{n^{2}}}}
 $$
@@ -7259,6 +7902,8 @@ $$
 $$
 Z_{\alpha} = n \cdot (\hat{\rho} - 1) - \frac{0.5 \cdot \left(s_{l}^{2} - s_{k}^{2}\right)}{\frac{\sum u_{t-1}^{2}}{n^{2}}}
 $$
+
+The variance ratio statistics take the long-run covariance hat(Omega) of the residuals $$\xi_{t}$$ of a first-order vector autoregression of the pair $$z_{t}$$:
 
 $$
 z_{t} = c + \Pi \cdot z_{t-1} + \xi_{t}
@@ -7280,9 +7925,11 @@ $$
 P_{z} = n \cdot \text{Tr}\left(\hat{\Omega} \cdot M^{-1}\right)
 $$
 
-with the autoregression fitted by OLS on the residuals $$u_{t}$$ of Step 1, $$n = T - 1$$ and $$s_{l}^{2}$$ the Newey-West long-run variance of $$k_{t}$$ with truncation lag l = `lags`. $$Z_{t}$$ takes the MacKinnon p-value and critical values of the Engle-Granger test. hat(Omega) is the long-run covariance of the residuals $$\xi_{t}$$ of the autoregression of the pair $$z_{t} = (A_{t} , B_{t})'$$, with elements hat(omega_{i,j}), M uses the demeaned pair $$z_{d , t}$$ and Tr is the trace. $$Z_{\alpha}$$ rejects below, $$P_{u}$$ and $$P_{z}$$ above the asymptotic critical values of Phillips and Ouliaris (1990) for one regressor with a constant.
+Where $$A_{t}$$ and $$B_{t}$$ are the two prices, $$z_{t}$$ the pair of both, $$z_{d , t}$$ the pair demeaned, T the number of observations and $$n = T - 1$$, $$s_{l}^{2}$$ the Newey-West long-run variance of $$k_{t}$$ with truncation lag l, hat(omega_{i,j}) the elements of hat(Omega), $$\omega_{c}$$ the long-run variance of the dependent price given the independent one, c and Pi the coefficients of the vector autoregression and Tr the trace. $$Z_{t}$$ takes the MacKinnon p-value and critical values of the Engle-Granger Test. $$Z_{\alpha}$$ rejects no cointegration below, $$P_{u}$$ and $$P_{z}$$ above the asymptotic critical values of Phillips and Ouliaris (1990) for one regressor with a constant. The statistics are robust to general autocorrelation of the spread, but like the Phillips-Perron test they are sensitive to strongly negative autocorrelation and to the choice of the truncation lag.
 
-The formula for the Gregory-Hansen test is as follows:
+The Gregory-Hansen Test is the residual-based test of Gregory and Hansen (1996) that allows the long-run relation to shift once at an unknown date. A pair whose level or hedge ratio changed, through a merger, a change in index weights or a new regime, looks not cointegrated to the Engle-Granger Test, while it is cointegrated before and after the shift. The test searches every candidate date for the break that makes the residuals most stationary.
+
+The formula for the Gregory-Hansen Test defines, for a break date $$T_{B}$$, a dummy $$\phi_{t}$$ that switches on from the break:
 
 $$
 \phi_{t} = 1 \quad \text{if } t \geq T_{B}
@@ -7291,6 +7938,8 @@ $$
 $$
 \phi_{t} = 0 \quad \text{if } t < T_{B}
 $$
+
+It fits one of three regressions by OLS, a level shift, a level shift with a trend or a regime shift of both the level and the hedge ratio:
 
 $$
 A_{t} = \mu_{1} + \mu_{2} \cdot \phi_{t} + \alpha \cdot B_{t} + e_{t}
@@ -7304,6 +7953,8 @@ $$
 A_{t} = \mu_{1} + \mu_{2} \cdot \phi_{t} + \alpha_{1} \cdot B_{t} + \alpha_{2} \cdot B_{t} \cdot \phi_{t} + e_{t}
 $$
 
+For every break date it computes the ADF statistic and the Phillips-Ouliaris $$Z_{t}$$ and $$Z_{\alpha}$$ of the residuals $$e_{t}$$ and keeps the smallest of each:
+
 $$
 \text{ADF}_{\text{star}} = \min\left(\text{ADF}(T_{B})\right)
 $$
@@ -7316,25 +7967,30 @@ $$
 Z_{\alpha,\text{star}} = \min\left(Z_{\alpha}(T_{B})\right)
 $$
 
-for every break date $$T_{B}$$ outside the first and last `trim` (15% by default) of the sample. The three regressions are the level shift, the level shift with trend and the regime shift. $$\text{ADF}_{\text{star}}$$, $$Z_{t , \text{star}}$$ and $$Z_{\alpha , \text{star}}$$ (ADF*, Zt* and Z alpha*) are the smallest ADF statistic (as in Step 2, with the lags chosen once on the residuals without a break), $$Z_{t}$$ and $$Z_{\alpha}$$ of the residuals over the break dates, rejecting no cointegration below the critical values of Gregory and Hansen (1996); the rejection flag and the break date follow $$\text{ADF}_{\text{star}}$$.
+Where $$A_{t}$$ and $$B_{t}$$ are the two prices, $$\mu_{1}$$ the level before the break and $$\mu_{2}$$ its shift, alpha the hedge ratio ($$\alpha_{1}$$ before and $$\alpha_{1} + \alpha_{2}$$ after the break in the regime shift), beta * t the trend and $$e_{t}$$ the residual. The minimum runs over every break date outside the first and last 15% of the sample. $$\text{ADF}_{\text{star}}$$, $$Z_{t , \text{star}}$$ and $$Z_{\alpha , \text{star}}$$ (ADF*, Zt* and Z alpha*) reject no cointegration below the critical values of Gregory and Hansen (1996), and the date of the minimum estimates the break. Only critical values are published, so there are no p-values. A rejection does not by itself show that a break occurred: the test also rejects for a pair that is cointegrated without a break, where the Engle-Granger Test suffices.
 
-**Also known as:** EG test, residual-based cointegration test, pairs-trading test, Phillips-Ouliaris test, PO test, Pu, Pz, Gregory-Hansen test, cointegration with a structural break, regime shift cointegration.
+**Also known as:**
+
+- Engle-Granger Test: EG test, Engle-Granger cointegration test, residual-based cointegration test, pairs-trading test
+- Phillips-Ouliaris Test: PO test, Phillips-Ouliaris cointegration test, Pu, Pz
+- Gregory-Hansen Test: GH test, cointegration with a structural break, regime shift cointegration
 
 **References:**
 
-- paper | Engle, R.F. and Granger, C.W.J. (1987). "Co-integration and Error Correction: Representation, Estimation, and Testing." Econometrica, 55(2), 251-276.
-- paper | Phillips, P.C.B. and Ouliaris, S. (1990). "Asymptotic Properties of Residual Based Tests for Cointegration." Econometrica, 58(1), 165-193.
-- paper | Gregory, A.W. and Hansen, B.E. (1996). "Residual-Based Tests for Cointegration in Models with Regime Shifts." Journal of Econometrics, 70(1), 99-126.
-- library | Referenced against statsmodels' [coint](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html){:target="_blank"} (Engle-Granger test)
-- library | Referenced against arch's [phillips_ouliaris](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.phillips_ouliaris.html){:target="_blank"} (Phillips-Ouliaris tests)
+- paper | Engle-Granger Test: Engle, R.F. and Granger, C.W.J. (1987). "Co-integration and Error Correction: Representation, Estimation, and Testing." Econometrica, 55(2), 251-276.
+- paper | Engle-Granger Test, Phillips-Ouliaris Test: MacKinnon, J.G. (1994). "Approximate Asymptotic Distribution Functions for Unit-Root and Cointegration Tests." Journal of Business & Economic Statistics, 12(2), 167-176.
+- paper | Phillips-Ouliaris Test: Phillips, P.C.B. and Ouliaris, S. (1990). "Asymptotic Properties of Residual Based Tests for Cointegration." Econometrica, 58(1), 165-193.
+- paper | Gregory-Hansen Test: Gregory, A.W. and Hansen, B.E. (1996). "Residual-Based Tests for Cointegration in Models with Regime Shifts." Journal of Econometrics, 70(1), 99-126.
+- library | Referenced against statsmodels' [coint](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html){:target="_blank"} (Engle-Granger Test)
+- library | Referenced against arch's [phillips_ouliaris](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.phillips_ouliaris.html){:target="_blank"} (Phillips-Ouliaris Test)
 
 **Args:**
 
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly). Defaults to
 "daily".
 - <u>column (str, optional):</u> The historical data column to test. Defaults to "Adj Close".
-- <u>method (str, optional):</u> The test. Options are: "engle_granger" (Engle-Granger test),
-"phillips_ouliaris" (Phillips-Ouliaris tests), "gregory_hansen" (Gregory-Hansen test
+- <u>method (str, optional):</u> The test. Options are: "engle_granger" (Engle-Granger Test),
+"phillips_ouliaris" (Phillips-Ouliaris Test), "gregory_hansen" (Gregory-Hansen Test,
 with a structural break). Defaults to "engle_granger".
 - <u>regression (str, optional):</u> The break model of "gregory_hansen"; not used by the other
 methods. Options are: "c" (level shift), "ct" (level shift with trend), "cs" (regime
@@ -7371,7 +8027,15 @@ published).
 **Notes:**
 
 - The method retrieves historical price data based on the specified `period` for every
-ticker in the Toolkit instance and runs the chosen test on every ordered pair.
+ticker in the Toolkit instance and runs the chosen test on every ordered pair, on the level
+of `column` (Adj Close by default).
+- The ADF lag search on the residuals runs up to `max_lag`, by default the Schwert (1989) rule
+capped at (n - 5) // 3; `lags` sets the truncation lag of the Phillips-Ouliaris long-run
+variances and of Zt* and Z alpha* of the Gregory-Hansen Test.
+- The Gregory-Hansen Test fits the level shift by default; `regression` selects the level
+shift with trend ("ct") or the regime shift ("cs"). Its break search leaves out the first and
+last `trim` (0.15 by default) of the sample, chooses the ADF lags once on the residuals without
+a break, and its rejection flag and break date follow ADF*.
 - The Phillips-Ouliaris Ẑt and $$\hat{Z} \alpha$$ differ from arch's by up to about 0.3%, as arch scales
 some of the sample moments by T where the paper's formulas above use $$n = T - 1$$; $$\hat{P} u$$ and $$\hat{P} z$$
 are equal.
@@ -7500,35 +8164,51 @@ Which returns:
 ## get_cointegrating_regression
 Calculate the cointegrating regression for every ordered pair of tickers: the long-run hedge ratio of one price on another, estimated efficiently and with standard errors that are valid when the prices are cointegrated.
 
-The OLS slope of one cointegrated price on another is consistent, but its standard errors and t-statistics are not valid: the regression errors are autocorrelated and correlated with the shocks of the regressor. Three estimators correct this. Dynamic OLS adds leads and lags of the differenced regressor, Fully Modified OLS corrects the dependent series and the slope with the long-run covariances of the errors and the regressor's shocks, and the Canonical Cointegrating Regression transforms both series before OLS. Their slope is the hedge ratio of a pairs trade, with a standard error to judge it by.
+When two prices are cointegrated, the OLS slope of one on the other is consistent, it converges to the true long-run relation even faster than in an ordinary regression, but its standard errors and t-statistics are not valid: the regression errors are autocorrelated and correlated with the shocks of the regressor, which biases the slope in finite samples and makes its distribution non-standard. A cointegrating regression estimator corrects this, so that the slope, the hedge ratio of a pairs trade, comes with a standard error that can be used to judge it. The estimators assume that the pair is cointegrated; a cointegration test comes first.
 
-The formula for Dynamic OLS is as follows:
+The Dynamic OLS (DOLS) of Stock and Watson (1993) corrects the regression by adding leads and lags of the changes of the regressor. These soak up the correlation between the regression errors and the regressor's shocks, so that the remaining errors only need a correction for their autocorrelation. It is simple, as it is an ordinary regression with extra terms.
+
+The formula for the Dynamic OLS regresses the dependent price on the independent one and p leads and p lags of its changes, fitted by OLS:
 
 $$
 A_{t} = \alpha + \beta \cdot B_{t} + \sum_{j=-p}^{p} \gamma_{j} \cdot \Delta B_{t-j} + e_{t}
 $$
 
+The covariance of the constant and the slope scales the OLS one by the long-run variance of the errors instead of their variance:
+
 $$
 \operatorname{cov}\left(\hat{\alpha}, \hat{\beta}\right) = \hat{\omega}^{2} \cdot (X' \cdot X)^{-1}
 $$
 
-fitted by OLS, with A the dependent and B the independent ticker's `column` level (Adj Close by default), p = `leads_lags`, or the p from 0 to floor(T^(1/3)) that minimises the BIC on a shared sample, and hat(omega)^2 the Newey-West long-run variance of the residuals.
+Where $$A_{t}$$ and $$B_{t}$$ are the prices of the dependent and the independent ticker, alpha the constant, beta the long-run slope (the hedge ratio), Delta $$B_{t}$$ the change of $$B_{t}$$, $$\gamma_{j}$$ the coefficients of the leads and lags, $$e_{t}$$ the error, X the matrix of all the regressors and hat(omega)^2 the Newey-West long-run variance of the residuals. The number of leads and lags p minimises the Bayesian information criterion (BIC) when it is not given. The slope's t-statistic is standard normal, with a two-sided p-value: a p-value below the significance level (0.05 for the 5% level) means the hedge ratio differs from 0, and the standard error gives its confidence interval. Too few leads and lags leave part of the bias, too many cost observations at both ends of the sample.
 
-The moments shared by Fully Modified OLS and the Canonical Cointegrating Regression are as follows:
+The Fully Modified OLS (FMOLS) of Phillips and Hansen (1990) corrects the OLS regression afterwards instead of adding terms to it: it removes the part of the dependent price that the regressor's shocks explain in the long run, and the bias that the correlation of those shocks with the errors leaves in the slope, with nonparametric estimates of the long-run covariances.
 
-$$
-A_{t} = \alpha + \beta \cdot B_{t} + u_{t} \;\text{by OLS}\;\;\text{and}\;\; w_{t} = (\hat{u}_{t},\; \Delta B_{t})',\;\; t = 2 \ldots T,\;\; n = T - 1
-$$
+The formula for the Fully Modified OLS starts from the static OLS regression of the dependent on the independent price and pairs its residual hat(u_t) with the change of the regressor Delta $$B_{t}$$ into $$w_{t}$$, for $$t = 2$$, ..., T:
 
 $$
-\hat{\Sigma} = \frac{\sum w_{t}w_{t}'}{n},\;\; \hat{\Lambda} = \frac{\sum_{s=1}^{l}\left(1 - \frac{s}{l + 1}\right) \cdot \sum_{t} w_{t-s}w_{t}'}{n},\;\; \text{with}\;\; l = \text{bandwidth}
+A_{t} = \alpha + \beta \cdot B_{t} + u_{t}
+$$
+
+It estimates the covariance hat(Sigma) of $$w_{t}$$, the weighted sum hat(Lambda) of its autocovariances up to the truncation lag l, and from them the long-run covariance hat(Omega) and the one-sided long-run covariance hat(Delta):
+
+$$
+\hat{\Sigma} = \frac{\sum_{t=2}^{T} w_{t} \cdot w'_{t}}{n}
 $$
 
 $$
-\hat{\Omega} = \hat{\Sigma} + \hat{\Lambda} + \hat{\Lambda}',\;\; \hat{\Delta} = \hat{\Sigma} + \hat{\Lambda}\;\;\text{and}\;\; \hat{\omega}_{11}._{2} = \hat{\omega}_{11} - \frac{\hat{\omega}_{12}^{2}}{\hat{\omega}_{22}}
+\hat{\Lambda} = \sum_{s=1}^{l} \frac{\left(1 - \frac{s}{l + 1}\right) \cdot \sum_{t=s + 2}^{T} w_{t-s} \cdot w'_{t}}{n}
 $$
 
-The formula for Fully Modified OLS is as follows:
+$$
+\hat{\Omega} = \hat{\Sigma} + \hat{\Lambda} + \hat{\Lambda}'
+$$
+
+$$
+\hat{\Delta} = \hat{\Sigma} + \hat{\Lambda}
+$$
+
+The correction removes from the dependent price what the regressor's shocks explain in the long run, and the bias term hat(delta_plus) from the slope:
 
 $$
 A_{\text{plus},t} = A_{t} - \left(\frac{\hat{\omega}_{1,2}}{\hat{\omega}_{2,2}}\right) \cdot \Delta B_{t}
@@ -7542,53 +8222,89 @@ $$
 \hat{\theta} = (Z' \cdot Z)^{-1} \cdot (Z' \cdot A_{\text{plus}} - n \cdot e_{2} \cdot \hat{\delta}_{\text{plus}})
 $$
 
+The covariance of the estimates scales the OLS one by the long-run variance of the errors given the regressor's shocks:
+
+$$
+\omega_{c} = \hat{\omega}_{1,1} - \hat{\omega}_{1,2} \cdot \hat{\omega}_{2,2}^{-1} \cdot \hat{\omega}_{2,1}
+$$
+
 $$
 \operatorname{cov}\left(\hat{\theta}\right) = \omega_{c} \cdot (Z' \cdot Z)^{-1}
 $$
 
+Where $$A_{t}$$ and $$B_{t}$$ are the prices of the dependent and the independent ticker, alpha the constant and beta the long-run slope (the hedge ratio), T the number of observations and $$n = T - 1$$, l the truncation lag, hat(omega_{i,j}) and hat(Delta_{i,j}) the elements of hat(Omega) and hat(Delta), hat(theta) the estimates of the constant and the slope, $$Z_{t}$$ the regressors 1 and $$B_{t}$$ and $$e_{2}$$ the vector (0, 1)'. The slope's t-statistic is standard normal, with a two-sided p-value: a p-value below the significance level (0.05 for the 5% level) means the hedge ratio differs from 0. The estimate depends on the truncation lag l, and in small samples it can keep part of the bias that it corrects asymptotically.
+
+The Canonical Cointegrating Regression (CCR) of Park (1992) transforms both series before the regression instead of correcting the estimates afterwards: the transformed series have errors that are no longer correlated with the regressor's shocks, so OLS on them is efficient and its t-statistics standard normal.
+
+The formula for the Canonical Cointegrating Regression starts from the static OLS regression of the dependent on the independent price and pairs its residual hat(u_t) with the change of the regressor Delta $$B_{t}$$ into $$w_{t}$$, for $$t = 2$$, ..., T:
+
 $$
-\text{where}\;\; \omega_{c} = \hat{\omega}_{1,1} - \hat{\omega}_{1,2} \cdot \hat{\omega}_{2,2}^{-1} \cdot \hat{\omega}_{2,1}
+A_{t} = \alpha + \beta \cdot B_{t} + u_{t}
 $$
 
-with hat(theta) = (hat(alpha), hat(beta))', $$Z_{t} = (1 , B_{t})$$, $$e_{2}$$ = (0, 1)' and hat(omega_{i,j}) and hat(Delta_{i,j}) the elements of the long-run and one-sided long-run covariances.
+It estimates the covariance hat(Sigma) of $$w_{t}$$, the weighted sum hat(Lambda) of its autocovariances up to the truncation lag l, and from them the long-run covariance hat(Omega) and the one-sided long-run covariance hat(Delta):
 
-The formula for the Canonical Cointegrating Regression is as follows:
+$$
+\hat{\Sigma} = \frac{\sum_{t=2}^{T} w_{t} \cdot w'_{t}}{n}
+$$
+
+$$
+\hat{\Lambda} = \sum_{s=1}^{l} \frac{\left(1 - \frac{s}{l + 1}\right) \cdot \sum_{t=s + 2}^{T} w_{t-s} \cdot w'_{t}}{n}
+$$
+
+$$
+\hat{\Omega} = \hat{\Sigma} + \hat{\Lambda} + \hat{\Lambda}'
+$$
+
+$$
+\hat{\Delta} = \hat{\Sigma} + \hat{\Lambda}
+$$
+
+Both series are transformed with these moments, the regressor with G and the dependent price with H:
+
+$$
+G = \hat{\Sigma}^{-1} \cdot \hat{\Gamma}_{2}
+$$
 
 $$
 B_{\text{star},t} = B_{t} - G' \cdot w_{t}
 $$
 
 $$
-\text{where}\;\; G = \hat{\Sigma}^{-1} \cdot \hat{\Gamma}_{2}
+H = G \cdot \hat{\beta}_{\text{OLS}} + \frac{e_{2} \cdot \hat{\omega}_{1,2}}{\hat{\omega}_{2,2}}
 $$
 
 $$
 A_{\text{star},t} = A_{t} - H' \cdot w_{t}
 $$
 
-$$
-\text{where}\;\; H = G \cdot \hat{\beta}_{\text{OLS}} + \frac{e_{2} \cdot \hat{\omega}_{1,2}}{\hat{\omega}_{2,2}}
-$$
+The OLS regression of the transformed dependent price on the transformed regressor gives the estimates and their covariance:
 
 $$
 \hat{\theta} = (Z'_{\text{star}} \cdot Z_{\text{star}})^{-1} \cdot Z'_{\text{star}} \cdot A_{\text{star}}
 $$
 
 $$
+\omega_{c} = \hat{\omega}_{1,1} - \hat{\omega}_{1,2} \cdot \hat{\omega}_{2,2}^{-1} \cdot \hat{\omega}_{2,1}
+$$
+
+$$
 \operatorname{cov}\left(\hat{\theta}\right) = \omega_{c} \cdot (Z'_{\text{star}} \cdot Z_{\text{star}})^{-1}
 $$
 
-with hat(Gamma_2) = (hat(Delta_{2,1}), hat(Delta_{2,2}))', $$e_{2}$$ = (0, 1)', $$Z_{\text{star} , t} = (1 , B_{\text{star} , t})$$ and hat(theta) = (hat(alpha), hat(beta))', the OLS regression of $$A_{\text{star}}$$ on $$Z_{\text{star}}$$.
+Where $$A_{t}$$ and $$B_{t}$$ are the prices of the dependent and the independent ticker, alpha the constant and beta the long-run slope (the hedge ratio), hat(beta_OLS) its static OLS estimate, T the number of observations and $$n = T - 1$$, l the truncation lag, hat(omega_{i,j}) and hat(Delta_{i,j}) the elements of hat(Omega) and hat(Delta), hat(Gamma_2) the second column of hat(Delta)', $$e_{2}$$ the vector (0, 1)', $$Z_{\text{star} , t}$$ the regressors 1 and $$B_{\text{star} , t}$$ and hat(theta) the estimates of the constant and the slope. The slope's t-statistic is standard normal, with a two-sided p-value: a p-value below the significance level (0.05 for the 5% level) means the hedge ratio differs from 0. It shares the asymptotic properties of the Fully Modified OLS and, like it, depends on the truncation lag l.
 
-The slope's p-value is two-sided from the standard normal distribution.
+**Also known as:**
 
-**Also known as:** DOLS, dynamic OLS, FMOLS, fully modified OLS, CCR, canonical cointegrating regression, long-run hedge ratio, cointegrating vector.
+- Dynamic OLS: DOLS, dynamic ordinary least squares, Stock-Watson estimator, long-run hedge ratio, cointegrating vector
+- Fully Modified OLS: FMOLS, fully modified ordinary least squares, Phillips-Hansen estimator
+- Canonical Cointegrating Regression: CCR, Park's canonical cointegrating regression
 
 **References:**
 
-- paper | Stock, J.H. and Watson, M.W. (1993). "A Simple Estimator of Cointegrating Vectors in Higher Order Integrated Systems." Econometrica, 61(4), 783-820.
-- paper | Phillips, P.C.B. and Hansen, B.E. (1990). "Statistical Inference in Instrumental Variables Regression with I(1) Processes." Review of Economic Studies, 57(1), 99-125.
-- paper | Park, J.Y. (1992). "Canonical Cointegrating Regressions." Econometrica, 60(1), 119-143.
+- paper | Dynamic OLS: Stock, J.H. and Watson, M.W. (1993). "A Simple Estimator of Cointegrating Vectors in Higher Order Integrated Systems." Econometrica, 61(4), 783-820.
+- paper | Fully Modified OLS: Phillips, P.C.B. and Hansen, B.E. (1990). "Statistical Inference in Instrumental Variables Regression with I(1) Processes." Review of Economic Studies, 57(1), 99-125.
+- paper | Canonical Cointegrating Regression: Park, J.Y. (1992). "Canonical Cointegrating Regressions." Econometrica, 60(1), 119-143.
 - library | Referenced against arch's [DynamicOLS](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.DynamicOLS.html){:target="_blank"} (Dynamic OLS)
 - library | Referenced against arch's [FullyModifiedOLS](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.FullyModifiedOLS.html){:target="_blank"} (Fully Modified OLS)
 - library | Referenced against arch's [CanonicalCointegratingReg](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.CanonicalCointegratingReg.html){:target="_blank"} (Canonical Cointegrating Regression)
@@ -7623,7 +8339,13 @@ long-run variance and the bandwidth (and, for Dynamic OLS, the leads and lags).
 **Notes:**
 
 - The method retrieves historical price data based on the specified `period` for every
-ticker in the Toolkit instance and estimates the regression on every ordered pair.
+ticker in the Toolkit instance and estimates the regression on every ordered pair, on the
+level of `column` (Adj Close by default).
+- `leads_lags` sets the leads and lags p of the Dynamic OLS; when it is not given, p is the
+value from 0 to floor(T^(1/3)) that minimises the BIC, every candidate fitted on the same
+sample. `bandwidth` sets the truncation lag l of the long-run (co)variances, by default the
+Schwert (1989) rule capped at (n - 5) // 3.
+- The slope's p-value is two-sided from the standard normal distribution.
 - The estimators assume the pair is cointegrated; test that first with
 `get_engle_granger_cointegration` or `get_johansen_cointegration`.
 - The Dynamic OLS search uses as many leads as lags, where arch's DynamicOLS chooses
@@ -8467,25 +9189,31 @@ Which returns:
 ## get_long_memory_test
 Test every series for long memory: whether its shocks fade so slowly that it is fractionally integrated, with a memory parameter d above 0 (persistent) or below 0 (anti-persistent), rather than having short memory as an ARMA process.
 
-A fractionally integrated series $$(1 - L)^{d} \cdot x_{t} = u_{t}$$ has autocorrelations that decay hyperbolically, like $$k^{2 d - 1}$$, instead of exponentially: $$d = 0$$ is short memory, $$0 < d < 0.5$$ long memory that is still stationary, $$0.5 \leq d < 1$$ non-stationary but mean-reverting and $$d = 1$$ a unit root. Returns of liquid assets usually have d close to 0, while their absolute or squared returns (volatility) and many macroeconomic series such as inflation have d between 0.2 and 0.5. The Hurst exponent of the series is $$H = d + 0.5$$ (see `get_hurst_exponent` in the risk module); the fractional difference that removes the memory is `get_fractional_difference`.
+A series has long memory when its shocks fade so slowly that its autocorrelations decay hyperbolically, like $$k^{2 d - 1}$$ at lag k, instead of exponentially as for an ARMA process. Such a series is fractionally integrated with a memory parameter d: differencing it d times, a fraction, leaves short memory. $$d = 0$$ is short memory, $$0 < d < 0.5$$ long memory that is still stationary (persistent), $$- 0.5 < d < 0$$ anti-persistence, d from 0.5 up to 1 a non-stationary but mean-reverting series and $$d = 1$$ a unit root. A long memory test asks whether d differs from 0: the null hypothesis is short memory, the alternative long memory or anti-persistence. Returns of liquid assets usually show d close to 0, while their absolute or squared returns (volatility) and many macroeconomic series such as inflation show d clearly above 0. The Hurst exponent of the series is d + 0.5, and the fractional difference removes the memory once d is known.
 
-The formula for the GPH test (Geweke and Porter-Hudak, 1983) is as follows:
+The Geweke-Porter-Hudak Estimator (GPH) of Geweke and Porter-Hudak (1983) estimates d from the periodogram near frequency zero. The spectral density of a fractionally integrated series rises like a power of the frequency towards zero, with d in the exponent, so the slope of the log periodogram on a function of the lowest frequencies estimates d. It needs no model for the short-run dynamics, as long as only frequencies close to zero are used.
 
-$$
-I(\lambda_{j}) = \frac{\left\lvert \sum_{t=1}^{n} (x_{t} - \bar{x}) \cdot \exp\left(-i \cdot \lambda_{j} \cdot t\right)\right\rvert^{2}}{2 \cdot \pi \cdot n}
-$$
+The formula for the Geweke-Porter-Hudak Estimator starts from the periodogram I of the series at the m lowest Fourier frequencies $$\lambda_{j}$$, $$j = 1$$, ..., m:
 
 $$
 \lambda_{j} = \frac{2 \cdot \pi \cdot j}{n}
 $$
 
 $$
-m = \left\lfloor n^{\texttt{power}}\right\rfloor
+m = \left\lfloor n^{a}\right\rfloor
 $$
+
+$$
+I(\lambda_{j}) = \frac{\left\lvert \sum_{t=1}^{n} (x_{t} - \bar{x}) \cdot \exp\left(-i \cdot \lambda_{j} \cdot t\right)\right\rvert^{2}}{2 \cdot \pi \cdot n}
+$$
+
+It estimates d as the least squares slope of the log periodogram on the log of the squared frequency term:
 
 $$
 \ln\left(I(\lambda_{j})\right) = c + d \cdot \left(-\ln\left(4 \cdot \sin\left(\frac{\lambda_{j}}{2}\right)^{2}\right)\right) + u_{j}
 $$
+
+The statistic divides d by its standard error, which depends only on the number of frequencies (Robinson, 1995a):
 
 $$
 \text{Standard Error} = \frac{\pi}{\sqrt{24 \cdot m}}
@@ -8495,9 +9223,25 @@ $$
 \text{Statistic} = \frac{d}{\text{Standard Error}}
 $$
 
-with I the periodogram at the Fourier frequencies $$\lambda_{j}$$, $$j = 1$$, ..., m, i the imaginary unit, `power` = 0.5 by default and $$x_{t}$$ the `column` series (Return by default). d is the least squares slope and $$u_{j}$$ the error. The Standard Error is Robinson's (1995a); the Statistic is standard normal without long memory, with a two-sided p-value.
+Where $$x_{t}$$ is the series, bar(x) its mean, n the number of observations, a the bandwidth power (0.5 by default), i the imaginary unit, c the constant and $$u_{j}$$ the error. Without long memory the Statistic is standard normal: the short memory null is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with d above 0 pointing to persistence and below 0 to anti-persistence. The bandwidth trades bias against variance: more frequencies lower the standard error, but let short-run autocorrelation bias d, so a strongly autocorrelated short-memory series can look like one with long memory.
 
-The formula for the local Whittle test (Robinson, 1995b) is as follows:
+The Local Whittle Estimator of Robinson (1995b), also called the Gaussian semiparametric estimator, estimates d from the same low frequencies as the Geweke-Porter-Hudak Estimator, but by maximising a local Whittle likelihood of the periodogram instead of a log regression. It needs no assumption of normality and has a smaller variance than the log-periodogram regression for the same frequencies.
+
+The formula for the Local Whittle Estimator starts from the periodogram I of the series at the m lowest Fourier frequencies $$\lambda_{j}$$, $$j = 1$$, ..., m:
+
+$$
+\lambda_{j} = \frac{2 \cdot \pi \cdot j}{n}
+$$
+
+$$
+m = \left\lfloor n^{a}\right\rfloor
+$$
+
+$$
+I(\lambda_{j}) = \frac{\left\lvert \sum_{t=1}^{n} (x_{t} - \bar{x}) \cdot \exp\left(-i \cdot \lambda_{j} \cdot t\right)\right\rvert^{2}}{2 \cdot \pi \cdot n}
+$$
+
+It estimates d as the value that minimises the concentrated local Whittle objective R(d), searched between -0.5 and 1:
 
 $$
 R(d) = \ln\left(\frac{\sum_{j=1}^{m} \lambda_{j}^{2 \cdot d} \cdot I(\lambda_{j})}{m}\right) - \left(\frac{2 \cdot d}{m}\right) \cdot \sum_{j=1}^{m} \ln\left(\lambda_{j}\right)
@@ -8507,6 +9251,8 @@ $$
 \hat{d} = \operatorname*{arg\,min}\left(R(d)\right)
 $$
 
+The statistic divides that estimate by its standard error, which depends only on the number of frequencies:
+
 $$
 \text{Standard Error} = \frac{1}{2 \cdot \sqrt{m}}
 $$
@@ -8515,25 +9261,33 @@ $$
 \text{Statistic} = \frac{\hat{d}}{\text{Standard Error}}
 $$
 
-with the minimum over $$- 0.5 < d < 1$$, the same frequencies and a two-sided p-value.
+Where $$x_{t}$$ is the series, bar(x) its mean, n the number of observations, a the bandwidth power (0.5 by default) and i the imaginary unit. Without long memory the Statistic is standard normal: the short memory null is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with hat(d) above 0 pointing to persistence and below 0 to anti-persistence. As for the Geweke-Porter-Hudak Estimator, more frequencies lower the standard error but let short-run autocorrelation bias the estimate.
 
-The formula for the modified rescaled range test (Lo, 1991) is as follows:
+The Modified Rescaled Range Test of Lo (1991) is a test of long memory based on the rescaled range (R/S) of Hurst and Mandelbrot: the range of the cumulative deviations from the mean, divided by a standard deviation. The classical rescaled range also reacts to short-run autocorrelation, so it finds long memory where there is none. Lo replaced the standard deviation by a long-run standard deviation that absorbs the short-run autocorrelation, so that only long memory moves the statistic.
 
-$$
-V = \frac{\max\left(S_{k}\right) - \min\left(S_{k}\right)}{\hat{\sigma}_{q} \cdot \sqrt{n}}
-$$
+The formula for the Modified Rescaled Range Test starts from the partial sums $$S_{k}$$ of the deviations of the series from its mean and their range:
 
 $$
-\text{where}\;\; S_{k} = \sum_{j=1}^{k} (x_{j} - \bar{x})
+S_{k} = \sum_{j=1}^{k} (x_{j} - \bar{x})
 $$
+
+It divides that range by the Newey-West long-run standard deviation hat(sigma_q), with q lags and the autocovariances hat(gamma_j):
 
 $$
 \hat{\sigma}_{q}^{2} = \hat{\gamma}_{0} + 2 \cdot \sum_{j=1}^{q} \left(1 - \frac{j}{q + 1}\right) \cdot \hat{\gamma}_{j}
 $$
 
 $$
+V = \frac{\max\left(S_{k}\right) - \min\left(S_{k}\right)}{\hat{\sigma}_{q} \cdot \sqrt{n}}
+$$
+
+The number of lags q follows Andrews (1991) from the first autocorrelation hat(rho) of the series:
+
+$$
 q = \left\lfloor \left(\frac{3 \cdot n}{2}\right)^{1/3} \cdot \left(\frac{2 \cdot \left\lvert \hat{\rho}\right\rvert}{1 - \hat{\rho}^{2}}\right)^{2/3}\right\rfloor
 $$
+
+Without long memory V follows the range of a Brownian bridge, with distribution function F, and the p-value is two-sided:
 
 $$
 F(v) = 1 + 2 \cdot \sum_{k=1}^{\infty} \left(1 - 4 \cdot k^{2} \cdot v^{2}\right) \cdot \exp\left(-2 \cdot k^{2} \cdot v^{2}\right)
@@ -8543,23 +9297,27 @@ $$
 \text{P Value} = 2 \cdot \min\left(F(V), 1 - F(V)\right)
 $$
 
-with the maximum and minimum over k. hat(sigma_q)^2 is the Newey-West variance with the autocovariances hat(gamma_j) (n in the denominator), so short-term autocorrelation alone does not reject; q comes from the first autocorrelation hat(rho) (Andrews, 1991) unless `lags` is given. Without long memory V follows the range of a Brownian bridge, with distribution function F, and the p-value is two-sided (V below 0.809 or above 1.862 rejects at 5%).
+Where $$x_{j}$$ is the series, bar(x) its mean, n the number of observations, the maximum and minimum run over k, and hat(gamma_j) are the autocovariances with n in the denominator. The short memory null is rejected when the p-value is below the significance level (0.05 for the 5% level), which at 5% is when V lies below 0.809 or above 1.862 (Lo, 1991); a large V points to persistence, a small one to anti-persistence. The correction for short-run autocorrelation costs power: the more lags q, the harder it is to detect long memory.
 
-**Also known as:** long memory, long-range dependence, fractional integration, ARFIMA d, GPH, log-periodogram regression, local Whittle, Gaussian semiparametric estimator, Lo's modified R/S, persistence.
+**Also known as:**
+
+- Geweke-Porter-Hudak Estimator: GPH, GPH test, log-periodogram regression, long memory, long-range dependence, fractional integration, ARFIMA d, persistence
+- Local Whittle Estimator: local Whittle, Gaussian semiparametric estimator, Robinson estimator
+- Modified Rescaled Range Test: Lo's modified R/S, modified R/S test, Lo test
 
 **References:**
 
-- paper | Geweke, J. and Porter-Hudak, S. (1983). "The Estimation and Application of Long Memory Time Series Models." Journal of Time Series Analysis, 4(4), 221-238.
-- paper | Robinson, P.M. (1995a). "Log-Periodogram Regression of Time Series with Long Range Dependence." The Annals of Statistics, 23(3), 1048-1072.
-- paper | Robinson, P.M. (1995b). "Gaussian Semiparametric Estimation of Long Range Dependence." The Annals of Statistics, 23(5), 1630-1661.
-- paper | Lo, A.W. (1991). "Long-Term Memory in Stock Market Prices." Econometrica, 59(5), 1279-1313.
-- paper | Andrews, D.W.K. (1991). "Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation." Econometrica, 59(3), 817-858.
+- paper | Geweke-Porter-Hudak Estimator: Geweke, J. and Porter-Hudak, S. (1983). "The Estimation and Application of Long Memory Time Series Models." Journal of Time Series Analysis, 4(4), 221-238.
+- paper | Geweke-Porter-Hudak Estimator: Robinson, P.M. (1995a). "Log-Periodogram Regression of Time Series with Long Range Dependence." The Annals of Statistics, 23(3), 1048-1072.
+- paper | Local Whittle Estimator: Robinson, P.M. (1995b). "Gaussian Semiparametric Estimation of Long Range Dependence." The Annals of Statistics, 23(5), 1630-1661.
+- paper | Modified Rescaled Range Test: Lo, A.W. (1991). "Long-Term Memory in Stock Market Prices." Econometrica, 59(5), 1279-1313.
+- paper | Modified Rescaled Range Test: Andrews, D.W.K. (1991). "Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation." Econometrica, 59(3), 817-858.
 
 **Args:**
 
-- <u>method (str, optional):</u> The test. Options are: "gph" (Geweke-Porter-Hudak log periodogram
-regression), "local_whittle" (Robinson's local Whittle estimator), "modified_rescaled_range"
-(Lo's modified rescaled range). Defaults to "gph".
+- <u>method (str, optional):</u> The test. Options are: "gph" (Geweke-Porter-Hudak Estimator, a log
+periodogram regression), "local_whittle" (Local Whittle Estimator), "modified_rescaled_range"
+(Modified Rescaled Range Test, Lo's modified R/S). Defaults to "gph".
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly). Defaults to
 "daily".
 - <u>column (str, optional):</u> The historical data column. Defaults to "Return".
@@ -8586,6 +9344,10 @@ and the Observations.
 
 **Notes:**
 
+- The tests run on `column` (Return by default). `power` sets the bandwidth power a of the
+Geweke-Porter-Hudak Estimator and the Local Whittle Estimator (m = floor(n^power)), and
+`lags` the lags q of the Modified Rescaled Range Test instead of Andrews' (1991) choice.
+- The Local Whittle Estimator searches d between -0.5 and 1.
 - The test of volatility memory takes the absolute returns, for instance with
 `Econometrics(data=returns.abs(), changes=None)`.
 - A series needs 50 observations.
@@ -9380,76 +10142,206 @@ Which returns:
 ## get_entropy
 Calculate the Entropy of a series, by default the returns: how irregular and unpredictable it is, from the sample entropy of Richman and Moorman to the entropies of encoded returns of López de Prado, over the full history or a rolling window.
 
-An entropy is low for a series that repeats itself, trends or is driven by a few cycles, and high for a series that looks like noise. On daily returns, which are close to noise, most entropies sit near their maximum, so they are mainly of use to compare assets or periods with each other (e.g. with `rolling` for a rolling value) rather than as an absolute level.
+An entropy measures how irregular and unpredictable a series is. It is low for a series that repeats itself, trends or is driven by a few cycles, and high for a series that looks like noise. The entropies come from information theory (Shannon, 1948) and from the study of physiological signals such as heart rate and EEG, where they tell regular rhythms from irregular ones; López de Prado (2018) applies them to financial series as features of how much structure the returns hold. They differ in what they count: matching stretches of values, the order of values, the spread of the power spectrum, or the symbols of encoded returns. On daily returns, which are close to noise, most entropies sit near their maximum, so they are of most use to compare assets or periods with each other, such as a rolling value over time, rather than as an absolute level.
 
-The methods are as follows (with the default order $$m = 2$$ for the sample and approximate entropy and $$n = 3$$ for the permutation and SVD entropy):
+The Sample Entropy (SampEn) of Richman and Moorman (2000) is the negative logarithm of the conditional probability that two stretches of m values that are alike stay alike at the next value. It improves on the Approximate Entropy, which counts every stretch as a match of itself: leaving out these self-matches removes the bias towards regularity in short series and makes the value depend less on the length of the series.
 
-$$
-\text{Sample (Richman and Moorman, 2000):}\;\; \text{SampEn} = - \ln\left(\frac{A}{B}\right),\;\; \text{with}\;\; B \;\text{the number of pairs of templates of}\; m \;\text{values within a Chebyshev distance of}\; r = \text{tolerance} \cdot \operatorname{Std}(x) \;\text{of each other} \;(\text{a template not counted with itself}) \;\text{and}\; A \;\text{the same for}\; m + 1 \;\text{values}
-$$
+The formula for the Sample Entropy first sets the tolerance r, a multiple c of the sample standard deviation of the series x (c is 0.2 by default):
 
 $$
-\text{Approximate (Pincus, 1991):}\;\; \text{ApEn} = \Phi(m) - \Phi(m + 1),\;\; \Phi(m) = \operatorname{Mean}(\ln C_{i}(m)),\;\; C_{i} (m) \text{ the share of templates within } r \text{ of template } i \text{, itself included}
+r = c \cdot \operatorname{std}\left(x\right)
+$$
+
+Two templates, the stretches of m values (2 by default) from positions i and j, are alike when their largest distance over the positions $$k = 0$$ to m - 1 is at most r:
+
+$$
+D_{m}(i, j) = \max\left(\left\lvert x(i + k) - x(j + k)\right\rvert\right)
+$$
+
+B counts the pairs of different templates of m values that are alike and A the same for m + 1 values, both over the same N - m templates of the N values; the entropy is the negative logarithm of their ratio:
+
+$$
+\text{SampEn} = -\ln\left(\frac{A}{B}\right)
+$$
+
+A low Sample Entropy means stretches that are alike tend to stay alike, a regular series; a high value an irregular one. It has no unit and depends on m and r, so values are only comparable at the same settings. When no two templates match, as in a very short series, it is undefined.
+
+The Approximate Entropy (ApEn) of Pincus (1991) is the average logarithmic likelihood that stretches of m values that are alike stay alike at the next value. It was the first regularity statistic built for the short and noisy series of clinical data, where the entropies of dynamical systems theory need far more observations.
+
+The formula for the Approximate Entropy first sets the tolerance r, a multiple c of the sample standard deviation of the series x (c is 0.2 by default):
+
+$$
+r = c \cdot \operatorname{std}\left(x\right)
+$$
+
+Two templates, the stretches of m values (2 by default) from positions i and j, are alike when their largest distance over the positions $$k = 0$$ to m - 1 is at most r:
+
+$$
+D_{m}(i, j) = \max\left(\left\lvert x(i + k) - x(j + k)\right\rvert\right)
+$$
+
+$$C_{i} (m)$$ is the share of the templates of m values within r of template i, itself included, and Phi(m) the average of their logarithms:
+
+$$
+\Phi(m) = \operatorname{mean}\left(\ln\left(C_{i}(m)\right)\right)
+$$
+
+The entropy is the drop in Phi from templates of m values to templates of m + 1 values:
+
+$$
+\text{ApEn} = \Phi(m) - \Phi(m + 1)
+$$
+
+A low Approximate Entropy means a regular series, a high value an irregular one. Counting every template as a match of itself keeps the logarithms finite but biases the value towards regularity in short series and makes it depend on the length of the series; the Sample Entropy removes that bias.
+
+The Permutation Entropy of Bandt and Pompe (2002) is the Shannon entropy of the ordinal patterns of a series: the order in which n values tau periods apart rank. It only looks at the order of the values, so it is robust to outliers and to any monotonic transformation of the series, and it is fast to calculate.
+
+The formula for the Permutation Entropy takes the share p(pi) of the stretches of n values tau periods apart (3 values and 1 period by default) that have the ordinal pattern pi, and sums the Shannon entropy over the patterns:
+
+$$
+H = -\sum \left(p(\pi) \cdot \log_{2}\left(p(\pi)\right)\right)
+$$
+
+Divided by its maximum, the logarithm of the number of possible patterns n!, it lies between 0 and 1:
+
+$$
+\text{Normalized H} = \frac{H}{\log_{2}\left(\prod_{j=1}^{n} j\right)}
+$$
+
+A trending or repeating series has few patterns and a low entropy; white noise has every pattern equally often and the maximum, 1 when normalized. It ignores the size of the moves, so a series with the same order of values but larger swings has the same entropy.
+
+The Spectral Entropy of Inouye et al. (1991) is the Shannon entropy of the power spectrum of a series, taken as a probability distribution over the frequencies. It measures how spread out the variance is over cycles of different lengths.
+
+The formula for the Spectral Entropy turns the one-sided power spectral density P(f) of the demeaned series, the periodogram or Welch's average of periodograms, into shares p(f) of the total power:
+
+$$
+p(f) = \frac{P(f)}{\sum P}
+$$
+
+It then sums the Shannon entropy over the frequencies, and divides it by its maximum, the logarithm of the number of frequencies K:
+
+$$
+H = -\sum \left(p(f) \cdot \log_{2}\left(p(f)\right)\right)
 $$
 
 $$
-\text{Permutation (Bandt and Pompe, 2002):}\;\; H = - \operatorname{Sum}(p(\pi) \cdot \operatorname{log2}(p(\pi))) \;\text{over the ordinal patterns}\; \pi \;\text{of}\; n \;\text{values} \;\text{delay} \;\text{apart},\;\; \text{divided by log2(} n \text{!) when normalized}
+\text{Normalized H} = \frac{H}{\log_{2}\left(K\right)}
+$$
+
+A series whose variance sits in a few cycles has a low Spectral Entropy; white noise, with the same power at every frequency, has the maximum, 1 when normalized. The periodogram is noisy, which raises the entropy of a short series; Welch's estimate smooths it at the cost of frequency resolution.
+
+The Singular Value Decomposition Entropy (SVD Entropy) of Roberts, Penny and Rezek (1999) is the Shannon entropy of the singular values of the delay embedding of a series. It counts how many independent directions the stretches of n values need: a series driven by one smooth component needs few.
+
+The formula for the Singular Value Decomposition Entropy takes the singular values $$\sigma_{k}$$, $$k = 1$$ to n, of the delay embedding, the matrix whose rows are the stretches of n values tau periods apart (3 values and 1 period by default), as shares $$s_{k}$$ of their sum:
+
+$$
+s_{k} = \frac{\sigma_{k}}{\sum_{k=1}^{n} \sigma_{k}}
+$$
+
+It then sums the Shannon entropy over the shares, and divides it by its maximum, the logarithm of n:
+
+$$
+H = -\sum_{k=1}^{n} s_{k} \cdot \log_{2}\left(s_{k}\right)
 $$
 
 $$
-\text{Spectral (Inouye et al., 1991):}\;\; H = - \operatorname{Sum}(p(f) \cdot \operatorname{log2}(p(f))),\;\; p \text{(} f \text{) the power spectrum (the periodogram or Welch's estimate) as shares of the total, divided by log2 of the number of frequencies when normalized}
+\text{Normalized H} = \frac{H}{\log_{2}\left(n\right)}
+$$
+
+A series with one dominant singular value, such as a smooth trend, has a low entropy; white noise spreads the singular values evenly and has the maximum, 1 when normalized.
+
+The Shannon Entropy is the plug-in (maximum likelihood) estimate of the entropy rate of Shannon (1948) of the returns encoded into symbols, as López de Prado (2018) estimates it: the entropy of the words of L symbols, per symbol. The returns become symbols first: binary (1 for a rise and 0 for a fall, returns of 0 left out), by quantile (the decile of the return with 10 bins) or by standard deviation (the bucket of one standard deviation the return falls in).
+
+The formula for the Shannon Entropy takes the share p(w) of the overlapping words of L symbols (1 by default) that equal the word w, and divides their Shannon entropy by L:
+
+$$
+H = -\frac{\sum \left(p(w) \cdot \log_{2}\left(p(w)\right)\right)}{L}
+$$
+
+It is in bits per symbol: with the binary encoding the maximum is 1 bit, when rises and falls are equally likely and independent. A word length of 1 gives the entropy of the symbols themselves; longer words also capture the dependence between consecutive symbols but need a long series, as the estimate is biased downwards when the words are not each seen many times.
+
+The Lempel-Ziv Entropy is the number of distinct phrases of the Lempel-Ziv (1978) parsing of the returns encoded into symbols, divided by the number of symbols, as López de Prado (2018) defines it: a measure of how compressible the series of symbols is. The returns become symbols first: binary (1 for a rise and 0 for a fall, returns of 0 left out), by quantile (the decile of the return with 10 bins) or by standard deviation (the bucket of one standard deviation the return falls in).
+
+The formula for the Lempel-Ziv Entropy cuts the N symbols, from the start, into the shortest phrases not seen before, and counts them as N_phrases:
+
+$$
+H = \frac{N_{\text{phrases}}}{N}
+$$
+
+A redundant series of symbols is built from few, long phrases and has a low value; a random one needs many short phrases. The value has no unit and depends on the length of the series, so compare series of the same length.
+
+The Kontoyiannis Entropy of Kontoyiannis, Algoet, Suhov and Wyner (1998) estimates the entropy rate of the returns encoded into symbols from the lengths of the longest matches with the past. It converges to the entropy rate for long series without a model of the dependence between symbols. The returns become symbols first: binary (1 for a rise and 0 for a fall, returns of 0 left out), by quantile (the decile of the return with 10 bins) or by standard deviation (the bucket of one standard deviation the return falls in).
+
+The formula for the Kontoyiannis Entropy takes, at every position i of the first half of the N symbols, $$L_{i}$$: one more than the length of the longest stretch from position i that also starts in the i symbols before it. The entropy is the average of log_2(i + 1) / L_i:
+
+$$
+H = \operatorname{mean}\left(\frac{\log_{2}\left(i + 1\right)}{L_{i}}\right)
+$$
+
+It is in bits per symbol. In a redundant series the matches are long and the entropy low, in a random series short. It runs over the first half of the series only, so it needs a long series.
+
+The Share Entropy is the Shannon (1948) entropy of the values of a series, by default the prices, taken as shares of their sum: a measure of how evenly the series is spread over the window rather than of the order of its values.
+
+The formula for the Share Entropy turns the n values $$x_{i}$$ into shares $$P_{i}$$ of their sum:
+
+$$
+P_{i} = \frac{x_{i}}{\sum_{j=1}^{n} x_{j}}
+$$
+
+It then sums the Shannon entropy over the shares, with the logarithm to the base b (2 by default, in bits), or divides the entropy in natural logarithms by its maximum, ln(n), when normalized:
+
+$$
+\text{Share Entropy} = -\sum_{i=1}^{n} P_{i} \cdot \log_{b}\left(P_{i}\right)
 $$
 
 $$
-\text{SVD (Roberts, Penny and Rezek, 1999):}\;\; H = - \operatorname{Sum}(s_{k} \cdot \operatorname{log2}(s_{k})),\;\; s_{k} \text{ the singular values of the delay embedding of } n \text{ values as shares of their sum, divided by log2(} n \text{) when normalized}
+\text{Normalized Share Entropy} = -\frac{\sum_{i=1}^{n} P_{i} \cdot \ln\left(P_{i}\right)}{\ln\left(n\right)}
 $$
 
-$$
-\text{Shannon:}\;\; \text{the plug-in estimate} - \frac{\operatorname{Sum}(p(w) \cdot \operatorname{log2}(p(w)))}{L} \;\text{over the words}\; w \;\text{of}\; L \;\text{symbols} \;(\text{word\_length}) \;\text{of the encoded returns},\;\; \text{in bits per symbol}
-$$
+It is at its maximum, the logarithm of n, when all values are equal and falls as they spread out, so for prices a lower entropy points to a larger move within the window. The shares are only probabilities for positive values, such as prices.
 
-- Lempel-Ziv: the number of distinct phrases of the Lempel-Ziv (1978) parsing of the encoded returns divided by their number.
+**Also known as:**
 
-$$
-\text{Kontoyiannis (Kontoyiannis et al., 1998):}\;\; \operatorname{Mean}\left(\frac{\operatorname{log2}(i + 1)}{L_{i}}\right) \;\text{over the first half of the encoded returns},\;\; L_{i} \text{ one more than the longest match of the symbols from position } i \text{ with the } i \text{ symbols before it, in bits per symbol}
-$$
-
-$$
-\text{Share (Shannon, 1948):}\;\; H = - \operatorname{Sum}(P \cdot \operatorname{log\_base}(P)),\;\; P = \frac{x}{\operatorname{Sum}(x) \;\text{the values} \;(\text{by default the prices}) \;\text{as shares of their sum}},\;\; \text{divided by ln(} n \text{) of the } n \text{ values when normalized}.\;\; \text{It is at its maximum, log(} n \text{), when all values are equal and falls as they spread out, so for prices a lower entropy points to a larger move}
-$$
-
-The Shannon, Lempel-Ziv and Kontoyiannis entropy encode the returns into symbols first: binary (1 for a rise, 0 for a fall, returns of 0 left out), by quantile (the decile of the return with 10 bins) or by sigma (the bucket of one standard deviation the return falls in).
-
-**Also known as:** SampEn, ApEn, ordinal pattern entropy, spectral entropy, SVD entropy, plug-in entropy, LZ entropy, Kontoyiannis entropy, entropy features, ENTP.
+- Sample Entropy: SampEn
+- Approximate Entropy: ApEn
+- Permutation Entropy: ordinal pattern entropy
+- Spectral Entropy: power spectral entropy
+- Singular Value Decomposition Entropy: SVD entropy
+- Shannon Entropy: plug-in entropy, entropy rate, entropy features
+- Lempel-Ziv Entropy: LZ entropy
+- Kontoyiannis Entropy: match-length entropy estimator
+- Share Entropy: ENTP, entropy of prices
 
 **References:**
 
-- paper | Richman, J.S. & Moorman, J.R. (2000). "Physiological time-series analysis using approximate entropy and sample entropy." American Journal of Physiology - Heart and Circulatory Physiology, 278(6), H2039-H2049.
-- paper | Pincus, S.M. (1991). "Approximate entropy as a measure of system complexity." Proceedings of the National Academy of Sciences, 88(6), 2297-2301.
-- paper | Bandt, C. & Pompe, B. (2002). "Permutation entropy: a natural complexity measure for time series." Physical Review Letters, 88(17), 174102.
-- paper | Inouye, T. et al. (1991). "Quantification of EEG irregularity by use of the entropy of the power spectrum." Electroencephalography and Clinical Neurophysiology, 79(3), 204-210.
-- paper | Roberts, S.J., Penny, W. & Rezek, I. (1999). "Temporal and spatial complexity measures for electroencephalogram based brain-computer interfacing." Medical & Biological Engineering & Computing, 37(1), 93-98.
-- paper | Kontoyiannis, I., Algoet, P.H., Suhov, Y.M. & Wyner, A.J. (1998). "Nonparametric entropy estimation for stationary processes and random fields, with applications to English text." IEEE Transactions on Information Theory, 44(3), 1319-1327.
-- paper | López de Prado, M. (2018). "Advances in Financial Machine Learning." Wiley, chapter 18.
-- library | Referenced against nolds' [sampen](https://github.com/CSchoel/nolds/blob/0.6.3/nolds/measures.py#L699){:target="_blank"}
-- library | Referenced against antropy's [sample_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L740){:target="_blank"}
-- library | Referenced against antropy's [app_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L638){:target="_blank"}
-- library | Referenced against antropy's [perm_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L143){:target="_blank"}
-- library | Referenced against antropy's [spectral_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L315){:target="_blank"}
-- library | Referenced against antropy's [svd_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L437){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [entropy](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/statistics/entropy.py#L13){:target="_blank"} (share)
-- library | Shares similar logic as RiskLabAI's [plug_in_entropy_estimator](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/features/entropy_features/plug_in.py#L10){:target="_blank"}
-- library | Shares similar logic as RiskLabAI's [lempel_ziv_entropy](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/features/entropy_features/lempel_ziv.py#L6){:target="_blank"}
-- library | Shares similar logic as RiskLabAI's [kontoyiannis_entropy](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/features/entropy_features/kontoyiannis.py#L57){:target="_blank"}
+- paper | Sample Entropy: Richman, J.S. & Moorman, J.R. (2000). "Physiological time-series analysis using approximate entropy and sample entropy." American Journal of Physiology - Heart and Circulatory Physiology, 278(6), H2039-H2049.
+- paper | Approximate Entropy: Pincus, S.M. (1991). "Approximate entropy as a measure of system complexity." Proceedings of the National Academy of Sciences, 88(6), 2297-2301.
+- paper | Permutation Entropy: Bandt, C. & Pompe, B. (2002). "Permutation entropy: a natural complexity measure for time series." Physical Review Letters, 88(17), 174102.
+- paper | Spectral Entropy: Inouye, T. et al. (1991). "Quantification of EEG irregularity by use of the entropy of the power spectrum." Electroencephalography and Clinical Neurophysiology, 79(3), 204-210.
+- paper | Singular Value Decomposition Entropy: Roberts, S.J., Penny, W. & Rezek, I. (1999). "Temporal and spatial complexity measures for electroencephalogram based brain-computer interfacing." Medical & Biological Engineering & Computing, 37(1), 93-98.
+- paper | Shannon Entropy, Share Entropy: Shannon, C.E. (1948). "A Mathematical Theory of Communication." Bell System Technical Journal, 27(3), 379-423.
+- paper | Lempel-Ziv Entropy: Ziv, J. & Lempel, A. (1978). "Compression of individual sequences via variable-rate coding." IEEE Transactions on Information Theory, 24(5), 530-536.
+- paper | Kontoyiannis Entropy: Kontoyiannis, I., Algoet, P.H., Suhov, Y.M. & Wyner, A.J. (1998). "Nonparametric entropy estimation for stationary processes and random fields, with applications to English text." IEEE Transactions on Information Theory, 44(3), 1319-1327.
+- paper | Shannon Entropy, Lempel-Ziv Entropy, Kontoyiannis Entropy: López de Prado, M. (2018). "Advances in Financial Machine Learning." Wiley, chapter 18.
+- library | Referenced against nolds' [sampen](https://github.com/CSchoel/nolds/blob/0.6.3/nolds/measures.py#L699){:target="_blank"} (Sample Entropy)
+- library | Referenced against antropy's [sample_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L740){:target="_blank"} (Sample Entropy)
+- library | Referenced against antropy's [app_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L638){:target="_blank"} (Approximate Entropy)
+- library | Referenced against antropy's [perm_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L143){:target="_blank"} (Permutation Entropy)
+- library | Referenced against antropy's [spectral_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L315){:target="_blank"} (Spectral Entropy)
+- library | Referenced against antropy's [svd_entropy](https://github.com/raphaelvallat/antropy/blob/v0.2.3/src/antropy/entropy.py#L437){:target="_blank"} (Singular Value Decomposition Entropy)
+- library | Referenced against pandas-ta-classic's [entropy](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/statistics/entropy.py#L13){:target="_blank"} (Share Entropy)
+- library | Shares similar logic as RiskLabAI's [plug_in_entropy_estimator](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/features/entropy_features/plug_in.py#L10){:target="_blank"} (Shannon Entropy)
+- library | Shares similar logic as RiskLabAI's [lempel_ziv_entropy](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/features/entropy_features/lempel_ziv.py#L6){:target="_blank"} (Lempel-Ziv Entropy)
+- library | Shares similar logic as RiskLabAI's [kontoyiannis_entropy](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/features/entropy_features/kontoyiannis.py#L57){:target="_blank"} (Kontoyiannis Entropy)
 
 **Args:**
 
 - <u>method (str, optional):</u> The entropy. Options are: "sample" (Sample Entropy),
 "approximate" (Approximate Entropy), "permutation" (Permutation Entropy),
-"spectral" (Spectral Entropy), "svd" (SVD Entropy), "shannon" (Shannon entropy
-rate), "lempel_ziv" (Lempel-Ziv entropy), "kontoyiannis" (Kontoyiannis entropy),
-"share" (Shannon entropy of the values as shares of their sum). Defaults to
-"sample".
+"spectral" (Spectral Entropy), "svd" (Singular Value Decomposition Entropy, SVD),
+"shannon" (Shannon Entropy, the entropy rate of the encoded returns), "lempel_ziv"
+(Lempel-Ziv Entropy), "kontoyiannis" (Kontoyiannis Entropy), "share" (Share Entropy,
+the values as shares of their sum). Defaults to "sample".
 - <u>period (str &#124; None, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or
 yearly). Defaults to None, which uses "daily".
 - <u>column (str &#124; None, optional):</u> The historical data column the entropy is calculated on.
@@ -9517,6 +10409,11 @@ years (6 seconds for a window of two years).
 nolds and antropy give infinity. Unlike antropy, the tolerance uses the sample standard deviation
 (ddof=1) and includes a distance of exactly r, as in Richman and Moorman.
 - The Shannon entropy counts every overlapping word, the last one included.
+- In the formulas c is `tolerance`, m and n are `order`, tau is `delay`, L is `word_length` and b
+is `base`; the normalized forms apply with `normalize`. The power spectrum of the Spectral Entropy
+is `estimator`: the periodogram, or Welch's estimate with segments of 256 periods and a Hann
+window. The returns are encoded by `encoding`, with `bins` quantiles for the quantile encoding;
+the standard deviation encoding counts the buckets from the lowest return.
 - The rolling share entropy, not normalized, agrees with pandas-ta-classic's entropy (window 10, base 2). A
 window with a negative value or a sum of 0 has no share entropy.
 
@@ -9728,9 +10625,11 @@ Which returns:
 ## get_spectral_density
 Calculate the spectral density of every series: how much of its variance comes from cycles of each length, so a peak marks a cycle in the series.
 
-The spectral density splits the variance of a series over frequencies, from slow cycles (frequency near 0) to the fastest one that can be seen, every other period (0.5). A frequency f is a cycle of 1 / f periods: 0.25 on quarterly data is a yearly season and 0.02 to 0.17 on quarterly data the business cycle of 1.5 to 12 years. Returns without memory have a flat density; a peak at a frequency shows a cycle, and a density that rises towards 0 shows persistence (see `get_long_memory_test`).
+The spectral density splits the variance of a series over frequencies, from slow cycles (a frequency near 0) to the fastest one that can be seen, a cycle of two periods (0.5). A frequency f is a cycle of 1 / f periods: 0.25 on quarterly data is a yearly season, and 0.02 to 0.17 on quarterly data the business cycle of 1.5 to 12 years. Returns without memory have a flat density, as white noise has the same power at every frequency; a peak at a frequency shows a cycle, and a density that rises towards 0 shows persistence. Where the autocorrelation function shows the dependence of a series lag by lag, the spectral density shows it cycle by cycle.
 
-The formula for the periodogram (Schuster, 1898) is as follows:
+The Periodogram of Schuster (1898), introduced to search for hidden periodicities in meteorological data, is the squared size of the discrete Fourier transform of the series at each frequency: how strongly the series correlates with a sine and cosine wave of that frequency.
+
+The formula for the Periodogram starts from the discrete Fourier transform $$X_{k}$$ of the demeaned series $$x_{t}$$, $$t = 0$$ to n - 1, at the frequency $$f_{k}$$, with i the imaginary unit and pi the circle constant:
 
 $$
 X_{k} = \sum_{t=0}^{n - 1} (x_{t} - \bar{x}) \cdot \exp\left(-\frac{2 \cdot \pi \cdot i \cdot k \cdot t}{n}\right)
@@ -9740,17 +10639,23 @@ $$
 f_{k} = \frac{k}{n}
 $$
 
+The density at each frequency, for $$k = 0$$ to floor(n / 2), is the squared size of the transform, doubled to fold the negative frequencies onto the positive ones:
+
 $$
 P(f_{k}) = \frac{2 \cdot \left\lvert X_{k}\right\rvert^{2}}{n}
 $$
 
-for $$k = 0$$, ..., floor(n / 2), with $$x_{t}$$ the `column` series (Return by default) and i the imaginary unit. The density is one-sided (the frequency 0 and, for an even n, 0.5 are not doubled), so the density summed over the frequencies and divided by n equals the variance (with n in the denominator).
+The frequency 0 and, for an even n, 0.5 are not doubled, so the density summed over the frequencies and divided by n equals the variance (with n in the denominator). The Periodogram is unbiased in large samples but noisy: its variance at every frequency does not shrink however long the sample, so a single peak can be chance.
 
-The formula for Welch's averaged periodogram (Welch, 1967) is as follows:
+The Welch Method of Welch (1967) averages the periodograms of overlapping segments of the series, each tapered by a window. It trades frequency resolution for a much lower variance, and the fast Fourier transform of short segments made it quick to calculate.
+
+The formula for the Welch Method first tapers each segment of L values (256 by default) with the Hann window $$w_{t}$$, which falls to zero at both ends of the segment, with pi the circle constant:
 
 $$
 w_{t} = 0.5 - 0.5 \cdot \cos\left(\frac{2 \cdot \pi \cdot t}{L}\right)
 $$
+
+It then averages the periodograms of the S segments, which overlap by half, each with its own mean bar(x_s) removed and with i the imaginary unit, scaled by the power of the window:
 
 $$
 P(f_{k}) = \frac{2}{S \cdot \sum_{t=0}^{L - 1} w_{t}^{2}} \cdot \sum_{s=1}^{S} \left\lvert \sum_{t=0}^{L - 1} w_{t} \cdot (x_{t} - \bar{x}_{s}) \cdot \exp\left(-\frac{2 \cdot \pi \cdot i \cdot k \cdot t}{L}\right)\right\rvert^{2}
@@ -9760,24 +10665,25 @@ $$
 f_{k} = \frac{k}{L}
 $$
 
-over the S segments of L values (`segment_length`, 256 by default) that overlap by half, each with its mean bar(x_s) removed and tapered by the Hann window $$w_{t}$$.
+Averaging S segments divides the variance of the estimate by about S, so peaks that stand out are less likely to be chance; the resolution falls to 1 / L, so cycles longer than a segment cannot be seen and close frequencies merge.
 
-The periodogram is unbiased but noisy at every frequency, however long the sample; Welch's estimate trades frequency resolution (1 / L) for a much lower variance.
+**Also known as:**
 
-**Also known as:** power spectrum, spectrum, periodogram, Welch, frequency domain, spectral analysis, cycles.
+- Periodogram: power spectrum, spectrum, spectral density, frequency domain, spectral analysis, cycles
+- Welch Method: Welch's method, Welch periodogram, averaged periodogram, power spectral density
 
 **References:**
 
-- paper | Priestley, M.B. (1981). "Spectral Analysis and Time Series." Academic Press.
-- paper | Schuster, A. (1898). "On the investigation of hidden periodicities with application to a supposed 26 day period of meteorological phenomena." Terrestrial Magnetism, 3(1), 13-41.
-- paper | Welch, P.D. (1967). "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms." IEEE Transactions on Audio and Electroacoustics, 15(2), 70-73.
-- library | Referenced against scipy's [signal.periodogram](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html){:target="_blank"} (periodogram)
-- library | Referenced against scipy's [signal.welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html){:target="_blank"} (Welch)
+- paper | Periodogram, Welch Method: Priestley, M.B. (1981). "Spectral Analysis and Time Series." Academic Press.
+- paper | Periodogram: Schuster, A. (1898). "On the investigation of hidden periodicities with application to a supposed 26 day period of meteorological phenomena." Terrestrial Magnetism, 3(1), 13-41.
+- paper | Welch Method: Welch, P.D. (1967). "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms." IEEE Transactions on Audio and Electroacoustics, 15(2), 70-73.
+- library | Referenced against scipy's [signal.periodogram](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html){:target="_blank"} (Periodogram)
+- library | Referenced against scipy's [signal.welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html){:target="_blank"} (Welch Method)
 
 **Args:**
 
-- <u>method (str, optional):</u> The estimator. Options are: "periodogram" (periodogram), "welch"
-(Welch's averaged periodogram). Defaults to "periodogram".
+- <u>method (str, optional):</u> The estimator. Options are: "periodogram" (Periodogram, the raw
+estimate), "welch" (Welch Method, the averaged periodogram). Defaults to "periodogram".
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly). Defaults to
 "daily".
 - <u>column (str, optional):</u> The historical data column. Defaults to "Return".
@@ -9802,6 +10708,8 @@ per asset.
 - Each series uses its own dates, so series of different lengths have periodograms at
 different frequencies (missing for the others); Welch's estimate with the same segment
 length shares them.
+- The series $$x_{t}$$ is `column` (Return by default) and L is `segment_length`.
+- `get_long_memory_test` tests the persistence a density rising towards 0 shows.
 
 **As an example:**
 
@@ -9918,9 +10826,11 @@ Which returns:
 ## get_two_sample_t_test
 Calculate a two-sample t-test for every pair of tickers: whether their means (of the returns by default) differ by more than chance explains, or a nonparametric test of their distributions or a test of equal variances.
 
-The test checks the null hypothesis that two samples come from distributions with the same mean, against the two-sided alternative that the means differ. Applied to returns it answers whether one asset has had a genuinely different average return than another, or whether the difference could be down to chance. By default this is Welch's t-test, which does not assume the two tickers have the same variance.
+A two-sample test asks whether two samples, such as the daily returns of two assets, could come from the same distribution, or whether they differ by more than chance explains. The tests differ in what they compare: the means, the whole distribution, the differences paired by date, or the variances, and in what they assume about the shape of the returns, whose fat tails break the normality that the classical tests rest on.
 
-The formula is as follows:
+The Two-Sample t-Test compares the means of two samples. Student (1908) derived the t-distribution for a mean estimated from a small sample; its two-sample form tests the null hypothesis that two samples come from distributions with the same mean, against the two-sided alternative that the means differ. Applied to returns it answers whether one asset has had a genuinely different average return than another. Welch (1947) dropped the assumption that the two samples share the same variance, which assets rarely do, and Welch's t-test is the version used by default; Student's pooled t-test assumes equal variances.
+
+The formula for the Two-Sample t-Test in Welch's version divides the difference of the means by its standard error from each sample's own variance, with the Welch-Satterthwaite degrees of freedom:
 
 $$
 t = \frac{\bar{x}_{a} - \bar{x}_{b}}{\sqrt{\frac{s_{a}^{2}}{n_{a}} + \frac{s_{b}^{2}}{n_{b}}}}
@@ -9930,65 +10840,145 @@ $$
 \text{DF} = \frac{\left(\frac{s_{a}^{2}}{n_{a}} + \frac{s_{b}^{2}}{n_{b}}\right)^{2}}{\frac{\left(\frac{s_{a}^{2}}{n_{a}}\right)^{2}}{n_{a} - 1} + \frac{\left(\frac{s_{b}^{2}}{n_{b}}\right)^{2}}{n_{b} - 1}}
 $$
 
-$$
-t = \frac{\bar{x}_{a} - \bar{x}_{b}}{s_{p} \cdot \sqrt{\frac{1}{n_{a}} + \frac{1}{n_{b}}}}
-$$
+Student's version pools the two variances into one:
 
 $$
 s_{p}^{2} = \frac{(n_{a} - 1) \cdot s_{a}^{2} + (n_{b} - 1) \cdot s_{b}^{2}}{n_{a} + n_{b} - 2}
 $$
 
 $$
+t = \frac{\bar{x}_{a} - \bar{x}_{b}}{s_{p} \cdot \sqrt{\frac{1}{n_{a}} + \frac{1}{n_{b}}}}
+$$
+
+$$
 \text{DF} = n_{a} + n_{b} - 2
 $$
 
-The first two lines are the Welch test (the default) with the Welch-Satterthwaite degrees of freedom, the last three the Student test (equal variances). $$s_{a}^{2}$$ and $$s_{b}^{2}$$ are the sample variances (ddof=1) of the two tickers' `column` (Return by default), with a two-sided p-value.
+Where bar(x_a) and bar(x_b) are the means, $$s_{a}^{2}$$ and $$s_{b}^{2}$$ the sample variances (with n - 1 in the denominator) and $$n_{a}$$ and $$n_{b}$$ the sizes of the two samples. t follows the t-distribution with DF degrees of freedom: the equal means null is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with a positive t meaning the first sample has the higher mean. Student's version is slightly more powerful, but only valid when the variances are truly equal. Daily returns are so noisy compared with their mean that even large differences in average return are rarely significant over a few years, and returns that are correlated over time or with each other make the p-value too small.
 
-The nonparametric tests drop the assumption of normal returns, which matters for fat tails:
+The Mann-Whitney U Test of Mann and Whitney (1947), equivalent to the Wilcoxon rank-sum test, compares the two samples through their ranks instead of their values. It tests the null hypothesis that the two samples come from the same distribution against the alternative that one tends to give larger values than the other. Using ranks makes it robust to outliers and fat tails, where the t-test loses power.
 
-$$
-\text{Mann-Whitney:}\;\; U = R_{a} - \frac{n_{a}(n_{a} + 1)}{2},\;\; \text{with } R_{a} \text{ the sum of the ranks of ticker A in the pooled sample},\;\; \text{and}\;\; z = \frac{U - \frac{n_{a} \cdot n_{b}}{2 \pm 0.5}}{\sigma_{U}} \;\text{with the tie-corrected}\; \sigma_{U}^{2} = \frac{n_{a} \cdot n_{b}}{12} \cdot \left((n + 1) - \frac{\sum(t^{3} - t)}{n(n - 1)}\right),\;\; n = n_{a} + n_{b}
-$$
+The formula for the Mann-Whitney U Test ranks the two samples together, ties at their average rank, and counts how often a value of the first sample exceeds one of the second through the sum of its ranks $$R_{a}$$:
 
 $$
-\text{Wilcoxon signed-rank (paired by date):}\;\; d_{t} = a_{t} - b_{t} \;\text{without zeros},\;\; W^{+} \text{ the sum of the ranks of } \vert d_{t} \vert \text{ over the positive } d_{t},\;\; \text{and}\;\; z = \frac{W^{+} - \frac{m(m + 1)}{4}}{\sigma_{W}} \;\text{with}\; \sigma_{W}^{2} = \frac{m(m + 1) (2m + 1)}{24} - \frac{\sum(t^{3} - t)}{48} \;\text{over the}\; m \;\text{differences}
+U = R_{a} - \frac{n_{a} \cdot (n_{a} + 1)}{2}
 $$
 
-$$
-\text{Kolmogorov-Smirnov:}\;\; D = \max \left|F_{a}(x) - F_{b}(x)\right|,\;\; \text{the largest gap between the two empirical distribution functions},\;\; \text{with the Kolmogorov p-value for}\; n_{a} \cdot \frac{n_{b}}{n_{a} + n_{b}} \;\text{observations}
-$$
-
-The tests of equal variances ask whether the two tickers are equally volatile:
+The statistic is standardised with its mean and a variance corrected for ties, with a continuity correction of 0.5 towards the mean:
 
 $$
-\text{Levene:}\;\; z_{ij} = \left|x_{ij} - \text{mean of ticker}\; i\right|\;\;\text{and}\;\; W = \frac{(n - 2) \cdot \sum_{i} n_{i}(\bar{z}_{i} - \bar{z})^{2}}{\sum_{ij}(z_{ij} - \bar{z}_{i})^{2}},\;\; F(1,\; n - 2) \;\text{distributed};\;\; \text{Brown-Forsythe centres on the median instead, which keeps it valid for fat tails}
+\sigma_{U}^{2} = \frac{n_{a} \cdot n_{b}}{12} \cdot \left((n + 1) - \frac{\sum \left(t^{3} - t\right)}{n \cdot (n - 1)}\right)
 $$
 
 $$
-\text{Bartlett:}\;\; T = \frac{(n - 2) \cdot \ln s_{p}^{2} - \sum_{i}(n_{i} - 1) \cdot \ln s_{i}^{2}}{1 + \frac{\sum_{i} \frac{1}{n_{i} - 1} - \frac{1}{n - 2}}{3}},\;\; \text{chi-squared with 1 degree of freedom};\;\; \text{it assumes normal returns and rejects too often for fat-tailed ones}
+z_{U} = \frac{U - \frac{n_{a} \cdot n_{b}}{2} - 0.5 \cdot \operatorname{sign}\left(U - \frac{n_{a} \cdot n_{b}}{2}\right)}{\sigma_{U}}
 $$
 
-Student's t-test pools the two variances instead, which is slightly more powerful but only valid when the variances are truly equal. Welch's version is the safer default since assets rarely share the same volatility. A low p-value (e.g. below 0.05) means the difference in means is statistically significant.
+Where $$n_{a}$$ and $$n_{b}$$ are the sizes of the two samples, $$n = n_{a} + n_{b}$$ and t the size of every group of tied values. $$z_{U}$$ is standard normal under the null: it is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with U above its mean $$n_{a} \cdot n_{b} / 2$$ meaning the first sample tends to the larger values. It detects a shift in location, not a difference in spread: two samples with the same median but different volatility can pass it.
 
-**Also known as:** independent samples t-test, Welch's t-test (default), Student's t-test (equal variances), Mann-Whitney U test, Wilcoxon rank-sum test, Wilcoxon signed-rank test, two-sample Kolmogorov-Smirnov test, Levene test, Brown-Forsythe test, Bartlett test, equal variance test.
+The Wilcoxon Signed-Rank Test of Wilcoxon (1945) compares two samples paired by date, through the ranks of their differences. It tests the null hypothesis that the differences are distributed symmetrically around zero against the alternative that one sample tends to be larger on the same dates. Pairing removes what both samples share, such as a common market move, which makes it more powerful than an unpaired test for two correlated assets.
+
+The formula for the Wilcoxon Signed-Rank Test takes the differences $$d_{t}$$ on the dates both samples have, drops the zeros, ranks their absolute values and sums the ranks of the positive differences into $$W_{\text{pos}}$$:
+
+$$
+d_{t} = a_{t} - b_{t}
+$$
+
+The statistic is standardised with its mean and a variance corrected for ties:
+
+$$
+\sigma_{W}^{2} = \frac{m \cdot (m + 1) \cdot (2 \cdot m + 1)}{24} - \frac{\sum \left(t^{3} - t\right)}{48}
+$$
+
+$$
+z_{W} = \frac{W_{\text{pos}} - \frac{m \cdot (m + 1)}{4}}{\sigma_{W}}
+$$
+
+Where $$a_{t}$$ and $$b_{t}$$ are the two samples on date t, m the number of non-zero differences and t the size of every group of tied absolute differences. $$z_{W}$$ is standard normal under the null: it is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with $$W_{\text{pos}}$$ above its mean meaning the first sample tends to be the larger. Dropping zero differences and ties lowers its power for data with many equal values.
+
+The Kolmogorov-Smirnov Test, in its two-sample form of Smirnov (1948), compares the whole distributions of two samples. It tests the null hypothesis that the two samples come from the same continuous distribution against the alternative that the distributions differ anywhere, in location, spread or shape.
+
+The formula for the Kolmogorov-Smirnov Test takes the largest gap between the empirical distribution functions of the two samples:
+
+$$
+D = \max\left(\left\lvert F_{a}(x) - F_{b}(x)\right\rvert\right)
+$$
+
+Where $$F_{a} (x)$$ and $$F_{b} (x)$$ are the shares of each sample at or below x. D lies between 0 and 1: the larger the gap, the stronger the evidence that the distributions differ. Its p-value comes from the Kolmogorov distribution for $$n_{a} \cdot n_{b} / (n_{a} + n_{b})$$ observations, with $$n_{a}$$ and $$n_{b}$$ the sizes of the samples, and the null is rejected when it is below the significance level (0.05 for the 5% level). The test is most sensitive near the middle of the distributions and has little power against differences in the tails, where returns differ most.
+
+The Levene Test of Levene (1960) asks whether two samples are equally dispersed: the null hypothesis is equal variances, the alternative that one sample is more volatile than the other. It runs an analysis of variance on the absolute deviations from each sample's mean, which makes it less sensitive to non-normal data than the Bartlett Test.
+
+The formula for the Levene Test takes the absolute deviations $$z_{i , j}$$ of every value from the mean of its sample:
+
+$$
+z_{i,j} = \left\lvert x_{i,j} - \bar{x}_{i}\right\rvert
+$$
+
+It then compares the means of these deviations between the samples with their spread within them:
+
+$$
+W = \frac{(n - 2) \cdot \sum_{i=1}^{2} n_{i} \cdot (\bar{z}_{i} - \bar{z})^{2}}{\sum (z_{i,j} - \bar{z}_{i})^{2}}
+$$
+
+Where $$x_{i , j}$$ is value j of sample i, bar(x_i) the mean of sample i, $$n_{i}$$ its size, $$n = n_{1} + n_{2}$$, bar(z_i) the mean of the deviations in sample i and bar(z) their overall mean. W is F(1, n - 2) distributed under the null: equal variances are rejected when the p-value is below the significance level (0.05 for the 5% level). With fat tails the mean is a poor centre, and the test then rejects equal variances too often; the Brown-Forsythe Test corrects this.
+
+The Brown-Forsythe Test of Brown and Forsythe (1974) is the Levene Test centred on the median instead of the mean. The median is a robust centre for skewed and fat-tailed data, which keeps the test close to its nominal size for returns.
+
+The formula for the Brown-Forsythe Test takes the absolute deviations $$z_{i , j}$$ of every value from the median of its sample:
+
+$$
+z_{i,j} = \left\lvert x_{i,j} - \text{Median}_{i}\right\rvert
+$$
+
+It then compares the means of these deviations between the samples with their spread within them:
+
+$$
+W = \frac{(n - 2) \cdot \sum_{i=1}^{2} n_{i} \cdot (\bar{z}_{i} - \bar{z})^{2}}{\sum (z_{i,j} - \bar{z}_{i})^{2}}
+$$
+
+Where $$x_{i , j}$$ is value j of sample i, $$\text{Median}_{i}$$ the median of sample i, $$n_{i}$$ its size, $$n = n_{1} + n_{2}$$, bar(z_i) the mean of the deviations in sample i and bar(z) their overall mean. W is F(1, n - 2) distributed under the null: equal variances are rejected when the p-value is below the significance level (0.05 for the 5% level), with the larger standard deviation pointing to the more volatile sample.
+
+The Bartlett Test of Bartlett (1937) asks whether two samples have equal variances by comparing the log of the pooled variance with the logs of the separate ones, the likelihood ratio test of equal variances for normal data. It is the most powerful of the tests of equal variances when the data are normal.
+
+The formula for the Bartlett Test compares the pooled variance $$s_{p}^{2}$$ with the sample variances $$s_{i}^{2}$$, corrected by C for small samples:
+
+$$
+C = 1 + \frac{\sum_{i=1}^{2} \frac{1}{n_{i} - 1} - \frac{1}{n - 2}}{3}
+$$
+
+$$
+T = \frac{(n - 2) \cdot \ln\left(s_{p}^{2}\right) - \sum_{i=1}^{2} (n_{i} - 1) \cdot \ln\left(s_{i}^{2}\right)}{C}
+$$
+
+Where $$n_{i}$$ is the size of sample i and $$n = n_{1} + n_{2}$$. T is chi-squared distributed with 1 degree of freedom under the null: equal variances are rejected when the p-value is below the significance level (0.05 for the 5% level). It assumes normal data and rejects far too often for fat-tailed returns, where the Levene Test or the Brown-Forsythe Test is the safer choice.
+
+**Also known as:**
+
+- Two-Sample t-Test: independent samples t-test, Welch's t-test, Student's t-test, unequal variances t-test, difference in means test
+- Mann-Whitney U Test: Mann-Whitney test, Wilcoxon rank-sum test, U test
+- Wilcoxon Signed-Rank Test: signed-rank test, paired Wilcoxon test
+- Kolmogorov-Smirnov Test: KS test, two-sample Kolmogorov-Smirnov test, Smirnov test
+- Levene Test: Levene's test, equal variance test
+- Brown-Forsythe Test: median Levene test, Brown-Forsythe test of equal variances
+- Bartlett Test: Bartlett's test, homogeneity of variances test
 
 **References:**
 
-- paper | Student (1908). "The Probable Error of a Mean." Biometrika, 6(1), 1-25.
-- paper | Welch, B.L. (1947). "The Generalization of 'Student's' Problem when Several Different Population Variances are Involved." Biometrika, 34(1/2), 28-35.
-- paper | Mann, H.B. and Whitney, D.R. (1947). "On a Test of Whether One of Two Random Variables is Stochastically Larger than the Other." Annals of Mathematical Statistics, 18(1), 50-60.
-- paper | Wilcoxon, F. (1945). "Individual Comparisons by Ranking Methods." Biometrics Bulletin, 1(6), 80-83.
-- paper | Smirnov, N. (1948). "Table for Estimating the Goodness of Fit of Empirical Distributions." Annals of Mathematical Statistics, 19(2), 279-281.
-- paper | Levene, H. (1960). "Robust Tests for Equality of Variances." In Contributions to Probability and Statistics, Stanford University Press, 278-292.
-- paper | Brown, M.B. and Forsythe, A.B. (1974). "Robust Tests for the Equality of Variances." Journal of the American Statistical Association, 69(346), 364-367.
-- paper | Bartlett, M.S. (1937). "Properties of Sufficiency and Statistical Tests." Proceedings of the Royal Society A, 160(901), 268-282.
-- library | Referenced against statsmodels' [ttest_ind](https://www.statsmodels.org/stable/generated/statsmodels.stats.weightstats.ttest_ind.html){:target="_blank"}
-- library | Referenced against scipy's [ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html){:target="_blank"}
-- library | Referenced against scipy's [mannwhitneyu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html){:target="_blank"} (Mann-Whitney test)
-- library | Referenced against scipy's [wilcoxon](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html){:target="_blank"} (Wilcoxon signed-rank test)
-- library | Referenced against scipy's [ks_2samp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html){:target="_blank"} (Kolmogorov-Smirnov test)
-- library | Referenced against scipy's [levene](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.levene.html){:target="_blank"} (Levene and Brown-Forsythe tests)
-- library | Referenced against scipy's [bartlett](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bartlett.html){:target="_blank"} (Bartlett test)
+- paper | Two-Sample t-Test: Student (1908). "The Probable Error of a Mean." Biometrika, 6(1), 1-25.
+- paper | Two-Sample t-Test: Welch, B.L. (1947). "The Generalization of 'Student's' Problem when Several Different Population Variances are Involved." Biometrika, 34(1/2), 28-35.
+- paper | Mann-Whitney U Test: Mann, H.B. and Whitney, D.R. (1947). "On a Test of Whether One of Two Random Variables is Stochastically Larger than the Other." Annals of Mathematical Statistics, 18(1), 50-60.
+- paper | Wilcoxon Signed-Rank Test: Wilcoxon, F. (1945). "Individual Comparisons by Ranking Methods." Biometrics Bulletin, 1(6), 80-83.
+- paper | Kolmogorov-Smirnov Test: Smirnov, N. (1948). "Table for Estimating the Goodness of Fit of Empirical Distributions." Annals of Mathematical Statistics, 19(2), 279-281.
+- paper | Levene Test: Levene, H. (1960). "Robust Tests for Equality of Variances." In Contributions to Probability and Statistics, Stanford University Press, 278-292.
+- paper | Brown-Forsythe Test: Brown, M.B. and Forsythe, A.B. (1974). "Robust Tests for the Equality of Variances." Journal of the American Statistical Association, 69(346), 364-367.
+- paper | Bartlett Test: Bartlett, M.S. (1937). "Properties of Sufficiency and Statistical Tests." Proceedings of the Royal Society A, 160(901), 268-282.
+- library | Referenced against statsmodels' [ttest_ind](https://www.statsmodels.org/stable/generated/statsmodels.stats.weightstats.ttest_ind.html){:target="_blank"} (Two-Sample t-Test)
+- library | Referenced against scipy's [ttest_ind](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html){:target="_blank"} (Two-Sample t-Test)
+- library | Referenced against scipy's [mannwhitneyu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html){:target="_blank"} (Mann-Whitney U Test)
+- library | Referenced against scipy's [wilcoxon](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html){:target="_blank"} (Wilcoxon Signed-Rank Test)
+- library | Referenced against scipy's [ks_2samp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html){:target="_blank"} (Kolmogorov-Smirnov Test)
+- library | Referenced against scipy's [levene](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.levene.html){:target="_blank"} (Levene Test, Brown-Forsythe Test)
+- library | Referenced against scipy's [bartlett](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bartlett.html){:target="_blank"} (Bartlett Test)
 
 **Args:**
 
@@ -10006,11 +10996,11 @@ None.
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
-- <u>method (str, optional):</u> The test. Options are: "t_test" (Welch's or Student's
-t-test), "mann_whitney" (Mann-Whitney U test), "wilcoxon_signed_rank" (Wilcoxon
-signed-rank test, paired by date), "kolmogorov_smirnov" (two-sample
-Kolmogorov-Smirnov test), "levene" (Levene test), "brown_forsythe" (Brown-Forsythe
-test), "bartlett" (Bartlett test). Defaults to "t_test".
+- <u>method (str, optional):</u> The test. Options are: "t_test" (Two-Sample t-Test, Welch's or
+Student's), "mann_whitney" (Mann-Whitney U Test), "wilcoxon_signed_rank" (Wilcoxon
+Signed-Rank Test, paired by date), "kolmogorov_smirnov" (Kolmogorov-Smirnov Test),
+"levene" (Levene Test), "brown_forsythe" (Brown-Forsythe Test), "bartlett" (Bartlett
+Test). Defaults to "t_test".
 
 **Returns:**
 
@@ -10021,9 +11011,15 @@ variances the statistic, its p-value and the two standard deviations.
 
 **Notes:**
 
+- The tests compare `column` (Return by default) of every pair of tickers. The Two-Sample
+t-Test is Welch's version by default and Student's pooled version with `equal_variance`.
 - The two return series are compared as independent samples (not paired by date), which is
 the standard use of a two-sample t-test -- if a date-by-date, paired comparison is needed
-instead, take the difference of the two return series and run a one-sample test on it.
+instead, take the difference of the two return series and run a one-sample test on it. The
+Wilcoxon Signed-Rank Test is the exception: it pairs the two series on the dates both have.
+- The Mann-Whitney U Test and the Wilcoxon Signed-Rank Test take their two-sided p-values from
+the normal approximation, and the Kolmogorov-Smirnov Test from the Kolmogorov distribution
+for $$n_{a} \cdot n_{b} / (n_{a} + n_{b})$$ observations, rounded to a whole number.
 
 **As an example:**
 
@@ -10397,35 +11393,43 @@ Which returns:
 ## get_heteroskedasticity_test
 Calculate a test for heteroskedasticity: whether the residual variance of a regression of the dependent ticker on the independent tickers moves with them or changes over time, with the Breusch-Pagan test, White's test or the Goldfeld-Quandt test.
 
-OLS standard errors assume that the residual variance is constant (homoskedasticity). Both tests regress the squared residuals of the regression on functions of the independent tickers and check whether they explain any of the residual variance, by testing whether the R-squared of that auxiliary regression is significantly different from zero. The Breusch-Pagan test uses only the original independent tickers. White's test is the more general version: its auxiliary regression uses each ticker, its square and every pairwise cross-product, so it also catches non-linear forms of heteroskedasticity.
+OLS standard errors assume that the residual variance is constant (homoskedasticity). When it is not, the coefficients stay unbiased, but the standard errors, t-statistics and p-values of the regression are unreliable. A test for heteroskedasticity asks whether the residual variance is constant, the null hypothesis, or moves with the regressors or over time, the alternative. In returns it usually does: errors grow when the market moves more, and volatility clusters in turbulent periods. A rejection calls for a robust (heteroskedasticity-consistent) covariance or weighted least squares.
 
-The formula for the Breusch-Pagan test is as follows:
+The Breusch-Pagan Test of Breusch and Pagan (1979) regresses the squared residuals on the regressors and asks whether they explain any of the residual variance. Koenker (1981) studentized the statistic, so that it no longer assumes normally distributed errors, which matters for fat-tailed returns; that form is the one used here.
+
+The formula for the Breusch-Pagan Test regresses the squared OLS residuals $$e_{t}^{2}$$ on the regressors $$x_{t}$$ by OLS:
 
 $$
 e_{t}^{2} = a_{0} + a' \cdot x_{t} + v_{t}
 $$
 
+The statistic is the number of observations times the R-squared of that auxiliary regression:
+
 $$
 \text{LM} = n \cdot R_{\text{aux}}^{2}
 $$
 
-with the auxiliary regression of $$e_{t}$$, the OLS residuals, on $$x_{t}$$, the independent tickers' `column` (Return by default), and $$R_{\text{aux}}^{2}$$ its R-squared (Koenker's studentized form, the statsmodels default).
+Where $$e_{t}$$ are the residuals of the regression, $$x_{t}$$ the regressors, $$a_{0}$$ and a the coefficients and $$v_{t}$$ the error of the auxiliary regression, n the number of observations and $$R_{\text{aux}}^{2}$$ its R-squared. LM is asymptotically chi-squared with k - 1 degrees of freedom under the null, with k the number of parameters of the auxiliary regression: homoskedasticity is rejected when the p-value is below the significance level (0.05 for the 5% level), the larger LM the more of the residual variance the regressors explain. It only detects a variance that moves linearly with the regressors.
 
-The formula for White's test is as follows:
+The White Test of White (1980) is the more general version: its auxiliary regression adds the squares and cross-products of the regressors, so it also detects a residual variance that moves non-linearly with them, without specifying the form of the heteroskedasticity. White introduced it together with the heteroskedasticity-consistent covariance that corrects for it.
+
+The formula for the White Test regresses the squared OLS residuals on the regressors, their squares and their cross-products by OLS:
 
 $$
 e_{t}^{2} = a_{0} + \sum \left(a_{i} \cdot x_{i,t}\right) + \sum \left(b_{i} \cdot x_{i,t}^{2}\right) + \sum \left(c_{i,j} \cdot x_{i,t} \cdot x_{j,t}\right) + v_{t}
 $$
 
+The statistic is the number of observations times the R-squared of that auxiliary regression:
+
 $$
 \text{LM} = n \cdot R_{\text{aux}}^{2}
 $$
 
-with $$e_{t}$$ the OLS residuals, $$x_{i , t}$$ the independent tickers' `column` (Return by default), the cross products over $$i < j$$ and $$R_{\text{aux}}^{2}$$ the R-squared of the auxiliary regression. LM is chi-squared with as many degrees of freedom as the auxiliary regression has terms besides $$a_{0}$$.
+Where $$e_{t}$$ are the residuals of the regression, $$x_{i , t}$$ regressor i, $$a_{i}$$, $$b_{i}$$ and $$c_{i , j}$$ the coefficients (the cross-products over i < j), $$v_{t}$$ the error of the auxiliary regression, n the number of observations and $$R_{\text{aux}}^{2}$$ its R-squared. LM is chi-squared with as many degrees of freedom as the auxiliary regression has terms besides $$a_{0}$$: homoskedasticity is rejected when the p-value is below the significance level (0.05 for the 5% level). It makes fewer assumptions than the Breusch-Pagan Test, at the cost of power with many regressors, as the number of auxiliary terms grows quadratically; a rejection can also come from a misspecified mean instead of heteroskedasticity.
 
-The Goldfeld-Quandt test instead splits the sample in time: it fits the regression again on the first and on the second half and compares their residual variances, so it detects a variance that rose or fell over the sample (a calmer or more turbulent period).
+The Goldfeld-Quandt Test of Goldfeld and Quandt (1965) splits the sample in time instead: it fits the regression again on the first and on the second half and compares their residual variances, so it detects a variance that rose or fell over the sample, a calmer or a more turbulent period.
 
-The formula for the Goldfeld-Quandt test is as follows:
+The formula for the Goldfeld-Quandt Test splits the n observations into a first part of $$n_{1}$$ and a second part of $$n_{2}$$:
 
 $$
 n_{1} = \left\lfloor \frac{n}{2}\right\rfloor
@@ -10435,25 +11439,29 @@ $$
 n_{2} = n - n_{1}
 $$
 
+It fits the regression on each part by OLS and takes the ratio of their residual variances:
+
 $$
 F = \frac{\frac{\text{SSR}_{2}}{n_{2} - k}}{\frac{\text{SSR}_{1}}{n_{1} - k}}
 $$
 
-with the regression fitted on the first $$n_{1}$$ and on the last $$n_{2}$$ observations. F is F-distributed with $$n_{2} - k$$ and $$n_{1} - k$$ degrees of freedom; the p-value is two-sided, twice the smaller tail probability.
+Where $$\text{SSR}_{1}$$ and $$\text{SSR}_{2}$$ are the residual sums of squares of the two fits and k the number of parameters. F is F-distributed with $$n_{2} - k$$ and $$n_{1} - k$$ degrees of freedom under the null: homoskedasticity is rejected when the two-sided p-value, twice the smaller tail probability, is below the significance level (0.05 for the 5% level). F above 1 means the second half was more volatile, below 1 the first. It only detects a variance that differs between the two halves, and a change in the coefficients between them also moves it.
 
-The Breusch-Pagan statistic is the studentized statistic of Koenker (1981), which does not assume normally distributed errors. It is asymptotically chi-squared distributed with `k - 1` degrees of freedom under the null hypothesis of homoskedasticity, where `k` is the number of parameters of the auxiliary regression. For both tests a low p-value means the residual variance moves with the independent tickers (for example, errors grow when the market moves more), so the regression's standard errors, t-statistics and p-values are unreliable even though the coefficients themselves remain unbiased. Remedies are a robust covariance in `get_ols` or `get_wls`. Because it also detects non-linear patterns in the residual variance, White's test makes fewer assumptions than Breusch-Pagan, at the cost of power when there are many independent tickers, since the number of auxiliary terms grows quadratically.
+**Also known as:**
 
-**Also known as:** BP test, Breusch-Pagan test, Breusch-Pagan-Godfrey test, White test, White's general test, Goldfeld-Quandt test, GQ test, heteroscedasticity test.
+- Breusch-Pagan Test: BP test, Breusch-Pagan-Godfrey test, Koenker test, studentized Breusch-Pagan test, heteroscedasticity test
+- White Test: White's test, White's general test
+- Goldfeld-Quandt Test: GQ test, split-sample variance test
 
 **References:**
 
-- paper | Breusch, T.S., & Pagan, A.R. (1979). "A Simple Test for Heteroscedasticity and Random Coefficient Variation." Econometrica, 47(5), 1287-1294.
-- paper | Koenker, R. (1981). "A Note on Studentizing a Test for Heteroscedasticity." Journal of Econometrics, 17(1), 107-112.
-- paper | White, H. (1980). "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity." Econometrica, 48(4), 817-838.
-- paper | Goldfeld, S.M. and Quandt, R.E. (1965). "Some Tests for Homoscedasticity." Journal of the American Statistical Association, 60(310), 539-547.
-- library | Referenced against statsmodels' [het_breuschpagan](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_breuschpagan.html){:target="_blank"} (Breusch-Pagan test)
-- library | Referenced against statsmodels' [het_white](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_white.html){:target="_blank"} (White's test)
-- library | Referenced against statsmodels' [het_goldfeldquandt](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_goldfeldquandt.html){:target="_blank"} (Goldfeld-Quandt test)
+- paper | Breusch-Pagan Test: Breusch, T.S., & Pagan, A.R. (1979). "A Simple Test for Heteroscedasticity and Random Coefficient Variation." Econometrica, 47(5), 1287-1294.
+- paper | Breusch-Pagan Test: Koenker, R. (1981). "A Note on Studentizing a Test for Heteroscedasticity." Journal of Econometrics, 17(1), 107-112.
+- paper | White Test: White, H. (1980). "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity." Econometrica, 48(4), 817-838.
+- paper | Goldfeld-Quandt Test: Goldfeld, S.M. and Quandt, R.E. (1965). "Some Tests for Homoscedasticity." Journal of the American Statistical Association, 60(310), 539-547.
+- library | Referenced against statsmodels' [het_breuschpagan](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_breuschpagan.html){:target="_blank"} (Breusch-Pagan Test)
+- library | Referenced against statsmodels' [het_white](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_white.html){:target="_blank"} (White Test)
+- library | Referenced against statsmodels' [het_goldfeldquandt](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_goldfeldquandt.html){:target="_blank"} (Goldfeld-Quandt Test)
 
 **Args:**
 
@@ -10470,9 +11478,9 @@ Defaults to "daily".
 - <u>column (str, optional):</u> The historical data column to regress on. Defaults to "Return".
 - <u>add_constant (bool, optional):</u> Whether to include an intercept in the underlying
 regression. Defaults to True.
-- <u>method (str, optional):</u> The test. Options are: "breusch_pagan" (Breusch-Pagan test, in
-Koenker's studentized form), "white" (White's test), "goldfeld_quandt" (Goldfeld-Quandt
-test). Defaults to "breusch_pagan".
+- <u>method (str, optional):</u> The test. Options are: "breusch_pagan" (Breusch-Pagan Test, in
+Koenker's studentized form), "white" (White Test), "goldfeld_quandt" (Goldfeld-Quandt
+Test). Defaults to "breusch_pagan".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to
 None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -10485,6 +11493,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.Series: The statistic ("Breusch-Pagan Statistic", "White Statistic" or
 "Goldfeld-Quandt F-Statistic"), its p-value, and whether homoskedasticity is rejected at
 the 5% level.
+
+**Notes:**
+
+- The regression is that of the dependent ticker's `column` (Return by default) on the
+independent tickers' `column`, with a constant unless `add_constant` is False. The auxiliary
+regressions always include a constant.
+- The Goldfeld-Quandt Test splits the sample into two halves without dropping central
+observations, and its p-value is two-sided.
 
 **As an example:**
 
@@ -10515,41 +11531,57 @@ Which returns:
 ## get_durbin_watson_test
 Calculate the Durbin-Watson statistic: whether consecutive residuals of a regression of the dependent ticker on the independent tickers are correlated (first-order autocorrelation), or the Breusch-Godfrey test of autocorrelation up to a number of lags.
 
-OLS standard errors assume that the residuals of consecutive periods are uncorrelated. The Durbin-Watson statistic compares each residual with the one before it.
+OLS standard errors assume that the residuals of consecutive periods are uncorrelated. When they are autocorrelated, the coefficients stay unbiased but the standard errors are unreliable, usually too small, and positive autocorrelation in the residuals often signals an omitted trend or lagged effect. A test of autocorrelation asks whether the residuals are uncorrelated over time, the null hypothesis, or correlated with their own past, the alternative. A rejection calls for a HAC (heteroskedasticity and autocorrelation consistent) covariance or generalised least squares with autocorrelated errors.
 
-The formula is as follows:
+The Durbin-Watson Test of Durbin and Watson (1950, 1951) is the classical test of first-order autocorrelation in the residuals of a regression: it compares each residual with the one before it.
+
+The formula for the Durbin-Watson Test divides the sum of the squared changes of the residuals by the sum of the squared residuals:
 
 $$
 \text{DW} = \frac{\sum_{t=2}^{n} (e_{t} - e_{t-1})^{2}}{\sum_{t=1}^{n} e_{t}^{2}}
 $$
 
-with $$e_{t}$$ the residuals of the OLS regression of the dependent ticker's `column` (Return by default) on the independent tickers' `column`. A DW below 1.5 makes positive autocorrelation likely, above 2.5 negative autocorrelation; in between there is no strong evidence.
+Where $$e_{t}$$ are the OLS residuals and n the number of observations. DW lies between 0 and 4 and is close to 2 * (1 - r), with r the first-order autocorrelation of the residuals: a value near 2 means no first-order autocorrelation, values below 2 point to positive autocorrelation (consecutive residuals tend to share the same sign) and values above 2 to negative autocorrelation (residuals tend to alternate in sign). Its exact distribution depends on the regressors, so Durbin and Watson (1951) tabulated a lower and an upper bound of its critical values: below the lower bound positive autocorrelation is significant, above the upper bound it is not, and in between the test is inconclusive. It only looks at the first lag, has no exact p-value and is biased towards 2, and therefore invalid, when the regressors include lagged values of the dependent series.
 
-The Durbin-Watson statistic only looks at the first lag, has no exact p-value and is invalid when the regressors include lagged values of the dependent series. The Breusch-Godfrey test handles any number of lags and stays valid in that case:
+The Breusch-Godfrey Test of Breusch (1978) and Godfrey (1978) is a Lagrange multiplier test of autocorrelation up to any number of lags p, which stays valid when the regressors include lagged values of the dependent series. It regresses the residuals on the original regressors and their own lags and asks whether the lags explain them.
 
-$$
-e_{t} = x'_{t} \cdot a + \sum_{j=1}^{p} \rho_{j} \cdot e_{t-j} + v_{t},\;\; \text{with}\;\; p = \text{lags} \;\text{and the residuals before the sample set to}\; 0
-$$
+The formula for the Breusch-Godfrey Test regresses the OLS residuals on the regressors and p lagged residuals, with the residuals before the sample set to 0:
 
 $$
-\text{LM} = n \cdot R^{2} \;\text{of this auxiliary regression},\;\; \chi^{2} \text{ with } p \text{ degrees of freedom}
+e_{t} = x'_{t} \cdot a + \sum_{j=1}^{p} \rho_{j} \cdot e_{t-j} + v_{t}
+$$
+
+The LM statistic is the number of observations times the R-squared of this auxiliary regression:
+
+$$
+R^{2} = 1 - \frac{\text{SSR}}{\sum (e_{t} - \bar{e})^{2}}
 $$
 
 $$
-F = \frac{\frac{\text{SSR}_{0} - \text{SSR}}{p}}{\frac{\text{SSR}}{n - k - p}},\;\; F(p,\; n - k - p) \;\text{distributed},\;\; \text{with } \text{SSR}_{0} \text{ the fit without the lags (} \Sigma e_{t}^{2} \text{ with a constant) and } k \text{ the regressors of the original regression}
+\text{LM} = n \cdot R^{2}
 $$
 
-The statistic ranges from 0 to 4. A value near 2 means no first-order autocorrelation; values below 2 point to positive autocorrelation (consecutive residuals tend to share the same sign, often a sign of an omitted trend or lagged effect) and values above 2 to negative autocorrelation (residuals tend to alternate in sign). Like heteroskedasticity, autocorrelation leaves the coefficients unbiased but makes the standard errors unreliable; a HAC covariance in `get_ols`, or `get_gls` with an AR(1) error covariance, are common remedies. There is no exact p-value: the returned interpretation is a rule of thumb (below 1.5 is likely positive, above 2.5 likely negative autocorrelation).
+Its F form compares the fit with and without the lagged residuals:
 
-**Also known as:** DW statistic, Breusch-Godfrey test, BG test, serial correlation LM test, autocorrelation test of residuals.
+$$
+F = \frac{\frac{\text{SSR}_{0} - \text{SSR}}{p}}{\frac{\text{SSR}}{n - k - p}}
+$$
+
+Where $$e_{t}$$ are the residuals of the regression, $$x_{t}$$ the regressors, a and $$\rho_{j}$$ the coefficients and $$v_{t}$$ the error of the auxiliary regression, SSR its residual sum of squares, $$\text{SSR}_{0}$$ that of the fit without the lags (the sum of $$e_{t}^{2}$$ when the regression has a constant), n the number of observations and k the number of regressors. LM is chi-squared with p degrees of freedom and F is F(p, n - k - p) distributed under the null: no autocorrelation is rejected when the p-value is below the significance level (0.05 for the 5% level). The test says that the residuals are autocorrelated, not at which lag; with too few lags it misses autocorrelation at longer lags, and too many lags cost power.
+
+**Also known as:**
+
+- Durbin-Watson Test: DW statistic, Durbin-Watson statistic, d statistic, first-order autocorrelation test, autocorrelation test of residuals
+- Breusch-Godfrey Test: BG test, serial correlation LM test, Godfrey test
 
 **References:**
 
-- paper | Durbin, J., & Watson, G.S. (1950). "Testing for Serial Correlation in Least Squares Regression I." Biometrika, 37(3/4), 409-428.
-- paper | Breusch, T.S. (1978). "Testing for Autocorrelation in Dynamic Linear Models." Australian Economic Papers, 17(31), 334-355.
-- paper | Godfrey, L.G. (1978). "Testing Against General Autoregressive and Moving Average Error Models when the Regressors Include Lagged Dependent Variables." Econometrica, 46(6), 1293-1301.
-- library | Referenced against statsmodels' [durbin_watson](https://www.statsmodels.org/stable/generated/statsmodels.stats.stattools.durbin_watson.html){:target="_blank"}
-- library | Referenced against statsmodels' [acorr_breusch_godfrey](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_breusch_godfrey.html){:target="_blank"} (Breusch-Godfrey test)
+- paper | Durbin-Watson Test: Durbin, J., & Watson, G.S. (1950). "Testing for Serial Correlation in Least Squares Regression I." Biometrika, 37(3/4), 409-428.
+- paper | Durbin-Watson Test: Durbin, J. and Watson, G.S. (1951). "Testing for Serial Correlation in Least Squares Regression II." Biometrika, 38(1/2), 159-177.
+- paper | Breusch-Godfrey Test: Breusch, T.S. (1978). "Testing for Autocorrelation in Dynamic Linear Models." Australian Economic Papers, 17(31), 334-355.
+- paper | Breusch-Godfrey Test: Godfrey, L.G. (1978). "Testing Against General Autoregressive and Moving Average Error Models when the Regressors Include Lagged Dependent Variables." Econometrica, 46(6), 1293-1301.
+- library | Referenced against statsmodels' [durbin_watson](https://www.statsmodels.org/stable/generated/statsmodels.stats.stattools.durbin_watson.html){:target="_blank"} (Durbin-Watson Test)
+- library | Referenced against statsmodels' [acorr_breusch_godfrey](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_breusch_godfrey.html){:target="_blank"} (Breusch-Godfrey Test)
 
 **Args:**
 
@@ -10573,7 +11605,7 @@ on every column level, or the rows when no column has those names (such as the l
 items of a financial statement). Names that do not exist are logged, and when none
 exist the result is returned in full. Defaults to None, which keeps every column.
 - <u>method (str, optional):</u> The test. Options are: "durbin_watson" (Durbin-Watson
-statistic), "breusch_godfrey" (Breusch-Godfrey test). Defaults to "durbin_watson".
+Test), "breusch_godfrey" (Breusch-Godfrey Test). Defaults to "durbin_watson".
 - <u>lags (int, optional):</u> The number of lagged residuals p of the Breusch-Godfrey test.
 Defaults to 1.
 
@@ -10585,8 +11617,14 @@ and whether no serial correlation is rejected at the 5% level (by the LM test).
 
 **Notes:**
 
+- The regression is that of the dependent ticker's `column` (Return by default) on the
+independent tickers' `column`, with a constant unless `add_constant` is False. `lags` sets the
+lagged residuals p of the Breusch-Godfrey Test (1 by default), whose rejection flag follows
+the LM test.
 - Unlike the other tests in this module, the Durbin-Watson statistic does not carry a formal p-value/reject flag at a
 stated significance level -- see `specification_tests_model.get_durbin_watson_test` for why.
+Its interpretation flag is a rule of thumb: below 1.5 likely positive, above 2.5 likely
+negative autocorrelation.
 
 **As an example:**
 
@@ -10616,33 +11654,43 @@ Which returns:
 ## get_non_nested_test
 Calculate a test between two non-nested regressions of the dependent ticker: whether the regression on the independent tickers (model A) or the one on the alternative tickers (model B) explains it, when neither is a special case of the other.
 
-Two explanations of the same returns, such as a sector ETF against the market, or one factor set against another, cannot be compared with an F-test because neither model nests the other. Each test is run both ways: model A against B and model B against A. Rejecting one and not the other favours the one not rejected; rejecting both says each misses something the other has, and rejecting neither says the data cannot tell them apart.
+Two explanations of the same returns, such as a sector ETF against the market, or one factor set against another, cannot be compared with an F-test when neither model is a special case of the other: the models are non-nested. A non-nested test takes one model as the null hypothesis and asks whether the other model explains something it misses, the alternative. Each test is run both ways, model A against model B and model B against model A. Rejecting one and not the other favours the one not rejected; rejecting both says each misses something the other has, and rejecting neither says the data cannot tell them apart. Unlike an information criterion, the tests can reject both models.
 
-The formula for the J test is as follows:
+The J Test of Davidson and MacKinnon (1981) adds the fitted values of the rival model to the tested model as one extra regressor: if the tested model is right, the rival's predictions should add nothing to it. It turns the comparison into a single t-test.
+
+The formula for the J Test regresses the dependent series on the regressors of model A and the fitted values of model B by OLS:
 
 $$
 y = X_{A} \cdot a + \delta \cdot \hat{y}_{B} + u
 $$
 
+The statistic is the t-statistic of the weight on model B's fitted values:
+
 $$
 t = \frac{\hat{\delta}}{\text{SE}(\hat{\delta})}
 $$
 
-fitted by OLS, with hat(y_B) the fitted values of model B: model A is rejected when model B's fit adds to it.
+Where y is the dependent series, $$X_{A}$$ the regressors of model A with a constant, a their coefficients, hat(y_B) the fitted values of model B, u the error and SE the standard error. Under the null that model A is right, t is asymptotically standard normal and here taken as Student-t with the regression's degrees of freedom: model A is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), as model B's fit adds to it. In small samples the test rejects a correct model too often, most of all when the rival has many regressors or the models fit poorly.
 
-The formula for the encompassing test is as follows:
+The Encompassing Test, following the encompassing principle of Mizon and Richard (1986), asks whether the tested model encompasses the rival: whether it explains everything the rival does. It adds the rival's own regressors that the tested model lacks and tests them jointly with an F-test, against an artificial model that nests both.
+
+The formula for the Encompassing Test regresses the dependent series on the regressors of model A and those of model B that model A does not have, by OLS:
 
 $$
 y = X_{A} \cdot a + Z_{B} \cdot b + u
 $$
 
+The statistic is the F-statistic of the added regressors, comparing the residual sum of squares of model A alone with that of the combined model:
+
 $$
 F = \frac{\frac{\text{SSR}_{A} - \text{SSR}}{q}}{\frac{\text{SSR}}{n - k}}
 $$
 
-fitted by OLS, with $$Z_{B}$$ the regressors of model B that model A does not have and q the columns of $$Z_{B}$$.
+Where y is the dependent series, $$X_{A}$$ the regressors of model A with a constant, $$Z_{B}$$ the regressors of model B that model A does not have, a and b their coefficients, u the error, $$\text{SSR}_{A}$$ and SSR the residual sums of squares of model A and of the combined model, q the number of columns of $$Z_{B}$$, n the number of observations and k the number of parameters of the combined model. F is F(q, n - k) distributed under the null that model A encompasses model B: model A is rejected when the p-value is below the significance level (0.05 for the 5% level). With many added regressors it loses power compared with the J Test, which adds only one.
 
-The formula for the Cox test is as follows:
+The Cox Test of Cox (1961, 1962), in the form of Pesaran (1974) for linear regressions, compares the log-likelihoods of the two models with the difference expected if the tested model were right. It is the original non-nested test, built on the likelihood ratio.
+
+The formula for the Cox Test starts from the residual variances of the two models fitted by OLS and the projection $$M_{B}$$ on the residual space of model B:
 
 $$
 \hat{\sigma}_{A}^{2} = \frac{\text{SSR}_{A}}{n}
@@ -10656,6 +11704,8 @@ $$
 M_{B} = I - X_{B} \cdot (X'_{B} \cdot X_{B})^{-1} \cdot X'_{B}
 $$
 
+It then estimates the residual variance that model B would have if model A were right, and compares it with model B's actual residual variance:
+
 $$
 \hat{\sigma}_{\text{BA}}^{2} = \hat{\sigma}_{A}^{2} + \frac{\hat{\beta}_{A}' \cdot X'_{A} \cdot M_{B} \cdot X_{A} \cdot \hat{\beta}_{A}}{n}
 $$
@@ -10663,6 +11713,8 @@ $$
 $$
 c = \left(\frac{n}{2}\right) \cdot \ln\left(\frac{\hat{\sigma}_{B}^{2}}{\hat{\sigma}_{\text{BA}}^{2}}\right)
 $$
+
+The statistic standardises that difference by its variance:
 
 $$
 v = \left(\frac{\hat{\sigma}_{A}^{2}}{\hat{\sigma}_{\text{BA}}^{4}}\right) \cdot \hat{\beta}_{A}' \cdot X'_{A} \cdot M_{B} \cdot M_{A} \cdot M_{B} \cdot X_{A} \cdot \hat{\beta}_{A}
@@ -10672,21 +11724,24 @@ $$
 q = \frac{c}{\sqrt{v}}
 $$
 
-with q standard normal.
+Where $$\text{SSR}_{A}$$ and $$\text{SSR}_{B}$$ are the residual sums of squares of the two models, n the number of observations, $$X_{A}$$ and $$X_{B}$$ their regressors with a constant, hat(beta_A) the coefficients of model A, $$M_{A}$$ the projection on the residual space of model A and I the identity matrix. q is asymptotically standard normal under the null that model A is right: model A is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level). Like the J Test it rejects a correct model too often in small samples.
 
-y is the dependent ticker's `column` (Return by default); every model has a constant.
+**Also known as:**
 
-**Also known as:** J test, Davidson-MacKinnon J test, Cox test, Cox-Pesaran test, encompassing test, non-nested model test, model comparison test.
+- J Test: Davidson-MacKinnon J test, non-nested model test, model comparison test
+- Encompassing Test: encompassing F-test, artificial nesting test
+- Cox Test: Cox-Pesaran test, Cox likelihood ratio test
 
 **References:**
 
-- paper | Davidson, R. and MacKinnon, J.G. (1981). "Several Tests for Model Specification in the Presence of Alternative Hypotheses." Econometrica, 49(3), 781-793.
-- paper | Cox, D.R. (1961). "Tests of Separate Families of Hypotheses." Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability, 1, 105-123.
-- paper | Pesaran, M.H. (1974). "On the General Problem of Model Selection." Review of Economic Studies, 41(2), 153-171.
-- paper | Mizon, G.E. and Richard, J.-F. (1986). "The Encompassing Principle and its Application to Testing Non-Nested Hypotheses." Econometrica, 54(3), 657-678.
-- library | Referenced against statsmodels' [compare_j](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_j.html){:target="_blank"} (J test)
-- library | Referenced against statsmodels' [compare_encompassing](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_encompassing.html){:target="_blank"} (encompassing test)
-- library | Referenced against statsmodels' [compare_cox](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_cox.html){:target="_blank"} (Cox test)
+- paper | J Test: Davidson, R. and MacKinnon, J.G. (1981). "Several Tests for Model Specification in the Presence of Alternative Hypotheses." Econometrica, 49(3), 781-793.
+- paper | Encompassing Test: Mizon, G.E. and Richard, J.-F. (1986). "The Encompassing Principle and its Application to Testing Non-Nested Hypotheses." Econometrica, 54(3), 657-678.
+- paper | Cox Test: Cox, D.R. (1961). "Tests of Separate Families of Hypotheses." Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability, 1, 105-123.
+- paper | Cox Test: Cox, D.R. (1962). "Further Results on Tests of Separate Families of Hypotheses." Journal of the Royal Statistical Society, Series B, 24(2), 406-424.
+- paper | Cox Test: Pesaran, M.H. (1974). "On the General Problem of Model Selection." Review of Economic Studies, 41(2), 153-171.
+- library | Referenced against statsmodels' [compare_j](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_j.html){:target="_blank"} (J Test)
+- library | Referenced against statsmodels' [compare_encompassing](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_encompassing.html){:target="_blank"} (Encompassing Test)
+- library | Referenced against statsmodels' [compare_cox](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_cox.html){:target="_blank"} (Cox Test)
 
 **Args:**
 
@@ -10702,8 +11757,8 @@ independent ticker(s) of model A. Defaults to False.
 - <u>period (str, optional):</u> The data frequency (daily, weekly, monthly, quarterly, or yearly).
 Defaults to "daily".
 - <u>column (str, optional):</u> The historical data column to regress on. Defaults to "Return".
-- <u>method (str, optional):</u> The test. Options are: "j_test" (J test), "encompassing"
-(encompassing test), "cox" (Cox test). Defaults to "j_test".
+- <u>method (str, optional):</u> The test. Options are: "j_test" (J Test), "encompassing"
+(Encompassing Test), "cox" (Cox Test). Defaults to "j_test".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to
 None.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
@@ -10715,6 +11770,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: Two rows, model A against model B and model B against model A, with the
 statistic, its p-value and whether the tested model is rejected at the 5% level.
+
+**Notes:**
+
+- Model A regresses the dependent ticker's `column` (Return by default) on
+`independent_tickers`, model B on `other_independent_tickers` (the benchmark by default);
+every model has a constant.
+- The J Test takes its p-value from the Student-t distribution with the degrees of freedom of
+the augmented regression, the Cox Test from the standard normal distribution.
 
 **As an example:**
 
@@ -10812,25 +11875,27 @@ Which returns:
 ## get_ramsey_reset_test
 Calculate a test of the functional form: whether a linear regression of the dependent ticker on the independent tickers misses a non-linear term, with Ramsey's RESET test, the Rainbow test or the Harvey-Collier test.
 
-If the true relationship is non-linear, or a relevant transformation or variable is missing, the fitted values of a linear regression still carry information about that missing piece. RESET tests for this by adding powers of the fitted values (`fitted^2`, ..., `fitted^power`) to the regression and checking whether they are jointly significant with an F-test that compares the original (restricted) and augmented (unrestricted) model.
+A test of the functional form asks whether a linear regression describes the relation correctly, the null hypothesis, or misses a non-linear term, a transformation or a relevant variable, the alternative. A misspecified form biases the coefficients and leaves structure in the residuals. The tests say that something is missing, not what: a rejection is a signal to reconsider the specification, for example with a squared or interaction term or a log transformation, not a prescription.
 
-The formula is as follows:
+The Ramsey RESET Test (regression equation specification error test) of Ramsey (1969) uses the fact that the fitted values of a misspecified linear regression still carry information about the missing piece. It adds powers of the fitted values to the regression and checks whether they are jointly significant, comparing the original (restricted) with the augmented (unrestricted) model.
+
+The formula for the Ramsey RESET Test fits the augmented regression by OLS, with the powers of the fitted values of the original regression from 2 up to P:
 
 $$
-y_{t} = x'_{t} \cdot \beta + \sum_{j=2}^{\texttt{power}} \gamma_{j} \cdot \hat{y}_{t}^{j} + u_{t}
+y_{t} = x'_{t} \cdot \beta + \sum_{j=2}^{P} \gamma_{j} \cdot \hat{y}_{t}^{j} + u_{t}
 $$
+
+The statistic is the F-statistic of the added powers, comparing the residual sums of squares of both models:
 
 $$
 F = \frac{\frac{\text{RSS}_{r} - \text{RSS}_{u}}{q}}{\frac{\text{RSS}_{u}}{n - k_{u}}}
 $$
 
-with the augmented model first, hat(y_t) the fitted values of the original OLS regression and `power` = 3 by default.
+Where $$y_{t}$$ is the dependent series, $$x_{t}$$ the regressors and beta their coefficients, hat(y_t) the fitted values of the original regression, $$\gamma_{j}$$ the coefficients of their powers, P the highest power (3 by default), $$u_{t}$$ the error, $$\text{RSS}_{r}$$ and $$\text{RSS}_{u}$$ the residual sums of squares of the original and the augmented model, $$q = P - 1$$ the number of added terms, n the number of observations and $$k_{u}$$ the number of parameters of the augmented model. F follows an $$F (q , n - k_{u})$$ distribution under the null: the linear form is rejected when the p-value is below the significance level (0.05 for the 5% level). The powers of the fitted values are strongly correlated with each other, so higher powers add little, and heteroskedasticity can also lead the test to reject.
 
-Where `RSS_r` and `RSS_u` are the residual sums of squares of both models, `q` is the number of added terms (`power - 1`), `n` the number of observations and `k_u` the number of parameters of the augmented model. Under the null hypothesis that the linear form is correct, `F` follows an $$F (q , n - k_{u})$$ distribution. A low p-value suggests the model is missing something, for example a squared or interaction term or a log transformation, without saying what; it is a signal to reconsider the specification, not a prescription.
+The Rainbow Test of Utts (1982) fits the regression on the central half of the sample and asks whether that fit describes the outer observations as well. A non-linear relation, or one that changes, is approximated better by a straight line over a narrow range than over the whole sample, so the outer observations fit worse.
 
-The Rainbow test fits the regression on the central half of the sample and asks whether that fit describes the outer observations as well; a non-linear relation (or one that changes) fits the middle better than the ends. The Harvey-Collier test uses the recursive residuals, the one-step-ahead forecast errors of the regression fitted on everything before each date, whose mean is zero when the linear form is right.
-
-The formula for the Rainbow test is as follows:
+The formula for the Rainbow Test takes the central $$n_{c}$$ observations, from Start on:
 
 $$
 \text{Start} = \left\lceil \frac{n}{4}\right\rceil
@@ -10840,38 +11905,48 @@ $$
 n_{c} = \left\lfloor \frac{n}{2}\right\rfloor
 $$
 
+It compares the residual sum of squares of the full sample with that of the central fit:
+
 $$
 F = \frac{\frac{\text{SSR} - \text{SSR}_{c}}{n - n_{c}}}{\frac{\text{SSR}_{c}}{n_{c} - k}}
 $$
 
-with the central fit on the $$n_{c}$$ observations from Start on, and $$F F (n - n_{c} , n_{c} - k)$$ distributed.
+Where n is the number of observations, SSR and $$\text{SSR}_{c}$$ the residual sums of squares of the regression fitted on the full sample and on the central part, and k the number of parameters. F follows an $$F (n - n_{c} , n_{c} - k)$$ distribution under the null: the linear form is rejected when the p-value is below the significance level (0.05 for the 5% level). Here the centre is a span of time, so the test also rejects when the relation changed over the sample, and a variance that is higher at the ends moves it too.
 
-The formula for the Harvey-Collier test is as follows:
+The Harvey-Collier Test of Harvey and Collier (1977) uses the recursive residuals, the one-step-ahead forecast errors of the regression fitted on everything before each date. When the linear form is right these are independent with mean zero; a missing non-linear term makes them drift to one side, so their mean moves away from zero.
+
+The formula for the Harvey-Collier Test computes the recursive residual $$w_{t}$$ of every date from the regression fitted on the observations before it, scaled to the same variance:
 
 $$
 w_{t} = \frac{y_{t} - x'_{t} \cdot \hat{b}_{t-1}}{\sqrt{1 + x'_{t} \cdot (X'_{t-1} \cdot X_{t-1})^{-1} \cdot x_{t}}}
+$$
+
+The statistic is the t-statistic of the mean of these residuals:
+
+$$
+m = n - k
 $$
 
 $$
 t = \frac{\sqrt{m} \cdot \bar{w}}{s_{w}}
 $$
 
-$$
-m = n - k
-$$
+Where $$y_{t}$$ is the dependent series, $$x_{t}$$ the regressors on date t, hat(b(t-1)) the OLS fit on the first t - 1 observations X(t-1), n the number of observations, k the number of parameters, m the number of recursive residuals (for $$t = k + 1$$, ..., n), bar(w) their mean and $$s_{w}$$ their standard deviation. t is Student-t with m - 1 degrees of freedom under the null: the linear form is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level). The order of the observations matters: it detects a misspecification that shows up along the time order of the sample, such as a curve in a trending regressor or a drifting relation.
 
-with $$w_{t}$$ the recursive residuals for $$t = k + 1$$, ..., n, hat(b(t-1)) the OLS fit on the first t - 1 observations X(t-1) and $$s_{w}$$ the standard deviation of $$w_{t}$$; t is Student-t with m - 1 degrees of freedom.
+**Also known as:**
 
-**Also known as:** RESET test, Ramsey RESET, Rainbow test, Utts test, Harvey-Collier test, linearity test, functional form test.
+- Ramsey RESET Test: RESET test, Ramsey RESET, regression specification error test, linearity test, functional form test
+- Rainbow Test: Utts test, Utts rainbow test, lack of fit test
+- Harvey-Collier Test: recursive residuals test, Harvey-Collier t-test
 
 **References:**
 
-- paper | Ramsey, J.B. (1969). "Tests for Specification Errors in Classical Linear Least-Squares Regression Analysis." Journal of the Royal Statistical Society, Series B, 31(2), 350-371.
-- paper | Utts, J.M. (1982). "The Rainbow Test for Lack of Fit in Regression." Communications in Statistics - Theory and Methods, 11(24), 2801-2815.
-- paper | Harvey, A.C. and Collier, P. (1977). "Testing for Functional Misspecification in Regression Analysis." Journal of Econometrics, 6(1), 103-119.
-- library | Referenced against statsmodels' [linear_reset](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.linear_reset.html){:target="_blank"} (RESET test)
-- library | Referenced against statsmodels' [linear_rainbow](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.linear_rainbow.html){:target="_blank"} (Rainbow test)
-- library | Referenced against statsmodels' [linear_harvey_collier](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.linear_harvey_collier.html){:target="_blank"} (Harvey-Collier test)
+- paper | Ramsey RESET Test: Ramsey, J.B. (1969). "Tests for Specification Errors in Classical Linear Least-Squares Regression Analysis." Journal of the Royal Statistical Society, Series B, 31(2), 350-371.
+- paper | Rainbow Test: Utts, J.M. (1982). "The Rainbow Test for Lack of Fit in Regression." Communications in Statistics - Theory and Methods, 11(24), 2801-2815.
+- paper | Harvey-Collier Test: Harvey, A.C. and Collier, P. (1977). "Testing for Functional Misspecification in Regression Analysis." Journal of Econometrics, 6(1), 103-119.
+- library | Referenced against statsmodels' [linear_reset](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.linear_reset.html){:target="_blank"} (Ramsey RESET Test)
+- library | Referenced against statsmodels' [linear_rainbow](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.linear_rainbow.html){:target="_blank"} (Rainbow Test)
+- library | Referenced against statsmodels' [linear_harvey_collier](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.linear_harvey_collier.html){:target="_blank"} (Harvey-Collier Test)
 
 **Args:**
 
@@ -10888,8 +11963,8 @@ Defaults to "daily".
 - <u>column (str, optional):</u> The historical data column to regress on. Defaults to "Return".
 - <u>add_constant (bool, optional):</u> Whether to include an intercept in the underlying
 regression. Defaults to True.
-- <u>method (str, optional):</u> The test. Options are: "reset" (Ramsey's RESET test), "rainbow"
-(Rainbow test), "harvey_collier" (Harvey-Collier test). Defaults to "reset".
+- <u>method (str, optional):</u> The test. Options are: "reset" (Ramsey RESET Test), "rainbow"
+(Rainbow Test), "harvey_collier" (Harvey-Collier Test). Defaults to "reset".
 - <u>power (int, optional):</u> The highest power of the fitted values to add, for "reset" only.
 Defaults to 3.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to
@@ -10904,6 +11979,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.Series: The statistic ("RESET F-Statistic", "Rainbow F-Statistic" or "Harvey-Collier
 t-Statistic"), its p-value, and whether correct specification is rejected at the 5%
 level.
+
+**Notes:**
+
+- The regression is that of the dependent ticker's `column` (Return by default) on the
+independent tickers' `column`, with a constant unless `add_constant` is False.
+- `power` sets the highest power P of the fitted values of the Ramsey RESET Test (3 by
+default); its F-statistic uses the classical covariance.
+- The Rainbow Test takes the central half of the sample in time order, as statsmodels'
+linear_rainbow does by default.
 
 **As an example:**
 
@@ -10934,24 +12018,30 @@ Which returns:
 ## get_chow_test
 Calculate the Chow test: whether the coefficients of a regression of the dependent ticker on the independent tickers changed at a given break date (a structural break), or the Quandt-Andrews test when the date is unknown.
 
-The sample is split at `break_date` into a "before" and "after" period, a regression is fitted on each part separately and on the full sample, and an F-test checks whether allowing the coefficients to differ between the two periods significantly reduces the residual sum of squares.
+A test for a structural break asks whether the coefficients of a regression stayed the same throughout the sample, the null hypothesis, or changed at some date, the alternative: an asset's beta shifting after a merger, a regulatory change or a market regime change. A single regression over a sample with a break is misspecified, as its coefficients average two different relations.
 
-The formula is as follows:
+The Chow Test of Chow (1960) checks for a break at a date chosen in advance. It splits the sample at that date into a period before and a period after, fits the regression on each part and on the full sample, and asks with an F-test whether letting the coefficients differ between the two periods reduces the residual sum of squares by more than chance explains.
+
+The formula for the Chow Test compares the residual sum of squares of the full-sample regression with the sum of those of the two sub-periods:
 
 $$
 F = \frac{\frac{\text{RSS}_{\text{pooled}} - (\text{RSS}_{1} + \text{RSS}_{2})}{k}}{\frac{\text{RSS}_{1} + \text{RSS}_{2}}{n - 2 \cdot k}}
 $$
 
-The second sub-period starts at the first period that ends on or after `break_date` (the date itself with daily data, the month that contains it with monthly data), and k includes the constant when one is added.
+Where RSS_pooled is the residual sum of squares of the full-sample regression, $$\text{RSS}_{1}$$ and $$\text{RSS}_{2}$$ those of the regressions before and after the break date, k the number of parameters (including the constant) and n the total number of observations. F follows an F(k, n - 2 * k) distribution under the null of no break: a break at the date is found when the p-value is below the significance level (0.05 for the 5% level). The date must be chosen before looking at the data; testing many candidate dates and keeping the most significant overstates the evidence, which is what the Quandt-Andrews Test corrects. The test also assumes the same residual variance in both periods, and a change in variance alone can lead it to reject.
 
-Where `RSS_pooled` is the residual sum of squares of the full-sample regression, `RSS_1` and `RSS_2` those of the two sub-periods, `k` the number of parameters and `n` the total number of observations. Under the null hypothesis of no structural break (the same coefficients apply throughout), `F` follows an F(k, n - 2k) distribution. A low p-value means the relationship changed at `break_date`, for example an asset's beta shifting after a merger, a regulatory change or a market regime change, so a single regression over the full sample is misspecified. The break date must be chosen in advance; testing many candidate dates and keeping the most significant overstates the evidence.
+The Quandt-Andrews Test is the Chow Test for a break at an unknown date. Quandt (1960) proposed taking the largest Chow statistic over all candidate dates; Andrews (1993) derived the distribution of that maximum, which lies well above the F-distribution, because the date was searched for.
 
-The Quandt-Andrews test is the Chow test for a break at an unknown date: it computes the Chow statistic at every date outside the first and last `trim` of the sample and takes the largest, which has its own (larger) critical values because the date was searched for.
-
-The formula for the Quandt-Andrews test is as follows:
+The formula for the Quandt-Andrews Test computes the Chow F-statistic for a break at every candidate date tau and takes the largest, whose date estimates the break:
 
 $$
 \text{Sup F} = \max\left(F(\tau)\right)
+$$
+
+The p-value approximates the tail of the supremum of a squared Bessel process of order k (Andrews, 1993), from the sup-Wald statistic c and the trimming fraction $$\pi_{0}$$:
+
+$$
+c = k \cdot \text{Sup F}
 $$
 
 $$
@@ -10959,26 +12049,21 @@ $$
 $$
 
 $$
-\pi_{0} = \texttt{trim}
-$$
-
-$$
-c = k \cdot \text{Sup F}
-$$
-
-$$
 \text{P Value} = \min\left(1, \frac{c^{k/2} \cdot \exp\left(-\frac{c}{2}\right)}{2^{k/2} \cdot \Gamma\left(\frac{k}{2}\right)} \cdot \left(\left(1 - \frac{k}{c}\right) \cdot \ln\left(\lambda\right) + \frac{2}{c}\right)\right)
 $$
 
-with F(tau) the Chow F-statistic with the break at tau, for every tau / n from `trim` to 1 - `trim` (0.15 by default), and the date of the maximum the estimated break. c is the sup-Wald statistic and the P Value approximates the tail of the supremum of a squared Bessel process of order k (Andrews, 1993), with Gamma the gamma function.
+Where F(tau) is the Chow F-statistic with the break at date tau, searched over every date outside the first and last $$\pi_{0}$$ of the sample (0.15 by default), k the number of parameters and Gamma the gamma function. No break is rejected when the p-value is below the significance level (0.05 for the 5% level), or Sup F above the critical values of Andrews (1993), which depend on k and $$\pi_{0}$$. The test cannot find a break close to the ends of the sample, and with several breaks it points to one of them only.
 
-**Also known as:** Chow breakpoint test, Quandt-Andrews test, sup-F test, Quandt likelihood ratio test, QLR test, unknown break date test.
+**Also known as:**
+
+- Chow Test: Chow breakpoint test, structural break test, known break date test
+- Quandt-Andrews Test: sup-F test, Quandt likelihood ratio test, QLR test, Andrews test, unknown break date test
 
 **References:**
 
-- paper | Chow, G.C. (1960). "Tests of Equality Between Sets of Coefficients in Two Linear Regressions." Econometrica, 28(3), 591-605.
-- paper | Quandt, R.E. (1960). "Tests of the Hypothesis that a Linear Regression System Obeys Two Separate Regimes." Journal of the American Statistical Association, 55(290), 324-330.
-- paper | Andrews, D.W.K. (1993). "Tests for Parameter Instability and Structural Change with Unknown Change Point." Econometrica, 61(4), 821-856.
+- paper | Chow Test: Chow, G.C. (1960). "Tests of Equality Between Sets of Coefficients in Two Linear Regressions." Econometrica, 28(3), 591-605.
+- paper | Quandt-Andrews Test: Quandt, R.E. (1960). "Tests of the Hypothesis that a Linear Regression System Obeys Two Separate Regimes." Journal of the American Statistical Association, 55(290), 324-330.
+- paper | Quandt-Andrews Test: Andrews, D.W.K. (1993). "Tests for Parameter Instability and Structural Change with Unknown Change Point." Econometrica, 61(4), 821-856.
 
 **Args:**
 
@@ -10999,8 +12084,8 @@ explicitly). Defaults to False.
 - <u>column (str, optional):</u> The historical data column to regress on. Defaults to "Return".
 - <u>add_constant (bool, optional):</u> Whether to include an intercept in the underlying
 regression(s). Defaults to True.
-- <u>method (str, optional):</u> The test. Options are: "chow" (Chow test at `break_date`),
-"quandt_andrews" (Quandt-Andrews test for an unknown break date). Defaults to "chow".
+- <u>method (str, optional):</u> The test. Options are: "chow" (Chow Test, at `break_date`),
+"quandt_andrews" (Quandt-Andrews Test, for an unknown break date). Defaults to "chow".
 - <u>trim (float, optional):</u> The share of the sample left out of the break search at each
 end, for "quandt_andrews" only. Defaults to 0.15.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to
@@ -11022,6 +12107,12 @@ split to estimate the regression's parameters.
 
 **Notes:**
 
+- The regression is that of the dependent ticker's `column` (Return by default) on the
+independent tickers' `column`, with a constant unless `add_constant` is False. The Chow Test
+splits the sample at `break_date`: the second sub-period starts at the first period that ends
+on or after it (the date itself with daily data, the month that contains it with monthly
+data). The Quandt-Andrews Test leaves out the first and last `trim` (0.15 by default) of the
+sample.
 - The Quandt-Andrews p-value is the asymptotic tail approximation, accurate for the small
 p-values that decide the test (5.1% at Andrews' 5% critical value of 8.68 for one
 coefficient) and too large for large p-values.
