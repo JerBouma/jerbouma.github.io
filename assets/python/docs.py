@@ -962,12 +962,14 @@ _INLINE_NAMES = {"sign": r"\operatorname{sign}", "Var": r"\operatorname{Var}",
                  "Cov": r"\operatorname{Cov}", "Std": r"\operatorname{Std}"}
 
 _GREEK_ALT = "|".join(sorted(_GREEK_NAMES, key=len, reverse=True))
-# x_t, σ_p, sigma_(n+1), RSS_r, w0_i, z_alpha: a short symbol with a short subscript.
-# Lowercase snake_case names (end_date, is_etf, beta_lower) are not symbols.
+# x_t, σ_p, sigma_(n+1), RSS_r, w0_i, z_alpha, ES_right, N_Earlier: a short symbol with a
+# subscript of up to nine letters. Lowercase snake_case names (end_date, is_etf, beta_lower)
+# are not symbols, and neither is a library's function after its possessive
+# ("quantstats' r_squared", "Riskfolio-Lib's L_Moment").
 _RE_INLINE_SUB = re.compile(
     # a capitalised word with a period subscript (Return_s, Volatility_{t+1}) is a symbol too
     r"(?<![A-Za-z0-9_])(?:[A-Za-z]\d?|[A-Z][A-Za-z]{1,2}|[A-Z][a-z]{3,}(?=_(?:[a-z](?![A-Za-z0-9_])|\{[a-z0-9+-]+\}))|" + _GREEK_ALT + r"|[α-ωΓ-Ω])"
-    r"[\u0302\u0304']*_(?:[({]|(?:\d+|[A-Za-z]{1,4}|" + _GREEK_ALT + r"|[α-ω])(?![A-Za-z0-9_]))"
+    r"[\u0302\u0304']*_(?:[({]|(?:\d+|[A-Za-z]{1,9}|" + _GREEK_ALT + r"|[α-ω])(?![A-Za-z0-9_]))"
 )
 _RE_INLINE_SIGNAL = re.compile(
     r"[α-ωΓΘΛΠΣΦΨΩ√∑∂\u0302\u0304≈×≤≥≠÷·" + "".join(_SUBSCRIPT_CHARS) + "".join(_SUPERSCRIPT_CHARS)
@@ -984,6 +986,9 @@ _RE_SYMBOL_ATOM = re.compile(
 _AMBIGUOUS = {"a", "A", "I", "x"}
 # Markdown and text that are never part of a formula.
 _RE_INLINE_PROTECTED = re.compile(
+    # a library's function after its possessive ("quantstats' r_squared") is a name; a symbol
+    # with a one-character subscript stays a symbol ("each day's Drawdown_t")
+    r"(?<=' )[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]{2,}|(?<='s )[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]{2,}|"
     r"`[^`\n]*`|\"[a-z][a-z0-9_-]*\"|\[[^\]\n]*\]\((?:[^()\s]|\([^()\s]*\))*\)(?:\{:[^}\n]*\})?|https?://\S+"
     r"|<u>.*?</u>|\*\*[^*\n]+\*\*|^\s*(?:[-*]|\d+\.)\s+"
 )
@@ -1469,11 +1474,17 @@ def _escape_pipes(text: str) -> str:
 
 
 def _linkify(text: str) -> str:
+    """Turn bare URLs into links; a URL that already is a Markdown link stays as written."""
+
     def _replace(match: re.Match) -> str:
-        url, trailing = _trim_url(match.group(0))
+        if match.group("link"):
+            link = match.group("link")
+            return link if "{:" in link else link + '{:target="_blank"}'
+        url, trailing = _trim_url(match.group("url"))
         return f'[{url}]({url}){{:target="_blank"}}{trailing}'
 
-    return _RE_URL.sub(_replace, text)
+    pattern = r"(?P<link>\[[^\]\n]*\]\(https?://[^)\s]+\)(?:\{:[^}\n]*\})?)|(?P<url>" + _RE_URL.pattern + ")"
+    return re.sub(pattern, _replace, text)
 
 
 def _underline_arg(match: re.Match) -> str:
@@ -1584,7 +1595,16 @@ def _references_block(refs: list[tuple[str, str]]) -> str:
         elif relation:
             out.append(f"- paper | {relation} {_linkify(_escape_pipes(item))}")
         else:
-            out.append(f"- paper | {_linkify(_escape_pipes(item))}")
+            # a named web reference ("Wikipedia, Sharpe ratio: URL", after an optional method
+            # prefix) links its name rather than showing the bare URL
+            named = re.match(r"^(?:([^:]+): )?([^:,]{2,40}, [^:]{2,80}): (https?://\S+)$", item)
+            if named and not re.search(r"\(\d{4}\)", named.group(2)):
+                prefix, name, url = named.groups()
+                url, _ = _trim_url(url)
+                prefix = f"{_escape_pipes(prefix)}: " if prefix else ""
+                out.append(f'- paper | {prefix}[{_escape_pipes(name)}]({url}){{:target="_blank"}}')
+            else:
+                out.append(f"- paper | {_linkify(_escape_pipes(item))}")
     return "**References:**\n\n" + "\n".join(out)
 
 
@@ -1777,7 +1797,11 @@ def create_markdown_file(file_url: str, header: str, location: str) -> None:
         arguments = _linkify(raw_arguments) if args_m else ""
         arguments = _escape_pipes(arguments)  # so "int | str" isn't parsed as a table
         arguments = _dedent_block(arguments)
-        arguments = _RE_ARG_LABEL.sub(_underline_arg, arguments)
+        # only the Args part has parameter labels: a line in Returns or Notes that
+        # wraps at "data (initialise the Toolkit ...):" is text, not a parameter
+        tail_at = re.search(r"^(?:Returns|Raises|Notes):", arguments, re.M)
+        head, tail = (arguments[:tail_at.start()], arguments[tail_at.start():]) if tail_at else (arguments, "")
+        arguments = _RE_ARG_LABEL.sub(_underline_arg, head) + tail
         arguments = "\n".join(
             _RE_MULTI_SPACE.sub(" ", line).strip() for line in arguments.split("\n")
         )
@@ -2160,11 +2184,45 @@ The Portfolio module calculates important portfolio metrics, allowing you to com
 ]
 
 # ── Generate all pages ────────────────────────────────────────────────────────
+def create_concepts_file(location: str) -> None:
+    """The concept pages (terms the docstrings use that have no metric of their own,
+    such as backwardation) come from the Finance Toolkit's concepts.yaml. Their
+    description and references go through the same formatting as a docstring's, and
+    the result is written to a data file the site builds the pages from
+    (_plugins/docs_metric_pages.rb)."""
+    import yaml
+
+    try:
+        source = yaml.safe_load(_fetch_file(f"{_BASE}/concepts.yaml")) or {}
+    except (OSError, RuntimeError, ValueError) as error:
+        print(f"-  no concepts.yaml ({error}), {location} left as it is")
+        return
+    concepts = {}
+    for key, entry in source.items():
+        _INLINE_CONTEXT.update(page="concepts", function=key)
+        description = _linkify(_inline_math(_clean_description(entry.get("description", ""))))
+        references = [("", " ".join(str(item).split())) for item in entry.get("references") or []]
+        concepts[key] = {
+            "title": entry["title"],
+            "module": entry["module"],
+            "also_known_as": list(entry.get("also_known_as") or []),
+            "description": description,
+            "example": _dedent_block(entry.get("example", "")).strip(),
+            "references": _references_block(references) if references else "",
+            "related": list(entry.get("related") or []),
+        }
+    header = "# Generated by assets/python/docs.py from the Finance Toolkit's concepts.yaml; don't edit.\n"
+    with open(location, "w", encoding="utf-8") as f:
+        f.write(header + yaml.safe_dump(concepts, sort_keys=False, allow_unicode=True, width=10000))
+    print(f"✓  {location}  ({len(concepts)} concepts)")
+
+
 if __name__ == "__main__":
     if _LOCAL_PATH:
         print(f"Local mode: reading controllers from {_LOCAL_PATH}\n")
     for page in PAGES:
         create_markdown_file(page["url"], page["header"], page["location"])
+    create_concepts_file("_data/financetoolkit_concepts.yml")
     # DOCS_INLINE_MATH_LOG=<file> lists every inline formula, to review the conversion
     if os.environ.get("DOCS_INLINE_MATH_LOG"):
         with open(os.environ["DOCS_INLINE_MATH_LOG"], "w", encoding="utf-8") as f:

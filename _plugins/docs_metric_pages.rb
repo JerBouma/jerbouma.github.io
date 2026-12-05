@@ -1,3 +1,4 @@
+require "set"
 require "cgi"
 require "json"
 require "kramdown"
@@ -458,9 +459,51 @@ module DocsMetricPages
     args.start_with?("- ") ? args : ""
   end
 
+  # the bullets of the Notes block (what to keep in mind when reading or running
+  # the function), without Raises and the example that may follow
+  def notes_for(block)
+    notes = block[/\*\*Notes:\*\*\s*(.*?)(?=\*\*(?:Raises|Returns|As an example|Args):\*\*|\z)/m, 1].to_s.strip
+    notes.empty? ? "" : notes
+  end
+
+  # The note bullets that belong on one page of a function. A note naming one of
+  # the function's methods ("The Lo Adjusted Sharpe Ratio sums ...") goes to that
+  # method's page only; a note naming none goes everywhere. A method is named by the
+  # first word that sets its title apart from the function's ("Lo", "Deflated",
+  # "Gaussian") followed by the function's name, unless another method's word comes
+  # right before it ("Lo Adjusted Sharpe Ratio" names Lo, not Adjusted).
+  def notes_for_page(notes, anchor, family)
+    return notes if notes.empty? || family.size < 2
+    base_words = family.first[1].downcase.scan(/[a-z0-9]+/)
+    marks = family.drop(1).map do |a, title|
+      own = title.sub(/\s*\([^)]*\)\s*/, " ").split.reject { |w| base_words.include?(w.downcase.gsub(/[^a-z0-9]/, "")) }
+      [a, own.first]
+    end.reject { |_, w| w.nil? || w.length < 2 }
+    return notes if marks.empty?
+    firsts = marks.map(&:last).uniq
+    # the method word counts when the function's name follows it, perhaps after a
+    # list of other methods ("kernel VaR", "the Adjusted, Probabilistic and Deflated
+    # Sharpe Ratios"), so "historical return data" does not name Historical VaR
+    names = (base_words.select { |w| w.length >= 3 } - %w[the and of at]).map { |w| Regexp.escape(w) }.join("|")
+    bullets = notes.split(/^(?=- )/)
+    kept = bullets.select do |bullet|
+      named = marks.select do |_, word|
+        others = firsts - [word]
+        behind = others.map { |o| "(?<!#{Regexp.escape(o)} )" }.join
+        bullet.match?(/#{behind}\b(?i:#{Regexp.escape(word)})\b(?:(?:,\s*|\s+(?:and|or)\s+|\s+)[A-Z][\w'-]*){0,4}\s+(?i:#{names})\b/)
+      end.map(&:first)
+      named.empty? || named.include?(anchor)
+    end
+    kept.join.strip
+  end
+
   def related_heading(key, group)
     name = CLASSES[key][:name]
-    return "Related #{group}" unless group == name || group == "Finance Toolkit"
+    unless group == name || group == "Finance Toolkit"
+      # a group named by an adjective ("Risk-Adjusted") gets its noun
+      return "Related #{group}" if group.split.last.to_s.match?(/s\z/)
+      return "Related #{group} #{DATA_CLASSES.include?(key) ? 'Functions' : 'Metrics'}"
+    end
     return "Related Models" if key == "models"
     DATA_CLASSES.include?(key) ? "Related #{name} Functions" : "Related #{name} Metrics"
   end
@@ -648,25 +691,41 @@ module DocsMetricPages
   # The page opens with what the metric is: a short "Calculate the X." line in
   # front of a definition paragraph is left out (it stays in the docstring,
   # where IDE tooltips and the MCP server's metric search read it).
-  def skip_code_opener(desc)
+  # Modules whose docstrings open the description with the concept in prose after the
+  # summary line (the rule agreed with the Finance Toolkit); a module joins once its
+  # docstrings follow it.
+  # modules whose released text opens with the concept (the v2.4.3 docstrings); empty until then
+  PROSE_MODULES = %w[].freeze
+
+  # The docstring's first line is the summary for help() and code editors ("Calculate the
+  # Sharpe ratio: ..."). In a module whose text follows the rule, the page's title and
+  # search description already say it and the next paragraph defines the concept, so the
+  # page starts there. A summary with nothing readable after it (only a formula, a list or
+  # a note) stays. Other modules keep the older rule: only a short one-line summary goes.
+  def skip_code_opener(desc, key = nil)
     blocks = desc.split(/\n\s*\n/)
     first, second = blocks[0].to_s, blocks[1].to_s
-    single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
-    return desc unless first.match?(CODE_VERB) && single && plain(first).length < 110
-    return desc if second.match?(CODE_VERB) || second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
+    return desc unless first.match?(CODE_VERB)
+    return desc if second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
+    unless PROSE_MODULES.include?(key)
+      single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
+      return desc unless single && plain(first).length < 110 && !second.match?(CODE_VERB)
+    end
     blocks.drop(1).join("\n\n")
   end
 
   def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name, chart_id = fn_name)
     cls = CLASSES[key]
     out = +""
-    description = readable_definition_link(skip_code_opener(parts[:description]))
+    description = readable_definition_link(skip_code_opener(parts[:description], key))
     # "Also known as" is a list of names for search, set small and grey under the text
     description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
     parameters = parameters_for(parts[:arguments])
+    notes = parts.key?(:notes) ? parts[:notes].to_s : notes_for(parts[:arguments].to_s)
     mcp = mcp_question(site, key, mcp_key)
     has_example = !(parts[:example].empty? && parameters.empty? && mcp.empty?)
-    out << description << "\n\n"
+    # the text where terms link to their own pages (link_terms, once every page exists)
+    out << "<!--terms-->\n\n" << description << "\n\n<!--/terms-->\n\n"
     # Python, or the same question through the Finance Toolkit MCP: the
     # question asks for exactly what the example's first table shows, so it
     # sits between the code and "Which returns:"
@@ -697,6 +756,10 @@ module DocsMetricPages
           out << parameters_table(site, fn_name, parameters)
                    .sub('<div class="docs-params">', %(<div class="docs-params docs-params--panel" id="parameters" aria-label="Parameters of #{fn_name}" hidden>)) << "\n"
         end
+        # the docstring's Notes fold away the same way, behind a Notes button
+        unless notes.empty?
+          out << %(<div class="docs-notes docs-notes--panel" id="notes" aria-label="Notes on #{fn_name}" hidden markdown="1">\n\n#{notes}\n\n</div>\n\n)
+        end
       end
       out << mcp.sub("With the [Finance Toolkit MCP]", code.strip.empty? ? "With the [Finance Toolkit MCP]" : "Or, with the [Finance Toolkit MCP]") unless mcp.empty?
       unless result.empty?
@@ -720,6 +783,9 @@ module DocsMetricPages
       out << "## Parameters\n{: #parameters}\n\n"
       out << "`#{fn_name}` accepts the following parameters.\n{: .docs-boilerplate}\n\n"
       out << parameters_table(site, fn_name, parameters) << "\n"
+    end
+    if !notes.empty? && !out.include?('id="notes"')
+      out << "## Notes\n{: #notes}\n\n" << notes << "\n\n"
     end
     out << references_section(parts[:references])
     unless related.empty?
@@ -1124,6 +1190,7 @@ module DocsMetricPages
   def generate(site)
     seen_descriptions = []
     built = []
+    function_urls = {}
     moved = []
     pages = site.pages.each_with_object({}) { |page, map| map[page.url] = page if page.url.start_with?(DOCS_ROOT) }
     toolkit_page = pages[DOCS_ROOT]
@@ -1151,6 +1218,7 @@ module DocsMetricPages
         used[slug] = true
         urls[anchor] = "#{cls[:url]}/#{slug}"
       end
+      function_urls[key] = urls
 
       urls.each do |anchor, url|
         info    = functions[anchor]
@@ -1188,6 +1256,11 @@ module DocsMetricPages
         summaries[anchor] = summary_for(parts[:description])
         page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
         # a variant's page has no MCP question of its own (the function's asks for the default)
+        # a function's notes split by method: general ones on every page, one that
+        # names a method only on that method's page
+        family = ([base_anchor] + functions.keys.select { |a| a.start_with?("#{base_anchor}--") && urls[a] })
+                 .map { |a| [a, functions[a][:title]] }
+        parts = parts.merge(:notes => notes_for_page(notes_for(parts[:arguments].to_s), anchor, family))
         page.content = content_for(site, info[:title], key, fn_name, parts, related, variant ? anchor + "--variant" : fn_name, variant ? anchor : fn_name)
         page.data.merge!(
           "layout"               => "single",
@@ -1298,8 +1371,220 @@ module DocsMetricPages
       page = built.find { |pg, _, _| pg.url == target }&.first or raise "No page at #{target} for #{old}"
       page.data["redirect_from"] = Array(page.data["redirect_from"]) | [old, "#{old}/"]
     end
+    generate_concepts(site, function_urls, built, seen_descriptions)
     distinct_titles(built)
+    link_terms(site, built)
     rewrite_navigation(site)
+  end
+
+  # Concept pages: terms the docs use that have no metric of their own (backwardation,
+  # the risk-free rate), from the Finance Toolkit's concepts.yaml via docs.py
+  # (_data/financetoolkit_concepts.yml). Each explains the term, shows an example built
+  # from the Toolkit's metrics, cites its sources and links the related metrics and
+  # concepts. They sit in a Concepts group at the end of their module's sidebar.
+  def generate_concepts(site, function_urls, built, seen_descriptions)
+    concepts = site.data["financetoolkit_concepts"] || {}
+    return if concepts.empty?
+    titles = built.to_h { |pg, _, title| [pg.url.sub(/\.html\z/, ""), title] }
+    taken = function_urls.values.flat_map(&:values).to_set
+    urls = {}
+    concepts.each do |id, c|
+      cls = CLASSES[c["module"]] or raise "Concept #{id}: no module #{c['module']}"
+      url = "#{cls[:url]}/#{slugify(c['title'])}"
+      url = "#{url}-concept" if taken.include?(url)
+      urls[id] = url
+    end
+    pill = ->(title, url, extra = "") { %(<a href="#{url}" class="ft-module-pill#{extra}">#{CGI.escapeHTML(title)}</a>) }
+    concepts.each do |id, c|
+      key = c["module"]
+      cls = CLASSES[key]
+      url = urls[id]
+      out = +""
+      out << "<!--terms-->\n\n" << c["description"].to_s.strip << "\n\n<!--/terms-->\n\n"
+      code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
+      unless code.strip.empty?
+        out << %(<div class="docs-example" markdown="1">\n<h2 class="docs-example__label" id="example">#{example_label(code)}</h2>\n\n)
+        out << "Install the [Finance Toolkit](/projects/financetoolkit) with `pip install financetoolkit -U`, then:\n{: .docs-boilerplate}\n\n"
+        out << code.strip << "\n\n"
+        out << "Which returns:\n\n" << result.strip << "\n\n" unless result.strip.empty?
+        out << "\n</div>\n\n"
+      end
+      out << references_section(c["references"].to_s)
+      metrics, related = [], []
+      Array(c["related"]).each do |name|
+        if name.start_with?("concept:")
+          other = name.delete_prefix("concept:")
+          related << pill.call(concepts.dig(other, "title"), urls[other], " ft-module-pill--concept") if urls[other]
+        else
+          target = function_urls.dig(key, name.downcase) || function_urls.values.filter_map { |m| m[name.downcase] }.first
+          metrics << pill.call(titles[target] || name, target) if target
+        end
+      end
+      # one list, the concepts set apart by their colour
+      pills = metrics + related
+      unless pills.empty?
+        heading = metrics.empty? ? "Related Concepts" : related.empty? ? "Related Metrics" : "Related Concepts and Metrics"
+        out << "## #{heading}\n\n" << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
+      end
+      page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
+      page.content = out
+      seo = ["#{c['title']}: Definition and Interpretation", "#{c['title']}: Definition", c["title"]].find { |s| s.length <= 60 }
+      description = unique_description(c["title"], description_for(c["description"].to_s), seen_descriptions)
+      class_page = site.pages.find { |pg| pg.url == cls[:url] || pg.url == "#{cls[:url]}.html" }
+      page.data.merge!(
+        "layout"           => "single",
+        "title"            => c["title"],
+        "seo_title"        => seo,
+        "seo_title_suffix" => false,
+        "description"      => description,
+        "excerpt"          => description,
+        "permalink"        => url,
+        "classes"          => "wide-sidebar",
+        "author_profile"   => false,
+        "sidebar"          => sidebar_data(cls[:nav], "Every function has its own page #{examples_phrase(key)}. Pick one below."),
+        "redirect_from"    => ["#{url}/"],
+        "docs_module"      => cls[:name],
+        "docs_module_url"  => cls[:url],
+        "docs_concept"     => true,
+        "docs_aka"         => Array(c["also_known_as"]),
+        "docs_keywords"    => ([c["title"]] + Array(c["also_known_as"])).join(", "),
+        "image"            => "/assets/images/projects/FinanceToolkit.jpg",
+        "share"            => true,
+        "last_modified_at" => class_page&.data&.dig("last_modified_at")
+      )
+      site.pages << page
+      GENERATED << page.relative_path
+      built << [page, key, c["title"]]
+    end
+    # a Concepts group at the end of each module's sidebar, A to Z
+    concepts.group_by { |_, c| c["module"] }.each do |key, list|
+      nav = site.data.dig("navigation", CLASSES[key][:nav]) or next
+      children = list.sort_by { |_, c| c["title"] }.map { |id, c| { "title" => c["title"], "url" => urls[id] } }
+      nav << { "title" => "Concepts", "children" => children }
+    end
+  end
+
+  # Terms in a page's text link to their own page, the first time they appear: a
+  # metric's name ("Sharpe Ratio"), its abbreviation ("VaR"), a name from its "Also
+  # known as" list of two words or more ("expected shortfall"), a function in code
+  # (`get_quick_ratio`) and the pinned names and concepts of _data/docs_terms.yml. Formulas, code
+  # other than function names, existing links, the "Also known as" line and the
+  # page's own names stay as they are. A name shared by several pages links only
+  # where one of them is in the same module, or the name is one page's title.
+  ACRONYM = /\A[A-Z0-9][A-Za-z0-9\/&'-]*[A-Z][A-Za-z0-9\/&'-]*\z/
+  PROTECTED = /\$\$.*?\$\$|`[^`\n]*`|\[[^\]\n]*\]\([^)\n]*\)(?:\{:[^}\n]*\})?|<[^>\n]+>|https?:\/\/\S+|^\*\*Also known as:\*\*.*$|^\{:[^}\n]*\}$|^#+ .*$/m
+
+  def link_terms(site, built)
+    config = site.data["docs_terms"] || {}
+    excluded = Array(config["exclude"]).map(&:downcase).to_set
+    local = Array(config["local"]).map(&:downcase).to_set
+    index = Hash.new { |h, k| h[k] = [] }      # term (downcased, acronyms as written) => [[url, key, weight]]
+    functions = Hash.new { |h, k| h[k] = [] }  # get_quick_ratio => [[url, key]]
+    add = lambda do |term, url, key, weight|
+      term = term.to_s.strip.sub(/\.\z/, "")
+      return if term.length < 3 || excluded.include?(term.downcase)
+      acronym = term.match?(ACRONYM) && term.length <= 12
+      return unless acronym || term.split.size >= 2 || weight >= 2
+      index[acronym ? term : term.downcase] << [url, key, weight]
+    end
+    built.each do |page, key, title|
+      url = page.url.sub(/\.html\z/, "")
+      if page.data["docs_concept"]
+        # a concept's title wins; its other names beat a metric's other names, not a
+        # metric's title ("excess return" stays the Excess Return page)
+        ([title] + Array(page.data["docs_aka"])).each_with_index do |name, i|
+          next if name.to_s.length < 3 || excluded.include?(name.downcase)
+          index[name.match?(ACRONYM) ? name : name.downcase] << [url, key, i.zero? ? 9 : 2.5]
+        end
+        next
+      end
+      plain = title.sub(/\s*\([^)]*\)\s*/, " ").strip
+      add.call(title, url, key, 3)
+      add.call(plain, url, key, 3)
+      title.scan(/\(([^)]+)\)/).flatten.each { |abbr| add.call(abbr, url, key, 2) if abbr.match?(ACRONYM) }
+      Array(page.data["docs_aka"]).each { |name| add.call(name, url, key, 1) }
+      functions[page.data["docs_function"]] << [url, key] if page.data["docs_function"] && !url.include?("--")
+    end
+    (config["pin"] || {}).merge(config["concepts"] || {}).each do |term, url|
+      index[term.match?(ACRONYM) ? term : term.downcase] = [[url, nil, 9]]
+    end
+    return if index.empty?
+    terms = index.keys.sort_by { |t| -t.length }
+    words = Regexp.union(terms.reject { |t| t.match?(ACRONYM) && t != t.downcase }.map { |t| /#{Regexp.escape(t).gsub('\\ ', '\s+')}/i })
+    acronyms = Regexp.union(terms.select { |t| t.match?(ACRONYM) && t != t.downcase })
+    pattern = /(?<![\w-])(?:(#{acronyms.source})|(#{words.source}))(?![\w-])/
+    titles = built.to_h { |pg, _, title| [pg.url.sub(/\.html\z/, ""), [title, pg.data["docs_concept"]]] }
+    built.each do |page, key, _|
+      own_url = page.url.sub(/\.html\z/, "")
+      own = ([page.data["title"]] + Array(page.data["docs_aka"])).map(&:downcase).to_set
+      done = Set[own_url]
+      page.content = page.content.gsub(/<!--terms-->(.*?)<!--\/terms-->/m) do
+        text = Regexp.last_match(1)
+        pieces = text.split(/(#{PROTECTED.source})/m)
+        pieces.each_with_index.map do |piece, i|
+          if i.odd?
+            name = piece[/\A`(get_\w+|collect_\w+)`\z/, 1]
+            target = name && pick_target(functions[name].map { |u, k| [u, k, 1] }, key)
+            next piece unless target && !done.include?(target)
+            done << target
+            next "[#{piece}](#{target})"
+          end
+          piece.gsub(pattern) do
+            match = Regexp.last_match(0)
+            next match if own.include?(match.downcase)
+            term = Regexp.last_match(1) ? match : match.downcase.gsub(/\s+/, " ")
+            candidates = index[term]
+            candidates = candidates.select { |_, k, _| k == key } if local.include?(term.downcase)
+            target = pick_target(candidates, key)
+            next match if target.nil? || done.include?(target)
+            done << target
+            "[#{match}](#{target})"
+          end
+        end.join
+      end
+      add_text_links_to_related(page, (done - [own_url]).to_a, titles)
+    end
+  end
+
+  # Everything the text links to is also in the page's Related list, in the order the
+  # text mentions it and before the neighbours from the sidebar; concepts carry their
+  # own colour, and with any concept in it the heading is "Related Concepts and Metrics".
+  RELATED = /^## ([^\n]+)\n\n<div class="ft-module-switcher docs-related">\n(.*?)\n<\/div>\n/m
+
+  def add_text_links_to_related(page, targets, titles)
+    pills = targets.filter_map do |url|
+      title, concept = titles[url]
+      next unless title
+      %(<a href="#{url}" class="ft-module-pill#{concept ? ' ft-module-pill--concept' : ''}">#{CGI.escapeHTML(title)}</a>)
+    end
+    return if pills.empty?
+    if (m = page.content.match(RELATED))
+      heading, list = m[1], m[2]
+      existing = list.scan(/href="([^"]+)"/).flatten
+      fresh = pills.reject { |pl| existing.include?(pl[/href="([^"]+)"/, 1]) }
+      all = fresh + list.split("\n").map(&:strip).reject(&:empty?)
+      heading = "Related Concepts and Metrics" if all.any? { |pl| pl.include?("--concept") }
+      page.content = page.content.sub(RELATED) { "## #{heading}\n\n<div class=\"ft-module-switcher docs-related\">\n  #{all.join("\n  ")}\n</div>\n" }
+    else
+      heading = pills.any? { |pl| pl.include?("--concept") } ? "Related Concepts and Metrics" : "Related Metrics"
+      block = "## #{heading}\n\n<div class=\"ft-module-switcher docs-related\">\n  #{pills.join("\n  ")}\n</div>\n\n"
+      at = page.content.index(/^<script /)
+      page.content = at ? page.content.insert(at, block) : page.content + "\n\n" + block
+    end
+  end
+
+  # the page a term names: the only one, one in the same module, or the one whose title it is
+  def pick_target(candidates, key)
+    urls = candidates.map(&:first).uniq
+    return nil if urls.empty?
+    return urls.first if urls.size == 1
+    concept = candidates.select { |_, _, w| w >= 9 }.map(&:first).uniq
+    return concept.first if concept.size == 1
+    same = candidates.select { |_, k, _| k == key }.map(&:first).uniq
+    return same.first if same.size == 1
+    best = candidates.max_by { |_, _, w| w }
+    top = candidates.select { |_, _, w| w == best[2] }.map(&:first).uniq
+    top.size == 1 ? top.first : nil
   end
 
   # A few names exist in two classes (Historical Data in Toolkit and
@@ -1332,10 +1617,26 @@ module DocsMetricPages
           item["url"] = mapped
         end
         walk.call(item["children"]) if item["children"]
+        walk.call(item["variants"]) if item["variants"]
         false
       end
     end
-    Array(site.data["navigation"]&.values).each { |nav| walk.call(nav) }
+    Array(site.data["navigation"]&.values).each { |nav| nest_variants(nav); walk.call(nav) }
+  end
+
+  # a method page ("get_sharpe_ratio--smart") moves under its function's entry as
+  # "variants", which the sidebar folds away behind the function's own link
+  def nest_variants(items)
+    return unless items.is_a?(Array)
+    items.each { |item| nest_variants(item["children"]) if item.is_a?(Hash) }
+    bases = {}
+    items.each { |item| bases[$1] = item if item.is_a?(Hash) && item["url"].to_s =~ /#(\w+)\z/ }
+    items.reject! do |item|
+      next false unless item.is_a?(Hash) && item["url"].to_s =~ /#(\w+)--[\w-]+\z/
+      base = bases[$1] or next false
+      (base["variants"] ||= []) << item
+      true
+    end
   end
 
   # links in page content that still point at an anchor on a class page

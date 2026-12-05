@@ -79,26 +79,51 @@
     return { header, btn };
   }
 
-  // A method page's Python example is followed by its parameters table, folded
-  // away (_plugins/docs_metric_pages.rb): a Parameters button left of Copy opens it,
-  // and a link to #parameters opens it too
-  function addParamsButton(container, header, copyBtn) {
-    const panel = container.nextElementSibling;
-    if (!panel || !panel.classList.contains('docs-params--panel')) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'code-params-button';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', panel.id);
-    btn.innerHTML = '<i class="fas fa-sliders" aria-hidden="true"></i><span>Parameters</span>';
-    header.insertBefore(btn, copyBtn);
-    const set = (open) => {
-      panel.hidden = !open;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  // A method page's Python example is followed by its parameters table and the
+  // docstring's notes, each folded away (_plugins/docs_metric_pages.rb): a
+  // Parameters and a Notes button left of Copy open them, and a link to
+  // #parameters or #notes opens them too
+  const PANELS = [
+    { cls: 'docs-params--panel', icon: 'fa-sliders', label: 'Parameters' },
+    { cls: 'docs-notes--panel', icon: 'fa-circle-info', label: 'Notes' },
+  ];
+
+  function addPanelButtons(container, header, copyBtn) {
+    let panel = container.nextElementSibling;
+    const found = [];
+    while (panel && PANELS.some((p) => panel.classList.contains(p.cls))) {
+      found.push(panel);
+      panel = panel.nextElementSibling;
+    }
+    const buttons = [];
+    found.forEach((el) => {
+      const kind = PANELS.find((p) => el.classList.contains(p.cls));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-params-button';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', el.id);
+      btn.innerHTML = '<i class="fas ' + kind.icon + '" aria-hidden="true"></i><span>' + kind.label + '</span>';
+      header.insertBefore(btn, copyBtn);
+      buttons.push([btn, el]);
+    });
+    // one panel open at a time, so the two never stack under the code
+    const set = (target, open) => {
+      buttons.forEach(([btn, el]) => {
+        const show = el === target ? open : false;
+        el.hidden = !show;
+        btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      });
     };
-    btn.addEventListener('click', () => set(panel.hidden));
-    if (location.hash === '#' + panel.id) set(true);
-    window.addEventListener('hashchange', () => { if (location.hash === '#' + panel.id) set(true); });
+    buttons.forEach(([btn, el]) => {
+      btn.addEventListener('click', () => set(el, el.hidden));
+    });
+    const fromHash = () => {
+      const hit = found.find((el) => location.hash === '#' + el.id);
+      if (hit) set(hit, true);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
   }
 
   function injectHeaders() {
@@ -109,7 +134,7 @@
       const { header, btn } = createHeader(lang);
       container.insertBefore(header, container.firstChild);
       wireCopyButton(btn, () => getCodeText(container));
-      addParamsButton(container, header, btn);
+      addPanelButtons(container, header, btn);
     });
   }
 
