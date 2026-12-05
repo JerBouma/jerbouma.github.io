@@ -114,126 +114,452 @@ performance:
 risk:
   get_garch--gjr:
     argument: 'method="gjr"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0.0001 |
+      | 2025-12-30 |   0.0004 |      0.0001 |
+      | 2025-12-31 |   0.0004 |      0      |
     block: Glosten-Jagannathan-Runkle GARCH
   get_garch--egarch:
     argument: 'method="egarch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0.0001 |
+      | 2025-12-30 |   0.0004 |      0.0001 |
+      | 2025-12-31 |   0.0004 |      0.0001 |
     block: Exponential GARCH
   get_garch--igarch:
     argument: 'method="igarch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0.0001 |
+      | 2025-12-30 |   0.0003 |      0      |
+      | 2025-12-31 |   0.0003 |      0      |
     block: Integrated GARCH
   get_garch--aparch:
     argument: 'method="aparch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0      |
+      | 2025-12-30 |   0.0004 |      0.0001 |
+      | 2025-12-31 |   0.0004 |      0      |
     block: Asymmetric Power ARCH
   get_garch--tgarch:
     argument: 'method="tgarch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0      |
+      | 2025-12-30 |   0.0004 |      0.0001 |
+      | 2025-12-31 |   0.0004 |      0      |
     block: Threshold GARCH
   get_garch--ngarch:
     argument: 'method="ngarch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0003 |      0.0001 |
+      | 2025-12-30 |   0.0003 |      0      |
+      | 2025-12-31 |   0.0004 |      0      |
     block: Nonlinear GARCH
   get_garch--avgarch:
     argument: 'method="avgarch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0.0001 |
+      | 2025-12-30 |   0.0004 |      0.0001 |
+      | 2025-12-31 |   0.0004 |      0.0001 |
     block: Absolute Value GARCH
   get_garch--nagarch:
     argument: 'method="nagarch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0005 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0      |
+      | 2025-12-30 |   0.0004 |      0.0001 |
+      | 2025-12-31 |   0.0004 |      0.0001 |
     block: Nonlinear Asymmetric GARCH
   get_garch--component:
     argument: 'method="component"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0004 |    nan      |
+      | 2025-12-28 |   0.0004 |    nan      |
+      | 2025-12-29 |   0.0004 |      0.0001 |
+      | 2025-12-30 |   0.0004 |      0      |
+      | 2025-12-31 |   0.0004 |      0      |
     block: Component GARCH
   get_garch--figarch:
     argument: 'method="figarch"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0003 |    nan      |
+      | 2025-12-28 |   0.0003 |    nan      |
+      | 2025-12-29 |   0.0003 |      0.0001 |
+      | 2025-12-30 |   0.0003 |      0      |
+      | 2025-12-31 |   0.0003 |      0      |
     block: Fractionally Integrated GARCH
   get_garch--realized:
     argument: 'method="realized"'
+    output: |
+      | Date       |   BTCUSD |   Benchmark |
+      |:-----------|---------:|------------:|
+      | 2025-12-27 |   0.0005 |         nan |
+      | 2025-12-28 |   0.0004 |         nan |
+      | 2025-12-29 |   0.0003 |           0 |
+      | 2025-12-30 |   0.0004 |           0 |
+      | 2025-12-31 |   0.0004 |           0 |
     block: Realized GARCH
   get_conditional_value_at_risk--gaussian:
     argument: 'method="gaussian"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.0298 |
+      | CVX       | -0.0311 |
+      | COP       | -0.0438 |
+      | Benchmark | -0.0246 |
     block: Gaussian CVaR
   get_conditional_value_at_risk--cornish-fisher:
     argument: 'method="cornish-fisher"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.0409 |
+      | CVX       | -0.0519 |
+      | COP       | -0.0689 |
+      | Benchmark | -0.0495 |
     block: Cornish-Fisher CVaR
   get_conditional_value_at_risk--studentt:
     argument: 'method="studentt"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.0313 |
+      | CVX       | -0.0323 |
+      | COP       | -0.0457 |
+      | Benchmark | -0.0268 |
     block: Student-T CVaR
   get_conditional_value_at_risk--laplace:
     argument: 'method="laplace"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.0338 |
+      | CVX       | -0.0353 |
+      | COP       | -0.0496 |
+      | Benchmark | -0.028  |
     block: Laplace CVaR
   get_conditional_value_at_risk--logistic:
     argument: 'method="logistic"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.0316 |
+      | CVX       | -0.033  |
+      | COP       | -0.0465 |
+      | Benchmark | -0.0262 |
     block: Logistic CVaR
   get_conditional_value_at_risk--evt:
     argument: 'method="evt"'
+    output: |
+      |           |        0 |
+      |:----------|---------:|
+      | XOM       |  -0.0435 |
+      | CVX       | nan      |
+      | COP       |  -0.0547 |
+      | Benchmark |  -0.0377 |
     block: EVT CVaR
   get_conditional_value_at_risk--kernel:
     argument: 'method="kernel"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.0378 |
+      | CVX       | -0.0411 |
+      | COP       | -0.0562 |
+      | Benchmark | -0.0294 |
     block: Kernel CVaR
   get_conditional_value_at_risk--garch:
     argument: 'method="garch"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.025  |
+      | CVX       | -0.0235 |
+      | COP       | -0.0362 |
+      | Benchmark | -0.0139 |
     block: GARCH CVaR
   get_conditional_value_at_risk--filtered-historic:
     argument: 'method="filtered_historic"'
+    output: |
+      |           |       0 |
+      |:----------|--------:|
+      | XOM       | -0.0299 |
+      | CVX       | -0.0282 |
+      | COP       | -0.0423 |
+      | Benchmark | -0.0174 |
     block: Filtered Historical CVaR
   get_zero_trading_days--zero-volume:
     argument: 'method="zero_volume"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 |      0 |      0 |      0 |           0 |
+      | 2025-02 |      0 |      0 |      0 |           0 |
+      | 2025-03 |      0 |      0 |      0 |           0 |
+      | 2025-04 |      0 |      0 |      0 |           0 |
+      | 2025-05 |      0 |      0 |      0 |           0 |
+      | 2025-06 |      0 |      0 |      0 |           0 |
     block: Zero Volume Days
   get_zero_trading_days--liu:
     argument: 'method="liu"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 |      0 |      0 |      0 |         nan |
+      | 2025-02 |      0 |      0 |      0 |         nan |
+      | 2025-03 |      0 |      0 |      0 |         nan |
+      | 2025-04 |      0 |      0 |      0 |         nan |
+      | 2025-05 |      0 |      0 |      0 |         nan |
+      | 2025-06 |      0 |      0 |      0 |         nan |
     block: Liu Liquidity Measure
   get_bid_ask_spread--corwin-schultz:
     argument: 'method="corwin_schultz"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 0.0106 | 0.0086 | 0.0095 |      0.0017 |
+      | 2025-02 | 0.011  | 0.0117 | 0.0115 |      0.002  |
+      | 2025-03 | 0.0119 | 0.0096 | 0.0151 |      0.0046 |
+      | 2025-04 | 0.0173 | 0.0174 | 0.0183 |      0.0099 |
+      | 2025-05 | 0.0098 | 0.0086 | 0.0096 |      0.0031 |
+      | 2025-06 | 0.0111 | 0.0067 | 0.0155 |      0.0024 |
     block: Corwin-Schultz Spread
   get_bid_ask_spread--abdi-ranaldo:
     argument: 'method="abdi_ranaldo"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 0.0115 | 0.0107 | 0.0084 |      0.0024 |
+      | 2025-02 | 0.014  | 0.0087 | 0.0176 |      0.0035 |
+      | 2025-03 | 0.0117 | 0.0065 | 0.0113 |      0.0053 |
+      | 2025-04 | 0.0287 | 0.0116 | 0.0284 |      0.013  |
+      | 2025-05 | 0.0168 | 0.0112 | 0.0137 |      0.0047 |
+      | 2025-06 | 0.0109 | 0.007  | 0.0101 |      0.0029 |
     block: Abdi-Ranaldo Spread
   get_bid_ask_spread--fong-holden-trzcinka:
     argument: 'method="fong_holden_trzcinka"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 |      0 | 0      | 0      |           0 |
+      | 2025-02 |      0 | 0.0041 | 0      |           0 |
+      | 2025-03 |      0 | 0      | 0      |           0 |
+      | 2025-04 |      0 | 0      | 0      |           0 |
+      | 2025-05 |      0 | 0      | 0      |           0 |
+      | 2025-06 |      0 | 0      | 0.0026 |           0 |
     block: Fong-Holden-Trzcinka Spread
   get_price_impact--amihud:
     argument: 'method="amihud"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 0.0903 | 0.13   | 0.0966 |      0.0003 |
+      | 2025-02 | 0.0666 | 0.0932 | 0.0741 |      0.0002 |
+      | 2025-03 | 0.0952 | 0.0952 | 0.1026 |      0.0003 |
+      | 2025-04 | 0.1145 | 0.1233 | 0.2398 |      0.0004 |
+      | 2025-05 | 0.0863 | 0.0855 | 0.1072 |      0.0002 |
+      | 2025-06 | 0.0882 | 0.0602 | 0.0707 |      0.0001 |
     block: Amihud Lambda
   get_price_impact--hasbrouck:
     argument: 'method="hasbrouck"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 1.7604 | 1.5887 | 1.356  |      0.0443 |
+      | 2025-02 | 1.4169 | 1.48   | 1.6796 |      0.0417 |
+      | 2025-03 | 1.6818 | 1.5364 | 1.7511 |      0.056  |
+      | 2025-04 | 2.6385 | 1.9125 | 3.0928 |      0.1018 |
+      | 2025-05 | 1.5468 | 1.347  | 2.3155 |      0.0396 |
+      | 2025-06 | 1.4662 | 1.2421 | 1.0213 |      0.0265 |
     block: Hasbrouck Lambda
   get_price_impact--roll:
     argument: 'method="roll"'
+    output: |
+      | Date    |     SNAP |     ETSY |     LYFT |   Benchmark |
+      |:--------|---------:|---------:|---------:|------------:|
+      | 2025-01 | nan      |   8.6133 | nan      |      0.1113 |
+      | 2025-02 |   1.5221 | nan      |   1.2549 |      0.1464 |
+      | 2025-03 |   0.3718 |   3.5481 |   1.8915 |      0.2063 |
+      | 2025-04 |   1.9149 |   3.7328 |   2.4067 |      0.2594 |
+      | 2025-05 |   0.5477 |   1.8454 | nan      |      0.0945 |
+      | 2025-06 |   0.8356 | nan      |   0.7813 |      0.0992 |
     block: Roll Impact
   get_price_impact--pastor-stambaugh:
     argument: 'method="pastor_stambaugh"'
+    output: |
+      | Date    |    SNAP |    ETSY |    LYFT |
+      |:--------|--------:|--------:|--------:|
+      | 2025-01 | -0.0212 |  0.1046 | -0.0248 |
+      | 2025-02 | -0.0374 |  0.0666 |  0.0611 |
+      | 2025-03 |  0.0318 | -0.0522 |  0.0187 |
+      | 2025-04 | -0.0369 |  0.0092 | -0.0205 |
+      | 2025-05 |  0.0173 |  0.063  |  0.0573 |
+      | 2025-06 | -0.0641 |  0.0263 | -0.0099 |
     block: Pastor-Stambaugh Liquidity
   get_price_impact--amivest:
     argument: 'method="amivest"'
+    output: |
+      | Date    |     SNAP |     ETSY |     LYFT |   Benchmark |
+      |:--------|---------:|---------:|---------:|------------:|
+      | 2025-01 | 10684.8  |  8107.05 | 10490.9  | 4.00913e+06 |
+      | 2025-02 | 14140.1  | 11715.1  | 12522.8  | 4.37209e+06 |
+      | 2025-03 |  9341.93 |  9560.82 |  8245.54 | 3.65454e+06 |
+      | 2025-04 |  8340.57 |  8671.1  |  4695.14 | 2.70275e+06 |
+      | 2025-05 | 12035.4  | 12145    | 11055.3  | 5.06855e+06 |
+      | 2025-06 | 12139.1  | 16955.1  | 15378.4  | 8.11485e+06 |
     block: Amivest Liquidity Ratio
   get_price_impact--return-to-turnover:
     argument: 'method="return_to_turnover"'
+    output: |
+      |         |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 1.8145 | 0.7292 | 0.5193 |         nan |
+      | 2025-02 | 1.3905 | 0.5562 | 0.4782 |         nan |
+      | 2025-03 | 1.7531 | 0.5865 | 0.6587 |         nan |
+      | 2025-04 | 1.5656 | 0.5506 | 0.8864 |         nan |
+      | 2025-05 | 1.1319 | 0.4314 | 0.4843 |         nan |
+      | 2025-06 | 1.0542 | 0.3735 | 0.3759 |         nan |
     block: Return-to-Turnover Ratio
   get_price_impact--invariance:
     argument: 'method="invariance"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 0.0002 | 0.0002 | 0.0002 |           0 |
+      | 2025-02 | 0.0001 | 0.0002 | 0.0002 |           0 |
+      | 2025-03 | 0.0002 | 0.0002 | 0.0002 |           0 |
+      | 2025-04 | 0.0002 | 0.0002 | 0.0002 |           0 |
+      | 2025-05 | 0.0002 | 0.0001 | 0.0002 |           0 |
+      | 2025-06 | 0.0001 | 0.0001 | 0.0001 |           0 |
     block: Invariance Illiquidity
   get_price_impact--martin:
     argument: 'method="martin"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 0.1153 | 9.2043 | 0.1465 |      9.7332 |
+      | 2025-02 | 0.0562 | 8.8971 | 0.1649 |      7.6181 |
+      | 2025-03 | 0.0682 | 7.7431 | 0.1886 |     15.7592 |
+      | 2025-04 | 0.1055 | 9.3207 | 0.3249 |     36.9533 |
+      | 2025-05 | 0.0418 | 5.4057 | 0.2605 |     10.9656 |
+      | 2025-06 | 0.0277 | 6.8611 | 0.1103 |      4.1891 |
     block: Martin Liquidity Index
   get_price_impact--hui-heubel:
     argument: 'method="hui_heubel"'
+    output: |
+      | Date    |   SNAP |   ETSY |   LYFT |   Benchmark |
+      |:--------|-------:|-------:|-------:|------------:|
+      | 2025-01 | 0.8038 | 0.2509 | 0.2568 |         nan |
+      | 2025-02 | 0.5255 | 0.2672 | 0.2194 |         nan |
+      | 2025-03 | 0.7158 | 0.2552 | 0.2378 |         nan |
+      | 2025-04 | 0.5074 | 0.2981 | 0.4641 |         nan |
+      | 2025-05 | 0.4226 | 0.3502 | 0.35   |         nan |
+      | 2025-06 | 0.3809 | 0.2671 | 0.1957 |         nan |
     block: Hui-Heubel Liquidity Ratio
   get_lyapunov_exponent--eckmann:
     argument: 'method="eckmann"'
+    output: |
+      |           |   Exponent 1 |   Exponent 2 |   Exponent 3 |   Exponent 4 |
+      |:----------|-------------:|-------------:|-------------:|-------------:|
+      | EURUSD    |       0.0585 |      -0.0038 |      -0.0762 |      -0.2357 |
+      | GCUSD     |       0.0624 |      -0.0055 |      -0.0691 |      -0.2138 |
+      | BTCUSD    |       0.0692 |       0.0043 |      -0.0762 |      -0.2148 |
+      | Benchmark |       0.0537 |      -0.0126 |      -0.074  |      -0.218  |
     block: Eckmann Lyapunov Exponent
   get_fractal_dimension--katz:
     argument: 'method="katz"'
+    output: |
+      |           |      0 |
+      |:----------|-------:|
+      | EURUSD    | 1.6932 |
+      | GCUSD     | 1.5132 |
+      | BTCUSD    | 1.7774 |
+      | Benchmark | 1.5799 |
     block: Katz Fractal Dimension
   get_fractal_dimension--petrosian:
     argument: 'method="petrosian"'
+    output: |
+      |           |      0 |
+      |:----------|-------:|
+      | EURUSD    | 1.0259 |
+      | GCUSD     | 1.0269 |
+      | BTCUSD    | 1.0264 |
+      | Benchmark | 1.0257 |
     block: Petrosian Fractal Dimension
   get_hurst_exponent--rescaled-range:
     argument: 'method="rescaled_range"'
+    output: |
+      |           |      0 |
+      |:----------|-------:|
+      | EURUSD    | 0.4657 |
+      | GCUSD     | 0.4844 |
+      | BTCUSD    | 0.4863 |
+      | Benchmark | 0.4516 |
     block: Rescaled Range Analysis
   get_hurst_exponent--detrended-fluctuation:
     argument: 'method="detrended_fluctuation"'
+    output: |
+      |           |      0 |
+      |:----------|-------:|
+      | EURUSD    | 0.4624 |
+      | GCUSD     | 0.4782 |
+      | BTCUSD    | 0.5192 |
+      | Benchmark | 0.4678 |
     block: Detrended Fluctuation Analysis
   get_hill_estimator--pickands:
     argument: 'method="pickands"'
+    output: |
+      |                       |   BTCUSD |    ^GSPC |    GCUSD |   Benchmark |
+      |:----------------------|---------:|---------:|---------:|------------:|
+      | Pickands Tail Index   |   2.6132 | nan      | nan      |    nan      |
+      | Pickands Shape (xi)   |   0.3827 |  -0.019  |  -0.4329 |     -0.144  |
+      | Standard Error        |   0.2461 |   0.2322 |   0.2252 |      0.2293 |
+      | Observations Used (k) |  60      |  60      |  60      |     60      |
     block: Pickands Estimator
   get_hill_estimator--moment:
     argument: 'method="moment"'
+    output: |
+      |                       |   BTCUSD |   ^GSPC |    GCUSD |   Benchmark |
+      |:----------------------|---------:|--------:|---------:|------------:|
+      | Moment Tail Index     |   5.7404 |  9.9244 | nan      |      8.5    |
+      | Moment Shape (xi)     |   0.1742 |  0.1008 |  -0.0445 |      0.1176 |
+      | Standard Error        |   0.131  |  0.1298 | nan      |      0.13   |
+      | Observations Used (k) |  60      | 60      |  60      |     60      |
     block: Moment Estimator
   get_value_at_risk--gaussian:
     argument: 'method="gaussian"'

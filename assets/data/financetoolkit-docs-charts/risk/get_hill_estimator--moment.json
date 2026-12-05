@@ -1,0 +1,1 @@
+{"charts":{"get_hill_estimator--moment":{"title":"Moment Estimator","type":"bar","x":["BTCUSD","^GSPC","GCUSD","Benchmark"],"series":[{"name":"Moment Shape (xi)","data":[0.1742,0.1008,-0.0445,0.1176]},{"name":"0","data":[0,0,0,0],"reference":true}],"format":"ratio","subtitle":"Above 0 is a heavy tail, at or below 0 a thin one"}}}

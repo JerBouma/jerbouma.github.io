@@ -1,0 +1,1 @@
+{"charts":{"get_conditional_value_at_risk--studentt":{"title":"Student-T CVaR","type":"hbar","x":["COP","CVX","XOM","Benchmark"],"series":[{"name":"CVaR","data":[-0.0457,-0.0323,-0.0313,-0.0268]}],"format":"percent"}}}

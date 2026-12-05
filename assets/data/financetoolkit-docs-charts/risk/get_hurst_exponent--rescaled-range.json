@@ -1,0 +1,1 @@
+{"charts":{"get_hurst_exponent--rescaled-range":{"title":"Rescaled Range Analysis","type":"hbar","x":["BTCUSD","GCUSD","EURUSD","Benchmark"],"series":[{"name":"Hurst Exponent","data":[0.4863,0.4844,0.4657,0.4516]}],"format":"ratio"}}}

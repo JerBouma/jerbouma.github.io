@@ -653,3 +653,22 @@ get_price_delay:
   format: ratio
   title: Price Delay
   subtitle: How much of the market's news the price takes up only in the weeks after
+
+# method pages whose result has other rows or columns than their function's;
+# the Pickands and Moment tail index is undefined for a thin tail, so the shape is drawn
+get_hill_estimator--pickands:
+  columns: [Pickands Shape (xi)]
+  levels: [0]
+  subtitle: Above 0 is a heavy tail, at or below 0 a thin one
+
+get_hill_estimator--moment:
+  columns: [Moment Shape (xi)]
+  levels: [0]
+  subtitle: Above 0 is a heavy tail, at or below 0 a thin one
+
+get_lyapunov_exponent--eckmann:
+  chart: bar
+  columns: null
+  sort: null
+  levels: [0]
+  subtitle: The spectrum of exponents, from the largest; a positive largest exponent is chaotic

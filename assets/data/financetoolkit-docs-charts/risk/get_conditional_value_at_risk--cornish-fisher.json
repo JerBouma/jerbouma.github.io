@@ -1,0 +1,1 @@
+{"charts":{"get_conditional_value_at_risk--cornish-fisher":{"title":"Cornish-Fisher CVaR","type":"hbar","x":["COP","CVX","Benchmark","XOM"],"series":[{"name":"CVaR","data":[-0.0689,-0.0519,-0.0495,-0.0409]}],"format":"percent"}}}

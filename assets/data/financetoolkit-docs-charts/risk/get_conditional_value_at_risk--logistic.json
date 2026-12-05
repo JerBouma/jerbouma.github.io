@@ -1,0 +1,1 @@
+{"charts":{"get_conditional_value_at_risk--logistic":{"title":"Logistic CVaR","type":"hbar","x":["COP","CVX","XOM","Benchmark"],"series":[{"name":"CVaR","data":[-0.0465,-0.033,-0.0316,-0.0262]}],"format":"percent"}}}

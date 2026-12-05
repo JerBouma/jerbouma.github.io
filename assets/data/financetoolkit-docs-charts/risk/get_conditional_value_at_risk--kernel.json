@@ -1,0 +1,1 @@
+{"charts":{"get_conditional_value_at_risk--kernel":{"title":"Kernel CVaR","type":"hbar","x":["COP","CVX","XOM","Benchmark"],"series":[{"name":"CVaR","data":[-0.0562,-0.0411,-0.0378,-0.0294]}],"format":"percent"}}}
