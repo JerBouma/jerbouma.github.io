@@ -66,22 +66,46 @@ def norm(text: str) -> list[str]:
     return [w for w in re.split(r"[^a-z0-9]+", text.lower().replace("-", "")) if w]
 
 
-def match(name: str, opts: list[tuple[str, str]]) -> str | None:
-    """The option whose code words all start a word of the block's name (studentt: Student-T)."""
+def phrase(text: str) -> str:
+    """A label or name for comparing: lower case, no "the", no possessive author."""
+    text = re.sub(r"\b[A-Z][\w-]*'s\b", "", text or "")
+    return " ".join(w for w in norm(text) if w != "the")
+
+
+def score(name: str, code: str, label: str) -> int:
+    """How well an option fits a block: its label names the block, its code words are in the name."""
+    points = 0
+    if label and phrase(label) == phrase(name):
+        points += 100
+    elif label and f" {phrase(name)} " in f" {phrase(label)} ":
+        points += 80
     words = norm(name)
-    best = None
+    parts = [p for p in re.split(r"[_-]", code) if p]
+    if all(any(w.startswith(p) or (p.startswith(w) and len(w) >= 4) for w in words) for p in parts):
+        points += 50 + 5 * len(parts)
+    return points
+
+
+def assign(names: list[str], opts: list[tuple[str, str]], default: str | None) -> dict[str, str]:
+    """Each block's option: best fits first, every option once; the default takes the first
+    block left over, and a last block left over takes the last option left over."""
+    labels = {}
     for code, label in opts:
-        parts = [p for p in re.split(r"[_-]", code) if p]
-        if all(any(w.startswith(p) or p.startswith(w) and len(w) >= 4 for w in words) for p in parts):
-            if best is None or len(code) > len(best):
-                best = code
-    if best:
-        return best
-    # else the label: every word of the name but the function's own word (VaR) in it
-    for code, label in opts:
-        if label and all(w in norm(label) for w in words[:-1] or words):
-            return code
-    return None
+        labels.setdefault(code, label)
+        if label and not labels[code]:
+            labels[code] = label
+    pairs = sorted(((score(n, c, l), -i, n, c) for i, n in enumerate(names) for c, l in labels.items()), reverse=True)
+    found: dict[str, str] = {}
+    for points, _, name, code in pairs:
+        if points and name not in found and code not in found.values():
+            found[name] = code
+    left = [n for n in names if n not in found]
+    if left and default and default not in found.values():
+        found[left.pop(0)] = default
+    rest = [c for c in labels if c not in found.values()]
+    if len(left) == 1 and len(rest) == 1:
+        found[left[0]] = rest[0]
+    return found
 
 
 def main(modules: list[str]) -> None:
@@ -104,8 +128,9 @@ def main(modules: list[str]) -> None:
                 print(f"{module}.{fn}: not in the sidebar, skipped")
                 continue
             added = []
+            codes = assign(names, opts, default)
             for name in names:
-                code = match(name, opts)
+                code = codes.get(name)
                 if code is None:
                     print(f"{module}.{fn}: no option for the block {name!r}")
                     continue

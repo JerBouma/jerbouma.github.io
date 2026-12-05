@@ -1242,6 +1242,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_new_highs_new_lows
       - title: Chaikin Money Flow (CMF)
         url: /projects/financetoolkit/docs/technicals#get_chaikin_money_flow
+      - title: "Twiggs Money Flow"
+        url: /projects/financetoolkit/docs/technicals#get_chaikin_money_flow--twiggs
       - title: Ease of Movement (EMV)
         url: /projects/financetoolkit/docs/technicals#get_ease_of_movement
       - title: Market Breadth
@@ -1252,6 +1254,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_price_volume_trend
       - title: "Negative and Positive Volume Index"
         url: /projects/financetoolkit/docs/technicals#get_volume_index
+      - title: "Positive Volume Index"
+        url: /projects/financetoolkit/docs/technicals#get_volume_index--positive
       - title: "Klinger Volume Oscillator (KVO)"
         url: /projects/financetoolkit/docs/technicals#get_klinger_volume_oscillator
       - title: "Market Facilitation Index (BW MFI)"
@@ -1292,6 +1296,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_relative_vigor_index
       - title: Force Index
         url: /projects/financetoolkit/docs/technicals#get_force_index
+      - title: "Cumulative Force Index"
+        url: /projects/financetoolkit/docs/technicals#get_force_index--cumulative
       - title: Ultimate Oscillator
         url: /projects/financetoolkit/docs/technicals#get_ultimate_oscillator
       - title: Detrended Price Oscillator
@@ -1304,16 +1310,32 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_ichimoku_cloud
       - title: Stochastic Oscillator
         url: /projects/financetoolkit/docs/technicals#get_stochastic_oscillator
+      - title: "Stochastic RSI"
+        url: /projects/financetoolkit/docs/technicals#get_stochastic_oscillator--rsi
       - title: Moving Average Convergence Divergence (MACD)
         url: /projects/financetoolkit/docs/technicals#get_moving_average_convergence_divergence
       - title: Relative Strength Index (RSI)
         url: /projects/financetoolkit/docs/technicals#get_relative_strength_index
+      - title: "ConnorsRSI"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--connors
+      - title: "Laguerre RSI"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--laguerre
+      - title: "Dynamic Momentum Index"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--dynamic
+      - title: "Intraday Momentum Index"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--intraday
+      - title: "Relative Momentum Index"
+        url: /projects/financetoolkit/docs/technicals#get_relative_strength_index--momentum
       - title: Balance of Power (BOP)
         url: /projects/financetoolkit/docs/technicals#get_balance_of_power
       - title: Awesome Oscillator (AO)
         url: /projects/financetoolkit/docs/technicals#get_awesome_oscillator
+      - title: "Accelerator/Decelerator Oscillator"
+        url: /projects/financetoolkit/docs/technicals#get_awesome_oscillator--accelerator
       - title: Rate of Change (ROC)
         url: /projects/financetoolkit/docs/technicals#get_rate_of_change
+      - title: "Momentum"
+        url: /projects/financetoolkit/docs/technicals#get_rate_of_change--absolute
       - title: Know Sure Thing (KST)
         url: /projects/financetoolkit/docs/technicals#get_know_sure_thing
       - title: Elder Ray Index
@@ -1338,6 +1360,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_qstick
       - title: "Efficiency Ratio (ER)"
         url: /projects/financetoolkit/docs/technicals#get_efficiency_ratio
+      - title: "Polarized Fractal Efficiency"
+        url: /projects/financetoolkit/docs/technicals#get_efficiency_ratio--polarized-fractal
       - title: "Vertical Horizontal Filter (VHF)"
         url: /projects/financetoolkit/docs/technicals#get_vertical_horizontal_filter
       - title: "Fisher Transform"
@@ -1400,6 +1424,48 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#collect_overlap_indicators
       - title: Moving Average
         url: /projects/financetoolkit/docs/technicals#get_moving_average
+      - title: "Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--exponential
+      - title: "Double Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--double-exponential
+      - title: "Triple Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--triple-exponential
+      - title: "Zero Lag Exponential Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--zero-lag
+      - title: "Triangular Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--triangular
+      - title: "Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--weighted
+      - title: "Hull Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--hull
+      - title: "Sine Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--sine
+      - title: "Fibonacci Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--fibonacci
+      - title: "Pascal Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--pascal
+      - title: "Kaufman Adaptive Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--kaufman-adaptive
+      - title: "Tillson T3 Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--t3
+      - title: "Arnaud Legoux Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--arnaud-legoux
+      - title: "Volume Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--volume-weighted
+      - title: "McGinley Dynamic"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--mcginley
+      - title: "Variable Index Dynamic Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--variable-index-dynamic
+      - title: "Fractal Adaptive Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--fractal-adaptive
+      - title: "Holt-Winters Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--holt-winters
+      - title: "Elastic Volume Weighted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--elastic-volume-weighted
+      - title: "Volume Adjusted Moving Average"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--volume-adjusted
+      - title: "Hilbert Transform Instantaneous Trendline"
+        url: /projects/financetoolkit/docs/technicals#get_moving_average--hilbert-trendline
       - title: Triple Exponential Moving Average (TRIX)
         url: /projects/financetoolkit/docs/technicals#get_trix
       - title: Volume Weighted Average Price (VWAP)
@@ -1408,14 +1474,30 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_parabolic_sar
       - title: Pivot Points
         url: /projects/financetoolkit/docs/technicals#get_pivot_points
+      - title: "Fibonacci Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--fibonacci
+      - title: "Camarilla Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--camarilla
+      - title: "Woodie Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--woodie
+      - title: "DeMark Pivot Points"
+        url: /projects/financetoolkit/docs/technicals#get_pivot_points--demark
       - title: Support/Resistance Levels
         url: /projects/financetoolkit/docs/technicals#get_support_resistance_levels
       - title: Fibonacci Retracement Levels
         url: /projects/financetoolkit/docs/technicals#get_fibonacci_retracement_levels
       - title: "Price Transform"
         url: /projects/financetoolkit/docs/technicals#get_price_transform
+      - title: "Average Price"
+        url: /projects/financetoolkit/docs/technicals#get_price_transform--average
+      - title: "Median Price"
+        url: /projects/financetoolkit/docs/technicals#get_price_transform--median
+      - title: "Weighted Close Price"
+        url: /projects/financetoolkit/docs/technicals#get_price_transform--weighted-close
       - title: "Midpoint"
         url: /projects/financetoolkit/docs/technicals#get_midpoint
+      - title: "Midpoint Price"
+        url: /projects/financetoolkit/docs/technicals#get_midpoint--high-low
       - title: "Holt-Winters Channel"
         url: /projects/financetoolkit/docs/technicals#get_holt_winters_channel
       - title: "Gann HiLo Activator"
@@ -1436,6 +1518,10 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_average_true_range
       - title: Keltner Channels
         url: /projects/financetoolkit/docs/technicals#get_keltner_channels
+      - title: "Original Keltner Channels"
+        url: /projects/financetoolkit/docs/technicals#get_keltner_channels--original
+      - title: "Aberration Bands"
+        url: /projects/financetoolkit/docs/technicals#get_keltner_channels--aberration
       - title: Bollinger Bands
         url: /projects/financetoolkit/docs/technicals#get_bollinger_bands
       - title: Price Bands
@@ -1448,12 +1534,18 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_volatility_cone
       - title: Supertrend
         url: /projects/financetoolkit/docs/technicals#get_supertrend
+      - title: "Profit Maximizer"
+        url: /projects/financetoolkit/docs/technicals#get_supertrend--profit-maximizer
+      - title: "ATR Trailing Stop"
+        url: /projects/financetoolkit/docs/technicals#get_supertrend--atr-trailing-stop
       - title: "Bollinger %B and BandWidth"
         url: /projects/financetoolkit/docs/technicals#get_bollinger_percent_b_and_bandwidth
       - title: Mass Index
         url: /projects/financetoolkit/docs/technicals#get_mass_index
       - title: Chandelier Exit
         url: /projects/financetoolkit/docs/technicals#get_chandelier_exit
+      - title: "SafeZone"
+        url: /projects/financetoolkit/docs/technicals#get_chandelier_exit--safezone
       - title: "Chaikin Volatility"
         url: /projects/financetoolkit/docs/technicals#get_chaikin_volatility
       - title: "Relative Volatility Index (RVI)"
@@ -1486,12 +1578,26 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_hilbert_phasor_components
       - title: "Hilbert Transform Sine Wave (HT_SINE)"
         url: /projects/financetoolkit/docs/technicals#get_hilbert_sine_wave
+      - title: "MESA Sine Wave"
+        url: /projects/financetoolkit/docs/technicals#get_hilbert_sine_wave--mesa
       - title: "Hilbert Transform Trend vs Cycle Mode (HT_TRENDMODE)"
         url: /projects/financetoolkit/docs/technicals#get_hilbert_trend_mode
       - title: "MESA Adaptive Moving Average (MAMA)"
         url: /projects/financetoolkit/docs/technicals#get_mesa_adaptive_moving_average
       - title: "Swiss Army Knife Filter"
         url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter
+      - title: "High-Pass Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--high-pass
+      - title: "Two-Pole High-Pass Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--two-pole-high-pass
+      - title: "Butterworth Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--butterworth
+      - title: "Gaussian Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--gaussian
+      - title: "Decycler"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--decycler
+      - title: "Roofing Filter"
+        url: /projects/financetoolkit/docs/technicals#get_swiss_army_knife_filter--roofing
       - title: "Even Better Sinewave"
         url: /projects/financetoolkit/docs/technicals#get_even_better_sinewave
       - title: "Detrended Synthetic Price"
@@ -1500,6 +1606,8 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#get_center_of_gravity_oscillator
       - title: "Reflex Oscillator"
         url: /projects/financetoolkit/docs/technicals#get_reflex_oscillator
+      - title: "Trendflex"
+        url: /projects/financetoolkit/docs/technicals#get_reflex_oscillator--trendflex
       - title: "Cyber Cycle"
         url: /projects/financetoolkit/docs/technicals#get_cyber_cycle
   - title: Seasonality

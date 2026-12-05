@@ -906,25 +906,31 @@ Which returns:
 ## get_chaikin_money_flow
 Calculate the Chaikin Money Flow (CMF) or Colin Twiggs' Money Flow (TMF): the share of volume over a window that came with closes near the highs rather than the lows, a measure of buying versus selling pressure.
 
-The Chaikin Money Flow sums the same Money Flow Volume used by the Accumulation/ Distribution Line over a rolling window and normalizes it by the window's total volume, turning the running (unbounded) Accumulation/Distribution Line into a bounded oscillator. Sustained readings above zero indicate buying pressure (accumulation) is dominating over the window, while sustained readings below zero indicate selling pressure (distribution).
+The Chaikin Money Flow (CMF) measures buying and selling pressure as the share of the volume over a window that came with closes near the high of the period rather than near the low. Marc Chaikin built it from the money flow volume of his Accumulation/Distribution Line: where that line adds the money flow volume up from the start of the data, so its level has no meaning of its own, the Chaikin Money Flow sums it over a fixed window and divides by the volume of that window, which turns it into a bounded oscillator between -1 and 1.
 
-Twiggs Money Flow refines the Chaikin Money Flow. It places the close within the true range (which includes a gap from the previous close) instead of the high-low range, so a gap does not show up as a close at the top or bottom of a narrow range, and it smooths the money flow volume and the volume with Wilder's moving average instead of summing them over a window, so a large volume does not distort the result when it leaves the window. Twiggs used crossings of zero and divergences from price as signals.
-
-The Chaikin Money Flow (CMF) and the Twiggs Money Flow (TMF) each have their own Money Flow Volume; the TMF uses Wilder's moving average (Wilder MA).
-
-The formula is as follows:
+The formula for the Chaikin Money Flow starts from the money flow multiplier, where the close lies within the high-low range of the period, from 1 at the high to -1 at the low:
 
 $$
 \text{Money Flow Multiplier} = \frac{(\text{Close} - \text{Low}) - (\text{High} - \text{Close})}{\text{High} - \text{Low}}
 $$
 
+The money flow volume weights the volume of the period with that multiplier, so a close near the high counts the volume as buying and a close near the low as selling:
+
 $$
 \text{Money Flow Volume} = \text{Money Flow Multiplier} \cdot \text{Volume}
 $$
 
+The CMF is the sum of the money flow volume over the last n periods as a share of the volume over the same periods:
+
 $$
-\text{CMF} = \frac{\text{Sum}(\text{Money Flow Volume}, \texttt{window})}{\text{Sum}(\text{Volume}, \texttt{window})}
+\text{CMF} = \frac{\text{Sum}(\text{Money Flow Volume}, n)}{\text{Sum}(\text{Volume}, n)}
 $$
+
+The common setting is $$n = 20$$ or 21 periods. Sustained readings above zero show buying pressure, accumulation, dominating over the window, and sustained readings below zero selling pressure, distribution. Crossings of zero and divergences from the price are the common signals. The multiplier only looks at the range of each period, so a gap between the previous close and the open does not count: a stock that gaps up and closes near its low counts as selling.
+
+The Twiggs Money Flow (TMF) is a refinement of the Chaikin Money Flow by Colin Twiggs. It places the close within the true range, which includes a gap from the previous close, instead of within the high-low range, so a gap does not show up as a close at the top or bottom of a narrow range. And it smooths the money flow volume and the volume with Wilder's moving average instead of summing them over a window, so a period of large volume does not make the indicator jump when it leaves the window.
+
+The formula for the Twiggs Money Flow starts from the true high and the true low, the high and the low of the period extended to the previous close when the price gapped:
 
 $$
 \text{True High} = \max\left(\text{High}, \text{Close}_{t-1}\right)
@@ -934,20 +940,30 @@ $$
 \text{True Low} = \min\left(\text{Low}, \text{Close}_{t-1}\right)
 $$
 
+The money flow volume weights the volume with the position of the close within that true range, from 1 at the true high to -1 at the true low:
+
 $$
 \text{Twiggs Money Flow Volume} = \frac{\text{Volume} \cdot ((\text{Close} - \text{True Low}) - (\text{True High} - \text{Close}))}{\text{True High} - \text{True Low}}
 $$
 
+The TMF divides Wilder's moving average of that money flow volume over the last n periods by that of the volume, Wilder's moving average being an exponential moving average with a smoothing factor of 1 / n:
+
 $$
-\text{TMF} = \frac{\text{Wilder MA}(\text{Twiggs Money Flow Volume}, \texttt{window})}{\text{Wilder MA}(\text{Volume}, \texttt{window})}
+\text{TMF} = \frac{\text{Wilder MA}(\text{Twiggs Money Flow Volume}, n)}{\text{Wilder MA}(\text{Volume}, n)}
 $$
 
-**Also known as:** CMF, Chaikin Money Flow, TMF, Twiggs Money Flow.
+Twiggs uses $$n = 21$$. Like the Chaikin Money Flow, it runs between -1 and 1, above zero when buying pressure dominates and below zero when selling pressure does. Twiggs used crossings of zero and divergences from the price as signals.
+
+**Also known as:**
+
+- Chaikin Money Flow: CMF
+- Twiggs Money Flow: TMF, Colin Twiggs' Money Flow
 
 **References:**
 
-- paper | Twiggs, C. (2003). "Twiggs Money Flow." Incredible Charts ([https://www.incrediblecharts.com/indicators/twiggs_money_flow.php](https://www.incrediblecharts.com/indicators/twiggs_money_flow.php){:target="_blank"}).
-- library | Referenced against TA-Lib's [CMF](https://ta-lib.org/functions/cmf.html){:target="_blank"}
+- paper | Chaikin Money Flow: Murphy, J.J. (1999). "Technical Analysis of the Financial Markets." New York Institute of Finance.
+- paper | Twiggs Money Flow: Twiggs, C. (2003). "Twiggs Money Flow." Incredible Charts ([https://www.incrediblecharts.com/indicators/twiggs_money_flow.php](https://www.incrediblecharts.com/indicators/twiggs_money_flow.php){:target="_blank"}).
+- library | Referenced against TA-Lib's [CMF](https://ta-lib.org/functions/cmf.html){:target="_blank"} (Chaikin Money Flow)
 
 **Args:**
 
@@ -991,6 +1007,7 @@ between -1 and 1.
 
 - The method retrieves historical data based on the specified `period` and calculates
 the Chaikin Money Flow for each asset in the Toolkit instance.
+- n is `window`; method="twiggs" gives the Twiggs Money Flow.
 - There is no formal journal citation for the Chaikin Money Flow; the standard
 textbook treatment is Murphy, J.J. (1999). "Technical Analysis of the Financial
 Markets." New York Institute of Finance.
@@ -1138,11 +1155,9 @@ Calculate the Negative or the Positive Volume Index (NVI or PVI), which separate
 
 It is a running total of the price changes on the periods volume falls (NVI) or rises (PVI).
 
-The Negative Volume Index is a cumulative index that only updates on days where volume decreases from the prior period, compounding that day's percentage price change onto the running index; on days where volume increases (or stays flat), the index is carried forward unchanged. The premise, per Fosback, is that "smart money" tends to be active on low-volume (quiet) days, so tracking price behaviour specifically on those days isolates informed trading from the noise of high-volume, crowd-driven days. The Positive Volume Index mirrors it: it only updates on days where volume increases from the prior period, and is carried forward unchanged on days where volume decreases (or stays flat). Per Fosback, it isolates price behaviour on high-volume (crowd-driven) days, which is traditionally read as tracking less-informed, sentiment-driven trading.
+The Negative Volume Index (NVI) is a running index of the price that only moves on periods when the volume falls. It rests on the premise that informed investors, the smart money, trade on quiet days while the crowd trades on busy ones, so the price changes on days of lower volume show what informed investors do. Paul Dysart first tracked the market on days of falling volume, and Norman Fosback developed the index into its common form, which compounds the price change of each quiet period onto the index and keeps the index unchanged on all other periods.
 
-The Negative Volume Index (NVI) moves with the close only on periods of lower volume and the Positive Volume Index (PVI) only on periods of higher volume; otherwise each keeps its value of the period before.
-
-The formula is as follows:
+The formula for the Negative Volume Index compounds the return of the close onto the index of the period before when the volume fell, and keeps the index unchanged when the volume rose or stayed the same:
 
 $$
 \text{NVI} = \text{NVI}_{t-1} \cdot \left(1 + \left(\frac{\text{Close}}{\text{Close}_{t-1}} - 1\right)\right) \quad \text{if } \text{Volume} < \text{Volume}_{t-1}
@@ -1152,6 +1167,12 @@ $$
 \text{NVI} = \text{NVI}_{t-1} \quad \text{if } \text{Volume} \geq \text{Volume}_{t-1}
 $$
 
+The index starts at a base value, commonly 1,000, so only its direction and its level against its own history carry meaning. Fosback compared the NVI with its one-year moving average: an NVI above that average marks a bull market with high probability, which makes it a slow trend indicator for the broad market rather than a trading signal for a single stock.
+
+The Positive Volume Index (PVI) mirrors the Negative Volume Index: a running index of the price that only moves on periods when the volume rises. On the same premise, that informed investors trade on quiet days and the crowd on busy ones, it follows the price changes on the busy days, when trading is driven by the crowd and its sentiment. Like the Negative Volume Index, it goes back to Paul Dysart and was developed into its common form by Norman Fosback.
+
+The formula for the Positive Volume Index compounds the return of the close onto the index of the period before when the volume rose, and keeps the index unchanged when the volume fell or stayed the same:
+
 $$
 \text{PVI} = \text{PVI}_{t-1} \cdot \left(1 + \left(\frac{\text{Close}}{\text{Close}_{t-1}} - 1\right)\right) \quad \text{if } \text{Volume} > \text{Volume}_{t-1}
 $$
@@ -1160,13 +1181,18 @@ $$
 \text{PVI} = \text{PVI}_{t-1} \quad \text{if } \text{Volume} \leq \text{Volume}_{t-1}
 $$
 
-**Also known as:** NVI, Negative Volume Index, PVI, Positive Volume Index, volume index.
+The index starts at a base value, commonly 1,000, so only its direction and its level against its own history carry meaning. A PVI that rises shows that prices rise when the crowd is active; compared with the Negative Volume Index, it shows whether the moves of the market come from the busy days or the quiet ones. Like the NVI, it is read against its own long moving average.
+
+**Also known as:**
+
+- NVI: Negative Volume Index, volume index
+- PVI: Positive Volume Index
 
 **References:**
 
-- paper | Fosback, N.G. (1976). "Stock Market Logic: A Sophisticated Approach to Profits on Wall Street." The Institute for Econometric Research.
-- library | Referenced against TA-Lib's [NVI](https://ta-lib.org/functions/nvi.html){:target="_blank"}
-- library | Referenced against TA-Lib's [PVI](https://ta-lib.org/functions/pvi.html){:target="_blank"}
+- paper | NVI, PVI: Fosback, N.G. (1976). "Stock Market Logic: A Sophisticated Approach to Profits on Wall Street." The Institute for Econometric Research.
+- library | Referenced against TA-Lib's [NVI](https://ta-lib.org/functions/nvi.html){:target="_blank"} (NVI)
+- library | Referenced against TA-Lib's [PVI](https://ta-lib.org/functions/pvi.html){:target="_blank"} (PVI)
 
 **Args:**
 
@@ -1207,6 +1233,7 @@ pd.Series or pd.DataFrame: Negative (or Positive) Volume Index values.
 
 - The method retrieves historical data based on the specified `period` and calculates
 the volume index for each asset in the Toolkit instance.
+- The base value is `start_value`; method="positive" gives the Positive Volume Index.
 - With the default `start_value` of 1,000, the Negative Volume Index agrees with TA-Lib's NVI
 and the Positive Volume Index with TA-Lib's PVI.
 - When growth is requested, the method calculates the growth of the volume index over
@@ -1761,25 +1788,25 @@ Which returns:
 ## get_relative_volume
 Calculate the Relative Volume (RVOL) or the volume z-score: the volume of a period against its average over a window, as a ratio or in standard deviations, which shows how unusually busy the period is.
 
-Relative Volume compares a period's volume with the average volume of the periods before it. A value of 2 means twice the usual volume: a breakout or a gap on high relative volume carries more conviction than one on thin trading, and traders use it to screen for stocks "in play".
+The Relative Volume (RVOL) compares the volume of a period with the average volume of the periods before it. Volume on its own says little, since a busy day for one stock is a quiet day for another; as a ratio to its own average it shows whether a period is unusually busy for that stock. A breakout or a gap on high relative volume carries more conviction than one on thin trading, because many traders took part in it, and traders use it to screen for stocks in play.
 
-The average covers the `window` periods before the current one.
-
-The formula is as follows:
+The formula for the Relative Volume divides the volume of the period by the simple moving average of the volume over the n periods before it, so a spike does not raise its own benchmark:
 
 $$
-\text{RVOL} = \frac{\text{Volume}}{\text{SMA}(\text{Volume}_{t-1}, \texttt{window})}
+\text{RVOL} = \frac{\text{Volume}}{\text{SMA}(\text{Volume}_{t-1}, n)}
 $$
 
-The average covers the `window` periods before the current one, so a spike does not raise its own benchmark. As a ratio it can be compared across tickers whatever the number of shares they trade.
+A value of 1 means a period of usual volume and a value of 2 twice the usual volume. As a ratio it can be compared across assets whatever the number of shares they trade.
 
-The volume z-score measures the same in units of the volume's own variability: how many standard deviations the volume lies above or below the average of the periods before it. Charting platforms colour it into a heat map (the Volume Heat Map): below -0.5 extremely cold, up to 1 cold, up to 2.5 medium, up to 4 hot and above 4 extremely hot. Its average and standard deviation also cover the `window` periods before the current one.
+The volume z-score measures the same in units of the volume's own variability: how many standard deviations the volume lies above or below the average of the n periods before it. A ratio of 2 is a large spike for a stock whose volume barely changes and an ordinary day for one whose volume swings widely, and the z-score takes that into account.
 
-The formula for the volume z-score is as follows:
+The formula for the volume z-score divides the gap between the volume and the average of the n periods before it by the standard deviation of the volume over those periods:
 
 $$
-Z = \frac{\text{Volume} - \text{SMA}(\text{Volume}_{t-1}, \texttt{window})}{\text{StdDev}(\text{Volume}_{t-1}, \texttt{window})}
+Z = \frac{\text{Volume} - \text{SMA}(\text{Volume}_{t-1}, n)}{\text{StdDev}(\text{Volume}_{t-1}, n)}
 $$
+
+Charting platforms colour the z-score into a heat map, the Volume Heat Map: below -0.5 extremely cold, up to 1 cold, up to 2.5 medium, up to 4 hot and above 4 extremely hot.
 
 **Also known as:** RVOL, Relative Volume, volume ratio, volume heat map, heatmap volume, VHM, volume z-score.
 
@@ -1826,6 +1853,7 @@ pd.Series or pd.DataFrame: Relative Volume values, as a ratio (1 is the average 
 
 - The method retrieves the volumes of the specified `period` and calculates the Relative Volume for
 each asset in the Toolkit instance.
+- n is `window`; method="z_score" gives the volume z-score.
 - It agrees with TA-Lib's RVOL. A ticker without volume, such as an index or a currency pair, has no
 Relative Volume (NaN).
 - The volume z-score takes the sample standard deviation (ddof=1) of the same earlier periods as the
@@ -3390,15 +3418,17 @@ Which returns:
 ## get_hilbert_sine_wave
 Calculate the Hilbert Transform SineWave (HT_SINE), or the MESA Sine Wave over a fixed window: the sine of the phase of the prices' main cycle and its lead, whose crossings mark the turning points of the cycle.
 
-The sine wave is the sine of the dominant cycle phase and the lead sine the sine of the phase advanced by 45 degrees. While the price cycles, the two lines cross shortly before the turning points of the cycle: the sine crossing above the lead sine marks a low, crossing below a high. While the price trends, the phase barely moves and the two lines run apart without crossing. The MESA Sine Wave is Ehlers' sinewave indicator over a fixed window: the phase of the price within a cycle of that window, measured with a discrete Fourier transform, where the Hilbert Transform SineWave measures the window as the dominant cycle.
+A sine wave indicator measures where the price stands within its cycle, its phase, and plots the sine of that phase together with a lead sine, the sine of the phase advanced by 45 degrees. John Ehlers developed it to time the turns of a cycle without the lag of an oscillator: while the price cycles, the two lines cross shortly before the turning points of the cycle, the sine crossing above the lead sine at a low and below it at a high. While the price trends, the phase barely moves and the two lines run apart without crossing, which tells a cycle from a trend.
 
-Angles are in degrees. For the Hilbert Transform SineWave, the Raw Period keeps the value of the period before while Im or Re is zero, N is the Dominant Cycle Period rounded to the nearest whole period, and when Imag is zero the Angle is the Angle of the period before plus 90 * sign(Real); the Dominant Cycle Phase is reduced by 360 when it is above 315.
+The Hilbert Transform SineWave (HT_SINE) of John Ehlers (2001) measures the phase over the dominant cycle period, which it measures from the price itself with the Hilbert transform, so the window follows the cycle as it lengthens or shortens. Angles are in degrees.
 
-The formula for the Hilbert Transform SineWave is as follows:
+The formula for the Hilbert Transform SineWave first smooths the price with a four-period weighted moving average:
 
 $$
 \text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
+
+It splits the smoothed price into an in-phase component $$I_{1}$$ and a quadrature component $$Q_{1}$$, a quarter cycle apart, with the Hilbert transform H, whose bandwidth follows the Period of the period before:
 
 $$
 \text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x_{t-2} - 0.5769 \cdot x_{t-4} - 0.0962 \cdot x_{t-6}) \cdot (0.075 \cdot \text{Period}_{t-1} + 0.54)
@@ -3416,6 +3446,8 @@ $$
 I_{1} = \text{Detrender}_{t-3}
 $$
 
+It advances both by a quarter cycle and smooths them against noise:
+
 $$
 I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2,t-1}
 $$
@@ -3423,6 +3455,8 @@ $$
 $$
 Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2,t-1}
 $$
+
+The homodyne discriminator multiplies each by the value of the period before, which measures how far the phase turned in one period:
 
 $$
 \text{Re} = 0.2 \cdot (I_{2} \cdot I_{2,t-1} + Q_{2} \cdot Q_{2,t-1}) + 0.8 \cdot \text{Re}_{t-1}
@@ -3432,12 +3466,14 @@ $$
 \text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2,t-1} - Q_{2} \cdot I_{2,t-1}) + 0.8 \cdot \text{Im}_{t-1}
 $$
 
+A full cycle of 360 degrees divided by that turn is the period, which is limited to between 0.67 and 1.5 times the period before and to between 6 and 50 periods, then smoothed twice into the Dominant Cycle Period:
+
 $$
 \text{Raw Period} = \frac{360}{\arctan\left(\frac{\text{Im}}{\text{Re}}\right)}
 $$
 
 $$
-\text{Limited Period} = \min\left(\max\left(\text{Raw Period}, 0.67 \cdot \text{Period}_{t-1}\right), 1.5 \cdot \text{Period}_{t-1}\right)
+\text{Limited Period} = \max\left(\min\left(\text{Raw Period}, 1.5 \cdot \text{Period}_{t-1}\right), 0.67 \cdot \text{Period}_{t-1}\right)
 $$
 
 $$
@@ -3451,6 +3487,8 @@ $$
 $$
 \text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}_{t-1}
 $$
+
+Over that period, rounded to the nearest whole number of periods N, a discrete Fourier transform of the smoothed price gives a real and an imaginary part, whose angle is the phase within the cycle:
 
 $$
 N = \left\lfloor \text{Dominant Cycle Period} + 0.5\right\rfloor
@@ -3468,6 +3506,8 @@ $$
 \text{Angle} = \arctan\left(\frac{\text{Real}}{\text{Imag}}\right)
 $$
 
+The Dominant Cycle Phase turns that angle a quarter cycle, corrects it for the lag of the smoothing and places it in the right half of the circle:
+
 $$
 \text{Dominant Cycle Phase} = \text{Angle} + 90 + \frac{360}{\text{Dominant Cycle Period}} \quad \text{if } \text{Imag} \geq 0
 $$
@@ -3475,6 +3515,8 @@ $$
 $$
 \text{Dominant Cycle Phase} = \text{Angle} + 270 + \frac{360}{\text{Dominant Cycle Period}} \quad \text{if } \text{Imag} < 0
 $$
+
+The sine and the lead sine are the sines of that phase and of the phase 45 degrees ahead:
 
 $$
 \text{Sine} = \sin\left(\text{Dominant Cycle Phase}\right)
@@ -3484,15 +3526,21 @@ $$
 \text{Lead Sine} = \sin\left(\text{Dominant Cycle Phase} + 45\right)
 $$
 
-The formula for the MESA Sine Wave is as follows:
+Where Price is the close and x(t-k) the value of x k periods ago. Both lines run between -1 and 1. The sine crossing above the lead sine marks a cycle low and crossing below it a cycle high, a little before the turn; when the lines run apart without crossing, the market trends and the crossings give no signal (Ehlers, 2001).
+
+The MESA Sine Wave (MSW), from Ehlers' MESA work (1992), measures the phase over a fixed window of n periods instead of the measured dominant cycle, without smoothing the price: it suits a market whose cycle length is known. Angles are in degrees.
+
+The formula for the MESA Sine Wave first takes a discrete Fourier transform of the price over the last n periods, which gives a real and an imaginary part:
 
 $$
-\text{Real} = \sum_{i=0}^{\texttt{window} - 1} \sin\left(\frac{360 \cdot i}{\texttt{window}}\right) \cdot \text{Price}_{t-i}
+\text{Real} = \sum_{i=0}^{n - 1} \sin\left(\frac{360 \cdot i}{n}\right) \cdot \text{Price}_{t-i}
 $$
 
 $$
-\text{Imaginary} = \sum_{i=0}^{\texttt{window} - 1} \cos\left(\frac{360 \cdot i}{\texttt{window}}\right) \cdot \text{Price}_{t-i}
+\text{Imaginary} = \sum_{i=0}^{n - 1} \cos\left(\frac{360 \cdot i}{n}\right) \cdot \text{Price}_{t-i}
 $$
+
+Their angle is the phase within the cycle, a quarter cycle in the direction of the real part when the imaginary part is almost zero:
 
 $$
 \text{Angle} = \arctan\left(\frac{\text{Real}}{\text{Imaginary}}\right) \quad \text{if } \left\lvert \text{Imaginary}\right\rvert > 0.001
@@ -3502,6 +3550,8 @@ $$
 \text{Angle} = 90 \cdot \operatorname{sign}\left(\text{Real}\right) \quad \text{if } \left\lvert \text{Imaginary}\right\rvert \leq 0.001
 $$
 
+The Phase turns that angle a quarter cycle and places it in the right half of the circle:
+
 $$
 \text{Phase} = \text{Angle} + 90 \quad \text{if } \text{Imaginary} \geq 0
 $$
@@ -3509,6 +3559,8 @@ $$
 $$
 \text{Phase} = \text{Angle} + 270 \quad \text{if } \text{Imaginary} < 0
 $$
+
+The sine and the lead sine are the sines of that phase and of the phase 45 degrees ahead:
 
 $$
 \text{Sine} = \sin\left(\text{Phase}\right)
@@ -3518,16 +3570,21 @@ $$
 \text{Lead Sine} = \sin\left(\text{Phase} + 45\right)
 $$
 
-**Also known as:** HT_SINE, Hilbert Transform SineWave, sine wave, lead sine, MSW, MESA Sine Wave, MESA sinewave.
+Where Price(t-i) is the median price or the close i periods ago. It is read like the Hilbert Transform SineWave: the sine crossing above the lead sine marks a cycle low and crossing below it a cycle high. With a window that does not match the cycle of the market, the crossings come early or late, and in a trend they give false signals.
+
+**Also known as:**
+
+- Hilbert Transform SineWave: HT_SINE, sine wave, sinewave indicator, lead sine
+- MESA Sine Wave: MSW, MESA sinewave
 
 **References:**
 
-- paper | Ehlers, J.F. (2001). "Rocket Science for Traders: Digital Signal Processing Applications." John Wiley & Sons.
-- paper | Ehlers, J.F. (1992). "MESA and Trading Market Cycles." John Wiley & Sons.
-- library | Referenced against TA-Lib's [HT_SINE](https://ta-lib.org/functions/ht_sine.html){:target="_blank"}
+- paper | Hilbert Transform SineWave: Ehlers, J.F. (2001). "Rocket Science for Traders: Digital Signal Processing Applications." John Wiley & Sons.
+- paper | MESA Sine Wave: Ehlers, J.F. (1992). "MESA and Trading Market Cycles." John Wiley & Sons.
+- library | Referenced against TA-Lib's [HT_SINE](https://ta-lib.org/functions/ht_sine.html){:target="_blank"} (Hilbert Transform SineWave)
 - library | Referenced against Tulip Indicators' [msw](https://tulipindicators.org/msw){:target="_blank"} (MESA Sine Wave)
 - library | Referenced against pandas-ta-classic's [msw](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/cycles/msw.py#L14){:target="_blank"} (MESA Sine Wave)
-- library | Shares similar logic as pandas-ta-classic's [ht_sine](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/cycles/ht_sine.py#L14){:target="_blank"}
+- library | Shares similar logic as pandas-ta-classic's [ht_sine](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/cycles/ht_sine.py#L14){:target="_blank"} (Hilbert Transform SineWave)
 
 **Args:**
 
@@ -3575,6 +3632,10 @@ the sine wave for each asset in the Toolkit instance.
 - Equals TA-Lib's HT_SINE and pandas-ta-classic's ht_sine.
 - The recursion starts from zero on the 37th period of each ticker's own history, as in TA-Lib,
 and the first 63 periods (TA-Lib's lookback) are NaN.
+- The Raw Period keeps the value of the period before while Im or Re is zero; when Imag is zero the Angle is
+the Angle of the period before plus 90 * sign(Real), and the Dominant Cycle Phase is reduced by 360 when it
+is above 315. The Hilbert Transform SineWave filters the close of `close_column`; `median_price` and
+`window` only serve the MESA Sine Wave.
 - MESA Sine Wave: equals pandas-ta-classic's msw on the close (not the median price), and Tulip
 Indicators' msw to 1e-4, as Tulip takes 3.1415926 for $$\pi$$. Both start one period later, on the
 period after the first full window. Without an imaginary part the phase is 90 degrees times
@@ -3832,123 +3893,179 @@ Which returns:
 ## get_swiss_army_knife_filter
 Calculate Ehlers' Swiss Army Knife filter, decycler or roofing filter: filters that remove the trend (high-pass), the noise (low-pass, decycler) or both (band-pass, roofing filter) from the prices.
 
-The Swiss Army Knife indicator of Ehlers (2006) is one second-order recursive filter whose coefficients select its response. The high-pass filters remove the trend and keep the cycles shorter than the window, the two-pole one with a steeper cut than the one-pole one. The band-pass filter keeps only the cycles around the window, which shows how strongly that cycle is present and where it turns. The Butterworth and Gaussian filters are low-pass filters that smooth away the cycles shorter than the window with little lag.
+A filter in the sense of digital signal processing separates the movements of the price by their length: a high-pass filter keeps the short cycles and removes the trend, a low-pass filter keeps the trend and removes the short cycles (the noise), and a band-pass filter keeps only the cycles around one length. John Ehlers' Swiss Army Knife indicator (2006) writes them all as one second-order recursive filter, a weighted sum of the latest prices and the filter's own last two values, whose coefficients select its response; his decycler and roofing filter (2013) combine such filters. Each takes a cutoff period n: the cycle length that separates what the filter keeps from what it removes. Unlike a moving average, these filters remove what they are designed to remove with little lag, which is why Ehlers builds his cycle indicators on them.
 
-Ehlers' decycler (2013) is the price minus the one-pole high-pass filter: the trend that is left when the cycles shorter than the window are taken out, with almost no lag. His roofing filter (2013) is a two-pole high-pass filter followed by a SuperSmoother, which keeps only the cycles between `smooth_window` and `window` and is the input of most of his later cycle indicators.
+The Band-Pass Filter keeps only the cycles around a centre period n and removes both the trend and the shorter cycles, so it shows how strongly that cycle is present and where it turns. Angles are in degrees.
 
-Angles are in degrees. The filter starts with $$b_{0} = 1$$ and every other coefficient 0, and each Type of filter sets the coefficients below: the one-pole high-pass filter (High Pass) with Alpha_1, the two-pole high-pass filter (Two Pole High Pass), the Butterworth and the Gaussian low-pass filters with Alpha_2. The decycler is the price minus the one-pole high-pass filter. The roofing filter is the two-pole high-pass filter with Alpha_R in place of Alpha_2, smoothed by the two-pole SuperSmoother of Smoothing Window.
-
-The formula is as follows:
+The formula for the Band-Pass Filter first sets its coefficients from the centre period n and the half bandwidth delta, the fraction of the centre frequency on either side that the filter passes:
 
 $$
-\text{Filter} = c_{0} \cdot (b_{0} \cdot \text{Price} + b_{1} \cdot \text{Price}_{t-1} + b_{2} \cdot \text{Price}_{t-2}) + a_{1} \cdot \text{Filter}_{t-1} + a_{2} \cdot \text{Filter}_{t-2}
+\beta = \cos\left(\frac{360}{n}\right)
 $$
 
 $$
-\text{Alpha}_{1} = \frac{\cos\left(\frac{360}{\text{Window}}\right) + \sin\left(\frac{360}{\text{Window}}\right) - 1}{\cos\left(\frac{360}{\text{Window}}\right)}
+\gamma = \frac{1}{\cos\left(\frac{720 \cdot \delta}{n}\right)}
 $$
 
 $$
-\text{Beta}_{2} = 2.415 \cdot \left(1 - \cos\left(\frac{360}{\text{Window}}\right)\right)
+\alpha = \gamma - \sqrt{\gamma^{2} - 1}
+$$
+
+The filter then takes the change of the price over two periods and adds its own last two values:
+
+$$
+\text{Band Pass} = \frac{1 - \alpha}{2} \cdot (\text{Price} - \text{Price}_{t-2}) + \beta \cdot (1 + \alpha) \cdot \text{Band Pass}_{t-1} - \alpha \cdot \text{Band Pass}_{t-2}
+$$
+
+Where Price is the median price or the close and Price(t-2) the price two periods ago. The Band-Pass Filter swings around zero like a sine wave while the cycle of n periods is present: its peaks and troughs mark the turns of that cycle and its amplitude its strength. A narrower band (a smaller delta) isolates the cycle more sharply but takes longer to respond.
+
+The High-Pass Filter, the one-pole high-pass filter, removes the trend and keeps the cycles shorter than the cutoff period n. Angles are in degrees.
+
+The formula for the High-Pass Filter first sets its coefficient alpha from the cutoff period n:
+
+$$
+\alpha = \frac{\cos\left(\frac{360}{n}\right) + \sin\left(\frac{360}{n}\right) - 1}{\cos\left(\frac{360}{n}\right)}
+$$
+
+The filter then takes the change of the price over one period and adds its own last value:
+
+$$
+\text{High Pass} = \left(1 - \frac{\alpha}{2}\right) \cdot (\text{Price} - \text{Price}_{t-1}) + (1 - \alpha) \cdot \text{High Pass}_{t-1}
+$$
+
+Where Price is the median price or the close and Price(t-1) the price of the period before. It swings around zero: positive while the price rises faster than its trend and negative while it falls behind it. With one pole it removes the trend gradually, so some of the longer cycles stay in.
+
+The Two-Pole High-Pass Filter removes the trend and keeps the cycles shorter than the cutoff period n, with a steeper cut than the one-pole High-Pass Filter. Angles are in degrees.
+
+The formula for the Two-Pole High-Pass Filter first sets its coefficient alpha from the cutoff period n:
+
+$$
+\beta = 2.415 \cdot \left(1 - \cos\left(\frac{360}{n}\right)\right)
 $$
 
 $$
-\text{Alpha}_{2} = -\text{Beta}_{2} + \sqrt{\text{Beta}_{2}^{2} + 2 \cdot \text{Beta}_{2}}
+\alpha = -\beta + \sqrt{\beta^{2} + 2 \cdot \beta}
+$$
+
+The filter then takes the second difference of the price and adds its own last two values:
+
+$$
+\text{Two Pole High Pass} = \left(1 - \frac{\alpha}{2}\right)^{2} \cdot (\text{Price} - 2 \cdot \text{Price}_{t-1} + \text{Price}_{t-2}) + 2 \cdot (1 - \alpha) \cdot \text{Two Pole High Pass}_{t-1} - (1 - \alpha)^{2} \cdot \text{Two Pole High Pass}_{t-2}
+$$
+
+Where Price is the median price or the close and Price(t-1) and Price(t-2) the prices one and two periods ago. It swings around zero like the High-Pass Filter; the second difference removes a straight-line trend completely, so it leaves the cycles without the drift of the trend.
+
+The Butterworth Filter, the two-pole Butterworth low-pass filter, smooths away the cycles shorter than the cutoff period n and keeps the trend, with a flat response below the cutoff. Angles are in degrees.
+
+The formula for the Butterworth Filter first sets its coefficient alpha from the cutoff period n:
+
+$$
+\beta = 2.415 \cdot \left(1 - \cos\left(\frac{360}{n}\right)\right)
 $$
 
 $$
-\text{Alpha}_{R} = \frac{\cos\left(\frac{0.707 \cdot 360}{\text{Window}}\right) + \sin\left(\frac{0.707 \cdot 360}{\text{Window}}\right) - 1}{\cos\left(\frac{0.707 \cdot 360}{\text{Window}}\right)}
+\alpha = -\beta + \sqrt{\beta^{2} + 2 \cdot \beta}
+$$
+
+The filter then averages the last three prices with weights 1, 2 and 1 and adds its own last two values:
+
+$$
+\text{Butterworth} = \frac{\alpha^{2}}{4} \cdot (\text{Price} + 2 \cdot \text{Price}_{t-1} + \text{Price}_{t-2}) + 2 \cdot (1 - \alpha) \cdot \text{Butterworth}_{t-1} - (1 - \alpha)^{2} \cdot \text{Butterworth}_{t-2}
+$$
+
+Where Price is the median price or the close and Price(t-1) and Price(t-2) the prices one and two periods ago. It follows the price like a moving average; averaging the last three prices removes the two-period cycle completely.
+
+The Gaussian Filter, the two-pole Gaussian low-pass filter, smooths away the cycles shorter than the cutoff period n and keeps the trend, with the least overshoot of the low-pass filters. Angles are in degrees.
+
+The formula for the Gaussian Filter first sets its coefficient alpha from the cutoff period n:
+
+$$
+\beta = 2.415 \cdot \left(1 - \cos\left(\frac{360}{n}\right)\right)
 $$
 
 $$
-c_{0} = 1 - \frac{\text{Alpha}_{1}}{2} \quad \text{if } \text{Type} = \text{High Pass}
+\alpha = -\beta + \sqrt{\beta^{2} + 2 \cdot \beta}
 $$
 
-$$
-b_{1} = -1 \quad \text{if } \text{Type} = \text{High Pass}
-$$
+The filter then takes the latest price and adds its own last two values:
 
 $$
-a_{1} = 1 - \text{Alpha}_{1} \quad \text{if } \text{Type} = \text{High Pass}
+\text{Gaussian} = \alpha^{2} \cdot \text{Price} + 2 \cdot (1 - \alpha) \cdot \text{Gaussian}_{t-1} - (1 - \alpha)^{2} \cdot \text{Gaussian}_{t-2}
 $$
 
-$$
-c_{0} = \left(1 - \frac{\text{Alpha}_{2}}{2}\right)^{2} \quad \text{if } \text{Type} = \text{Two Pole High Pass}
-$$
+Where Price is the median price or the close. It equals two exponential moving averages with smoothing factor alpha applied in turn, and follows the price like a moving average.
+
+The Decycler of John Ehlers (2013) is the price minus its one-pole High-Pass Filter: what is left when the cycles shorter than the cutoff period n are taken out, the trend, with almost no lag. Angles are in degrees.
+
+The formula for the Decycler first sets the coefficient alpha of the High-Pass Filter from the cutoff period n:
 
 $$
-b_{1} = -2 \quad \text{if } \text{Type} = \text{Two Pole High Pass}
+\alpha = \frac{\cos\left(\frac{360}{n}\right) + \sin\left(\frac{360}{n}\right) - 1}{\cos\left(\frac{360}{n}\right)}
 $$
 
-$$
-b_{2} = 1 \quad \text{if } \text{Type} = \text{Two Pole High Pass}
-$$
+The High-Pass Filter takes the change of the price over one period and adds its own last value:
 
 $$
-c_{0} = \frac{\text{Alpha}_{2}^{2}}{4} \quad \text{if } \text{Type} = \text{Butterworth}
+\text{High Pass} = \left(1 - \frac{\alpha}{2}\right) \cdot (\text{Price} - \text{Price}_{t-1}) + (1 - \alpha) \cdot \text{High Pass}_{t-1}
 $$
 
-$$
-b_{1} = 2 \quad \text{if } \text{Type} = \text{Butterworth}
-$$
-
-$$
-b_{2} = 1 \quad \text{if } \text{Type} = \text{Butterworth}
-$$
-
-$$
-c_{0} = \text{Alpha}_{2}^{2} \quad \text{if } \text{Type} = \text{Gaussian}
-$$
-
-$$
-a_{1} = 2 \cdot (1 - \text{Alpha}_{2}) \quad \text{if } \text{Type} \neq \text{High Pass}
-$$
-
-$$
-a_{2} = -(1 - \text{Alpha}_{2})^{2} \quad \text{if } \text{Type} \neq \text{High Pass}
-$$
-
-$$
-\text{Beta} = \cos\left(\frac{360}{\text{Window}}\right)
-$$
-
-$$
-\Gamma = \frac{1}{\cos\left(\frac{720 \cdot \Delta}{\text{Window}}\right)}
-$$
-
-$$
-\text{Alpha}_{B} = \Gamma - \sqrt{\Gamma^{2} - 1}
-$$
-
-$$
-c_{0} = \frac{1 - \text{Alpha}_{B}}{2} \quad \text{if } \text{Type} = \text{Band Pass}
-$$
-
-$$
-b_{2} = -1 \quad \text{if } \text{Type} = \text{Band Pass}
-$$
-
-$$
-a_{1} = \text{Beta} \cdot (1 + \text{Alpha}_{B}) \quad \text{if } \text{Type} = \text{Band Pass}
-$$
-
-$$
-a_{2} = -\text{Alpha}_{B} \quad \text{if } \text{Type} = \text{Band Pass}
-$$
+The Decycler is the price without those cycles:
 
 $$
 \text{Decycler} = \text{Price} - \text{High Pass}
 $$
 
+Where Price is the median price or the close and Price(t-1) the price of the period before. It follows the price like a moving average with almost no lag: a rising Decycler shows an uptrend and a falling one a downtrend.
+
+The Roofing Filter of John Ehlers (2013) is a two-pole high-pass filter followed by a SuperSmoother, which keeps only the cycles between the shortest period m and the longest period n: it removes both the trend and the noise. Ehlers uses it as the input of most of his later cycle indicators. Angles are in degrees.
+
+The formula for the Roofing Filter first sets the coefficient alpha of its two-pole high-pass filter from the longest period n, with the 0.707 of a Butterworth filter in the angle:
+
+$$
+\alpha = \frac{\cos\left(\frac{0.707 \cdot 360}{n}\right) + \sin\left(\frac{0.707 \cdot 360}{n}\right) - 1}{\cos\left(\frac{0.707 \cdot 360}{n}\right)}
+$$
+
+The high-pass filter takes the second difference of the price and adds its own last two values, which removes the cycles longer than n:
+
+$$
+\text{High Pass} = \left(1 - \frac{\alpha}{2}\right)^{2} \cdot (\text{Price} - 2 \cdot \text{Price}_{t-1} + \text{Price}_{t-2}) + 2 \cdot (1 - \alpha) \cdot \text{High Pass}_{t-1} - (1 - \alpha)^{2} \cdot \text{High Pass}_{t-2}
+$$
+
+A two-pole SuperSmoother with critical period m then removes the cycles shorter than m, with its coefficients a and b set from m:
+
+$$
+a = \exp\left(-\frac{\sqrt{2} \cdot \pi}{m}\right)
+$$
+
+$$
+b = 2 \cdot a \cdot \cos\left(\frac{\sqrt{2} \cdot 180}{m}\right)
+$$
+
+$$
+\text{Roofing Filter} = \frac{\left(1 - b + a^{2}\right) \cdot (\text{High Pass} + \text{High Pass}_{t-1})}{2} + b \cdot \text{Roofing Filter}_{t-1} - a^{2} \cdot \text{Roofing Filter}_{t-2}
+$$
+
+Where Price is the median price or the close and Price(t-1) and Price(t-2) the prices one and two periods ago. The Roofing Filter swings around zero with the cycles between m and n periods: its peaks and troughs mark the turns of those cycles, without the trend that would push an oscillator to one side or the noise that would make it jitter.
+
+**Also known as:**
+
+- Band-Pass Filter: SWAK_BP, Swiss Army Knife band-pass filter, bandpass filter
+- High-Pass Filter: SWAK_HP, one-pole high-pass filter, highpass filter
+- Two-Pole High-Pass Filter: SWAK_2PHP, two-pole highpass filter
+- Butterworth Filter: SWAK_BUTTER, two-pole Butterworth filter, Butterworth low-pass filter
+- Gaussian Filter: SWAK_GAUSS, Gaussian low-pass filter
+- Decycler: Ehlers decycler, simple decycler
+- Roofing Filter: Ehlers roofing filter
+
 **References:**
 
-- paper | Ehlers, J.F. (2006). "Swiss Army Knife Indicator." Technical Analysis of Stocks & Commodities, 24(1), 28-31, 50-53.
-- paper | Ehlers, J.F. (2013). "Cycle Analytics for Traders: Advanced Technical Trading Concepts." John Wiley & Sons, chapters 4 (the decycler) and 7 (the roofing filter).
-- library | Referenced against TA-Lib's [SWAK_HP](https://ta-lib.org/functions/swak_hp.html){:target="_blank"}
-- library | Referenced against TA-Lib's [SWAK_2PHP](https://ta-lib.org/functions/swak_2php.html){:target="_blank"}
-- library | Referenced against TA-Lib's [SWAK_BP](https://ta-lib.org/functions/swak_bp.html){:target="_blank"}
-- library | Referenced against TA-Lib's [SWAK_BUTTER](https://ta-lib.org/functions/swak_butter.html){:target="_blank"}
-- library | Referenced against TA-Lib's [SWAK_GAUSS](https://ta-lib.org/functions/swak_gauss.html){:target="_blank"}
+- paper | Band-Pass Filter, High-Pass Filter, Two-Pole High-Pass Filter, Butterworth Filter, Gaussian Filter: Ehlers, J.F. (2006). "Swiss Army Knife Indicator." Technical Analysis of Stocks & Commodities, 24(1), 28-31, 50-53.
+- paper | Decycler, Roofing Filter: Ehlers, J.F. (2013). "Cycle Analytics for Traders: Advanced Technical Trading Concepts." John Wiley & Sons, chapters 4 (the decycler) and 7 (the roofing filter).
+- library | Referenced against TA-Lib's [SWAK_HP](https://ta-lib.org/functions/swak_hp.html){:target="_blank"} (High-Pass Filter)
+- library | Referenced against TA-Lib's [SWAK_2PHP](https://ta-lib.org/functions/swak_2php.html){:target="_blank"} (Two-Pole High-Pass Filter)
+- library | Referenced against TA-Lib's [SWAK_BP](https://ta-lib.org/functions/swak_bp.html){:target="_blank"} (Band-Pass Filter)
+- library | Referenced against TA-Lib's [SWAK_BUTTER](https://ta-lib.org/functions/swak_butter.html){:target="_blank"} (Butterworth Filter)
+- library | Referenced against TA-Lib's [SWAK_GAUSS](https://ta-lib.org/functions/swak_gauss.html){:target="_blank"} (Gaussian Filter)
 
 **Args:**
 
@@ -4348,43 +4465,74 @@ Which returns:
 ## get_reflex_oscillator
 Calculate Ehlers' Reflex or Trendflex: zero-lag oscillators that show the cycle (Reflex) or the trend (Trendflex) of the prices in units of their own recent size.
 
-Both of Ehlers' (2020) oscillators smooth the prices with a SuperSmoother over half the window and sum the differences between the latest smoothed price and each smoothed price over the window. Trendflex keeps those differences as they are, so it measures how far the price has moved away from its recent path: the trend. Reflex first takes out the straight line from the smoothed price a window ago to the latest one, which leaves only the curvature of the path: the cycle, without the lag of a moving average. Each sum is divided by the root of its exponentially weighted mean square, so both swing around zero in standard units; a turn of the Reflex marks a turn of the cycle and a Trendflex above (below) zero an uptrend (downtrend).
+John Ehlers (2020) designed the Reflex and Trendflex as oscillators without the lag of a moving average: both smooth the price with a SuperSmoother, compare the latest smoothed price with each smoothed price of the last n periods, and divide the result by its own recent size, so that they swing around zero in standard units whatever the price level or volatility. The Reflex shows the cycle of the price and the Trendflex its trend.
 
-The Oscillator is the Reflex, with the Reflex Sum as Sum, or the Trendflex, with the Trendflex Sum as Sum.
+The Reflex takes out the straight line from the smoothed price n periods ago to the latest one, which leaves only the curvature of the path the price took: the cycle, without the lag of a moving average.
 
-The formula is as follows:
-
-$$
-\text{Filter} = \text{SuperSmoother}\left(\text{Price}, \frac{\text{Window}}{2}\right)
-$$
+The formula for the Reflex first smooths the price with a two-pole SuperSmoother whose critical period is half the window of n periods, and takes the slope of the straight line from the smoothed price n periods ago to the latest one:
 
 $$
-\text{Slope} = \frac{\text{Filter}_{t-\text{Window}} - \text{Filter}}{\text{Window}}
+\text{Filter} = \text{SuperSmoother}\left(\text{Price}, \frac{n}{2}\right)
 $$
 
 $$
-\text{Reflex Sum} = \frac{\sum_{k=1}^{\text{Window}} (\text{Filter} + k \cdot \text{Slope} - \text{Filter}_{t-k})}{\text{Window}}
+\text{Slope} = \frac{\text{Filter}_{t-n} - \text{Filter}}{n}
+$$
+
+It sums how far each smoothed price of the window lies from that line:
+
+$$
+\text{Reflex Sum} = \frac{\sum_{k=1}^{n} (\text{Filter} + k \cdot \text{Slope} - \text{Filter}_{t-k})}{n}
+$$
+
+It divides that sum by the root of its exponentially weighted mean square, its recent size:
+
+$$
+\text{Mean Square} = 0.04 \cdot \text{Reflex Sum}^{2} + 0.96 \cdot \text{Mean Square}_{t-1}
 $$
 
 $$
-\text{Trendflex Sum} = \frac{\sum_{k=1}^{\text{Window}} (\text{Filter} - \text{Filter}_{t-k})}{\text{Window}}
+\text{Reflex} = \frac{\text{Reflex Sum}}{\sqrt{\text{Mean Square}}}
+$$
+
+Where Price is the close, Filter(t-k) the smoothed price k periods ago and SuperSmoother(x, k) Ehlers' two-pole low-pass filter that removes the cycles shorter than k periods. The Reflex swings around zero with the cycle: its peaks and troughs mark the turns of the cycle, at about the time they happen rather than after them.
+
+The Trendflex keeps the differences between the latest smoothed price and each smoothed price of the window as they are, so it measures how far the price has moved away from its recent path: the trend.
+
+The formula for the Trendflex first smooths the price with a two-pole SuperSmoother whose critical period is half the window of n periods:
+
+$$
+\text{Filter} = \text{SuperSmoother}\left(\text{Price}, \frac{n}{2}\right)
+$$
+
+It sums how far the latest smoothed price lies from each smoothed price of the window:
+
+$$
+\text{Trendflex Sum} = \frac{\sum_{k=1}^{n} (\text{Filter} - \text{Filter}_{t-k})}{n}
+$$
+
+It divides that sum by the root of its exponentially weighted mean square, its recent size:
+
+$$
+\text{Mean Square} = 0.04 \cdot \text{Trendflex Sum}^{2} + 0.96 \cdot \text{Mean Square}_{t-1}
 $$
 
 $$
-\text{Mean Square} = 0.04 \cdot \text{Sum}^{2} + 0.96 \cdot \text{Mean Square}_{t-1}
+\text{Trendflex} = \frac{\text{Trendflex Sum}}{\sqrt{\text{Mean Square}}}
 $$
 
-$$
-\text{Oscillator} = \frac{\text{Sum}}{\sqrt{\text{Mean Square}}}
-$$
+Where Price is the close, Filter(t-k) the smoothed price k periods ago and SuperSmoother(x, k) Ehlers' two-pole low-pass filter that removes the cycles shorter than k periods. A Trendflex above zero shows an uptrend and below zero a downtrend, and the further from zero, the stronger the trend relative to the recent moves.
 
-**Also known as:** Reflex, Trendflex, Ehlers Reflex, Ehlers Trendflex, zero-lag indicator.
+**Also known as:**
+
+- Reflex: Ehlers Reflex, Reflex indicator, zero-lag indicator
+- Trendflex: Ehlers Trendflex, Trendflex indicator
 
 **References:**
 
-- paper | Ehlers, J.F. (2020). "Reflex: A New Zero-Lag Indicator." Technical Analysis of Stocks & Commodities, 38(2), 12-17.
-- library | Referenced against pandas-ta's [reflex](https://github.com/twopirllc/pandas-ta/blob/0.4.71b0/pandas_ta/cycle/reflex.py#L13){:target="_blank"}
-- library | Shares similar logic as pandas-ta's [trendflex](https://github.com/twopirllc/pandas-ta/blob/0.4.71b0/pandas_ta/trend/trendflex.py#L13){:target="_blank"}
+- paper | Reflex, Trendflex: Ehlers, J.F. (2020). "Reflex: A New Zero-Lag Indicator." Technical Analysis of Stocks & Commodities, 38(2), 12-17.
+- library | Referenced against pandas-ta's [reflex](https://github.com/twopirllc/pandas-ta/blob/0.4.71b0/pandas_ta/cycle/reflex.py#L13){:target="_blank"} (Reflex)
+- library | Shares similar logic as pandas-ta's [trendflex](https://github.com/twopirllc/pandas-ta/blob/0.4.71b0/pandas_ta/trend/trendflex.py#L13){:target="_blank"} (Trendflex)
 
 **Args:**
 
@@ -6019,40 +6167,49 @@ Which returns:
 ## get_force_index
 Calculate the Force Index or the Cumulative Force Index (CFI): the price change times the volume, smoothed (and added up over time for the CFI), which shows the force of the buyers or sellers behind a move.
 
-The Force Index of Elder measures the strength behind price movements: each period's change in price times its volume, smoothed with an exponential moving average. The Cumulative Force Index is its running total. Where On-Balance Volume adds the whole volume of an up close however small the move, the force weights the volume with the size of the move, so a heavy session that barely moves price adds little. With a window of 1 there is no smoothing and the Cumulative Force Index is the Weighted On-Balance Volume.
+The Force Index measures the force behind a price move by combining its direction, its size and the volume traded on it. Alexander Elder introduced it to answer a question that neither price nor volume answers alone: how much conviction is there behind a move? A large change on heavy volume shows strong force, a large change on thin volume or a small change on heavy volume shows little. Where On-Balance Volume adds the whole volume of an up close however small the move, the Force Index weights the volume with the size of the move.
 
-The formula for the Force Index is as follows:
+The formula for the Force Index starts from the raw force of each period, the change of the close times the volume:
 
 $$
 \text{Raw Force Index} = (\text{Close} - \text{Close}_{t-1}) \cdot \text{Volume}
 $$
 
+The Force Index smooths the raw force with an exponential moving average over the last n periods:
+
 $$
-\text{Force Index} = \text{EMA}(\text{Raw Force Index}, \texttt{window})
+\text{Force Index} = \text{EMA}(\text{Raw Force Index}, n)
 $$
 
-The Cumulative Force Index starts on the start date.
+Elder uses $$n = 13$$ to follow the trend and $$n = 2$$ to time entries. A positive Force Index means the buyers had the upper hand, a negative one the sellers. Elder reads the 13-period Force Index crossing zero as a change of trend and a new peak in it as a confirmation of the trend, while divergences between its peaks and the price warn of a reversal; he buys the dips of the 2-period Force Index below zero in an uptrend and sells its rises above zero in a downtrend. Since it multiplies by the volume, its level depends on the number of shares traded and cannot be compared between assets.
 
-The formula for the Cumulative Force Index is as follows:
+The Cumulative Force Index (CFI) is the running total of the Force Index: it adds up the smoothed force of the buyers and sellers over time, as On-Balance Volume adds up the volume, but weighted with the size of each move. A heavy session that barely moves the price adds little to it.
+
+The formula for the Cumulative Force Index starts from the force of each period, the change of the close times the volume:
 
 $$
 \text{Force} = (\text{Close} - \text{Close}_{t-1}) \cdot \text{Volume}
 $$
 
+The CFI adds the exponential moving average of that force over the last n periods to its value of the period before:
+
 $$
-\text{CFI} = \text{CFI}_{t-1} + \text{EMA}(\text{Force}, \texttt{window})
+\text{CFI} = \text{CFI}_{t-1} + \text{EMA}(\text{Force}, n)
 $$
 
-As with On-Balance Volume, the level of the Cumulative Force Index depends on the start date and the number of shares traded; only the direction and the divergences from price carry meaning.
+With $$n = 1$$ there is no smoothing and the Cumulative Force Index is the Weighted On-Balance Volume. As with On-Balance Volume, the level of the Cumulative Force Index depends on where the running total starts and on the number of shares traded; only its direction and its divergences from the price carry meaning: a CFI that rises while the price falls shows that the heavy volume comes with the up moves.
 
-**Also known as:** FI, Elder's Force Index, EFI, CFI, Cumulative Force Index, Weighted On-Balance Volume, WOBV (the Cumulative Force Index with a window of 1).
+**Also known as:**
+
+- Force Index: FI, Elder's Force Index, EFI
+- Cumulative Force Index: CFI, Weighted On-Balance Volume, WOBV
 
 **References:**
 
-- paper | Elder, A. (1993). "Trading for a Living: Psychology, Trading Tactics, Money Management." John Wiley & Sons.
-- library | Referenced against TA-Lib's [EFI](https://ta-lib.org/functions/efi.html){:target="_blank"}
-- library | Referenced against finta's [CFI](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1585){:target="_blank"} (cumulative Force Index)
-- library | Referenced against finta's [WOBV](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1506){:target="_blank"} (cumulative Force Index)
+- paper | Force Index: Elder, A. (1993). "Trading for a Living: Psychology, Trading Tactics, Money Management." John Wiley & Sons.
+- library | Referenced against TA-Lib's [EFI](https://ta-lib.org/functions/efi.html){:target="_blank"} (Force Index)
+- library | Referenced against finta's [CFI](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1585){:target="_blank"} (Cumulative Force Index)
+- library | Referenced against finta's [WOBV](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1506){:target="_blank"} (Cumulative Force Index)
 
 **Args:**
 
@@ -6442,35 +6599,88 @@ Which returns:
 ## get_average_directional_index
 Calculate the Average Directional Index (ADX) or its rating (ADXR): how strong a trend is, whatever its direction, from the smoothed difference between upward and downward movement.
 
-The Average Directional Index (ADX) is an indicator that measures the strength of a trend, whether it's an uptrend or a downtrend. The Average Directional Movement Index Rating (ADXR) is Wilder's smoothed ADX: the average of today's ADX and the ADX of window - 1 periods ago. Wilder rated markets with it on how strongly they trend, to choose the ones to trade with his trend-following systems; it moves more slowly than the ADX and lags it.
+The Average Directional Index (ADX) measures how strong a trend is, whether prices rise or fall. J. Welles Wilder introduced it in 1978 as part of his Directional Movement System, to tell trending markets, where his trend-following systems work, apart from ranging ones, where they lose. It builds on the directional movement: the part of each period's range that lies beyond the range of the period before, upwards or downwards. When one direction dominates the recent ranges, the market trends; when both are about equal, it moves sideways.
 
-The ADX is the Wilder MA (Wilder's moving average) of the DX, and the ADXR, the rating, averages the ADX with the ADX of `window` - 1 periods ago.
+The formula for the ADX starts from the upward and downward move of each period, the rise of the high and the fall of the low against the period before:
 
-The formula is as follows:
+$$
+\text{Up Move} = \text{High} - \text{High}_{t-1}
+$$
+
+$$
+\text{Down Move} = \text{Low}_{t-1} - \text{Low}
+$$
+
+Only the larger of the two counts as directional movement, and only when it is positive; the other is zero:
+
+$$
+\text{Plus DM} = \text{Up Move} \quad \text{if } \text{Up Move} > \max\left(\text{Down Move}, 0\right)
+$$
+
+$$
+\text{Plus DM} = 0 \quad \text{if } \text{Up Move} \leq \max\left(\text{Down Move}, 0\right)
+$$
+
+$$
+\text{Minus DM} = \text{Down Move} \quad \text{if } \text{Down Move} > \max\left(\text{Up Move}, 0\right)
+$$
+
+$$
+\text{Minus DM} = 0 \quad \text{if } \text{Down Move} \leq \max\left(\text{Up Move}, 0\right)
+$$
+
+The directional indicators divide Wilder's moving averages of the directional movement over the last n periods by that of the True Range, the largest of the period's range and its distances from the previous close, so they give the share of the recent range that moved up and down. Wilder's moving average is an exponential moving average with a smoothing factor of 1 / n:
+
+$$
+\text{True Range} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
+$$
+
+$$
+\text{Plus DI} = \frac{100 \cdot \text{Wilder MA}(\text{Plus DM}, n)}{\text{Wilder MA}(\text{True Range}, n)}
+$$
+
+$$
+\text{Minus DI} = \frac{100 \cdot \text{Wilder MA}(\text{Minus DM}, n)}{\text{Wilder MA}(\text{True Range}, n)}
+$$
+
+The directional movement index DX is the difference between the two indicators as a share of their sum, high when one direction dominates and low when both are alike, and the ADX is its Wilder's moving average over the same n periods:
 
 $$
 \text{DX} = \frac{100 \cdot \left\lvert \text{Plus DI} - \text{Minus DI}\right\rvert}{\text{Plus DI} + \text{Minus DI}}
 $$
 
 $$
-\text{ADX} = \text{Wilder MA}(\text{DX}, \texttt{window})
+\text{ADX} = \text{Wilder MA}(\text{DX}, n)
 $$
 
+Wilder used $$n = 14$$. The ADX measures trend strength, not direction: a reading above about 25 is usually taken as a trending market and below 20 as a range, whether prices are rising or falling. A rising ADX means the trend gains strength, a falling one that it weakens, even while prices still move in its direction. Traders combine it with the +DI and -DI lines, or with the price itself, to know the direction. With Wilder's smoothing it reacts slowly and needs a few times the window of history before its values settle.
+
+The Average Directional Movement Index Rating (ADXR) is Wilder's smoothed ADX: the average of the current ADX and the ADX a window earlier. Wilder used it to rate markets on how strongly they trend, to choose the ones to trade with his trend-following systems. It moves more slowly than the ADX and lags it.
+
+The formula for the ADXR starts from the ADX of the last n periods, built as above: the Wilder's moving average of the directional movement index DX, which compares the smoothed upward and downward movement of the high and the low with the smoothed True Range:
+
 $$
-\text{ADXR} = \frac{\text{ADX} + \text{ADX}_{t-\texttt{window}+1}}{2}
+\text{ADX} = \text{Wilder MA}(\text{DX}, n)
 $$
 
-The ADX measures trend strength, not direction: a reading above about 25 is usually taken as a trending market and below 20 as a range, whether prices are rising or falling. Traders combine it with the +DI and -DI lines it is built from (`get_directional_movement_index`), or with the price itself, to know the direction. With Wilder's smoothing it reacts slowly and needs a few times the window of history before its values settle. The same readings apply to the ADXR.
+The ADXR averages that ADX with the ADX of n - 1 periods earlier:
 
-**Also known as:** ADX, trend strength indicator, ADXR, Average Directional Movement Rating, Average Directional Movement Index Rating.
+$$
+\text{ADXR} = \frac{\text{ADX} + \text{ADX}_{t-n+1}}{2}
+$$
 
-See `momentum_model.get_average_directional_index` for the full formula, which uses Wilder's smoothing (not a plain SMA) throughout.
+The ADXR is read like the ADX, above about 25 a trending market and below 20 a range, but since it averages two ADX values it changes direction later and filters out short bursts of trend strength.
+
+**Also known as:**
+
+- ADX: Average Directional Index, Average Directional Movement Index, trend strength indicator
+- ADXR: Average Directional Movement Rating, Average Directional Movement Index Rating
 
 **References:**
 
-- paper | Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
-- library | Referenced against TA-Lib's [ADX](https://ta-lib.org/functions/adx.html){:target="_blank"}
-- library | Referenced against TA-Lib's [ADXR](https://ta-lib.org/functions/adxr.html){:target="_blank"}
+- paper | ADX, ADXR: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- library | Referenced against TA-Lib's [ADX](https://ta-lib.org/functions/adx.html){:target="_blank"} (ADX)
+- library | Referenced against TA-Lib's [ADXR](https://ta-lib.org/functions/adxr.html){:target="_blank"} (ADXR)
 
 **Args:**
 
@@ -6513,6 +6723,8 @@ Movement Index Rating (ADXR) values, between 0 and 100.
 
 - The method retrieves historical data based on the specified `period` and calculates
 the ADX values for each asset in the Toolkit instance.
+- The +DI, -DI and DX the ADX is built from are returned by `get_directional_movement_index`.
+`window` is n of every Wilder's moving average and of the ADXR's lag.
 - Wilder's smoothing is seeded with the average of the first `window` values, while TA-Lib's
 ADX seeds its running sums with `window` - 1 values, so the first values differ from
 TA-Lib's until the two converge (within 0.01% after about 120 periods with the default
@@ -6915,53 +7127,67 @@ Calculate the Stochastic Oscillator or the Stochastic RSI, from 0 to 100, which 
 
 It is where the close, or for the Stochastic RSI the Relative Strength Index, lies within its range over a window.
 
-The Stochastic Oscillator is a momentum indicator that shows the location of the close relative to the high-low range over a set number of periods. It consists of the %K line (fast) and the %D line (slow). The Stochastic RSI applies the Stochastic Oscillator to the Relative Strength Index instead of to price: it shows where the current RSI sits within its own high-low range over the last `stochastic_window` periods. Chande and Kroll (1994, "The New Technical Trader") designed it because the RSI can spend long stretches between 30 and 70 without reaching either extreme; the Stochastic RSI reaches 0 and 100 far more often.
+The Stochastic Oscillator is a momentum indicator that shows where the close lies within the range between the highest high and the lowest low of the last periods. George Lane developed it in the late 1950s on the observation that in an uptrend prices tend to close near the top of their recent range and in a downtrend near the bottom, so a close that drifts away from that end of the range is an early sign that momentum fades. It consists of two lines: the %K line, the position of the close in the range, and the %D line, its moving average.
 
-K and D are the %K and %D lines. The Stochastic Oscillator uses K and D, and with `slow` the Slow K and Slow D. The Stochastic RSI applies the same K and D to the Relative Strength Index with Wilder's smoothing (RSI K and RSI D), with the Lowest RSI and Highest RSI over the last `stochastic_window` RSI values.
-
-The formula is as follows:
+The formula for the Stochastic Oscillator starts from the %K line, written K: the distance of the close above the lowest low of the last n periods as a percentage of the range between that lowest low and the highest high of the same periods:
 
 $$
-K = 100 \cdot \left(\frac{\text{Close} - \text{Lowest Low}}{\text{Highest High} - \text{Lowest Low}}\right)
+K = \frac{100 \cdot (\text{Close} - \text{Lowest Low})}{\text{Highest High} - \text{Lowest Low}}
 $$
 
-$$
-D = \text{SMA}(K, \texttt{smooth\_window})
-$$
+The %D line, written D, is the simple moving average of K over the last d periods:
 
 $$
-\text{Slow K} = \text{SMA}(K, \texttt{smooth\_window})
+D = \text{SMA}(K, d)
 $$
 
+That is the fast stochastic, which reacts to every close and crosses often. The slow stochastic, the one Lane charted, smooths K once more with the same d-period simple moving average, so its %K line is the fast %D line and its %D line averages that again:
+
 $$
-\text{Slow D} = \text{SMA}(\text{Slow K}, \texttt{smooth\_window})
+\text{Slow K} = \text{SMA}(K, d)
 $$
 
 $$
-\text{RSI} = \text{Relative Strength Index}(\text{Close}, \texttt{window})
+\text{Slow D} = \text{SMA}(\text{Slow K}, d)
 $$
+
+The Stochastic Oscillator ranges from 0, a close at the lowest low, to 100, a close at the highest high. Readings above 80 are read as overbought and below 20 as oversold, and a cross of %K above or below %D as a signal in that direction. Lane gave most weight to divergences, a new price high that the oscillator does not confirm. In a strong trend the stochastic can stay overbought or oversold for long stretches, so its extremes are read together with the trend; the common setting is $$n = 14$$ with $$d = 3$$.
+
+The Stochastic RSI applies the Stochastic Oscillator to the Relative Strength Index instead of to the price: it shows where the current RSI lies within its own range over the last periods. Tushar Chande and Stanley Kroll designed it because the RSI can spend long stretches between 30 and 70 without reaching either extreme; the Stochastic RSI reaches 0 and 100 far more often, so it gives more readings at the extremes.
+
+The formula for the Stochastic RSI starts from Wilder's Relative Strength Index of the close over the last n periods:
+
+$$
+\text{RSI} = \text{Relative Strength Index}(\text{Close}, n)
+$$
+
+The %K line of the Stochastic RSI, written RSI K, is the position of that RSI between its lowest and highest value over the last s RSI values, as a percentage of their range:
 
 $$
 \text{RSI K} = \frac{100 \cdot (\text{RSI} - \text{Lowest RSI})}{\text{Highest RSI} - \text{Lowest RSI}}
 $$
 
+The %D line, written RSI D, is the simple moving average of RSI K over the last d periods:
+
 $$
-\text{RSI D} = \text{SMA}(\text{RSI K}, \texttt{smooth\_window})
+\text{RSI D} = \text{SMA}(\text{RSI K}, d)
 $$
 
-The fast stochastic (the default) reacts to every close and gives many crossovers. The slow stochastic smooths %K once more, so its %K is the fast %D; it is the stochastic George Lane charted and the one most platforms show by default (14, 3, 3).
+Chande and Kroll define it as a 14-period stochastic of a 14-period RSI. A %K of 100 means the RSI is at its highest of the window, not that the price is overbought, so readings above 80 and below 20 come and go quickly and are mostly read together with the trend.
 
-The defaults of the Stochastic RSI follow Chande and Kroll's definition, a 14-period stochastic of a 14-period RSI, which StockCharts and TradingView use as well. StockCharts shows this %K on a scale of 0 to 1; TradingView smooths it over 3 periods, so its %K is the %D here. TA-Lib's STOCHRSI defaults to a 5-period stochastic instead (timeperiod 14, fastk_period 5 and fastd_period 3 with a simple average): a stochastic window of 5 gives its %K and %D. A %K of 100 means the RSI is at its highest of the window, not that the price is overbought, so the readings above 80 and below 20 come and go quickly and are mostly read together with the trend.
+**Also known as:**
 
-**Also known as:** stochastic oscillator, percent K, percent D, fast stochastic, slow stochastic, Stochastic RSI, StochRSI, Stoch RSI.
+- Stochastic Oscillator: stochastics, percent K, percent D, %K and %D, fast stochastic, slow stochastic, STOCH, STOCHF
+- Stochastic RSI: StochRSI, Stoch RSI, STOCHRSI
 
 **References:**
 
-- paper | Lane, G.C. (1984). "Lane's Stochastics." Technical Analysis of Stocks & Commodities, 2(3).
-- paper | Chande, T.S. & Kroll, S. (1994). "The New Technical Trader." Wiley.
-- library | Referenced against TA-Lib's [STOCHF](https://ta-lib.org/functions/stochf.html){:target="_blank"}
-- library | Referenced against TA-Lib's [STOCH](https://ta-lib.org/functions/stoch.html){:target="_blank"}
-- library | Referenced against TA-Lib's [STOCHRSI](https://ta-lib.org/functions/stochrsi.html){:target="_blank"}
+- paper | Stochastic Oscillator: Lane, G.C. (1984). "Lane's Stochastics." Technical Analysis of Stocks & Commodities, 2(3).
+- paper | Stochastic Oscillator, Stochastic RSI: StockCharts ChartSchool, "Stochastic Oscillator (Fast, Slow, and Full)" and "Stochastic RSI (StochRSI)".
+- paper | Stochastic RSI: Chande, T.S. & Kroll, S. (1994). "The New Technical Trader." Wiley.
+- library | Referenced against TA-Lib's [STOCHF](https://ta-lib.org/functions/stochf.html){:target="_blank"} (Stochastic Oscillator)
+- library | Referenced against TA-Lib's [STOCH](https://ta-lib.org/functions/stoch.html){:target="_blank"} (Stochastic Oscillator)
+- library | Referenced against TA-Lib's [STOCHRSI](https://ta-lib.org/functions/stochrsi.html){:target="_blank"} (Stochastic RSI)
 
 **Args:**
 
@@ -7021,6 +7247,12 @@ with a `slowk_period` of 1. TA-Lib starts %K on the first %D.
 - The slow stochastic's %K and %D agree with TA-Lib's STOCH with `slowk_period` and `slowd_period` set to
 `smooth_window` and simple moving averages, and
 pandas-ta-classic's stoch. TA-Lib starts %K on the first %D.
+- Stochastic Oscillator: `slow` gives the slow stochastic; `window` is n and `smooth_window` d.
+- Stochastic RSI: the defaults follow Chande and Kroll's definition, which StockCharts and
+TradingView use as well. StockCharts shows %K on a scale of 0 to 1; TradingView smooths it
+over 3 periods, so its %K is the %D here. TA-Lib's STOCHRSI defaults to a 5-period stochastic
+- <u>instead (timeperiod 14, fastk_period 5 and fastd_period 3 with a simple average):</u> a
+`stochastic_window` of 5 gives its %K and %D.
 - Stochastic RSI: the RSI is seeded with a simple average of its first `window` changes, as Wilder
 and TA-Lib do, so %K starts `window` + `stochastic_window` - 1 periods after the first
 price and %D `smooth_window` - 1 periods later. TA-Lib starts both on the first %D,
@@ -7063,53 +7295,72 @@ Calculate the Moving Average Convergence Divergence (MACD) or the Percentage Pri
 
 It is the difference between a fast and a slow moving average, in price units or, for the Percentage Price Oscillator, as a percentage of the slow average, with its signal line.
 
-The Moving Average Convergence Divergence (MACD) is a trend-following momentum indicator that shows the relationship between two moving averages of a security's price. It consists of the MACD line and its signal line; their difference is the MACD histogram. The MACD line is the Absolute Price Oscillator (APO), the difference between a short-term and a long-term moving average of the price, in price units: with exponential moving averages it is Appel's MACD line, and `moving_average` lets the average be chosen, such as simple moving averages for a slower oscillator. The Percentage Price Oscillator measures the difference between the two moving averages as a percentage of the longer one.
+The Moving Average Convergence Divergence (MACD) is a trend-following momentum indicator that tracks the gap between a fast and a slow moving average of the price. Gerald Appel developed it in the late 1970s to turn the crossing of two moving averages, a classic but late trend signal, into a line of its own: the gap widens while a trend gains speed and narrows as it loses speed, so the MACD shows the momentum of the trend before the averages cross. Thomas Aspray added the histogram to show that narrowing sooner.
 
-The MACD Line is the Absolute Price Oscillator (APO) and the PPO the Percentage Price Oscillator; MA is the exponential moving average by default. The Signal Line and Histogram follow from the MACD Line or, for the Percentage Price Oscillator, from the PPO in its place.
-
-The formula is as follows:
+The formula for the MACD starts from the MACD line, the difference between a moving average of the closing price over the last m periods and one over the last n periods, with m shorter than n:
 
 $$
-\text{MACD Line} = \text{MA}(\text{Close}, \texttt{short\_window}) - \text{MA}(\text{Close}, \texttt{long\_window})
+\text{MACD Line} = \text{EMA}(\text{Close}, m) - \text{EMA}(\text{Close}, n)
 $$
 
-$$
-\text{PPO} = \frac{\text{MA}(\text{Close}, \texttt{short\_window}) - \text{MA}(\text{Close}, \texttt{long\_window})}{\text{MA}(\text{Close}, \texttt{long\_window})}
-$$
+The signal line is the exponential moving average of the MACD line over the last s periods, and the histogram is the gap between the two lines:
 
 $$
-\text{Signal Line} = \text{EMA}(\text{MACD Line}, \texttt{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{MACD Line}, s)
 $$
 
 $$
 \text{Histogram} = \text{MACD Line} - \text{Signal Line}
 $$
 
-The MACD line crossing its signal line is the usual trigger, and the MACD crossing zero means the short average has crossed the long one. The histogram is the distance between the two lines: it crosses zero with every crossover and shrinks before one, which is why it is read as an early warning. Because the MACD is a price difference, its level scales with the share price and cannot be compared across stocks; the Percentage Price Oscillator divides by the long average for that. Both lines lag price, so crossovers come late in fast reversals. The PPO is the MACD line as a percentage of the long average, so unlike the MACD its level can be compared across stocks and over long periods; its signal line is always an EMA.
+Appel's setting is $$m = 12$$, $$n = 26$$ and $$s = 9$$ with exponential moving averages. Other moving averages give variants: simple moving averages give a slower oscillator, and with fixed smoothing constants of 0.15 and 0.075 instead of 2 / (m + 1) and 2 / (n + 1) the 12- and 26-period averages become the fixed MACD. Buff Dormeier's Volume Weighted MACD uses volume weighted moving averages, the sum of the close times the volume divided by the sum of the volume, so a move on heavy volume moves the MACD more than one on light volume; the Elastic Volume Weighted MACD uses Christian Fries' Elastic Volume Weighted Moving Average, which moves towards the price by the share of the window's volume traded in a period.
 
-`moving_average` and `signal_moving_average` replace the EMAs of the MACD line and of the signal line with another moving average (TA-Lib's MACDEXT), and the fixed MACD smooths the 12- and 26-period EMAs with the fixed constants 0.15 and 0.075 instead of 2 / (window + 1) (TA-Lib's MACDFIX). With the Volume Weighted Moving Average it is Dormeier's Volume Weighted MACD: the Volume Weighted Moving Averages, Sum(Close × Volume) / Sum(Volume), let the periods with heavy volume count more, so a move on heavy volume moves the MACD more than one on light volume. The Elastic Volume Weighted MACD uses Fries' Elastic Volume Weighted Moving Average, which moves towards the price by the share of the window's volume traded in a period (the 20 and 40 periods in finta).
+The MACD line crossing its signal line is the usual trigger, and the MACD crossing zero means the fast average has crossed the slow one. The histogram crosses zero with every crossover and shrinks before one, which is why it is read as an early warning, and divergences between the MACD and the price warn that a trend weakens. Because the MACD is a price difference, its level scales with the price and cannot be compared across assets or over long periods. Both lines lag the price, so crossovers come late in fast reversals.
 
-**Also known as:** MACD, MACD histogram, MACDEXT, MACDFIX, VWMACD, volume weighted MACD, EVMACD, elastic volume weighted MACD, momentum indicator, APO, absolute price oscillator, price oscillator, PPO, percentage price oscillator, PPO signal line, PPO histogram.
+The Percentage Price Oscillator (PPO) is the MACD expressed as a percentage of the slow moving average. Dividing by the slow average removes the price level from the gap, so the PPO of a high-priced stock can be compared with that of a low-priced one, and the PPO of a stock today with its own PPO when its price was a fraction of it.
+
+The formula for the Percentage Price Oscillator divides the difference between the moving average of the closing price over the last m periods and that over the last n periods, with m shorter than n, by the slow moving average:
+
+$$
+\text{PPO} = \frac{\text{EMA}(\text{Close}, m) - \text{EMA}(\text{Close}, n)}{\text{EMA}(\text{Close}, n)}
+$$
+
+The signal line is the exponential moving average of the PPO over the last s periods, and the histogram the gap between the two:
+
+$$
+\text{PPO Signal Line} = \text{EMA}(\text{PPO}, s)
+$$
+
+$$
+\text{PPO Histogram} = \text{PPO} - \text{PPO Signal Line}
+$$
+
+The Percentage Price Oscillator is read like the MACD: crossings of the signal line and of zero, and divergences with the price. A PPO of 0.02 means the fast average lies 2% above the slow one. Since its level does not depend on the price, it can also rank assets on the strength of their trends.
+
+**Also known as:**
+
+- MACD: Moving Average Convergence Divergence, MACD histogram, MACDEXT, MACDFIX, VWMACD, volume weighted MACD, EVMACD, elastic volume weighted MACD, APO, absolute price oscillator, price oscillator
+- Percentage Price Oscillator: PPO, PPO signal line, PPO histogram
 
 **References:**
 
-- paper | Appel, G. (1979). "The Moving Average Convergence-Divergence Trading Method." Signalert Corp.
-- paper | Aspray, T. (1988). "MACD Momentum." Technical Analysis of Stocks & Commodities, 6(8), 294-297, for the MACD histogram.
-- paper | Achelis, S.B. (2000). "Technical Analysis from A to Z." 2nd ed. McGraw-Hill.
-- paper | Appel, G. (2005). "Technical Analysis: Power Tools for Active Investors." FT Press.
-- paper | Dormeier, B.P. (2011). "Investing with Volume Analysis." FT Press.
-- paper | Fries, C.P. (2001). "Elastic Moving Averages." Technical Analysis of Stocks & Commodities, 19(6), 52-56 ([https://www.christian-fries.de/evwma/](https://www.christian-fries.de/evwma/){:target="_blank"}).
-- library | Referenced against TA-Lib's [MACD](https://ta-lib.org/functions/macd.html){:target="_blank"}
-- library | Referenced against TA-Lib's [MACDEXT](https://ta-lib.org/functions/macdext.html){:target="_blank"}
-- library | Referenced against TA-Lib's [MACDFIX](https://ta-lib.org/functions/macdfix.html){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [vwmacd](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/momentum/vwmacd.py#L12){:target="_blank"}
-- library | Referenced against TA-Lib's [APO](https://ta-lib.org/functions/apo.html){:target="_blank"}
-- library | Referenced against TA-Lib's [PPO](https://ta-lib.org/functions/ppo.html){:target="_blank"}
-- library | Shares similar logic as finta's [VW_MACD](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L575){:target="_blank"}
-- library | Shares similar logic as finta's [EV_MACD](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L617){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [ppo](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/momentum/ppo.py#L48){:target="_blank"}
-- library | Shares similar logic as ta's [PercentagePriceOscillator](https://github.com/bukosabino/ta/blob/0.11.0/ta/momentum.py#L622){:target="_blank"}
-- library | Shares similar logic as finta's [PPO](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L541){:target="_blank"}
+- paper | MACD: Appel, G. (1979). "The Moving Average Convergence-Divergence Trading Method." Signalert Corp.
+- paper | MACD: Aspray, T. (1988). "MACD Momentum." Technical Analysis of Stocks & Commodities, 6(8), 294-297, for the MACD histogram.
+- paper | MACD, Percentage Price Oscillator: Achelis, S.B. (2000). "Technical Analysis from A to Z." 2nd ed. McGraw-Hill.
+- paper | MACD: Appel, G. (2005). "Technical Analysis: Power Tools for Active Investors." FT Press.
+- paper | MACD: Dormeier, B.P. (2011). "Investing with Volume Analysis." FT Press.
+- paper | MACD: Fries, C.P. (2001). "Elastic Moving Averages." Technical Analysis of Stocks & Commodities, 19(6), 52-56 ([https://www.christian-fries.de/evwma/](https://www.christian-fries.de/evwma/){:target="_blank"}).
+- library | Referenced against TA-Lib's [MACD](https://ta-lib.org/functions/macd.html){:target="_blank"} (MACD)
+- library | Referenced against TA-Lib's [MACDEXT](https://ta-lib.org/functions/macdext.html){:target="_blank"} (MACD)
+- library | Referenced against TA-Lib's [MACDFIX](https://ta-lib.org/functions/macdfix.html){:target="_blank"} (MACD)
+- library | Referenced against pandas-ta-classic's [vwmacd](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/momentum/vwmacd.py#L12){:target="_blank"} (MACD)
+- library | Referenced against TA-Lib's [APO](https://ta-lib.org/functions/apo.html){:target="_blank"} (MACD)
+- library | Referenced against TA-Lib's [PPO](https://ta-lib.org/functions/ppo.html){:target="_blank"} (Percentage Price Oscillator)
+- library | Shares similar logic as finta's [VW_MACD](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L575){:target="_blank"} (MACD)
+- library | Shares similar logic as finta's [EV_MACD](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L617){:target="_blank"} (MACD)
+- library | Shares similar logic as pandas-ta-classic's [ppo](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/momentum/ppo.py#L48){:target="_blank"} (Percentage Price Oscillator)
+- library | Shares similar logic as ta's [PercentagePriceOscillator](https://github.com/bukosabino/ta/blob/0.11.0/ta/momentum.py#L622){:target="_blank"} (Percentage Price Oscillator)
+- library | Shares similar logic as finta's [PPO](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L541){:target="_blank"} (Percentage Price Oscillator)
 
 **Args:**
 
@@ -7176,6 +7427,12 @@ and "Histogram"), or for the Percentage Price Oscillator the "Percentage Price O
 
 - The method retrieves historical data based on the specified `period` and calculates
 the MACD and signal line values for each asset in the Toolkit instance.
+- The averages of the MACD line are exponential by default and can be another moving average
+(`moving_average`), those of the signal line with `signal_moving_average` (TA-Lib's MACDEXT);
+`fixed` gives the fixed MACD (TA-Lib's MACDFIX). The Volume Weighted Moving Average gives the
+Volume Weighted MACD and the Elastic Volume Weighted Moving Average the Elastic Volume Weighted
+MACD, with the 20 and 40 periods of finta. The Percentage Price Oscillator (method="percentage")
+takes `moving_average` for its two averages; its signal line is always an EMA.
 - TA-Lib's MACD starts the short EMA on the same period as the long EMA and shows the MACD
 line from the first signal value, so the first values differ from TA-Lib's until the two
 converge (within 0.01% after about 85 periods with the default windows). The histogram
@@ -7232,26 +7489,35 @@ Which returns:
 ## get_relative_strength_index
 Calculate the Relative Strength Index (RSI): the size of the gains against the losses over a window, from 0 to 100, to show momentum and overbought and oversold levels.
 
-The Relative Strength Index (RSI) is a momentum oscillator that measures the speed and change of price movements. It ranges from 0 to 100 and is used to identify overbought or oversold conditions in an asset's price. The variants share that scale:
+The Relative Strength Index (RSI) is a momentum oscillator that compares the size of the recent gains of a price with the size of its recent losses, on a scale of 0 to 100. J. Welles Wilder introduced it in 1978 to answer two problems of a plain momentum line, the price change over a number of periods: its level cannot be compared between assets or over time, and a single large change entering or leaving the window makes it jump. The RSI solves both by turning the ratio of the average gain to the average loss into a bounded index and by smoothing those averages, so it measures how one-sided the recent moves were rather than how large.
 
-- RSI: Wilder's RSI of the close.
-- ConnorsRSI: the ConnorsRSI of Connors, Alvarez and Radtke averages three short-term measures of how overbought or oversold a price is, each on a scale of 0 to 100: a 3-period RSI of the close, a 2-period RSI of the streak (the number of periods in a row the close rose, positive, or fell, negative) and the percent rank of the latest one-period return among the returns of the previous 100 periods. It was designed for short-term mean reversion: below 10 (or 5) is oversold and a pullback in an uptrend to buy, above 90 (or 95) overbought.
-- Laguerre RSI: the Laguerre RSI of Ehlers (2004) is an RSI over the four elements of a Laguerre filter instead of four prices. The first element is an exponential moving average and each next one an all-pass element that delays the low frequencies more than the high ones. That warps time: four elements look as far back as a much longer window, so the RSI is smooth yet reacts quickly. Ehlers buys when it crosses back above 20 and sells when it crosses back below 80.
-- Dynamic Momentum Index: the Dynamic Momentum Index of Chande and Kroll (1994) is an RSI whose period changes with the volatility: it shortens when the recent volatility is above its average and lengthens when it is below, between 5 and 30 periods. The index thereby reacts quickly in volatile markets and stays calm in quiet ones.
-- Intraday Momentum Index: the Intraday Momentum Index is an RSI of the moves within each period: it compares the bodies of the periods that closed above their open with all bodies over the window. Tushar Chande designed it for traders who care about the move from open to close rather than from close to close.
-- Relative Momentum Index: the Relative Momentum Index of Altman (1993) is an RSI of the change over several periods (the momentum) instead of one, so it holds its overbought and oversold readings longer and swings more smoothly; with a momentum window of 1 it is the RSI.
-
-Each method has its own lines. The RSI divides Wilder's moving averages (Wilder MA) of the gains and losses over the `window`. The ConnorsRSI uses Wilder RSIs, with Percent Rank the share of the previous `rank_window` returns below the latest one (`get_percent_rank`). The Laguerre RSI runs on the four elements $$L_{0}$$ to $$L_{3}$$ of a Laguerre filter. The Dynamic Momentum Index rounds its Period down and bounds it to between `minimum_window` and `maximum_window`. The Relative Momentum Index divides Wilder's moving averages of the positive and negative Momentum over the `window`.
-
-The formula is as follows:
+The formula for the RSI starts from the change of the closing price in each period, split into a gain and a loss, each zero when the price moved the other way:
 
 $$
-\text{RS} = \frac{\text{Wilder MA}(\text{Gain}, \texttt{window})}{\text{Wilder MA}(\text{Loss}, \texttt{window})}
+\text{Gain} = \max\left(\text{Close} - \text{Close}_{t-1}, 0\right)
 $$
+
+$$
+\text{Loss} = \max\left(\text{Close}_{t-1} - \text{Close}, 0\right)
+$$
+
+The relative strength is the ratio of Wilder's moving average of the gains to that of the losses over the last n periods, where Wilder's moving average is an exponential moving average with a smoothing factor of 1 / n:
+
+$$
+\text{RS} = \frac{\text{Wilder MA}(\text{Gain}, n)}{\text{Wilder MA}(\text{Loss}, n)}
+$$
+
+The RSI turns that ratio into an index between 0, only losses, and 100, only gains:
 
 $$
 \text{RSI} = 100 - \left(\frac{100}{1 + \text{RS}}\right)
 $$
+
+Wilder used $$n = 14$$ and read the RSI above 70 as overbought and below 30 as oversold. In a strong trend the RSI can stay above 70 or below 30 for weeks, so a crossing is not a signal on its own: Wilder also looked at divergences, a new price high with a lower RSI high, and the 50 line is a common trend filter. A shorter window swings more and reaches the extremes more often.
+
+The ConnorsRSI is a short-term version of the RSI by Larry Connors, Cesar Alvarez and Matt Radtke, built for mean reversion trading. It averages three measures of how stretched a price is, each on a scale of 0 to 100: a short RSI of the price, an RSI of the streak of rises or falls, and the rank of the latest return among the previous ones.
+
+The formula for the ConnorsRSI starts from the streak: the number of periods in a row the close rose, counted as positive, or fell, counted as negative, which starts again at 1 or -1 on a reversal and at 0 on an unchanged close:
 
 $$
 \text{Streak} = \max\left(\text{Streak}_{t-1}, 0\right) + 1 \quad \text{if } \text{Close} > \text{Close}_{t-1}
@@ -7265,29 +7531,41 @@ $$
 \text{Streak} = 0 \quad \text{if } \text{Close} = \text{Close}_{t-1}
 $$
 
+Next to it comes the one-period return of the close:
+
 $$
 \text{Return} = \frac{\text{Close}}{\text{Close}_{t-1}} - 1
 $$
 
+The ConnorsRSI averages Wilder's RSI of the close over n periods, Wilder's RSI of the streak over s periods and the percent rank of the latest return, the share of the previous r returns below it, times 100:
+
 $$
-\text{ConnorsRSI} = \frac{\text{RSI}(\text{Close}, \texttt{window}) + \text{RSI}(\text{Streak}, \texttt{streak\_window}) + 100 \cdot \text{Percent Rank}(\text{Return}, \texttt{rank\_window})}{3}
+\text{ConnorsRSI} = \frac{\text{RSI}(\text{Close}, n) + \text{RSI}(\text{Streak}, s) + 100 \cdot \text{Percent Rank}(\text{Return}, r)}{3}
+$$
+
+Connors, Alvarez and Radtke use $$n = 3$$, $$s = 2$$ and $$r = 100$$. They read a ConnorsRSI below 10, or below 5, as oversold, a pullback in an uptrend to buy, and above 90, or above 95, as overbought. With such short windows it swings from one extreme to the other within days, so it times entries within a trend rather than identifying the trend.
+
+The Laguerre RSI is an RSI by John Ehlers that runs over the four elements of a Laguerre filter instead of over four prices. The first element is an exponential moving average and each next one an all-pass element that delays the low frequencies more than the high ones. That warps time: four elements look as far back as a much longer window, so the RSI is smooth yet reacts quickly, with only four values to compute it from.
+
+The formula for the Laguerre RSI starts from the four filter elements, each built from the one before with the damping factor gamma between 0 and 1:
+
+$$
+L_{0} = (1 - \gamma) \cdot \text{Close} + \gamma \cdot L_{0,t-1}
 $$
 
 $$
-L_{0} = (1 - \Gamma) \cdot \text{Price} + \Gamma \cdot L_{0,t-1}
+L_{1} = -\gamma \cdot L_{0} + L_{0,t-1} + \gamma \cdot L_{1,t-1}
 $$
 
 $$
-L_{1} = -\Gamma \cdot L_{0} + L_{0,t-1} + \Gamma \cdot L_{1,t-1}
+L_{2} = -\gamma \cdot L_{1} + L_{1,t-1} + \gamma \cdot L_{2,t-1}
 $$
 
 $$
-L_{2} = -\Gamma \cdot L_{1} + L_{1,t-1} + \Gamma \cdot L_{2,t-1}
+L_{3} = -\gamma \cdot L_{2} + L_{2,t-1} + \gamma \cdot L_{3,t-1}
 $$
 
-$$
-L_{3} = -\Gamma \cdot L_{2} + L_{2,t-1} + \Gamma \cdot L_{3,t-1}
-$$
+The rises CU and the falls CD between neighbouring elements take the place of the gains and losses of the RSI:
 
 $$
 \text{CU} = \sum_{k=1}^{3} \max\left(L_{k-1} - L_{k}, 0\right)
@@ -7297,21 +7575,47 @@ $$
 \text{CD} = \sum_{k=1}^{3} \max\left(L_{k} - L_{k-1}, 0\right)
 $$
 
+The Laguerre RSI is the share of the rises in the total, on the scale of 0 to 100:
+
 $$
 \text{Laguerre RSI} = \frac{100 \cdot \text{CU}}{\text{CU} + \text{CD}}
 $$
 
+A higher gamma smooths more and lags more; Ehlers uses $$\gamma = 0.5$$. He buys when the Laguerre RSI crosses back above 20 and sells when it crosses back below 80. Because it reaches 0 and 100 often and stays there in a trend, it is read by its crossings back from the extremes rather than by its level.
+
+The Dynamic Momentum Index is an RSI by Tushar Chande and Stanley Kroll whose period changes with the volatility. A fixed period is a compromise: short enough to react in a fast market is too nervous in a quiet one. The Dynamic Momentum Index shortens its period when the recent volatility is above its average and lengthens it when it is below, so it reacts quickly in volatile markets and stays calm in quiet ones.
+
+The formula for the Dynamic Momentum Index starts from a volatility index: the standard deviation of the close over the last v periods, divided by its own simple moving average over the last a periods:
+
 $$
-\text{Volatility Index} = \frac{\text{StdDev}(\text{Close}, \texttt{volatility\_window})}{\text{SMA}(\text{StdDev}(\text{Close}, \texttt{volatility\_window}), \texttt{average\_window})}
+\text{Volatility Index} = \frac{\text{StdDev}(\text{Close}, v)}{\text{SMA}(\text{StdDev}(\text{Close}, v), a)}
+$$
+
+The period P is the base period n divided by that index and rounded down, bounded between a shortest and a longest period:
+
+$$
+P = \left\lfloor \frac{n}{\text{Volatility Index}}\right\rfloor
+$$
+
+The index is an RSI over the last P changes of the close, with the gains and losses summed over those changes:
+
+$$
+\text{Gain} = \max\left(\text{Close} - \text{Close}_{t-1}, 0\right)
 $$
 
 $$
-\text{Period} = \left\lfloor \frac{\texttt{window}}{\text{Volatility Index}}\right\rfloor
+\text{Loss} = \max\left(\text{Close}_{t-1} - \text{Close}, 0\right)
 $$
 
 $$
-\text{DMI} = \frac{100 \cdot \text{Sum}(\text{Up Changes}, \text{Period})}{\text{Sum}(\text{Up Changes}, \text{Period}) + \text{Sum}(\text{Down Changes}, \text{Period})}
+\text{DMI} = \frac{100 \cdot \text{Sum}(\text{Gain}, P)}{\text{Sum}(\text{Gain}, P) + \text{Sum}(\text{Loss}, P)}
 $$
+
+Chande uses a base period of $$n = 14$$, a 5-period standard deviation with its 10-period average, and a period between 5 and 30. The Dynamic Momentum Index is read like the RSI, but since its period shortens in volatile markets, it reaches its extremes sooner there than an RSI of fixed length.
+
+The Intraday Momentum Index is an RSI of the moves within each period by Tushar Chande: it compares the bodies of the periods that closed above their open with the bodies of all periods over the window. It is meant for traders who care about the move from open to close rather than from close to close, which the RSI measures.
+
+The formula for the Intraday Momentum Index starts from the gain and the loss within each period, the distance from the open to the close when the period closed above or below its open:
 
 $$
 \text{Intraday Gain} = \max\left(\text{Close} - \text{Open}, 0\right)
@@ -7321,35 +7625,54 @@ $$
 \text{Intraday Loss} = \max\left(\text{Open} - \text{Close}, 0\right)
 $$
 
-$$
-\text{IMI} = \frac{100 \cdot \text{Sum}(\text{Intraday Gain}, \texttt{window})}{\text{Sum}(\text{Intraday Gain}, \texttt{window}) + \text{Sum}(\text{Intraday Loss}, \texttt{window})}
-$$
+The index is the share of the gains in all bodies over the last n periods, on a scale of 0 to 100:
 
 $$
-\text{Momentum} = \text{Close} - \text{Close}_{t-\texttt{momentum\_window}}
+\text{IMI} = \frac{100 \cdot \text{Sum}(\text{Intraday Gain}, n)}{\text{Sum}(\text{Intraday Gain}, n) + \text{Sum}(\text{Intraday Loss}, n)}
 $$
 
+The Intraday Momentum Index is read like the RSI: high values mean the periods mostly closed above their open, which shows buying during the session, and low values the opposite. Gaps between one close and the next open do not count, so it can differ markedly from the RSI after a series of gaps.
+
+The Relative Momentum Index is an RSI by Roger Altman of the change over several periods, the momentum, instead of the change over one period. Because each change spans several periods, it holds its overbought and oversold readings longer and swings more smoothly than the RSI.
+
+The formula for the Relative Momentum Index starts from the momentum, the change of the close over the last m periods:
+
 $$
-\text{Momentum RS} = \frac{\text{Wilder MA}\left(\max\left(\text{Momentum}, 0\right), \texttt{window}\right)}{\text{Wilder MA}\left(\max\left(-\text{Momentum}, 0\right), \texttt{window}\right)}
+\text{Momentum} = \text{Close} - \text{Close}_{t-m}
 $$
+
+As in the RSI, the relative strength divides Wilder's moving average of the positive momentum over the last n periods by that of the negative momentum, Wilder's moving average being an exponential moving average with a smoothing factor of 1 / n:
+
+$$
+\text{Momentum RS} = \frac{\text{Wilder MA}\left(\max\left(\text{Momentum}, 0\right), n\right)}{\text{Wilder MA}\left(\max\left(-\text{Momentum}, 0\right), n\right)}
+$$
+
+The index turns that ratio into a value between 0 and 100:
 
 $$
 \text{RMI} = 100 - \left(\frac{100}{1 + \text{Momentum RS}}\right)
 $$
 
-Readings above 70 are conventionally read as overbought and below 30 as oversold, but in a strong trend the RSI can stay above 70 or below 30 for weeks, so a crossing is not a signal on its own. Practitioners look more at divergences, a new price high with a lower RSI high, and at the 50 line as a trend filter. The value depends on the window: a shorter window swings more and reaches the extremes more often. Chande's Dynamic Momentum Index uses a 14-period base, a 5-period standard deviation and its 10-period average.
+With $$m = 1$$ the Relative Momentum Index is the RSI. It is read like the RSI, but a longer momentum period keeps it in the overbought or oversold zone longer in a trend, so it is often read by its turns out of those zones.
 
-**Also known as:** RSI, momentum oscillator, overbought, oversold, CRSI, ConnorsRSI, Connors RSI, Laguerre RSI, LRSI, Ehlers' Laguerre RSI, DYMI, Dynamic Momentum Index, Chande's Dynamic Momentum Index, variable-term RSI, IMI, Intraday Momentum Index, intraday momentum, RMI, Relative Momentum Index.
+**Also known as:**
+
+- RSI: Relative Strength Index, Wilder's RSI, momentum oscillator
+- ConnorsRSI: CRSI, Connors RSI
+- Laguerre RSI: LRSI, Ehlers' Laguerre RSI
+- Dynamic Momentum Index: DYMI, Chande's Dynamic Momentum Index, variable-term RSI
+- Intraday Momentum Index: IMI, intraday momentum
+- Relative Momentum Index: RMI
 
 **References:**
 
-- paper | Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
-- paper | Connors, L., Alvarez, C. & Radtke, M. (2012). "An Introduction to ConnorsRSI." Connors Research Trading Strategy Series.
-- paper | Connors, L. & Alvarez, C. (2009). "Short Term Trading Strategies That Work." TradingMarkets Publishing.
-- paper | Ehlers, J.F. (2004). "Cybernetic Analysis for Stocks and Futures." John Wiley & Sons, chapter 14, "Time Warp - Without Space Travel."
-- paper | Chande, T.S. & Kroll, S. (1994). "The New Technical Trader." Wiley.
-- paper | Altman, R. (1993). "Relative Momentum Index: Modifying RSI." Technical Analysis of Stocks & Commodities, 11(2), 57-60.
-- library | Referenced against TA-Lib's [RSI](https://ta-lib.org/functions/rsi.html){:target="_blank"}
+- paper | RSI: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- paper | ConnorsRSI: Connors, L., Alvarez, C. & Radtke, M. (2012). "An Introduction to ConnorsRSI." Connors Research Trading Strategy Series.
+- paper | ConnorsRSI: Connors, L. & Alvarez, C. (2009). "Short Term Trading Strategies That Work." TradingMarkets Publishing.
+- paper | Laguerre RSI: Ehlers, J.F. (2004). "Cybernetic Analysis for Stocks and Futures." John Wiley & Sons, chapter 14, "Time Warp - Without Space Travel."
+- paper | Dynamic Momentum Index, Intraday Momentum Index: Chande, T.S. & Kroll, S. (1994). "The New Technical Trader." Wiley.
+- paper | Relative Momentum Index: Altman, R. (1993). "Relative Momentum Index: Modifying RSI." Technical Analysis of Stocks & Commodities, 11(2), 57-60.
+- library | Referenced against TA-Lib's [RSI](https://ta-lib.org/functions/rsi.html){:target="_blank"} (RSI)
 - library | Referenced against TA-Lib's [CRSI](https://ta-lib.org/functions/crsi.html){:target="_blank"} (ConnorsRSI)
 - library | Referenced against pandas-ta-classic's [lrsi](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/momentum/lrsi.py#L29){:target="_blank"} (Laguerre RSI)
 - library | Referenced against TA-Lib's [IMI](https://ta-lib.org/functions/imi.html){:target="_blank"} (Intraday Momentum Index)
@@ -7418,7 +7741,8 @@ Relative Strength Index (RSI) values, between 0 and 100.
 
 - The method retrieves historical data based on the specified `period` and calculates the
 RSI for each asset in the Toolkit instance.
-- RSI: the RSI agrees with TA-Lib's RSI.
+- RSI: the RSI agrees with TA-Lib's RSI. Wilder's moving average starts from the simple average
+of its first `window` values, as Wilder and TA-Lib start it.
 - ConnorsRSI: equals TA-Lib's CRSI. It starts `rank_window` + 1 periods after the first
 price, the first percent rank of a return.
 - Laguerre RSI: on the same scale of 0 to 100 as the other variants, as pandas-ta-classic's
@@ -7428,8 +7752,10 @@ otherwise they are equal. The filter elements start on the first price of each
 ticker's own history, as pandas-ta-classic starts them, so the first period is NaN;
 Ehlers' listing starts them from zero. When the four elements are equal (CU + CD is
 zero) the value before is kept, as in Ehlers' listing, where pandas-ta-classic gives 0.
-- Dynamic Momentum Index: the period changes every period, which leaves no single period for Wilder's
-recursive average, so each period's RSI sums the gains and losses of its own last
+- Dynamic Momentum Index: the base period is `window`, the standard deviation covers
+`volatility_window` periods and its average `average_window`, and the period is bounded to
+between `minimum_window` and `maximum_window`. The period changes every period, which leaves
+no single period for Wilder's recursive average, so each period's RSI sums the gains and losses of its own last
 `Period` changes (Cutler's RSI), the summed form Chande also uses for his Momentum
 Oscillator (`get_chande_momentum_oscillator`). The standard deviation is the sample
 standard deviation (ddof=1). finta's DYMI rounds the Volatility Index before the
@@ -7474,60 +7800,71 @@ Calculate the True Strength Index (TSI) or the SMI Ergodic Indicator and Oscilla
 
 Both are the double-smoothed price change as a share of the double-smoothed absolute price change.
 
-The True Strength Index of Blau (1995, "Momentum, Direction, and Divergence") smooths the one-period price change twice with Exponential Moving Averages and divides it by the same double smoothing of the absolute change. The double smoothing filters out noise while lagging less than a single long average, and the division bounds the result between -100 (every change down) and +100 (every change up).
+The True Strength Index (TSI) is a momentum oscillator that shows the direction and strength of momentum on a scale of -100 to 100. William Blau designed it to reduce the noise of momentum without the lag of a single long moving average: smoothing the price change twice with exponential moving averages filters out noise while lagging less, and dividing it by the same double smoothing of the absolute change bounds the result, so its level can be compared over time and between assets.
 
-The SMI Ergodic Indicator, also of Blau (1995), is the True Strength Index with short smoothing periods, and its signal line an EMA of the indicator. The SMI Ergodic Oscillator, the histogram, is the difference between the two, in the way the MACD histogram is the MACD line minus its signal line.
+The formula for the TSI starts from the momentum, the change of the closing price over one period:
 
-The formula for the True Strength Index is as follows:
+$$
+\text{Momentum} = \text{Close} - \text{Close}_{t-1}
+$$
+
+The TSI smooths the momentum with an exponential moving average over the last r periods and then over the last s periods, and divides it by the same double smoothing of the absolute momentum:
+
+$$
+\text{TSI} = \frac{100 \cdot \text{EMA}(\text{EMA}(\text{Momentum}, r), s)}{\text{EMA}\left(\text{EMA}\left(\left\lvert \text{Momentum}\right\rvert, r\right), s\right)}
+$$
+
+The signal line is the exponential moving average of the TSI over the last p periods:
+
+$$
+\text{Signal Line} = \text{EMA}(\text{TSI}, p)
+$$
+
+Blau smooths over $$r = 25$$ and then $$s = 13$$ periods; the 7-period signal line is the one StockCharts uses. The TSI is 100 when every change was up and -100 when every change was down. The TSI crossing zero means the smoothed momentum has turned, crossing its signal line is the faster trigger, and readings beyond about +25 or -25 are read as overbought or oversold. Divergences between the TSI and the price warn that a trend loses strength.
+
+The SMI Ergodic Indicator is the True Strength Index with short smoothing periods, also by William Blau, together with its signal line and the gap between the two, the SMI Ergodic Oscillator. The shorter smoothing makes it react faster than the TSI, and the oscillator shows the crossings of the indicator and its signal line as a histogram, in the way the MACD histogram shows those of the MACD.
+
+The formula for the SMI Ergodic Indicator starts from the momentum, the change of the closing price over one period, and smooths it and its absolute value with an exponential moving average over the last r periods and then over the last s periods:
 
 $$
 \text{Momentum} = \text{Close} - \text{Close}_{t-1}
 $$
 
 $$
-\text{TSI} = \frac{100 \cdot \text{EMA}(\text{EMA}(\text{Momentum}, \texttt{long\_window}), \texttt{short\_window})}{\text{EMA}\left(\text{EMA}\left(\left\lvert \text{Momentum}\right\rvert, \texttt{long\_window}\right), \texttt{short\_window}\right)}
+\text{Smoothed Momentum} = \text{EMA}(\text{EMA}(\text{Momentum}, r), s)
 $$
 
 $$
-\text{Signal Line} = \text{EMA}(\text{TSI}, \texttt{signal\_window})
+\text{Smoothed Absolute Momentum} = \text{EMA}\left(\text{EMA}\left(\left\lvert \text{Momentum}\right\rvert, r\right), s\right)
 $$
 
-The Histogram is the SMI Ergodic Oscillator.
-
-The formula for the SMI Ergodic Indicator is as follows:
-
-$$
-\text{Momentum} = \text{Close} - \text{Close}_{t-1}
-$$
-
-$$
-\text{Smoothed Momentum} = \text{EMA}(\text{EMA}(\text{Momentum}, \texttt{long\_window}), \texttt{short\_window})
-$$
-
-$$
-\text{Smoothed Absolute Momentum} = \text{EMA}\left(\text{EMA}\left(\left\lvert \text{Momentum}\right\rvert, \texttt{long\_window}\right), \texttt{short\_window}\right)
-$$
+The indicator is the smoothed momentum as a share of the smoothed absolute momentum, on a scale of -100 to 100:
 
 $$
 \text{SMI Ergodic Indicator} = \frac{100 \cdot \text{Smoothed Momentum}}{\text{Smoothed Absolute Momentum}}
 $$
 
+The signal line is the exponential moving average of the indicator over the last p periods, and the SMI Ergodic Oscillator the difference between the two:
+
 $$
-\text{Signal Line} = \text{EMA}(\text{SMI Ergodic Indicator}, \texttt{signal\_window})
+\text{Signal Line} = \text{EMA}(\text{SMI Ergodic Indicator}, p)
 $$
 
 $$
-\text{Histogram} = \text{SMI Ergodic Indicator} - \text{Signal Line}
+\text{SMI Ergodic Oscillator} = \text{SMI Ergodic Indicator} - \text{Signal Line}
 $$
 
-Blau smooths the TSI over 25 and then 13 periods; the 7-period signal line is the one StockCharts uses. The common parameters of the SMI Ergodic Indicator are 20, 5 and 5. The TSI crossing zero means the smoothed momentum has turned, crossing its signal line is the faster trigger, and readings beyond about +25 or -25 are read as overbought or oversold. Blau trades the direction of the SMI Ergodic Oscillator: a turn up from below zero is a buy signal, a turn down from above zero a sell signal. Like the RSI both are on a scale of -100 to 100 rather than a decimal.
+The common parameters are $$r = 20$$, $$s = 5$$ and $$p = 5$$. Blau trades the direction of the SMI Ergodic Oscillator: a turn up from below zero is a buy signal, a turn down from above zero a sell signal. With short smoothing it gives more signals than the TSI, and more false ones in a market without a trend.
 
-**Also known as:** TSI, double smoothed momentum, SMI Ergodic, SMIIO, SMI Ergodic Oscillator, ergodic oscillator.
+**Also known as:**
+
+- TSI: True Strength Index, double smoothed momentum
+- SMI Ergodic Indicator: SMI Ergodic, SMIIO, SMI Ergodic Oscillator, ergodic oscillator
 
 **References:**
 
-- paper | Blau, W. (1995). "Momentum, Direction, and Divergence." Wiley.
-- library | Referenced against TA-Lib's [TSI](https://ta-lib.org/functions/tsi.html){:target="_blank"}
+- paper | TSI, SMI Ergodic Indicator: Blau, W. (1995). "Momentum, Direction, and Divergence." Wiley.
+- library | Referenced against TA-Lib's [TSI](https://ta-lib.org/functions/tsi.html){:target="_blank"} (TSI)
 - library | Referenced against pandas-ta-classic's [smi](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/momentum/smi.py#L13){:target="_blank"} (SMI Ergodic Indicator)
 
 **Args:**
@@ -7578,6 +7915,8 @@ Oscillator) values, between -100 and 100.
 
 - The method retrieves historical data based on the specified `period` and calculates
 the True Strength Index or the SMI Ergodic lines for each asset in the Toolkit instance.
+- r, s and p are `long_window`, `short_window` and `signal_window`. The SMI Ergodic Oscillator
+is the Histogram column.
 - Every EMA is seeded with the simple average of its first values and is missing
 before it, as in TA-Lib and StockCharts, so the indicator starts `long_window` +
 `short_window` - 1 periods after the first price and the signal line (and histogram)
@@ -7879,42 +8218,55 @@ Calculate the Awesome Oscillator (AO) or the Accelerator/Decelerator Oscillator 
 
 The AO is the difference between a fast and a slow average of the median price.
 
-The Awesome Oscillator measures market momentum by comparing a short-term and a long-term Simple Moving Average of the median price (the midpoint of each period's high and low, rather than the closing price). The Accelerator Oscillator is the Awesome Oscillator minus its own 5-period Simple Moving Average: where the Awesome Oscillator measures the momentum of the median price, the Accelerator Oscillator measures how that momentum changes, on Bill Williams' premise that momentum changes direction before price does. Both were developed by Bill Williams as part of his "Trading Chaos" collection of momentum indicators.
+The Awesome Oscillator (AO) measures the momentum of the market as the gap between a fast and a slow simple moving average of the median price, the midpoint of each period's high and low. Bill Williams introduced it in his trading method built on chaos theory, as a simple measure of the driving force behind the price: by using the median price rather than the close it looks at where most of the trading took place in each period instead of at its last trade.
 
-The formula for the Awesome Oscillator is as follows:
-
-$$
-\text{Median Price} = \frac{\text{High} + \text{Low}}{2}
-$$
-
-$$
-\text{AO} = \text{SMA}(\text{Median Price}, \texttt{short\_window}) - \text{SMA}(\text{Median Price}, \texttt{long\_window})
-$$
-
-The formula for the Accelerator/Decelerator Oscillator is as follows:
+The formula for the Awesome Oscillator starts from the median price of each period:
 
 $$
 \text{Median Price} = \frac{\text{High} + \text{Low}}{2}
 $$
 
-$$
-\text{AO} = \text{SMA}(\text{Median Price}, \texttt{short\_window}) - \text{SMA}(\text{Median Price}, \texttt{long\_window})
-$$
+The oscillator is the simple moving average of the median price over the last m periods minus that over the last n periods, with m shorter than n:
 
 $$
-\text{AC} = \text{AO} - \text{SMA}(\text{AO}, \texttt{signal\_window})
+\text{AO} = \text{SMA}(\text{Median Price}, m) - \text{SMA}(\text{Median Price}, n)
 $$
 
-A cross of the AO above zero occurs exactly when the short-window SMA of the median price crosses above the long-window SMA, and vice versa for a cross below zero. Williams reads the AC by the colour of its bars: two rising bars in a row above zero (three below zero) are a buy signal, two falling bars below zero (three above zero) a sell signal.
+Williams uses $$m = 5$$ and $$n = 34$$. A positive AO means the recent median prices lie above the longer-term ones, so momentum is upward; a cross of the AO above zero happens exactly when the fast average crosses above the slow one, and vice versa. Williams reads it by the colour of its bars, green for a bar higher than the one before and red for a lower one, and trades three patterns: the zero line cross, the saucer, a dip of two bars within a rise above zero, and the twin peaks, two lows below zero of which the second is higher. Like every momentum measure based on moving averages, it lags the price.
 
-**Also known as:** AO, Bill Williams Awesome Oscillator, AC, Accelerator Oscillator, Acceleration/Deceleration Oscillator, AC oscillator.
+The Accelerator/Decelerator Oscillator (AC) measures how the momentum of the Awesome Oscillator changes, its acceleration. Bill Williams built it on the premise that momentum changes direction before the price does, and acceleration before momentum: the AC turns before the AO, which turns before the price, so it is the earliest warning of the three.
+
+The formula for the Accelerator/Decelerator Oscillator starts from the median price of each period:
+
+$$
+\text{Median Price} = \frac{\text{High} + \text{Low}}{2}
+$$
+
+It builds the Awesome Oscillator from it, the simple moving average of the median price over the last m periods minus that over the last n periods, with m shorter than n:
+
+$$
+\text{AO} = \text{SMA}(\text{Median Price}, m) - \text{SMA}(\text{Median Price}, n)
+$$
+
+The AC is the Awesome Oscillator minus its own simple moving average over the last s periods:
+
+$$
+\text{AC} = \text{AO} - \text{SMA}(\text{AO}, s)
+$$
+
+Williams uses $$m = 5$$, $$n = 34$$ and $$s = 5$$. A positive AC means momentum accelerates upward, a negative one that it accelerates downward. Williams reads the AC by the colour of its bars: two rising bars in a row above zero (three below zero) are a buy signal, two falling bars below zero (three above zero) a sell signal. Because it reacts to changes in momentum, it gives many signals in a choppy market.
+
+**Also known as:**
+
+- Awesome Oscillator: AO, Bill Williams Awesome Oscillator
+- Accelerator/Decelerator Oscillator: AC, Accelerator Oscillator, Acceleration/Deceleration Oscillator, AC oscillator
 
 **References:**
 
-- paper | Williams, B. (1995). "Trading Chaos: Applying Expert Techniques to Maximize Your Profits." Wiley.
-- paper | Williams, B. (1998). "New Trading Dimensions: How to Profit from Chaos in Stocks, Bonds, and Commodities." Wiley.
-- library | Referenced against TA-Lib's [AO](https://ta-lib.org/functions/ao.html){:target="_blank"}
-- library | Referenced against TA-Lib's [AC](https://ta-lib.org/functions/ac.html){:target="_blank"}
+- paper | Awesome Oscillator, Accelerator/Decelerator Oscillator: Williams, B. (1995). "Trading Chaos: Applying Expert Techniques to Maximize Your Profits." Wiley.
+- paper | Awesome Oscillator, Accelerator/Decelerator Oscillator: Williams, B. (1998). "New Trading Dimensions: How to Profit from Chaos in Stocks, Bonds, and Commodities." Wiley.
+- library | Referenced against TA-Lib's [AO](https://ta-lib.org/functions/ao.html){:target="_blank"} (Awesome Oscillator)
+- library | Referenced against TA-Lib's [AC](https://ta-lib.org/functions/ac.html){:target="_blank"} (Accelerator/Decelerator Oscillator)
 
 **Args:**
 
@@ -8198,28 +8550,37 @@ Which returns:
 ## get_rate_of_change
 Calculate the Rate of Change (ROC), as a percentage or in price units (the Momentum): the change of the price over a window, the speed at which the price moves.
 
-The Rate of Change is a pure momentum oscillator that measures the percentage change in price between the current period and the price a fixed number of periods ago. It oscillates around zero: positive values indicate price is higher than `window` periods ago (upward momentum), while negative values indicate price is lower (downward momentum). The Momentum is the same change in price units: the simplest measure of the speed of a move. Momentum that falls while the price still rises says the move slows down. The Rate of Change is the change as a share of the earlier price, which can be compared across stocks; the Momentum is in the currency of the price.
+The Rate of Change (ROC) is a pure momentum oscillator: the change of the price over a fixed number of periods as a share of the price at the start. It is one of the oldest momentum measures and the basis of many others: it compares the price with itself some periods earlier, so it shows how fast the price moves, and expressing the change as a share of the earlier price makes it comparable between assets and over time.
 
-The Rate of Change is the ROC and the Momentum the change in price units.
-
-The formula is as follows:
+The formula for the Rate of Change divides the closing price by the closing price n periods earlier:
 
 $$
-\text{ROC} = \frac{\text{Close}}{\text{Close}_{t-\texttt{window}}} - 1
+\text{ROC} = \frac{\text{Close}}{\text{Close}_{t-n}} - 1
 $$
 
+The Rate of Change oscillates around zero: positive values mean the price is higher than n periods ago, upward momentum, and negative values that it is lower. A Rate of Change that falls while the price still rises says the move slows down, and its turns often come before those of the price. Its extremes depend on the asset and the window, so overbought and oversold levels are read from its own history rather than from fixed thresholds. The price n periods ago drops out of the window with the next period, so a large move that far back can make the Rate of Change jump without any change in the current price.
+
+The Momentum is the change of the price over a fixed number of periods in price units, the simplest measure of the speed of a move. It answers the same question as the Rate of Change, how far the price moved over the window, in the currency of the price instead of as a share.
+
+The formula for the Momentum subtracts the closing price n periods earlier from the closing price:
+
 $$
-\text{Momentum} = \text{Close} - \text{Close}_{t-\texttt{window}}
+\text{Momentum} = \text{Close} - \text{Close}_{t-n}
 $$
 
-**Also known as:** ROC, Price Rate of Change, momentum, MOM, price momentum, momentum oscillator.
+The Momentum is read like the Rate of Change: above zero the price is higher than n periods ago, below zero lower, and momentum that falls while the price still rises says the move slows down. Because it is in price units, its level scales with the price: it cannot be compared between assets, and for the same asset a move of the same share gives a larger Momentum at a higher price.
+
+**Also known as:**
+
+- Rate of Change: ROC, Price Rate of Change, momentum oscillator
+- Momentum: MOM, price momentum
 
 **References:**
 
-- paper | Murphy, J.J. (1999). "Technical Analysis of the Financial Markets." New York Institute of Finance.
-- paper | Pring, M.J. (1991). "Technical Analysis Explained." 3rd ed. McGraw-Hill.
-- library | Referenced against TA-Lib's [ROCP](https://ta-lib.org/functions/rocp.html){:target="_blank"}
-- library | Referenced against TA-Lib's [MOM](https://ta-lib.org/functions/mom.html){:target="_blank"}
+- paper | Rate of Change, Momentum: Murphy, J.J. (1999). "Technical Analysis of the Financial Markets." New York Institute of Finance.
+- paper | Rate of Change, Momentum: Pring, M.J. (1991). "Technical Analysis Explained." 3rd ed. McGraw-Hill.
+- library | Referenced against TA-Lib's [ROCP](https://ta-lib.org/functions/rocp.html){:target="_blank"} (Rate of Change)
+- library | Referenced against TA-Lib's [MOM](https://ta-lib.org/functions/mom.html){:target="_blank"} (Momentum)
 
 **Args:**
 
@@ -8399,45 +8760,60 @@ Which returns:
 ## get_efficiency_ratio
 Calculate Kaufman's Efficiency Ratio (ER) or Hannula's Polarized Fractal Efficiency (PFE): the net change over a window as a share of the path travelled, from 0 (noise) to 1 (a straight trend).
 
-The Efficiency Ratio compares the net change in price over the window with the path the price travelled to get there, the sum of the absolute changes of each period. A price that moves in a straight line has a ratio of 1; a price that ends where it started, however much it moved in between, has a ratio of 0. Perry Kaufman uses it to adapt the speed of his Adaptive Moving Average (the Kaufman adaptive method of `get_moving_average`) to the noise in the market.
+The Efficiency Ratio (ER) compares the net change of the price over a window with the path the price travelled to get there, the sum of the absolute changes of each period. Perry Kaufman introduced it to measure how much of the price movement is trend and how much is noise: a price that moves in a straight line has a ratio of 1, while a price that ends where it started, however much it moved in between, has a ratio of 0. He uses it to adapt the speed of his Adaptive Moving Average to the noise in the market, fast in a clean trend and slow in a choppy range.
 
-The Polarized Fractal Efficiency of Hannula (1994) measures the same with the geometry of the path: the straight-line distance from the first to the last price of the window over the length of the path, each period one step in time and the price change in height. It carries the sign of the move, so it runs from -1 (a straight fall) to 1 (a straight rise), and is smoothed with an exponential moving average.
-
-The formula for the Efficiency Ratio is as follows:
+The formula for the Efficiency Ratio starts from the net change, the absolute change of the closing price over the last n periods:
 
 $$
-\text{Change} = \left\lvert \text{Close} - \text{Close}_{t-\texttt{window}}\right\rvert
+\text{Change} = \left\lvert \text{Close} - \text{Close}_{t-n}\right\rvert
 $$
 
+The path is the sum of the absolute one-period changes over the same n periods, which Kaufman calls the volatility:
+
 $$
-\text{Volatility} = \text{Sum}\left(\left\lvert \text{Close} - \text{Close}_{t-1}\right\rvert, \texttt{window}\right)
+\text{Volatility} = \text{Sum}\left(\left\lvert \text{Close} - \text{Close}_{t-1}\right\rvert, n\right)
 $$
+
+The ratio is the share of the path that the net change covers:
 
 $$
 \text{Efficiency Ratio} = \frac{\text{Change}}{\text{Volatility}}
 $$
 
-The formula for the Polarized Fractal Efficiency is as follows:
+The Efficiency Ratio runs from 0, pure noise, to 1, a straight trend, and does not say in which direction the price moved. High values mark a trend that trend-following methods can follow, low values a range where they are whipsawed. Its level depends on the window: over a longer window the noise adds up while the net change does not, so the ratio is lower for the same market.
+
+The Polarized Fractal Efficiency (PFE) measures the same efficiency with the geometry of the path. Hans Hannula drew the price as a line in which each period is one step in time and the price change the step in height, and compared the straight-line distance from the first to the last price of the window with the length of that line. Unlike the Efficiency Ratio it carries the sign of the move, so it shows the direction of an efficient move as well as its efficiency.
+
+The formula for the Polarized Fractal Efficiency starts from the straight-line distance between the closing price now and n periods earlier, n steps apart in time:
 
 $$
-\text{Distance} = \sqrt{(\text{Close} - \text{Close}_{t-\texttt{window}})^{2} + \texttt{window}^{2}}
+\text{Distance} = \sqrt{(\text{Close} - \text{Close}_{t-n})^{2} + n^{2}}
 $$
 
-$$
-\text{Path} = \text{Sum}\left(\sqrt{(\text{Close} - \text{Close}_{t-1})^{2} + 1}, \texttt{window}\right)
-$$
+The path is the length of the line through the closing prices over the same n periods, each step one period in time:
 
 $$
-\text{PFE} = \text{EMA}\left(\frac{\operatorname{sign}\left(\text{Close} - \text{Close}_{t-\texttt{window}}\right) \cdot \text{Distance}}{\text{Path}}, \texttt{smooth\_window}\right)
+\text{Path} = \text{Sum}\left(\sqrt{(\text{Close} - \text{Close}_{t-1})^{2} + 1}, n\right)
 $$
 
-**Also known as:** ER, Kaufman Efficiency Ratio, fractal efficiency, PFE, Polarized Fractal Efficiency.
+The PFE is that distance as a share of the path, signed by the direction of the move and smoothed with an exponential moving average over the last m periods:
+
+$$
+\text{PFE} = \text{EMA}\left(\frac{\operatorname{sign}\left(\text{Close} - \text{Close}_{t-n}\right) \cdot \text{Distance}}{\text{Path}}, m\right)
+$$
+
+The Polarized Fractal Efficiency runs from -1, a straight fall, to 1, a straight rise; values near zero mark a market that zigzags without direction. Since time and price steps share one unit, its level depends on the price level of the asset, so it is compared over time for the same asset rather than between assets.
+
+**Also known as:**
+
+- Efficiency Ratio: ER, Kaufman Efficiency Ratio, fractal efficiency
+- Polarized Fractal Efficiency: PFE
 
 **References:**
 
-- paper | Kaufman, P.J. (1995). "Smarter Trading: Improving Performance in Changing Markets." McGraw-Hill.
-- paper | Hannula, H. (1994). "Polarized Fractal Efficiency." Technical Analysis of Stocks & Commodities, 12(1), 38-41.
-- library | Referenced against TA-Lib's [ER](https://ta-lib.org/functions/er.html){:target="_blank"}
+- paper | Efficiency Ratio: Kaufman, P.J. (1995). "Smarter Trading: Improving Performance in Changing Markets." McGraw-Hill.
+- paper | Polarized Fractal Efficiency: Hannula, H. (1994). "Polarized Fractal Efficiency." Technical Analysis of Stocks & Commodities, 12(1), 38-41.
+- library | Referenced against TA-Lib's [ER](https://ta-lib.org/functions/er.html){:target="_blank"} (Efficiency Ratio)
 
 **Args:**
 
@@ -8481,6 +8857,8 @@ Efficiency values as a decimal between -1 and 1.
 
 - The method retrieves historical data based on the specified `period` and calculates
 the Efficiency Ratio for each asset in the Toolkit instance.
+- Kaufman's Adaptive Moving Average is the Kaufman adaptive method of `get_moving_average`. n is
+`window` and m `smooth_window`.
 - The Efficiency Ratio agrees with TA-Lib's ER, pandas-ta-classic's er and finta's ER, except on a
 window without any change (flat prices), which has no ratio (NaN) where TA-Lib returns 1.
 - Polarized Fractal Efficiency: a decimal, where Hannula multiplies it by 100. The steps in time and price
@@ -10088,25 +10466,45 @@ Which returns:
 ## get_inertia
 Calculate Dorsey's Inertia: the Relative Volatility Index smoothed with a linear regression, which shows the direction of a trend, up above 50 and down below it.
 
-Inertia is Dorsey's Relative Volatility Index (RVI) smoothed with a linear regression: the end point of the least-squares line through the last 20 RVI values. Dorsey regarded a trend as momentum that persists, inertia, with its direction given by the direction of volatility, so Inertia above 50 marks an up trend and below 50 a down trend. The regression smooths the RVI with less lag than a moving average.
+Inertia is a trend indicator by Donald Dorsey: his Relative Volatility Index smoothed with a linear regression. Dorsey named it after the inertia of physics, the tendency of a moving body to keep moving: he regarded a trend as momentum that persists, and took the direction of volatility, whether the price swings more on the way up or on the way down, as the measure of its direction. The linear regression smooths that measure with less lag than a moving average, so Inertia follows the trend rather than every swing.
 
-The Inertia is the end point of the least-squares line of the RVI over `window` periods; with the refined RVI the Refined RVI takes the place of the RVI.
-
-The formula is as follows:
+The formula for the Inertia starts from the volatility of each period, the standard deviation of the closing price over the last s periods, which counts as upward volatility when the close rose and as downward volatility when it fell:
 
 $$
-\text{RVI} = \text{Relative Volatility Index}(\text{Close}, \texttt{rvi\_window}, \texttt{std\_window})
+\text{Up} = \text{StdDev}(\text{Close}, s) \quad \text{if } \text{Close} > \text{Close}_{t-1}
 $$
+
+$$
+\text{Up} = 0 \quad \text{if } \text{Close} \leq \text{Close}_{t-1}
+$$
+
+$$
+\text{Down} = \text{StdDev}(\text{Close}, s) \quad \text{if } \text{Close} < \text{Close}_{t-1}
+$$
+
+$$
+\text{Down} = 0 \quad \text{if } \text{Close} \geq \text{Close}_{t-1}
+$$
+
+The Relative Volatility Index compares the two as the Relative Strength Index compares gains and losses, with Wilder's moving averages over the last r periods, exponential moving averages with a smoothing factor of 1 / r:
+
+$$
+\text{RVI} = \frac{100 \cdot \text{Wilder MA}(\text{Up}, r)}{\text{Wilder MA}(\text{Up}, r) + \text{Wilder MA}(\text{Down}, r)}
+$$
+
+In Dorsey's refined form, the RVI is the average of the RVI of the highs and that of the lows, each built as above with the high or the low in place of the close:
 
 $$
 \text{Refined RVI} = \frac{\text{RVI}(\text{High}) + \text{RVI}(\text{Low})}{2}
 $$
 
+The Inertia is the end point of the least-squares line through the last n values of the RVI, or of the refined RVI:
+
 $$
-\text{Inertia} = \text{Linear Regression}(\text{RVI}, \texttt{window})
+\text{Inertia} = \text{Linear Regression}(\text{RVI}, n)
 $$
 
-with the RVI of `get_relative_volatility_index` (Wilder's smoothing of the standard deviation on up and down periods) and the linear regression of `get_linear_regression`.
+Dorsey uses a 20-period regression of a 14-period RVI with a 10-period standard deviation. Inertia above 50 marks an uptrend and below 50 a downtrend, so it serves as a filter: long trades when it is above 50, short trades when it is below. The refined form uses the whole range of each period instead of the close only. Because the regression extrapolates, Inertia can briefly overshoot the 0 to 100 range of the RVI.
 
 **Also known as:** INERTIA, Dorsey Inertia.
 
@@ -10159,6 +10557,9 @@ pd.Series or pd.DataFrame: Inertia values, around 0 to 100.
 
 - The method retrieves historical data based on the specified `period` and calculates
 the Inertia for each asset in the Toolkit instance.
+- n, r and s are `window`, `rvi_window` and `std_window`; method="refined" uses the refined RVI.
+The RVI is that of `get_relative_volatility_index` and the regression that of
+`get_linear_regression`.
 - Equals the linear regression of `get_relative_volatility_index` with the same parameters,
 and pandas-ta-classic's inertia with Wilder's smoothing and `std_window` equal to `rvi_window`. By
 default pandas-ta-classic smooths its RVI with an EMA and takes the standard deviation over
@@ -10472,9 +10873,9 @@ Which returns:
 ## get_psychological_line
 Calculate the Psychological Line (PSL): the share of periods in a window that closed higher, which shows whether buyers or sellers have the upper hand.
 
-The Psychological Line is the percentage of the last `window` periods that closed higher, a measure of the mood of the market: after many periods up in a row buyers may be exhausted (overbought above 75) and after many down sellers (oversold below 25). The open-based form counts the periods that closed above their own open instead.
+The Psychological Line (PSL) is a sentiment indicator: the percentage of the last periods that closed higher. It rests on the idea that the mood of a market swings between optimism and pessimism and that neither lasts: after many periods up in a row buyers may be exhausted, and after many periods down sellers. By counting only whether each period rose, not by how much, it measures how persistent the buying or selling was rather than how strong.
 
-The formula is as follows:
+The formula for the Psychological Line starts from a count of the rising periods: a period counts as up when its close is above the close of the period before:
 
 $$
 \text{Up} = 1 \quad \text{if } \text{Close} > \text{Close}_{t-1}
@@ -10484,11 +10885,23 @@ $$
 \text{Up} = 0 \quad \text{if } \text{Close} \leq \text{Close}_{t-1}
 $$
 
+The PSL is the share of those up periods among the last n periods, on a scale of 0 to 100:
+
 $$
-\text{PSL} = \frac{100 \cdot \text{Sum}(\text{Up}, \texttt{window})}{\texttt{window}}
+\text{PSL} = \frac{100 \cdot \text{Sum}(\text{Up}, n)}{n}
 $$
 
-or in the open-based form, 100 × Count(Close > Open, window) / window.
+In its open-based form, a period counts as up when it closed above its own open, so the PSL measures how often the buyers won within the period rather than from one period to the next:
+
+$$
+\text{Up} = 1 \quad \text{if } \text{Close} > \text{Open}
+$$
+
+$$
+\text{Up} = 0 \quad \text{if } \text{Close} \leq \text{Open}
+$$
+
+A high PSL means the market rose in most recent periods, which reads as overbought, and a low one as oversold; around 50 the rises and falls are in balance. Since it ignores the size of the moves, a few large falls among many small rises still give a high PSL, so it is read together with the price trend.
 
 **Also known as:** PSL, PSY, psychological line, psychological index.
 
@@ -10534,6 +10947,7 @@ pd.Series or pd.DataFrame: PSL values, between 0 and 100.
 
 - The method retrieves historical data based on the specified `period` and calculates
 the PSL for each asset in the Toolkit instance.
+- n is `window`; method="open" gives the open-based form.
 - Equals pandas-ta-classic's psl, also on the scale of 0 to 100.
 - When growth is requested, the method calculates the growth of the PSL
 over the given lag.
@@ -11761,103 +12175,227 @@ Which returns:
 ## get_moving_average
 Calculate the Simple Moving Average (SMA): the average price over a window, which smooths the prices to show their trend.
 
-A Moving Average smooths out price data by averaging the price over a specified number of periods. The variants differ in how they weight the prices within the window: equally (simple), with exponentially decaying weights (exponential, double and triple exponential, zero lag exponential and Wilder), with weights that peak in the middle of the window (triangular, sine and Pascal's weighted), with linearly increasing weights (weighted), with weights that grow with the Fibonacci numbers (Fibonacci weighted), with a Gaussian curve (Arnaud Legoux), with a combination of weighted averages that reduces the lag (Hull) or with the volume traded (volume weighted, elastic volume weighted and volume adjusted). The adaptive averages change their speed with the market: with the efficiency of the price move (Kaufman), the strength of the trend (variable index dynamic), the fractal dimension of the prices (fractal adaptive), the distance of the price from the average (McGinley Dynamic) or the velocity and acceleration of the price (Holt-Winters). Tillson's T3 applies a generalized DEMA three times for a smooth average with little lag, Ehlers' SuperSmoother is a low-pass filter that removes the cycles shorter than the window, and his instantaneous trendline averages the price over its dominant cycle, measured with the Hilbert transform.
+A moving average smooths the price by averaging it over the last n periods, so that the trend shows through the noise of single periods. It is the oldest and most widely used trend indicator: the direction of the average shows the direction of the trend, the price above (below) it an uptrend (downtrend), and other indicators, from the MACD to the Bollinger Bands, are built on it. Every moving average trades smoothness against lag: the more periods it averages, the smoother it is and the later it turns after the price. The averages differ in how they weight the prices within the window and whether they adapt their speed to the market, each a different answer to that trade-off.
 
-Each method has its own lines, named after its average. The EMA, the Wilder Smoothed Moving Average (RMA) and the McGinley Dynamic (MD) start from SMA(Close, `window`) on the `window`-th period. The Lag of the ZLEMA is rounded down. The Triangular Moving Average (TMA) runs two SMAs of Length_1 and Length_2: both (`window` + 1) / 2 for an odd `window`, and `window` / 2 and `window` / 2 + 1 for an even `window` (TA-Lib's TRIMA convention). The weighted averages index the prices of the `window` with i, from $$i = 1$$ for the oldest to i = `window` for the latest (i = 0 to `window` - 1 for the Arnaud Legoux and Pascal's weights); the Fibonacci weights are the Fibonacci numbers 1, 1, 2, 3, 5, ... and Pascal's weights the binomial coefficients of row `window` - 1 of Pascal's triangle. $$E_{1}$$ to $$E_{6}$$ of the T3 are six EMAs applied in turn, with a the `volume_factor`. The absolute CMO of VIDYA is 0 when the prices did not move. The FRAMA works on the median price, with $$N_{1}$$ and $$N_{2}$$ the ranges of the latest `window` / 2 periods and of the `window` / 2 periods before, $$N_{3}$$ that of the whole `window`, and Alpha limited to between 0.01 and 1. The Holt-Winters F starts at the first close and V and A at 0. The SuperSmoother has its own lines for two and three `poles`, and the Hilbert Transform Instantaneous Trendline runs on the Dominant Cycle Period (angles in degrees), with N that period rounded to the nearest whole period.
+The Simple Moving Average (SMA) is the plain average of the closing price over the last n periods: every price in the window weighs the same.
 
-The formula is as follows:
-
-$$
-\text{SMA} = \frac{\text{Sum}(\text{Close}, \texttt{window})}{\texttt{window}}
-$$
+The formula for the Simple Moving Average is as follows:
 
 $$
-\text{EMA} = (\text{Close} - \text{EMA}_{t-1}) \cdot \left(\frac{2}{1 + \texttt{window}}\right) + \text{EMA}_{t-1}
+\text{SMA} = \frac{\sum_{i=0}^{n - 1} \text{Close}_{t-i}}{n}
+$$
+
+Where Close(t-i) is the closing price i periods ago and n the number of periods. A close above the SMA reads as an uptrend and a close below it as a downtrend, and the crossing of a shorter SMA above a longer one as a buy signal (Murphy, 1999). Because every price weighs the same, the SMA lags the price by about half its window and moves twice for one price: when it enters the window and when it drops out of it.
+
+The Exponential Moving Average (EMA) weights the prices with exponentially decaying weights, so the latest price weighs the most and older prices fade without ever dropping out abruptly.
+
+The formula for the Exponential Moving Average first sets the smoothing factor alpha from the number of periods n:
+
+$$
+\alpha = \frac{2}{n + 1}
+$$
+
+Each EMA then moves the EMA of the period before a fraction alpha of the way to the latest close:
+
+$$
+\text{EMA} = \alpha \cdot \text{Close} + (1 - \alpha) \cdot \text{EMA}_{t-1}
+$$
+
+Where EMA(t-1) is the EMA of the period before. The EMA follows the price more closely than an SMA of the same length and turns earlier, at the cost of more false turns in a sideways market. It is read like the SMA: the direction of the average and the price above or below it give the trend.
+
+The Double Exponential Moving Average (DEMA) of Patrick Mulloy (1994) reduces the lag of the EMA by subtracting the EMA of the EMA, which lags twice as much, from twice the EMA.
+
+The formula for the Double Exponential Moving Average starts from the EMA of the closing price over n periods and the EMA of that EMA over the same n periods:
+
+$$
+\text{EMA}_{1} = \text{EMA}(\text{Close}, n)
 $$
 
 $$
-\text{DEMA} = 2 \cdot \text{EMA}(\text{Close}, \texttt{window}) - \text{EMA}(\text{EMA}(\text{Close}, \texttt{window}), \texttt{window})
+\text{EMA}_{2} = \text{EMA}(\text{EMA}_{1}, n)
+$$
+
+Twice the first EMA minus the second removes most of the lag of the first:
+
+$$
+\text{DEMA} = 2 \cdot \text{EMA}_{1} - \text{EMA}_{2}
+$$
+
+Where EMA(x, n) is the exponential moving average of x over n periods, with $$\alpha = 2 / (n + 1)$$. The DEMA is not a double smoothing: it stays close to the price and turns earlier than the EMA, but it overshoots the price after a sharp move.
+
+The Triple Exponential Moving Average (TEMA) of Patrick Mulloy (1994) takes the lag reduction of the DEMA one step further with a third EMA.
+
+The formula for the Triple Exponential Moving Average applies the EMA over n periods three times in turn:
+
+$$
+\text{EMA}_{1} = \text{EMA}(\text{Close}, n)
 $$
 
 $$
-\text{EMA}_{1} = \text{EMA}(\text{Close}, \texttt{window})
+\text{EMA}_{2} = \text{EMA}(\text{EMA}_{1}, n)
 $$
 
 $$
-\text{EMA}_{2} = \text{EMA}(\text{EMA}_{1}, \texttt{window})
+\text{EMA}_{3} = \text{EMA}(\text{EMA}_{2}, n)
 $$
 
-$$
-\text{EMA}_{3} = \text{EMA}(\text{EMA}_{2}, \texttt{window})
-$$
+These combine so that the lag of the first EMA cancels out:
 
 $$
 \text{TEMA} = 3 \cdot \text{EMA}_{1} - 3 \cdot \text{EMA}_{2} + \text{EMA}_{3}
 $$
 
+Where EMA(x, n) is the exponential moving average of x over n periods, with $$\alpha = 2 / (n + 1)$$. The TEMA follows the price even more closely than the DEMA and overshoots it further after a sharp move; it suits short-term signals rather than smoothing.
+
+The Zero Lag Exponential Moving Average (ZLEMA) of John Ehlers and Ric Way (2010) removes the lag of the EMA by feeding it the price extrapolated by the lag the EMA would otherwise have.
+
+The formula for the Zero Lag Exponential Moving Average first sets that lag from the number of periods n, rounded down to a whole period:
+
 $$
-\text{Lag} = \left\lfloor \frac{\texttt{window} - 1}{2}\right\rfloor
+\text{Lag} = \left\lfloor \frac{n - 1}{2}\right\rfloor
+$$
+
+The EMA over n periods then runs on the close plus its change over that lag, which cancels the lag:
+
+$$
+\text{ZLEMA} = \text{EMA}(2 \cdot \text{Close} - \text{Close}_{t-\text{Lag}}, n)
+$$
+
+Where Close(t-Lag) is the close Lag periods ago and EMA(x, n) the exponential moving average of x over n periods, with $$\alpha = 2 / (n + 1)$$. The ZLEMA turns with the price, almost without lag, but the extrapolation makes it noisier than the EMA.
+
+Wilder's Moving Average (RMA), also called Wilder's smoothing or the smoothed moving average, is the average J. Welles Wilder (1978) built his Relative Strength Index, Average True Range and Average Directional Index on: an EMA with a smoothing factor of 1 / n instead of 2 / (n + 1).
+
+The formula for the Wilder's Moving Average is as follows:
+
+$$
+\text{RMA} = \text{RMA}_{t-1} + \frac{\text{Close} - \text{RMA}_{t-1}}{n}
+$$
+
+Where RMA(t-1) is the average of the period before and n the number of periods. Each period moves the average 1 / n of the way to the close, so it reacts more slowly than an EMA of the same n: a Wilder's average of n periods equals an EMA of 2 * n - 1 periods. Wilder used 14 periods.
+
+The Triangular Moving Average (TMA) is a simple moving average of a simple moving average, which gives the prices in the middle of the window the largest weight and the oldest and latest prices the smallest.
+
+The formula for the Triangular Moving Average is as follows:
+
+$$
+\text{TMA} = \text{SMA}(\text{SMA}(\text{Close}, n_{1}), n_{2})
+$$
+
+Where SMA(x, k) is the simple moving average of x over k periods and $$n_{1}$$ and $$n_{2}$$ split the n periods of the window: both (n + 1) / 2 for an odd n, n / 2 and n / 2 + 1 for an even n. The weights rise and fall linearly, 1, 2, ..., 2, 1, so the TMA is also called the symmetric weighted moving average. It is smoother than an SMA of the same length, at the cost of more lag.
+
+The Weighted Moving Average (WMA), also called the linearly weighted moving average, gives each price a weight that rises linearly from the oldest to the latest price of the window.
+
+The formula for the Weighted Moving Average is as follows:
+
+$$
+\text{WMA} = \frac{\sum_{i=1}^{n} i \cdot \text{Close}_{i}}{\sum_{i=1}^{n} i}
+$$
+
+Where $$\text{Close}_{i}$$ is the i-th closing price of the window of n periods, from $$i = 1$$ for the oldest to $$i = n$$ for the latest. The latest price weighs n times as much as the oldest, so the WMA follows the price more closely than the SMA of the same length, and unlike the EMA it forgets a price completely once it leaves the window.
+
+The Hull Moving Average (HMA) of Alan Hull (2005) combines weighted moving averages of different lengths to remove almost all lag while staying smooth.
+
+The formula for the Hull Moving Average first takes twice the WMA over half the window minus the WMA over the whole window of n periods, which extrapolates the price as the DEMA does:
+
+$$
+\text{Raw HMA} = 2 \cdot \text{WMA}\left(\text{Close}, \left\lfloor \frac{n}{2}\right\rfloor\right) - \text{WMA}(\text{Close}, n)
+$$
+
+A WMA over the square root of n periods then smooths that line:
+
+$$
+\text{HMA} = \text{WMA}\left(\text{Raw HMA}, \left\lfloor \sqrt{n}\right\rfloor\right)
+$$
+
+Where WMA(x, k) is the weighted moving average of x over k periods. Hull reads the direction of the HMA as the trend: a rising HMA an uptrend, a falling HMA a downtrend, with a turn of the HMA as the signal. Like the DEMA it overshoots the price after a sharp move.
+
+The Sine Weighted Moving Average (SINWMA) weights the prices of the window with the first half of a sine wave, so the prices in the middle of the window weigh the most.
+
+The formula for the Sine Weighted Moving Average first sets the weight $$w_{i}$$ of the i-th price of the window of n periods, from $$i = 1$$ for the oldest to $$i = n$$ for the latest, on the sine wave:
+
+$$
+w_{i} = \sin\left(\frac{i \cdot \pi}{n + 1}\right)
+$$
+
+The average weights each closing price $$\text{Close}_{i}$$ with its own weight:
+
+$$
+\text{SINWMA} = \frac{\sum_{i=1}^{n} w_{i} \cdot \text{Close}_{i}}{\sum_{i=1}^{n} w_{i}}
+$$
+
+Its weights rise and fall smoothly instead of linearly, so it is a smoother version of the Triangular Moving Average, with a similar lag of about half the window.
+
+The Fibonacci Weighted Moving Average (FWMA) weights the prices of the window with the Fibonacci numbers, which grow by about 1.618 a period, so the latest prices weigh by far the most.
+
+The formula for the Fibonacci Weighted Moving Average is as follows:
+
+$$
+\text{FWMA} = \frac{\sum_{i=1}^{n} F_{i} \cdot \text{Close}_{i}}{\sum_{i=1}^{n} F_{i}}
+$$
+
+Where $$\text{Close}_{i}$$ is the i-th closing price of the window of n periods, from $$i = 1$$ for the oldest to $$i = n$$ for the latest, and $$F_{i}$$ the i-th Fibonacci number: 1, 1, 2, 3, 5, 8, and so on. Since the weights grow geometrically, it behaves much like an EMA, with the latest few prices making up most of the average.
+
+The Pascal Weighted Moving Average (PWMA) weights the prices of the window with a row of Pascal's triangle, the binomial coefficients, which form a bell curve that peaks in the middle of the window.
+
+The formula for the Pascal Weighted Moving Average is as follows:
+
+$$
+\text{PWMA} = \frac{\sum_{i=0}^{n - 1} B_{i} \cdot \text{Close}_{i}}{\sum_{i=0}^{n - 1} B_{i}}
+$$
+
+Where $$\text{Close}_{i}$$ is the i-th closing price of the window of n periods, from $$i = 0$$ for the oldest to $$i = n - 1$$ for the latest, and $$B_{i}$$ the binomial coefficient "n - 1 choose i", the i-th number of row n - 1 of Pascal's triangle. The bell-shaped weights make it the smoothest of the symmetric averages, with the lag of half the window, and close to a Gaussian smoothing for a long window.
+
+The Kaufman Adaptive Moving Average (KAMA) of Perry Kaufman changes its speed with the efficiency of the price move: it follows the price closely in a clean trend and barely moves in a choppy, sideways market.
+
+The formula for the Kaufman Adaptive Moving Average starts from the Efficiency Ratio ER: the net change of the close over the last n periods divided by the sum of the absolute changes from period to period over those periods, the path the price took:
+
+$$
+\text{Change} = \left\lvert \text{Close} - \text{Close}_{t-n}\right\rvert
 $$
 
 $$
-\text{ZLEMA} = \text{EMA}(2 \cdot \text{Close} - \text{Close}_{t-\text{Lag}}, \texttt{window})
-$$
-
-$$
-\text{RMA} = \text{RMA}_{t-1} + \frac{\text{Close} - \text{RMA}_{t-1}}{\texttt{window}}
-$$
-
-$$
-\text{TMA} = \text{SMA}(\text{SMA}(\text{Close}, \text{Length}_{1}), \text{Length}_{2})
-$$
-
-$$
-\text{WMA} = \frac{\sum_{i=1}^{\texttt{window}} i \cdot \text{Price}_{i}}{\sum_{i=1}^{\texttt{window}} i}
-$$
-
-$$
-\text{HMA} = \text{WMA}\left(2 \cdot \text{WMA}\left(\text{Close}, \frac{\texttt{window}}{2}\right) - \text{WMA}(\text{Close}, \texttt{window}), \sqrt{\texttt{window}}\right)
-$$
-
-$$
-\text{SINWMA} = \frac{\sum_{i=1}^{\texttt{window}} \sin\left(\frac{i \cdot \pi}{\texttt{window} + 1}\right) \cdot \text{Price}_{i}}{\sum_{i=1}^{\texttt{window}} \sin\left(\frac{i \cdot \pi}{\texttt{window} + 1}\right)}
-$$
-
-$$
-\text{FWMA} = \frac{\sum_{i=1}^{\texttt{window}} \text{Fibonacci}_{i} \cdot \text{Price}_{i}}{\sum_{i=1}^{\texttt{window}} \text{Fibonacci}_{i}}
-$$
-
-$$
-\text{PWMA} = \frac{\sum_{i=0}^{\texttt{window} - 1} \text{Binomial}_{i} \cdot \text{Price}_{i}}{\sum_{i=0}^{\texttt{window} - 1} \text{Binomial}_{i}}
-$$
-
-$$
-\text{Change} = \left\lvert \text{Close} - \text{Close}_{t-\texttt{window}}\right\rvert
-$$
-
-$$
-\text{Volatility} = \text{Sum}\left(\left\lvert \text{Close} - \text{Close}_{t-1}\right\rvert, \texttt{window}\right)
+\text{Volatility} = \sum_{i=0}^{n - 1} \left\lvert \text{Close}_{t-i} - \text{Close}_{t-i-1}\right\rvert
 $$
 
 $$
 \text{ER} = \frac{\text{Change}}{\text{Volatility}}
 $$
 
+The ER sets the smoothing constant SC between that of a fast EMA of f periods and that of a slow EMA of s periods, squared to slow it down further in a choppy market:
+
 $$
-\text{Fastest SC} = \frac{2}{\texttt{short\_window} + 1}
+\text{Fast SC} = \frac{2}{f + 1}
 $$
 
 $$
-\text{Slowest SC} = \frac{2}{\texttt{long\_window} + 1}
+\text{Slow SC} = \frac{2}{s + 1}
 $$
 
 $$
-\text{SC} = (\text{ER} \cdot (\text{Fastest SC} - \text{Slowest SC}) + \text{Slowest SC})^{2}
+\text{SC} = (\text{ER} \cdot (\text{Fast SC} - \text{Slow SC}) + \text{Slow SC})^{2}
 $$
+
+Each KAMA then moves the KAMA of the period before the fraction SC of the way to the latest close:
 
 $$
 \text{KAMA} = \text{KAMA}_{t-1} + \text{SC} \cdot (\text{Close} - \text{KAMA}_{t-1})
 $$
+
+Where $$\text{Close}_{t - i}$$ is the close i periods ago. The ER runs from 0, a price that went nowhere, to 1, a price that moved in a straight line. Kaufman's settings are $$n = 10$$, $$f = 2$$ and $$s = 30$$. A KAMA that turns signals a trend; one that flattens, a market without direction.
+
+The Tillson T3 Moving Average (T3) of Tim Tillson (1998) applies a generalized DEMA three times, for an average that is both smooth and quick.
+
+The formula for the Tillson T3 Moving Average applies the EMA over n periods six times in turn, $$E_{1}$$ to $$E_{6}$$, each to the one before, starting from the close:
+
+$$
+E_{1} = \text{EMA}(\text{Close}, n)
+$$
+
+$$
+E_{k} = \text{EMA}(E_{k-1}, n)
+$$
+
+The volume factor a, between 0 and 1, sets how much of the lag reduction of the DEMA each step takes, and gives the weights of the last four EMAs:
 
 $$
 c_{1} = -a^{3}
@@ -11875,137 +12413,229 @@ $$
 c_{4} = 1 + 3 \cdot a + a^{3} + 3 \cdot a^{2}
 $$
 
+The T3 is the weighted sum of those EMAs:
+
 $$
 T_{3} = c_{1} \cdot E_{6} + c_{2} \cdot E_{5} + c_{3} \cdot E_{4} + c_{4} \cdot E_{3}
 $$
 
+Where EMA(x, n) is the exponential moving average of x over n periods, with $$\alpha = 2 / (n + 1)$$, and k runs from 2 to 6. A volume factor of 0 makes it the EMA applied three times, 1 the DEMA applied three times; Tillson uses 0.7. The T3 is smoother than the DEMA and TEMA and overshoots the price less after a sharp move.
+
+The Arnaud Legoux Moving Average (ALMA) of Arnaud Legoux and Dimitris Kouzis-Loukas (2009) weights the prices of the window with a Gaussian curve whose peak can be moved towards the latest price, which balances smoothness against lag.
+
+The formula for the Arnaud Legoux Moving Average first places the peak m of the curve at a fraction o of the window of n periods, rounded down to a whole period, and sets the width s of the curve so that sigma widths fit in the window:
+
 $$
-m = \left\lfloor \texttt{offset} \cdot (\texttt{window} - 1)\right\rfloor
+m = \left\lfloor o \cdot (n - 1)\right\rfloor
 $$
 
 $$
-s = \frac{\texttt{window}}{\texttt{sigma}}
+s = \frac{n}{\sigma}
+$$
+
+Each price of the window gets the weight $$w_{i}$$ of the Gaussian curve at its position, and the average weights each closing price $$\text{Close}_{i}$$ with it:
+
+$$
+w_{i} = \exp\left(-\frac{(i - m)^{2}}{2 \cdot s^{2}}\right)
 $$
 
 $$
-\text{ALMA} = \frac{\sum_{i=0}^{\texttt{window} - 1} \exp\left(-\frac{(i - m)^{2}}{2 \cdot s^{2}}\right) \cdot \text{Price}_{i}}{\sum_{i=0}^{\texttt{window} - 1} \exp\left(-\frac{(i - m)^{2}}{2 \cdot s^{2}}\right)}
+\text{ALMA} = \frac{\sum_{i=0}^{n - 1} w_{i} \cdot \text{Close}_{i}}{\sum_{i=0}^{n - 1} w_{i}}
+$$
+
+Where i runs from 0 for the oldest to n - 1 for the latest price. An offset o close to 1 puts the weight on the latest prices and makes the ALMA quick; close to 0, it puts it on the oldest and makes the ALMA smooth. A larger sigma narrows the curve. The authors' settings are $$n = 9$$, $$o = 0.85$$ and $$\sigma = 6$$.
+
+The Volume Weighted Moving Average (VWMA) weights each close with the volume traded in its period, so the prices at which most shares changed hands count the most.
+
+The formula for the Volume Weighted Moving Average is as follows:
+
+$$
+\text{VWMA} = \frac{\sum_{i=0}^{n - 1} \text{Close}_{t-i} \cdot \text{Volume}_{t-i}}{\sum_{i=0}^{n - 1} \text{Volume}_{t-i}}
+$$
+
+Where Close(t-i) and Volume(t-i) are the close and the volume i periods ago and n the number of periods. It is read like the SMA, and the gap between the two says where the volume was: a VWMA above the SMA of the same length shows that the higher closes of the window came with the heavier volume, below it the lower closes.
+
+The McGinley Dynamic (MD) of John McGinley (1997) is a moving average that adjusts its speed to the market: it speeds up when the price falls away below it and slows down when the price rises above it, so it hugs the price without the whipsaws of a fast average.
+
+The formula for the McGinley Dynamic is as follows:
+
+$$
+\text{MD} = \text{MD}_{t-1} + \frac{\text{Close} - \text{MD}_{t-1}}{k \cdot n \cdot \left(\frac{\text{Close}}{\text{MD}_{t-1}}\right)^{4}}
+$$
+
+Where MD(t-1) is the Dynamic of the period before, n the number of periods and k a constant that scales the speed. The fourth power of the ratio of the close to the Dynamic makes it move faster as the price moves away from it, more so downwards than upwards. McGinley suggested $$k = 0.6$$ to follow the price more closely.
+
+The Variable Index Dynamic Average (VIDYA) of Tushar Chande (1992) is an EMA whose smoothing factor grows with the strength of the price move, measured by the absolute Chande Momentum Oscillator.
+
+The formula for the Variable Index Dynamic Average starts from the sums of the gains and of the losses of the close from period to period over the last m periods, which give the absolute Chande Momentum Oscillator CMO, between 0 and 1:
+
+$$
+\text{Gains} = \sum_{i=0}^{m - 1} \max\left(\text{Close}_{t-i} - \text{Close}_{t-i-1}, 0\right)
 $$
 
 $$
-\text{VWMA} = \frac{\text{Sum}(\text{Close} \cdot \text{Volume}, \texttt{window})}{\text{Sum}(\text{Volume}, \texttt{window})}
-$$
-
-$$
-\text{MD} = \text{MD}_{t-1} + \frac{\text{Close} - \text{MD}_{t-1}}{\texttt{constant} \cdot \texttt{window} \cdot \left(\frac{\text{Close}}{\text{MD}_{t-1}}\right)^{4}}
-$$
-
-$$
-\text{Gains} = \text{Sum}\left(\max\left(\text{Close} - \text{Close}_{t-1}, 0\right), \texttt{cmo\_window}\right)
-$$
-
-$$
-\text{Losses} = \text{Sum}\left(\max\left(\text{Close}_{t-1} - \text{Close}, 0\right), \texttt{cmo\_window}\right)
+\text{Losses} = \sum_{i=0}^{m - 1} \max\left(\text{Close}_{t-i-1} - \text{Close}_{t-i}, 0\right)
 $$
 
 $$
 \text{Absolute CMO} = \frac{\left\lvert \text{Gains} - \text{Losses}\right\rvert}{\text{Gains} + \text{Losses}}
 $$
 
+The VIDYA is an EMA of n periods whose smoothing factor alpha is scaled by that oscillator:
+
 $$
-\text{VIDYA Alpha} = \frac{2}{\texttt{window} + 1}
+\alpha = \frac{2}{n + 1}
 $$
 
 $$
-\text{VIDYA} = \text{VIDYA Alpha} \cdot \text{Absolute CMO} \cdot \text{Close} + (1 - \text{VIDYA Alpha} \cdot \text{Absolute CMO}) \cdot \text{VIDYA}_{t-1}
+\text{VIDYA} = \alpha \cdot \text{Absolute CMO} \cdot \text{Close} + (1 - \alpha \cdot \text{Absolute CMO}) \cdot \text{VIDYA}_{t-1}
 $$
+
+Where $$\text{Close}_{t - i}$$ is the close i periods ago and VIDYA(t-1) the average of the period before. In a strong trend, where the price moves mostly one way, the CMO is close to 1 and the VIDYA follows the price like an EMA; in a sideways market the CMO is close to 0 and the VIDYA barely moves.
+
+The Fractal Adaptive Moving Average (FRAMA) of John Ehlers (2005) adapts its speed to the fractal dimension of the price: quick when the price trends, slow when it moves back and forth.
+
+The formula for the Fractal Adaptive Moving Average works on the median price, the middle of each period's high and low:
 
 $$
 \text{Median Price} = \frac{\text{High} + \text{Low}}{2}
 $$
 
+It measures the range of the price over the latest half of the window of n periods ($$N_{1}$$), the half before ($$N_{2}$$) and the whole window ($$N_{3}$$), each per period, with Max(x, k) and Min(x, k) the highest and lowest value of x over the last k periods and $$h = n / 2$$:
+
 $$
-N_{1} = \frac{\text{Max}\left(\text{High}, \frac{\texttt{window}}{2}\right) - \text{Min}\left(\text{Low}, \frac{\texttt{window}}{2}\right)}{\frac{\texttt{window}}{2}}
+N_{1} = \frac{\text{Max}(\text{High}, h) - \text{Min}(\text{Low}, h)}{h}
 $$
 
 $$
-N_{2} = N_{1,t-\frac{\texttt{window}}{2}}
+N_{2} = N_{1,t-h}
 $$
 
 $$
-N_{3} = \frac{\text{Max}(\text{High}, \texttt{window}) - \text{Min}(\text{Low}, \texttt{window})}{\texttt{window}}
+N_{3} = \frac{\text{Max}(\text{High}, n) - \text{Min}(\text{Low}, n)}{n}
 $$
+
+Comparing the ranges of the halves with that of the whole window gives the fractal dimension D, which sets the smoothing factor alpha:
 
 $$
 D = \frac{\log\left(N_{1} + N_{2}\right) - \log\left(N_{3}\right)}{\log\left(2\right)}
 $$
 
 $$
-\text{FRAMA Alpha} = \exp\left(-4.6 \cdot (D - 1)\right)
+\alpha = \exp\left(-4.6 \cdot (D - 1)\right)
+$$
+
+The FRAMA is an EMA of the median price with that smoothing factor:
+
+$$
+\text{FRAMA} = \alpha \cdot \text{Median Price} + (1 - \alpha) \cdot \text{FRAMA}_{t-1}
+$$
+
+Where FRAMA(t-1) is the average of the period before. The dimension runs from 1, a price that moves in a straight line, to 2, a price that fills the plane as it moves back and forth, and alpha from 1 to 0.01 with it (Ehlers, 2005): the FRAMA follows a trend closely and flattens in a sideways market.
+
+The Holt-Winters Moving Average (HWMA) applies the exponential smoothing of Holt (1957) and Winters (1960), which smooths the level and the trend of a series separately, to the price, with the acceleration of the price as a third part, and adds the three up into a forecast of the next price.
+
+The formula for the Holt-Winters Moving Average smooths the level F towards the close, with the smoothing factor alpha, starting from the level the velocity V and acceleration A of the period before project:
+
+$$
+F = (1 - \alpha) \cdot (F_{t-1} + V_{t-1} + 0.5 \cdot A_{t-1}) + \alpha \cdot \text{Close}
+$$
+
+It smooths the velocity V towards the change of the level, with the smoothing factor beta, and the acceleration A towards the change of the velocity, with the smoothing factor gamma:
+
+$$
+V = (1 - \beta) \cdot (V_{t-1} + A_{t-1}) + \beta \cdot (F - F_{t-1})
 $$
 
 $$
-\text{FRAMA} = \text{FRAMA Alpha} \cdot \text{Median Price} + (1 - \text{FRAMA Alpha}) \cdot \text{FRAMA}_{t-1}
+A = (1 - \gamma) \cdot A_{t-1} + \gamma \cdot (V - V_{t-1})
 $$
 
-$$
-F = (1 - \texttt{level\_smoothing}) \cdot (F_{t-1} + V_{t-1} + 0.5 \cdot A_{t-1}) + \texttt{level\_smoothing} \cdot \text{Close}
-$$
-
-$$
-V = (1 - \texttt{velocity\_smoothing}) \cdot (V_{t-1} + A_{t-1}) + \texttt{velocity\_smoothing} \cdot (F - F_{t-1})
-$$
-
-$$
-A = (1 - \texttt{acceleration\_smoothing}) \cdot A_{t-1} + \texttt{acceleration\_smoothing} \cdot (V - V_{t-1})
-$$
+The average is the level projected one step ahead:
 
 $$
 \text{HWMA} = F + V + 0.5 \cdot A
 $$
 
+Where alpha, beta and gamma lie between 0 and 1; larger values make each part follow the price more closely. Because it projects the trend forward, the HWMA has little lag in a steady trend, but it overshoots the price when the trend turns.
+
+The Elastic Volume Weighted Moving Average (EVWMA) of Christian Fries (2001) moves the average towards each close by the share of the volume that traded in that period, so a period of heavy trading moves it much more than a quiet one.
+
+The formula for the Elastic Volume Weighted Moving Average first sums the volume over the last n periods:
+
 $$
-\text{Volume Sum} = \text{Sum}(\text{Volume}, \texttt{window})
+\text{Volume Sum} = \sum_{i=0}^{n - 1} \text{Volume}_{t-i}
 $$
+
+Each period then moves the average of the period before towards the close by that period's share of the volume sum:
 
 $$
 \text{EVWMA} = \frac{(\text{Volume Sum} - \text{Volume}) \cdot \text{EVWMA}_{t-1} + \text{Volume} \cdot \text{Close}}{\text{Volume Sum}}
 $$
 
+Where Volume(t-i) is the volume i periods ago and EVWMA(t-1) the average of the period before. Fries divides by the number of shares outstanding instead, which makes the average an estimate of the price the holders of those shares paid on average; the volume over n periods stands in for it. The EVWMA does not move in a period without volume, however far the price moves.
+
+The Volume Adjusted Moving Average (VAMA) weights each close with its traded value relative to the average volume, so the closes of the busiest periods count the most.
+
+The formula for the Volume Adjusted Moving Average first gives each period a weight: its close times its volume relative to the simple moving average of the volume over n periods:
+
 $$
-\text{VAMA Weight} = \frac{\text{Close} \cdot \text{Volume}}{\text{SMA}(\text{Volume}, \texttt{window})}
+\text{Weight} = \frac{\text{Close} \cdot \text{Volume}}{\text{SMA}(\text{Volume}, n)}
+$$
+
+The average weights each close of the last n periods with its weight:
+
+$$
+\text{VAMA} = \frac{\sum_{i=0}^{n - 1} \text{Weight}_{t-i} \cdot \text{Close}_{t-i}}{\sum_{i=0}^{n - 1} \text{Weight}_{t-i}}
+$$
+
+Where Close(t-i) and Weight(t-i) are the close and the weight i periods ago. Like the VWMA, it leans towards the prices at which most trading took place, and since the weight includes the close, also somewhat towards the higher prices of the window.
+
+The SuperSmoother of John Ehlers is a low-pass filter that removes the cycles shorter than its critical period n with far less lag than a moving average of the same length. Angles are in degrees.
+
+The formula for the two-pole SuperSmoother (Ehlers, 2013) first sets its coefficients $$a_{2}$$ and $$b_{2}$$ from the critical period n:
+
+$$
+a_{2} = \exp\left(-\frac{\sqrt{2} \cdot \pi}{n}\right)
 $$
 
 $$
-\text{VAMA} = \frac{\text{Sum}(\text{VAMA Weight} \cdot \text{Close}, \texttt{window})}{\text{Sum}(\text{VAMA Weight}, \texttt{window})}
+b_{2} = 2 \cdot a_{2} \cdot \cos\left(\frac{\sqrt{2} \cdot 180}{n}\right)
 $$
 
-$$
-a_{2} = \exp\left(-\frac{\sqrt{2} \cdot \pi}{\texttt{window}}\right)
-$$
-
-$$
-b_{2} = 2 \cdot a_{2} \cdot \cos\left(\frac{\sqrt{2} \cdot 180}{\texttt{window}}\right)
-$$
+The filter then averages the last two prices and adds its own last two values:
 
 $$
 \text{Two Pole Filter} = \frac{\left(1 - b_{2} + a_{2}^{2}\right) \cdot (\text{Price} + \text{Price}_{t-1})}{2} + b_{2} \cdot \text{Two Pole Filter}_{t-1} - a_{2}^{2} \cdot \text{Two Pole Filter}_{t-2}
 $$
 
+The formula for the three-pole SuperSmoother (Ehlers, 2004) sets its coefficients $$a_{3}$$ and $$b_{3}$$ from the same critical period n:
+
 $$
-a_{3} = \exp\left(-\frac{\pi}{\texttt{window}}\right)
+a_{3} = \exp\left(-\frac{\pi}{n}\right)
 $$
 
 $$
-b_{3} = 2 \cdot a_{3} \cdot \cos\left(\frac{\sqrt{3} \cdot 180}{\texttt{window}}\right)
+b_{3} = 2 \cdot a_{3} \cdot \cos\left(\frac{\sqrt{3} \cdot 180}{n}\right)
 $$
+
+The filter then adds its own last three values to the price:
 
 $$
 \text{Three Pole Filter} = \left(1 - b_{3} + b_{3} \cdot a_{3}^{2} - a_{3}^{4}\right) \cdot \text{Price} + \left(b_{3} + a_{3}^{2}\right) \cdot \text{Three Pole Filter}_{t-1} - \left(a_{3}^{2} + b_{3} \cdot a_{3}^{2}\right) \cdot \text{Three Pole Filter}_{t-2} + a_{3}^{4} \cdot \text{Three Pole Filter}_{t-3}
 $$
 
+Where Price is the close and Price(t-1) the close of the period before. Averaging the last two prices removes the two-period cycle completely; the three-pole filter is smoother at the cost of more lag. The SuperSmoother shows the trend and the longer cycles, and Ehlers uses it as the smoothing step of most of his later indicators.
+
+The Hilbert Transform Instantaneous Trendline of John Ehlers (2001) averages the price over its dominant cycle, measured with the Hilbert transform, so that the average removes exactly that cycle and leaves the trend. Angles are in degrees.
+
+The formula for the Hilbert Transform Instantaneous Trendline first smooths the price with a four-period weighted moving average:
+
 $$
 \text{Smooth} = \frac{4 \cdot \text{Price} + 3 \cdot \text{Price}_{t-1} + 2 \cdot \text{Price}_{t-2} + \text{Price}_{t-3}}{10}
 $$
+
+It splits the smoothed price into an in-phase component $$I_{1}$$ and a quadrature component $$Q_{1}$$, a quarter cycle apart, with the Hilbert transform H, whose bandwidth follows the Period of the period before:
 
 $$
 \text{where}\;\; H(x) = (0.0962 \cdot x + 0.5769 \cdot x_{t-2} - 0.5769 \cdot x_{t-4} - 0.0962 \cdot x_{t-6}) \cdot (0.075 \cdot \text{Period}_{t-1} + 0.54)
@@ -12023,6 +12653,8 @@ $$
 I_{1} = \text{Detrender}_{t-3}
 $$
 
+It advances both by a quarter cycle and smooths them against noise:
+
 $$
 I_{2} = 0.2 \cdot (I_{1} - H(Q_{1})) + 0.8 \cdot I_{2,t-1}
 $$
@@ -12030,6 +12662,8 @@ $$
 $$
 Q_{2} = 0.2 \cdot (Q_{1} + H(I_{1})) + 0.8 \cdot Q_{2,t-1}
 $$
+
+The homodyne discriminator multiplies each by the value of the period before, which measures how far the phase turned in one period:
 
 $$
 \text{Re} = 0.2 \cdot (I_{2} \cdot I_{2,t-1} + Q_{2} \cdot Q_{2,t-1}) + 0.8 \cdot \text{Re}_{t-1}
@@ -12039,12 +12673,14 @@ $$
 \text{Im} = 0.2 \cdot (I_{2} \cdot Q_{2,t-1} - Q_{2} \cdot I_{2,t-1}) + 0.8 \cdot \text{Im}_{t-1}
 $$
 
+A full cycle of 360 degrees divided by that turn is the period, which is limited to between 0.67 and 1.5 times the period before and to between 6 and 50 periods, then smoothed twice into the Dominant Cycle Period:
+
 $$
 \text{Raw Period} = \frac{360}{\arctan\left(\frac{\text{Im}}{\text{Re}}\right)}
 $$
 
 $$
-\text{Limited Period} = \min\left(\max\left(\text{Raw Period}, 0.67 \cdot \text{Period}_{t-1}\right), 1.5 \cdot \text{Period}_{t-1}\right)
+\text{Limited Period} = \max\left(\min\left(\text{Raw Period}, 1.5 \cdot \text{Period}_{t-1}\right), 0.67 \cdot \text{Period}_{t-1}\right)
 $$
 
 $$
@@ -12059,6 +12695,8 @@ $$
 \text{Dominant Cycle Period} = 0.33 \cdot \text{Period} + 0.67 \cdot \text{Dominant Cycle Period}_{t-1}
 $$
 
+The trendline is the simple average of the price over that cycle, rounded to the nearest whole number of periods N, smoothed with the same four-period weighted moving average:
+
 $$
 N = \left\lfloor \text{Dominant Cycle Period} + 0.5\right\rfloor
 $$
@@ -12071,68 +12709,95 @@ $$
 \text{Trendline} = \frac{4 \cdot \text{Average} + 3 \cdot \text{Average}_{t-1} + 2 \cdot \text{Average}_{t-2} + \text{Average}_{t-3}}{10}
 $$
 
-Seeding the EMA with a simple average, as TA-Lib and StockCharts do, leaves the first Window - 1 periods of the price history empty. The DEMA, TRIX, MACD, Percentage Price Oscillator, Force Index, Elder Ray Index, Keltner Channels and Chaikin and McClellan Oscillators use the same EMA and start once their own EMAs are seeded; TEMA starts at period 3 * (Window - 1) and ZLEMA at period Lag + Window - 1. Wilder's average is the smoothing of the RSI, ATR and ADX, an EMA with a smoothing factor of 1 / Window instead of 2 / (Window + 1). The triangular moving average is also the symmetric weighted moving average, with weights 1, 2, ..., 2, 1. The MESA Adaptive Moving Average, which returns MAMA and FAMA, is `get_mesa_adaptive_moving_average`.
+Where Price is the close and x(t-k) the value of x k periods ago. Because it averages over exactly one cycle, the trendline follows the trend without the swings of the cycle. Ehlers compares it with the smoothed price to tell a trend from a cycle: the further the price stays from the trendline, the more the market trends.
 
-**Also known as:** MA, SMA, simple moving average, EMA, exponential moving average, DEMA, double exponential moving average, TEMA, triple exponential moving average, ZLEMA, ZLMA, zero lag moving average, RMA, SMMA, Wilder's smoothing, smoothed moving average, TRIMA, TMA, triangular moving average, SWMA, symmetric weighted moving average, WMA, weighted moving average, linear weighted moving average, HMA, Hull moving average, SINWMA, sine weighted moving average, FWMA, Fibonacci weighted moving average, PWMA, Pascal's weighted moving average, KAMA, Kaufman Adaptive Moving Average, Kaufman's Adaptive Moving Average, T3, Tillson T3, T3 moving average, ALMA, Arnaud Legoux moving average, VWMA, volume weighted moving average, MCGD, McGinley Dynamic, McGinley Dynamic Indicator, VIDYA, variable index dynamic average, Chande's dynamic average, FRAMA, fractal adaptive moving average, HWMA, Holt-Winters moving average, Holt-Winter moving average, eVWMA, EVWMA, elastic volume weighted moving average, VAMA, volume adjusted moving average, SSF, SuperSmoother, super smoother filter, Ehlers' SuperSmoother, HT_TRENDLINE, Hilbert transform instantaneous trendline, instantaneous trendline.
+**Also known as:**
+
+- Simple Moving Average: SMA, MA, moving average, arithmetic moving average
+- Exponential Moving Average: EMA, exponentially weighted moving average, EWMA
+- Double Exponential Moving Average: DEMA
+- Triple Exponential Moving Average: TEMA
+- Zero Lag Exponential Moving Average: ZLEMA, ZLMA, zero lag moving average
+- Wilder's Moving Average: RMA, SMMA, Wilder's smoothing, smoothed moving average, running moving average
+- Triangular Moving Average: TRIMA, TMA, SWMA, symmetric weighted moving average
+- Weighted Moving Average: WMA, linear weighted moving average, linearly weighted moving average
+- Hull Moving Average: HMA, Hull MA
+- Sine Weighted Moving Average: SINWMA, sine weighted MA
+- Fibonacci Weighted Moving Average: FWMA
+- Pascal Weighted Moving Average: PWMA, Pascal's weighted moving average
+- Kaufman Adaptive Moving Average: KAMA, Kaufman's Adaptive Moving Average, adaptive moving average, AMA
+- Tillson T3 Moving Average: T3, Tillson T3, T3 moving average
+- Arnaud Legoux Moving Average: ALMA
+- Volume Weighted Moving Average: VWMA
+- McGinley Dynamic: MCGD, McGinley Dynamic Indicator
+- Variable Index Dynamic Average: VIDYA, Chande's dynamic average, variable moving average
+- Fractal Adaptive Moving Average: FRAMA
+- Holt-Winters Moving Average: HWMA, Holt-Winter moving average
+- Elastic Volume Weighted Moving Average: EVWMA, eVWMA
+- Volume Adjusted Moving Average: VAMA
+- SuperSmoother: SSF, super smoother filter, Ehlers' SuperSmoother
+- Hilbert Transform Instantaneous Trendline: HT_TRENDLINE, instantaneous trendline, Hilbert trendline
 
 **References:**
 
-- paper | Mulloy, P.G. (1994). "Smoothing Data with Faster Moving Averages." Technical Analysis of Stocks & Commodities, 12(1).
-- paper | Mulloy, P.G. (1994). "Smoothing Data with Less Lag." Technical Analysis of Stocks & Commodities, 12(2).
-- paper | Ehlers, J.F. & Way, R. (2010). "Zero Lag (Well, Almost)." Technical Analysis of Stocks & Commodities, November 2010.
-- paper | Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
-- paper | Hull, A. (2005). "Hull Moving Average."
-- paper | Everget (2018). "Sine Weighted Moving Average." TradingView script.
-- paper | Kaufman, P.J. (1998). "Trading Systems and Methods." 3rd ed. Wiley.
-- paper | Tillson, T. (1998). "Smoothing Techniques for More Accurate Signals." Technical Analysis of Stocks & Commodities, 16(1).
-- paper | Legoux, A. & Kouzis-Loukas, D. (2009). "ALMA: Arnaud Legoux Moving Average." arnaudlegoux.com.
-- paper | Dormeier, B.P. (2011). "Investing with Volume Analysis." FT Press.
-- paper | McGinley, J.R. (1997). "The McGinley Dynamic." Journal of Technical Analysis (Market Technicians Association).
-- paper | Chande, T.S. (1992). "Adapting Moving Averages to Market Volatility." Technical Analysis of Stocks & Commodities, 10(3).
-- paper | Chande, T.S. & Kroll, S. (1994). "The New Technical Trader." Wiley.
-- paper | Ehlers, J.F. (2005). "Fractal Adaptive Moving Averages." Technical Analysis of Stocks & Commodities, 23(10), 81-82.
-- paper | Holt, C.C. (1957). "Forecasting Seasonals and Trends by Exponentially Weighted Moving Averages." ONR Memorandum 52, Carnegie Institute of Technology (reprinted in the International Journal of Forecasting, 20(1), 2004).
-- paper | Winters, P.R. (1960). "Forecasting Sales by Exponentially Weighted Moving Averages." Management Science, 6(3), 324-342.
-- paper | MQL5 Code Base: HWMA ([https://www.mql5.com/en/code/20856](https://www.mql5.com/en/code/20856){:target="_blank"}).
-- paper | Fries, C.P. (2001). "Elastic Moving Averages." Technical Analysis of Stocks & Commodities, 19(6), 52-56 ([https://www.christian-fries.de/evwma/](https://www.christian-fries.de/evwma/){:target="_blank"}).
-- paper | Arms, R.W. Jr. (1983). "Volume Cycles in the Stock Market: Market Timing Through Equivolume Charting." Dow Jones-Irwin, on adjusting prices for the volume traded.
-- paper | Ehlers, J.F. (2001). "Rocket Science for Traders: Digital Signal Processing Applications." John Wiley & Sons.
-- paper | Ehlers, J.F. (2004). "Cybernetic Analysis for Stocks and Futures." John Wiley & Sons.
-- paper | Ehlers, J.F. (2013). "Cycle Analytics for Traders: Advanced Technical Trading Concepts." John Wiley & Sons.
-- paper | Ehlers, J.F. (2014). "Predictive And Successful Indicators." Technical Analysis of Stocks & Commodities, 32(1), 16-25.
-- library | Referenced against TA-Lib's [SMA](https://ta-lib.org/functions/sma.html){:target="_blank"}
-- library | Referenced against TA-Lib's [EMA](https://ta-lib.org/functions/ema.html){:target="_blank"}
-- library | Referenced against TA-Lib's [DEMA](https://ta-lib.org/functions/dema.html){:target="_blank"}
-- library | Referenced against TA-Lib's [TEMA](https://ta-lib.org/functions/tema.html){:target="_blank"}
-- library | Referenced against TA-Lib's [ZLEMA](https://ta-lib.org/functions/zlema.html){:target="_blank"}
-- library | Referenced against TA-Lib's [TRIMA](https://ta-lib.org/functions/trima.html){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [swma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/swma.py#L18){:target="_blank"}
-- library | Referenced against TA-Lib's [WMA](https://ta-lib.org/functions/wma.html){:target="_blank"}
-- library | Referenced against TA-Lib's [HMA](https://ta-lib.org/functions/hma.html){:target="_blank"}
-- library | Referenced against TA-Lib's [KAMA](https://ta-lib.org/functions/kama.html){:target="_blank"}
-- library | Referenced against TA-Lib's [T3](https://ta-lib.org/functions/t3.html){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [t3](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/t3.py#L14){:target="_blank"}
-- library | Referenced against TA-Lib's [ALMA](https://ta-lib.org/functions/alma.html){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [alma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/alma.py#L12){:target="_blank"}
-- library | Referenced against TA-Lib's [VWMA](https://ta-lib.org/functions/vwma.html){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [vwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/vwma.py#L13){:target="_blank"}
-- library | Referenced against TA-Lib's [MCGD](https://ta-lib.org/functions/mcgd.html){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [mcgd](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/mcgd.py#L28){:target="_blank"}
-- library | Referenced against TA-Lib's [VIDYA](https://ta-lib.org/functions/vidya.html){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [vidya](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/vidya.py#L27){:target="_blank"}
-- library | Referenced against TA-Lib's [FRAMA](https://ta-lib.org/functions/frama.html){:target="_blank"}
-- library | Referenced against finta's [FRAMA](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L463){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [sinwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/sinwma.py#L12){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [fwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/fwma.py#L17){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [pwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/pwma.py#L17){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [hwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/hwma.py#L31){:target="_blank"}
-- library | Referenced against finta's [EVWMA](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L381){:target="_blank"}
-- library | Referenced against finta's [VAMA](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L226){:target="_blank"}
+- paper | Simple Moving Average, Exponential Moving Average, Weighted Moving Average: Murphy, J.J. (1999). "Technical Analysis of the Financial Markets." New York Institute of Finance.
+- paper | Simple Moving Average, Exponential Moving Average, Triangular Moving Average, Weighted Moving Average: Achelis, S.B. (2000). "Technical Analysis from A to Z." 2nd edition, McGraw-Hill.
+- paper | Double Exponential Moving Average: Mulloy, P.G. (1994). "Smoothing Data with Faster Moving Averages." Technical Analysis of Stocks & Commodities, 12(1).
+- paper | Triple Exponential Moving Average: Mulloy, P.G. (1994). "Smoothing Data with Less Lag." Technical Analysis of Stocks & Commodities, 12(2).
+- paper | Zero Lag Exponential Moving Average: Ehlers, J.F. & Way, R. (2010). "Zero Lag (Well, Almost)." Technical Analysis of Stocks & Commodities, November 2010.
+- paper | Wilder's Moving Average: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- paper | Hull Moving Average: Hull, A. (2005). "Hull Moving Average."
+- paper | Sine Weighted Moving Average: Everget (2018). "Sine Weighted Moving Average." TradingView script.
+- paper | Kaufman Adaptive Moving Average: Kaufman, P.J. (1998). "Trading Systems and Methods." 3rd ed. Wiley.
+- paper | Tillson T3 Moving Average: Tillson, T. (1998). "Smoothing Techniques for More Accurate Signals." Technical Analysis of Stocks & Commodities, 16(1).
+- paper | Arnaud Legoux Moving Average: Legoux, A. & Kouzis-Loukas, D. (2009). "ALMA: Arnaud Legoux Moving Average." arnaudlegoux.com.
+- paper | Volume Weighted Moving Average: Dormeier, B.P. (2011). "Investing with Volume Analysis." FT Press.
+- paper | McGinley Dynamic: McGinley, J.R. (1997). "The McGinley Dynamic." Journal of Technical Analysis (Market Technicians Association).
+- paper | Variable Index Dynamic Average: Chande, T.S. (1992). "Adapting Moving Averages to Market Volatility." Technical Analysis of Stocks & Commodities, 10(3).
+- paper | Variable Index Dynamic Average: Chande, T.S. & Kroll, S. (1994). "The New Technical Trader." Wiley.
+- paper | Fractal Adaptive Moving Average: Ehlers, J.F. (2005). "Fractal Adaptive Moving Averages." Technical Analysis of Stocks & Commodities, 23(10), 81-82.
+- paper | Holt-Winters Moving Average: Holt, C.C. (1957). "Forecasting Seasonals and Trends by Exponentially Weighted Moving Averages." ONR Memorandum 52, Carnegie Institute of Technology (reprinted in the International Journal of Forecasting, 20(1), 2004).
+- paper | Holt-Winters Moving Average: Winters, P.R. (1960). "Forecasting Sales by Exponentially Weighted Moving Averages." Management Science, 6(3), 324-342.
+- paper | Holt-Winters Moving Average: MQL5 Code Base: HWMA ([https://www.mql5.com/en/code/20856](https://www.mql5.com/en/code/20856){:target="_blank"}).
+- paper | Elastic Volume Weighted Moving Average: Fries, C.P. (2001). "Elastic Moving Averages." Technical Analysis of Stocks & Commodities, 19(6), 52-56 ([https://www.christian-fries.de/evwma/](https://www.christian-fries.de/evwma/){:target="_blank"}).
+- paper | Volume Adjusted Moving Average: Arms, R.W. Jr. (1983). "Volume Cycles in the Stock Market: Market Timing Through Equivolume Charting." Dow Jones-Irwin, on adjusting prices for the volume traded.
+- paper | Hilbert Transform Instantaneous Trendline: Ehlers, J.F. (2001). "Rocket Science for Traders: Digital Signal Processing Applications." John Wiley & Sons.
+- paper | SuperSmoother: Ehlers, J.F. (2004). "Cybernetic Analysis for Stocks and Futures." John Wiley & Sons.
+- paper | SuperSmoother: Ehlers, J.F. (2013). "Cycle Analytics for Traders: Advanced Technical Trading Concepts." John Wiley & Sons.
+- paper | SuperSmoother: Ehlers, J.F. (2014). "Predictive And Successful Indicators." Technical Analysis of Stocks & Commodities, 32(1), 16-25.
+- library | Referenced against TA-Lib's [SMA](https://ta-lib.org/functions/sma.html){:target="_blank"} (Simple Moving Average)
+- library | Referenced against TA-Lib's [EMA](https://ta-lib.org/functions/ema.html){:target="_blank"} (Exponential Moving Average)
+- library | Referenced against TA-Lib's [DEMA](https://ta-lib.org/functions/dema.html){:target="_blank"} (Double Exponential Moving Average)
+- library | Referenced against TA-Lib's [TEMA](https://ta-lib.org/functions/tema.html){:target="_blank"} (Triple Exponential Moving Average)
+- library | Referenced against TA-Lib's [ZLEMA](https://ta-lib.org/functions/zlema.html){:target="_blank"} (Zero Lag Exponential Moving Average)
+- library | Referenced against TA-Lib's [TRIMA](https://ta-lib.org/functions/trima.html){:target="_blank"} (Triangular Moving Average)
+- library | Referenced against pandas-ta-classic's [swma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/swma.py#L18){:target="_blank"} (Triangular Moving Average)
+- library | Referenced against TA-Lib's [WMA](https://ta-lib.org/functions/wma.html){:target="_blank"} (Weighted Moving Average)
+- library | Referenced against TA-Lib's [HMA](https://ta-lib.org/functions/hma.html){:target="_blank"} (Hull Moving Average)
+- library | Referenced against TA-Lib's [KAMA](https://ta-lib.org/functions/kama.html){:target="_blank"} (Kaufman Adaptive Moving Average)
+- library | Referenced against TA-Lib's [T3](https://ta-lib.org/functions/t3.html){:target="_blank"} (Tillson T3 Moving Average)
+- library | Referenced against pandas-ta-classic's [t3](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/t3.py#L14){:target="_blank"} (Tillson T3 Moving Average)
+- library | Referenced against TA-Lib's [ALMA](https://ta-lib.org/functions/alma.html){:target="_blank"} (Arnaud Legoux Moving Average)
+- library | Referenced against pandas-ta-classic's [alma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/alma.py#L12){:target="_blank"} (Arnaud Legoux Moving Average)
+- library | Referenced against TA-Lib's [VWMA](https://ta-lib.org/functions/vwma.html){:target="_blank"} (Volume Weighted Moving Average)
+- library | Referenced against pandas-ta-classic's [vwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/vwma.py#L13){:target="_blank"} (Volume Weighted Moving Average)
+- library | Referenced against TA-Lib's [MCGD](https://ta-lib.org/functions/mcgd.html){:target="_blank"} (McGinley Dynamic)
+- library | Referenced against pandas-ta-classic's [mcgd](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/mcgd.py#L28){:target="_blank"} (McGinley Dynamic)
+- library | Referenced against TA-Lib's [VIDYA](https://ta-lib.org/functions/vidya.html){:target="_blank"} (Variable Index Dynamic Average)
+- library | Referenced against pandas-ta-classic's [vidya](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/vidya.py#L27){:target="_blank"} (Variable Index Dynamic Average)
+- library | Referenced against TA-Lib's [FRAMA](https://ta-lib.org/functions/frama.html){:target="_blank"} (Fractal Adaptive Moving Average)
+- library | Referenced against finta's [FRAMA](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L463){:target="_blank"} (Fractal Adaptive Moving Average)
+- library | Referenced against pandas-ta-classic's [sinwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/sinwma.py#L12){:target="_blank"} (Sine Weighted Moving Average)
+- library | Referenced against pandas-ta-classic's [fwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/fwma.py#L17){:target="_blank"} (Fibonacci Weighted Moving Average)
+- library | Referenced against pandas-ta-classic's [pwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/pwma.py#L17){:target="_blank"} (Pascal Weighted Moving Average)
+- library | Referenced against pandas-ta-classic's [hwma](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/hwma.py#L31){:target="_blank"} (Holt-Winters Moving Average)
+- library | Referenced against finta's [EVWMA](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L381){:target="_blank"} (Elastic Volume Weighted Moving Average)
+- library | Referenced against finta's [VAMA](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L226){:target="_blank"} (Volume Adjusted Moving Average)
 - library | Referenced against pandas-ta-classic's [ssf](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/ssf.py#L28){:target="_blank"} (SuperSmoother)
 - library | Referenced against TA-Lib's [HT_TRENDLINE](https://ta-lib.org/functions/ht_trendline.html){:target="_blank"} (Hilbert Transform Instantaneous Trendline)
 - library | Referenced against pandas-ta-classic's [ht_trendline](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/ht_trendline.py#L14){:target="_blank"} (Hilbert Transform Instantaneous Trendline)
-- library | Shares similar logic as TA-Lib's [RMA](https://ta-lib.org/functions/rma.html){:target="_blank"}
-- library | Shares similar logic as Tulip Indicators' [vwma](https://tulipindicators.org/vwma){:target="_blank"}
+- library | Shares similar logic as TA-Lib's [RMA](https://ta-lib.org/functions/rma.html){:target="_blank"} (Wilder's Moving Average)
+- library | Shares similar logic as Tulip Indicators' [vwma](https://tulipindicators.org/vwma){:target="_blank"} (Volume Weighted Moving Average)
 
 **Args:**
 
@@ -12226,6 +12891,20 @@ MA for each asset in the Toolkit instance.
 Wilder, triangular, weighted and Hull moving averages agree with TA-Lib's SMA, EMA, DEMA, TEMA,
 ZLEMA, RMA, TRIMA, WMA and HMA, and the triangular, sine, Fibonacci and Pascal's weighted
 averages agree with pandas-ta-classic's swma, sinwma, fwma and pwma.
+- The EMA, the Wilder's Moving Average and the McGinley Dynamic are seeded with SMA(Close, `window`) on the
+`window`-th period, as TA-Lib and StockCharts do, which leaves the first `window` - 1 periods of the price
+history empty. The DEMA, TRIX, MACD, Percentage Price Oscillator, Force Index, Elder Ray Index, Keltner
+Channels and Chaikin and McClellan Oscillators use the same EMA and start once their own EMAs are seeded;
+the TEMA starts at period 3 * (`window` - 1) and the ZLEMA at period Lag + `window` - 1.
+- The Triangular Moving Average splits an even `window` into `window` / 2 and `window` / 2 + 1, TA-Lib's
+TRIMA convention.
+- The Kaufman Adaptive Moving Average takes an Efficiency Ratio of 1 when the sum of the changes is not
+larger than the net change, and the absolute CMO of the Variable Index Dynamic Average is 0 when the prices
+did not move. The Alpha of the Fractal Adaptive Moving Average is limited to between 0.01 and 1, and its
+`window` must be even.
+- The Hilbert Transform Instantaneous Trendline keeps the Raw Period of the period before while Im or Re is
+zero.
+- The MESA Adaptive Moving Average, which returns MAMA and FAMA, is `get_mesa_adaptive_moving_average`.
 - finta's TEMA, SMMA and SSMA start their exponential averages on the first price (with
 pandas' ewm) instead of seeding them with a simple average over the window, so they
 differ during the warm-up and converge afterwards.
@@ -12447,46 +13126,72 @@ Which returns:
 ## get_price_transform
 Calculate a Price Transform: the average, median, typical or weighted close price of each period.
 
-A price transform condenses the open, high, low and close of a period into one price. Indicators that should reflect the whole bar rather than only the close are built on them: the Commodity Channel Index, Money Flow Index and VWAP on the typical price, the Awesome Oscillator and FRAMA on the median price. The weighted close counts the close twice, as the price the period settled at.
+A price transform condenses the open, high, low and close of a period into one price. The close alone says where a period ended, not where it traded; averaging it with the high and low, or the open, gives a price that reflects the whole range of the period. Indicators that should reflect the whole bar rather than only the close are built on these prices, and a moving average or oscillator of one of them reacts less to a close at the edge of the range than one of the close.
 
-Each method gives one of the prices below.
+The Typical Price is the average of the high, low and close of a period. Donald Lambert (1980) built the Commodity Channel Index on it, and the Money Flow Index and the volume weighted average price use it too.
 
-The formula is as follows:
-
-$$
-\text{Average Price} = \frac{\text{Open} + \text{High} + \text{Low} + \text{Close}}{4}
-$$
-
-$$
-\text{Median Price} = \frac{\text{High} + \text{Low}}{2}
-$$
+The formula for the Typical Price is as follows:
 
 $$
 \text{Typical Price} = \frac{\text{High} + \text{Low} + \text{Close}}{3}
 $$
 
+Where High, Low and Close are the highest, lowest and closing price of the period. It counts the close as one of three prices, so it lies between the middle of the range and the close.
+
+The Average Price is the average of the open, high, low and close of a period: the four prices of a bar weighted equally.
+
+The formula for the Average Price is as follows:
+
+$$
+\text{Average Price} = \frac{\text{Open} + \text{High} + \text{Low} + \text{Close}}{4}
+$$
+
+Where Open, High, Low and Close are the opening, highest, lowest and closing price of the period. It is the only one of the four transforms that includes the open, so it also reflects a gap between the close of the period before and the open.
+
+The Median Price is the middle of the high and the low of a period, the centre of its range. The Awesome Oscillator and the Fractal Adaptive Moving Average are built on it.
+
+The formula for the Median Price is as follows:
+
+$$
+\text{Median Price} = \frac{\text{High} + \text{Low}}{2}
+$$
+
+Where High and Low are the highest and lowest price of the period. It ignores where the period opened and closed, so it shows where the price traded rather than where it settled.
+
+The Weighted Close Price is the average of the high, low and close of a period with the close counted twice, as the price the period settled at.
+
+The formula for the Weighted Close Price is as follows:
+
 $$
 \text{Weighted Close Price} = \frac{\text{High} + \text{Low} + 2 \cdot \text{Close}}{4}
 $$
 
-**Also known as:** AVGPRICE, average price, OHLC4, MEDPRICE, median price, HL2, TYPPRICE, typical price, HLC3, pivot price, WCLPRICE, weighted close price, HLCC4.
+Where High, Low and Close are the highest, lowest and closing price of the period. It weights the close more than the Typical Price does, so it lies closer to the close while still reflecting the range.
+
+**Also known as:**
+
+- Typical Price: TYPPRICE, HLC3, pivot price
+- Average Price: AVGPRICE, OHLC4
+- Median Price: MEDPRICE, HL2
+- Weighted Close Price: WCLPRICE, weighted close, HLCC4
 
 **References:**
 
-- paper | Lambert, D.R. (1980). "Commodity Channel Index: Tool for Trading Cyclic Trends." Commodities, October 1980, the typical price of the CCI.
-- library | Referenced against TA-Lib's [AVGPRICE](https://ta-lib.org/functions/avgprice.html){:target="_blank"}
-- library | Referenced against TA-Lib's [MEDPRICE](https://ta-lib.org/functions/medprice.html){:target="_blank"}
-- library | Referenced against TA-Lib's [TYPPRICE](https://ta-lib.org/functions/typprice.html){:target="_blank"}
-- library | Referenced against TA-Lib's [WCLPRICE](https://ta-lib.org/functions/wclprice.html){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [ohlc4](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/ohlc4.py#L12){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [hl2](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/hl2.py#L12){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [hlc3](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/hlc3.py#L12){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [wcp](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/wcp.py#L12){:target="_blank"}
-- library | Shares similar logic as finta's [TP](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1405){:target="_blank"}
-- library | Shares similar logic as Tulip Indicators' [avgprice](https://tulipindicators.org/avgprice){:target="_blank"}
-- library | Shares similar logic as Tulip Indicators' [medprice](https://tulipindicators.org/medprice){:target="_blank"}
-- library | Shares similar logic as Tulip Indicators' [typprice](https://tulipindicators.org/typprice){:target="_blank"}
-- library | Shares similar logic as Tulip Indicators' [wcprice](https://tulipindicators.org/wcprice){:target="_blank"}
+- paper | Typical Price: Lambert, D.R. (1980). "Commodity Channel Index: Tool for Trading Cyclic Trends." Commodities, October 1980.
+- paper | Typical Price, Median Price, Weighted Close Price: Achelis, S.B. (2000). "Technical Analysis from A to Z." 2nd edition, McGraw-Hill.
+- library | Referenced against TA-Lib's [AVGPRICE](https://ta-lib.org/functions/avgprice.html){:target="_blank"} (Average Price)
+- library | Referenced against TA-Lib's [MEDPRICE](https://ta-lib.org/functions/medprice.html){:target="_blank"} (Median Price)
+- library | Referenced against TA-Lib's [TYPPRICE](https://ta-lib.org/functions/typprice.html){:target="_blank"} (Typical Price)
+- library | Referenced against TA-Lib's [WCLPRICE](https://ta-lib.org/functions/wclprice.html){:target="_blank"} (Weighted Close Price)
+- library | Shares similar logic as pandas-ta-classic's [ohlc4](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/ohlc4.py#L12){:target="_blank"} (Average Price)
+- library | Shares similar logic as pandas-ta-classic's [hl2](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/hl2.py#L12){:target="_blank"} (Median Price)
+- library | Shares similar logic as pandas-ta-classic's [hlc3](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/hlc3.py#L12){:target="_blank"} (Typical Price)
+- library | Shares similar logic as pandas-ta-classic's [wcp](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/wcp.py#L12){:target="_blank"} (Weighted Close Price)
+- library | Shares similar logic as finta's [TP](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1405){:target="_blank"} (Typical Price)
+- library | Shares similar logic as Tulip Indicators' [avgprice](https://tulipindicators.org/avgprice){:target="_blank"} (Average Price)
+- library | Shares similar logic as Tulip Indicators' [medprice](https://tulipindicators.org/medprice){:target="_blank"} (Median Price)
+- library | Shares similar logic as Tulip Indicators' [typprice](https://tulipindicators.org/typprice){:target="_blank"} (Typical Price)
+- library | Shares similar logic as Tulip Indicators' [wcprice](https://tulipindicators.org/wcprice){:target="_blank"} (Weighted Close Price)
 
 **Args:**
 
@@ -12562,29 +13267,40 @@ Which returns:
 ## get_midpoint
 Calculate the Midpoint: the middle of the highest and lowest price over a window.
 
-The midpoint is the centre of the range the price covered over the window, a moving average that only looks at the extremes. With the closes it is the midpoint of the highest and lowest close; with the highs and lows it is the midpoint price, the middle line of a Donchian Channel that includes the current period.
+The midpoint is the centre of the range the price covered over the last n periods: a moving average that only looks at the extremes. Where a moving average weighs every price of the window, the midpoint moves only when the window sets a new high or low or an old one drops out, so it stays flat while the price moves inside its range and steps when it breaks out.
 
-The Midpoint is the midpoint of the closes and the Midpoint Price that of the highs and lows.
+The Midpoint is the middle of the highest and the lowest close over the last n periods, including the current one.
 
-The formula is as follows:
-
-$$
-\text{Midpoint} = \frac{\text{Max}(\text{Close}, \texttt{window}) + \text{Min}(\text{Close}, \texttt{window})}{2}
-$$
+The formula for the Midpoint is as follows:
 
 $$
-\text{Midpoint Price} = \frac{\text{Max}(\text{High}, \texttt{window}) + \text{Min}(\text{Low}, \texttt{window})}{2}
+\text{Midpoint} = \frac{\text{Max}(\text{Close}, n) + \text{Min}(\text{Close}, n)}{2}
 $$
 
-**Also known as:** MIDPOINT, midpoint over period, MIDPRICE, midpoint price, Donchian middle line.
+Where Max(Close, n) and Min(Close, n) are the highest and lowest close of the last n periods. A close above the Midpoint lies in the upper half of the recent range and a close below it in the lower half; a rising Midpoint shows that the range moves up.
+
+The Midpoint Price is the middle of the highest high and the lowest low over the last n periods, including the current one: the middle line of a Donchian Channel.
+
+The formula for the Midpoint Price is as follows:
+
+$$
+\text{Midpoint Price} = \frac{\text{Max}(\text{High}, n) + \text{Min}(\text{Low}, n)}{2}
+$$
+
+Where Max(High, n) is the highest high and Min(Low, n) the lowest low of the last n periods. Since it takes the highs and lows rather than the closes, it covers the full range the price traded in, intraday spikes included. It is read like the Midpoint.
+
+**Also known as:**
+
+- Midpoint: MIDPOINT, midpoint over period
+- Midpoint Price: MIDPRICE, midprice, Donchian middle line
 
 **References:**
 
-- paper | Donchian, R.D. (1960). "Commodities: High Finance in Copper." Financial Analysts Journal, 16(6), 133-142.
-- library | Referenced against TA-Lib's [MIDPOINT](https://ta-lib.org/functions/midpoint.html){:target="_blank"}
-- library | Referenced against TA-Lib's [MIDPRICE](https://ta-lib.org/functions/midprice.html){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [midpoint](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/midpoint.py#L12){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [midprice](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/midprice.py#L12){:target="_blank"}
+- paper | Midpoint Price: Donchian, R.D. (1960). "Commodities: High Finance in Copper." Financial Analysts Journal, 16(6), 133-142.
+- library | Referenced against TA-Lib's [MIDPOINT](https://ta-lib.org/functions/midpoint.html){:target="_blank"} (Midpoint)
+- library | Referenced against TA-Lib's [MIDPRICE](https://ta-lib.org/functions/midprice.html){:target="_blank"} (Midpoint Price)
+- library | Shares similar logic as pandas-ta-classic's [midpoint](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/midpoint.py#L12){:target="_blank"} (Midpoint)
+- library | Shares similar logic as pandas-ta-classic's [midprice](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/midprice.py#L12){:target="_blank"} (Midpoint Price)
 
 **Args:**
 
@@ -13217,15 +13933,29 @@ Which returns:
 ## get_pivot_points
 Calculate the Pivot Points: the levels of support and resistance derived from the previous period's high, low and close.
 
-Pivot Points are calculated from the previous period's high, low and close prices and are used to identify potential support and resistance levels for the current period. The classic (floor trader) pivots are the default; the Fibonacci, Camarilla, Woodie and DeMark pivots place the levels differently, and the central pivot range adds a zone around the pivot point whose width reflects the previous period's range.
+Pivot points are price levels that floor traders worked out before the open from the high, low and close of the period before: a pivot point, the balance of the previous period, and levels of resistance above and support below it where the price is likely to stall or turn. Because everyone can calculate them the same way, many traders watch the same levels. The methods differ in which prices make up the pivot and how far apart they place the levels.
 
-H, L, C and O are the previous period's high, low, close and open, and each method has its own lines. Fibonacci $$\text{Ratio}_{n}$$ is 0.382, 0.618 and 1.0 and Camarilla $$\text{Divisor}_{n}$$ is 12, 6, 4 and 2 for $$n = 1$$, 2, 3 (and 4). DeMark X takes the first case for a close below the open, the second for a close above it and the third otherwise.
+The central pivot range adds a zone around the pivot point P of each method, from the middle of the previous period's high H and low L to its mirror image on the other side of P:
 
-The formula is as follows:
+$$
+\text{Bottom Central Pivot} = \frac{H + L}{2}
+$$
+
+$$
+\text{Top Central Pivot} = 2 \cdot P - \text{Bottom Central Pivot}
+$$
+
+A narrow range, after a quiet period, tends to come before a trending period and a wide one before a sideways period, and the price above (below) the range reads as bullish (bearish) (Ochoa, 2010).
+
+The Classic Pivot Points, also called the floor trader pivots, take the average of the previous period's high, low and close as the pivot and place three levels of resistance and support around it.
+
+The formula for the Classic Pivot Points starts from the pivot point P, the average of the previous period's high H, low L and close C:
 
 $$
 P = \frac{H + L + C}{3}
 $$
+
+The first levels mirror the previous low and high in the pivot:
 
 $$
 R_{1} = 2 \cdot P - L
@@ -13235,6 +13965,8 @@ $$
 S_{1} = 2 \cdot P - H
 $$
 
+The second levels lie the previous period's range H - L away from the pivot:
+
 $$
 R_{2} = P + (H - L)
 $$
@@ -13242,6 +13974,8 @@ $$
 $$
 S_{2} = P - (H - L)
 $$
+
+The third levels lie twice the distance from the pivot to the previous low (high) beyond the previous high (low):
 
 $$
 R_{3} = H + 2 \cdot (P - L)
@@ -13251,6 +13985,18 @@ $$
 S_{3} = L - 2 \cdot (H - P)
 $$
 
+A price above the pivot point reads as bullish for the period and below it as bearish; the resistance and support levels serve as targets and as places where a move may stall, and a break through one points to a move to the next (Person, 2004).
+
+The Fibonacci Pivot Points take the same pivot point as the Classic Pivot Points and place the levels at the Fibonacci ratios of the previous period's range from it.
+
+The formula for the Fibonacci Pivot Points starts from the pivot point P, the average of the previous period's high H, low L and close C:
+
+$$
+P = \frac{H + L + C}{3}
+$$
+
+The levels lie the fraction $$\text{Ratio}_{n}$$ of the previous period's range H - L above and below it, with $$\text{Ratio}_{n} 0.382$$, 0.618 and 1.0 for $$n = 1$$, 2 and 3:
+
 $$
 \text{Fibonacci R}_{n} = P + \text{Ratio}_{n} \cdot (H - L)
 $$
@@ -13258,6 +14004,18 @@ $$
 $$
 \text{Fibonacci S}_{n} = P - \text{Ratio}_{n} \cdot (H - L)
 $$
+
+They are read like the Classic Pivot Points, by traders who expect the price to turn at the Fibonacci ratios of a move.
+
+The Camarilla Pivot Points place four levels of resistance and support around the previous period's close rather than the pivot, at fixed fractions of the previous period's range, so they lie closer together than the Classic Pivot Points.
+
+The formula for the Camarilla Pivot Points takes the pivot point P, the average of the previous period's high H, low L and close C:
+
+$$
+P = \frac{H + L + C}{3}
+$$
+
+The levels lie 1.1 times the previous period's range H - L, divided by $$\text{Divisor}_{n}$$, above and below the previous close C, with $$\text{Divisor}_{n} 12$$, 6, 4 and 2 for $$n = 1$$, 2, 3 and 4:
 
 $$
 \text{Camarilla R}_{n} = C + \frac{(H - L) \cdot 1.1}{\text{Divisor}_{n}}
@@ -13267,9 +14025,17 @@ $$
 \text{Camarilla S}_{n} = C - \frac{(H - L) \cdot 1.1}{\text{Divisor}_{n}}
 $$
 
+Ochoa (2010) reads the third levels as the levels where the price tends to reverse and the fourth as breakout levels: a price that moves beyond them is likely to keep going.
+
+The Woodie Pivot Points weight the previous close twice in the pivot, since the close is the price the period settled at, and place two levels of resistance and support around it.
+
+The formula for the Woodie Pivot Points starts from the pivot point, the average of the previous period's high H, low L and twice its close C:
+
 $$
 \text{Woodie P} = \frac{H + L + 2 \cdot C}{4}
 $$
+
+The levels are those of the Classic Pivot Points around that pivot:
 
 $$
 \text{Woodie R}_{1} = 2 \cdot \text{Woodie P} - L
@@ -13287,6 +14053,12 @@ $$
 \text{Woodie S}_{2} = \text{Woodie P} - (H - L)
 $$
 
+They are read like the Classic Pivot Points; the pivot lies closer to the previous close.
+
+The DeMark Pivot Points of Tom DeMark (1994) weight the previous high, low or close twice depending on how the previous period closed relative to its open, and give a single level of resistance and support: the projected high and low of the period.
+
+The formula for the DeMark Pivot Points starts from the sum X of the previous period's high H, low L and close C, with the low counted twice after a close below the open O, the high twice after a close above it and the close twice otherwise:
+
 $$
 \text{DeMark X} = H + 2 \cdot L + C \quad \text{if } C < O
 $$
@@ -13298,6 +14070,8 @@ $$
 $$
 \text{DeMark X} = H + L + 2 \cdot C \quad \text{if } C = O
 $$
+
+The pivot point is a quarter of X, and the levels mirror the previous low and high in half of X:
 
 $$
 \text{DeMark P} = \frac{\text{DeMark X}}{4}
@@ -13311,24 +14085,24 @@ $$
 \text{DeMark S}_{1} = \frac{\text{DeMark X}}{2} - H
 $$
 
-$$
-\text{Bottom Central Pivot} = \frac{H + L}{2}
-$$
+DeMark reads $$R_{1}$$ and $$S_{1}$$ as the projected high and low of the period: a period that moves beyond them breaks out of the range its predecessor implied.
 
-$$
-\text{Top Central Pivot} = 2 \cdot P - \text{Bottom Central Pivot}
-$$
+**Also known as:**
 
-**Also known as:** pivot points, floor trader pivots, Fibonacci pivots, Camarilla pivots, Woodie pivots, DeMark pivots, central pivot range, CPR.
+- Classic Pivot Points: pivot points, floor pivots, floor trader pivots, standard pivot points, central pivot range, CPR
+- Fibonacci Pivot Points: Fibonacci pivots
+- Camarilla Pivot Points: Camarilla pivots, Camarilla equation
+- Woodie Pivot Points: Woodie pivots, Woodie's pivot points
+- DeMark Pivot Points: DeMark pivots, Tom DeMark pivot points
 
 **References:**
 
-- paper | Person, J.L. (2004). "A Complete Guide to Technical Trading Tactics." Wiley.
-- paper | DeMark, T.R. (1994). "The New Science of Technical Analysis." Wiley.
-- paper | Ochoa, F. (2010). "Secrets of a Pivot Boss: Revealing Proven Methods for Profiting in the Market." 311 Publishing.
-- library | Referenced against pandas-ta-classic's [cpr](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/trend/cpr.py#L76){:target="_blank"}
-- library | Shares similar logic as finta's [PIVOT](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1123){:target="_blank"}
-- library | Shares similar logic as finta's [PIVOT_FIB](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1162){:target="_blank"}
+- paper | Classic Pivot Points: Person, J.L. (2004). "A Complete Guide to Technical Trading Tactics." Wiley.
+- paper | DeMark Pivot Points: DeMark, T.R. (1994). "The New Science of Technical Analysis." Wiley.
+- paper | Classic Pivot Points, Camarilla Pivot Points: Ochoa, F. (2010). "Secrets of a Pivot Boss: Revealing Proven Methods for Profiting in the Market." 311 Publishing.
+- library | Referenced against pandas-ta-classic's [cpr](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/trend/cpr.py#L76){:target="_blank"} (Classic Pivot Points, Fibonacci Pivot Points, Camarilla Pivot Points, Woodie Pivot Points)
+- library | Shares similar logic as finta's [PIVOT](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1123){:target="_blank"} (Classic Pivot Points)
+- library | Shares similar logic as finta's [PIVOT_FIB](https://github.com/peerchemist/finta/blob/1.3/finta/finta.py#L1162){:target="_blank"} (Fibonacci Pivot Points)
 
 **Args:**
 
@@ -15517,46 +16291,70 @@ Which returns:
 ## get_average_true_range
 Calculate the Average True Range (ATR), normalised by the close (NATR) or as the Average Day Range (ADR): the average range of the periods, a measure of how much the price moves.
 
-The Average True Range (ATR) is a technical indicator that measures the volatility of an asset's price movements over a specified number of periods. It provides insights into the potential price range of an asset, which can help traders and investors make more informed decisions. The Normalized Average True Range is the Average True Range divided by the close, so the average range is a share of the price: unlike the ATR, which is in price units, it compares across stocks with different prices and over periods in which the price changed a lot. The Average Day Range is the simple average of the High - Low range: unlike the Average True Range it leaves out the gaps between periods, so it measures how far the price moves within a period, a basis for intraday targets and stops (for example a stop half an ADR away).
+The Average True Range (ATR) measures volatility as the average size of the range of each period, including any gap from the close of the period before. J. Welles Wilder introduced it in 1978 for commodity markets, where prices often open far from the previous close or move by the daily limit: the high-low range of a single period misses those moves, while the True Range, the largest of the range and the distances of the high and the low from the previous close, captures them. The ATR measures how far the price moves, not in which direction.
 
-The Average True Range (ATR) is the Wilder Smoothed Moving Average (Wilder MA) of the True Range, the Normalized Average True Range (NATR) divides it by the close (0.02 is an average range of 2% of the close) and the Average Day Range (ADR) averages the plain high-low range.
-
-The formula is as follows:
+The formula for the ATR starts from the True Range of each period, the largest of its high-low range and the distances of its high and its low from the previous close:
 
 $$
 \text{TR} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
 $$
 
+The ATR is Wilder's moving average of the True Range over the last n periods, an exponential moving average with a smoothing factor of 1 / n, which reacts more slowly than an exponential moving average of the same length with its factor of 2 / (n + 1):
+
 $$
-\text{ATR} = \text{Wilder MA}(\text{TR}, \texttt{window})
+\text{ATR} = \text{Wilder MA}(\text{TR}, n)
 $$
+
+Wilder used $$n = 14$$. The ATR is in price units, which makes it the common basis for stop distances, such as two ATRs below the entry, and for sizing positions to equal risk. A rising ATR means the price swings more, a falling one that it calms down. For the same reason it is in price units, it cannot be compared across assets or over long periods in which the price changed a lot.
+
+The Normalized Average True Range (NATR) is the Average True Range as a share of the closing price. John Forman proposed it to compare volatility across markets: an ATR of 2 means much more for a stock at 20 than for one at 200, while the NATR gives both as a percentage of their price.
+
+The formula for the NATR starts from the True Range of each period, the largest of its high-low range and the distances of its high and its low from the previous close:
+
+$$
+\text{TR} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
+$$
+
+The Average True Range is Wilder's moving average of the True Range over the last n periods, an exponential moving average with a smoothing factor of 1 / n:
+
+$$
+\text{ATR} = \text{Wilder MA}(\text{TR}, n)
+$$
+
+The NATR divides it by the close:
 
 $$
 \text{NATR} = \frac{\text{ATR}}{\text{Close}}
 $$
 
+A NATR of 0.02 means the price moves on average 2% of its value per period. Unlike the ATR it can be compared across assets with different prices and over periods in which the price changed a lot, which makes it suited to ranking assets by volatility or to setting stops as a share of the price.
+
+The Average Day Range (ADR) is the simple average of the high-low range of each period. Unlike the Average True Range it leaves out the gaps between periods, so it measures how far the price moves within a period rather than from one period to the next. Chester Keltner used it for the width of his original channel.
+
+The formula for the ADR is the simple moving average of the high-low range over the last n periods:
+
 $$
-\text{ADR} = \text{SMA}(\text{High} - \text{Low}, \texttt{window})
+\text{ADR} = \text{SMA}(\text{High} - \text{Low}, n)
 $$
 
-The ATR is in price units, which makes it the common basis for stop distances (for example two ATRs below the entry) and for sizing positions to equal risk. For the same reason it cannot be compared across stocks or over long periods in which the price changed a lot; divide it by the price for a percentage volatility. It measures how far price moves, not in which direction.
+The ADR is in price units and serves as a basis for intraday targets and stops, such as a stop half an ADR away. For an asset that trades around the clock, such as a currency or a cryptocurrency, it is close to the ATR; for a stock that gaps often it is lower.
 
-**Also known as:** ATR, volatility indicator, NATR, normalized average true range, ATR percent, ATRP, ADR, average day range, average daily range, average high-low range.
+**Also known as:**
 
-See `volatility_model.get_average_true_range` for the full formula; Wilder's smoothing constant (1/window) is slower than a standard EMA's (2/(window+1)) of the same window.
-
-The first period has no previous close, so its True Range is High - Low and the first ATR is the average of the first `window` True Ranges (the StockCharts convention; TA-Lib starts one period later).
+- ATR: Average True Range, volatility indicator
+- NATR: Normalized Average True Range, ATR percent, ATRP
+- ADR: Average Day Range, average daily range, average high-low range
 
 **References:**
 
-- paper | Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
-- paper | Forman, J. (2006). "Cross-Market Evaluations With Normalized Average True Range." Technical Analysis of Stocks & Commodities, 24(5).
-- paper | Keltner, C.W. (1960). "How to Make Money in Commodities." The Keltner Statistical Service, whose channel is the average day range around the typical price.
-- library | Referenced against TA-Lib's [ATR](https://ta-lib.org/functions/atr.html){:target="_blank"}
-- library | Referenced against TA-Lib's [NATR](https://ta-lib.org/functions/natr.html){:target="_blank"}
-- library | Referenced against TA-Lib's [ADR](https://ta-lib.org/functions/adr.html){:target="_blank"}
-- library | Shares similar logic as pandas-ta-classic's [natr](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/volatility/natr.py#L20){:target="_blank"}
-- library | Shares similar logic as Tulip Indicators' [natr](https://tulipindicators.org/natr){:target="_blank"}
+- paper | ATR: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- paper | NATR: Forman, J. (2006). "Cross-Market Evaluations With Normalized Average True Range." Technical Analysis of Stocks & Commodities, 24(5).
+- paper | ADR: Keltner, C.W. (1960). "How to Make Money in Commodities." The Keltner Statistical Service, whose channel is the average day range around the typical price.
+- library | Referenced against TA-Lib's [ATR](https://ta-lib.org/functions/atr.html){:target="_blank"} (ATR)
+- library | Referenced against TA-Lib's [NATR](https://ta-lib.org/functions/natr.html){:target="_blank"} (NATR)
+- library | Referenced against TA-Lib's [ADR](https://ta-lib.org/functions/adr.html){:target="_blank"} (ADR)
+- library | Shares similar logic as pandas-ta-classic's [natr](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/volatility/natr.py#L20){:target="_blank"} (NATR)
+- library | Shares similar logic as Tulip Indicators' [natr](https://tulipindicators.org/natr){:target="_blank"} (NATR)
 
 **Args:**
 
@@ -15601,6 +16399,9 @@ For the NATR the values are decimals and for the ADR price units.
 
 - ATR values are typically used to assess the volatility and potential price movement of an asset.
 - A higher ATR value indicates higher volatility, while a lower ATR value suggests lower volatility.
+- The first period has no previous close, so its True Range is High - Low and the first ATR
+is the average of the first `window` True Ranges (the StockCharts convention; TA-Lib starts
+one period later).
 - Because the True Range starts on the first period, the ATR starts one period before
 TA-Lib's ATR and differs from it until the two converge (within 0.01% after about 80
 periods with the default window).
@@ -15740,23 +16541,37 @@ Calculate the Supertrend, the Profit Maximizer or the ATR Trailing Stop: a trail
 
 The stop is a multiple of the Average True Range away from the price (the median price for the Supertrend, the close for the ATR Trailing Stop), or for the Profit Maximizer from its moving average.
 
-The Supertrend indicator plots a single trailing line that flips between sitting below price (in an uptrend) and above price (in a downtrend). The line is built from two bands offset from the median price ((High + Low) / 2) by a multiple of the Average True Range, which are then "ratcheted" period over period - each band can only move in the direction that tightens around price - so that the active band only flips to the other side once the closing price actually crosses it. This makes Supertrend both a trend filter (the flip direction signals a trend change) and a trailing stop-loss level.
+The Supertrend is a trailing stop that also marks the direction of the trend: a single line that sits below the price in an uptrend and above it in a downtrend, and flips to the other side when the close crosses it. It is built from two bands a multiple of the Average True Range above and below the median price, which are ratcheted from period to period: each band can only move in the direction that tightens around the price, so the active band never gives back ground while the trend lasts. That makes the Supertrend both a trend filter and a stop-loss level that widens with volatility.
 
-The Profit Maximizer applies the Supertrend's trailing logic to a moving average instead of the price: two stops a multiple of the Average True Range below and above an Exponential Moving Average of the median price, each of which only tightens while the average stays on its side. The trend turns down when the average falls below the long stop and up when it rises above the short stop, and PMax is the active stop. Because the average is smoother than the price, PMax flips less often than the Supertrend.
-
-The ATR Trailing Stop follows the close itself at a multiple of the Average True Range: it only rises while the close stays above it and only falls while the close stays below it, and jumps to the other side of the close when the close crosses it. It is Wilder's volatility stop on the close, as Vervoort formulated it.
-
-The Final Upper Band takes the Basic Upper Band when that is below the Final Upper Band of the period before or when the close of the period before was above it, and otherwise keeps its value; the Final Lower Band takes the Basic Lower Band when that is above the Final Lower Band of the period before or when the close of the period before was below it. In an uptrend (Trend = 1) the Supertrend follows the Final Lower Band until the close crosses below it, when the trend flips to a downtrend (Trend = -1) and the Supertrend follows the Final Upper Band, and vice versa.
-
-The formula for the Supertrend is as follows:
+The formula for the Supertrend starts from the basic bands, k Average True Ranges over the last n periods above and below the median price, the midpoint of the high and the low. The Average True Range is Wilder's moving average of the True Range, the largest of the period's range and the distances of its high and low from the previous close:
 
 $$
-\text{Basic Upper Band} = \frac{\text{High} + \text{Low}}{2} + \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
+\text{Basic Upper Band} = \frac{\text{High} + \text{Low}}{2} + k \cdot \text{ATR}(n)
 $$
 
 $$
-\text{Basic Lower Band} = \frac{\text{High} + \text{Low}}{2} - \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
+\text{Basic Lower Band} = \frac{\text{High} + \text{Low}}{2} - k \cdot \text{ATR}(n)
 $$
+
+The final bands ratchet the basic ones: the upper band can only fall and the lower band only rise while the previous close stays on their side, and they restart at the basic band once the previous close has crossed them:
+
+$$
+\text{Final Upper Band} = \min\left(\text{Basic Upper Band}, \text{Final Upper Band}_{t-1}\right) \quad \text{if } \text{Close}_{t-1} \leq \text{Final Upper Band}_{t-1}
+$$
+
+$$
+\text{Final Upper Band} = \text{Basic Upper Band} \quad \text{if } \text{Close}_{t-1} > \text{Final Upper Band}_{t-1}
+$$
+
+$$
+\text{Final Lower Band} = \max\left(\text{Basic Lower Band}, \text{Final Lower Band}_{t-1}\right) \quad \text{if } \text{Close}_{t-1} \geq \text{Final Lower Band}_{t-1}
+$$
+
+$$
+\text{Final Lower Band} = \text{Basic Lower Band} \quad \text{if } \text{Close}_{t-1} < \text{Final Lower Band}_{t-1}
+$$
+
+The Trend is 1 in an uptrend and -1 in a downtrend. An uptrend turns into a downtrend when the close falls below the final lower band, and a downtrend into an uptrend when the close rises above the final upper band. The Supertrend is the band on the side of the trend:
 
 $$
 \text{Supertrend} = \text{Final Lower Band} \quad \text{if } \text{Trend} = 1
@@ -15766,21 +16581,27 @@ $$
 \text{Supertrend} = \text{Final Upper Band} \quad \text{if } \text{Trend} = -1
 $$
 
-The Long Stop is never lowered while the Average stays above the previous Long Stop, and the Short Stop never raised while the Average stays below the previous Short Stop. The PMax is the Long Stop in an uptrend and the Short Stop in a downtrend.
+The default on most charting platforms is $$n = 10$$ and $$k = 3$$. A flip of the Supertrend from above to below the price is read as a buy signal and the reverse as a sell signal, and in a trend the line serves as the stop of the position. A larger multiple flips less often but gives back more of a move before it does. In a market without a trend the Supertrend flips back and forth, and each flip comes only after the price has moved against the trend by about k Average True Ranges.
 
-The formula for the Profit Maximizer is as follows:
+The Profit Maximizer (PMax) by Kivanc Ozbilgic applies the trailing logic of the Supertrend to a moving average instead of the price. Its two stops lie a multiple of the Average True Range below and above an exponential moving average of the median price, and the trend turns when the average, not the price, crosses a stop. Because the average is smoother than the price, PMax flips less often than the Supertrend and holds a position through short pullbacks.
 
-$$
-\text{Average} = \text{EMA}\left(\frac{\text{High} + \text{Low}}{2}, \texttt{window}\right)
-$$
+The formula for the Profit Maximizer starts from the average, the exponential moving average of the median price over the last n periods:
 
 $$
-\text{Basic Long Stop} = \text{Average} - \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
+\text{Average} = \text{EMA}\left(\frac{\text{High} + \text{Low}}{2}, n\right)
+$$
+
+The basic stops lie k Average True Ranges over the last a periods below and above that average, the Average True Range being Wilder's moving average of the True Range, the largest of the period's range and the distances of its high and low from the previous close:
+
+$$
+\text{Basic Long Stop} = \text{Average} - k \cdot \text{ATR}(a)
 $$
 
 $$
-\text{Basic Short Stop} = \text{Average} + \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
+\text{Basic Short Stop} = \text{Average} + k \cdot \text{ATR}(a)
 $$
+
+The long stop is never lowered while the average stays above the previous long stop, and the short stop never raised while the average stays below the previous short stop; once the average crosses a stop, that stop restarts at its basic level:
 
 $$
 \text{Long Stop} = \max\left(\text{Basic Long Stop}, \text{Long Stop}_{t-1}\right) \quad \text{if } \text{Average} > \text{Long Stop}_{t-1}
@@ -15798,30 +16619,60 @@ $$
 \text{Short Stop} = \text{Basic Short Stop} \quad \text{if } \text{Average} \geq \text{Short Stop}_{t-1}
 $$
 
-The Stop trails the close: it rises with the close while the close and the close before are both above Stop(t-1), falls with it while both are below, and otherwise restarts at Close - Loss when the close is above Stop(t-1) (crossing above) or at Close + Loss when it is not (crossing below).
-
-The formula for the ATR Trailing Stop is as follows:
+The trend turns down when the average falls below the previous long stop and up when it rises above the previous short stop. PMax is the active stop, the long stop in an uptrend and the short stop in a downtrend:
 
 $$
-\text{Loss} = \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
+\text{PMax} = \text{Long Stop} \quad \text{if } \text{Trend} = 1
 $$
 
 $$
-\text{Rising Stop} = \max\left(\text{Stop}_{t-1}, \text{Close} - \text{Loss}\right)
+\text{PMax} = \text{Short Stop} \quad \text{if } \text{Trend} = -1
+$$
+
+A cross of the average above PMax is read as a buy signal and below it as a sell signal. Since the average lags the price, the flips come later than those of the Supertrend, and the stop sits further from the price after a fast move.
+
+The ATR Trailing Stop follows the close itself at a multiple of the Average True Range. It goes back to the Volatility System of J. Welles Wilder, who placed his stop a multiple of the Average True Range away from the extreme close of the trend, and Sylvain Vervoort formulated it as a trailing stop: it only rises while the close stays above it, only falls while the close stays below it, and jumps to the other side of the close when the close crosses it.
+
+The formula for the ATR Trailing Stop starts from the loss, the distance of the stop from the close: k Average True Ranges over the last n periods, the Average True Range being Wilder's moving average of the True Range, the largest of the period's range and the distances of its high and low from the previous close:
+
+$$
+\text{Loss} = k \cdot \text{ATR}(n)
+$$
+
+While the close and the close before are both above the previous stop, the stop rises with the close and never falls; while both are below, it falls with the close and never rises:
+
+$$
+\text{Stop} = \max\left(\text{Stop}_{t-1}, \text{Close} - \text{Loss}\right) \quad \text{if } \min\left(\text{Close}, \text{Close}_{t-1}\right) > \text{Stop}_{t-1}
 $$
 
 $$
-\text{Falling Stop} = \min\left(\text{Stop}_{t-1}, \text{Close} + \text{Loss}\right)
+\text{Stop} = \min\left(\text{Stop}_{t-1}, \text{Close} + \text{Loss}\right) \quad \text{if } \max\left(\text{Close}, \text{Close}_{t-1}\right) < \text{Stop}_{t-1}
 $$
 
-**Also known as:** Supertrend, SuperTrend, PMax, Profit Maximizer, ATR Trailing Stop, ATRTS, volatility stop.
+When the close crosses the previous stop, the stop restarts on the other side of the close:
+
+$$
+\text{Stop} = \text{Close} - \text{Loss} \quad \text{if } \text{Close} > \text{Stop}_{t-1}
+$$
+
+$$
+\text{Stop} = \text{Close} + \text{Loss} \quad \text{if } \text{Close} \leq \text{Stop}_{t-1}
+$$
+
+Vervoort uses a 5-period Average True Range and a multiple of 3.5. A stop below the close marks an uptrend and protects a long position, a stop above it a downtrend and a short position, and a close through the stop ends the position. Because it follows the close rather than the median price or an average, it reacts faster than the Supertrend and the Profit Maximizer and flips more often.
+
+**Also known as:**
+
+- Supertrend: SuperTrend, Super Trend indicator
+- Profit Maximizer: PMax
+- ATR Trailing Stop: ATRTS, volatility stop, ATR stop
 
 **References:**
 
-- paper | Ozbilgic, K. (2020). "Profit Maximizer - PMax." TradingView script.
-- paper | Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research (the Volatility System).
-- paper | Vervoort, S. (2009). "Average True Range Trailing Stops." Technical Analysis of Stocks & Commodities, 27(6), 34-40.
-- library | Referenced against TA-Lib's [SUPERTREND](https://ta-lib.org/functions/supertrend.html){:target="_blank"}
+- paper | Profit Maximizer: Ozbilgic, K. (2020). "Profit Maximizer - PMax." TradingView script.
+- paper | ATR Trailing Stop: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research (the Volatility System).
+- paper | ATR Trailing Stop: Vervoort, S. (2009). "Average True Range Trailing Stops." Technical Analysis of Stocks & Commodities, 27(6), 34-40.
+- library | Referenced against TA-Lib's [SUPERTREND](https://ta-lib.org/functions/supertrend.html){:target="_blank"} (Supertrend)
 - library | Shares similar logic as pandas-ta-classic's [pmax](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/trend/pmax.py#L51){:target="_blank"} (Profit Maximizer)
 - library | Shares similar logic as pandas-ta's [atrts](https://github.com/twopirllc/pandas-ta/blob/0.4.71b0/pandas_ta/volatility/atrts.py#L49){:target="_blank"} (ATR Trailing Stop)
 
@@ -15875,6 +16726,8 @@ stop, in price units) and Trend Direction, or for the ATR Trailing Stop the stop
 
 - The method retrieves historical data based on the specified `period` and calculates
 the Supertrend for each asset in the Toolkit instance.
+- n is `window` and k `multiplier`; a, the Average True Range of the Profit Maximizer, is
+`atr_window`. The Average True Range is that of `get_average_true_range`.
 - There is no academic journal citation for Supertrend. Like the Parabolic SAR, it is
 a practitioner-developed trailing-stop/trend indicator rather than one derived from
 a published financial paper.
@@ -15923,53 +16776,92 @@ Which returns:
 ## get_chandelier_exit
 Calculate the Chandelier Exit or Elder's SafeZone stop: a stop below the highest high or the previous low (or above the lowest low or the previous high) by a multiple of the volatility, which keeps a trade open while the trend lasts.
 
-The Chandelier Exit, developed by Chuck Le Beau, is a trailing stop set a multiple of the Average True Range away from the most extreme price of the last `window` periods: the long exit "hangs" below the highest high like a chandelier from a ceiling, and the short exit sits above the lowest low.
+The Chandelier Exit is a trailing stop set a multiple of the Average True Range away from the most extreme price of the recent periods. Chuck Le Beau developed it to let a winning trade run while the trend lasts and to close it once the price falls back by more than its usual volatility: the long exit hangs below the highest high like a chandelier from a ceiling, and the short exit sits above the lowest low. Because the distance is measured in Average True Ranges, the stop is wider in volatile markets and tighter in quiet ones.
 
-The formula is as follows:
-
-$$
-\text{Long Exit} = \text{Highest High}(\texttt{window}) - \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
-$$
+The formula for the Chandelier Exit starts from the Average True Range over the last n periods, Wilder's moving average of the True Range, the largest of each period's high-low range and the distances of its high and low from the previous close:
 
 $$
-\text{Short Exit} = \text{Lowest Low}(\texttt{window}) + \texttt{multiplier} \cdot \text{ATR}(\texttt{window})
-$$
-
-A long position is closed when the price closes below the long exit, and a short position when it closes above the short exit. Because the distance is in ATRs, the stop is wider in volatile markets and tighter in quiet ones. The stop moves with both the highest high and the ATR, so it can fall while the high holds when volatility rises. The exits are in price units, so they are compared with the stock's own price rather than across stocks.
-
-Elder's SafeZone stop (2002) places the stop outside the market noise instead. In an uptrend the noise is the part of a period's low below the previous low, the downside penetration: the long stop lies below the previous low by a multiple of the average downside penetration over the window, counting only the periods with a penetration, and the short stop above the previous high by a multiple of the average upside penetration. A Downside Count or Upside Count is 1 on a period with that penetration and 0 elsewhere.
-
-The formula for the SafeZone stop is as follows:
-
-$$
-\text{Downside Penetration} = \text{Low}_{t-1} - \text{Low} \quad \text{if } \text{Low} < \text{Low}_{t-1}
+\text{TR} = \max\left(\text{High} - \text{Low}, \left\lvert \text{High} - \text{Close}_{t-1}\right\rvert, \left\lvert \text{Low} - \text{Close}_{t-1}\right\rvert\right)
 $$
 
 $$
-\text{Upside Penetration} = \text{High} - \text{High}_{t-1} \quad \text{if } \text{High} > \text{High}_{t-1}
+\text{ATR} = \text{Wilder MA}(\text{TR}, n)
+$$
+
+The long exit lies k Average True Ranges below the highest high of the last n periods, and the short exit k Average True Ranges above the lowest low:
+
+$$
+\text{Long Exit} = \text{Highest High}(n) - k \cdot \text{ATR}
 $$
 
 $$
-\text{Average Downside Penetration} = \frac{\text{Sum}(\text{Downside Penetration}, \texttt{window})}{\text{Sum}(\text{Downside Count}, \texttt{window})}
+\text{Short Exit} = \text{Lowest Low}(n) + k \cdot \text{ATR}
+$$
+
+Le Beau uses $$n = 22$$, about a month of trading days, and $$k = 3$$. A long position is closed when the price closes below the long exit, and a short position when it closes above the short exit. The exit moves with both the highest high and the Average True Range, so it can fall while the high holds when volatility rises. The exits are in price units, so they are compared with the asset's own price rather than across assets.
+
+The SafeZone stop of Alexander Elder places the stop outside the noise of the market instead of a fixed number of Average True Ranges away. In an uptrend, Elder regards the part of a period's low below the previous low, the downside penetration, as noise: the long stop lies below the previous low by a multiple of the average of those penetrations, so that ordinary dips do not reach it. The short stop lies above the previous high by a multiple of the average upside penetration.
+
+The formula for the SafeZone stop starts from the penetrations of each period, the part of the low below the previous low and the part of the high above the previous high, zero when there is none:
+
+$$
+\text{Downside Penetration} = \max\left(\text{Low}_{t-1} - \text{Low}, 0\right)
 $$
 
 $$
-\text{Average Upside Penetration} = \frac{\text{Sum}(\text{Upside Penetration}, \texttt{window})}{\text{Sum}(\text{Upside Count}, \texttt{window})}
+\text{Upside Penetration} = \max\left(\text{High} - \text{High}_{t-1}, 0\right)
+$$
+
+A count marks the periods with a penetration:
+
+$$
+\text{Downside Count} = 1 \quad \text{if } \text{Downside Penetration} > 0
 $$
 
 $$
-\text{Long Exit} = \text{Low}_{t-1} - \texttt{multiplier} \cdot \text{Average Downside Penetration}
+\text{Downside Count} = 0 \quad \text{if } \text{Downside Penetration} = 0
 $$
 
 $$
-\text{Short Exit} = \text{High}_{t-1} + \texttt{multiplier} \cdot \text{Average Upside Penetration}
+\text{Upside Count} = 1 \quad \text{if } \text{Upside Penetration} > 0
 $$
+
+$$
+\text{Upside Count} = 0 \quad \text{if } \text{Upside Penetration} = 0
+$$
+
+The average penetration over the last n periods counts only the periods that had one:
+
+$$
+\text{Average Downside Penetration} = \frac{\text{Sum}(\text{Downside Penetration}, n)}{\text{Sum}(\text{Downside Count}, n)}
+$$
+
+$$
+\text{Average Upside Penetration} = \frac{\text{Sum}(\text{Upside Penetration}, n)}{\text{Sum}(\text{Upside Count}, n)}
+$$
+
+The long exit lies k average downside penetrations below the previous low, and the short exit k average upside penetrations above the previous high:
+
+$$
+\text{Long Exit} = \text{Low}_{t-1} - k \cdot \text{Average Downside Penetration}
+$$
+
+$$
+\text{Short Exit} = \text{High}_{t-1} + k \cdot \text{Average Upside Penetration}
+$$
+
+Elder never lowers the stop of a long position, or raises that of a short one, once a trade is open. A close beyond the stop ends the trade. Because the stop follows the previous low or high rather than the extreme of the trend, it sits closer to the price than the Chandelier Exit and closes trades sooner.
+
+**Also known as:**
+
+- Chandelier Exit: CE, chandelier stop
+- SafeZone Stop: SafeZone, Elder's SafeZone stop, Elder SafeZone
 
 **References:**
 
-- paper | Le Beau, C. & Lucas, D.W. (1992). "Technical Traders Guide to Computer Analysis of the Futures Market." Business One Irwin.
-- paper | Elder, A. (2002). "Come Into My Trading Room." John Wiley & Sons, which popularised the exit and defines the SafeZone stop (chapter 9).
-- library | Shares similar logic as TA-Lib's [CE](https://ta-lib.org/functions/ce.html){:target="_blank"}
+- paper | Chandelier Exit: Le Beau, C. & Lucas, D.W. (1992). "Technical Traders Guide to Computer Analysis of the Futures Market." Business One Irwin.
+- paper | Chandelier Exit, SafeZone Stop: Elder, A. (2002). "Come Into My Trading Room." John Wiley & Sons, which popularised the exit and defines the SafeZone stop (chapter 9).
+- library | Shares similar logic as TA-Lib's [CE](https://ta-lib.org/functions/ce.html){:target="_blank"} (Chandelier Exit)
 
 **Args:**
 
@@ -16015,6 +16907,7 @@ pd.Series or pd.DataFrame: The Long Exit and Short Exit, in price units.
 
 **Notes:**
 
+- n is `window` and k `multiplier`; method="safezone" gives the SafeZone stop.
 - SafeZone: Elder never lowers the stop of a long position (or raises that of a short one) once a trade is
 open. The exits here are the levels per period; a trade carries the best one forward from its entry. A
 window without any penetration has no average (NaN).
@@ -16058,45 +16951,80 @@ Which returns:
 ## get_keltner_channels
 Calculate the Keltner Channels or the Aberration bands: bands a multiple of the Average True Range above and below an average of the price, which show breakouts and overbought and oversold levels.
 
-The Keltner Channels consist of three lines: a middle line, the Exponential Moving Average (EMA) of the closing prices, and an upper and a lower line a multiple of the Average True Range (ATR) above and below it.
+The Keltner Channels are an envelope around a moving average of the price whose width follows the volatility, measured by the Average True Range. Chester Keltner introduced the first version in 1960 as a trading rule for commodities; the version used on most charting platforms, with an exponential moving average of the close and Average True Range bands, came later and is the one StockCharts describes. Unlike the Bollinger Bands, whose width follows the standard deviation of the close, the Keltner Channels follow the range of each period, including its gaps, so a single large close moves them less.
 
-The ATR uses Wilder smoothing.
-
-The formula is as follows:
+The formula for the Keltner Channels starts from the middle line, the exponential moving average of the closing price over the last n periods:
 
 $$
-\text{Middle Line} = \text{EMA}(\text{Close}, \texttt{window})
+\text{Middle Line} = \text{EMA}(\text{Close}, n)
+$$
+
+The upper and lower lines sit k Average True Ranges over the last a periods above and below the middle line, the Average True Range being Wilder's moving average of the True Range, the largest of each period's high-low range and the distances of its high and low from the previous close:
+
+$$
+\text{Upper Line} = \text{Middle Line} + k \cdot \text{ATR}(a)
 $$
 
 $$
-\text{Upper Line} = \text{Middle Line} + \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
+\text{Lower Line} = \text{Middle Line} - k \cdot \text{ATR}(a)
+$$
+
+StockCharts uses $$n = 20$$, $$a = 10$$ and $$k = 2$$. The direction of the channel shows the trend. In a trend, a close above the upper line confirms the strength of an uptrend and a close below the lower line that of a downtrend; in a market without a trend, the lines mark overbought and oversold levels, from which the price tends to return to the middle line. Since the width follows the range rather than the close, the channels are smoother than the Bollinger Bands, which some traders combine with them: Bollinger Bands inside the Keltner Channels show a squeeze of volatility.
+
+The Original Keltner Channels are the channels as Chester Keltner defined them: a simple moving average of the typical price, the average of the high, the low and the close, with the average high-low range of the periods on either side. Keltner built them as the ten-day moving average rule, which buys when the price rises above the upper line and sells when it falls below the lower one.
+
+The formula for the Original Keltner Channels starts from the middle line, the simple moving average of the typical price over the last n periods:
+
+$$
+\text{Middle Line} = \text{SMA}\left(\frac{\text{High} + \text{Low} + \text{Close}}{3}, n\right)
+$$
+
+The upper and lower lines sit k average day ranges above and below it, the average day range being the simple moving average of the high-low range over the same n periods:
+
+$$
+\text{Upper Line} = \text{Middle Line} + k \cdot \text{SMA}(\text{High} - \text{Low}, n)
 $$
 
 $$
-\text{Lower Line} = \text{Middle Line} - \texttt{multiplier} \cdot \text{ATR}(\texttt{atr\_window})
+\text{Lower Line} = \text{Middle Line} - k \cdot \text{SMA}(\text{High} - \text{Low}, n)
 $$
 
-Keltner's original channel is a simple average of the typical price with the average High - Low range on either side.
+Keltner used $$n = 10$$ and $$k = 1$$. With such a short average and narrow channel the price leaves it often, so the rule trades often and follows every trend from its start, at the cost of many false breakouts in a market without a trend. The average high-low range leaves out the gaps between periods, so the channel is narrower than one built on the Average True Range for an asset that gaps often.
 
-- Middle Line = SMA((High + Low + Close) / 3, window)
-- Upper Line = Middle Line + multiplier * SMA(High - Low, window)
-- Lower Line = Middle Line - multiplier * SMA(High - Low, window)
+The Aberration Bands place one Average True Range above and below a short simple moving average of the typical price. They come from Keith Fitschen's Aberration breakout system, a trend-following system for futures that buys a close above the upper band and sells a close below the lower band.
 
-The Aberration bands place one Average True Range above and below a short simple average of the typical price. They come from Keith Fitschen's Aberration breakout system, which buys a close above the upper band and sells a close below the lower band.
+The formula for the Aberration Bands starts from the middle band, the simple moving average of the typical price, the average of the high, the low and the close, over the last n periods:
 
-- Middle Band = SMA((High + Low + Close) / 3, window)
-- Upper Band = Middle Band + ATR(atr_window)
-- Lower Band = Middle Band - ATR(atr_window)
+$$
+\text{Middle Band} = \text{SMA}\left(\frac{\text{High} + \text{Low} + \text{Close}}{3}, n\right)
+$$
 
-**Also known as:** Keltner Channels, KC, ATR-based bands, volatility channels, ABER, Aberration, Aberration bands.
+The upper and lower bands sit one Average True Range over the last a periods above and below the middle band, the Average True Range being Wilder's moving average of the True Range, the largest of each period's high-low range and the distances of its high and low from the previous close:
+
+$$
+\text{Upper Band} = \text{Middle Band} + \text{ATR}(a)
+$$
+
+$$
+\text{Lower Band} = \text{Middle Band} - \text{ATR}(a)
+$$
+
+A close outside the bands marks a breakout in that direction. With a short average the bands follow the price closely, so they catch trends early and, like every breakout system, give false signals in a market that moves sideways.
+
+**Also known as:**
+
+- Keltner Channels: KC, Keltner Channel, ATR-based bands, volatility channels
+- Original Keltner Channels: Keltner's original channel, ten-day moving average rule
+- Aberration Bands: ABER, Aberration, Aberration bands
 
 **References:**
 
-- paper | Keltner, C.W. (1960). "How to Make Money in Commodities." The Keltner Statistical Service.
-- paper | Fitschen, K. (2013). "Building Reliable Trading Systems." John Wiley & Sons, on the Aberration system (1993), to which the Aberration bands are attributed; no definitive source of the formula exists.
-- library | Referenced against TA-Lib's [KC](https://ta-lib.org/functions/kc.html){:target="_blank"}
-- library | Referenced against ta's [KeltnerChannel](https://github.com/bukosabino/ta/blob/0.11.0/ta/volatility.py#L183){:target="_blank"}
-- library | Referenced against pandas-ta-classic's [aberration](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/volatility/aberration.py#L14){:target="_blank"} (Aberration)
+- paper | Keltner Channels, Original Keltner Channels: Keltner, C.W. (1960). "How to Make Money in Commodities." The Keltner Statistical Service.
+- paper | Keltner Channels: StockCharts ChartSchool, "Keltner Channels".
+- paper | Aberration Bands: Fitschen, K. (2013). "Building Reliable Trading Systems." John Wiley & Sons, on the Aberration system (1993), to which the Aberration bands are attributed; no definitive source of the formula exists.
+- library | Referenced against TA-Lib's [KC](https://ta-lib.org/functions/kc.html){:target="_blank"} (Keltner Channels)
+- library | Referenced against ta's [KeltnerChannel](https://github.com/bukosabino/ta/blob/0.11.0/ta/volatility.py#L183){:target="_blank"} (Original Keltner Channels)
+- library | Referenced against pandas-ta-classic's [aberration](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/volatility/aberration.py#L14){:target="_blank"} (Aberration Bands)
 
 **Args:**
 
@@ -16149,6 +17077,9 @@ price units.
 
 - The method retrieves historical data based on the specified `period` and calculates Keltner Channels
 for each asset in the Toolkit instance.
+- n is `window`, a `atr_window` and k `multiplier`; method="original" gives the Original Keltner
+Channels and method="aberration" the Aberration Bands. The Average True Range is that of
+`get_average_true_range`.
 - The middle line is the EMA of the close, as on StockCharts. TA-Lib's KC takes the EMA of
 the typical price ((High + Low + Close) / 3) and starts its ATR one period later, so the
 channels differ throughout (by about 0.3% on daily data).
@@ -16478,14 +17409,12 @@ Which returns:
 ## get_relative_volatility_index
 Calculate Dorsey's Relative Volatility Index (RVI): the standard deviation of the up periods against that of the down periods, from 0 to 100, which shows the direction of volatility.
 
-The Relative Volatility Index is built like the Relative Strength Index, but measures the direction of volatility instead of the size of price changes: on a period that closes higher, the standard deviation of the last `std_window` closes counts as upward volatility, and on one that closes lower as downward volatility. Dorsey designed it to confirm other signals: buy signals when the RVI is above 50 and sell signals when it is below 50. The refined RVI averages the RVI of the highs and of the lows.
+The Relative Volatility Index (RVI) measures the direction of volatility: whether the price swings more on the way up or on the way down. Donald Dorsey introduced it in 1993 as a companion to the Relative Strength Index, built the same way but with the standard deviation of the price in place of the size of each change. He designed it to confirm the signals of other indicators rather than to trade on its own: momentum indicators and the RVI measure different things, so a signal both agree on is more reliable than one alone.
 
-Wilder is Wilder's smoothing. The Refined RVI averages the RVI of the highs and of the lows.
-
-The formula is as follows:
+The formula for the Relative Volatility Index starts from the volatility of each period, the standard deviation of the closing price over the last s periods, which counts as upward volatility when the close rose and as downward volatility when it fell:
 
 $$
-\text{Up} = \text{StdDev}(\text{Close}, \texttt{std\_window}) \quad \text{if } \text{Close} > \text{Close}_{t-1}
+\text{Up} = \text{StdDev}(\text{Close}, s) \quad \text{if } \text{Close} > \text{Close}_{t-1}
 $$
 
 $$
@@ -16493,24 +17422,28 @@ $$
 $$
 
 $$
-\text{Down} = \text{StdDev}(\text{Close}, \texttt{std\_window}) \quad \text{if } \text{Close} < \text{Close}_{t-1}
+\text{Down} = \text{StdDev}(\text{Close}, s) \quad \text{if } \text{Close} < \text{Close}_{t-1}
 $$
 
 $$
 \text{Down} = 0 \quad \text{if } \text{Close} \geq \text{Close}_{t-1}
 $$
 
+As the Relative Strength Index does with gains and losses, the RVI compares Wilder's moving averages of the upward and downward volatility over the last n periods, exponential moving averages with a smoothing factor of 1 / n, on a scale of 0 to 100:
+
 $$
-\text{RVI} = \frac{100 \cdot \text{Wilder}(\text{Up}, \texttt{window})}{\text{Wilder}(\text{Up}, \texttt{window}) + \text{Wilder}(\text{Down}, \texttt{window})}
+\text{RVI} = \frac{100 \cdot \text{Wilder MA}(\text{Up}, n)}{\text{Wilder MA}(\text{Up}, n) + \text{Wilder MA}(\text{Down}, n)}
 $$
+
+In 1995 Dorsey refined the index to use the whole range of each period: the refined RVI is the average of the RVI of the highs and that of the lows, each built as above with the high or the low in place of the close:
 
 $$
 \text{Refined RVI} = \frac{\text{RVI}(\text{High}) + \text{RVI}(\text{Low})}{2}
 $$
 
-Wilder is Wilder's smoothing, seeded with a simple average. The RVI runs from 0 to 100.
+Dorsey uses a 10-period standard deviation and a 14-period smoothing. He takes buy signals of other indicators only when the RVI is above 50 and sell signals only when it is below 50. An RVI above 50 means the volatility comes mostly with rising prices, below 50 with falling prices. Since it ignores the size of each change, it can stay high in a quiet uptrend and is not a measure of how volatile the price is.
 
-**Also known as:** RVI, RVIR, Relative Volatility Index. Not to be confused with the Relative Vigor Index (`get_relative_vigor_index`).
+**Also known as:** RVI, RVIR, Relative Volatility Index, refined RVI.
 
 **References:**
 
@@ -16561,6 +17494,9 @@ True).
 
 **Notes:**
 
+- n is `window` and s `std_window`. Wilder's moving average is seeded with the simple average of
+its first `window` values. Not to be confused with the Relative Vigor Index
+(`get_relative_vigor_index`).
 - Equals TA-Lib's RVI (method "original") and RVIR (method "refined").
 pandas-ta-classic's rvi smooths with an EMA instead of Wilder's smoothing by default,
 which gives different values.

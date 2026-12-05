@@ -494,6 +494,168 @@ fixedincome:
       ```
 
 technicals:
+  get_keltner_channels--original:
+    argument: 'method="original"'
+    block: Original Keltner Channels
+  get_keltner_channels--aberration:
+    argument: 'method="aberration"'
+    block: Aberration Bands
+  get_chandelier_exit--safezone:
+    argument: 'method="safezone"'
+    block: SafeZone
+  get_supertrend--profit-maximizer:
+    argument: 'method="profit_maximizer"'
+    block: Profit Maximizer
+  get_supertrend--atr-trailing-stop:
+    argument: 'method="atr_trailing_stop"'
+    block: ATR Trailing Stop
+  get_pivot_points--fibonacci:
+    argument: 'method="fibonacci"'
+    block: Fibonacci Pivot Points
+  get_pivot_points--camarilla:
+    argument: 'method="camarilla"'
+    block: Camarilla Pivot Points
+  get_pivot_points--woodie:
+    argument: 'method="woodie"'
+    block: Woodie Pivot Points
+  get_pivot_points--demark:
+    argument: 'method="demark"'
+    block: DeMark Pivot Points
+  get_midpoint--high-low:
+    argument: 'method="high_low"'
+    block: Midpoint Price
+  get_price_transform--average:
+    argument: 'method="average"'
+    block: Average Price
+  get_price_transform--median:
+    argument: 'method="median"'
+    block: Median Price
+  get_price_transform--weighted-close:
+    argument: 'method="weighted_close"'
+    block: Weighted Close Price
+  get_moving_average--exponential:
+    argument: 'method="exponential"'
+    block: Exponential Moving Average
+  get_moving_average--double-exponential:
+    argument: 'method="double_exponential"'
+    block: Double Exponential Moving Average
+  get_moving_average--triple-exponential:
+    argument: 'method="triple_exponential"'
+    block: Triple Exponential Moving Average
+  get_moving_average--zero-lag:
+    argument: 'method="zero_lag"'
+    block: Zero Lag Exponential Moving Average
+  get_moving_average--triangular:
+    argument: 'method="triangular"'
+    block: Triangular Moving Average
+  get_moving_average--weighted:
+    argument: 'method="weighted"'
+    block: Weighted Moving Average
+  get_moving_average--hull:
+    argument: 'method="hull"'
+    block: Hull Moving Average
+  get_moving_average--sine:
+    argument: 'method="sine"'
+    block: Sine Weighted Moving Average
+  get_moving_average--fibonacci:
+    argument: 'method="fibonacci"'
+    block: Fibonacci Weighted Moving Average
+  get_moving_average--pascal:
+    argument: 'method="pascal"'
+    block: Pascal Weighted Moving Average
+  get_moving_average--kaufman-adaptive:
+    argument: 'method="kaufman_adaptive"'
+    block: Kaufman Adaptive Moving Average
+  get_moving_average--t3:
+    argument: 'method="t3"'
+    block: Tillson T3 Moving Average
+  get_moving_average--arnaud-legoux:
+    argument: 'method="arnaud_legoux"'
+    block: Arnaud Legoux Moving Average
+  get_moving_average--volume-weighted:
+    argument: 'method="volume_weighted"'
+    block: Volume Weighted Moving Average
+  get_moving_average--mcginley:
+    argument: 'method="mcginley"'
+    block: McGinley Dynamic
+  get_moving_average--variable-index-dynamic:
+    argument: 'method="variable_index_dynamic"'
+    block: Variable Index Dynamic Average
+  get_moving_average--fractal-adaptive:
+    argument: 'method="fractal_adaptive"'
+    block: Fractal Adaptive Moving Average
+  get_moving_average--holt-winters:
+    argument: 'method="holt_winters"'
+    block: Holt-Winters Moving Average
+  get_moving_average--elastic-volume-weighted:
+    argument: 'method="elastic_volume_weighted"'
+    block: Elastic Volume Weighted Moving Average
+  get_moving_average--volume-adjusted:
+    argument: 'method="volume_adjusted"'
+    block: Volume Adjusted Moving Average
+  get_moving_average--hilbert-trendline:
+    argument: 'method="hilbert_trendline"'
+    block: Hilbert Transform Instantaneous Trendline
+  get_efficiency_ratio--polarized-fractal:
+    argument: 'method="polarized_fractal"'
+    block: Polarized Fractal Efficiency
+  get_rate_of_change--absolute:
+    argument: 'method="absolute"'
+    block: Momentum
+  get_awesome_oscillator--accelerator:
+    argument: 'method="accelerator"'
+    block: Accelerator/Decelerator Oscillator
+  get_relative_strength_index--connors:
+    argument: 'method="connors"'
+    block: ConnorsRSI
+  get_relative_strength_index--laguerre:
+    argument: 'method="laguerre"'
+    block: Laguerre RSI
+  get_relative_strength_index--dynamic:
+    argument: 'method="dynamic"'
+    block: Dynamic Momentum Index
+  get_relative_strength_index--intraday:
+    argument: 'method="intraday"'
+    block: Intraday Momentum Index
+  get_relative_strength_index--momentum:
+    argument: 'method="momentum"'
+    block: Relative Momentum Index
+  get_stochastic_oscillator--rsi:
+    argument: 'method="rsi"'
+    block: Stochastic RSI
+  get_force_index--cumulative:
+    argument: 'method="cumulative"'
+    block: Cumulative Force Index
+  get_reflex_oscillator--trendflex:
+    argument: 'method="trendflex"'
+    block: Trendflex
+  get_swiss_army_knife_filter--high-pass:
+    argument: 'method="high_pass"'
+    block: High-Pass Filter
+  get_swiss_army_knife_filter--two-pole-high-pass:
+    argument: 'method="two_pole_high_pass"'
+    block: Two-Pole High-Pass Filter
+  get_swiss_army_knife_filter--butterworth:
+    argument: 'method="butterworth"'
+    block: Butterworth Filter
+  get_swiss_army_knife_filter--gaussian:
+    argument: 'method="gaussian"'
+    block: Gaussian Filter
+  get_swiss_army_knife_filter--decycler:
+    argument: 'method="decycler"'
+    block: Decycler
+  get_swiss_army_knife_filter--roofing:
+    argument: 'method="roofing"'
+    block: Roofing Filter
+  get_hilbert_sine_wave--mesa:
+    argument: 'method="mesa"'
+    block: MESA Sine Wave
+  get_volume_index--positive:
+    argument: 'method="positive"'
+    block: Positive Volume Index
+  get_chaikin_money_flow--twiggs:
+    argument: 'method="twiggs"'
+    block: Twiggs Money Flow
   get_bollinger_bands--price-bands:
     argument: 'method="price_bands"'
     output: |
