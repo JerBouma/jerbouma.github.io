@@ -2304,6 +2304,12 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_present_value
     - title: Duration Metrics
       url: /projects/financetoolkit/docs/fixedincome#get_duration
+    - title: "Macaulay Duration"
+      url: /projects/financetoolkit/docs/fixedincome#get_duration--macaulay
+    - title: "Effective Duration"
+      url: /projects/financetoolkit/docs/fixedincome#get_duration--effective
+    - title: "Dollar Duration"
+      url: /projects/financetoolkit/docs/fixedincome#get_duration--dollar
     - title: Yield to Maturity
       url: /projects/financetoolkit/docs/fixedincome#get_yield_to_maturity
     - title: Par Yield
@@ -2344,12 +2350,20 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_treasury_securities
     - title: Term Premium
       url: /projects/financetoolkit/docs/fixedincome#get_term_premium
+    - title: "Kim-Wright Term Premium"
+      url: /projects/financetoolkit/docs/fixedincome#get_term_premium--kim-wright
     - title: "Federal Reserve Yield Curve"
       url: /projects/financetoolkit/docs/fixedincome#get_federal_reserve_yield_curve
     - title: "Federal Reserve Svensson Parameters"
       url: /projects/financetoolkit/docs/fixedincome#get_federal_reserve_svensson_parameters
     - title: "Fitted Bond Curve"
       url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve
+    - title: "Nelson-Siegel Model"
+      url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--nelson-siegel
+    - title: "Vasicek-Fong Exponential Spline"
+      url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--exponential-spline
+    - title: "McCulloch Cubic Spline"
+      url: /projects/financetoolkit/docs/fixedincome#get_fitted_bond_curve--cubic-spline
     - title: "Treasury Floating Rate Notes (FRNs)"
       url: /projects/financetoolkit/docs/fixedincome#get_treasury_floating_rate_notes
     - title: "Treasury Inflation-Protected Securities (TIPS)"
@@ -2430,6 +2444,8 @@ financetoolkit-docs-fixedincome:
         url: /projects/financetoolkit/docs/fixedincome#get_zero_coupon_curve
       - title: Nelson-Siegel-Svensson
         url: /projects/financetoolkit/docs/fixedincome#get_nelson_siegel_svensson
+      - title: "Nelson-Siegel Model"
+        url: /projects/financetoolkit/docs/fixedincome#get_nelson_siegel_svensson--nelson-siegel
       - title: Yield Curve Principal Components
         url: /projects/financetoolkit/docs/fixedincome#get_yield_curve_principal_components
       - title: Carry and Roll-Down

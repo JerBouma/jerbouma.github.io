@@ -1094,6 +1094,30 @@ risk:
       - 'The compounded Volatility keeps the close-to-close returns'
       - '{Compounded Volatility} ='
 fixedincome:
+  get_fitted_bond_curve--nelson-siegel:
+    argument: 'method="nelson_siegel"'
+    block: Nelson-Siegel Model
+  get_fitted_bond_curve--exponential-spline:
+    argument: 'method="exponential_spline"'
+    block: Vasicek-Fong Exponential Spline
+  get_fitted_bond_curve--cubic-spline:
+    argument: 'method="cubic_spline"'
+    block: McCulloch Cubic Spline
+  get_term_premium--kim-wright:
+    argument: 'method="kim_wright"'
+    block: Kim-Wright Term Premium
+  get_nelson_siegel_svensson--nelson-siegel:
+    argument: 'method="nelson_siegel"'
+    block: Nelson-Siegel Model
+  get_duration--macaulay:
+    argument: 'method="macaulay"'
+    block: Macaulay Duration
+  get_duration--effective:
+    argument: 'method="effective"'
+    block: Effective Duration
+  get_duration--dollar:
+    argument: 'method="dollar"'
+    block: Dollar Duration
   get_federal_reserve_rates:
     cut:
       - ["The overnight bank funding rate (OBFR) is", "The New York Fed publishes"]
