@@ -7743,29 +7743,57 @@ body.article-document {
   letter-spacing: 0.06em;
   opacity: 0.65;
 }
-// Tabs on the Finance Toolkit method pages: Chart and Table for the example's
-// result, Python and the MCP question for how to get it (assets/js/docs-tabs.js)
-.page__content .docs-tabs {
-  margin: 0 0 1.6em;
+// The example of a method page: one card under the description with a tab bar
+// (Python, then the same question for ChatGPT or Claude) in the style of the MCP
+// page's client tabs, what the example runs on at the bar's right, and one panel
+// per tab (assets/js/docs-tabs.js). What it returns follows under the card.
+.page__content .docs-example {
+  margin: 1.8em 0 1.4em;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  overflow: hidden;
 
-  .docs-tabs__bar {
+  @media (max-width: 600px) { margin-left: -4px; margin-right: -4px; }
+
+  // an h2 for the outline, search and the Markdown copy; the bar shows its text
+  h2.docs-example__label {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px !important; padding: 0 !important; border: 0 !important;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .docs-example__bar {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
-    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--card-border);
+    background: rgba(128, 128, 128, 0.04);
   }
 
   .docs-tabs__tab {
-    padding: 6px 14px;
-    border: 1px solid var(--card-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid transparent;
     border-radius: 9px;
     background: transparent;
     color: var(--text-secondary);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     line-height: 1.2;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    i { font-size: 0.95em; opacity: 0.8; }
 
     &:hover { color: var(--text-primary); background: rgba(128, 128, 128, 0.08); }
 
@@ -7776,36 +7804,45 @@ body.article-document {
     }
   }
 
-  .docs-tabs__panel > :last-child { margin-bottom: 0; }
-}
-
-// The example of a method page: one framed card under the description holding
-// the code or MCP question and what it returns, with a quiet label on top
-.page__content .docs-example {
-  margin: 1.8em 0 2.2em;
-  padding: 18px 22px 20px;
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  background: rgba(128, 128, 128, 0.04);
-
-  @media (max-width: 600px) { padding: 14px 12px 16px; margin-left: -4px; margin-right: -4px; }
-
-  > :last-child { margin-bottom: 0; }
-
-  // an h2 for the outline and search, styled as the card's quiet label (beats the
-  // .page__content h2 sizes, which carry !important on phones)
-  h2.docs-example__label {
-    margin: 0 0 14px !important;
-    padding: 0 !important;
-    border: 0 !important;
-    font-family: inherit;
-    line-height: 1.5 !important;
+  .docs-example__meta {
+    margin-left: auto;
+    padding-right: 4px;
     color: var(--text-muted);
-    font-size: 12px !important;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
+
+    // on phones it goes under the tabs
+    @media (max-width: 600px) { width: 100%; margin: 4px 0 0 2px; }
   }
+
+  .docs-tabs__panel {
+    padding: 16px 18px 18px;
+
+    @media (max-width: 600px) { padding: 14px 12px 16px; }
+
+    > :last-child { margin-bottom: 0 !important; }
+  }
+
+  p.docs-example__install,
+  p.docs-boilerplate {
+    margin: 0 0 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+  }
+
+  p.docs-example__install { color: var(--text-muted); }
+}
+
+// "Which returns:" under the example card, a quiet label over the chart or table
+.page__content p.docs-example__returns {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
 // a method's other names under its description (_plugins/docs_metric_pages.rb)
