@@ -2448,7 +2448,7 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_rate_shift_ladder
   - title: Government Bonds
     children:
-    - title: 3-Month Government Bond Yield
+    - title: 3-Month Interest Rate
       url: /projects/financetoolkit/docs/fixedincome#get_government_bond_yield--3-month
     - title: 10-Year Government Bond Yield
       url:  /projects/financetoolkit/docs/fixedincome#get_government_bond_yield

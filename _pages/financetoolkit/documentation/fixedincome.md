@@ -29,9 +29,9 @@ pip install financetoolkit -U
 {% include financetoolkit-getting-started/fixed-income.md %}
 
 ## collect_bond_statistics
-Collects the statistics of individual bonds from their market price: the yield to maturity, current yield, the Macaulay, modified, effective and dollar duration, DV01 and convexity, plus the present value on the Treasury zero-coupon curve and the Z-spread over it.
+Collect the statistics of individual bonds from their market price: the yield to maturity, current yield, the Macaulay, modified, effective and dollar duration, DV01 and convexity, plus the present value on the Treasury zero-coupon curve and the Z-spread over it.
 
-Treasuries come from the Treasury's daily FedInvest prices (see `get_treasury_securities`), corporate bonds from the holdings of bond ETFs (see `get_bond_universe`). Without bonds or an issuer the statistics are those of the benchmark Treasuries: the note or bond maturing closest to 2, 3, 5, 7, 10, 20 and 30 years after the price date, which is the latest issue of that maturity or one that matures a few months earlier. With only a maturity range they are those of every bill, note and bond maturing within it.
+Bond statistics describe what a bond yields at its market price and how its price responds to a change in yields. They cover US Treasuries, priced daily by the U.S. Treasury in FedInvest, and US corporate bonds, taken from the holdings of bond ETFs. Without a choice of bonds the statistics are those of the benchmark Treasuries: the note or bond maturing closest to 2, 3, 5, 7, 10, 20 and 30 years after the price date, which is the latest issue of that maturity or one that matures a few months earlier.
 
 The fields are:
 
@@ -48,7 +48,7 @@ The fields are:
 - Present Value: the clean price of the cash flows discounted with the Treasury zero-coupon curve of the price date.
 - Z-Spread: the spread over that zero-coupon curve that prices the bond at its market price.
 
-The sums run over the remaining payment times t in years, with coupons of 100 * Coupon / 2 and the principal repaid with the last coupon. The formula is as follows:
+The sums run over the remaining payment times t in years, with coupons of 100 * Coupon / 2 and the principal repaid with the last coupon. The formula for the bond statistics is as follows:
 
 $$
 \text{PV}_{t} = \frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t}}
@@ -98,9 +98,9 @@ $$
 \text{Price} = \sum \left(\frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{Spot Rate}_{t} + \text{Z Spread}}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
 $$
 
-The Z Spread is the spread that solves the last line and $$\text{DV}_{01}$$ is the DV01. Spot Rate(t) is the Treasury zero-coupon rate of `get_zero_coupon_curve`, restated from annual to semi-annual compounding, interpolated linearly between the bills and the half-yearly coupon dates of the bootstrap, on which every par bond of the par yield curve prices at par. Bills pay no coupon and their yield is the bond-equivalent yield (see `get_bond_equivalent_yield`), simple interest up to half a year, so their durations and convexity follow from that pricing: a modified duration of t / (1 + YTM * t) up to half a year rather than t / (1 + YTM / 2). TIPS are priced on their inflation-adjusted principal, so their yield is a real yield and they have no present value or Z-spread on the nominal curve. Floating rate notes are left out.
+Where the Z Spread is the spread that solves the last line and $$\text{DV}_{01}$$ is the DV01. Spot Rate(t) is the Treasury zero-coupon rate, restated from annual to semi-annual compounding, interpolated linearly between the bills and the half-yearly coupon dates of the bootstrap, on which every par bond of the par yield curve prices at par.
 
-To calculate these statistics for terms of your own, use the functions of `financetoolkit.fixedincome.bonds.bond_model` (get_bond_price, get_yield_to_maturity, get_macaulays_duration, get_modified_duration, get_effective_duration, get_dollar_duration, get_dv01, get_convexity and get_z_spread).
+Bills pay no coupon and their yield is the bond-equivalent yield, simple interest up to half a year, so their durations and convexity follow from that pricing: a modified duration of t / (1 + YTM * t) up to half a year rather than t / (1 + YTM / 2). TIPS are priced on their inflation-adjusted principal, so their yield is a real yield and they have no present value or Z-spread on the nominal curve.
 
 **Also known as:** bond data, fixed income statistics, bond analytics.
 
@@ -139,6 +139,18 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: One row per bond, indexed by CUSIP (Treasuries) or ISIN, with the
 Issuer, Security Type, Coupon, Maturity, Price, Price Date and the statistics.
 
+**Notes:**
+
+- Treasuries come from the Treasury's daily FedInvest prices (as in get_treasury_securities), corporate bonds
+from the holdings of bond ETFs (as in get_bond_universe). With only a maturity range the statistics are
+those of every bill, note and bond maturing within it. Floating rate notes are left out.
+- Spot Rate(t) is the zero-coupon rate of get_zero_coupon_curve and the bill yield that of
+get_bond_equivalent_yield.
+- To calculate these statistics for terms of your own, use the functions of
+financetoolkit.fixedincome.bonds.bond_model (get_bond_price, get_yield_to_maturity,
+get_macaulays_duration, get_modified_duration, get_effective_duration, get_dollar_duration, get_dv01,
+get_convexity and get_z_spread).
+
 **As an example:**
 
 ```python
@@ -174,11 +186,11 @@ Which returns:
 ---
 
 ## get_present_value
-Calculates the present value of individual bonds: what their coupons and principal are worth when discounted with the Treasury zero-coupon curve of the price date, next to the price they trade at.
+Calculate the present value of individual bonds: what their coupons and principal are worth when discounted with the Treasury zero-coupon curve of the price date, next to the price they trade at.
 
-For a Treasury the two differ by how far the issue trades off the curve; for a corporate bond the present value is the price it would have without any credit or liquidity risk, and the gap with its price is what the Z-spread (`get_z_spread`) measures.
+The present value of a bond is what its coupons and principal are worth when each is discounted at the Treasury zero-coupon rate of its own payment date. For a Treasury the present value and the market price differ by how far the issue trades off the curve. For a corporate bond the present value is the price it would have without any credit or liquidity risk, and the gap with its price is what the Z-spread measures.
 
-The present value is the clean price. The formula is as follows, over the remaining coupons $$i = 1$$ to n:
+The present value is the clean price. The formula for the present value is as follows, over the remaining coupons $$i = 1$$ to n:
 
 $$
 \text{Dirty Price} = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{s(t_{i})}{2}\right)^{2 \cdot t_{i}}} + \frac{F}{\left(1 + \frac{s(t_{n})}{2}\right)^{2 \cdot t_{n}}}
@@ -192,7 +204,7 @@ $$
 \text{Present Value} = \text{Dirty Price} - \text{Accrued Interest}
 $$
 
-where:
+Where:
 
 $$
 C = \text{Coupon payment per half year},\;\; \frac{100 \cdot \text{Coupon}}{2}
@@ -214,7 +226,7 @@ $$
 F = \text{Face value of}\; 100
 $$
 
-The bonds are selected as in `collect_bond_statistics`: Treasuries by CUSIP from FedInvest, other bonds from the bond ETF holdings and, without bonds or an issuer, the benchmark Treasuries. TIPS have no present value on the nominal curve. To price terms of your own, use `bond_model.get_bond_price` (at one yield) or `bond_model.get_bond_price_from_curve` (on a curve).
+TIPS have no present value on the nominal curve.
 
 **Also known as:** PV, bond pricing, discounted cash flows, theoretical price.
 
@@ -252,6 +264,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: One row per bond with the Issuer, Security Type, Coupon, Maturity,
 Price, Price Date and Present Value (per 100 of par).
 
+**Notes:**
+
+- The bonds are selected as in collect_bond_statistics: Treasuries by CUSIP from FedInvest, other bonds from
+the bond ETF holdings and, without bonds or an issuer, the benchmark Treasuries.
+- To price terms of your own, use bond_model.get_bond_price (at one yield) or
+bond_model.get_bond_price_from_curve (on a curve).
+- Related measures: get_z_spread.
+
 **As an example:**
 
 ```python
@@ -279,7 +299,7 @@ Which returns:
 ---
 
 ## get_duration
-Calculates the duration of individual bonds at their yield to maturity: how sensitive the price of each bond is to a change in its yield, or how long on average its cash flows take to arrive.
+Calculate the duration of individual bonds at their yield to maturity: how sensitive the price of each bond is to a change in its yield, or how long on average its cash flows take to arrive.
 
 Duration sums up the interest rate risk of a bond in one number. A bond's price is the present value of its coupons and principal, so when yields rise the price falls, and it falls further the later the cash flows arrive. Duration measures that lateness, or equivalently the sensitivity of the price to the yield, which makes bonds with different coupons and maturities comparable and lets a portfolio's interest rate risk be added up and hedged. All duration measures here are taken at the bond's yield to maturity, the one rate that discounts its cash flows to its market price, compounded twice a year (the bond-equivalent yield the Treasury and US corporate bond markets quote). Every duration is a first-order measure: it treats the price-yield relation as a straight line, so it understates the price for large yield moves in either direction, which convexity corrects, and it assumes the cash flows are fixed.
 
@@ -421,15 +441,17 @@ Which returns:
 ---
 
 ## get_yield_to_maturity
-Calculates the yield to maturity of individual bonds from their market price: the internal rate of return of the bond, the discount rate that equates the present value of the bond's cash flows to its price.
+Calculate the yield to maturity of individual bonds from their market price: the internal rate of return of the bond, the discount rate that equates the present value of the bond's cash flows to its price.
 
-The formula is as follows, solved for YTM over the remaining coupons $$i = 1$$ to n:
+The yield to maturity (YTM) is the internal rate of return of a bond: the one discount rate that equates the present value of its coupons and principal to the price an investor pays. It is the return of a bond bought at this price and held to maturity, if every coupon is reinvested at the same yield and the issuer pays in full. The yield is a nominal annual rate compounded twice a year (bond-equivalent), as the Treasury and US corporate bond markets quote it.
+
+The formula for the yield to maturity is as follows, solved for YTM over the remaining coupons $$i = 1$$ to n:
 
 $$
 \text{Price} + C \cdot a = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t_{i}}} + \frac{F}{\left(1 + \frac{\text{YTM}}{2}\right)^{2 \cdot t_{n}}}
 $$
 
-where:
+Where:
 
 $$
 C = \text{Coupon payment per half year},\;\; \frac{100 \cdot \text{Coupon}}{2}
@@ -447,9 +469,7 @@ $$
 F = \text{Face value of}\; 100
 $$
 
-The yield is a nominal annual rate compounded twice a year (bond-equivalent), as the Treasury and US corporate bond markets quote it, solved with the secant method. For a bill it is the bond-equivalent yield of its discount price (see `get_bond_equivalent_yield`), for TIPS the real yield. The bonds are selected as in `collect_bond_statistics`. For terms of your own, use `bond_model.get_yield_to_maturity`.
-
-The yield to maturity is the return of a bond bought at this price and held to maturity, if every coupon is reinvested at the same yield and the issuer pays in full. It is the standard way to quote and compare bonds, but it is one average rate for all cash flows: bonds with the same maturity but different coupons have different yields even when both are priced in line with the same spot curve, which the Z-spread (`get_z_spread`) accounts for. For callable bonds the yield to worst is quoted instead, which `bond_model.get_yield_to_worst` calculates from a call schedule.
+The yield to maturity puts bonds of different prices and coupons on one rate, but it is one average rate for all cash flows: bonds with the same maturity but different coupons have different yields even when both are priced in line with the same spot curve, which the Z-spread accounts for. For callable bonds the yield to worst is quoted instead.
 
 **Also known as:** YTM, bond return to maturity, redemption yield.
 
@@ -487,6 +507,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: One row per bond with the Issuer, Security Type, Coupon, Maturity,
 Price, Price Date and Yield to Maturity (decimal).
 
+**Notes:**
+
+- The yield is solved with the secant method. For a bill it is the bond-equivalent yield of its discount price
+(as in get_bond_equivalent_yield), for TIPS the real yield.
+- The bonds are selected as in collect_bond_statistics. For terms of your own, use
+bond_model.get_yield_to_maturity, and for the yield to worst of a call schedule
+bond_model.get_yield_to_worst.
+- Related measures: get_z_spread.
+
 **As an example:**
 
 ```python
@@ -514,19 +543,19 @@ Which returns:
 ---
 
 ## get_z_spread
-Calculates the zero-volatility spread (Z-spread) of individual bonds over the Treasury zero-coupon curve: the constant spread that, when added uniformly to every point of the curve, makes the present value of the bond's cash flows equal to its price.
+Calculate the zero-volatility spread (Z-spread) of individual bonds over the Treasury zero-coupon curve: the constant spread that, when added uniformly to every point of the curve, makes the present value of the bond's cash flows equal to its price.
 
-Unlike a simple yield spread (the bond's yield to maturity minus a Treasury yield of the same maturity, the G-spread of `get_bond_universe`), the Z-spread is measured against the entire curve rather than a single point, which makes it a more accurate measure of the compensation an investor receives for a bond's credit and liquidity risk. For a Treasury it shows how far the issue trades off the curve, typically a few basis points.
+The zero-volatility spread (Z-spread) is the constant spread that, added to every point of the Treasury zero-coupon curve, discounts a bond's cash flows to its price. Unlike a simple yield spread (the bond's yield to maturity minus a Treasury yield of the same maturity, the G-spread), it is measured against the entire curve rather than a single point, so it discounts every cash flow at the rate of its own maturity. For a Treasury it shows how far the issue trades off the curve.
 
-The formula is as follows, solved for the Z-Spread with the secant method:
+The formula for the Z-spread is as follows, solved for the Z-Spread with the secant method:
 
 $$
 \text{Price} = \sum \left(\frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{Spot Rate}_{t} + \text{Z Spread}}{2}\right)^{2 \cdot t}}\right) - \text{Accrued Interest}
 $$
 
-Where each coupon is 100 * Coupon / 2, the principal is repaid with the last coupon, t is each remaining payment time in years on the bond's actual coupon dates and Spot Rate(t) is the Treasury zero-coupon rate of the price date (`get_zero_coupon_curve`), restated from annual to semi-annual compounding, interpolated linearly between the bills and the half-yearly coupon dates of the bootstrap and held flat beyond its first and last maturity.
+Where each coupon is 100 * Coupon / 2, the principal is repaid with the last coupon, t is each remaining payment time in years on the bond's actual coupon dates and Spot Rate(t) is the Treasury zero-coupon rate of the price date, restated from annual to semi-annual compounding, interpolated linearly between the bills and the half-yearly coupon dates of the bootstrap and held flat beyond its first and last maturity.
 
-The bonds are selected as in `collect_bond_statistics`. TIPS have no Z-spread on the nominal curve. For a bond with an embedded option the Z-spread includes the option's value, which an option-adjusted spread removes: the ICE BofA option-adjusted spreads of bond indices are in `get_ice_bofa_option_adjusted_spread`, and `short_rate_model.get_option_adjusted_spread` calculates one for a call schedule of your own. For terms of your own, use `bond_model.get_z_spread`.
+For a bond with an embedded option the Z-spread includes the option's value, which an option-adjusted spread removes. TIPS have no Z-spread on the nominal curve.
 
 **Also known as:** zero-volatility spread, static spread, credit spread.
 
@@ -559,6 +588,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: One row per bond with the Issuer, Security Type, Coupon, Maturity,
 Price, Price Date and Z-Spread (decimal, compounded twice a year).
+
+**Notes:**
+
+- The G-spread is part of get_bond_universe and Spot Rate(t) the zero-coupon rate of get_zero_coupon_curve.
+- The bonds are selected as in collect_bond_statistics. For terms of your own, use bond_model.get_z_spread.
+- The ICE BofA option-adjusted spreads of bond indices are in get_ice_bofa_option_adjusted_spread, and
+short_rate_model.get_option_adjusted_spread calculates one for a call schedule of your own.
 
 **As an example:**
 
@@ -594,11 +630,11 @@ Which returns:
 ---
 
 ## get_key_rate_duration
-Calculates the key rate durations of individual bonds on the Treasury zero-coupon curve: the price sensitivity to a shock at a single maturity ("key rate") of the curve while every other point is held fixed. Whereas the effective duration of `get_duration` assumes the entire curve shifts in parallel, key rate durations show which segment of the curve a bond's price is exposed to. Because cash flows are discounted using linear interpolation between the curve's maturities, a shock at an inner maturity tapers off towards its neighbours and has no effect beyond them. The curve is held flat beyond its first and last maturities, so a shock at the first maturity moves every cash flow paid before it in full (and a shock at the last maturity every cash flow paid after it).
+Calculate the key rate durations of individual bonds on the Treasury zero-coupon curve: the price sensitivity to a shock at a single maturity ("key rate") of the curve while every other point is held fixed.
 
-Summing the key rate durations across every maturity of the curve approximately reproduces the bond's effective (parallel-shift) duration on the curve. A barbell and a bullet with the same duration have very different key rate profiles and react differently when the curve steepens or flattens, which is why key rate durations are hedged with instruments at each key maturity. The profile also depends on which maturities the curve contains: the same bond shows different key rate durations on a curve with more or fewer points.
+Key rate durations measure the price sensitivity of a bond to a shock at a single maturity ("key rate") of the zero-coupon curve while every other point is held fixed. Whereas the effective duration assumes the entire curve shifts in parallel, key rate durations show which segment of the curve a bond's price is exposed to. Because cash flows are discounted using linear interpolation between the curve's maturities, a shock at an inner maturity tapers off towards its neighbours and has no effect beyond them. The curve is held flat beyond its first and last maturities, so a shock at the first maturity moves every cash flow paid before it in full (and a shock at the last maturity every cash flow paid after it).
 
-The formula is as follows:
+The formula for the key rate duration is as follows:
 
 $$
 \text{Dirty Price} = \sum \left(\frac{\text{Cash Flow}_{t}}{\left(1 + \frac{\text{Spot Rate}_{t}}{2}\right)^{2 \cdot t}}\right)
@@ -608,9 +644,9 @@ $$
 \text{Key Rate Duration} = -\frac{\text{Dirty Price}(\text{Key Rate} + \Delta y) - \text{Dirty Price}(\text{Key Rate} - \Delta y)}{2 \cdot \text{Dirty Price} \cdot \Delta y}
 $$
 
-Where each coupon is 100 * Coupon / 2, the principal is repaid with the last coupon, t is each remaining payment time in years on the bond's actual coupon dates, Spot Rate(t) is the Treasury zero-coupon rate of the price date (`get_zero_coupon_curve`), restated from annual to semi-annual compounding and interpolated linearly between the maturities the Treasury quotes (the key rates), and Delta y is the shock applied to the key rate only (1 basis point by default).
+Where each coupon is 100 * Coupon / 2, the principal is repaid with the last coupon, t is each remaining payment time in years on the bond's actual coupon dates, Spot Rate(t) is the Treasury zero-coupon rate of the price date, restated from annual to semi-annual compounding and interpolated linearly between the maturities the Treasury quotes (the key rates), and Delta y is the shock applied to the key rate only.
 
-The bonds are selected as in `collect_bond_statistics`; TIPS have no key rate durations on the nominal curve. For terms or a curve of your own, use `bond_model.get_key_rate_duration`.
+Summing the key rate durations across every maturity of the curve approximately reproduces the bond's effective (parallel-shift) duration on the curve. A barbell and a bullet with the same duration have very different key rate profiles and react differently when the curve steepens or flattens, which is why key rate durations are hedged with instruments at each key maturity. The profile also depends on which maturities the curve contains: the same bond shows different key rate durations on a curve with more or fewer points.
 
 **Also known as:** partial duration, rate-specific duration, curve risk.
 
@@ -653,6 +689,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: One row per bond with the Issuer, Security Type, Coupon, Maturity,
 Price, Price Date and a key rate duration per key rate maturity (in years).
 
+**Notes:**
+
+- The shock Delta y is 1 basis point by default, and Spot Rate(t) is the zero-coupon rate of
+get_zero_coupon_curve.
+- The bonds are selected as in collect_bond_statistics; TIPS have no key rate durations on the nominal curve.
+For terms or a curve of your own, use bond_model.get_key_rate_duration.
+- Related measures: get_duration (the effective duration), get_bucketed_delta.
+
 **As an example:**
 
 ```python
@@ -682,11 +726,11 @@ Which returns:
 ---
 
 ## get_bucketed_delta
-Calculates the bucketed delta of individual bonds on the Treasury curve: the change in each bond's present value, per 100 of par, when one maturity of the curve rises by a basis point, for every maturity the Treasury quotes.
+Calculate the bucketed delta of individual bonds on the Treasury curve: the change in each bond's present value, per 100 of par, when one maturity of the curve rises by a basis point, for every maturity the Treasury quotes.
 
-Where `get_key_rate_duration` shocks a zero-coupon rate with a tent around it, these deltas move the rates traders hedge with.
+The bucketed delta of a bond is the change in its present value when one maturity of the curve rises by a basis point, one bucket at a time. Where key rate durations shock a zero-coupon rate with a tent around it, these deltas move the par yields of the quoted maturities or the forward rates between them.
 
-For the par-rate delta one par yield of the Treasury par curve rises by a basis point and the zero-coupon curve is bootstrapped again, so the deltas are the sensitivities to the notes and bonds of each maturity: a par bond maturing at a quoted maturity has a delta to that maturity only. They follow from the chain rule through the par-to-zero Jacobian of the bootstrap (see `curve_risk_model.get_par_rate_delta`):
+For the par-rate delta one par yield of the Treasury par curve rises by a basis point and the zero-coupon curve is bootstrapped again, so the deltas are the sensitivities to the notes and bonds of each maturity: a par bond maturing at a quoted maturity has a delta to that maturity only. They follow from the chain rule through the par-to-zero Jacobian of the bootstrap:
 
 $$
 \text{PV} = \text{SUM}\left(\text{CF}_{t} \cdot (1 + \text{Zero Rate}_{t})^{-t}\right)
@@ -696,13 +740,15 @@ $$
 \text{Par Rate} \;\Delta(i) = \sum_{j}\left(\frac{\frac{\text{dPV}}{\text{dZero Rate}(j)} \cdot \text{dZero Rate}(j)}{\text{dPar Yield}(i)}\right) \cdot 0.0001
 $$
 
-For the forward-rate delta the continuously compounded instantaneous forward rate between two neighbouring quoted maturities rises by a basis point, which moves every discount factor beyond it as well (see `curve_risk_model.get_forward_rate_delta`):
+For the forward-rate delta the continuously compounded instantaneous forward rate between two neighbouring quoted maturities rises by a basis point, which moves every discount factor beyond it as well:
 
 $$
 \text{Forward Rate Delta}(i) = \text{SUM}\left(\text{CF}_{t} \cdot (1 + \text{Zero Rate}_{t})^{-t} \cdot -\text{Overlap}(t, i)\right) \cdot 0.0001
 $$
 
-Where CF(t) are the bond's coupons (100 * Coupon / 2) and principal on its actual coupon dates, Zero Rate(t) is the Treasury zero-coupon curve of the price date (annually compounded, bootstrapped from the par yields with the zero rate of every coupon date, see `get_zero_coupon_curve`, and interpolated linearly), and Overlap(t, i) is the part of the bucket of maturity i (from the previous quoted maturity to i, the first from today and the last without an end) before t. The par yields are bond-equivalent yields, compounded twice a year beyond a year. The bump of the differences is 1 basis point by default; the deltas are always per +1 basis point, in dollars per 100 of par, negative for a long position. Summed over the maturities they give the change for a parallel shift of the par curve (par) or of the continuously compounded zero rates (forward). The bonds are discounted on the Treasury curve without a spread and selected as in `collect_bond_statistics`; TIPS have no delta on the nominal curve. For cash flows or a curve of your own, use `curve_risk_model`.
+Where CF(t) are the bond's coupons (100 * Coupon / 2) and principal on its actual coupon dates, Zero Rate(t) is the Treasury zero-coupon curve of the price date (annually compounded, bootstrapped from the par yields with the zero rate of every coupon date and interpolated linearly), and Overlap(t, i) is the part of the bucket of maturity i (from the previous quoted maturity to i, the first from today and the last without an end) before t. The par yields are bond-equivalent yields, compounded twice a year beyond a year.
+
+The deltas are per +1 basis point, in dollars per 100 of par, negative for a long position. Summed over the maturities they give the change for a parallel shift of the par curve (par) or of the continuously compounded zero rates (forward).
 
 **Also known as:** bucketed PV01, par-rate risk, forward-rate risk, DV01 ladder, partial DV01.
 
@@ -742,6 +788,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: One row per bond with the Issuer, Security Type, Coupon, Maturity,
 Price, Price Date and a delta per maturity of the Treasury curve.
 
+**Notes:**
+
+- The bump of the differences is 1 basis point by default; the deltas are always per +1 basis point.
+- The zero-coupon curve is that of get_zero_coupon_curve. The par-rate delta is that of
+curve_risk_model.get_par_rate_delta, the forward-rate delta that of curve_risk_model.get_forward_rate_delta.
+- The bonds are discounted on the Treasury curve without a spread and selected as in collect_bond_statistics;
+TIPS have no delta on the nominal curve. For cash flows or a curve of your own, use curve_risk_model.
+- Related measures: get_key_rate_duration.
+
 **As an example:**
 
 ```python
@@ -769,9 +824,11 @@ Which returns:
 ---
 
 ## get_rate_shift_ladder
-Calculates the parallel shift ladder of individual bonds on the Treasury zero-coupon curve: the profit or loss, per 100 of par, when the whole curve shifts up or down by each of a range of amounts, with the bond's delta and gamma to the shift. Where duration and convexity extrapolate from today's curve, the ladder reprices the bond at every shift, so it shows the full, asymmetric response to large moves.
+Calculate the parallel shift ladder of individual bonds on the Treasury zero-coupon curve: the profit or loss, per 100 of par, when the whole curve shifts up or down by each of a range of amounts, with the bond's delta and gamma to the shift.
 
-The formula is as follows:
+A parallel shift ladder shows the profit or loss of a bond when the whole zero-coupon curve shifts up or down by each of a range of amounts. Where duration and convexity extrapolate from today's curve, the ladder reprices the bond at every shift, so it shows the full, asymmetric response to large moves.
+
+The formula for the parallel shift ladder is as follows:
 
 $$
 \text{PV}(\text{Shift}) = \sum \left(\text{CF}_{t} \cdot (1 + \text{Zero Rate}_{t} + \text{Shift})^{-t}\right)
@@ -789,7 +846,9 @@ $$
 \Gamma = \frac{\text{PV}(h) - 2 \cdot \text{PV}(0) + \text{PV}(-h)}{h^{2}}
 $$
 
-Where CF(t) are the bond's coupons (100 * Coupon / 2) and principal on its actual coupon dates, Zero Rate(t) is the Treasury zero-coupon curve of the price date (annually compounded, see `get_zero_coupon_curve`, interpolated linearly), so Shift moves annually compounded zero rates, PL(Shift) is the profit and loss and h is 1 basis point. Delta and Gamma are per unit of rate, so PL(Shift) ≈ $$\text{Delta} \cdot \text{Shift} + 0.5 \cdot \text{Gamma} \cdot \text{Shift}^{2}$$ with Shift as a decimal: a Delta of -700 loses 0.07 for a 1 basis point rise. The bonds are discounted on the Treasury curve without a spread and selected as in `collect_bond_statistics`; TIPS have no ladder on the nominal curve. For cash flows or a curve of your own, and the delta and gamma at every shift, use `curve_risk_model.get_parallel_shift_ladder`.
+Where CF(t) are the bond's coupons (100 * Coupon / 2) and principal on its actual coupon dates, Zero Rate(t) is the Treasury zero-coupon curve of the price date (annually compounded, interpolated linearly), so Shift moves annually compounded zero rates, PL(Shift) is the profit and loss and h is 1 basis point.
+
+Delta and Gamma are per unit of rate, so PL(Shift) ≈ $$\text{Delta} \cdot \text{Shift} + 0.5 \cdot \text{Gamma} \cdot \text{Shift}^{2}$$ with Shift as a decimal: a Delta of -700 loses 0.07 for a 1 basis point rise.
 
 **Also known as:** parallel shift report, scenario ladder, PV ladder, dollar gamma.
 
@@ -828,6 +887,13 @@ pd.DataFrame: One row per bond with the Issuer, Security Type, Coupon, Maturity,
 Price, Price Date, the P&L of every shift (labelled in basis points, such as '-100bp')
 and the Delta and Gamma.
 
+**Notes:**
+
+- The zero-coupon curve is that of get_zero_coupon_curve.
+- The bonds are discounted on the Treasury curve without a spread and selected as in collect_bond_statistics;
+TIPS have no ladder on the nominal curve. For cash flows or a curve of your own, and the delta and gamma
+at every shift, use curve_risk_model.get_parallel_shift_ladder.
+
 **As an example:**
 
 ```python
@@ -855,11 +921,11 @@ Which returns:
 ---
 
 ## get_taylor_price_change
-Estimates the percentage change in the price of individual bonds for a change in their yield, using a second-order Taylor series expansion that combines modified duration and convexity. With a from_date, the yield change is each bond's own change in yield from that day to the price date, and the realised change of its market price sits next to the estimate.
+Estimate the percentage change in the price of individual bonds for a change in their yield, using a second-order Taylor series expansion that combines modified duration and convexity.
 
-Modified duration alone only captures the first-order (linear) relationship between a bond's price and its yield, which understates the price increase for a yield decrease and overstates the price decrease for a yield increase because the true price-yield relationship is curved (convex), not linear. Adding a convexity term corrects for this and produces a substantially more accurate estimate, especially for larger yield changes.
+The duration-convexity approximation estimates how much a bond's price changes for a change in its yield with a second-order Taylor series. Modified duration alone only captures the first-order (linear) relationship between a bond's price and its yield, which understates the price increase for a yield decrease and overstates the price decrease for a yield increase because the true price-yield relationship is curved (convex), not linear. Adding a convexity term corrects for this and produces a substantially more accurate estimate, especially for larger yield changes.
 
-The formula is as follows:
+The formula for the price change is as follows:
 
 $$
 \text{Modified Duration} = \frac{\frac{\sum \left(t \cdot \text{PV}_{t}\right)}{\text{Dirty Price}}}{1 + \frac{\text{YTM}}{2}}
@@ -873,9 +939,9 @@ $$
 \text{Price Change} = -\text{Modified Duration} \cdot \Delta y + 0.5 \cdot \text{Convexity} \cdot \Delta y^{2}
 $$
 
-Where the modified duration is that of `get_duration`, YTM is the bond's yield to maturity at its market price, compounded twice a year (see `get_yield_to_maturity`), Delta y is the yield change (0.01 by default) and Price Change is the approximate change of the full (dirty) price as a decimal. The bonds are selected as in `collect_bond_statistics`. For terms of your own, use `bond_model.get_taylor_price_change`.
+Where YTM is the bond's yield to maturity at its market price, compounded twice a year, Delta y is the yield change and Price Change is the approximate change of the full (dirty) price as a decimal.
 
-With a from_date, the Treasuries are selected on from_date (so the benchmark Treasuries are those that already traded then) and priced again on the price date (`date`):
+The estimate can be compared with what happened. Each Treasury's own change in yield between an earlier day and the price date then sets the yield change, and the realised change of its market price sits next to the estimate:
 
 $$
 \text{Yield Change} = \operatorname{YTM}(\text{date}) - \operatorname{YTM}(\text{from\_date})
@@ -889,7 +955,7 @@ $$
 \text{Realised Price Change} = \frac{\operatorname{Price}(\text{date})}{\operatorname{Price}(\text{from\_date})} - 1,\;\; \text{on the clean FedInvest prices}
 $$
 
-The Taylor estimate holds the time to maturity fixed, while the realised change also includes the pull of the price towards par over the period and is measured on the clean price, so the two differ slightly even for a small yield change; over a few days the difference is mostly the approximation itself. Only Treasuries have prices on earlier days, so other bonds are left out.
+The Taylor estimate holds the time to maturity fixed, while the realised change also includes the pull of the price towards par over the period and is measured on the clean price, so the two differ slightly even for a small yield change; over a few days the difference is mostly the approximation itself.
 
 **Also known as:** duration-convexity approximation, second-order price approximation, realised bond price change.
 
@@ -937,6 +1003,14 @@ and Realised Price Change, all decimals.
 - With a from_date, each benchmark Treasury gets its own yield change between the two days,
 and the Realised Price Change next to the estimated Price Change shows how well the Taylor
 expansion tracked the actual move.
+- The modified duration is that of get_duration and the YTM that of get_yield_to_maturity. Delta y is 0.01 by
+default.
+- With a from_date, the yield change is each bond's own change in yield from that day to the price date. The
+Treasuries are selected on from_date (so the benchmark Treasuries are those that already traded then) and
+priced again on the price date (date). Only Treasuries have prices on earlier days, so other bonds are
+left out.
+- The bonds are selected as in collect_bond_statistics. For terms of your own, use
+bond_model.get_taylor_price_change.
 
 **As an example:**
 
@@ -965,11 +1039,11 @@ Which returns:
 ---
 
 ## get_bond_equivalent_yield
-Calculates the bond-equivalent yield (BEY) of every Treasury bill from its price: the return of the bill on a basis comparable to coupon-bearing notes and bonds.
+Calculate the bond-equivalent yield (BEY) of every Treasury bill from its price: the return of the bill on a basis comparable to coupon-bearing notes and bonds.
 
-Bills are quoted on a discount-yield basis, which understates the return an investor earns because it is computed on face value rather than the (lower) purchase price, and uses a 360-day rather than a 365-day year. The bond-equivalent yield restates the discount yield on a basis that is comparable to coupon-bearing notes and bonds.
+The bond-equivalent yield (BEY) restates the yield of a Treasury bill on a basis that is comparable to coupon-bearing notes and bonds. Bills are quoted on a discount-yield basis, which understates the return an investor earns because it is computed on face value rather than the (lower) purchase price, and uses a 360-day rather than a 365-day year. The prices are the U.S. Treasury's daily FedInvest prices.
 
-The formula is as follows:
+The formula for the bond-equivalent yield is as follows:
 
 $$
 \text{Discount Yield} = \frac{\frac{100 - \text{Price}}{100} \cdot 360}{\text{Days to Maturity}}
@@ -988,8 +1062,6 @@ $$
 $$
 
 A bill with half a year or less remaining takes the simple restatement onto the purchase price and a 365-day year. Beyond that an equivalent coupon-bearing note would have paid a coupon at the six month point, so the U.S. Treasury's semi-annually compounded solution (31 CFR 356, Appendix B) is used instead. Applying the simple formula to a 52-week bill instead overstates its yield, by about 4 to 7 basis points at discount yields of 4 to 5% (4.2265% instead of 4.1829% at a 4% discount yield).
-
-The prices are the Treasury's daily FedInvest prices, see `get_treasury_securities`. To convert a discount yield of your own, use `bond_model.get_bond_equivalent_yield`.
 
 **Also known as:** BEY, coupon-equivalent yield, investment rate, T-bill yield.
 
@@ -1015,6 +1087,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: One row per bill, indexed by CUSIP, with the Maturity, Days to
 Maturity, Price, Discount Yield, Bond-Equivalent Yield and Price Date.
+
+**Notes:**
+
+- The prices are those of get_treasury_securities. To convert a discount yield of your own, use
+bond_model.get_bond_equivalent_yield.
 
 **As an example:**
 
@@ -1049,16 +1126,13 @@ Which returns:
 ---
 
 ## get_ice_bofa_option_adjusted_spread
-Retrieves the ICE BofA Option-Adjusted Spreads (OASs): the extra yield that US corporate bonds of a given maturity or rating category pay over a spot Treasury curve once their embedded options are taken out, the compensation investors demand for credit risk.
+Retrieve the ICE BofA Option-Adjusted Spreads (OASs): the extra yield that US corporate bonds of a given maturity or rating category pay over a spot Treasury curve once their embedded options are taken out, the compensation investors demand for credit risk.
 
-The spreads are calculated between a computed OAS index of all bonds in a given maturity and rating category and a spot Treasury curve. An OAS index is constructed using each constituent bond's OAS, weighted by market capitalization.
+The ICE BofA Option-Adjusted Spreads (OASs) are the spreads of the ICE BofA US corporate bond indices over the spot Treasury curve, per maturity and per rating category. ICE Data Indices calculates them and FRED (Federal Reserve Bank of St. Louis) republishes them. They measure the extra yield investors demand for the credit risk of corporate bonds once the embedded options are taken out.
 
 The Option-Adjusted Spread (OAS) is the spread relative to a risk-free interest rate, usually quoted in basis points, that equates the theoretical present value of a series of uncertain cash flows to the market price of a fixed-income investment. The spread is added to the risk-free rate to compensate for the uncertainty of the cash flows. ICE adds it to the semi-annually compounded forward rates of the Treasury curve (ICE Bond Index Methodologies), so it is a semi-annually compounded spread.
 
-See definitions:
-
-- Ratings: [https://fred.stlouisfed.org/series/BAMLC0A4CBBB](https://fred.stlouisfed.org/series/BAMLC0A4CBBB){:target="_blank"}
-- Maturity: [https://fred.stlouisfed.org/series/BAMLC1A0C13Y](https://fred.stlouisfed.org/series/BAMLC1A0C13Y){:target="_blank"}
+The spread of an index is that of a computed OAS index of all bonds in a given maturity and rating category, constructed from each constituent bond's OAS, weighted by market capitalization.
 
 **References:**
 
@@ -1126,18 +1200,11 @@ Which returns:
 ---
 
 ## get_ice_bofa_effective_yield
-Retrieves the effective yield of the ICE BofA Indices: the yield that US corporate bonds of a given maturity or rating category pay, an index of the cost of corporate borrowing.
+Retrieve the effective yield of the ICE BofA Indices: the yield that US corporate bonds of a given maturity or rating category pay, an index of the cost of corporate borrowing.
 
-When the last calendar day of the month takes place on the weekend, weekend observations will occur as a result of month ending accrued interest adjustments.
+The effective yield of an ICE BofA index is the yield of the US corporate bonds of a given maturity or rating category as a whole, an index of the cost of corporate borrowing. ICE Data Indices calculates it and FRED (Federal Reserve Bank of St. Louis) republishes it. It is aggregated from the yields of the constituent bonds, weighted by their market capitalisation, so it is an index-level yield of the corporate bond market segment rather than a statistic derived from any single bond's coupon.
 
-The effective yield of an ICE BofA index is the yield of the index as a whole, aggregated from the yields of its constituent bonds and weighted by their market capitalisation. It is an index-level yield of the corporate bond market segment, not a statistic derived from any single bond's coupon; for the yield of a single bond, see the "Yield to Maturity" of `collect_bond_statistics` instead. ICE states each bond's yield in conventional terms, compounded at the bond's coupon frequency (ICE Bond Index Methodologies): twice a year for the US indices, so their effective yields compound semi-annually like Treasury yields.
-
-The FRED series are published in percent and are converted to decimals here, so a 5.40% BBB index yield is returned as 0.054.
-
-See definitions:
-
-- Ratings: [https://fred.stlouisfed.org/series/BAMLC0A4CBBBEY](https://fred.stlouisfed.org/series/BAMLC0A4CBBBEY){:target="_blank"}
-- Maturity: [https://fred.stlouisfed.org/series/BAMLC1A0C13YEY](https://fred.stlouisfed.org/series/BAMLC1A0C13YEY){:target="_blank"}
+ICE states each bond's yield in conventional terms, compounded at the bond's coupon frequency (ICE Bond Index Methodologies): twice a year for the US indices, so their effective yields compound semi-annually like Treasury yields.
 
 **Also known as:** ICE BofA corporate bond yield, credit yield.
 
@@ -1168,6 +1235,11 @@ ICE licenses only the most recent three years of every ICE BofA series to FRED. 
 start_date earlier than that returns fewer rows rather than an error, and the example
 below falls out of that window over time. Go to the ICE source directly for longer
 histories.
+- When the last calendar day of the month takes place on the weekend, weekend observations will occur as a
+result of month ending accrued interest adjustments.
+- The FRED series are published in percent and are converted to decimals, so a 5.40% BBB index yield is
+returned as 0.054.
+- For the yield of a single bond, see the "Yield to Maturity" of collect_bond_statistics.
 
 **Returns:**
 
@@ -1205,16 +1277,11 @@ Which returns:
 ---
 
 ## get_ice_bofa_total_return
-Retrieves the total return of the ICE BofA Indices: the gain of holding US corporate bonds of a given maturity or rating category, coupons and price changes included.
+Retrieve the total return of the ICE BofA Indices: the gain of holding US corporate bonds of a given maturity or rating category, coupons and price changes included.
 
-When the last calendar day of the month takes place on the weekend, weekend observations will occur as a result of month ending accrued interest adjustments.
+The total return of an ICE BofA index is the gain of holding the US corporate bonds of a given maturity or rating category, as an index value. ICE Data Indices calculates it and FRED (Federal Reserve Bank of St. Louis) republishes it.
 
-The total return is the actual rate of return of an investment or a pool of investments over a given evaluation period. Total return includes interest, capital gains, dividends and distributions realized over a given period of time.
-
-See definitions:
-
-- Ratings: [https://fred.stlouisfed.org/series/BAMLCC0A4BBBTRIV](https://fred.stlouisfed.org/series/BAMLCC0A4BBBTRIV){:target="_blank"}
-- Maturity: [https://fred.stlouisfed.org/series/BAMLCC1A013YTRIV](https://fred.stlouisfed.org/series/BAMLCC1A013YTRIV){:target="_blank"}
+The total return is the actual rate of return of an investment or a pool of investments over a given evaluation period. It includes interest, capital gains, dividends and distributions realized over that period, so for a bond index it combines the coupons with the changes in the bonds' prices.
 
 **References:**
 
@@ -1243,6 +1310,8 @@ ICE licenses only the most recent three years of every ICE BofA series to FRED. 
 start_date earlier than that returns fewer rows rather than an error, and the example
 below falls out of that window over time. Go to the ICE source directly for longer
 histories.
+- When the last calendar day of the month takes place on the weekend, weekend observations will occur as a
+result of month ending accrued interest adjustments.
 
 **Returns:**
 
@@ -1281,16 +1350,11 @@ Which returns:
 ---
 
 ## get_ice_bofa_yield_to_worst
-Retrieves the semi-annual yield to worst of the ICE BofA Indices: the lowest yield US corporate bonds of a given maturity or rating category pay if their issuers redeem them at the least favourable moment for investors.
+Retrieve the semi-annual yield to worst of the ICE BofA Indices: the lowest yield US corporate bonds of a given maturity or rating category pay if their issuers redeem them at the least favourable moment for investors.
 
-When the last calendar day of the month takes place on the weekend, weekend observations will occur as a result of month ending accrued interest adjustments.
+The yield to worst of an ICE BofA index is the lowest yield the US corporate bonds of a given maturity or rating category pay if their issuers redeem them at the least favourable moment for investors. ICE Data Indices calculates it and FRED (Federal Reserve Bank of St. Louis) republishes it.
 
 Yield to worst is the lowest potential yield that a bond can generate without the issuer defaulting. The standard US convention for this series is to use semi-annual coupon payments, whereas the standard in the foreign markets is to use coupon payments with frequencies of annual, semi-annual, quarterly, and monthly. These series state every index in semi-annual terms, so the yields are compounded twice a year whatever the coupon frequency.
-
-See definitions:
-
-- Ratings: [https://fred.stlouisfed.org/series/BAMLC0A4CBBBSYTW](https://fred.stlouisfed.org/series/BAMLC0A4CBBBSYTW){:target="_blank"}
-- Maturity: [https://fred.stlouisfed.org/series/BAMLC1A0C13YSYTW](https://fred.stlouisfed.org/series/BAMLC1A0C13YSYTW){:target="_blank"}
 
 **References:**
 
@@ -1319,6 +1383,8 @@ ICE licenses only the most recent three years of every ICE BofA series to FRED. 
 start_date earlier than that returns fewer rows rather than an error, and the example
 below falls out of that window over time. Go to the ICE source directly for longer
 histories.
+- When the last calendar day of the month takes place on the weekend, weekend observations will occur as a
+result of month ending accrued interest adjustments.
 
 **Returns:**
 
@@ -1357,13 +1423,11 @@ Which returns:
 ---
 
 ## get_hqm_corporate_bond_yield_curve
-Retrieves the High Quality Market (HQM) corporate bond yield curve of the U.S. Department of the Treasury: the yields of high quality (AAA, AA and A rated) US corporate bonds by maturity, from 6 months to 100 years, monthly from 1984. The Treasury builds it for discounting long-dated liabilities, which is why it is the prescribed discount curve for US corporate pension obligations, and its long history makes it a natural basis for modelling how corporate yields and spreads move.
+Retrieve the High Quality Market (HQM) corporate bond yield curve of the U.S. Department of the Treasury: the yields of high quality (AAA, AA and A rated) US corporate bonds by maturity, from 6 months to 100 years, monthly from 1984.
 
-Two curves are available. Spot rates are zero-coupon yields, the rate to discount a single payment at that maturity, for 17 maturities. Par yields are the coupons a bond priced at par would pay, for 2, 5, 10 and 30 years, comparable to the Treasury par yield curve (see `get_treasury_rates`). Every value is the average over the month.
+The High Quality Market (HQM) corporate bond yield curve is the curve of yields of high quality (AAA, AA and A rated) US corporate bonds by maturity, from 6 months to 100 years, that the U.S. Department of the Treasury publishes monthly from 1984. The Treasury builds it for discounting long-dated liabilities, which is why it is the prescribed discount curve for US corporate pension obligations, and its long history makes it a natural basis for modelling how corporate yields and spreads move.
 
-Without a FRED API key the curve comes from the Treasury's own HQM files, which gives the same figures. When a FRED API key is set (see the `fred_api_key` parameter of the `FixedIncome` class), it comes from FRED, which republishes the Treasury's curve. The rates are returned as decimal fractions (0.0558 for 5.58%), semi-annual bond-equivalent as the Treasury publishes them.
-
-**See definition:** [https://home.treasury.gov/data/treasury-coupon-issues-and-corporate-bond-yield-curves](https://home.treasury.gov/data/treasury-coupon-issues-and-corporate-bond-yield-curves){:target="_blank"}
+There are two curves. Spot rates are zero-coupon yields, the rate to discount a single payment at that maturity, for 17 maturities. Par yields are the coupons a bond priced at par would pay, for 2, 5, 10 and 30 years, comparable to the Treasury par yield curve. Both are semi-annual bond-equivalent rates, compounded twice a year, as the Treasury publishes them, and every value is the average over the month.
 
 **Also known as:** HQM curve, corporate bond yield curve, pension discount curve, AA corporate curve.
 
@@ -1396,6 +1460,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The monthly average rates, indexed by month with a column per maturity.
 
+**Notes:**
+
+- Without a FRED API key the curve comes from the Treasury's own HQM files, which gives the same figures.
+When a FRED API key is set (the fred_api_key parameter of the FixedIncome class), it comes from FRED,
+which republishes the Treasury's curve.
+- The rates are returned as decimal fractions (0.0558 for 5.58%).
+- Related measures: get_treasury_rates (the Treasury par yield curve), get_hqm_corporate_bond_spread.
+
 **As an example:**
 
 ```python
@@ -1420,17 +1492,19 @@ Which returns:
 ---
 
 ## get_hqm_corporate_bond_spread
-Computes the credit spread of high quality US corporate bonds per maturity: the Treasury's High Quality Market (HQM) corporate par yield minus the Treasury constant maturity yield, at 2, 5, 10 and 30 years, monthly. Both legs are par yields averaged over the month, so they are directly comparable. The spread is what investors demand for the default and liquidity risk of investment grade companies, and its shape across maturities, usually wider for longer maturities, shows how that compensation grows with time.
+Compute the credit spread of high quality US corporate bonds per maturity: the Treasury's High Quality Market (HQM) corporate par yield minus the Treasury constant maturity yield, at 2, 5, 10 and 30 years, monthly.
 
-Unlike the ICE BofA option-adjusted spreads (see `get_ice_bofa_option_adjusted_spread`), of which FRED only carries the last three years, this spread covers decades, long enough to calibrate how credit spreads behave through several business cycles.
+The HQM corporate bond spread is the credit spread of high quality US corporate bonds per maturity: the par yield of the U.S. Treasury's High Quality Market (HQM) corporate bond yield curve minus the Treasury constant maturity yield, at 2, 5, 10 and 30 years. Both legs are par yields averaged over the month, so they are directly comparable. The spread is what investors demand for the default and liquidity risk of investment grade companies, and its shape across maturities shows how that compensation changes with time.
 
-The formula is as follows, for the maturities T of 2, 5, 10 and 30 years, with both yields monthly averages:
+Unlike the ICE BofA option-adjusted spreads, of which FRED only carries the last three years, this spread covers decades, long enough to calibrate how credit spreads behave through several business cycles.
+
+The formula for the HQM spread is as follows, for the maturities T of 2, 5, 10 and 30 years, with both yields monthly averages:
 
 $$
 \text{HQM Spread}(T) = \text{HQM Corporate Par Yield}(T) - \text{Treasury Constant Maturity Yield}(T)
 $$
 
-Without a FRED API key both legs come from the Treasury, the HQM par yields from its HQM files and the Treasury yields as the monthly averages of its daily par yield curve, rounded to two decimals in percent as the Federal Reserve's H.15 release publishes them. That curve starts in 1990 and has no 30-year yield from February 2002 to February 2006, so the spread without a FRED API key starts in 1990 and leaves those 30-year months empty. When a FRED API key is set (see the `fred_api_key` parameter of the `FixedIncome` class), the Treasury yields are FRED's constant maturity series, from 1984. The spreads are returned as decimal fractions (0.0079 for 0.79 percentage points).
+Both yields are semi-annual bond-equivalent par yields, compounded twice a year, so the spread is a difference of semi-annually compounded rates.
 
 **Also known as:** corporate credit spread curve, credit spread term structure, investment grade spread.
 
@@ -1463,6 +1537,18 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The monthly spreads, indexed by month with a column per maturity.
 
+**Notes:**
+
+- Without a FRED API key both legs come from the Treasury, the HQM par yields from its HQM files and the
+Treasury yields as the monthly averages of its daily par yield curve, rounded to two decimals in percent as
+the Federal Reserve's H.15 release publishes them. That curve starts in 1990 and has no 30-year yield from
+February 2002 to February 2006, so the spread without a FRED API key starts in 1990 and leaves those
+30-year months empty.
+- When a FRED API key is set (the fred_api_key parameter of the FixedIncome class), the Treasury yields are
+FRED's constant maturity series, from 1984.
+- The spreads are returned as decimal fractions (0.0079 for 0.79 percentage points).
+- Related measures: get_ice_bofa_option_adjusted_spread, get_hqm_corporate_bond_yield_curve.
+
 **As an example:**
 
 ```python
@@ -1487,17 +1573,15 @@ Which returns:
 ---
 
 ## get_corporate_bond_yields
-Retrieves the yields of corporate bonds of a variety of countries, by rating where the source splits them, monthly and with long histories: the input for a credit spread factor outside the United States, where corporate bond indices by rating (iBoxx, ICE BofA) are licensed data.
+Retrieve the yields of corporate bonds of a variety of countries, by rating where the source splits them, monthly and with long histories: the input for a credit spread factor outside the United States, where corporate bond indices by rating (iBoxx, ICE BofA) are licensed data.
+
+Corporate bond yields are what companies pay to borrow in the bond market. The central banks of several countries publish them freely, by rating where they split them and with long histories, which makes them the input for a credit spread factor outside the United States, where corporate bond indices by rating (iBoxx, ICE BofA) are licensed data:
 
 - Germany: the average yield on debt securities outstanding of non-MFI corporations the Bundesbank publishes monthly from 1957 (monthly averages), all ratings together ("All ratings").
 - Australia: the yields of non-financial corporate bonds rated A and BBB with a target tenor of 3, 5, 7 and 10 years the Reserve Bank of Australia publishes from 2005 (end of month), e.g. "BBB 10Y".
-- United States: Moody's seasoned Aaa and Baa corporate bond yields, from 1919. This requires a FRED API key (the fred_api_key of the FixedIncome class); see get_moodys_corporate_bond_yields for daily data.
+- United States: Moody's seasoned Aaa and Baa corporate bond yields, from 1919.
 
-As spreads, each yield is returned over government bonds: for Germany over the yield on public debt securities outstanding (from 1956), for Australia over the Australian government bond yield of the same tenor (end of month, interpolated between 5 and 10 years for 7 years, from 2013), and for the United States over the 10-year Treasury yield.
-
-The yields are decimal fractions (0.0446 for 4.46%), with one column per country and rating.
-
-**See definition:** [https://www.bundesbank.de/en/statistics/money-and-capital-markets](https://www.bundesbank.de/en/statistics/money-and-capital-markets){:target="_blank"}
+The yields can also be expressed as spreads over government bonds: for Germany over the yield on public debt securities outstanding (from 1956), for Australia over the Australian government bond yield of the same tenor (end of month, interpolated between 5 and 10 years for 7 years, from 2013), and for the United States over the 10-year Treasury yield.
 
 **Also known as:** corporate credit spread, corporate bond yield by rating, euro credit spread, BBB spread.
 
@@ -1538,6 +1622,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The yields (or spreads) as decimals, indexed by month with a column
 per country and rating.
 
+**Notes:**
+
+- The United States requires a FRED API key (the fred_api_key of the FixedIncome class); see
+get_moodys_corporate_bond_yields for daily data.
+- The yields are decimal fractions (0.0446 for 4.46%), with one column per country and rating.
+
 **As an example:**
 
 ```python
@@ -1568,30 +1658,29 @@ Which returns:
 ---
 
 ## get_rating_transition_matrix
-Retrieves the rating transition matrix of a credit rating agency: for every rating at the start of a period, the share of ratings that ended the period in each rating category, in default or withdrawn, which shows how likely a rating is to be upgraded, downgraded or to default.
+Retrieve the rating transition matrix of a credit rating agency: for every rating at the start of a period, the share of ratings that ended the period in each rating category, in default or withdrawn, which shows how likely a rating is to be upgraded, downgraded or to default.
 
-It is the input of rating migration and default models, such as the Jarrow-Lando-Turnbull model, and of credit portfolio models.
+A rating transition matrix shows, for every rating at the start of a period, the share of ratings that ended the period in each rating category, in default or withdrawn: how likely a rating is to be upgraded, downgraded or to default. It is the input of rating migration and default models, such as the Jarrow-Lando-Turnbull model.
 
-The data comes from CEREP, the central repository where every credit rating agency registered in the European Union reports its ratings to ESMA, published twice a year with periods from 1989. It covers the global ratings of agencies such as S&P, Moody's, Fitch, DBRS and Scope, for corporates (non-financial, financial and insurance), sovereigns, structured finance and covered bonds, in each agency's own rating scale.
+The matrices come from CEREP, the central repository where every credit rating agency registered in the European Union reports its ratings to ESMA, published twice a year with periods from 1989. It covers the global ratings of agencies such as S&P, Moody's, Fitch, DBRS and Scope, for corporates (non-financial, financial and insurance), sovereigns, structured finance and covered bonds, in each agency's own rating scale.
 
-By default the matrix is withdrawal-adjusted, the convention of the agencies' own default studies: ratings withdrawn during the period are left out, so each row sums to 1. The matrix compares the rating at the start of the period with the rating at its end, so a default that was followed by a new rating within the period (as after a distressed exchange) shows as that new rating; get_default_rates counts every default within the period and is the measure to calibrate default rates on. The withdrawals can be kept as a separate "Withdrawals" column, and the counts can be returned instead of the probabilities.
+By default the matrix is withdrawal-adjusted: ratings withdrawn during the period are left out, so each row sums to 1. The matrix compares the rating at the start of the period with the rating at its end, so a default that was followed by a new rating within the period (as after a distressed exchange) shows as that new rating; the default rates count every default within the period and are the measure to calibrate default rates on.
 
-The formula of the probabilities is as follows:
+The formula for the transition probabilities is as follows:
 
 $$
 \text{Transition Probability}_{i,j} = \frac{\text{Count}_{i,j}}{\sum \text{Count}_{i,k}}
 $$
 
-where i is the rating at the start, j the category at the end and the sum runs over every end category k: the ratings and default, plus "Withdrawals" only when they are kept.
+Where i is the rating at the start, j the category at the end and the sum runs over every end category k: the ratings and default, plus withdrawals only when they are kept.
 
-A single year's matrix rests on few observations in the top and bottom rows: an AAA row with few issuers is often 100% stable one year and shows a downgrade the next. Credit models therefore use the average over many years, or a longer horizon, and check how far the latest year deviates from it, which also shows where in the credit cycle the year stands.
-
-**See definition:** [https://registers.esma.europa.eu/cerep-publication/](https://registers.esma.europa.eu/cerep-publication/){:target="_blank"}
+A single year's matrix rests on few observations in the top and bottom rows: an AAA row with few issuers can be 100% stable one year and show a downgrade the next. The average over many years, or a longer horizon, rests on more observations, and how far the latest year deviates from it shows how unusual that year is.
 
 **Also known as:** rating migration matrix, credit migration matrix, transition probabilities.
 
 **References:**
 
+- paper | Jarrow, R.A., Lando, D. and Turnbull, S.M. (1997). "A Markov Model for the Term Structure of Credit Risk Spreads." The Review of Financial Studies, 10(2), 481-523.
 - source | ESMA, [Central Repository (CEREP), rating transition matrices](https://registers.esma.europa.eu/cerep-publication/){:target="_blank"} (Transition-Matrix)
 
 **Args:**
@@ -1629,6 +1718,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The transition matrix, with a row per rating at the start of the
 period and a column per rating at its end.
 
+**Notes:**
+
+- The withdrawals can be kept as a separate "Withdrawals" column, and the counts can be returned instead of
+the probabilities.
+- Related measures: get_default_rates.
+
 **As an example:**
 
 ```python
@@ -1656,15 +1751,13 @@ Which returns:
 ---
 
 ## get_default_rates
-Retrieves the one-year default rates per rating of a credit rating agency, year by year from 1989: the share of the ratings outstanding at the start of each year that defaulted within it.
+Retrieve the one-year default rates per rating of a credit rating agency, year by year from 1989: the share of the ratings outstanding at the start of each year that defaulted within it.
 
-The history of default rates per rating calibrates the default intensity of credit risk models and shows how defaults cluster in recessions.
+The one-year default rate of a rating is the share of the ratings outstanding at the start of a year that defaulted within it. The history of default rates per rating calibrates the default intensity of credit risk models and shows how defaults vary from year to year.
 
-The data comes from CEREP, the central repository where every credit rating agency registered in the European Union reports its ratings to ESMA, in each agency's own rating scale (AAA to C for S&P and Fitch, Aaa to C for Moody's). Only the years between the start and end date are retrieved, one request per year. CEREP answers slowly (up to half a minute per year), so a long history takes a few minutes the first time; each year is cached afterwards. The years before an agency reported to CEREP read as zero defaults and are left out, so the history starts at the first year with a default.
+The default rates come from CEREP, the central repository where every credit rating agency registered in the European Union reports its ratings to ESMA, in each agency's own rating scale (AAA to C for S&P and Fitch, Aaa to C for Moody's), year by year from 1989.
 
-Default rates rise steeply down the rating scale, from close to zero for investment grade to tens of percent a year for CCC, and because they cluster in recessions a probability of default calibrated on calm years understates the risk. Practitioners average over a full cycle, often decades, for through-the-cycle estimates and use the worst years for stress scenarios. Rates for the top ratings rest on very few defaults.
-
-**See definition:** [https://registers.esma.europa.eu/cerep-publication/](https://registers.esma.europa.eu/cerep-publication/){:target="_blank"}
+Default rates rise steeply down the rating scale, from close to zero for investment grade to tens of percent a year for CCC, and a probability of default calibrated on the calm years of the history is lower than one calibrated on its worst years. Rates for the top ratings rest on very few defaults.
 
 **Also known as:** default frequency, annual default rate by rating, historical default rates.
 
@@ -1699,6 +1792,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The default rates as decimals, indexed by year with a column per
 rating.
 
+**Notes:**
+
+- Only the years between the start and end date are retrieved, one request per year. CEREP answers slowly
+(up to half a minute per year), so a long history takes a few minutes the first time; each year is cached
+afterwards.
+- The years before an agency reported to CEREP read as zero defaults and are left out, so the history starts
+at the first year with a default.
+
 **As an example:**
 
 ```python
@@ -1727,13 +1828,15 @@ Which returns:
 ---
 
 ## get_implied_default_probability
-Calculates the default probabilities that credit spreads imply: how likely the market prices a default of an issuer of each rating within each horizon.
+Calculate the default probabilities that credit spreads imply: how likely the market prices a default of an issuer of each rating within each horizon.
 
-Investors in a corporate bond are compensated for the loss they expect from a default, so with a constant default intensity (hazard rate) $$\lambda$$ and a share R recovered on default the spread s is about $$\lambda (1 - R)$$, the "credit triangle":
+An implied default probability is the likelihood of default that the market prices into credit spreads. Investors in a corporate bond are compensated for the loss they expect from a default, so with a constant default intensity (hazard rate) $$\lambda$$ and a share R recovered on default the spread s is about $$\lambda (1 - R)$$, the "credit triangle":
 
 $$\lambda = s / (1 - R)$$, P(default within t years) = $$1 - e^{- \lambda t}$$
 
-The spreads are the latest ICE BofA option-adjusted spreads of the US corporate bond indices per rating (AAA to CCC) up to the end date, which need a FRED API key. For a spread of your own, use `short_rate_model.get_implied_default_probability`. Spreads also pay for liquidity and for the uncertainty of the losses, so these risk-neutral probabilities are higher than the default rates that are observed historically (see `get_default_rates`); the gap is the credit risk premium.
+The spreads are the ICE BofA option-adjusted spreads of the US corporate bond indices per rating (AAA to CCC), semi-annually compounded spreads over the Treasury curve, and the hazard rate is a continuously compounded intensity.
+
+Spreads also pay for liquidity and for the uncertainty of the losses, so these risk-neutral probabilities are higher than the default rates that are observed historically; the gap is the credit risk premium.
 
 **Also known as:** implied default probability, hazard rate, credit triangle, risk-neutral default probability.
 
@@ -1762,6 +1865,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The Spread, the Hazard Rate and the default probability per horizon
 as decimals, with a row per rating.
 
+**Notes:**
+
+- The spreads are the latest up to the end date, which need a FRED API key.
+- For a spread of your own, use short_rate_model.get_implied_default_probability.
+- Related measures: get_default_rates, get_survival_curve.
+
 **As an example:**
 
 ```python
@@ -1787,11 +1896,13 @@ Which returns:
 ---
 
 ## get_survival_curve
-Bootstraps survival curves, the probability that a US corporate issuer has not defaulted after each horizon, from the ICE BofA option-adjusted spreads. The default time follows a hazard rate that is piecewise flat: constant between the maturities of the spreads it is bootstrapped from and held at its last value beyond them (Jarrow and Turnbull, 1995; O'Kane, 2008, ch. 7).
+Bootstrap survival curves, the probability that a US corporate issuer has not defaulted after each horizon, from the ICE BofA option-adjusted spreads.
 
-Each spread is read as a bond that trades at par: its coupon is the par yield of the Treasury zero-coupon curve plus the spread. The hazard rate up to its maturity is solved, in maturity order with the earlier ones fixed, so that the bond priced on the Treasury curve with that default risk is worth par again, every coupon and the principal paid only on survival and the recovery rate times the face value paid at default:
+A survival curve gives the probability that an issuer has not defaulted after each horizon. Here the default time follows a hazard rate that is piecewise flat: constant between the maturities of the spreads it is bootstrapped from and held at its last value beyond them (Jarrow and Turnbull, 1995; O'Kane, 2008, ch. 7), bootstrapped from the ICE BofA option-adjusted spreads of US corporate bonds.
 
-The formula is as follows:
+Each spread is read as a bond that trades at par: its coupon is the par yield of the Treasury zero-coupon curve plus the spread. The hazard rate up to its maturity is solved, in maturity order with the earlier ones fixed, so that the bond priced on the Treasury curve with that default risk is worth par again, every coupon and the principal paid only on survival and the recovery rate times the face value paid at default.
+
+The formula for the survival curve is as follows:
 
 $$
 D_{s,t} = P_{t} \cdot \left(1 + \frac{s_{i}}{2}\right)^{-2 \cdot t}
@@ -1809,11 +1920,11 @@ $$
 Q_{t} = \exp\left(-\sum_{j=1}^{i} \lambda_{j} \cdot \max\left(\min\left(t, T_{j}\right) - T_{j-1}, 0\right)\right)
 $$
 
-where the third line is solved for the hazard rate $$\lambda_{i}$$ up to $$T_{i}$$ with the earlier ones fixed, $$D_{s}$$ is the discount factor of the spread curve, $$c_{i}$$ the par coupon, Integral(a, b, f) the integral of f over t from a to b (lambda(t) * Q(t) * dt = -dQ(t)), $$s_{i}$$ is the option-adjusted spread of maturity $$T_{i}$$, compounded twice a year as ICE adds it to the semi-annual Treasury rates (an option-adjusted spread is a Z-spread once the call options are taken out), P(t) = (1 + r(t))^(-t) the discount factor of the annually compounded US Treasury zero-coupon curve (see `get_zero_coupon_curve`), $$t_{k}$$ the semi-annual coupon dates and R the recovery rate. The default integral is exact on the grid of the curve, hazard rate and coupon dates (ISDA CDS Standard Model). The credit triangle $$\lambda \approx s / (1 - R)$$ of `get_implied_default_probability` is its first-order version.
+Where the third line is solved for the hazard rate $$\lambda_{i}$$ up to $$T_{i}$$ with the earlier ones fixed, $$D_{s}$$ is the discount factor of the spread curve, $$c_{i}$$ the par coupon, Integral(a, b, f) the integral of f over t from a to b (lambda(t) * Q(t) * dt = -dQ(t)), $$s_{i}$$ is the option-adjusted spread of maturity $$T_{i}$$, compounded twice a year as ICE adds it to the semi-annual Treasury rates (an option-adjusted spread is a Z-spread once the call options are taken out), P(t) = (1 + r(t))^(-t) the discount factor of the annually compounded US Treasury zero-coupon curve, $$t_{k}$$ the semi-annual coupon dates and R the recovery rate. The default integral is exact on the grid of the curve, hazard rate and coupon dates (ISDA CDS Standard Model). The credit triangle $$\lambda \approx s / (1 - R)$$ is its first-order version.
 
 By maturity, the curve is bootstrapped from the six maturity buckets of the ICE BofA US Corporate Index (investment grade), each taken at its middle: 2, 4, 6, 8.5 and 12.5 years, and 20 years for 15+ years. By rating, each rating index (AAA to CCC and lower) has a single spread and so a flat hazard rate, bootstrapped from a par bond of 7 years; the hazard rate moves by less than 0.2% between 5 and 10 years.
 
-The spreads are the latest up to the end date, and the Treasury curve that of the same day (or the last day before it). Spreads also pay for liquidity and the uncertainty of losses, so these risk-neutral survival probabilities are below those of the default rates observed (see `get_default_rates`).
+Spreads also pay for liquidity and the uncertainty of losses, so these risk-neutral survival probabilities are below those of the default rates observed.
 
 **Also known as:** credit curve, hazard rate curve, default probability term structure, bond-implied default probabilities.
 
@@ -1861,6 +1972,10 @@ ICE licenses only the most recent three years of every ICE BofA series to FRED,
 so the end date must lie within them. The hazard rate between two maturities is a
 forward rate of default: where the spreads flatten between two buckets, it falls
 below the hazard rate of the bucket before.
+- The spreads are the latest up to the end date, and the Treasury curve, that of get_zero_coupon_curve, the
+one of the same day (or the last day before it).
+- Related measures: get_implied_default_probability (the credit triangle), get_default_rates,
+get_credit_default_swap_spread.
 
 **As an example:**
 
@@ -1889,13 +2004,13 @@ Which returns:
 ---
 
 ## get_credit_default_swap_spread
-Calculates the CDS-equivalent spreads of US corporate credit: the spread a protection buyer would pay each year to insure against a default of an issuer with that credit, by maturity or by rating.
+Calculate the CDS-equivalent spreads of US corporate credit: the spread a protection buyer would pay each year to insure against a default of an issuer with that credit, by maturity or by rating.
 
-These are the par spreads of credit default swaps on the survival curves the ICE BofA option-adjusted spreads imply (see `get_survival_curve`), which turns the spreads of corporate bonds into CDS spreads.
+A credit default swap (CDS) insures against the default of an issuer: the protection buyer pays a spread each year, and receives the loss on default. The CDS-equivalent spreads are the par spreads of credit default swaps on the survival curves the ICE BofA option-adjusted spreads imply, which turns the spreads of US corporate bonds into CDS spreads.
 
-The swaps follow the ISDA CDS Standard Model: the premium is paid quarterly on an ACT/360 basis, the premium accrued since the last payment is paid on default, and the protection pays (1 - R) of the notional at the time of default. The par spread is the premium at which both legs are worth the same:
+The swaps follow the ISDA CDS Standard Model: the premium is paid quarterly on an ACT/360 basis, the premium accrued since the last payment is paid on default, and the protection pays (1 - R) of the notional at the time of default. The par spread is the premium at which both legs are worth the same.
 
-The formula is as follows:
+The formula for the CDS spread is as follows:
 
 $$
 \text{RPV}_{01} = \sum \left(\tau_{k} \cdot P(t_{k}) \cdot Q(t_{k})\right) + \frac{365}{360} \cdot \sum \text{Integral}(t_{k-1}, t_{k}, (t - t_{k-1}) \cdot P_{t} \cdot \lambda_{t} \cdot Q_{t})
@@ -1909,11 +2024,11 @@ $$
 \text{CDS Spread} = \frac{\text{Protection Leg}}{\text{RPV}_{01}}
 $$
 
-where $$\text{RPV}_{01}$$ is the risky annuity (RPV01), Integral(a, b, f) the integral of f over t from a to b, lambda(t) the hazard rate (lambda(t) * Q(t) * dt = -dQ(t)), $$\tau_{k}$$ the ACT/360 accrual of the k-th quarter, P(t) = (1 + r(t))^(-t) the discount factor of the annually compounded US Treasury zero-coupon curve, Q(t) the survival probability of the piecewise flat hazard rate curve and R the recovery rate. The integrals are exact on the grid of the curve, hazard rate and premium dates, as in the standard model. The spreads are discounted on the Treasury curve, the curve the option-adjusted spreads are measured over, rather than the swap curve dealers use, and the protection starts today without the standard model's step-in day.
+Where $$\text{RPV}_{01}$$ is the risky annuity (RPV01), Integral(a, b, f) the integral of f over t from a to b, lambda(t) the hazard rate (lambda(t) * Q(t) * dt = -dQ(t)), $$\tau_{k}$$ the ACT/360 accrual of the k-th quarter, P(t) = (1 + r(t))^(-t) the discount factor of the annually compounded US Treasury zero-coupon curve, Q(t) the survival probability of the piecewise flat hazard rate curve and R the recovery rate. The spread is a simple annual rate on that ACT/360 accrual.
+
+The integrals are exact on the grid of the curve, hazard rate and premium dates, as in the standard model. The spreads are discounted on the Treasury curve, the curve the option-adjusted spreads are measured over, rather than the swap curve dealers use, and the protection starts today without the standard model's step-in day.
 
 The gap between a CDS-equivalent spread and the bond spread at the same maturity is a model basis: a bond loses its price less the recovery at default while a CDS pays the face value less the recovery, and the CDS premium stops at default. Traded CDS spreads also differ by the liquidity of each market, the cheapest-to-deliver option and the funding of the bonds.
-
-For a single name with spreads or hazard rates of your own, use `cds_model.get_credit_default_swap` and `cds_model.get_cds_implied_hazard_rates`.
 
 **Also known as:** CDS spread, CDS-equivalent spread, credit default swap premium, bond-implied CDS spread.
 
@@ -1956,6 +2071,9 @@ row per tenor and a column per curve: Corporate by maturity, or the ratings.
 
 ICE licenses only the most recent three years of every ICE BofA series to FRED,
 so the end date must lie within them.
+- The survival curves are those of get_survival_curve.
+- For a single name with spreads or hazard rates of your own, use cds_model.get_credit_default_swap and
+cds_model.get_cds_implied_hazard_rates.
 
 **As an example:**
 
@@ -1980,13 +2098,13 @@ Which returns:
 ---
 
 ## get_moodys_corporate_bond_yields
-Retrieves Moody's seasoned corporate bond yields for Aaa (the highest rating) and Baa (the lowest investment grade rating) US corporate bonds: what the safest and the riskiest investment grade companies pay to borrow, the longest running corporate bond yield benchmark there is, daily from 1986 and monthly from 1919.
+Retrieve Moody's seasoned corporate bond yields for Aaa (the highest rating) and Baa (the lowest investment grade rating) US corporate bonds: what the safest and the riskiest investment grade companies pay to borrow, daily from 1986 and monthly from 1919.
 
-The spreads over the 10-year Treasury yield can be returned instead, together with the Baa minus Aaa spread, the classic measure of default risk in the academic literature (e.g. Fama and French, 1989), which widens sharply in recessions. Monthly spreads start in 1953, when the monthly 10-year Treasury yield does.
+Moody's seasoned corporate bond yields are the yields of US corporate bonds rated Aaa (the highest rating) and Baa (the lowest investment grade rating), which Moody's publishes and FRED (Federal Reserve Bank of St. Louis) republishes. They show what the safest and the riskiest investment grade companies pay to borrow, daily from 1986 and monthly from 1919.
 
-Monthly values are the averages over the month, as Moody's publishes them; weekly values are the yields on the last day of each week (weeks end on Friday).
+The yields can also be expressed as spreads over the 10-year Treasury yield, together with the Baa minus Aaa spread, a measure of default risk close to the default spread of Fama and French (1989), which they find is high when business conditions are poor. Monthly spreads start in 1953, when the monthly 10-year Treasury yield does.
 
-The formula of the spreads is as follows:
+The formula for the spreads is as follows:
 
 $$
 \text{Aaa} = \text{Aaa Yield} - \text{Treasury Yield}_{10}
@@ -2000,16 +2118,13 @@ $$
 \text{Baa} - \text{Aaa} = \text{Baa Yield} - \text{Aaa Yield}
 $$
 
-where Treasury Yield_10 is the 10-year Treasury yield and the last line is the "Baa - Aaa" column.
-
-Monthly spreads subtract the monthly average 10-year Treasury constant maturity yield; daily spreads are the ones FRED publishes against the daily 10-year yield.
-
-The data comes from FRED, so a free FRED API key is required. The yields and spreads are returned as decimal fractions (0.0675 for 6.75%).
+Where Treasury Yield_10 is the 10-year Treasury yield. Monthly spreads subtract the monthly average 10-year Treasury constant maturity yield; daily spreads are the ones FRED publishes against the daily 10-year yield.
 
 **Also known as:** Moody's Aaa, Moody's Baa, corporate bond yields by rating, default spread, credit spread.
 
 **References:**
 
+- paper | Fama, E.F. and French, K.R. (1989). "Business Conditions and Expected Returns on Stocks and Bonds." Journal of Financial Economics, 25(1), 23-49.
 - source | FRED (Federal Reserve Bank of St. Louis), [Moody's Seasoned Aaa and Baa Corporate Bond Yields](https://fred.stlouisfed.org/series/DBAA){:target="_blank"} (DAAA, DBAA, AAA, BAA)
 - source | FRED (Federal Reserve Bank of St. Louis), [Moody's Seasoned Aaa and Baa Corporate Bond Yields Relative to Yield on 10-Year Treasury Constant Maturity](https://fred.stlouisfed.org/series/BAA10Y){:target="_blank"} (AAA10Y, BAA10Y)
 - source | FRED (Federal Reserve Bank of St. Louis), [Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity](https://fred.stlouisfed.org/series/GS10){:target="_blank"} (GS10)
@@ -2043,6 +2158,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The "Aaa" and "Baa" yields, or as spreads the "Aaa", "Baa" and
 "Baa - Aaa" spreads.
 
+**Notes:**
+
+- Monthly values are the averages over the month, as Moody's publishes them; weekly values are the yields on
+the last day of each week (weeks end on Friday).
+- The last line of the formula is the "Baa - Aaa" column.
+- The data comes from FRED, so a free FRED API key is required. The yields and spreads are returned as decimal
+fractions (0.0675 for 6.75%).
+
 **As an example:**
 
 ```python
@@ -2067,18 +2190,16 @@ Which returns:
 ---
 
 ## get_excess_bond_premium
-Retrieves the credit spread of Gilchrist and Zakrajšek (2012) and its excess bond premium, monthly from 1973, as the Federal Reserve Board updates them. The GZ credit spread is the average spread of US corporate bonds over Treasuries with the same cash flows, built bond by bond from the secondary market. The excess bond premium is the part of that spread that expected defaults do not explain: a measure of investors' appetite for credit risk, and one of the best predictors of economic activity in the literature. The Recession Probability column is the probability of a recession over the next twelve months the premium implies.
+Retrieve the credit spread of Gilchrist and Zakrajšek (2012) and its excess bond premium, monthly from 1973, as the Federal Reserve Board updates them.
 
-Gilchrist, S., & Zakrajšek, E. (2012). Credit Spreads and Business Cycle Fluctuations. American Economic Review, 102(4), 1692-1720. [https://doi.org/10.1257/aer.102.4.1692](https://doi.org/10.1257/aer.102.4.1692){:target="_blank"}
-
-The spread and premium are returned as decimal fractions (0.0084 for 0.84 percentage points) and the probability as a fraction (0.108 for 10.8%).
-
-**See definition:** [https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html){:target="_blank"}
+The excess bond premium is the part of the GZ credit spread that expected defaults do not explain: a measure of investors' appetite for credit risk, which Gilchrist and Zakrajšek (2012) find predicts economic activity. From the premium follows the probability of a recession over the next twelve months. The GZ credit spread of Gilchrist and Zakrajšek (2012) is the average spread of US corporate bonds over Treasuries with the same cash flows, built bond by bond from the secondary market. The Federal Reserve Board updates it monthly, from 1973.
 
 **Also known as:** GZ spread, Gilchrist-Zakrajšek spread, EBP, credit market sentiment.
 
 **References:**
 
+- paper | Gilchrist, S., & Zakrajšek, E. (2012). Credit Spreads and Business Cycle Fluctuations. American Economic Review, 102(4), 1692-1720. [https://doi.org/10.1257/aer.102.4.1692](https://doi.org/10.1257/aer.102.4.1692){:target="_blank"}
+- paper | [Federal Reserve Board, Updating the Recession Risk and the Excess Bond Premium](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html){:target="_blank"}
 - source | Federal Reserve Board, [GZ credit spread and excess bond premium](https://www.federalreserve.gov/econres/notes/feds-notes/ebp_csv.csv){:target="_blank"} (ebp_csv)
 
 **Args:**
@@ -2104,6 +2225,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The "GZ Credit Spread", "Excess Bond Premium" and "Recession
 Probability", indexed by month.
 
+**Notes:**
+
+- The recession probability is the Recession Probability column.
+- The spread and premium are returned as decimal fractions (0.0084 for 0.84 percentage points) and the
+probability as a fraction (0.108 for 10.8%).
+
 **As an example:**
 
 ```python
@@ -2128,11 +2255,11 @@ Which returns:
 ---
 
 ## get_corporate_borrowing_cost
-Retrieves the composite cost of borrowing for non-financial corporations the European Central Bank publishes monthly from 2003, for the euro area and every member: the average interest rate on new bank loans to companies across maturities and loan sizes. Euro area companies borrow mostly from banks rather than in the bond market, which makes this the broadest measure of their cost of credit, and the closest freely available proxy for euro area corporate credit conditions, since euro area corporate bond indices are licensed data.
+Retrieve the composite cost of borrowing for non-financial corporations the European Central Bank publishes monthly from 2003, for the euro area and every member: the average interest rate on new bank loans to companies across maturities and loan sizes.
 
-The rate is a decimal fraction (0.0377 for 3.77%).
+The composite cost of borrowing for non-financial corporations is the average interest rate on new bank loans to companies across maturities and loan sizes, which the European Central Bank publishes monthly from 2003 for the euro area and every member. It is an annualised agreed rate: the rate the bank and the company agree on, converted to a rate compounded once a year.
 
-**See definition:** [https://data.ecb.europa.eu/data/datasets/MIR](https://data.ecb.europa.eu/data/datasets/MIR){:target="_blank"}
+It measures the cost of bank credit to euro area companies, and unlike euro area corporate bond indices, which are licensed data, it is freely available.
 
 **Also known as:** cost of borrowing for corporations, euro area lending rate, corporate credit cost.
 
@@ -2164,6 +2291,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The rate, indexed by month with a column per country.
 
+**Notes:**
+
+- The rate is a decimal fraction (0.0377 for 3.77%).
+
 **As an example:**
 
 ```python
@@ -2190,18 +2321,15 @@ Which returns:
 ---
 
 ## get_financial_stress_index
-Retrieves the Composite Indicator of Systemic Stress (CISS) the European Central Bank publishes daily for the euro area, its largest members, the United Kingdom, the United States and China, back to 1980 for some. The index combines stress in money, bond, equity and foreign exchange markets and among financial intermediaries into a number between 0 (calm) and 1 (crisis), weighting the segments more heavily when they are stressed at the same time; it peaked in 2008 and in the euro area debt crisis.
+Retrieve the Composite Indicator of Systemic Stress (CISS) the European Central Bank publishes daily for the euro area, its largest members, the United Kingdom, the United States and China, back to 1980 for some.
 
-Hollo, D., Kremer, M., & Lo Duca, M. (2012). CISS - A Composite Indicator of Systemic Stress in the Financial System. ECB Working Paper No. 1426.
-
-Weekly and monthly periods take the index on the last day of each period.
-
-**See definition:** [https://data.ecb.europa.eu/data/datasets/CISS](https://data.ecb.europa.eu/data/datasets/CISS){:target="_blank"}
+The Composite Indicator of Systemic Stress (CISS) is an index of financial stress the European Central Bank publishes daily for the euro area, its largest members, the United Kingdom, the United States and China, back to 1980 for some (Hollo, Kremer and Lo Duca, 2012). It combines stress in money, bond, equity and foreign exchange markets and among financial intermediaries into a number between 0 (calm) and 1 (crisis), weighting the segments more heavily when they are stressed at the same time. It peaked in 2008 and in the euro area debt crisis.
 
 **Also known as:** CISS, systemic stress, financial stress, financial conditions.
 
 **References:**
 
+- paper | Hollo, D., Kremer, M., & Lo Duca, M. (2012). CISS - A Composite Indicator of Systemic Stress in the Financial System. ECB Working Paper No. 1426.
 - source | European Central Bank, [Composite Indicator of Systemic Stress](https://data.ecb.europa.eu/data/datasets/CISS){:target="_blank"} (CISS/D..Z0Z.4F.EC.SS_CIN.IDX)
 
 **Args:**
@@ -2230,6 +2358,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The index, indexed by date with a column per area.
 
+**Notes:**
+
+- Weekly and monthly periods take the index on the last day of each period.
+
 **As an example:**
 
 ```python
@@ -2256,17 +2388,17 @@ Which returns:
 ---
 
 ## get_forward_rate
-Calculates the implied forward rates between pairs of maturities of a country's zero-coupon (spot) yield curve on a day: the interest rate, implied by that day's curve, for a loan that starts at a future date.
+Calculate the implied forward rates between pairs of maturities of a country's zero-coupon (spot) yield curve on a day: the interest rate, implied by that day's curve, for a loan that starts at a future date.
 
-It follows from no-arbitrage pricing rather than being a forecast of future rates, and contains a term premium.
+A forward rate is the interest rate, implied by today's zero-coupon curve, for a loan that starts at a future date and ends at a later one. Borrowing for the long maturity, or for the near maturity and then again at the forward rate, must cost the same. The forward rate follows from this no-arbitrage pricing rather than being a forecast of future rates, and it contains a term premium.
 
-The formula is as follows:
+The formula for the forward rate is as follows:
 
 $$
 \text{Forward Rate} = \left(\frac{(1 + r_{2})^{t_{2}}}{(1 + r_{1})^{t_{1}}}\right)^{1/(t_{2} - t_{1})} - 1
 $$
 
-where:
+Where:
 
 $$
 r_{1} = \text{Zero-coupon rate at the near maturity},\;\; \text{read from the curve with the interpolation}
@@ -2284,7 +2416,7 @@ $$
 t_{2} = \text{Far maturity},\;\; \text{in years}
 $$
 
-The curve is the zero-coupon curve of `get_zero_coupon_curve`, bootstrapped from the country's government bond par yields and annually compounded, so the forward rate is annually compounded as well. By default (linear par interpolation) it holds the zero rate of every coupon date the bootstrap solves for, not only those of the quoted maturities, and is linear between them; another interpolation bootstraps the curve with that interpolation, see `get_zero_coupon_curve`. For a curve of your own, use `yieldcurve_model.get_forward_rate`.
+The zero-coupon curve is bootstrapped from the country's government bond par yields and annually compounded, so the forward rate is annually compounded as well.
 
 **Also known as:** implied forward rate, forward-forward rate.
 
@@ -2331,6 +2463,13 @@ pd.DataFrame: The forward rate (decimal, annually compounded) for each combinati
 of near (rows) and far maturity (columns). Combinations where the far maturity is
 not greater than the near maturity are NaN.
 
+**Notes:**
+
+- The curve is the zero-coupon curve of get_zero_coupon_curve. By default (linear par interpolation) it holds
+the zero rate of every coupon date the bootstrap solves for, not only those of the quoted maturities, and is
+linear between them; another interpolation bootstraps the curve with that interpolation.
+- For a curve of your own, use yieldcurve_model.get_forward_rate.
+
 **As an example:**
 
 ```python
@@ -2354,11 +2493,11 @@ Which returns:
 ---
 
 ## get_par_yield
-Calculates the par yields of any maturity from a country's zero-coupon (spot) yield curve on a day: the coupon rate a newly issued bond of each maturity needs so that, discounted with the spot curve, its price equals par.
+Calculate the par yields of any maturity from a country's zero-coupon (spot) yield curve on a day: the coupon rate a newly issued bond of each maturity needs so that, discounted with the spot curve, its price equals par.
 
-The government bond yield curve quotes par yields at its own maturities; this gives the par yield of any maturity in between (such as 4 or 15 years) from the zero-coupon rates of every coupon date the bootstrap of `get_zero_coupon_curve` solves for, so a maturity on a coupon date reprices the par yield the bootstrap assumed there and a maturity between coupon dates is interpolated on the zero-coupon rates.
+A par yield is the coupon rate a newly issued bond of a given maturity needs so that, discounted with the zero-coupon (spot) curve, its price equals par. The government bond yield curve quotes par yields at its own maturities only. From the zero-coupon rates of every coupon date the bootstrap solves for follows the par yield of any maturity in between (such as 4 or 15 years): a maturity on a coupon date reprices the par yield the bootstrap assumed there, and a maturity between coupon dates is interpolated on the zero-coupon rates.
 
-The formula is as follows, over the remaining coupons $$i = 1$$ to n:
+The formula for the par yield is as follows, over the remaining coupons $$i = 1$$ to n:
 
 $$
 \text{DF}_{t} = \frac{1}{\left(1 + \frac{\text{Spot Rate}\left(\frac{t}{\text{Frequency}}\right)}{\text{Frequency}}\right)^{t}}
@@ -2368,7 +2507,9 @@ $$
 \text{Par Yield} = \frac{\text{Frequency} \cdot (1 - \text{DF}(t_{n}))}{\sum_{i=1}^{n} \text{DF}(t_{i}) - a}
 $$
 
-where DF(t) is the discount factor of a cash flow after t coupon periods, Spot Rate(τ) is the zero-coupon rate of `get_zero_coupon_curve` at $$\tau$$ years, restated from annual compounding to the country's coupon frequency (twice a year, once for Sweden and Norway) and interpolated linearly between the bills and the coupon dates of the bootstrap (or read with another interpolation, see below), a is the elapsed fraction of the current coupon period (0 on a coupon date) and $$t_{i} = i - a$$ is the time of the i-th coupon in periods. With an interpolation other than linear par the zero-coupon curve is bootstrapped with that interpolation (see `get_zero_coupon_curve`), so every quoted par yield reprices exactly and the maturities in between follow the interpolation. The par yield is a nominal annual coupon rate paid at the coupon frequency, like the government bond yield curve. For a curve of your own, use `yieldcurve_model.get_par_yield`.
+Where DF(t) is the discount factor of a cash flow after t coupon periods, Spot Rate(τ) is the zero-coupon rate at $$\tau$$ years, restated from annual compounding to the country's coupon frequency (twice a year, once for Sweden and Norway) and interpolated linearly between the bills and the coupon dates of the bootstrap (or read with another interpolation), a is the elapsed fraction of the current coupon period (0 on a coupon date) and $$t_{i} = i - a$$ is the time of the i-th coupon in periods.
+
+The par yield is a nominal annual coupon rate paid at the coupon frequency, like the government bond yield curve.
 
 **Also known as:** par rate, par coupon rate.
 
@@ -2412,6 +2553,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.Series: The par yield (decimal) by maturity in years.
 
+**Notes:**
+
+- The zero-coupon curve is that of get_zero_coupon_curve. With an interpolation other than linear par the
+zero-coupon curve is bootstrapped with that interpolation, so every quoted par yield reprices exactly and
+the maturities in between follow the interpolation.
+- For a curve of your own, use yieldcurve_model.get_par_yield.
+
 **As an example:**
 
 ```python
@@ -2435,9 +2583,11 @@ Which returns:
 ---
 
 ## get_instantaneous_forward_curve
-Calculates the instantaneous forward curve of a country's zero-coupon curve on a day: at every maturity t, the rate the curve implies for borrowing over an infinitesimal period starting at t. Where a zero rate averages the forward rates up to its maturity, the instantaneous forward shows each part of the curve on its own, which makes it the sharpest view of the curve's shape and the curve the Heath-Jarrow-Morton and Hull-White models start from.
+Calculate the instantaneous forward curve of a country's zero-coupon curve on a day: at every maturity t, the rate the curve implies for borrowing over an infinitesimal period starting at t.
 
-The formula is as follows:
+The instantaneous forward rate is, at every maturity t, the rate the zero-coupon curve implies for borrowing over an infinitesimal period starting at t. Where a zero rate averages the forward rates up to its maturity, the instantaneous forward shows each part of the curve on its own, and it is the curve the Heath-Jarrow-Morton and Hull-White models start from.
+
+The formula for the instantaneous forward rate is as follows:
 
 $$
 f_{t} = -\frac{P_{d,t}}{P_{t}}
@@ -2451,9 +2601,9 @@ $$
 r_{t} = \frac{\text{Integral}(0, t, f(s))}{t}
 $$
 
-where $$P_{d} (t)$$ and $$r_{d} (t)$$ are the derivatives of P(t) and r(t) in t, Integral(0, t, f(s)) the integral of f(s) over s from 0 to t, P(t) is the discount factor and r(t) the continuously compounded zero rate of maturity t, read from the zero-coupon curve of `get_zero_coupon_curve` (bootstrapped from the par yields) with the interpolation. As the forward rate is the slope of r(t) t, it shows every kink of the interpolation: it jumps at every maturity of the linear zero and linear par interpolations and is flat between those of the log-linear one. The default, Hagan and West's (2006) monotone convex method, gives a continuous forward curve that keeps the discrete forwards between the maturities and does not oscillate, which is why it is the default here (the other curve methods default to linear par, the curve of `get_zero_coupon_curve`). At a maturity of the curve itself the forward is that of the interval that starts there; beyond the last maturity the zero rate, and so the forward, is held at the last zero rate.
+Where $$P_{d} (t)$$ and $$r_{d} (t)$$ are the derivatives of P(t) and r(t) in t, Integral(0, t, f(s)) the integral of f(s) over s from 0 to t, P(t) is the discount factor and r(t) the continuously compounded zero rate of maturity t, read from the zero-coupon curve (bootstrapped from the par yields) with the interpolation. The instantaneous forward rate is continuously compounded, as it is defined.
 
-The instantaneous forward rate is continuously compounded, as it is defined.
+As the forward rate is the slope of r(t) t, it shows every kink of the interpolation: it jumps at every maturity of the linear zero and linear par interpolations and is flat between those of the log-linear one. Hagan and West's (2006) monotone convex method gives a continuous forward curve that keeps the discrete forwards between the maturities and does not oscillate.
 
 **Also known as:** instantaneous forward rate, forward curve, short forward curve.
 
@@ -2461,6 +2611,8 @@ The instantaneous forward rate is continuously compounded, as it is defined.
 
 - paper | Hagan, P.S. and West, G. (2006). "Interpolation Methods for Curve Construction." Applied Mathematical Finance, 13(2), 89-129.
 - paper | Hagan, P.S. and West, G. (2008). "Methods for Constructing a Yield Curve." Wilmott Magazine, May, 70-81.
+- paper | Heath, D., Jarrow, R. and Morton, A. (1992). "Bond Pricing and the Term Structure of Interest Rates: A New Methodology for Contingent Claims Valuation." Econometrica, 60(1), 77-105.
+- paper | Hull, J. and White, A. (1990). "Pricing Interest-Rate-Derivative Securities." The Review of Financial Studies, 3(4), 573-592.
 - library | Referenced against QuantLib's [ZeroCurve](https://www.quantlib.org/reference/class_quant_lib_1_1_interpolated_zero_curve.html){:target="_blank"} (linear_zero)
 - library | Referenced against QuantLib's [DiscountCurve](https://www.quantlib.org/reference/class_quant_lib_1_1_interpolated_discount_curve.html){:target="_blank"} (log_linear)
 - library | Referenced against QuantLib's [NaturalCubicZeroCurve](https://www.quantlib.org/reference/class_quant_lib_1_1_interpolated_zero_curve.html){:target="_blank"} (natural_cubic)
@@ -2493,6 +2645,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The Instantaneous Forward Rate (continuously compounded) and the Zero
 Rate (annually compounded, as `get_zero_coupon_curve`) by maturity in years.
 
+**Notes:**
+
+- The zero-coupon curve is that of get_zero_coupon_curve.
+- The default interpolation is the monotone convex method, for its continuous forward curve (the other curve
+methods default to linear par, the curve of get_zero_coupon_curve).
+- At a maturity of the curve itself the forward is that of the interval that starts there; beyond the last
+maturity the zero rate, and so the forward, is held at the last zero rate.
+
 **As an example:**
 
 ```python
@@ -2518,11 +2678,11 @@ Which returns:
 ---
 
 ## get_smith_wilson_curve
-Extends a country's government bond yield curve to any maturity with the Smith-Wilson method (Smith and Wilson, 2001): the risk-free curve that prices every bill and par bond of the curve exactly and, beyond its last liquid point, converges to an ultimate forward rate (UFR), as EIOPA builds the Solvency II risk-free rate term structures.
+Extend a country's government bond yield curve to any maturity with the Smith-Wilson method (Smith and Wilson, 2001): the risk-free curve that prices every bill and par bond of the curve exactly and, beyond its last liquid point, converges to an ultimate forward rate (UFR), as EIOPA builds the Solvency II risk-free rate term structures.
 
-Insurers and pension funds discount liabilities of 50 to 100 years with such a curve, longer than any bond that trades.
+The Smith-Wilson method (Smith and Wilson, 2001) extends a yield curve to any maturity. It builds the risk-free curve that prices every bill and par bond of the curve exactly and, beyond its last liquid point, converges to an ultimate forward rate (UFR). EIOPA builds the Solvency II risk-free rate term structures this way, since the liabilities insurers and pension funds discount with such a curve can run beyond the maturities of a liquid market.
 
-The formula is as follows:
+The formula for the Smith-Wilson curve is as follows:
 
 $$
 P_{t} = \exp\left(-\omega \cdot t\right) + \sum_{j=1}^{N} \zeta_{j} \cdot W(t, u_{j})
@@ -2544,13 +2704,11 @@ $$
 \omega = \ln\left(1 + \text{UFR}\right)
 $$
 
-where zeta is the vector of the N coefficients $$\zeta_{j}$$, W the matrix of $$W (u_{j} , u_{k})$$, C' the transpose of C, alpha the convergence speed, $$u_{j}$$ are the cash flow times of the instruments, C their cash flows and m their prices. The instruments are the curve's quotes of the day up to the last liquid point: the bills (a year or less) as zero-coupon bonds whose price follows from their yield in the country's quote convention, and the longer maturities as par bonds paying their par yield in coupons twice a year (once for Sweden and Norway) at a price of par. The Euro Area and German curves are zero-coupon curves, so every maturity is a zero-coupon bond.
+Where zeta is the vector of the N coefficients $$\zeta_{j}$$, W the matrix of $$W (u_{j} , u_{k})$$, C' the transpose of C, alpha the convergence speed, $$u_{j}$$ are the cash flow times of the instruments, C their cash flows and m their prices. The instruments are the curve's quotes of the day up to the last liquid point: the bills (a year or less) as zero-coupon bonds whose price follows from their yield in the country's quote convention, and the longer maturities as par bonds paying their par yield in coupons twice a year (once for Sweden and Norway) at a price of par. The Euro Area and German curves are zero-coupon curves, so every maturity is a zero-coupon bond.
 
-The convergence speed $$\alpha$$, EIOPA's alpha, sets how fast the forward rate converges to the UFR. By default it is set as EIOPA does: the smallest alpha of at least 0.05 for which the instantaneous forward rate at the convergence point lies within a basis point of $$\omega$$, with the convergence point at the later of 60 years and the last liquid point plus 40 years (see `smith_wilson_model.get_smith_wilson_alpha`).
+The convergence speed $$\alpha$$, EIOPA's alpha, sets how fast the forward rate converges to the UFR. EIOPA sets it as the smallest alpha of at least 0.05 for which the instantaneous forward rate at the convergence point lies within a basis point of $$\omega$$, with the convergence point at the later of 60 years and the last liquid point plus 40 years.
 
-The zero rates are annually compounded, as EIOPA publishes them and as `get_zero_coupon_curve` returns them, and the instantaneous forward rate is continuously compounded, so it converges to ln(1 + UFR).
-
-EIOPA's October 2026 euro curve, its Smith-Wilson coefficients, alpha (0.068369) and rates are reproduced from the same par swaps.
+The zero rates are annually compounded, as EIOPA publishes them, and the instantaneous forward rate is continuously compounded, so it converges to ln(1 + UFR).
 
 **Also known as:** Smith-Wilson extrapolation, UFR curve, Solvency II curve extrapolation, ultimate forward rate.
 
@@ -2588,6 +2746,13 @@ pd.DataFrame: The Zero Rate (annually compounded), the Discount Factor and the
 Instantaneous Forward Rate (continuously compounded) by maturity in years, and the
 Alpha of the curve.
 
+**Notes:**
+
+- By default alpha is set as EIOPA does (smith_wilson_model.get_smith_wilson_alpha). The zero rates are
+annually compounded as get_zero_coupon_curve returns them.
+- EIOPA's October 2026 euro curve, its Smith-Wilson coefficients, alpha (0.068369) and rates are reproduced
+from the same par swaps.
+
 **As an example:**
 
 ```python
@@ -2620,19 +2785,19 @@ Which returns:
 ---
 
 ## get_yield_curve_spread
-Calculates the spreads between pairs of maturities of a country's government bond yield curve on a day: the slope of the curve, e.g. the widely followed 10-year minus 2-year and 10-year minus 3-month Treasury spreads.
+Calculate the spreads between pairs of maturities of a country's government bond yield curve on a day: the slope of the curve, e.g. the 10-year minus 2-year and 10-year minus 3-month Treasury spreads.
 
-A positive spread indicates a "normal" upward-sloping curve, while a negative spread ("inversion") has historically been used as a leading indicator of an economic slowdown.
+A yield curve spread is the difference between the yields of a long and a short maturity of the government bond yield curve, a measure of its slope, such as the 10-year minus 2-year and 10-year minus 3-month Treasury spreads. A positive spread indicates a "normal" upward-sloping curve, while a negative spread ("inversion") has historically been used as a leading indicator of an economic slowdown (Estrella and Hardouvelis, 1991).
 
-The formula is as follows:
+The formula for the yield curve spread is as follows:
 
 $$
 \text{Yield Curve Spread} = \text{Long-Term Yield} - \text{Short-Term Yield}
 $$
 
-Where both yields are the par yields of `get_government_bond_yield_curve`, as the Treasury and FRED (T10Y2Y, T10Y3M) calculate the spreads, interpolated linearly for a maturity the curve does not quote. They keep the source's quote convention: for the United States bond-equivalent yields, compounded twice a year beyond a year and simple interest for the bill maturities up to half a year, so a spread against a bill yield mixes the two conventions, as the published spreads do. With `period` the spreads come per date between the start and end date instead, a column per pair ("10Y-2Y"), for the history of the slope; for yields of your own, use `yieldcurve_model.get_yield_curve_spread`.
+Where both yields are the par yields of the government bond yield curve, as the Treasury and FRED (T10Y2Y, T10Y3M) calculate the spreads, interpolated linearly for a maturity the curve does not quote. They keep the source's quote convention: for the United States bond-equivalent yields, compounded twice a year beyond a year and simple interest for the bill maturities up to half a year, so a spread against a bill yield mixes the two conventions, as the published spreads do.
 
-With `middle_maturity` it calculates butterflies instead, a measure of the curvature of the curve: twice how far the yield of a middle maturity (the body) lies above the average yield of a short and a long maturity (the wings), with the wings weighted equally as butterflies are quoted (2s5s10s). That average is the straight line through the wings only when the body lies midway between them, which 5 years does not in 2s5s10s:
+A butterfly measures the curvature of the curve instead: twice how far the yield of a middle maturity (the body) lies above the average yield of a short and a long maturity (the wings), with the wings weighted equally as butterflies are quoted (2s5s10s). That average is the straight line through the wings only when the body lies midway between them, which 5 years does not in 2s5s10s:
 
 $$
 \text{Butterfly} = 2 \cdot \text{Middle Yield} - \text{Short Yield} - \text{Long Yield}
@@ -2691,6 +2856,14 @@ maturity (columns), or with `middle_maturity` the butterfly (decimal) for each
 middle maturity (rows) and pair of wings (columns, short/long), NaN where the middle
 maturity does not lie between the wings.
 
+**Notes:**
+
+- The yields are those of get_government_bond_yield_curve.
+- With period the spreads come per date between the start and end date instead, a column per pair
+("10Y-2Y"), for the history of the slope; for yields of your own, use
+yieldcurve_model.get_yield_curve_spread.
+- With middle_maturity the butterflies are calculated instead of the spreads.
+
 **As an example:**
 
 ```python
@@ -2712,9 +2885,11 @@ Which returns:
 ---
 
 ## get_breakeven_inflation_rate
-Calculates the breakeven inflation rates of the US Treasury curve on a day: the nominal par yield minus the real (TIPS) par yield of the 5, 7, 10, 20 and 30-year maturities. It is the rate of inflation that would make an investor indifferent between holding a nominal Treasury and a TIPS of the same maturity, and is widely used as a market-implied measure of expected inflation.
+Calculate the breakeven inflation rates of the US Treasury curve on a day: the nominal par yield minus the real (TIPS) par yield of the 5, 7, 10, 20 and 30-year maturities.
 
-The formula is as follows:
+The breakeven inflation rate is the rate of inflation that would make an investor indifferent between holding a nominal Treasury and a TIPS of the same maturity: the inflation compensation the market prices in, here for the 5, 7, 10, 20 and 30-year maturities of the US Treasury curve.
+
+The formula for the breakeven inflation rate is as follows:
 
 $$
 \text{Breakeven Inflation Rate} = \text{Nominal Yield} - \text{Real Yield}
@@ -2722,7 +2897,7 @@ $$
 
 Where both yields are the Treasury's par yield curve rates (nominal and real), quoted as bond-equivalent yields compounded twice a year, and the breakeven rate is their simple difference, as FRED publishes it as T5YIE and T10YIE, not (1 + Nominal) / (1 + Real) - 1.
 
-The breakeven rate is often read as the market's expected inflation, but it also contains an inflation risk premium, which raises it, and a liquidity premium on inflation-linked bonds, which lowers it, so it rises and falls in market stress for reasons other than inflation expectations. The comparison is with CPI-U, the index TIPS pay on. The daily history, with the 5-year, 5-year forward rate, is `get_inflation_expectations` in the Economics module; for yields of your own, use `yieldcurve_model.get_breakeven_inflation_rate`.
+The breakeven rate is not the market's expected inflation alone: Gürkaynak, Sack and Wright (2010) show it also contains an inflation risk premium, which raises it, and a liquidity premium on inflation-linked bonds, which lowers it, so it rises and falls in market stress for reasons other than inflation expectations. The comparison is with CPI-U, the index TIPS pay on.
 
 **Also known as:** TIPS breakeven spread, inflation breakeven.
 
@@ -2747,6 +2922,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The Nominal Yield, Real Yield and Breakeven Inflation Rate (decimals)
 by maturity, with the date of the yields.
+
+**Notes:**
+
+- The daily history, with the 5-year, 5-year forward rate, is get_inflation_expectations in the Economics
+module; for yields of your own, use yieldcurve_model.get_breakeven_inflation_rate.
 
 **As an example:**
 
@@ -2773,22 +2953,18 @@ Which returns:
 ## get_government_bond_yield
 Get the government bond yield for a variety of countries over time from the OECD: what governments pay to borrow, by default the long-term (10-year) government bond yield or else the short-term (3-month) rate.
 
-The two maturities are described below.
+Government bond yields are what governments pay to borrow. The OECD publishes them monthly for around forty countries, as a long-term rate, the yield of government bonds maturing in ten years, and a short-term rate, the 3-month money market rate.
 
-Long-term: long-term interest rates refer to government bonds maturing in ten years. Rates are mainly determined by the price charged by the lender, the risk from the borrower and the fall in the capital value. Long-term interest rates are generally averages of daily rates, measured as a percentage. These interest rates are implied by the prices at which the government bonds are traded on financial markets, not the interest rates at which the loans were issued.
+The long-term (10-year) government bond yield is the yield of government bonds maturing in ten years whose capital repayment is guaranteed by governments. It is implied by the prices at which the government bonds are traded on financial markets, not the interest rates at which the loans were issued, and is mainly determined by the price charged by the lender, the risk from the borrower and the fall in the capital value. It is the bond yield as each market quotes it, compounded with the coupon frequency of the country's bonds. Long-term interest rates are one of the determinants of business investment: low long-term interest rates encourage investment in new equipment and high interest rates discourage it. Investment is, in turn, a major source of economic growth.
 
-In all cases, they refer to bonds whose capital repayment is guaranteed by governments. Long-term interest rates are one of the determinants of business investment. Low long term interest rates encourage investment in new equipment and high interest rates discourage it. Investment is, in turn, a major source of economic growth.
-
-**See definition:** [https://data.oecd.org/interest/long-term-interest-rates.htm](https://data.oecd.org/interest/long-term-interest-rates.htm){:target="_blank"}
-
-Short-term: short-term interest rates are the rates at which short-term borrowings are effected between financial institutions or the rate at which short-term government paper is issued or traded in the market. Short-term interest rates are generally averages of daily rates, measured as a percentage. They are based on three-month money market rates where available; the OECD source specifically returns the 3-month interbank offered rate rather than a government bill yield, so for most countries it tracks the central bank's policy rate closely.
-
-**See definition:** [https://data.oecd.org/interest/short-term-interest-rates.htm](https://data.oecd.org/interest/short-term-interest-rates.htm){:target="_blank"}
+The short-term (3-month) interest rate is the rate at which short-term borrowings are effected between financial institutions or at which short-term government paper is issued or traded in the market. It is based on three-month money market rates where available, which are simple interest rates. The OECD source specifically gives the 3-month interbank offered rate rather than a government bill yield.
 
 **Also known as:** treasury yield, bond yield by maturity.
 
 **References:**
 
+- paper | [OECD, Long-term interest rates](https://data.oecd.org/interest/long-term-interest-rates.htm){:target="_blank"}
+- paper | [OECD, Short-term interest rates](https://data.oecd.org/interest/short-term-interest-rates.htm){:target="_blank"}
 - source | OECD, [Long-term interest rates](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IRLT)
 - source | OECD, [Short-term interest rates, 3-month interbank rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IR3TIB)
 
@@ -2820,6 +2996,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A DataFrame containing the long-term (10-year) government bond yield, or the
 short-term (3-month) interest rate.
 
+**Notes:**
+
+- Both rates are generally averages of daily rates, measured as a percentage.
+
 **As an example:**
 
 ```python
@@ -2848,9 +3028,9 @@ Which returns:
 ---
 
 ## get_government_bond_yield_curve
-Retrieves the government bond yield curve of a variety of countries: the yield of every maturity a country's government borrows at, from treasury bills to bonds of 30 years and more.
+Retrieve the government bond yield curve of a variety of countries: the yield of every maturity a country's government borrows at, from treasury bills to bonds of 30 years and more.
 
-The yield curve is the basis for discounting cash flows and pricing bonds, and its shape is one of the most watched signals in markets: an inverted curve, with short rates above long rates, has preceded most recessions.
+The government bond yield curve is the yield of every maturity a country's government borrows at, from treasury bills to bonds of 30 years and more. It is the basis for discounting cash flows and pricing bonds, and its slope, measured by get_yield_curve_spread, shows whether short rates lie above or below long rates.
 
 Every curve comes from the official source:
 
@@ -2864,9 +3044,9 @@ Every curve comes from the official source:
 - Norway: Norges Bank's generic government bond yields, 3 to 10 years.
 - Australia: the Reserve Bank of Australia's government bond yields interpolated to 2, 3, 5 and 10 years, from 2013.
 
-With monthly data, every other European Union member, such as France, Italy, Spain, the Netherlands and Poland, is included with its 10-year yield, the long-term interest rate for convergence purposes the ECB publishes monthly. For other countries, see `get_government_bond_yield` for the monthly 3-month and 10-year rates of around forty countries from the OECD. Only the requested countries are retrieved, and only the days that are not cached yet.
+With monthly data, every other European Union member, such as France, Italy, Spain, the Netherlands and Poland, is included with its 10-year yield, the long-term interest rate for convergence purposes the ECB publishes monthly.
 
-The yields are returned as decimal fractions per annum (0.0419 for 4.19%), with one column per country and maturity, sorted from the shortest to the longest maturity. Each curve is returned as its source publishes it: the Euro Area and Germany curves are continuously compounded zero-coupon rates, while the other countries publish par or benchmark bond yields, which compound with the coupon frequency of their bonds. The two are not interchangeable: a continuously compounded zero rate r equals an annually compounded zero rate of exp(r) - 1, and a par yield is the coupon rate at which a bond prices at par, which differs from the zero rate of the same maturity whenever the curve is not flat. Weekly and monthly periods take the yields on the last trading day of each period (weeks end on Friday).
+Each curve keeps the form its source publishes: the Euro Area and Germany curves are continuously compounded zero-coupon rates, while the other countries publish par or benchmark bond yields, which compound with the coupon frequency of their bonds. The two are not interchangeable: a continuously compounded zero rate r equals an annually compounded zero rate of exp(r) - 1, and a par yield is the coupon rate at which a bond prices at par, which differs from the zero rate of the same maturity whenever the curve is not flat.
 
 **Also known as:** yield curve, term structure of interest rates, sovereign curve, treasury curve, bund curve, gilt curve, JGB curve.
 
@@ -2913,6 +3093,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A DataFrame with the yields as decimals, indexed by date with a
 column per country and maturity.
 
+**Notes:**
+
+- For other countries, see get_government_bond_yield for the monthly 3-month and 10-year rates of around
+forty countries from the OECD.
+- Only the requested countries are retrieved, and only the days that are not cached yet.
+- The yields are returned as decimal fractions per annum (0.0419 for 4.19%), with one column per country and
+maturity, sorted from the shortest to the longest maturity.
+- Weekly and monthly periods take the yields on the last trading day of each period (weeks end on Friday).
+
 **As an example:**
 
 ```python
@@ -2939,13 +3128,11 @@ Which returns:
 ---
 
 ## get_treasury_rates
-Retrieves the daily U.S. Treasury par yield curve rates as officially published by the U.S. Department of the Treasury: the yields at which the US government borrows, for every maturity from 1 Month through 30 Year in a single dataset.
+Retrieve the daily U.S. Treasury par yield curve rates as officially published by the U.S. Department of the Treasury: the yields at which the US government borrows, for every maturity from 1 Month through 30 Year in a single dataset.
 
-This is the official, risk-free curve widely used as the discount curve for bond valuation and as the benchmark for credit spreads.
+The Treasury par yield curve is the curve of yields at which the US government borrows, for every maturity from 1 Month through 30 Year, as the U.S. Department of the Treasury publishes it every day. It is the official curve of US government borrowing, which serves as a discount curve for bond valuation and as the benchmark for credit spreads such as the G-spread.
 
-With a FinancialModelingPrep API key the rates come from FinancialModelingPrep, and without one, or when the key's plan does not include them, from the U.S. Department of the Treasury directly, which gives the same figures.
-
-These are par yields: the coupons at which a new Treasury of each maturity would price at par, interpolated by the Treasury from the most recently auctioned securities. Discounting individual cash flows needs zero-coupon (spot) rates bootstrapped from them; on a steep curve the two differ by several basis points at long maturities. The 10-year minus 2-year and 10-year minus 3-month spreads from this curve are the most watched recession indicators.
+These are par yields: the coupons at which a new Treasury of each maturity would price at par, interpolated by the Treasury from the most recently auctioned securities. They are bond-equivalent yields, compounded twice a year like the coupons. Discounting individual cash flows needs zero-coupon (spot) rates bootstrapped from them; on a steep curve the two differ by several basis points at long maturities.
 
 **Also known as:** the Treasury yield curve, the risk-free curve.
 
@@ -2983,6 +3170,9 @@ paginates in 90-day windows to cover the full start_date to end_date range the c
 was initialized with. A long range therefore issues many requests -- be mindful of
 this on a Free plan's daily request limit and consider a narrower start_date where
 possible.
+- With a FinancialModelingPrep API key the rates come from FinancialModelingPrep, and without one, or when
+the key's plan does not include them, from the U.S. Department of the Treasury directly, which gives the
+same figures.
 
 The U.S. Department of the Treasury publishes these rates in percentage points (a
 ten-year yield of 3.95%), but they are converted to decimals here (0.0395) so that
@@ -3028,9 +3218,9 @@ Which returns:
 ---
 
 ## get_zero_coupon_curve
-Calculates the zero-coupon (spot) yield curve of a country by bootstrapping its government bond par yields: the single rate that discounts a payment at each maturity.
+Calculate the zero-coupon (spot) yield curve of a country by bootstrapping its government bond par yields: the single rate that discounts a payment at each maturity.
 
-A par yield is the coupon at which a bond trades at par, so it mixes the discount rates of every coupon date. Zero-coupon rates are what bonds and other cash flows are discounted with, and what forward rates and the curve models (Nelson-Siegel, Vasicek) are built on.
+The zero-coupon (spot) yield curve gives, for every maturity, the single rate that discounts a payment at that maturity. A par yield is the coupon at which a bond trades at par, so it mixes the discount rates of every coupon date. Zero-coupon rates are what bonds and other cash flows are discounted with, and what forward rates and the curve models (Nelson-Siegel, Vasicek) are built on. Bootstrapping recovers them from the par yields one maturity at a time.
 
 Maturities up to one year are treasury bills, which pay no coupon, so their yield only needs converting to annual compounding: US bill yields are bond-equivalent yields (simple interest up to half a year), Canadian bill yields simple interest on a 365-day year and Swedish bill yields simple interest on a 360-day year. Beyond that the par yields are interpolated linearly to every coupon date and each discount factor follows from the earlier ones:
 
@@ -3038,9 +3228,9 @@ $$
 P (t_{n}) = (1 - c / f \sum_{i < n} P (t_{i})) / (1 + c / f)
 $$
 
-with c the par yield of maturity $$t_{n}$$ and f the coupons per year (two, and one for Sweden and Norway). The curves of the Euro Area and Germany are estimated as zero-coupon curves by the ECB and the Bundesbank, which publish them continuously compounded; they are converted to annual compounding like the others. A curve needs a maturity of a year or less to start from, so the United Kingdom, Norway and Australia (and Canada before its bill yields start) are not covered.
+Where c is the par yield of maturity $$t_{n}$$ and f the coupons per year (two, and one for Sweden and Norway). The curves of the Euro Area and Germany are estimated as zero-coupon curves by the ECB and the Bundesbank, which publish them continuously compounded; they are converted to annual compounding like the others. A curve needs a maturity of a year or less to start from, so the United Kingdom, Norway and Australia (and Canada before its bill yields start) are not covered.
 
-How the curve is read between the quoted maturities is a choice (Hagan and West, 2006). By default (linear par interpolation) the par yields are interpolated linearly to every coupon date, as above, and the zero rates linearly between those dates. The other interpolations bootstrap the zero curve itself: the coupon dates of a bond lie between quoted maturities, so their discount factors are read from the curve with the interpolation, and the discount factor of each maturity is solved so that its par bond prices at par on that curve. For the interpolations whose shape depends on the maturities further out (the cubic splines and monotone convex) the bootstrap is repeated until the curve no longer changes (to 1e-13). They work on continuously compounded zero rates r(t), with $$P (t) = e^{- r (t) t}$$:
+How the curve is read between the quoted maturities is a choice (Hagan and West, 2006). With linear par interpolation the par yields are interpolated linearly to every coupon date, as above, and the zero rates linearly between those dates. The other interpolations bootstrap the zero curve itself: the coupon dates of a bond lie between quoted maturities, so their discount factors are read from the curve with the interpolation, and the discount factor of each maturity is solved so that its par bond prices at par on that curve. For the interpolations whose shape depends on the maturities further out (the cubic splines and monotone convex) the bootstrap is repeated until the curve no longer changes (to 1e-13). They work on continuously compounded zero rates r(t), with $$P (t) = e^{- r (t) t}$$:
 
 - Linear zero: r(t) linear between the maturities.
 - Log-linear: ln P(t) linear between the maturities, so the instantaneous forward rate is flat between them (piecewise flat forward, Hagan and West's raw interpolation).
@@ -3049,8 +3239,6 @@ How the curve is read between the quoted maturities is a choice (Hagan and West,
 - Monotone convex: Hagan and West's (2006) monotone convex method on the forward rates, which keeps the discrete forwards between the maturities, gives a continuous forward curve and does not oscillate.
 
 The zero rate before the first maturity is that of the first maturity (monotone convex extrapolates the forward instead) and beyond the last maturity it is held at the last one. The curves of the Euro Area and Germany are zero-coupon curves already, so the interpolation only matters between their maturities. Whatever the interpolation, the rates returned are annually compounded.
-
-QuantLib's convex monotone forward curve is taken without forced positivity, quadraticity 0 and monotonicity 1. The monotone cubic sets the slope to zero at a local extremum of the zero rates, where QuantLib applies Hyman's extended filter.
 
 **Also known as:** spot curve, zero curve, bootstrapped curve, discount curve, curve interpolation, monotone convex, flat forward.
 
@@ -3093,6 +3281,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The zero-coupon rates as decimals (annually compounded), indexed by
 date with a column per country and maturity.
 
+**Notes:**
+
+- Linear par interpolation is the default.
+- QuantLib's convex monotone forward curve is taken without forced positivity, quadraticity 0 and
+monotonicity 1. The monotone cubic sets the slope to zero at a local extremum of the zero rates, where
+QuantLib applies Hyman's extended filter.
+
 **As an example:**
 
 ```python
@@ -3118,11 +3313,11 @@ Which returns:
 ---
 
 ## get_nelson_siegel_svensson
-Fits the Nelson-Siegel-Svensson model to the zero-coupon yield curve of a country on every date: the level, slope and curvature factors that describe each curve with a few parameters.
+Fit the Nelson-Siegel-Svensson model to the zero-coupon yield curve of a country on every date: the level, slope and curvature factors that describe each curve with a few parameters.
 
-A government yield curve is observed at a dozen maturities, each with its own noise. A parametric curve model describes the whole curve with a handful of parameters: it smooths out the noise of individual maturities, gives a yield for any maturity in between and turns the history of curves into a history of a few factors, the level, the slope and the curvature, which move with monetary policy and the economic cycle. The models here are fitted to continuously compounded zero-coupon rates, as central banks fit them, so their parameters are continuously compounded rates that compare with the published ones; the yields they give at chosen maturities are converted to annual compounding.
+The Nelson-Siegel-Svensson Model (NSS) is a parametric curve model: it describes the whole yield curve with a handful of parameters. A government yield curve is observed at a dozen maturities, each with its own noise, and a parametric curve model smooths out the noise of individual maturities, gives a yield for any maturity in between and turns the history of curves into a history of a few factors, the level, the slope and the curvature, which move with monetary policy and the economic cycle. The models here are fitted to continuously compounded zero-coupon rates, as central banks fit them, so their parameters are continuously compounded rates that compare with the published ones; the yields they give at chosen maturities are converted to annual compounding.
 
-The Nelson-Siegel-Svensson Model (NSS) is the Nelson-Siegel Model with a second hump. Svensson (1994) added a second curvature term with its own decay, which gives the curve the flexibility to fit the long end and the more complex shapes of the forward curve. It is the model central banks such as the European Central Bank, the Bundesbank and the Federal Reserve (Gürkaynak, Sack and Wright, 2007) publish their curves with.
+The Nelson-Siegel-Svensson Model is the Nelson-Siegel Model with a second hump. Svensson (1994) added a second curvature term with its own decay, which gives the curve the flexibility to fit the long end and the more complex shapes of the forward curve. It is the model central banks such as the European Central Bank, the Bundesbank and the Federal Reserve (Gürkaynak, Sack and Wright, 2007) publish their curves with.
 
 The formula for the Nelson-Siegel-Svensson Model builds the zero rate at a maturity of m years from the loadings of its factors, the weight each factor gets at that maturity. The slope loading $$L_{1}$$ is 1 at the shortest maturity and decays to 0 at a speed set by the first decay $$\tau_{1}$$:
 
@@ -3245,9 +3440,11 @@ Which returns:
 ---
 
 ## get_carry_and_roll_down
-Calculates the carry and roll-down of zero-coupon government bonds on every date: the return in excess of financing that a bond of each maturity earns over the horizon if the yield curve stays as it is. The bond earns its own yield over the financing rate (the carry) and, as it ages, is priced at the yield of a shorter maturity, which on an upward sloping curve is lower, so its price rises (the roll-down). Together they are the return an unchanged curve gives, the bond carry of Koijen, Moskowitz, Pedersen and Vrugt (2018): the yield spread over the short rate plus the roll-down. It shows where on the curve a position is paid most for holding it, and where an inverted curve makes holding a bond cost money.
+Calculate the carry and roll-down of zero-coupon government bonds on every date: the return in excess of financing that a bond of each maturity earns over the horizon if the yield curve stays as it is.
 
-The formula is as follows:
+Carry and roll-down are the return in excess of financing that a bond earns over a horizon if the yield curve stays as it is. The bond earns its own yield over the financing rate (the carry) and, as it ages, is priced at the yield of a shorter maturity, which on an upward sloping curve is lower, so its price rises (the roll-down). Together they are the return an unchanged curve gives, the bond carry of Koijen, Moskowitz, Pedersen and Vrugt (2018): the yield spread over the short rate plus the roll-down. It shows where on the curve a position is paid most for holding it, and where an inverted curve makes holding a bond cost money.
+
+The formula for the carry and roll-down is as follows:
 
 $$
 \text{Carry} = (1 + z(T))^{h} - (1 + r)^{h}
@@ -3265,7 +3462,7 @@ $$
 \text{Total} = \frac{P(T - h)}{P(T)} - (1 + r)^{h}
 $$
 
-where Roll Down is the Roll-Down and:
+Where Roll Down is the Roll-Down and:
 
 $$
 z(m) = \text{The zero-coupon rate of maturity}\; m,\;\; \text{annually compounded}
@@ -3287,7 +3484,7 @@ $$
 r = \text{The financing rate over the}\; \text{horizon:} \;\text{the zero-coupon rate of the horizon},\;\; z \text{(} h \text{)}
 $$
 
-The curve is the zero-coupon curve of `get_zero_coupon_curve`, bootstrapped from the government bond par yields of the day (or published as zero-coupon rates for the Euro Area and Germany) and annually compounded, with the zero rate of every coupon date the bootstrap solves for. z(T - h) and z(h) are interpolated linearly on it, as for `get_forward_rate`, and held flat below the shortest maturity, so where the curve starts beyond the horizon (Germany at one year) the financing rate is the shortest rate. Beyond the longest maturity L the curve is held flat as well, so a bond with T - h at or beyond L has a roll-down of 0 and only the carry (1 + z(L))^h - (1 + z(h))^h. Each bond is repriced exactly on the unchanged curve: the carry is what it earns over the financing if its own yield stays z(T), the roll-down the price change from its yield moving to z(T - h), valued at the horizon. Every value is a return over the horizon, not annualized. Germany and Japan quote maturities from one year, so a horizon of a year avoids the flat extrapolation there. For a curve or a financing rate of your own, use `yieldcurve_model.get_carry_and_roll_down`.
+Each bond is repriced exactly on the unchanged curve: the carry is what it earns over the financing if its own yield stays z(T), the roll-down the price change from its yield moving to z(T - h), valued at the horizon. Every value is a return over the horizon, not annualized.
 
 To first order, with $$D = (T - h) / (1 + z (T))$$ the modified duration (annual compounding) of the bond at the horizon, as Koijen et al. (2018) approximate it:
 
@@ -3336,6 +3533,18 @@ horizon), indexed by date with a column per country, component and maturity. A
 date whose curve has no maturity of a year or less to bootstrap from (such as
 Canada before its bill yields of the day are published) is left out.
 
+**Notes:**
+
+- The curve is the zero-coupon curve of get_zero_coupon_curve, bootstrapped from the government bond par
+yields of the day (or published as zero-coupon rates for the Euro Area and Germany) and annually
+compounded, with the zero rate of every coupon date the bootstrap solves for.
+- z(T - h) and z(h) are interpolated linearly on it, as for get_forward_rate, and held flat below the
+shortest maturity, so where the curve starts beyond the horizon (Germany at one year) the financing rate
+is the shortest rate. Beyond the longest maturity L the curve is held flat as well, so a bond with T - h at
+or beyond L has a roll-down of 0 and only the carry (1 + z(L))^h - (1 + z(h))^h. Germany and Japan quote
+maturities from one year, so a horizon of a year avoids the flat extrapolation there.
+- For a curve or a financing rate of your own, use yieldcurve_model.get_carry_and_roll_down.
+
 **As an example:**
 
 ```python
@@ -3361,9 +3570,11 @@ Which returns:
 ---
 
 ## get_yield_curve_principal_components
-Calculates the principal components of a country's government bond yield curve: the few independent movements that explain nearly all of how the curve changes. Litterman and Scheinkman (1991) found that three components explain over 95% of the changes of Treasury yields: a parallel shift (level, PC1, loading about equally on every maturity), a steepening (slope, PC2, with opposite signs at the short and long end) and a bending (curvature, PC3, moving the middle against both ends). Hedging a bond portfolio against the first two covers most of its interest rate risk.
+Calculate the principal components of a country's government bond yield curve: the few independent movements that explain nearly all of how the curve changes.
 
-The components are the eigenvectors of the covariance matrix of the yield changes (or levels), sorted by the share of the variance they explain. Their sign is arbitrary, so PC1 is oriented as a rise in all yields (its loadings sum to a positive number), PC2 as a steepening (the longest maturity loads above the shortest) and the others so that their loadings sum to a positive number. Maturities that are only published for part of the period (such as the 4-month Treasury bill from 2022) are left out, so that the analysis covers the full period.
+The principal components of the yield curve are the few independent movements that explain nearly all of how the curve changes. Litterman and Scheinkman (1991) found that three components explain over 95% of the changes of Treasury yields: a parallel shift (level, PC1, loading about equally on every maturity), a steepening (slope, PC2, with opposite signs at the short and long end) and a bending (curvature, PC3, moving the middle against both ends). Hedging a bond portfolio against the first two covers most of its interest rate risk.
+
+The components are the eigenvectors of the covariance matrix of the yield changes (or levels), sorted by the share of the variance they explain. Their sign is arbitrary, so PC1 is oriented as a rise in all yields (its loadings sum to a positive number), PC2 as a steepening (the longest maturity loads above the shortest) and the others so that their loadings sum to a positive number. The yields keep the compounding of the government bond yield curve they come from.
 
 **Also known as:** PCA of the yield curve, level slope curvature, term structure factors.
 
@@ -3393,6 +3604,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The loadings per maturity and component, with the share of the
 variance each component explains as the last row, or the scores per date.
+
+**Notes:**
+
+- Maturities that are only published for part of the period (such as the 4-month Treasury bill from 2022)
+are left out, so that the analysis covers the full period.
 
 **As an example:**
 
@@ -3424,9 +3640,9 @@ Which returns:
 ---
 
 ## get_term_premium
-Retrieves the Treasury term premia: the extra yield investors demand for holding a long Treasury instead of rolling over short ones, daily for maturities of 1 to 10 years from the model of Adrian, Crump and Moench (2013), which the Federal Reserve Bank of New York estimates from 1961, or from the three-factor model of Kim and Wright (2005), which the Federal Reserve Board estimates from 1990.
+Retrieve the Treasury term premia: the extra yield investors demand for holding a long Treasury instead of rolling over short ones, daily for maturities of 1 to 10 years from the model of Adrian, Crump and Moench (2013), which the Federal Reserve Bank of New York estimates from 1961, or from the three-factor model of Kim and Wright (2005), which the Federal Reserve Board estimates from 1990.
 
-A Treasury yield is split into the average short rate investors expect over the bond's life and the term premium, the compensation for bearing the risk that rates turn out differently over that time. The split tells whether a move in long yields comes from expected monetary policy or from compensation for risk, such as inflation and fiscal uncertainty. Neither part is observed: both are estimates of a term structure model, fitted to the zero-coupon Treasury curve of Gürkaynak, Sack and Wright (2007). Every rate is a continuously compounded zero-coupon rate, as the models are fitted to continuously compounded zero-coupon yields. The term premium is a model estimate rather than an observed price, and the models give different levels with similar movements, so a change over time is more informative than the level of either one.
+The term premium is the part of a Treasury yield that compensates for bearing the risk that rates turn out differently over the bond's life; the rest is the average short rate investors expect over that time. The split tells whether a move in long yields comes from expected monetary policy or from compensation for risk, such as inflation and fiscal uncertainty. Neither part is observed: both are estimates of a term structure model, fitted to the zero-coupon Treasury curve of Gürkaynak, Sack and Wright (2007). Every rate is a continuously compounded zero-coupon rate, as the models are fitted to continuously compounded zero-coupon yields. The term premium is a model estimate rather than an observed price, and the models give different levels with similar movements, so a change over time is more informative than the level of either one.
 
 The Adrian-Crump-Moench Term Premium (ACM) comes from the affine term structure model of Adrian, Crump and Moench (2013), which the Federal Reserve Bank of New York publishes. Where affine models are usually fitted by maximum likelihood, a computationally demanding search, they estimate the model with linear regressions: a vector autoregression of five principal components of Treasury yields, a regression of the excess returns of bonds of many maturities on those factors and their innovations, and a cross-sectional regression that gives the market prices of risk. Setting those prices of risk to zero gives the risk-neutral yields, the yields if investors were indifferent to risk.
 
@@ -3526,28 +3742,27 @@ Which returns:
 ---
 
 ## get_federal_reserve_yield_curve
-Retrieves the US Treasury zero-coupon yield curve that the Federal Reserve Board fits every day with the method of Gürkaynak, Sack and Wright: the single rate that discounts a payment at each maturity, for the nominal curve from 1961 (maturities of 1 to 30 years) and the TIPS (real) curve from 1999 (2 to 20 years).
+Retrieve the US Treasury zero-coupon yield curve that the Federal Reserve Board fits every day with the method of Gürkaynak, Sack and Wright: the single rate that discounts a payment at each maturity, for the nominal curve from 1961 (maturities of 1 to 30 years) and the TIPS (real) curve from 1999 (2 to 20 years).
 
-The Board fits the Svensson (1994) curve to the prices of off-the-run Treasury notes and bonds, leaving out bills and the most recently issued securities whose liquidity premium distorts their yields, so the curve is smooth and free of the quirks of single bonds. The real curve is fitted the same way to TIPS. Unlike `get_zero_coupon_curve`, which bootstraps the Treasury's par yields of the day, this is the curve most academic work on US yields uses, with history back to 1961. The parameters of each day's fit are in `get_federal_reserve_svensson_parameters`.
+The Federal Reserve Board's yield curve is the US Treasury zero-coupon curve the Board fits every day with the method of Gürkaynak, Sack and Wright (2007): the single rate that discounts a payment at each maturity, for the nominal curve from 1961 (maturities of 1 to 30 years) and the TIPS (real) curve from 1999 (2 to 20 years, Gürkaynak, Sack and Wright, 2010).
 
-Gürkaynak, R. S., Sack, B., & Wright, J. H. (2007). The U.S. Treasury Yield Curve: 1961 to the Present. Journal of Monetary Economics, 54(8), 2291-2304. [https://doi.org/10.1016/j.jmoneco.2007.06.029](https://doi.org/10.1016/j.jmoneco.2007.06.029){:target="_blank"}
+The Board fits the Svensson (1994) curve to the prices of off-the-run Treasury notes and bonds, leaving out bills and the most recently issued securities whose liquidity premium distorts their yields, so the curve is smooth and free of the quirks of single bonds. The real curve is fitted the same way to TIPS. Unlike a curve bootstrapped from the Treasury's par yields of the day, it has history back to 1961.
 
-Gürkaynak, R. S., Sack, B., & Wright, J. H. (2010). The TIPS Yield Curve and Inflation Compensation. American Economic Journal: Macroeconomics, 2(1), 70-92. [https://doi.org/10.1257/mac.2.1.70](https://doi.org/10.1257/mac.2.1.70){:target="_blank"}
-
-The Board publishes the zero-coupon yields continuously compounded; they are returned annually compounded, like the other zero-coupon curves of the Finance Toolkit. The formula is as follows:
+The Board publishes the zero-coupon yields continuously compounded; they are returned annually compounded, like the other zero-coupon curves of the Finance Toolkit. The formula for the conversion is as follows:
 
 $$
 \text{Annually Compounded Yield} = e^{\text{Continuously Compounded Yield}} - 1
 $$
 
-A curve is fitted only to the maturities the securities of the day span, so the longest maturities start later (the 10-year point in 1971, the 20-year point in 1981 and the 30-year point in 1985). The Board updates the files every week and notes that they are a staff research product rather than an official statistical release. Weekly and monthly periods take the curve on the last day of each period.
-
-See definitions: [https://www.federalreserve.gov/data/nominal-yield-curve.htm](https://www.federalreserve.gov/data/nominal-yield-curve.htm){:target="_blank"} and [https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm](https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm){:target="_blank"}
+A curve is fitted only to the maturities the securities of the day span, so the longest maturities start later (the 10-year point in 1971, the 20-year point in 1981 and the 30-year point in 1985). The Board notes that the curves are a staff research product rather than an official statistical release.
 
 **Also known as:** GSW yield curve, Gürkaynak-Sack-Wright curve, Fed zero-coupon curve, TIPS real yield curve, Svensson curve.
 
 **References:**
 
+- paper | Gürkaynak, R. S., Sack, B., & Wright, J. H. (2007). The U.S. Treasury Yield Curve: 1961 to the Present. Journal of Monetary Economics, 54(8), 2291-2304. [https://doi.org/10.1016/j.jmoneco.2007.06.029](https://doi.org/10.1016/j.jmoneco.2007.06.029){:target="_blank"}
+- paper | Gürkaynak, R. S., Sack, B., & Wright, J. H. (2010). The TIPS Yield Curve and Inflation Compensation. American Economic Journal: Macroeconomics, 2(1), 70-92. [https://doi.org/10.1257/mac.2.1.70](https://doi.org/10.1257/mac.2.1.70){:target="_blank"}
+- paper | Svensson, L. E. O. (1994). Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994. NBER Working Paper 4871. [https://doi.org/10.3386/w4871](https://doi.org/10.3386/w4871){:target="_blank"}
 - source | Federal Reserve Board, [The U.S. Treasury Yield Curve: 1961 to the Present](https://www.federalreserve.gov/data/nominal-yield-curve.htm){:target="_blank"} (feds200628)
 - source | Federal Reserve Board, [The TIPS Yield Curve and Inflation Compensation](https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm){:target="_blank"} (feds200805)
 
@@ -3581,6 +3796,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The zero-coupon yields as decimals (annually compounded), indexed by date with a column per
 maturity in years.
 
+**Notes:**
+
+- The Board updates the files every week. Weekly and monthly periods take the curve on the last day of each
+period.
+- Related measures: get_zero_coupon_curve, get_federal_reserve_svensson_parameters.
+
 **As an example:**
 
 ```python
@@ -3605,15 +3826,11 @@ Which returns:
 ---
 
 ## get_federal_reserve_svensson_parameters
-Retrieves the parameters of the Svensson curve that the Federal Reserve Board fits every day to US Treasury notes and bonds (from 1961) or to TIPS (from 1999) with the method of Gürkaynak, Sack and Wright: the level, slope and two curvatures that describe the whole yield curve of the day.
+Retrieve the parameters of the Svensson curve that the Federal Reserve Board fits every day to US Treasury notes and bonds (from 1961) or to TIPS (from 1999) with the method of Gürkaynak, Sack and Wright: the level, slope and two curvatures that describe the whole yield curve of the day.
 
-The parameters give the continuously compounded zero-coupon yield at any maturity, also between and beyond the published maturities, which is what `get_federal_reserve_yield_curve` returns (annually compounded) for whole years. Beta 0 is the level the yields tend to at long maturities, Beta 0 + Beta 1 the instantaneous short rate, and Beta 2 and Beta 3 the humps whose positions Tau 1 and Tau 2 set. Before the Board used the second hump (until 1980 for the nominal curve and 2004 for the real curve), Beta 3 is zero or empty and Tau 2 empty: the Nelson-Siegel (1987) curve.
+The Federal Reserve Board fits a Svensson (1994) curve every day to US Treasury notes and bonds (from 1961) and to TIPS (from 1999) with the method of Gürkaynak, Sack and Wright, and publishes its parameters: the level, slope and two curvatures that describe the whole yield curve of the day. They give the continuously compounded zero-coupon yield at any maturity, also between and beyond the published maturities.
 
-Svensson, L. E. O. (1994). Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994. NBER Working Paper 4871. [https://doi.org/10.3386/w4871](https://doi.org/10.3386/w4871){:target="_blank"}
-
-Gürkaynak, R. S., Sack, B., & Wright, J. H. (2007). The U.S. Treasury Yield Curve: 1961 to the Present. Journal of Monetary Economics, 54(8), 2291-2304. [https://doi.org/10.1016/j.jmoneco.2007.06.029](https://doi.org/10.1016/j.jmoneco.2007.06.029){:target="_blank"}
-
-Gürkaynak, R. S., Sack, B., & Wright, J. H. (2010). The TIPS Yield Curve and Inflation Compensation. American Economic Journal: Macroeconomics, 2(1), 70-92. [https://doi.org/10.1257/mac.2.1.70](https://doi.org/10.1257/mac.2.1.70){:target="_blank"}
+Beta 0 is the level the yields tend to at long maturities, Beta 0 + Beta 1 the instantaneous short rate, and Beta 2 and Beta 3 the humps whose positions Tau 1 and Tau 2 set. Before the Board used the second hump (until 1980 for the nominal curve and 2004 for the real curve), Beta 3 is zero or empty and Tau 2 empty: the Nelson-Siegel (1987) curve.
 
 The formula for the continuously compounded zero-coupon yield y at a maturity of m years is as follows:
 
@@ -3621,18 +3838,18 @@ $$
 y(m) = \beta_{0} + \frac{\beta_{1} \cdot \left(1 - \exp\left(-\frac{m}{\tau_{1}}\right)\right)}{\frac{m}{\tau_{1}}} + \beta_{2} \cdot \left(\frac{1 - \exp\left(-\frac{m}{\tau_{1}}\right)}{\frac{m}{\tau_{1}}} - \exp\left(-\frac{m}{\tau_{1}}\right)\right) + \beta_{3} \cdot \left(\frac{1 - \exp\left(-\frac{m}{\tau_{2}}\right)}{\frac{m}{\tau_{2}}} - \exp\left(-\frac{m}{\tau_{2}}\right)\right)
 $$
 
-where $$\beta_{0}$$ to $$\beta_{3}$$ are Beta 0 to Beta 3 and $$\tau_{1}$$ and $$\tau_{2}$$ are Tau 1 and Tau 2.
+Where $$\beta_{0}$$ to $$\beta_{3}$$ are Beta 0 to Beta 3 and $$\tau_{1}$$ and $$\tau_{2}$$ are Tau 1 and Tau 2.
 
-When Tau 1 and Tau 2 are close, the two curvature loadings nearly coincide, so the fit can give Beta 2 and Beta 3 large values of opposite sign (with the level moving into Beta 1): the curve they describe, and the yields, are unaffected, but single parameters are then hard to read on their own.
-
-The Board updates the files every week and notes that they are a staff research product rather than an official statistical release. Weekly and monthly periods take the parameters of the last day of each period.
-
-See definitions: [https://www.federalreserve.gov/data/nominal-yield-curve.htm](https://www.federalreserve.gov/data/nominal-yield-curve.htm){:target="_blank"} and [https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm](https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm){:target="_blank"}
+When Tau 1 and Tau 2 are close, the two curvature loadings nearly coincide, so the fit can give Beta 2 and Beta 3 large values of opposite sign (with the level moving into Beta 1): the curve they describe, and the yields, are unaffected, but single parameters are then hard to read on their own. The Board notes that the parameters are a staff research product rather than an official statistical release.
 
 **Also known as:** GSW parameters, Svensson parameters, Nelson-Siegel-Svensson betas, Fed yield curve factors.
 
 **References:**
 
+- paper | Svensson, L. E. O. (1994). Estimating and Interpreting Forward Interest Rates: Sweden 1992-1994. NBER Working Paper 4871. [https://doi.org/10.3386/w4871](https://doi.org/10.3386/w4871){:target="_blank"}
+- paper | Gürkaynak, R. S., Sack, B., & Wright, J. H. (2007). The U.S. Treasury Yield Curve: 1961 to the Present. Journal of Monetary Economics, 54(8), 2291-2304. [https://doi.org/10.1016/j.jmoneco.2007.06.029](https://doi.org/10.1016/j.jmoneco.2007.06.029){:target="_blank"}
+- paper | Gürkaynak, R. S., Sack, B., & Wright, J. H. (2010). The TIPS Yield Curve and Inflation Compensation. American Economic Journal: Macroeconomics, 2(1), 70-92. [https://doi.org/10.1257/mac.2.1.70](https://doi.org/10.1257/mac.2.1.70){:target="_blank"}
+- paper | Nelson, C. R., & Siegel, A. F. (1987). Parsimonious Modeling of Yield Curves. The Journal of Business, 60(4), 473-489. [https://doi.org/10.1086/296409](https://doi.org/10.1086/296409){:target="_blank"}
 - source | Federal Reserve Board, [The U.S. Treasury Yield Curve: 1961 to the Present](https://www.federalreserve.gov/data/nominal-yield-curve.htm){:target="_blank"} (feds200628)
 - source | Federal Reserve Board, [The TIPS Yield Curve and Inflation Compensation](https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm){:target="_blank"} (feds200805)
 
@@ -3652,6 +3869,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The betas as decimals (of a continuously compounded yield) and the taus in years, indexed by
 date with a column per parameter ("Beta 0" to "Beta 3", "Tau 1" and "Tau 2").
+
+**Notes:**
+
+- The yields of whole years, annually compounded, are those of get_federal_reserve_yield_curve.
+- The Board updates the files every week. Weekly and monthly periods take the parameters of the last day of
+each period.
 
 **As an example:**
 
@@ -3677,17 +3900,15 @@ Which returns:
 ---
 
 ## get_eiopa_risk_free_rate
-Retrieves the risk-free interest rate term structures the European Insurance and Occupational Pensions Authority (EIOPA) publishes monthly: the curves European insurers must discount their liabilities with under Solvency II.
+Retrieve the risk-free interest rate term structures the European Insurance and Occupational Pensions Authority (EIOPA) publishes monthly: the curves European insurers must discount their liabilities with under Solvency II.
 
-They cover the euro and the currencies of every country of the European Economic Area, plus Switzerland, the United Kingdom, Australia, Canada, China, Colombia, Hong Kong, Japan, Taiwan and the United States, for maturities of 1 to 150 years. Beyond the last liquid maturity each curve converges to the ultimate forward rate (UFR), as Solvency II prescribes.
+The risk-free interest rate term structures are the curves European insurers must discount their liabilities with under Solvency II, which the European Insurance and Occupational Pensions Authority (EIOPA) publishes monthly. They cover the euro and the currencies of every country of the European Economic Area, plus Switzerland, the United Kingdom, Australia, Canada, China, Colombia, Hong Kong, Japan, Taiwan and the United States, for maturities of 1 to 150 years.
 
-Four curves are published: the basic spot curve, the spot curve with the volatility adjustment, and the basic curve after the upward and downward interest rate shocks of the Solvency II standard formula. EIOPA ships the shocked worksheets as formulas without computed values, so they are computed here with those formulas: upwards by the relative shock per maturity and at least one percentage point, downwards by the relative shock with negative rates left unchanged. Every value is a decimal fraction (0.0358 for 3.58%), at the end of the month the release is for, and an annually compounded spot rate, as Solvency II defines the term structure: a rate r discounts a payment in t years with (1 + r)^(-t).
+Every rate is an annually compounded spot rate, as Solvency II defines the term structure: a rate r discounts a payment in t years with (1 + r)^(-t).
 
-EIOPA's page links the releases from January 2023; each is a separate file, so only the months between the start and end date are downloaded, and a release is cached for a year since it does not change.
+Up to the last liquid point the curve follows market rates (for the euro, swap rates minus a credit risk adjustment); beyond it each curve converges to the ultimate forward rate (UFR), as Solvency II prescribes, so long maturities reflect the regulatory assumption more than market prices.
 
-Up to the last liquid point the curve follows market rates (for the euro, swap rates minus a credit risk adjustment); beyond it the curve is extrapolated towards the ultimate forward rate, so long maturities reflect the regulatory assumption more than market prices. Insurers that are allowed to apply the volatility adjustment discount with that curve, and the shocked curves give the interest rate risk capital requirement of the standard formula.
-
-**See definition:** [https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en](https://www.eiopa.europa.eu/tools-and-data/risk-free-interest-rate-term-structures_en){:target="_blank"}
+Four curves are published: the basic spot curve, the spot curve with the volatility adjustment, and the basic curve after the upward and downward interest rate shocks of the Solvency II standard formula. Insurers that are allowed to apply the volatility adjustment discount with that curve, and the shocked curves give the interest rate risk capital requirement of the standard formula.
 
 **Also known as:** Solvency II discount curve, EIOPA RFR, risk-free rate term structure, UFR curve.
 
@@ -3728,6 +3949,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The rates, indexed by month with a column per currency or country and
 maturity ("1Y" to "150Y").
 
+**Notes:**
+
+- EIOPA ships the shocked worksheets as formulas without computed values, so they are computed with those
+formulas: upwards by the relative shock per maturity and at least one percentage point, downwards by the
+relative shock with negative rates left unchanged.
+- Every value is a decimal fraction (0.0358 for 3.58%), at the end of the month the release is for.
+- EIOPA's page links the releases from January 2023; each is a separate file, so only the months between the
+start and end date are downloaded, and a release is cached for a year since it does not change.
+
 **As an example:**
 
 ```python
@@ -3750,11 +3980,11 @@ Which returns:
 ---
 
 ## get_eiopa_symmetric_adjustment
-Retrieves the symmetric adjustment of the equity capital charge of Solvency II: how much the "equity dampener" EIOPA publishes, daily from 1991, raises or lowers the equity charges of the standard formula.
+Retrieve the symmetric adjustment of the equity capital charge of Solvency II: how much the "equity dampener" EIOPA publishes, daily from 1991, raises or lowers the equity charges of the standard formula.
 
-The adjustment raises the charge when equity prices are above their three-year average and lowers it when they are below, between -10% and +10%, so insurers are not forced to sell equities into a falling market. With get_eiopa_risk_free_rate it completes the market inputs of the standard formula's market risk module.
+The symmetric adjustment, or "equity dampener", is the amount by which the equity capital charges of the Solvency II standard formula are raised or lowered. EIOPA publishes it daily from 1991. The adjustment raises the charge when equity prices are above their three-year average and lowers it when they are below, between -10% and +10%, which lowers the capital charge after a fall in equity prices. With the risk-free rate term structures it completes the market inputs of the standard formula's market risk module.
 
-The formula is as follows:
+The formula for the equity charges is as follows:
 
 $$
 \text{Equity Charge}_{1} = 0.39 + \text{Symmetric Adjustment}
@@ -3764,11 +3994,7 @@ $$
 \text{Equity Charge}_{2} = 0.49 + \text{Symmetric Adjustment}
 $$
 
-where Equity Charge_1 is the charge of type 1 equities, listed in the EEA or OECD, and Equity Charge_2 that of type 2, the other equities.
-
-Every value is a decimal fraction (0.0771 for 7.71%). Weekly and monthly periods take the value on the last day of each period, which is the value insurers apply at that reporting date.
-
-**See definition:** [https://www.eiopa.europa.eu/tools-and-data/symmetric-adjustment-equity-capital-charge_en](https://www.eiopa.europa.eu/tools-and-data/symmetric-adjustment-equity-capital-charge_en){:target="_blank"}
+Where Equity Charge_1 is the charge of type 1 equities, listed in the EEA or OECD, and Equity Charge_2 that of type 2, the other equities.
 
 **Also known as:** equity dampener, symmetric adjustment, Solvency II equity charge.
 
@@ -3801,6 +4027,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The symmetric adjustment and the type 1 and type 2 equity charges,
 indexed by date.
 
+**Notes:**
+
+- Every value is a decimal fraction (0.0771 for 7.71%). Weekly and monthly periods take the value on the last
+day of each period, which is the value insurers apply at that reporting date.
+- Related measures: get_eiopa_risk_free_rate.
+
 **As an example:**
 
 ```python
@@ -3825,15 +4057,11 @@ Which returns:
 ---
 
 ## get_bank_of_england_yield_curve
-Retrieves the UK yield curves the Bank of England estimates daily from 1985: the spot rates of UK government bonds (gilts) and of overnight index swaps on SONIA (OIS, from 2009), for maturities from 0.5 years to 40 years (25 years for OIS).
+Retrieve the UK yield curves the Bank of England estimates daily from 1985: the spot rates of UK government bonds (gilts) and of overnight index swaps on SONIA (OIS, from 2009), for maturities from 0.5 years to 40 years (25 years for OIS).
 
-Unlike the par yields of 5, 10 and 20 years in `get_government_bond_yield_curve`, these are zero-coupon spot rates over the full range of maturities with history back to 1985. The Bank of England publishes them continuously compounded, and they are returned that way: a spot rate r discounts a payment in t years with exp(-r t).
+The Bank of England's yield curves are the UK spot curves the Bank estimates daily from 1985: the zero-coupon rates of UK government bonds (gilts) and of overnight index swaps on SONIA (OIS, from 2009), for maturities from 0.5 years to 40 years (25 years for OIS). Unlike the par yields of 5, 10 and 20 years of the government bond yield curve, they cover the full range of maturities with history back to 1985.
 
-The Bank of England's real and implied inflation curves are part of `economics.get_real_yield_curve` and `economics.get_breakeven_inflation_expectations` for the United Kingdom.
-
-The archive is a set of large files, of which only those covering the requested years are read, and they are cached since past years do not change. Weekly and monthly periods take the curve on the last day of each period.
-
-**See definition:** [https://www.bankofengland.co.uk/statistics/yield-curves](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"}
+The Bank of England publishes them continuously compounded, and they are returned that way: a spot rate r discounts a payment in t years with exp(-r t).
 
 **Also known as:** gilt curve, UK spot curve, SONIA OIS curve.
 
@@ -3868,6 +4096,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The spot rates as decimals, indexed by date with a column per
 maturity in years, in steps of half a year.
 
+**Notes:**
+
+- The par yields are those of get_government_bond_yield_curve. The Bank of England's real and implied
+inflation curves are part of economics.get_real_yield_curve and
+economics.get_breakeven_inflation_expectations for the United Kingdom.
+- The archive is a set of large files, of which only those covering the requested years are read, and they
+are cached since past years do not change. Weekly and monthly periods take the curve on the last day of
+each period.
+
 **As an example:**
 
 ```python
@@ -3894,11 +4131,13 @@ Which returns:
 ---
 
 ## get_inflation_swap_rate
-Calculates the zero-coupon and year-on-year inflation swap rates the government bond market implies: the inflation the market expects, as the fair fixed rates of swaps on US CPI-U inflation (from Treasury and TIPS yields) or euro area HICP inflation excluding tobacco (from nominal and inflation-linked German federal securities).
+Calculate the zero-coupon and year-on-year inflation swap rates the government bond market implies: the inflation the market expects, as the fair fixed rates of swaps on US CPI-U inflation (from Treasury and TIPS yields) or euro area HICP inflation excluding tobacco (from nominal and inflation-linked German federal securities).
 
-A zero-coupon inflation swap pays the growth of the price index over its life against a fixed rate compounded over the same years; a year-on-year swap pays each year's inflation against a fixed rate every year. With nominal and real zero-coupon curves, the forward index of maturity T is $$I (0) \cdot P_{\text{real}} (T)$$ / P_nominal(T) (Jarrow and Yildirim, 2003), so the zero-coupon swap rate is the zero-coupon breakeven inflation rate and the year-on-year swap rate the discount-weighted average of the forward year-on-year rates (Kerkhof, 2005; Brigo and Mercurio, 2006, ch. 15).
+An inflation swap exchanges the inflation of a price index for a fixed rate. A zero-coupon inflation swap pays the growth of the price index over its life against a fixed rate compounded over the same years; a year-on-year swap pays each year's inflation against a fixed rate every year. The fair fixed rates are the inflation the market expects, and the government bond market implies them: for US CPI-U inflation through the Treasury and TIPS yields, for euro area HICP inflation excluding tobacco through the nominal and inflation-linked German federal securities.
 
-The formula is as follows:
+With nominal and real zero-coupon curves, the forward index of maturity T is $$I (0) \cdot P_{\text{real}} (T) / P_{\text{nominal}} (T)$$ (Jarrow and Yildirim, 2003). The zero-coupon swap rate is then the zero-coupon breakeven inflation rate, and the year-on-year swap rate the discount-weighted average of the forward year-on-year rates (Kerkhof, 2005; Brigo and Mercurio, 2006, ch. 15).
+
+The formula for the inflation swap rates is as follows:
 
 $$
 K(T) = \frac{1 + n(T)}{1 + r(T)} - 1
@@ -3912,12 +4151,17 @@ $$
 \text{Year on Year Inflation Swap Rate} = \frac{\sum_{i=1}^{T} P(i) \cdot f_{i}}{\sum_{i=1}^{T} P(i)}
 $$
 
-where K(T) is the zero-coupon inflation swap rate, $$f_{i}$$ the forward year-on-year rate, n(T) and r(T) are the annually compounded nominal and real zero-coupon rates of maturity T and P(i) = (1 + n(i))^(-i) the nominal discount factor. The nominal zero rates are bootstrapped from the government par yield curve (see `get_zero_coupon_curve`), the real ones from the real par yields of the inflation-linked bonds with their coupons (twice a year for TIPS, once for German inflation-linked German federal securities), held at the shortest quoted real yield before its maturity. Every rate is annually compounded. The year-on-year rates carry no convexity adjustment, which needs the volatilities of real and nominal rates: it is a few basis points up to ten years.
+Where K(T) is the zero-coupon inflation swap rate, $$f_{i}$$ the forward year-on-year rate, n(T) and r(T) are the annually compounded nominal and real zero-coupon rates of maturity T and P(i) = (1 + n(i))^(-i) the nominal discount factor. Every rate is annually compounded.
+
+The year-on-year rates carry no convexity adjustment, which needs the volatilities of real and nominal rates.
 
 **Also known as:** ZCIS rate, YoY swap rate, zero-coupon breakeven inflation, inflation swap curve.
 
 **References:**
 
+- paper | Jarrow, R. and Yildirim, Y. (2003). "Pricing Treasury Inflation Protected Securities and Related Derivatives using an HJM Model." Journal of Financial and Quantitative Analysis, 38(2), 337-358.
+- paper | Kerkhof, J. (2005). "Inflation Derivatives Explained." Lehman Brothers Fixed Income Quantitative Research.
+- paper | Brigo, D. and Mercurio, F. (2006). "Interest Rate Models - Theory and Practice." Springer, 2nd edition, ch. 15.
 - library | Referenced against QuantLib's [ZeroCouponInflationSwap.fairRate](https://www.quantlib.org/reference/class_quant_lib_1_1_zero_coupon_inflation_swap.html){:target="_blank"}
 - library | Referenced against QuantLib's [YearOnYearInflationSwap.fairRate](https://www.quantlib.org/reference/class_quant_lib_1_1_year_on_year_inflation_swap.html){:target="_blank"}
 
@@ -3949,13 +4193,18 @@ the curves.
 
 **Notes:**
 
-- The rates are breakevens of government bonds. Traded inflation swaps are quoted a
-few basis points above them (the inflation swap basis), which reflects the
-liquidity of inflation-linked bonds and the funding of the hedge.
+- The rates are breakevens of government bonds. Traded inflation swaps can be quoted
+above them (the inflation swap basis), which can reflect the liquidity of
+inflation-linked bonds and the funding of the hedge.
 - The breakevens include the inflation risk premium, so they are not a pure forecast
 of inflation.
 - The index of the swaps is observed with the lag of the bonds (three months for TIPS
 and inflation-linked German federal securities).
+- The nominal zero rates are bootstrapped from the government par yield curve (as in
+get_zero_coupon_curve), the real ones from the real par yields of the inflation-linked bonds with their
+coupons (twice a year for TIPS, once for inflation-linked German federal securities), held at the
+shortest quoted real yield before its maturity.
+- Related measures: get_zero_coupon_curve, get_forward_inflation_index.
 
 **As an example:**
 
@@ -3982,11 +4231,13 @@ Which returns:
 ---
 
 ## get_forward_inflation_index
-Calculates the forward US consumer price index (CPI-U, not seasonally adjusted) of every coming month: the price level the inflation swap rates the Treasury and TIPS curves imply, with the monthly seasonality of the CPI.
+Calculate the forward US consumer price index (CPI-U, not seasonally adjusted) of every coming month: the price level the inflation swap rates the Treasury and TIPS curves imply, with the monthly seasonality of the CPI.
 
-The zero-coupon inflation swap rates fix the growth of the index over whole years (see `get_inflation_swap_rate`). Between them, prices rise faster in some months than in others, so each month's forward index is moved by its seasonal factor relative to that of the base month (Belgrade, Benhamou and Koehler, 2004; Kerkhof, 2005). The seasonal factors are estimated from the CPI history: the average log change of each calendar month above the average of all months, accumulated over the year and scaled so that the twelve factors multiply to 1.
+The forward inflation index is the price level the market expects for each coming month. For the US consumer price index (CPI-U, not seasonally adjusted) it follows from the inflation swap rates the Treasury and TIPS curves imply, which fix the growth of the index over whole years.
 
-The formula is as follows:
+Within a year, prices rise faster in some months than in others, so each month's forward index is moved by its seasonal factor relative to that of the base month (Belgrade, Benhamou and Koehler, 2004; Kerkhof, 2005). The seasonal factors are estimated from the CPI history: the average log change of each calendar month above the average of all months, accumulated over the year and scaled so that the twelve factors multiply to 1.
+
+The formula for the forward inflation index is as follows:
 
 $$
 I(m) = \frac{I(0) \cdot \left(1 + K\left(\frac{m}{12}\right)\right)^{m/12} \cdot S_{M}}{S_{B}}
@@ -4008,12 +4259,14 @@ $$
 S_{k} = \exp\left(C_{k} - \frac{\sum_{j=1}^{12} C_{j}}{12}\right)
 $$
 
-where $$\text{Mean}_{k}$$ is the mean over the months of calendar month k, so the twelve $$S_{k}$$ multiply to 1, $$S_{M}$$ is the seasonal factor of the calendar month of m, $$S_{B}$$ that of the base month, I(0) is the CPI of the base month, m the months after it, K the annually compounded zero-coupon inflation swap rate (interpolated linearly between whole years), n and r the annually compounded nominal and real zero rates of the Treasury and TIPS curves and S the seasonal factors (all 1 without seasonality). The base month is the third month before the date's month, the CPI the reference CPI of TIPS starts from on the first of the month (31 CFR 356), so the breakevens price the inflation from it on.
+Where I(0) is the CPI of the base month, m the months after it, K the annually compounded zero-coupon inflation swap rate (interpolated linearly between whole years), n and r the annually compounded nominal and real zero rates of the Treasury and TIPS curves, $$\text{Mean}_{k}$$ the mean over the months of calendar month k and S the seasonal factors (all 1 without seasonality), with $$S_{M}$$ that of the calendar month of m and $$S_{B}$$ that of the base month.
 
 **Also known as:** forward CPI, CPI fixing curve, inflation index curve, seasonal adjustment of inflation swaps.
 
 **References:**
 
+- paper | Belgrade, N., Benhamou, E. and Koehler, E. (2004). "A Market Model for Inflation." SSRN working paper 576081.
+- paper | Kerkhof, J. (2005). "Inflation Derivatives Explained." Lehman Brothers Fixed Income Quantitative Research, section on seasonality.
 - library | Referenced against QuantLib's [ZeroInflationIndex](https://www.quantlib.org/reference/class_quant_lib_1_1_zero_inflation_index.html){:target="_blank"}
 - library | Referenced against QuantLib's [MultiplicativePriceSeasonality](https://www.quantlib.org/reference/class_quant_lib_1_1_multiplicative_price_seasonality.html){:target="_blank"}
 
@@ -4052,6 +4305,9 @@ horizon (annually compounded).
 - Without a FRED API key the seasonality is estimated on the CPI the BLS returns
 (about three years before the base month), which is logged.
 - The swap rates are breakevens of government bonds, see `get_inflation_swap_rate`.
+- The base month is the third month before the date's month, the CPI the reference CPI of TIPS starts
+from on the first of the month (31 CFR 356), so the breakevens price the inflation from it on.
+- Related measures: get_inflation_swap_rate.
 
 **As an example:**
 
@@ -4083,9 +4339,13 @@ Which returns:
 ---
 
 ## get_loan_payment
-Calculates the monthly payment of a new 30-year fixed-rate mortgage at every weekly US mortgage rate: what the same loan costs a buyer at each date, with the total interest over its life, the interest in its first payment and how the payment compares with the one at the start date. By default the loan is 400,000 US dollars, so the payment of the same house at the same price can be followed through the rate cycle (1,611.86 a month at the 2.65% of January 2021, 2,709.74 at 7.18%, 68.1% more).
+Calculate the monthly payment of a new 30-year fixed-rate mortgage at every weekly US mortgage rate: what the same loan costs a buyer at each date, with the total interest over its life, the interest in its first payment and how the payment compares with the one at the start date.
 
-The loan is an annuity, repaid in equal payments. The formula is as follows:
+The loan payment is the monthly payment of a fixed-rate mortgage, an annuity: it is repaid in equal payments that cover the interest on the balance and repay part of the loan. The payment depends on the mortgage rate, so the same house at the same price costs a buyer more each month when rates rise. Following the payment of a new 30-year mortgage through the weekly US mortgage rates shows this through the rate cycle, with the total interest over the life of the loan, the interest in the first payment and how the payment compares with the one at the start date. A 400,000 US dollar loan costs 1,611.86 a month at the 2.65% of January 2021 and 2,709.74 at 7.18%, 68.1% more.
+
+The mortgage rates are the weekly averages of the 30-year fixed rate in Freddie Mac's Primary Mortgage Market Survey. US mortgage rates are quoted as a nominal annual rate compounded monthly, so the rate per payment is the annual rate divided by twelve (7.18% is 0.5983% a month).
+
+The formula for the loan payment is as follows:
 
 $$
 \text{Payment} = \frac{L \cdot r}{1 - (1 + r)^{-n}} \quad \text{if } r \neq 0
@@ -4125,8 +4385,6 @@ $$
 n = \text{years} \cdot \text{payments per year},\;\; \text{the number of payments}
 $$
 
-US mortgage rates are quoted as a nominal annual rate compounded monthly, so the rate per payment is the annual rate divided by twelve (7.18% is 0.5983% a month). The rate is the weekly average 30-year fixed rate of Freddie Mac's Primary Mortgage Market Survey (the rate of `Economics.get_mortgage_rate_30_year`), from FRED when a FRED API key is set and from Freddie Mac otherwise. For a rate of your own, use `loan_model.get_loan_payment`, which takes a number or a series of rates.
-
 **Also known as:** mortgage payment, monthly payment, annuity payment, mortgage calculator, loan calculator, cost of a mortgage.
 
 **References:**
@@ -4156,6 +4414,13 @@ principal, and the Change of the Payment since the first date (a decimal), as th
 Change of `get_affordable_loan`. The change between two other dates follows from
 narrowing start_date to the first of them.
 
+**Notes:**
+
+- The rate is that of Economics.get_mortgage_rate_30_year, from FRED when a FRED API key is set and from
+Freddie Mac otherwise.
+- For a rate of your own, use loan_model.get_loan_payment, which takes a number or a series of rates.
+- Related measures: get_affordable_loan, get_amortization_schedule.
+
 **As an example:**
 
 ```python
@@ -4176,9 +4441,13 @@ Which returns:
 ---
 
 ## get_affordable_loan
-Calculates the loan a fixed monthly payment carries at every weekly US mortgage rate: the 30-year fixed-rate mortgage the payment repays, and how that loan compares with the one it carried at the start date. By default the payment is the one a 400,000 US dollar loan had at the first rate of the range, so the answer is how much house the same monthly budget buys as rates move (the 1,611.86 a month of a 400,000 loan at 2.65% carries 237,935 at 7.18%).
+Calculate the loan a fixed monthly payment carries at every weekly US mortgage rate: the 30-year fixed-rate mortgage the payment repays, and how that loan compares with the one it carried at the start date.
 
-The loan is an annuity, repaid in equal payments. The formula is as follows:
+The affordable loan is the amount a fixed monthly payment can repay. A fixed-rate mortgage is an annuity, repaid in equal payments, so the same monthly budget repays a smaller loan when rates rise: it measures how much house a buyer can afford as rates move. The 1,611.86 a month of a 400,000 US dollar loan at 2.65% carries 237,935 at 7.18%.
+
+The mortgage rates are the weekly averages of the 30-year fixed rate in Freddie Mac's Primary Mortgage Market Survey. US mortgage rates are quoted as a nominal annual rate compounded monthly, so the rate per payment is the annual rate divided by twelve.
+
+The formula for the affordable loan is as follows:
 
 $$
 \text{Affordable Loan} = \frac{P \cdot \left(1 - (1 + r)^{-n}\right)}{r} \quad \text{if } r \neq 0
@@ -4210,8 +4479,6 @@ $$
 n = \text{years} \cdot \text{payments per year},\;\; \text{the number of payments}
 $$
 
-US mortgage rates are quoted as a nominal annual rate compounded monthly, so the rate per payment is the annual rate divided by twelve. The rate is the weekly average 30-year fixed rate of Freddie Mac's Primary Mortgage Market Survey, from FRED when a FRED API key is set and from Freddie Mac otherwise. For a rate of your own, use `loan_model.get_affordable_loan`.
-
 **Also known as:** affordability, how much can I borrow, mortgage affordability, borrowing capacity, loan amount from payment.
 
 **References:**
@@ -4241,6 +4508,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: Per survey date the Rate (a decimal), the Payment, the Affordable Loan
 and its Change since the first date (a decimal).
 
+**Notes:**
+
+- By default the payment is the one a 400,000 US dollar loan had at the first rate of the range.
+- The rate comes from FRED when a FRED API key is set and from Freddie Mac otherwise.
+- For a rate of your own, use loan_model.get_affordable_loan.
+- Related measures: get_loan_payment.
+
 **As an example:**
 
 ```python
@@ -4261,9 +4535,13 @@ Which returns:
 ---
 
 ## get_amortization_schedule
-Calculates the amortization schedule of a new 30-year fixed-rate mortgage at the US mortgage rate of a date: per monthly payment the part that is interest, the part that repays the loan and the balance left. Early payments are mostly interest, the more so the higher the rate: the first payment of a 400,000 US dollar loan at 7.18% is 2,393.33 of interest and 316.41 of repayment.
+Calculate the amortization schedule of a new 30-year fixed-rate mortgage at the US mortgage rate of a date: per monthly payment the part that is interest, the part that repays the loan and the balance left.
 
-The formula is as follows:
+An amortization schedule splits each payment of a loan into the part that is interest and the part that repays the loan, with the balance left after it. Early payments are mostly interest, the more so the higher the rate: the first payment of a 400,000 US dollar loan at 7.18% is 2,393.33 of interest and 316.41 of repayment.
+
+The mortgage rate is the weekly average 30-year fixed rate of Freddie Mac's Primary Mortgage Market Survey on the date (the last survey on or before it). US mortgage rates are quoted as a nominal annual rate compounded monthly.
+
+The formula for the amortization schedule is as follows:
 
 $$
 \text{Interest}(k) = \text{Balance}(k - 1) \cdot r
@@ -4281,7 +4559,7 @@ $$
 \text{Balance}(0) = L
 $$
 
-Where L is the principal, r = Rate / payments per year the rate per payment and Payment the annuity payment of `get_loan_payment`. US mortgage rates are quoted as a nominal annual rate compounded monthly. The rate is the weekly average 30-year fixed rate of Freddie Mac's Primary Mortgage Market Survey on the date (the last survey on or before it), from FRED when a FRED API key is set and from Freddie Mac otherwise. For a rate of your own, use `loan_model.get_amortization_schedule`.
+Where L is the principal, r = Rate / payments per year the rate per payment and Payment the annuity payment of the loan.
 
 **Also known as:** amortization table, mortgage schedule, repayment schedule, interest and principal per payment, remaining balance.
 
@@ -4311,6 +4589,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: Per payment number (1 to years * payments per year) the Rate (a
 decimal), the Payment, the Interest, the Principal repaid and the Balance after it.
 
+**Notes:**
+
+- The payment is that of get_loan_payment.
+- The rate comes from FRED when a FRED API key is set and from Freddie Mac otherwise.
+- For a rate of your own, use loan_model.get_amortization_schedule.
+
 **As an example:**
 
 ```python
@@ -4335,11 +4619,11 @@ Which returns:
 ---
 
 ## get_treasury_auctions
-Retrieves the results of the US Treasury auctions held between the start and end date: every bill, note, bond, TIPS and floating rate note the Treasury sold, with the yield it sold at, how many times the offering was bid (the bid-to-cover ratio) and who bought it. Auction results are the most direct read of the demand for US government debt: a lower bid-to-cover ratio or a smaller share for indirect bidders (which include foreign central banks) at a large auction is a sign of weak demand.
+Retrieve the results of the US Treasury auctions held between the start and end date: every bill, note, bond, TIPS and floating rate note the Treasury sold, with the yield it sold at, how many times the offering was bid (the bid-to-cover ratio) and who bought it.
 
-The data comes from the Treasury's Fiscal Data API, from 1979 on. The Yield is the high yield of notes and bonds and the investment rate (the bond equivalent yield) of bills; the High Discount Rate is the discount rate bills are quoted at. The Bid-to-Cover Ratio is the Treasury's, which leaves out the Federal Reserve's (SOMA) bids, while the Total Tendered and Total Accepted include them, so their ratio is lower when the Federal Reserve rolls over maturing holdings. The bidder shares are each class's part of the competitive awards: primary dealers (who must bid at every auction), direct bidders (buying for their own account) and indirect bidders (bidding through a dealer, such as foreign and international monetary authorities and investment funds). Auctions that are announced but not yet held, and older auctions for which the Treasury did not publish a breakdown, show NaN for the missing results.
+Treasury auction results record every bill, note, bond, TIPS and floating rate note the US Treasury sold: the yield it sold at, how many times the offering was bid (the bid-to-cover ratio) and who bought it. The U.S. Department of the Treasury publishes them through its Fiscal Data API, from 1979 on. Auction results show the demand for US government debt at issuance: a lower bid-to-cover ratio means fewer bids for every dollar offered, and the share for indirect bidders (which include foreign central banks) shows who bought.
 
-**See definition:** [https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/){:target="_blank"}
+The yield of notes and bonds is the high yield of the auction, a bond-equivalent yield compounded twice a year, and that of bills the investment rate (the bond equivalent yield); the high discount rate is the discount rate bills are quoted at. The bidder shares are each class's part of the competitive awards: primary dealers (who must bid at every auction), direct bidders (buying for their own account) and indirect bidders (bidding through a dealer, such as foreign and international monetary authorities and investment funds).
 
 **Also known as:** Treasury auction results, bid-to-cover ratio, auction demand, indirect bidders, Treasury issuance.
 
@@ -4367,6 +4651,16 @@ pd.DataFrame: One row per auction, indexed by the auction date, with the securit
 its dates, the Coupon Rate, Yield and High Discount Rate as decimals, the
 Bid-to-Cover Ratio, the amounts in dollars and the bidder shares as decimals.
 
+**Notes:**
+
+- The Yield is the high yield of notes and bonds and the investment rate of bills; the High Discount Rate is
+the discount rate bills are quoted at.
+- The Bid-to-Cover Ratio is the Treasury's, which leaves out the Federal Reserve's (SOMA) bids, while the Total
+Tendered and Total Accepted include them, so their ratio is lower when the Federal Reserve rolls over
+maturing holdings.
+- Auctions that are announced but not yet held, and older auctions for which the Treasury did not publish a
+breakdown, show NaN for the missing results.
+
 **As an example:**
 
 ```python
@@ -4392,11 +4686,11 @@ Which returns:
 ---
 
 ## get_bond_universe
-Retrieves thousands of individual US dollar bonds with their price, yield to maturity, modified duration and spread over Treasuries, read from the holdings of bond ETFs.
+Retrieve thousands of individual US dollar bonds with their price, yield to maturity, modified duration and spread over Treasuries, read from the holdings of bond ETFs.
 
-Individual bond prices are not published for free, but bond ETFs publish their holdings every day: each bond's coupon and maturity (in its name), its par amount and its market value, from which the price follows. By default this reads the iShares iBoxx $ Investment Grade Corporate Bond ETF (LQD), the iShares 0-5 Year Investment Grade Corporate Bond ETF (IGSB) and the iShares Broad USD High Yield Corporate Bond ETF (USHY): together about 8,000 investment grade and high yield corporate bonds. A bond held by several funds is listed once, with the funds that hold it, at the median of their prices on the latest Price Date among them.
+The bond universe is a set of thousands of individual US dollar corporate bonds with their price, yield to maturity, modified duration and spread over Treasuries. Individual bond prices are not published for free, but bond ETFs publish their holdings every day: each bond's coupon and maturity (in its name), its par amount and its market value, from which the price follows. FinancialModelingPrep provides these holdings, and the U.S. Department of the Treasury the par yield curve the spreads are taken over.
 
-The formula is as follows:
+The formula for the bond statistics is as follows:
 
 $$
 \text{Price} = \frac{\text{Market Value}}{\text{Par Amount}} \cdot 100
@@ -4414,9 +4708,9 @@ $$
 \text{G Spread} = y - \text{Treasury Par Yield}(T)
 $$
 
-The price is a clean price per 100 of par. The second line is solved for the yield to maturity y (see `get_yield_to_maturity`), with $$C = 100 \cdot \text{Coupon} / 2$$ the half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years; the Macaulay Duration is that of `get_duration`, and the G Spread (G-Spread) is taken over the Treasury par yield at the bond's maturity T on the bond's Price Date.
+Where the price is a clean price per 100 of par, the second line is solved for the yield to maturity y, $$C = 100 \cdot \text{Coupon} / 2$$ is the half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years. The G Spread (G-Spread) is taken over the Treasury par yield at the bond's maturity T on the bond's Price Date.
 
-Coupons are semi-annual, the US convention for corporate bonds, and the yield is a nominal annual rate compounded twice a year (bond-equivalent), like the Treasury par yields it is compared with. The coupon periods fall on the bond's actual coupon dates, counted back from maturity (on the last day of the month for a bond maturing on a month's last day), and the time in the current period is counted on the 30/360 Bond Basis, the day count of US corporate bonds: 30 days to a month and 180 days to a coupon period. The Treasury par yield at a maturity is interpolated linearly between the maturities of the US Treasury par yield curve on the price date (held at the 1-month and 30-year yield beyond them).
+Coupons are semi-annual, the US convention for corporate bonds, and the yield is a nominal annual rate compounded twice a year (bond-equivalent), like the Treasury par yields it is compared with. The coupon periods fall on the bond's actual coupon dates, counted back from maturity (on the last day of the month for a bond maturing on a month's last day), and the time in the current period is counted on the 30/360 Bond Basis, the day count of US corporate bonds: 30 days to a month and 180 days to a coupon period.
 
 **Also known as:** corporate bond prices, bond yields, bond screener, credit spreads per bond, G-spread.
 
@@ -4476,8 +4770,8 @@ the funds of Vanguard, Schwab and Invesco, whose valuation dates also differ fro
 the date of the feed (the Vanguard holdings are those of the last month end), so
 their bonds are left out, with a warning.
 - The yield is to maturity. A callable bond that trades above its call price
-yields less to its call date (the yield to worst), which is common among high
-yield bonds; call schedules are not in the holdings.
+yields less to its call date (the yield to worst); call schedules are not in the
+holdings.
 - The fund prints the coupon to two decimals (2.125% shows as 2.13%), which moves the
 yield by well under a basis point a year of maturity.
 - Left out, with a count in the log: lines that are not fixed-coupon bonds (cash,
@@ -4489,6 +4783,14 @@ fixed-to-floating note the fund does not mark as such is kept, and its yield
 assumes the fixed coupon to maturity.
 - Requires a FinancialModelingPrep API key for the holdings; the Treasury curve needs
 none.
+- By default the holdings are those of the iShares iBoxx $ Investment Grade Corporate Bond ETF (LQD), the
+iShares 0-5 Year Investment Grade Corporate Bond ETF (IGSB) and the iShares Broad USD High Yield Corporate
+Bond ETF (USHY): together about 8,000 investment grade and high yield corporate bonds.
+- A bond held by several funds is listed once, with the funds that hold it, at the median of their prices on
+the latest Price Date among them.
+- The yield is solved as in get_yield_to_maturity and the Macaulay Duration is that of get_duration.
+- The Treasury par yield at a maturity is interpolated linearly between the maturities of the US Treasury par
+yield curve on the price date (held at the 1-month and 30-year yield beyond them).
 
 **As an example:**
 
@@ -4515,15 +4817,17 @@ Which returns:
 ---
 
 ## get_issuer_spreads
-Compares the credit spreads of bond issuers at the same maturities: the G-Spread (yield to maturity minus the Treasury par yield) of each issuer at, for example, 2, 5 and 10 years, interpolated between the issuer's own bonds from `get_bond_universe`. Picking one bond per issuer by hand compares bonds of different maturities, and spreads rise with maturity; at the same maturity the difference is the credit.
+Compare the credit spreads of bond issuers at the same maturities: the G-Spread (yield to maturity minus the Treasury par yield) of each issuer at, for example, 2, 5 and 10 years, interpolated between the issuer's own bonds.
 
-The formula is as follows:
+Issuer spreads compare the credit of bond issuers at the same maturities: the G-Spread (yield to maturity minus the Treasury par yield) of each issuer at, for example, 2, 5 and 10 years, interpolated between the issuer's own bonds. Picking one bond per issuer by hand compares bonds of different maturities, and spreads differ by maturity; at the same maturity the difference is the credit.
+
+The formula for the issuer spread is as follows:
 
 $$
 \text{Spread}(T) = s(a) + \frac{(s(b) - s(a)) \cdot (T - a)}{b - a}
 $$
 
-for each issuer, where a and b are the years to maturity of the issuer's bonds closest below and above T and s their G-Spreads (see `get_bond_universe`). Bonds of the same maturity count with their average spread, and a maturity outside the range of the issuer's bonds has no spread, as a spread curve is not extrapolated.
+Where, for each issuer, a and b are the years to maturity of the issuer's bonds closest below and above T and s their G-Spreads. The spreads are differences of bond-equivalent yields, compounded twice a year. A maturity outside the range of the issuer's bonds has no spread, as a spread curve is not extrapolated.
 
 **Also known as:** issuer spread curve, credit curve, spread at a maturity, interpolated G-spread, credit spread comparison.
 
@@ -4565,6 +4869,8 @@ parent.
 prices of the previous business day. A callable bond priced above its call price
 has a lower yield to worst.
 - Requires a FinancialModelingPrep API key for the holdings.
+- The bonds and their G-Spreads are those of get_bond_universe. Bonds of the same maturity count with their
+average spread.
 
 **As an example:**
 
@@ -4587,11 +4893,11 @@ Which returns:
 ---
 
 ## get_treasury_securities
-Retrieves every marketable US Treasury (bills, notes, bonds, TIPS and floating rate notes) with its price, yield to maturity and modified duration on a day, without an API key: what each Treasury trades at and yields.
+Retrieve every marketable US Treasury (bills, notes, bonds, TIPS and floating rate notes) with its price, yield to maturity and modified duration on a day, without an API key: what each Treasury trades at and yields.
 
-Where the Treasury par yield curve gives one yield per constant maturity, this lists the roughly 460 securities themselves, from the Bureau of the Fiscal Service's daily FedInvest prices: the prices the Treasury values its own accounts at. That shows where individual issues trade off the curve (old and new issues of the same maturity, the cheapest notes to deliver into futures) and gives the yield of any maturity date.
+The marketable US Treasuries are the bills, notes, bonds, TIPS and floating rate notes the US government has issued, roughly 460 securities. The Bureau of the Fiscal Service publishes their prices every day in FedInvest: the prices the Treasury values its own accounts at. Where the Treasury par yield curve gives one yield per constant maturity, the securities themselves show where individual issues trade off the curve (old and new issues of the same maturity, the cheapest notes to deliver into futures) and give the yield of any maturity date.
 
-The formula is as follows:
+The formula for the yields and durations is as follows:
 
 $$
 \text{Price} + \text{Accrued Interest} = \sum_{i=1}^{n} \frac{C}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{i}}} + \frac{100}{\left(1 + \frac{y}{2}\right)^{2 \cdot t_{n}}}
@@ -4609,11 +4915,11 @@ $$
 \text{FRN Yield} = \text{Index Rate} + \text{Discount Margin}
 $$
 
-For notes and bonds the first line is solved for the yield to maturity y (see `get_yield_to_maturity`), with $$C = 100 \cdot \text{Coupon} / 2$$ the half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years. For bills the discount yield is restated as the bond-equivalent yield (see `get_bond_equivalent_yield`). The Macaulay Duration is that of `get_duration`. For floating rate notes the yield to maturity is the FRN Yield and the modified duration the index duration (see `get_treasury_floating_rate_notes`).
+Where, for notes and bonds, the first line is solved for the yield to maturity y, with $$C = 100 \cdot \text{Coupon} / 2$$ the half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years. For bills the discount yield is restated as the bond-equivalent yield. For floating rate notes the yield to maturity is the FRN Yield and the modified duration the index duration.
 
-Coupons are semi-annual and fall on the actual coupon dates, counted back from maturity (on the last day of the month for a note maturing on a month's last day, such as 30 April); the time in the current period is counted in actual days (actual/actual, the Treasury convention). Yields are nominal annual rates compounded twice a year (bond-equivalent), as the Treasury quotes them. For TIPS the price is per 100 of inflation-adjusted principal, so the yield is the real yield (see `get_treasury_inflation_protected_securities` for the index ratio and breakeven). Floating rate notes accrue at the 13-week bill rate plus a spread, which resets every week: their yield is the index rate plus the discount margin, simple interest on actual/360 compounded at each quarterly payment, the rate at which the Treasury's pricing formula gives the price, and their duration that to the index rate, which their coupons follow, so it is close to zero. The Coupon of a floating rate note is the rate it accrues at, as FedInvest lists it.
+Coupons are semi-annual and fall on the actual coupon dates, counted back from maturity (on the last day of the month for a note maturing on a month's last day, such as 30 April); the time in the current period is counted in actual days (actual/actual, the Treasury convention). Yields are nominal annual rates compounded twice a year (bond-equivalent), as the Treasury quotes them. For TIPS the price is per 100 of inflation-adjusted principal, so the yield is the real yield.
 
-**See definition:** [https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate](https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate){:target="_blank"}
+Floating rate notes accrue at the 13-week bill rate plus a spread, which resets every week: their yield is the index rate plus the discount margin, simple interest on actual/360 compounded at each quarterly payment, the rate at which the Treasury's pricing formula gives the price, and their duration that to the index rate, which their coupons follow, so it is close to zero. The Coupon of a floating rate note is the rate it accrues at, as FedInvest lists it.
 
 **Also known as:** Treasury bond prices, Treasury yields per security, CUSIP yields, off-the-run Treasuries, FedInvest prices.
 
@@ -4658,6 +4964,10 @@ Modified Duration (years) and Price Date, sorted by maturity.
 - The price is the end-of-day price. It is published the next business day, so the
 latest day uses the bid (FedInvest's Sell price) until then.
 - One request per day; a day with end-of-day prices is cached for good.
+- The yield is solved as in get_yield_to_maturity, the bill yield as in get_bond_equivalent_yield and the
+Macaulay Duration is that of get_duration.
+- The floating rate notes are priced as in get_treasury_floating_rate_notes; for TIPS, see
+get_treasury_inflation_protected_securities for the index ratio and breakeven.
 
 **As an example:**
 
@@ -4687,9 +4997,9 @@ Which returns:
 ---
 
 ## get_fitted_bond_curve
-Fits the US Treasury zero-coupon curve to the prices of every Treasury note and bond on a day, from the Treasury's FedInvest prices: the term structure the bonds themselves imply, with each bond's residual showing whether it is rich (priced above the curve) or cheap (below it), the relative value view of a bond desk.
+Fit the US Treasury zero-coupon curve to the prices of every Treasury note and bond on a day, from the Treasury's FedInvest prices: the term structure the bonds themselves imply, with each bond's residual showing whether it is rich (priced above the curve) or cheap (below it).
 
-A constant maturity curve is quoted at a dozen maturities. Fitting the curve to the roughly 330 Treasury notes and bonds themselves gives the term structure that what trades implies, at every maturity, and measures each bond against it: a bond priced above the curve is rich, one priced below it cheap, the basis of relative value trading. The curve is a discount function d(t), the value today of 1 paid t years from now, and the methods differ in the shape they give it, from a parametric curve with a handful of parameters to a spline that follows the prices more closely.
+The fitted bond curve is the term structure that the roughly 330 Treasury notes and bonds themselves imply, at every maturity, where a constant maturity curve is quoted at a dozen maturities. Fitting the curve to the bonds also measures each bond against it: a bond priced above the curve is rich, one priced below it cheap. The curve is a discount function d(t), the value today of 1 paid t years from now, and the methods differ in the shape they give it, from a parametric curve with a handful of parameters to a spline that follows the prices more closely.
 
 The fit is the same for every discount function. Each bond's price on the curve is its coupons and principal discounted with it:
 
@@ -4759,7 +5069,7 @@ $$
 d_{t} = \exp\left(-y_{t} \cdot t\right)
 $$
 
-Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the shortest rate is $$\beta_{0} + \beta_{1}$$, and $$\beta_{2}$$ the curvature, a hump that peaks at about 1.8 times $$\tau_{1}$$ years. It is the stiffest of the curves: its parameters are well identified and stable from day to day, but a single hump can miss the shape of the long end, which then shows up as a pattern in the residuals of the long bonds.
+Where $$\beta_{0}$$ is the level, the zero rate at an infinite maturity, $$\beta_{1}$$ the slope, so that the shortest rate is $$\beta_{0} + \beta_{1}$$, and $$\beta_{2}$$ the curvature, a hump that peaks at about 1.8 times $$\tau_{1}$$ years. It is the stiffest of the curves, with the fewest parameters, but a single hump can miss the shape of the long end, which then shows up as a pattern in the residuals of the long bonds.
 
 The Vasicek-Fong Exponential Spline writes the discount function as a sum of exponentials. Vasicek and Fong (1982) observed that a discount function decays roughly exponentially with maturity, so polynomial splines in time fit it poorly and give forward rates that swing at the long end; they fitted splines in an exponential transform of maturity instead, which keeps the forward rates stable.
 
@@ -4878,11 +5188,11 @@ Which returns:
 ---
 
 ## get_treasury_floating_rate_notes
-Calculates the discount margin, yield and durations of every US Treasury floating rate note (FRN) from its FedInvest price: what each note pays over its index and how its price responds to the index and the margin, with the Treasury's own pricing formula (31 CFR 356, Appendix B, IV).
+Calculate the discount margin, yield and durations of every US Treasury floating rate note (FRN) from its FedInvest price: what each note pays over its index and how its price responds to the index and the margin, with the Treasury's own pricing formula (31 CFR 356, Appendix B, IV).
 
-A Treasury FRN pays, each quarter, the interest accrued day by day at the index rate (the high rate of the latest 13-week bill auction, as a money market yield) plus a fixed spread set at its first auction. Its price is close to par, and how far it is from par is read as the discount margin: the margin over the index rate at which the projected interest and principal are worth the price plus accrued interest. A note trading below par has a discount margin above its spread.
+A Treasury floating rate note (FRN) pays, each quarter, the interest accrued day by day at the index rate (the high rate of the latest 13-week bill auction, as a money market yield) plus a fixed spread set at its first auction. Its price is close to par, and how far it is from par is read as the discount margin: the margin over the index rate at which the projected interest and principal are worth the price plus accrued interest. A note trading below par has a discount margin above its spread. The prices are the Treasury's FedInvest prices, and the pricing follows the Treasury's own formula (31 CFR 356, Appendix B, IV).
 
-The formula is as follows:
+The formula for the discount margin and durations is as follows:
 
 $$
 \text{Index Rate} = \frac{d}{1 - \frac{d \cdot t}{360}}
@@ -4912,16 +5222,15 @@ $$
 \text{Spread Duration} = \frac{P(m - 0.0001) - P(m + 0.0001)}{2 \cdot P \cdot 0.0001}
 $$
 
-where d is the high rate of the 13-week bill auction of t days (see `frn_model.get_index_rate`), the accrued interest sums over the days since the last interest payment, each at the index rate $$r_{j}$$ of its day, the accrued interest is added to the first payment $$A_{1}$$ and 100 to the last, the discount margin m is the margin that solves the price line, and the yield is simple interest on actual/360, compounded at each payment. Here s is the spread, r the index rate that applies to the price date (held for every later day), $$T_{i}$$ the quarterly interest payment dates and P the price plus accrued interest. Each day accrues at the index rate of the most recent 13-week bill auction held before it, except that an auction held in the two business days before an issue or interest payment date applies from the day after that date (the lockout, which 31 CFR 356 applies only to those dates, so not to a price date between them). The coupons follow the index, so the index duration is close to zero, while the spread duration, the price change for a change in the discount margin, is about the time to maturity.
+Where d is the high rate of the 13-week bill auction of t days, s the spread, r the index rate that applies to the price date (held for every later day), $$T_{i}$$ the quarterly interest payment dates and P the price plus accrued interest. The accrued interest sums over the days since the last interest payment, each at the index rate $$r_{j}$$ of its day, and is added to the first payment $$A_{1}$$, with 100 added to the last. The discount margin m is the margin that solves the price line, and the yield is simple interest on actual/360, compounded at each payment.
 
-The pricing reproduces the Treasury's: the reopening of 91282CRD5 on 25 September 2026 at a discount margin of 0.040% prices at 100.015499 with accrued interest of 0.603670, as announced.
-
-**See definition:** [https://www.ecfr.gov/current/title-31/part-356/appendix-Appendix%20B%20to%20Part%20356](https://www.ecfr.gov/current/title-31/part-356/appendix-Appendix%20B%20to%20Part%20356){:target="_blank"}
+The coupons follow the index, so the index duration is close to zero, while the spread duration, the price change for a change in the discount margin, is about the time to maturity.
 
 **Also known as:** FRN discount margin, floating rate note yield, Treasury FRN spread, spread duration, credit duration, quoted margin.
 
 **References:**
 
+- paper | [Electronic Code of Federal Regulations, 31 CFR 356, Appendix B](https://www.ecfr.gov/current/title-31/part-356/appendix-Appendix%20B%20to%20Part%20356){:target="_blank"}
 - library | Referenced against FinancePy's [BondFRN.dirty_price_from_dm](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/bonds/bond_frn.py#L107){:target="_blank"}
 - library | Referenced against FinancePy's [BondFRN.modified_credit_duration](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/bonds/bond_frn.py#L283){:target="_blank"}
 - library | Shares similar logic as FinancePy's [BondFRN.discount_margin](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/bonds/bond_frn.py#L375){:target="_blank"}
@@ -4956,6 +5265,12 @@ Yield (decimals), the Index Duration and Spread Duration (years) and the Price D
 - The spreads and the 13-week bill rates come from TreasuryDirect's auction data. The
 business days of the lockout are weekdays, without the holidays.
 - The Treasury pays a minimum daily interest of zero; the formula keeps that floor.
+- The index rate is that of frn_model.get_index_rate.
+- Each day accrues at the index rate of the most recent 13-week bill auction held before it, except that an
+auction held in the two business days before an issue or interest payment date applies from the day after
+that date (the lockout, which 31 CFR 356 applies only to those dates, so not to a price date between them).
+- The pricing reproduces the Treasury's: the reopening of 91282CRD5 on 25 September 2026 at a discount margin
+of 0.040% prices at 100.015499 with accrued interest of 0.603670, as announced.
 
 **As an example:**
 
@@ -4985,11 +5300,11 @@ Which returns:
 ---
 
 ## get_treasury_inflation_protected_securities
-Calculates the index ratio, inflation-adjusted price and breakeven inflation rate of every US Treasury Inflation-Protected Security (TIPS) from its FedInvest price: how much inflation has lifted each security's principal and what inflation its price implies.
+Calculate the index ratio, inflation-adjusted price and breakeven inflation rate of every US Treasury Inflation-Protected Security (TIPS) from its FedInvest price: how much inflation has lifted each security's principal and what inflation its price implies.
 
-TIPS pay a fixed real coupon on a principal that grows with the Consumer Price Index (CPI-U, not seasonally adjusted). They are quoted per 100 of inflation-adjusted principal, a real price whose yield is a real yield; what a buyer pays per 100 of par is that price times the index ratio, the inflation accrued since the security's dated date. The nominal Treasury yield of the same maturity less the real yield is the inflation rate at which the two earn the same: the breakeven inflation rate of the security.
+Treasury Inflation-Protected Securities (TIPS) pay a fixed real coupon on a principal that grows with the Consumer Price Index (CPI-U, not seasonally adjusted). They are quoted per 100 of inflation-adjusted principal, a real price whose yield is a real yield; what a buyer pays per 100 of par is that price times the index ratio, the inflation accrued since the security's dated date. The nominal Treasury yield of the same maturity less the real yield is the inflation rate at which the two earn the same: the breakeven inflation rate of the security. The prices are the Treasury's FedInvest prices.
 
-The formula is as follows:
+The formula for the index ratio, adjusted price and breakeven is as follows:
 
 $$
 \text{Ref CPI}(\text{Date}) = \text{CPI}_{M-3} + \frac{t - 1}{D} \cdot (\text{CPI}_{M-2} - \text{CPI}_{M-3})
@@ -5015,16 +5330,15 @@ $$
 \text{Breakeven Inflation Rate} = \text{Nominal Yield} - \text{Real Yield}
 $$
 
-where the date is day t of month M with D days, the fifth line is solved for the Real Yield y with C the real half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years (see `get_yield_to_maturity`), the reference CPI and the index ratio are truncated to six decimal places and rounded to five (31 CFR 356, Appendix B, I.B), the reference CPI of the dated date is the one TreasuryDirect publishes with the security, and the Nominal Yield is the Treasury par yield (bond-equivalent, compounded semi-annually) at the security's maturity on the price date, interpolated linearly between the curve's maturities. Yields are compounded semi-annually; the time in the current coupon period is counted in actual days (actual/actual). A month the BLS did not report the CPI for (October 2025) takes the index number the Treasury announced in its place, from the last twelve-month change.
+Where the date is day t of month M with D days, the fifth line is solved for the Real Yield y with C the real half-yearly coupon and $$t_{i}$$ the times of the remaining payments in years, and the Nominal Yield is the Treasury par yield (bond-equivalent, compounded semi-annually) at the security's maturity on the price date, interpolated linearly between the curve's maturities. Yields are compounded semi-annually; the time in the current coupon period is counted in actual days (actual/actual).
 
-QuantLib's CPI interpolation is linear with three months' lag. The Treasury's own figures are reproduced: the reference CPI of 30 November 2026 is 336.87467, the index ratio of 91282CRE3 on that day 1.00870.
-
-**See definition:** [https://www.treasurydirect.gov/marketable-securities/tips/](https://www.treasurydirect.gov/marketable-securities/tips/){:target="_blank"}
+The reference CPI and the index ratio are truncated to six decimal places and rounded to five (31 CFR 356, Appendix B, I.B), and the reference CPI of the dated date is the one TreasuryDirect publishes with the security.
 
 **Also known as:** TIPS index ratio, inflation-adjusted principal, real yield, TIPS breakeven, inflation compensation, reference CPI.
 
 **References:**
 
+- paper | [TreasuryDirect, Treasury Inflation-Protected Securities (TIPS)](https://www.treasurydirect.gov/marketable-securities/tips/){:target="_blank"}
 - library | Referenced against QuantLib's [CPI.laggedFixing](https://github.com/lballabio/QuantLib/blob/v1.44/ql/indexes/inflationindex.hpp#L39){:target="_blank"}
 - library | Shares similar logic as QuantLib's [CPIBond](https://www.quantlib.org/reference/class_quant_lib_1_1_c_p_i_bond.html){:target="_blank"}
 - library | Shares similar logic as FinancePy's [InflationBond.inflation_principal](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/inflation/InflationBond.py#L92){:target="_blank"}
@@ -5065,6 +5379,11 @@ ratio is close to or below 1.
 a date before that needs a FRED API key.
 - The breakeven rate compares with the par yield curve, not with a nominal note of the
 same maturity, and leaves out the inflation risk premium and the liquidity of TIPS.
+- The real yield is solved as in get_yield_to_maturity.
+- A month the BLS did not report the CPI for (October 2025) takes the index number the Treasury announced in
+its place, from the last twelve-month change.
+- QuantLib's CPI interpolation is linear with three months' lag. The Treasury's own figures are reproduced:
+the reference CPI of 30 November 2026 is 336.87467, the index ratio of 91282CRE3 on that day 1.00870.
 
 **As an example:**
 
@@ -5091,9 +5410,11 @@ Which returns:
 ---
 
 ## get_treasury_forward_prices
-Calculates the forward price of every US Treasury bill, note and bond: the price for delivery at a later date at which buying the security today with money borrowed in the repo market and selling it forward breaks even (Tuckman and Serrat, 2022, Fixed Income Securities, ch. 13). The difference with today's price is the carry: the coupon income less the cost of financing the position.
+Calculate the forward price of every US Treasury bill, note and bond: the price for delivery at a later date at which buying the security today with money borrowed in the repo market and selling it forward breaks even.
 
-The formula is as follows:
+The forward price of a Treasury is the price for delivery at a later date at which buying the security today with money borrowed in the repo market and selling it forward breaks even (Tuckman and Serrat, 2022, Fixed Income Securities, ch. 13). The difference with today's price is the carry: the coupon income less the cost of financing the position.
+
+The formula for the forward price is as follows:
 
 $$
 \text{Forward Price} = (P + \text{AI}_{0}) \cdot \left(1 + \frac{r \cdot d}{360}\right) - \sum \left(c_{k} \cdot \left(1 + \frac{r \cdot (d - d_{k})}{360}\right)\right) - \text{AI}_{T}
@@ -5103,14 +5424,15 @@ $$
 \text{Carry} = P - \text{Forward Price}
 $$
 
-where the Forward Yield is the yield to maturity, compounded semi-annually, at the forward price on the forward date (see `get_yield_to_maturity`; for a bill its bond-equivalent yield), P is the clean price, $$\text{AI}_{0}$$ and $$\text{AI}_{T}$$ the accrued interest (actual/actual) on the price date and the forward date, r the repo rate (simple interest, actual/360), d the days to the forward date and $$c_{k}$$ the coupons paid $$d_{k}$$ days from the price date, which earn the repo rate until the forward date. A positive carry (coupon income above the repo cost) makes the forward price lower than the price. The implied repo rate of a quoted forward price inverts this formula (see `bond_futures_model.get_implied_repo_rate`).
+Where P is the clean price, $$\text{AI}_{0}$$ and $$\text{AI}_{T}$$ the accrued interest (actual/actual) on the price date and the forward date, r the repo rate (simple interest, actual/360), d the days to the forward date and $$c_{k}$$ the coupons paid $$d_{k}$$ days from the price date, which earn the repo rate until the forward date. The Forward Yield is the yield to maturity, compounded semi-annually, at the forward price on the forward date (for a bill its bond-equivalent yield).
 
-QuantLib's BondForward is equal without a coupon in between and within 0.0001 per 100 with one, as QuantLib discounts the coupon on the repo curve rather than reinvesting it at simple interest.
+A positive carry (coupon income above the repo cost) makes the forward price lower than the price. The implied repo rate of a quoted forward price inverts this formula.
 
 **Also known as:** bond forward price, repo carry, forward drop, cost of carry, forward yield, bond forward.
 
 **References:**
 
+- paper | Tuckman, B. and Serrat, A. (2022). "Fixed Income Securities: Tools for Today's Markets." Wiley, 4th edition.
 - library | Referenced against QuantLib's [BondForward](https://www.quantlib.org/reference/class_quant_lib_1_1_bond_forward.html){:target="_blank"}
 - library | Shares similar logic as rateslib's [FixedRateBond.fwd_from_repo](https://rateslib.com/py/en/3.0.x/api/rateslib.instruments.FixedRateBond.html#rateslib.instruments.FixedRateBond.fwd_from_repo){:target="_blank"}
 
@@ -5152,6 +5474,10 @@ Date and the Price Date.
 - The overnight TGCR stands in for the term repo rate; a security in demand trades
 special, at a lower repo rate, which raises its forward price.
 - TIPS and floating rate notes are left out: their coupons are not fixed in dollars.
+- The Forward Yield is solved as in get_yield_to_maturity, and the implied repo rate of a quoted forward price
+is that of bond_futures_model.get_implied_repo_rate.
+- QuantLib's BondForward is equal without a coupon in between and within 0.0001 per 100 with one, as QuantLib
+discounts the coupon on the repo curve rather than reinvesting it at simple interest.
 
 **As an example:**
 
@@ -5182,11 +5508,11 @@ Which returns:
 ---
 
 ## get_treasury_futures_basis
-Calculates the conversion factor, basis and implied repo rate of every Treasury that can be delivered into a CME US Treasury futures contract: what delivering each costs and earns against the futures price, and which of them is the cheapest to deliver.
+Calculate the conversion factor, basis and implied repo rate of every Treasury that can be delivered into a CME US Treasury futures contract: what delivering each costs and earns against the futures price, and which of them is the cheapest to deliver.
 
 The seller of a Treasury futures contract delivers a Treasury of its choice from a basket of eligible ones and receives the futures price times that security's conversion factor, plus accrued interest. The factors put securities of different coupons and maturities on one scale, but not exactly, so one of them is the cheapest to deliver: the one whose purchase today, financed in repo and delivered into the futures, earns the most (the highest implied repo rate). The futures price tracks that security (Burghardt and Belton, 2005, The Treasury Bond Basis; Hull, 2022, Options, Futures and Other Derivatives, ch. 6.2).
 
-The formula is as follows:
+The formula for the conversion factor, basis and implied repo rate is as follows:
 
 $$
 \text{Conversion Factor} = a \cdot \left(\frac{c}{2} + C + d\right) - b
@@ -5240,16 +5566,17 @@ $$
 \text{Implied Repo Rate} = \frac{F \cdot \text{CF} + \text{AI}_{T} + \sum c_{k} - (P + \text{AI}_{0})}{\frac{(P + \text{AI}_{0}) \cdot \text{Days}}{360} - \sum \left(\frac{c_{k} \cdot (\text{Days} - d_{k})}{360}\right)}
 $$
 
-where the conversion factor CF is the price per 1 of par at a 6% yield on the first day of the delivery month (CME Group, "Calculating U.S. Treasury Futures Conversion Factors"), rounded to four decimals, with n and z the whole years and months to maturity, and the carry is the coupon income less the repo cost to delivery (see `get_treasury_forward_prices`). Here c is the coupon, P the clean price (FedInvest), F the futures price, $$\text{AI}_{0}$$ and $$\text{AI}_{T}$$ the accrued interest on the price date and the delivery date, Days the days to the delivery date and $$c_{k}$$ the coupons paid before it, $$d_{k}$$ days from the price date. The months to maturity are rounded down to whole quarters for the 10-year (ZN), Ultra 10-year (TN), bond (ZB) and Ultra bond (UB) contracts and to whole months for the 2-year (ZT) and 5-year (ZF) ones. Rates are simple interest on actual/360. The cheapest to deliver has the highest implied repo rate and the lowest net basis.
+Where the conversion factor CF is the price per 1 of par at a 6% yield, compounded twice a year, on the first day of the delivery month (CME Group, "Calculating U.S. Treasury Futures Conversion Factors"), rounded to four decimals, with n and z the whole years and months to maturity, and the carry is the coupon income less the repo cost to delivery. Here c is the coupon, P the clean price (FedInvest), F the futures price, $$\text{AI}_{0}$$ and $$\text{AI}_{T}$$ the accrued interest on the price date and the delivery date, Days the days to the delivery date and $$c_{k}$$ the coupons paid before it, $$d_{k}$$ days from the price date. Rates are simple interest on actual/360.
 
-The conversion factors equal those of FinancePy's BondFuture and rateslib's BondFuture (CME conventions) and Hull's examples (1.4623 for a 10% coupon with 20 years and 2 months).
-
-**See definition:** [https://www.cmegroup.com/trading/interest-rates/treasury-conversion-factors.html](https://www.cmegroup.com/trading/interest-rates/treasury-conversion-factors.html){:target="_blank"}
+The cheapest to deliver has the highest implied repo rate and the lowest net basis.
 
 **Also known as:** cheapest to deliver, CTD, Treasury basis, implied repo rate, IRR, conversion factor, net basis, gross basis, invoice price, delivery basket.
 
 **References:**
 
+- paper | [CME Group, Treasury Conversion Factors](https://www.cmegroup.com/trading/interest-rates/treasury-conversion-factors.html){:target="_blank"}
+- paper | Burghardt, G.D. and Belton, T.M. (2005). "The Treasury Bond Basis." McGraw-Hill, 3rd edition.
+- paper | Hull, J.C. (2022). "Options, Futures, and Other Derivatives." Pearson, 11th edition.
 - library | Referenced against rateslib's [BondFuture.cfs](https://rateslib.com/py/en/3.0.x/api/rateslib.instruments.BondFuture.html#rateslib.instruments.BondFuture.cfs){:target="_blank"}
 - library | Shares similar logic as FinancePy's [BondFuture.gross_basis](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/bonds/bond_future.py#L209){:target="_blank"}
 - library | Shares similar logic as FinancePy's [BondFuture.net_basis](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/bonds/bond_future.py#L237){:target="_blank"}
@@ -5306,6 +5633,11 @@ month for ZN, TN, ZB and UB, the third business day of the next month for ZT and
 ZF. The short's options on what and when to deliver are left out, so the net basis
 of the cheapest to deliver is the value the market puts on them. Business days are
 weekdays, without the holidays.
+- The carry is that of get_treasury_forward_prices.
+- The months to maturity are rounded down to whole quarters for the 10-year (ZN), Ultra 10-year (TN), bond (ZB)
+and Ultra bond (UB) contracts and to whole months for the 2-year (ZT) and 5-year (ZF) ones.
+- The conversion factors equal those of FinancePy's BondFuture and rateslib's BondFuture (CME conventions)
+and Hull's examples (1.4623 for a 10% coupon with 20 years and 2 months).
 
 **As an example:**
 
@@ -5338,13 +5670,11 @@ Which returns:
 ---
 
 ## get_euribor_rates
-Retrieves the Euribor rates, short for Euro Interbank Offered Rate: the interest rates at which a panel of European banks lend funds to one another in the interbank market.
+Retrieve the Euribor rates, short for Euro Interbank Offered Rate: the interest rates at which a panel of European banks lend funds to one another in the interbank market.
 
-These rates are fixed daily by the European Money Markets Institute (EMMI) and serve as a benchmark for various financial products and contracts, including mortgages, loans, and derivatives, across the Eurozone.
+The Euro Interbank Offered Rate (Euribor) is the rate at which a panel of European banks lend unsecured funds to one another. The European Money Markets Institute (EMMI) fixes it every day for maturities of one week to 12 months, and the European Central Bank publishes the monthly averages of those fixings. Like other money market rates, Euribor is a simple annual interest rate on an actual/360 day count.
 
-Euribor is fixed for maturities of one week to 12 months; this method returns the 1, 3, 6 and 12-month rates as monthly averages of the daily fixings, from the European Central Bank, as decimals. Longer maturities carry a term premium but also reflect where markets expect short rates to go, so the curve inverts when cuts are expected.
-
-For more information, see for example: [https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA](https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA){:target="_blank"}
+Euribor serves as a benchmark for mortgages, loans and derivatives across the euro area. The longer maturities carry a term premium, but they also reflect where markets expect short rates to go, so the curve inverts when rate cuts are expected.
 
 **Also known as:** euro interbank offered rate, eurozone money market.
 
@@ -5375,6 +5705,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pandas.DataFrame: DataFrame containing the Euribor rates for the specified maturities.
+
+**Notes:**
+
+- The 1, 3, 6 and 12-month rates are monthly averages of the daily fixings, from the European Central Bank,
+as decimals.
 
 **As an example:**
 
@@ -5419,9 +5754,9 @@ Which returns:
 ---
 
 ## get_european_central_bank_rates
-Retrieves the key interest rates the Governing Council of the ECB sets for the euro area: what banks pay to borrow from and receive to deposit with the central bank.
+Retrieve the key interest rates the Governing Council of the ECB sets for the euro area: what banks pay to borrow from and receive to deposit with the central bank.
 
-The available rates are:
+The key interest rates of the European Central Bank (ECB) are the rates its Governing Council sets for the euro area, published by the ECB. They are what banks pay to borrow from the central bank and what they receive on money they deposit with it, quoted as simple annual rates. There are three of them:
 
 - Main refinancing operations (refinancing)
 - Marginal lending facility (lending)
@@ -5429,20 +5764,17 @@ The available rates are:
 
 The main refinancing operations (MRO) rate is the interest rate banks pay when they borrow money from the ECB for one week. When they do this, they have to provide collateral to guarantee that the money will be paid back.
 
-The marginal lending facility rate is the interest rate banks pay when they borrow from the ECB overnight. When they do this, they have to provide collateral, for example securities, to guarantee that the money will be paid back.
+The marginal lending facility rate is the interest rate banks pay when they borrow from the ECB overnight, again against collateral such as securities.
 
-The deposit facility rate is one of the three interest rates the ECB sets every six weeks as part of its monetary policy. The rate defines the interest banks receive for depositing money with the central bank overnight.
+The deposit facility rate is the interest banks receive for depositing money with the central bank overnight. Like the other two, the Governing Council reviews it every six weeks as part of its monetary policy.
 
-With ample excess liquidity in the banking system the deposit facility rate is the rate that steers money markets: the euro short-term rate (€STR) trades just below it. The marginal lending rate forms the top of the corridor and the deposit facility rate the bottom, with the main refinancing rate in between; the main refinancing rate matters more when banks rely on the ECB's weekly operations for funding.
-
-The rates change on the dates the Governing Council's decisions take effect. Weekly, monthly, quarterly and yearly data hold the rate in force on the last day of each period, so the current period shows the rate so far.
-
-See source: [https://data.ecb.europa.eu/main-figures/](https://data.ecb.europa.eu/main-figures/){:target="_blank"}
+The marginal lending rate forms the top of the corridor and the deposit facility rate the bottom, with the main refinancing rate in between. With ample excess liquidity in the banking system the deposit facility rate is the rate that steers money markets: the euro short-term rate (€STR) trades just below it. The main refinancing rate matters more when banks rely on the ECB's weekly operations for funding.
 
 **Also known as:** ECB rates, deposit facility rate.
 
 **References:**
 
+- paper | [European Central Bank, Main figures](https://data.ecb.europa.eu/main-figures/){:target="_blank"}
 - source | European Central Bank, [Main refinancing operations, fixed rate tenders](https://data.ecb.europa.eu/data/datasets/FM){:target="_blank"} (FM/D.U2.EUR.4F.KR.MRR_RT.LEV)
 - source | European Central Bank, [Marginal lending facility rate](https://data.ecb.europa.eu/data/datasets/FM){:target="_blank"} (FM/D.U2.EUR.4F.KR.MLFR.LEV)
 - source | European Central Bank, [Deposit facility rate](https://data.ecb.europa.eu/data/datasets/FM){:target="_blank"} (FM/D.U2.EUR.4F.KR.DFR.LEV)
@@ -5469,6 +5801,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the ECB rates.
+
+**Notes:**
+
+- The rates change on the dates the Governing Council's decisions take effect. Weekly, monthly, quarterly
+and yearly data hold the rate in force on the last day of each period, so the latest period shows the
+rate so far.
 
 **As an example:**
 
@@ -5500,9 +5838,7 @@ Which returns:
 ## get_federal_reserve_rates
 Get the Federal Reserve rates as published by the Federal Reserve Bank of New York: the overnight rates at which US banks and other institutions borrow dollars, unsecured or against Treasury collateral.
 
-The federal funds market consists of domestic unsecured borrowings in U.S. dollars by depository institutions from other depository institutions and certain other entities, primarily government-sponsored enterprises.
-
-The following rates are available:
+The Federal Reserve rates are the overnight reference rates the Federal Reserve Bank of New York publishes for the US dollar money markets: what banks and other institutions pay to borrow dollars for one night, either unsecured or against Treasury collateral. Each is a simple annual rate on an actual/360 day count. There are five of them:
 
 - Effective Federal Funds Rate (EFFR)
 - Overnight Bank Funding Rate (OBFR)
@@ -5510,26 +5846,23 @@ The following rates are available:
 - Broad General Collateral Rate (BGCR)
 - Secured Overnight Financing Rate (SOFR)
 
-The effective federal funds rate (EFFR) is calculated as a volume-weighted median of overnight federal funds transactions reported in the FR 2420 Report of Selected Money Market Rates.
+The Effective Federal Funds Rate (EFFR) is the volume-weighted median of overnight federal funds transactions reported in the FR 2420 Report of Selected Money Market Rates. It is unsecured: the federal funds market consists of domestic unsecured borrowings in U.S. dollars by depository institutions from other depository institutions and certain other entities, primarily government-sponsored enterprises. The Federal Open Market Committee sets its target range for this rate.
 
-The overnight bank funding rate (OBFR) is calculated as a volume-weighted median of overnight federal funds transactions, Eurodollar transactions, and the domestic deposits reported as “Selected Deposits” in the FR 2420 Report.
+The Overnight Bank Funding Rate (OBFR) is the volume-weighted median of overnight federal funds transactions, Eurodollar transactions and the domestic deposits reported as "Selected Deposits" in the FR 2420 Report. Like the EFFR it is unsecured, and it covers a broader set of bank borrowing.
 
-The TGCR is calculated as a volume-weighted median of transaction-level tri-party repo data collected from the Bank of New York Mellon.
+The Tri-Party General Collateral Rate (TGCR) is the volume-weighted median of transaction-level tri-party repo data collected from the Bank of New York Mellon: overnight repurchase agreements secured by Treasuries.
 
-The BGCR is calculated as a volume-weighted median of transaction-level tri-party repo data collected from the Bank of New York Mellon as well as GCF Repo transaction data obtained from the U.S. Department of the Treasury's Office of Financial Research (OFR).
+The Broad General Collateral Rate (BGCR) is the volume-weighted median of the same tri-party repo transactions plus the GCF Repo transaction data obtained from the U.S. Department of the Treasury's Office of Financial Research (OFR).
 
-The SOFR is calculated as a volume-weighted median of transaction-level tri-party repo data collected from the Bank of New York Mellon as well as GCF Repo transaction data and data on bilateral Treasury repo transactions cleared through FICC's DVP service, which are obtained from the U.S. Department of the Treasury's Office of Financial Research (OFR).
+The Secured Overnight Financing Rate (SOFR) is the volume-weighted median of the transactions behind the BGCR plus the bilateral Treasury repo transactions cleared through FICC's DVP service, which the OFR also provides: the broadest measure of the cost of borrowing cash overnight against Treasuries.
 
-The New York Fed publishes the rates for the prior business day on the New York Fed's website between 8:00 and 9:00 a.m.
-
-SOFR is the US dollar reference rate that replaced dollar LIBOR in loans and derivatives. Being secured by Treasuries, it usually trades a few basis points from the effective federal funds rate but jumps at month and quarter ends and when reserves get scarce, so the spread between its 1st and 99th percentiles, or between SOFR and the EFFR, is watched as a sign of strain in the repo market.
-
-See source: [https://www.newyorkfed.org/markets/reference-rates/](https://www.newyorkfed.org/markets/reference-rates/){:target="_blank"}
+SOFR is the US dollar reference rate that replaced dollar LIBOR in loans and derivatives. Being a repo rate, it can jump at month and quarter ends and when reserves get scarce, so the spread between its 1st and 99th percentiles, or between SOFR and the EFFR, shows strain in the repo market.
 
 **Also known as:** Fed rates, federal funds rate, FOMC rate.
 
 **References:**
 
+- paper | [Federal Reserve Bank of New York, Reference Rates](https://www.newyorkfed.org/markets/reference-rates/){:target="_blank"}
 - source | Federal Reserve Bank of New York, [Effective Federal Funds Rate](https://www.newyorkfed.org/markets/reference-rates/effr){:target="_blank"} (EFFR)
 - source | Federal Reserve Bank of New York, [Overnight Bank Funding Rate](https://www.newyorkfed.org/markets/reference-rates/obfr){:target="_blank"} (OBFR)
 - source | Federal Reserve Bank of New York, [Tri-Party General Collateral Rate](https://www.newyorkfed.org/markets/reference-rates/tgcr){:target="_blank"} (TGCR)
@@ -5557,6 +5890,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Federal Reserve rates including the rate,
 percentiles, volume and upper and lower bounds.
+
+**Notes:**
+
+- The New York Fed publishes the rates for the prior business day on its website between 8:00 and
+9:00 a.m.
 
 **As an example:**
 
@@ -5588,9 +5926,9 @@ Which returns:
 ---
 
 ## get_short_rate_model
-Calibrates the Vasicek and Cox-Ingersoll-Ross (CIR) short-rate models to the history of a country's short-term government bond yield: how fast the rate reverts to its long-run mean and how volatile it is, with the zero-coupon curve each model implies next to today's.
+Calibrate the Vasicek and Cox-Ingersoll-Ross (CIR) short-rate models to the history of a country's short-term government bond yield: how fast the rate reverts to its long-run mean and how volatile it is, with the zero-coupon curve each model implies next to today's.
 
-Short-rate models describe how the interest rate moves, pulled back to a long-run mean b at a speed a with a volatility $$\sigma$$:
+Short-rate models describe how the interest rate moves over time. The rate is pulled back to a long-run mean b at a speed a, and moves randomly around it with a volatility $$\sigma$$. The two classic equilibrium models differ in how that volatility behaves:
 
 $$
 \text{Vasicek (1977):}\;\; \,\mathrm{d}r = a (b - r) \,\mathrm{d}t + \sigma \,\mathrm{d}W
@@ -5600,9 +5938,11 @@ $$
 \text{CIR (1985):}\;\; \,\mathrm{d}r = a (b - r) \,\mathrm{d}t + \sigma \sqrt{r} \,\mathrm{d}W
 $$
 
-In CIR the volatility shrinks as the rate approaches zero, so the rate stays positive when $$2 ab \geq \sigma^{2}$$ (the Feller condition, Feller 1951, reported as the Feller Ratio $$2 ab / \sigma^{2}$$, which meets it at 1 or more) and can otherwise touch zero; in Vasicek it can turn negative. The models describe a continuously compounded short rate, so the yields are converted to continuous compounding first (US bill yields from their bond-equivalent quote). Both give bond prices, and so a full zero-coupon curve, in closed form. The parameters are estimated by regressing the change of the rate on its level over the period (CIR on the changes scaled by the square root of the rate, which needs a rate above zero throughout). The half-life is the time it takes to close half the gap to the long-run mean, ln(2) / a.
+In the Vasicek model the volatility is constant, so the rate can turn negative. In CIR the volatility shrinks as the rate approaches zero, so the rate stays positive when $$2 ab \geq \sigma^{2}$$ (the Feller condition, Feller 1951, reported as the Feller Ratio $$2 ab / \sigma^{2}$$, which meets it at 1 or more) and can otherwise touch zero. Both give bond prices, and so a full zero-coupon curve, in closed form. The half-life is the time it takes to close half the gap to the long-run mean, ln(2) / a.
 
-A model calibrated to the history does not reproduce today's curve, which is what the comparison with the market shows; the Hull-White model of `get_short_rate_simulation` adds a time-varying mean that does.
+The models describe a continuously compounded short rate, so the yields are converted to continuous compounding first (US bill yields from their bond-equivalent quote). The parameters are estimated by regressing the change of the rate on its level over the period (CIR on the changes scaled by the square root of the rate, which needs a rate above zero throughout).
+
+A model calibrated to the history does not reproduce today's curve, which is what the comparison with the market shows. The Hull-White model adds a time-varying mean that does.
 
 **Also known as:** short rate model, mean reversion of interest rates, Vasicek model, CIR model, equilibrium term structure model.
 
@@ -5610,6 +5950,7 @@ A model calibrated to the history does not reproduce today's curve, which is wha
 
 - paper | Vasicek, O. (1977). "An Equilibrium Characterization of the Term Structure." Journal of Financial Economics, 5(2), 177-188.
 - paper | Cox, J.C., Ingersoll, J.E. and Ross, S.A. (1985). "A Theory of the Term Structure of Interest Rates." Econometrica, 53(2), 385-407.
+- paper | Feller, W. (1951). "Two Singular Diffusion Problems." Annals of Mathematics, 54(1), 173-182.
 
 **Args:**
 
@@ -5631,6 +5972,10 @@ pd.DataFrame: Per model (columns Vasicek and CIR) the Speed of Mean Reversion, t
 Long-Run Mean, the Volatility, the Current Rate, the Half-Life in years and (CIR
 only) the Feller Ratio, then the zero-coupon rate per maturity (continuously compounded), with the market's
 zero-coupon rates in the Market column.
+
+**Notes:**
+
+- Related measures: get_short_rate_simulation (the Hull-White model), get_swaption_price.
 
 **As an example:**
 
@@ -5670,25 +6015,28 @@ Which returns:
 ---
 
 ## get_short_rate_simulation
-Simulates the future path of a country's short-term interest rate with the Hull-White, Vasicek or Cox-Ingersoll-Ross model: the distribution of the rate per step, the mean and the 5th, 25th, 50th, 75th and 95th percentiles of the paths.
+Simulate the future path of a country's short-term interest rate with the Hull-White, Vasicek or Cox-Ingersoll-Ross model: the distribution of the rate per step, the mean and the 5th, 25th, 50th, 75th and 95th percentiles of the paths.
 
-Simulated rate paths value interest rate derivatives and path-dependent products (such as mortgages with prepayment), and stress the interest income of a balance sheet.
+A short-rate simulation draws many possible future paths of the interest rate from a short-rate model. Simulated rate paths value interest rate derivatives and path-dependent products (such as mortgages with prepayment), and stress the interest income of a balance sheet.
 
-The speed of mean reversion and the volatility are calibrated to the history of the rate, see `get_short_rate_model`. In the Vasicek and CIR models the rate is pulled to the long-run mean of that history. The Hull-White (1990) model replaces it with a mean that varies over time and follows from today's zero-coupon curve, so that the model reproduces the discount factors of that curve (its expected short rate lies above the forward rate by the convexity term $$\sigma^{2} (1 - e^{- at})^{2} / (2 a^{2})$$):
+The speed of mean reversion and the volatility are calibrated to the history of the rate. In the Vasicek and CIR models the rate is pulled to the long-run mean of that history. The Hull-White (1990) model replaces it with a mean that varies over time and follows from today's zero-coupon curve, so that the model reproduces the discount factors of that curve (its expected short rate lies above the forward rate by the convexity term $$\sigma^{2} (1 - e^{- at})^{2} / (2 a^{2})$$):
 
 $$
 dr = [\theta (t) - a r] dt + \sigma dW,\quad \theta (t) = \partial f / \partial t + a f (t) + \sigma^{2} (1 - e^{- 2 at}) / (2 a)
 $$
 
-with f the instantaneous forward rate. The paths start at today's rate and are simulated with an Euler scheme (CIR's are kept at or above zero) or, with the exact scheme, by drawing the rate at the end of every step from its exact distribution given the rate at the start: normal for Vasicek and Hull-White ($$r' = r e^{- a \Delta} + m (1 - e^{- a \Delta}) + \sigma \sqrt{(1 - e^{- 2 a \Delta}) / (2 a)} Z$$, with m the mean of the step) and a scaled non-central chi-squared for CIR (Glasserman, 2003, Monte Carlo Methods in Financial Engineering, sections 3.3 and 3.4). The exact scheme has no discretization error at any step size, and its CIR rate stays at or above zero without being cut off, which matters most when the Feller ratio of `get_short_rate_model` is below 1.
+Where f is the instantaneous forward rate.
 
-The simulated short rates are continuously compounded, the rate these models describe: the quoted yield of the short_rate maturity is converted from its quote convention (for US bills the bond-equivalent yield) and the zero-coupon curve of the Hull-White mean from annual compounding.
+The paths start at today's rate and are simulated with an Euler scheme (CIR's are kept at or above zero) or, with the exact scheme, by drawing the rate at the end of every step from its exact distribution given the rate at the start: normal for Vasicek and Hull-White ($$r' = r e^{- a \Delta} + m (1 - e^{- a \Delta}) + \sigma \sqrt{(1 - e^{- 2 a \Delta}) / (2 a)} Z$$, with m the mean of the step) and a scaled non-central chi-squared for CIR (Glasserman, 2003, Monte Carlo Methods in Financial Engineering, sections 3.3 and 3.4). The exact scheme has no discretization error at any step size, and its CIR rate stays at or above zero without being cut off, which matters most when the Feller ratio is below 1.
+
+The simulated short rates are continuously compounded, the rate these models describe.
 
 **Also known as:** interest rate simulation, Hull-White model, Monte Carlo short rate, interest rate scenarios.
 
 **References:**
 
 - paper | Hull, J. and White, A. (1990). "Pricing Interest-Rate-Derivative Securities." The Review of Financial Studies, 3(4), 573-592.
+- paper | Glasserman, P. (2003). "Monte Carlo Methods in Financial Engineering." Springer, sections 3.3 and 3.4.
 - library | Shares similar logic as FinancePy's [CIRMonteCarlo](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/cir_montecarlo.py#L10){:target="_blank"} (cir)
 
 **Args:**
@@ -5719,6 +6067,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The Mean and the percentiles of the simulated rate (as decimals),
 indexed by the time in years.
 
+**Notes:**
+
+- The speed of mean reversion and the volatility are those of get_short_rate_model, as is the Feller ratio.
+- The quoted yield of the short rate maturity is converted from its quote convention (for US bills the
+bond-equivalent yield) and the zero-coupon curve of the Hull-White mean from annual compounding.
+- Related measures: get_short_rate_model.
+
 **As an example:**
 
 ```python
@@ -5747,9 +6102,9 @@ Which returns:
 ---
 
 ## get_swaption_price
-Calculates the prices of European or Bermudan swaptions for a grid of expiries and swap tenors in a one-factor short-rate model fitted to today's government zero-coupon curve: what the right to enter an interest rate swap at the option's expiry is worth.
+Calculate the prices of European or Bermudan swaptions for a grid of expiries and swap tenors in a one-factor short-rate model fitted to today's government zero-coupon curve: what the right to enter an interest rate swap at the option's expiry is worth.
 
-A payer swaption is the right to pay the fixed rate (it gains when rates rise), a receiver swaption the right to receive it. Without a strike every swaption is at the money: struck at the forward swap rate of its expiry and tenor on the same curve (`get_swap_rate` on the government curve, starting at the expiry).
+A swaption is the right to enter an interest rate swap at the option's expiry. A payer swaption is the right to pay the fixed rate (it gains when rates rise), a receiver swaption the right to receive it. Without a strike every swaption is at the money: struck at the forward swap rate of its expiry and tenor on the same curve.
 
 Two models reproduce the curve and so price at-the-money swaptions consistently:
 
@@ -5761,11 +6116,11 @@ $$
 \text{CIR++ (Brigo and Mercurio, 2001):}\;\; r = x + \phi(t),\;\; \text{with}\;\; x \;\text{a Cox-Ingersoll-Ross process}\; \,\mathrm{d}x = a (b - x) \,\mathrm{d}t + \sigma \sqrt{x} \,\mathrm{d}W \;\text{and}\; \phi \;\text{the deterministic shift that fits the curve},\;\; \text{so the volatility grows with the level of rates}
 $$
 
-The speed of mean reversion a and the volatility $$\sigma$$ (and for CIR++ the long-run mean b) are calibrated to the history of the short_rate yield between the start and end date, see `get_short_rate_model`; CIR++ starts its process at today's short rate. The price follows from Jamshidian's (1989) decomposition: at expiry the payer swaption is a put on a coupon bond paying the fixed rate, which in a one-factor model splits into puts on its zero-coupon bonds, each priced in closed form (see `short_rate_model.get_swaption` and `get_zero_coupon_bond_option`).
+The speed of mean reversion a and the volatility $$\sigma$$ (and for CIR++ the long-run mean b) are calibrated to the history of the short-term yield between the start and end date; CIR++ starts its process at today's short rate. The price follows from Jamshidian's (1989) decomposition: at expiry the payer swaption is a put on a coupon bond paying the fixed rate, which in a one-factor model splits into puts on its zero-coupon bonds, each priced in closed form.
 
-A Bermudan swaption (Hull-White only) can also be exercised on every fixed payment date after the expiry, into the rest of a swap that ends at the expiry plus the tenor (co-terminal, "10 non-call 1"). It has no closed form and is valued on a Hull-White trinomial tree fitted exactly to the zero curve with the two-stage procedure of Hull and White (1994), with at most 1/50 of a year between two dates of the tree, comparing at every exercise date the value of the swap with the value of waiting (see `trinomial_tree_model.get_bermudan_swaption`). It is worth at least the European swaption of the same expiry, tenor and strike.
+A Bermudan swaption (Hull-White only) can also be exercised on every fixed payment date after the expiry, into the rest of a swap that ends at the expiry plus the tenor (co-terminal, "10 non-call 1"). It has no closed form and is valued on a Hull-White trinomial tree fitted exactly to the zero curve with the two-stage procedure of Hull and White (1994), with at most 1/50 of a year between two dates of the tree, comparing at every exercise date the value of the swap with the value of waiting. It is worth at least the European swaption of the same expiry, tenor and strike.
 
-The formula is as follows:
+The formula for the swaption price is as follows:
 
 $$
 c_{i} = K \cdot \tau_{i}
@@ -5799,9 +6154,9 @@ $$
 \text{Receiver Exercise Value} = B(T_{k}) - 1
 $$
 
-where 1 is added to the last coupon $$c_{n}$$ on the date $$T_{n}$$ and $$x_{\text{star}}$$ is the state x* that solves the second line. The last three lines are the Bermudan swaption on the tree: Option Next is the option's value on the next date of the tree, the exercise value counts on the exercise dates $$T_{0} = T$$, $$T_{1}$$ to $$T_{n - 1}$$, and $$B (T_{k})$$ is the value on the tree of the coupon bond's payments after $$T_{k}$$. Here T is the expiry, $$T_{i}$$ the fixed payment dates every 1 / fixed_frequency years after it, $$\tau_{i} = 1$$ / fixed_frequency, K the strike, P(T, T_i, x) the bond price at expiry in state x of the model and ZBP and ZBC the zero-coupon bond puts and calls of the model. The price is per 1 of notional (0.01 is 1% of the notional).
+Where T is the expiry, $$T_{i}$$ the fixed payment dates every 1 / m years after it, with m the number of fixed payments a year, $$\tau_{i} = 1 / m$$, K the strike, P(T, T_i, x) the bond price at expiry in state x of the model and ZBP and ZBC the zero-coupon bond puts and calls of the model. 1 is added to the last coupon $$c_{n}$$ on the date $$T_{n}$$ and $$x_{\text{star}}$$ is the state x* that solves the second line. The last three lines are the Bermudan swaption on the tree: Option Next is the option's value on the next date of the tree, the exercise value counts on the exercise dates $$T_{0} = T$$, $$T_{1}$$ to $$T_{n - 1}$$, and $$B (T_{k})$$ is the value on the tree of the coupon bond's payments after $$T_{k}$$. The price is per 1 of notional (0.01 is 1% of the notional).
 
-The short rate and the model parameters are continuously compounded (the yield is converted from its quote convention, as in `get_short_rate_model`). The zero-coupon curve is that of the end date, bootstrapped from the par yields and annually compounded, and the strike is a nominal annual rate paid fixed_frequency times a year, with no day count. The calibration uses the history up to the end date only.
+The short rate and the model parameters are continuously compounded. The zero-coupon curve is annually compounded, and the strike is a nominal annual rate paid m times a year, with no day count.
 
 **Also known as:** swaption price, Bermudan swaption, Hull-White swaption, CIR++ swaption, Jamshidian decomposition, interest rate option.
 
@@ -5851,10 +6206,17 @@ tenor in years (columns).
 
 - One factor moves the whole curve, so the model ties the volatilities of all
 expiries and tenors to two parameters; fitted to the history of a short rate it
-does not match the volatilities that swaption markets quote.
+need not match the volatilities that swaption markets quote.
 - CIR++ needs a rate above zero throughout the calibration period (see
 `get_short_rate_model`), and the Feller Ratio there shows whether its process stays
 away from zero.
+- The at-the-money strike is the forward swap rate of get_swap_rate on the government curve, starting at the
+expiry, and the number of fixed payments a year m is fixed_frequency.
+- The calibration is that of get_short_rate_model, on the history of the short_rate yield up to the end date
+only, with the yield converted from its quote convention.
+- The zero-coupon curve is that of the end date, bootstrapped from the par yields.
+- The closed-form prices are those of short_rate_model.get_swaption and get_zero_coupon_bond_option, the
+Bermudan swaption that of trinomial_tree_model.get_bermudan_swaption.
 
 **As an example:**
 
@@ -5878,11 +6240,13 @@ Which returns:
 ---
 
 ## get_swap_rate
-Calculates the par swap rates and annuities of interest rate swaps of any maturity on a single curve: the fixed rate at which a new fixed-for-floating swap is worth nothing, and the present value of receiving 1 a year on its fixed leg. With a forward start, these are the forward swap rates and annuities that price a swaption.
+Calculate the par swap rates and annuities of interest rate swaps of any maturity on a single curve: the fixed rate at which a new fixed-for-floating swap is worth nothing, and the present value of receiving 1 a year on its fixed leg. With a forward start, these are the forward swap rates and annuities that price a swaption.
+
+An interest rate swap exchanges fixed interest payments for floating ones on the same notional. The par swap rate is the fixed rate at which a new swap is worth nothing, and the annuity is the present value of receiving 1 a year on its fixed leg. A swap that starts at a future date has a forward swap rate and annuity, the inputs that price a swaption.
 
 On a single curve, which both projects the floating rate and discounts, a floating leg that resets at the start of each period is worth par at its start, so the swap rate follows from the discount factors alone (Hull, 2022, Options, Futures and Other Derivatives, ch. 7; Andersen and Piterbarg, 2010, Interest Rate Modeling, ch. 5).
 
-The formula is as follows:
+The formula for the swap rate is as follows:
 
 $$
 \text{Annuity} = \sum_{i=1}^{n} \tau_{i} \cdot P(t_{i})
@@ -5892,14 +6256,18 @@ $$
 \text{Swap Rate} = \frac{P(t_{0}) - P(t_{n})}{\text{Annuity}}
 $$
 
-where P(t) = (1 + r(t))^(-t) is the discount factor of the annually compounded zero rate r(t) of the curve (interpolated linearly between its maturities), $$t_{1}$$ to $$t_{n}$$ the fixed payment dates, $$t_{0}$$ the start of the swap and $$\tau_{i} = 1$$ / fixed_frequency the accrual of a fixed period (a short first period when the maturity is not a whole number of periods). The swap rate is a nominal annual rate paid fixed_frequency times a year on year fractions with no calendar (a regular 30/360 schedule). The value of a basis point on the fixed rate (PV01) of a swap is Annuity * Notional * 0.0001.
+Where P(t) = (1 + r(t))^(-t) is the discount factor of the annually compounded zero rate r(t) of the curve (interpolated linearly between its maturities), $$t_{1}$$ to $$t_{n}$$ the fixed payment dates, $$t_{0}$$ the start of the swap and $$\tau_{i} = 1 / m$$ the accrual of a fixed period, with m the number of fixed payments a year (a short first period when the maturity is not a whole number of periods).
 
-The default curve is EIOPA's risk-free rate term structure, which EIOPA derives from the swap rates of each currency (for the euro, swap rates minus a credit risk adjustment) and publishes at each month end; the government curve is the zero-coupon curve of the government bond yield curve of the day, whose par rates are those of government bonds rather than swaps. To value a swap of your own, with a fixed rate, a current fixing and its DV01, use `swap_model.get_swap_value`.
+The swap rate is a nominal annual rate paid m times a year on year fractions with no calendar (a regular 30/360 schedule). The value of a basis point on the fixed rate (PV01) of a swap is Annuity * Notional * 0.0001.
+
+The default curve is EIOPA's risk-free rate term structure, which EIOPA derives from the swap rates of each currency (for the euro, swap rates minus a credit risk adjustment) and publishes at each month end. The government curve is the zero-coupon curve of the government bond yield curve of the day, whose par rates are those of government bonds rather than swaps.
 
 **Also known as:** par swap rate, swap curve, interest rate swap rate, forward swap rate, PV01, swap annuity, PVBP.
 
 **References:**
 
+- paper | Hull, J.C. (2022). "Options, Futures, and Other Derivatives." Pearson, 11th edition, chapter 7.
+- paper | Andersen, L.B.G. and Piterbarg, V.V. (2010). "Interest Rate Modeling." Atlantic Financial Press, volume 1.
 - library | Referenced against QuantLib's [VanillaSwap.fairRate](https://www.quantlib.org/reference/class_quant_lib_1_1_vanilla_swap.html){:target="_blank"}
 - library | Referenced against rateslib's [IRS.rate](https://rateslib.com/py/en/3.0.x/api/rateslib.instruments.IRS.html#rateslib.instruments.IRS.rate){:target="_blank"}
 - library | Shares similar logic as FinancePy's [IborSwap.swap_rate](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/rates/ibor_swap.py#L280){:target="_blank"}
@@ -5943,6 +6311,9 @@ market price.
 - A single curve leaves out the basis between the overnight and the term rates
 (SOFR against term SOFR, €STR against Euribor), so these are the rates of swaps on
 the curve's own rate.
+- The number of fixed payments a year m is fixed_frequency.
+- To value a swap of your own, with a fixed rate, a current fixing and its DV01, use
+swap_model.get_swap_value.
 
 **As an example:**
 
@@ -5967,13 +6338,11 @@ Which returns:
 ---
 
 ## get_forward_rate_agreement
-Calculates the rates of forward rate agreements (FRAs) from a zero-coupon curve: the simple interest rate, fixed today, of a loan that starts and ends at future dates.
+Calculate the rates of forward rate agreements (FRAs) from a zero-coupon curve: the simple interest rate, fixed today, of a loan that starts and ends at future dates.
 
-A "3x6" FRA covers the three months that start three months from now.
+A forward rate agreement (FRA) fixes today the simple interest rate of a loan that starts and ends at future dates. A "3x6" FRA covers the three months that start three months from now. At no arbitrage the FRA rate is the simple forward rate implied by the discount factors of the two dates (Hull, 2022, Options, Futures and Other Derivatives, ch. 4.7). A FRA that pays a fixed rate K and receives the floating rate is worth Notional * tau * (FRA Rate - K) * P(End).
 
-At no arbitrage the FRA rate is the simple forward rate implied by the discount factors of the two dates (Hull, 2022, Options, Futures and Other Derivatives, ch. 4.7). A FRA that pays a fixed rate K and receives the floating rate is worth Notional * tau * (FRA Rate - K) * P(End), see `forward_model.get_forward_rate_agreement`.
-
-The formula is as follows:
+The formula for the FRA rate is as follows:
 
 $$
 \tau = \frac{(\text{End} - \text{Start}) \cdot 365}{\text{Days in Year}}
@@ -5983,14 +6352,15 @@ $$
 \text{FRA Rate} = \frac{\frac{P(\text{Start})}{P(\text{End})} - 1}{\tau}
 $$
 
-where P(t) = (1 + r(t))^(-t) is the discount factor of the annually compounded zero rate r(t) of the curve, interpolated linearly between its maturities, the times are years (a month is a twelfth of a year) and Days in Year is 360 on ACT/360, the money market day count of US dollar and euro rates, or 365 on ACT/365. The FRA rate is simple interest on that day count.
+Where P(t) = (1 + r(t))^(-t) is the discount factor of the annually compounded zero rate r(t) of the curve, interpolated linearly between its maturities, the times are years (a month is a twelfth of a year) and Days in Year is 360 on ACT/360, the money market day count of US dollar and euro rates, or 365 on ACT/365. The FRA rate is simple interest on that day count.
 
-The default curve is the zero-coupon curve of the government bond yield curve of the day (see `get_zero_coupon_curve`), whose bills price the first months; the EIOPA curve is EIOPA's swap-based risk-free rate term structure of the last month end, which starts at 1 year.
+The default curve is the zero-coupon curve of the government bond yield curve of the day, whose bills price the first months. The EIOPA curve is EIOPA's swap-based risk-free rate term structure of the last month end, which starts at 1 year.
 
 **Also known as:** FRA, forward rate agreement, forward-forward rate, simple forward rate.
 
 **References:**
 
+- paper | Hull, J.C. (2022). "Options, Futures, and Other Derivatives." Pearson, 11th edition, chapter 4.
 - library | Referenced against QuantLib's [ForwardRateAgreement](https://www.quantlib.org/reference/class_quant_lib_1_1_forward_rate_agreement.html){:target="_blank"}
 - library | Shares similar logic as FinancePy's [IborFRA](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/rates/ibor_fra.py#L23){:target="_blank"}
 - library | Shares similar logic as rateslib's [FRA](https://rateslib.com/py/en/3.0.x/api/rateslib.instruments.FRA.html){:target="_blank"}
@@ -6024,9 +6394,11 @@ interest on the day count).
 
 **Notes:**
 
-- Government bill and bond yields sit below the interbank and overnight rates FRAs
+- Government bill and bond yields differ from the interbank and overnight rates FRAs
 are settled on (the swap spread), so on the government curve these are risk-free
 forward rates rather than market FRA quotes.
+- The government zero-coupon curve is that of get_zero_coupon_curve.
+- The value of a FRA of your own follows from forward_model.get_forward_rate_agreement.
 
 **As an example:**
 
@@ -6053,11 +6425,13 @@ Which returns:
 ---
 
 ## get_asset_swap_spread
-Calculates the par and the market value asset swap spreads of US dollar corporate bonds over the swap curve: the spread over the floating rate at which a swap that pays away the bond's coupons turns the bond into a floating rate asset worth what the investor pays. It measures a bond's credit and liquidity against swaps rather than against government bonds, as banks that fund at floating rates see it (O'Kane, 2000, "Introduction to Asset Swaps", Lehman Brothers; Tuckman and Serrat, 2022, Fixed Income Securities, ch. 18).
+Calculate the par and the market value asset swap spreads of US dollar corporate bonds over the swap curve: the spread over the floating rate at which a swap that pays away the bond's coupons turns the bond into a floating rate asset worth what the investor pays.
+
+An asset swap combines a bond with a swap that pays away the bond's coupons, turning the bond into a floating rate asset. The asset swap spread is the spread over the floating rate at which that package is worth what the investor pays. It measures a bond's credit and liquidity against swaps rather than against government bonds, as banks that fund at floating rates see it (O'Kane, 2000, "Introduction to Asset Swaps", Lehman Brothers; Tuckman and Serrat, 2022, Fixed Income Securities, ch. 18).
 
 In a par asset swap the investor pays par for the bond and the swap together, and the swap settles the difference between par and the bond's price; in a market value asset swap the investor pays the bond's price and the floating leg runs on that amount.
 
-The formula is as follows:
+The formula for the asset swap spreads is as follows:
 
 $$
 \text{Curve Price} = 100 \cdot \left(\sum \left(\frac{c}{2} \cdot P(t_{i})\right) + P(t_{n})\right)
@@ -6075,14 +6449,16 @@ $$
 \text{Market Value Asset Swap Spread} = \frac{\text{Curve Price} - \text{Dirty Price}}{\text{Dirty Price} \cdot \text{Annuity}}
 $$
 
-where the Curve Price is the dirty price of the bond on the swap curve, the annuity sums over the floating payment dates $$s_{j}$$, P(t) = (1 + r(t))^(-t) is the discount factor of the annually compounded US dollar zero rate r(t) of the curve on the bond's Price Date, c the coupon rate, $$t_{i}$$ the semi-annual coupon dates counted back from maturity in years on the 30/360 Bond Basis (as `get_bond_universe` prices the bonds), Dirty Price = Price + Accrued Interest per 100 of par, and $$\delta_{j} = 1$$ / float_frequency the accrual of the floating periods from the Price Date to maturity (a short first period). The spreads are simple annual rates on the floating leg.
+Where the Curve Price is the dirty price of the bond on the swap curve, the annuity sums over the floating payment dates $$s_{j}$$, P(t) = (1 + r(t))^(-t) is the discount factor of the annually compounded US dollar zero rate r(t) of the curve on the bond's Price Date, c the coupon rate, $$t_{i}$$ the semi-annual coupon dates counted back from maturity in years on the 30/360 Bond Basis, Dirty Price = Price + Accrued Interest per 100 of par, and $$\delta_{j} = 1 / m$$ the accrual of the floating periods from the Price Date to maturity (a short first period), with m the number of floating payments a year. The spreads are simple annual rates on the floating leg.
 
-The default curve is EIOPA's US dollar risk-free rate term structure, which EIOPA derives from US dollar swap rates, of the last month end on or before each bond's Price Date; the government curve is the Treasury zero-coupon curve of the Price Date instead, which gives the asset swap spread over Treasuries. For a bond and curve of your own, use `swap_model.get_asset_swap_spread`.
+The default curve is EIOPA's US dollar risk-free rate term structure, which EIOPA derives from US dollar swap rates, of the last month end on or before each bond's Price Date. The government curve is the Treasury zero-coupon curve of the Price Date instead, which gives the asset swap spread over Treasuries.
 
 **Also known as:** ASW, asset swap spread, par-par asset swap, proceeds asset swap, market value asset swap.
 
 **References:**
 
+- paper | O'Kane, D. (2000). "Introduction to Asset Swaps." Lehman Brothers, Analytical Research Series.
+- paper | Tuckman, B. and Serrat, A. (2022). "Fixed Income Securities: Tools for Today's Markets." Wiley, 4th edition.
 - library | Referenced against QuantLib's [AssetSwap.fairSpread](https://www.quantlib.org/reference/class_quant_lib_1_1_asset_swap.html){:target="_blank"}
 
 **Args:**
@@ -6122,6 +6498,9 @@ a half older than the bond prices; the government curve is that of the same day.
 - The bonds and their prices are those of `get_bond_universe`; a callable bond is
 treated as a bullet bond to maturity.
 - Requires a FinancialModelingPrep API key for the holdings.
+- The coupon dates and the 30/360 Bond Basis are those with which get_bond_universe prices the bonds, and the
+number of floating payments a year m is float_frequency.
+- For a bond and curve of your own, use swap_model.get_asset_swap_spread.
 
 **As an example:**
 
@@ -6148,17 +6527,19 @@ Which returns:
 ---
 
 ## get_i_spread
-Calculates the I-spread (interpolated spread) of US dollar corporate bonds: the yield to maturity over the par swap rate of the bond's maturity. The I-spread compares a bond with the swap curve the way the G-spread compares it with Treasuries (Tuckman and Serrat, 2022, Fixed Income Securities, ch. 18); the difference between the two is the swap spread at the bond's maturity.
+Calculate the I-spread (interpolated spread) of US dollar corporate bonds: the yield to maturity over the par swap rate of the bond's maturity.
 
-The formula is as follows:
+The I-spread (interpolated spread) is the yield to maturity of a bond over the par swap rate of the same maturity. It compares a bond with the swap curve the way the G-spread compares it with Treasuries (Tuckman and Serrat, 2022, Fixed Income Securities, ch. 18), and the difference between the two is the swap spread at the bond's maturity.
+
+The formula for the I-spread is as follows:
 
 $$
 I - \text{Spread} = \text{Yield to Maturity} - \text{Swap Rate}(T)
 $$
 
-where the Yield to Maturity is that of `get_bond_universe` (a nominal annual rate compounded twice a year) and Swap Rate(T) the par swap rate of `get_swap_rate` for the bond's years to maturity T on the 30/360 Bond Basis, with semi-annual fixed payments so that both rates are compounded alike (a short first period when T is not a whole number of half years). The swap rate is priced on the annually compounded US dollar zero curve of the bond's Price Date.
+Where the Yield to Maturity is a nominal annual rate compounded twice a year and Swap Rate(T) the par swap rate for the bond's years to maturity T on the 30/360 Bond Basis, with semi-annual fixed payments so that both rates are compounded alike (a short first period when T is not a whole number of half years). The swap rate is priced on the annually compounded US dollar zero curve of the bond's Price Date.
 
-The default curve is EIOPA's US dollar risk-free rate term structure, which EIOPA derives from US dollar swap rates, of the last month end on or before each bond's Price Date; the government curve is the Treasury zero-coupon curve, which makes the I-spread a spread over the Treasury par curve, close to the G-Spread. For a bond and curve of your own, use `swap_model.get_i_spread`.
+The default curve is EIOPA's US dollar risk-free rate term structure, which EIOPA derives from US dollar swap rates, of the last month end on or before each bond's Price Date. The government curve is the Treasury zero-coupon curve, which makes the I-spread a spread over the Treasury par curve, close to the G-Spread.
 
 **Also known as:** interpolated spread, I-spread, spread over swaps, swap spread of a bond.
 
@@ -6208,6 +6589,8 @@ a half older than the bond prices; the government curve is that of the same day.
 - The yield is to maturity: a callable bond priced above its call price yields less
 to its call date.
 - Requires a FinancialModelingPrep API key for the holdings.
+- The Yield to Maturity is that of get_bond_universe and the Swap Rate(T) that of get_swap_rate.
+- For a bond and curve of your own, use swap_model.get_i_spread.
 
 **As an example:**
 
@@ -6234,11 +6617,11 @@ Which returns:
 ---
 
 ## get_fx_forward_rates
-Calculates FX forward rates by covered interest parity: the exchange rate, agreed today, at which currencies are exchanged at a future date.
+Calculate FX forward rates by covered interest parity: the exchange rate, agreed today, at which currencies are exchanged at a future date.
 
-Exchanging today and depositing abroad, or depositing at home and exchanging forward, must give the same, so the forward rate is the spot rate carried at the difference between the two currencies' interest rates: the currency with the higher rate trades at a forward discount (Hull, 2022, Options, Futures and Other Derivatives, ch. 5.10).
+An FX forward rate is the exchange rate, agreed today, at which two currencies are exchanged at a future date. Exchanging today and depositing abroad, or depositing at home and exchanging forward, must give the same: this is covered interest parity. The forward rate is therefore the spot rate carried at the difference between the two currencies' interest rates, and the currency with the higher rate trades at a forward discount (Hull, 2022, Options, Futures and Other Derivatives, ch. 5.10).
 
-The formula is as follows:
+The formula for the FX forward rate is as follows:
 
 $$
 \text{Forward Rate} = \text{Spot Rate} \cdot \left(\frac{1 + r_{\text{country}}(T)}{1 + r_{\text{base}}(T)}\right)^{T}
@@ -6248,14 +6631,16 @@ $$
 \text{Forward Points} = (\text{Forward Rate} - \text{Spot Rate}) \cdot 10000
 $$
 
-where the Spot Rate is in units of the country's currency per unit of the base country's currency, from the daily exchange rates against the US dollar the Bank for International Settlements compiles (the last day with a rate on or before the date), and r_country(T) and $$r_{\text{base}} (T)$$ are the annually compounded zero rates of the two currencies at the tenor T in years (a month is a twelfth of a year). The value of a forward you hold follows from `forward_model.get_fx_forward_rate`.
+Where the Spot Rate is in units of the country's currency per unit of the base country's currency, and $$r_{\text{country}} (T)$$ and $$r_{\text{base}} (T)$$ are the annually compounded zero rates of the two currencies at the tenor T in years (a month is a twelfth of a year).
 
-The default curves are EIOPA's risk-free rate term structures, which EIOPA derives from the swap rates of each currency and publishes at each month end for the euro and about 20 other currencies; they start at 1 year, so a shorter tenor uses the 1-year zero rate. The government curves are the zero-coupon curves of the government bond yield curves of the date, whose bills price the first months, for the countries that have one (see `get_zero_coupon_curve`).
+The spot rates are the daily exchange rates against the US dollar the Bank for International Settlements compiles. The default curves are EIOPA's risk-free rate term structures, which EIOPA derives from the swap rates of each currency and publishes at each month end for the euro and about 20 other currencies; they start at 1 year, so a shorter tenor uses the 1-year zero rate. The government curves are the zero-coupon curves of the government bond yield curves of the date, whose bills price the first months, for the countries that have one.
 
 **Also known as:** FX forward, currency forward, forward exchange rate, forward points, swap points, covered interest parity, outright forward.
 
 **References:**
 
+- paper | Hull, J.C. (2022). "Options, Futures, and Other Derivatives." Pearson, 11th edition, chapter 5.
+- paper | Du, W., Tepper, A. and Verdelhan, A. (2018). "Deviations from Covered Interest Rate Parity." The Journal of Finance, 73(3), 915-957.
 - library | Referenced against rateslib's [forward_fx](https://rateslib.com/py/en/3.0.x/api/rateslib.fx.forward_fx.html){:target="_blank"}
 - library | Shares similar logic as QuantLib's [FxForward](https://www.quantlib.org/reference/class_quant_lib_1_1_fx_forward.html){:target="_blank"}
 - library | Shares similar logic as FinancePy's [FXForward](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/fx/fx_forward.py#L20){:target="_blank"}
@@ -6294,8 +6679,11 @@ of each tenor, in units of the country's currency per unit of the base currency.
 here are per 10,000 for every pair.
 - The spot rate is the BIS rate of the day, while EIOPA's curves are those of the last
 month end; the government curves are those of the same day.
-- Covered interest parity leaves out the cross-currency basis, which makes US dollar
-forwards trade some basis points of carry away from the parity rate.
+- Covered interest parity leaves out the cross-currency basis, which Du, Tepper and
+Verdelhan (2018) find moves US dollar forwards away from the parity rate.
+- The spot rate is that of the last day with a rate on or before the date.
+- The government zero-coupon curves are those of get_zero_coupon_curve.
+- The value of a forward you hold follows from forward_model.get_fx_forward_rate.
 
 **As an example:**
 

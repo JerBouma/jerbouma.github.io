@@ -31,6 +31,10 @@ pip install financetoolkit -U
 ## collect_all_metrics
 Calculate all performance metrics in one table: the Alpha, Beta, CAPM and the risk-adjusted return ratios of every ticker, to compare the tickers on each of them side by side.
 
+A performance overview puts the main measures of return and risk of every ticker in one table. It starts with how a ticker relates to its benchmark: the Alpha it earned above it, its Beta and the return the Capital Asset Pricing Model (CAPM) expects for that Beta. It then adds the risk-adjusted return ratios, such as the Sharpe, Sortino, Treynor, Calmar and Omega ratios, the capture ratios, the Tracking Error and the Information Ratio, and the return and excess return of each period.
+
+No single measure tells the whole story. One ratio judges the return against the volatility, another against the losses only or against the deepest drawdown, so a ticker can rank first on one and last on another. Reading them side by side shows where the tickers differ and which kind of risk drives the result.
+
 **References:**
 
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
@@ -65,8 +69,8 @@ level is dropped. `Returns` and `Excess Return` are only included when `period` 
 **Notes:**
 
 - The method calculates various performance metrics for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values
-using the specified `lag`.
+- Related measures: get_alpha, get_beta, get_capital_asset_pricing_model, get_sharpe_ratio,
+get_sortino_ratio, get_treynor_ratio.
 
 **As an example:**
 
@@ -98,7 +102,7 @@ Which returns:
 ## get_beta
 Calculate the Beta: how strongly an asset's returns move with those of the benchmark, the systematic risk that diversification cannot remove.
 
-Beta is the slope of an asset's returns on those of the market: the part of its risk that comes from moving with the market as a whole. In the Capital Asset Pricing Model (CAPM) of Sharpe, Lintner and Mossin this is the only risk that earns a premium, because the rest disappears in a diversified portfolio, so Beta sets the return investors require and enters the cost of equity. The market is the benchmark, typically a broad index such as the S&P 500.
+Beta is the slope of an asset's returns on those of the market: the part of its risk that comes from moving with the market as a whole. In the Capital Asset Pricing Model (CAPM) of Sharpe, Lintner and Mossin this is the only risk that earns a premium, because the rest disappears in a diversified portfolio, so Beta sets the return investors require and enters the cost of equity. The market is the benchmark, a broad index such as the S&P 500.
 
 Beta is read against 1, the benchmark's own Beta: above 1 the asset tends to amplify market moves, below 1 to dampen them, and a negative Beta means it tends to move against the market. A Beta close to zero can come from a low correlation with the market rather than from low volatility, so it is worth checking both before calling a stock defensive. Every estimate rests on a sample of returns and moves from one window to the next, which is why the estimators differ in how they deal with estimation noise, late reactions to the market and asymmetry between rising and falling markets.
 
@@ -110,9 +114,9 @@ $$
 \text{Beta} = \frac{\operatorname{cov}\left(R_{a}, R_{m}\right)}{\operatorname{var}\left(R_{m}\right)}
 $$
 
-Where $$R_{a}$$ are the returns of the asset and $$R_{m}$$ those of the benchmark over the same dates, for example the daily returns within a year for a yearly Beta. Each period's Beta comes from the daily returns within that period, so a yearly figure rests on about 250 observations and can swing with a single turbulent month; monthly returns over a rolling window of 36 give a steadier estimate for cost of capital work. A stock that trades thinly or reacts to the market a day late gets too low an Ordinary Least Squares Beta, as part of its reaction falls on the next day.
+Where $$R_{a}$$ are the returns of the asset and $$R_{m}$$ those of the benchmark over the same dates, for example the daily returns within a year for a yearly Beta. Each period's Beta comes from the daily returns within that period, so a yearly figure rests on about 250 observations and can swing with a single turbulent month; monthly returns over a rolling window of 36 give a steadier estimate. A stock that trades thinly or reacts to the market a day late gets too low an Ordinary Least Squares Beta, as part of its reaction falls on the next day.
 
-The Blume Adjusted Beta pulls the Ordinary Least Squares Beta a third of the way towards 1. Blume (1971) found that Betas estimated in one window drift towards 1 in the next, about a third of the way, as an extreme estimate is partly noise. The adjustment forecasts that drift, and is the adjusted Beta that Bloomberg reports.
+The Blume Adjusted Beta pulls the Ordinary Least Squares Beta a third of the way towards 1. Blume (1971) found that Betas estimated in one window drift towards 1 in the next, about a third of the way, as an extreme estimate is partly noise. The adjustment forecasts that drift.
 
 The formula for the Blume Adjusted Beta is as follows:
 
@@ -224,8 +228,6 @@ $$
 
 Where $$\sigma_{a}$$ and $$\sigma_{m}$$ are the standard deviations of the asset and benchmark returns over the same dates. It equals the Ordinary Least Squares Beta divided by the correlation of the two, so it is never below the absolute value of that Beta and is far above it for an asset with a low correlation to the market.
 
-**See definition:** [https://en.wikipedia.org/wiki/Beta_(finance)](https://en.wikipedia.org/wiki/Beta_(finance)){:target="_blank"}
-
 **Also known as:**
 
 - Ordinary Least Squares Beta: OLS Beta, Beta, market beta, CAPM beta, market sensitivity, systematic risk
@@ -249,6 +251,9 @@ Where $$\sigma_{a}$$ and $$\sigma_{m}$$ are the standard deviations of the asset
 - paper | Frazzini-Pedersen Beta: Frazzini, A. and Pedersen, L.H. (2014). "Betting Against Beta." Journal of Financial Economics, 111(1), 1-25.
 - paper | Fama Beta: Fama, E.F. (1972). "Components of Investment Performance." Journal of Finance, 27(3), 551-567.
 - paper | Fama Beta: Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
+- paper | Ordinary Least Squares Beta: Sharpe, W.F. (1964). "Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk." Journal of Finance, 19(3), 425-442.
+- paper | Ordinary Least Squares Beta: Lintner, J. (1965). "The Valuation of Risk Assets and the Selection of Risky Investments in Stock Portfolios and Capital Budgets." Review of Economics and Statistics, 47(1), 13-37.
+- paper | Ordinary Least Squares Beta: Mossin, J. (1966). "Equilibrium in a Capital Asset Market." Econometrica, 34(4), 768-783.
 - library | Shares similar logic as empyrical's [roll_alpha_beta](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L1058){:target="_blank"} (Ordinary Least Squares Beta)
 - library | Shares similar logic as PerformanceAnalytics (R)'s [CAPM.beta](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/CAPM.beta.R#L89){:target="_blank"} (Ordinary Least Squares Beta)
 - library | Shares similar logic as empyrical's [beta](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L1314){:target="_blank"} (Ordinary Least Squares Beta)
@@ -294,8 +299,6 @@ pd.DataFrame: Beta values.
 
 - Daily Beta is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
 not give any useful insights.
-- The method retrieves historical data and calculates the Beta for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 - The OLS Beta of a stock that trades thinly or reacts to the market a day late understates its market
 risk, because part of the reaction falls on the next day. Dimson and Scholes-Williams add the slopes on
 the neighbouring benchmark returns to correct for that; their leads and lags come from the full history,
@@ -357,9 +360,9 @@ Which returns:
 ## get_beta_implied_return
 Calculate the Beta-Implied Return, the part of an asset's return that its Beta to the benchmark explains, and the Residual, the part that is the asset's own.
 
-When the market falls 4% and a stock with a Beta of 1.8 falls 9%, the Beta accounts for about 7.2% of the fall (1.8 × 4%) and the remaining 1.8% is specific to the stock: news, earnings or sector moves that the market as a whole did not share. This is the market model of Sharpe (1963) without its intercept, the split behind event studies and return attribution, which reads a move against what the market alone would have produced.
+The Beta-Implied Return is the part of a return that the market explains: the benchmark's return times the asset's Beta. What remains, the Residual, is specific to the asset: news, earnings or sector moves that the market as a whole did not share. When the market falls 4% and a stock with a Beta of 1.8 falls 9%, the Beta accounts for about 7.2% of the fall (1.8 × 4%) and the remaining 1.8% is specific to the stock. This is the market model of Sharpe (1963) without its intercept, the split behind event studies and return attribution, which reads a move against what the market alone would have produced.
 
-The formula is as follows:
+The formula for the Beta-Implied Return and the Residual is as follows:
 
 $$
 \text{Implied Return} = \text{Beta} \cdot \text{Benchmark Return}
@@ -369,9 +372,11 @@ $$
 \text{Residual} = \text{Actual Return} - \text{Implied Return}
 $$
 
-The Beta of each period is estimated from the daily returns over the `beta_window` trading days that end on the day before the period starts, so the move being explained never helps estimate the Beta that explains it, and the figure is what an investor could have known at the start of the period. With the default daily period every row explains one day's move; a monthly or yearly period explains that month or year with the Beta known when it began.
+Where the Beta of each period is estimated from the daily returns over a window of trading days that ends on the day before the period starts. The move being explained never helps estimate the Beta that explains it, so the figure is what an investor could have known at the start of the period.
 
-Three measures put the Residual in context. The Residual Value is the Residual in money: the market value the asset's own move added or took away, the Residual times the market capitalization at the close before the period. The Residual Percentile and the Residual Largest Since measure the Residual against the earlier residuals, as `get_move_significance` does for the return itself: the Percentile is the share of the earlier residuals that were smaller in size and Largest Since the date of the last residual at least as large in the same direction ("the largest stock-specific fall since"), so the whole history counts without returning it. The formula for these measures is as follows:
+Three measures put the Residual in context. The Residual Value is the Residual in money: the market value the asset's own move added or took away. The Residual Percentile and the Residual Largest Since measure the Residual against the earlier residuals, in the same way as the move significance does for the return itself. The Percentile is the share of the earlier residuals that were smaller in size, and Largest Since the date of the last residual at least as large in the same direction ("the largest stock-specific fall since"), so the whole history counts without being part of the result.
+
+The formula for these measures is as follows:
 
 $$
 \text{Residual Value} = \text{Residual} \cdot \text{Market Cap}_{t-1}
@@ -381,9 +386,7 @@ $$
 \text{Residual Percentile} = \frac{N_{\text{Smaller}} + 0.5 \cdot N_{\text{Equal}}}{N_{\text{Earlier}}}
 $$
 
-Where Market Cap(t-1) is the market capitalization at the previous close, N_Earlier the number of residuals before the date t, N_Smaller the number of those with abs(Residual(s)) < abs(Residual(t)) and N_Equal the number with abs(Residual(s)) = abs(Residual(t)). The Residual Largest Since of a date t is the last earlier date s with Residual(s) <= Residual(t) when Residual(t) < 0, and with Residual(s) >= Residual(t) when Residual(t) > 0.
-
-**See definition:** [https://en.wikipedia.org/wiki/Single-index_model](https://en.wikipedia.org/wiki/Single-index_model){:target="_blank"}
+Where Market Cap(t-1) is the market capitalization at the previous close, $$N_{\text{Earlier}}$$ the number of residuals before the date t, $$N_{\text{Smaller}}$$ the number of those with abs(Residual(s)) < abs(Residual(t)) and $$N_{\text{Equal}}$$ the number with abs(Residual(s)) = abs(Residual(t)). The Residual Largest Since of a date t is the last earlier date s with Residual(s) <= Residual(t) when Residual(t) < 0, and with Residual(s) >= Residual(t) when Residual(t) > 0.
 
 **Also known as:** beta-adjusted return, market-implied move, idiosyncratic return, abnormal return.
 
@@ -431,6 +434,11 @@ Value is empty.
 and Largest Since is empty when no earlier residual was as large, which makes the Residual the
 largest since the first residual. The residuals start `beta_window` trading days after the
 Toolkit's start_date, so choose an early start_date for a long history.
+- The Beta window holds `beta_window` trading days. With the default daily period every row explains
+one day's move; a monthly or yearly period explains that month or year with the Beta known when it
+began.
+- The Residual Value is the Residual times the market capitalization at the close before the period.
+- Related measures: get_move_significance, get_beta, get_capital_asset_pricing_model.
 
 **As an example:**
 
@@ -463,30 +471,30 @@ Which returns:
 ---
 
 ## get_capital_asset_pricing_model
-Calculate the Capital Asset Pricing Model (CAPM): the return an asset should have earned given its Beta and what the market returned, the yardstick its actual return is judged against. The CAPM estimates the expected return of an investment, such as a stock or portfolio of stocks, from its risk and return trade-off with the overall market, and is based on the following key components:
+Calculate the Capital Asset Pricing Model (CAPM): the return an asset should have earned given its Beta and what the market returned, the yardstick its actual return is judged against.
 
-- Risk-Free Rate (Rf): This is the theoretical return an investor could earn from an investment with no risk of financial loss. It is typically based on the yield of a government bond.
+The Capital Asset Pricing Model (CAPM) is a financial model that determines the expected return of an investment, such as a stock or a portfolio of stocks, from its systematic risk and the prevailing risk-free rate. It shows how an asset should be priced to offer an appropriate rate of return for its level of risk compared to the overall market, and rests on the following key components:
+
+- Risk-Free Rate (Rf): This is the theoretical return an investor could earn from an investment with no risk of financial loss. The Toolkit takes it from the yield of a government bond.
 - Market Risk Premium (Rm - Rf): This represents the additional return that investors expect to earn for taking on the risk of investing in the overall market as opposed to a risk-free asset. It is calculated as the difference between the expected return of the market (Rm) and the risk-free rate (Rf).
 - Beta ($$\beta$$): Beta is a measure of an asset's or portfolio's sensitivity to market movements. It quantifies how much an asset's returns are expected to move in relation to changes in the overall market. A beta of 1 indicates that the asset moves in line with the market, while a beta greater than 1 suggests higher volatility, and a beta less than 1 indicates lower volatility.
 
-The Capital Asset Pricing Model (CAPM) is a widely used financial model that helps in determining the expected return of an asset or portfolio based on its systematic risk and the prevailing risk-free rate in the market. CAPM provides insights into how an asset or investment should be priced in order to offer an appropriate rate of return, given its level of risk compared to the overall market.
-
-The formula is as follows:
+The formula for the CAPM is as follows:
 
 $$
 \text{Capital Asset Pricing Model} = \text{Risk Free Rate} + \text{Beta} \cdot (\text{Benchmark Returns} - \text{Risk Free Rate})
 $$
 
-Where the Benchmark Returns are the daily returns within each period compounded, as `get_returns` gives them, so the first period of the date range has a value as well.
+Where the Benchmark Returns are the daily returns within each period compounded, so the first period of the date range has a value as well.
 
-The CAPM here uses the benchmark's realised return of each period, so the result is the return the asset should have earned given what the market actually did. That makes it a yardstick for Jensen's Alpha rather than a forward-looking expected return. For a cost of equity, practitioners use an expected market risk premium instead of the realised one (see the Toolkit's `get_market_risk_premium`) together with a longer-run Beta. In periods in which the benchmark returns less than the risk-free rate, a high-Beta asset gets a lower required return than a low-Beta one.
-
-**See definition:** [https://en.wikipedia.org/wiki/Capital_asset_pricing_model](https://en.wikipedia.org/wiki/Capital_asset_pricing_model){:target="_blank"}
+The CAPM here uses the benchmark's realised return of each period, so the result is the return the asset should have earned given what the market actually did. That makes it a yardstick for Jensen's Alpha rather than a forward-looking expected return. A cost of equity needs an expected market risk premium instead of the realised one. In periods in which the benchmark returns less than the risk-free rate, a high-Beta asset gets a lower required return than a low-Beta one.
 
 **Also known as:** CAPM, expected return model, required return for Jensen's alpha.
 
 **References:**
 
+- paper | Sharpe, W.F. (1964). "Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk." Journal of Finance, 19(3), 425-442.
+- paper | Lintner, J. (1965). "The Valuation of Risk Assets and the Selection of Risky Investments in Stock Portfolios and Capital Budgets." Review of Economics and Statistics, 47(1), 13-37.
 - library | Shares similar logic as empyrical's [roll_alpha_beta](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L1058){:target="_blank"}
 - library | Shares similar logic as PerformanceAnalytics (R)'s [CAPM.beta](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/CAPM.beta.R#L89){:target="_blank"}
 - library | Shares similar logic as empyrical's [beta](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L1314){:target="_blank"}
@@ -524,11 +532,11 @@ pd.DataFrame: CAPM values.
 
 - Daily CAPM is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
 not give any useful insights.
-- The method retrieves historical data and calculates the CAPM for each asset in the Toolkit instance.
+- Related measures: get_returns, get_market_risk_premium (economics module, an expected market risk
+premium for a cost of equity), get_alpha.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -560,13 +568,11 @@ Which returns:
 ## get_factor_asset_correlations
 Calculate the factor asset correlations: how closely each asset's excess returns move with each of the Fama and French five factors within each period.
 
-The major difference between the Fama and French Model here is that the correlation is taken as opposed to a Linear Regression in which the R-squared or Slope can be used to understand the exposure to each factor.
+The factor asset correlation shows how closely an asset's excess returns move with each of the Fama and French five factors: the market, size, value, profitability and investment factors. Where the Fama and French model runs a linear regression and reads the exposure to each factor from its R-squared or slope, this measure takes the correlation instead.
 
-For assessing the exposure or influence of a stock to external factors, it's often preferable to use R-squared ($$R^{2}$$) or Beta because it explicitly measures how well the factors explain the stock's returns. A higher $$R^{2}$$ indicates that the stock's returns are more closely related to the factors, and thus, the factors have a greater influence on the stock's performance.
+To assess the exposure or influence of a stock to external factors, the R-squared ($$R^{2}$$) or the Beta is more direct, because it explicitly measures how well the factors explain the stock's returns. A higher $$R^{2}$$ means the stock's returns are more closely related to the factors, so the factors have a greater influence on its performance. The results are closely related and tend to point in the same direction, so the correlations can serve as well, depending on the level of accuracy required.
 
-However, since the results are closely related and tend to point into the same direction it could be fine to use correlations as well depending on the level of accuracy required.
-
-The formula is as follows:
+The formula for the factor asset correlation is as follows:
 
 $$
 \text{Excess Return} = \text{Daily Asset Return} - \text{RF}
@@ -641,7 +647,9 @@ Which returns:
 ---
 
 ## get_factor_correlations
-Calculate the factor correlations: how closely the Fama and French five factors move with each other within each period, which shows how much of what one factor captures another one captures as well. The factors are:
+Calculate the factor correlations: how closely the Fama and French five factors move with each other within each period, which shows how much of what one factor captures another one captures as well.
+
+The Fama and French five factors are the returns of portfolios that each capture one source of stock returns:
 
 - Market Risk Premium (Mkt-RF): Represents the additional return that investors expect to earn for taking on the risk of investing in the overall market as opposed to a risk-free asset.
 - Size Premium (SMB): Reflects the historical excess return of small-cap stocks over large-cap stocks.
@@ -649,9 +657,9 @@ Calculate the factor correlations: how closely the Fama and French five factors 
 - Profitability (RMW): Measures the historical excess return of high profitability stocks over low profitability stocks.
 - Investment (CMA): Quantifies the historical excess return of low investment stocks over high investment stocks.
 
-Optionally, it is also possible to see the correlation between the risk-free rate and each factor.
+Factors that move closely together capture much of the same return, so a high correlation between two of them means an exposure to one largely comes with an exposure to the other. The risk-free rate can be correlated with each factor as well.
 
-The formula is as follows:
+The formula for the factor correlation is as follows:
 
 $$
 \text{Factor Correlation} = \operatorname{corr}\left(\text{Factor A Return}, \text{Factor B Return}\right)
@@ -724,7 +732,7 @@ Which returns:
 ## get_fama_and_french_model
 Calculate the Fama and French five factor model: how much of each asset's excess return the market, size, value, profitability and investment factors explain, and its exposure to each of them.
 
-The Fama and French 5 Factor model is a widely used financial model that helps estimate the expected return of financial assets, such as stocks or portfolios, based on five key factors:
+The Fama and French five factor model explains the excess return of a financial asset, such as a stock or a portfolio, with five factors:
 
 - Market Risk Premium (Mkt-RF): Represents the additional return that investors expect to earn for taking on the risk of investing in the overall market as opposed to a risk-free asset.
 - Size Premium (SMB): Reflects the historical excess return of small-cap stocks over large-cap stocks.
@@ -732,29 +740,25 @@ The Fama and French 5 Factor model is a widely used financial model that helps e
 - Profitability (RMW): Measures the historical excess return of high profitability stocks over low profitability stocks.
 - Investment (CMA): Quantifies the historical excess return of low investment stocks over high investment stocks.
 
-The model can perform both a Simple Linear Regression on each factor as well as a Multi Linear Regression which includes all factors. Generally, a multi linear regression is applied but if you wish to see individual R-squared values for each factor you can select the simple linear regression method.
+The model is a linear regression of the excess return on the factors, which gives the exposure of each asset to each factor over time, together with the residuals. Usually all factors enter one multiple linear regression; a simple linear regression on each factor separately shows the R-squared of every factor on its own.
 
-The model performs a Linear Regression on each factor and defines the regression parameters and residuals for each asset over time based on its exposure to these factors.
-
-The regression formula is as follows for the Multi Linear Regression:
+The formula for the multiple linear regression is as follows:
 
 $$
 \text{Excess Return} = \text{Intercept} + \text{Beta}_{1} \cdot (\text{Mkt} - \text{RF}) + \text{Beta}_{2} \cdot \text{SMB} + \text{Beta}_{3} \cdot \text{HML} + \text{Beta}_{4} \cdot \text{RMW} + \text{Beta}_{5} \cdot \text{CMA} + \text{Residuals}
 $$
 
-The formula for the Simple Linear Regression is as follows:
+The formula for the simple linear regression is as follows:
 
 $$
 \text{Excess Return} = \text{Intercept} + \text{Slope} \cdot \text{Factor Value} + \text{Residuals}
 $$
 
-So for a given factor, it should hold that the Excess Return equals the entire regression. Note that in this calculation the Excess Return refers to the Asset Return minus the Risk Free Rate as reported in the Fama and French dataset and will not be the same as the defined Excess Return in the historical data given that this is based on the Risk Free Rate defined in the initialization.
+So for a given factor, the Excess Return equals the entire regression. The Excess Return is the asset return minus the risk-free rate of the Fama and French dataset, so it differs from the excess return of the historical data, which uses the risk-free rate the Toolkit is initialised with.
 
-The regression is estimated on the daily observations falling inside each period, so its Intercept, Slope and Residuals are all on a daily scale. The `Factor Value` and `Residuals` columns reported by the Simple Linear Regression therefore describe the **last daily observation** within the period, which is the only reading for which the identity above holds - they are not period-aggregated quantities.
+The slopes show how much influence each factor has on a stock and how much of its return each explains. The market factor (Mkt-RF) is the one factor of the CAPM, while the other factors can differ greatly from one stock to another.
 
-What is relevant to look at is the influence these factors have on each stock and how much each factor explains the stock return. E.g. you will generally see a pretty high influence (Beta or Slope) for the Market Risk Premium (Mkt-RF) factor as this is the main factor that explains the stock return (as also prevalent in the CAPM). The other factors can fluctuate greatly between stocks depending on which stocks you look at.
-
-The slopes are read as tilts: a positive HML slope is a value tilt and a negative one a growth tilt, a negative SMB slope marks a large-cap profile, and RMW and CMA show exposure to profitable and conservatively investing firms. With about 250 daily observations per year the slopes of the smaller factors are noisy, so only loadings that are large and persist across periods say much about a stock or fund. The R Squared shows how much of the daily excess return the factors explain; a low value leaves most of the return to stock-specific news.
+The other slopes are read as tilts: a positive HML slope is a value tilt and a negative one a growth tilt, a negative SMB slope marks a large-cap profile, and RMW and CMA show exposure to profitable and conservatively investing firms. With about 250 daily observations per year the slopes of the smaller factors are noisy, so only loadings that are large and persist across periods say much about a stock or fund. The R Squared shows how much of the daily excess return the factors explain; a low value leaves most of the return to stock-specific news.
 
 The q-factor model of Hou, Xue and Zhang (2015) replaces the factors with those of investment-based asset pricing, and the q5 model of Hou, Mo, Xue and Zhang (2021) adds expected growth:
 
@@ -774,6 +778,8 @@ $$
 
 **References:**
 
+- paper | Fama, E.F. and French, K.R. (1993). "Common Risk Factors in the Returns on Stocks and Bonds." Journal of Financial Economics, 33(1), 3-56.
+- paper | Fama, E.F. and French, K.R. (2015). "A Five-Factor Asset Pricing Model." Journal of Financial Economics, 116(1), 1-22.
 - paper | Hou, K., Xue, C. and Zhang, L. (2015). "Digesting Anomalies: An Investment Approach." Review of Financial Studies, 28(3), 650-705.
 - paper | Hou, K., Mo, H., Xue, C. and Zhang, L. (2021). "An Augmented q-Factor Model with Expected Growth." Review of Finance, 25(1), 1-41.
 - library | Referenced against pyfolio's [rolling_regression](https://github.com/stefan-jansen/pyfolio-reloaded/blob/0.10.2/src/pyfolio/timeseries.py#L550){:target="_blank"}
@@ -837,13 +843,15 @@ before, so the periods of the current year are empty with model="q" or "q5". The
 the one-month Treasury bill rate as well.
 - Daily Fama and French results is not an option as it would attempt to do a linear regression on a
 single data point which will not give any meaningful results.
-- The method retrieves historical data and calculates regression parameters and residuals for each asset.
+- The regression is estimated on the daily observations falling inside each period, so its Intercept, Slope
+and Residuals are all on a daily scale. The `Factor Value` and `Residuals` columns reported by the Simple
+Linear Regression therefore describe the **last daily observation** within the period, which is the only
+reading for which the regression identity holds; they are not period-aggregated quantities.
 - With `rolling` the result has a row per date, the last date of each window, and leaves out the residuals.
 It agrees with pyfolio's timeseries.rolling_regression of the excess returns on the factors with a
 rolling_window one shorter (pyfolio's windows hold rolling_window + 1 days).
 - The risk-free rate is typically represented by the return of a risk-free investment, such as a Treasury bond.
 In this case, the Risk Free Rate from the Fama and French dataset is used.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -876,9 +884,9 @@ Which returns:
 ## get_grs_test
 Calculate the Gibbons, Ross and Shanken (GRS) test: whether the Fama and French factors explain the returns of all the Toolkit's tickers together, judged by whether their alphas are jointly zero.
 
-Each ticker's daily excess return is regressed on the factors, as in `get_fama_and_french_model`. One alpha can look significant by chance when many tickers are tested; the GRS statistic tests all of them at once, taking into account that the tickers' residuals are correlated. A low p-value means that at least one ticker earns a return the factors do not explain, so the factor model does not price this set of assets. With only the market factor it is the original test of whether the market portfolio is mean-variance efficient (the CAPM).
+The Gibbons, Ross and Shanken (GRS) test checks whether a factor model prices a set of assets, by testing whether the alphas of all of them are jointly zero. One alpha can look significant by chance when many tickers are tested; the GRS statistic tests all of them at once, taking into account that the tickers' residuals are correlated. A low p-value means that at least one ticker earns a return the factors do not explain, so the factor model does not price this set of assets. With only the market factor it is the original test of whether the market portfolio is mean-variance efficient (the CAPM).
 
-The formula is as follows:
+The formula for the GRS test is as follows:
 
 $$
 r_{i,t} - \text{RF}_{t} = \alpha_{i} + \beta'_{i} \cdot f_{t} + \epsilon_{i,t}
@@ -908,7 +916,7 @@ $$
 \hat{\theta}^{2} = \hat{\theta}_{p}^{2} + \hat{\alpha}' \cdot \hat{\Sigma}^{-1} \cdot \hat{\alpha}
 $$
 
-The first line is fitted by least squares for each ticker i on the T days all tickers and factors have, with $$f_{t}$$ the factors (by default Mkt-RF, SMB, HML, RMW and CMA) and RF the risk-free rate of the Fama and French dataset. hat(Sigma) is the covariance of the residuals and hat(Omega) the covariance of the factors. GRS is F-distributed with N and T - N - L degrees of freedom, for N tickers and L factors. hat(theta_p)^2 is the squared (daily) Sharpe ratio of the factors and hat(theta)^2 that of the factors and tickers together: the GRS statistic is large when adding the tickers improves the best Sharpe ratio.
+Where the first line regresses the daily excess return of each ticker i on the factors, as in the Fama and French model, fitted by least squares on the T days all tickers and factors have, with $$f_{t}$$ the factors (by default Mkt-RF, SMB, HML, RMW and CMA) and RF the risk-free rate of the Fama and French dataset. hat(Sigma) is the covariance of the residuals and hat(Omega) the covariance of the factors. GRS is F-distributed with N and T - N - L degrees of freedom, for N tickers and L factors. hat(theta_p)^2 is the squared (daily) Sharpe ratio of the factors and hat(theta)^2 that of the factors and tickers together: the GRS statistic is large when adding the tickers improves the best Sharpe ratio.
 
 **Also known as:** GRS test, Gibbons-Ross-Shanken test, joint alpha test, test of mean-variance efficiency.
 
@@ -948,6 +956,7 @@ ticker with a short history shortens the test for all of them.
 tails, it is an approximation.
 - The test needs more days than tickers and factors together, and is most informative for
 portfolios (such as sector or style ETFs) rather than single stocks.
+- Related measures: get_fama_and_french_model.
 
 **As an example:**
 
@@ -989,9 +998,9 @@ The Carhart Four Factor model extends the Fama and French Three Factor model wit
 - Value Premium (HML): The historical excess return of value stocks over growth stocks.
 - Momentum (MOM): The historical excess return of prior winner stocks over prior loser stocks.
 
-The model performs a Multi Linear Regression (ordinary least squares) on all four factors and defines the regression parameters for each asset over time based on its exposure to these factors.
+The model is a multiple linear regression (ordinary least squares) of the excess return on all four factors, which gives the exposure of each asset to these factors over time.
 
-The formula is as follows:
+The formula for the Carhart four factor model is as follows:
 
 $$
 \text{Excess Return} = \text{Daily Asset Return} - \text{RF}
@@ -1063,7 +1072,6 @@ than the Toolkit's own risk-free rate, to stay consistent with the momentum fact
 - With `rolling` the result has a row per date, the last date of each window. It agrees with pyfolio's
 timeseries.rolling_regression of the excess returns on the factors with a rolling_window one shorter
 (pyfolio's windows hold rolling_window + 1 days).
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -1094,13 +1102,13 @@ Which returns:
 ---
 
 ## get_style_analysis
-Calculate the returns-based style analysis (Sharpe, 1992) of every ticker: the mix of style indices, such as growth and value, large and small caps or bonds, whose returns track the ticker's returns most closely. The weights are found by minimizing the variance of the difference between the ticker's return and the weighted style returns, with every weight between 0 and 1 and the weights adding up to 1, so they read as the effective asset mix of a fund without knowing its holdings.
+Calculate the returns-based style analysis (Sharpe, 1992) of every ticker: the mix of style indices, such as growth and value, large and small caps or bonds, whose returns track the ticker's returns most closely.
 
-The R Squared is the share of the ticker's variance the styles explain; what they do not explain is the Selection Return (the return of the manager's own choices, annualized) with its volatility, the Tracking Error. These three are in-sample: they are measured over the same returns the weights are fitted to, which flatters the fit, as the weights are chosen to explain exactly those returns.
+Returns-based style analysis, introduced by Sharpe (1992), reads the effective asset mix of a fund from its returns alone, without knowing its holdings. It finds the mix of style indices, such as growth and value, large and small caps or bonds, whose weighted returns track the fund's returns most closely. The weights minimize the variance of the difference between the fund's return and the weighted style returns, with every weight between 0 and 1 and the weights adding up to 1.
 
-A rolling window estimates the weights over a set number of periods instead, which shows how a fund's style drifts over time, and adds Sharpe's out-of-sample measure of selection: the Out-of-Sample Selection Return of a date is the ticker's return of that period minus the return of that period of the style mix estimated over the window that ends one period earlier (Sharpe uses the previous 60 months). It is a return per period, not annualized, and NaN for the first window, which has no earlier estimate. Its average shows whether the manager added value beyond a passive mix of the styles the fund was known to follow.
+The R Squared is the share of the fund's variance the styles explain. What they do not explain is the Selection Return, the return of the manager's own choices, with its volatility, the Tracking Error. These three are in-sample: they are measured over the same returns the weights are fitted to, which flatters the fit, as the weights are chosen to explain exactly those returns.
 
-By default the styles are Sharpe's asset classes as ETFs: IWD and IWF for US large cap value and growth, IWN and IWO for small cap value and growth, AGG for bonds and BIL for cash. Style tickers that are not in the Toolkit are retrieved for the same dates, and every Toolkit ticker that is not a style is analyzed against them. "Benchmark" can be one of them.
+Estimating the weights over a rolling window shows how a fund's style drifts over time, and gives Sharpe's out-of-sample measure of selection. The Out-of-Sample Selection Return of a period is the fund's return of that period minus the return of the style mix estimated over the window that ends one period earlier (Sharpe uses the previous 60 months). Its average shows whether the manager added value beyond a passive mix of the styles the fund was known to follow.
 
 **Also known as:** returns-based style analysis, RBSA, style regression, effective asset mix, selection return.
 
@@ -1132,6 +1140,15 @@ and the Tracking Error, or with a rolling window the same and the Out-of-Sample 
 Return per date (the last date of every window) and ticker. A ticker with no more
 returns than there are styles (in a window) is NaN.
 
+**Notes:**
+
+- The Selection Return is annualized. The Out-of-Sample Selection Return is a return per period, not
+annualized, and NaN for the first window, which has no earlier estimate.
+- By default the styles are Sharpe's asset classes as ETFs: IWD and IWF for US large cap value and
+growth, IWN and IWO for small cap value and growth, AGG for bonds and BIL for cash. Style tickers
+that are not in the Toolkit are retrieved for the same dates, and every Toolkit ticker that is not a
+style is analyzed against them. "Benchmark" can be one of them.
+
 **As an example:**
 
 ```python
@@ -1157,9 +1174,9 @@ Which returns:
 ---
 
 ## get_alpha
-Calculate the Alpha: how much an asset returned above (or below) its benchmark, as the plain difference of the returns, the annualized Active Premium or Jensen's Alpha above the return its Beta explains. A positive Alpha means the investment outperformed the benchmark, a negative one that it underperformed.
+Calculate the Alpha: how much an asset returned above (or below) its benchmark, as the plain difference of the returns, the annualized Active Premium or Jensen's Alpha above the return its Beta explains.
 
-Alpha is the part of a return that the benchmark does not explain: what an investment earned above or below what holding the benchmark would have given. Investors pay active managers for it, as anyone can hold the benchmark cheaply, so it is the usual measure of whether stock selection or timing added value. The measures differ in what they take as the return the investment should have earned: the benchmark's own return, or the return the Capital Asset Pricing Model (CAPM) expects for the investment's market risk. A positive Alpha means the investment outperformed on that measure, a negative one that it underperformed. One period of outperformance is weak evidence of skill, as Alpha is noisy, so look at it over several periods or next to its risk (the Appraisal Ratio and the Information Ratio scale it by that).
+Alpha is the part of a return that the benchmark does not explain: what an investment earned above or below what holding the benchmark would have given. As the benchmark itself can be held passively, Alpha measures whether stock selection or timing added value. The measures differ in what they take as the return the investment should have earned: the benchmark's own return, or the return the Capital Asset Pricing Model (CAPM) expects for the investment's market risk. A positive Alpha means the investment outperformed on that measure, a negative one that it underperformed. One period of outperformance is weak evidence of skill, as Alpha is noisy, so look at it over several periods or next to its risk (the Appraisal Ratio and the Information Ratio scale it by that).
 
 The Alpha is the plain difference between the return of an asset and that of its benchmark over the same period, also called the active return. It makes no adjustment for risk: an asset with a Beta of 2 shows a large positive Alpha in a rising market without any skill.
 
@@ -1196,8 +1213,6 @@ $$
 $$
 
 Where $$R_{a}$$ is the return of the asset, $$R_{m}$$ that of the benchmark and $$R_{f}$$ the risk free rate over the period, and Beta the slope of the asset returns on the benchmark returns from the daily returns within the period. The term in parentheses is the CAPM expected return. A positive Jensen Alpha means the asset earned more than its market risk alone justifies; it depends on the benchmark and on the Beta, so a poor proxy for the market or a noisy Beta shifts it.
-
-**See definition:** [https://en.wikipedia.org/wiki/Alpha_(finance)](https://en.wikipedia.org/wiki/Alpha_(finance)){:target="_blank"} and [https://en.wikipedia.org/wiki/Jensen%27s_alpha](https://en.wikipedia.org/wiki/Jensen%27s_alpha){:target="_blank"}
 
 **Also known as:**
 
@@ -1261,7 +1276,6 @@ the periods without a value left out.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Alpha for each asset in the Toolkit instance.
 - The annualized method agrees with PerformanceAnalytics' ActivePremium on the daily returns (252 observations
 a year). PerformanceAnalytics compares on the dates both have a return; the Toolkit annualizes each on
 its own calendar within the ticker's history, so a cryptocurrency keeps its weekend returns.
@@ -1270,7 +1284,6 @@ close to zero, so it gives no useful insights. The risk-free rate is the Toolkit
 US Treasury yield by default. Many textbook definitions (Sharpe, 1994; the Ken French factors) use a
 short-term Treasury bill instead, which the Toolkit uses when initialised with the 13-week Treasury bill as
 its risk free rate.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -1300,17 +1313,21 @@ Which returns:
 ---
 
 ## get_treynor_ratio
-Calculate the Treynor Ratio: the excess return an asset earns per unit of market risk (Beta), which judges its return against the risk that diversification cannot remove. Also known as Treynor's Measure or the Reward-to-Volatility Ratio, it evaluates the performance of investments in relation to their market risk exposure.
+Calculate the Treynor Ratio: the excess return an asset earns per unit of market risk (Beta), which judges its return against the risk that diversification cannot remove.
 
-The formula is as follows:
+The Treynor Ratio, introduced by Treynor (1965), evaluates the performance of an investment in relation to its market risk exposure: the return above the risk-free rate it earns for each unit of Beta. Where the Sharpe ratio divides by the total volatility, the Treynor Ratio divides by the market risk only, as the rest of the risk disappears in a diversified portfolio. It suits a holding that is part of a larger, diversified portfolio, and a higher value means more excess return per unit of market risk.
+
+The formula for the Treynor Ratio is as follows:
 
 $$
 \text{Treynor Ratio} = \frac{\text{Portfolio Return} - \text{Risk Free Rate}}{\text{Portfolio Beta}}
 $$
 
-Where the Portfolio's Return is the daily returns within each period compounded, as `get_returns` gives them, so the first period of the date range has a value as well.
+Where the Portfolio Return is the daily returns within each period compounded, so the first period of the date range has a value as well.
 
-The modified Treynor ratio of Bacon (2008) divides by the systematic risk instead, Beta times the volatility of the benchmark, which expresses the excess return per unit of market-driven volatility like a Sharpe ratio. The formula for the modified Treynor ratio is as follows:
+The Modified Treynor Ratio of Bacon (2008) divides by the systematic risk instead, Beta times the volatility of the benchmark, which expresses the excess return per unit of market-driven volatility like a Sharpe ratio.
+
+The formula for the Modified Treynor Ratio is as follows:
 
 $$
 \text{Modified Treynor Ratio} = \frac{\text{Portfolio Return} - \text{Risk Free Rate}}{\text{Portfolio Beta} \cdot \text{Benchmark Volatility}}
@@ -1318,7 +1335,7 @@ $$
 
 Where the benchmark volatility is the standard deviation of its daily returns within the period scaled to the period (SQRT(252) for a year), or the standard deviation of its returns over the rolling window.
 
-**See definition:** [https://en.wikipedia.org/wiki/Treynor_ratio](https://en.wikipedia.org/wiki/Treynor_ratio){:target="_blank"}
+**Also known as:** reward-to-volatility ratio, Treynor's measure.
 
 **Also known as:** reward-to-volatility ratio.
 
@@ -1367,14 +1384,12 @@ pd.DataFrame: Treynor Ratio values.
 
 - Daily Treynor Ratio is not an option as the standard deviation for 1 day is close to zero. Therefore,
 it does not give any useful insights.
-- The method retrieves historical data and calculates the TR for each asset in the Toolkit instance.
 - PerformanceAnalytics' TreynorRatio annualizes the excess return over the whole sample and estimates
 Beta on excess returns; the Toolkit takes the return and Beta of each period (Beta on the daily returns
 within it). The modified ratio follows the same formula.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -1406,9 +1421,9 @@ Which returns:
 ## get_sharpe_ratio
 Calculate the Sharpe ratio: the excess return an asset earns per unit of volatility, the risk-adjusted return that makes assets with different risks comparable.
 
-A risk-adjusted return puts the return of an investment next to the risk taken to earn it, so that a calm and a volatile asset can be compared: a higher return is only worth more if it does not come with more than proportionally more risk. Sharpe (1966) introduced the reward-to-variability ratio to rank mutual funds this way, and it became the most widely quoted measure of risk-adjusted performance. It measures risk with the standard deviation, which treats every return as drawn from the same normal distribution, independent of the one before. Real returns are skewed, fat-tailed and often serially correlated, and a ratio estimated from a few years of data is uncertain, so the variants correct the ratio for the shape of the returns, for their serial correlation or for the uncertainty of the estimate.
+The Sharpe Ratio is the average excess return of an asset over the risk free rate divided by the standard deviation of that excess return: the excess return per unit of total volatility. Sharpe called it the reward-to-variability ratio. As a risk-adjusted return, it puts the return of an investment next to the risk taken to earn it, so that a calm and a volatile asset can be compared; a higher return is only worth more if it does not come with more than proportionally more risk. Sharpe (1966) first ranked mutual funds this way, with the standard deviation as the measure of risk.
 
-The Sharpe Ratio is the average excess return of an asset over the risk free rate divided by the standard deviation of that excess return: the excess return per unit of total volatility.
+The standard deviation treats every return as drawn from the same normal distribution, independent of the one before. Returns can be skewed, fat-tailed and serially correlated, and a ratio estimated from a few years of data is uncertain, so the variants correct the ratio for the shape of the returns, for their serial correlation or for the uncertainty of the estimate.
 
 The formula for the Sharpe Ratio is as follows:
 
@@ -1479,8 +1494,6 @@ $$
 $$
 
 As $$\text{SR}_{\text{star}}$$ grows with the number of trials, the DSR is never above the Probabilistic Sharpe Ratio against a benchmark of 0, and the more trials, the more a backtest has to show before it is convincing. The correction is only as good as the number of trials, which only the person who ran the backtest knows.
-
-**See definition:** [https://en.wikipedia.org/wiki/Sharpe_ratio](https://en.wikipedia.org/wiki/Sharpe_ratio){:target="_blank"}
 
 **Also known as:**
 
@@ -1611,17 +1624,15 @@ Sharpe ratio being deflated (the daily excess returns for the Sharpe ratio per p
 windows (at least 1), as overlapping windows share most of their returns and counting each as a trial would
 overstate N (Bailey and López de Prado, 2014). Pass `n_trials` whenever the number of variations tried is
 known, as the quality of the correction depends directly on it.
-- The daily period needs intraday - <u>data (initialise the Toolkit with an intraday period):</u> the ratio per day
+- The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the daily risk free rate spread over the
 bars of a day. Without intraday data a single day holds one return, so the result is empty and logs why.
-- The method retrieves historical data and calculates the Sharpe ratio for each asset in the Toolkit instance.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default, while Sharpe
 (1994) and the Ken French factor files use a short-term Treasury bill; initialise the Toolkit with the 13-week
 Treasury bill as its risk free rate (the 5, 10 and 30 year yields are the other choices) for a short rate.
 - The Adjusted, Probabilistic and Deflated Sharpe Ratios use the **non-excess (raw)** kurtosis
 convention, i.e. a Normal distribution has a kurtosis of 3, not 0, the non-excess kurtosis of
 `risk_model.get_kurtosis`.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 - The Probabilistic Sharpe Ratio is the probability that each Sharpe ratio is genuine,
 i.e. above `benchmark_sharpe_ratio` once the sample length, skewness and kurtosis are accounted for.
 - The Smart Sharpe ratio agrees with quantstats' smart_sharpe on the same excess returns; quantstats returns a
@@ -1657,11 +1668,9 @@ Which returns:
 ---
 
 ## get_sortino_ratio
-Calculate the Sortino Ratio: the excess return an asset earns per unit of downside risk, so that only the volatility of losses counts against it. It measures the excess return per unit of the downside deviation, the standard deviation of the returns below the target, which suits investors who are primarily concerned with the downside of their investments.
+Calculate the Sortino Ratio: the excess return an asset earns per unit of downside risk, so that only the volatility of losses counts against it.
 
-Investors do not mind returns that are higher than expected, yet the standard deviation in the Sharpe ratio counts them as risk just as much as losses. Sortino and van der Meer (1991) argued that risk is the chance of falling short of a target, the minimum acceptable return, and measured it with the downside deviation, which only counts the returns below that target. Dividing the excess return by the downside deviation gives a risk-adjusted return that rewards an asset whose volatility lies mostly on the upside. Here the target is the risk free rate, so the returns below it are the negative excess returns. The variants correct the ratio for serially correlated returns, scale it to compare with the Sharpe ratio, or turn it into the probability that it is above zero.
-
-The Sortino Ratio is the average excess return of an asset over the risk free rate divided by the downside deviation of that excess return: the excess return per unit of downside risk.
+The Sortino Ratio is the average excess return of an asset over the risk free rate divided by the downside deviation of that excess return: the excess return per unit of downside risk. Investors do not mind returns that are higher than expected, yet the standard deviation in the Sharpe ratio (see get_sharpe_ratio) counts them as risk just as much as losses. Sortino and van der Meer (1991) argued that risk is the chance of falling short of a target, the minimum acceptable return, and measured it with the downside deviation, which only counts the returns below that target. A ratio built on it rewards an asset whose volatility lies mostly on the upside, which suits investors who are primarily concerned with the downside of their investments. Here the target is the risk free rate, so the returns below it are the negative excess returns. The variants correct the ratio for serially correlated returns, scale it to compare with the Sharpe ratio, or turn it into the probability that it is above zero.
 
 The formula for the Sortino Ratio first takes the downside deviation, the root mean square of the excess returns $$R - R_{f}$$ below zero, where the returns above zero count as zero but still count towards the number of returns N:
 
@@ -1717,8 +1726,6 @@ $$
 
 Where ASoR is the Adjusted Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and Phi the standard normal distribution function. The smaller ratio gives a probability closer to 0.5 than the Probabilistic Sortino Ratio of the same returns, and like it, it is an approximation to read as indicative.
 
-**See definition:** [https://en.wikipedia.org/wiki/Sortino_ratio](https://en.wikipedia.org/wiki/Sortino_ratio){:target="_blank"}
-
 **Also known as:**
 
 - Sortino Ratio: downside risk-adjusted return, downside Sharpe ratio
@@ -1731,6 +1738,7 @@ Where ASoR is the Adjusted Sortino Ratio of one return, n the number of excess r
 
 - paper | Sortino Ratio: Sortino, F.A. and van der Meer, R. (1991). "Downside Risk." Journal of Portfolio Management, 17(4), 27-31.
 - paper | Sortino Ratio: Sortino, F.A., & Price, L.N. (1994). "Performance Measurement in a Downside Risk Framework." Journal of Investing, 3(3), 59-64.
+- paper | Adjusted Sortino Ratio: Schwager, J.D. (2012). "Hedge Fund Market Wizards: How Winning Traders Win." John Wiley & Sons.
 - paper | Smart Sortino Ratio: Lo, A.W. (2002). "The Statistics of Sharpe Ratios." Financial Analysts Journal, 58(4), 36-52.
 - paper | Probabilistic Sortino Ratio, Probabilistic Adjusted Sortino Ratio: Bailey, D.H., & López de Prado, M. (2012). "The Sharpe Ratio Efficient Frontier." Journal of Risk, 15(2), 3-44.
 - library | Referenced against quantstats' [smart_sortino](https://github.com/ranaroussi/quantstats/blob/v0.0.86/quantstats/stats.py#L1158){:target="_blank"} (Smart Sortino Ratio)
@@ -1790,7 +1798,7 @@ probabilistic adjusted methods these are probabilities between 0 and 1.
 
 **Notes:**
 
-- The daily period needs intraday - <u>data (initialise the Toolkit with an intraday period):</u> the ratio per day
+- The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the daily risk free rate spread over the
 bars of a day. Without intraday data a single day holds one return, so the result is empty and logs why.
 - By default one Sortino ratio is reported per `period`, computed from the daily excess returns within that
@@ -1798,16 +1806,14 @@ period. With `rolling`, `period` sets the frequency of the returns themselves an
 a rolling window of `rolling` such returns. A period needs at least two observations for a Sortino ratio,
 with a single one the ratio would only show its sign, so such periods are left out.
 - The downside deviation divides by the total number of observations, not only the negative ones, following
-Sortino and - <u>Price (1994):</u> it is the root mean square distance below 0, not the standard deviation of the
+Sortino and Price (1994): it is the root mean square distance below 0, not the standard deviation of the
 negative excess returns around their own mean.
 - As with the Sharpe ratio, the result is not annualized by default: it is a per-observation ratio, roughly
 SQRT(252), SQRT(52), SQRT(12) or SQRT(4) smaller than the annualized figure for daily, weekly, monthly or
 quarterly returns. `annualize` multiplies by that factor.
-- The method retrieves historical data and calculates the Sortino ratio for each asset in the Toolkit instance.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 - The variants agree with quantstats' sortino, smart_sortino, adjusted_sortino and the probabilistic Sortino
 ratios (not annualized) on the same excess returns. quantstats returns a penalty of 1 where the
 autocorrelation is undefined (fewer than two returns, or returns without variation), the Toolkit NaN.
@@ -1842,9 +1848,9 @@ Which returns:
 ## get_safety_first_ratio
 Calculate Roy's Safety-First Ratio: how many standard deviations the mean return lies above a minimum acceptable return; the higher the ratio, the lower the probability of falling below that threshold.
 
-Roy (1952) argues that an investor first of all wants to avoid a disaster, a return below a threshold, and so prefers the portfolio with the lowest probability of falling below it. For normally distributed returns that probability is N(-Safety-First Ratio), so the best portfolio is the one with the highest ratio: the number of standard deviations the expected return lies above the threshold.
+Roy's Safety-First Ratio is the number of standard deviations the expected return of a portfolio lies above a threshold, the minimum acceptable return. Roy (1952) argues that an investor first of all wants to avoid a disaster, a return below that threshold, and so prefers the portfolio with the lowest probability of falling below it. For normally distributed returns that probability is N(-Safety-First Ratio), so the best portfolio is the one with the highest ratio.
 
-The formula is as follows:
+The formula for the Safety-First Ratio is as follows:
 
 $$
 \text{Safety-First Ratio} = \frac{\text{Mean}(\text{Return}) - \text{MAR per Observation}}{\text{Standard Deviation}(\text{Return})}
@@ -1854,9 +1860,9 @@ $$
 \text{MAR per Observation} = (1 + \text{MAR})^{\frac{1}{\text{Observations per Year}}} - 1
 $$
 
-Where MAR is the minimum acceptable return, the threshold. It is an annual return, compounded down to the returns the ratio is computed from: by default the **daily** returns falling inside each `period`, 252 a year for a ticker that trades on trading days and 365 for one that also trades on weekends (such as a cryptocurrency). With `rolling`, `period` instead sets the frequency of the returns and the ratio is computed over a rolling window of `rolling` such returns, with the threshold compounded to that frequency. The standard deviation is the sample one (with n - 1 in the denominator). With the risk-free rate as the threshold the ratio is the Sharpe Ratio (`get_sharpe_ratio`); the default threshold of 0 is Roy's disaster of losing money.
+Where MAR is the minimum acceptable return, the threshold, an annual return compounded down to the frequency of the returns the ratio is computed from. The standard deviation is the sample one (with n - 1 in the denominator).
 
-As with the Sharpe Ratio, the result is **not annualized**: it is a per-observation ratio, so multiply by SQRT(252), SQRT(52), SQRT(12) or SQRT(4) for daily, weekly, monthly or quarterly returns respectively before comparing against published annualized figures.
+With the risk-free rate as the threshold the ratio is the Sharpe Ratio, while a threshold of 0 is Roy's disaster of losing money. A higher ratio means a lower probability of a return below the threshold.
 
 **Also known as:** SFRatio, Roy's safety-first criterion.
 
@@ -1897,11 +1903,18 @@ pd.DataFrame: Safety-First Ratio values.
 
 **Notes:**
 
-- The daily period needs intraday - <u>data (initialise the Toolkit with an intraday period):</u> the ratio per day
+- The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the threshold compounded over the bars
 of a year. Without intraday data a single day holds one return, so the result is empty and logs why.
-- The method retrieves historical data and calculates the ratio for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The threshold is compounded down to the returns the ratio is computed from: by default the **daily**
+returns falling inside each `period`, 252 a year for a ticker that trades on trading days and 365 for one
+that also trades on weekends (such as a cryptocurrency). With `rolling`, `period` instead sets the
+frequency of the returns and the ratio is computed over a rolling window of `rolling` such returns, with
+the threshold compounded to that frequency. The default threshold is 0.
+- As with the Sharpe Ratio, the result is **not annualized**: it is a per-observation ratio, so multiply
+by SQRT(252), SQRT(52), SQRT(12) or SQRT(4) for daily, weekly, monthly or quarterly returns respectively
+before comparing against published annualized figures.
+- Related measures: get_sharpe_ratio.
 
 **As an example:**
 
@@ -1935,7 +1948,7 @@ Calculate the Upside Potential Ratio: the average gain above a minimum acceptabl
 
 The Upside Potential Ratio of Sortino, van der Meer & Plantinga (1999) divides the expected return above a minimum acceptable return (MAR) by the downside deviation below it. Where the Sortino Ratio rewards the mean excess return, which the losses lower, this ratio rewards only the potential above the MAR and penalizes only the risk below it, each counted once.
 
-The formula is as follows:
+The formula for the Upside Potential Ratio is as follows:
 
 $$
 \text{Upside Potential Ratio} = \frac{\text{Upside Potential}}{\text{Downside Deviation}}
@@ -1949,13 +1962,11 @@ $$
 \text{Downside Deviation} = \text{SQRT}\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MIN}(\text{Excess Return}, 0)^{2}\right)\right)
 $$
 
-Where N is the *total* number of observations in both, as the paper weighs every outcome by its probability, and the Excess Return is the return minus the risk-free rate, the MAR of `get_sortino_ratio` (whose Downside Deviation this is). By default one ratio is reported per `period`, computed from the **daily** excess returns falling inside that period. For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns.
+Where N is the *total* number of observations in both, as the paper weighs every outcome by its probability, and the Excess Return is the return minus the risk-free rate, the MAR of the Sortino Ratio (whose Downside Deviation this is).
 
-A period needs at least two observations, and a period without a return below the MAR has no downside to divide by; both are left out.
+Farinelli and Tibiletti (2008) generalize the ratio with free orders for the gains (p) and the losses (q), of which the Upside Potential Ratio is the case $$p = 1$$ and $$q = 2$$. A higher p rewards large gains more and a higher q penalizes large losses more, so investors who fear crashes rank assets with a high q.
 
-As with the Sortino Ratio, the result is a ratio of the observations within the period and is not annualized.
-
-Farinelli and Tibiletti (2008) generalize the ratio with free orders for the gains (p) and the losses (q), of which the Upside Potential Ratio is the case $$p = 1$$ and $$q = 2$$. A higher p rewards large gains more and a higher q penalizes large losses more, so investors who fear crashes rank assets with a high q:
+The formula for the Farinelli-Tibiletti Ratio is as follows:
 
 $$
 \text{Farinelli-Tibiletti Ratio} = \frac{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(\text{Excess Return}, 0)^{p}\right)\right)^{1/p}}{\left(\left(\frac{1}{N}\right) \cdot \text{SUM}\left(\text{MAX}(-\text{Excess Return}, 0)^{q}\right)\right)^{1/q}}
@@ -2005,14 +2016,20 @@ pd.DataFrame: Upside Potential Ratio values.
 
 **Notes:**
 
-- The daily period needs intraday - <u>data (initialise the Toolkit with an intraday period):</u> the ratio per day
+- The daily period needs intraday data (initialise the Toolkit with an intraday period): the ratio per day
 is then computed from the intraday bars within each day, with the daily risk free rate spread over the
 bars of a day. Without intraday data a single day holds one return, so the result is empty and logs why.
-- The method retrieves historical data and calculates the ratio for each asset in the Toolkit instance.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- By default one ratio is reported per `period`, computed from the **daily** excess returns falling
+inside that period. For a rolling period, `period` instead sets the frequency of the returns themselves
+and the ratio is computed over a rolling window of `rolling` such returns.
+- A period needs at least two observations, and a period without a return below the MAR has no downside
+to divide by; both are left out.
+- As with the Sortino Ratio, the result is a ratio of the observations within the period and is not
+annualized.
+- Related measures: get_sortino_ratio.
 
 **As an example:**
 
@@ -2044,7 +2061,9 @@ Which returns:
 ## get_ulcer_performance_index
 Calculate the Ulcer Performance Index (UPI), also called the Martin ratio: the excess return an asset earns per unit of the Ulcer Index, the depth and length of its drawdowns.
 
-The formula is as follows:
+The Ulcer Performance Index (UPI), also called the Martin ratio, measures the excess return earned per unit of drawdown pain. Its measure of risk is Martin's Ulcer Index, in which both the depth and the duration of the declines weigh in, where the Sharpe Ratio treats upward and downward swings alike.
+
+The formula for the Ulcer Performance Index is as follows:
 
 $$
 \text{Ulcer Performance Index} = \frac{\text{Period Return} - \text{Risk Free Rate}}{\text{Ulcer Index}}
@@ -2054,14 +2073,15 @@ $$
 \text{Ulcer Index} = \sqrt{\operatorname{mean}\left(\text{Drawdown}_{t}^{2}\right)}
 $$
 
-Where each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period (Martin's definition), or of the trailing `rolling` days within the period.
+Where each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period (Martin's definition), or of a trailing window of days within the period.
 
-It measures the excess return earned per unit of drawdown pain: the depth and the duration of the declines both weigh in, where the Sharpe Ratio treats upward and downward swings alike. Similar to the Sharpe Ratio, a higher UPI is better than a lower one (since investors prefer more return for less risk).
+Similar to the Sharpe Ratio, a higher UPI is better than a lower one, since investors prefer more return for less risk.
 
 **Also known as:** UPI, Martin ratio.
 
 **References:**
 
+- paper | Martin, P.G., & McCann, B.B. (1989). "The Investor's Guide to Fidelity Funds." John Wiley & Sons (the Ulcer Index and the Ulcer Performance Index).
 - library | Shares similar logic as PerformanceAnalytics (R)'s [MartinRatio](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/MartinRatio.R#L33){:target="_blank"}
 - library | Shares similar logic as quantstats' [ulcer_performance_index](https://github.com/ranaroussi/quantstats/blob/v0.0.86/quantstats/stats.py#L1855){:target="_blank"}
 - library | Shares similar logic as ffn's [to_ulcer_performance_index](https://github.com/pmorissette/ffn/blob/v1.4.1/ffn/core.py#L2989){:target="_blank"}
@@ -2098,11 +2118,11 @@ pd.DataFrame: Ulcer Performance Index values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the UPI for each asset in the Toolkit instance.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- With `rolling`, each day's drawdown is measured from the highest value of the trailing `rolling` days
+within the period.
 
 **As an example:**
 
@@ -2136,13 +2156,13 @@ Calculate the Calmar Ratio: the return an asset earns per unit of its Maximum Dr
 
 The Calmar Ratio is a risk-adjusted return metric that divides the return of an investment portfolio or asset over each period (a calendar-year return for the yearly period, a quarterly return for the quarterly one) by its Maximum Drawdown, providing insight into the return achieved per unit of the worst historical loss of value.
 
-The formula is as follows:
+The formula for the Calmar Ratio is as follows:
 
 $$
 \text{Calmar Ratio} = \frac{\text{Return}}{\left\lvert \text{Maximum Drawdown}\right\rvert}
 $$
 
-With the annualized method it is the definition of the reference libraries instead, one value per ticker over the whole date range. The formula for the annualized method is as follows:
+The annualized Calmar Ratio is the definition of the reference libraries instead, one value per ticker over the whole date range. The formula for the annualized Calmar Ratio is as follows:
 
 $$
 \text{Calmar Ratio} = \frac{\text{Annualized Return}}{\left\lvert \text{Maximum Drawdown}\right\rvert}
@@ -2154,9 +2174,7 @@ $$
 
 Where both are measured over the daily returns of the whole date range, N is their number and the observations per year are 252 (365 for a ticker that trades on weekends, such as a cryptocurrency). Young (1991) measured it over the last 36 months.
 
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns. The return is that of the window, compounded, and the drawdowns are measured from a wealth of 1 at the start of every window. The annualized ratio then annualizes the return of every window.
-
-**See definition:** [https://en.wikipedia.org/wiki/Calmar_ratio](https://en.wikipedia.org/wiki/Calmar_ratio){:target="_blank"}
+A higher Calmar Ratio means more return for each unit of the deepest loss along the way. As it rests on a single drawdown, one bad episode decides the ratio of a whole period.
 
 **Also known as:** Drawdown ratio.
 
@@ -2210,13 +2228,13 @@ per ticker.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Calmar Ratio for each asset in
-the Toolkit instance.
 - The annualized method agrees with PerformanceAnalytics' CalmarRatio, empyrical's calmar_ratio and quantstats'
 calmar on the daily returns (252 observations a year). ffn (calc_calmar_ratio) counts the years of the
 annualized return in calendar days, which differs slightly.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns. The return is that of the window, compounded,
+and the drawdowns are measured from a wealth of 1 at the start of every window. The annualized ratio
+then annualizes the return of every window.
 
 **As an example:**
 
@@ -2250,7 +2268,7 @@ Calculate the Sterling Ratio: the return an asset earns per unit of the average 
 
 The Sterling Ratio is a risk-adjusted return metric that divides the return of an investment portfolio or asset over each period (a calendar-year return for the yearly period, a quarterly return for the quarterly one) by the average depth of its deepest drawdowns plus a fixed adjustment (conventionally 10%), so that it reflects the typical size of its large drawdowns rather than only the single worst one (as the Calmar Ratio does).
 
-The formula is as follows (Bacon, 2008):
+The formula for the Sterling Ratio is as follows (Bacon, 2008):
 
 $$
 \text{Sterling Ratio} = \frac{\text{Return}}{\left\lvert D_{\text{Lar}}\right\rvert + \text{Adjustment}}
@@ -2260,11 +2278,9 @@ $$
 D_{\text{Lar}} = \frac{\sum_{j=1}^{d} \text{Trough}_{j}}{d}
 $$
 
-Where $$\text{Trough}_{j}$$ is the depth of the j-th of the d = `largest_drawdowns` deepest drawdowns.
+Where $$\text{Trough}_{j}$$ is the depth of the j-th of the d deepest drawdowns. Each drawdown runs from a peak to the trough before wealth is back at that peak, as in the drawdown table of the risk module, measured on the daily returns within the period (a drawdown that has not recovered by the end of the period included). The number d is 3 unless set otherwise, or the number of drawdowns when there are fewer. A period without a drawdown has a $$D_{\text{Lar}}$$ of 0.
 
-Where each drawdown runs from a peak to the trough before wealth is back at that peak (as in `toolkit.risk.get_drawdown_table`), measured on the daily returns within the period by default (a drawdown that has not recovered by the end of the period included), and d is 3 unless set otherwise, or the number of drawdowns when there are fewer. A period without a drawdown has a $$D_{\text{Lar}}$$ of 0.
-
-With the annualized method the ratio is taken once over the whole date range instead, one value per ticker. The formula for the annualized method is as follows:
+The annualized Sterling Ratio is taken once over the whole date range instead, one value per ticker. The formula for the annualized Sterling Ratio is as follows:
 
 $$
 \text{Sterling Ratio} = \frac{\text{Annualized Return}}{\left\lvert D_{\text{Lar}}\right\rvert + \text{Adjustment}}
@@ -2277,8 +2293,6 @@ $$
 Where both are measured over the daily returns of the whole date range, N is their number and the observations per year are 252 (365 for a ticker that trades on weekends). With one largest drawdown, $$D_{\text{Lar}}$$ is the Maximum Drawdown, which gives the SterlingRatio of PerformanceAnalytics.
 
 The original form of Deane Sterling Jones, popularised by Kestner (1996), divides the compound annual return of the last three years by the average of the maximum drawdown of each of those three years plus 10%: an average of annual maxima, one per year, where $$D_{\text{Lar}}$$ averages the deepest drawdowns wherever they fall (two of them can lie in the same year).
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns. The return is that of the window, compounded, and the drawdowns are measured from a wealth of 1 at the start of every window. The annualized ratio then annualizes the return of every window.
 
 **Also known as:** Sterling-Calmar ratio.
 
@@ -2334,12 +2348,14 @@ per ticker.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Sterling Ratio for each asset in
-the Toolkit instance.
 - The annualized method with one largest drawdown agrees with PerformanceAnalytics' SterlingRatio on the
 daily returns (252 observations a year, excess = `adjustment`).
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- The number of drawdowns d is set with `largest_drawdowns`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns. The return is that of the window,
+compounded, and the drawdowns are measured from a wealth of 1 at the start of every window. The
+annualized ratio then annualizes the return of every window.
+- Related measures: get_calmar_ratio, risk.get_drawdown_table.
 
 **As an example:**
 
@@ -2373,7 +2389,7 @@ Calculate the Burke Ratio: the excess return an asset earns per unit of the squa
 
 The Burke Ratio is a risk-adjusted return metric that divides the excess return (return minus the risk-free rate) of an investment portfolio or asset by the square root of the sum of its squared drawdowns, penalizing both the frequency and depth of drawdowns more heavily than the Calmar or Sterling Ratios.
 
-The formula is as follows:
+The formula for the Burke Ratio is as follows:
 
 $$
 \text{Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\sum_{d=1}^{D} \text{Drawdown}_{d}^{2}}}
@@ -2381,15 +2397,15 @@ $$
 
 Where $$\text{Drawdown}_{d}$$ is the drawdown from the running peak at every one of the D observations on which the asset is below that peak, which by default is every such day within the period. This weighs the time spent under water as well as the depth, so the ratio differs from the version that sums one drawdown per episode.
 
-The modified Burke ratio of Bacon (2008) divides by the root mean square drawdown instead, so that it does not shrink as the number of observations N grows. The formula for the modified Burke ratio is as follows:
+The Modified Burke Ratio of Bacon (2008) divides by the root mean square drawdown instead, so that it does not shrink as the number of observations N grows.
+
+The formula for the Modified Burke Ratio is as follows:
 
 $$
 \text{Modified Burke Ratio} = \frac{\text{Return} - \text{Risk Free Rate}}{\sqrt{\frac{\sum_{d=1}^{D} \text{Drawdown}_{d}^{2}}{N}}}
 $$
 
-Which equals the Burke Ratio times sqrt(N).
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns. The excess return is the return of the window, compounded, less the risk free rate compounded over the same periods, and the drawdowns are measured from a wealth of 1 at the start of every window. The modified ratio then takes the `rolling` returns of the window as the number of observations.
+It equals the Burke Ratio times sqrt(N).
 
 **References:**
 
@@ -2435,16 +2451,17 @@ pd.DataFrame: Burke Ratio values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Burke Ratio for each asset in
-the Toolkit instance.
 - PerformanceAnalytics' BurkeRatio sums one drawdown per episode (consecutive negative returns) and
 annualizes the return over the whole sample, so its values differ; the modified ratio relates to the
 plain one by the same factor SQRT(N) in both.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns. The excess return is the return of the
+window, compounded, less the risk free rate compounded over the same periods, and the drawdowns are
+measured from a wealth of 1 at the start of every window. The modified ratio then takes the `rolling`
+returns of the window as the number of observations.
 
 **As an example:**
 
@@ -2478,7 +2495,7 @@ Calculate the Pain Ratio: the excess return an asset earns per unit of the Pain 
 
 The Pain Ratio divides the excess return (return minus the risk-free rate) of an investment portfolio or asset by its Pain Index, the mean depth of its drawdowns. Where the Ulcer Performance Index squares the drawdowns, which makes the deep ones dominate, the Pain Index weighs every observation under water by its depth alone.
 
-The formula is as follows:
+The formula for the Pain Ratio is as follows:
 
 $$
 \text{Pain Ratio} = \frac{\text{Period Return} - \text{Risk Free Rate}}{\text{Pain Index}}
@@ -2492,11 +2509,9 @@ $$
 \text{Drawdown}_{t} = \frac{\text{Wealth}_{t}}{\text{Peak}_{t}} - 1
 $$
 
-Where $$\text{Peak}_{t}$$ is the highest wealth since the first return.
+Where $$\text{Peak}_{t}$$ is the highest wealth since the first return and N the number of observations. Observations at a new high count as a drawdown of 0.
 
-Within periods (the default) the observations are the daily returns within each period: N is the number of days in the period, and the wealth and its peak restart from 1 before the first return of every period, so a loss on its first day is a drawdown as well. Over the whole history the observations are the `period` returns (such as the yearly returns) of the full history: N is the number of those periods, and every period's excess return is divided by that one Pain Index, as the Calmar, Sterling and Burke ratios do. Observations at a new high count as a drawdown of 0. The risk-free rate is compounded over the days of the period, so a partial period (such as the current year) earns the rate of the days it covers. Bacon (2013) divides the annualized return minus the risk-free rate; for the yearly period that is the same for every full year, and for other periods the ratio uses the period's own (not annualized) excess return, as the Ulcer Performance Index and the Burke Ratio do.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns. The excess return is the return of the window, compounded, less the risk free rate compounded over the same periods, and the drawdowns are measured from a wealth of 1 at the start of every window.
+A higher Pain Ratio means more excess return for each unit of the average drawdown. Bacon (2013) divides the annualized return minus the risk-free rate; for the yearly period that is the same for every full year, and for other periods the ratio uses the period's own (not annualized) excess return, as the Ulcer Performance Index and the Burke Ratio do.
 
 **References:**
 
@@ -2539,14 +2554,22 @@ pd.DataFrame: Pain Ratio values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Pain Ratio for each asset in
-the Toolkit instance.
 - A period without a drawdown has a Pain Index of 0 and no ratio (NaN).
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- Within periods (the default) the observations are the daily returns within each period: N is the
+number of days in the period, and the wealth and its peak restart from 1 before the first return of
+every period, so a loss on its first day is a drawdown as well. Over the whole history the observations
+are the `period` returns (such as the yearly returns) of the full history: N is the number of those
+periods, and every period's excess return is divided by that one Pain Index, as the Calmar, Sterling and
+Burke ratios do.
+- The risk-free rate is compounded over the days of the period, so a partial period (such as the
+current year) earns the rate of the days it covers.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns. The excess return is the return of the
+window, compounded, less the risk free rate compounded over the same periods, and the drawdowns are
+measured from a wealth of 1 at the start of every window.
 
 **As an example:**
 
@@ -2575,19 +2598,19 @@ Which returns:
 ---
 
 ## get_m2_ratio
-Calculate the M2 Ratio (Modigliani-Modigliani Measure): the return an asset would have earned at the volatility of the benchmark, which puts its risk-adjusted performance in percentage points that compare directly with the benchmark's return. The M2 Ratio helps investors and portfolio managers determine whether the portfolio is delivering returns that justify its level of risk.
+Calculate the M2 Ratio (Modigliani-Modigliani Measure): the return an asset would have earned at the volatility of the benchmark, which puts its risk-adjusted performance in percentage points that compare directly with the benchmark's return.
 
-The formula is as follows:
+The M2 Ratio of Modigliani and Modigliani (1997) rescales the (dimensionless) Sharpe ratio back into return-space. It asks what return the portfolio would have earned had it been leveraged or de-leveraged, via risk-free borrowing or lending, to match the benchmark's volatility exactly. That produces a number directly comparable to the benchmark's actual return, which helps investors and portfolio managers determine whether the portfolio is delivering returns that justify its level of risk.
+
+The formula for the M2 Ratio is as follows:
 
 $$
 \text{M Squared} = \text{Risk Free Rate} + \frac{\text{Portfolio Return} - \text{Risk Free Rate}}{\text{Portfolio Standard Deviation}} \cdot \text{Benchmark Standard Deviation}
 $$
 
-Where M Squared is the M2 Ratio.
+Where M Squared is the M2 Ratio. The benchmark's standard deviation is part of the formula, so the measure needs a benchmark.
 
-This rescales the (dimensionless) Sharpe ratio back into return-space by asking what return the portfolio would have earned had it been leveraged or de-leveraged, via risk-free borrowing or lending, to match the benchmark's volatility exactly -- producing a number directly comparable to the benchmark's actual return. Requires a `benchmark_ticker` to be set on the Toolkit instance, since the benchmark's standard deviation is part of the formula.
-
-With the Sortino method it is the M2 for Sortino of Bacon (2008), which matches the downside risk of the benchmark instead of its total risk. The formula for the M2 for Sortino is as follows:
+The M2 for Sortino of Bacon (2008) matches the downside risk of the benchmark instead of its total risk. The formula for the M2 for Sortino is as follows:
 
 $$
 \text{M Squared for Sortino} = \text{Risk Free Rate} + \text{Sortino Ratio} \cdot \text{Benchmark Downside Deviation}
@@ -2599,7 +2622,7 @@ $$
 
 Where the downside deviations are those of the daily excess returns within the period below 0 (below the risk-free rate), scaled to the period. This equals Bacon's form Return + Sortino Ratio × (Benchmark Downside Deviation − Portfolio Downside Deviation) with the risk-free rate as the minimum acceptable return.
 
-With `excess` the result is the M2 excess return, the M2 measure above the benchmark's return (Bacon, 2008). The formula for the M2 excess return is as follows:
+The M2 excess return is the M2 measure above the benchmark's return (Bacon, 2008). The formula for the M2 excess return is as follows:
 
 $$
 \text{Arithmetic M Squared Excess Return} = \text{M Squared} - \text{Benchmark Return}
@@ -2608,8 +2631,6 @@ $$
 $$
 \text{Geometric M Squared Excess Return} = \frac{1 + \text{M Squared}}{1 + \text{Benchmark Return}} - 1
 $$
-
-**See definition:** [https://en.wikipedia.org/wiki/Modigliani_risk-adjusted_performance](https://en.wikipedia.org/wiki/Modigliani_risk-adjusted_performance){:target="_blank"}
 
 **Also known as:** Modigliani-Modigliani measure, M2, risk-adjusted performance.
 
@@ -2659,7 +2680,6 @@ pd.DataFrame: M2 ratio values.
 
 - Daily M2 is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
 not give any useful insights.
-- The method retrieves historical data and calculates the M2 for each asset in the Toolkit instance.
 - PerformanceAnalytics annualizes over the whole sample and uses population standard deviations;
 the Toolkit uses the return of each period and sample standard deviations. Its M2Sortino multiplies
 the per-observation Sortino ratio by the difference of the annualized downside deviations; the
@@ -2668,7 +2688,8 @@ PerformanceAnalytics' own example data gives 0.1023 instead of 0.1035.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The benchmark is the `benchmark_ticker` set on the Toolkit instance. With `excess` the result is the
+M2 excess return.
 
 **As an example:**
 
@@ -2698,22 +2719,21 @@ Which returns:
 ---
 
 ## get_tracking_error
-Calculate the Tracking Error: the volatility of the difference between an asset's returns and those of its benchmark, how closely the asset follows the benchmark. A higher Tracking Error indicates greater divergence from the benchmark, while a lower Tracking Error suggests that the portfolio closely follows the benchmark.
+Calculate the Tracking Error: the volatility of the difference between an asset's returns and those of its benchmark, how closely the asset follows the benchmark.
 
-The formula is as follows:
+The Tracking Error is the standard deviation of the active return, the difference between the returns of a portfolio and those of its benchmark. It is the risk an active manager takes by deviating from the benchmark, which is why it is also called active risk. A higher Tracking Error indicates greater divergence from the benchmark, while a lower Tracking Error suggests that the portfolio closely follows the benchmark.
+
+The formula for the Tracking Error is as follows:
 
 $$
 \text{Tracking Error} = \operatorname{std}\left(\text{Portfolio Returns} - \text{Benchmark Returns}\right)
 $$
 
-By default one Tracking Error is reported per `period`, computed from the daily returns within that period, so it is a daily figure: multiply by SQRT(252) to compare it with the annualized tracking error funds report. With `rolling`, the returns of `period` itself are used instead.
-
-**See definition:** [https://en.wikipedia.org/wiki/Tracking_error](https://en.wikipedia.org/wiki/Tracking_error){:target="_blank"}
-
 **Also known as:** active risk, benchmark deviation.
 
 **References:**
 
+- paper | Roll, R. (1992). "A Mean/Variance Analysis of Tracking Error." Journal of Portfolio Management, 18(4), 13-22.
 - library | Shares similar logic as PerformanceAnalytics (R)'s [TrackingError](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/TrackingError.R#L32){:target="_blank"}
 
 **Args:**
@@ -2749,8 +2769,9 @@ pd.DataFrame: Tracking error values.
 
 - Daily Tracking Error is not an option as the standard deviation for 1 day is close to zero. Therefore, it does
 not give any useful insights.
-- The method retrieves historical data and calculates the TE for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- By default one Tracking Error is reported per `period`, computed from the daily returns within that
+period, so it is a daily figure: multiply by SQRT(252) to compare it with the annualized tracking error
+funds report. With `rolling`, the returns of `period` itself are used instead.
 
 **As an example:**
 
@@ -2780,26 +2801,29 @@ Which returns:
 ---
 
 ## get_information_ratio
-Calculate the Information Ratio (IR): the return an asset earns above its benchmark per unit of Tracking Error, how consistently it beats the benchmark. It quantifies how much active return the portfolio generates per unit of the volatility of that active return, and is commonly used to evaluate the skill of a portfolio manager in generating returns beyond what would be expected based on the risk taken.
+Calculate the Information Ratio (IR): the return an asset earns above its benchmark per unit of Tracking Error, how consistently it beats the benchmark.
 
-- $$\text{IR} > 0$$: A positive Information Ratio indicates that the portfolio has generated excess returns compared to the benchmark, suggesting that the portfolio manager has added value.
-- $$\text{IR} = 0$$: An Information Ratio of zero implies that the portfolio's excess return is in line with the benchmark, meaning the portfolio manager has not added or lost value relative to the benchmark.
-- $$\text{IR} < 0$$: A negative Information Ratio suggests that the portfolio has underperformed the benchmark, potentially indicating that the portfolio manager has detracted value.
+The Information Ratio (IR) quantifies how much active return a portfolio generates per unit of the volatility of that active return, its Tracking Error. It is used to evaluate the skill of a portfolio manager in generating returns beyond what would be expected based on the risk taken: a manager who beats the benchmark by a little every period scores higher than one who beats it by the same amount on average with large swings.
 
-The formula is as follows:
+The formula for the Information Ratio is as follows:
 
 $$
 \text{Information Ratio} = \frac{\operatorname{mean}\left(\text{Portfolio Return} - \text{Benchmark Return}\right)}{\text{Tracking Error}}
 $$
 
-By default it is computed from the daily returns within each period and is not annualized: multiply by SQRT(252) to compare it with the annualized figures in the literature, where an IR of 0.5 is considered good. With `rolling`, the returns of `period` itself are used instead.
+The Information Ratio can be interpreted as follows:
 
-**See definition:** [https://en.wikipedia.org/wiki/Information_ratio](https://en.wikipedia.org/wiki/Information_ratio){:target="_blank"}
+- $$\text{IR} > 0$$: A positive Information Ratio indicates that the portfolio has generated excess returns compared to the benchmark, suggesting that the portfolio manager has added value.
+- $$\text{IR} = 0$$: An Information Ratio of zero implies that the portfolio's excess return is in line with the benchmark, meaning the portfolio manager has not added or lost value relative to the benchmark.
+- $$\text{IR} < 0$$: A negative Information Ratio suggests that the portfolio has underperformed the benchmark, potentially indicating that the portfolio manager has detracted value.
+
+On annualized figures, Grinold and Kahn (2000) call an Information Ratio of 0.5 good, 0.75 very good and 1.0 exceptional.
 
 **Also known as:** active return per risk.
 
 **References:**
 
+- paper | Grinold, R.C. and Kahn, R.N. (2000). "Active Portfolio Management." 2nd edition, McGraw-Hill.
 - library | Shares similar logic as PerformanceAnalytics (R)'s [InformationRatio](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/InformationRatio.R#L32){:target="_blank"}
 - library | Shares similar logic as quantstats' [information_ratio](https://github.com/ranaroussi/quantstats/blob/v0.0.86/quantstats/stats.py#L2884){:target="_blank"}
 - library | Shares similar logic as ffn's [calc_information_ratio](https://github.com/pmorissette/ffn/blob/v1.4.1/ffn/core.py#L1691){:target="_blank"}
@@ -2837,8 +2861,9 @@ pd.DataFrame: Information ratio values.
 
 - Daily Information Ratio is not an option as the standard deviation for 1 day is close to zero.
 Therefore, it does not give any useful insights.
-- The method retrieves historical data and calculates the IR for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- By default it is computed from the daily returns within each period and is not annualized: multiply by
+SQRT(252) to compare it with the annualized figures in the literature. With `rolling`, the returns of
+`period` itself are used instead.
 
 **As an example:**
 
@@ -2872,7 +2897,7 @@ Calculate the Upside Capture Ratio: how much of the benchmark's return an asset 
 
 The Upside Capture Ratio measures how well an investment portfolio or asset performs relative to a benchmark during periods in which the benchmark's return is positive. A ratio above 1 (or 100%) indicates the asset captured more of the benchmark's gains than the benchmark itself.
 
-The formula is as follows:
+The formula for the Upside Capture Ratio is as follows:
 
 $$
 \text{Upside Capture Ratio} = \frac{\text{Geometric Average Return in Up Periods}}{\text{Geometric Average Benchmark Return in Up Periods}}
@@ -2884,7 +2909,7 @@ $$
 
 Where the up periods are the observations (days within each period) with a positive benchmark return and n is their number, following Morningstar's definition. Geometric rather than arithmetic averages make the ratio reflect the compounded return captured, so it does not depend on how volatile the returns within the up periods were.
 
-Upside and downside capture (see `get_downside_capture_ratio`) are read together: an upside capture above the downside capture means the asset kept more of the benchmark's gains than of its losses, which is what defensive and low-volatility strategies aim for even with both ratios below 1. Both are computed from the daily returns within each period, while fund factsheets usually use monthly returns over three to five years, so the figures are not directly comparable with published ones.
+The Upside Capture Ratio is read together with the Downside Capture Ratio: an upside capture above the downside capture means the asset kept more of the benchmark's gains than of its losses, even with both ratios below 1.
 
 **References:**
 
@@ -2934,16 +2959,16 @@ pd.DataFrame: Upside Capture Ratio values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Upside Capture Ratio for each
-asset in the Toolkit instance.
 - The annualized method agrees with empyrical's up_capture (and with rolling= its roll_up_capture) on the
 same returns. Annualizing compounds both averages over a year, which changes the value but not the
 ranking of tickers against the same benchmark. With the arithmetic method agrees with PerformanceAnalytics'
 UpDownRatios (the Capture method).
 - See `get_capture_ratios` for the overall capture ratio, the Up/Down Capture Ratio and the Up and Down
 Numbers and Percentages in one table.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- Both capture ratios are computed from the daily returns within each period, while fund factsheets
+usually use monthly returns over three to five years, so the figures are not directly comparable with
+published ones.
+- Related measures: get_downside_capture_ratio, get_capture_ratios.
 
 **As an example:**
 
@@ -2977,7 +3002,7 @@ Calculate the Downside Capture Ratio: how much of the benchmark's loss an asset 
 
 The Downside Capture Ratio measures how well an investment portfolio or asset performs relative to a benchmark during periods in which the benchmark's return is negative. A ratio below 1 (or 100%) indicates the asset lost less than the benchmark during those periods.
 
-The formula is as follows:
+The formula for the Downside Capture Ratio is as follows:
 
 $$
 \text{Downside Capture Ratio} = \frac{\text{Geometric Average Return in Down Periods}}{\text{Geometric Average Benchmark Return in Down Periods}}
@@ -2987,7 +3012,9 @@ $$
 \text{Geometric Average Return} = (\text{PRODUCT}(1 + \text{Return}))^{1/n} - 1
 $$
 
-Where the down periods are the observations (days within each period) with a negative benchmark return and n is their number, following Morningstar's definition. As with the Upside Capture Ratio, both ratios are computed from the daily returns within each period, while fund factsheets usually use monthly returns over three to five years.
+Where the down periods are the observations (days within each period) with a negative benchmark return and n is their number, following Morningstar's definition.
+
+The Downside Capture Ratio is read together with the Upside Capture Ratio: a downside capture below the upside capture means the asset took less of the benchmark's losses than of its gains.
 
 **References:**
 
@@ -3037,8 +3064,6 @@ pd.DataFrame: Downside Capture Ratio values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Downside Capture Ratio for each
-asset in the Toolkit instance.
 - The annualized method agrees with empyrical's down_capture (and with rolling= its roll_down_capture) on the
 same returns. Annualizing compounds both averages over a year, which changes the value but not the
 ranking of tickers against the same benchmark. With the arithmetic method agrees with PerformanceAnalytics'
@@ -3046,8 +3071,9 @@ UpDownRatios (the Capture method), except that PerformanceAnalytics also counts 
 did not move as down days.
 - See `get_capture_ratios` for the overall capture ratio, the Up/Down Capture Ratio and the Up and Down
 Numbers and Percentages in one table.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- As with the Upside Capture Ratio, both ratios are computed from the daily returns within each period,
+while fund factsheets usually use monthly returns over three to five years.
+- Related measures: get_upside_capture_ratio, get_capture_ratios.
 
 **As an example:**
 
@@ -3079,7 +3105,9 @@ Which returns:
 ## get_capture_ratios
 Calculate the capture ratios and the up and down statistics of an investment portfolio or asset against its benchmark in one table: how much of the benchmark's return it captured overall, in rising and in falling markets, and how often it moved with or beat the benchmark in each.
 
-The formulas are as follows:
+Capture ratios compare the return of a portfolio or asset with that of its benchmark: the share of the benchmark's return it captured over all days, over the days the benchmark rose and over the days it fell. The up and down statistics add how often it moved with the market and how often it beat the market, in rising and in falling markets. Together they show how an asset behaves in different markets, which a single return or Beta averages away.
+
+The formulas for the capture ratios and the up and down statistics are as follows:
 
 $$
 \text{Capture Ratio} = \frac{\text{Average Return}}{\text{Average Benchmark Return}}
@@ -3117,9 +3145,9 @@ $$
 \text{Down Percent} = \frac{N_{\text{Down},\text{Beat}}}{N_{\text{Down}}}
 $$
 
-The Capture Ratio averages over every day, the Upside Capture Ratio (Up) over the days the benchmark rose and the Downside Capture Ratio (Down) over the days it fell (see `get_upside_capture_ratio` and `get_downside_capture_ratio`); the Up Down Capture Ratio is the Up/Down Capture Ratio column. $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Down}}$$ below 0; $$N_{\text{Up} , \text{Gain}}$$ counts those up days with a Return above 0, $$N_{\text{Down} , \text{Loss}}$$ the down days with a Return below 0, and $$N_{\text{Up} , \text{Beat}}$$ and $$N_{\text{Down} , \text{Beat}}$$ the up and down days with a Return above the Benchmark Return.
+Where the Capture Ratio averages over every day, the Upside Capture Ratio (Up) over the days the benchmark rose and the Downside Capture Ratio (Down) over the days it fell. $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Down}}$$ below 0; $$N_{\text{Up} , \text{Gain}}$$ counts those up days with a Return above 0, $$N_{\text{Down} , \text{Loss}}$$ the down days with a Return below 0, and $$N_{\text{Up} , \text{Beat}}$$ and $$N_{\text{Down} , \text{Beat}}$$ the up and down days with a Return above the Benchmark Return. The averages are geometric by default (Morningstar), as in the Average Return line, over the same n days for the asset and the benchmark, all from the daily returns within each period.
 
-Where the averages are geometric by default (Morningstar), as in the Average Return line, over the same n days for the asset and the benchmark, all from the daily returns within each period. An Up/Down Capture Ratio above 1 means the asset kept more of the benchmark's gains than of its losses. A high Up Number with a low Down Number shows an asset that rises with the market but falls less often; the Up and Down Percent are the up and down market win rates (batting averages, see `get_win_rate`).
+An Up/Down Capture Ratio above 1 means the asset kept more of the benchmark's gains than of its losses. A high Up Number with a low Down Number shows an asset that rises with the market but falls less often; the Up and Down Percent are the up and down market win rates (batting averages).
 
 **Also known as:** up/down capture, up-market and down-market capture, capture table.
 
@@ -3178,7 +3206,8 @@ which also counts the days the benchmark did not move as down days for its Down 
 Down Number and Percent equal the Toolkit's.
 - The Portfolio of a Portfolio's Toolkit is measured on its own daily return series, as a weighted
 average of capture ratios or counts is not the statistic of the portfolio.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The Up Down Capture Ratio is the Up/Down Capture Ratio column.
+- Related measures: get_upside_capture_ratio, get_downside_capture_ratio, get_win_rate.
 
 **As an example:**
 
@@ -3211,9 +3240,11 @@ Which returns:
 ---
 
 ## get_win_rate
-Calculate the Win Rate of an investment portfolio or asset against its benchmark: the share of days within each period in which the asset's return exceeds the benchmark's return. The Win Rate of `get_return_statistics` counts the days with a gain instead.
+Calculate the Win Rate of an investment portfolio or asset against its benchmark: the share of days within each period in which the asset's return exceeds the benchmark's return.
 
-The formula is as follows:
+The Win Rate, also called the batting average, is the share of days on which an asset beat its benchmark. Where the average return can come from a few large wins, the Win Rate shows how consistently the asset outperforms: a manager who beats the benchmark on most days has a high Win Rate even with modest gains.
+
+The formula for the Win Rate is as follows:
 
 $$
 \text{Win Rate} = \frac{N_{\text{Win}}}{N}
@@ -3221,7 +3252,7 @@ $$
 
 Where N is the number of days within each period (such as each year) with both an asset and a benchmark return and $$N_{\text{Win}}$$ the number of those days with an Asset Return above the Benchmark Return, as a decimal (0.55 = 55%). Days on which the asset or the benchmark has no return are left out of both counts rather than counted as losses.
 
-In up or down markets only the days the benchmark rose or fell are counted, the up and down market batting averages: a manager who beats a rising market by taking more risk shows a high up market and a low down market figure, while one who protects capital shows the reverse.
+The up and down market win rates, the up and down market batting averages, count only the days the benchmark rose or fell. A manager who beats a rising market by taking more risk shows a high up market and a low down market figure, while one who protects capital shows the reverse.
 
 The formula for the up market win rate is as follows:
 
@@ -3230,8 +3261,6 @@ $$
 $$
 
 Where $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Up} , \text{Win}}$$ the number of those days with an Asset Return above the Benchmark Return; the down market win rate counts the days with a Benchmark Return below 0 instead.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the share is computed over a rolling window of `rolling` such returns both the ticker and the benchmark have, of which the counted ones (every one, up or down markets) give it.
 
 **Also known as:** batting average.
 
@@ -3275,13 +3304,14 @@ pd.DataFrame: Win Rate values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Win Rate for each asset in the
-Toolkit instance.
 - The overall Win Rate agrees with empyrical's batting_average and the up and down market ones its "up market"
 and "down market" values, except that empyrical counts a day the benchmark did not move as an up market
 day, where the Toolkit counts it as neither (as PerformanceAnalytics' Up and Down Percent do).
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the share is
+computed over a rolling window of `rolling` such returns both the ticker and the benchmark have, of
+which the counted ones (every one, up or down markets) give it.
+- The Win Rate of get_return_statistics counts the days with a gain instead.
+- Related measures: get_return_statistics, get_capture_ratios.
 
 **As an example:**
 
@@ -3311,9 +3341,11 @@ Which returns:
 ---
 
 ## get_outperformance_probability
-Calculate the probability of outperformance of an investment portfolio or asset: the share of all windows of a given number of periods (for example every 12 consecutive months) in which it returned more than the benchmark. Looking at windows of different lengths shows whether an asset that often lags over a month still tends to come out ahead over one or three years.
+Calculate the probability of outperformance of an investment portfolio or asset: the share of all windows of a given number of periods (for example every 12 consecutive months) in which it returned more than the benchmark.
 
-The formula is as follows:
+The probability of outperformance is the share of all windows of a given length in which an asset returned more than its benchmark. Any single period can flatter or hurt an asset by chance; counting the windows in which it came out ahead shows how reliably it does. Looking at windows of different lengths shows whether an asset that often lags over a month still tends to come out ahead over one or three years.
+
+The formula for the probability of outperformance is as follows:
 
 $$
 \text{Window Return} = \prod_{i=1}^{W} (1 + \text{Return}_{i}) - 1
@@ -3323,11 +3355,11 @@ $$
 \text{Probability of Outperformance} = \frac{N_{\text{Above}}}{N_{\text{Differ}}}
 $$
 
-Where the product runs over the W returns of the window, N_Above is the number of windows with a Window Return above the Benchmark Window Return and N_Differ the number of windows in which the two differ.
+Where the product runs over the W returns of the window, $$N_{\text{Above}}$$ is the number of windows with a Window Return above the Benchmark Window Return and $$N_{\text{Differ}}$$ the number of windows in which the two differ.
 
 The windows end at every period from the first full window onwards, so consecutive windows overlap and a longer window has fewer of them. Measured on its own the window return is compared with 0 instead of the benchmark's, the share of windows with a gain: for 12 monthly returns ffn's "Win 12m %".
 
-The measure is defined in PerformanceAnalytics (Peterson and Carl) as table.ProbOutPerformance; the Toolkit applies it to each ticker against its benchmark.
+The measure is defined in PerformanceAnalytics (Peterson and Carl) as table.ProbOutPerformance, and is applied here to each ticker against its benchmark.
 
 **Also known as:** rolling win rate, hit rate over rolling windows.
 
@@ -3398,7 +3430,9 @@ Which returns:
 ## get_bull_bear_beta
 Calculate the bull and bear market Beta and Alpha and the Timing Ratio of an investment portfolio or asset: the CAPM regression fitted separately over the days the market rose (bull) and fell (bear).
 
-The formulas are as follows:
+The bull and bear market Betas split the regression of the Capital Asset Pricing Model in two: one fitted over the days the market rose and one over the days it fell. A single Beta assumes an asset responds to the market in the same way in both directions. The split shows whether it moves more with the market when it rises than when it falls, and the bull and bear Alphas show what it earned beyond that in each market. The Timing Ratio, the bull Beta over the bear Beta, sums up that asymmetry.
+
+The formula for the bull and bear market Beta and Alpha and the Timing Ratio is as follows:
 
 $$
 \text{Excess Return} = \text{Bull Alpha} + \text{Bull Beta} \cdot \text{Benchmark Excess Return} \quad \text{if } \text{Market} > 0
@@ -3416,7 +3450,9 @@ $$
 \text{Annualized Alpha} = (1 + \text{Alpha per Day})^{P} - 1
 $$
 
-Where the excess returns are the daily returns minus the risk free rate, Market (the days the market rose or fell) is the benchmark excess return (PerformanceAnalytics) or, with the return market, the benchmark return (empyrical), and P is the number of days in a year (252, 365 for a ticker that trades on weekends). A Timing Ratio above 1 means the asset moved more with the market when it rose than when it fell, the asymmetry a successful market timer shows; Henriksson and Merton (1981) test the same asymmetry with one regression (see the Henriksson-Merton model of `get_market_timing_model`).
+Where the excess returns are the daily returns minus the risk free rate, Market (the days the market rose or fell) is the benchmark excess return (PerformanceAnalytics) or the benchmark return (empyrical), and P is the number of days in a year (252, 365 for a ticker that trades on weekends).
+
+A Timing Ratio above 1 means the asset moved more with the market when it rose than when it fell, the asymmetry a successful market timer shows. Henriksson and Merton (1981) test the same asymmetry with one regression, the Henriksson-Merton model of the market timing models.
 
 **Also known as:** up-market and down-market beta, conditional beta, up and down alpha.
 
@@ -3476,7 +3512,9 @@ and monthly periods have fewer days per side, so they give no values (an empty r
 quarterly and yearly periods give values.
 - The Portfolio of a Portfolio's Toolkit is regressed on its own daily return series, as the market
 timing models do.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The days are split on the benchmark excess return (PerformanceAnalytics) by default, or on the
+benchmark return (empyrical) with the return market.
+- Related measures: get_market_timing_model, get_beta.
 
 **As an example:**
 
@@ -3508,7 +3546,9 @@ Which returns:
 ## get_beta_fragility
 Calculate the beta fragility heuristic of an investment portfolio or asset, the stress-testing measure of Taleb, Canetti, Kinda, Loukoianova and Schmieder (2012): whether its response to the benchmark bends at the extremes, so that a linear Beta understates its losses in a large market fall.
 
-The formula is as follows:
+The beta fragility heuristic of Taleb, Canetti, Kinda, Loukoianova and Schmieder (2012) is a stress-testing measure that checks whether an asset's response to the benchmark bends at the extremes. A linear Beta assumes that a market fall twice as large brings a loss twice as large. When the losses accelerate in a large fall instead, the Beta understates them, and the heuristic detects that from the returns on a few days.
+
+The formula for the beta fragility heuristic is as follows:
 
 $$
 H = w_{\text{low}} \cdot \text{Return}_{\text{low}} + w_{\text{high}} \cdot \text{Return}_{\text{high}} - \text{Return}_{\text{middle}}
@@ -3564,7 +3604,6 @@ share the median benchmark return, the Toolkit takes them in date order (a stabl
 leaves their order to its sorting algorithm, so the two can pick a different middle day.
 - The heuristic rests on three days of each period, so it is noisy; compare it across tickers or with a
 longer period rather than reading a single value.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -3596,7 +3635,9 @@ Which returns:
 ## get_stability_of_returns
 Calculate the stability of the returns of an investment portfolio or asset: how closely its growth follows a straight line on a logarithmic scale, a constant rate of growth.
 
-The formula is as follows:
+The stability of returns measures how steady the growth of an asset is: how closely its cumulative log return follows a straight line over time. A straight line on a logarithmic scale is a constant rate of growth, so a stable asset compounds at a steady pace, while an unstable one swings between strong and weak stretches.
+
+The formula for the stability of returns is as follows:
 
 $$
 \text{Cumulative Log Return}_{t} = \sum_{s=0}^{t} \ln\left(1 + \text{Return}_{s}\right)
@@ -3608,9 +3649,7 @@ $$
 
 Where t counts the returns (0, 1, 2, ...) and R Squared(y, x) is the R squared of the least squares regression of y on x. A value close to 1 means the asset grew (or fell) at a steady rate; a value close to 0 means its path wandered without a trend. The measure says nothing about the direction: a steady decline is as stable as a steady rise, so read it together with the return.
 
-The measure is defined in empyrical (Quantopian) as stability_of_timeseries and reported in pyfolio's tear sheets; the Toolkit applies it to the returns of each ticker and period.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the stability is computed over a rolling window of `rolling` such returns.
+The measure is defined in empyrical (Quantopian) as stability_of_timeseries and reported in pyfolio's tear sheets; it is applied here to the returns of each ticker and period.
 
 **Also known as:** stability of timeseries, R-squared of the equity curve.
 
@@ -3656,7 +3695,8 @@ value per ticker.
 
 - Equals empyrical's (and pyfolio's) stability_of_timeseries on the same returns. Each ticker is
 measured over its own returns, missing returns left out.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the stability
+is computed over a rolling window of `rolling` such returns.
 
 **As an example:**
 
@@ -3688,13 +3728,15 @@ Which returns:
 ## get_r_squared
 Calculate the R-squared of an investment portfolio or asset against its benchmark: the share of the variance of its returns that the market explains in the CAPM regression on the benchmark.
 
-The formula is as follows:
+The R-squared of an asset against its benchmark is the share of the variance of its returns that the market explains, from the CAPM regression of its returns on those of the benchmark. It shows how much of the risk of an asset comes from moving with the market.
+
+The formula for the R-squared is as follows:
 
 $$
 \text{R Squared} = \frac{\operatorname{cov}\left(\text{Returns}, \text{Benchmark Returns}\right)^{2}}{\operatorname{var}\left(\text{Returns}\right) \cdot \operatorname{var}\left(\text{Benchmark Returns}\right)}
 $$
 
-With one regressor this is the squared correlation with the benchmark. An R-squared close to 1 means the asset moves almost entirely with the market, so its Beta and Alpha describe it well; a low R-squared means most of its risk is its own (see `get_risk_decomposition`), and a Beta or Treynor ratio says little about it. Funds that hug their index have an R-squared above 0.95.
+With one regressor this is the squared correlation with the benchmark. An R-squared close to 1 means the asset moves almost entirely with the market, so its Beta and Alpha describe it well; a low R-squared means most of its risk is its own (the specific risk of the risk decomposition), and a Beta or Treynor ratio says little about it.
 
 **Also known as:** coefficient of determination, R2.
 
@@ -3738,7 +3780,7 @@ pd.DataFrame: R-squared values.
 both have a return.
 - The R Squared of `get_market_timing_model` includes its timing term,
 so it is at least this one.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- Related measures: get_risk_decomposition, get_beta.
 
 **As an example:**
 
@@ -3770,15 +3812,15 @@ Which returns:
 ## get_risk_return_ratio
 Calculate the risk-return ratio of an investment portfolio or asset: its mean return per unit of volatility, the Sharpe ratio without the risk free rate.
 
-The formula is as follows:
+The risk-return ratio is the mean return of an asset per unit of its volatility, the Sharpe ratio without the risk free rate. The ratio under this name is defined in quantstats (Ran Aroussi) and ffn (Philippe Morissette).
+
+The formula for the risk-return ratio is as follows:
 
 $$
 \text{Risk-Return Ratio} = \frac{\text{Mean}(\text{Returns})}{\text{Standard Deviation}(\text{Returns})}
 $$
 
-Computed from the daily returns within each period (or the period returns over a rolling window), per observation; annualizing multiplies it by the square root of the observations in a year (252 daily returns, 365 for a ticker that trades on weekends, or 52, 12, 4 or 1 for rolling weekly, monthly, quarterly or yearly returns). Leaving out the risk free rate makes it comparable across currencies and rate environments, but it overstates the reward of a low-risk asset that earns little more than cash; `get_sharpe_ratio` subtracts the risk free rate.
-
-The ratio under this name is defined in quantstats (Ran Aroussi) and ffn (Philippe Morissette).
+Leaving out the risk free rate makes it comparable across currencies and rate environments, but it overstates the reward of a low-risk asset that earns little more than cash, which the Sharpe ratio corrects by subtracting the risk free rate.
 
 **Also known as:** return to risk ratio, return over volatility, information ratio against cash.
 
@@ -3826,7 +3868,11 @@ pd.DataFrame: Risk-return ratio values.
 
 - Equals quantstats' risk_return_ratio (not annualized) and, annualized, ffn's
 calc_risk_return_ratio on the same returns. Returns without variation give NaN.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The ratio is computed from the daily returns within each period (or the period returns over a rolling
+window), per observation; annualizing multiplies it by the square root of the observations in a year
+(252 daily returns, 365 for a ticker that trades on weekends, or 52, 12, 4 or 1 for rolling weekly,
+monthly, quarterly or yearly returns).
+- Related measures: get_sharpe_ratio.
 
 **As an example:**
 
@@ -3858,7 +3904,9 @@ Which returns:
 ## get_risk_decomposition
 Calculate the systematic, specific and total risk of an investment portfolio or asset: its volatility split into the part that comes from the market, which diversification cannot remove, and the part that is its own.
 
-The formulas are as follows:
+The total risk of an asset, the volatility of its excess returns, splits into two parts. The systematic risk comes from moving with the market and cannot be diversified away; the specific risk is the asset's own and disappears in a diversified portfolio. The split shows which of the two drives an asset's volatility.
+
+The formula for the systematic, specific and total risk is as follows:
 
 $$
 \text{Systematic Risk} = \text{Beta} \cdot \sigma(\text{Benchmark Excess Return})
@@ -3876,7 +3924,9 @@ $$
 \text{Excess Return} = \text{Alpha} + \text{Beta} \cdot \text{Benchmark Excess Return} + \text{Residual}
 $$
 
-Where sigma is the volatility and Beta and the Residuals come from the CAPM regression of the daily excess returns on the benchmark's within each period, the last line. The volatilities are sample standard deviations of the daily values scaled to the period (times the square root of 252 trading days for a year, 365 calendar days for a ticker that trades on weekends), so the yearly figures are annualized. With the same degrees of freedom the regression splits the variance exactly, so the Total Risk equals the volatility of the excess returns. A specific risk that dominates the total means the asset's moves are mostly its own, as a low R-squared (see `get_r_squared`) shows.
+Where sigma is the volatility and Beta and the Residuals come from the CAPM regression of the daily excess returns on the benchmark's within each period, the last line. With the same degrees of freedom the regression splits the variance exactly, so the Total Risk equals the volatility of the excess returns.
+
+A specific risk that dominates the total means the asset's moves are mostly its own, as a low R-squared shows.
 
 **Also known as:** market and idiosyncratic risk, diversifiable and non-diversifiable risk, residual risk.
 
@@ -3923,7 +3973,10 @@ Toolkit's (0.2% lower for a year of daily returns), and its TotalRisk combines t
 of the risk module uses the residuals of the Fama-French factor model instead.
 - The Portfolio of a Portfolio's Toolkit is measured on its own daily return series, as the risks of
 a portfolio do not add up as a weighted average.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The volatilities are sample standard deviations of the daily values scaled to the period (times the
+square root of 252 trading days for a year, 365 calendar days for a ticker that trades on weekends), so
+the yearly figures are annualized.
+- Related measures: get_r_squared, get_beta.
 
 **As an example:**
 
@@ -3955,7 +4008,9 @@ Which returns:
 ## get_capital_market_line
 Calculate the Capital Market Line and Security Market Line of the benchmark and where an investment portfolio or asset stands against them (Sharpe, 1964), with the regression epsilon of Bacon (2008).
 
-The formulas are as follows:
+The Capital Market Line (CML) and the Security Market Line (SML) of Sharpe (1964) describe the return the market pays for risk. The Capital Market Line gives the return of a mix of the market portfolio and the risk free asset at every level of volatility; the Security Market Line gives the return the CAPM expects at every level of Beta. Placing an asset against them shows whether it was rewarded for the risk it took. The regression epsilon of Bacon (2008) adds the part of the return that the CAPM regression does not predict.
+
+The formula for the Capital Market Line, the Security Market Line and the regression epsilon is as follows:
 
 $$
 \text{Capital Market Line Slope} = \frac{\operatorname{mean}\left(\text{Benchmark Excess Return}\right)}{\operatorname{std}\left(\text{Benchmark Return}\right)}
@@ -4024,7 +4079,6 @@ uses the annualized returns as the period's. With a risk free rate PerformanceAn
 asset's return instead of subtracting it; the Toolkit uses excess returns throughout.
 - The Portfolio of a Portfolio's Toolkit is regressed on its own daily return series, as the market
 timing models do.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -4055,11 +4109,9 @@ Which returns:
 ## get_kappa_ratio
 Calculate the Kappa Ratio: the excess return an asset earns per unit of the lower partial moment of a chosen order, a generalization of the Sortino ratio that weighs large losses more as the order rises.
 
-The Kappa Ratio is a generalization of the Sortino Ratio that penalizes downside risk using a higher-order lower partial moment. The Sortino Ratio is the special case of the Kappa Ratio with an order of 2.
+The Kappa Ratio is a generalization of the Sortino Ratio that penalizes downside risk using a higher-order lower partial moment. It divides the excess return over the risk free rate by the lower partial moment of a chosen order, and the higher that order, the more large losses weigh against small ones. The Sortino Ratio is the special case of the Kappa Ratio with an order of 2.
 
-Note that this already subtracts the Risk Free Rate.
-
-The formula is as follows:
+The formula for the Kappa Ratio is as follows:
 
 $$
 \text{Daily Excess Return} = \text{Daily Return} - \text{Daily Risk Free Rate}
@@ -4077,15 +4129,15 @@ $$
 \text{Kappa Ratio} = \frac{\operatorname{mean}\left(\text{Daily Excess Return}\right)}{\text{LPM}^{\frac{1}{\texttt{order}}}}
 $$
 
-Where LPM is the Lower Partial Moment, averaged over all days in the period (days with a non-negative excess return count as 0), and `order` defaults to 3. The ratio is per period and not annualized. For a ticker that trades on weekends the risk free rate is compounded over the calendar days since the previous return, on 365 days a year.
+Where LPM is the Lower Partial Moment, averaged over all days in the period (days with a non-negative excess return count as 0), and the order defaults to 3.
 
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns, the risk free rate subtracted from each. The formula for a rolling period is as follows:
+Over a rolling window of returns, the risk free rate is subtracted from each return of the window. The formula for a rolling window is as follows:
 
 $$
 \text{Kappa Ratio} = \frac{\operatorname{mean}\left(\text{Excess Return}\right)}{\text{LPM}^{\frac{1}{\texttt{order}}}}
 $$
 
-Where the mean and the LPM run over the excess returns of the window.
+Where the mean and the LPM run over the excess returns of the window. A higher Kappa Ratio means more excess return for each unit of downside risk.
 
 **References:**
 
@@ -4126,13 +4178,13 @@ pd.DataFrame: Kappa Ratio values.
 
 - Daily Kappa Ratio is not an option as the standard deviation for 1 day is close to zero.
 Therefore, it does not give any useful insights.
-- The method retrieves historical data and calculates the Kappa Ratio for each asset in
-the Toolkit instance.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- The ratio is per period and not annualized. For a ticker that trades on weekends the risk free rate is
+compounded over the calendar days since the previous return, on 365 days a year.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns.
 
 **As an example:**
 
@@ -4166,18 +4218,17 @@ Calculate the Omega Ratio: the probability-weighted gains above a threshold divi
 
 The Omega Ratio is a risk-return measure that divides the sum of gains above a minimum acceptable return (MAR) by the sum of losses below it, capturing the full shape of the return distribution rather than only its first two moments (unlike the Sharpe Ratio).
 
-The formula is as follows:
+The formula for the Omega Ratio is as follows:
 
 $$
 \text{Omega Ratio} = \frac{\sum_{i=1}^{N} \max\left(\text{Return}_{i} - \text{MAR}, 0\right)}{\sum_{i=1}^{N} \max\left(\text{MAR} - \text{Return}_{i}, 0\right)}
 $$
 
-Where the sums run over the N returns, so the numerator adds the gains above the MAR and the denominator the losses below it.
-
-**See definition:** [https://en.wikipedia.org/wiki/Omega_ratio](https://en.wikipedia.org/wiki/Omega_ratio){:target="_blank"}
+Where the sums run over the N returns, so the numerator adds the gains above the MAR and the denominator the losses below it. An Omega Ratio above 1 means the gains above the MAR outweigh the losses below it.
 
 **References:**
 
+- paper | Keating, C. and Shadwick, W.F. (2002). "A Universal Performance Measure." Journal of Performance Measurement, 6(3), 59-84.
 - library | Shares similar logic as PerformanceAnalytics (R)'s [Omega](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/Omega.R#L72){:target="_blank"}
 - library | Shares similar logic as empyrical's [omega_ratio](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L599){:target="_blank"}
 - library | Shares similar logic as quantstats' [omega](https://github.com/ranaroussi/quantstats/blob/v0.0.86/quantstats/stats.py#L1508){:target="_blank"}
@@ -4216,13 +4267,6 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: Omega Ratio values.
 
-**Notes:**
-
-- The method retrieves historical data and calculates the Omega Ratio for each asset in
-the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
-
 **As an example:**
 
 ```python
@@ -4253,9 +4297,9 @@ Which returns:
 ## get_morningstar_risk_adjusted_return
 Calculate the Morningstar Risk-Adjusted Return (MRAR): the return that penalizes the variation of the returns as a risk-averse investor would, the measure Morningstar ranks funds on within their category for its star rating.
 
-MRAR is the annualized certainty equivalent of the monthly geometric excess returns for an investor with risk aversion gamma: the return such an investor would accept with certainty instead of the uncertain returns. It equals the annualized geometric mean excess return when every month returns the same and falls further below it the more the returns vary, penalizing downside variation most. Morningstar uses a gamma of 2 and rates funds on 36, 60 and 120 months (three, five and ten years), which rolling windows of 36, 60 and 120 months give, weighting them 20%, 30% and 50% in the overall rating. For US dollar funds its risk-free rate is the three-month Treasury bill (auction average), which the 13-week Treasury bill rate of the Toolkit follows. Morningstar also adjusts for tax-advantaged dividends where appropriate, which these total returns don't.
+The Morningstar Risk-Adjusted Return (MRAR) is the annualized certainty equivalent of the monthly geometric excess returns for an investor with risk aversion gamma: the return such an investor would accept with certainty instead of the uncertain returns. It equals the annualized geometric mean excess return when every month returns the same and falls further below it the more the returns vary, penalizing downside variation most. Morningstar uses a gamma of 2 and rates funds on 36, 60 and 120 months (three, five and ten years), weighting them 20%, 30% and 50% in the overall rating. For US dollar funds its risk-free rate is the three-month Treasury bill (auction average). Morningstar also adjusts for tax-advantaged dividends where appropriate, which these total returns don't.
 
-The formula is as follows:
+The formula for the Morningstar Risk-Adjusted Return is as follows:
 
 $$
 \text{Geometric Excess Return}_{t} = \frac{1 + \text{Monthly Total Return}_{t}}{1 + \text{Monthly Risk Free Rate}_{t}} - 1
@@ -4265,7 +4309,7 @@ $$
 \text{MRAR}(\gamma) = \left(\frac{\sum_{t=1}^{T} (1 + \text{Geometric Excess Return}_{t})^{-\gamma}}{T}\right)^{-12/\gamma} - 1
 $$
 
-With T the number of months. With a gamma of 0 it is the annualized geometric mean of the excess returns, Morningstar Return.
+Where T is the number of months. With a gamma of 0 it is the annualized geometric mean of the excess returns, Morningstar Return.
 
 **References:**
 
@@ -4319,6 +4363,8 @@ which `Toolkit(..., risk_free_rate="13w")` matches; the Toolkit's default is the
 - A period is annualized from the months it has: the first month of the range has no
 return (it has no earlier close), so the first year counts eleven months, which is
 why 2021 in the example is above the funds' calendar-year return.
+- Rolling windows of 36, 60 and 120 months give Morningstar's three, five and ten year ratings, and the
+13-week Treasury bill rate of the Toolkit follows its risk-free rate.
 
 **As an example:**
 
@@ -4349,15 +4395,17 @@ Which returns:
 ---
 
 ## get_morningstar_risk
-Calculate Morningstar Risk, the return a risk-averse investor would give up to remove the variation of the returns: Morningstar Return (the annualized geometric mean excess return) minus the Morningstar Risk-Adjusted Return. It is zero for returns that never vary and grows with their variation, most with variation on the downside. Morningstar rates funds Low to High on it within their category, over 36, 60 and 120 months (rolling windows of 36, 60 and 120).
+Calculate Morningstar Risk, the return a risk-averse investor would give up to remove the variation of the returns: Morningstar Return (the annualized geometric mean excess return) minus the Morningstar Risk-Adjusted Return.
 
-The formula is as follows:
+Morningstar Risk measures how much return the variation of a fund's returns costs a risk-averse investor: the gap between Morningstar Return, the annualized geometric mean excess return, and the Morningstar Risk-Adjusted Return. It is zero for returns that never vary and grows with their variation, most with variation on the downside. Morningstar rates funds Low to High on it within their category, over 36, 60 and 120 months.
+
+The formula for Morningstar Risk is as follows:
 
 $$
 \text{Morningstar Risk} = \text{MRAR}(0) - \text{MRAR}(\gamma)
 $$
 
-with MRAR the Morningstar Risk-Adjusted Return (see get_morningstar_risk_adjusted_return) and MRAR(0) Morningstar Return.
+Where MRAR is the Morningstar Risk-Adjusted Return and MRAR(0) Morningstar Return.
 
 **References:**
 
@@ -4403,6 +4451,8 @@ or one value per ticker over the whole range with within_period=False.
 
 - The returns and the risk-free rate are those of get_morningstar_risk_adjusted_return;
 `Toolkit(..., risk_free_rate="13w")` matches Morningstar's three-month Treasury bill.
+- The 36, 60 and 120 month ratings are rolling windows of 36, 60 and 120.
+- Related measures: get_morningstar_risk_adjusted_return.
 
 **As an example:**
 
@@ -4437,19 +4487,19 @@ Calculate the Gain-to-Pain Ratio: the sum of the returns divided by the sum of t
 
 The Gain-to-Pain Ratio, popularized by Jack Schwager, divides the sum of all returns by the sum of the absolute value of all losses, summarizing the entire return history into a single measure of return earned per unit of pain endured.
 
-The formula is as follows:
+The formula for the Gain-to-Pain Ratio is as follows:
 
 $$
 \text{Gain to Pain Ratio} = \frac{\sum_{i=1}^{N} \text{Return}_{i}}{\sum_{i=1}^{N} \left\lvert \min\left(\text{Return}_{i}, 0\right)\right\rvert}
 $$
 
-Measured against a minimum acceptable return (MAR) it is the Omega-Sharpe ratio of Kazemi, Schneeweis and Gupta (2004), which is the Omega Ratio (see `get_omega_ratio`) minus 1. The formula for the Omega-Sharpe ratio is as follows:
+A higher ratio means more return for the losses endured on the way, and a negative one that the losses outweighed the gains.
+
+The Omega-Sharpe ratio of Kazemi, Schneeweis and Gupta (2004) measures the same against a minimum acceptable return (MAR), and equals the Omega Ratio minus 1. The formula for the Omega-Sharpe ratio is as follows:
 
 $$
 \text{Omega Sharpe Ratio} = \frac{\sum_{i=1}^{N} (\text{Return}_{i} - \text{MAR})}{\sum_{i=1}^{N} \max\left(\text{MAR} - \text{Return}_{i}, 0\right)}
 $$
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns.
 
 **Also known as:** Omega-Sharpe ratio.
 
@@ -4498,12 +4548,11 @@ pd.DataFrame: Gain-to-Pain Ratio values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Gain-to-Pain Ratio for each asset
-in the Toolkit instance.
 - Equals quantstats' gain_to_pain_ratio and, with a minimum acceptable return, PerformanceAnalytics'
 OmegaSharpeRatio on the same returns.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns.
+- Related measures: get_omega_ratio.
 
 **As an example:**
 
@@ -4535,15 +4584,15 @@ Which returns:
 ## get_d_ratio
 Calculate the d ratio of an investment portfolio or asset's returns, the size of its losses relative to its gains, each weighted by how often they occur.
 
-The formula is as follows:
+The d ratio of Bacon (2008) compares the losses of an asset with its gains, each weighted by how often it occurs: the total size of the losses times their number, over the total size of the gains times their number.
+
+The formula for the d ratio is as follows:
 
 $$
 \text{d Ratio} = \frac{n_{d} \cdot \sum_{i=1}^{N} \left\lvert \min\left(\text{Return}_{i}, 0\right)\right\rvert}{n_{u} \cdot \sum_{i=1}^{N} \max\left(\text{Return}_{i}, 0\right)}
 $$
 
 Where the sums run over the N daily returns, $$n_{d}$$ is the number of negative and $$n_{u}$$ the number of positive daily returns within the period. It is the inverse of the gain-loss (Bernardo-Ledoit) ratio weighted by the frequencies of the losses and gains. Lower is better: 0 means there was no loss at all, and a value above 1 means the losses weigh more than the gains.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns.
 
 **References:**
 
@@ -4584,10 +4633,10 @@ pd.DataFrame: d ratio values, or with within_period=False a Series with one valu
 
 **Notes:**
 
-- The method retrieves historical data and calculates the d ratio for each asset in the Toolkit instance.
 - Equals PerformanceAnalytics' DRatio on the same returns. Without a positive return the ratio is NaN,
 where PerformanceAnalytics reports infinity.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns.
 
 **As an example:**
 
@@ -4619,7 +4668,9 @@ Which returns:
 ## get_prospect_ratio
 Calculate the Prospect Ratio of an investment portfolio or asset's returns, a Sortino-type ratio in which losses weigh more heavily than gains, following the loss aversion of prospect theory: people feel a loss about 2.25 times as strongly as a gain of the same size.
 
-The formula is as follows:
+The Prospect Ratio of Watanabe (2006) is a Sortino-type ratio in which losses weigh more heavily than gains. It follows the loss aversion of prospect theory, in which people feel a loss about 2.25 times as strongly as a gain of the same size (Tversky and Kahneman, 1992).
+
+The formula for the Prospect Ratio is as follows:
 
 $$
 \text{Prospect Ratio} = \frac{\frac{\sum_{i=1}^{N} \left(\max\left(\text{Return}_{i}, 0\right) + \lambda \cdot \min\left(\text{Return}_{i}, 0\right)\right)}{N} - \text{MAR}}{\text{Downside Deviation}}
@@ -4629,9 +4680,7 @@ $$
 \text{Downside Deviation} = \sqrt{\frac{\sum_{i=1}^{N} \min\left(\text{Return}_{i} - \text{MAR}, 0\right)^{2}}{N}}
 $$
 
-Where N is the number of daily returns within the period, MAR the minimum acceptable return per day and lambda the loss aversion (2.25, Tversky and Kahneman, 1992). Like the Sortino ratio it is a per-observation ratio, not annualized.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns.
+Where N is the number of daily returns within the period, MAR the minimum acceptable return per day and lambda the loss aversion (2.25, Tversky and Kahneman, 1992). A higher Prospect Ratio means a better return for the downside risk once the losses weigh as heavily as a loss-averse investor feels them.
 
 **References:**
 
@@ -4678,13 +4727,13 @@ pd.DataFrame: Prospect Ratio values, or with within_period=False a Series with o
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Prospect Ratio for each asset in the Toolkit
-instance.
 - Equals PerformanceAnalytics' ProspectRatio for a MAR of 0 (the default). For another MAR the
 PerformanceAnalytics function subtracts MAR / N instead of the MAR from the average return, unlike the
 formula in its documentation and in Bacon (2008), which the Toolkit follows.
 - Without a return below the MAR the downside deviation is 0 and the ratio is undefined (NaN).
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- Like the Sortino ratio it is a per-observation ratio, not annualized.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns.
 
 **As an example:**
 
@@ -4716,7 +4765,9 @@ Which returns:
 ## get_omega_excess_return
 Calculate the Omega Excess Return of an investment portfolio or asset, its return minus a charge for its downside risk, priced at the downside risk of the benchmark.
 
-The formula is as follows:
+The Omega Excess Return of Bacon (2008) is the return of an asset minus a charge for its downside risk, where the charge is priced at the downside risk of the benchmark. The higher the downside risk of the asset relative to the benchmark, the more of its return is given up.
+
+The formula for the Omega Excess Return is as follows:
 
 $$
 \text{Omega Excess Return} = \text{Return} - 3 \cdot \beta_{S} \cdot \sigma_{\text{DB}}^{2}
@@ -4726,7 +4777,7 @@ $$
 \beta_{S} = \frac{\sigma_{D}}{\sigma_{\text{DB}}}
 $$
 
-Which equals Return - $$3 \cdot \sigma_{D} \cdot \sigma_{\text{DB}}$$. Return is the return of the period, $$\sigma_{D}$$ and $$\sigma_{\text{DB}}$$ are the downside deviations of the daily returns of the asset and of the benchmark within the period below the minimum acceptable return, scaled to the period (times SQRT(252) for a year, SQRT(365) for a ticker that trades on weekends), and $$\beta_{S}$$ is the style beta. The higher the downside risk of the asset relative to the benchmark, the more of its return is given up.
+Where Return is the return of the period, $$\sigma_{D}$$ and $$\sigma_{\text{DB}}$$ are the downside deviations of the daily returns of the asset and of the benchmark within the period below the minimum acceptable return, scaled to the period, and $$\beta_{S}$$ is the style beta. Together the two lines give Return - $$3 \cdot \sigma_{D} \cdot \sigma_{\text{DB}}$$.
 
 **References:**
 
@@ -4763,11 +4814,10 @@ pd.DataFrame: Omega Excess Return values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Omega Excess Return for each asset in the
-Toolkit instance. It requires a benchmark_ticker.
 - PerformanceAnalytics' OmegaExcessReturn uses the annualized return and downside deviations over the
 whole sample; the Toolkit uses those of each period, with the same formula.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The downside deviations are scaled to the period with SQRT(252) for a year, SQRT(365) for a ticker
+that trades on weekends.
 
 **As an example:**
 
@@ -4798,9 +4848,9 @@ Which returns:
 ## get_kelly_criterion
 Calculate the Kelly Criterion, the share of capital to put at risk that maximizes the expected logarithmic growth of wealth, from the returns of an investment portfolio or asset.
 
-The discrete form is Kelly's (1956) bet: a probability of winning and a ratio of the average win to the average loss, calculated from the returns. The continuous form is Thorp's (2006) for returns that are close to normally distributed: the average excess return over the risk free rate divided by the variance of the excess returns. Since investors rarely bet the full Kelly amount, whose wealth swings widely, `fraction` gives a fractional Kelly such as half Kelly.
+The Kelly Criterion is the share of capital to put at risk that maximizes the expected logarithmic growth of wealth: betting more adds risk without adding growth. It comes in two forms. The discrete form is Kelly's (1956) bet: a probability of winning and a ratio of the average win to the average loss, calculated from the returns. The continuous form is Thorp's (2006) for returns that are close to normally distributed: the average excess return over the risk free rate divided by the variance of the excess returns. Investors rarely bet the full Kelly amount, whose wealth swings widely, and use a fractional Kelly such as half Kelly instead.
 
-The formulas are as follows:
+The formulas for the discrete and the continuous Kelly criterion are as follows:
 
 $$
 \text{Kelly} = \text{Win Rate} - \frac{1 - \text{Win Rate}}{\text{Payoff Ratio}}
@@ -4818,7 +4868,7 @@ $$
 \text{Payoff Ratio} = \frac{\text{Average Positive Return}}{\left\lvert \text{Average Negative Return}\right\rvert}
 $$
 
-The first line is the discrete Kelly criterion and the second the continuous one. $$N_{\text{Pos}}$$ is the number of positive and $$N_{\text{Neg}}$$ the number of negative returns, so the Win Rate counts the non-zero returns.
+Where the first line is the discrete Kelly criterion and the second the continuous one. $$N_{\text{Pos}}$$ is the number of positive and $$N_{\text{Neg}}$$ the number of negative returns, so the Win Rate counts the non-zero returns.
 
 A value of 0.25 means putting a quarter of the capital at risk, a value above 1 means borrowing to invest and a negative value means the history shows a negative edge.
 
@@ -4876,6 +4926,7 @@ or without losses, the continuous form without variance.
 variance of the excess returns scale alike.
 - The Portfolio of a Portfolio's Toolkit is measured on its own daily return series, as a weighted
 average of each asset's Kelly Criterion is not the Kelly Criterion of the portfolio.
+- The fractional Kelly, such as half Kelly, is set with `fraction`.
 
 **As an example:**
 
@@ -4905,9 +4956,11 @@ Which returns:
 ---
 
 ## get_return_statistics
-Calculate the statistics traders report about the returns of an investment portfolio or asset: how often it wins, how large its wins and losses are, how long its winning and losing streaks run, how its gains relate to its drawdown and tails, its best and worst returns and outliers, and how precisely its mean return is known. These statistics are absolute: a win is a positive return, unlike the Win Rate of `get_win_rate`, which counts the days an asset beats its benchmark.
+Calculate the statistics traders report about the returns of an investment portfolio or asset: how often it wins, how large its wins and losses are, how long its winning and losing streaks run, how its gains relate to its drawdown and tails, its best and worst returns and outliers, and how precisely its mean return is known.
 
-The formulas are as follows:
+Return statistics describe a return history the way traders report it: how often it wins, how large its wins and losses are, how long its winning and losing streaks run, how its gains relate to its drawdown and tails, its best and worst returns and outliers, and how precisely its mean return is known. They show what a single risk-adjusted ratio hides, such as whether a strategy earns through many small wins or a few large ones. These statistics are absolute: a win is a positive return, unlike the Win Rate against the benchmark, which counts the days an asset beats its benchmark.
+
+The formulas for the return statistics are as follows:
 
 $$
 \text{Win Rate} = \frac{N_{\text{Pos}}}{N_{\text{Pos}} + N_{\text{Neg}}}
@@ -5005,7 +5058,7 @@ Where n is the number of returns, $$N_{\text{Pos}}$$ the number of positive and 
 
 The Recovery Factor compounds the returns into the cumulative return and keeps its sign, so a history that lost money does not appear to recover.
 
-The Expectancy and the Payoff Ratio follow Tharp (2006). The Common Sense Ratio, the CPC Index, the Profit Ratio, the Outlier Win and Loss Ratios, the Risk of Ruin, the Exposure and the Risk-Adjusted Return are defined in quantstats (Ran Aroussi); the Toolkit applies them to the returns of each ticker and period.
+The Expectancy and the Payoff Ratio follow Tharp (2006). The Common Sense Ratio, the CPC Index, the Profit Ratio, the Outlier Win and Loss Ratios, the Risk of Ruin, the Exposure and the Risk-Adjusted Return are defined in quantstats (Ran Aroussi) and are applied here to the returns of each ticker and period.
 
 **References:**
 
@@ -5074,6 +5127,7 @@ practically 0; it is meant for a series of trades or a short history.
 without losses, is NaN, as for the Omega Ratio.
 - The Portfolio of a Portfolio's Toolkit is measured on its own daily return series, as a weighted
 average of streak lengths or payoff ratios is not the statistic of the portfolio.
+- Related measures: get_win_rate.
 
 **As an example:**
 
@@ -5123,9 +5177,9 @@ Which returns:
 ## get_compound_growth_rate
 Calculate the Compound Growth Rate (CGR): the constant rate per period at which an investment would have grown from its first to its last value, for yearly, quarterly, monthly, weekly or daily periods.
 
-The CGR is a measure that provides the mean growth rate of an investment over a specified period of time. It is a useful measure for comparing the performance of investments over different time periods or across different asset classes. The CGR is calculated by taking the ratio of the final value to the initial value, raising it to the inverse of the number of periods, and then subtracting one.
+The Compound Growth Rate (CGR) is the mean growth rate of an investment over a period of time: the constant rate at which it would have grown from its first to its last value. It is a useful measure for comparing the performance of investments over different time periods or across different asset classes, as it leaves out the path in between and states the growth as one rate per year, quarter, month, week or day.
 
-The formula is as follows:
+The formula for the Compound Growth Rate is as follows:
 
 $$
 \text{Years} = \frac{\text{Last Date} - \text{First Date}}{365.25}
@@ -5139,9 +5193,7 @@ $$
 \text{Period Rate} = (1 + \text{CAGR})^{\frac{1}{\text{Periods per Year}}} - 1
 $$
 
-Where the difference of the dates is in days.
-
-The CAGR is measured on calendar time: each asset from its own first to its own last close between the start and end date, with the years in between counted in calendar days. The rate thereby does not depend on how often an asset trades, so a stock (which trades on weekdays) and a cryptocurrency (which trades every day) in the same Toolkit are measured over the same years, and an asset without a close on the first or last date of the range is measured over the dates it has. The quarterly, monthly, weekly and daily rates follow from the CAGR with 4 quarters, 12 months, 52 weeks and 252 trading days to a year, so the rates are consistent with each other: (1 + CDGR) ^ 252 equals 1 + CAGR.
+Where the difference of the dates is in days, and the periods per year are 4 quarters, 12 months, 52 weeks and 252 trading days, so the rates are consistent with each other: (1 + CDGR) ^ 252 equals 1 + CAGR. Measured on calendar time, the rate does not depend on how often an asset trades, so a stock (which trades on weekdays) and a cryptocurrency (which trades every day) are measured over the same years.
 
 **Also known as:** CAGR, compound annual growth rate, annualized return.
 
@@ -5169,6 +5221,9 @@ as the index and the CGR values as the column.
 - When verifying the calculation, note that rounding applies and it could be slightly off because of that
 This is mostly noticeable when looking at the Compound Daily Growth Rate. Adjust the rounding with the
 rounding parameter accordingly to get a more precise figure.
+- The CAGR is measured from each asset's own first to its own last close between the start and end date,
+with the years in between counted in calendar days, so an asset without a close on the first or last
+date of the range is measured over the dates it has.
 
 **As an example:**
 
@@ -5200,9 +5255,9 @@ Which returns:
 ## get_returns
 Calculate the returns of each period: how much the value of each asset changed over each week, month, quarter or year, compounded from the daily returns.
 
-The period Return is obtained by compounding the daily returns within each period. If cumulative is set to True, the period returns within the selected date range are compounded further into a cumulative return (growth of 1) instead.
+A return is the change in the value of an asset over a period, with the dividends it paid reinvested. The return of a week, month, quarter or year compounds the daily returns within it, and the cumulative return compounds the period returns further into the growth of 1 over the date range, the path an investment of 1 would have taken.
 
-The formula is as follows:
+The formula for the period and the cumulative return is as follows:
 
 $$
 \text{Period Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i}) - 1
@@ -5213,10 +5268,6 @@ $$
 $$
 
 Where N is the number of daily returns in the period and M the number of periods so far. The compounding starts at 1 at the beginning of the date range, so the first value is 1 plus the return of the first period.
-
-The first daily return in the range is that of the second trading day: the prices start at the start_date, so the move from the previous close into the first day is not part of it. For a year-to-date or calendar-year return, set start_date to the last trading day of the previous year (e.g. start_date="2025-12-31" for the return of 2026 so far), so the first period starts from that close.
-
-A period without any daily return for a ticker (before it listed, or a gap in its history) is NaN rather than 0, and the cumulative return carries the previous value past such a period.
 
 Logarithmic returns are log (continuously compounded) returns, which add up over time where simple returns compound. The formula for the logarithmic returns is as follows:
 
@@ -5230,13 +5281,13 @@ $$
 
 Where the Cumulative Log Return equals the sum of the log returns.
 
-With unsmoothing the period returns are unsmoothed with Geltner's filter first, for assets whose reported returns are smoothed (appraisal-based real estate, private equity, illiquid funds), which shows up as positive autocorrelation and understates the volatility. The formula for the unsmoothed returns is as follows:
+Unsmoothed returns undo the smoothing of assets whose reported returns are smoothed (appraisal-based real estate, private equity, illiquid funds), which shows up as positive autocorrelation and understates the volatility. Geltner's filter removes it. The formula for the unsmoothed returns is as follows:
 
 $$
 \text{Unsmoothed Return}_{t} = \frac{\text{Period Return}_{t} - \rho_{1} \cdot \text{Period Return}_{t-1}}{1 - \rho_{1}}
 $$
 
-Where $$\rho_{1}$$ is the first order autocorrelation of each ticker's period returns over the date range; the first period has no predecessor and is NaN. See `get_smoothing_index` to measure the smoothing.
+Where $$\rho_{1}$$ is the first order autocorrelation of each ticker's period returns over the date range; the first period has no predecessor and is NaN. The smoothing index measures how smoothed the returns are.
 
 **Also known as:** periodic return, log return, continuously compounded return, unsmoothed return, Geltner return, de-smoothed return.
 
@@ -5288,7 +5339,16 @@ pd.Series: Return values with time as the index.
 the specified `period` for each asset in the Toolkit instance.
 - The daily log returns agree with pandas-ta-classic's log_return and ffn's to_log_returns of the adjusted
 close, the unsmoothed returns PerformanceAnalytics' Return.Geltner of the same returns.
-- With growth, the method calculates the growth of Return values using the specified `lag`.
+- With cumulative=True the period returns within the selected date range are compounded further into a
+cumulative return (growth of 1); with unsmoothing, the period returns are unsmoothed with Geltner's
+filter first.
+- The first daily return in the range is that of the second trading day: the prices start at the
+start_date, so the move from the previous close into the first day is not part of it. For a
+year-to-date or calendar-year return, set start_date to the last trading day of the previous year (e.g.
+start_date="2025-12-31" for the return of 2026 so far), so the first period starts from that close.
+- A period without any daily return for a ticker (before it listed, or a gap in its history) is NaN
+rather than 0, and the cumulative return carries the previous value past such a period.
+- Related measures: get_smoothing_index, get_excess_return.
 
 **As an example:**
 
@@ -5320,9 +5380,9 @@ Which returns:
 ## get_excess_return
 Calculate the excess return of each period: how much each asset returned above the risk free rate over each week, month, quarter or year, compounded from the daily returns.
 
-The Excess Return is defined as the period Return minus the risk free rate earned over that period. If cumulative is set to True, the excess returns within the selected date range are compounded further into a cumulative excess return (growth of 1) instead.
+The excess return is the return of an asset above the risk free rate earned over the same period: what an investor gained for taking risk rather than holding a risk-free asset. It is the numerator of most risk-adjusted ratios, such as the Sharpe ratio. Compounded over the periods, it gives the cumulative excess return, the growth of 1 above the risk free rate.
 
-The formula is as follows:
+The formula for the excess return is as follows:
 
 $$
 \text{Period Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i}) - 1
@@ -5348,11 +5408,7 @@ $$
 \text{Cumulative Excess Return} = \prod_{j=1}^{M} (1 + \text{Excess Return}_{j})
 $$
 
-Where the Annual Risk Free Rate is the Treasury yield of each day, the second Daily Risk Free Rate line applies to a ticker that trades on weekends, with the calendar days since the previous return, and M is the number of periods so far. The Period Risk Free Rate runs over the same N days as the Period Return, so a period the data covers in part (such as the current year) earns the risk free rate of the days it covers.
-
-The compounding starts at 1 at the beginning of the date range, so the first value is 1 plus the excess return of the first period.
-
-A period without any daily return for a ticker (before it listed, or a gap in its history) is NaN rather than 0, and the cumulative excess return carries the previous value past such a period.
+Where the Annual Risk Free Rate is the Treasury yield of each day, the second Daily Risk Free Rate line applies to a ticker that trades on weekends, with the calendar days since the previous return, and M is the number of periods so far. The Period Risk Free Rate runs over the same N days as the Period Return, so a period the data covers in part (such as the current year) earns the risk free rate of the days it covers. The compounding starts at 1 at the beginning of the date range, so the first cumulative value is 1 plus the excess return of the first period.
 
 **Also known as:** return minus the risk-free rate.
 
@@ -5398,8 +5454,11 @@ the specified `period` for each asset in the Toolkit instance.
 - The risk-free rate is the Toolkit's risk free rate, the 10-year US Treasury yield by default. Many
 textbook definitions (Sharpe, 1994; the Ken French factors) use a short-term Treasury bill instead, which
 the Toolkit uses when initialised with the 13-week Treasury bill as its risk free rate.
-- With growth, the method calculates the growth of Excess Return values using the
-specified `lag`.
+- With cumulative=True the excess returns within the selected date range are compounded further into a
+cumulative excess return (growth of 1).
+- A period without any daily return for a ticker (before it listed, or a gap in its history) is NaN
+rather than 0, and the cumulative excess return carries the previous value past such a period.
+- Related measures: get_returns.
 
 **As an example:**
 
@@ -5431,11 +5490,9 @@ Which returns:
 ## get_correlation_matrix
 Calculate the full pairwise Correlation Matrix across all assets (and the benchmark) in the Toolkit instance, based on the returns at the frequency given by `period`.
 
-Unlike `get_beta`, which relates a single asset to the benchmark, this computes the correlation between every pair of assets at once. This is a prerequisite for portfolio variance calculations and any mean-variance optimization work.
+A correlation matrix holds the correlation between every pair of assets, and the benchmark, at once, where the Beta relates a single asset to the benchmark. It is a prerequisite for portfolio variance calculations and any mean-variance optimization work (Markowitz, 1952): the lower the correlations between the holdings, the more a portfolio's volatility falls below their average volatility.
 
-The `period` sets the return frequency, and with it the number of observations: yearly returns over five years give only a handful of points per pair, which makes the correlations close to meaningless, so monthly or weekly returns over the same span are the usual choice for diversification and portfolio work. Correlations between risky assets tend to rise in sell-offs, so a matrix estimated over a calm stretch understates how much assets fall together when it matters.
-
-The formula is as follows:
+The formula for the correlation is as follows:
 
 $$
 \text{Correlation}(A, B) = \frac{\operatorname{cov}\left(\text{Return}_{A}, \text{Return}_{B}\right)}{\sigma_{A} \cdot \sigma_{B}}
@@ -5443,9 +5500,12 @@ $$
 
 Where $$\sigma_{A}$$ and $$\sigma_{B}$$ are the standard deviations: the Pearson correlation of the period returns (such as monthly) within the Toolkit's date range, using the overlapping (pairwise complete) observations of each pair.
 
+The frequency of the returns sets the number of observations: yearly returns over five years give only a handful of points per pair, which makes the correlations close to meaningless, so monthly or weekly returns over the same span give more observations. Correlations between equity markets rise in bear markets (Longin and Solnik, 2001), so a matrix estimated over a calm stretch understates how much assets fall together when it matters.
+
 **References:**
 
 - paper | Markowitz, H. (1952). "Portfolio Selection." The Journal of Finance, 7(1), 77-91.
+- paper | Longin, F. and Solnik, B. (2001). "Extreme Correlation of International Equity Markets." The Journal of Finance, 56(2), 649-676.
 - library | Referenced against PyPortfolioOpt's [cov_to_corr](https://pyportfolioopt.readthedocs.io/en/latest/RiskModels.html#pypfopt.risk_models.cov_to_corr){:target="_blank"}
 
 **Args:**
@@ -5495,15 +5555,15 @@ Which returns:
 ## get_covariance_matrix
 Calculate the full pairwise Covariance Matrix across all assets (and the benchmark) in the Toolkit instance, based on the returns at the frequency given by `period`.
 
-Unlike `get_covariance`, which relates a single asset to the benchmark, this computes the covariance between every pair of assets at once. This is a prerequisite for portfolio variance calculations and any mean-variance optimization work.
+A covariance matrix holds the covariance between every pair of assets, and the benchmark, at once, where the covariance with the benchmark alone relates a single asset to it. It is a prerequisite for portfolio variance calculations and any mean-variance optimization work (Markowitz, 1952), as the variance of a portfolio follows from the weights of its holdings and this matrix.
 
-The formula is as follows:
+The formula for the covariance is as follows:
 
 $$
 \text{Covariance}(A, B) = \frac{\sum_{i=1}^{N} \left(\text{Return}_{A,i} - \operatorname{mean}\left(\text{Return}_{A}\right)\right) \cdot \left(\text{Return}_{B,i} - \operatorname{mean}\left(\text{Return}_{B}\right)\right)}{N - 1}
 $$
 
-Which is the sample covariance (with N - 1 in the denominator) of the N period returns (such as monthly) within the Toolkit's date range, per period and not annualized, using the overlapping (pairwise complete) observations of each pair.
+Where the result is the sample covariance (with N - 1 in the denominator) of the N period returns (such as monthly) within the Toolkit's date range, per period and not annualized, using the overlapping (pairwise complete) observations of each pair.
 
 **References:**
 
@@ -5557,9 +5617,9 @@ Which returns:
 ## get_appraisal_ratio
 Calculate the Appraisal Ratio, i.e. Jensen's Alpha divided by the idiosyncratic (residual, unsystematic) standard deviation left over from the CAPM regression that produced that Alpha.
 
-The Jensen Alpha measures how much an asset returned above what the Capital Asset Pricing Model (CAPM) expects for its Beta, but not how much risk was taken to earn it: a large Alpha from wildly noisy bets is worth less than the same Alpha earned consistently, and an Alpha from a high Beta position is less impressive than one from a low Beta position. Scaling the Jensen Alpha by a measure of risk makes managers with different risks comparable. The measures differ in the risk they divide by: the specific risk the market does not explain, the Beta, or the systematic risk.
+The Appraisal Ratio of Treynor and Black (1973) is the Jensen Alpha divided by the specific risk, the standard deviation of the residuals of the CAPM regression. The Jensen Alpha (see get_alpha) measures how much an asset returned above what the Capital Asset Pricing Model (CAPM) expects for its Beta, but not how much risk was taken to earn it: a large Alpha from wildly noisy bets is worth less than the same Alpha earned consistently, and an Alpha from a high Beta position is less impressive than one from a low Beta position. Scaling the Jensen Alpha by a measure of risk makes managers with different risks comparable. The measures differ in the risk they divide by: the specific risk the market does not explain, the Beta, or the systematic risk.
 
-The Appraisal Ratio of Treynor and Black (1973) is the Jensen Alpha divided by the specific risk, the standard deviation of the residuals of the CAPM regression. Treynor and Black showed that the weight an investor should give an actively managed position next to the market portfolio is proportional to its Alpha over its residual variance, and that the squared Sharpe ratio of the resulting portfolio is that of the market plus the squared Appraisal Ratio of the active position.
+Treynor and Black showed that the weight an investor should give an actively managed position next to the market portfolio is proportional to its Alpha over its residual variance, and that the squared Sharpe ratio of the resulting portfolio is that of the market plus the squared Appraisal Ratio of the active position.
 
 The formula for the Appraisal Ratio first takes the residuals of the CAPM regression, the excess returns of the asset $$R_{a} - R_{f}$$ that its Beta to the benchmark excess returns $$R_{m} - R_{f}$$ does not explain:
 
@@ -5594,8 +5654,6 @@ $$
 $$
 
 Where the Jensen Alpha is the return of the asset above the CAPM expected return $$R_{f} + \text{Beta} \cdot (R_{m} - R_{f})$$, with $$R_{f}$$ the risk free rate and $$R_{m}$$ the return of the benchmark, Beta the slope of the asset returns on the benchmark returns and $$\sigma_{m}$$ the standard deviation of the benchmark returns. Like the Modified Jensen Alpha it is only meaningful for a clearly positive Beta.
-
-**See definition:** [https://en.wikipedia.org/wiki/Information_ratio](https://en.wikipedia.org/wiki/Information_ratio){:target="_blank"}
 
 **Also known as:**
 
@@ -5654,13 +5712,9 @@ pd.DataFrame: Appraisal Ratio values.
 
 - Daily Appraisal Ratio is not an option as the standard deviation for 1 day is close to
 zero. Therefore, it does not give any useful insights.
-- The method retrieves historical data and calculates Jensen's Alpha and the CAPM
-regression residuals for each asset in the Toolkit instance, reusing the same Beta and
-CAPM formula as `get_alpha` with the Jensen method.
 - PerformanceAnalytics' AppraisalRatio annualizes the returns over the whole sample and takes the
 population standard deviation of the residuals; the Toolkit uses the return, Beta and residuals of
 each period. The three methods follow the same formulas.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 
 **As an example:**
 
@@ -5692,9 +5746,9 @@ Which returns:
 ## get_fama_decomposition
 Calculate the Fama (1972) decomposition: Jensen's Alpha split into Selectivity, the return above what a fully diversified portfolio with the same total risk would have earned, and Diversification, the return the risk left undiversified should have earned.
 
-Jensen's Alpha alone conflates two very different sources of excess return: genuine stock/timing selection skill, and simply carrying more total risk than the market by holding an under-diversified portfolio (which, in a CAPM world, should be compensated with extra return even absent any skill). Fama's decomposition separates the two by comparing the portfolio's actual return against two different CAPM-implied return benchmarks: one using the portfolio's actual Beta (systematic risk only), and one using the portfolio's actual *total* risk ratio (Sigma_Portfolio / Sigma_Market) in place of Beta.
+Fama's (1972) decomposition splits Jensen's Alpha into Selectivity and Diversification. Jensen's Alpha alone conflates two very different sources of excess return: genuine stock/timing selection skill, and simply carrying more total risk than the market by holding an under-diversified portfolio (which, in a CAPM world, should be compensated with extra return even absent any skill). Fama's decomposition separates the two by comparing the portfolio's actual return against two different CAPM-implied return benchmarks: one using the portfolio's actual Beta (systematic risk only), and one using the portfolio's actual *total* risk ratio (Sigma_Portfolio / Sigma_Market) in place of Beta.
 
-The formulas are as follows:
+The formula for the Selectivity and the Diversification is as follows:
 
 $$
 \text{Selectivity} = \text{Asset Return} - \text{Risk Free Rate} - \frac{\Sigma_{\text{Portfolio}}}{\Sigma_{\text{Market}}} \cdot (\text{Benchmark Return} - \text{Risk Free Rate})
@@ -5706,12 +5760,13 @@ $$
 
 Where the Diversification is the difference of the two CAPM-implied returns, Risk Free Rate + (Sigma_Portfolio / Sigma_Market) * (Benchmark Return - Risk Free Rate) minus Risk Free Rate + Beta * (Benchmark Return - Risk Free Rate).
 
-Selectivity is the return earned above what would be required for a fully diversified portfolio carrying the same total risk, i.e. genuine security selection or timing skill. Diversification is the extra return the manager left on the table (if positive, it is a cost) by taking on unsystematic risk that a fully diversified portfolio of the same total risk would not have. Selectivity plus Diversification equals Jensen's Alpha (see `get_alpha` with the Jensen method).
+Selectivity is the return earned above what would be required for a fully diversified portfolio carrying the same total risk, i.e. genuine security selection or timing skill. Diversification is the extra return the manager left on the table (if positive, it is a cost) by taking on unsystematic risk that a fully diversified portfolio of the same total risk would not have. Selectivity plus Diversification equals Jensen's Alpha.
 
 **Also known as:** Fama's Net Selectivity, Fama performance decomposition.
 
 **References:**
 
+- paper | Fama, E.F. (1972). "Components of Investment Performance." Journal of Finance, 27(3), 551-567.
 - library | Shares similar logic as PerformanceAnalytics (R)'s [NetSelectivity](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/NetSelectivity.R#L35){:target="_blank"}
 - library | Shares similar logic as PerformanceAnalytics (R)'s [Selectivity](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/Selectivity.R#L32){:target="_blank"}
 - library | Shares similar logic as empyrical's [roll_alpha_beta](https://github.com/quantopian/empyrical/blob/0.5.5/empyrical/stats.py#L1058){:target="_blank"}
@@ -5753,10 +5808,7 @@ pd.DataFrame: Selectivity and Diversification values, with a Multi Index of
 
 - Daily Fama Decomposition is not an option as the standard deviation for 1 day is close
 to zero. Therefore, it does not give any useful insights.
-- The method retrieves historical data and calculates Beta, the asset's and benchmark's
-standard deviation, and the Selectivity and Diversification components for each asset in
-the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- Related measures: get_alpha (the Jensen Alpha).
 
 **As an example:**
 
@@ -5788,22 +5840,21 @@ Which returns:
 ## get_starr_ratio
 Calculate the STARR (Stable Tail Adjusted Return Ratio): the excess return an asset earns per unit of Conditional Value at Risk, the average loss in the tail.
 
-The Sharpe ratio penalizes upside and downside volatility equally via the standard deviation. The STARR ratio instead scales the mean excess return by the Conditional Value at Risk (CVaR / Expected Shortfall), a coherent tail-risk measure that only looks at the average magnitude of losses beyond the `alpha` quantile. This makes STARR more appropriate than the Sharpe ratio for return distributions with fat left tails.
+The Stable Tail Adjusted Return Ratio (STARR) scales the mean excess return by the Conditional Value at Risk (CVaR, or Expected Shortfall), a coherent tail-risk measure that only looks at the average magnitude of the losses beyond a quantile alpha. The Sharpe ratio penalizes upside and downside volatility equally via the standard deviation, so STARR is more appropriate than the Sharpe ratio for return distributions with fat left tails.
 
-The formula is as follows:
+The formula for the STARR Ratio is as follows:
 
 $$
 \text{STARR Ratio} = \frac{\text{Excess Return}}{\left\lvert \text{CVaR}(\alpha)\right\rvert}
 $$
 
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns: the excess return of the window, compounded and less the risk free rate compounded over the same periods, over the CVaR of its returns scaled to the window with the square root of `rolling`.
-
-**See definition:** [https://en.wikipedia.org/wiki/Expected_shortfall](https://en.wikipedia.org/wiki/Expected_shortfall){:target="_blank"}
+Where CVaR(alpha) is the average of the returns beyond the alpha quantile. A higher STARR Ratio means more excess return for each unit of tail loss.
 
 **Also known as:** Stable Tail Adjusted Return Ratio, Conditional Sharpe Ratio.
 
 **References:**
 
+- paper | Martin, R.D., Rachev, S.T. and Siboulet, F. (2003). "Phi-Alpha Optimal Portfolios and Extreme Risk Management." Wilmott, 2003(6), 70-83.
 - library | Shares similar logic as PerformanceAnalytics (R)'s [Return.excess](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/Return.excess.R#L42){:target="_blank"}
 
 **Args:**
@@ -5842,15 +5893,15 @@ pd.DataFrame: STARR Ratio values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the STARR Ratio for each asset in
-the Toolkit instance.
 - Periods with very few return observations (e.g. a partial period at the very start of
 the selected date range) can produce a degenerate (e.g. zero or ±infinite) CVaR, since
 CVaR is not a meaningful statistic with only one or two data points. This mirrors the
 analogous caveat for the Sharpe Ratio needing enough observations for its standard
 deviation to be meaningful.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns: the excess return of the window, compounded
+and less the risk free rate compounded over the same periods, over the CVaR of its returns scaled to
+the window with the square root of `rolling`.
 
 **As an example:**
 
@@ -5882,20 +5933,21 @@ Which returns:
 ## get_rachev_ratio
 Calculate the Rachev Ratio (R-Ratio): the average of the best returns in the right tail divided by the average loss in the left tail, how large the extreme gains are compared to the extreme losses.
 
-The Rachev ratio compares the "quality" of the best outcomes to the "quality" of the worst outcomes by taking the ratio of the right-tail Expected Shortfall (the average of the best `alpha` fraction of returns) to the left-tail Expected Shortfall (the average magnitude of the worst `alpha` fraction of returns). A ratio above 1 indicates that the average size of extreme gains outweighs the average size of extreme losses.
+The Rachev Ratio (R-Ratio) compares the "quality" of the best outcomes to the "quality" of the worst outcomes by taking the ratio of the right-tail Expected Shortfall to the left-tail Expected Shortfall. Where the Sharpe ratio looks at the whole distribution through its standard deviation, the Rachev Ratio looks at the tails only, which matters for skewed returns.
 
-The formula is as follows:
+The formula for the Rachev Ratio is as follows:
 
 $$
 \text{Rachev Ratio} = \frac{\text{ES}_{\text{right}}(\alpha)}{\text{ES}_{\text{left}}(\alpha)}
 $$
 
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns.
+Where $$\text{ES}_{\text{right}} (\alpha)$$ is the average of the best alpha fraction of returns and $$\text{ES}_{\text{left}} (\alpha)$$ the average magnitude of the worst alpha fraction of returns. A ratio above 1 indicates that the average size of extreme gains outweighs the average size of extreme losses.
 
 **Also known as:** R-Ratio.
 
 **References:**
 
+- paper | Biglova, A., Ortobelli, S., Rachev, S.T. and Stoyanov, S. (2004). "Different Approaches to Risk Estimation in Portfolio Theory." The Journal of Portfolio Management, 31(1), 103-112.
 - library | Shares similar logic as PerformanceAnalytics (R)'s [RachevRatio](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/RachevRatio.R#L30){:target="_blank"}
 
 **Args:**
@@ -5935,10 +5987,8 @@ pd.DataFrame: Rachev Ratio values.
 
 **Notes:**
 
-- The method retrieves historical data and calculates the Rachev Ratio for each asset in
-the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values using
-the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns.
 
 **As an example:**
 
@@ -5970,7 +6020,7 @@ Which returns:
 ## get_market_timing_model
 Calculate a market timing model for each asset: whether the manager raised the exposure to the market before it rose and lowered it before it fell, with the Treynor-Mazuy or the Henriksson-Merton model.
 
-A manager can beat the market in two ways: by picking securities that do better than their market risk predicts (selectivity), or by holding more market risk before the market rises and less before it falls (market timing). A plain regression of the excess returns on those of the benchmark, which gives the Jensen Alpha and the Beta, cannot tell the two apart: successful timing makes the Beta move with the market, which the single slope averages away and partly shifts into the Alpha. A market timing model adds a term to that regression that picks up a Beta that is higher in rising markets than in falling ones. Its Alpha then measures selectivity, and the timing term measures timing ability.
+A market timing model separates the two ways a manager can beat the market: picking securities that do better than their market risk predicts (selectivity), and holding more market risk before the market rises and less before it falls (market timing). A plain regression of the excess returns on those of the benchmark, which gives the Jensen Alpha and the Beta, cannot tell the two apart: successful timing makes the Beta move with the market, which the single slope averages away and partly shifts into the Alpha. A market timing model adds a term to that regression that picks up a Beta that is higher in rising markets than in falling ones. Its Alpha then measures selectivity, and the timing term measures timing ability.
 
 The Treynor-Mazuy Model of Treynor and Mazuy (1966) adds the square of the benchmark excess return to the regression. A manager who raises the market exposure ahead of rising markets and lowers it ahead of falling ones earns a return that curves upwards as a function of the market return, like a call option on the market, and the quadratic term captures that curvature.
 
@@ -6039,9 +6089,6 @@ pd.DataFrame: Alpha, Beta, Gamma (Treynor-Mazuy) or Up Market Beta
 
 - Daily and weekly results are not an option as there would be too few
 observations within each period to run a meaningful regression.
-- The method retrieves historical data and performs the regression for each asset
-in the Toolkit instance, within each period.
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
 - The example shows the Treynor-Mazuy model; the Henriksson-Merton model returns Up Market Beta in
 place of Gamma.
 
@@ -6073,11 +6120,13 @@ Which returns:
 ---
 
 ## get_factor_analysis
-Calculate the factor analysis (predictive power) of the performance metrics, or of a factor of your own: whether the tickers that score high on a metric go on to return more than those that score low. Per period, the information coefficient (IC) is the Spearman rank correlation between the metric of the tickers in the period and their return over the following horizon: 1 means the metric ranks the later returns perfectly, -1 in reverse and 0 that it says nothing about them. The IC measures skill in Grinold and Kahn's fundamental law of active management, $$\text{IR} \approx \text{IC} \times \sqrt{\text{breadth}}$$: a small but consistent IC across many tickers and periods gives a high information ratio.
+Calculate the factor analysis (predictive power) of the performance metrics, or of a factor of your own: whether the tickers that score high on a metric go on to return more than those that score low.
 
-The summary has a row per metric and horizon with the mean IC, its standard deviation, the IC information ratio (mean divided by standard deviation), the t-statistic of the mean with its p-value, the skewness and excess kurtosis of the IC, the share of periods with a positive IC, the number of periods, the top minus bottom spread (the mean forward return of the highest quantile minus that of the lowest), the annualized alpha and the beta of the factor-weighted long-short portfolio against the equally weighted tickers, the mean turnover of the top and bottom quantiles and the mean rank autocorrelation of the metric from one period to the next. With detail, it returns one part of the analysis per period, quantile or group for a single metric.
+A factor analysis tests whether a metric predicts returns: whether the tickers that score high on it go on to return more than those that score low. Per period, the information coefficient (IC) is the Spearman rank correlation between the metric of the tickers in the period and their return over the following horizon: 1 means the metric ranks the later returns perfectly, -1 in reverse and 0 that it says nothing about them. The IC measures skill in Grinold and Kahn's fundamental law of active management, $$\text{IR} \approx \text{IC} \times \sqrt{\text{breadth}}$$: a small but consistent IC across many tickers and periods gives a high information ratio.
 
-The formula is as follows:
+Next to the IC, the analysis builds a factor-weighted long-short portfolio, long the tickers with a high metric and short those with a low one, and measures its alpha and beta against the equally weighted tickers, the spread between the highest and the lowest quantile and how quickly the quantiles turn over.
+
+The formula for the factor analysis is as follows:
 
 $$
 \text{IC}_{t} = \text{Spearman}(f_{i,t}, R_{i,t})
@@ -6120,10 +6169,6 @@ $$
 $$
 
 Where $$f_{i , t}$$ is the factor of ticker i at period t, $$R_{i , t}$$ its forward return from t over the horizon h, Spearman the rank correlation over the N tickers (the information coefficient IC), the mean of the demeaned return runs over the tickers j of the group of i (all tickers without groups), $$w_{i , t}$$ is the weight of the factor-weighted portfolio with return $$R_{F}$$, $$R_{U}$$ the return of the equally weighted tickers, alpha and beta the least squares intercept and slope and P the number of periods in a year. The Standard Error of a quantile is the standard deviation sigma of its returns over the T periods.
-
-Each metric is measured within each period (e.g. the volatility of a month's daily returns) and compared with the returns from the close of the period's last trading day onwards, using the dividend and split adjusted close, so a metric never overlaps the returns it is compared with. Each ticker keeps its own history: a ticker without a value or a return in a period is left out of that period only.
-
-A factor of your own is a DataFrame with the dates as index and the tickers as columns, applied from each date on, or with the tickers as index and periods as columns, applied from the end of each period. Make sure each value was known on the date it is given for, or the analysis looks ahead.
 
 **References:**
 
@@ -6226,6 +6271,24 @@ is half of the one here (a gross exposure of one rather than two), it
 drops a period and ticker without every horizon's return where each horizon
 here uses its own, and its event returns average the single-period returns at
 each offset where these are the price paths rebased to the period itself.
+- The summary has a row per metric and horizon with the mean IC, its standard deviation, the
+IC information ratio (mean divided by standard deviation), the t-statistic of the mean with
+its p-value, the skewness and excess kurtosis of the IC, the share of periods with a
+positive IC, the number of periods, the top minus bottom spread (the mean forward return of
+the highest quantile minus that of the lowest), the annualized alpha and the beta of the
+factor-weighted long-short portfolio against the equally weighted tickers, the mean turnover
+of the top and bottom quantiles and the mean rank autocorrelation of the metric from one
+period to the next. With detail, it returns one part of the analysis per period, quantile or
+group for a single metric.
+- Each metric is measured within each period (e.g. the volatility of a month's daily
+returns) and compared with the returns from the close of the period's last trading day
+onwards, using the dividend and split adjusted close, so a metric never overlaps the
+returns it is compared with. Each ticker keeps its own history: a ticker without a
+value or a return in a period is left out of that period only.
+- A factor of your own is a DataFrame with the dates as index and the tickers as
+columns, applied from each date on, or with the tickers as index and periods as
+columns, applied from the end of each period. Make sure each value was known on the
+date it is given for, or the analysis looks ahead.
 
 Also known as: predictive power, information coefficient, factor testing, alpha signal
 
@@ -6259,9 +6322,11 @@ Which returns:
 ---
 
 ## get_sharpe_ratio_standard_error
-Calculate the standard error of the Sharpe ratio: how far the measured Sharpe ratio may lie from the true one. A Sharpe ratio measured over a year of daily returns is an estimate, and roughly 95% of the time the true ratio lies within two standard errors of it.
+Calculate the standard error of the Sharpe ratio: how far the measured Sharpe ratio may lie from the true one.
 
-The formulas are as follows, with SR the Sharpe ratio of one observation (the Sharpe ratio of `get_sharpe_ratio` without annualizing) and n the number of observations:
+The standard error of the Sharpe ratio shows how precisely a Sharpe ratio is known. A Sharpe ratio measured over a year of daily returns is an estimate, and roughly 95% of the time the true ratio lies within two standard errors of it. It depends on the length of the sample and on the shape of the returns.
+
+The formulas for the standard error of the Sharpe ratio are as follows:
 
 $$
 \text{SE} = \sqrt{\frac{1 + \frac{\text{SR}^{2}}{2}}{n}}
@@ -6275,9 +6340,9 @@ $$
 \text{SE} = \sqrt{\frac{D' \cdot \Sigma \cdot D}{n}}
 $$
 
-The first line is for normally and independently distributed returns (Lo, 2002, equation 9). The second is for independent but skewed and fat-tailed returns, with $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the non-excess (raw) kurtosis (Mertens, 2002; the standard error inside the Probabilistic Sharpe Ratio of Bailey and López de Prado, 2012). The third (GMM) is for returns that may also be serially correlated and heteroskedastic (Lo, 2002, Appendix): with $$\theta = (\mu , \sigma^{2})$$ and $$g (\theta) = \mu / \sigma$$, D is the gradient $$\partial g / \partial \theta = (1 / \sigma , - \mu / (2 \sigma^{3}))$$ and Sigma the Newey and West (1987) long-run covariance of the moment conditions ($$r_{t} - \mu , (r_{t} - \mu)^{2} - \sigma^{2}$$).
+Where SR is the Sharpe ratio of one observation (the Sharpe ratio without annualizing) and n the number of observations. The first line is for normally and independently distributed returns (Lo, 2002, equation 9). The second is for independent but skewed and fat-tailed returns, with $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the non-excess (raw) kurtosis (Mertens, 2002; the standard error inside the Probabilistic Sharpe Ratio of Bailey and López de Prado, 2012). The third (GMM) is for returns that may also be serially correlated and heteroskedastic (Lo, 2002, Appendix): with $$\theta = (\mu , \sigma^{2})$$ and $$g (\theta) = \mu / \sigma$$, D is the gradient $$\partial g / \partial \theta = (1 / \sigma , - \mu / (2 \sigma^{3}))$$ and Sigma the Newey and West (1987) long-run covariance of the moment conditions ($$r_{t} - \mu , (r_{t} - \mu)^{2} - \sigma^{2}$$).
 
-Negative skewness, fat tails and positive autocorrelation all widen the standard error, so the same Sharpe ratio is then less certain. The standard error is on the scale of the Sharpe ratio of one observation; multiply by SQRT(252) to compare it with a Sharpe ratio annualized by SQRT(252) (exact for the independent normal and non-normal errors, a rescaling of the same estimate for the GMM error).
+Negative skewness, fat tails and positive autocorrelation all widen the standard error, so the same Sharpe ratio is then less certain.
 
 **Also known as:** Sharpe ratio confidence interval, Sharpe ratio estimation error.
 
@@ -6328,7 +6393,10 @@ intraday period).
 - The non-normal error uses the bias-corrected sample skewness and kurtosis, as
 the Probabilistic Sharpe Ratio of `get_sharpe_ratio` does; the GMM error uses the moments of
 GMM ($$\sigma^{2}$$ with 1 / n).
-- With growth, the method calculates the growth of the values using the specified `lag`.
+- The standard error is on the scale of the Sharpe ratio of one observation, the Sharpe ratio of
+get_sharpe_ratio without annualizing; multiply by SQRT(252) to compare it with a Sharpe ratio annualized
+by SQRT(252) (exact for the independent normal and non-normal errors, a rescaling of the same estimate
+for the GMM error).
 
 **As an example:**
 
@@ -6361,7 +6429,7 @@ Which returns:
 ## get_sharpe_ratio_difference_test
 Test whether the Sharpe ratio of each asset differs from that of the benchmark: is the difference in risk-adjusted return more than the estimation error of two Sharpe ratios measured on the same dates?
 
-Two Sharpe ratios measured over a year of daily returns are both estimates, and because two assets in the same market move together, their estimation errors are correlated. Comparing the two separate standard errors ignores that correlation, so a test of whether two Sharpe ratios differ needs the standard error of their difference, measured on the same dates. The null hypothesis is that the two true Sharpe ratios are equal; a low p-value rejects it, and the sign of the Sharpe Difference says which of the two is higher. With a year of daily returns the standard error of a Sharpe ratio is large, so a difference has to be large to be significant.
+A Sharpe ratio difference test asks whether two Sharpe ratios differ by more than their estimation error. Two Sharpe ratios measured over a year of daily returns are both estimates, and because two assets in the same market move together, their estimation errors are correlated. Comparing the two separate standard errors ignores that correlation, so the test needs the standard error of their difference, measured on the same dates. The null hypothesis is that the two true Sharpe ratios are equal; a low p-value rejects it, and the sign of the Sharpe Difference says which of the two is higher. With a year of daily returns the standard error of a Sharpe ratio is large, so a difference has to be large to be significant.
 
 The Jobson-Korkie-Memmel Test (JKM test) is the test of Jobson and Korkie (1981) with the correction of Memmel (2003): the standard error of the difference of two Sharpe ratios for independent, jointly normal returns. Jobson and Korkie derived that standard error by the delta method; Memmel found an error in their formula and gave the corrected one, which is the one in use.
 
@@ -6495,17 +6563,19 @@ Which returns:
 ---
 
 ## get_minimum_track_record_length
-Calculate the Minimum Track Record Length (MinTRL): how many return observations are needed before the measured Sharpe ratio is, with the given confidence, above the benchmark Sharpe ratio. A short track record with a high Sharpe ratio can still be luck; the MinTRL says how long the record has to be for it not to be, taking the skewness and fat tails of the returns into account.
+Calculate the Minimum Track Record Length (MinTRL): how many return observations are needed before the measured Sharpe ratio is, with the given confidence, above the benchmark Sharpe ratio.
 
-The formula is as follows:
+The Minimum Track Record Length (MinTRL) of Bailey and López de Prado (2012) is the number of return observations needed before a measured Sharpe ratio is, with a given confidence, above a benchmark Sharpe ratio. A short track record with a high Sharpe ratio can still be luck; the MinTRL says how long the record has to be for it not to be, taking the skewness and fat tails of the returns into account.
+
+The formula for the Minimum Track Record Length is as follows:
 
 $$
 \text{MinTRL} = 1 + \left(1 - \gamma_{3} \cdot \text{SR} + \frac{\gamma_{4} - 1}{4} \cdot \text{SR}^{2}\right) \cdot \left(\frac{Z_{\alpha}}{\text{SR} - \text{SR}_{\text{star}}}\right)^{2}
 $$
 
-Where SR is the Sharpe ratio of one observation (not annualized), $$\text{SR}_{\text{star}}$$ the benchmark Sharpe ratio on the same scale, $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the non-excess (raw) kurtosis of the excess returns (3 for a normal distribution) and $$Z_{\alpha}$$ the standard normal quantile at `confidence_level` (1.645 for 95%). With $$n = \text{MinTRL}$$ observations, the Probabilistic Sharpe Ratio, the Probabilistic Sharpe Ratio of `get_sharpe_ratio`, equals `confidence_level`. Negative skewness and fat tails lengthen the record needed. When SR does not exceed SR*, no track record is long enough and the value is left out (NaN).
+Where SR is the Sharpe ratio of one observation (not annualized), $$\text{SR}_{\text{star}}$$ the benchmark Sharpe ratio on the same scale, $$\gamma_{3}$$ the skewness and $$\gamma_{4}$$ the non-excess (raw) kurtosis of the excess returns (3 for a normal distribution) and $$Z_{\alpha}$$ the standard normal quantile at the confidence level (1.645 for 95%). With $$n = \text{MinTRL}$$ observations, the Probabilistic Sharpe Ratio equals the confidence level.
 
-By default one MinTRL is reported per `period`, computed from the daily excess returns within that period, so it counts trading days (divide by 252 for years). For a rolling period, `period` sets the frequency of the returns and the measure is computed over a rolling window of `rolling` such returns, so it counts periods (e.g. months).
+Negative skewness and fat tails lengthen the record needed. When SR does not exceed SR*, no track record is long enough and the value is left out (NaN).
 
 **Also known as:** MinTRL, minimum track record, required track record length.
 
@@ -6558,7 +6628,12 @@ pd.DataFrame: The minimum number of return observations per period.
 the Probabilistic Sharpe Ratio of `get_sharpe_ratio`.
 - the daily period without a rolling window needs intraday data (initialise the Toolkit with an
 intraday period).
-- With growth, the method calculates the growth of the values using the specified `lag`.
+- By default one MinTRL is reported per `period`, computed from the daily excess returns within that
+period, so it counts trading days (divide by 252 for years). For a rolling period, `period` sets the
+frequency of the returns and the measure is computed over a rolling window of `rolling` such returns,
+so it counts periods (e.g. months).
+- $$Z_{\alpha}$$ is the quantile at `confidence_level`.
+- Related measures: get_sharpe_ratio (the Probabilistic Sharpe Ratio).
 
 **As an example:**
 
@@ -6588,9 +6663,11 @@ Which returns:
 ---
 
 ## get_coskewness
-Calculate the co-skewness of each asset with the benchmark: how the asset's return moves with the squared, i.e. large, moves of the market in either direction. An asset with a negative co-skewness does worse when the market makes large moves and adds to the downside skewness of a market portfolio, so investors demand a higher return for holding it (Kraus and Litzenberger, 1976; Harvey and Siddique, 2000). A positive co-skewness works as a hedge against large market moves.
+Calculate the co-skewness of each asset with the benchmark: how the asset's return moves with the squared, i.e. large, moves of the market in either direction.
 
-The formulas are as follows:
+Co-skewness measures how the return of an asset moves with the squared, and so the large, moves of the market in either direction. An asset with a negative co-skewness does worse when the market makes large moves and adds to the downside skewness of a market portfolio, so investors demand a higher return for holding it (Kraus and Litzenberger, 1976; Harvey and Siddique, 2000). A positive co-skewness works as a hedge against large market moves.
+
+The formulas for the standardized and the residual co-skewness are as follows:
 
 $$
 \text{Co Skewness} = \frac{\mathbb{E}\left[(r_{i} - \mu_{i}) \cdot (r_{m} - \mu_{m})^{2}\right]}{\sigma_{i} \cdot \sigma_{m}^{2}}
@@ -6608,9 +6685,7 @@ $$
 r_{i} = \alpha + \beta \cdot r_{m} + \epsilon_{i}
 $$
 
-The first line is the standardized co-skewness and the second the residual co-skewness of Harvey and Siddique (2000). Where $$r_{i}$$ is the asset return, $$r_{m}$$ the benchmark return and $$\epsilon_{i}$$ the residual of the regression in the last line. The residual version only looks at the part of the asset's return the market does not explain, so the market's own skewness does not enter through the beta. For the benchmark itself the standardized co-skewness is the benchmark's skewness.
-
-By default one value is reported per `period`, computed from the daily returns within that period on the dates both the asset and the benchmark have a return. The expectations are population moments (1 / n), so $$\sigma_{i}$$ and $$\sigma_{m}$$ use 1 / n as well and the measure does not depend on the scale of the returns.
+Where the first line is the standardized co-skewness and the second the residual co-skewness of Harvey and Siddique (2000), $$r_{i}$$ is the asset return, $$r_{m}$$ the benchmark return and $$\epsilon_{i}$$ the residual of the regression in the last line. The residual version only looks at the part of the asset's return the market does not explain, so the market's own skewness does not enter through the beta. For the benchmark itself the standardized co-skewness is the benchmark's skewness.
 
 **Also known as:** coskewness, systematic skewness, co-skewness beta.
 
@@ -6653,7 +6728,9 @@ pd.DataFrame: The co-skewness of each asset with the benchmark per period.
 - The returns are the total returns (Adj Close), as for `get_beta`; the risk free rate,
 nearly constant within a period, drops out with the means.
 - The daily period needs intraday data (initialise the Toolkit with an intraday period).
-- With growth, the method calculates the growth of the values using the specified `lag`.
+- By default one value is reported per `period`, computed from the daily returns within that period on
+the dates both the asset and the benchmark have a return. The expectations are population moments
+(1 / n), so $$\sigma_{i}$$ and $$\sigma_{m}$$ use 1 / n as well and the measure does not depend on the scale of the returns.
 
 **As an example:**
 
@@ -6683,9 +6760,11 @@ Which returns:
 ---
 
 ## get_cokurtosis
-Calculate the co-kurtosis of each asset with the benchmark: how the asset's return moves with the cubed moves of the market, i.e. how much it shares the market's extreme moves. An asset with a high co-kurtosis adds to the fat tails of a market portfolio, and Dittmar (2002) shows that investors who dislike kurtosis demand a higher return for holding it.
+Calculate the co-kurtosis of each asset with the benchmark: how the asset's return moves with the cubed moves of the market, i.e. how much it shares the market's extreme moves.
 
-The formulas are as follows:
+Co-kurtosis measures how the return of an asset moves with the cubed moves of the market, and so how much it shares the market's extreme moves. An asset with a high co-kurtosis adds to the fat tails of a market portfolio, and Dittmar (2002) shows that investors who dislike kurtosis demand a higher return for holding it.
+
+The formulas for the standardized and the residual co-kurtosis are as follows:
 
 $$
 \text{Co Kurtosis} = \frac{\mathbb{E}\left[(r_{i} - \mu_{i}) \cdot (r_{m} - \mu_{m})^{3}\right]}{\sigma_{i} \cdot \sigma_{m}^{3}}
@@ -6703,9 +6782,7 @@ $$
 r_{i} = \alpha + \beta \cdot r_{m} + \epsilon_{i}
 $$
 
-The first line is the standardized co-kurtosis and the second the residual co-kurtosis. Where $$r_{i}$$ is the asset return, $$r_{m}$$ the benchmark return and $$\epsilon_{i}$$ the residual of the regression in the last line, the residual form Harvey and Siddique (2000) use for co-skewness. For the benchmark itself the standardized co-kurtosis is the benchmark's non-excess kurtosis (3 for normal returns); for an asset with a correlation $$\rho$$ to normally distributed market returns it is $$3 \rho$$.
-
-By default one value is reported per `period`, computed from the daily returns within that period on the dates both the asset and the benchmark have a return. The expectations are population moments (1 / n), so $$\sigma_{i}$$ and $$\sigma_{m}$$ use 1 / n as well.
+Where the first line is the standardized co-kurtosis and the second the residual co-kurtosis, $$r_{i}$$ is the asset return, $$r_{m}$$ the benchmark return and $$\epsilon_{i}$$ the residual of the regression in the last line, the residual form Harvey and Siddique (2000) use for co-skewness. For the benchmark itself the standardized co-kurtosis is the benchmark's non-excess kurtosis (3 for normal returns); for an asset with a correlation $$\rho$$ to normally distributed market returns it is $$3 \rho$$.
 
 **Also known as:** cokurtosis, systematic kurtosis, co-kurtosis beta.
 
@@ -6748,7 +6825,9 @@ pd.DataFrame: The co-kurtosis of each asset with the benchmark per period.
 - The returns are the total returns (Adj Close), as for `get_beta`; the risk free rate,
 nearly constant within a period, drops out with the means.
 - The daily period needs intraday data (initialise the Toolkit with an intraday period).
-- With growth, the method calculates the growth of the values using the specified `lag`.
+- By default one value is reported per `period`, computed from the daily returns within that period on
+the dates both the asset and the benchmark have a return. The expectations are population moments
+(1 / n), so $$\sigma_{i}$$ and $$\sigma_{m}$$ use 1 / n as well.
 
 **As an example:**
 
@@ -6780,7 +6859,9 @@ Which returns:
 ## get_serenity_index
 Calculate the Serenity Index (Serenity Ratio) of an investment portfolio or asset, KeyQuant's excess return per unit of drawdown risk: the Ulcer Performance Index, penalized further when the worst drawdowns are deep compared to the volatility of the returns.
 
-The formula is as follows:
+The Serenity Index of KeyQuant (2017) measures the excess return per unit of drawdown risk. It starts from the Ulcer Performance Index, with Martin's Ulcer Index as the measure of drawdown risk, and penalizes it further through the Pitfall Indicator when the worst drawdowns are deep compared to the volatility of the returns.
+
+The formula for the Serenity Index is as follows:
 
 $$
 \text{Ulcer Index} = \sqrt{\operatorname{mean}\left(\text{Drawdown}_{t}^{2}\right)}
@@ -6794,9 +6875,9 @@ $$
 \text{Serenity Index} = \frac{\text{Period Return} - \text{Risk Free Rate}}{\text{Ulcer Index} \cdot \text{Pitfall Indicator}}
 $$
 
-Each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period. The Conditional Drawdown at Risk (CDaR) is the average of the worst `alpha` share of the daily drawdowns within the period and the Volatility the standard deviation of the daily returns within the period scaled to the period (times the square root of the trading days in it), so the Pitfall Indicator counts how many standard deviations the worst drawdowns reach. Two assets with the same Ulcer Performance Index get a lower Serenity Index when one of them has the deeper tail of drawdowns.
+Where each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period. The Conditional Drawdown at Risk (CDaR) is the average of the worst alpha share of the daily drawdowns within the period and the Volatility the standard deviation of the daily returns within the period scaled to the period (times the square root of the trading days in it), so the Pitfall Indicator counts how many standard deviations the worst drawdowns reach.
 
-For a rolling period, `period` instead sets the frequency of the returns themselves and the index is computed over a rolling window of `rolling` such returns: the excess return of the window, compounded and less the risk free rate compounded over the same periods, the Ulcer Index and Conditional Drawdown at Risk of the window (from a wealth of 1 at its start) and the Volatility of its returns scaled to the window with the square root of `rolling`.
+Two assets with the same Ulcer Performance Index get a lower Serenity Index when one of them has the deeper tail of drawdowns.
 
 **Also known as:** Serenity Ratio.
 
@@ -6847,7 +6928,12 @@ standard deviation, over the whole history. The Toolkit follows KeyQuant's defin
 Ulcer Index, historical Conditional Drawdown at Risk and volatility per period, so the values differ
 from quantstats; with quantstats' components the formula gives its value (to 1e-12).
 - A period without a drawdown leaves the index undefined (NaN).
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the index is
+computed over a rolling window of `rolling` such returns: the excess return of the window, compounded
+and less the risk free rate compounded over the same periods, the Ulcer Index and Conditional Drawdown
+at Risk of the window (from a wealth of 1 at its start) and the Volatility of its returns scaled to
+the window with the square root of `rolling`.
+- Related measures: get_ulcer_performance_index.
 
 **As an example:**
 
@@ -6878,15 +6964,17 @@ Which returns:
 ## get_risk_measure_ratio
 Calculate the mean excess return per unit of any risk measure of the risk module: the Sharpe ratio with a tail, deviation or drawdown measure in place of the standard deviation.
 
-The formula is as follows:
+A risk measure ratio generalizes the Sharpe ratio: it divides the mean excess return by a measure of risk other than the standard deviation, such as a tail, deviation or drawdown measure. Each measure captures a different kind of risk, so the ratio judges the return against the risk that matters most to an investor, such as the tail losses for one who fears crashes or the drawdowns for one who has to stay invested.
+
+The formula for the risk measure ratio is as follows:
 
 $$
 \text{Risk Measure Ratio} = \frac{\text{Mean}(\text{Daily Return} - \text{Daily Risk Free Rate})}{\text{Risk Measure}(\text{Daily Returns})}
 $$
 
-The risk measures are those of `toolkit.risk`, as a positive number:
+Where the risk measures are those of the risk module, each taken as a positive number:
 
-- Value at Risk: the historical Value at Risk, the `alpha` quantile of the returns.
+- Value at Risk: the historical Value at Risk, the alpha quantile of the returns.
 - Conditional Value at Risk: the historical Conditional Value at Risk (Expected Shortfall), the mean of the returns at or below it (the Conditional Sharpe or STARR ratio).
 - Entropic Value at Risk: the historical Entropic Value at Risk.
 - Entropic Risk Measure: the Entropic Risk Measure with a risk aversion of 1.
@@ -6896,12 +6984,10 @@ The risk measures are those of `toolkit.risk`, as a positive number:
 - Gini Mean Difference: the Gini Mean Difference.
 - Maximum Drawdown: the Maximum Drawdown (a Calmar ratio).
 - Average Drawdown: the Average Drawdown over every day.
-- Drawdown at Risk, Conditional Drawdown at Risk and Entropic Drawdown at Risk: the three drawdown measures at `alpha`.
+- Drawdown at Risk, Conditional Drawdown at Risk and Entropic Drawdown at Risk: the three drawdown measures at alpha.
 - Ulcer Index: the Ulcer Index, the root mean square drawdown.
 
-The ratio is computed from the daily returns within each period (e.g. each year), with the mean and the risk measure per day and not annualized, as skfolio's ratio measures are. Over the whole history the returns of `period` over the whole history give one ratio per ticker. The drawdowns compound the returns and start from a wealth of 1 at the start of each period.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns: the average excess return of the window over the risk measure of its returns.
+A higher ratio means more excess return per unit of the chosen risk. The ratio is per day and not annualized, as skfolio's ratio measures are, so compare it only with ratios of the same measure and frequency.
 
 **Also known as:** return over risk, risk-adjusted return ratio, generalized Sharpe ratio, conditional Sharpe ratio, VaR ratio, CVaR ratio, EVaR ratio, CDaR ratio, MAD ratio, Gini mean difference ratio.
 
@@ -6965,7 +7051,14 @@ so these differ slightly from skfolio on short samples.
 and `get_ulcer_performance_index` the period excess return by the drawdown measure; this ratio keeps the
 mean and the risk measure per day, so every risk measure is on the same scale.
 - A risk measure of 0 (e.g. no drawdown) leaves the ratio undefined (NaN).
-- With growth, the method calculates the growth of the ratio values using the specified `lag`.
+- The ratio is computed from the daily returns within each period (e.g. each year), with the mean and
+the risk measure per day and not annualized, as skfolio's ratio measures are. Over the whole history
+the returns of `period` over the whole history give one ratio per ticker. The drawdowns compound the
+returns and start from a wealth of 1 at the start of each period.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is
+computed over a rolling window of `rolling` such returns: the average excess return of the window over
+the risk measure of its returns.
+- The risk measures are those of `toolkit.risk`; alpha is set with `alpha`.
 
 **As an example:**
 
@@ -6997,7 +7090,9 @@ Which returns:
 ## get_probabilistic_momentum
 Calculate the Probabilistic Momentum of Varadi (2014): the confidence that an asset outperforms the benchmark, the probability under Student's t distribution that the mean of the differences between their returns is above 0.
 
-The formula is as follows:
+Probabilistic Momentum, introduced by Varadi (2014), is the confidence that an asset outperforms its benchmark. Ordinary momentum switches to whichever of two assets did better, even when the difference is noise; Probabilistic Momentum asks how likely it is that the mean of the differences between their returns is above 0, under Student's t distribution.
+
+The formula for Probabilistic Momentum is as follows:
 
 $$
 \text{Information Ratio} = \frac{\text{Mean}(\text{Asset Return} - \text{Benchmark Return})}{\text{Standard Deviation}(\text{Asset Return} - \text{Benchmark Return})}
@@ -7007,7 +7102,9 @@ $$
 \text{Probabilistic Momentum} = T(\text{Information Ratio x SQRT}(N), N - 1)
 $$
 
-Where N is the number of return differences and T the cumulative Student's t distribution with N - 1 degrees of freedom. It is computed from the daily returns within each period, or with `rolling` from the returns of `period` over every rolling window of that many periods (e.g. daily returns and a rolling window of 60 for Varadi's 60-day lookback). A value above 0.5 means the asset did better than the benchmark, and the more returns and the steadier the difference, the closer it gets to 1. Varadi switches between two assets only when the confidence passes a threshold such as 0.6, rather than on the sign of the return difference alone, which cuts the number of trades a momentum strategy makes on noise.
+Where N is the number of return differences and T the cumulative Student's t distribution with N - 1 degrees of freedom.
+
+A value above 0.5 means the asset did better than the benchmark, and the more returns and the steadier the difference, the closer it gets to 1. Varadi switches between two assets only when the confidence passes a threshold such as 0.6, rather than on the sign of the return difference alone, which cuts the number of trades a momentum strategy makes on noise.
 
 **Also known as:** probabilistic momentum, momentum confidence.
 
@@ -7052,7 +7149,9 @@ pd.DataFrame: The probability, between 0 and 1, per period (or date) and ticker.
 - It agrees with ffn's calc_prob_mom of the ticker against the benchmark over the same returns.
 - The returns are compared on the dates both the ticker and the benchmark have a return, as in
 `get_information_ratio`.
-- With growth, the method calculates the growth of the values using the specified `lag`.
+- It is computed from the daily returns within each period, or with `rolling` from the returns of
+`period` over every rolling window of that many periods (e.g. daily returns and a rolling window of 60
+for Varadi's 60-day lookback).
 
 **As an example:**
 
@@ -7084,17 +7183,15 @@ Which returns:
 ## get_maximum_daily_return
 Calculate MAX, the largest daily return of each ticker within each period (or the average of the few largest): how lottery-like a stock is, the characteristic of Bali, Cakici and Whitelaw (2011).
 
-Investors who like lottery-like payoffs overpay for stocks with extreme positive daily returns, so the stocks with the highest MAX in a month earned lower returns in the next month: about 1% a month less for the decile with the highest MAX than for the one with the lowest in the paper, a result that held after controlling for size, value, momentum, short-term reversal, liquidity and idiosyncratic volatility.
+MAX, the maximum daily return of Bali, Cakici and Whitelaw (2011), measures how lottery-like a stock is: the largest daily return it had within a period, or the average of its few largest. Investors who like lottery-like payoffs overpay for stocks with extreme positive daily returns, so the stocks with the highest MAX in a month earned lower returns in the next month: about 1% a month less for the decile with the highest MAX than for the one with the lowest in the paper, a result that held after controlling for size, value, momentum, short-term reversal, liquidity and idiosyncratic volatility.
 
-The formula is as follows:
+The formula for MAX is as follows:
 
 $$
 \text{MAX}(\texttt{top}) = \frac{\sum_{k=1}^{\texttt{top}} R_{k}}{\texttt{top}}
 $$
 
-Where $$R_{k}$$ is the k-th largest daily return within the period.
-
-With the default top of 1 it is the largest daily return of the period; the paper also uses the average of the five largest daily returns of the month as a robustness check.
+Where $$R_{k}$$ is the k-th largest daily return within the period and top the number of largest returns averaged. With a top of 1, the default, it is the largest daily return of the period; the paper also uses the average of the five largest daily returns of the month as a robustness check.
 
 **Also known as:** MAX, MAX effect, lottery demand, maximum daily return, extreme returns.
 
@@ -7166,9 +7263,9 @@ Which returns:
 ## get_52_week_high_ratio
 Calculate the 52-Week High Ratio of each ticker: its price as a fraction of its highest price of the last year, how close it trades to the anchor investors compare it with, the momentum signal of George and Hwang (2004).
 
-Investors anchor on the 52-week high: near it they are reluctant to bid the price higher on good news, and far below it they are slow to let it fall further on bad news, so the news is absorbed slowly. In the paper stocks close to their 52-week high kept outperforming those far from it over the next 6 to 12 months, the returns did not reverse in the long run, and the ratio explained a large part of the profits of ordinary price momentum.
+The 52-Week High Ratio is the price of a stock as a fraction of its highest price of the last year, the momentum signal of George and Hwang (2004). Investors anchor on the 52-week high: near it they are reluctant to bid the price higher on good news, and far below it they are slow to let it fall further on bad news, so the news is absorbed slowly. In the paper stocks close to their 52-week high kept outperforming those far from it over the next 6 to 12 months, the returns did not reverse in the long run, and the ratio explained a large part of the profits of ordinary price momentum.
 
-The formula is as follows:
+The formula for the 52-Week High Ratio is as follows:
 
 $$
 \text{High Ratio} = \frac{\text{Close}_{t}}{\text{Max}(\text{Close}, 252)}
@@ -7247,9 +7344,9 @@ Which returns:
 ## get_information_discreteness
 Calculate the Information Discreteness of each ticker: whether its momentum return of the last year came in many small daily moves (continuous information) or in a few large ones (discrete information), the "frog in the pan" measure of momentum quality of Da, Gurun and Warachka (2014).
 
-Investors pay less attention to a series of small changes than to a few dramatic ones, like the frog that does not notice the water heating slowly, so they underreact to information that arrives continuously. In the paper, among stocks with the same past return, momentum earned 5.94% over six months for those with continuous information and -2.07% for those with discrete information, and the profits of continuous information lasted longer.
+Information Discreteness, the "frog in the pan" measure of Da, Gurun and Warachka (2014), shows whether the momentum return of a stock came in many small daily moves (continuous information) or in a few large ones (discrete information). Investors pay less attention to a series of small changes than to a few dramatic ones, like the frog that does not notice the water heating slowly, so they underreact to information that arrives continuously. In the paper, among stocks with the same past return, momentum earned 5.94% over six months for those with continuous information and -2.07% for those with discrete information, and the profits of continuous information lasted longer.
 
-The formula is as follows:
+The formula for Information Discreteness is as follows:
 
 $$
 \text{PRET} = \prod_{i=1}^{W} (1 + \text{Return}_{i}) - 1
@@ -7333,9 +7430,11 @@ Which returns:
 ## get_time_series_momentum
 Calculate the Time Series Momentum position of each ticker: long when its excess return of the last year was positive and short when it was negative, scaled to a target volatility, the trend signal of Moskowitz, Ooi and Pedersen (2012).
 
+Time Series Momentum, the trend signal of Moskowitz, Ooi and Pedersen (2012), takes a long position in an asset when its excess return of the last year was positive and a short one when it was negative, scaled to a target volatility.
+
 Where cross-sectional momentum compares assets with each other, time series momentum compares an asset with its own past: in the paper the excess return of the last 12 months of each of 58 futures and forwards (equity indices, currencies, commodities and bonds) predicted its own return of the next month, and a portfolio of the positions did best in extreme up and down markets. Scaling each position by the asset's volatility gives every asset the same risk.
 
-The formula is as follows:
+The formula for Time Series Momentum is as follows:
 
 $$
 \text{Excess Return} = \prod_{i=1}^{252} (1 + \text{Return}_{i}) - \prod_{i=1}^{252} (1 + \text{Risk Free Return}_{i})
@@ -7432,9 +7531,11 @@ Which returns:
 ## get_residual_momentum
 Calculate the Residual Momentum of each ticker per month: the momentum of the part of its returns that the Fama and French three factors do not explain, standardized by its volatility, the momentum signal of Blitz, Huij and Martens (2011).
 
-Ordinary momentum buys the stocks that did well, which tilts it towards whatever factors did well, and it crashed when those factors reversed (as in 2009). Ranking on the residual returns of a factor model removes these exposures: in the paper residual momentum earned about the same return as ordinary momentum with about half the volatility, and its profits were stable over the business cycle.
+Residual Momentum, the momentum signal of Blitz, Huij and Martens (2011), is the momentum of the part of a stock's returns that the Fama and French three factors do not explain, standardized by its volatility.
 
-The formula is as follows:
+Ordinary momentum buys the stocks that did well, which tilts it towards whatever factors did well, and it suffers when those factors reverse. Ranking on the residual returns of a factor model removes these exposures: in the paper residual momentum earned about the same return as ordinary momentum with about half the volatility, and its profits were stable over the business cycle.
+
+The formula for Residual Momentum is as follows:
 
 $$
 \text{Excess Return}_{t} = \alpha + \beta_{1} \cdot \text{MKT}_{t} + \beta_{2} \cdot \text{SMB}_{t} + \beta_{3} \cdot \text{HML}_{t} + \epsilon_{t}
@@ -7523,9 +7624,11 @@ Which returns:
 ## get_liquidity_beta
 Calculate the Liquidity Beta of Pastor and Stambaugh (2003) per ticker and month: how much the ticker's return moves with shocks to the liquidity of the whole US stock market, beyond the market, size and value factors.
 
-Pastor and Stambaugh measure market liquidity as the average order flow reversal of stocks (how much of a day's volume-signed return reverses the next day) and take its unexpected changes as the liquidity factor. Stocks whose returns fall when liquidity dries up, as it did in 1987, 1998, 2008 and March 2020, are risky for investors who may need to sell then, and in the paper the stocks with the highest liquidity betas earned about 7.5% a year more than those with the lowest, after the market, size, value and momentum factors.
+The Liquidity Beta of Pastor and Stambaugh (2003) measures how much a stock's return moves with shocks to the liquidity of the whole US stock market, beyond the market, size and value factors.
 
-The formula is as follows:
+Pastor and Stambaugh measure market liquidity as the average order flow reversal of stocks (how much of a day's volume-signed return reverses the next day) and take its unexpected changes as the liquidity factor. Stocks whose returns fall when liquidity dries up, as it did in October 1987 and in 1998, are risky for investors who may need to sell then, and in the paper the stocks with the highest liquidity betas earned about 7.5% a year more than those with the lowest, after the market, size, value and momentum factors.
+
+The formula for the Liquidity Beta is as follows:
 
 $$
 \text{Excess Return}_{t} = \beta_{0} + \beta_{L} \cdot L_{t} + \beta_{M} \cdot \text{MKT}_{t} + \beta_{S} \cdot \text{SMB}_{t} + \beta_{H} \cdot \text{HML}_{t} + \epsilon_{t}
@@ -7615,9 +7718,11 @@ Which returns:
 ## get_intermediary_beta
 Calculate the Intermediary (Broker-Dealer Leverage) Beta of Adrian, Etula and Muir (2014) per ticker and quarter: how much the ticker's return moves with the leverage of US securities broker-dealers, the risk appetite of the intermediaries that set asset prices.
 
+The Intermediary Beta of Adrian, Etula and Muir (2014) measures how much an asset's return moves with the leverage of US securities broker-dealers, the risk appetite of the intermediaries that set asset prices.
+
 Broker-dealers expand their balance sheets when funding is easy and are forced to deleverage when it tightens, when their marginal value of wealth is high. Assets that fall in the quarters in which broker-dealers deleverage (a high beta) are therefore risky and should earn a premium: in the paper a single factor, the leverage factor, prices the size, book-to-market, momentum and bond portfolios with a positive price of risk and small pricing errors.
 
-The formula is as follows:
+The formula for the Intermediary Beta is as follows:
 
 $$
 \text{Leverage}_{t} = \frac{\text{Total Financial Assets}_{t}}{\text{Total Financial Assets}_{t} - \text{Total Liabilities}_{t}}
@@ -7635,9 +7740,7 @@ $$
 \text{Intermediary Beta} = \beta_{\text{Lev}}
 $$
 
-Where Delta Log $$\text{Leverage}_{t}$$ is the log change of the leverage and the mean runs over the quarters $$s \leq t$$ in the same quarter of the year.
-
-Where the total financial assets and liabilities are those of security brokers and dealers in the Financial Accounts of the United States (Z.1) of the Federal Reserve, the log changes are seasonally adjusted with quarterly dummies estimated on the data up to each quarter (in real time, as in the paper) from 1968, and the regression is ordinary least squares on the quarterly excess returns of the 40 quarters up to and including the quarter shown, with at least 20 of them.
+Where Delta Log $$\text{Leverage}_{t}$$ is the log change of the leverage and the mean runs over the quarters $$s \leq t$$ in the same quarter of the year. The total financial assets and liabilities are those of security brokers and dealers in the Financial Accounts of the United States (Z.1) of the Federal Reserve, the log changes are seasonally adjusted with quarterly dummies estimated on the data up to each quarter (in real time, as in the paper) from 1968, and the regression is ordinary least squares on the quarterly excess returns of the 40 quarters up to and including the quarter shown, with at least 20 of them.
 
 **Also known as:** broker-dealer leverage beta, leverage factor beta, AEM beta, BetaBDLeverage, intermediary leverage beta.
 
@@ -7715,7 +7818,7 @@ Which returns:
 ## get_momentum
 Calculate the price momentum and reversal signals of the asset pricing literature: each ticker's return over a window of past months, or its average return in the same calendar month of earlier years.
 
-Past returns predict future returns across stocks in a pattern that depends on the horizon. Stocks that rose most over the past year kept outperforming over the next months (momentum), while the winners of the last month and of the years before the last one tended to underperform (reversal), and a stock's return in a calendar month tends to repeat in that month of later years (seasonality). These patterns are among the most studied anomalies of the asset pricing literature, as the Capital Asset Pricing Model does not explain them. Each signal is a stock's return over a window of past months, counted back from month t, the month the signal predicts. They are cross-sectional signals: they rank stocks against each other in the same month, so compare the tickers with each other rather than a ticker with its own past, and read a signal as a tilt in expected returns, not a forecast for one stock.
+The momentum, reversal and seasonality signals are past returns that predict future returns across stocks, in a pattern that depends on the horizon. Stocks that rose most over the past year kept outperforming over the next months (momentum), while the winners of the last month and of the years before the last one tended to underperform (reversal), and a stock's return in a calendar month tends to repeat in that month of later years (seasonality). These patterns are anomalies of the asset pricing literature, as the Capital Asset Pricing Model does not explain them. Each signal is a stock's return over a window of past months, counted back from month t, the month the signal predicts. They are cross-sectional signals: they rank stocks against each other in the same month, so they compare the tickers with each other rather than a ticker with its own past, and a signal is a tilt in expected returns, not a forecast for one stock.
 
 The Twelve-Minus-One Momentum is the return over the past twelve months leaving out the most recent one, the momentum signal of Jegadeesh and Titman (1993) and of the momentum factor of Carhart (1997). The last month is left out because returns over a single month tend to reverse, which would work against the momentum of the year.
 
@@ -7891,7 +7994,9 @@ Which returns:
 ## get_trailing_returns
 Calculate the trailing returns of every ticker up to its last close: month to date, the last 3 and 6 months, year to date, the last year, the last 3, 5 and 10 years (annualized) and since the start of the data (annualized), the table of returns fund factsheets show.
 
-The formula is as follows:
+Trailing returns are the returns of an investment over windows that end at its latest close: month to date, the last 3 and 6 months, year to date, the last year, the last 3, 5 and 10 years and since the start of the data. They are the table of returns fund factsheets show, and tell at a glance how an investment did over short and long horizons. The returns of 3 years and longer are annualized, so they compare with each other as a rate per year.
+
+The formula for the trailing returns is as follows:
 
 $$
 \text{Trailing Return} = \frac{\text{Last Close}}{\text{Start Close}} - 1
@@ -7901,7 +8006,7 @@ $$
 \text{Annualized Trailing Return} = (1 + \text{Trailing Return})^{\frac{365.25}{\text{Calendar Days}}} - 1
 $$
 
-Where the Calendar Days are the days in the window. The close at the start of a window (Start Close) is the last close on or before the date the window lies before the last close (e.g. 3 months earlier). When the last close falls on the last business day of its month, the windows run from month end to month end (a history up to 30 June has its 3 month return from the close of 31 March). Month to date and year to date start from the last close of the previous month and year. The returns of 3 years and longer are annualized over the calendar days of the window, and the return since inception is the Compound Annual Growth Rate over the date range (see `get_compound_growth_rate`). The returns use the dividend-adjusted close, so they are total returns.
+Where the Calendar Days are the days in the window and the Start Close is the close at the start of the window. The return since inception is the Compound Annual Growth Rate over the date range. The returns use the dividend-adjusted close, so they are total returns.
 
 **Also known as:** trailing performance, period returns, MTD, YTD, 1Y, 3Y, 5Y, 10Y returns.
 
@@ -7933,6 +8038,13 @@ ten years back for the 10 year return.
 six_month, ytd and one_year. ffn starts its 3, 5 and 10 year returns from the first close on or after
 the start of the window and does not use the month end rule for them; the Toolkit starts every window
 the same way, so these can differ by a day of returns.
+- The close at the start of a window (Start Close) is the last close on or before the date the window
+lies before the last close (e.g. 3 months earlier). When the last close falls on the last business day
+of its month, the windows run from month end to month end (a history up to 30 June has its 3 month
+return from the close of 31 March). Month to date and year to date start from the last close of the
+previous month and year. The returns of 3 years and longer are annualized over the calendar days of the
+window.
+- Related measures: get_compound_growth_rate, get_calendar_returns.
 
 **As an example:**
 
@@ -7968,7 +8080,9 @@ Which returns:
 ## get_calendar_returns
 Calculate the calendar returns of every ticker: the return of every month with the years as the rows and the months as the columns, and the return of the whole year, the monthly returns table of fund factsheets.
 
-The formula is as follows:
+Calendar returns are the returns of an investment per calendar month and per calendar year, laid out as the monthly returns table of fund factsheets: the years as the rows, the months as the columns and the return of the whole year next to them. The table shows the seasonality and the streaks of a return history, and how a year's return was built up month by month.
+
+The formula for the calendar returns is as follows:
 
 $$
 \text{Month Return} = \prod_{i=1}^{N} (1 + \text{Daily Return}_{i}) - 1
@@ -8007,6 +8121,7 @@ followed by Year.
 - quantstats fills a month without returns with 0 and ffn's return table does too; the Toolkit leaves
 it NaN. The months and years otherwise agree with quantstats' monthly_returns (compounded) and the Year
 column equals its EOY, and the monthly and yearly `get_returns`.
+- Related measures: get_trailing_returns, get_returns.
 
 **As an example:**
 
@@ -8046,12 +8161,12 @@ Which returns:
 ## get_bootstrap_statistics
 Calculate how much the performance statistics of the history could have differed by chance: the distribution of the cumulative and annualized return, the volatility, the Sharpe ratio and the maximum drawdown over simulated histories drawn from the daily returns (a bootstrap).
 
-Every simulation draws a history of as many daily returns as the date range holds:
+A bootstrap simulates the other histories that could have happened, drawn from the daily returns of the one that did, to show how much the performance statistics of the history could have differed by chance. Every simulation draws a history of as many daily returns as the date range holds, in one of two ways:
 
 - Resampling draws the returns with replacement (Efron's bootstrap), so a day can appear several times or not at all and every statistic varies across resamples, as pyfolio does.
 - Shuffling puts the same returns in a random order (a permutation), as quantstats' Monte Carlo does: the cumulative return, the volatility and the Sharpe ratio stay those of the history and only the path, so the maximum drawdown, varies. It shows how much of a drawdown was the order of the returns rather than their size.
 
-The formula is as follows, for every simulation:
+The formula for the statistics of every simulation is as follows:
 
 $$
 \text{Cumulative Return} = \prod_{t=1}^{N} (1 + \text{Return}_{t}) - 1
@@ -8152,7 +8267,9 @@ Which returns:
 ## get_forecast_cone
 Calculate a forecast cone of the growth of 1 over the coming trading days, bootstrapped from the daily returns: the mean path and the bounds a number of standard deviations above and below it, against which the performance after the date range can be judged.
 
-Every simulation draws `horizon` daily returns with replacement from the returns in the date range and compounds them into a path of wealth that starts at 1. The formula is as follows:
+A forecast cone shows the range in which the growth of 1 may move over the coming trading days if the future resembles the past. It is bootstrapped from the daily returns: every simulation draws a number of daily returns with replacement from the returns in the date range and compounds them into a path of wealth that starts at 1.
+
+The formula for the forecast cone is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Simulated Return}_{s})
@@ -8210,6 +8327,7 @@ the bounds being Lower 2, Lower 1.5, Lower 1, Mean, Upper 1, Upper 1.5 and Upper
 deviation over the simulations, which pyfolio takes with n and the Toolkit with n - 1 in the denominator.
 - Every ticker draws from its own daily returns with the same seed, so a ticker's result does not
 depend on the other tickers in the Toolkit.
+- The number of daily returns of every simulation is set with `horizon`.
 
 **As an example:**
 
@@ -8241,7 +8359,11 @@ Which returns:
 ## get_probability_of_backtest_overfitting
 Calculate the Probability of Backtest Overfitting (PBO) of picking the ticker with the best Sharpe ratio: how often the ticker that looks best on one half of the history ends up in the bottom half of the tickers on the other half, with the Combinatorially Symmetric Cross-Validation (CSCV) of Bailey, Borwein, López de Prado and Zhu (2017).
 
-The tickers are the candidate strategies, for instance funds to choose from or the variants of a strategy (such as the Portfolio of every weighting). The daily returns in the date range are split into `blocks` blocks of equal length and for every way c to pick half of the blocks as the in-sample history, with the other half out of sample, the ticker with the highest in-sample Sharpe ratio (mean / standard deviation of the daily returns) is selected. The formula is as follows:
+The Probability of Backtest Overfitting (PBO) of Bailey, Borwein, López de Prado and Zhu (2017) estimates how likely it is that the best strategy of a backtest only looked best by chance. It measures how often the candidate that looks best on one part of the history ends up in the bottom half of the candidates on the rest, with Combinatorially Symmetric Cross-Validation (CSCV).
+
+The tickers are the candidate strategies, for instance funds to choose from or the variants of a strategy (such as the Portfolio of every weighting). The daily returns in the date range are split into blocks of equal length and for every way c to pick half of the blocks as the in-sample history, with the other half out of sample, the ticker with the highest in-sample Sharpe ratio (mean / standard deviation of the daily returns) is selected.
+
+The formula for the Probability of Backtest Overfitting is as follows:
 
 $$
 \omega_{c} = \frac{\text{Rank}_{c}}{N + 1}
@@ -8265,7 +8387,7 @@ $$
 
 Where $$\text{Rank}_{c}$$ is the rank of the selected ticker's out-of-sample Sharpe ratio among the N tickers and C the number of combinations.
 
-A PBO close to 0 means the ticker that looked best kept doing well out of sample; around 0.5 or above, selecting on the past Sharpe ratio adds nothing and the best backtest is likely overfit. The table also gives the Average Out-of-Sample Rank (the mean $$\omega$$, 0.5 for a random choice), the Probability of Loss (the share of combinations in which the selected ticker has a negative out-of-sample Sharpe ratio), the Performance Degradation (the slope of the regression of the selected ticker's out-of-sample Sharpe ratio on its in-sample Sharpe ratio, negative when a high in-sample Sharpe ratio is followed by a low one) and the number of Combinations, C(blocks, blocks / 2).
+A PBO close to 0 means the ticker that looked best kept doing well out of sample; around 0.5 or above, selecting on the past Sharpe ratio adds nothing and the best backtest is likely overfit.
 
 **Also known as:** PBO, CSCV, combinatorially symmetric cross-validation.
 
@@ -8300,6 +8422,12 @@ calc_prob_backtest_overfitting with the same number of blocks. The daily returns
 `blocks` are left out from the end, as in ffn.
 - The Sharpe ratios skip missing returns, so a ticker that trades on other days than the rest (such as
 a cryptocurrency next to stocks) is measured on its own days within each block.
+- The number of blocks is set with `blocks`.
+- The table also gives the Average Out-of-Sample Rank (the mean $$\omega$$, 0.5 for a random choice), the
+Probability of Loss (the share of combinations in which the selected ticker has a negative
+out-of-sample Sharpe ratio), the Performance Degradation (the slope of the regression of the selected
+ticker's out-of-sample Sharpe ratio on its in-sample Sharpe ratio, negative when a high in-sample Sharpe
+ratio is followed by a low one) and the number of Combinations, C(blocks, blocks / 2).
 
 **As an example:**
 
@@ -8331,7 +8459,9 @@ Which returns:
 ## get_smoothing_index
 Calculate the Smoothing Index of Getmansky, Lo and Makarov (2004), how much the returns look smoothed: the reported return of an illiquid asset (a hedge fund, private equity, real estate or a stale-priced bond fund) carries part of the returns of earlier periods, as if it were a weighted average of the true returns.
 
-The formula is as follows:
+The Smoothing Index of Getmansky, Lo and Makarov (2004) measures how smoothed the returns of an asset look. The reported return of an illiquid asset (a hedge fund, private equity, real estate or a stale-priced bond fund) carries part of the returns of earlier periods, as if it were a weighted average of the true returns.
+
+The formula for the Smoothing Index is as follows:
 
 $$
 \text{Observed Return}_{t} = \theta_{0} \cdot \text{True Return}_{t} + \theta_{1} \cdot \text{True Return}_{t-1} + \theta_{2} \cdot \text{True Return}_{t-2}
@@ -8345,7 +8475,9 @@ $$
 \text{Smoothing Index} = \theta_{0}^{2} + \theta_{1}^{2} + \theta_{2}^{2}
 $$
 
-The weights theta are those of a moving average model (MA(2) by default) fitted by exact maximum likelihood to the de-meaned returns of `period` over the date range, normalized to add up to 1. The Smoothing Index is the $$\xi$$ of Getmansky, Lo and Makarov. A Smoothing Index of $$1 (\theta_{0} = 1)$$ means the returns show no smoothing; the lower it is, the more of each return is carried over from earlier periods, down to 1 / 3 when the three periods weigh the same. Smoothed returns understate the volatility and the correlation with the market and so overstate the Sharpe ratio.
+Where the weights theta are those of a moving average model fitted by exact maximum likelihood to the de-meaned returns over the date range, normalized to add up to 1. The Smoothing Index is the $$\xi$$ of Getmansky, Lo and Makarov.
+
+A Smoothing Index of $$1 (\theta_{0} = 1)$$ means the returns show no smoothing; the lower it is, the more of each return is carried over from earlier periods, down to 1 / 3 when the three periods weigh the same. Smoothed returns understate the volatility and the correlation with the market and so overstate the Sharpe ratio.
 
 **Also known as:** Getmansky-Lo-Makarov smoothing index, return smoothing, serial correlation of returns.
 
@@ -8382,6 +8514,8 @@ likelihood estimate equals that of statsmodels' ARIMA to 3e-8 and PerformanceAna
 examples to 6e-5, the tolerance of R's optimizer.
 - Liquid stocks have a Smoothing Index close to 1. `get_returns` with unsmoothing removes first order
 smoothing from the returns (Geltner).
+- The moving average model is an MA(2) by default, fitted to the returns of `period`.
+- Related measures: get_returns (unsmoothed returns).
 
 **As an example:**
 
@@ -8410,9 +8544,11 @@ Which returns:
 ---
 
 ## get_variability_weighted_return
-Calculate the Variability-Weighted Return (VWR) of an investment portfolio or asset: the annualized return reduced by how far the value strays from a steady exponential path with the same overall growth. Two assets with the same return score alike only when they got there alike; the one that swung more keeps less of its return, and none of it once the standard deviation of its deviations from the steady path reaches `maximum_deviation`. Unlike the Sharpe ratio it stays a return, and it judges the path of the value rather than the spread of the single returns.
+Calculate the Variability-Weighted Return (VWR) of an investment portfolio or asset: the annualized return reduced by how far the value strays from a steady exponential path with the same overall growth.
 
-The formula is as follows:
+The Variability-Weighted Return (VWR) is the annualized return reduced by how far the value strays from a steady exponential path with the same overall growth. Two assets with the same return score alike only when they got there alike; the one that swung more keeps less of its return, and none of it once the standard deviation of its deviations from the steady path reaches a maximum deviation. Unlike the Sharpe ratio it stays a return, and it judges the path of the value rather than the spread of the single returns.
+
+The formula for the Variability-Weighted Return is as follows:
 
 $$
 \bar{r} = \operatorname{mean}\left(\ln\left(1 + \text{Return}\right)\right)
@@ -8431,8 +8567,6 @@ $$
 $$
 
 Where bar(r) is the average log return, V the growth of $$1 (V_{0} = 1)$$, i runs from 1 to N, P is the number of returns in a year (252 daily returns, 365 for a ticker that trades on weekends such as a cryptocurrency, or 52, 12, 4 or 1 for weekly, monthly, quarterly or yearly returns), N the number of returns and Std the sample standard deviation (with n - 1 in the denominator). The Annualized Return compounds continuously from the average log return, which equals the compounded annual growth over the returns.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the return is computed over a rolling window of `rolling` such returns, annualized with the number of such returns in a year.
 
 **Also known as:** Variability-Weighted Return, VWR, log return Sharpe alternative.
 
@@ -8479,14 +8613,17 @@ one value per ticker.
 
 **Notes:**
 
-- backtrader documents $$\tau = 2$$ and a maximum deviation of 0.20 (as the crystalbull.com article), but its
-parameters set $$\tau = 0.20$$ and sdev_max = 2.0, which makes the penalty (s / 2)^0.2 and leaves far less of
+- backtrader documents a tau of 2 and a maximum deviation of 0.20 (as the crystalbull.com article), but its
+parameters set tau to 0.20 and sdev_max to 2.0, which makes the penalty (s / 2)^0.2 and leaves far less of
 the return than the documented definition. The defaults here are the documented ones; a tau of 0.2
 and a maximum deviation of 2.0 give backtrader's default output, which backtrader reports in percent.
 - With a maximum deviation that the deviations exceed, the VWR changes sign: a gain turns into a
 negative value, so compare it only between assets of similar variability or raise `maximum_deviation`.
 - The Portfolio of a Portfolio's Toolkit is measured on its own daily return series, as a weighted
 average of the holdings' VWR is not the VWR of the portfolio.
+- For a rolling period, `period` instead sets the frequency of the returns themselves and the return is
+computed over a rolling window of `rolling` such returns, annualized with the number of such returns
+in a year.
 
 **As an example:**
 
@@ -8516,9 +8653,11 @@ Which returns:
 ---
 
 ## get_return_concentration
-Calculate the concentration of the returns of an investment portfolio or asset, as López de Prado measures a strategy's bets: how much of the gains come from a few returns, how much of the losses do, and how much the returns cluster in a few months. Each is a normalized Herfindahl-Hirschman Index between 0, where every return contributes the same, and 1, where one return holds everything. A strategy whose gains rest on a handful of days is more fragile than one that earns them steadily, even with the same total.
+Calculate the concentration of the returns of an investment portfolio or asset, as López de Prado measures a strategy's bets: how much of the gains come from a few returns, how much of the losses do, and how much the returns cluster in a few months.
 
-The formula is as follows:
+Return concentration, as López de Prado measures a strategy's bets, shows how much of the gains come from a few returns, how much of the losses do, and how much the returns cluster in a few months. Each is a normalized Herfindahl-Hirschman Index between 0, where every return contributes the same, and 1, where one return holds everything. A strategy whose gains rest on a handful of days is more fragile than one that earns them steadily, even with the same total.
+
+The formula for the return concentration is as follows:
 
 $$
 h = \frac{\sum_{j=1}^{N} w_{j}^{2} - \frac{1}{N}}{1 - \frac{1}{N}}
@@ -8595,9 +8734,11 @@ Which returns:
 ---
 
 ## get_strategy_risk
-Calculate the strategy risk of López de Prado for an investment portfolio or asset: its returns read as bets that either win the average gain or lose the average loss, the Sharpe ratio such a strategy has, the precision (share of winning bets) and the number of bets a year it needs to reach a target Sharpe ratio, and the probability that its true precision falls short of the one needed, the probability of failure. Unlike the volatility, which measures the risk of the asset, this measures the risk that the strategy does not deliver its target: a small drop of the precision can take a strategy with a high target from success to failure.
+Calculate the strategy risk of López de Prado for an investment portfolio or asset: its returns read as bets that either win the average gain or lose the average loss, the Sharpe ratio such a strategy has, the precision (share of winning bets) and the number of bets a year it needs to reach a target Sharpe ratio, and the probability that its true precision falls short of the one needed, the probability of failure.
 
-The formula is as follows:
+Strategy risk, as López de Prado (2018) defines it, is the risk that a strategy does not deliver its target Sharpe ratio. It reads the returns as bets that either win the average gain or lose the average loss, and asks which precision (share of winning bets) and how many bets a year the strategy needs to reach the target, and how likely it is that its true precision falls short of the one needed, the probability of failure. Unlike the volatility, which measures the risk of the asset, it measures the risk that the strategy does not deliver its target: a small drop of the precision can take a strategy with a high target from success to failure.
+
+The formula for the strategy risk is as follows:
 
 $$
 p = \frac{N_{\text{Pos}}}{N}
@@ -8639,7 +8780,7 @@ $$
 \text{Probability of Failure} = \Phi\left(\frac{p_{\text{star}} - p}{\sqrt{\frac{p \cdot (1 - p)}{N}}}\right)
 $$
 
-Where p is the precision, $$N_{\text{Pos}}$$ the number of returns above 0, $$\pi_{\text{plus}}$$ the Average Gain (of the returns above 0), pi_minus the Average Loss (of the returns of 0 or below), $$p_{\text{star}}$$ the Implied Precision, $$n_{\text{star}}$$ the Implied Frequency, n the number of bets a year (252 daily returns, 365 for a ticker that trades on weekends such as a cryptocurrency, or 52, 12, 4 or 1 for weekly, monthly, quarterly or yearly returns), theta the target Sharpe ratio, N the number of returns and Phi the standard normal distribution function. The Implied Precision is the precision that reaches theta at the measured gains, losses and frequency, the Implied Frequency the number of bets a year that reaches theta at the measured precision, gains and losses.
+Where p is the precision, $$N_{\text{Pos}}$$ the number of returns above 0, $$\pi_{\text{plus}}$$ the Average Gain (of the returns above 0), $$\pi_{\text{minus}}$$ the Average Loss (of the returns of 0 or below), $$p_{\text{star}}$$ the Implied Precision, $$n_{\text{star}}$$ the Implied Frequency, n the number of bets a year (252 daily returns, 365 for a ticker that trades on weekends such as a cryptocurrency, or 52, 12, 4 or 1 for weekly, monthly, quarterly or yearly returns), theta the target Sharpe ratio, N the number of returns and Phi the standard normal distribution function. The Implied Precision is the precision that reaches theta at the measured gains, losses and frequency, the Implied Frequency the number of bets a year that reaches theta at the measured precision, gains and losses.
 
 **Also known as:** implied precision, implied betting frequency, binomial Sharpe ratio, probability of strategy failure.
 

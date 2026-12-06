@@ -31,16 +31,15 @@ pip install financetoolkit -U
 ## get_consumer_confidence_index
 Get the Consumer Confidence Index of a variety of countries: how optimistic households are about the economy and their own finances, and so how willing they are to spend.
 
-This consumer confidence indicator provides an indication of future developments of households consumption and saving, based upon answers regarding their expected financial situation, their sentiment about the general economic situation, unemployment and capability of savings.
+The Consumer Confidence Index measures how optimistic households are about the economy and their own finances. The OECD builds it from surveys that ask households about their expected financial situation, their sentiment about the general economic situation, unemployment and their capability of saving. It gives an indication of where household consumption and saving are heading.
 
-An indicator above 100 signals a boost in the consumers’ confidence towards the future economic situation, as a consequence of which they are less prone to save, and more inclined to spend money on major purchases in the next 12 months. Values below 100 indicate a pessimistic attitude towards future developments in the economy, possibly resulting in a tendency to save more and consume less.
-
-**See definition:** [https://data.oecd.org/leadind/consumer-confidence-index-cci.htm](https://data.oecd.org/leadind/consumer-confidence-index-cci.htm){:target="_blank"}
+A value above 100 signals a boost in consumers' confidence in the future economic situation: they are less prone to save and more inclined to spend money on major purchases in the next 12 months. A value below 100 points to a pessimistic attitude towards future developments in the economy, which may lead households to save more and consume less.
 
 **Also known as:** consumer sentiment, spending outlook.
 
 **References:**
 
+- paper | [OECD, Consumer confidence index (CCI)](https://www.oecd.org/en/data/indicators/consumer-confidence-index-cci.html){:target="_blank"}
 - source | OECD, [Consumer confidence indicator](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_CLI, CCICP)
 
 **Args:**
@@ -98,16 +97,15 @@ Which returns:
 ## get_business_confidence_index
 Get the Business Confidence Index of a variety of countries: how optimistic manufacturers are about production, orders and stocks, an early sign of turning points in output.
 
-This business confidence indicator provides information on future developments, based upon opinion surveys on developments in production, orders and stocks of finished goods in the industry sector. It can be used to monitor output growth and to anticipate turning points in economic activity.
+The Business Confidence Index measures how optimistic manufacturers are about the months ahead. The OECD builds it from opinion surveys on developments in production, orders and stocks of finished goods in the industry sector. It is used to monitor output growth and to anticipate turning points in economic activity.
 
-Numbers above 100 suggest an increased confidence in near future business performance, and numbers below 100 indicate pessimism towards future performance.
-
-**See definition:** [https://data.oecd.org/leadind/business-confidence-index-bci.htm](https://data.oecd.org/leadind/business-confidence-index-bci.htm){:target="_blank"}
+A value above 100 suggests increased confidence in near future business performance, and a value below 100 pessimism towards future performance.
 
 **Also known as:** BCI, business sentiment.
 
 **References:**
 
+- paper | [OECD, Business confidence index (BCI)](https://www.oecd.org/en/data/indicators/business-confidence-index-bci.html){:target="_blank"}
 - source | OECD, [Business confidence indicator](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_CLI, BCICP)
 
 **Args:**
@@ -165,18 +163,17 @@ Which returns:
 ## get_composite_leading_indicator
 Get the Composite Leading Indicator (CLI) of a variety of countries: early signals of turning points in the business cycle, with values above 100 pointing to growth above the long-term trend.
 
-The composite leading indicator (CLI) is designed to provide early signals of turning points in business cycles showing fluctuation of the economic activity around its long term potential level. CLIs show short-term economic movements in qualitative rather than quantitative terms.
+The Composite Leading Indicator (CLI) is designed to give early signals of turning points in the business cycle, the fluctuation of economic activity around its long-term potential level. It shows short-term economic movements in qualitative rather than quantitative terms.
 
-The series returned is the OECD-harmonised, amplitude-adjusted index at monthly frequency, oscillating around a long-run average of 100: readings above 100 point to above-trend activity ahead and readings below 100 to below-trend activity. Coverage is narrower than the confidence indices -- around 22 countries and aggregates.
+The OECD publishes it as a harmonised, amplitude-adjusted index at monthly frequency, oscillating around a long-run average of 100, for around 22 countries and aggregates, fewer than the confidence indices. A reading above 100 points to above-trend activity ahead and a reading below 100 to below-trend activity.
 
 The CLI is read for its direction and turning points rather than its level: a reading below 100 that is still rising signals a recovery ahead, one above 100 that is falling a slowdown. The latest months are estimated from incomplete data and are revised, sometimes enough to change the signal, so a turning point is usually only confirmed after several months. It is used alongside business confidence and PMIs to anticipate changes in GDP growth by about six to nine months.
-
-**See definition:** [https://data.oecd.org/leadind/composite-leading-indicator-cli.htm](https://data.oecd.org/leadind/composite-leading-indicator-cli.htm){:target="_blank"}
 
 **Also known as:** CLI, leading economic indicator.
 
 **References:**
 
+- paper | [OECD, Composite leading indicator (CLI)](https://www.oecd.org/en/data/indicators/composite-leading-indicator-cli.html){:target="_blank"}
 - source | OECD, [Composite leading indicator](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_CLI, LI)
 
 **Args:**
@@ -234,20 +231,15 @@ Which returns:
 ## get_share_prices
 Get the share price index of a variety of countries: how the prices of the shares traded on each country's stock exchanges move over time.
 
-Share price indices are calculated from the prices of common shares of companies traded on national or foreign stock exchanges. They are usually determined by the stock exchange, using the closing daily values for the monthly data, and normally expressed as simple arithmetic averages of the daily data.
+A share price index measures how the prices of the shares traded on a country's stock exchanges move over time. It is calculated from the prices of the common shares of companies traded on national or foreign stock exchanges. The stock exchange usually determines it, from the closing daily values, and the monthly value is normally a simple arithmetic average of the daily data. Occasionally agencies such as central banks compile share indices.
 
-A share price index measures how the value of the stocks in the index is changing, a share return index tells the investor what their “return” is, meaning how much money they would make as a result of investing in that basket of shares.
-
-A price index measures changes in the market capitalisation of the basket of shares in the index whereas a return index adds on to the price index the value of dividend payments, assuming they are re-invested in the same stocks. Occasionally agencies such as central banks will compile share indices.
-
-This is an index based on 2015 = 100.
-
-**See definition:** [https://data.oecd.org/price/share-prices.htm](https://data.oecd.org/price/share-prices.htm){:target="_blank"}
+A price index measures the change in the market capitalisation of the basket of shares in the index. A return index adds the value of dividend payments, assuming they are reinvested in the same stocks, and so tells investors how much money they would make by investing in that basket. This is a price index, based on 2015 = 100, from the OECD.
 
 **Also known as:** stock market index, equity index, market performance.
 
 **References:**
 
+- paper | [OECD, Share prices](https://www.oecd.org/en/data/indicators/share-prices.html){:target="_blank"}
 - source | OECD, [Share prices](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, SHARE)
 
 **Args:**
@@ -314,24 +306,23 @@ Which returns:
 ## get_retail_sales
 Get the advance retail sales (retail and food services) of the United States from the Census Bureau: what consumers spend in shops and restaurants each month.
 
-Retail Sales measures nominal spending at retail and food-service establishments. Since Personal Consumption Expenditures make up roughly two-thirds to three-quarters of US GDP, this monthly, high-frequency series is a core input to real-time (nowcast) GDP estimates such as the Federal Reserve Bank of Atlanta's GDPNow.
+Retail sales measure nominal spending at retail and food-service establishments, what consumers spend in shops and restaurants each month. As a monthly measure of consumer spending, it is one of the inputs of real-time (nowcast) GDP estimates such as the Federal Reserve Bank of Atlanta's GDPNow (Higgins, 2014).
 
-The series is monthly, in millions of US dollars, seasonally adjusted, and covers retail trade and food services. It is nominal, so its growth mixes volume and price changes together. Adjusted for inflation, the sales are deflated by the US Consumer Price Index for All Urban Consumers, all items, of the same month (see get_consumer_price_index), in the money of its latest month, so their growth is the real change: the change in volume. The growth is taken of the deflated level, so the real growth equals (1 + nominal growth) / (1 + CPI growth) - 1 over the same months. The index is not seasonally adjusted, so the real change is best read over 12 months (a lag of 12), and a month without a published index, such as October 2025 or a month whose index is not released yet, has no real value.
+The Census Bureau publishes the advance retail sales of the United States, in millions of US dollars, seasonally adjusted, covering retail trade and food services. FRED republishes the same figures.
 
-The formula is as follows, with CPI_Latest the index of the latest month:
+The series is nominal, so its growth mixes volume and price changes together. Adjusted for inflation, the sales are deflated by the US Consumer Price Index for All Urban Consumers, all items, of the same month (see get_consumer_price_index), in the money of its latest month, so their growth is the real change: the change in volume. The growth is taken of the deflated level, so the real growth equals (1 + nominal growth) / (1 + CPI growth) - 1 over the same months.
+
+The formula is as follows, with $$\text{CPI}_{\text{Latest}}$$ the index of the latest month:
 
 $$
 \text{Real Retail Sales} = \frac{\text{Retail Sales} \cdot \text{CPI}_{\text{Latest}}}{\text{CPI}}
 $$
 
-Without a FRED API key the data comes from the Census Bureau directly, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/RSAFS](https://fred.stlouisfed.org/series/RSAFS){:target="_blank"}
-
 **Also known as:** retail trade, consumer spending (proxy).
 
 **References:**
 
+- paper | Higgins, P. C. (2014). "GDPNow: A Model for GDP 'Nowcasting'." Federal Reserve Bank of Atlanta Working Paper 2014-7.
 - source | FRED (Federal Reserve Bank of St. Louis), [Advance Retail Sales: Retail Trade and Food Services](https://fred.stlouisfed.org/series/RSAFS){:target="_blank"} (RSAFS)
 - source | U.S. Census Bureau, [Advance Monthly Retail Trade and Food Services](https://www.census.gov/retail/marts/www/adv44X72.txt){:target="_blank"} (adv44X72)
 - source | U.S. Bureau of Labor Statistics, [CPI-U, all items, not seasonally adjusted](https://data.bls.gov/timeseries/CUUR0000SA0){:target="_blank"} (CUUR0000SA0)
@@ -372,6 +363,14 @@ pd.DataFrame: A single-column ("United States") DataFrame of total retail
 and food services sales, in millions of dollars (of the latest month of the
 consumer price index when adjusted for inflation).
 
+**Notes:**
+
+- The data comes from the Census Bureau directly without a FRED API key, and from FRED when a FRED API key is
+set on the Economics class; both give the same figures.
+- The consumer price index is not seasonally adjusted, so the real change is best read over 12 months (a lag
+of 12), and a month without a published index, such as October 2025 or a month whose index is not released
+yet, has no real value.
+
 **As an example:**
 
 ```python
@@ -400,11 +399,7 @@ Which returns:
 ## get_industrial_production_index
 Get the Industrial Production Index of the United States from the Federal Reserve's G.17 release: the real output of manufacturing, mining and utilities.
 
-The Industrial Production Index measures real output in manufacturing, mining, and electric and gas utilities. Unlike survey-based sentiment indices, it is a hard, quantity-based measure of physical production and is one of the four coincident indicators the NBER's Business Cycle Dating Committee uses to date US recessions (alongside real personal income, real manufacturing/trade sales and, see `get_nonfarm_payrolls`, nonfarm payroll employment).
-
-Without a FRED API key the data comes from the Federal Reserve's G.17 release directly, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/INDPRO](https://fred.stlouisfed.org/series/INDPRO){:target="_blank"}
+The Industrial Production Index measures the real output of manufacturing, mining, and electric and gas utilities in the United States. The Federal Reserve publishes it in its G.17 release, and FRED republishes it. Unlike survey-based sentiment indices, it is a hard, quantity-based measure of physical production. It is one of the four coincident indicators the NBER's Business Cycle Dating Committee uses to date US recessions, alongside real personal income, real manufacturing and trade sales and nonfarm payroll employment (see get_nonfarm_payrolls).
 
 **Also known as:** IP index, industrial output.
 
@@ -443,6 +438,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A single-column ("United States") DataFrame of the
 Industrial Production Index (2017 = 100).
 
+**Notes:**
+
+- The data comes from the Federal Reserve's G.17 release directly without a FRED API key, and from FRED when a
+FRED API key is set on the Economics class; both give the same figures.
+
 **As an example:**
 
 ```python
@@ -468,14 +468,14 @@ Which returns:
 ## get_capacity_utilization
 Get the capacity utilization of industry: how much of its productive capacity is in use, a sign of slack or of inflationary pressure.
 
-Capacity utilization is the share of the productive capacity of industry that is in use. Output close to capacity means firms have little slack: they raise prices sooner and invest to expand, so a high utilization rate points to inflationary pressure and future investment, while a low one points to slack and, with the output gap (see get_output_gap), to an economy producing below its potential. It moves with the business cycle alongside industrial production.
+Capacity utilization is the share of the productive capacity of industry that is in use. Output close to capacity means firms have little slack: they raise prices sooner and invest to expand. A high utilization rate therefore points to inflationary pressure and future investment, while a low one points to slack and, with the output gap (see get_output_gap), to an economy producing below its potential. It moves with the business cycle alongside industrial production.
 
 The two publishers measure it differently, so compare each country with its own history rather than levels between the United States and Europe:
 
 - The Federal Reserve for the United States (G.17 release, the source of FRED's TCU series): the capacity utilization of total industry (manufacturing, mining and electric and gas utilities), monthly from 1967. It is computed rather than surveyed, as the industrial production index over the Federal Reserve's index of capacity, the sustainable maximum output, which it estimates from industry capacity data and surveys of plant utilization.
 - Eurostat for the euro area, the European Union and around 30 European countries: the capacity utilization of manufacturing from the quarterly business survey of the Joint Harmonised EU Programme of Business and Consumer Surveys (indicator BS-ICU-PC), quarterly from 1980. It is surveyed: manufacturers answer at what percentage of full capacity their company operates in the first month of the quarter, so the value of a quarter is known in that month.
 
-Both are seasonally adjusted and returned as a decimal fraction of capacity (0.764 for 76.4%). The quarterly US value is the average of its three months, for complete quarters only.
+Both are seasonally adjusted and a decimal fraction of capacity (0.764 for 76.4%).
 
 The formula of the Federal Reserve's rate is as follows:
 
@@ -483,14 +483,12 @@ $$
 \text{Capacity Utilization} = \frac{\text{Industrial Production Index}}{\text{Capacity Index}}
 $$
 
-The rates are the publishers' own figures, published in percent and divided by 100 here.
-
-See definitions: [https://www.federalreserve.gov/releases/g17/About.htm](https://www.federalreserve.gov/releases/g17/About.htm){:target="_blank"} and [https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en){:target="_blank"}
-
 **Also known as:** capacity utilisation, plant utilization, TCU, industrial slack.
 
 **References:**
 
+- paper | [Federal Reserve Board, Industrial Production and Capacity Utilization (G.17), About](https://www.federalreserve.gov/releases/g17/About.htm){:target="_blank"}
+- paper | [European Commission, Business and consumer surveys](https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en){:target="_blank"}
 - source | Federal Reserve Board, [G.17 Capacity Utilization, total industry](https://www.federalreserve.gov/releases/g17/Current/ipdisk/utl_sa.txt){:target="_blank"} (B50001)
 - source | Eurostat, [Current level of capacity utilization in manufacturing](https://ec.europa.eu/eurostat/databrowser/view/ei_bsin_q_r2/default/table){:target="_blank"} (ei_bsin_q_r2, BS-ICU-PC)
 
@@ -527,6 +525,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Capacity Utilization per country.
 
+**Notes:**
+
+- The rates are the publishers' own figures, published in percent and divided by 100 here.
+- The quarterly US value is the average of its three months, for complete quarters only.
+
 **As an example:**
 
 ```python
@@ -560,16 +563,15 @@ Which returns:
 ## get_housing_starts
 Get the housing starts (new privately-owned housing units started) of the United States from the Census Bureau, a leading indicator of construction and the housing market.
 
-Housing Starts counts the number of new residential construction projects that have begun in a given month. Residential investment is one of the most interest-rate-sensitive components of GDP, and construction activity leads the broader business cycle (it typically turns down before a recession and turns up before a recovery), making Housing Starts one of the ten components of the Conference Board's Leading Economic Index.
+Housing starts count the new privately-owned housing units whose construction began in a month. Residential investment leads the broader business cycle: Leamer (2007) finds that it weakened before most post-war US recessions, which makes housing starts a leading indicator.
 
-Without a FRED API key the data comes from the Census Bureau directly, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/HOUST](https://fred.stlouisfed.org/series/HOUST){:target="_blank"}
+The Census Bureau publishes them for the United States, and FRED republishes them.
 
 **Also known as:** new residential construction.
 
 **References:**
 
+- paper | Leamer, E. E. (2007). "Housing IS the Business Cycle." NBER Working Paper 13428.
 - source | FRED (Federal Reserve Bank of St. Louis), [New Privately-Owned Housing Units Started: Total Units](https://fred.stlouisfed.org/series/HOUST){:target="_blank"} (HOUST)
 - source | U.S. Census Bureau, [New Residential Construction, housing units started](https://www.census.gov/construction/nrc/xls/starts_cust.xlsx){:target="_blank"} (starts_cust)
 
@@ -603,6 +605,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A single-column ("United States") DataFrame of new housing
 starts, in thousands of units, seasonally adjusted annual rate.
 
+**Notes:**
+
+- The data comes from the Census Bureau directly without a FRED API key, and from FRED when a FRED API key is
+set on the Economics class; both give the same figures.
+
 **As an example:**
 
 ```python
@@ -631,11 +638,9 @@ Which returns:
 ## get_real_personal_income
 Get the real personal income excluding current transfer receipts of the United States from the Bureau of Economic Analysis: the income households earn, adjusted for inflation.
 
-This is the exact series (not a proxy) the NBER's Business Cycle Dating Committee uses as one of its four primary coincident indicators for dating US recessions - alongside Nonfarm Payrolls (see `get_nonfarm_payrolls`), the Industrial Production Index (see `get_industrial_production_index`) and Real Personal Consumption Expenditures. It measures aggregate household income from wages, investments and proprietors' income, deliberately excluding government transfer payments (e.g. unemployment insurance, Social Security) so that the series reflects income generated by ongoing economic activity rather than the fiscal cushioning that automatically increases during a downturn.
+Real personal income excluding current transfer receipts is the income US households earn from wages, investments and proprietors' income, adjusted for inflation. It deliberately leaves out government transfer payments (such as unemployment insurance and Social Security), so that it reflects the income generated by ongoing economic activity rather than the fiscal cushioning that automatically increases during a downturn.
 
-Without a FRED API key the data comes from the Bureau of Economic Analysis directly, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/W875RX1](https://fred.stlouisfed.org/series/W875RX1){:target="_blank"}
+The Bureau of Economic Analysis publishes it, and FRED republishes it. It is the exact series (not a proxy) the NBER's Business Cycle Dating Committee uses as one of its four primary coincident indicators for dating US recessions, alongside nonfarm payrolls (see get_nonfarm_payrolls), the Industrial Production Index (see get_industrial_production_index) and real personal consumption expenditures.
 
 **Also known as:** RPI less transfers, NBER real income indicator.
 
@@ -675,6 +680,11 @@ pd.DataFrame: A single-column ("United States") DataFrame of real personal
 income excluding current transfer receipts, in billions of chained 2017
 dollars.
 
+**Notes:**
+
+- The data comes from the Bureau of Economic Analysis directly without a FRED API key, and from FRED when a
+FRED API key is set on the Economics class; both give the same figures.
+
 **As an example:**
 
 ```python
@@ -703,16 +713,15 @@ Which returns:
 ## get_recession_indicator
 Get the NBER-based US recession indicator: 1 in the months the National Bureau of Economic Research dates as a recession and 0 otherwise.
 
-This is the official US business-cycle chronology maintained by the National Bureau of Economic Research (NBER) Business Cycle Dating Committee, encoded as 1 during NBER-dated recession months (peak through trough) and 0 otherwise. The Committee determines recession dates retrospectively from a broad set of coincident indicators - including Nonfarm Payrolls (see `get_nonfarm_payrolls`) and the Industrial Production Index (see `get_industrial_production_index`) - rather than the popular "two consecutive quarters of negative GDP growth" rule of thumb, which the NBER does not use. This series is the standard ground-truth label used in academic and applied business-cycle research to backtest whether other indicators lead, lag or coincide with recessions.
+The NBER recession indicator is the US business-cycle chronology of the Business Cycle Dating Committee of the National Bureau of Economic Research (NBER), as a monthly series: 1 during the months of an NBER-dated recession (from peak through trough) and 0 otherwise. The Committee determines recession dates retrospectively from a broad set of coincident indicators, including nonfarm payrolls (see get_nonfarm_payrolls) and the Industrial Production Index (see get_industrial_production_index). It does not use the rule of thumb of two consecutive quarters of negative GDP growth.
 
-Without a FRED API key the data comes from the NBER's business cycle dates directly, built the way FRED builds USREC, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/USREC](https://fred.stlouisfed.org/series/USREC){:target="_blank"}
+The series serves as the recession label to backtest whether other indicators lead, lag or coincide with recessions.
 
 **Also known as:** USREC, NBER recession dummy, business cycle indicator.
 
 **References:**
 
+- paper | National Bureau of Economic Research, Business Cycle Dating Procedure: Frequently Asked Questions: [https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions){:target="_blank"}
 - source | FRED (Federal Reserve Bank of St. Louis), [NBER based Recession Indicators for the United States](https://fred.stlouisfed.org/series/USREC){:target="_blank"} (USREC)
 - source | National Bureau of Economic Research, [US Business Cycle Expansions and Contractions](https://data.nber.org/cycles/business_cycle_dates.json){:target="_blank"} (business_cycle_dates)
 
@@ -746,6 +755,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A single-column ("United States") DataFrame, 1 during
 NBER-dated recession months and 0 otherwise.
 
+**Notes:**
+
+- Without a FRED API key the data is built from the NBER's business cycle dates directly, the way FRED builds
+USREC, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
+
 **As an example:**
 
 ```python
@@ -771,13 +785,11 @@ Which returns:
 ## get_supply_chain_pressure_index
 Get the Global Supply Chain Pressure Index (GSCPI) of the Federal Reserve Bank of New York: how strained global supply chains are, in standard deviations from their average, monthly from 1998.
 
-The index combines 27 series. Shipping costs come from the Baltic Dry Index, the Harpex index of container ship charter rates and the US Bureau of Labor Statistics air freight price indices; the rest are the delivery times, backlogs and purchased stocks of the manufacturing purchasing managers' surveys of the euro area, China, Japan, South Korea, Taiwan, the United Kingdom and the United States. The index peaked in December 2021 at more than four standard deviations, when the reopening after COVID-19 met congested ports, and is a common leading indicator of goods inflation.
+The Global Supply Chain Pressure Index (GSCPI) of the Federal Reserve Bank of New York measures how strained global supply chains are, monthly from 1998. It combines 27 series. Shipping costs come from the Baltic Dry Index, the Harpex index of container ship charter rates and the US Bureau of Labor Statistics air freight price indices; the rest are the delivery times, backlogs and purchased stocks of the manufacturing purchasing managers' surveys of the euro area, China, Japan, South Korea, Taiwan, the United Kingdom and the United States.
 
 Benigno, G., di Giovanni, J., Groen, J. J. J., & Noble, A. I. (2022). The GSCPI: A New Barometer of Global Supply Chain Pressures. Federal Reserve Bank of New York Staff Reports, 1017. [https://www.newyorkfed.org/research/staff_reports/sr1017](https://www.newyorkfed.org/research/staff_reports/sr1017){:target="_blank"}
 
-The index is the first principal component of the series after removing the part explained by demand, measured in standard deviations from its average: zero is the average pressure and 1 is one standard deviation above it. It is not a rate, so it is not a decimal fraction. The New York Fed re-estimates the whole history with every release, so past months can change slightly.
-
-**See definition:** [https://www.newyorkfed.org/research/policy/gscpi](https://www.newyorkfed.org/research/policy/gscpi){:target="_blank"}
+The index is the first principal component of the series after removing the part explained by demand, measured in standard deviations from its average: zero is the average pressure and 1 is one standard deviation above it. It is not a rate, so it is not a decimal fraction. The index peaked in December 2021 at more than four standard deviations, when the reopening after COVID-19 met congested ports.
 
 **Also known as:** GSCPI, supply chain pressure, supply chain index, shipping and delivery pressure.
 
@@ -813,6 +825,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The index in standard deviations from its average, indexed by month
 with a "World" column.
 
+**Notes:**
+
+- The New York Fed re-estimates the whole history with every release, so past months can change slightly.
+
 **As an example:**
 
 ```python
@@ -839,7 +855,7 @@ Which returns:
 ## get_national_activity_index
 Get the Chicago Fed National Activity Index (CFNAI): whether the US economy grows faster or slower than its trend, monthly from 1967, with its three-month moving average and diffusion index.
 
-The CFNAI is a weighted average of 85 monthly indicators of US economic activity in four groups: production and income; employment, unemployment and hours; personal consumption and housing; and sales, orders and inventories. It is the common factor of the indicators, as Stock and Watson built it, with each indicator made stationary and standardized, so the index is in standard deviations: zero is growth at the trend rate, a positive value growth above trend and a negative value growth below it. Since the monthly index is volatile, the Chicago Fed reads its three-month moving average: values below -0.70 have historically come with economic contractions, and values above +0.70 more than two years into an expansion with rising inflation. The diffusion index, also averaged over three months, measures how widely a change in the index is spread over its 85 indicators; values below -0.35 have historically come with contractions.
+The Chicago Fed National Activity Index (CFNAI) shows whether the US economy grows faster or slower than its trend, monthly from 1967. It is a weighted average of 85 monthly indicators of US economic activity in four groups: production and income; employment, unemployment and hours; personal consumption and housing; and sales, orders and inventories. It is the common factor of the indicators, as Stock and Watson built it, with each indicator made stationary and standardized, so the index is in standard deviations: zero is growth at the trend rate, a positive value growth above trend and a negative value growth below it.
 
 Stock, J. H., & Watson, M. W. (1999). Forecasting Inflation. Journal of Monetary Economics, 44(2), 293-335.
 
@@ -853,14 +869,13 @@ $$
 \text{Three Month Moving Average} = \frac{\text{CFNAI} + \text{CFNAI}_{t-1} + \text{CFNAI}_{t-2}}{3}
 $$
 
-The data is the Federal Reserve Bank of Chicago's, retrieved from FRED, which republishes it with attribution to the Chicago Fed; it requires a FRED API key. The index is revised every month as the underlying indicators are.
-
-**See definition:** [https://www.chicagofed.org/research/data/cfnai/current-data](https://www.chicagofed.org/research/data/cfnai/current-data){:target="_blank"}
+Since the monthly index is volatile, the Chicago Fed reads its three-month moving average: values below -0.70 have historically come with economic contractions, and values above +0.70 more than two years into an expansion with rising inflation. The diffusion index, also averaged over three months, measures how widely a change in the index is spread over its 85 indicators; values below -0.35 have historically come with contractions.
 
 **Also known as:** CFNAI, CFNAI-MA3, Chicago Fed National Activity Index, national activity.
 
 **References:**
 
+- paper | [Federal Reserve Bank of Chicago, About the Chicago Fed National Activity Index (CFNAI)](https://www.chicagofed.org/research/data/cfnai/about){:target="_blank"}
 - source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed National Activity Index](https://fred.stlouisfed.org/series/CFNAI){:target="_blank"} (CFNAI)
 - source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed National Activity Index: Three Month Moving Average](https://fred.stlouisfed.org/series/CFNAIMA3){:target="_blank"} (CFNAIMA3)
 - source | FRED (Federal Reserve Bank of St. Louis), [Chicago Fed National Activity Index: Diffusion Index](https://fred.stlouisfed.org/series/CFNAIDIFF){:target="_blank"} (CFNAIDIFF)
@@ -891,6 +906,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The index ("CFNAI"), its three-month moving average ("CFNAI-MA3") and the
 diffusion index ("Diffusion Index"), in standard deviations, indexed by month.
 
+**Notes:**
+
+- The data is the Federal Reserve Bank of Chicago's, retrieved from FRED, which republishes it with
+attribution to the Chicago Fed; it requires a FRED API key. The index is revised every month as the
+underlying indicators are.
+
 **As an example:**
 
 ```python
@@ -919,13 +940,11 @@ Which returns:
 ## get_gdp_nowcast
 Get the Atlanta Fed's GDPNow nowcast: the US real GDP growth of the running quarter as the data released so far point to, before the Bureau of Economic Analysis publishes it.
 
-GDPNow forecasts each of the 13 subcomponents of GDP the BEA adds up (such as consumer spending on goods and services, business investment, residential investment, government spending, net exports and inventories) from the monthly data released during the quarter, with a dynamic factor model and bridge equations, and aggregates them as the BEA does (a bottom-up nowcast). It is updated six or seven times a month after major releases, so the latest quarter changes until the BEA's advance estimate; for a quarter the BEA has published, the value is the final nowcast before that estimate. It is a model estimate, not an official forecast of the Atlanta Fed.
+GDPNow is the Federal Reserve Bank of Atlanta's nowcast of US real GDP growth in the running quarter: the growth the data released so far point to, before the Bureau of Economic Analysis (BEA) publishes it. It forecasts each of the 13 subcomponents of GDP the BEA adds up (such as consumer spending on goods and services, business investment, residential investment, government spending, net exports and inventories) from the monthly data released during the quarter, with a dynamic factor model and bridge equations, and aggregates them as the BEA does (a bottom-up nowcast).
+
+It is updated six or seven times a month after major releases, so the latest quarter changes until the BEA's advance estimate; for a quarter the BEA has published, the value is the final nowcast before that estimate. It is a model estimate, not an official forecast of the Atlanta Fed.
 
 Higgins, P. C. (2014). GDPNow: A Model for GDP "Nowcasting". Federal Reserve Bank of Atlanta Working Paper 2014-7.
-
-The data is the Federal Reserve Bank of Atlanta's, retrieved from FRED, which republishes it with attribution to the Atlanta Fed; it requires a FRED API key.
-
-**See definition:** [https://www.atlantafed.org/research-and-data/data/gdpnow](https://www.atlantafed.org/research-and-data/data/gdpnow){:target="_blank"}
 
 **Also known as:** GDPNow, GDP nowcast, Atlanta Fed GDPNow, real-time GDP estimate.
 
@@ -959,6 +978,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The nowcast of the seasonally adjusted annualized growth rate of real GDP as a decimal, indexed
 by quarter with a single "United States" column.
 
+**Notes:**
+
+- The data is the Federal Reserve Bank of Atlanta's, retrieved from FRED, which republishes it with
+attribution to the Atlanta Fed; it requires a FRED API key.
+
 **As an example:**
 
 ```python
@@ -987,13 +1011,11 @@ Which returns:
 ## get_chokepoint_transits
 Get IMF PortWatch's daily ship transits through the world's maritime chokepoints from 2019: how much shipping passes the Strait of Hormuz, the Suez Canal and 26 other straits and canals.
 
-The 28 chokepoints also include the Bab el-Mandeb Strait, the Panama Canal, the Malacca Strait and the Bosporus. For each chokepoint and day it gives the number of ships that passed it (transits) or the estimated cargo they carried (trade volume, in metric tons), by ship category: Container, Dry Bulk, General Cargo, Ro-Ro and Tanker, with Cargo (all but tankers) and Total.
+Maritime chokepoints are the straits and canals most of the world's shipping has to pass, such as the Strait of Hormuz, the Suez Canal, the Bab el-Mandeb Strait, the Panama Canal, the Malacca Strait and the Bosporus. IMF PortWatch counts the ships passing 28 of them every day from 2019. For each chokepoint and day it gives the number of ships that passed it (transits) or the estimated cargo they carried (trade volume, in metric tons), by ship category: Container, Dry Bulk, General Cargo, Ro-Ro and Tanker, with Cargo (all but tankers) and Total.
 
-The transits show disruptions to trade as they happen, weeks before trade statistics are published: tankers through the Strait of Hormuz fell from 36 on 28 February 2026 to 5 on 1 March, and when ships avoided the Red Sea, the monthly transits of the Bab el-Mandeb Strait fell from 2,438 in October 2023 to 1,013 in February 2024 while those around the Cape of Good Hope rose from 1,561 to 2,487.
+The transits show disruptions to trade as they happen, weeks before trade statistics are published. Tankers through the Strait of Hormuz fell from 36 on 28 February 2026 to 5 on 1 March, and when ships avoided the Red Sea, the monthly transits of the Bab el-Mandeb Strait fell from 2,438 in October 2023 to 1,013 in February 2024 while those around the Cape of Good Hope rose from 1,561 to 2,487.
 
 PortWatch reads the transits from the Automatic Identification System (AIS) signals ships broadcast, as collected by satellites for the UN Global Platform. A ship is counted when it crosses a chokepoint's boundary, once per transit and not again within 48 hours. Its trade volume is its deadweight tonnage (the most it can carry) times its load factor, which PortWatch estimates from the ship's draft and dimensions. It is an estimate: on a day with few transits it can be zero while ships passed.
-
-With period, the days are summed by week (Monday to Sunday), month, quarter or year. Only complete periods are returned, since PortWatch adds the latest days once a week.
 
 **Also known as:** shipping traffic, strait of Hormuz tanker traffic, Suez Canal transits, Red Sea shipping, maritime trade disruptions, oil flows.
 
@@ -1043,6 +1065,8 @@ chokepoints.
 - Arslanalp, S., Koepke, R. and Verschuur, J. (2021). "Tracking Trade from Space:
 An Application to Pacific Island Countries." IMF Working Paper No. 2021/225.
 - The days are in Coordinated Universal Time (UTC).
+- With a period, the days are summed by week (Monday to Sunday), month, quarter or year. Only complete periods
+are returned, since PortWatch adds the latest days once a week.
 
 **As an example:**
 
@@ -1072,15 +1096,13 @@ Which returns:
 ## get_economic_calendar
 Get the scheduled releases of economic data for every country, such as inflation, employment, GDP and central bank decisions, with the consensus estimate and the actual value.
 
-Each release comes with its previous value, the consensus estimate and, once published, the actual value and the change. The estimate versus the actual value is what moves markets: a release far from the consensus tends to cause the largest reaction.
+The economic calendar lists the scheduled releases of economic data, such as inflation, employment, GDP and central bank decisions. Each release comes with its previous value, the consensus estimate and, once published, the actual value and the change. The estimate versus the actual value is what moves markets: a release far from the consensus tends to cause the largest reaction. The impact rates how much a release usually moves the market (Low, Medium or High).
 
-The calendar covers well over a hundred countries, so it is best narrowed down: select a date range and filter by country, currency, impact and/or event. Filtering on the PMI events gives the latest purchasing managers' indices with their consensus, figures that are otherwise only available as licensed data. The "Impact" column rates how much a release usually moves the market (Low, Medium or High). The "Unit" column gives the unit of each release. Releases quoted in percent (for example an inflation or unemployment rate) are converted to decimals, as is the "Change %" column, so an unemployment rate of 4.1% is returned as 0.041. Releases in other units, such as thousands of jobs or index points, keep their values, as do survey levels such as PMIs and confidence indices, which the calendar sometimes labels "%" as well. The "Currency" column is the currency of the market a release concerns, not the unit of its value: China's balance of trade is in US dollars while its row shows CNY (the yuan figure is the separate "Balance of Trade Yuan"). The "Previous" value is the source's own and can differ from the Actual of the release before it, e.g. after a revision.
+The calendar comes from FinancialModelingPrep and covers well over a hundred countries, from 2013 for most of them, so it is best narrowed down by date range, country, currency, impact or event. Filtering on the PMI events gives the latest purchasing managers' indices with their consensus, figures that are otherwise only available as licensed data.
 
-The calendar comes from FinancialModelingPrep and starts in 2013 for most countries; the first release of a series is the first period of its time series.
+Releases quoted in percent, such as an inflation or unemployment rate, are decimals, as is the change, so an unemployment rate of 4.1% is 0.041. Releases in other units, such as thousands of jobs or index points, keep their values, as do survey levels such as PMIs and confidence indices, which the calendar sometimes labels "%" as well. The currency is that of the market a release concerns, not the unit of its value: China's balance of trade is in US dollars while its row shows CNY (the yuan figure is the separate "Balance of Trade Yuan").
 
-Returned as time series, the releases give the Actual value of every event by the period it covers, with a column per country and event and the consensus Estimate next to it ("<event> Estimate"). The calendar only names the period in the event, e.g. "Producer Price Index YoY (Oct)", so the period is read from it: a month, a quarter "(Q3)", the day a weekly figure ends "(Oct/10)", a year "(2026)" or, for an event without one (an interest rate decision), the day of the release. The year is that of the release, or the year before when the period starts after the release month (a December figure released in January). Several releases of the same period, such as a flash estimate and the final figure, keep the latest one published. A figure published for two consecutive periods on the same day, such as China's January and February trade figures, is one release of both and is kept once, under the later period (February), leaving January empty; a release without a period, of an event that otherwise has one, is left out. The index is monthly for monthly events, quarterly for quarterly ones and daily, at the last day of each period, when events of different frequencies are combined. The series can be analysed further with the Econometrics class, e.g. how unusual the latest value is (get_level_significance) or how long it has been above or below zero (get_streaks).
-
-Without a start date and end date the dates this Economics instance was created with are used, and without those the last 90 days. The endpoint returns at most 90 days per request, so a longer range is retrieved in 90-day windows. This requires a FinancialModelingPrep API key, passed when initializing.
+As time series, the releases give the actual value of every event by the period it covers, with the consensus estimate next to it. The series can be analysed further with the Econometrics class, for example how unusual the latest value is (get_level_significance) or how long it has been above or below zero (get_streaks).
 
 **Also known as:** economic calendar, macro calendar, economic releases.
 
@@ -1118,6 +1140,26 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The economic data releases, indexed by date, or as time series
 the values of every event by the period they cover.
 
+**Notes:**
+
+- The "Unit" column gives the unit of each release. The "Previous" value is the source's own and can differ
+from the Actual of the release before it, for example after a revision. The first release of a series is the
+first period of its time series.
+- As time series there is a column per country and event, with the consensus as "<event> Estimate". The
+calendar only names the period in the event, such as "Producer Price Index YoY (Oct)", so the period is read
+from it: a month, a quarter "(Q3)", the day a weekly figure ends "(Oct/10)", a year "(2026)" or, for an
+event without one (an interest rate decision), the day of the release. The year is that of the release, or
+the year before when the period starts after the release month (a December figure released in January).
+- Several releases of the same period, such as a flash estimate and the final figure, keep the latest one
+published. A figure published for two consecutive periods on the same day, such as China's January and
+February trade figures, is one release of both and is kept once, under the later period (February), leaving
+January empty; a release without a period, of an event that otherwise has one, is left out.
+- The index is monthly for monthly events, quarterly for quarterly ones and daily, at the last day of each
+period, when events of different frequencies are combined.
+- Without a start date and end date the dates this Economics instance was created with are used, and without
+those the last 90 days. The endpoint returns at most 90 days per request, so a longer range is retrieved in
+90-day windows. This requires a FinancialModelingPrep API key, passed when initializing.
+
 **As an example:**
 
 ```python
@@ -1150,22 +1192,19 @@ Which returns:
 ## get_commodity_forward_curve
 Get the futures curve of a commodity from Yahoo Finance: the daily closing (settlement) price of each of its nearest dated contracts, the price the market sets for delivery in each month.
 
-The contracts run from the current month on, such as Crude Oil's December 2026 and January 2027 contracts, rather than a single continuous or spot price.
+A futures curve shows the prices the market sets today for delivery of a commodity in each of the coming months. Each point is the daily closing (settlement) price of one dated contract, such as crude oil's December 2026 and January 2027 contracts, rather than a single continuous or spot price. The prices come from Yahoo Finance.
 
-This is what a Schwartz-Smith (2000) two-factor commodity price model needs to back out the convenience-yield term structure under the risk-neutral (Q) measure -- the curve's shape (contango or backwardation) at each point in time is exactly what a single spot price series cannot reveal.
+The shape of the curve, contango or backwardation, is what a single spot price series cannot reveal. It is what a Schwartz-Smith (2000) two-factor commodity price model needs to back out the term structure of the convenience yield under the risk-neutral (Q) measure.
 
-Not every commodity has a listed contract for every calendar month (grains in particular only trade specific delivery months), and the contracts of the first months may already have expired (for crude oil the current month's contract and, late in the month, the next month's). Those months are skipped and later months are tried instead, until the requested number of contracts is found.
+The curve can be read in two ways. By default each column is a contract listed today, so a past date shows how those contracts traded then, not the curve as it stood that day. The generic curve instead takes the positions on each day's curve: the front (the nearest contract that has not expired on that day), +1, +2 and so on, rolling to the next contract the day after the front's last trading day. These are the generic or nearby series, CL1, CL2 and so on in Bloomberg notation. A position is a rank on the curve, not a constant maturity: the front's time to expiry shortens each day and jumps at the roll, as no price is interpolated.
 
-By default the columns are the contracts listed today, so a past date shows how those contracts traded then, not the curve as it stood that day. With the generic curve the columns are the positions on each day's curve instead: the front (the nearest contract that has not expired on that day), +1, +2 and so on, rolling to the next contract the day after the front's last trading day (the generic or nearby series, CL1, CL2, ... in Bloomberg notation). A position is a rank on the curve, not a constant maturity: the front's time to expiry shortens each day and jumps at the roll, as no price is interpolated. The last trading days follow the CME Group contract specifications on the US exchange calendar.
-
-Yahoo Finance only publishes the contracts that still trade: a contract's history disappears once it expires, and no free source publishes it (FinancialModelingPrep has the continuous front contract only). On a past date the positions of the contracts that have expired since are therefore NaN rather than filled with another contract: for crude oil on 2026-09-15 the front (October 2026) and +1 (November 2026) are NaN and +2 is the December 2026 contract. The further back the date, the more positions are NaN, until none is left about as many months back as there are contracts.
-
-With growth the change is that of each column over the lag in trading days: of a contract, or with the generic curve of a position, which compares two contracts across a roll.
+The growth is the change of each column over the lag in trading days: that of a contract or, on the generic curve, that of a position, which compares two contracts across a roll.
 
 **Also known as:** futures term structure, forward curve, generic futures, nearby futures.
 
 **References:**
 
+- paper | Schwartz, E. and Smith, J. E. (2000). "Short-Term Variations and Long-Term Dynamics in Commodity Prices." Management Science, 46(7), 893-911.
 - source | Yahoo Finance, [futures contracts on NYMEX, COMEX and CBOT](https://finance.yahoo.com/markets/commodities/){:target="_blank"} (CL, NG, GC, SI, HG, ZC, ZW, ZS; e.g. CLZ26.NYM)
 
 **Args:**
@@ -1204,6 +1243,20 @@ generic one column per position ("Front", "+1", ...). Columns are NaN
 outside the date range the contract actually traded in. With a list of
 commodities (or none given), the columns are the commodity and the contract.
 
+**Notes:**
+
+- Not every commodity has a listed contract for every calendar month (grains in particular only trade
+specific delivery months), and the contracts of the first months may already have expired (for crude oil
+the current month's contract and, late in the month, the next month's). Those months are skipped and later
+months are tried instead, until the requested number of contracts is found.
+- The last trading days follow the CME Group contract specifications on the US exchange calendar.
+- Yahoo Finance only publishes the contracts that still trade: a contract's history disappears once it
+expires, and no free source publishes it (FinancialModelingPrep has the continuous front contract only). On
+a past date the positions of the contracts that have expired since are therefore NaN rather than filled with
+another contract: for crude oil on 2026-09-15 the front (October 2026) and +1 (November 2026) are NaN and +2
+is the December 2026 contract. The further back the date, the more positions are NaN, until none is left
+about as many months back as there are contracts.
+
 **As an example:**
 
 ```python
@@ -1235,9 +1288,9 @@ Which returns:
 ## get_commodity_term_structure
 Get the term structure of a commodity futures curve per day: whether the curve is in backwardation, contango or flat, with the 12-month calendar spread, the annualised roll yield and the return of rolling the front into the next contract.
 
-Next to the front contract, the calendar spread compares it with the last contract of the 12-month strip that starts with it, in price and in percent.
+The term structure of a commodity futures curve is the way its prices change with the delivery date. A curve is in backwardation when the nearer contracts are more expensive than the later ones, in contango when they are cheaper, and flat in between. The shape tells what a long position earns from rolling its contracts, apart from any change in the price itself.
 
-The far contract is the furthest one delivering less than 12 months after the front: for a December 2026 front of a monthly listed commodity (crude oil, natural gas, the metals) the November 2027 contract, 11 months later, and for corn's December 2026 front the September 2027 contract, 9 months later.
+The front contract is compared with the far contract, the furthest one delivering less than 12 months after the front: the last contract of the 12-month strip that starts with it. For a December 2026 front of a monthly listed commodity (crude oil, natural gas, the metals) that is the November 2027 contract, 11 months later, and for corn's December 2026 front the September 2027 contract, 9 months later.
 
 The formula is as follows, with Months the months between the front and the far contract:
 
@@ -1257,9 +1310,13 @@ $$
 \text{Roll Return} = \frac{\text{Front}}{\text{Next}} - 1
 $$
 
-The spread follows the exchange quote of a calendar spread, nearby minus deferred, so it is positive in backwardation, and its widest backwardation is its maximum. The slope is the percentage the far contract lies above the front (negative in backwardation). The roll yield is the annualised log basis of Fama and French (1987) and Szymanowska, De Roon, Nijman and Van den Goorbergh (2014): the continuously compounded yearly return a long position earns from the shape of the curve alone, positive in backwardation and negative in contango, with Months the months between both delivery months. The roll return is the simple return of one roll, not annualised (Erb and Harvey, 2006): what a long position earns by selling the front and buying the next contract when the curve keeps its shape until the next contract becomes the front, positive in backwardation and negative in contango. It covers the months between the front and the next contract (one for crude oil, two or three for corn and the other grains).
+The spread follows the exchange quote of a calendar spread, nearby minus deferred, so it is positive in backwardation and its widest backwardation is its maximum. The slope is the percentage the far contract lies above the front, negative in backwardation.
 
-By default the front of each day is the nearest contract that had not expired on that day (see the generic curve of get_commodity_forward_curve), so the spread is a time series of the curve as it stood each day. Yahoo Finance drops a contract once it expires, so on the days whose front has expired since, Front, the Spread, Slope, Roll Yield and Roll Return are NaN while Front Contract names the contract. Without the generic curve, today's front and far contract are taken on every day (e.g. December 2026 against November 2027 for crude oil): a fixed calendar spread with its full history.
+The roll yield is the annualised log basis of Fama and French (1987) and Szymanowska, De Roon, Nijman and Van den Goorbergh (2014): the continuously compounded yearly return a long position earns from the shape of the curve alone, positive in backwardation and negative in contango.
+
+The roll return is the simple return of one roll, not annualised (Erb and Harvey, 2006): what a long position earns by selling the front and buying the next contract when the curve keeps its shape until the next contract becomes the front. It is positive in backwardation and negative in contango, and covers the months between the front and the next contract (one for crude oil, two or three for corn and the other grains).
+
+By default the front of each day is the nearest contract that had not expired on that day (see the generic curve of get_commodity_forward_curve), so the spread is a time series of the curve as it stood each day. Without the generic curve, today's front and far contract are taken on every day (December 2026 against November 2027 for crude oil): a fixed calendar spread with its full history.
 
 **Also known as:** calendar spread, roll yield, roll return, carry, basis, backwardation, contango.
 
@@ -1296,6 +1353,11 @@ and far contract, the Spread, Slope, Roll Yield and Roll Return (decimals) and t
 the front and far contract trade at the same price). With a list
 of commodities (or none given), the columns are the commodity and the field.
 
+**Notes:**
+
+- Yahoo Finance drops a contract once it expires, so on the days whose front has expired since, Front, the
+Spread, Slope, Roll Yield and Roll Return are NaN while Front Contract names the contract.
+
 **As an example:**
 
 ```python
@@ -1320,20 +1382,17 @@ Which returns:
 ## get_renewable_energy
 Get the renewable energy share of a variety of countries: how much of their primary energy supply comes from renewable sources.
 
-Renewable energy is defined as the contribution of renewables to total primary energy supply (TPES). Renewables include the primary energy equivalent of hydro (excluding pumped storage), geothermal, solar, wind, tide and wave sources.
+Renewable energy is the contribution of renewables to total primary energy supply (TPES). Renewables include the primary energy equivalent of hydro (excluding pumped storage), geothermal, solar, wind, tide and wave sources.
 
-Energy derived from solid biofuels, biogasoline, biodiesels, other liquid biofuels, biogases and the renewable fraction of municipal waste are also included. Biofuels are defined as fuels derived directly or indirectly from biomass (material obtained from living or recently living organisms).
+Energy from solid biofuels, biogasoline, biodiesels, other liquid biofuels, biogases and the renewable fraction of municipal waste is included as well. Biofuels are fuels derived directly or indirectly from biomass, material obtained from living or recently living organisms: wood, vegetal waste (including wood waste and crops used for energy production), ethanol, animal materials and wastes, and sulphite lyes. Municipal waste is the waste of the residential, commercial and public service sectors that local authorities collect for disposal in a central location to produce heat or power.
 
-This includes wood, vegetal waste (including wood waste and crops used for energy production), ethanol, animal materials/wastes and sulphite lyes. Municipal waste comprises wastes produced by the residential, commercial and public service sectors that are collected by local authorities for disposal in a central location for the production of heat and/or power.
-
-This indicator is the renewable share of total primary energy supply, returned as an annual decimal fraction (0.0872 for 8.72%).
-
-**See definition:** [https://data.oecd.org/energy/renewable-energy.htm](https://data.oecd.org/energy/renewable-energy.htm){:target="_blank"}
+The OECD publishes the indicator yearly as the renewable share of total primary energy supply, a decimal fraction (0.0872 for 8.72%).
 
 **Also known as:** clean energy, green energy, renewable energy share.
 
 **References:**
 
+- paper | [OECD, Renewable energy](https://www.oecd.org/en/data/indicators/renewable-energy.html){:target="_blank"}
 - source | OECD, [How's Life? Well-being, renewable energy share of total energy supply](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HSL%40DF_HSL_FWB&df[ag]=OECD.WISE.WDP){:target="_blank"} (DSD_HSL@DF_HSL_FWB, 12_10)
 
 **Args:**
@@ -1395,13 +1454,11 @@ Which returns:
 ## get_carbon_footprint
 Get the carbon footprint of a variety of countries: the greenhouse gases emitted to support human activities, in tonnes of CO2 equivalent per person.
 
-The carbon footprint is a measure of the total amount of greenhouse gases produced to directly and indirectly support human activities, usually expressed in equivalent tons of carbon dioxide (CO2).
+The carbon footprint is the total amount of greenhouse gases produced to support human activities, directly and indirectly, expressed in tonnes of carbon dioxide (CO2) equivalent.
 
-The carbon footprint is a subset of the ecological footprint and of the more comprehensive Life Cycle Assessment (LCA). An individual, nation, or organization's carbon footprint can be measured by undertaking a GHG emissions assessment or other calculative activities denoted as carbon accounting.
+It is a subset of the ecological footprint and of the more comprehensive Life Cycle Assessment (LCA). The carbon footprint of a person, nation or organization is measured with a greenhouse gas emissions assessment or another form of carbon accounting.
 
-The data is sourced from the greenhouse gas emissions per capita indicator of the OECD's How's Life? well-being database (dataset ``DSD_HSL@DF_HSL_FWB``, indicator ``12_9``), so the figures are expressed in tonnes of CO2 equivalent per person, on an annual basis.
-
-This series currently ends in 2020, so a date range that starts after that returns an empty DataFrame and later years are absent rather than NaN.
+The figures are the greenhouse gas emissions per capita of the OECD's How's Life? well-being database: tonnes of CO2 equivalent per person, per year.
 
 **Also known as:** CO2 emissions, carbon emissions, greenhouse gas.
 
@@ -1437,6 +1494,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Carbon Footprint.
 
+**Notes:**
+
+- The data is the OECD dataset DSD_HSL@DF_HSL_FWB, indicator 12_9. The series ends in 2020, so a date range
+that starts after 2020 gives an empty DataFrame and later years are absent rather than NaN.
+
 **As an example:**
 
 ```python
@@ -1468,11 +1530,9 @@ Which returns:
 ## get_carbon_price
 Get the price of emitting one tonne of CO2 under the EU Emissions Trading System (EU ETS): the clearing price of the primary auctions of EU emission allowances (EUAs).
 
-The European Energy Exchange holds these auctions for the European Union, Germany and Poland almost every trading day; the prices run daily from 2020. The carbon price is the main transition risk variable of climate scenarios; see get_climate_scenario for its projected paths.
+The carbon price is the price of emitting one tonne of CO2 under the EU Emissions Trading System (EU ETS). It is set in the primary auctions of EU emission allowances (EUAs), which the European Energy Exchange holds almost every trading day for the European Union, Germany and Poland. The price of a day is the average clearing price of its auctions of general allowances, in euro per tonne of CO2, daily from 2020.
 
-The price is the average of the day's auctions of general allowances, in euro per tonne of CO2. Weekly and monthly periods take the price of the last auction of each period.
-
-**See definition:** [https://www.eex.com/en/markets/environmental-markets/eu-ets-auctions](https://www.eex.com/en/markets/environmental-markets/eu-ets-auctions){:target="_blank"}
+The carbon price is the main transition risk variable of climate scenarios; see get_climate_scenario for its projected paths.
 
 **Also known as:** EU ETS price, EUA price, CO2 price, emission allowance price.
 
@@ -1512,6 +1572,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The price in euro per tonne of CO2, indexed by date with a "European
 Union" column.
 
+**Notes:**
+
+- Weekly and monthly periods take the price of the last auction of each period.
+
 **As an example:**
 
 ```python
@@ -1538,17 +1602,13 @@ Which returns:
 ## get_climate_scenario
 Get the path of an economic or financial variable in an NGFS climate scenario: how GDP, inflation, interest rates or the carbon price develop under a climate transition.
 
-Get the path of an economic or financial variable in a climate scenario of the Network for Greening the Financial System (NGFS), the scenarios central banks and supervisors use for climate stress tests, yearly from 2022 to 2050 for around fifty countries and regions.
+A climate scenario of the Network for Greening the Financial System (NGFS) is a projected path of the economy under a climate transition. Central banks and supervisors use these scenarios for climate stress tests. They run yearly from 2022 to 2050 for around fifty countries and regions.
 
-The NGFS scenarios combine an integrated assessment model, which projects the energy system, emissions and the carbon price (REMIND-MAgPIE, GCAM or MESSAGEix-GLOBIOM), with NiGEM, the macroeconometric model of the National Institute of Economic and Social Research, which translates each scenario into GDP, inflation, interest rates, equity prices, exchange rates and energy prices. NiGEM separates the transition risk (the policies and technologies of the move to a low-carbon economy), the physical risk (the damage of climate change) and both together (the combined risk).
+Each scenario combines two models. An integrated assessment model (REMIND-MAgPIE, GCAM or MESSAGEix-GLOBIOM) projects the energy system, emissions and the carbon price. NiGEM, the macroeconometric model of the National Institute of Economic and Social Research, then translates the scenario into GDP, inflation, interest rates, equity prices, exchange rates and energy prices. NiGEM separates the transition risk (the policies and technologies of the move to a low-carbon economy), the physical risk (the damage of climate change) and both together, the combined risk.
 
-The variables: "gdp" (2017 PPP US$ billion), "inflation", "long_term_interest_rate", "long_term_real_interest_rate", "policy_rate", "unemployment_rate", "equity_prices" (index, 2017 = 100), "effective_exchange_rate" (index), "domestic_demand", "exports", "imports" (2017 PPP US$ billion), "oil_price" (US$ per barrel), "gas_price" and "coal_price" (US$ per barrel of oil equivalent), and "carbon_price", which comes from the integrated assessment model itself: US$ of 2010 per tonne of CO2 for the world and the model's regions, every five years to 2100.
+The variables come in the units of the NGFS. GDP, domestic demand, exports and imports are in billions of 2017 PPP US dollars, equity prices are an index with 2017 = 100 and the effective exchange rate is an index. The oil price is in US dollars per barrel, the gas and coal prices in US dollars per barrel of oil equivalent, and rates are decimal fractions (0.041 for 4.1%). The carbon price comes from the integrated assessment model itself: US dollars of 2010 per tonne of CO2 for the world and the model's regions, every five years to 2100.
 
-By default the level is returned: the NiGEM baseline (a world without further climate change and policy, the Baseline scenario) with the scenario's deviation applied. As a deviation, the deviation from the baseline itself is returned: relative for levels (-0.034 for 3.4% lower GDP) and in decimal points for rates (0.0094 for 0.94 percentage points higher). Rates are decimal fractions (0.041 for 4.1%).
-
-The data is the Phase 5 vintage (November 2024), hosted by IIASA. The NGFS licence allows commercial use with attribution but not the redistribution of substantial parts, so it is retrieved when needed rather than stored with the Finance Toolkit.
-
-**See definition:** [https://www.ngfs.net/ngfs-scenarios-portal/](https://www.ngfs.net/ngfs-scenarios-portal/){:target="_blank"}
+A level is the NiGEM baseline, a world without further climate change and policy (the Baseline scenario), with the scenario's deviation applied. The deviation from the baseline shows the effect of the scenario itself: relative for levels (-0.034 for 3.4% lower GDP) and in decimal points for rates (0.0094 for 0.94 percentage points higher).
 
 **Also known as:** NGFS scenarios, climate stress test scenarios, transition risk, physical risk, carbon price path.
 
@@ -1595,6 +1655,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The path of the variable, indexed by year with a column per
 country or region.
 
+**Notes:**
+
+- The data is the Phase 5 vintage (November 2024), hosted by IIASA. The NGFS licence allows commercial use
+with attribution but not the redistribution of substantial parts, so it is retrieved when needed rather than
+stored with the Finance Toolkit.
+
 **As an example:**
 
 ```python
@@ -1627,9 +1693,9 @@ Which returns:
 ## get_government_debt
 Get the government debt of a variety of countries from the Global Macro Database (GMDB): the total amount a government owes to its creditors.
 
-The stock is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Government debt is the total amount a government owes to its creditors, the stock of its past borrowing. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government, in millions of national currency. Levels are therefore not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** national debt, sovereign debt.
 
@@ -1704,15 +1770,7 @@ Which returns:
 ## get_government_debt_to_gdp_ratio
 Get the government debt to GDP ratio of a variety of countries from the Global Macro Database (GMDB): what a government owes against the size of its economy.
 
-Debt to GDP is the standard measure of a government's indebtedness, used by rating agencies, the IMF and the European Union, whose fiscal rules refer to 60% of GDP. Whether a ratio is sustainable depends less on its level than on the gap between the interest rate on the debt and the growth rate of nominal GDP, and on the primary balance. Compare countries on the same level of government (the level parameter), since central government debt can differ substantially from general government debt.
-
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (1.3173 for 131.73% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
-
-The debt and the GDP are those of the level of government selected (the consolidated government by default).
+The government debt to GDP ratio sets what a government owes against the size of its economy, its nominal Gross Domestic Product. The fiscal rules of the European Union set a reference value of 60% of GDP for it. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government.
 
 The formula is as follows:
 
@@ -1720,10 +1778,15 @@ $$
 \text{Government Debt to GDP Ratio} = \frac{\text{Gross Government Debt}}{\text{Nominal GDP}}
 $$
 
+The ratio is a decimal fraction (1.3173 for 131.73% of GDP). How the ratio moves depends on the gap between the interest rate on the debt and the growth rate of nominal GDP, and on the primary balance (see get_government_debt_dynamics). Compare countries on the same level of government, since central government debt can differ substantially from general government debt.
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+
 **Also known as:** debt-to-GDP ratio, fiscal sustainability.
 
 **References:**
 
+- paper | [European Union, Protocol (No 12) on the excessive deficit procedure](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:12008M/PRO/12){:target="_blank"}
 - source | Global Macro Database, [Government debt to GDP, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govdebt_GDP, gen_govdebt_GDP, cgovdebt_GDP)
 
 **Args:**
@@ -1762,6 +1825,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Debt to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here. The debt
+and the GDP are those of the level of government selected (the consolidated government by default).
+
 **As an example:**
 
 ```python
@@ -1793,9 +1861,9 @@ Which returns:
 ## get_government_revenue
 Get the government revenue of a variety of countries from the Global Macro Database (GMDB): what a government collects from taxes and other sources.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Government revenue is what a government collects from taxes and other sources. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government, in millions of national currency. Levels are therefore not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** government income, public revenue.
 
@@ -1866,19 +1934,17 @@ Which returns:
 ## get_government_revenue_to_gdp_ratio
 Get the government revenue to GDP ratio of a variety of countries from the Global Macro Database (GMDB): what a government collects against the size of its economy.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.3104 for 31.04% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
-
-The revenue is that of the level of government selected (the consolidated government by default).
+The government revenue to GDP ratio sets what a government collects against the size of its economy, its nominal Gross Domestic Product. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government.
 
 The formula is as follows:
 
 $$
 \text{Government Revenue to GDP Ratio} = \frac{\text{Government Revenue}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.3104 for 31.04% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** revenue to GDP ratio.
 
@@ -1922,6 +1988,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Revenue to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here. The
+revenue is that of the level of government selected (the consolidated government by default).
+
 **As an example:**
 
 ```python
@@ -1953,9 +2024,9 @@ Which returns:
 ## get_government_tax_revenue
 Get the government tax revenue of a variety of countries from the Global Macro Database (GMDB): what a government collects from taxes.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Government tax revenue is what a government collects from taxes. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government, in millions of national currency. Levels are therefore not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** tax revenue, fiscal revenue.
 
@@ -2030,19 +2101,17 @@ Which returns:
 ## get_government_tax_revenue_to_gdp_ratio
 Get the government tax revenue to GDP ratio of a variety of countries from the Global Macro Database (GMDB): the tax burden against the size of the economy.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.1022 for 10.22% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
-
-The tax revenue is that of the level of government selected (the consolidated government by default).
+The government tax revenue to GDP ratio is the tax burden of a country: the taxes a government collects against the size of its economy, its nominal Gross Domestic Product. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government.
 
 The formula is as follows:
 
 $$
 \text{Government Tax Revenue to GDP Ratio} = \frac{\text{Government Tax Revenue}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.1022 for 10.22% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** tax burden, tax to GDP ratio.
 
@@ -2086,6 +2155,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Tax Revenue to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here. The tax
+revenue is that of the level of government selected (the consolidated government by default).
+
 **As an example:**
 
 ```python
@@ -2118,9 +2192,9 @@ Which returns:
 ## get_government_expenditure
 Get the government expenditure of a variety of countries from the Global Macro Database (GMDB): what a government spends on goods, services, wages, transfers and interest.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Government expenditure is what a government spends on goods, services, wages, transfers and interest. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government, in millions of national currency. Levels are therefore not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** government spending, public expenditure.
 
@@ -2195,19 +2269,17 @@ Which returns:
 ## get_government_expenditure_to_gdp_ratio
 Get the government expenditure to GDP ratio of a variety of countries from the Global Macro Database (GMDB): how large the government's spending is against the economy.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.3708 for 37.08% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
-
-The expenditure is that of the level of government selected (the consolidated government by default).
+The government expenditure to GDP ratio shows how large a government's spending is against the size of its economy, its nominal Gross Domestic Product. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government.
 
 The formula is as follows:
 
 $$
 \text{Government Expenditure to GDP Ratio} = \frac{\text{Government Expenditure}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.3708 for 37.08% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** government spending to GDP.
 
@@ -2251,6 +2323,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Expenditure to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here. The
+expenditure is that of the level of government selected (the consolidated government by default).
+
 **As an example:**
 
 ```python
@@ -2283,11 +2360,11 @@ Which returns:
 ## get_government_deficit
 Get the government deficit of a variety of countries from the Global Macro Database (GMDB): how much more a government spends than it collects from taxes and other sources.
 
-A government deficit is usually financed by borrowing money.
+The government deficit is how much more a government spends than it collects from taxes and other sources, a shortfall it usually finances by borrowing. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government, in millions of national currency.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+The series is signed as a fiscal balance rather than as a deficit: a negative value is a deficit (spending exceeding revenue) and a positive value is a surplus.
 
-The series is signed as a fiscal balance rather than as a deficit, in millions of national currency: a negative value is a deficit (spending exceeding revenue) and a positive value is a surplus.
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** budget deficit, fiscal deficit.
 
@@ -2362,17 +2439,7 @@ Which returns:
 ## get_government_deficit_to_gdp_ratio
 Get the government deficit to GDP ratio of a variety of countries from the Global Macro Database (GMDB): the shortfall of revenue against spending as a share of the economy.
 
-A government deficit is usually financed by borrowing money.
-
-The budget balance as a share of GDP is the headline fiscal indicator, with the European Union's 3% of GDP as the best-known reference for deficits. It includes interest payments and moves with the business cycle, so analysts also look at the primary balance (excluding interest) and the cyclically adjusted balance to judge the fiscal stance. A deficit that stays above the nominal growth rate times the debt ratio keeps pushing debt to GDP up.
-
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The series is signed as a fiscal balance rather than as a deficit, and expressed as a decimal fraction of GDP: -0.07068 means a deficit of 7.068% of GDP, and a positive value is a surplus.
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
-
-The revenue and expenditure are those of the level of government selected (the consolidated government by default).
+The government deficit to GDP ratio is the budget balance as a share of the economy: how much more a government spends than it collects, a shortfall it usually finances by borrowing, against its nominal Gross Domestic Product. The Global Macro Database (GMDB) publishes it yearly for the consolidated, the general and the central government.
 
 The formula is as follows:
 
@@ -2380,10 +2447,17 @@ $$
 \text{Government Deficit to GDP Ratio} = \frac{\text{Government Revenue} - \text{Government Expenditure}}{\text{Nominal GDP}}
 $$
 
+The series is signed as a fiscal balance rather than as a deficit, a decimal fraction of GDP: -0.07068 means a deficit of 7.068% of GDP, and a positive value is a surplus.
+
+The fiscal rules of the European Union set a reference value of 3% of GDP for the deficit. The balance includes interest payments and moves with the business cycle; the primary balance leaves out the interest and the cyclically adjusted balance the effect of the business cycle. A deficit that stays above the nominal growth rate times the debt ratio keeps pushing debt to GDP up.
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+
 **Also known as:** deficit-to-GDP, fiscal balance.
 
 **References:**
 
+- paper | [European Union, Protocol (No 12) on the excessive deficit procedure](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:12008M/PRO/12){:target="_blank"}
 - source | Global Macro Database, [Government deficit to GDP, consolidated, general and central government](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (govdef_GDP, gen_govdef_GDP, cgovdef_GDP)
 
 **Args:**
@@ -2422,6 +2496,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Deficit to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here. The
+revenue and expenditure are those of the level of government selected (the consolidated government by
+default).
+
 **As an example:**
 
 ```python
@@ -2455,11 +2535,11 @@ Which returns:
 ## get_government_interest_expenditure
 Get the government interest expenditure of a variety of countries from the IMF's Government Finance Statistics: the interest a government pays on its debt.
 
-It is the interest the general government (the central, state and local governments and the social security funds together) owes on its debt: GFS item 24, interest payable, which is D.41 in the national accounts.
+Government interest expenditure is the interest a government owes on its debt. The IMF's Government Finance Statistics record it for the general government (the central, state and local governments and the social security funds together) as GFS item 24, interest payable, which is D.41 in the national accounts. Its quarterly statistics cover around 40 economies, among which the United States, the euro area and its members, the United Kingdom, Canada, Australia, Brazil, Turkey and Indonesia, in millions of national currency. Levels are therefore not comparable across countries with different currencies, but growth rates are.
 
 The interest is recorded when it accrues rather than when it is paid, and before the interest the government receives is netted against it. It is therefore higher than the net interest of a national budget: for the United States, the general government interest also covers the states and local governments, and the federal net interest the Congressional Budget Office reports subtracts the interest the federal government receives.
 
-The figures are quarterly (the default) or yearly and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are. Quarterly figures are not seasonally adjusted; a trailing window of four gives the interest over the last four quarters. The IMF's quarterly government finance statistics cover around 40 economies, among which the United States, the euro area and its members, the United Kingdom, Canada, Australia, Brazil, Turkey and Indonesia; countries outside them are left out with a warning. For those, get_government_expenditure_by_function with the Public Debt Transactions function has the yearly public debt transactions (COFOG 01.7, mostly interest) of around 180 countries.
+For countries outside these statistics, get_government_expenditure_by_function with the Public Debt Transactions function has the yearly public debt transactions (COFOG 01.7, mostly interest) of around 180 countries.
 
 Data comes from the IMF's Quarterly Government Finance Statistics, further information can be found within [https://data.imf.org/en/datasets/IMF.STA:QGFS](https://data.imf.org/en/datasets/IMF.STA:QGFS){:target="_blank"}
 
@@ -2500,6 +2580,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Interest Expenditure
 
+**Notes:**
+
+- The figures are quarterly (the default) or yearly. Quarterly figures are not seasonally adjusted; a trailing
+window of four gives the interest over the last four quarters.
+- Countries outside the IMF's quarterly statistics are left out with a warning.
+
 **As an example:**
 
 ```python
@@ -2532,21 +2618,17 @@ Which returns:
 ## get_government_interest_expenditure_to_gdp_ratio
 Get the government interest expenditure to GDP ratio of a variety of countries from the IMF: the interest a government pays on its debt against the size of its economy.
 
-It is the interest the general government owes on its debt (GFS item 24, interest payable, D.41 in the national accounts) as a share of the Gross Domestic Product (GDP).
+The government interest expenditure to GDP ratio is the interest burden of a government: the interest the general government owes on its debt (GFS item 24, interest payable, D.41 in the national accounts) as a share of the Gross Domestic Product (GDP). It shows how much of the economy's output goes to servicing government debt. It rises with the debt ratio and with the interest rate the debt is refinanced at, and is the item that turns a primary balance into the overall balance.
 
-The interest burden as a share of GDP shows how much of the economy's output goes to servicing government debt. It rises with the debt ratio and with the interest rate the debt is refinanced at, and is the item that turns a primary balance into the overall balance. Comparing it with the spending on a function, such as defence with get_government_expenditure_by_function_to_gdp_ratio, uses the same general government and the same GDP.
-
-The interest is general government interest payable, on an accrual basis and before interest received is netted, so it is higher than the net interest of a national budget (see get_government_interest_expenditure). Both the interest and the GDP come from the IMF: its Quarterly Government Finance Statistics and its National Economic Accounts (quarterly GDP not seasonally adjusted, like the interest). Around 40 economies are covered; countries outside them are left out with a warning.
-
-The ratio is expressed as a decimal fraction (0.0402 for 4.02% of GDP).
-
-The interest and the GDP are both summed over the last four quarters for quarterly data (an annual ratio without seasonal swings) or over the year for yearly data.
+Both the interest and the GDP come from the IMF: its Quarterly Government Finance Statistics and its National Economic Accounts, for around 40 economies. The interest is on an accrual basis and before interest received is netted, so it is higher than the net interest of a national budget (see get_government_interest_expenditure). Comparing it with the spending on a function, such as defence with get_government_expenditure_by_function_to_gdp_ratio, uses the same general government and the same GDP.
 
 The formula is as follows:
 
 $$
 \text{Government Interest Expenditure to GDP Ratio} = \frac{\text{Interest Payable}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.0402 for 4.02% of GDP). On quarterly data the interest and the GDP are both summed over the last four quarters, an annual ratio without seasonal swings, and on yearly data over the year.
 
 **Also known as:** interest burden, interest to GDP, debt service to GDP.
 
@@ -2587,6 +2669,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Interest Expenditure to GDP Ratio
 
+**Notes:**
+
+- The quarterly GDP is not seasonally adjusted, like the interest.
+- Countries outside the IMF's quarterly statistics are left out with a warning.
+
 **As an example:**
 
 ```python
@@ -2619,19 +2706,17 @@ Which returns:
 ## get_government_interest_expenditure_to_revenue_ratio
 Get the government interest expenditure to revenue ratio of a variety of countries from the IMF: the share of its revenue a government spends on interest.
 
-It is the interest the general government owes on its debt (GFS item 24, interest payable) as a share of its revenue (GFS item 1: taxes, social contributions, grants and other revenue).
+The government interest expenditure to revenue ratio is the share of its revenue a government spends on interest: the interest the general government owes on its debt (GFS item 24, interest payable) over its revenue (GFS item 1: taxes, social contributions, grants and other revenue). Rating agencies use it to measure debt affordability, as it says how much of what the government collects is committed to its creditors before anything else is paid for.
 
-The share of revenue that goes to interest is the measure rating agencies use for debt affordability: it says how much of what the government collects is committed to its creditors before anything else is paid for. Both come from the same statistics of the same general government, on an accrual basis, with the interest before interest received is netted. Around 40 economies are covered; countries outside them are left out with a warning.
-
-The ratio is expressed as a decimal fraction (0.1351 for 13.51% of revenue).
-
-The interest and the revenue are both summed over the last four quarters for quarterly data (an annual ratio without the seasonal swings of tax receipts) or over the year for yearly data.
+Both come from the IMF's Quarterly Government Finance Statistics for the same general government, for around 40 economies, on an accrual basis, with the interest before interest received is netted.
 
 The formula is as follows:
 
 $$
 \text{Government Interest Expenditure to Revenue Ratio} = \frac{\text{Interest Payable}}{\text{Government Revenue}}
 $$
+
+The ratio is a decimal fraction (0.1351 for 13.51% of revenue). On quarterly data the interest and the revenue are both summed over the last four quarters, an annual ratio without the seasonal swings of tax receipts, and on yearly data over the year.
 
 **Also known as:** interest to revenue, interest burden on revenue, debt affordability.
 
@@ -2670,6 +2755,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Government Interest Expenditure to Revenue Ratio
 
+**Notes:**
+
+- Countries outside the IMF's quarterly statistics are left out with a warning.
+
 **As an example:**
 
 ```python
@@ -2699,13 +2788,11 @@ Which returns:
 ## get_government_expenditure_by_function
 Get the government expenditure by function of a variety of countries from the IMF: what a government spends on health, education, defence, social protection and its other functions.
 
-The spending of the general government (the central, state and local governments and the social security funds together) is split by purpose according to the United Nations' Classification of the Functions of Government (COFOG), the classification Eurostat, the OECD and the IMF all publish.
+Government expenditure by function splits the spending of the general government (the central, state and local governments and the social security funds together) by purpose: health, education, defence, social protection and its other functions. The split follows the United Nations' Classification of the Functions of Government (COFOG), which Eurostat, the OECD and the IMF all publish. The IMF's Government Finance Statistics hold it yearly for around 180 countries, in millions of national currency; the most recent year is usually one or two years back.
 
 The ten COFOG divisions are General Public Services, Defence, Public Order and Safety, Economic Affairs, Environmental Protection, Housing and Community Amenities, Health, Recreation, Culture and Religion, Education and Social Protection, which add up to the Total. General Public Services include the Public Debt Transactions (group 01.7), which are mostly the interest on government debt, also available as a function of its own where a country reports it. Defence is military and civil defence, foreign military aid and defence research; military pensions are Social Protection.
 
-The data is yearly, in millions of national currency, for around 180 countries; the most recent year is usually one or two years back. Levels are not comparable across countries with different currencies, but growth rates are, and get_government_expenditure_by_function_to_gdp_ratio returns the shares of GDP.
-
-The columns are a country and a function each; a country without data for a function has no column for it, and countries without data are left out with a warning.
+Levels are not comparable across countries with different currencies, but growth rates are, and get_government_expenditure_by_function_to_gdp_ratio gives the shares of GDP.
 
 Data comes from the IMF's Government Finance Statistics, further information can be found within [https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG](https://data.imf.org/en/datasets/IMF.STA:GFS_COFOG){:target="_blank"}
 
@@ -2747,6 +2834,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A DataFrame containing the Government Expenditure by Function, with a
 (Country, Function) column
 
+**Notes:**
+
+- The columns are a country and a function each; a country without data for a function has no column for it,
+and countries without data are left out with a warning.
+
 **As an example:**
 
 ```python
@@ -2777,19 +2869,19 @@ Which returns:
 ## get_government_expenditure_by_function_to_gdp_ratio
 Get the government expenditure by function to GDP ratio of a variety of countries from the IMF: the size of each function of government against the economy.
 
-It is the spending of the general government on each function of the United Nations' Classification of the Functions of Government (COFOG) as a share of the Gross Domestic Product (GDP).
+Government expenditure by function to GDP is the spending of the general government on each function of the United Nations' Classification of the Functions of Government (COFOG) as a share of the Gross Domestic Product (GDP). Shares of GDP make the functions comparable across countries and over time, such as against NATO's 2% of GDP guideline for defence. The IMF publishes it yearly for around 180 countries; the most recent year is usually one or two years back.
 
-Shares of GDP make the functions comparable across countries and over time, such as NATO's 2% of GDP guideline for defence. The ten divisions, the Public Debt Transactions (group 01.7, mostly interest) and the Total are described in get_government_expenditure_by_function. Defence covers military and civil defence, foreign military aid and defence research, not military pensions, so it differs from NATO's definition and from a national defence budget.
+The ten divisions, the Public Debt Transactions (group 01.7, mostly interest) and the Total are described in get_government_expenditure_by_function. Defence covers military and civil defence, foreign military aid and defence research, not military pensions, so it differs from NATO's definition and from a national defence budget.
 
 For the interest itself, get_government_interest_expenditure_to_gdp_ratio uses the same general government and the same GDP, so the two together answer whether a government pays more in interest than it spends on defence.
-
-The data is yearly, for around 180 countries; the most recent year is usually one or two years back. The ratio is the IMF's own figure, published in percent and divided by 100 here, so it is a decimal fraction (0.0311 for 3.11% of GDP).
 
 The formula is as follows, with Function Expenditure the expenditure on the function:
 
 $$
 \text{Government Expenditure by Function to GDP Ratio} = \frac{\text{Function Expenditure}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.0311 for 3.11% of GDP).
 
 **Also known as:** defence spending to GDP, military spending to GDP, health spending to GDP, education spending to GDP, social spending to GDP, COFOG to GDP.
 
@@ -2829,6 +2921,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A DataFrame containing the Government Expenditure by Function to GDP
 Ratio, with a (Country, Function) column
 
+**Notes:**
+
+- The ratio is the IMF's own figure, published in percent and divided by 100 here.
+
 **As an example:**
 
 ```python
@@ -2862,7 +2958,13 @@ Which returns:
 ## get_government_debt_dynamics
 Get the government debt dynamics of a variety of countries: the interest-growth differential (r - g) and the primary balance that keeps the debt-to-GDP ratio stable, next to the primary balance the government ran.
 
-The debt-to-GDP ratio d follows $$d (t) = d (t - 1)$$ x (1 + r) / (1 + g) - pb(t), with r the effective interest rate on the debt, g the growth of nominal GDP and pb the primary balance (the budget balance before interest). When r is below g, as Blanchard (2019) documents for most of US history, debt shrinks relative to GDP without a primary surplus and a primary deficit can still keep the ratio stable; when r exceeds g, a primary surplus is needed. The Primary Balance Gap is the primary balance minus the one that stabilizes the debt: negative when the debt-to-GDP ratio rises.
+Government debt dynamics describe how the debt-to-GDP ratio moves from year to year. Each year the ratio of the year before grows with the interest on the debt, shrinks with the growth of nominal GDP and falls by the primary balance (the budget balance before interest):
+
+$$
+\text{Debt to GDP}_{t} = \frac{\text{Debt to GDP}_{t-1} \cdot (1 + \text{Effective Interest Rate})}{1 + \text{Nominal GDP Growth}} - \text{Primary Balance}_{t}
+$$
+
+The interest-growth differential (r - g), the effective interest rate minus the growth of nominal GDP, therefore decides how much primary balance keeps the ratio stable. When r is below g, as Blanchard (2019) documents for most of US history, debt shrinks relative to GDP without a primary surplus and a primary deficit can still keep the ratio stable; when r exceeds g, a primary surplus is needed.
 
 The Effective Interest Rate is the interest of the year over the debt at the end of the year before, with Debt to GDP(t-1) the ratio of the year before. The formula is as follows:
 
@@ -2886,9 +2988,9 @@ $$
 \text{Primary Balance Gap} = \text{Primary Balance} - \text{Debt Stabilizing Primary Balance}
 $$
 
-The Interest Growth Differential and Debt Stabilizing Primary Balance are the columns Interest-Growth Differential and Debt-Stabilizing Primary Balance.
+The Primary Balance Gap compares the primary balance the government ran with the one that stabilizes the debt: it is negative when the debt-to-GDP ratio rises. Every value is a decimal (0.03 for 3%, or 3% of GDP), yearly, with a positive primary balance a surplus.
 
-The interest is the general government's interest expenditure of the IMF's government finance statistics, as a share of GDP (around 40 economies, see `get_government_interest_expenditure_to_gdp_ratio`); the debt and budget balance to GDP and the nominal GDP come from the Global Macro Database. The interest is gross (before interest received), so the effective interest rate is that of the gross debt. Every value is a decimal (0.03 for 3%, or 3% of GDP), yearly, with a positive primary balance a surplus.
+The interest is the general government's interest expenditure of the IMF's government finance statistics, as a share of GDP (around 40 economies, see get_government_interest_expenditure_to_gdp_ratio); the debt and budget balance to GDP and the nominal GDP come from the Global Macro Database. The interest is gross (before interest received), so the effective interest rate is that of the gross debt.
 
 **Also known as:** r - g, r minus g, interest-growth differential, snowball effect, debt-stabilising primary balance, fiscal sustainability gap.
 
@@ -2925,6 +3027,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The Effective Interest Rate, Nominal GDP Growth, Interest-Growth Differential, Debt to GDP
 Ratio, Primary Balance, Debt-Stabilizing Primary Balance and Primary Balance Gap per country and year.
 
+**Notes:**
+
+- The Interest Growth Differential and Debt Stabilizing Primary Balance are the columns Interest-Growth
+Differential and Debt-Stabilizing Primary Balance.
+
 **As an example:**
 
 ```python
@@ -2952,18 +3059,15 @@ Which returns:
 ## get_trust_in_government
 Get the trust in government of a variety of countries: the share of people who have confidence in their national government.
 
-Trust in government refers to the share of people who report having confidence in the national government. The data shown reflect the share of respondents answering “yes” (the other response categories being “no”, and “don’t know”) to the survey question: “In this country, do you have confidence in… national government?”
+Trust in government is the share of people who report having confidence in their national government. It is the share of respondents answering "yes" (the other response categories being "no" and "don't know") to the survey question: "In this country, do you have confidence in... national government?" The sample is designed ex ante to be nationally representative of the population aged 15 and over.
 
-Due to small sample sizes, country averages for horizontal inequalities (by age, gender and education) are pooled between 2010-18 to improve the accuracy of the estimates.
-
-The sample is ex ante designed to be nationally representative of the population aged 15 and over. The population-wide figure is returned -- both sexes, all education levels -- as an annual decimal fraction of that population (0.3933 for 39.33%). The breakdowns by sex and education level that the OECD publishes alongside it are not returned here.
-
-**See definition:** [https://data.oecd.org/gga/trust-in-government.htm](https://data.oecd.org/gga/trust-in-government.htm){:target="_blank"}
+The OECD publishes it in its How's Life? well-being database, yearly, as a decimal fraction of that population (0.3933 for 39.33%), for both sexes and all education levels together.
 
 **Also known as:** political trust, institutional trust.
 
 **References:**
 
+- paper | [OECD, Trust in government](https://www.oecd.org/en/data/indicators/trust-in-government.html){:target="_blank"}
 - source | OECD, [How's Life? Well-being, trust in the national government](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HSL%40DF_HSL_FWB&df[ag]=OECD.WISE.WDP){:target="_blank"} (DSD_HSL@DF_HSL_FWB, 14_3)
 
 **Args:**
@@ -2993,6 +3097,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Trust in Government.
+
+**Notes:**
+
+- The breakdowns by sex and education level that the OECD publishes alongside it are not returned. Due to
+small sample sizes, the OECD pools the country averages of these breakdowns (by age, gender and education)
+over 2010-18 to improve the accuracy of the estimates.
 
 **As an example:**
 
@@ -3036,15 +3146,13 @@ Which returns:
 ## get_long_run_asset_returns
 Get the yearly total returns of equity, housing, government bonds and bills of 18 advanced economies from 1870, from the Jordà-Schularick-Taylor Macrohistory Database.
 
-The database is that of Jordà, Knoll, Kuvshinov, Schularick and Taylor (2019, "The Rate of Return on Everything, 1870-2015", Quarterly Journal of Economics) and runs to 2020. A century and a half of returns across wars, depressions and inflations is what calibrates the long-run trend, the equity and housing risk premia and the cycles of scenario generators for 50 to 100-year horizons.
+The Jordà-Schularick-Taylor Macrohistory Database holds the yearly total returns of the main asset classes of 18 advanced economies from 1870 to 2020. It is the database of Jordà, Knoll, Kuvshinov, Schularick and Taylor (2019, "The Rate of Return on Everything, 1870-2015", Quarterly Journal of Economics). A century and a half of returns across wars, depressions and inflations is what calibrates the long-run trend, the equity and housing risk premia and the cycles of scenario generators for 50 to 100-year horizons.
 
-The asset classes are equity (dividends reinvested), housing (rental income included), long-term government bonds (coupons included), short-term government bills, risky assets (a wealth-weighted mix of equity and housing), safe assets (a mix of bonds and bills) and wealth (all of them weighted by their share of national wealth). The countries: Australia, Belgium, Canada, Denmark, Finland, France, Germany, Ireland, Italy, Japan, the Netherlands, Norway, Portugal, Spain, Sweden, Switzerland, the United Kingdom and the United States, with gaps in the war years.
+The asset classes are equity (dividends reinvested), housing (rental income included), long-term government bonds (coupons included), short-term government bills, risky assets (a wealth-weighted mix of equity and housing), safe assets (a mix of bonds and bills) and wealth (all of them weighted by their share of national wealth). The countries are Australia, Belgium, Canada, Denmark, Finland, France, Germany, Ireland, Italy, Japan, the Netherlands, Norway, Portugal, Spain, Sweden, Switzerland, the United Kingdom and the United States, with gaps in the war years.
 
-Returns are decimal fractions (0.08 for 8%), in local currency, and in real terms deflated by consumer price inflation.
+Returns are decimal fractions (0.08 for 8%) in local currency, and in real terms they are deflated by consumer price inflation.
 
-The database is licensed under CC BY-NC-SA 4.0: it may be used for non-commercial purposes with attribution, and its authors expressly exclude commercial data providers. Accept the licence to confirm the use is non-commercial; the data is retrieved from macrohistory.net when needed and is not distributed with the Finance Toolkit.
-
-**See definition:** [https://www.macrohistory.net/database/](https://www.macrohistory.net/database/){:target="_blank"}
+The database is licensed under CC BY-NC-SA 4.0: it may be used for non-commercial purposes with attribution, and its authors expressly exclude commercial data providers. Accepting the licence confirms that the use is non-commercial.
 
 **Also known as:** rate of return on everything, long-run returns, JST macrohistory, historical equity premium.
 
@@ -3091,6 +3199,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The returns as decimals, indexed by year with a column per country.
 
+**Notes:**
+
+- The data is retrieved from macrohistory.net when needed and is not distributed with the Finance Toolkit.
+
 **As an example:**
 
 ```python
@@ -3126,21 +3238,17 @@ Which returns:
 ## get_millennium_of_macroeconomic_data
 Get the headline annual series of the Bank of England's "A millennium of macroeconomic data for the UK": British output, prices, rates and asset prices over centuries.
 
-The dataset (Thomas and Dimsdale, version 3.1) holds around eighty series of output, population, employment, prices, wages, interest rates, asset prices, exchange rates, money, credit and public finances, from as early as 1086 (GDP and population), 1209 (consumer prices), 1694 (Bank Rate) and 1700 (share prices) to 2016. It is the longest consistent record of interest rates, inflation and asset prices of any economy, for calibrating the very long-run behaviour of scenario generators.
+"A millennium of macroeconomic data for the UK" is the Bank of England's collection of British economic history (Thomas and Dimsdale, version 3.1). It holds around eighty series of output, population, employment, prices, wages, interest rates, asset prices, exchange rates, money, credit and public finances, from as early as 1086 (GDP and population), 1209 (consumer prices), 1694 (Bank Rate) and 1700 (share prices) to 2016. It is the longest consistent record of interest rates, inflation and asset prices of any economy, which makes it the reference for calibrating the very long-run behaviour of scenario generators. The dataset is not updated anymore.
 
-The series keep the names of the dataset, such as "Bank Rate", "Consols / long-term government bond yields", "Corporate bond yields", "Share prices", "Consumer price index", "Consumer price inflation", "House price index" and "$/£ exchange rate"; a second column of a series, such as its growth rate or its share of GDP, carries that unit in brackets. Rates, growth rates and shares of GDP are decimal fractions (0.05 for 5%); levels, indices and exchange rates are returned as published.
+The series keep the names of the dataset, such as "Bank Rate", "Consols / long-term government bond yields", "Corporate bond yields", "Share prices", "Consumer price index", "Consumer price inflation", "House price index" and "$/£ exchange rate". Rates, growth rates and shares of GDP are decimal fractions (0.05 for 5%); levels, indices and exchange rates are as published.
 
-The dataset is not updated anymore. The workbook is large (around 28 MB), so it is cached for a year.
+Deflated with a country's prices, every series is in real terms: in the money of the latest year of that country's yearly consumer price index up to the end date (see get_consumer_price_index). The dollar oil price ("$ Oil prices") in 2025 dollars, deflated with the United States, compares the oil price of 1864 with that of 2008. Only series in money, such as prices, in the currency of that country should be deflated: rates, indices and growth rates are not amounts of money.
 
-Deflated with a country's prices, every series is in real terms: in the money of the latest year of that country's yearly consumer price index up to the end date (see get_consumer_price_index), such as the dollar oil price ("$ Oil prices") in 2025 dollars deflated with the United States, which compares the oil price of 1864 with that of 2008. A year before the first year of the consumer price index has no real value. Only deflate series in money, such as prices, in the currency of that country: rates, indices and growth rates are not amounts of money.
-
-The formula is as follows, with CPI_Latest the index of the latest year:
+The formula is as follows, with $$\text{CPI}_{\text{Latest}}$$ the index of the latest year:
 
 $$
 \text{Real Value} = \frac{\text{Value} \cdot \text{CPI}_{\text{Latest}}}{\text{CPI}}
 $$
-
-**See definition:** [https://www.bankofengland.co.uk/statistics/research-datasets](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}
 
 **Also known as:** three centuries of macroeconomic data, BoE millennium dataset, long run UK data.
 
@@ -3183,6 +3291,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The series, indexed by year with a column per series.
 
+**Notes:**
+
+- A second column of a series, such as its growth rate or its share of GDP, carries that unit in brackets.
+- A year before the first year of the consumer price index has no real value.
+- The workbook is large (around 28 MB), so it is cached for a year.
+
 **As an example:**
 
 ```python
@@ -3212,15 +3326,13 @@ Which returns:
 ## get_scenario_set
 Get a regulator's published scenario set: the thousands of simulated paths of interest rates, equity returns and inflation that pension funds or insurers must use.
 
-The paths come from a documented and reviewed economic scenario generator. It is a reference to calibrate and validate an own scenario generator against, both for the real-world distribution and for the market-consistent one.
+A regulator's scenario set is the thousands of simulated paths of interest rates, equity returns and inflation that pension funds or insurers must use. The paths come from a documented and reviewed economic scenario generator, which makes the set a reference to calibrate and validate an own scenario generator against, both for the real-world distribution and for the market-consistent one.
 
-Available is the scenario set of De Nederlandsche Bank (DNB), which Dutch pension funds use for their feasibility test and the transition to the new pension contract: 20,000 scenarios over a horizon of 100 years, generated every quarter with the model the Commissie Parameters 2022 specified, under the real-world measure (the P-set) and the market-consistent measure (the Q-set, arbitrage-free and calibrated to market prices including swaptions).
+The set available is that of De Nederlandsche Bank (DNB), which Dutch pension funds use for their feasibility test and the transition to the new pension contract. It holds 20,000 scenarios over a horizon of 100 years, generated every quarter with the model the Commissie Parameters 2022 specified, under the real-world measure (the P-set) and under the market-consistent measure (the Q-set, arbitrage-free and calibrated to market prices including swaptions).
 
-The variables, as decimals per year of the horizon (year 0 is the end of the quarter the set is for): the annually compounded nominal zero rates "Nominal rate 1Y", "5Y", "10Y", "20Y" and "30Y" and the euro area "Real rate EU 10Y", derived from the model's term structure, and the annual "Equity return", "Inflation EU" and "Inflation NL" (from year 1).
+The variables are decimals per year of the horizon, where year 0 is the end of the quarter the set is for. They are the annually compounded nominal zero rates "Nominal rate 1Y", "5Y", "10Y", "20Y" and "30Y" and the euro area "Real rate EU 10Y", derived from the model's term structure, and the annual "Equity return", "Inflation EU" and "Inflation NL" (from year 1).
 
-By default the distribution per year is returned: the quantiles of the 20,000 scenarios and their mean. On request every scenario is returned instead (20,000 columns per variable). The set is a large workbook (around 180 MB) that takes a minute or two to download and read the first time; it is cached for 30 days.
-
-**See definition:** [https://www.dnb.nl/voor-de-sector/open-boek-toezicht/sectoren/pensioenfondsen/](https://www.dnb.nl/voor-de-sector/open-boek-toezicht/sectoren/pensioenfondsen/){:target="_blank"}
+The distribution per year, the quantiles of the 20,000 scenarios and their mean, summarises the set; every single scenario is available as well (20,000 columns per variable).
 
 **Also known as:** DNB scenarioset, uniform scenario set, CP2022 scenarios, P-set, Q-set, regulatory economic scenario generator.
 
@@ -3255,6 +3367,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: Indexed by the year of the horizon, with a column per variable and
 quantile (or "Mean"), or per variable and scenario with every scenario.
 
+**Notes:**
+
+- The set is a large workbook (around 180 MB) that takes a minute or two to download and read the first
+time; it is cached for 30 days.
+
 **As an example:**
 
 ```python
@@ -3285,7 +3402,7 @@ Which returns:
 ## get_asset_class_proxies
 Get the total returns of listed funds that track asset classes without a public return index, such as private equity, infrastructure, hedge funds and private credit.
 
-The asset classes are private equity, infrastructure, hedge funds, private credit, real estate and investment grade and high yield credit. Their returns approximate those of the asset classes for calibrating a scenario generator, with two caveats: listed prices are marked to market daily, so they are more volatile and more correlated with equities than the appraisal-based returns of private funds, and they include the funds' fees.
+Asset class proxies are listed funds that track asset classes without a public return index, such as private equity, infrastructure, hedge funds and private credit: their total returns approximate those of the asset classes for calibrating a scenario generator. There are two caveats. Listed prices are marked to market daily, so they are more volatile and more correlated with equities than the appraisal-based returns of private funds, and they include the funds' fees.
 
 The asset classes and the funds that track them, with the start of their history:
 
@@ -3298,7 +3415,7 @@ The asset classes and the funds that track them, with the start of their history
 - "Investment Grade Credit": the iShares iBoxx $ Investment Grade Corporate Bond ETF (LQD), from 2002.
 - "High Yield Credit": the iShares iBoxx $ High Yield Corporate Bond ETF (HYG), from 2007.
 
-Returns are the change of the dividend-adjusted price over each period, as decimals, in US dollars; without returns the dividend-adjusted price itself is returned. The prices come from FinancialModelingPrep when an API key is set on the Economics class and from Yahoo Finance otherwise.
+A return is the change of the dividend-adjusted price over each period, as a decimal, in US dollars. The prices come from FinancialModelingPrep when an API key is set on the Economics class and from Yahoo Finance otherwise.
 
 **Also known as:** private market proxies, listed private equity, alternative asset returns, hedge fund replication.
 
@@ -3341,6 +3458,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The returns (or prices), indexed by date with a column per asset
 class.
 
+**Notes:**
+
+- Without returns the dividend-adjusted price itself is returned.
+
 **As an example:**
 
 ```python
@@ -3370,15 +3491,13 @@ Which returns:
 ## get_shiller_stock_market_data
 Get Robert Shiller's monthly US stock market data from 1871: the S&P Composite price, dividends, earnings, interest rates and the CAPE ratio, nominal and real.
 
-It is the data behind "Irrational Exuberance" and the CAPE ratio, with the trailing price-earnings ratio (P/E) over the earnings of the last twelve months and the cyclically adjusted price-earnings ratio (CAPE) over the average of ten years of real earnings. With more than 150 years of history it is the standard source for long-run equity returns, valuations and their relation to subsequent returns.
+Robert Shiller's US stock market data is the monthly history of the S&P Composite from 1871: its price, dividends, earnings, interest rates and the CAPE ratio, nominal and real. It is the data behind "Irrational Exuberance" and the CAPE ratio. It holds the trailing price-earnings ratio (P/E), over the earnings of the last twelve months, and the cyclically adjusted price-earnings ratio (CAPE), over the average of ten years of real earnings, over more than 150 years of history.
 
-Prices are monthly averages of daily closes; dividends and earnings are trailing twelve-month totals, with the latest months not yet published. The long interest rate is a decimal fraction (0.0475 for 4.75%).
+Prices are monthly averages of daily closes and dividends and earnings are trailing twelve-month totals. The long interest rate is a decimal fraction (0.0475 for 4.75%).
 
-The CAPE is mostly used as a long-run valuation gauge: across the history of the data, higher starting CAPE ratios have gone with lower average returns over the following ten years, while saying little about returns over the next year, so it is not a timing tool. Comparisons with the distant past are imperfect, as accounting rules, payout policy (buybacks instead of dividends) and the composition of the index have changed. The Total Return CAPE corrects for the shift in payout policy.
+The CAPE is a long-run valuation gauge. Across the history of the data, higher starting CAPE ratios have gone with lower average returns over the following ten years, while saying little about returns over the next year, so it is not a timing tool. Comparisons with the distant past are imperfect, as accounting rules, payout policy (buybacks instead of dividends) and the composition of the index have changed. The Total Return CAPE corrects for the shift in payout policy.
 
 Shiller, R. J. (2015). Irrational Exuberance (3rd ed.). Princeton University Press.
-
-**See definition:** [https://shillerdata.com/](https://shillerdata.com/){:target="_blank"}
 
 **Also known as:** Shiller data, CAPE, Shiller PE, long-run stock returns.
 
@@ -3411,6 +3530,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: One column per measure, indexed by month.
 
+**Notes:**
+
+- The dividends and earnings of the latest months are not yet published.
+
 **As an example:**
 
 ```python
@@ -3440,7 +3563,9 @@ Which returns:
 ## get_implied_equity_risk_premium
 Get the implied equity risk premium of the US stock market: the return above the 10-year Treasury bond rate that investors expect from the S&P 500 at its current level, given the cash it is expected to pay out.
 
-Aswath Damodaran (NYU Stern) estimates it at the start of every month since September 2008 and at the end of every year since 1960. Rather than averaging past returns, which depends on the period chosen and moves the wrong way (a crash lowers the historical premium just when investors demand more), it solves for the discount rate at which the expected cash flows to shareholders, dividends and buybacks, are worth the index today. It rises when prices fall for the same cash flows, as in late 2008 (above 6%), and falls in a rally.
+The implied equity risk premium is the return above the 10-year Treasury bond rate that investors expect from the S&P 500 at its current level, given the cash it is expected to pay out. Rather than averaging past returns, which depends on the period chosen and moves the wrong way (a crash lowers the historical premium just when investors demand more), it solves for the discount rate at which the expected cash flows to shareholders, dividends and buybacks, are worth the index today.
+
+Aswath Damodaran (NYU Stern) estimates it at the start of every month since September 2008 and at the end of every year since 1960.
 
 The formula is as follows, with Index Level the level of the S&P 500 and r the expected return that solves the first line:
 
@@ -3452,11 +3577,13 @@ $$
 \text{Implied Equity Risk Premium} = r - \text{Treasury Bond Rate}
 $$
 
-The Cash Flow is the dividends and buybacks of the trailing twelve months in index points and g the expected growth of the earnings over the next five years (the analysts' consensus), after which the cash flows grow at the Treasury bond rate. The variants replace the trailing cash flow by one that the company can sustain (the earnings times the payout that the expected growth leaves, 1 - g / ROE), by the average of the last ten years (normalized), or the ten-year average payout with the average growth of the last ten years (smoothed); the yearly series also has the premium of the dividends alone. The Expected Return is the Treasury bond rate plus the premium.
+The Cash Flow is the dividends and buybacks of the trailing twelve months in index points and g the expected growth of the earnings over the next five years (the analysts' consensus), after which the cash flows grow at the Treasury bond rate. The Expected Return is the Treasury bond rate plus the premium.
+
+The variants replace the trailing cash flow by one that the company can sustain (the earnings times the payout that the expected growth leaves, 1 - g / ROE), by the average of the last ten years (normalized), or by the ten-year average payout with the average growth of the last ten years (smoothed). The yearly series also has the premium of the dividends alone.
+
+The premium rises when prices fall for the same cash flows, as in late 2008 (above 6%), and falls in a rally.
 
 Damodaran, A. (2025). "Equity Risk Premiums (ERP): Determinants, Estimation and Implications." SSRN Working Paper 5168609, updated yearly.
-
-**See definition:** [https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/implpr.html](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/implpr.html){:target="_blank"}
 
 **Also known as:** implied ERP, forward-looking equity risk premium, market risk premium.
 
@@ -3541,9 +3668,9 @@ TABLE
 ## get_excess_cape_yield
 Get the Excess CAPE Yield of the US stock market: the earnings yield of the cyclically adjusted price-earnings ratio (CAPE) above the real 10-year Treasury yield, how much more stocks earn than bonds after inflation.
 
-Shiller, Black and Jivraj (2020) introduced the Excess CAPE Yield because the CAPE alone ignores the level of interest rates: a high CAPE is less stretched when real bond yields are low. It tracks the subsequent ten years of US stock returns over bonds more closely than the CAPE does. The real bond yield takes the annualized inflation of the previous ten years as the expected inflation.
+The Excess CAPE Yield is the earnings yield of the cyclically adjusted price-earnings ratio (CAPE) above the real 10-year Treasury yield. Shiller, Black and Jivraj (2020) introduced it because the CAPE alone ignores the level of interest rates: a high CAPE is less stretched when real bond yields are low. It tracks the subsequent ten years of US stock returns over bonds more closely than the CAPE does.
 
-The formula is as follows, with CPI(t-120) the index of 120 months earlier:
+The real bond yield takes the annualized inflation of the previous ten years as the expected inflation. The formula is as follows, with CPI(t-120) the index of 120 months earlier:
 
 $$
 \text{CAPE Yield} = \frac{1}{\text{CAPE}}
@@ -3561,7 +3688,7 @@ $$
 \text{Excess CAPE Yield} = \text{CAPE Yield} - \text{Real Bond Yield}
 $$
 
-The inputs are those of `get_shiller_stock_market_data`: the CAPE of the S&P Composite, the consumer price index and the 10-year Treasury yield (GS10, a monthly average of bond-equivalent yields), monthly from 1881, when ten years of inflation are available. The result equals the Excess CAPE Yield column of Shiller's own file. Every value is a decimal (0.03 for 3%), and the trailing inflation is annually compounded.
+The inputs are those of Robert Shiller's data (see get_shiller_stock_market_data): the CAPE of the S&P Composite, the consumer price index and the 10-year Treasury yield, monthly from 1881, when ten years of inflation are available. The result equals the Excess CAPE Yield of Shiller's own file. Every value is a decimal (0.03 for 3%), and the trailing inflation is annually compounded.
 
 **Also known as:** ECY, excess CAPE yield, CAPE yield spread, real equity risk premium.
 
@@ -3587,6 +3714,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: The CAPE Yield, Trailing Inflation, Real Bond Yield and Excess CAPE Yield per month.
+
+**Notes:**
+
+- The 10-year Treasury yield is GS10, a monthly average of bond-equivalent yields.
 
 **As an example:**
 
@@ -3619,9 +3750,9 @@ Which returns:
 ## get_equity_bond_yield_gap
 Get the equity-bond yield gap of the US stock market: the earnings yield of the S&P Composite minus the 10-year Treasury yield, the comparison known as the Fed model.
 
-The comparison of the earnings yield with the nominal bond yield became known as the Fed model after the Federal Reserve's Humphrey-Hawkins report of July 1997, which noted that the two had moved together. Asness (2003) showed that it compares a real yield (earnings grow with inflation) with a nominal one and does not predict long-term stock returns; the Excess CAPE Yield (`get_excess_cape_yield`) compares with a real bond yield instead.
+The equity-bond yield gap is the earnings yield of the S&P Composite minus the 10-year Treasury yield. The comparison became known as the Fed model after the Federal Reserve's Humphrey-Hawkins report of July 1997, which noted that the two had moved together. Asness (2003) showed that it compares a real yield (earnings grow with inflation) with a nominal one and does not predict long-term stock returns; the Excess CAPE Yield (see get_excess_cape_yield) compares with a real bond yield instead.
 
-The earnings are those of the twelve months up to the month. The formula is as follows, with Equity Bond Yield Gap the column Equity-Bond Yield Gap:
+The earnings are those of the twelve months up to the month. The formula is as follows:
 
 $$
 \text{Earnings Yield} = \frac{\text{Earnings}}{\text{Price}}
@@ -3631,7 +3762,7 @@ $$
 \text{Equity Bond Yield Gap} = \text{Earnings Yield} - \text{Long Interest Rate}
 $$
 
-The inputs are those of `get_shiller_stock_market_data`: the S&P Composite's monthly average price, its trailing twelve-month earnings (the latest months are not published yet, so they are empty) and the 10-year Treasury yield (GS10, a monthly average of bond-equivalent yields). Every value is a decimal (0.05 for 5%).
+The inputs are those of Robert Shiller's data (see get_shiller_stock_market_data): the S&P Composite's monthly average price, its trailing twelve-month earnings and the 10-year Treasury yield. Every value is a decimal (0.05 for 5%).
 
 **Also known as:** Fed model, equity risk premium proxy, earnings yield gap, yield gap.
 
@@ -3657,6 +3788,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: The Earnings Yield, Bond Yield and Equity-Bond Yield Gap per month.
+
+**Notes:**
+
+- The Equity Bond Yield Gap is the column Equity-Bond Yield Gap.
+- The earnings of the latest months are not published yet, so they are empty.
+- The 10-year Treasury yield is GS10, a monthly average of bond-equivalent yields.
 
 **As an example:**
 
@@ -3690,11 +3827,9 @@ Which returns:
 ## get_household_savings_rate
 Get the gross household savings rate of a variety of countries from the OECD's Household Dashboard: the share of household disposable income that is saved rather than spent.
 
-It is a key input to consumption-smoothing and life-cycle/permanent-income theories of household behaviour, and a closely watched signal of both near-term consumption momentum (a falling savings rate can temporarily prop up spending even as income growth slows) and a household sector's buffer against future income shocks. It complements Total Consumption (see `get_total_consumption`) - the two together show how much of household income is spent versus set aside.
+The household savings rate is the share of household disposable income that is saved rather than spent. A falling savings rate lets spending grow faster than income, and the savings are the households' buffer against future income shocks. Together with total consumption (see get_total_consumption) it shows how much of household income is spent and how much is set aside.
 
-The rate is seasonally adjusted and returned as a decimal fraction of adjusted gross disposable income (0.1177 for 11.77%). Because the denominator is adjusted for the net change in pension entitlements and the numerator is gross rather than net saving, this sits above the personal saving rate the BEA publishes for the United States.
-
-**See definition:** [https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC){:target="_blank"}
+The OECD publishes the gross savings rate in its Household Dashboard, seasonally adjusted, as a share of adjusted gross disposable income: a decimal fraction (0.1177 for 11.77%). Because the denominator is adjusted for the net change in pension entitlements and the numerator is gross rather than net saving, the rate sits above the personal saving rate the BEA publishes for the United States.
 
 **Also known as:** household savings ratio, personal savings rate.
 
@@ -3763,11 +3898,9 @@ Which returns:
 ## get_household_debt_to_income_ratio
 Get the household debt to disposable income ratio of a variety of countries from the OECD's Household Dashboard: how indebted households are against what they earn.
 
-This expresses total household gross debt (loans and debt securities) as a share of household gross disposable income, returned as a decimal ratio (1.0014 means debt equals 100.14% of income).
+The household debt to income ratio shows how indebted households are against what they earn: their total gross debt (loans and debt securities) as a share of their gross disposable income. The OECD publishes it in its Household Dashboard as a decimal ratio (1.0014 means debt equals 100.14% of income).
 
-It is a standard household-leverage indicator used in financial-stability analysis: a high or rapidly rising ratio signals households are more exposed to income shocks or interest rate increases (debt-servicing costs rise directly with rates on variable-rate or refinanced debt), and has historically preceded credit-cycle downturns (e.g. in the lead-up to the 2008 financial crisis). It is the household- sector analogue to government debt (see `get_government_debt_to_gdp_ratio`) - the two together give a fuller picture of an economy's overall leverage.
-
-**See definition:** [https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_HHDASH%40DF_HHDASH_INDIC){:target="_blank"}
+A high or rapidly rising ratio means households are more exposed to income shocks or interest rate increases, as debt-servicing costs rise directly with the rates on variable-rate or refinanced debt. It is the household counterpart of government debt (see get_government_debt_to_gdp_ratio); the two together give a fuller picture of an economy's overall leverage.
 
 **Also known as:** household leverage ratio, debt-to-income ratio.
 
@@ -3836,25 +3969,13 @@ Which returns:
 ## get_unemployment_rate
 Get the unemployment rate of a variety of countries: the share of the labour force that is without work but available for and looking for work.
 
-The unemployed are people of working age who are without work, are available for work, and have taken specific steps to find work. The uniform application of this definition results in estimates of unemployment rates that are more internationally comparable than estimates based on national definitions of unemployment.
+The unemployment rate is the share of the labour force that is without work but available for and looking for work. The unemployed are people of working age who are without work, are available for work and have taken specific steps to find work, and the labour force is the unemployed plus those in employment. Applying this definition uniformly gives unemployment rates that are more internationally comparable than those based on national definitions of unemployment. The data is based on labour force surveys (LFS) and seasonally adjusted, and the rate is a decimal fraction of the labour force (0.036 for 3.6%).
 
-This indicator is measured in numbers of unemployed people as a percentage of the labour force and it is seasonally adjusted. The labour force is defined as the total number of unemployed people plus those in employment. Data are based on labour force surveys (LFS).
-
-For European Union countries where monthly LFS information is not available, the monthly unemployed figures are estimated by Eurostat.
+Monthly, every country comes from its most current publisher. Eurostat covers the euro area and the countries it publishes for, estimating the monthly figures of European Union countries without a monthly labour force survey. The Office for National Statistics covers the United Kingdom and the IBGE Brazil, both as the average of the three months ending in each month, as their labour force surveys report it. Eurostat and the ONS publish weeks before the OECD republishes their figures; every other country comes from the OECD. The United States is extended with the months the Bureau of Labor Statistics has published since. The Global Macro Database (GMDB) is an alternative, annual source with the same decimal fractions.
 
 The unemployment rate is a lagging indicator: it tends to rise only once a slowdown is under way, so its change matters more than its level. The Sahm rule, for example, flags a US recession when the three-month average rises 0.5 percentage points above its low of the previous twelve months. Levels differ between countries for structural reasons (labour market rules, participation), so compare a country with its own history or its estimated natural rate rather than with other countries.
 
-**See definition:** [https://data.oecd.org/unemp/unemployment-rate.htm](https://data.oecd.org/unemp/unemployment-rate.htm){:target="_blank"}
-
-It is also possible to get the data from the Global Macro Database (GMDB) by choosing it as the source.
-
-Both sources return the rate as a decimal fraction of the labour force (0.036 for 3.6%), so the two are directly interchangeable. Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so a monthly or quarterly request uses the OECD unless the GMDB is chosen as the source, in which case the period has no effect.
-
-With monthly data (unless the GMDB is chosen as the source) the euro area and the countries Eurostat covers come from Eurostat and the United Kingdom from the Office for National Statistics, which publish weeks before the OECD republishes their figures, and Brazil from the IBGE (as the UK, the average of the three months ending in each month); every other country comes from the OECD. The United States is extended with the months the Bureau of Labor Statistics has published since, when both agree on the months they share. The UK figure is the average of the three months ending in each month, as the Labour Force Survey reports it.
-
-Both sources return a decimal fraction (0.036 for 3.6%).
-
-The unemployment gap is the unemployment rate minus its natural rate, the labour market slack that Phillips curves and Taylor rules use: a negative gap means a labour market tighter than its sustainable level. The natural rate is the Congressional Budget Office's noncyclical rate of unemployment (FRED series NROU), the rate that arises from all sources except fluctuations in aggregate demand, which the CBO estimates as part of its potential output (Shackleton, 2018). It is published quarterly for the United States, so each month takes the rate of its quarter and a year the average of its quarters; it needs a FRED API key, and other countries, which have no such published estimate, are left out with a warning (transform "hp_cycle" gives the deviation from a statistical trend for any country).
+The unemployment gap is the unemployment rate minus its natural rate, the labour market slack that Phillips curves and Taylor rules use: a negative gap means a labour market tighter than its sustainable level. The natural rate is the Congressional Budget Office's noncyclical rate of unemployment (FRED series NROU), the rate that arises from all sources except fluctuations in aggregate demand, which the CBO estimates as part of its potential output (Shackleton, 2018). It is published quarterly for the United States only; for any country, the Hodrick-Prescott cycle gives the deviation from a statistical trend instead.
 
 The formula for the unemployment gap is as follows:
 
@@ -3868,6 +3989,7 @@ $$
 
 - paper | Shackleton, R. (2018). "Estimating and Projecting Potential Output Using CBO's Forecasting Growth Model." Congressional Budget Office Working Paper 2018-03.
 - paper | Staiger, D., Stock, J. H., & Watson, M. W. (1997). "The NAIRU, Unemployment and Monetary Policy." Journal of Economic Perspectives, 11(1), 33-49.
+- paper | [OECD, Unemployment rate](https://www.oecd.org/en/data/indicators/unemployment-rate.html){:target="_blank"}
 - source | Eurostat, [Unemployment by sex and age, monthly data](https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table){:target="_blank"} (une_rt_m)
 - source | Office for National Statistics, [Unemployment rate, aged 16 and over, seasonally adjusted](https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms){:target="_blank"} (MGSX)
 - source | IBGE (Brazilian Institute of Geography and Statistics), [PNAD Contínua unemployment rate](https://sidra.ibge.gov.br/tabela/6381){:target="_blank"} (6381, 4099)
@@ -3917,6 +4039,17 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Unemployment Rate.
 
+**Notes:**
+
+- Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so a monthly or
+quarterly request uses the OECD unless the GMDB is chosen as the source, in which case the period has no
+effect. The monthly publishers are used unless the GMDB is chosen.
+- The months of the Bureau of Labor Statistics extend the United States when both agree on the months they
+share.
+- For the unemployment gap each month takes the natural rate of its quarter and a year the average of its
+quarters. It needs a FRED API key, and other countries, which have no such published estimate, are left out
+with a warning (transform "hp_cycle" gives the deviation from a statistical trend).
+
 **As an example:**
 
 ```python
@@ -3950,9 +4083,9 @@ Which returns:
 ## get_sahm_rule
 Get the Sahm rule recession indicator of a variety of countries: how far the three-month average unemployment rate has risen above its low of the previous twelve months, a recession signal at 0.5 percentage points.
 
-Sahm (2019) found that every US recession since 1970 began within a few months of the three-month average unemployment rate rising 0.5 percentage points above its low of the previous year, with no false signal outside recessions over that period. The rule was calibrated on the United States; for other countries it is a gauge of how fast unemployment rises, and a threshold that fits their labour markets may differ.
+The Sahm rule is a recession indicator: how far the three-month average unemployment rate has risen above its low of the previous twelve months. Sahm (2019) found that every US recession since 1970 began within a few months of that average rising 0.5 percentage points above its low of the previous year, with no false signal outside recessions over that period. The rule was calibrated on the United States; for other countries it is a gauge of how fast unemployment rises, and a threshold that fits their labour markets may differ.
 
-The Prior Low is the lowest Three Month Average of the twelve months before (t - 12 to t - 1), and the Recession Signal is 1 when the Sahm Rule reaches `threshold` and 0 otherwise. The formula is as follows:
+The Prior Low is the lowest Three Month Average of the twelve months before (t - 12 to t - 1), and the Recession Signal is 1 when the Sahm Rule reaches the threshold and 0 otherwise. The formula is as follows:
 
 $$
 \text{Three Month Average} = \frac{\text{Unemployment Rate} + \text{Unemployment Rate}_{t-1} + \text{Unemployment Rate}_{t-2}}{3}
@@ -3974,11 +4107,9 @@ $$
 \text{Recession Signal} = 0 \quad \text{if } \text{Sahm Rule} < \texttt{threshold}
 $$
 
-Min(X, 12) is the lowest value of X over 12 months. The Three Month Average and Prior Low are the columns Three-Month Average and Prior Twelve-Month Low.
+Min(X, 12) is the lowest value of X over 12 months. The low leaves the current month out, so the indicator turns negative when the average falls to a new low.
 
-The unemployment rate is the monthly one of `get_unemployment_rate` (the OECD, Eurostat, the ONS, the IBGE and the Bureau of Labor Statistics), as a decimal, so a Sahm Rule of 0.005 is 0.5 percentage points. Countries that publish their unemployment rate quarterly only, such as New Zealand, are not included. The low leaves the current month out, so the indicator turns negative when the average falls to a new low. A month without a figure (the US October 2025, not published during the government shutdown) is left out of the three-month average, which then covers the other two months.
-
-The figures use the unemployment rates as currently published, so they equal the Federal Reserve Bank of St. Louis' SAHMCURRENT for the United States. Its real-time version (SAHMREALTIME) uses the rates as first published each month, which differ from the revised ones by up to a few hundredths of a percentage point.
+The unemployment rate is the monthly one of get_unemployment_rate (the OECD, Eurostat, the ONS, the IBGE and the Bureau of Labor Statistics), as a decimal, so a Sahm Rule of 0.005 is 0.5 percentage points. The figures use the unemployment rates as published after revisions, so they equal the Federal Reserve Bank of St. Louis' SAHMCURRENT for the United States. Its real-time version (SAHMREALTIME) uses the rates as first published each month, which differ from the revised ones by up to a few hundredths of a percentage point.
 
 **Also known as:** Sahm recession indicator, real-time recession signal, unemployment trigger.
 
@@ -4014,6 +4145,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The Three-Month Average, Prior Twelve-Month Low, Sahm Rule and Recession Signal per country
 and month.
 
+**Notes:**
+
+- The Three Month Average and Prior Low are the columns Three-Month Average and Prior Twelve-Month Low.
+- Countries that publish their unemployment rate quarterly only, such as New Zealand, are not included.
+- A month without a figure (the US October 2025, not published during the government shutdown) is left out of
+the three-month average, which then covers the other two months.
+
 **As an example:**
 
 ```python
@@ -4046,14 +4184,14 @@ Which returns:
 ## get_job_vacancy_rate
 Get the job vacancy rate of a variety of countries: the share of all posts employers are trying to fill, the unmet demand for labour.
 
-The job vacancy rate is the share of all posts, occupied or not, that employers are actively trying to fill from outside the company. It measures unmet labour demand, the counterpart of the unemployment rate: plotted against each other, the two trace the Beveridge curve, where a movement along the curve reflects the business cycle and a shift of the curve a change in how well job seekers and vacancies are matched. A high vacancy rate next to low unemployment points to a tight labour market and, in time, wage pressure.
+The job vacancy rate is the share of all posts, occupied or not, that employers are actively trying to fill from outside the company. It measures unmet labour demand, the counterpart of the unemployment rate. Plotted against each other, the two trace the Beveridge curve: a movement along the curve reflects the business cycle and a shift of the curve a change in how well job seekers and vacancies are matched. A high vacancy rate next to low unemployment points to a tight labour market and, in time, wage pressure.
 
 Each country comes from its official publisher, seasonally adjusted:
 
 - Eurostat for the euro area, the European Union and around 30 European countries: the job vacancy statistics (Regulation (EC) No 453/2008) of industry, construction and services (NACE Rev. 2.1 B-T), quarterly from 2006 for the euro area and starting between 2008 and 2017 for most countries (Denmark from 2026Q1).
-- The Bureau of Labor Statistics for the United States: the job openings rate of total nonfarm from the Job Openings and Labor Turnover Survey (JOLTS), monthly from December 2000. The BLS API returns about the last three years; with a FRED API key the full history comes from FRED (series JTSJOR), which republishes it.
+- The Bureau of Labor Statistics for the United States: the job openings rate of total nonfarm from the Job Openings and Labor Turnover Survey (JOLTS), monthly from December 2000, with the full history through FRED (series JTSJOR), which republishes it.
 
-Both define the rate the same way, as the vacancies (job openings) on a reference day over the occupied posts (employment) plus the vacancies, and return it as a decimal (0.045 for 4.5%). The quarterly US value is the average of its three months, for complete quarters only.
+Both define the rate the same way, as the vacancies (job openings) on a reference day over the occupied posts (employment) plus the vacancies, a decimal (0.045 for 4.5%).
 
 The formula is as follows:
 
@@ -4061,14 +4199,12 @@ $$
 \text{Job Vacancy Rate} = \frac{\text{Job Vacancies}}{\text{Occupied Posts} + \text{Job Vacancies}}
 $$
 
-The rate is the publishers' own figure, published in percent and divided by 100 here.
-
-See definitions: [https://ec.europa.eu/eurostat/cache/metadata/en/jvs_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/jvs_esms.htm){:target="_blank"} and [https://www.bls.gov/jlt/](https://www.bls.gov/jlt/){:target="_blank"}
-
 **Also known as:** vacancy rate, job openings rate, JOLTS, labour demand.
 
 **References:**
 
+- paper | [Eurostat, Job vacancy statistics (jvs), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/jvs_esms.htm){:target="_blank"}
+- paper | [U.S. Bureau of Labor Statistics, Job Openings and Labor Turnover Survey (JOLTS)](https://www.bls.gov/jlt/){:target="_blank"}
 - source | FRED (Federal Reserve Bank of St. Louis), [Job Openings: Total Nonfarm, rate](https://fred.stlouisfed.org/series/JTSJOR){:target="_blank"} (JTSJOR)
 - source | U.S. Bureau of Labor Statistics, [JOLTS job openings rate, total nonfarm](https://data.bls.gov/timeseries/JTS000000000000000JOR){:target="_blank"} (JTS000000000000000JOR)
 - source | Eurostat, [Job vacancy statistics by NACE Rev. 2, quarterly data](https://ec.europa.eu/eurostat/databrowser/view/jvs_q_r21/default/table){:target="_blank"} (jvs_q_r21, JVR)
@@ -4106,6 +4242,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Job Vacancy Rate per country.
 
+**Notes:**
+
+- The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- The rate is the publishers' own figure, published in percent and divided by 100 here.
+- The quarterly US value is the average of its three months, for complete quarters only.
+
 **As an example:**
 
 ```python
@@ -4139,7 +4281,7 @@ Which returns:
 ## get_okuns_law
 Get Okun's law of a variety of countries: how many percentage points the unemployment rate moves for each percentage point of real GDP growth, and the growth at which it stays unchanged.
 
-Okun (1962) found that US unemployment rose by about a third of a point for every point output grew less than its potential. Ball, Leigh and Loungani (2017) estimate the difference version of the law, the change in the unemployment rate on the growth of real GDP, for twenty advanced economies and find it holds in every one of them, with coefficients from about -0.15 (Japan) to -0.85 (Spain) that differ with the labour market institutions of each country. The growth at which the unemployment rate is unchanged is an estimate of the potential growth of the economy.
+Okun's law is the relation between output and unemployment: how many percentage points the unemployment rate moves for each percentage point of real GDP growth. Okun (1962) found that US unemployment rose by about a third of a point for every point output grew less than its potential. Ball, Leigh and Loungani (2017) estimate the difference version of the law, the change in the unemployment rate on the growth of real GDP, for twenty advanced economies and find it holds in every one of them, with coefficients from about -0.15 (Japan) to -0.85 (Spain) that differ with the labour market institutions of each country. The growth at which the unemployment rate is unchanged is an estimate of the potential growth of the economy.
 
 The formula is as follows, with Unemployment Change the change in the unemployment rate, bar(Unemployment Change) its average over the T periods and $$\text{Error}_{t}$$ the residuals:
 
@@ -4155,7 +4297,9 @@ $$
 \text{R Squared} = 1 - \frac{\sum_{t=1}^{T} \text{Error}_{t}^{2}}{\sum_{t=1}^{T} \left(\text{Unemployment Change}_{t} - \overline{\text{Unemployment Change}}\right)^{2}}
 $$
 
-Both changes are over a year: on quarterly data the change of the unemployment rate and the growth of real GDP on the same quarter a year earlier (overlapping, as Ball, Leigh and Loungani's annual changes measured every quarter), on yearly data on the year before. The coefficients are the ordinary least squares estimates on the periods both series have within the date range. Quarterly data comes from get_unemployment_rate (the OECD) and get_gross_domestic_product_growth (year over year), yearly data from the Global Macro Database (the unemployment rate and real GDP).
+Both changes are over a year: on quarterly data the change of the unemployment rate and the growth of real GDP on the same quarter a year earlier (overlapping, as Ball, Leigh and Loungani's annual changes measured every quarter), on yearly data on the year before. The coefficients are the ordinary least squares estimates on the periods both series have within the date range.
+
+Quarterly data comes from the OECD's unemployment rate (see get_unemployment_rate) and the year-over-year growth of real GDP (see get_gross_domestic_product_growth), yearly data from the Global Macro Database (the unemployment rate and real GDP).
 
 **Also known as:** Okun's coefficient, Okun's law, unemployment-output relationship, growth-unemployment trade-off.
 
@@ -4214,7 +4358,7 @@ Which returns:
 ## get_labour_market_tightness
 Get the labour market tightness of a variety of countries: the number of job vacancies per unemployed person, above one when there are more open jobs than people looking for one.
 
-The ratio of vacancies to unemployment (V/U) is the measure of tightness of search and matching models and the one the Federal Reserve watches for wage pressure: it peaked at two vacancies per unemployed person in the United States in 2022. Beveridge (1944) defined full employment as more vacant jobs than unemployed persons; Barlevy, Faberman, Hobijn and Şahin (2024) show how the Beveridge curve, vacancies against unemployment, shifted in the recovery from the pandemic.
+Labour market tightness is the number of job vacancies per unemployed person, above one when there are more open jobs than people looking for one. The ratio of vacancies to unemployment (V/U) is the measure of tightness of search and matching models: it peaked at two vacancies per unemployed person in the United States in 2022. Beveridge (1944) defined full employment as more vacant jobs than unemployed persons; Barlevy, Faberman, Hobijn and Şahin (2024) show how the Beveridge curve, vacancies against unemployment, shifted in the recovery from the pandemic.
 
 The formula is as follows:
 
@@ -4230,7 +4374,7 @@ $$
 \text{Labour Market Tightness} = \text{Vacancies per Occupied Post} \cdot \text{Employed per Unemployed}
 $$
 
-The job vacancy rate (get_job_vacancy_rate: Eurostat's job vacancy statistics and, for the United States, the JOLTS job openings rate) is the vacancies over the occupied posts plus the vacancies, and the unemployment rate (get_unemployment_rate) the unemployed over the employed plus the unemployed, so their product is the vacancies per unemployed person when the occupied posts equal the employed persons. The occupied posts of the surveys leave out parts of the economy (agriculture, and for Eurostat in some countries the public sector), so the ratio is somewhat lower than the vacancies over the unemployed counted directly; for the United States the two differ by the gap between payroll and household survey employment, a few percent. The quarterly unemployment rate is the average of its months, for complete quarters only.
+The job vacancy rate (see get_job_vacancy_rate: Eurostat's job vacancy statistics and, for the United States, the JOLTS job openings rate) is the vacancies over the occupied posts plus the vacancies, and the unemployment rate (see get_unemployment_rate) the unemployed over the employed plus the unemployed. Their product is therefore the vacancies per unemployed person when the occupied posts equal the employed persons. The occupied posts of the surveys leave out parts of the economy (agriculture, and for Eurostat in some countries the public sector), so the ratio is somewhat lower than the vacancies over the unemployed counted directly; for the United States the two differ by the gap between payroll and household survey employment, a few percent.
 
 **Also known as:** V/U ratio, vacancies to unemployment, job openings per unemployed, Beveridge curve, labor market tightness.
 
@@ -4278,6 +4422,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The job vacancies per unemployed person, a column per country.
 
+**Notes:**
+
+- The quarterly unemployment rate is the average of its months, for complete quarters only.
+
 **As an example:**
 
 ```python
@@ -4308,14 +4456,12 @@ Which returns:
 ## get_wage_growth
 Get the wage growth of a variety of countries: how fast pay rises on the same period a year earlier, before or after inflation.
 
-Wage growth is what central banks watch for second-round effects of inflation: pay rising faster than productivity growth plus the inflation target pushes up unit labour costs (get_unit_labour_costs) and, in time, prices. Real wage growth, after consumer price inflation, shows whether households' purchasing power rises.
+Wage growth is how fast pay rises on the same period a year earlier. Pay rising faster than labour productivity pushes up unit labour costs (see get_unit_labour_costs). Real wage growth, after consumer price inflation, shows whether households' purchasing power rises.
 
-The measures:
+Two measures cover the countries:
 
-- Average hourly earnings for the United States: the average hourly earnings of all employees on private nonfarm payrolls from the Bureau of Labor Statistics' Current Employment Statistics, monthly and seasonally adjusted (series CES0500000003). The BLS API returns about the last three years; with a FRED API key the history from March 2006 comes from FRED. As an average over all employees it moves with the mix of jobs: it jumped in 2020 when lower-paid jobs were lost first.
+- Average hourly earnings for the United States: the average hourly earnings of all employees on private nonfarm payrolls from the Bureau of Labor Statistics' Current Employment Statistics, monthly and seasonally adjusted (series CES0500000003), from March 2006 through FRED. As an average over all employees it moves with the mix of jobs: it jumped in 2020 when lower-paid jobs were lost first.
 - The labour cost index for the euro area, the European Union and around 30 European countries: Eurostat's index of wages and salaries per hour worked in industry, construction and services (Regulation (EC) No 450/2003), quarterly, seasonally and calendar adjusted, which keeps the mix of industries fixed.
-
-See definitions: [https://www.bls.gov/ces/](https://www.bls.gov/ces/){:target="_blank"} and [https://ec.europa.eu/eurostat/cache/metadata/en/lci_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/lci_esms.htm){:target="_blank"}
 
 The formula is as follows, with Wage(t-n) the wage a year earlier (n = 12 months, 4 quarters or 1 year):
 
@@ -4327,12 +4473,14 @@ $$
 \text{Real Wage Growth} = \frac{1 + \text{Wage Growth}}{1 + \text{Inflation Rate}} - 1
 $$
 
-The inflation rate is the change of the consumer price index of get_consumer_price_index over the same year (the harmonised index for the countries of Eurostat), averaged to quarters and years from its months for complete periods only. Quarterly and yearly wages are the average of their months (or quarters), for complete periods only. The result is a decimal (0.04 for 4%).
+The inflation rate is the change of the consumer price index of get_consumer_price_index over the same year (the harmonised index for the countries of Eurostat). The result is a decimal (0.04 for 4%).
 
 **Also known as:** wage inflation, earnings growth, pay growth, real wages, average hourly earnings, labour cost index, compensation growth.
 
 **References:**
 
+- paper | [U.S. Bureau of Labor Statistics, Current Employment Statistics - CES (National)](https://www.bls.gov/ces/){:target="_blank"}
+- paper | [Eurostat, Labour cost index (lci), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/lci_esms.htm){:target="_blank"}
 - source | FRED (Federal Reserve Bank of St. Louis), [Average Hourly Earnings of All Employees, Total Private](https://fred.stlouisfed.org/series/CES0500000003){:target="_blank"} (CES0500000003)
 - source | U.S. Bureau of Labor Statistics, [Average hourly earnings of all employees, total private](https://data.bls.gov/timeseries/CES0500000003){:target="_blank"} (CES0500000003)
 - source | Eurostat, [Labour cost index, wages and salaries, quarterly data](https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table){:target="_blank"} (lc_lci_r2_q, D11)
@@ -4375,6 +4523,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The wage growth as a decimal, a column per country.
 
+**Notes:**
+
+- The BLS API returns about the last three years; with a FRED API key the history from March 2006 comes from
+FRED.
+- Quarterly and yearly wages are the average of their months (or quarters), and the inflation rate is
+averaged to quarters and years from its months, for complete periods only.
+
 **As an example:**
 
 ```python
@@ -4407,9 +4562,9 @@ Which returns:
 ## get_labour_force_participation
 Get the labour force participation rate or the employment-to-population ratio of a variety of countries: the share of the working-age population that works or looks for work, or that works.
 
-The unemployment rate only counts the people looking for work, so it falls when discouraged job seekers stop looking. The participation rate and the employment-to-population ratio show the labour supply itself: an ageing population lowers participation, and the employment-to-population ratio fell in the United States after 2008 while the unemployment rate recovered.
+The labour force participation rate is the share of the working-age population that works or looks for work, and the employment-to-population ratio the share that works. The unemployment rate only counts the people looking for work, so it falls when discouraged job seekers stop looking. These two ratios show the labour supply itself: an ageing population lowers participation, and the employment-to-population ratio fell in the United States after 2008 while the unemployment rate recovered.
 
-The data is the International Labour Organization's modelled estimates as the World Bank publishes them in the World Development Indicators, yearly from 1991 for around 190 countries, for the population aged 15 and over. The ILO harmonises national labour force surveys to its definitions and estimates the years and countries without a survey, so the figures are comparable across countries; they differ from national figures with other age limits, such as the US civilian participation rate of the population aged 16 and over.
+The data is the International Labour Organization's modelled estimates as the World Bank publishes them in the World Development Indicators, yearly from 1991 for around 190 countries, for the population aged 15 and over. The ILO harmonises national labour force surveys to its definitions and estimates the years and countries without a survey, so the figures are comparable across countries. They differ from national figures with other age limits, such as the US civilian participation rate of the population aged 16 and over.
 
 The formula is as follows, with Population the population aged 15 and over:
 
@@ -4421,12 +4576,11 @@ $$
 \text{Employment to Population Ratio} = \frac{\text{Employed}}{\text{Population}}
 $$
 
-**See definition:** [https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/](https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/){:target="_blank"}
-
 **Also known as:** participation rate, labor force participation, LFPR, employment rate, employment to population ratio, EPOP, labour supply.
 
 **References:**
 
+- paper | International Labour Organization (2013). Resolution concerning statistics of work, employment and labour underutilization. 19th International Conference of Labour Statisticians: [https://www.ilo.org/resource/resolution-concerning-statistics-work-employment-and-labour-0](https://www.ilo.org/resource/resolution-concerning-statistics-work-employment-and-labour-0){:target="_blank"}
 - source | World Bank, [Labor force participation rate, total (% of total population ages 15+, modeled ILO estimate)](https://data.worldbank.org/indicator/SL.TLF.CACT.ZS){:target="_blank"} (SL.TLF.CACT.ZS)
 - source | World Bank, [Employment to population ratio, 15+, total (%, modeled ILO estimate)](https://data.worldbank.org/indicator/SL.EMP.TOTL.SP.ZS){:target="_blank"} (SL.EMP.TOTL.SP.ZS)
 
@@ -4488,7 +4642,9 @@ Which returns:
 ## get_labour_share
 Get the labour income share of a variety of countries: the part of GDP that goes to labour as wages, salaries and the labour income of the self-employed, rather than to capital.
 
-A falling labour share means profits and capital income take a larger part of what the economy produces; a rising one squeezes profit margins, often late in a business cycle when the labour market is tight. Counting the compensation of employees alone understates the labour share where many people are self-employed, so the International Labour Organization adds the part of the self-employed's mixed income that pays for their work, imputed from the earnings of employees with similar characteristics.
+The labour income share is the part of GDP that goes to labour, as wages, salaries and the labour income of the self-employed, rather than to capital. A falling labour share means profits and capital income take a larger part of what the economy produces, and a rising one a smaller part.
+
+Counting the compensation of employees alone understates the labour share where many people are self-employed, so the International Labour Organization (ILO) adds the part of the self-employed's mixed income that pays for their work, imputed from the earnings of employees with similar characteristics.
 
 The formula is as follows, with Self Employed Labour Income the labour income of the self-employed:
 
@@ -4496,9 +4652,9 @@ $$
 \text{Labour Income Share} = \frac{\text{Compensation of Employees} + \text{Self Employed Labour Income}}{\text{GDP}}
 $$
 
-The data is the ILO's modelled estimates (ILOSTAT, indicator LAP_2GDP_NOC_RT_A, yearly from 2004 for around 190 countries), GDP at basic prices less taxes on production; the latest years are estimates the ILO revises. Source: ILOSTAT, International Labour Organization, [https://ilostat.ilo.org](https://ilostat.ilo.org){:target="_blank"} (CC BY 4.0).
+The data is the ILO's modelled estimates, yearly from 2004 for around 190 countries, with GDP at basic prices less taxes on production. The latest years are estimates the ILO revises.
 
-**See definition:** [https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-income-share-and-distribution/](https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-income-share-and-distribution/){:target="_blank"}
+Source: ILOSTAT, International Labour Organization, [https://ilostat.ilo.org](https://ilostat.ilo.org){:target="_blank"} (CC BY 4.0).
 
 **Also known as:** labour share, labor share of income, wage share, factor shares, labour income share.
 
@@ -4534,6 +4690,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The labour income share as a decimal (0.56 for 56% of GDP), indexed by year with a column per
 country.
 
+**Notes:**
+
+- The ILOSTAT indicator is LAP_2GDP_NOC_RT_A.
+
 **As an example:**
 
 ```python
@@ -4561,7 +4721,7 @@ Which returns:
 ## get_misery_index
 Get the Misery Index of a variety of countries: the unemployment rate plus the inflation rate, a gauge of the economic discomfort households feel.
 
-The unemployment rate is the annual one from the Global Macro Database (or the OECD as the source) and the inflation rate the Global Macro Database's annual CPI inflation.
+The Misery Index is the unemployment rate plus the inflation rate, a gauge of the economic discomfort households feel. A higher Misery Index indicates a more uncomfortable economic climate for the average household, a lower value a more comfortable one.
 
 The formula is as follows:
 
@@ -4569,9 +4729,7 @@ $$
 \text{Misery Index} = \text{Unemployment Rate} + \text{Inflation Rate}
 $$
 
-The Unemployment Rate and Inflation Rate are both retrieved as annual decimal fractions (0.05 for 5%) whichever source is used, so they line up directly for the addition and the result is itself a decimal fraction (0.0774 for a Misery Index of 7.74).
-
-A higher Misery Index indicates a more uncomfortable economic climate for the average household, while a lower value indicates a more comfortable one. It was originally popularized by economist Arthur Okun.
+The unemployment rate is the annual one of the Global Macro Database (or of the OECD as the source) and the inflation rate the Global Macro Database's annual CPI inflation. Both are decimal fractions (0.05 for 5%) whichever source is used, so the index is a decimal fraction as well (0.0774 for a Misery Index of 7.74).
 
 **Also known as:** economic discomfort index, Okun's misery index.
 
@@ -4641,15 +4799,7 @@ Which returns:
 ## get_labour_productivity
 Get the labour productivity of a variety of countries: the GDP produced per hour worked.
 
-GDP per hour worked is a measure of labour productivity. It measures how efficiently labour input is combined with other factors of production and used in the production process. Labour input is defined as total hours worked of all persons engaged in production. Labour productivity only partially reflects the productivity of labour in terms of the personal capacities of workers or the intensity of their effort.
-
-The ratio between the output measure and the labour input depends to a large degree on the presence and/or use of other inputs (e.g. capital, intermediate inputs, technical, organisational and efficiency change, economies of scale).
-
-The level is reported in US dollars per hour worked at constant prices (currently referenced to 2020), converted with Purchasing Power Parities (PPPs) so that it is comparable across countries, for the total economy and on an annual basis. It is a level rather than an index, so a value of 61.36 means 61.36 PPP-converted US dollars of GDP produced per hour worked.
-
-The level is the OECD's own figure (the source's calculation).
-
-The real GDP is at constant prices in PPP-converted US dollars and the hours are the total hours worked by all persons engaged in production.
+Labour productivity is the GDP produced per hour worked. It measures how efficiently labour input is combined with other factors of production and used in the production process, where labour input is the total hours worked of all persons engaged in production. It only partially reflects the productivity of labour in terms of the personal capacities of workers or the intensity of their effort: the ratio between output and labour input depends to a large degree on the presence and use of other inputs, such as capital, intermediate inputs, technical, organisational and efficiency change, and economies of scale.
 
 The formula is as follows:
 
@@ -4657,12 +4807,13 @@ $$
 \text{Labour Productivity} = \frac{\text{Real GDP}}{\text{Total Hours Worked}}
 $$
 
-**See definition:** [https://data.oecd.org/lprdty/gdp-per-hour-worked.htm](https://data.oecd.org/lprdty/gdp-per-hour-worked.htm){:target="_blank"}
+The OECD publishes it yearly for the total economy, as a level in US dollars per hour worked at constant prices (referenced to 2020), converted with Purchasing Power Parities (PPPs) so that it is comparable across countries. A value of 61.36 means 61.36 PPP-converted US dollars of GDP produced per hour worked.
 
 **Also known as:** labor productivity, output per worker.
 
 **References:**
 
+- paper | [OECD, GDP per hour worked](https://www.oecd.org/en/data/indicators/gdp-per-hour-worked.html){:target="_blank"}
 - source | OECD, [Productivity database, GDP per hour worked](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PDB%40DF_PDB&df[ag]=OECD.SDD.TPS){:target="_blank"} (DSD_PDB@DF_PDB, GDPHRS)
 
 **Args:**
@@ -4692,6 +4843,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Labour Productivity.
+
+**Notes:**
+
+- The level is the OECD's own figure (the source's calculation).
 
 **As an example:**
 
@@ -4725,9 +4880,7 @@ Get the unit labour costs of a variety of countries: what an economy pays its em
 
 Unit labour costs are the average cost of labour per unit of output: what an economy pays its employees for producing one unit of real GDP. They link wages to productivity (see get_labour_productivity): pay rising faster than output per worker raises unit labour costs, which firms either pass on in prices or absorb in their margins. That makes them a measure of domestic cost pressure and, compared between countries, of cost competitiveness; the European Union's macroeconomic imbalance procedure, for example, watches their growth over three years.
 
-The OECD compiles them for the total economy, employment based, from the national accounts: the compensation of employees per employee divided by real GDP per person employed (OECD Compendium of Productivity Indicators). They are published quarterly, seasonally adjusted, as an index with 2015 = 100 in national currency, so compare their growth rather than their level between countries; the growth over a lag of 4 gives the change on the same quarter a year earlier as a decimal.
-
-The index is the OECD's own figure (the source's calculation).
+The OECD compiles them for the total economy, employment based, from the national accounts: the compensation of employees per employee divided by real GDP per person employed (OECD Compendium of Productivity Indicators).
 
 The formula is as follows:
 
@@ -4735,7 +4888,7 @@ $$
 \text{Unit Labour Costs} = \frac{\frac{\text{Compensation of Employees}}{\text{Employees}}}{\frac{\text{Real GDP}}{\text{Total Employment}}}
 $$
 
-**See definition:** [https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PDB%40DF_PDB_ULC_Q&df[ag]=OECD.SDD.TPS](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_PDB%40DF_PDB_ULC_Q&df[ag]=OECD.SDD.TPS){:target="_blank"}
+They are published quarterly, seasonally adjusted, as an index with 2015 = 100 in national currency, so compare their growth rather than their level between countries. The growth over a lag of 4 gives the change on the same quarter a year earlier as a decimal.
 
 **Also known as:** unit labor costs, ULC, labour cost per unit of output.
 
@@ -4771,6 +4924,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Unit Labour Costs (index, 2015 = 100).
 
+**Notes:**
+
+- The index is the OECD's own figure (the source's calculation).
+
 **As an example:**
 
 ```python
@@ -4803,18 +4960,15 @@ Which returns:
 ## get_income_inequality
 Get the income inequality of a variety of countries: how unevenly household disposable income is spread across the population.
 
-Income is defined as household disposable income in a particular year. It consists of earnings, self-employment and capital income and public cash transfers; income taxes and social security contributions paid by households are deducted. The income of the household is attributed to each of its members, with an adjustment to reflect differences in needs for households of different sizes.
+Income inequality describes how unevenly household disposable income is spread across the population. Income is household disposable income in a particular year: earnings, self-employment and capital income and public cash transfers, less the income taxes and social security contributions households pay. The income of a household is attributed to each of its members, with an adjustment for the different needs of households of different sizes.
 
-The Gini coefficient is based on the comparison of cumulative proportions of the population against cumulative proportions of income they receive, and it ranges between 0 in the case of perfect equality and 1 in the case of perfect inequality.
-
-One Gini coefficient is returned per country, for the total population and on the OECD's current income definition (in use since 2012). The other inequality measures published alongside it in the same dataflow (the P90/P10, P90/P50 and P50/P10 decile ratios, the Palma ratio and the S80/S20 quintile share) are not returned here.
-
-**See definition:** [https://data.oecd.org/inequality/income-inequality.htm](https://data.oecd.org/inequality/income-inequality.htm){:target="_blank"}
+The Gini coefficient compares the cumulative proportions of the population with the cumulative proportions of income they receive. It ranges from 0 in the case of perfect equality to 1 in the case of perfect inequality. The OECD publishes it per country for the total population, on its income definition in use since 2012.
 
 **Also known as:** Gini coefficient, income distribution.
 
 **References:**
 
+- paper | [OECD, Income inequality](https://www.oecd.org/en/data/indicators/income-inequality.html){:target="_blank"}
 - source | OECD, [Income Distribution Database, Gini coefficient of disposable income](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_WISE_IDD%40DF_IDD&df[ag]=OECD.WISE.INE){:target="_blank"} (DSD_WISE_IDD@DF_IDD, INC_DISP_GINI)
 
 **Args:**
@@ -4845,6 +4999,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Income Inequality.
 
+**Notes:**
+
+- The other inequality measures published alongside the Gini coefficient in the same dataflow (the P90/P10,
+P90/P50 and P50/P10 decile ratios, the Palma ratio and the S80/S20 quintile share) are not returned.
+
 **As an example:**
 
 ```python
@@ -4874,7 +5033,7 @@ Which returns:
 ## get_population_statistics
 Get the population statistics of a variety of countries: the number of people who usually live in a country and how it grows.
 
-Population is defined as all nationals present in, or temporarily absent from a country, and aliens permanently settled in a country. This indicator shows the number of people that usually live in an area. Growth rates are the annual changes in population resulting from births, deaths and net migration during the year.
+The population of a country is the number of people who usually live in it: all nationals present in, or temporarily absent from, the country, and aliens permanently settled in it. Its growth is the annual change resulting from births, deaths and net migration during the year.
 
 Total population includes the following:
 
@@ -4889,16 +5048,15 @@ However, it excludes the following:
 - foreign diplomatic personnel located in the country;
 - civilian aliens temporarily in the country.
 
-Population projections are a common demographic tool. They provide a basis for other statistical projections, helping governments in their decision making.
+Population projections provide a basis for other statistical projections, helping governments in their decision making.
 
-By default the data comes from the Global Macro Database (GMDB), which returns a single total population series per country, in millions of people. Choose the OECD as the source for its series, which breaks the total down by gender, giving a Population, Men and Women series for each country, and reports a plain count of persons rather than millions. Both are annual, and the OECD source uses the historical (observed) series rather than its projections.
-
-**See definition:** [https://data.oecd.org/pop/population.htm](https://data.oecd.org/pop/population.htm){:target="_blank"}
+The Global Macro Database (GMDB) publishes a single total population series per country, in millions of people. The OECD breaks the total down by gender, with a Population, Men and Women series for each country, as a plain count of persons. Both are annual.
 
 **Also known as:** demographic data, census data.
 
 **References:**
 
+- paper | [OECD, Population](https://www.oecd.org/en/data/indicators/population.html){:target="_blank"}
 - source | Global Macro Database, [Population](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (pop)
 - source | OECD, [Historical population data](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_POPULATION%40DF_POP_HIST&df[ag]=OECD.ELS.SAE){:target="_blank"} (DSD_POPULATION@DF_POP_HIST, POP)
 
@@ -4936,6 +5094,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Population Statistics.
 
+**Notes:**
+
+- By default the data comes from the GMDB. The OECD source uses the historical (observed) series rather than
+its projections.
+
 **As an example:**
 
 ```python
@@ -4966,16 +5129,13 @@ Which returns:
 ## get_poverty_rate
 Get the poverty rate of a variety of countries: the share of people whose income falls below the poverty line.
 
-The poverty rate is the ratio of the number of people (in a given age group) whose income falls below the poverty line; taken as half the median household income of the total population.
-
-However, two countries with the same poverty rates may differ in terms of the relative income-level of the poor.
-
-**See definition:** [https://data.oecd.org/inequality/poverty-rate.htm](https://data.oecd.org/inequality/poverty-rate.htm){:target="_blank"}
+The poverty rate is the share of people (in a given age group) whose income falls below the poverty line, taken as half the median household income of the total population. The OECD publishes it after taxes and transfers. Two countries with the same poverty rate may still differ in the relative income level of the poor.
 
 **Also known as:** poverty rate, income poverty.
 
 **References:**
 
+- paper | [OECD, Poverty rate](https://www.oecd.org/en/data/indicators/poverty-rate.html){:target="_blank"}
 - source | OECD, [Income Distribution Database, poverty rate after taxes and transfers](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_WISE_IDD%40DF_IDD&df[ag]=OECD.WISE.INE){:target="_blank"} (DSD_WISE_IDD@DF_IDD, PR_INC_DISP)
 
 **Args:**
@@ -5035,18 +5195,15 @@ Which returns:
 ## get_nonfarm_payrolls
 Get the total nonfarm payroll employment of the United States from the Bureau of Labor Statistics: the number of jobs outside farming, the headline jobs figure.
 
-Nonfarm Payrolls is the headline monthly employment report and one of the most closely watched real-activity indicators in macroeconomics: it counts the number of paid US workers excluding farm employees, general government employees, private household employees and nonprofit organization employees. Sharp month-over-month changes are a core input to business-cycle dating (used directly by the NBER's Business Cycle Dating Committee) and, through Okun's Law, are closely tied to changes in the Unemployment Rate (see `get_unemployment_rate`).
+Nonfarm payrolls are the number of paid US workers excluding farm employees, general government employees, private household employees and nonprofit organization employees. The Bureau of Labor Statistics publishes them in the headline monthly employment report, and FRED republishes them from 1939. They are one of the monthly indicators the NBER's Business Cycle Dating Committee dates recessions from (see get_recession_indicator).
 
-The series is the monthly level of employment in thousands of persons, seasonally adjusted, so 156857 means 156.857 million jobs -- not the monthly change that the headline "jobs added" number refers to. Use the growth for that change.
-
-Without a FRED API key the data comes from the Bureau of Labor Statistics' API, which gives the same figures but only for about the last three years. The full history, from 1939, comes from FRED when a FRED API key is set on the Economics class.
-
-**See definition:** [https://fred.stlouisfed.org/series/PAYEMS](https://fred.stlouisfed.org/series/PAYEMS){:target="_blank"}
+The series is the monthly level of employment in thousands of persons, seasonally adjusted, so 156857 means 156.857 million jobs. It is not the monthly change the headline "jobs added" number refers to; the growth gives that change.
 
 **Also known as:** NFP, nonfarm employment, the "jobs report".
 
 **References:**
 
+- paper | National Bureau of Economic Research, Business Cycle Dating Procedure: Frequently Asked Questions: [https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions){:target="_blank"}
 - source | FRED (Federal Reserve Bank of St. Louis), [All Employees, Total Nonfarm](https://fred.stlouisfed.org/series/PAYEMS){:target="_blank"} (PAYEMS)
 - source | U.S. Bureau of Labor Statistics, [All employees, total nonfarm, seasonally adjusted](https://data.bls.gov/timeseries/CES0000000001){:target="_blank"} (CES0000000001)
 
@@ -5080,6 +5237,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A single-column ("United States") DataFrame of nonfarm payroll
 employment, in thousands of persons.
 
+**Notes:**
+
+- Without a FRED API key the data comes from the Bureau of Labor Statistics' API, which gives the same
+figures but only for about the last three years. The full history, from 1939, comes from FRED when a FRED
+API key is set on the Economics class.
+
 **As an example:**
 
 ```python
@@ -5106,12 +5269,102 @@ Which returns:
 
 ---
 
+## get_household_survey
+Get the levels of the US household survey from the Bureau of Labor Statistics: how many people are in the labour force, employed, unemployed and outside the labour force each month.
+
+The household survey of the Bureau of Labor Statistics (the Current Population Survey) asks about 60,000 households each month about the work of everyone aged 16 and over. Its levels count how many people are in the labour force, employed, unemployed and outside the labour force, from 1948. The labour force is the employed plus the unemployed, and the unemployment rate is the unemployed divided by the labour force.
+
+The survey is the source of the unemployment rate, while nonfarm payrolls (see get_nonfarm_payrolls) come from a separate survey of employers, so the two employment counts can move apart in a month. The levels show what lies behind a change in the unemployment rate: a fall can come from more people employed or from fewer people looking for work, who then count as outside the labour force.
+
+The levels are in thousands of persons, seasonally adjusted, so 170000 is 170 million people. The growth or the difference gives the change from month to month.
+
+**Also known as:** Current Population Survey, CPS, household employment, civilian labor force.
+
+**References:**
+
+- paper | [U.S. Bureau of Labor Statistics, Concepts and Definitions (CPS)](https://www.bls.gov/cps/definitions.htm){:target="_blank"}
+- source | FRED (Federal Reserve Bank of St. Louis), [Civilian Labor Force Level](https://fred.stlouisfed.org/series/CLF16OV){:target="_blank"} (CLF16OV)
+- source | FRED (Federal Reserve Bank of St. Louis), [Employment Level](https://fred.stlouisfed.org/series/CE16OV){:target="_blank"} (CE16OV)
+- source | FRED (Federal Reserve Bank of St. Louis), [Unemployment Level](https://fred.stlouisfed.org/series/UNEMPLOY){:target="_blank"} (UNEMPLOY)
+- source | FRED (Federal Reserve Bank of St. Louis), [Not in Labor Force](https://fred.stlouisfed.org/series/LNS15000000){:target="_blank"} (LNS15000000)
+- source | U.S. Bureau of Labor Statistics, [Labor force status, seasonally adjusted](https://www.bls.gov/cps/){:target="_blank"} (LNS11000000, LNS12000000, LNS13000000, LNS15000000)
+
+**Args:**
+
+- <u>rolling (int, optional):</u> The rolling window size to use for smoothing the data (simple
+moving average). Defaults to None.
+- <u>trailing (int, optional):</u> The trailing window size to use for summing the data over
+trailing periods. Defaults to None.
+- <u>transform (str &#124; list[str] &#124; None, optional):</u> Time series steps applied in order, such as
+"sma:12" (moving average), "ema:12", "std:12", "zscore:60", "percentile:120",
+"yoy", "pct_change:3,annualize:3", "log", "diff", "cumsum" or "hp_trend" and
+"hp_cycle" (Hodrick-Prescott). They run before growth and the date range, on the
+history fetched with it: at least a year of daily and weekly, two years of monthly
+and three years of quarterly data before the start date, so a longer window needs
+an earlier start_date. Defaults to None.
+- <u>growth (bool, optional):</u> Whether to return the growth data or the actual data. Defaults to False.
+- <u>lag (int, optional):</u> The number of periods to lag the data by. Defaults to 1.
+- <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
+combined with growth=True, standardizes the growth values instead of the raw
+values. Defaults to False.
+- <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to.
+Defaults to None, which uses the rounding of the Economics class.
+- <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
+on every column level, or the rows when no column has those names (such as the line
+items of a financial statement). Names that do not exist are logged, and when none
+exist the result is returned in full. Defaults to None, which keeps every column.
+
+**Returns:**
+
+pd.DataFrame: The levels in thousands of persons, a column per level ("Labour Force",
+"Employed", "Unemployed", "Not in Labour Force"), indexed by month.
+
+**Notes:**
+
+- Without a FRED API key the data comes from the Bureau of Labor Statistics' API, which gives the same
+figures but only for about the last three years. The full history, from 1948, comes from FRED when a FRED
+API key is set on the Economics class.
+- The difference from month to month is transform="diff".
+
+**As an example:**
+
+```python
+from financetoolkit import Economics
+
+economics = Economics(
+    start_date='2025-01-01',
+    fred_api_key='FRED_API_KEY',
+    end_date="2025-12-31",
+)
+
+economics.get_household_survey()
+```
+
+Which returns:
+
+|         |   Labour Force |   Employed |   Unemployed |   Not in Labour Force |
+|:--------|---------------:|-----------:|-------------:|----------------------:|
+| 2025-01 |         170696 |     163831 |         6865 |                101989 |
+| 2025-02 |         170441 |     163338 |         7104 |                102405 |
+| 2025-03 |         170641 |     163509 |         7132 |                102382 |
+| 2025-04 |         171054 |     163898 |         7155 |                102143 |
+| 2025-05 |         170492 |     163244 |         7248 |                102893 |
+| 2025-06 |         170380 |     163327 |         7054 |                103205 |
+| 2025-07 |         170412 |     163140 |         7272 |                103373 |
+| 2025-08 |         170750 |     163370 |         7380 |                103251 |
+| 2025-09 |         171261 |     163656 |         7605 |                102964 |
+| 2025-10 |         171401 |     163708 |         7693 |                103028 |
+| 2025-11 |         171541 |     163760 |         7781 |                103092 |
+| 2025-12 |         171495 |     163992 |         7503 |                103321 |
+
+---
+
 ## get_initial_jobless_claims
 Get the weekly initial claims for unemployment insurance of the United States from the Department of Labor: how many people newly file for unemployment benefits.
 
-Initial Jobless Claims counts the number of individuals filing for unemployment insurance for the first time in a given week. Because it is reported weekly (versus Nonfarm Payrolls' monthly cadence, see `get_nonfarm_payrolls`) and captures layoffs essentially in real time, it is one of the most timely leading indicators of labor-market deterioration and a core component of the Conference Board's Leading Economic Index. The continued claims of the same report are in `get_continuing_jobless_claims`.
+Initial jobless claims count the people filing for unemployment insurance in the United States for the first time in a given week. The Department of Labor publishes them weekly, and FRED republishes them. Because they are reported weekly, where nonfarm payrolls (see get_nonfarm_payrolls) are monthly, they show a rise in layoffs within weeks. The continued claims of the same report are in get_continuing_jobless_claims.
 
-Each week is dated by the Saturday it ends, the week the claims were filed. With a monthly, quarterly or yearly period the weeks are combined into that period: by default their average, as FRED converts its weekly series, or the highest, lowest or last week of the period.
+Each week is dated by the Saturday it ends, the week the claims were filed. On monthly, quarterly or yearly data the weeks are combined into that period: by default their average, as FRED converts its weekly series, or the highest, lowest or last week of the period.
 
 The formula is as follows, with $$\text{Claims}_{w}$$ the claims of week w of the N weeks ending in the month:
 
@@ -5124,12 +5377,6 @@ $$
 $$
 
 The first line is the average (the default), the second the highest week.
-
-A week belongs to the month, quarter or year its Saturday falls in, as FRED aggregates the weekly series, so a month has four or five weeks. A period is only returned once all of its weeks are published, so the month that is still running is left out rather than shown as the average of its first weeks. The rolling, trailing, growth and lag options work on the combined series, e.g. the growth over a lag of 12 on monthly data gives the change on the same month a year earlier.
-
-Without a FRED API key the data comes from the Department of Labor's weekly claims report directly, which gives the same figures, although FRED adds the latest weeks before the report includes them. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/ICSA](https://fred.stlouisfed.org/series/ICSA){:target="_blank"}
 
 **Also known as:** initial claims, new unemployment claims, jobless claims, monthly average of initial claims.
 
@@ -5176,6 +5423,17 @@ pd.DataFrame: A single-column ("United States") DataFrame of initial jobless
 claims, seasonally adjusted: weekly, indexed by the Saturday each week ends, or
 per month, quarter or year.
 
+**Notes:**
+
+- A week belongs to the month, quarter or year its Saturday falls in, as FRED aggregates the weekly series, so
+a month has four or five weeks. A period is only returned once all of its weeks are published, so the month
+that is still running is left out rather than shown as the average of its first weeks.
+- The rolling, trailing, growth and lag options work on the combined series, so the growth over a lag of 12 on
+monthly data gives the change on the same month a year earlier.
+- Without a FRED API key the data comes from the Department of Labor's weekly claims report directly, which
+gives the same figures, although FRED adds the latest weeks before the report includes them. When a FRED API
+key is set on the Economics class, it comes from FRED.
+
 **As an example:**
 
 ```python
@@ -5204,9 +5462,9 @@ Which returns:
 ## get_continuing_jobless_claims
 Get the weekly continued claims (insured unemployment) of the United States from the Department of Labor: how many people keep receiving unemployment benefits.
 
-Continued claims count the people who already receive unemployment insurance and claim it for another week: the stock of insured unemployed, where initial claims (see `get_initial_jobless_claims`) are the inflow. Rising continued claims with steady initial claims mean that people who lose their job take longer to find a new one, which is why both are read together.
+Continued claims count the people in the United States who already receive unemployment insurance and claim it for another week: the stock of insured unemployed, where initial claims (see get_initial_jobless_claims) are the inflow. Rising continued claims with steady initial claims mean that people who lose their job take longer to find a new one. The Department of Labor publishes them weekly, and FRED republishes them.
 
-Each week is dated by the Saturday ending the week of unemployment the claims count, as FRED dates CCSA and the Department of Labor's weekly claims report does. That week lies a week before the week the claims are filed, so the weekly news release reports the continued claims a week behind the initial claims: a release with the initial claims of the week ending November 14 gives the continued claims of the week ending November 7. With a monthly, quarterly or yearly period the weeks are combined into that period as in `get_initial_jobless_claims`: by default their average, or the highest, lowest or last week.
+Each week is dated by the Saturday ending the week of unemployment the claims count, as FRED dates CCSA and the Department of Labor's weekly claims report does. That week lies a week before the week the claims are filed, so the weekly news release reports the continued claims a week behind the initial claims: a release with the initial claims of the week ending November 14 gives the continued claims of the week ending November 7. On monthly, quarterly or yearly data the weeks are combined into that period as for the initial claims: by default their average, or the highest, lowest or last week.
 
 The formula is as follows, with $$\text{Claims}_{w}$$ the continued claims of week w of the N weeks ending in the month:
 
@@ -5219,12 +5477,6 @@ $$
 $$
 
 The first line is the average (the default), the second the highest week.
-
-A week belongs to the month, quarter or year its Saturday falls in, and a period is only returned once all of its weeks are published. The rolling, trailing, growth and lag options work on the combined series.
-
-Without a FRED API key the data comes from the Department of Labor's weekly claims report directly, which gives the same figures, although FRED adds the latest weeks before the report includes them. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/CCSA](https://fred.stlouisfed.org/series/CCSA){:target="_blank"}
 
 **Also known as:** continuing claims, continued claims, insured unemployment, ongoing jobless claims.
 
@@ -5271,6 +5523,14 @@ pd.DataFrame: A single-column ("United States") DataFrame of continued jobless
 claims, seasonally adjusted: weekly, indexed by the Saturday ending the week of
 unemployment, or per month, quarter or year.
 
+**Notes:**
+
+- A week belongs to the month, quarter or year its Saturday falls in, and a period is only returned once all
+of its weeks are published. The rolling, trailing, growth and lag options work on the combined series.
+- Without a FRED API key the data comes from the Department of Labor's weekly claims report directly, which
+gives the same figures, although FRED adds the latest weeks before the report includes them. When a FRED API
+key is set on the Economics class, it comes from FRED.
+
 **As an example:**
 
 ```python
@@ -5299,9 +5559,7 @@ Which returns:
 ## get_insured_unemployment_rate
 Get the weekly insured unemployment rate of the United States from the Department of Labor: the continued claims as a share of the employment covered by unemployment insurance.
 
-The insured unemployment rate is the continued claims (see `get_continuing_jobless_claims`) as a share of the employment covered by unemployment insurance. It is narrower than the unemployment rate (see `get_unemployment_rate`), as it only counts the unemployed who receive state unemployment insurance, but it is published weekly. It is the trigger of the Extended Benefits program, which starts paying in a state once the state's insured unemployment rate is high enough.
-
-Each week is dated like the continued claims, by the Saturday ending the week of unemployment, as FRED dates IURSA. With a monthly, quarterly or yearly period the weeks are combined into that period as in `get_initial_jobless_claims`: by default their average, or the highest, lowest or last week.
+The insured unemployment rate is the continued claims (see get_continuing_jobless_claims) as a share of the employment covered by unemployment insurance in the United States. It is narrower than the unemployment rate (see get_unemployment_rate), as it only counts the unemployed who receive state unemployment insurance, but it is published weekly. It is the trigger of the Extended Benefits program, which starts paying in a state once the state's insured unemployment rate is high enough.
 
 The formula is as follows:
 
@@ -5309,11 +5567,9 @@ $$
 \text{Insured Unemployment Rate} = \frac{\text{Continued Claims}}{\text{Covered Employment}}
 $$
 
-The Department of Labor publishes the rate in percent with one decimal, from 1971; it is returned as a decimal (0.012 for 1.2%), so it moves in steps of 0.001. Covered employment is updated once a quarter.
+The Department of Labor publishes the rate weekly from 1971, in percent with one decimal, and FRED republishes it. As a decimal (0.012 for 1.2%) it moves in steps of 0.001. Covered employment is updated once a quarter.
 
-Without a FRED API key the data comes from the Department of Labor's weekly claims report directly, which gives the same figures, although FRED adds the latest weeks before the report includes them. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/IURSA](https://fred.stlouisfed.org/series/IURSA){:target="_blank"}
+Each week is dated like the continued claims, by the Saturday ending the week of unemployment, as FRED dates IURSA. On monthly, quarterly or yearly data the weeks are combined into that period as for the initial claims: by default their average, or the highest, lowest or last week.
 
 **Also known as:** IUR, insured unemployment rate, covered unemployment rate.
 
@@ -5360,6 +5616,12 @@ pd.DataFrame: A single-column ("United States") DataFrame of the insured
 unemployment rate as a decimal, seasonally adjusted: weekly, indexed by the
 Saturday ending the week of unemployment, or per month, quarter or year.
 
+**Notes:**
+
+- Without a FRED API key the data comes from the Department of Labor's weekly claims report directly, which
+gives the same figures, although FRED adds the latest weeks before the report includes them. When a FRED API
+key is set on the Economics class, it comes from FRED.
+
 **As an example:**
 
 ```python
@@ -5388,7 +5650,7 @@ Which returns:
 ## get_life_table
 Get the life tables Eurostat compiles yearly for the countries of the European Economic Area: the mortality of a population by single year of age from 0 to 95.
 
-The last age group is 95 and over, and the tables start in 1960 for most countries. A life table describes the mortality of a population: the basis of every pension, life insurance and annuity calculation, and of mortality and longevity assumptions in scenario models.
+A life table describes the mortality of a population by single year of age. It is the basis of every pension, life insurance and annuity calculation, and of the mortality and longevity assumptions in scenario models. Eurostat compiles life tables yearly for the countries of the European Economic Area, from age 0 to 95, where the last age group is 95 and over, starting in 1960 for most countries.
 
 The measures are the probability of dying within the year (qx), the probability of surviving it (px), the age-specific death rate (mx), the number of survivors out of 100,000 births (lx), the number dying (dx), the person-years lived within the year (Lx) and above the age (Tx), and the life expectancy at the age (ex). Probabilities and rates are fractions; the others are counts or years.
 
@@ -5453,20 +5715,19 @@ Which returns:
 ## get_gross_domestic_product
 Get the Gross Domestic Product (GDP) of a variety of countries: the total value of the goods and services an economy produces in a year.
 
-By default the data comes from the Global Macro Database (GMDB); the OECD can be chosen as the source instead.
+The Gross Domestic Product (GDP) is the total value of the goods and services an economy produces in a year, the broadest measure of its size and of national income.
 
-Note that the OECD source reports GDP on a per capita basis, i.e. the total Gross Domestic Product divided by the population of the country, whereas the Global Macro Database (GMDB) source reports the total (not per capita) figure. The two are also expressed in different units: the OECD source is in current-price US dollars per person converted with Purchasing Power Parities (PPPs), which makes the level comparable across countries, while the GMDB source is in millions of national currency. Both are annual.
+The Global Macro Database (GMDB) publishes the total GDP in millions of national currency, nominal or adjusted for inflation (real), and in US dollars. The OECD publishes GDP per capita instead: the total divided by the population of the country, in current-price US dollars per person converted with Purchasing Power Parities (PPPs), which makes the level comparable across countries. Both are annual. The inflation-adjusted and US dollar figures are only available from the GMDB, so they always come from it.
 
-The data is returned as levels. To obtain period-on-period changes (e.g. year on year or quarter on quarter growth), request the growth and use the lag to control how many periods back the comparison is made.
+GDP comes as levels; its growth on the year before, or over more periods with a longer lag, shows how fast the economy grows.
 
-**See definition:** [https://data.oecd.org/gdp/gross-domestic-product-gdp.htm](https://data.oecd.org/gdp/gross-domestic-product-gdp.htm){:target="_blank"}
-
-The inflation adjusted and US dollar figures are only available from the Global Macro Database (GMDB), so they always come from it. For more information see: [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+[https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** GDP, national income, economic growth, real GDP, real GDP in USD, cross-country comparable GDP.
 
 **References:**
 
+- paper | United Nations, European Commission, International Monetary Fund, OECD and World Bank (2009). System of National Accounts 2008: [https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf](https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf){:target="_blank"}
 - source | Global Macro Database, [Nominal and real GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (nGDP, rGDP, nGDP_USD, rGDP_USD)
 - source | OECD, [Annual GDP per head, US dollars, current PPPs](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_NAMAIN10%40DF_TABLE1_EXPENDITURE_HCPC&df[ag]=OECD.SDD.NAD){:target="_blank"} (DSD_NAMAIN10@DF_TABLE1_EXPENDITURE_HCPC, B1GQ_POP)
 
@@ -5505,6 +5766,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Gross Domestic Product
 
+**Notes:**
+
+- By default the data comes from the GMDB; the OECD can be chosen as the source instead.
+
 **As an example:**
 
 ```python
@@ -5536,13 +5801,11 @@ Which returns:
 ## get_gross_domestic_product_growth
 Get the quarterly growth of real Gross Domestic Product (GDP) of a variety of countries: how fast each economy grows.
 
-The quarterly growth of real Gross Domestic Product (GDP) is the headline measure of how fast an economy grows: the change in the volume of everything produced, adjusted for inflation, seasonal patterns and the number of working days. Two consecutive quarters of negative growth is the common rule of thumb for a technical recession.
+The growth of real Gross Domestic Product (GDP) is the measure of how fast an economy grows: the change in the volume of everything produced, adjusted for inflation, seasonal patterns and the number of working days. Two consecutive quarters of negative growth is a rule of thumb for a recession that the NBER does not use for its recession dates (see get_recession_indicator).
 
-By default the growth is measured on the previous quarter (quarter on quarter), as Eurostat and the Office for National Statistics report it, or on request against the same quarter a year earlier. The growth is not annualized, so a US figure is about a quarter of the annualized rate the Bureau of Economic Analysis headlines.
+Every country comes from its most current source: Eurostat for the euro area and the countries it covers (including the preliminary flash estimate for the euro area, about thirty days after the quarter ends), the Office for National Statistics for the United Kingdom and the OECD Quarterly National Accounts for every other country, including the United States and Japan.
 
-Every country comes from the most current source: Eurostat for the euro area and the countries it covers (including the preliminary flash estimate for the euro area, about thirty days after the quarter ends), the Office for National Statistics for the United Kingdom and the OECD Quarterly National Accounts for every other country, including the United States and Japan.
-
-The growth is the source's own figure, published in percent and divided by 100 here.
+The growth is measured on the previous quarter (quarter on quarter), as Eurostat and the Office for National Statistics report it, or against the same quarter a year earlier. It is not annualized, so a US figure is about a quarter of the annualized rate the Bureau of Economic Analysis headlines.
 
 The formula is as follows, the first line quarter on quarter (the default) and the second year over year:
 
@@ -5554,14 +5817,13 @@ $$
 \text{GDP Growth} = \frac{\text{Real GDP}}{\text{Real GDP}_{t-4}} - 1
 $$
 
-Where Real GDP is the seasonally and calendar adjusted GDP in chain-linked volumes.
-
-The growth is expressed as a decimal fraction (0.006 for 0.6%).
+Where Real GDP is the seasonally and calendar adjusted GDP in chain-linked volumes. The growth is a decimal fraction (0.006 for 0.6%).
 
 **Also known as:** GDP growth, real GDP growth, economic growth, quarter-on-quarter growth.
 
 **References:**
 
+- paper | National Bureau of Economic Research, Business Cycle Dating Procedure: Frequently Asked Questions: [https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions](https://www.nber.org/research/business-cycle-dating/business-cycle-dating-procedure-frequently-asked-questions){:target="_blank"}
 - source | Eurostat, [GDP and main components, quarterly, chain linked volumes](https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table){:target="_blank"} (namq_10_gdp, B1GQ)
 - source | Office for National Statistics, [GDP quarter on quarter growth, chained volume measures](https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna){:target="_blank"} (IHYQ)
 - source | Office for National Statistics, [GDP year on year growth, chained volume measures](https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyr/qna){:target="_blank"} (IHYR)
@@ -5597,6 +5859,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the quarterly growth of real GDP per country.
 
+**Notes:**
+
+- The growth is the source's own figure, published in percent and divided by 100 here.
+
 **As an example:**
 
 ```python
@@ -5625,11 +5891,11 @@ Which returns:
 ## get_gross_domestic_product_deflator
 Get the GDP deflator of a variety of countries from the Global Macro Database (GMDB): the price level of everything an economy produces, against a base year.
 
-The deflator is an annual index with 2015 = 100 for every country.
+The GDP deflator is the price level of everything an economy produces, against a base year. It covers everything produced in the economy, including investment goods and government services, and leaves out imports, whereas the Consumer Price Index follows a fixed basket of what households buy, imports included. A gap between its yearly change and CPI inflation can therefore come from import prices or the terms of trade, as during an energy shock.
 
-The GDP deflator is the broadest measure of domestic inflation: it covers everything produced in the economy, including investment goods and government services, and leaves out imports, whereas the Consumer Price Index follows a fixed basket of what households buy, imports included. Its yearly change is compared with CPI inflation; a gap between the two often points to import prices or the terms of trade, as during an energy shock.
+The Global Macro Database (GMDB) publishes it as an annual index with 2015 = 100 for every country.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** GDP deflator, implicit price deflator.
 
@@ -5700,9 +5966,7 @@ Which returns:
 ## get_real_gross_domestic_product_per_capita
 Get the real GDP per capita of a variety of countries from the Global Macro Database (GMDB): the inflation-adjusted output per person, a measure of living standards.
 
-This uses the Global Macro Database's own precomputed per-capita series (the source's figure) rather than dividing GDP by population manually, which avoids subtle mismatches that can arise from differences in population coverage or timing between the two underlying series.
-
-The GDP is in national currency at constant prices, or in US dollars as converted by the Global Macro Database.
+Real GDP per capita is the inflation-adjusted output per person, a measure of living standards. The Global Macro Database (GMDB) publishes it in national currency at constant prices, or in US dollars as it converts them.
 
 The formula is as follows:
 
@@ -5710,7 +5974,9 @@ $$
 \text{Real GDP per Capita} = \frac{\text{Real Gross Domestic Product}}{\text{Population}}
 $$
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+The figures are the Global Macro Database's own per-capita series rather than GDP divided by population here, which avoids subtle mismatches that can arise from differences in population coverage or timing between the two underlying series.
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** real GDP per capita, real income per capita, standard of living.
 
@@ -5782,30 +6048,26 @@ Which returns:
 ## get_output_gap
 Get the output gap of a variety of countries from the OECD Economic Outlook: how far actual GDP lies above or below its potential, as a percentage of potential GDP.
 
-Potential GDP is the level of output an economy can sustain over the long term without generating excess inflationary or disinflationary pressure, based on the full, non-inflationary use of its productive resources (labour, capital and technology).
+The output gap is how far actual GDP lies above or below its potential, as a share of potential GDP. Potential GDP is the level of output an economy can sustain over the long term without generating excess inflationary or disinflationary pressure, based on the full, non-inflationary use of its productive resources (labour, capital and technology).
 
-A positive output gap indicates the economy is running above its long-run potential (an economic "boom", typically associated with rising inflationary pressure), while a negative output gap indicates the economy is running below potential (an economic "slack", typically associated with rising unemployment and disinflationary pressure). The output gap therefore complements indicators such as the Inflation Rate and Unemployment Rate as a measure of where an economy sits within the business cycle.
-
-The output gap is the OECD's own estimate (the source's figure, divided by 100 here).
-
-Both GDP measures are in real terms. The formula is as follows:
+The formula is as follows, with both GDP measures in real terms:
 
 $$
 \text{Output Gap} = \frac{\text{Actual GDP} - \text{Potential GDP}}{\text{Potential GDP}}
 $$
 
-This data is only available on a yearly basis, since the OECD Economic Outlook is published as a set of annual projections and estimates.
+A positive output gap means the economy is running above its long-run potential (a "boom", typically with rising inflationary pressure), a negative one that it is running below potential ("slack", typically with rising unemployment and disinflationary pressure). The output gap therefore complements indicators such as the inflation rate and the unemployment rate as a measure of where an economy sits within the business cycle.
 
-The result is a decimal fraction of potential GDP (-0.0422), where the OECD publishes a percentage (-4.2231), like every other rate and ratio in this class. Multiply by 100 to recover the published figure. A small gap loses resolution at the default rounding of 4 decimals, so round to more decimals when the sub-basis-point detail matters.
+The OECD estimates it in its Economic Outlook, a set of annual projections and estimates, so it is yearly only. The gap is a decimal fraction of potential GDP (-0.0422) where the OECD publishes a percentage (-4.2231), like every other rate and ratio of the Economics class.
 
 Potential output cannot be observed, so the gap is an estimate, and the estimate for a given year is often revised substantially as later data comes in: the gap estimated at the time can differ by a percentage point or more from the one published years later. Treat recent values as provisional and compare the gap with other measures of slack, such as unemployment or capacity utilisation.
-
-**See definition:** [https://www.oecd.org/en/data/indicators/output-gaps.html](https://www.oecd.org/en/data/indicators/output-gaps.html){:target="_blank"}
 
 **Also known as:** business cycle gap, GDP gap.
 
 **References:**
 
+- paper | [OECD, Output gaps](https://www.oecd.org/en/data/indicators/output-gaps.html){:target="_blank"}
+- paper | Orphanides, A. and van Norden, S. (2002). "The Unreliability of Output-Gap Estimates in Real Time." The Review of Economics and Statistics, 84(4), 569-583.
 - source | OECD, [Economic Outlook, output gap of the total economy](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EO%40DF_EO&df[ag]=OECD.ECO.MAD){:target="_blank"} (DSD_EO@DF_EO, GAP)
 
 **Args:**
@@ -5837,6 +6099,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A DataFrame containing the Output Gap as a decimal fraction of
 potential GDP.
 
+**Notes:**
+
+- The output gap is the OECD's own estimate (the source's figure, divided by 100 here). Multiply by 100 to
+recover the published figure. A small gap loses resolution at the default rounding of 4 decimals, so round
+to more decimals when the sub-basis-point detail matters.
+
 **As an example:**
 
 ```python
@@ -5862,11 +6130,11 @@ Which returns:
 ## get_total_consumption
 Get the total consumption of a variety of countries from the Global Macro Database (GMDB): what households, the non-profit institutions serving them and the government spend on goods and services.
 
-Select either part with the component parameter.
+Total consumption is what households, the non-profit institutions serving them and the government spend on goods and services. The household and the government part are also available on their own.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are; in US dollars the levels are in millions of US dollars. Adjusted for inflation the level is in 2015 prices: the nominal level divided by the GDP deflator.
+The Global Macro Database (GMDB) publishes it yearly in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are; in US dollars the levels are in millions of US dollars. Adjusted for inflation, the level is in 2015 prices: the nominal level divided by the GDP deflator.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** final consumption expenditure, household consumption, private consumption, government consumption.
 
@@ -5941,21 +6209,17 @@ Which returns:
 ## get_total_consumption_to_gdp_ratio
 Get the total consumption to GDP ratio of a variety of countries from the Global Macro Database (GMDB): the share of the economy that is consumed.
 
-Select the household or government part with the component parameter.
-
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.8100 for 81.00% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
-
-The consumption is the total (households, the non-profit institutions serving them and the government), household or government part selected (the total by default).
+The total consumption to GDP ratio is the share of the economy that is consumed: what households, the non-profit institutions serving them and the government spend on goods and services, against nominal GDP. The household and the government part are also available on their own. The Global Macro Database (GMDB) publishes it yearly.
 
 The formula is as follows:
 
 $$
 \text{Consumption to GDP Ratio} = \frac{\text{Final Consumption Expenditure}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.8100 for 81.00% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** consumption share of GDP.
 
@@ -5998,6 +6262,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Total Consumption to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here. The
+consumption is the total, household or government part selected (the total by default).
+
 **As an example:**
 
 ```python
@@ -6028,9 +6297,9 @@ Which returns:
 ## get_investment
 Get the investment of a variety of countries from the Global Macro Database (GMDB): gross capital formation, what is spent on fixed assets plus the change in inventories.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Investment, or gross capital formation, is what an economy spends on fixed assets plus the change in inventories. The Global Macro Database (GMDB) publishes it yearly in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** total investment, capital formation.
 
@@ -6105,11 +6374,7 @@ Which returns:
 ## get_investment_to_gdp_ratio
 Get the investment to GDP ratio of a variety of countries from the Global Macro Database (GMDB): the share of the economy that is invested in fixed assets and inventories.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.2248 for 22.48% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+The investment to GDP ratio is the share of the economy that is invested in fixed assets and inventories: gross capital formation against nominal GDP. The Global Macro Database (GMDB) publishes it yearly.
 
 The formula is as follows:
 
@@ -6118,8 +6383,12 @@ $$
 $$
 
 $$
-\text{where}\;\; \text{Gross Capital Formation} = \text{Gross Fixed Capital Formation} + \text{Change in Inventories}
+\text{Gross Capital Formation} = \text{Gross Fixed Capital Formation} + \text{Change in Inventories}
 $$
+
+The ratio is a decimal fraction (0.2248 for 22.48% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** investment rate.
 
@@ -6159,6 +6428,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Investment to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+
 **As an example:**
 
 ```python
@@ -6188,9 +6461,9 @@ Which returns:
 ## get_fixed_investment
 Get the fixed investment of a variety of countries from the Global Macro Database (GMDB): gross fixed capital formation, what is spent on machinery, equipment, buildings and dwellings.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Fixed investment, or gross fixed capital formation, is what an economy spends on machinery, equipment, buildings and dwellings. The Global Macro Database (GMDB) publishes it yearly in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** gross fixed capital formation, capital investment.
 
@@ -6259,17 +6532,17 @@ Which returns:
 ## get_fixed_investment_to_gdp_ratio
 Get the fixed investment to GDP ratio of a variety of countries from the Global Macro Database (GMDB): the share of the economy that is invested in fixed assets.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.2179 for 21.79% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+The fixed investment to GDP ratio is the share of the economy that is invested in fixed assets: gross fixed capital formation against nominal GDP. The Global Macro Database (GMDB) publishes it yearly.
 
 The formula is as follows:
 
 $$
 \text{Fixed Investment to GDP Ratio} = \frac{\text{Gross Fixed Capital Formation}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.2179 for 21.79% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** investment to GDP ratio.
 
@@ -6309,6 +6582,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Fixed Investment to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+
 **As an example:**
 
 ```python
@@ -6341,9 +6618,9 @@ Which returns:
 ## get_exports
 Get the exports of a variety of countries from the Global Macro Database (GMDB): the goods and services a country sells to other countries.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Exports are the goods and services a country sells to other countries. The Global Macro Database (GMDB) publishes them yearly in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** exports, trade exports.
 
@@ -6415,17 +6692,17 @@ Which returns:
 ## get_exports_to_gdp_ratio
 Get the exports to GDP ratio of a variety of countries from the Global Macro Database (GMDB): how much of an economy's output is sold abroad.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.1016 for 10.16% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+The exports to GDP ratio shows how much of an economy's output is sold abroad: its exports of goods and services against nominal GDP. The Global Macro Database (GMDB) publishes it yearly.
 
 The formula is as follows:
 
 $$
 \text{Exports to GDP Ratio} = \frac{\text{Exports of Goods and Services}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.1016 for 10.16% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** exports to GDP ratio, trade openness.
 
@@ -6465,6 +6742,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Exports to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+
 **As an example:**
 
 ```python
@@ -6496,9 +6777,9 @@ Which returns:
 ## get_imports
 Get the imports of a variety of countries from the Global Macro Database (GMDB): the goods and services a country buys from other countries.
 
-The level is annual and expressed in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
+Imports are the goods and services a country buys from other countries. The Global Macro Database (GMDB) publishes them yearly in millions of national currency, so levels are not comparable across countries with different currencies, but growth rates are.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** imports, trade imports.
 
@@ -6575,17 +6856,17 @@ Which returns:
 ## get_imports_to_gdp_ratio
 Get the imports to GDP ratio of a variety of countries from the Global Macro Database (GMDB): how much a country buys from abroad against the size of its economy.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (0.1213 for 12.13% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+The imports to GDP ratio shows how much a country buys from abroad against the size of its economy: its imports of goods and services against nominal GDP. The Global Macro Database (GMDB) publishes it yearly.
 
 The formula is as follows:
 
 $$
 \text{Imports to GDP Ratio} = \frac{\text{Imports of Goods and Services}}{\text{Nominal GDP}}
 $$
+
+The ratio is a decimal fraction (0.1213 for 12.13% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** imports to GDP ratio.
 
@@ -6625,6 +6906,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Imports to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+
 **As an example:**
 
 ```python
@@ -6661,7 +6946,9 @@ Which returns:
 ## get_corporate_profits
 Get the US corporate profits of the national accounts: what all US corporations earn from current production, before and after tax, in billions of dollars or as a share of national income, the profit cycle.
 
-Corporate profits with inventory valuation and capital consumption adjustments are the national accounts' measure of profits from current production: the inventory valuation adjustment takes out the gains and losses from holding inventories at changing prices, and the capital consumption adjustment replaces the depreciation the tax code allows with depreciation at current cost over the assets' economic lives. Profits before tax leave both adjustments out, so they follow company accounts and the S&P 500's earnings more closely. Profits as a share of gross domestic income, the profit share, rise in recoveries and peak before recessions, when labour costs and interest squeeze margins.
+Corporate profits in the national accounts are what all US corporations earn from current production, before and after tax. The measure with inventory valuation and capital consumption adjustments is the national accounts' measure of profits from current production. The inventory valuation adjustment takes out the gains and losses from holding inventories at changing prices, and the capital consumption adjustment replaces the depreciation the tax code allows with depreciation at current cost over the assets' economic lives. Profits before tax leave both adjustments out, so they follow company accounts more closely.
+
+Profits as a share of gross domestic income, the profit share, show how much of the income earned in the economy goes to corporate profits.
 
 - U.S. Bureau of Economic Analysis. NIPA Handbook: Concepts and Methods of the U.S. National Income and Product Accounts, chapter 13, "Corporate Profits".
 
@@ -6679,9 +6966,7 @@ $$
 \text{Profit Share} = \frac{\text{Profits}}{\text{Gross Domestic Income}}
 $$
 
-The data is the Bureau of Economic Analysis's (NIPA table 1.12, lines 13, 15 and 43, and table 1.10, line 1), quarterly from 1947, seasonally adjusted at annual rates (a quarter's profits times four); a year is the average of its quarters, for complete years only. Profits include those the rest of the world pays US corporations and exclude those US subsidiaries of foreign companies send abroad.
-
-**See definition:** [https://www.bea.gov/data/income-saving/corporate-profits](https://www.bea.gov/data/income-saving/corporate-profits){:target="_blank"}
+The Bureau of Economic Analysis publishes the profits quarterly from 1947, seasonally adjusted at annual rates (a quarter's profits times four), in billions of dollars. Profits include those the rest of the world pays US corporations and exclude those US subsidiaries of foreign companies send abroad.
 
 **Also known as:** corporate earnings, national accounts profits, profits with IVA and CCAdj, NIPA profits, profit share, profit margin of the economy.
 
@@ -6721,6 +7006,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The Corporate Profits, Profits Before Tax and Profits After Tax, in billions of dollars at
 an annual rate or as decimals of gross domestic income, indexed by quarter or year.
 
+**Notes:**
+
+- The data is NIPA table 1.12, lines 13, 15 and 43, and table 1.10, line 1. A year is the average of its
+quarters, for complete years only.
+
 **As an example:**
 
 ```python
@@ -6748,9 +7038,7 @@ Which returns:
 ## get_trade_balance
 Get the trade balance of a variety of countries from the Global Macro Database (GMDB): the exports of goods and services minus the imports, a surplus when positive and a deficit when negative.
 
-A positive trade balance (a "trade surplus") means a country exports more than it imports, while a negative trade balance (a "trade deficit") means a country imports more than it exports.
-
-Both are the Global Macro Database's figures in millions of national currency (or of US dollars).
+The trade balance is a country's exports of goods and services minus its imports. A positive balance, a trade surplus, means the country exports more than it imports, and a negative balance, a trade deficit, that it imports more than it exports.
 
 The formula is as follows:
 
@@ -6758,9 +7046,9 @@ $$
 \text{Trade Balance} = \text{Exports of Goods and Services} - \text{Imports of Goods and Services}
 $$
 
-The balance is annual and expressed in millions of national currency, with a negative value marking a trade deficit and a positive value a surplus.
+Both are the Global Macro Database's (GMDB) yearly figures, in millions of national currency (or of US dollars).
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** net exports, balance of trade.
 
@@ -6825,9 +7113,9 @@ Which returns:
 ## get_current_account_balance
 Get the current account balance of a variety of countries from the Global Macro Database (GMDB): the trade balance plus net income and transfers from abroad.
 
-The balance is annual and expressed in millions of national currency, with a negative value marking a current account deficit and a positive value a surplus.
+The current account balance is the trade balance plus the net income and transfers a country receives from abroad. A positive value is a current account surplus and a negative value a deficit. The Global Macro Database (GMDB) publishes it yearly in millions of national currency.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** current account, trade balance, balance of payments.
 
@@ -6899,13 +7187,9 @@ Which returns:
 ## get_current_account_balance_to_gdp_ratio
 Get the current account balance to GDP ratio of a variety of countries from the Global Macro Database (GMDB): the trade balance plus net income and transfers from abroad, as a share of the economy.
 
-The ratio shows whether a country saves more than it invests (a surplus) or relies on foreign financing (a deficit). Persistent deficits are not a problem in themselves, but they leave a country exposed when capital inflows stop, which is why emerging markets with large deficits are watched closely for currency stress. The European Union's macroeconomic imbalance procedure uses a three-year average between -4% and +6% of GDP as its threshold.
+The current account balance to GDP ratio is the trade balance plus the net income and transfers from abroad, as a share of the economy. It shows whether a country saves more than it invests (a surplus) or relies on foreign financing (a deficit). A deficit leaves a country exposed when capital inflows stop. The European Union's macroeconomic imbalance procedure uses a three-year average between -4% and +6% of GDP as its threshold.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The ratio is expressed as a decimal fraction (-0.0211 for -2.11% of GDP).
-
-The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+The Global Macro Database (GMDB) publishes it yearly.
 
 The formula is as follows:
 
@@ -6913,10 +7197,15 @@ $$
 \text{Current Account Balance to GDP Ratio} = \frac{\text{Exports} - \text{Imports of Goods and Services} + \text{Net Primary Income} + \text{Net Secondary Income}}{\text{Nominal GDP}}
 $$
 
+The ratio is a decimal fraction (-0.0211 for -2.11% of GDP).
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+
 **Also known as:** current account to GDP.
 
 **References:**
 
+- paper | European Commission (2016). The Macroeconomic Imbalance Procedure: Rationale, Process, Application: A Compendium. Institutional Paper 039.
 - source | Global Macro Database, [Current account balance to GDP](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CA_GDP)
 
 **Args:**
@@ -6951,6 +7240,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Current Account Balance to GDP Ratio
 
+**Notes:**
+
+- The ratio is the Global Macro Database's own figure, published in percent and divided by 100 here.
+
 **As an example:**
 
 ```python
@@ -6983,13 +7276,11 @@ Which returns:
 ## get_net_international_investment_position
 Get the Net International Investment Position (NIIP) of a variety of countries from the IMF: what a country owns abroad minus what it owes to the rest of the world.
 
-The Net International Investment Position is the value of the external financial assets of a country's residents (direct investment, portfolio investment, financial derivatives, other investment and reserve assets) less the value of their external liabilities, at the end of each period.
+The Net International Investment Position (NIIP) is what a country owns abroad minus what it owes to the rest of the world: the value of the external financial assets of its residents (direct investment, portfolio investment, financial derivatives, other investment and reserve assets) less the value of their external liabilities, at the end of each quarter or year.
 
-Where the current account is the flow, the international investment position is the stock it builds up: a country that runs current account deficits for years finances them by borrowing from or selling assets to the rest of the world, and ends up with a negative position, a net debtor. The position also moves without any transaction, with exchange rates and the prices of the assets and liabilities held.
+Where the current account is the flow, the international investment position is the stock it builds up. A country that runs current account deficits for years finances them by borrowing from or selling assets to the rest of the world, and ends up with a negative position, a net debtor; a positive value marks a net creditor. The position also moves without any transaction, with exchange rates and the prices of the assets and liabilities held.
 
-The position follows the IMF's Balance of Payments and International Investment Position Manual, sixth edition (BPM6), and is published by the IMF in millions of US dollars, converted at the exchange rate at the end of the period, for about 130 economies quarterly and 175 yearly, and the euro area. A negative value marks a net debtor, a positive value a net creditor.
-
-The position is taken at the end of the quarter (quarterly data) or the year (yearly data).
+The IMF publishes the position following its Balance of Payments and International Investment Position Manual, sixth edition (BPM6), in millions of US dollars converted at the exchange rate at the end of the period, for about 130 economies quarterly and 175 yearly, and the euro area.
 
 The formula is as follows:
 
@@ -7067,23 +7358,19 @@ Which returns:
 ## get_net_international_investment_position_to_gdp_ratio
 Get the Net International Investment Position (NIIP) to GDP ratio of a variety of countries from the IMF: a country's net foreign assets against the size of its economy.
 
-The ratio is the value of the external financial assets of a country's residents less the value of their external liabilities, at the end of each period, relative to the country's nominal Gross Domestic Product (GDP).
+The Net International Investment Position (NIIP) to GDP ratio is a country's net foreign assets against the size of its economy: the value of the external financial assets of its residents less the value of their external liabilities, at the end of each period, relative to its nominal Gross Domestic Product (GDP).
 
-The ratio shows how much a country owes to (negative) or is owed by (positive) the rest of the world compared to the size of its economy. A large negative position leaves a country dependent on foreign financing and exposed to a sudden stop of capital inflows, which is why the European Union's macroeconomic imbalance procedure (MIP) uses a position below -35% of GDP as its indicative threshold. Large creditors, such as Japan, Germany and the Netherlands, earn net investment income on their position.
+It shows how much a country owes to (negative) or is owed by (positive) the rest of the world compared to the size of its economy. A large negative position leaves a country dependent on foreign financing and exposed to a sudden stop of capital inflows, which is why the European Union's macroeconomic imbalance procedure (MIP) uses a position below -35% of GDP as its indicative threshold. Large creditors, such as Japan, Germany and the Netherlands, earn net investment income on their position.
 
-The IMF publishes the position in US dollars only, converted at the exchange rate at the end of the period. It is converted back to national currency at that same IMF end-of-period exchange rate (the euro area's for the euro members) and divided by the IMF's nominal GDP in national currency, so the ratio does not move with the gap between the end-of-period and the average exchange rate. This is the convention of Eurostat's MIP scoreboard (tipsii10), whose figures differ from it only by the vintage of the GDP and the position each publisher holds. The IMF's national accounts of some countries, such as the euro members, end a few quarters before their position, which leaves the latest periods of those countries empty.
+The IMF publishes the position in US dollars only, converted at the exchange rate at the end of the period. It is converted back to national currency at that same IMF end-of-period exchange rate (the euro area's for the euro members) and divided by the IMF's nominal GDP in national currency, so the ratio does not move with the gap between the end-of-period and the average exchange rate. This is the convention of Eurostat's MIP scoreboard (tipsii10), whose figures differ from it only by the vintage of the GDP and the position each publisher holds.
 
-The ratio is expressed as a decimal fraction (-0.35 for -35% of GDP).
-
-The assets and liabilities are in US dollars, the Exchange Rate is the national currency per US dollar at the end of the period and the Nominal GDP is in national currency.
-
-The formula is as follows:
+The formula is as follows, with the assets and liabilities in US dollars, the Exchange Rate the national currency per US dollar at the end of the period and the Nominal GDP in national currency:
 
 $$
 \text{Net International Investment Position to GDP Ratio} = \frac{(\text{External Financial Assets} - \text{External Liabilities}) \cdot \text{Exchange Rate}}{\text{Nominal GDP}}
 $$
 
-The position is the stock at the end of the quarter or year; the GDP is summed over the four quarters up to and including that quarter (not seasonally adjusted) for quarterly data or over the calendar year for yearly data.
+The ratio is a decimal fraction (-0.35 for -35% of GDP).
 
 **Also known as:** NIIP to GDP, net foreign assets to GDP, net external position.
 
@@ -7124,6 +7411,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Net International Investment Position to GDP Ratio
 
+**Notes:**
+
+- The position is the stock at the end of the quarter or year; the GDP is summed over the four quarters up to
+and including that quarter (not seasonally adjusted) for quarterly data or over the calendar year for yearly
+data.
+- The IMF's national accounts of some countries, such as the euro members, end a few quarters before their
+position, which leaves the latest periods of those countries empty.
+
 **As an example:**
 
 ```python
@@ -7160,14 +7455,14 @@ Reserve assets are the external assets that a central bank or other monetary aut
 
 Reserves are a country's buffer against a sudden stop of capital inflows: they let a central bank pay for imports and service foreign debt, and defend its currency, when foreign financing dries up. Their adequacy is judged against what they may have to cover, such as months of imports (see get_reserves_import_cover) or short-term external debt (the Greenspan-Guidotti rule asks for reserves at least equal to the external debt falling due within a year).
 
-The reserves are the end-of-year stock in millions of current US dollars, so a change includes valuation effects (exchange rates, the gold price) as well as purchases and sales. Data is annual. The euro area and the European Union are included as aggregates.
-
-**See definition:** [https://data.worldbank.org/indicator/FI.RES.TOTL.CD](https://data.worldbank.org/indicator/FI.RES.TOTL.CD){:target="_blank"}
+The World Bank publishes the total reserves including gold, from the IMF's International Financial Statistics, as the end-of-year stock in millions of current US dollars, yearly, with the euro area and the European Union as aggregates. A change therefore includes valuation effects (exchange rates, the gold price) as well as purchases and sales.
 
 **Also known as:** international reserves, FX reserves, official reserve assets.
 
 **References:**
 
+- paper | International Monetary Fund (2011). "Assessing Reserve Adequacy." IMF Policy Paper.
+- paper | International Monetary Fund (2013). International Reserves and Foreign Currency Liquidity: Guidelines for a Data Template.
 - source | World Bank, [Total reserves (includes gold, current US$)](https://data.worldbank.org/indicator/FI.RES.TOTL.CD){:target="_blank"} (FI.RES.TOTL.CD)
 
 **Args:**
@@ -7229,13 +7524,9 @@ Which returns:
 ## get_reserves_import_cover
 Get the total reserves in months of imports of a variety of countries from the World Bank (FI.RES.TOTL.MO, from the IMF's International Financial Statistics): how many months of imports the reserves could pay for.
 
-Reserve assets are the external assets that a central bank or other monetary authority controls and can use at once to finance a balance of payments need, to intervene in the currency market or to keep confidence in the currency: foreign currency deposits and securities, monetary gold, special drawing rights (SDRs) and the reserve position in the IMF (IMF Balance of Payments and International Investment Position Manual, sixth edition; IMF (2013), International Reserves and Foreign Currency Liquidity: Guidelines for a Data Template).
+Reserve import cover is the number of months of imports a country's reserves could pay for. Reserve assets are the external assets that a central bank or other monetary authority controls and can use at once to finance a balance of payments need, to intervene in the currency market or to keep confidence in the currency: foreign currency deposits and securities, monetary gold, special drawing rights (SDRs) and the reserve position in the IMF (IMF Balance of Payments and International Investment Position Manual, sixth edition; IMF (2013), International Reserves and Foreign Currency Liquidity: Guidelines for a Data Template).
 
-Import cover is the classic measure of reserve adequacy for countries whose main external risk runs through the current account rather than the capital account: three months of imports is the traditional rule of thumb for the minimum, and the IMF's reserve adequacy assessments use it next to measures of short-term external debt and broad money for countries with open capital accounts.
-
-The cover is a number of months (3.5 means three and a half months of imports), not a decimal ratio. Data is annual. The euro area, the European Union and the world are included as aggregates.
-
-The ratio is the World Bank's own figure (the source's calculation).
+Import cover measures reserve adequacy for countries whose main external risk runs through the current account rather than the capital account. Three months of imports is the traditional rule of thumb for the minimum, and the IMF's reserve adequacy assessments use it next to measures of short-term external debt and broad money for countries with open capital accounts (IMF, 2011).
 
 The formula is as follows:
 
@@ -7243,12 +7534,14 @@ $$
 \text{Reserves Import Cover} = \frac{\text{Total Reserves}}{\frac{\text{Imports of Goods and Services}}{12}}
 $$
 
-**See definition:** [https://data.worldbank.org/indicator/FI.RES.TOTL.MO](https://data.worldbank.org/indicator/FI.RES.TOTL.MO){:target="_blank"}
+The World Bank publishes it yearly, from the IMF's International Financial Statistics, with the euro area, the European Union and the world as aggregates. The cover is a number of months (3.5 means three and a half months of imports), not a decimal ratio.
 
 **Also known as:** import cover, reserves in months of imports, reserve adequacy.
 
 **References:**
 
+- paper | International Monetary Fund (2011). "Assessing Reserve Adequacy." IMF Policy Paper.
+- paper | International Monetary Fund (2013). International Reserves and Foreign Currency Liquidity: Guidelines for a Data Template.
 - source | World Bank, [Total reserves in months of imports](https://data.worldbank.org/indicator/FI.RES.TOTL.MO){:target="_blank"} (FI.RES.TOTL.MO)
 
 **Args:**
@@ -7278,6 +7571,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Reserves Import Cover in months of imports.
+
+**Notes:**
+
+- The ratio is the World Bank's own figure (the source's calculation).
 
 **As an example:**
 
@@ -7310,17 +7607,15 @@ Which returns:
 ## get_consumer_price_index
 Get the Consumer Price Index (CPI) of a variety of countries: the average change in the prices consumers pay for goods and services, the measure of inflation.
 
-By default the data is monthly, from the most current national source per country (see below). Yearly data comes from the Global Macro Database (GMDB), annual with 2015 = 100. The OECD can be chosen as the source for monthly or quarterly data instead (base year varies per country).
+The Consumer Price Index (CPI) measures the average change in the prices consumers pay for a basket of goods and services. Its change is the inflation rate: when the index rises, the same money buys less.
 
-The yearly index is chained across currency reforms and redenominations, in today's currency. A warning names the years in the date range where it repeats the value of the year before (carried forward by the source, such as Germany's 1913 and 1914, so their inflation is 0 by construction) and the hyperinflations (prices rising more than tenfold in a year), after which the yearly average still rises sharply even when a currency reform ended them within the year.
+The national statistics offices publish it, and every country comes from its most current source. Eurostat publishes the harmonised index (HICP, 2015 = 100) for the euro area and the European Economic Area, the Office for National Statistics the CPI of the United Kingdom (2015 = 100) and the Statistics Bureau of Japan that of Japan (from 2015, on its latest base). The Bank for International Settlements (BIS) republishes the national indices of every other country (2010 = 100). Its US index is the CPI-U of the Bureau of Labor Statistics (BLS) rebased to 2010 = 100, which the BIS publishes a few days after the BLS; the months the BLS has published since are added to it, so a release appears the same day.
 
-With monthly data and without the OECD as the source, every country comes from its most current source: Eurostat for the euro area and the European Economic Area (the HICP, 2015 = 100), the Office for National Statistics for the United Kingdom (CPI, 2015 = 100), the Statistics Bureau of Japan for Japan (CPI from 2015, on its latest base) and the Bank for International Settlements for every other country (2010 = 100). The base year differs between countries, so compare the changes rather than the levels. Countries that publish their consumer prices quarterly, such as Australia and New Zealand, have a value in the last month of each quarter only.
+The OECD is an alternative source for monthly or quarterly data, with a base year that varies per country. Yearly data comes from the Global Macro Database (GMDB), with 2015 = 100. Its yearly index is chained across currency reforms and redenominations, in today's currency.
 
-The measure parameter selects the core index (all items less energy and food; Eurostat also leaves out alcohol and tobacco) or a component: energy, food (Eurostat includes alcohol and tobacco, the BLS does not), goods, services and, for the United States, shelter. These are monthly, from Eurostat (the euro area and the European Economic Area) and the Bureau of Labor Statistics for the United States (CPI-U, not seasonally adjusted, 1982-84 = 100; the full history through FRED when a FRED API key is set, the last three years otherwise). Other countries have all items only.
+Next to all items, the basket can be the core index (all items less energy and food; Eurostat also leaves out alcohol and tobacco) or a component: energy, food (Eurostat includes alcohol and tobacco, the BLS does not), goods, services and, for the United States, shelter. These are monthly, from Eurostat for the euro area and the European Economic Area and from the BLS for the United States (the CPI-U, not seasonally adjusted, 1982-84 = 100, with the full history through FRED). Other countries have all items only.
 
-The US index of the BIS is the BLS's CPI-U rebased to 2010 = 100, which the BIS publishes a few days after the BLS. The months the BLS has published since are added to it, so a release appears the same day.
-
-Cumulatively, every country's index is divided by its value in the first period of the date range: the growth of 1 in prices since the start date (1.3460 for prices 34.60% higher), which compares countries regardless of their base year. A country without data in the first period starts from its own first period. The purchasing power of money is its inverse (see get_purchasing_power).
+The base year differs between countries, so compare the changes rather than the levels. The cumulative index divides every country's index by its value in the first period of the date range: the growth of 1 in prices since the start date (1.3460 for prices 34.60% higher), which compares countries regardless of their base year. The purchasing power of money is its inverse (see get_purchasing_power).
 
 Further information about the Global Macro Database (GMDB) variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
@@ -7382,6 +7677,18 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Consumer Price Index.
 
+**Notes:**
+
+- By default the data is monthly. Countries that publish their consumer prices quarterly, such as Australia
+and New Zealand, have a value in the last month of each quarter only.
+- The BLS components cover the last three years without a FRED API key; with one, the full history comes
+through FRED.
+- On yearly data a warning names the years in the date range where the index repeats the value of the year
+before (carried forward by the source, such as Germany's 1913 and 1914, so their inflation is 0 by
+construction) and the hyperinflations (prices rising more than tenfold in a year), after which the yearly
+average still rises sharply even when a currency reform ended them within the year.
+- In the cumulative index, a country without data in the first period starts from its own first period.
+
 **As an example:**
 
 ```python
@@ -7415,25 +7722,15 @@ Which returns:
 ## get_inflation_rate
 Get the inflation rate of a variety of countries: the percentage change in the Consumer Price Index (CPI), how fast prices rise.
 
-Yearly data comes from the Global Macro Database (GMDB). Its years that are IMF World Economic Outlook projections are only included on request; by default a series ends with its last observation. Further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+The inflation rate is the percentage change in the Consumer Price Index (CPI): how fast the prices consumers pay for goods and services rise. Statistical offices publish it monthly as the annual rate of change, the change in prices over the last twelve months.
 
-The yearly index is chained across currency reforms and redenominations, in today's currency. A warning names the years in the date range where it repeats the value of the year before (carried forward by the source, such as Germany's 1913 and 1914, so their inflation is 0 by construction) and the hyperinflations (prices rising more than tenfold in a year), after which the yearly average still rises sharply even when a currency reform ended them within the year.
+Every country comes from its most current source, each republishing the national consumer price index. Eurostat publishes the harmonised index (HICP) for the euro area and the European Economic Area, including the flash estimate at the end of the month itself. The Office for National Statistics publishes the CPI of the United Kingdom and the Statistics Bureau of Japan that of Japan (from 2016). The Bank for International Settlements (BIS) covers around sixty other countries, including the United States, China, India and Brazil, and the IMF around a hundred more. The US index of the BIS is the CPI-U of the Bureau of Labor Statistics (BLS) rebased to 2010 = 100, which the BIS publishes a few days after the BLS; the months the BLS has published since are added to it, so a release appears the same day. Yearly data comes from the Global Macro Database (GMDB), whose yearly index is chained across currency reforms and redenominations, in today's currency.
 
-With monthly data, the default, the annual rate of change is returned for every month, the figure statistical offices publish, taken per country from the most current source: Eurostat for the euro area and the European Economic Area (the HICP, including the flash estimate at the end of the month itself), the Office for National Statistics for the United Kingdom (CPI), the Statistics Bureau of Japan for Japan (CPI, from 2016), the Bank for International Settlements for around sixty other countries, including the United States, China, India and Brazil, and the IMF for around a hundred more, all republishing the national consumer price indices.
+Next to all items, the inflation can be that of the core index (all items less energy and food; Eurostat also leaves out alcohol and tobacco) or of a component: energy, food (Eurostat includes alcohol and tobacco, the BLS does not), goods, services and, for the United States, shelter. These are monthly, from Eurostat for the euro area and the European Economic Area and from the BLS for the United States (the CPI-U, not seasonally adjusted, 1982-84 = 100, with the full history through FRED). Other countries have all items only.
 
-The measure parameter selects the inflation of the core index (all items less energy and food; Eurostat also leaves out alcohol and tobacco) or a component: energy, food (Eurostat includes alcohol and tobacco, the BLS does not), goods, services and, for the United States, shelter. These are monthly, from Eurostat (the euro area and the European Economic Area) and the Bureau of Labor Statistics for the United States (CPI-U, not seasonally adjusted, 1982-84 = 100; the full history through FRED when a FRED API key is set, the last three years otherwise). Other countries have all items only.
+For the United States the inflation can also be that of the price index of personal consumption expenditures (PCE), the measure the Federal Reserve's 2% target refers to, and of PCE excluding food and energy (core PCE). They come from the Bureau of Economic Analysis (NIPA table 2.8.4, chain-type, seasonally adjusted, 2017 = 100, monthly from 1959). PCE covers what households and the non-profits serving them buy and what is bought on their behalf (such as medical care paid by insurers and the government), with weights that follow spending each month, so it usually runs a few tenths of a percentage point below CPI inflation (U.S. Bureau of Economic Analysis, NIPA Handbook, chapter 5, "Personal Consumption Expenditures").
 
-The measure also selects the inflation of the price index of personal consumption expenditures (PCE) and of PCE excluding food and energy (core PCE), the measures the Federal Reserve's 2% target refers to, from the Bureau of Economic Analysis (NIPA table 2.8.4, chain-type, seasonally adjusted, 2017 = 100, monthly from 1959), for the United States only. PCE covers what households and the non-profits serving them buy and what is bought on their behalf (such as medical care paid by insurers and the government), with weights that follow spending each month, so it usually runs a few tenths of a percentage point below CPI inflation (U.S. Bureau of Economic Analysis, NIPA Handbook, chapter 5, "Personal Consumption Expenditures").
-
-The horizon annualizes the inflation over fewer months, the inflation momentum the Federal Reserve and markets follow (the three and six-month annualized rates), from seasonally adjusted indices only: the PCE indices and, for all items and the core index, the US CPI-U, seasonally adjusted (BLS, the last three years; the full history through FRED when a FRED API key is set). Other countries publish indices that are not seasonally adjusted, whose seasonal pattern the annualization would compound, so they are left out with a warning.
-
-The US index of the BIS is the BLS's CPI-U rebased to 2010 = 100, which the BIS publishes a few days after the BLS. The months the BLS has published since are added to it, so a release appears the same day.
-
-The result is a decimal fraction (0.041166 for 4.1166%), like every other rate in the Finance Toolkit.
-
-The rates are the sources' own figures (published in percent and divided by 100 here), except for Japan, which is calculated from the Statistics Bureau of Japan's CPI, and the US months the BLS has published after the BIS, which are calculated from the BLS's CPI-U.
-
-Countries that publish their consumer prices quarterly, such as Australia and New Zealand, have a value in the last month of each quarter only.
+A horizon annualizes the inflation over fewer months, such as the three and six-month annualized rates of the inflation momentum. It needs seasonally adjusted indices: the PCE indices and, for all items and the core index, the seasonally adjusted US CPI-U of the BLS (with the full history through FRED). Other countries publish indices that are not seasonally adjusted, whose seasonal pattern the annualization would compound, so they are left out with a warning.
 
 The monthly rate is the annual rate of change for every month, the yearly rate the Global Macro Database's annual figure and the annualized rate the change over a horizon of h months. The formula is as follows:
 
@@ -7451,12 +7748,17 @@ $$
 
 Where CPI(t-12) is the index 12 months earlier, CPI(t-1) the index a year earlier on yearly data and Price Index(t-h) the index h months earlier.
 
-Headline inflation is what most central banks target, usually at 2% a year, but they read it together with core inflation, which excludes energy and food, to see past temporary price shocks. Year-on-year rates react to base effects: a large price jump a year earlier lowers today's rate once it drops out of the comparison. The Eurostat figures are the harmonised index (HICP), which differs from national CPIs, for example in leaving out the costs of owner-occupied housing.
+The rate is a decimal fraction (0.041166 for 4.1166%), like every other rate in the Finance Toolkit.
+
+Core inflation leaves out the prices of energy and food. Year-on-year rates react to base effects: a large price jump a year earlier lowers today's rate once it drops out of the comparison. The Eurostat figures are the harmonised index (HICP), which differs from national CPIs, for example in leaving out the costs of owner-occupied housing.
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** CPI-based inflation, price increases, consumer prices, core inflation, energy inflation, food inflation, services inflation, shelter inflation, PCE inflation, core PCE, PCE deflator, three-month annualized inflation, inflation momentum.
 
 **References:**
 
+- paper | [Federal Open Market Committee, Statement on Longer-Run Goals and Monetary Policy Strategy](https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf){:target="_blank"}
 - source | Eurostat, [HICP, monthly data (annual rate of change)](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table){:target="_blank"} (prc_hicp_minr)
 - source | Office for National Statistics, [CPI annual rate 00: all items](https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23){:target="_blank"} (D7G7)
 - source | Statistics Bureau of Japan, [Consumer Price Index, all items](https://www.stat.go.jp/data/cpi/){:target="_blank"} (zmiYYYYaa)
@@ -7511,6 +7813,22 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Inflation Rate.
 
+**Notes:**
+
+- By default the data is monthly. Countries that publish their consumer prices quarterly, such as Australia
+and New Zealand, have a value in the last month of each quarter only.
+- The rates are the sources' own figures (published in percent and divided by 100 here), except for Japan,
+which is calculated from the Statistics Bureau of Japan's CPI, and the US months the BLS has published after
+the BIS, which are calculated from the BLS's CPI-U.
+- The BLS series, not seasonally adjusted and seasonally adjusted, cover the last three years without a FRED
+API key; with one, the full history comes through FRED.
+- The years of the Global Macro Database that are IMF World Economic Outlook projections are only included on
+request; by default a series ends with its last observation.
+- On yearly data a warning names the years in the date range where the index repeats the value of the year
+before (carried forward by the source, such as Germany's 1913 and 1914, so their inflation is 0 by
+construction) and the hyperinflations (prices rising more than tenfold in a year), after which the yearly
+average still rises sharply even when a currency reform ended them within the year.
+
 **As an example:**
 
 ```python
@@ -7538,7 +7856,9 @@ Which returns:
 ## get_underlying_inflation
 Get the median CPI and the 16% trimmed-mean CPI of the Federal Reserve Bank of Cleveland: how fast US prices rise once the components with the most extreme price changes of the month are set aside, monthly from 1983.
 
-Core inflation leaves out food and energy by decision; these measures leave out whatever moved most in the month. Every month the Cleveland Fed ranks the monthly price changes of the components of the Consumer Price Index by size, each with its expenditure weight in the CPI. The median CPI is the price change of the component at the middle of the weights, and the 16% trimmed-mean CPI the weighted average of the components left after the 8% of the weights with the smallest changes and the 8% with the largest are cut off. Bryan and Cecchetti found such measures to track the trend of inflation better than the CPI and core CPI, as single prices with large moves (weather, oil, tax changes) no longer drive them.
+Underlying inflation is how fast prices rise once the price changes that are most extreme in a month are set aside. Core inflation leaves out food and energy by decision; the median CPI and the 16% trimmed-mean CPI of the Federal Reserve Bank of Cleveland leave out whatever moved most in the month. They cover US consumer prices, monthly from 1983.
+
+Every month the Cleveland Fed ranks the monthly price changes of the components of the Consumer Price Index by size, each with its expenditure weight in the CPI. The median CPI is the price change of the component at the middle of the weights, and the 16% trimmed-mean CPI the weighted average of the components left after the 8% of the weights with the smallest changes and the 8% with the largest are cut off. Bryan and Cecchetti found such measures to track the trend of inflation better than the CPI and core CPI, as single prices with large moves (weather, oil, tax changes) no longer drive them.
 
 Bryan, M. F., & Cecchetti, S. G. (1994). Measuring Core Inflation. In N. G. Mankiw (Ed.), Monetary Policy (pp. 195-219). University of Chicago Press. [https://www.nber.org/papers/w4303](https://www.nber.org/papers/w4303){:target="_blank"}
 
@@ -7555,10 +7875,6 @@ $$
 $$
 \text{Annualized} = \left(\frac{I_{t}}{I_{t-1}}\right)^{12} - 1
 $$
-
-The data is the Federal Reserve Bank of Cleveland's, retrieved from FRED, which republishes it with attribution to the Cleveland Fed; it requires a FRED API key.
-
-**See definition:** [https://www.clevelandfed.org/indicators-and-data/median-cpi](https://www.clevelandfed.org/indicators-and-data/median-cpi){:target="_blank"}
 
 **Also known as:** median CPI, trimmed-mean CPI, Cleveland Fed median CPI, underlying inflation, trend inflation.
 
@@ -7596,6 +7912,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The inflation as decimals, indexed by month with the columns "Median CPI" and "16%
 Trimmed-Mean CPI".
 
+**Notes:**
+
+- The data is the Federal Reserve Bank of Cleveland's, retrieved from FRED, which republishes it with
+attribution to the Cleveland Fed; it requires a FRED API key.
+
 **As an example:**
 
 ```python
@@ -7624,11 +7945,11 @@ Which returns:
 ## get_purchasing_power
 Get the purchasing power of the currencies of a variety of countries: what 100 units of money at the start of the date range buy in every later period.
 
-Purchasing Power is what 100 units of a currency at the start of the date range buy in every later period, in the prices of the start: it falls as consumer prices rise, so 74.29 means that money has lost a quarter of its value. It is the inverse of the growth in the Consumer Price Index since the first period of the range (see the cumulative get_consumer_price_index), on the same monthly sources by default (yearly data for the Global Macro Database's annual averages).
+Purchasing power is what 100 units of a currency at the start of the date range buy in every later period, in the prices of the start. It falls as consumer prices rise, so 74.29 means that the money has lost a quarter of its value. It is the inverse of the growth in the Consumer Price Index since the first period of the range (see the cumulative get_consumer_price_index), on the same monthly sources by default and on the Global Macro Database's annual averages for yearly data.
 
-Deposited at the overnight rate, the 100 is not held as banknotes but deposited at the overnight rate of its currency, compounded day by day (see the cumulative get_overnight_rate): €STR for the Euro Area and its members, SONIA for the United Kingdom, TONA for Japan and SOFR for the United States. The result is the real value of cash, which stays above 100 only when the interest outpaced inflation. Countries without an overnight rate are left out with a note. A euro member earns €STR over the whole range, also before it adopted the euro.
+Money is rarely held as banknotes alone. Deposited at the overnight rate of its currency, compounded day by day (see the cumulative get_overnight_rate), the 100 earns €STR for the Euro Area and its members, SONIA for the United Kingdom, TONA for Japan and SOFR for the United States. The result is the real value of cash, which stays above 100 only when the interest outpaced inflation.
 
-The formula is as follows, with CPI_Start the index in the first period of the date range:
+The formula is as follows, with $$\text{CPI}_{\text{Start}}$$ the index in the first period of the date range:
 
 $$
 \text{Purchasing Power} = \frac{100 \cdot \text{CPI}_{\text{Start}}}{\text{CPI}}
@@ -7637,8 +7958,6 @@ $$
 $$
 \text{Purchasing Power of Cash} = \frac{100 \cdot \text{Overnight Rate Growth} \cdot \text{CPI}_{\text{Start}}}{\text{CPI}}
 $$
-
-CPI (start) is each country's index in the first period of the date range (its own first period when it starts later). The cash growth starts at 1 on the first day of the range and every month takes it on the last day of the month, next to the index of that same month (the reference month). The index of a month is published some weeks after it ends, so the latest months of the cash growth are left out until their index is published rather than paired with older prices.
 
 **Also known as:** real value of money, value of money, real value of cash, real return on cash, inflation erosion.
 
@@ -7680,6 +7999,17 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The purchasing power of 100 per country.
 
+**Notes:**
+
+- $$\text{CPI}_{\text{Start}}$$ is each country's index in the first period of the date range (its own first period when it
+starts later).
+- The cash growth starts at 1 on the first day of the range and every month takes it on the last day of the
+month, next to the index of that same month (the reference month). The index of a month is published some
+weeks after it ends, so the latest months of the cash growth are left out until their index is published
+rather than paired with older prices.
+- Countries without an overnight rate are left out with a note. A euro member earns €STR over the whole range,
+also before it adopted the euro.
+
 **As an example:**
 
 ```python
@@ -7709,24 +8039,23 @@ Which returns:
 ## get_producer_price_index
 Get the Producer Price Index (PPI) of a variety of countries: the average change in the prices domestic producers receive for their output.
 
-Because producers tend to pass rising input costs on to their customers with a lag, the PPI is generally seen as a leading, upstream indicator of cost pressure that later shows up in the Consumer Price Index (CPI).
+The Producer Price Index (PPI) measures the average change in the prices domestic producers receive for their output. It measures cost pressure upstream of the Consumer Price Index (CPI), as far as producers pass rising input costs on to their customers.
 
 Each country's headline index comes monthly from its official publisher:
 
 - Eurostat for the euro area, the European Union and around 35 European countries: the industrial producer prices on the domestic market (industry except construction, sewerage and waste management), indexed to 100 in 2021.
-- The Bureau of Labor Statistics for the United States: the PPI for final demand, indexed to 100 in November 2009. The BLS API returns about the last three years; with a FRED API key the full history comes from FRED, which republishes it.
+- The Bureau of Labor Statistics for the United States: the PPI for final demand, indexed to 100 in November 2009, with the full history through FRED, which republishes it.
 - The Bank of Japan for Japan: the Corporate Goods Price Index (domestic), indexed to 100 in 2020, from 1960.
 
 China is not included: the National Bureau of Statistics of China publishes its producer prices as changes rather than as an index, and its database refuses automated requests. Its monthly year-on-year figure is in get_economic_calendar.
 
-All indices are not seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), which returns them as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels. Quarterly and yearly values are the average of the months, for complete periods only.
-
-**See definition:** [https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
+None of the indices is seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels.
 
 **Also known as:** PPI, wholesale prices, factory gate prices, upstream inflation.
 
 **References:**
 
+- paper | [Eurostat, Short-term business statistics (sts), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
 - source | Eurostat, [Producer prices in industry, domestic market, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inppd_m/default/table){:target="_blank"} (sts_inppd_m)
 - source | FRED (Federal Reserve Bank of St. Louis), [Producer price index, United States](https://fred.stlouisfed.org/series/PPIFID){:target="_blank"} (PPIFID)
 - source | U.S. Bureau of Labor Statistics, [Producer price index, United States](https://data.bls.gov/timeseries/WPUFD4){:target="_blank"} (WPUFD4)
@@ -7762,6 +8091,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Producer Price Index per country.
+
+**Notes:**
+
+- The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- Quarterly and yearly values are the average of the months, for complete periods only.
 
 **As an example:**
 
@@ -7800,22 +8134,21 @@ Which returns:
 ## get_export_price_index
 Get the Export Price Index of a variety of countries: the average change in the prices a country's producers receive for the goods they sell abroad.
 
-Together with the Import Price Index it gives the terms of trade, and it shows how much of a currency move or a foreign price shock exporters pass on.
+The Export Price Index measures the average change in the prices a country's producers receive for the goods they sell abroad. Together with the Import Price Index it gives the terms of trade, and it shows how much of a currency move or a foreign price shock exporters pass on.
 
 Each country's index comes monthly from its official publisher:
 
 - Eurostat for the euro area, the European Union and around 35 European countries: the industrial producer prices on the non-domestic market (industry except construction, sewerage and waste management), indexed to 100 in 2021. For the euro area these include sales to other members.
-- The Bureau of Labor Statistics for the United States: the export price index of all commodities, indexed to 100 in 2000. The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- The Bureau of Labor Statistics for the United States: the export price index of all commodities, indexed to 100 in 2000, with the full history through FRED.
 - The Bank of Japan for Japan: the export price index in yen, indexed to 100 in 2020, from 1960.
 
-All indices are not seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), which returns them as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels. Quarterly and yearly values are the average of the months, for complete periods only.
-
-**See definition:** [https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
+None of the indices is seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels.
 
 **Also known as:** export prices, XPI, trade prices.
 
 **References:**
 
+- paper | [Eurostat, Short-term business statistics (sts), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
 - source | Eurostat, [Producer prices in industry, non-domestic market, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inppnd_m/default/table){:target="_blank"} (sts_inppnd_m)
 - source | FRED (Federal Reserve Bank of St. Louis), [Export price index, United States](https://fred.stlouisfed.org/series/IQ){:target="_blank"} (IQ)
 - source | U.S. Bureau of Labor Statistics, [Export price index, United States](https://data.bls.gov/timeseries/EIUIQ){:target="_blank"} (EIUIQ)
@@ -7851,6 +8184,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Export Price Index per country.
+
+**Notes:**
+
+- The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- Quarterly and yearly values are the average of the months, for complete periods only.
 
 **As an example:**
 
@@ -7889,22 +8227,21 @@ Which returns:
 ## get_import_price_index
 Get the Import Price Index of a variety of countries: the average change in the prices of the goods a country buys from abroad.
 
-It shows how foreign price shocks and currency moves reach the domestic economy, ahead of the Producer and Consumer Price Indices.
+The Import Price Index measures the average change in the prices of the goods a country buys from abroad. It shows how foreign price shocks and currency moves reach the domestic economy, ahead of the Producer and Consumer Price Indices.
 
 Each country's index comes monthly from its official publisher:
 
 - Eurostat for the euro area, the European Union and around 20 European countries: the import prices of industrial products (mining, manufacturing and energy supply), indexed to 100 in 2021. For the euro area these include imports from other members.
-- The Bureau of Labor Statistics for the United States: the import price index of all commodities, indexed to 100 in 2000. The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- The Bureau of Labor Statistics for the United States: the import price index of all commodities, indexed to 100 in 2000, with the full history through FRED.
 - The Bank of Japan for Japan: the import price index in yen, indexed to 100 in 2020, from 1960.
 
-All indices are not seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), which returns them as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels. Quarterly and yearly values are the average of the months, for complete periods only.
-
-**See definition:** [https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
+None of the indices is seasonally adjusted, so changes are best taken year over year (the growth over a lag of 12 on monthly data), as decimals (0.057 for 5.7%). The base year differs per country, so compare growth rather than levels.
 
 **Also known as:** import prices, MPI, trade prices.
 
 **References:**
 
+- paper | [Eurostat, Short-term business statistics (sts), metadata](https://ec.europa.eu/eurostat/cache/metadata/en/sts_esms.htm){:target="_blank"}
 - source | Eurostat, [Import prices in industry, monthly data](https://ec.europa.eu/eurostat/databrowser/view/sts_inpi_m/default/table){:target="_blank"} (sts_inpi_m)
 - source | FRED (Federal Reserve Bank of St. Louis), [Import price index, United States](https://fred.stlouisfed.org/series/IR){:target="_blank"} (IR)
 - source | U.S. Bureau of Labor Statistics, [Import price index, United States](https://data.bls.gov/timeseries/EIUIR){:target="_blank"} (EIUIR)
@@ -7940,6 +8277,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Import Price Index per country.
+
+**Notes:**
+
+- The BLS API returns about the last three years; with a FRED API key the full history comes from FRED.
+- Quarterly and yearly values are the average of the months, for complete periods only.
 
 **As an example:**
 
@@ -7978,7 +8320,7 @@ Which returns:
 ## get_terms_of_trade
 Get the terms of trade of a variety of countries: the prices a country receives for its exports relative to the prices it pays for its imports, how many imports a unit of exports buys.
 
-Rising terms of trade raise a country's real income without any change in what it produces: an oil exporter gains when oil prices rise, an energy importer such as the euro area loses, as in 2022. They move the current account and, for commodity exporters, the exchange rate.
+The terms of trade are the prices a country receives for its exports relative to the prices it pays for its imports: how many imports a unit of exports buys. Rising terms of trade raise a country's real income without any change in what it produces. An oil exporter gains when oil prices rise and an energy importer such as the euro area loses, as in 2022. The terms of trade move the current account and, for commodity exporters, the exchange rate.
 
 The formula is as follows:
 
@@ -7986,9 +8328,7 @@ $$
 \text{Terms of Trade} = \frac{\text{Export Price Index}}{\text{Import Price Index}} \cdot 100
 $$
 
-The export and import price indices are those of get_export_price_index and get_import_price_index, monthly from each country's official publisher: Eurostat for the euro area, the European Union and around 35 European countries (industrial producer prices on the non-domestic market over the import prices of industrial products, both 2021 = 100), the Bureau of Labor Statistics for the United States (the export and import price indices of all commodities, 2000 = 100; the last three years without a FRED API key) and the Bank of Japan for Japan (in yen, 2020 = 100). Both indices of a country have the same base year, so the terms of trade are 100 in that year; they cover goods (for Eurostat industrial goods), not services. The indices are not seasonally adjusted, which matters little for their ratio. Quarterly and yearly values are the ratio of the averages of the months, for complete periods only.
-
-**See definition:** [https://www.imf.org/external/np/sta/tegeipi/](https://www.imf.org/external/np/sta/tegeipi/){:target="_blank"}
+The export and import price indices are those of get_export_price_index and get_import_price_index, monthly from each country's official publisher. Eurostat covers the euro area, the European Union and around 35 European countries (the industrial producer prices on the non-domestic market over the import prices of industrial products, both 2021 = 100), the Bureau of Labor Statistics the United States (the export and import price indices of all commodities, 2000 = 100) and the Bank of Japan Japan (in yen, 2020 = 100). Both indices of a country have the same base year, so the terms of trade are 100 in that year. They cover goods (for Eurostat industrial goods), not services.
 
 **Also known as:** terms of trade index, TOT, export to import price ratio, net barter terms of trade.
 
@@ -8037,6 +8377,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The terms of trade as an index (100 in the base year of the price indices), a column per
 country.
 
+**Notes:**
+
+- The BLS indices cover the last three years without a FRED API key.
+- The indices are not seasonally adjusted, which matters little for their ratio.
+- Quarterly and yearly values are the ratio of the averages of the months, for complete periods only.
+
 **As an example:**
 
 ```python
@@ -8064,17 +8410,13 @@ Which returns:
 ## get_house_prices
 Get the house price index of a variety of countries: how the prices of residential property move over time.
 
-In most cases, the nominal house price index covers the sales of newly-built and existing dwellings, following the recommendations from the RPPI (Residential Property Prices Indices) manual.
+A house price index tracks how the prices of residential property move over time. In most cases the nominal index covers the sales of newly-built and existing dwellings, following the recommendations of the RPPI (Residential Property Prices Indices) manual. The real index is the nominal index divided by the consumers' expenditure deflator of each country from the OECD national accounts database, so it shows house prices after inflation.
 
-By default the data is quarterly, from the OECD, the only source with quarterly data. Without quarterly data the data is annual and comes from the Global Macro Database (GMDB), with 2015 = 100, unless the OECD is chosen as the source (also when the Economics class was initialized that way), which takes the annual data from the OECD.
+The OECD publishes both indices, seasonally adjusted, and is the only source with quarterly data. Annual data comes from the Global Macro Database (GMDB), unless the OECD is chosen as the source. China's index comes from the Bank for International Settlements instead: the National Bureau of Statistics' prices of newly built homes in 70 cities (nominal, or deflated by consumer prices), rebased to 2015 = 100. The OECD's own index for China kept rising while these prices fell. All indices are based on 2015 = 100.
 
-In the OECD data, the real house price index is given by the ratio of the nominal house price index to the consumers' expenditure deflator in each country from the OECD national accounts database. Both indices are seasonally adjusted. China's index comes from the BIS instead: the National Bureau of Statistics' prices of newly built homes in 70 cities (nominal, or deflated by consumer prices), rebased to 2015 = 100. The OECD's own index for China kept rising while these prices fell.
+Two of the OECD's analytical house price indicators value housing against fundamentals. The price-to-income ratio sets house prices against the nominal disposable income per head, and the price-to-rent ratio sets them against rents, the housing counterpart of a price-earnings ratio. Both are indices with 2015 = 100, so a value of 120 means housing is 20% more expensive relative to incomes or rents than in 2015, and a ratio far above its long-term average means housing is expensive against its own history. They cover the OECD's members and some partner countries, quarterly or annual, and not the countries of the GMDB or the BIS.
 
-Both are an index based on 2015 = 100.
-
-The measure also selects two of the OECD's analytical house price indicators that value housing against fundamentals: the price-to-income ratio, house prices over the nominal disposable income per head, and the price-to-rent ratio, house prices over rents, the housing counterpart of a price-earnings ratio. Both are indices with 2015 = 100, so a value of 120 means housing is 20% more expensive relative to incomes or rents than in 2015; a ratio far above its long-term average points to overvaluation. They come from the OECD's analytical house price indicators (dataflow DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES, quarterly or annual), for its members and some partner countries, not from the GMDB or the BIS.
-
-The formula for each ratio is as follows, with Income Index the nominal disposable income per head index and the names the columns Price-to-Income Ratio and Price-to-Rent Ratio:
+The formula for each ratio is as follows, with Income Index the nominal disposable income per head index:
 
 $$
 \text{Price to Income Ratio} = \frac{\text{Nominal House Price Index}}{\text{Income Index}} \cdot 100
@@ -8084,12 +8426,11 @@ $$
 \text{Price to Rent Ratio} = \frac{\text{Nominal House Price Index}}{\text{Rent Price Index}} \cdot 100
 $$
 
-**See definition:** [https://data.oecd.org/price/housing-prices.htm](https://data.oecd.org/price/housing-prices.htm){:target="_blank"}
-
 **Also known as:** real estate prices, property prices, housing index, price to income ratio, price to rent ratio, housing affordability, housing valuation.
 
 **References:**
 
+- paper | [OECD, Housing prices](https://www.oecd.org/en/data/indicators/housing-prices.html){:target="_blank"}
 - source | OECD, [Analytical house prices indicators, nominal and real house prices and the price-to-income and price-to-rent ratios](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_AN_HOUSE_PRICES%40DF_HOUSE_PRICES&df[ag]=OECD.ECO.MPD){:target="_blank"} (DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES, HPI, RHP, HPI_YDH, HPI_RPI)
 - source | Bank for International Settlements, [Selected residential property prices, China](https://data.bis.org/topics/RPP){:target="_blank"} (WS_SPP)
 - source | Global Macro Database, [House price index, nominal and real](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (HPI, rHPI)
@@ -8137,6 +8478,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the House Prices.
 
+**Notes:**
+
+- By default the data is quarterly, from the OECD. Without quarterly data the data is annual from the GMDB,
+unless the OECD is chosen as the source (also when the Economics class was initialized that way), which
+takes the annual data from the OECD.
+- The ratios are the columns Price-to-Income Ratio and Price-to-Rent Ratio, from the OECD dataflow
+DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES.
+
 **As an example:**
 
 ```python
@@ -8170,16 +8519,13 @@ Which returns:
 ## get_rent_prices
 Get the housing rent price index of a variety of countries: how the prices paid for renting residential property move over time.
 
-Together with the house price index it is a key input into affordability and house ownership profitability measures such as the price to rent ratio.
-
-This is an index based on 2015 = 100.
-
-**See definition:** [https://data.oecd.org/price/housing-prices.htm](https://data.oecd.org/price/housing-prices.htm){:target="_blank"}
+The housing rent price index tracks how the prices paid for renting residential property move over time. The OECD publishes it as an index with 2015 = 100. Together with the house price index it is a key input into measures of affordability and of the profitability of owning a house, such as the price to rent ratio.
 
 **Also known as:** rental prices, housing costs, rent index.
 
 **References:**
 
+- paper | [OECD, Housing prices](https://www.oecd.org/en/data/indicators/housing-prices.html){:target="_blank"}
 - source | OECD, [Analytical house prices indicators, rent prices](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_AN_HOUSE_PRICES%40DF_HOUSE_PRICES&df[ag]=OECD.ECO.MPD){:target="_blank"} (DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES, RPI)
 
 **Args:**
@@ -8244,16 +8590,17 @@ Which returns:
 ## get_commercial_real_estate_prices
 Get the year-on-year growth of commercial real estate prices of around twenty economies: how the prices of offices, retail, industrial and apartment buildings change.
 
-This tracks commercial (office, retail, industrial, apartment) property prices, as distinct from residential house prices (see `get_house_prices`, which tracks a completely different asset class/market). It is a transaction-based index rather than the appraisal-smoothed methodology used by institutional benchmarks like the NCREIF Property Index -- which is not freely available anywhere -- so expect more volatility and less autocorrelation than an appraisal-based series would show.
+Commercial real estate prices are the prices of offices, retail, industrial and apartment buildings, as distinct from residential house prices (see get_house_prices, a different asset class and market). Their year-on-year growth shows how this market moves.
 
-The prices come from the commercial property price indices the Bank for International Settlements collects from national sources, for the euro area, the United States (from 1945), Japan, Denmark, the Netherlands, Germany, France, Spain and around ten more, taking per country a nominal index of commercial property, preferably all commercial property in the whole country. When a FRED API key is set on the Economics class, the United States instead comes from FRED's series sourced from the IMF's Financial Soundness Indicators.
+The prices come from the commercial property price indices the Bank for International Settlements collects from national sources, for around twenty economies: the euro area, the United States (from 1945), Japan, Denmark, the Netherlands, Germany, France, Spain and around ten more. Per country the index is a nominal one of commercial property, preferably of all commercial property in the whole country. When a FRED API key is set on the Economics class, the United States comes from FRED's series sourced from the IMF's Financial Soundness Indicators instead.
 
-See definitions: [https://data.bis.org/topics/CPP](https://data.bis.org/topics/CPP){:target="_blank"} and [https://fred.stlouisfed.org/series/COMREPUSQ159N](https://fred.stlouisfed.org/series/COMREPUSQ159N){:target="_blank"}
+These are transaction-based indices rather than the appraisal-smoothed indices of institutional benchmarks such as the NCREIF Property Index, which is not freely available anywhere. Appraisals lag and smooth market values (Geltner, 1993), so expect more volatility and less autocorrelation than an appraisal-based series would show.
 
 **Also known as:** commercial property price index, CRE price index.
 
 **References:**
 
+- paper | Geltner, D. (1993). "Estimating Market Values from Appraised Values without Assuming an Efficient Market." Journal of Real Estate Research, 8(3), 325-345.
 - source | Bank for International Settlements, [Commercial property prices](https://data.bis.org/topics/CPP){:target="_blank"} (WS_CPP)
 - source | FRED (Federal Reserve Bank of St. Louis), [Commercial Real Estate Prices for United States](https://fred.stlouisfed.org/series/COMREPUSQ159N){:target="_blank"} (COMREPUSQ159N)
 
@@ -8312,15 +8659,17 @@ Which returns:
 ## get_commodity_prices
 Get the World Bank's monthly commodity prices from 1960 (The Pink Sheet): the average price of each month in US dollars of around seventy commodities.
 
-Among them are crude oil (Brent, WTI, Dubai), natural gas, coal, gold, silver, platinum, copper, aluminum, iron ore, nickel, zinc, grains, softs and fertilizers. Futures prices from exchanges reach back to 2000 at most, which leaves out the commodity booms and busts of the 1970s and 1980s, such as gold's peak of January 1980 and the oil shocks.
+The World Bank's Pink Sheet is the monthly history of commodity prices from 1960: the average price of each month, in US dollars, of around seventy commodities. Among them are crude oil (Brent, WTI, Dubai), natural gas, coal, gold, silver, platinum, copper, aluminum, iron ore, nickel, zinc, grains, softs and fertilizers. Futures prices from exchanges reach back to 2000 at most, which leaves out the commodity booms and busts of the 1970s and 1980s, such as gold's peak of January 1980 and the oil shocks.
 
-Deflated with a country's prices, the prices are in real terms: in the money of the latest month of that country's consumer price index up to the end date (see get_consumer_price_index), so that the gold price of 1980 can be compared with today's. A month after the latest month of the consumer price index, which is published a few weeks late, keeps its nominal price, and a month the consumer price index skipped has no real price.
+The units are those of the World Bank: US dollars per barrel ($/bbl) for crude oil, per million British thermal units ($/mmbtu) for natural gas, per troy ounce ($/troy oz) for gold, silver and platinum, per metric ton ($/mt) for coal, base metals, grains, oils and fertilizers, per kilogram ($/kg) for cocoa, coffee, tea, sugar, meat, fruit, cotton and rubber, per dry metric ton unit ($/dmtu) for iron ore, per cubic meter for logs and sawnwood and cents per sheet for plywood. The Natural gas index is an index (2010=100).
 
-With currency, the prices are in another currency than the US dollar, such as the euro, the pound sterling, the yen, the Swiss franc or the renminbi: each month's average price is converted at the average exchange rate of the same month, from the Bank for International Settlements (BIS), which publishes the monthly averages of around 130 currencies against the US dollar from the central banks (the euro as the euro area series, from June 1974). An average price is converted at an average rate so that both cover the same days. A month without a rate, such as the latest month before the BIS publishes its average a few days after the month ends, has no price in the currency (NaN), and a warning names those months. The Natural gas index is an index rather than a price in US dollars and is not converted.
+Deflated with a country's prices, the prices are in real terms: in the money of the latest month of that country's consumer price index up to the end date (see get_consumer_price_index), so that the gold price of 1980 can be compared with today's.
 
-With both, the prices are converted first and deflated after, so the deflating country is the country whose money the currency is, e.g. euros deflated with the Euro Area for prices in euros of the latest month of the euro area consumer price index.
+The prices can also be in another currency than the US dollar, such as the euro, the pound sterling, the yen, the Swiss franc or the renminbi. Each month's average price is converted at the average exchange rate of the same month, so that both cover the same days. The rates come from the Bank for International Settlements (BIS), which publishes the monthly averages of around 130 currencies against the US dollar from the central banks (the euro as the euro area series, from June 1974). The same units then hold in that currency (euros per barrel, euro cents per sheet of plywood), except for the Natural gas index, which is not converted.
 
-The formula is as follows, with CPI_Latest the index of the latest month:
+With both, the prices are converted first and deflated after, so the deflating country is the country whose money the currency is: euros deflated with the Euro Area give prices in euros of the latest month of the euro area consumer price index.
+
+The formula is as follows, with $$\text{CPI}_{\text{Latest}}$$ the index of the latest month:
 
 $$
 \text{Price in Currency} = \text{Price in US Dollars} \cdot \text{Exchange Rate}
@@ -8331,8 +8680,6 @@ $$
 $$
 
 Where the Exchange Rate is the average of the month in units of the currency per US dollar (e.g. 0.854 euro per US dollar, an EUR/USD rate of 1.171) and the Price is the price in US dollars, or in the currency when one is given.
-
-The units are those of the World Bank: US dollars per barrel ($/bbl) for crude oil, per million British thermal units ($/mmbtu) for natural gas, per troy ounce ($/troy oz) for gold, silver and platinum, per metric ton ($/mt) for coal, base metals, grains, oils and fertilizers, per kilogram ($/kg) for cocoa, coffee, tea, sugar, meat, fruit, cotton and rubber, per dry metric ton unit ($/dmtu) for iron ore, per cubic meter for logs and sawnwood and cents per sheet for plywood. The Natural gas index is an index (2010=100). With currency, the same units hold in that currency (euros per barrel, euro cents per sheet of plywood), except for the Natural gas index.
 
 **Also known as:** Pink Sheet, commodity price history, long-run gold price, real gold price, real oil price, inflation-adjusted commodity prices, oil price in euros, gold price in local currency.
 
@@ -8397,6 +8744,10 @@ the month.
 - A currency is converted for the months the BIS has a rate for: from June 1974 for
 the euro (the BIS euro area series) and from the start of its BIS history for the
 others; earlier months are NaN.
+- A month after the latest month of the consumer price index, which is published a few weeks late, keeps its
+nominal price, and a month the consumer price index skipped has no real price.
+- A month without an exchange rate, such as the latest month before the BIS publishes its average a few days
+after the month ends, has no price in the currency (NaN), and a warning names those months.
 
 **As an example:**
 
@@ -8431,18 +8782,15 @@ Which returns:
 ## get_exchange_rates
 Get the exchange rates of a variety of countries: the price of one US dollar in each national currency.
 
-**See definition:** [https://data.oecd.org/conversion/exchange-rates.htm](https://data.oecd.org/conversion/exchange-rates.htm){:target="_blank"}
+An exchange rate is the price of one currency in another. Here it is the price of one US dollar in each national currency, the way most exchange rates are quoted.
 
-It is also possible to get the data from the Global Macro Database (GMDB) by choosing it as the source.
-
-Both sources are quoted the same way (national currency per US dollar), but the OECD source omits the United States itself, since the rate is trivially 1, whereas the GMDB source carries it as 1.0. Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so the period has no effect when it is the source.
-
-Both are averages over each period. For daily and weekly rates, or the rate at the end of each month, quarter or year (end of period), the rates come from the Bank for International Settlements instead, without an API key: daily for around 80 currencies with history back to 1945 for some, and at the end of each month for around 130, back to the 1950s for most. Weekly and quarterly or yearly end-of-period rates take the last observation of each period.
+The OECD publishes the averages over each month, quarter or year and the Global Macro Database (GMDB) the averages over each year, both in national currency per US dollar. The Bank for International Settlements (BIS) publishes daily rates for around 80 currencies, with history back to 1945 for some, and the rates at the end of each month for around 130, back to the 1950s for most. Its rates give daily and weekly data and the rate at the end of each month, quarter or year (end of period).
 
 **Also known as:** currency exchange, FX rates, foreign exchange rates.
 
 **References:**
 
+- paper | [OECD, Exchange rates](https://www.oecd.org/en/data/indicators/exchange-rates.html){:target="_blank"}
 - source | Bank for International Settlements, [US dollar exchange rates](https://data.bis.org/topics/XRU){:target="_blank"} (WS_XRU)
 - source | Global Macro Database, [Exchange rate against the US dollar](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (USDfx)
 - source | OECD, [Financial market statistics, exchange rates](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, CC)
@@ -8487,6 +8835,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Exchange Rates.
 
+**Notes:**
+
+- The OECD source omits the United States itself, since the rate is trivially 1, whereas the GMDB source
+carries it as 1.0. Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so
+the period has no effect when it is the source.
+- The BIS rates need no API key. Weekly and quarterly or yearly end-of-period rates take the last observation
+of each period.
+
 **As an example:**
 
 ```python
@@ -8518,9 +8874,11 @@ Which returns:
 ## get_real_effective_exchange_rate
 Get the Real Effective Exchange Rate (REER) of a variety of countries from the Global Macro Database (GMDB): the value of a currency against those of its trading partners, adjusted for inflation.
 
-Unlike a simple bilateral exchange rate, the REER captures a currency's overall competitiveness: a rising REER indicates that a country's exports are becoming more expensive (and imports cheaper) relative to its trading partners after accounting for inflation differentials, while a falling REER indicates the opposite. The index is annual with 2015 = 100 for every country.
+The Real Effective Exchange Rate (REER) is the value of a currency against those of its trading partners, weighted by trade and adjusted for inflation. Unlike a simple bilateral exchange rate, it captures a currency's overall competitiveness: a rising REER means a country's exports become more expensive (and its imports cheaper) relative to its trading partners after accounting for inflation differentials, and a falling REER the opposite.
 
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+The Global Macro Database (GMDB) publishes it as an annual index with 2015 = 100 for every country.
+
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** REER, trade-weighted exchange rate, currency competitiveness index.
 
@@ -8640,7 +8998,7 @@ $$
 \text{Excess Money Growth} = \frac{\text{Money Supply}}{\text{Money Supply}_{t-1}} - \frac{\text{Nominal GDP}}{\text{Nominal GDP}_{t-1}}
 $$
 
-Where Money Supply(t-1) and Nominal GDP(t-1) are those of the year before, so both are simple annual growth rates, not compounded or in logs. It is close to minus the growth of the velocity. A positive value means money grows faster than spending, which the monetarist view reads as a signal of future inflation or asset price rises; a negative value means velocity rises or money tightens.
+Where Money Supply(t-1) and Nominal GDP(t-1) are those of the year before, so both are simple annual growth rates, not compounded or in logs. It is close to minus the growth of the velocity. A positive value means money grows faster than spending, which the P-star model reads as pressure on the price level; a negative value means velocity rises or money tightens.
 
 **Also known as:**
 
@@ -8738,15 +9096,13 @@ Which returns:
 ## get_central_bank_policy_rate
 Get the central bank policy rate of a variety of countries: the rate a central bank sets to steer inflation and the economy.
 
-The Central Bank Policy Rate is the interest rate that a central bank sets on its loans and advances to a commercial bank. This interest rate is used by the monetary authorities to control inflation and stabilize the country's currency.
+The central bank policy rate is the interest rate a central bank sets on its loans and advances to commercial banks. Monetary authorities use it to control inflation, stabilize the currency and steer the economy.
 
-By default the rates are daily, from the Bank for International Settlements (BIS), which publishes the policy rates of around fifty central banks, including the Federal Reserve, the European Central Bank (as "Euro Area"), the Bank of England and the Bank of Japan, some back to the 1940s. For the United States the BIS reports the midpoint of the Federal Reserve's target range for the federal funds rate (0.03875 for a range of 3.75% to 4.00%). Days are business days: the weekends some central banks list in the BIS data are left out for all. Weekly, monthly and quarterly data take the rate on the last business day of each period, so the current week, month or quarter shows the rate so far.
+The Bank for International Settlements (BIS) publishes the daily policy rates of around fifty central banks, including the Federal Reserve, the European Central Bank (as "Euro Area"), the Bank of England and the Bank of Japan, some back to the 1940s. For the United States it reports the midpoint of the Federal Reserve's target range for the federal funds rate (0.03875 for a range of 3.75% to 4.00%). For the euro area it reports the main refinancing rate up to 17 September 2024 and the deposit facility rate from 18 September 2024, when the ECB began steering money markets with it; get_european_central_bank_rates has either rate throughout. Yearly data comes from the Global Macro Database (GMDB) instead, taken at the end of the year rather than averaged over it.
 
-The BIS updates its series about once a week. The days since are added from the Bank of England (Bank Rate) and the European Central Bank, which publish their rates the same day, when both publishers agree on the month before; other countries end at the latest BIS update. For the euro area the BIS reports the main refinancing rate up to 17 September 2024 and the deposit facility rate from 18 September 2024, when the ECB began steering money markets with it; get_european_central_bank_rates has either rate throughout.
+The rate is a decimal fraction per annum (0.05375 for 5.375%), like every other rate in the Finance Toolkit.
 
-With yearly data the rates come from the Global Macro Database (GMDB) instead, taken at the end of the year rather than averaged over it. Further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
-
-The result is a decimal fraction per annum (0.05375 for 5.375%), like every other rate in the Finance Toolkit.
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** policy rate, benchmark rate, base rate.
 
@@ -8793,6 +9149,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Central Bank Policy Rate
 
+**Notes:**
+
+- By default the rates are daily. Days are business days: the weekends some central banks list in the BIS
+data are left out for all. Weekly, monthly and quarterly data take the rate on the last business day of each
+period, so the current week, month or quarter shows the rate so far.
+- The BIS updates its series about once a week. The days since are added from the Bank of England (Bank Rate)
+and the European Central Bank, which publish their rates the same day, when both publishers agree on the
+month before; other countries end at the latest BIS update.
+
 **As an example:**
 
 ```python
@@ -8818,20 +9183,15 @@ Which returns:
 ## get_short_term_interest_rate
 Get the short-term interest rate of a variety of countries: the 3-month rate at which banks lend to each other or governments borrow.
 
-Short-term interest rates are the rates at which short-term borrowings are effected between financial institutions or the rate at which short-term government paper is issued or traded in the market. Short-term interest rates are generally averages of daily rates, measured as a percentage.
+The short-term interest rate is the rate at which financial institutions lend to each other for a short period, or at which short-term government paper is issued or traded in the market. It is based on three-month money market rates where available; typical standardised names are "money market rate" and "treasury bill rate". The rates are generally averages of daily rates.
 
-Short-term interest rates are based on three-month money market rates where available. Typical standardised names are "money market rate" and "treasury bill rate". The OECD source specifically returns the 3-month interbank offered rate.
-
-**See definition:** [https://data.oecd.org/interest/short-term-interest-rates.htm](https://data.oecd.org/interest/short-term-interest-rates.htm){:target="_blank"}
-
-It is also possible to get the data from the Global Macro Database (GMDB) by choosing it as the source.
-
-Both sources return the rate as a decimal fraction per annum (0.0513 for 5.13%), so the two are directly interchangeable. Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so the period has no effect when it is the source.
+The OECD publishes the 3-month interbank offered rate, and the Global Macro Database (GMDB) is an alternative source. Both give the rate as a decimal fraction per annum (0.0513 for 5.13%), so the two are directly interchangeable.
 
 **Also known as:** 3-month rate, money market rate, short-term yield.
 
 **References:**
 
+- paper | [OECD, Short-term interest rates](https://www.oecd.org/en/data/indicators/short-term-interest-rates.html){:target="_blank"}
 - source | Global Macro Database, [Short-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (strate)
 - source | OECD, [Financial market statistics, 3-month interbank rate](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IR3TIB)
 
@@ -8872,6 +9232,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Short Term Interest Rate.
 
+**Notes:**
+
+- Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so the period has no
+effect when it is the source.
+
 **As an example:**
 
 ```python
@@ -8907,24 +9272,17 @@ Which returns:
 ## get_long_term_interest_rate
 Get the long-term interest rate of a variety of countries: the yield on 10-year government bonds.
 
-Long-term interest rates refer to government bonds maturing in ten years. Rates are mainly determined by the price charged by the lender, the risk from the borrower and the fall in the capital value. Long-term interest rates are generally averages of daily rates, measured as a percentage. These interest rates are implied by the prices at which the government bonds are traded on financial markets, not the interest rates at which the loans were issued.
+The long-term interest rate is the yield on government bonds maturing in ten years, bonds whose capital repayment the government guarantees. It is implied by the prices at which the bonds trade on financial markets, not the interest rate at which they were issued, and is mainly determined by the price the lender charges, the risk of the borrower and the fall in capital value. The long-term interest rate is one of the determinants of business investment: low rates encourage investment in new equipment and high rates discourage it, and investment is in turn a major source of economic growth.
 
-In all cases, they refer to bonds whose capital repayment is guaranteed by governments. Long-term interest rates are one of the determinants of business investment. Low long term interest rates encourage investment in new equipment and high interest rates discourage it. Investment is, in turn, a major source of economic growth
+The OECD publishes the rates as averages of daily rates, and the Global Macro Database (GMDB) is an alternative source. Both give the rate as a decimal fraction per annum (0.0357 for 3.57%), so the two are directly interchangeable. A few countries report a national long-term rate to the OECD that is not a 10-year government bond yield, such as Brazil, whose series is the TJLP (Taxa de Juros de Longo Prazo), the long-term lending rate of the national development bank BNDES.
 
-**See definition:** [https://data.oecd.org/interest/long-term-interest-rates.htm](https://data.oecd.org/interest/long-term-interest-rates.htm){:target="_blank"}
-
-It is also possible to get the data from the Global Macro Database (GMDB) by choosing it as the source.
-
-Both sources return the rate as a decimal fraction per annum (0.0357 for 3.57%), so the two are directly interchangeable. Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so the period has no effect when it is the source.
-
-With daily or weekly data the 10-year yields come from the issuers themselves: the U.S. Department of the Treasury (par yield, from 1990), the Bank of England (nominal par yield of gilts, from 1993), the Japanese Ministry of Finance (JGBs, from 1974) and the European Central Bank (the euro area yield curve of all central government bonds, from 2004). The euro area rate is the 10-year zero-coupon rate of the ECB's Svensson curve, converted from continuous to annual compounding, while the other three are par yields of bonds paying coupons twice a year, quoted with semi-annual (bond-equivalent) compounding. Weekly takes the yield on the last trading day of each week. Other countries have no daily source and are not included.
-
-A few countries report a national long-term rate to the OECD that is not a 10-year government bond yield, such as Brazil, whose series is the TJLP (Taxa de Juros de Longo Prazo), the long-term lending rate of the national development bank BNDES.
+Daily and weekly 10-year yields come from the issuers themselves: the U.S. Department of the Treasury (par yield, from 1990), the Bank of England (nominal par yield of gilts, from 1993), the Japanese Ministry of Finance (JGBs, from 1974) and the European Central Bank (the euro area yield curve of all central government bonds, from 2004). The euro area rate is the 10-year zero-coupon rate of the ECB's Svensson curve, converted from continuous to annual compounding, while the other three are par yields of bonds paying coupons twice a year, quoted with semi-annual (bond-equivalent) compounding. Other countries have no daily source.
 
 **Also known as:** 10-year yield, government bond rate, long-term yield.
 
 **References:**
 
+- paper | [OECD, Long-term interest rates](https://www.oecd.org/en/data/indicators/long-term-interest-rates.html){:target="_blank"}
 - source | U.S. Department of the Treasury, [Daily Treasury Par Yield Curve Rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"} (par-yield-curve-rates)
 - source | Bank of England, [10 year nominal par yield](https://www.bankofengland.co.uk/boeapps/database/){:target="_blank"} (IUDMNPY)
 - source | Japan Ministry of Finance, [Interest Rate of Japanese Government Bonds, 10-year](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/){:target="_blank"} (jgbcme)
@@ -8973,6 +9331,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Long Term Interest Rate.
 
+**Notes:**
+
+- Only the OECD source supports monthly and quarterly frequency; the GMDB is annual only, so the period has no
+effect when it is the source.
+- Weekly data takes the yield on the last trading day of each week. Countries without a daily source are not
+included in daily or weekly data.
+
 **As an example:**
 
 ```python
@@ -9003,9 +9368,9 @@ Which returns:
 ---
 
 ## get_overnight_rate
-Get the overnight rate of a variety of countries: the rate at which banks borrow from each other for a single day, the most direct read of monetary conditions.
+Get the overnight rate of a variety of countries: the rate at which banks borrow from each other for a single day.
 
-The overnight rate is the interest rate at which banks borrow from each other for a single day. It is the rate central banks steer with their policy rate, and the benchmark that replaced LIBOR for loans, derivatives and floating rate notes in each of these currencies, which makes it the most direct daily read of monetary conditions.
+The overnight rate is the interest rate at which banks borrow from each other for a single day. It is the rate central banks steer with their policy rate.
 
 Each currency has its own benchmark, published by its central bank:
 
@@ -9014,15 +9379,15 @@ Each currency has its own benchmark, published by its central bank:
 - Japan: the uncollateralized overnight call rate, the Tokyo Overnight Average Rate (TONA), from the Bank of Japan, since 1985.
 - United States: the Secured Overnight Financing Rate (SOFR) from the Federal Reserve Bank of New York, since April 2018.
 
-The rates are returned as decimal fractions per annum (0.0244 for 2.44%). Weekly and monthly periods take the rate on the last day of each period (weeks end on Friday).
+The rates are decimal fractions per annum (0.0244 for 2.44%).
 
-Cumulatively, the rates are compounded day by day into the growth of 1 deposited on the first day of the date range, the method of the compounded €STR index of the European Central Bank and the SOFR Index of the New York Fed. The formula is as follows:
+Compounded day by day, the rates give the growth of 1 deposited on the first day of the date range: the cash return of money deposited at the overnight rate, before costs and taxes. This is the method of the compounded €STR index of the European Central Bank and the SOFR Index of the New York Fed. The formula is as follows:
 
 $$
 \text{Growth} = \text{Growth}_{t-1} \cdot \left(1 + \frac{\text{Overnight Rate}_{t-1} \cdot \text{Days}_{t-1}}{\text{Day Count}}\right)
 $$
 
-Days(t-1) is the number of calendar days the previous rate applies to (three over a weekend) and the Day Count is that of each money market: 360 for €STR and SOFR (ACT/360) and 365 for SONIA and TONA (ACT/365). The value on a day includes the interest up to that day, so the first day is 1, and weekly and monthly periods take the value on the last day of each period. It is the cash return of money deposited at the overnight rate, before costs and taxes.
+Days(t-1) is the number of calendar days the previous rate applies to (three over a weekend) and the Day Count is that of each money market: 360 for €STR and SOFR (ACT/360) and 365 for SONIA and TONA (ACT/365). The value on a day includes the interest up to that day, so the first day is 1.
 
 **Also known as:** €STR, ESTR, SONIA, TONA, SOFR, overnight interbank rate, risk-free rate.
 
@@ -9066,6 +9431,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the overnight rate per country.
 
+**Notes:**
+
+- Weekly and monthly periods take the rate, or the cumulative value, on the last day of each period (weeks
+end on Friday).
+
 **As an example:**
 
 ```python
@@ -9092,7 +9462,7 @@ Which returns:
 ## get_real_interest_rate
 Get the real interest rate of a variety of countries: the nominal interest rate minus inflation, the true cost of borrowing or return on savings.
 
-The nominal rate is the Long Term Interest Rate by default and the inflation rate the year-over-year change in consumer prices.
+The real interest rate is the nominal interest rate minus inflation: the true cost of borrowing or return on savings. A negative real interest rate means that, after inflation, savers lose purchasing power and borrowers are subsidized in real terms, as in many countries during the 2021-2022 inflation surge.
 
 The formula is as follows (the Fisher equation, approximation):
 
@@ -9100,19 +9470,13 @@ $$
 \text{Real Interest Rate} = \text{Nominal Interest Rate} - \text{Inflation Rate}
 $$
 
-The nominal interest rate is the Long Term Interest Rate (the 10-year government bond yield), the Short Term Interest Rate (the 3-month money market rate) or the Central Bank Policy Rate, selected as the rate type.
+The nominal rate is the long-term interest rate (the 10-year government bond yield, the default), the short-term interest rate (the 3-month money market rate) or the central bank policy rate, and the inflation rate the year-over-year change in consumer prices. Both are decimal fractions (0.05 for 5%), so the result is one as well (-0.0016 for a real rate of -0.16%).
 
-Monthly (the default) subtracts the monthly year-over-year inflation rate of get_inflation_rate (national statistical offices, Eurostat for the euro area and the BIS) from the OECD's monthly long or short-term rate, the monthly average of the daily rates, or from the policy rate at the end of the month (see get_central_bank_policy_rate). For the euro area these are the OECD's euro area 10-year yield and 3-month EURIBOR, or the ECB's deposit facility rate, minus euro area inflation (Eurostat's HICP). A month the inflation rate is not published yet is empty.
+Monthly, the year-over-year inflation rate of get_inflation_rate (national statistical offices, Eurostat for the euro area and the BIS) is subtracted from the OECD's monthly long or short-term rate, the monthly average of the daily rates, or from the policy rate at the end of the month (see get_central_bank_policy_rate). For the euro area these are the OECD's euro area 10-year yield and 3-month EURIBOR, or the ECB's deposit facility rate, minus euro area inflation (Eurostat's HICP). Yearly, the annual inflation rate of the Global Macro Database (GMDB) is subtracted from its annual long or short-term rate (or the OECD's as the source) or its end-of-year policy rate.
 
-Yearly subtracts the annual inflation rate of the Global Macro Database (GMDB) from its annual long or short-term rate (or the OECD's as the source) or its end-of-year policy rate.
+This is the ex post real rate: the nominal rate minus the inflation realised in the same year, not the inflation investors expected when the rate was set. It shows how savers and borrowers actually fared; the ex ante real rate subtracts the expected inflation instead, such as the yield on inflation-linked bonds (get_real_yield_curve) or the nominal rate minus survey or breakeven inflation expectations (get_inflation_expectations, get_breakeven_inflation_expectations).
 
-Both legs are decimal fractions (0.05 for 5%), so the result is itself a decimal fraction (-0.0016 for a real rate of -0.16%).
-
-A negative real interest rate means that, after inflation, savers are effectively losing purchasing power and borrowers are being subsidized in real terms; this occurred in many countries during the 2021-2022 inflation surge.
-
-This is the ex post real rate: the nominal rate minus the inflation that was realised in the same year, not the inflation investors expected when the rate was set. It shows how savers and borrowers actually fared, but for valuation or the stance of monetary policy practitioners use the ex ante real rate, such as the yield on inflation-linked bonds (get_real_yield_curve) or the nominal rate minus survey or breakeven inflation expectations (get_inflation_expectations, get_breakeven_inflation_expectations).
-
-The gap to the natural rate of interest (r-star) shows the stance of monetary policy: a real policy rate above the natural rate restrains the economy, one below it stimulates (Holston, Laubach and Williams, 2017). The natural rate is the New York Fed's one-sided Holston-Laubach-Williams estimate (get_natural_rate_of_interest) for the United States, Canada and the euro area, quarterly, so a month takes the estimate of its quarter and a year the average of its quarters; the months after the latest estimate are empty. Their own real rate is the policy rate minus expected inflation (a moving average of past core inflation), where this one subtracts the inflation of the same year, so the two differ when inflation turns.
+The gap to the natural rate of interest (r-star) shows the stance of monetary policy: a real policy rate above the natural rate restrains the economy, one below it stimulates (Holston, Laubach and Williams, 2017). The natural rate is the New York Fed's one-sided Holston-Laubach-Williams estimate (get_natural_rate_of_interest) for the United States, Canada and the euro area. Their own real rate is the policy rate minus expected inflation (a moving average of past core inflation), where this one subtracts the inflation of the same year, so the two differ when inflation turns.
 
 The formula for the gap to the natural rate is as follows:
 
@@ -9186,6 +9550,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Real Interest Rate
 
+**Notes:**
+
+- By default the data is monthly. A month the inflation rate is not published yet is empty.
+- The natural rate is quarterly, so a month takes the estimate of its quarter and a year the average of its
+quarters; the months after the latest estimate are empty.
+
 **As an example:**
 
 ```python
@@ -9217,7 +9587,7 @@ Which returns:
 ## get_yield_curve_slope
 Get the yield curve slope of a variety of countries: the 10-year government bond yield minus the 3-month money market rate, the shape of the yield curve in one number.
 
-Both rates are from the OECD at the requested frequency (monthly by default), or both annual from the Global Macro Database.
+The yield curve slope is the 10-year government bond yield minus the 3-month money market rate: the shape of the yield curve in one number. A positive slope means long-term rates exceed short-term rates. A negative, inverted curve, where short-term rates exceed long-term rates, has preceded US recessions: Estrella and Mishkin (1998) find that the term spread predicts them two to six quarters ahead better than other financial and macroeconomic indicators (see get_yield_curve_recession_probability).
 
 The formula is as follows:
 
@@ -9225,14 +9595,13 @@ $$
 \text{Yield Curve Slope} = \text{Long Term Interest Rate} - \text{Short Term Interest Rate}
 $$
 
-A positive (upward-sloping) yield curve is the historical norm and reflects investors demanding a premium for locking up money for longer. A negative (inverted) yield curve, where short-term rates exceed long-term rates, has historically been one of the more reliable leading indicators of an upcoming recession, as it signals that markets expect the central bank to cut rates in response to a weakening economy.
-
-Both legs are decimal fractions (0.05 for 5%) whichever source is used, so the result is itself a decimal fraction (-0.0122 for an inversion of 1.22 percentage points), matching the convention used by get_misery_index and get_real_interest_rate.
+Both rates are the OECD's, or both the Global Macro Database's annual rates. Both are decimal fractions (0.05 for 5%) whichever source is used, so the slope is one as well (-0.0122 for an inversion of 1.22 percentage points), as with get_misery_index and get_real_interest_rate.
 
 **Also known as:** term spread, 10Y-3M spread, curve inversion, inverted yield curve.
 
 **References:**
 
+- paper | Estrella, A. and Mishkin, F. S. (1998). "Predicting U.S. Recessions: Financial Variables as Leading Indicators." Review of Economics and Statistics, 80(1), 45-61.
 - source | Global Macro Database, [Long-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (ltrate)
 - source | OECD, [Financial market statistics, long-term government bond yield](https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES){:target="_blank"} (DSD_STES@DF_FINMARK, IRLT)
 - source | Global Macro Database, [Short-term interest rate](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (strate)
@@ -9277,6 +9646,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Yield Curve Slope
+
+**Notes:**
+
+- The OECD rates are at the requested frequency, monthly by default.
 
 **As an example:**
 
@@ -9431,7 +9804,7 @@ Which returns:
 ## get_yield_curve_recession_probability
 Get the yield curve recession probability: the chance of a US recession twelve months ahead that the spread of the 10-year Treasury yield over the 3-month Treasury bill implies, as the New York Fed calculates it.
 
-Estrella and Mishkin (1996, 1998) showed that the term spread predicts US recessions two to six quarters ahead better than other financial and macroeconomic indicators. The Federal Reserve Bank of New York publishes the probability each month from a probit fitted on the monthly average spread (Estrella and Trubin, 2006), with an intercept of -0.5333 and a slope of -0.6330 on the spread in percentage points, the coefficients that reproduce every probability of its published file.
+The yield curve recession probability is the chance of a US recession twelve months ahead that the spread of the 10-year Treasury yield over the 3-month Treasury bill implies. Estrella and Mishkin (1996, 1998) showed that this term spread predicts US recessions two to six quarters ahead better than other financial and macroeconomic indicators. The Federal Reserve Bank of New York publishes the probability each month from a probit fitted on the monthly average spread (Estrella and Trubin, 2006), with an intercept of -0.5333 and a slope of -0.6330 on the spread in percentage points, the coefficients that reproduce every probability of its published file.
 
 The 3-month yield is the bond-equivalent yield of the 3-month bill, both yields are monthly averages and the term spread is in percentage points. N is the standard normal cumulative distribution function, Bill Yield and Bill Discount Rate are those of the 3-month bill and Bond Yield the 10-year yield. The formula is as follows:
 
@@ -9447,7 +9820,7 @@ $$
 \text{Recession Probability}_{t+12} = N(-0.5333 - 0.6330 \cdot \text{Term Spread})
 $$
 
-Each row holds the probability of a recession twelve months after that month (the New York Fed dates it in the month it forecasts). With a FRED API key the rates are the New York Fed's own: the monthly average 10-year constant maturity yield (GS10) and the 3-month bill secondary market rate (TB3MS), converted from its discount basis, from 1934. Without one they are the monthly averages of the U.S. Department of the Treasury's daily par yield curve from 1990, whose 3-month yield is already bond-equivalent and runs up to about 0.07 percentage points above the converted secondary market rate, about 0.01 of probability. The current month is the average of its days so far. Yields and the spread are decimals (0.01 for 1%) and the probability is between 0 and 1.
+The probability of a month is that of a recession twelve months later (the New York Fed dates it in the month it forecasts), between 0 and 1. Yields and the spread are decimals (0.01 for 1%).
 
 **Also known as:** recession probability, yield curve model, term spread probit, New York Fed recession probability.
 
@@ -9478,6 +9851,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: The 10-Year Yield, 3-Month Yield, Term Spread and Recession Probability per month.
+
+**Notes:**
+
+- With a FRED API key the rates are the New York Fed's own: the monthly average 10-year constant maturity
+yield (GS10) and the 3-month bill secondary market rate (TB3MS), converted from its discount basis, from
+1934. Without one they are the monthly averages of the U.S. Department of the Treasury's daily par yield
+curve from 1990, whose 3-month yield is already bond-equivalent and runs up to about 0.07 percentage points
+above the converted secondary market rate, about 0.01 of probability.
+- The current month is the average of its days so far.
 
 **As an example:**
 
@@ -9513,13 +9895,9 @@ Which returns:
 ## get_mortgage_rate_30_year
 Get the weekly average 30-year fixed mortgage rate in the United States (Freddie Mac's Primary Mortgage Market Survey): what new home buyers pay to borrow.
 
-The 30-year fixed mortgage rate is the primary interest rate US households actually borrow at for home purchases, and is one of the clearest single transmission points from Federal Reserve policy to the real economy: it moves with (but is not identical to) the 10-year Treasury yield plus a credit/prepayment spread, and directly drives housing affordability and demand. It is the natural interest-rate complement to Housing Starts (see `get_housing_starts`) - rate moves here lead construction activity, since higher borrowing costs price marginal buyers out of the market before builders scale back new projects.
+The 30-year fixed mortgage rate is the rate US households borrow at to buy a home, and one of the clearest single transmission points from Federal Reserve policy to the real economy. It moves with, but is not identical to, the 10-year Treasury yield plus a credit and prepayment spread, and directly drives housing affordability and demand. It is the interest-rate complement to housing starts (see get_housing_starts): rate moves lead construction activity, since higher borrowing costs price marginal buyers out of the market before builders scale back new projects.
 
-The rate is weekly (week ending Thursday), returned as a decimal fraction per annum (0.0648 for 6.48%) and not seasonally adjusted. FRED publishes it in percentage points; it is rescaled here so that every rate the Finance Toolkit returns is a decimal fraction.
-
-Without a FRED API key the data comes from Freddie Mac's Primary Mortgage Market Survey directly, which gives the same figures. When a FRED API key is set on the Economics class, it comes from FRED.
-
-**See definition:** [https://fred.stlouisfed.org/series/MORTGAGE30US](https://fred.stlouisfed.org/series/MORTGAGE30US){:target="_blank"}
+Freddie Mac surveys it weekly in its Primary Mortgage Market Survey (week ending Thursday), not seasonally adjusted, and FRED republishes it. The rate is a decimal fraction per annum (0.0648 for 6.48%).
 
 **Also known as:** 30-year mortgage rate, Freddie Mac PMMS rate.
 
@@ -9558,6 +9936,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A single-column ("United States") DataFrame of the weekly
 average 30-year fixed mortgage rate, as a decimal fraction per annum.
 
+**Notes:**
+
+- FRED publishes the rate in percentage points; it is rescaled so that every rate the Finance Toolkit returns
+is a decimal fraction.
+- The data comes from Freddie Mac's Primary Mortgage Market Survey directly without a FRED API key, and from
+FRED when a FRED API key is set on the Economics class; both give the same figures.
+
 **As an example:**
 
 ```python
@@ -9583,9 +9968,25 @@ Which returns:
 ## get_outstanding_mortgage_rates
 Get the distribution of the interest rates US homeowners pay on the mortgages they already have, from the National Mortgage Database of the FHFA.
 
-It gives the share of the mortgages outstanding at the end of each quarter with a contract interest rate below 3%, between 3% and 4%, 4% and 5%, 5% and 6%, and at or above 6%, next to their average rate.
+The outstanding mortgage rates are the interest rates US homeowners pay on the mortgages they already have. The National Mortgage Database (NMDB) of the FHFA gives the share of the mortgages outstanding at the end of each quarter with a contract interest rate below 3%, between 3% and 4%, 4% and 5%, 5% and 6%, and at or above 6%, next to their average rate.
 
-This is the measure of the mortgage rate "lock-in": a homeowner with a rate well below the rate on a new mortgage (see `get_mortgage_rate_30_year`) gives that rate up when moving, so the further the outstanding rates lie below the market rate, the fewer existing homes come up for sale. The share of mortgages below 3%, 4%, 5% and 6% (cumulative) is how the lock-in is usually reported, to be compared with the rate on a new mortgage. The Market Rate Gap makes that comparison: the 30-year fixed rate on a new mortgage (the quarterly average of Freddie Mac's weekly Primary Mortgage Market Survey, the rate of `get_mortgage_rate_30_year`) minus the average rate of the outstanding mortgages. Batzer, Coste, Doerner and Seiler (2024) measure the lock-in of a mortgage as the points by which the market rate exceeds its origination rate (each point lowers the probability of a sale by 18.1%); Fonseca and Liu (2024) use the same difference with the opposite sign, the mortgage rate delta. A positive gap means the average homeowner would pay more on a new mortgage.
+This is the measure of the mortgage rate "lock-in": a homeowner with a rate well below the rate on a new mortgage (see get_mortgage_rate_30_year) gives that rate up when moving, so the further the outstanding rates lie below the market rate, the fewer existing homes come up for sale. The share of mortgages below 3%, 4%, 5% and 6% (cumulative) is to be compared with the rate on a new mortgage.
+
+The Market Rate Gap makes that comparison: the 30-year fixed rate on a new mortgage (the quarterly average of Freddie Mac's weekly Primary Mortgage Market Survey, the rate of get_mortgage_rate_30_year) minus the average rate of the outstanding mortgages. A positive gap means the average homeowner would pay more on a new mortgage. Batzer, Coste, Doerner and Seiler (2024) measure the lock-in of a mortgage as the points by which the market rate exceeds its origination rate (each point lowers the probability of a sale by 18.1%); Fonseca and Liu (2024) use the same difference with the opposite sign, the mortgage rate delta.
+
+The cumulative share below X% (4, 5 or 6) adds up the published buckets below it, with Share Below_3 the share below 3% and $$\text{Share}_{k}$$ the share from k% up to (k + 1)%. The Market Rate is the average of the weekly 30-year fixed mortgage rates $$\text{Rate}_{w}$$ surveyed in the quarter. The formula is as follows:
+
+$$
+\text{Share Below}_{X} = \text{Share Below}_{3} + \sum_{k=3}^{X - 1} \text{Share}_{k}
+$$
+
+$$
+\text{Market Rate} = \operatorname{mean}\left(\text{Rate}_{w}\right)
+$$
+
+$$
+\text{Market Rate Gap} = \text{Market Rate} - \text{Average Rate}
+$$
 
 The NMDB is a 1-in-20 sample of the closed-end first-lien residential mortgages reported to one of the three national credit bureaus, quarterly from 2013 Q1 and published about three months after the quarter ends. The rate is the contract interest rate at origination, a nominal annual rate (compounded monthly for the usual monthly payments), so an adjustable rate mortgage counts at its initial rate. Each market is a subset of all mortgages, as the FHFA defines them:
 
@@ -9599,20 +10000,6 @@ The shares come in two weightings, as the FHFA publishes them: by the number of 
 See the data: [https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics](https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics){:target="_blank"}
 
 **Also known as:** mortgage rate lock-in, outstanding mortgage rate distribution, share of mortgages below 3%, 4%, 5% or 6%, NMDB outstanding residential mortgage statistics.
-
-With `cumulative`, the share below X% (4, 5 or 6) adds up the published buckets below it, with Share Below_3 the share below 3% and $$\text{Share}_{k}$$ the share from k% up to (k + 1)%. The Market Rate is the average of the weekly 30-year fixed mortgage rates $$\text{Rate}_{w}$$ surveyed in the quarter. The formula is as follows:
-
-$$
-\text{Share Below}_{X} = \text{Share Below}_{3} + \sum_{k=3}^{X - 1} \text{Share}_{k}
-$$
-
-$$
-\text{Market Rate} = \operatorname{mean}\left(\text{Rate}_{w}\right)
-$$
-
-$$
-\text{Market Rate Gap} = \text{Market Rate} - \text{Average Rate}
-$$
 
 **References:**
 
@@ -9709,7 +10096,7 @@ Which returns:
 ## get_real_yield_curve
 Get the real yield curve of a variety of countries: the yields of inflation-linked government bonds, which pay a return on top of inflation, by maturity.
 
-Together with the nominal curve (see `fixedincome.get_government_bond_yield_curve`) it gives the inflation the bond market expects, see `get_breakeven_inflation_expectations`.
+The real yield curve is the yields of inflation-linked government bonds by maturity: bonds that pay a return on top of inflation. Together with the nominal curve (see fixedincome.get_government_bond_yield_curve) it gives the inflation the bond market expects (see get_breakeven_inflation_expectations).
 
 Every curve comes from the official source:
 
@@ -9717,9 +10104,7 @@ Every curve comes from the official source:
 - United Kingdom: the Bank of England's real spot curve of index-linked gilts, 3 to 40 years, from 1985. Index-linked gilts pay the Retail Prices Index (RPI).
 - Germany: the real yields of the inflation-linked German federal securities the Bundesbank publishes, interpolated to constant maturities between 3 and 30 years from 2014. Germany has four to six of these bonds outstanding at a time, so only the maturities between its shortest (at least two years) and longest bond are filled. The bonds are indexed to euro area inflation (HICP excluding tobacco).
 
-Yields are returned as a decimal fraction per annum (0.0174 for 1.74%), with one column per country and maturity. Weekly and monthly periods take the curve on the last trading day of each period.
-
-**See definition:** [https://fred.stlouisfed.org/series/DFII10](https://fred.stlouisfed.org/series/DFII10){:target="_blank"}
+Yields are decimal fractions per annum (0.0174 for 1.74%).
 
 **Also known as:** TIPS yield curve, real Treasury yield curve, index-linked gilt curve, Bund linker real yields, inflation-linked bond yields.
 
@@ -9764,6 +10149,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The real yields as decimals, indexed by date with a column per
 country and maturity.
 
+**Notes:**
+
+- There is one column per country and maturity. Weekly and monthly periods take the curve on the last trading
+day of each period.
+
 **As an example:**
 
 ```python
@@ -9792,7 +10182,7 @@ Which returns:
 ## get_breakeven_inflation_expectations
 Get the market-implied (Q-measure) breakeven inflation of a variety of countries by maturity: the inflation at which nominal and inflation-linked government bonds earn the same.
 
-It is the bond market's expectation of inflation, including an inflation risk premium. See `get_inflation_expectations` for the expectations of professional forecasters instead.
+Breakeven inflation is the inflation at which nominal and inflation-linked government bonds of the same maturity earn the same. It is the inflation the bond market implies (under the Q-measure), including an inflation risk premium; see get_inflation_expectations for the expectations of professional forecasters instead.
 
 Every curve comes from the official source:
 
@@ -9800,11 +10190,9 @@ Every curve comes from the official source:
 - United Kingdom: the Bank of England's implied inflation spot curve, 3 to 40 years, from 1985. It is measured against the Retail Prices Index (RPI), which index-linked gilts pay and which has run above CPI inflation.
 - Germany: the nominal term structure of German federal securities at the remaining maturity of each inflation-linked federal security minus its real yield, interpolated to constant maturities between 3 and 30 years from 2014. The bonds are indexed to euro area inflation (HICP excluding tobacco), which makes this the euro area's market-implied inflation expectation, priced off its benchmark issuer, and a free proxy for euro area inflation swaps, which are licensed data. Only the maturities between the shortest (at least two years) and longest bond are filled.
 
-Rates are returned as a decimal fraction per annum (0.0221 for 2.21%), with one column per country and maturity. Weekly and monthly periods take the curve on the last trading day of each period.
+Rates are decimal fractions per annum (0.0221 for 2.21%).
 
 Investors compare breakeven inflation with their own inflation view to choose between nominal and inflation-linked bonds. Besides the inflation risk premium, it holds a liquidity premium: inflation-linked bonds trade less easily than nominal bonds, which lowers breakevens, most visibly in market stress (2008, March 2020), when they fell further than inflation expectations did.
-
-**See definition:** [https://fred.stlouisfed.org/series/T10YIE](https://fred.stlouisfed.org/series/T10YIE){:target="_blank"}
 
 **Also known as:** breakeven inflation rate, market-implied inflation expectations, UK implied inflation, euro area breakeven inflation, Bund linker breakeven.
 
@@ -9850,6 +10238,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The breakeven inflation as decimals, indexed by date with a column
 per country and maturity.
 
+**Notes:**
+
+- There is one column per country and maturity. Weekly and monthly periods take the curve on the last trading
+day of each period.
+
 **As an example:**
 
 ```python
@@ -9878,17 +10271,13 @@ Which returns:
 ## get_yield_decomposition
 Decompose the nominal government bond yield into the real yield and the breakeven inflation: how much of the yield pays for expected inflation.
 
-Split the nominal government bond yield of a maturity into the real yield of the inflation-linked bond of that maturity and the breakeven inflation, the part the market demands for inflation, with the change of each part since the previous period:
+A nominal government bond yield consists of two parts: the real yield of the inflation-linked bond of the same maturity and the breakeven inflation, the part the market demands for inflation.
 
-$$
-\text{Nominal Yield} = \text{Real Yield} + \text{Breakeven Inflation}
-$$
+- Nominal Yield = Real Yield + Breakeven Inflation
 
-A rise of the nominal yield is either a rise of real rates (tighter monetary policy, stronger growth, more supply of bonds) or of inflation compensation (a higher expectation of inflation or a larger inflation risk premium), and the split says which: a 5-year US yield up 0.14 with an unchanged breakeven rose on real rates alone.
+A rise of the nominal yield is either a rise of real rates (tighter monetary policy, stronger growth, more supply of bonds) or of inflation compensation (a higher expectation of inflation or a larger inflation risk premium), and the split says which: a 5-year US yield up 0.14 with an unchanged breakeven rose on real rates alone. Next to each part comes its change since the previous period.
 
-The curves are those of `get_real_yield_curve` and `get_breakeven_inflation_expectations`, from the official sources: the U.S. Department of the Treasury (par yields, 5 to 30 years), the Bank of England (spot rates, 3 to 40 years) and, for Germany, the Bundesbank (constant maturities between 3 and 30 years). Each source's breakeven is its nominal yield minus its real yield, so the parts add up to the nominal yield in that source's own compounding. UK breakevens are measured against the Retail Prices Index (RPI) and German ones against euro area inflation (HICP excluding tobacco).
-
-The changes are the difference with the previous period the country has a curve for, in decimals (0.0014 for 14 basis points), so a market holiday is not a change. The first period of the date range has no change.
+The curves are those of get_real_yield_curve and get_breakeven_inflation_expectations, from the official sources: the U.S. Department of the Treasury (par yields, 5 to 30 years), the Bank of England (spot rates, 3 to 40 years) and, for Germany, the Bundesbank (constant maturities between 3 and 30 years). Each source's breakeven is its nominal yield minus its real yield, so the parts add up to the nominal yield in that source's own compounding. UK breakevens are measured against the Retail Prices Index (RPI) and German ones against euro area inflation (HICP excluding tobacco).
 
 **Also known as:** real yield and breakeven split, nominal yield decomposition, inflation compensation, real rate versus inflation.
 
@@ -9926,6 +10315,11 @@ pd.DataFrame: The Nominal Yield, Real Yield, Breakeven Inflation and their Nomin
 Change, Real Change and Breakeven Change per country and maturity, with the dates
 as the index.
 
+**Notes:**
+
+- The changes are the difference with the previous period the country has a curve for, in decimals (0.0014
+for 14 basis points), so a market holiday is not a change. The first period of the date range has no change.
+
 **As an example:**
 
 ```python
@@ -9955,13 +10349,11 @@ Which returns:
 ## get_model_inflation_expectations
 Get the US inflation expected over the next 1 to 30 years by the model of the Federal Reserve Bank of Cleveland, which combines Treasury yields, inflation data, inflation swaps and survey forecasts, monthly from 1982.
 
-Breakeven inflation (`get_breakeven_inflation_expectations`) is the gap between nominal and real Treasury yields, which also holds an inflation risk premium and the liquidity premium of TIPS; survey forecasts (`get_inflation_expectations`) hold neither but come from a few forecasters a few times a year. The Cleveland Fed's model splits the nominal Treasury yields into the expected inflation, the inflation risk premium, the real risk premium and the real interest rate, with the expected inflation of each horizon the average yearly inflation over the next 1 to 30 years.
+Model-based inflation expectations are the inflation expected over the next 1 to 30 years as a model of the Federal Reserve Bank of Cleveland estimates them, monthly from 1982, from Treasury yields, inflation data, inflation swaps and survey forecasts. Breakeven inflation (see get_breakeven_inflation_expectations) is the gap between nominal and real Treasury yields, which also holds an inflation risk premium and the liquidity premium of TIPS; survey forecasts (see get_inflation_expectations) hold neither but come from a few forecasters a few times a year. The Cleveland Fed's model splits the nominal Treasury yields into the expected inflation, the inflation risk premium, the real risk premium and the real interest rate.
 
 Haubrich, J., Pennacchi, G., & Ritchken, P. (2012). Inflation Expectations, Real Rates, and Risk Premia: Evidence from Inflation Swaps. The Review of Financial Studies, 25(5), 1588-1629. [https://doi.org/10.1093/rfs/hhs003](https://doi.org/10.1093/rfs/hhs003){:target="_blank"}
 
-Rates are returned as a decimal fraction (0.0304 for 3.04%), the average yearly CPI inflation over each horizon. The data is the Federal Reserve Bank of Cleveland's, retrieved from FRED, one series per horizon; it requires a FRED API key.
-
-**See definition:** [https://www.clevelandfed.org/indicators-and-data/inflation-expectations](https://www.clevelandfed.org/indicators-and-data/inflation-expectations){:target="_blank"}
+The expected inflation of each horizon is the average yearly CPI inflation over the next 1 to 30 years, a decimal fraction (0.0304 for 3.04%).
 
 **Also known as:** Cleveland Fed inflation expectations, model-based inflation expectations, expected inflation term structure.
 
@@ -9997,6 +10389,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The expected inflation as decimals, indexed by month with a column per horizon ("1Y" to
 "30Y").
 
+**Notes:**
+
+- The data is the Federal Reserve Bank of Cleveland's, retrieved from FRED, one series per horizon; it
+requires a FRED API key.
+
 **As an example:**
 
 ```python
@@ -10026,21 +10423,20 @@ Which returns:
 ## get_inflation_expectations
 Get the inflation professional forecasters expect over the longer term, from surveys.
 
-Where `get_breakeven_inflation_expectations` is the bond market's expectation, priced daily and including risk premia, this is the forecasters' own expectation, with no inflation risk or liquidity premium in it and a longer history.
+Survey-based inflation expectations are the inflation professional forecasters expect over the longer term. Where breakeven inflation (see get_breakeven_inflation_expectations) is the bond market's expectation, priced daily and including risk premia, these are the forecasters' own expectations, with no inflation risk or liquidity premium in them and a longer history.
 
 Every series comes from the official source:
 
 - Germany: the inflation Consensus Economics' forecasters expect over 5 and 10 years, monthly from 1989. The Bundesbank publishes the expected real interest rate, the yield on debt securities outstanding issued by German residents with a residual maturity of 5 to 6 (or 9 to 10) years minus the expected inflation, so adding that yield back gives the expected inflation.
-- Euro Area: the average longer-term (five years ahead) HICP inflation forecast of the ECB's quarterly Survey of Professional Forecasters, from 1999. With monthly data each survey round is shown from the first month of its quarter until the next round.
+- Euro Area: the average longer-term (five years ahead) HICP inflation forecast of the ECB's quarterly Survey of Professional Forecasters, from 1999.
 
-Rates are returned as a decimal fraction (0.0223 for 2.23%), with one column per country and horizon.
-
-**See definition:** [https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html](https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html){:target="_blank"}
+Rates are decimal fractions (0.0223 for 2.23%).
 
 **Also known as:** survey-based inflation expectations, long-term inflation expectations, Consensus Economics inflation forecasts, Survey of Professional Forecasters.
 
 **References:**
 
+- paper | [European Central Bank, Survey of Professional Forecasters](https://www.ecb.europa.eu/stats/ecb_surveys/survey_of_professional_forecasters/html/index.en.html){:target="_blank"}
 - source | Deutsche Bundesbank, [survey-based inflation expectations](https://www.bundesbank.de/en/statistics/money-and-capital-markets){:target="_blank"} (BBSEI)
 - source | European Central Bank, [Survey of Professional Forecasters, longer-term HICP inflation expectations](https://data.ecb.europa.eu/data/datasets/SPF){:target="_blank"} (SPF/Q.U2.HICP.POINT.LT.Q.AVG)
 
@@ -10080,6 +10476,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The expected inflation as decimals, indexed by month or quarter with
 a column per country and horizon.
 
+**Notes:**
+
+- There is one column per country and horizon. With monthly data each survey round of the ECB is shown from
+the first month of its quarter until the next round.
+
 **As an example:**
 
 ```python
@@ -10106,7 +10507,7 @@ Which returns:
 ## get_central_bank_balance_sheet
 Get the total assets of the central banks: how large the balance sheets are that they expanded with asset purchases and lending, and shrink with quantitative tightening.
 
-Each balance sheet comes from the central bank's own publication, in millions of its currency, at the frequency it publishes:
+A central bank's balance sheet grows when it buys assets or lends to banks, as in quantitative easing, and shrinks when it lets them run off, as in quantitative tightening. Its total assets show how large that footprint is. Each balance sheet comes from the central bank's own publication, in millions of its currency, at the frequency it publishes:
 
 - United States: the Federal Reserve's total assets on Wednesday of every week, from the consolidated statement of condition of all Federal Reserve Banks in the H.4.1 release, from December 2002.
 - Euro Area: the total assets of the Eurosystem (the ECB and the national central banks of the euro area) in its weekly consolidated financial statement, drawn up each Friday, from 1999.
@@ -10115,9 +10516,7 @@ Each balance sheet comes from the central bank's own publication, in millions of
 - Canada: the Bank of Canada's total assets on Wednesday of every week, from December 1980.
 - Australia: the Reserve Bank of Australia's total assets on Wednesday of every week (statistical table A1), from July 2013.
 
-Longer periods take the balance sheet at the end of each period: the last week, month or quarter published in it. Levels are in different currencies, so compare countries through growth=True.
-
-**See definition:** [https://www.federalreserve.gov/releases/h41/](https://www.federalreserve.gov/releases/h41/){:target="_blank"}
+The levels are in different currencies, so compare countries through their growth.
 
 **Also known as:** central bank assets, Fed balance sheet, WALCL, H.4.1, Eurosystem balance sheet, quantitative easing, quantitative tightening.
 
@@ -10162,6 +10561,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The total assets in millions of each country's currency, indexed by week, month, quarter or
 year with a column per country.
 
+**Notes:**
+
+- Longer periods take the balance sheet at the end of each period: the last week, month or quarter published
+in it.
+
 **As an example:**
 
 ```python
@@ -10188,7 +10592,9 @@ Which returns:
 ## get_net_liquidity
 Get US net liquidity: the Federal Reserve's total assets less the Treasury General Account and the overnight reverse repo, the part of the Fed's balance sheet that reaches banks and markets, daily with each component.
 
-The Federal Reserve's assets are matched on the liability side mainly by bank reserves, currency, the Treasury General Account (TGA, the Treasury's cash account at the Fed) and overnight reverse repurchase agreements (ON RRP, cash money market funds and others place with the Fed overnight). Money in the TGA and the ON RRP facility is drained from the banking system, so a rising TGA or ON RRP lowers bank reserves even when the balance sheet does not change, as the H.4.1 release's factors supplying and absorbing reserve balances show. Market practitioners track the difference as a measure of the dollar liquidity available to markets. It is a market convention, not an official statistic, followed widely since 2021-2022, when the TGA and the ON RRP facility each swung by more than a trillion dollars while the Fed's assets grew and then shrank.
+US net liquidity is the part of the Federal Reserve's balance sheet that reaches banks and markets: its total assets less the Treasury General Account and the overnight reverse repo. The Federal Reserve's assets are matched on the liability side mainly by bank reserves, currency, the Treasury General Account (TGA, the Treasury's cash account at the Fed) and overnight reverse repurchase agreements (ON RRP, cash money market funds and others place with the Fed overnight). Money in the TGA and the ON RRP facility is drained from the banking system, so a rising TGA or ON RRP lowers bank reserves even when the balance sheet does not change, as the H.4.1 release's factors supplying and absorbing reserve balances show.
+
+The difference is a market convention for the dollar liquidity available to markets, not an official statistic. In 2021-2022 the TGA and the ON RRP facility each swung by more than a trillion dollars while the Fed's assets grew and then shrank.
 
 Board of Governors of the Federal Reserve System. Factors Affecting Reserve Balances (H.4.1), table 1.
 
@@ -10198,15 +10604,11 @@ $$
 \text{Net Liquidity} = \text{Federal Reserve Total Assets} - \text{Treasury General Account} - \text{Overnight Reverse Repo}
 $$
 
-Every component comes from its publisher:
+Every component comes from its publisher, daily from October 2005, when the Daily Treasury Statement starts:
 
 - Federal Reserve Total Assets: the Wednesday level of the consolidated statement of condition of all Federal Reserve Banks in the weekly H.4.1 release (the series FRED republishes as WALCL), held from each Wednesday until the next. The release follows on Thursday, so the latest days use the last Wednesday published.
 - Treasury General Account: the closing balance of the Treasury's account at the Federal Reserve in the Daily Treasury Statement, published the next business day.
 - Overnight Reverse Repo: the amount accepted in the New York Fed's overnight reverse repo operations of the day, published the same afternoon; zero before the facility opened in 2013.
-
-The data starts in October 2005, with the Daily Treasury Statement, and ends on the last business day every component is published for. Weekly, monthly, quarterly and yearly periods take the last business day of each period.
-
-**See definition:** [https://www.federalreserve.gov/releases/h41/](https://www.federalreserve.gov/releases/h41/){:target="_blank"}
 
 **Also known as:** Fed net liquidity, dollar liquidity, liquidity plumbing, TGA, Treasury General Account, ON RRP, overnight reverse repo, reverse repurchase agreements, WALCL.
 
@@ -10247,6 +10649,11 @@ pd.DataFrame: The Federal Reserve's total assets ("Fed Total Assets"), the "Trea
 "Overnight Reverse Repo" and the "Net Liquidity" in millions of US dollars, indexed by business day (or
 period).
 
+**Notes:**
+
+- The data ends on the last business day every component is published for. Weekly, monthly, quarterly and
+yearly periods take the last business day of each period.
+
 **As an example:**
 
 ```python
@@ -10277,7 +10684,7 @@ Which returns:
 ## get_natural_rate_of_interest
 Get the natural rate of interest (r-star): the real short-term interest rate that neither stimulates nor restrains the economy once it grows at its potential with stable inflation, as the New York Fed estimates it every quarter.
 
-The natural rate of interest cannot be observed, so it is estimated from what it does: a real rate above the natural rate pushes output below its potential, and output below potential lowers inflation. Central banks use it as the neutral level of the policy rate, for example in the Taylor rule. The estimates are uncertain and are revised as data arrive, so they are better read as a broad trend than as a precise level. The New York Fed publishes the one-sided estimates, which use only the data up to each quarter, and re-estimates the whole history with every quarter's data, so past values are revised.
+The natural rate of interest cannot be observed, so it is estimated from what it does: a real rate above the natural rate pushes output below its potential, and output below potential lowers inflation. It is the neutral level of the policy rate, as in the Taylor rule (see get_taylor_rule). The estimates are uncertain and are revised as data arrive, so they are better read as a broad trend than as a precise level. The New York Fed publishes the one-sided estimates, which use only the data up to each quarter, and re-estimates the whole history with every quarter's data, so past values are revised.
 
 The Laubach-Williams Natural Rate of Laubach and Williams (2003) is estimated with a Kalman filter together with potential output and its trend growth, from an IS curve, in which a real rate above the natural rate lowers output relative to potential, and a Phillips curve, in which output above potential raises inflation. The natural rate follows the trend growth of the economy and other determinants, such as savings and the demand for safe assets, which follow a random walk.
 
@@ -10310,8 +10717,6 @@ $$
 $$
 
 Holston, Laubach and Williams find that the natural rate fell to historically low levels in all three economies in the decades before the pandemic, partly with a slower trend growth, and that the declines resemble each other, which points to global forces.
-
-**See definition:** [https://www.newyorkfed.org/research/policy/rstar](https://www.newyorkfed.org/research/policy/rstar){:target="_blank"}
 
 **Also known as:**
 
@@ -10392,15 +10797,19 @@ Which returns:
 ## get_consumer_inflation_expectations
 Get the inflation US households expect one, three and five years ahead, monthly from the New York Fed's Survey of Consumer Expectations: the median, the spread of the expectations and the typical point prediction.
 
-The Survey of Consumer Expectations asks a rotating panel of about 1,300 US household heads every month how likely they think each range of inflation is over the next twelve months and over the twelve months starting two (and, from 2022, four) years from now. The New York Fed fits a distribution to each respondent's probabilities and reports the median across respondents of the mean of those distributions, with the 25th and 75th percentile across respondents as a measure of disagreement; the point prediction is the single number a respondent gives when asked directly. Household expectations run above those of professional forecasters (`get_inflation_expectations`) and of the bond market (`get_breakeven_inflation_expectations`), and react more to the prices households pay often, such as food and gasoline.
+Consumer inflation expectations are the inflation US households expect one, three and five years ahead. The New York Fed's Survey of Consumer Expectations asks a rotating panel of about 1,300 US household heads every month how likely they think each range of inflation is over the next twelve months and over the twelve months starting two (and, from 2022, four) years from now. The three-year-ahead expectation is therefore the inflation over the twelve months two years from now, and the five-year-ahead one over the twelve months four years from now, not the average over the years until then.
+
+The New York Fed fits a distribution to each respondent's probabilities and reports the median across respondents of the mean of those distributions, with the 25th and 75th percentile across respondents as a measure of disagreement; the point prediction is the single number a respondent gives when asked directly.
+
+Household expectations run above those of professional forecasters (see get_inflation_expectations) and of the bond market (see get_breakeven_inflation_expectations), and react more to the prices households pay often, such as gasoline (Coibion and Gorodnichenko, 2015) and groceries (D'Acunto, Malmendier, Ospina and Weber, 2021).
 
 Armantier, O., Topa, G., van der Klaauw, W., & Zafar, B. (2017). An Overview of the Survey of Consumer Expectations. Federal Reserve Bank of New York Economic Policy Review, 23(2), 51-72.
 
+Coibion, O., & Gorodnichenko, Y. (2015). Is the Phillips Curve Alive and Well after All? Inflation Expectations and the Missing Disinflation. American Economic Journal: Macroeconomics, 7(1), 197-232.
+
+D'Acunto, F., Malmendier, U., Ospina, J., & Weber, M. (2021). Exposure to Grocery Prices and Inflation Expectations. Journal of Political Economy, 129(5), 1615-1639.
+
 Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at [http://www.newyorkfed.org/microeconomics/sce](http://www.newyorkfed.org/microeconomics/sce){:target="_blank"} and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.
-
-Quarterly and yearly periods take the last month of each period. The three-year-ahead expectation is the inflation over the twelve months two years from now, and the five-year-ahead one over the twelve months four years from now, not the average over the years until then.
-
-**See definition:** [https://www.newyorkfed.org/microeconomics/sce](https://www.newyorkfed.org/microeconomics/sce){:target="_blank"}
 
 **Also known as:** SCE, household inflation expectations, consumer inflation expectations, New York Fed survey, expected inflation one year ahead.
 
@@ -10438,6 +10847,10 @@ pd.DataFrame: The expected inflation as decimals, indexed by month (or period) w
 column each: the "Median", "25th Percentile" and "75th Percentile" across respondents and the "Median
 Point Prediction", one, three and five years ahead ("1Y", "3Y", "5Y").
 
+**Notes:**
+
+- Quarterly and yearly periods take the last month of each period.
+
 **As an example:**
 
 ```python
@@ -10464,16 +10877,15 @@ Which returns:
 ## get_sovereign_debt_crisis
 Get the sovereign debt crisis dummy of a variety of countries from the Global Macro Database (GMDB): whether a country was in a sovereign debt crisis in each year.
 
-Unlike the other indicators in this module, this is a binary (0 = no crisis, 1 = crisis) Reinhart & Rogoff style crisis-dating series rather than a continuous economic series: a value of 1 marks a year in which a country was undergoing a sovereign debt crisis (e.g. a default or restructuring of government debt), and 0 marks a year in which it was not.
+A sovereign debt crisis is a year in which a country defaults on or restructures its government debt. The Global Macro Database (GMDB) dates these crises in the style of Reinhart and Rogoff, as a yearly binary series rather than a continuous economic one: 1 marks a year in which a country was in a sovereign debt crisis and 0 a year in which it was not.
 
-The crisis dating stops short of the present and ends in a different year per country (2017 for Argentina, for example), so the years after it are NaN rather than 0.
-
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** sovereign default, debt crisis dummy.
 
 **References:**
 
+- paper | Reinhart, C. M. and Rogoff, K. S. (2009). This Time Is Different: Eight Centuries of Financial Folly. Princeton University Press.
 - source | Global Macro Database, [Sovereign debt crisis](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (SovDebtCrisis)
 
 **Args:**
@@ -10503,6 +10915,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Sovereign Debt Crisis dummy
 
+**Notes:**
+
+- The crisis dating stops short of the present and ends in a different year per country (2017 for Argentina,
+for example), so the years after it are NaN rather than 0.
+
 **As an example:**
 
 ```python
@@ -10530,16 +10947,15 @@ Which returns:
 ## get_currency_crisis
 Get the currency crisis dummy of a variety of countries from the Global Macro Database (GMDB): whether a country was in a currency crisis in each year.
 
-Unlike the other indicators in this module, this is a binary (0 = no crisis, 1 = crisis) Reinhart & Rogoff style crisis-dating series rather than a continuous economic series: a value of 1 marks a year in which a country was undergoing a currency crisis (e.g. a sharp, disorderly depreciation or collapse of the exchange rate), and 0 marks a year in which it was not.
+A currency crisis is a year in which a country's exchange rate depreciates sharply and disorderly or collapses. The Global Macro Database (GMDB) dates these crises in the style of Reinhart and Rogoff, as a yearly binary series rather than a continuous economic one: 1 marks a year in which a country was in a currency crisis and 0 a year in which it was not.
 
-The crisis dating stops short of the present and ends in a different year per country, so the years after it are NaN rather than 0.
-
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** currency collapse, exchange rate crisis dummy.
 
 **References:**
 
+- paper | Reinhart, C. M. and Rogoff, K. S. (2009). This Time Is Different: Eight Centuries of Financial Folly. Princeton University Press.
 - source | Global Macro Database, [Currency crisis](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (CurrencyCrisis)
 
 **Args:**
@@ -10569,6 +10985,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A DataFrame containing the Currency Crisis dummy
 
+**Notes:**
+
+- The crisis dating stops short of the present and ends in a different year per country, so the years after
+it are NaN rather than 0.
+
 **As an example:**
 
 ```python
@@ -10594,16 +11015,15 @@ Which returns:
 ## get_banking_crisis
 Get the banking crisis dummy of a variety of countries from the Global Macro Database (GMDB): whether a country was in a systemic banking crisis in each year.
 
-Unlike the other indicators in this module, this is a binary (0 = no crisis, 1 = crisis) Reinhart & Rogoff style crisis-dating series rather than a continuous economic series: a value of 1 marks a year in which a country was undergoing a systemic banking crisis (e.g. bank runs, large-scale bank failures or government intervention to prevent them), and 0 marks a year in which it was not.
+A systemic banking crisis is a year of bank runs, large-scale bank failures or government intervention to prevent them. The Global Macro Database (GMDB) dates these crises in the style of Reinhart and Rogoff, as a yearly binary series rather than a continuous economic one: 1 marks a year in which a country was in a systemic banking crisis and 0 a year in which it was not.
 
-The crisis dating stops short of the present and ends in a different year per country, so the years after it are NaN rather than 0.
-
-Data comes from the Global Macro Database (GMDB), further information about the variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
+Further information about the Global Macro Database variable can be found within [https://www.globalmacrodata.com/documentation.html](https://www.globalmacrodata.com/documentation.html){:target="_blank"}
 
 **Also known as:** banking panic, financial crisis dummy, systemic banking crisis.
 
 **References:**
 
+- paper | Reinhart, C. M. and Rogoff, K. S. (2009). This Time Is Different: Eight Centuries of Financial Folly. Princeton University Press.
 - source | Global Macro Database, [Banking crisis](https://www.globalmacrodata.com/documentation.html){:target="_blank"} (BankingCrisis)
 
 **Args:**
@@ -10632,6 +11052,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: A DataFrame containing the Banking Crisis dummy
+
+**Notes:**
+
+- The crisis dating stops short of the present and ends in a different year per country, so the years after
+it are NaN rather than 0.
 
 **As an example:**
 
@@ -10674,18 +11099,17 @@ Which returns:
 ## get_credit_to_gdp_gap
 Get the credit-to-GDP gap: how far the ratio of credit to the private non-financial sector to GDP lies above or below its long-term trend, in percentage points of GDP.
 
-The trend is a one-sided Hodrick-Prescott filter with a smoothing parameter of 400,000, which only uses the quarters up to each point, so the gap is what was known at the time.
+The credit-to-GDP gap is how far the ratio of credit to the private non-financial sector to GDP lies above or below its long-term trend, in percentage points of GDP. The trend is a one-sided Hodrick-Prescott filter with a smoothing parameter of 400,000, which only uses the quarters up to each point, so the gap is what was known at the time.
+
+The credit is all credit to households and non-financial corporations from all lenders, banks and non-banks, at market value. The Bank for International Settlements compiles the gap for around 45 economies, quarterly and back to the 1950s for some.
 
 A gap that stays above two percentage points of GDP has preceded most banking crises of the past decades, often by several years, which is why Basel III uses it as the guide for the countercyclical capital buffer: banks hold extra capital when the gap is wide (Drehmann and Tsatsaronis, 2014). A negative gap means credit grew slower than its trend, as it did in most advanced economies after the 2008 crisis.
-
-The credit is all credit to households and non-financial corporations from all lenders, banks and non-banks, at market value, as compiled by the Bank for International Settlements for around 45 economies, quarterly and back to the 1950s for some.
-
-**See definition:** [https://data.bis.org/topics/CREDIT_GAPS](https://data.bis.org/topics/CREDIT_GAPS){:target="_blank"} and [https://www.bis.org/publ/qtrpdf/r_qt1403g.htm](https://www.bis.org/publ/qtrpdf/r_qt1403g.htm){:target="_blank"}
 
 **Also known as:** credit gap, Basel gap, credit-to-GDP deviation from trend.
 
 **References:**
 
+- paper | Drehmann, M. and Tsatsaronis, K. (2014). "The credit-to-GDP gap and countercyclical capital buffers: questions and answers." BIS Quarterly Review, March 2014: [https://www.bis.org/publ/qtrpdf/r_qt1403g.htm](https://www.bis.org/publ/qtrpdf/r_qt1403g.htm){:target="_blank"}
 - source | Bank for International Settlements, [Credit-to-GDP gaps](https://data.bis.org/topics/CREDIT_GAPS){:target="_blank"} (WS_CREDIT_GAP)
 
 **Args:**
@@ -10743,16 +11167,16 @@ Which returns:
 ## get_debt_service_ratio
 Get the debt service ratio: the share of income that goes to interest payments and repayments of debt.
 
-It captures both how much is borrowed and at what rate, so it rises when rates go up even if the debt itself does not, and it is a leading indicator of financial stress: a high debt service ratio held back spending and preceded the downturns after several credit booms (Drehmann and Juselius, 2012).
+The debt service ratio is the share of income that goes to interest payments and repayments of debt. It captures both how much is borrowed and at what rate, so it rises when rates go up even if the debt itself does not. It is a leading indicator of financial stress: a high debt service ratio held back spending and preceded the downturns after several credit booms (Drehmann and Juselius, 2012).
 
-The ratio is computed by the Bank for International Settlements for the private non-financial sector of around 30 economies, and for households and non-financial corporations separately for about half of them, quarterly from 1999. It is the debt service (interest plus amortisation, assuming the average remaining maturity of the debt) divided by income: disposable income plus interest paid for households, and gross operating surplus plus interest paid for corporations. No API key is needed.
-
-**See definition:** [https://data.bis.org/topics/DSR](https://data.bis.org/topics/DSR){:target="_blank"} and [https://www.bis.org/publ/qtrpdf/r_qt1509h.htm](https://www.bis.org/publ/qtrpdf/r_qt1509h.htm){:target="_blank"}
+The Bank for International Settlements computes it for the private non-financial sector of around 30 economies, and for households and non-financial corporations separately for about half of them, quarterly from 1999. The debt service is interest plus amortisation, assuming the average remaining maturity of the debt, and the income is disposable income plus interest paid for households, and gross operating surplus plus interest paid for corporations.
 
 **Also known as:** DSR, debt service burden, debt service-to-income ratio.
 
 **References:**
 
+- paper | Drehmann, M. and Juselius, M. (2012). "Do debt service costs affect macroeconomic and financial stability?" BIS Quarterly Review, September 2012: [https://www.bis.org/publ/qtrpdf/r_qt1209e.htm](https://www.bis.org/publ/qtrpdf/r_qt1209e.htm){:target="_blank"}
+- paper | Drehmann, M., Illes, A., Juselius, M., & Santos, M. (2015). "How Much Income Is Used for Debt Payments? A New Database for Debt Service Ratios." BIS Quarterly Review, September 2015: [https://www.bis.org/publ/qtrpdf/r_qt1509h.htm](https://www.bis.org/publ/qtrpdf/r_qt1509h.htm){:target="_blank"}
 - source | Bank for International Settlements, [Debt service ratios](https://data.bis.org/topics/DSR){:target="_blank"} (WS_DSR)
 
 **Args:**
@@ -10814,16 +11238,15 @@ Which returns:
 ## get_credit_to_gdp_ratio
 Get the total credit to a non-financial sector as a share of GDP: all loans and debt securities owed by households, non-financial corporations or the government.
 
-The lender can be anyone: banks, other financial institutions, foreign lenders or bond holders. It measures how leveraged an economy is and where the debt sits, such as the high corporate debt in China or the high household debt in Australia and Canada.
+Total credit to a non-financial sector is all the loans and debt securities that households, non-financial corporations or the government owe, as a share of GDP. The lender can be anyone: banks, other financial institutions, foreign lenders or bond holders. It measures how leveraged an economy is and where the debt sits, such as the high corporate debt in China or the high household debt in Australia and Canada.
 
-Unlike bank lending alone, it also counts market and cross-border funding, so it is comparable across countries where companies borrow from banks (the euro area, Japan) and where they issue bonds (the United States). The data is compiled by the Bank for International Settlements for around 45 economies, quarterly and back to the 1940s for some, from national financial accounts.
-
-**See definition:** [https://data.bis.org/topics/TOTAL_CREDIT](https://data.bis.org/topics/TOTAL_CREDIT){:target="_blank"} and [https://www.bis.org/publ/qtrpdf/r_qt1303h.htm](https://www.bis.org/publ/qtrpdf/r_qt1303h.htm){:target="_blank"}
+Unlike bank lending alone, it also counts market and cross-border funding, so it is comparable across countries where companies borrow from banks (the euro area, Japan) and where they issue bonds (the United States). The Bank for International Settlements compiles it from national financial accounts for around 45 economies, quarterly and back to the 1940s for some.
 
 **Also known as:** total credit to GDP, debt to GDP by sector, private debt to GDP, leverage ratio of the economy.
 
 **References:**
 
+- paper | Bank for International Settlements, How much does the private sector really borrow - a new database for total credit to the private non-financial sector. BIS Quarterly Review, March 2013: [https://www.bis.org/publ/qtrpdf/r_qt1303h.htm](https://www.bis.org/publ/qtrpdf/r_qt1303h.htm){:target="_blank"}
 - source | Bank for International Settlements, [Total credit to the non-financial sector](https://data.bis.org/topics/TOTAL_CREDIT){:target="_blank"} (WS_TC)
 
 **Args:**
@@ -10886,9 +11309,9 @@ Which returns:
 ## get_credit_impulse
 Get the credit impulse of a variety of countries: the change in the flow of new credit as a share of GDP, a leading indicator of private demand.
 
-Spending follows new borrowing, not the stock of debt, so GDP growth moves with the change in the flow of credit. Biggs, Mayer and Pick (2009) show that this explains recoveries without credit growth: demand recovers once borrowing stops falling, while the stock of credit still shrinks. China's credit impulse is followed as a lead of its demand for commodities and imports.
+The credit impulse is the change in the flow of new credit as a share of GDP, a leading indicator of private demand. Spending follows new borrowing, not the stock of debt, so GDP growth moves with the change in the flow of credit. Biggs, Mayer and Pick (2009) show that this explains recoveries without credit growth: demand recovers once borrowing stops falling, while the stock of credit still shrinks.
 
-The formula is as follows, with X(t-4) the value four quarters earlier:
+The new credit is that of the last year, against the GDP of that year, and the impulse compares it with the year before, the year-over-year impulse of Biggs. The formula is as follows, with X(t-4) the value four quarters earlier:
 
 $$
 \text{New Credit} = \text{Credit} - \text{Credit}_{t-4}
@@ -10898,9 +11321,7 @@ $$
 \text{Credit Impulse} = \frac{\text{New Credit}}{\text{GDP}} - \frac{\text{New Credit}_{t-4}}{\text{GDP}_{t-4}}
 $$
 
-The new credit is that of the last year, against the GDP of that year, and the impulse compares it with the year before, the year-over-year impulse of Biggs. Credit is the Bank for International Settlements' total credit to the non-financial sector (get_credit_to_gdp_ratio) in national currency, adjusted for breaks, from all lenders; GDP is the sum of the last four quarters that the BIS divides it by, taken from its credit-to-GDP ratio, which it rounds to a tenth of a percentage point, so GDP is exact to about a twentieth of a percent. Quarterly, for around 45 economies.
-
-**See definition:** [https://data.bis.org/topics/TOTAL_CREDIT](https://data.bis.org/topics/TOTAL_CREDIT){:target="_blank"}
+Credit is the Bank for International Settlements' total credit to the non-financial sector (see get_credit_to_gdp_ratio) in national currency, adjusted for breaks, from all lenders, quarterly for around 45 economies.
 
 **Also known as:** credit impulse, change in new credit, credit flow, second derivative of credit, Chinese credit impulse.
 
@@ -10941,6 +11362,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The quarterly credit impulse as a decimal fraction of GDP (0.02 for 2% of GDP), with a
 column per country.
 
+**Notes:**
+
+- GDP is the sum of the last four quarters that the BIS divides the credit by, taken from its credit-to-GDP
+ratio, which it rounds to a tenth of a percentage point, so GDP is exact to about a twentieth of a percent.
+
 **As an example:**
 
 ```python
@@ -10969,7 +11395,7 @@ Which returns:
 ## get_implied_volatility
 Get the implied volatility the option markets price, by market and time to expiry: the volatility indices of Cboe, STOXX and ICE.
 
-Implied volatility is the market's expectation of how much prices will move, and its term structure (how it rises or falls with the time to expiry) is the market-consistent target for calibrating the volatility of equity, rate and commodity models.
+Implied volatility is the volatility the option markets price: the market's expectation of how much prices will move until the options expire. Its term structure, how it rises or falls with the time to expiry, is the market-consistent target for calibrating the volatility of equity, rate and commodity models. The volatility indices of Cboe, STOXX and ICE publish it per market and maturity.
 
 The markets and their maturities:
 
@@ -10979,18 +11405,16 @@ The markets and their maturities:
 - "US Equity Volatility": the volatility of the VIX itself (Cboe VVIX), 1 month, from 2006.
 - "US Treasury Bonds": options on the 20+ year Treasury bond ETF (Cboe VXTLT), the price volatility of long Treasuries, 1 month, from 2004.
 - "Crude Oil" and "Gold": options on the oil and gold ETFs (Cboe OVX and GVZ), 1 month, from 2009.
-- "US Treasury Rates": the ICE BofA MOVE index, the normal (basis point) volatility of Treasury yields implied by 1-month options on 2, 5, 10 and 30-year Treasuries, from
-2002. Requires a FinancialModelingPrep API key on the Economics class.
-   - "Japan Government Bonds": the S&P/JPX JGB VIX, from options on JGB futures, 1 month, from 2015. Requires a FinancialModelingPrep API key.
+- "US Treasury Rates": the ICE BofA MOVE index, the normal (basis point) volatility of Treasury yields implied by 1-month options on 2, 5, 10 and 30-year Treasuries, from 2002.
+- "Japan Government Bonds": the S&P/JPX JGB VIX, from options on JGB futures, 1 month, from 2015.
 
-The volatility is returned as a decimal fraction per annum (0.155 for a VIX of 15.5), and the MOVE as a decimal yield change per annum (0.0105 for a MOVE of 105 basis points), with one column per market and maturity. Weekly and monthly periods take the value on the last trading day of each period. The Cboe SKEW index is not included since it is not a volatility.
-
-**See definition:** [https://www.cboe.com/tradable_products/vix/](https://www.cboe.com/tradable_products/vix/){:target="_blank"}
+The volatility is a decimal fraction per annum (0.155 for a VIX of 15.5), and the MOVE a decimal yield change per annum (0.0105 for a MOVE of 105 basis points). The Cboe SKEW index is not included since it is not a volatility.
 
 **Also known as:** VIX, VSTOXX, MOVE index, volatility term structure, implied volatility index, fear index.
 
 **References:**
 
+- paper | Whaley, R. E. (1993). "Derivatives on Market Volatility: Hedging Tools Long Overdue." The Journal of Derivatives, 1(1), 71-84.
 - source | Cboe, [volatility indices](https://www.cboe.com/us/indices/){:target="_blank"} (VIX9D, VIX, VIX3M, VIX6M, VIX1Y, VXEEM, VVIX, VXTLT, OVX, GVZ)
 - source | STOXX, [VSTOXX sub-indices](https://www.stoxx.com/document/Indices/Current/HistoricalData/h_v6i1.txt){:target="_blank"} (V6I1 to V6I8)
 - source | FinancialModelingPrep, [Index Historical Price, ICE BofA MOVE and S&P/JPX JGB VIX (^MOVE, ^SPJGBV)](https://site.financialmodelingprep.com/developer/docs/stable/index-historical-price-eod-light){:target="_blank"} (historical-price-eod/light)
@@ -11033,6 +11457,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The implied volatility as decimals, indexed by date with a column per
 market and maturity.
 
+**Notes:**
+
+- The MOVE and the JGB VIX require a FinancialModelingPrep API key on the Economics class.
+- There is one column per market and maturity. Weekly and monthly periods take the value on the last trading
+day of each period.
+
 **As an example:**
 
 ```python
@@ -11063,18 +11493,16 @@ Which returns:
 ## get_stress_test_scenario
 Get the scenarios regulators publish for their stress tests: documented paths of the economy and financial markets under a baseline and an adverse scenario.
 
-They serve as calibration and validation targets for scenario generators and as the stresses banks and insurers are tested against.
+A stress test scenario is a documented path of the economy and financial markets under a baseline and an adverse scenario, as regulators publish them for their stress tests. They are the stresses banks and insurers are tested against, and serve as calibration and validation targets for scenario generators.
 
-Two authorities are available:
+Two authorities publish them:
 
-- "federal_reserve": the Federal Reserve's supervisory stress test, quarterly over 13 quarters. For the United States: real and nominal GDP and disposable income growth, unemployment, CPI inflation, the 3-month, 5-year and 10-year Treasury rates, the BBB corporate yield, the mortgage and prime rate, the Dow Jones Total Stock Market Index, house and commercial real estate price indices and the VIX; for the euro area, developing Asia, Japan and the United Kingdom: GDP growth, inflation and the dollar exchange rate. The historic scenario returns the history of the same variables from 1976. The year selects the year of the test (published in February), from 2025; by default the latest.
-- "esrb": the macro-financial scenario the European Systemic Risk Board designs for the EU-wide bank stress test of the EBA, yearly over three years: GDP growth, inflation, unemployment, residential and commercial real estate prices and long-term rates for every EU member and the main other economies, stock prices by region, commodity prices, iTraxx credit spreads and euro exchange rates. The historic scenario returns the starting point. Always the latest exercise.
+- The Federal Reserve: its supervisory stress test, quarterly over 13 quarters. For the United States: real and nominal GDP and disposable income growth, unemployment, CPI inflation, the 3-month, 5-year and 10-year Treasury rates, the BBB corporate yield, the mortgage and prime rate, the Dow Jones Total Stock Market Index, house and commercial real estate price indices and the VIX; for the euro area, developing Asia, Japan and the United Kingdom: GDP growth, inflation and the dollar exchange rate. The historic scenario holds the history of the same variables from 1976. Each year's test is published in February, from 2025.
+- The European Systemic Risk Board (ESRB): the macro-financial scenario it designs for the EU-wide bank stress test of the EBA, yearly over three years: GDP growth, inflation, unemployment, residential and commercial real estate prices and long-term rates for every EU member and the main other economies, stock prices by region, commodity prices, iTraxx credit spreads and euro exchange rates. The historic scenario holds the starting point. Only the latest exercise is available.
 
 The Federal Reserve's growth and inflation variables (GDP, disposable income and CPI, and the international GDP growth and inflation) are annualized quarter-on-quarter rates, as the Federal Reserve publishes them, so a "Real GDP growth" of -0.054 is a quarterly contraction of about 1.4%.
 
-Growth rates, inflation, interest rates, spreads and the VIX are decimal fractions (0.054 for 5.4%); price index levels, the stock market index and exchange rates are returned as published. The columns are per country (or region, index, commodity or currency pair) and variable.
-
-**See definition:** [https://www.federalreserve.gov/supervisionreg/dfast-archive.htm](https://www.federalreserve.gov/supervisionreg/dfast-archive.htm){:target="_blank"}
+Growth rates, inflation, interest rates, spreads and the VIX are decimal fractions (0.054 for 5.4%); price index levels, the stock market index and exchange rates are as published.
 
 **Also known as:** supervisory scenarios, CCAR, DFAST, EBA stress test, adverse scenario, severely adverse scenario.
 
@@ -11108,6 +11536,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The scenario, indexed by quarter or year with a column per country
 and variable.
 
+**Notes:**
+
+- The year of the Federal Reserve's test defaults to the latest.
+- The columns are per country (or region, index, commodity or currency pair) and variable.
+
 **As an example:**
 
 ```python
@@ -11137,11 +11570,9 @@ Which returns:
 ## get_market_risk_premium
 Get the market risk premium per country: the extra return investors demand for holding equities over a risk-free investment.
 
-It consists of the country risk premium, which compensates for the additional risk of the country itself, and the total equity risk premium, which adds the premium of a mature market. The market risk premium is a key input of the Capital Asset Pricing Model (CAPM) and with that of the cost of equity and the WACC.
+The market risk premium is the extra return investors demand for holding equities over a risk-free investment. It consists of the country risk premium, which compensates for the additional risk of the country itself, and the total equity risk premium, which adds the premium of a mature market. FinancialModelingPrep publishes it per country.
 
-In the CAPM the cost of equity is the risk-free rate plus beta times the total equity risk premium. Use the premium of the country where the company earns its revenue rather than where it is listed (weighted by revenue for a company active in several countries), and keep the risk-free rate consistent with the one the premium was estimated against.
-
-The same data is available as Toolkit.get_market_risk_premium; both share one cached copy. This requires a FinancialModelingPrep API key, passed when initializing.
+The market risk premium is a key input of the Capital Asset Pricing Model (CAPM) and with that of the cost of equity and the WACC. In the CAPM the cost of equity is the risk-free rate plus beta times the total equity risk premium. The premium that applies to a company is that of the country where it earns its revenue rather than where it is listed (weighted by revenue for a company active in several countries), with a risk-free rate consistent with the one the premium was estimated against.
 
 **Also known as:** equity risk premium, country risk premium, MRP.
 
@@ -11160,6 +11591,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The country and total equity risk premium per country, as decimals
 (0.0446 for 4.46%).
+
+**Notes:**
+
+- The same data is available as Toolkit.get_market_risk_premium; both share one cached copy. This requires a
+FinancialModelingPrep API key, passed when initializing.
 
 **As an example:**
 
@@ -11188,13 +11624,13 @@ Which returns:
 ## get_ofr_financial_stress_index
 Get the OFR Financial Stress Index: how stressed global financial markets are, daily from 2000, with the contribution of credit, equity valuation, safe assets, funding and volatility, and of the United States, other advanced economies and emerging markets.
 
-The Office of Financial Research builds the index from 33 financial market variables (yield spreads, valuation measures, interest rates, implied and realized volatilities) with a dynamic factor model, which weights each variable by how it moves with the others, measured against its own history. Zero is average stress, a positive value stress above average and a negative value stress below it; the index is the sum of the contributions of its five categories, and also of its three regions. It peaked at 29 in October 2008 and at 10 in March 2020.
+The OFR Financial Stress Index measures how stressed global financial markets are, daily from 2000. The Office of Financial Research builds it from 33 financial market variables (yield spreads, valuation measures, interest rates, implied and realized volatilities) with a dynamic factor model, which weights each variable by how it moves with the others, measured against its own history. Zero is average stress, a positive value stress above average and a negative value stress below it. The index peaked at 29 in October 2008 and at 10 in March 2020.
 
 Monin, P. J. (2017). The OFR Financial Stress Index. Office of Financial Research Working Paper 17-04.
 
 Office of Financial Research (2023). The Transition to Alternative Reference Rates in the OFR Financial Stress Index. Office of Financial Research Working Paper.
 
-The formula is as follows:
+The index is the sum of the contributions of its five categories, and also of its three regions. The formula is as follows:
 
 $$
 \text{Financial Stress Index} = \text{Credit} + \text{Equity Valuation} + \text{Safe Assets} + \text{Funding} + \text{Volatility}
@@ -11204,9 +11640,7 @@ $$
 \text{Financial Stress Index} = \text{United States} + \text{Other Advanced Economies} + \text{Emerging Markets}
 $$
 
-The categories are credit spreads (Credit), stock valuations (Equity Valuation), how easily financial institutions can fund their activities (Funding), the valuations of assets considered stores of value (Safe Assets), and implied and realized volatility in equity, credit, currency and commodity markets (Volatility). Weekly, monthly, quarterly and yearly periods take the index on the last day of each period.
-
-**See definition:** [https://www.financialresearch.gov/financial-stress-index/](https://www.financialresearch.gov/financial-stress-index/){:target="_blank"}
+The categories are credit spreads (Credit), stock valuations (Equity Valuation), how easily financial institutions can fund their activities (Funding), the valuations of assets considered stores of value (Safe Assets), and implied and realized volatility in equity, credit, currency and commodity markets (Volatility).
 
 **Also known as:** OFR FSI, financial stress, market stress, systemic stress.
 
@@ -11244,6 +11678,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The index and the contributions to it (index points, zero is average
 stress), indexed by date with a column each.
 
+**Notes:**
+
+- Weekly, monthly, quarterly and yearly periods take the index on the last day of each period.
+
 **As an example:**
 
 ```python
@@ -11273,15 +11711,13 @@ Which returns:
 ## get_financial_conditions_index
 Get the Chicago Fed National Financial Conditions Index (NFCI): how tight or loose US financial conditions are, weekly from 1971, with the adjusted index (ANFCI) and the risk, credit, leverage and nonfinancial leverage subindexes.
 
-The NFCI is a weighted average of 105 measures of financial activity in money, debt and equity markets and the traditional and shadow banking systems, estimated with a dynamic factor model. It is scaled to an average of zero and a standard deviation of one since 1971: positive values are financial conditions tighter than average, negative values looser than average. The adjusted index (ANFCI) removes from each measure the part explained by economic activity and inflation, so a positive value is conditions tighter than the state of the economy implies. The subindexes cover volatility and funding risk in the financial sector (Risk), credit conditions (Credit), and debt and equity measures of leverage (Leverage); the nonfinancial leverage subindex holds the leverage measures of households and nonfinancial businesses, an early sign of financial imbalances.
+The Chicago Fed National Financial Conditions Index (NFCI) measures how tight or loose US financial conditions are, weekly from 1971. It is a weighted average of 105 measures of financial activity in money, debt and equity markets and the traditional and shadow banking systems, estimated with a dynamic factor model. It is scaled to an average of zero and a standard deviation of one since 1971: positive values are financial conditions tighter than average, negative values looser than average.
+
+The adjusted index (ANFCI) removes from each measure the part explained by economic activity and inflation, so a positive value is conditions tighter than the state of the economy implies. The subindexes cover volatility and funding risk in the financial sector (Risk), credit conditions (Credit), and debt and equity measures of leverage (Leverage); the nonfinancial leverage subindex holds the leverage measures of households and nonfinancial businesses, an early sign of financial imbalances.
 
 Brave, S., & Butters, R. A. (2011). Monitoring Financial Stability: A Financial Conditions Index Approach. Economic Perspectives, 35(1), 22-43. Federal Reserve Bank of Chicago.
 
 Brave, S., & Butters, R. A. (2012). Diagnosing the Financial System: Financial Conditions and Financial Stress. International Journal of Central Banking, 8(2), 191-239.
-
-The data is the Federal Reserve Bank of Chicago's, retrieved from FRED, which republishes it with attribution to the Chicago Fed; it requires a FRED API key. Monthly, quarterly and yearly periods combine the weeks ending in each period (by default their average, as FRED does), once all of its weeks are published.
-
-**See definition:** [https://www.chicagofed.org/research/data/nfci/current-data](https://www.chicagofed.org/research/data/nfci/current-data){:target="_blank"}
 
 **Also known as:** NFCI, ANFCI, financial conditions, Chicago Fed financial conditions index.
 
@@ -11324,6 +11760,13 @@ pd.DataFrame: The indices in standard deviations from their average, indexed by 
 Friday each week ends (or by period), with the columns "NFCI", "ANFCI", "Risk",
 "Credit", "Leverage" and "Nonfinancial Leverage".
 
+**Notes:**
+
+- The data is the Federal Reserve Bank of Chicago's, retrieved from FRED, which republishes it with
+attribution to the Chicago Fed; it requires a FRED API key.
+- Monthly, quarterly and yearly periods combine the weeks ending in each period (by default their average, as
+FRED does), once all of its weeks are published.
+
 **As an example:**
 
 ```python
@@ -11352,13 +11795,13 @@ Which returns:
 ## get_economic_policy_uncertainty
 Get the Economic Policy Uncertainty index of Baker, Bloom and Davis: how much newspapers write about uncertainty over economic policy, monthly for 21 countries and the world.
 
-The index counts the newspaper articles that contain terms about the economy, about policy (such as legislation, deficit, regulation or central bank) and about uncertainty. Each newspaper's monthly count is divided by its number of articles, scaled to a standard deviation of one, averaged over the newspapers and normalized to an average of 100 over a base period (1985 to 2009 for the United States). An index of 200 is twice the attention to policy uncertainty of an average month. In the United States it reached its highest in April 2025, with the tariff increases, above its peak at the start of the COVID-19 pandemic. The world index is the GDP-weighted average of the national indices (Davis, 2016), with GDP at market exchange rates.
+The Economic Policy Uncertainty index of Baker, Bloom and Davis measures how much newspapers write about uncertainty over economic policy, monthly for 21 countries and the world. It counts the newspaper articles that contain terms about the economy, about policy (such as legislation, deficit, regulation or central bank) and about uncertainty.
 
 Baker, S. R., Bloom, N., & Davis, S. J. (2016). Measuring Economic Policy Uncertainty. The Quarterly Journal of Economics, 131(4), 1593-1636.
 
 Davis, S. J. (2016). An Index of Global Economic Policy Uncertainty. Macroeconomic Review, October.
 
-The Share is that of each newspaper and month, with Articles the articles about the economy, policy and uncertainty; the Scaled Share divides it by the newspaper's standard deviation of the share over the base period (Share Deviation); Average Scaled Share is the average over the newspapers and Base Average its average over the base period. The formula is as follows:
+Each newspaper's monthly count is divided by its number of articles, scaled to a standard deviation of one, averaged over the newspapers and normalized to an average of 100 over a base period (1985 to 2009 for the United States). The Share is that of each newspaper and month, with Articles the articles about the economy, policy and uncertainty; the Scaled Share divides it by the newspaper's standard deviation of the share over the base period (Share Deviation); Average Scaled Share is the average over the newspapers and Base Average its average over the base period. The formula is as follows:
 
 $$
 \text{Share} = \frac{\text{Articles}}{\text{All Articles}}
@@ -11372,9 +11815,9 @@ $$
 \text{Economic Policy Uncertainty} = \frac{100 \cdot \text{Average Scaled Share}}{\text{Base Average}}
 $$
 
-Several national indices are built by other authors with the same method, as cited in the data file (such as Arbatli, Davis, Ito and Miake (2019) for Japan and Davis, Liu and Sheng (2019) for China). The United States is the news-based index of the US data file, which is published a few months before the other countries are and holds the latest revision of its recent months; some recent months of other countries are imputed by the authors until their newspapers are complete. The data is licensed under CC BY 4.0.
+An index of 200 is twice the attention to policy uncertainty of an average month. In the United States it reached its highest in April 2025, with the tariff increases, above its peak at the start of the COVID-19 pandemic. The world index is the GDP-weighted average of the national indices (Davis, 2016), with GDP at market exchange rates.
 
-**See definition:** [https://www.policyuncertainty.com/](https://www.policyuncertainty.com/){:target="_blank"}
+Several national indices are built by other authors with the same method, as cited in the data file. The data is licensed under CC BY 4.0.
 
 **Also known as:** EPU, policy uncertainty, economic uncertainty, global economic policy uncertainty, GEPU.
 
@@ -11410,6 +11853,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The index levels (an average of 100 over the base period), indexed by
 month with a column per country and a "World" column.
 
+**Notes:**
+
+- The United States is the news-based index of the US data file, which is published a few months before the
+other countries are and holds the latest revision of its recent months; some recent months of other
+countries are imputed by the authors until their newspapers are complete.
+
 **As an example:**
 
 ```python
@@ -11438,7 +11887,9 @@ Which returns:
 ## get_geopolitical_risk_index
 Get the Geopolitical Risk (GPR) index of Caldara and Iacoviello: how much leading newspapers write about wars, terrorism and tensions between states, monthly from 1985 (or 1900), with its threats and acts and the share of articles about each of 44 countries.
 
-The index counts the articles of ten US, British and Canadian newspapers (three for the historical index from 1900) that mention adverse geopolitical events or risks in eight categories, as a share of all articles. The threats index covers war threats, peace threats, military buildups, nuclear threats and terror threats; the acts index the beginning and escalation of wars and terror acts. The index is normalized to an average of 100 over 1985 to 2019 (1900 to 2019 for the historical index); it peaked after the attacks of 11 September 2001, in the Gulf War of 1991, at the start of the Iraq war in 2003 and at the Russian invasion of Ukraine in 2022. The share per country counts the articles that also mention the country or its largest cities.
+The Geopolitical Risk (GPR) index of Caldara and Iacoviello measures how much leading newspapers write about wars, terrorism and tensions between states, monthly from 1985, or from 1900 for the historical index. It counts the articles of ten US, British and Canadian newspapers (three for the historical index) that mention adverse geopolitical events or risks in eight categories, as a share of all articles.
+
+The threats index covers war threats, peace threats, military buildups, nuclear threats and terror threats; the acts index the beginning and escalation of wars and terror acts. The share per country counts the articles that also mention each of 44 countries or their largest cities.
 
 Caldara, D., & Iacoviello, M. (2022). Measuring Geopolitical Risk. American Economic Review, 112(4), 1194-1225.
 
@@ -11456,9 +11907,9 @@ $$
 \text{Country Share} = \frac{\text{Country Articles}}{\text{All Articles}}
 $$
 
-The data is downloaded from [https://www.matteoiacoviello.com/gpr.htm](https://www.matteoiacoviello.com/gpr.htm){:target="_blank"} and is open access under the Creative Commons BY license, crediting the authors and the website.
+The index is normalized to an average of 100 over 1985 to 2019 (1900 to 2019 for the historical index). It peaked after the attacks of 11 September 2001, in the Gulf War of 1991, at the start of the Iraq war in 2003 and at the Russian invasion of Ukraine in 2022.
 
-**See definition:** [https://www.matteoiacoviello.com/gpr.htm](https://www.matteoiacoviello.com/gpr.htm){:target="_blank"}
+The data is downloaded from [https://www.matteoiacoviello.com/gpr.htm](https://www.matteoiacoviello.com/gpr.htm){:target="_blank"} and is open access under the Creative Commons BY license, crediting the authors and the website.
 
 **Also known as:** GPR, geopolitical risk, war risk, geopolitical threats, geopolitical acts.
 
