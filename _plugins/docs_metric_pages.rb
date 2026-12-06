@@ -245,7 +245,7 @@ module DocsMetricPages
   # a heading) and for the functions left on the module pages (without).
   def references_list(refs)
     items = refs.scan(/^- (paper|library|source) \| (.*)$/).map do |kind, text|
-      %(- <span class="docs-refs__kind">#{kind.capitalize}</span> #{text})
+      %(- <span class="docs-refs__kind">#{kind.capitalize}</span> #{title_link(text)})
     end
     items.join("\n") + "\n{: .docs-refs}\n\n"
   end
@@ -257,6 +257,22 @@ module DocsMetricPages
     return refs if keep.nil? || refs.to_s.empty?
     lines = refs.lines.select { |l| l.start_with?("- ") && keep.any? { |k| l.include?(k) } }
     lines.empty? ? "" : "**References:**\n\n" + lines.join
+  end
+
+  # A reference that is one link from end to end links only its title: the part in
+  # quotes (Damodaran, A. "[Variables used in Datasets](...)"), or else what follows
+  # the publisher (OECD, [Long-term interest rates](...)).
+  def title_link(text)
+    m = text.match(/\A\[([^\]]+)\]\(([^)\s]+)\)(\{:[^}]*\})?(.*)\z/) or return text
+    label, url, attrs, rest = m[1], m[2], m[3].to_s, m[4]
+    link = ->(t) { "[#{t}](#{url})#{attrs}" }
+    if (q = label.match(/\A(.*?)(["“])(.+?)(["”])(.*)\z/))
+      "#{q[1]}#{q[2]}#{link.call(q[3])}#{q[4]}#{q[5]}#{rest}"
+    elsif (c = label.match(/\A([^,]+), (.+)\z/))
+      "#{c[1]}, #{link.call(c[2])}#{rest}"
+    else
+      text
+    end
   end
 
   def references_section(refs)
@@ -1156,7 +1172,9 @@ module DocsMetricPages
     unless siblings.empty?
       links = siblings.map { |t, u| "[#{t}](#{u})" }
       list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
-      text += "\n\nThe #{list} #{links.size > 1 ? 'each have a page' : 'has a page'} of #{links.size > 1 ? 'their' : 'its'} own.\n{: .docs-siblings}"
+      # the other methods of the same function, said as such: "The Polarized Fractal
+      # Efficiency has a page" on the Efficiency Ratio's page left the link unexplained
+      text += "\n\nWith another method, the same function gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page.\n{: .docs-siblings}"
     end
     all = blocks[:blocks].map { |b| b[:name] }
     parts.merge(:description => text, :summary => own.map { |b| b[:text] }.join("\n\n"),
