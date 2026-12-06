@@ -49,7 +49,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
     </video>
   </div>
   <div class="mcp-facts ft-hero__facts">
-    <div class="mcp-fact"><strong>1400+</strong><span>metrics in 33 tools, plus 3 for search</span></div>
+    <div class="mcp-fact"><strong>1400+</strong><span>metrics, from ratios to macro</span></div>
     <div class="mcp-fact"><strong>Calculated</strong><span>not recalled: the same number in any model</span></div>
     <div class="mcp-fact"><strong>Free</strong><span>hosted, or run locally; MIT-licensed</span></div>
     <div class="mcp-fact"><strong>Any client</strong><span>Claude, ChatGPT, Copilot, Cursor and more</span></div>
@@ -107,7 +107,7 @@ The model still decides what to calculate and writes the answer, which is what i
 
 ### 1400+ Metrics, From Ratios to Macro
 
-Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. On top of that sit 1400+ methods in 33 tools, plus three to search them. You never pick one yourself: the assistant chooses from your question. Every method has its own page with the formula and an example:
+The Finance Toolkit does every calculation behind the answers: 1400+ metrics, from a single ratio to a valuation model, a risk measure, a regression or a forecast. The company data it starts from comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. You never pick a metric yourself: the assistant chooses from your question. Each one has its own page with the formula and an example:
 
 {% include mcp-metric-wall.html %}
 
