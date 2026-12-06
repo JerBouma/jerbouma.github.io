@@ -1069,6 +1069,8 @@ module DocsMetricPages
                  .sub(/\A- (?:`"[^"]+"`|[A-Z][\w-]*(?: [A-Z][\w-]*)*) - /, "")
                  .sub(/\A- /, "")
                  .sub(/\A[A-Z][\w-]*(?: \(\w+=\w+\))?: /, "")
+      # a bullet named in several words ("- Garman-Klass Yang-Zhang: ...") loses its name too
+      text = text.sub(/\A[A-Z][\w-]*(?: [A-Z][\w-]*)+: /, "") if bullet
       ["text", text, bullet]
     end
     # a docstring bullet reads "- Parkinson - uses the daily trading range…"; the

@@ -988,9 +988,9 @@ risk:
   get_volatility:
     refs: []
     cut:
-      - ["- Parkinson - ", "The formula for the close-to-close"]
-      - ["Parkinson Variance}", "With `rolling`"]
-    trim: [" One of five range-based estimators", " The range-based estimators take", " The range-based estimators are also known as"]
+      - ["- Parkinson: ", "The formula for the close-to-close"]
+      - ["The formula for the range-based", "**Also known as:**"]
+    trim: [" The range-based estimators use more", " The range-based estimators are also known as"]
   get_volatility--parkinson:
     argument: 'method="parkinson"'
     refs: ["Parkinson, M.", "TTR (R)"]
@@ -1005,7 +1005,7 @@ risk:
     intro: Parkinson Volatility
     match:
       - 'Volatility measures the amount of dispersion'
-      - '- Parkinson - '
+      - '- Parkinson: '
       - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H and L the daily High and Low and Mean the average over the days in the period:'
       - 'Parkinson Variance}'
   get_volatility--garman-klass:
@@ -1022,7 +1022,7 @@ risk:
     intro: Garman-Klass Volatility
     match:
       - 'Volatility measures the amount of dispersion'
-      - '- Garman-Klass - '
+      - '- Garman-Klass: '
       - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close and Mean the average over the days in the period:'
       - '{Garman Klass Variance} ='
   get_volatility--rogers-satchell:
@@ -1039,7 +1039,7 @@ risk:
     intro: Rogers-Satchell Volatility is
     match:
       - 'Volatility measures the amount of dispersion'
-      - '- Rogers-Satchell - '
+      - '- Rogers-Satchell: '
       - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close and Mean the average over the days in the period:'
       - '{Rogers Satchell Variance} ='
   get_volatility--yang-zhang:
@@ -1056,7 +1056,7 @@ risk:
     intro: Yang-Zhang Volatility is
     match:
       - 'Volatility measures the amount of dispersion'
-      - '- Yang-Zhang - '
+      - '- Yang-Zhang: '
       - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{t-1}$$ the previous Close, Mean the average and Var the sample variance over the days in the period:'
       - '{Yang Zhang Variance} ='
       - 'k = \frac{0.34}'
@@ -1075,7 +1075,7 @@ risk:
     intro: Garman-Klass Yang-Zhang Volatility is
     match:
       - 'Volatility measures the amount of dispersion'
-      - '- Garman-Klass Yang-Zhang - '
+      - '- Garman-Klass Yang-Zhang: '
       - text: "The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{t-1}$$ the previous Close and Mean the average over the days in the period:"
       - '{Garman Klass Yang Zhang Variance} ='
   get_volatility--compounded:
@@ -1093,6 +1093,8 @@ risk:
       - 'Volatility measures the amount of dispersion'
       - 'The compounded Volatility keeps the close-to-close returns'
       - '{Compounded Volatility} ='
+      - 'g = \prod'
+      - text: 'Where r are the daily returns in the period, g their geometric mean, var their sample variance and P the trading days per period.'
 fixedincome:
   get_fitted_bond_curve--nelson-siegel:
     argument: 'method="nelson_siegel"'
