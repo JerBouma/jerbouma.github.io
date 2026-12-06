@@ -817,3 +817,565 @@ get_non_nested_test:
     tickers: XOM,XLE
     start_date: "2025-01-01"
     end_date: "2025-12-31"
+get_variance_ratio_test--chow-denning--variant:
+  question: Did the energy, financials and technology sector ETFs (XLE, XLF and XLK) follow a random walk from 2021 to 2025, according to the Chow-Denning Test on their daily returns?
+  indicator: get_variance_ratio_test
+  tool: statistical_tests
+  arguments:
+    tickers: XLE,XLF,XLK
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: chow_denning
+get_variance_ratio_test--wright-rank--variant:
+  question: Did the energy, financials and technology sector ETFs (XLE, XLF and XLK) follow a random walk from 2021 to 2025, according to the Wright Rank Test on their daily returns?
+  indicator: get_variance_ratio_test
+  tool: statistical_tests
+  arguments:
+    tickers: XLE,XLF,XLK
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: wright_rank
+get_variance_ratio_test--wright-rank-score--variant:
+  question: Did the energy, financials and technology sector ETFs (XLE, XLF and XLK) follow a random walk from 2021 to 2025, according to the Wright Rank Score Test on their daily returns?
+  indicator: get_variance_ratio_test
+  tool: statistical_tests
+  arguments:
+    tickers: XLE,XLF,XLK
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: wright_rank_score
+get_variance_ratio_test--wright-sign--variant:
+  question: Did the energy, financials and technology sector ETFs (XLE, XLF and XLK) follow a random walk from 2021 to 2025, according to the Wright Sign Test on their daily returns?
+  indicator: get_variance_ratio_test
+  tool: statistical_tests
+  arguments:
+    tickers: XLE,XLF,XLK
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: wright_sign
+get_unit_root_test--phillips-perron--variant:
+  question: Did the euro, the yen and the pound against the dollar have a unit root from 2021 to 2025, according to the Phillips-Perron Test?
+  indicator: get_unit_root_test
+  tool: statistical_tests
+  arguments:
+    tickers: EURUSD,USDJPY,GBPUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: phillips_perron
+get_unit_root_test--zivot-andrews--variant:
+  question: Did the euro, the yen and the pound against the dollar have a unit root from 2021 to 2025, according to the Zivot-Andrews Test?
+  indicator: get_unit_root_test
+  tool: statistical_tests
+  arguments:
+    tickers: EURUSD,USDJPY,GBPUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: zivot_andrews
+get_unit_root_test--dickey-fuller-gls--variant:
+  question: Did the euro, the yen and the pound against the dollar have a unit root from 2021 to 2025, according to the DF-GLS Test?
+  indicator: get_unit_root_test
+  tool: statistical_tests
+  arguments:
+    tickers: EURUSD,USDJPY,GBPUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: dickey_fuller_gls
+get_unit_root_test--ers-point-optimal--variant:
+  question: Did the euro, the yen and the pound against the dollar have a unit root from 2021 to 2025, according to the ERS Point Optimal Test?
+  indicator: get_unit_root_test
+  tool: statistical_tests
+  arguments:
+    tickers: EURUSD,USDJPY,GBPUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ers_point_optimal
+get_unit_root_test--ng-perron--variant:
+  question: Did the euro, the yen and the pound against the dollar have a unit root from 2021 to 2025, according to the Ng-Perron Test?
+  indicator: get_unit_root_test
+  tool: statistical_tests
+  arguments:
+    tickers: EURUSD,USDJPY,GBPUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ng_perron
+get_long_memory_test--local-whittle--variant:
+  question: Did the daily returns of Apple and Microsoft have long memory from 2016 to 2025, and what were their fractional differencing parameter and Hurst exponent by the Local Whittle Estimator?
+  indicator: get_long_memory_test
+  tool: statistical_tests
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2016-01-01'
+    end_date: '2025-12-31'
+    method: local_whittle
+get_long_memory_test--modified-rescaled-range--variant:
+  question: Did the daily returns of Apple and Microsoft have long memory from 2016 to 2025, according to the Modified Rescaled Range Test?
+  indicator: get_long_memory_test
+  tool: statistical_tests
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2016-01-01'
+    end_date: '2025-12-31'
+    method: modified_rescaled_range
+get_engle_granger_cointegration--phillips-ouliaris--variant:
+  question: Were the share prices of Coca-Cola and PepsiCo cointegrated from 2021 to 2025, according to the Phillips-Ouliaris Test at the 5% level?
+  indicator: get_engle_granger_cointegration
+  tool: statistical_tests
+  arguments:
+    tickers: KO,PEP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: Engle-Granger Statistic,P-Value,Critical Value 5%,Cointegrated (5%)
+    method: phillips_ouliaris
+get_engle_granger_cointegration--gregory-hansen--variant:
+  question: Were the share prices of Coca-Cola and PepsiCo cointegrated from 2021 to 2025, according to the Gregory-Hansen Test at the 5% level?
+  indicator: get_engle_granger_cointegration
+  tool: statistical_tests
+  arguments:
+    tickers: KO,PEP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: Engle-Granger Statistic,P-Value,Critical Value 5%,Cointegrated (5%)
+    method: gregory_hansen
+get_cointegrating_regression--fully-modified-ols--variant:
+  question: What is the long-run relation between the share prices of Coca-Cola and PepsiCo from 2021 to 2025, by Fully Modified OLS, each regressed on the other?
+  indicator: get_cointegrating_regression
+  tool: econometrics
+  arguments:
+    tickers: KO,PEP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: fully_modified_ols
+    show_columns: Intercept,Slope,Slope Standard Error,Slope P-Value
+get_cointegrating_regression--canonical-cointegrating-regression--variant:
+  question: What is the long-run relation between the share prices of Coca-Cola and PepsiCo from 2021 to 2025, by Canonical Cointegrating Regression, each regressed on the other?
+  indicator: get_cointegrating_regression
+  tool: econometrics
+  arguments:
+    tickers: KO,PEP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: canonical_cointegrating_regression
+    show_columns: Intercept,Slope,Slope Standard Error,Slope P-Value
+get_ols--huber--variant:
+  question: How sensitive were ExxonMobil's daily returns to those of the United States Oil Fund (USO) and the S&P 500 from 2021 to 2025, according to an OLS regression with the Huber M-Estimator?
+  indicator: get_ols
+  tool: econometrics
+  arguments:
+    tickers: XOM,USO
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    include_benchmark: true
+    method: huber
+get_ols--bisquare--variant:
+  question: How sensitive were ExxonMobil's daily returns to those of the United States Oil Fund (USO) and the S&P 500 from 2021 to 2025, according to an OLS regression with the Tukey Bisquare M-Estimator?
+  indicator: get_ols
+  tool: econometrics
+  arguments:
+    tickers: XOM,USO
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    include_benchmark: true
+    method: bisquare
+get_binary_choice_regression--probit--variant:
+  question: How strongly did the S&P 500's daily return predict whether Apple's shares closed up or down in 2025, according to a Probit Model regression?
+  indicator: get_binary_choice_regression
+  tool: econometrics
+  arguments:
+    tickers: AAPL
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    include_benchmark: true
+    method: probit
+get_normality_test--anderson-darling--variant:
+  question: Were the monthly returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF normally distributed from 2021 to 2025, by the Anderson-Darling Test?
+  indicator: get_normality_test
+  tool: statistical_tests
+  arguments:
+    tickers: ^GSPC,BTCUSD,TLT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: monthly
+    method: anderson_darling
+get_normality_test--lilliefors--variant:
+  question: Were the monthly returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF normally distributed from 2021 to 2025, by the Lilliefors Test?
+  indicator: get_normality_test
+  tool: statistical_tests
+  arguments:
+    tickers: ^GSPC,BTCUSD,TLT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: monthly
+    method: lilliefors
+get_normality_test--dagostino-pearson--variant:
+  question: Were the monthly returns of the S&P 500, Bitcoin and the iShares 20+ Year Treasury Bond ETF normally distributed from 2021 to 2025, by the D'Agostino-Pearson Test?
+  indicator: get_normality_test
+  tool: statistical_tests
+  arguments:
+    tickers: ^GSPC,BTCUSD,TLT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: monthly
+    method: dagostino_pearson
+get_ljung_box_test--box-pierce--variant:
+  question: Were the daily returns of Walmart, Costco and Target autocorrelated up to ten lags from 2021 to 2025, according to the Box-Pierce Test?
+  indicator: get_ljung_box_test
+  tool: statistical_tests
+  arguments:
+    tickers: WMT,COST,TGT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: box_pierce
+get_cusum_test--recursive--variant:
+  question: Was the mean daily return of Boeing and Airbus stable from 2021 to 2025, according to the Recursive CUSUM Test?
+  indicator: get_cusum_test
+  tool: statistical_tests
+  arguments:
+    tickers: BA,AIR.PA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: recursive
+get_cusum_test--chu-stinchcombe-white--variant:
+  question: Was the mean daily return of Boeing and Airbus stable from 2021 to 2025, according to the Chu-Stinchcombe-White Test?
+  indicator: get_cusum_test
+  tool: statistical_tests
+  arguments:
+    tickers: BA,AIR.PA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: chu_stinchcombe_white
+get_cusum_test--cusum-of-squares--variant:
+  question: Was the mean daily return of Boeing and Airbus stable from 2021 to 2025, according to the CUSUM of Squares Test?
+  indicator: get_cusum_test
+  tool: statistical_tests
+  arguments:
+    tickers: BA,AIR.PA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: cusum_of_squares
+get_durbin_watson_test--breusch-godfrey--variant:
+  question: Did a regression of Home Depot's daily returns on Lowe's have autocorrelated residuals in 2025, according to the Breusch-Godfrey Test?
+  indicator: get_durbin_watson_test
+  tool: statistical_tests
+  arguments:
+    tickers: HD,LOW
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: breusch_godfrey
+get_non_nested_test--encompassing--variant:
+  question: Were ExxonMobil's daily returns in 2025 better explained by the Energy Select Sector SPDR ETF or by the S&P 500 ETF, by the Encompassing Test?
+  indicator: get_non_nested_test
+  tool: statistical_tests
+  arguments:
+    tickers: XOM,XLE
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: encompassing
+get_non_nested_test--cox--variant:
+  question: Were ExxonMobil's daily returns in 2025 better explained by the Energy Select Sector SPDR ETF or by the S&P 500 ETF, by the Cox Test?
+  indicator: get_non_nested_test
+  tool: statistical_tests
+  arguments:
+    tickers: XOM,XLE
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: cox
+get_heteroskedasticity_test--white--variant:
+  question: Did the residual variance of a regression of Caterpillar's daily returns on Deere's returns and a constant stay the same through 2025, according to the White Test?
+  indicator: get_heteroskedasticity_test
+  tool: statistical_tests
+  arguments:
+    tickers: CAT,DE
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: white
+get_heteroskedasticity_test--goldfeld-quandt--variant:
+  question: Did the residual variance of a regression of Caterpillar's daily returns on Deere's returns and a constant stay the same through 2025, according to the Goldfeld-Quandt Test?
+  indicator: get_heteroskedasticity_test
+  tool: statistical_tests
+  arguments:
+    tickers: CAT,DE
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: goldfeld_quandt
+get_ramsey_reset_test--rainbow--variant:
+  question: Was a regression of Nike's daily returns on Adidas' well specified in 2025, according to the Rainbow Test?
+  indicator: get_ramsey_reset_test
+  tool: statistical_tests
+  arguments:
+    tickers: NKE,ADS.DE
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: rainbow
+get_ramsey_reset_test--harvey-collier--variant:
+  question: Was a regression of Nike's daily returns on Adidas' well specified in 2025, according to the Harvey-Collier Test?
+  indicator: get_ramsey_reset_test
+  tool: statistical_tests
+  arguments:
+    tickers: NKE,ADS.DE
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: harvey_collier
+get_chow_test--quandt-andrews--variant:
+  question: Did the relationship between Nvidia's daily returns and the S&P 500 break at some point from 2021 to 2025, according to the Quandt-Andrews Test, which estimates the break date itself?
+  indicator: get_chow_test
+  tool: statistical_tests
+  arguments:
+    tickers: NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    include_benchmark: true
+    method: quandt_andrews
+get_two_sample_t_test--mann-whitney--variant:
+  question: Were the daily returns of Microsoft, Oracle and SAP different from each other from 2021 to 2025, according to the Mann-Whitney U Test?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments:
+    tickers: MSFT,ORCL,SAP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: mann_whitney
+get_two_sample_t_test--wilcoxon-signed-rank--variant:
+  question: Were the daily returns of Microsoft, Oracle and SAP different from each other from 2021 to 2025, according to the Wilcoxon Signed-Rank Test?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments:
+    tickers: MSFT,ORCL,SAP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: wilcoxon_signed_rank
+get_two_sample_t_test--kolmogorov-smirnov--variant:
+  question: Were the daily returns of Microsoft, Oracle and SAP different from each other from 2021 to 2025, according to the Kolmogorov-Smirnov Test?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments:
+    tickers: MSFT,ORCL,SAP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: kolmogorov_smirnov
+get_two_sample_t_test--levene--variant:
+  question: Were the daily return variances of Microsoft, Oracle and SAP different from each other from 2021 to 2025, according to the Levene Test?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments:
+    tickers: MSFT,ORCL,SAP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: levene
+get_two_sample_t_test--brown-forsythe--variant:
+  question: Were the daily return variances of Microsoft, Oracle and SAP different from each other from 2021 to 2025, according to the Brown-Forsythe Test?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments:
+    tickers: MSFT,ORCL,SAP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: brown_forsythe
+get_two_sample_t_test--bartlett--variant:
+  question: Were the daily return variances of Microsoft, Oracle and SAP different from each other from 2021 to 2025, according to the Bartlett Test?
+  indicator: get_two_sample_t_test
+  tool: statistical_tests
+  arguments:
+    tickers: MSFT,ORCL,SAP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: bartlett
+get_entropy--approximate--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Approximate Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: approximate
+    rolling: 252
+    limit: -5
+get_entropy--permutation--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Permutation Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: permutation
+    rolling: 252
+    limit: -5
+get_entropy--spectral--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Spectral Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: spectral
+    rolling: 252
+    limit: -5
+get_entropy--svd--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Singular Value Decomposition Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: svd
+    rolling: 252
+    limit: -5
+get_entropy--shannon--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Shannon Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: shannon
+    rolling: 252
+    limit: -5
+get_entropy--lempel-ziv--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Lempel-Ziv Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: lempel_ziv
+    rolling: 252
+    limit: -5
+get_entropy--kontoyiannis--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Kontoyiannis Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: kontoyiannis
+    rolling: 252
+    limit: -5
+get_entropy--share--variant:
+  question: How random were the daily returns of Apple, Microsoft and Nvidia over the last five trading days of 2025, measured by their Share Entropy over a rolling 252-day window?
+  indicator: get_entropy
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT,NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: share
+    rolling: 252
+    limit: -5
+get_spectral_density--welch--variant:
+  question: What was the spectral density of the weekly returns of Apple and Microsoft from 2016 to 2025 at the five lowest frequencies, by the Welch Method?
+  indicator: get_spectral_density
+  tool: econometrics
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2016-01-01'
+    end_date: '2025-12-31'
+    method: welch
+    period: weekly
+    limit: 5
+get_exponential_smoothing_forecast--holt--variant:
+  question: What is the Holt Linear Trend Method forecast of Apple's share price for the next five trading days after 2025, with its confidence band, on data from 2021?
+  indicator: get_exponential_smoothing_forecast
+  tool: econometrics
+  arguments:
+    tickers: AAPL
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: holt
+get_exponential_smoothing_forecast--damped--variant:
+  question: What is the Damped Trend Method forecast of Apple's share price for the next five trading days after 2025, with its confidence band, on data from 2021?
+  indicator: get_exponential_smoothing_forecast
+  tool: econometrics
+  arguments:
+    tickers: AAPL
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: damped
+get_exponential_smoothing_forecast--holt-winters--variant:
+  question: What is the Holt-Winters Method forecast of Apple's share price for the next five trading days after 2025, with its confidence band, on data from 2021?
+  indicator: get_exponential_smoothing_forecast
+  tool: econometrics
+  arguments:
+    tickers: AAPL
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: holt_winters
+get_exponential_smoothing_forecast--theta--variant:
+  question: What is the Theta Method forecast of Apple's share price for the next five trading days after 2025, with its confidence band, on data from 2021?
+  indicator: get_exponential_smoothing_forecast
+  tool: econometrics
+  arguments:
+    tickers: AAPL
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: theta
+get_seasonal_decomposition--mstl--variant:
+  question: What were the trend, seasonal swing and seasonally adjusted level of Germany's monthly consumer price index in each month of 2025, from a Multiple Seasonal-Trend Decomposition Based on Loess
+    of the data since 2015?
+  indicator: get_seasonal_decomposition
+  tool: econometrics
+  arguments:
+    series: macroeconomics:get_consumer_price_index:Germany
+    period: monthly
+    start_date: '2015-01-01'
+    end_date: '2025-12-31'
+    limit: -12
+    method: mstl
+get_seasonal_decomposition--classical--variant:
+  question: What were the trend, seasonal swing and seasonally adjusted level of Germany's monthly consumer price index in each month of 2025, from a Classical Decomposition of the data since 2015?
+  indicator: get_seasonal_decomposition
+  tool: econometrics
+  arguments:
+    series: macroeconomics:get_consumer_price_index:Germany
+    period: monthly
+    start_date: '2015-01-01'
+    end_date: '2025-12-31'
+    limit: -12
+    method: classical
+get_forecast_error--mae--variant:
+  question: How closely did the daily returns of the iShares Core S&P 500 (IVV) and Vanguard S&P 500 (VOO) ETFs follow each other and the S&P 500 in 2025, measured by the Mean Absolute Error?
+  indicator: get_forecast_error
+  tool: econometrics
+  arguments:
+    tickers: IVV,VOO
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    include_benchmark: true
+    method: mae
+get_directional_accuracy_test--anatolyev-gerko--variant:
+  question: Did a 12-month momentum signal predict the direction of the monthly returns of the Invesco QQQ, iShares 20+ Year Treasury Bond (TLT), SPDR Gold Shares (GLD) and United States Oil Fund (USO)
+    ETFs from 2010 to 2025, according to the Anatolyev-Gerko Test?
+  indicator: get_directional_accuracy_test
+  tool: statistical_tests
+  arguments:
+    tickers: QQQ,TLT,GLD,USO
+    start_date: '2010-01-01'
+    end_date: '2025-12-31'
+    period: monthly
+    window: 12
+    method: anatolyev_gerko
+get_data_snooping_test--reality-check--variant:
+  question: Did the best of the nine Select Sector SPDR ETFs (technology, financials, energy, health care, consumer discretionary, consumer staples, industrials, utilities and materials) beat the S&P 500
+    ETF from 2016 to 2025 once the search for the best is taken into account, by the Reality Check?
+  indicator: get_data_snooping_test
+  tool: statistical_tests
+  arguments:
+    tickers: XLK,XLF,XLE,XLV,XLY,XLP,XLI,XLU,XLB
+    start_date: '2016-01-01'
+    end_date: '2025-12-31'
+    method: reality_check
+get_data_snooping_test--stepm--variant:
+  question: Did the best of the nine Select Sector SPDR ETFs (technology, financials, energy, health care, consumer discretionary, consumer staples, industrials, utilities and materials) beat the S&P 500
+    ETF from 2016 to 2025 once the search for the best is taken into account, by the Stepwise Multiple Testing Procedure?
+  indicator: get_data_snooping_test
+  tool: statistical_tests
+  arguments:
+    tickers: XLK,XLF,XLE,XLV,XLY,XLP,XLI,XLU,XLB
+    start_date: '2016-01-01'
+    end_date: '2025-12-31'
+    method: stepm

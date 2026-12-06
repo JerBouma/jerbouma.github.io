@@ -585,3 +585,287 @@ get_momentum:
     start_date: "2024-01-01"
     end_date: "2025-12-31"
     limit: -5
+get_beta--blume--variant:
+  question: How did the Blume adjusted beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: blume
+get_beta--vasicek--variant:
+  question: How did the Vasicek beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: vasicek
+get_beta--dimson--variant:
+  question: How did the Dimson beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: dimson
+get_beta--scholes-williams--variant:
+  question: How did the Scholes-Williams beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: scholes_williams
+get_beta--upside--variant:
+  question: How did the upside beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: upside
+get_beta--downside--variant:
+  question: How did the downside beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: downside
+get_beta--frazzini-pedersen--variant:
+  question: How did the Frazzini-Pedersen beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: frazzini_pedersen
+get_beta--fama--variant:
+  question: How did the Fama beta of Nvidia, Tesla and JPMorgan Chase against the S&P 500 change each year from 2021 to 2025?
+  indicator: get_beta
+  tool: performance
+  arguments:
+    tickers: NVDA,TSLA,JPM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: fama
+get_alpha--annualized--variant:
+  question: What was the annualized active premium of Costco, Walmart and Target over the S&P 500 from 2020 to 2025?
+  indicator: get_alpha
+  tool: performance
+  arguments:
+    tickers: COST,WMT,TGT
+    start_date: '2020-01-01'
+    end_date: '2025-12-31'
+    method: annualized
+get_alpha--jensen--variant:
+  question: What was the Jensen alpha of Costco, Walmart and Target against the S&P 500 in each year from 2020 to 2025?
+  indicator: get_alpha
+  tool: performance
+  arguments:
+    tickers: COST,WMT,TGT
+    start_date: '2020-01-01'
+    end_date: '2025-12-31'
+    method: jensen
+get_market_timing_model--henriksson-merton--variant:
+  question: Did ARK Innovation (ARKK) time the market in each year from 2021 to 2025, according to the Henriksson-Merton model?
+  indicator: get_market_timing_model
+  tool: performance
+  arguments:
+    tickers: ARKK
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: henriksson_merton
+get_sharpe_ratio--smart--variant:
+  question: What was the annualized smart Sharpe ratio of SPY, TLT, GLD and Bitcoin in each year from 2021 to 2025?
+  indicator: get_sharpe_ratio
+  tool: performance
+  arguments:
+    tickers: SPY,TLT,GLD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    annualize: true
+    benchmark_ticker: None
+    method: smart
+get_sharpe_ratio--lo--variant:
+  question: What was the Lo annualized Sharpe ratio of SPY, TLT, GLD and Bitcoin in each year from 2021 to 2025?
+  indicator: get_sharpe_ratio
+  tool: performance
+  arguments:
+    tickers: SPY,TLT,GLD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    annualize: true
+    benchmark_ticker: None
+    method: lo
+get_sharpe_ratio--adjusted--variant:
+  question: What was the annualized adjusted Sharpe ratio of SPY, TLT, GLD and Bitcoin in each year from 2021 to 2025?
+  indicator: get_sharpe_ratio
+  tool: performance
+  arguments:
+    tickers: SPY,TLT,GLD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    annualize: true
+    benchmark_ticker: None
+    method: adjusted
+get_sharpe_ratio--probabilistic--variant:
+  question: What was the annualized probabilistic Sharpe ratio (PSR) of SPY, TLT, GLD and Bitcoin in each year from 2021 to 2025?
+  indicator: get_sharpe_ratio
+  tool: performance
+  arguments:
+    tickers: SPY,TLT,GLD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    annualize: true
+    benchmark_ticker: None
+    method: probabilistic
+get_sharpe_ratio--deflated--variant:
+  question: What was the annualized deflated Sharpe ratio (DSR) of SPY, TLT, GLD and Bitcoin in each year from 2021 to 2025?
+  indicator: get_sharpe_ratio
+  tool: performance
+  arguments:
+    tickers: SPY,TLT,GLD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    annualize: true
+    benchmark_ticker: None
+    method: deflated
+get_sortino_ratio--smart--variant:
+  question: What was the smart Sortino ratio of Visa, Mastercard and American Express, measured on daily returns, in each year from 2021 to 2025?
+  indicator: get_sortino_ratio
+  tool: performance
+  arguments:
+    tickers: V,MA,AXP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: smart
+get_sortino_ratio--adjusted--variant:
+  question: What was the adjusted Sortino ratio of Visa, Mastercard and American Express, measured on daily returns, in each year from 2021 to 2025?
+  indicator: get_sortino_ratio
+  tool: performance
+  arguments:
+    tickers: V,MA,AXP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: adjusted
+get_sortino_ratio--probabilistic--variant:
+  question: What was the probabilistic Sortino ratio of Visa, Mastercard and American Express, measured on daily returns, in each year from 2021 to 2025?
+  indicator: get_sortino_ratio
+  tool: performance
+  arguments:
+    tickers: V,MA,AXP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: probabilistic
+get_sortino_ratio--probabilistic-adjusted--variant:
+  question: What was the probabilistic adjusted Sortino ratio of Visa, Mastercard and American Express, measured on daily returns, in each year from 2021 to 2025?
+  indicator: get_sortino_ratio
+  tool: performance
+  arguments:
+    tickers: V,MA,AXP
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: probabilistic_adjusted
+get_appraisal_ratio--modified--variant:
+  question: What was the appraisal ratio of Adobe, Salesforce and Oracle based on the modified Jensen alpha in each year from 2020 to 2025?
+  indicator: get_appraisal_ratio
+  tool: performance
+  arguments:
+    tickers: ADBE,CRM,ORCL
+    start_date: '2020-01-01'
+    end_date: '2025-12-31'
+    method: modified
+get_appraisal_ratio--alternative--variant:
+  question: What was the appraisal ratio of Adobe, Salesforce and Oracle based on the alternative Jensen alpha in each year from 2020 to 2025?
+  indicator: get_appraisal_ratio
+  tool: performance
+  arguments:
+    tickers: ADBE,CRM,ORCL
+    start_date: '2020-01-01'
+    end_date: '2025-12-31'
+    method: alternative
+get_momentum--six-minus-one--variant:
+  question: What was the six-minus-one momentum of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each of the last five months of 2025?
+  indicator: get_momentum
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    limit: -5
+    method: six_minus_one
+get_momentum--intermediate--variant:
+  question: What was the intermediate momentum of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each of the last five months of 2025?
+  indicator: get_momentum
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    limit: -5
+    method: intermediate
+get_momentum--short-term-reversal--variant:
+  question: What was the short-term reversal of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each of the last five months of 2025?
+  indicator: get_momentum
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    limit: -5
+    method: short_term_reversal
+get_momentum--medium-term-reversal--variant:
+  question: What was the medium-term reversal of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each of the last five months of 2025?
+  indicator: get_momentum
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    limit: -5
+    method: medium_term_reversal
+get_momentum--long-term-reversal--variant:
+  question: What was the long-term reversal of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each month in 2025?
+  indicator: get_momentum
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: '2019-01-01'
+    end_date: '2025-12-31'
+    method: long_term_reversal
+get_momentum--seasonal--variant:
+  question: What was the return seasonality of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each month in 2025?
+  indicator: get_momentum
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: '2019-01-01'
+    end_date: '2025-12-31'
+    method: seasonal
+get_momentum--off-season--variant:
+  question: What was the off-season return of Apple, Microsoft, Nvidia, Coca-Cola and ExxonMobil at the end of each month in 2025?
+  indicator: get_momentum
+  tool: performance
+  arguments:
+    tickers: AAPL,MSFT,NVDA,KO,XOM
+    start_date: '2019-01-01'
+    end_date: '2025-12-31'
+    method: off_season
+get_sharpe_ratio_difference_test--ledoit-wolf--variant:
+  question: Was Microsoft's Sharpe ratio significantly different from the S&P 500's in any year from 2021 to 2025, using the Ledoit-Wolf test?
+  indicator: get_sharpe_ratio_difference_test
+  tool: performance
+  arguments:
+    tickers: MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ledoit_wolf

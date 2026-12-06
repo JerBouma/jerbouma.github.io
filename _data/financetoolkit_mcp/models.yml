@@ -595,3 +595,201 @@ get_lintner_dividend_model:
     tickers: JNJ,PG,KO
     start_date: "2005-01-01"
     end_date: "2025-12-31"
+get_dupont_analysis--extended--variant:
+  question: What drove Alphabet's return on equity from 2021 to 2025, according to an extended DuPont analysis?
+  indicator: get_dupont_analysis
+  tool: quality_models
+  arguments:
+    tickers: GOOGL
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: extended
+get_economic_value_added--momentum--variant:
+  question: What was the economic value added momentum of Visa, Mastercard and Home Depot from 2022 to 2025?
+  indicator: get_economic_value_added
+  tool: models
+  arguments:
+    tickers: V,MA,HD
+    start_date: '2022-01-01'
+    end_date: '2025-12-31'
+    show_columns: Economic Value Added
+    method: momentum
+get_gordon_growth_model--total-payout--variant:
+  question: What is Coca-Cola worth per share in the total payout version of the Gordon growth model, based on its own dividend growth and cost of equity, from 2021 to 2025 and projected to 2030?
+  indicator: get_gordon_growth_model
+  tool: models
+  arguments:
+    tickers: KO
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: total_payout
+get_gordon_growth_model--walter--variant:
+  question: What is Coca-Cola worth per share in the Walter model, based on its own dividend growth and cost of equity, from 2021 to 2025 and projected to 2030?
+  indicator: get_gordon_growth_model
+  tool: models
+  arguments:
+    tickers: KO
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: walter
+get_altman_z_score--private--variant:
+  question: What was the Altman Z-Score for private firms of McDonald's, Netflix and Uber from 2021 to 2025?
+  indicator: get_altman_z_score
+  tool: distress_models
+  arguments:
+    tickers: MCD,NFLX,UBER
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: private
+    show_columns: Altman Z-Score
+get_altman_z_score--non-manufacturing--variant:
+  question: What was the Altman Z-Score for non-manufacturing companies of McDonald's, Netflix and Uber from 2021 to 2025?
+  indicator: get_altman_z_score
+  tool: distress_models
+  arguments:
+    tickers: MCD,NFLX,UBER
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: non-manufacturing
+    show_columns: Altman Z-Score
+get_altman_z_score--emerging--variant:
+  question: What was the Altman Emerging Market Score of McDonald's, Netflix and Uber from 2021 to 2025?
+  indicator: get_altman_z_score
+  tool: distress_models
+  arguments:
+    tickers: MCD,NFLX,UBER
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: emerging
+    show_columns: Altman Z-Score
+get_beneish_m_score--five--variant:
+  question: What was the five-variable Beneish M-Score of Netflix, Disney and Comcast from 2021 to 2025?
+  indicator: get_beneish_m_score
+  tool: quality_models
+  arguments:
+    tickers: NFLX,DIS,CMCSA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: Beneish M-Score
+    method: five
+get_merton_distance_to_default--iterative--variant:
+  question: What were Ford's asset value, asset volatility, distance to default and probability of default in each year from 2021 to 2025, using the iterative Merton model?
+  indicator: get_merton_distance_to_default
+  tool: distress_models
+  arguments:
+    tickers: F
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: iterative
+get_merton_distance_to_default--naive--variant:
+  question: What were Ford's asset value, asset volatility, distance to default and probability of default in each year from 2021 to 2025, using the naive Merton model?
+  indicator: get_merton_distance_to_default
+  tool: distress_models
+  arguments:
+    tickers: F
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: naive
+get_merton_distance_to_default--black-cox--variant:
+  question: What were Ford's asset value, asset volatility, distance to default and probability of default in each year from 2021 to 2025, using the Black-Cox model?
+  indicator: get_merton_distance_to_default
+  tool: distress_models
+  arguments:
+    tickers: F
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: black_cox
+get_merton_distance_to_default--creditgrades--variant:
+  question: What were Ford's asset value, asset volatility, distance to default and probability of default in each year from 2021 to 2025, using the CreditGrades model?
+  indicator: get_merton_distance_to_default
+  tool: distress_models
+  arguments:
+    tickers: F
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: creditgrades
+get_implied_cost_of_capital--gebhardt-lee-swaminathan--variant:
+  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025, using the Gebhardt-Lee-Swaminathan model?
+  indicator: get_implied_cost_of_capital
+  tool: cost_of_capital
+  arguments:
+    tickers: KO,PEP,MDLZ
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: gebhardt_lee_swaminathan
+get_implied_cost_of_capital--claus-thomas--variant:
+  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025, using the Claus-Thomas model?
+  indicator: get_implied_cost_of_capital
+  tool: cost_of_capital
+  arguments:
+    tickers: KO,PEP,MDLZ
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: claus_thomas
+get_implied_cost_of_capital--ohlson-juettner-nauroth--variant:
+  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025, using the Ohlson-Juettner-Nauroth model?
+  indicator: get_implied_cost_of_capital
+  tool: cost_of_capital
+  arguments:
+    tickers: KO,PEP,MDLZ
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ohlson_juettner_nauroth
+get_implied_cost_of_capital--gordon--variant:
+  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025, using the Gordon growth implied cost of capital model?
+  indicator: get_implied_cost_of_capital
+  tool: cost_of_capital
+  arguments:
+    tickers: KO,PEP,MDLZ
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: gordon
+get_implied_cost_of_capital--average--variant:
+  question: What cost of equity did the share prices of Coca-Cola, PepsiCo and Mondelez imply in each year from 2021 to 2025, using the average of the implied cost of capital models?
+  indicator: get_implied_cost_of_capital
+  tool: cost_of_capital
+  arguments:
+    tickers: KO,PEP,MDLZ
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: average
+get_accrual_quality--mcnichols--variant:
+  question: How closely did the accruals of Apple and Microsoft map into cash flows from 2020 to 2025 according to the McNichols accrual quality model, each year estimated on the eight years before it?
+  indicator: get_accrual_quality
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2010-01-01'
+    end_date: '2025-12-31'
+    show_columns: Accrual Quality
+    limit: -6
+    method: mcnichols
+get_earnings_attributes--leuz--variant:
+  question: What were the Leuz earnings management measures (smoothness, accruals correlation and accruals magnitude) of Apple and Microsoft from 2013 to 2025?
+  indicator: get_earnings_attributes
+  tool: quality_models
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2010-01-01'
+    end_date: '2025-12-31'
+    method: leuz
+get_unlevered_beta--harris-pringle--variant:
+  question: What was the unlevered (asset) beta of Ford, General Motors and Tesla from 2021 to 2025 using the Harris-Pringle formula?
+  indicator: get_unlevered_beta
+  tool: cost_of_capital
+  arguments:
+    tickers: F,GM,TSLA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: Unlevered Beta
+    method: harris_pringle
+get_unlevered_beta--miles-ezzell--variant:
+  question: What was the unlevered (asset) beta of Ford, General Motors and Tesla from 2021 to 2025 using the Miles-Ezzell formula?
+  indicator: get_unlevered_beta
+  tool: cost_of_capital
+  arguments:
+    tickers: F,GM,TSLA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: Unlevered Beta
+    method: miles_ezzell

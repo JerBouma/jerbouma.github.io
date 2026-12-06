@@ -1019,3 +1019,50 @@ get_geopolitical_risk_index:
   arguments:
     start_date: "2026-06-01"
     end_date: "2026-11-30"
+get_taylor_rule--balanced--variant:
+  question: How did the US policy rate compare with the rate the balanced approach Taylor rule prescribed each year from 2018 to 2025?
+  indicator: get_taylor_rule
+  tool: rates
+  arguments:
+    countries: United States
+    start_date: '2018-01-01'
+    end_date: '2025-12-31'
+    method: balanced
+get_taylor_rule--inertial--variant:
+  question: How did the US policy rate compare with the rate the inertial Taylor rule prescribed each year from 2018 to 2025?
+  indicator: get_taylor_rule
+  tool: rates
+  arguments:
+    countries: United States
+    start_date: '2018-01-01'
+    end_date: '2025-12-31'
+    method: inertial
+get_money_supply--velocity--variant:
+  question: What was the velocity of the M2 money supply of the Netherlands, Germany and the United States each year from 2010 to 2020?
+  indicator: get_money_supply
+  tool: macroeconomics
+  arguments:
+    countries: Netherlands,Germany,United States
+    measure: M2
+    start_date: '2010-01-01'
+    end_date: '2020-12-31'
+    method: velocity
+get_money_supply--excess-growth--variant:
+  question: How much did the M2 money supply of the Netherlands, Germany and the United States grow in excess of economic output each year from 2010 to 2020?
+  indicator: get_money_supply
+  tool: macroeconomics
+  arguments:
+    countries: Netherlands,Germany,United States
+    measure: M2
+    start_date: '2010-01-01'
+    end_date: '2020-12-31'
+    method: excess_growth
+get_natural_rate_of_interest--laubach-williams--variant:
+  question: What was the Laubach-Williams natural rate of interest in the United States each quarter from 2025 to mid-2026?
+  indicator: get_natural_rate_of_interest
+  tool: rates
+  arguments:
+    start_date: '2025-01-01'
+    end_date: '2026-06-30'
+    show_columns: Natural Rate
+    model: laubach_williams

@@ -1274,3 +1274,670 @@ get_fair_value_gaps:
     show_columns: Fair Value Gap,Gap Top,Gap Bottom,Order Block Low
     benchmark_ticker: None
     limit: -25
+get_chaikin_money_flow--twiggs--variant:
+  question: How did the Twiggs Money Flow of Ether and Solana compare in 2025?
+  indicator: get_chaikin_money_flow
+  tool: breadth
+  arguments:
+    tickers: ETHUSD,SOLUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: twiggs
+get_volume_index--positive--variant:
+  question: How did the Positive Volume Index of the SPDR S&P 500 and iShares Russell 2000 ETFs develop in 2025?
+  indicator: get_volume_index
+  tool: breadth
+  arguments:
+    tickers: SPY,IWM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    show_columns: SPY,IWM
+    method: positive
+get_force_index--cumulative--variant:
+  question: How did the Cumulative Force Index of the iShares 20+ Year Treasury Bond ETF (TLT) move in 2025?
+  indicator: get_force_index
+  tool: momentum
+  arguments:
+    tickers: TLT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: cumulative
+get_average_directional_index--rating--variant:
+  question: How strong was the trend of the dollar against the yen in 2025, measured by the Average Directional Movement Index Rating?
+  indicator: get_average_directional_index
+  tool: momentum
+  arguments:
+    tickers: USDJPY
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -301
+    method: rating
+get_stochastic_oscillator--rsi--variant:
+  question: How did the %K and %D lines of the Stochastic RSI of the pound against the dollar move in 2025?
+  indicator: get_stochastic_oscillator
+  tool: momentum
+  arguments:
+    tickers: GBPUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: GBPUSD
+    limit: -301
+    method: rsi
+get_moving_average_convergence_divergence--percentage--variant:
+  question: How did Microsoft's Percentage Price Oscillator, its signal line and histogram move in 2025, based on prices from October 2024?
+  indicator: get_moving_average_convergence_divergence
+  tool: momentum
+  arguments:
+    tickers: MSFT
+    start_date: '2024-10-01'
+    end_date: '2025-12-31'
+    show_columns: MSFT
+    limit: -250
+    method: percentage
+get_relative_strength_index--connors--variant:
+  question: Were Bitcoin and Ether overbought or oversold at any point in 2025, judging by their 14-day ConnorsRSI?
+  indicator: get_relative_strength_index
+  tool: momentum
+  arguments:
+    tickers: BTCUSD,ETHUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: connors
+get_relative_strength_index--laguerre--variant:
+  question: Were Bitcoin and Ether overbought or oversold at any point in 2025, judging by their 14-day Laguerre RSI?
+  indicator: get_relative_strength_index
+  tool: momentum
+  arguments:
+    tickers: BTCUSD,ETHUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: laguerre
+get_relative_strength_index--dynamic--variant:
+  question: Were Bitcoin and Ether overbought or oversold at any point in 2025, judging by their 14-day Dynamic Momentum Index?
+  indicator: get_relative_strength_index
+  tool: momentum
+  arguments:
+    tickers: BTCUSD,ETHUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: dynamic
+get_relative_strength_index--intraday--variant:
+  question: Were Bitcoin and Ether overbought or oversold at any point in 2025, judging by their 14-day Intraday Momentum Index?
+  indicator: get_relative_strength_index
+  tool: momentum
+  arguments:
+    tickers: BTCUSD,ETHUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: intraday
+get_relative_strength_index--momentum--variant:
+  question: Were Bitcoin and Ether overbought or oversold at any point in 2025, judging by their 14-day Relative Momentum Index?
+  indicator: get_relative_strength_index
+  tool: momentum
+  arguments:
+    tickers: BTCUSD,ETHUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: momentum
+get_awesome_oscillator--accelerator--variant:
+  question: How did the momentum of Solana shift in 2025, measured by the Accelerator Oscillator?
+  indicator: get_awesome_oscillator
+  tool: momentum
+  arguments:
+    tickers: SOLUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: accelerator
+get_rate_of_change--absolute--variant:
+  question: How did the Momentum indicator, the absolute price change over the look-back period, of gold and silver compare in 2025?
+  indicator: get_rate_of_change
+  tool: momentum
+  arguments:
+    tickers: GCUSD,SIUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -268
+    method: absolute
+get_true_strength_index--ergodic--variant:
+  question: How did the SMI Ergodic Indicator of Microsoft and its signal line move in 2025?
+  indicator: get_true_strength_index
+  tool: momentum
+  arguments:
+    tickers: MSFT
+    start_date: '2024-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: ergodic
+get_efficiency_ratio--polarized-fractal--variant:
+  question: How efficiently did the prices of Apple and Microsoft move in 2025, measured by the Polarized Fractal Efficiency?
+  indicator: get_efficiency_ratio
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: polarized_fractal
+get_moving_average--wilder--variant:
+  question: How did the 50-day Wilder's Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: wilder
+get_moving_average--super-smoother--variant:
+  question: How did the 50-day SuperSmoother of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: super_smoother
+get_moving_average--exponential--variant:
+  question: How did the 50-day Exponential Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: exponential
+get_moving_average--double-exponential--variant:
+  question: How did the 50-day Double Exponential Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: double_exponential
+get_moving_average--triple-exponential--variant:
+  question: How did the 50-day Triple Exponential Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: triple_exponential
+get_moving_average--zero-lag--variant:
+  question: How did the 50-day Zero Lag Exponential Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: zero_lag
+get_moving_average--triangular--variant:
+  question: How did the 50-day Triangular Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: triangular
+get_moving_average--weighted--variant:
+  question: How did the 50-day Weighted Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: weighted
+get_moving_average--hull--variant:
+  question: How did the 50-day Hull Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: hull
+get_moving_average--sine--variant:
+  question: How did the 50-day Sine Weighted Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: sine
+get_moving_average--fibonacci--variant:
+  question: How did the 50-day Fibonacci Weighted Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: fibonacci
+get_moving_average--pascal--variant:
+  question: How did the 50-day Pascal Weighted Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: pascal
+get_moving_average--kaufman-adaptive--variant:
+  question: How did the 50-day Kaufman Adaptive Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: kaufman_adaptive
+get_moving_average--t3--variant:
+  question: How did the 50-day Tillson T3 Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: t3
+get_moving_average--arnaud-legoux--variant:
+  question: How did the 50-day Arnaud Legoux Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: arnaud_legoux
+get_moving_average--volume-weighted--variant:
+  question: How did the 50-day Volume Weighted Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: volume_weighted
+get_moving_average--mcginley--variant:
+  question: How did the 50-day McGinley Dynamic of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: mcginley
+get_moving_average--variable-index-dynamic--variant:
+  question: How did the 50-day Variable Index Dynamic Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: variable_index_dynamic
+get_moving_average--fractal-adaptive--variant:
+  question: How did the 50-day Fractal Adaptive Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: fractal_adaptive
+get_moving_average--holt-winters--variant:
+  question: How did the 50-day Holt-Winters Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: holt_winters
+get_moving_average--elastic-volume-weighted--variant:
+  question: How did the 50-day Elastic Volume Weighted Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: elastic_volume_weighted
+get_moving_average--volume-adjusted--variant:
+  question: How did the 50-day Volume Adjusted Moving Average of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: volume_adjusted
+get_moving_average--hilbert-trendline--variant:
+  question: How did the 50-day Hilbert Transform Instantaneous Trendline of the S&P 500 move in 2025?
+  indicator: get_moving_average
+  tool: overlap
+  arguments:
+    tickers: ^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    window: 50
+    limit: -250
+    method: hilbert_trendline
+get_pivot_points--fibonacci--variant:
+  question: What were the daily Fibonacci Pivot Points, with the pivot point and the first two support and resistance levels, of the euro against the dollar in 2025?
+  indicator: get_pivot_points
+  tool: overlap
+  arguments:
+    tickers: EURUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: EURUSD
+    limit: -298
+    method: fibonacci
+get_pivot_points--camarilla--variant:
+  question: What were the daily Camarilla Pivot Points, with the pivot point and the first two support and resistance levels, of the euro against the dollar in 2025?
+  indicator: get_pivot_points
+  tool: overlap
+  arguments:
+    tickers: EURUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: EURUSD
+    limit: -298
+    method: camarilla
+get_pivot_points--woodie--variant:
+  question: What were the daily Woodie Pivot Points, with the pivot point and the first two support and resistance levels, of the euro against the dollar in 2025?
+  indicator: get_pivot_points
+  tool: overlap
+  arguments:
+    tickers: EURUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: EURUSD
+    limit: -298
+    method: woodie
+get_pivot_points--demark--variant:
+  question: What were the daily DeMark Pivot Points, with the pivot point and the first support and resistance level, over the last five trading days of 2025 for the euro against the dollar in 2025?
+  indicator: get_pivot_points
+  tool: overlap
+  arguments:
+    tickers: EURUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: EURUSD
+    limit: -5
+    method: demark
+get_price_transform--average--variant:
+  question: What was Nvidia's Average Price on each day of 2025?
+  indicator: get_price_transform
+  tool: overlap
+  arguments:
+    tickers: NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: average
+    limit: -250
+get_price_transform--median--variant:
+  question: What was Nvidia's Median Price on each day of 2025?
+  indicator: get_price_transform
+  tool: overlap
+  arguments:
+    tickers: NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: median
+    limit: -250
+get_price_transform--weighted-close--variant:
+  question: What was Nvidia's Weighted Close Price on each day of 2025?
+  indicator: get_price_transform
+  tool: overlap
+  arguments:
+    tickers: NVDA
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: weighted_close
+    limit: -250
+get_midpoint--high-low--variant:
+  question: What was the Midpoint Price of Amazon's 14-day high-low range in 2025?
+  indicator: get_midpoint
+  tool: overlap
+  arguments:
+    tickers: AMZN
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: high_low
+    limit: -250
+get_average_true_range--normalized--variant:
+  question: How did the 14-day Normalized Average True Range of crude oil and natural gas compare in 2025?
+  indicator: get_average_true_range
+  tool: volatility
+  arguments:
+    tickers: CLUSD,NGUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -269
+    method: normalized
+get_average_true_range--day-range--variant:
+  question: How did the 14-day Average Day Range of crude oil and natural gas compare in 2025?
+  indicator: get_average_true_range
+  tool: volatility
+  arguments:
+    tickers: CLUSD,NGUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -269
+    method: day_range
+get_keltner_channels--original--variant:
+  question: Where were the Original Keltner Channels of the DAX in 2025?
+  indicator: get_keltner_channels
+  tool: volatility
+  arguments:
+    tickers: ^GDAXI
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: ^GDAXI
+    limit: -258
+    method: original
+get_keltner_channels--aberration--variant:
+  question: Where were the Aberration Bands of the DAX in 2025?
+  indicator: get_keltner_channels
+  tool: volatility
+  arguments:
+    tickers: ^GDAXI
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: ^GDAXI
+    limit: -258
+    method: aberration
+get_bollinger_bands--price-bands--variant:
+  question: How did the dollar against the yen move within its Price Bands in 2025?
+  indicator: get_bollinger_bands
+  tool: volatility
+  arguments:
+    tickers: USDJPY
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: USDJPY
+    limit: -301
+    method: price_bands
+get_bollinger_bands--envelope--variant:
+  question: How did the dollar against the yen move within its Moving Average Envelope in 2025?
+  indicator: get_bollinger_bands
+  tool: volatility
+  arguments:
+    tickers: USDJPY
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: USDJPY
+    limit: -301
+    method: envelope
+get_supertrend--profit-maximizer--variant:
+  question: Where was Shopify's Profit Maximizer level and which way did its trend point in 2025, based on prices from the start of 2025?
+  indicator: get_supertrend
+  tool: volatility
+  arguments:
+    tickers: SHOP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    show_columns: SHOP
+    limit: -250
+    method: profit_maximizer
+get_supertrend--atr-trailing-stop--variant:
+  question: Where was Shopify's ATR Trailing Stop level and which way did its trend point in 2025, based on prices from the start of 2025?
+  indicator: get_supertrend
+  tool: volatility
+  arguments:
+    tickers: SHOP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    show_columns: SHOP
+    limit: -250
+    method: atr_trailing_stop
+get_chandelier_exit--safezone--variant:
+  question: Where were Tesla's SafeZone Stop levels for long and short positions in 2025?
+  indicator: get_chandelier_exit
+  tool: volatility
+  arguments:
+    tickers: TSLA
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: safezone
+get_hilbert_sine_wave--mesa--variant:
+  question: How did the MESA Sine Wave and lead sine of Apple move in 2025?
+  indicator: get_hilbert_sine_wave
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    show_columns: AAPL
+    limit: -250
+    method: mesa
+get_swiss_army_knife_filter--high-pass--variant:
+  question: What did the High-Pass Filter of Apple and Microsoft, from Ehlers' Swiss Army Knife Filter, show in 2025?
+  indicator: get_swiss_army_knife_filter
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: high_pass
+get_swiss_army_knife_filter--two-pole-high-pass--variant:
+  question: What did the Two-Pole High-Pass Filter of Apple and Microsoft, from Ehlers' Swiss Army Knife Filter, show in 2025?
+  indicator: get_swiss_army_knife_filter
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: two_pole_high_pass
+get_swiss_army_knife_filter--butterworth--variant:
+  question: What did the Butterworth Filter of Apple and Microsoft, from Ehlers' Swiss Army Knife Filter, show in 2025?
+  indicator: get_swiss_army_knife_filter
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: butterworth
+get_swiss_army_knife_filter--gaussian--variant:
+  question: What did the Gaussian Filter of Apple and Microsoft, from Ehlers' Swiss Army Knife Filter, show in 2025?
+  indicator: get_swiss_army_knife_filter
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: gaussian
+get_swiss_army_knife_filter--decycler--variant:
+  question: What did the Decycler of Apple and Microsoft, from Ehlers' Swiss Army Knife Filter, show in 2025?
+  indicator: get_swiss_army_knife_filter
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: decycler
+get_swiss_army_knife_filter--roofing--variant:
+  question: What did the Roofing Filter of Apple and Microsoft, from Ehlers' Swiss Army Knife Filter, show in 2025?
+  indicator: get_swiss_army_knife_filter
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -250
+    method: roofing
+get_reflex_oscillator--trendflex--variant:
+  question: What was Ehlers' Trendflex oscillator for Apple, Microsoft and the S&P 500 ETF over the last five trading days of 2025, with data from 2021?
+  indicator: get_reflex_oscillator
+  tool: momentum
+  arguments:
+    tickers: AAPL,MSFT
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -5
+    method: trendflex

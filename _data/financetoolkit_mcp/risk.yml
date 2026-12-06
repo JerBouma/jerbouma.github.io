@@ -672,3 +672,515 @@ get_price_delay:
     tickers: AAPL,SNAP,ETSY
     start_date: "2020-01-01"
     end_date: "2025-12-31"
+get_value_at_risk--gaussian--variant:
+  question: What was the daily 95% Gaussian Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: gaussian
+get_value_at_risk--cornish-fisher--variant:
+  question: What was the daily 95% Cornish-Fisher Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: cornish-fisher
+get_value_at_risk--studentt--variant:
+  question: What was the daily 95% Student-T Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: studentt
+get_value_at_risk--evt--variant:
+  question: What was the daily 95% extreme value theory (EVT) Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: evt
+get_value_at_risk--kernel--variant:
+  question: What was the daily 95% kernel Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: kernel
+get_value_at_risk--garch--variant:
+  question: What was the daily 95% GARCH Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: garch
+get_value_at_risk--filtered-historic--variant:
+  question: What was the daily 95% filtered historical Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: filtered_historic
+get_value_at_risk--expectile--variant:
+  question: What was the daily 95% expectile Value at Risk of Bitcoin, Ether and the S&P 500 in each year from 2021 to 2025?
+  indicator: get_value_at_risk
+  tool: risk
+  arguments:
+    tickers: BTCUSD,ETHUSD,^GSPC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    within_period: true
+    method: expectile
+get_conditional_value_at_risk--gaussian--variant:
+  question: What was the daily 95% Gaussian conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: gaussian
+get_conditional_value_at_risk--cornish-fisher--variant:
+  question: What was the daily 95% Cornish-Fisher conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: cornish-fisher
+get_conditional_value_at_risk--studentt--variant:
+  question: What was the daily 95% Student-T conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: studentt
+get_conditional_value_at_risk--laplace--variant:
+  question: What was the daily 95% Laplace conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: laplace
+get_conditional_value_at_risk--logistic--variant:
+  question: What was the daily 95% logistic conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: logistic
+get_conditional_value_at_risk--evt--variant:
+  question: What was the daily 95% extreme value theory (EVT) conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: evt
+get_conditional_value_at_risk--kernel--variant:
+  question: What was the daily 95% kernel conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: kernel
+get_conditional_value_at_risk--garch--variant:
+  question: What was the daily 95% GARCH conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: garch
+get_conditional_value_at_risk--filtered-historic--variant:
+  question: What was the daily 95% filtered historical conditional Value at Risk (expected shortfall) of ExxonMobil, Chevron, ConocoPhillips and the S&P 500 over 2025?
+  indicator: get_conditional_value_at_risk
+  tool: risk
+  arguments:
+    tickers: XOM,CVX,COP
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    method: filtered_historic
+get_hill_estimator--pickands--variant:
+  question: How heavy was the loss tail of the returns of Bitcoin, the S&P 500 and gold from 2021 to 2025, according to the Pickands estimator on the 60 largest losses?
+  indicator: get_hill_estimator
+  tool: risk
+  arguments:
+    tickers: BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    k: 60
+    method: pickands
+get_hill_estimator--moment--variant:
+  question: How heavy was the loss tail of the returns of Bitcoin, the S&P 500 and gold from 2021 to 2025, according to the Moment estimator on the 60 largest losses?
+  indicator: get_hill_estimator
+  tool: risk
+  arguments:
+    tickers: BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    k: 60
+    method: moment
+get_volatility--parkinson--variant:
+  question: What was the annualized Parkinson volatility of the euro against the dollar, Bitcoin, the S&P 500 and gold in each year from 2021 to 2025?
+  indicator: get_volatility
+  tool: volatility_models
+  arguments:
+    tickers: EURUSD,BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    method: parkinson
+get_volatility--garman-klass--variant:
+  question: What was the annualized Garman-Klass volatility of the euro against the dollar, Bitcoin, the S&P 500 and gold in each year from 2021 to 2025?
+  indicator: get_volatility
+  tool: volatility_models
+  arguments:
+    tickers: EURUSD,BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    method: garman_klass
+get_volatility--rogers-satchell--variant:
+  question: What was the annualized Rogers-Satchell volatility of the euro against the dollar, Bitcoin, the S&P 500 and gold in each year from 2021 to 2025?
+  indicator: get_volatility
+  tool: volatility_models
+  arguments:
+    tickers: EURUSD,BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    method: rogers_satchell
+get_volatility--yang-zhang--variant:
+  question: What was the annualized Yang-Zhang volatility of the euro against the dollar, Bitcoin, the S&P 500 and gold in each year from 2021 to 2025?
+  indicator: get_volatility
+  tool: volatility_models
+  arguments:
+    tickers: EURUSD,BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    method: yang_zhang
+get_volatility--garman-klass-yang-zhang--variant:
+  question: What was the annualized Garman-Klass Yang-Zhang volatility of the euro against the dollar, Bitcoin, the S&P 500 and gold in each year from 2021 to 2025?
+  indicator: get_volatility
+  tool: volatility_models
+  arguments:
+    tickers: EURUSD,BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    method: garman_klass_yang_zhang
+get_volatility--compounded--variant:
+  question: What was the annualized compounded volatility of the euro against the dollar, Bitcoin, the S&P 500 and gold in each year from 2021 to 2025?
+  indicator: get_volatility
+  tool: volatility_models
+  arguments:
+    tickers: EURUSD,BTCUSD,^GSPC,GCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    period: yearly
+    method: compounded
+get_garch--gjr--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Glosten-Jagannathan-Runkle GARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: gjr
+get_garch--igarch--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Integrated GARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: igarch
+get_garch--aparch--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Asymmetric Power ARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: aparch
+get_garch--tgarch--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Threshold GARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: tgarch
+get_garch--ngarch--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Nonlinear GARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: ngarch
+get_garch--nagarch--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Nonlinear Asymmetric GARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: nagarch
+get_garch--component--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Component GARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: component
+get_garch--figarch--variant:
+  question: What was the conditional variance of Bitcoin and the S&P 500 in 2025 from a Fractionally Integrated GARCH model, fitted on their returns from 2021 to 2025?
+  indicator: get_garch
+  tool: volatility_models
+  arguments:
+    tickers: BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    limit: -365
+    method: figarch
+get_hurst_exponent--rescaled-range--variant:
+  question: Did the euro against the dollar, gold, Bitcoin and the S&P 500 trend or mean-revert from 2021 to 2025, judging by their Hurst exponent from rescaled range analysis?
+  indicator: get_hurst_exponent
+  tool: risk
+  arguments:
+    tickers: EURUSD,GCUSD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: rescaled_range
+get_hurst_exponent--detrended-fluctuation--variant:
+  question: Did the euro against the dollar, gold, Bitcoin and the S&P 500 trend or mean-revert from 2021 to 2025, judging by their Hurst exponent from detrended fluctuation analysis?
+  indicator: get_hurst_exponent
+  tool: risk
+  arguments:
+    tickers: EURUSD,GCUSD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: detrended_fluctuation
+get_fractal_dimension--katz--variant:
+  question: How rough were the price paths of the euro against the dollar, gold, Bitcoin and the S&P 500 from 2021 to 2025, measured by their Katz fractal dimension?
+  indicator: get_fractal_dimension
+  tool: risk
+  arguments:
+    tickers: EURUSD,GCUSD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: katz
+get_fractal_dimension--petrosian--variant:
+  question: How rough were the price paths of the euro against the dollar, gold, Bitcoin and the S&P 500 from 2021 to 2025, measured by their Petrosian fractal dimension?
+  indicator: get_fractal_dimension
+  tool: risk
+  arguments:
+    tickers: EURUSD,GCUSD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: petrosian
+get_lyapunov_exponent--eckmann--variant:
+  question: How quickly did nearby paths of the daily returns of the euro against the dollar, gold, Bitcoin and the S&P 500 drift apart from 2021 to 2025, measured by the Eckmann Lyapunov exponent?
+  indicator: get_lyapunov_exponent
+  tool: risk
+  arguments:
+    tickers: EURUSD,GCUSD,BTCUSD
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: eckmann
+get_price_impact--amihud--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the Amihud lambda?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: amihud
+get_price_impact--hasbrouck--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the Hasbrouck lambda?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: hasbrouck
+get_price_impact--roll--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the Roll impact measure?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: roll
+get_price_impact--pastor-stambaugh--variant:
+  question: How much did trading move the prices of Snap, Etsy and Lyft in each month of the first half of 2025, measured by the Pastor-Stambaugh liquidity measure?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: pastor_stambaugh
+get_price_impact--amivest--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the Amivest liquidity ratio?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: amivest
+get_price_impact--return-to-turnover--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the return-to-turnover ratio?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: return_to_turnover
+get_price_impact--invariance--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the invariance illiquidity measure?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: invariance
+get_price_impact--martin--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the Martin liquidity index?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: martin
+get_price_impact--hui-heubel--variant:
+  question: How much did trading move the prices of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025, measured by the Hui-Heubel liquidity ratio?
+  indicator: get_price_impact
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: hui_heubel
+get_bid_ask_spread--corwin-schultz--variant:
+  question: What was the Corwin-Schultz bid-ask spread of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025?
+  indicator: get_bid_ask_spread
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: corwin_schultz
+get_bid_ask_spread--abdi-ranaldo--variant:
+  question: What was the Abdi-Ranaldo bid-ask spread of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025?
+  indicator: get_bid_ask_spread
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: abdi_ranaldo
+get_bid_ask_spread--fong-holden-trzcinka--variant:
+  question: What was the Fong-Holden-Trzcinka bid-ask spread of Snap, Etsy, Lyft and the S&P 500 in each month of the first half of 2025?
+  indicator: get_bid_ask_spread
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    period: monthly
+    method: fong_holden_trzcinka
+get_zero_trading_days--zero-volume--variant:
+  question: On what share of trading days did Snap, Etsy and Lyft have zero trading volume in each month of the first half of 2025?
+  indicator: get_zero_trading_days
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    method: zero_volume
+get_zero_trading_days--liu--variant:
+  question: What was the Liu liquidity measure of Snap, Etsy and Lyft in each month of the first half of 2025?
+  indicator: get_zero_trading_days
+  tool: market_liquidity
+  arguments:
+    tickers: SNAP,ETSY,LYFT
+    start_date: '2025-01-01'
+    end_date: '2025-06-30'
+    method: liu
