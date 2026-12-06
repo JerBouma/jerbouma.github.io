@@ -77,8 +77,6 @@ A language model is good at understanding your question, choosing what to look a
 <tr><th scope="row">Same question, two chats</th><td data-label="Raw data servers">Often two different numbers</td><td data-label="Finance Toolkit MCP">The same number, in any assistant</td></tr>
 <tr><th scope="row">Definitions</th><td data-label="Raw data servers">Implicit, chosen by the model</td><td data-label="Finance Toolkit MCP"><a href="/projects/financetoolkit/docs">Documented</a> for every metric</td></tr>
 <tr><th scope="row">Fiscal years and currencies</th><td data-label="Raw data servers">Left to the model</td><td data-label="Finance Toolkit MCP">Lined up per company, with every conversion stated</td></tr>
-<tr><th scope="row">Banks and insurers</th><td data-label="Raw data servers">Judged on the same ratios as any other company</td><td data-label="Finance Toolkit MCP">Kept away from interest coverage, EBITDA ratios and the Altman Z-Score</td></tr>
-<tr><th scope="row">Where the numbers come from</th><td data-label="Raw data servers">Rarely stated</td><td data-label="Finance Toolkit MCP">Named in every answer</td></tr>
 <tr><th scope="row">Macroeconomic data</th><td data-label="Raw data servers">Rarely included</td><td data-label="Finance Toolkit MCP">100+ indicators for 60+ countries from central banks, statistics offices, the OECD, the IMF and FRED</td></tr>
 </tbody>
 </table>
