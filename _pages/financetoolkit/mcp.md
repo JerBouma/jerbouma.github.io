@@ -66,32 +66,38 @@ There is a growing number of MCP servers for financial data, from the official F
 
 ### The Model Reasons, the Code Calculates
 
-A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. The Finance Toolkit MCP takes those steps away from the model. Here is one question, answered through a server that only hands over raw data and through this one:
+A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. Without any server, it searches the web and takes whichever numbers it finds, with whatever definition that page used. The Finance Toolkit MCP takes the calculating away from the model:
 
 <div class="mcp-flow">
-  <p class="mcp-flow__q"><i class="fas fa-comments" aria-hidden="true"></i> Rank these ten banks by return on equity in every year since 2018</p>
   <div class="mcp-flow__lanes">
-  <div class="mcp-flow__lane mcp-flow__lane--raw">
-    <div class="mcp-flow__head"><strong>Raw data server</strong><span>The model does the maths</span></div>
+  <div class="mcp-flow__lane mcp-flow__lane--none">
+    <div class="mcp-flow__head"><strong>No server</strong></div>
     <ol>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads the question</span></li>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i>Server</span><span class="mcp-flow__text">Sends ten sets of financial statements</span></li>
-    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Chooses a definition of return on equity<small>Another chat may choose another one</small></span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
-    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Lines up fiscal years and converts currencies<small>Companies close their books in different months and report in different currencies</small></span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
-    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Works out dozens of ratios and sorts them<small>One slip changes the ranking</small></span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Searches the web for numbers</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
     <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
     </ol>
-    <p class="mcp-flow__sum"><b>3 steps</b> where a wrong number can slip in, with nothing to check it against</p>
+    <p class="mcp-flow__sum">Numbers from whichever page it finds, with unknown definitions</p>
+  </div>
+  <div class="mcp-flow__lane mcp-flow__lane--raw">
+    <div class="mcp-flow__head"><strong>Raw data server</strong></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i>Server</span><span class="mcp-flow__text">Sends raw data</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum">One slip or a different definition, and the answer changes</p>
   </div>
   <div class="mcp-flow__lane mcp-flow__lane--ft">
-    <div class="mcp-flow__head"><strong>Finance Toolkit MCP</strong><span>The code does the maths</span></div>
+    <div class="mcp-flow__head"><strong>Finance Toolkit MCP</strong></div>
     <ol>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads the question</span></li>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Picks the calculation: return on equity, ranked per year</span></li>
-    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Fetches the statements, lines up fiscal years, converts currencies, calculates and ranks<small>One documented formula, the same result in every chat</small></span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Does the calculations</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
     <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
     </ol>
-    <p class="mcp-flow__sum"><b>Every number</b> comes from open-source code you can look up in the <a href="/projects/financetoolkit/docs">documentation</a></p>
+    <p class="mcp-flow__sum">The same, <a href="/projects/financetoolkit/docs">documented</a> calculation every time</p>
   </div>
   </div>
 </div>
