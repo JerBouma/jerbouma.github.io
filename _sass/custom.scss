@@ -6307,6 +6307,46 @@ body.ft-overview .page__content {
   &:hover { filter: brightness(1.08); transform: translateY(-1px); }
   :root[data-theme="dark"] &, :root:not([data-theme="light"]) & { color: #0b1220 !important; }
 }
+// The four big assistants, each in its own colour with its logo on a white plate
+.page__content .mcp-main__card--claude { --brand: #d97757; }
+.page__content .mcp-main__card--chatgpt { --brand: #10a37f; }
+.page__content .mcp-main__card--gemini { --brand: #3186ff; }
+.page__content .mcp-main__card--grok { --brand: #111111; }
+.page__content .mcp-main__card[class*="--"] {
+  border-top: 3px solid var(--brand);
+  .mcp-main__icon { background: #fff; border: 1px solid var(--card-border); }
+  .mcp-main__icon img { width: 26px; height: 26px; }
+  ol.mcp-main__steps li::before { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
+  a.mcp-main__btn { background: var(--brand); color: #fff !important; }
+  a.mcp-main__alt:hover { color: var(--brand) !important; }
+}
+// Grok is black on white: in dark mode its accents turn white
+:root[data-theme="dark"] .page__content .mcp-main__card--grok { --brand: #f5f5f5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page__content .mcp-main__card--grok { --brand: #f5f5f5; }
+}
+:root[data-theme="dark"] .page__content .mcp-main__card--grok a.mcp-main__btn { color: #0b1220 !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page__content .mcp-main__card--grok a.mcp-main__btn { color: #0b1220 !important; }
+}
+.page__content p.mcp-other {
+  margin: 0 0 1.2em !important;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+// a brand logo in a guide's title, where the others have a Font Awesome icon
+.ft-details > summary img.ft-details__logo {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  border-radius: 3px;
+}
+:root[data-theme="dark"] .ft-details > summary img.ft-details__logo--mono { filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ft-details > summary img.ft-details__logo--mono { filter: invert(1); }
+}
+.ft-details a.mcp-client__btn { margin: 0.4em 0 0.8em; }
+
 .page__content a.mcp-main__alt {
   align-self: center;
   color: var(--text-muted) !important;
@@ -7917,3 +7957,6 @@ body.article-document {
   color: var(--accent-color) !important;
   border-color: rgba(56, 189, 248, 0.25) !important;
 }
+
+// the local setup command, on its own line under the Local Clients intro
+.page__content button.mcp-copy--wide { margin: 0 0 1em; }
