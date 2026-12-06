@@ -1,0 +1,1 @@
+{"charts":{"contango":{"title":"Gold Futures","type":"line","x":["2026-11-23","2026-11-24","2026-11-25","2026-11-27"],"series":[{"name":"Front contract","data":[3651.4,3561.9,3535.8,3639.6]},{"name":"Twelfth contract","data":[3825.5,3731.7,3702.5,3812.5]}],"format":"price","subtitle":"Contango when the far contract trades above the front one"}}}

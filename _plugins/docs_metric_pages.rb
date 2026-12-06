@@ -1452,8 +1452,24 @@ module DocsMetricPages
       code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
       unless code.strip.empty?
         python = "Install with `pip install financetoolkit -U`, then:\n{: .docs-example__install}\n\n#{code.strip}\n"
-        out << example_card(example_label(code), [["Python", "fab fa-python", python]])
-        out << "Which returns:\n{: .docs-example__returns}\n\n" << result.strip << "\n\n" unless result.strip.empty?
+        # the same question for ChatGPT or Claude (_data/financetoolkit_mcp/concepts.yml)
+        mcp = mcp_question(site, "concepts", id)
+        out << example_card(example_label(code), [["Python", "fab fa-python", python],
+                                                  ["Ask ChatGPT or Claude", "fas fa-comments", mcp.empty? ? mcp_pointer(c["title"]) : mcp]])
+        unless result.strip.empty?
+          out << "Which returns:\n{: .docs-example__returns}\n\n"
+          # the chart (_data/financetoolkit_docs_charts/concepts.yml), with the table behind
+          # its Table button, as on the metric pages
+          own = "/assets/data/financetoolkit-docs-charts/concepts/#{id}.json"
+          if File.exist?(File.join(site.source, own))
+            out << %(<div class="ft-chart-box docs-result">\n<div class="ft-chart-actions" role="group" aria-label="This result">)
+            out << %(<button type="button" class="ft-chart-action" data-panel="table" aria-expanded="false" title="Every row of the result as a table"><i class="fas fa-table" aria-hidden="true"></i><span>Table</span></button></div>\n)
+            out << %(<div class="ft-chart" data-chart="#{id}" data-src="#{own}?v=#{site.time.to_i}" role="figure" aria-label="#{CGI.escapeHTML(c['title'].to_s)}"><div class="ft-chart__loading" aria-hidden="true"></div></div>\n)
+            out << %(<div class="ft-chart-panel docs-result__table" data-panel="table" hidden markdown="1">\n\n#{result.strip}\n\n</div>\n</div>\n\n)
+          else
+            out << result.strip << "\n\n"
+          end
+        end
       end
       out << references_section(c["references"].to_s)
       metrics, related = [], []
@@ -1472,6 +1488,9 @@ module DocsMetricPages
         heading = metrics.empty? ? "Related Concepts" : related.empty? ? "Related Metrics" : "Related Concepts and Metrics"
         out << "## #{heading}\n\n" << %(<div class="ft-module-switcher docs-related">\n  #{pills.join("\n  ")}\n</div>\n\n)
       end
+      version = site.time.to_i
+      out << %(<script src="/assets/js/docs-tabs.js?v=#{version}" defer></script>\n) if out.include?("docs-tabs")
+      out << %(<script src="/assets/js/ft-charts.js?v=#{version}" defer></script>\n) if out.include?('class="ft-chart"')
       page = Page.new(site, site.source, url.delete_prefix("/").sub(%r{/[^/]+\z}, ""), "#{url.split('/').last}.md")
       page.content = out
       seo = ["#{c['title']}: Definition and Interpretation", "#{c['title']}: Definition", c["title"]].find { |s| s.length <= 60 }

@@ -1,0 +1,1 @@
+{"charts":{"backwardation":{"title":"Crude Oil Futures","type":"line","x":["2026-11-23","2026-11-24","2026-11-25","2026-11-27"],"series":[{"name":"Front contract","data":[80.17,82.05,83.68,83.08]},{"name":"Twelfth contract","data":[70.47,71.71,72.06,72.08]}],"format":"price","subtitle":"Backwardation when the front contract trades above the far one"}}}

@@ -1,0 +1,143 @@
+# The question under "Ask ChatGPT or Claude" on each concept page, keyed by the
+# concept's id in _data/financetoolkit_concepts.yml. indicator is the function the
+# concept's example calls.
+backwardation:
+  question: What were the front and twelfth crude oil futures prices, the slope of the curve and the roll yield from 23 to 27 November 2026, and was the curve in backwardation?
+  indicator: get_commodity_term_structure
+  tool: macroeconomics
+  arguments: {commodity: Crude Oil, start_date: "2026-11-23", end_date: "2026-11-27", show_columns: "Front,Far,Slope,Roll Yield,Structure"}
+contango:
+  question: What were the front and twelfth gold futures prices, the slope of the curve and the roll yield from 23 to 27 November 2026, and was the curve in contango?
+  indicator: get_commodity_term_structure
+  tool: macroeconomics
+  arguments: {commodity: Gold, start_date: "2026-11-23", end_date: "2026-11-27", show_columns: "Front,Far,Slope,Roll Yield,Structure"}
+cost_of_carry:
+  question: What roll yield did holding gold and crude oil futures give from 23 to 27 November 2026?
+  indicator: get_commodity_term_structure
+  tool: macroeconomics
+  arguments: {commodity: "Gold,Crude Oil", start_date: "2026-11-23", end_date: "2026-11-27", show_columns: Roll Yield}
+arbitrage:
+  question: What were the spot and forward exchange rates of the euro, the yen and the Swiss franc against the dollar, from one month to ten years, on 20 November 2026?
+  indicator: get_fx_forward_rates
+  tool: fixed_income
+  arguments: {countries: "Euro Area,Japan,Switzerland", start_date: "2026-11-01", end_date: "2026-11-20"}
+risk_neutral_pricing:
+  question: What is the binomial tree of a Coca-Cola call option struck at the money at the end of 2025, with five time steps to the end of 2026?
+  indicator: get_binomial_model
+  tool: options
+  arguments: {tickers: KO, start_date: "2025-01-01", end_date: "2025-12-31", strike_price_range: 0, strike_step_size: 1, time_steps: 5}
+the_greeks:
+  question: What were the delta, dual delta, vega, theta and rho of Apple call options expiring on 29 January 2026, at the end of 2025, for strikes within 10% of the share price?
+  indicator: [get_delta, get_dual_delta, get_vega, get_theta, get_rho]
+  tool: options
+  arguments: {tickers: AAPL, start_date: "2025-01-01", end_date: "2025-12-31", strike_price_range: 0.1, strike_step_size: 10, show_columns: "2026-01-29"}
+moneyness:
+  question: What was the delta of Apple call options expiring on 30 January 2026, at the end of 2025, for strikes from deep in the money to out of the money?
+  indicator: get_delta
+  tool: options
+  arguments: {tickers: AAPL, start_date: "2025-01-01", end_date: "2025-12-31", strike_price_range: 0.1, strike_step_size: 10, expiration_time_range: 31, show_columns: "2026-01-30"}
+term_structure_of_interest_rates:
+  question: What was the US Treasury yield curve at 1, 2, 5, 10, 20 and 30 years at the end of each month from May to October 2026?
+  indicator: get_federal_reserve_yield_curve
+  tool: rates
+  arguments: {period: monthly, maturity_years: "1,2,5,10,20,30", start_date: "2026-05-01", end_date: "2026-10-31"}
+compounding:
+  question: What were the discount yield and the bond-equivalent yield of the US Treasury bills on 5 November 2026, by maturity?
+  indicator: get_bond_equivalent_yield
+  tool: fixed_income
+  arguments: {date: "2026-11-05", start_date: "2026-11-01", end_date: "2026-11-05"}
+time_value_of_money:
+  question: How did the monthly payment and total interest of a 30-year mortgage change with the mortgage rate from 2021 to November 2026?
+  indicator: get_loan_payment
+  tool: fixed_income
+  arguments: {start_date: "2021-01-01", end_date: "2026-11-06"}
+real_and_nominal_interest_rates:
+  question: What was the real policy rate, the policy rate less inflation, of the United States, the euro area and Japan in each month of 2026 up to September?
+  indicator: get_real_interest_rate
+  tool: macroeconomics
+  arguments: {countries: "United States,Euro Area,Japan", rate_type: policy, start_date: "2026-01-01", end_date: "2026-09-30"}
+risk_free_rate:
+  question: What were the 13-week, 5-year, 10-year and 30-year US Treasury yields at the end of each year from 2021 to 2025?
+  indicator: get_treasury_data
+  tool: market_data
+  arguments: {period: yearly, start_date: "2021-01-01", end_date: "2025-12-31", show_columns: Close}
+credit_spread:
+  question: What was the spread of high-quality US corporate bonds over Treasuries at 2, 5, 10 and 30 years in each month from March to August 2026?
+  indicator: get_hqm_corporate_bond_spread
+  tool: rates
+  arguments: {start_date: "2026-03-01", end_date: "2026-08-31"}
+risk_premium:
+  question: What was the implied equity risk premium of the S&P 500 and the 10-year Treasury rate in each year from 2018 to 2025?
+  indicator: get_implied_equity_risk_premium
+  tool: macroeconomics
+  arguments: {period: yearly, start_date: "2018-01-01", end_date: "2025-12-31", show_columns: "Treasury Bond Rate,Implied Equity Risk Premium"}
+leverage:
+  question: What was the debt to equity ratio of Apple, Microsoft and Coca-Cola in each year from 2020 to 2025?
+  indicator: get_debt_to_equity_ratio
+  tool: solvency
+  arguments: {tickers: "AAPL,MSFT,KO", start_date: "2020-01-01", end_date: "2025-12-31"}
+diversification:
+  question: How diversified is a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil, by its Herfindahl-Hirschman index, effective number of assets and diversification ratio, based on 2021 to 2025?
+  indicator: get_diversification_metrics
+  tool: portfolio
+  arguments: {tickers: "AAPL,MSFT,JNJ,XOM", start_date: "2021-01-01", end_date: "2025-12-31", weights: {AAPL: 0.4, MSFT: 0.3, JNJ: 0.2, XOM: 0.1}}
+fat_tails:
+  question: How fat were the tails of the daily returns of SPY, TLT and Bitcoin in each year from 2021 to 2025, measured by their excess kurtosis?
+  indicator: get_kurtosis
+  tool: risk
+  arguments: {tickers: "SPY,TLT,BTCUSD", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: yearly, within_period: true, fisher: true}
+volatility_clustering:
+  question: What GARCH(1,1) parameters fit the daily returns of SPY, TLT and Bitcoin from 2021 to 2025, and how persistent are their volatility shocks?
+  indicator: get_garch_parameters
+  tool: volatility_models
+  arguments: {tickers: "SPY,TLT,BTCUSD", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None}
+mean_reversion:
+  question: What was the Hurst exponent of the VIX and the S&P 500 from 2021 to 2025, and which of the two mean-reverts?
+  indicator: get_hurst_exponent
+  tool: risk
+  arguments: {tickers: "^VIX,^GSPC", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None}
+random_walk:
+  question: Did the daily prices of SPY, the euro against the dollar and Bitcoin follow a random walk from 2021 to 2025, by the variance ratio test over five days?
+  indicator: get_variance_ratio_test
+  tool: statistical_tests
+  arguments: {tickers: "SPY,EURUSD,BTCUSD", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None, q: 5}
+market_efficiency:
+  question: Were the daily returns of the S&P 500, Bitcoin and TLT random from 2021 to 2025, by a runs test on rises and falls?
+  indicator: get_runs_test
+  tool: statistical_tests
+  arguments: {tickers: "^GSPC,BTCUSD,TLT", start_date: "2021-01-01", end_date: "2025-12-31", cutoff: zero}
+stationarity:
+  question: Were the S&P 500 and the VIX stationary from 2021 to 2025, by the augmented Dickey-Fuller test?
+  indicator: get_unit_root_test
+  tool: statistical_tests
+  arguments: {tickers: "^GSPC,^VIX", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None}
+heteroskedasticity:
+  question: Did the residual variance of a regression of Apple's daily returns on SPY's stay the same from 2021 to 2025, by the White test?
+  indicator: get_heteroskedasticity_test
+  tool: statistical_tests
+  arguments: {tickers: "AAPL,SPY", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None, method: white}
+annualization:
+  question: What was the annualized Sharpe ratio of SPY, TLT and Bitcoin in each year from 2021 to 2025?
+  indicator: get_sharpe_ratio
+  tool: performance
+  arguments: {tickers: "SPY,TLT,BTCUSD", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None, period: yearly, annualize: true}
+benchmark:
+  question: What was the information ratio of Apple, Microsoft and Nvidia against the Nasdaq-100 (QQQ) in each year from 2021 to 2025?
+  indicator: get_information_ratio
+  tool: performance
+  arguments: {tickers: "AAPL,MSFT,NVDA", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: QQQ, period: yearly}
+factor_models:
+  question: What were the Fama-French five-factor loadings of the iShares Russell 2000 ETF (IWM) in each year from 2021 to 2025?
+  indicator: get_fama_and_french_model
+  tool: performance
+  arguments: {tickers: IWM, start_date: "2021-01-01", end_date: "2025-12-31", period: yearly}
+overbought_and_oversold:
+  question: What was the 14-day RSI of Apple and Microsoft over the last eight trading days of 2025, and was either overbought or oversold?
+  indicator: get_relative_strength_index
+  tool: momentum
+  arguments: {tickers: "AAPL,MSFT", start_date: "2021-01-01", end_date: "2025-12-31", benchmark_ticker: None, limit: -8}
+survivorship_bias:
+  question: Which stocks were delisted most recently, with their exchange, IPO date and delisting date?
+  indicator: get_delisted_stocks
+  tool: discovery
+  arguments: {show_columns: "Exchange,IPO Date,Delisted Date", limit: 8}

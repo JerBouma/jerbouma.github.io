@@ -1,0 +1,1 @@
+{"charts":{"volatility_clustering":{"title":"GARCH Persistence","type":"bar","x":["SPY","TLT","BTCUSD"],"series":[{"name":"Alpha","data":[0.109983,0.032889,0.059632]},{"name":"Beta","data":[0.857866,0.96526,0.919879]},{"name":"1","data":[1,1,1],"reference":true}],"format":"ratio","subtitle":"Alpha plus Beta; the closer to 1, the longer a volatility shock lasts","stack":true}}}
