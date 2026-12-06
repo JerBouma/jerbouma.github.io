@@ -22,9 +22,16 @@ The Finance Toolkit calculates 1400+ financial metrics (ratios, valuation and ri
 {% for u in projects %}{% assign p = site.pages | where: "url", u | first %}{% if p %}
 - [{% if p.title == "Documentation" %}Finance Toolkit Documentation{% else %}{{ p.title }}{% endif %}]({{ site.url }}{{ p.url }}): {{ p.description | strip_newlines }}{% endif %}{% endfor %}
 
+## Finance Toolkit MCP Server
+
+- Remote server URL: https://financetoolkit.jeroenbouma.com/mcp (add it to any MCP client as a remote HTTP server)
+- Claude: install the Finance Toolkit from the Claude directory, https://claude.ai/directory/financetoolkit
+- Setup for Claude, ChatGPT, VS Code, Cursor and other clients: {{ site.url }}/projects/financetoolkit/mcp
+- Local: `uvx --from "financetoolkit[mcp]" financetoolkit-mcp-setup`
+
 ## Finance Toolkit Documentation
 
-Every function has its own page with the formula, the parameters, a Python example and a question to ask through the MCP server, under the module's address (for example {{ site.url }}/projects/financetoolkit/docs/performance/sharpe-ratio). Every method page, with a one-line description, is listed in [{{ site.url }}/llms-financetoolkit-docs.txt]({{ site.url }}/llms-financetoolkit-docs.txt). The modules:
+Every function has its own page with the formula, the parameters, a Python example and a question to ask through the MCP server, under the module's address (for example {{ site.url }}/projects/financetoolkit/docs/performance/sharpe-ratio). Every method page, with a one-line description, is listed in [{{ site.url }}/llms-financetoolkit-docs.txt]({{ site.url }}/llms-financetoolkit-docs.txt), and each page has a Markdown copy at its address plus `.md`. The modules:
 {% for m in modules.children %}{% assign p = site.pages | where: "url", m.url | first %}{% if p %}
 - [{{ m.title }}]({{ site.url }}{{ p.url }}): {{ p.description | strip_newlines }}{% endif %}{% endfor %}
 
