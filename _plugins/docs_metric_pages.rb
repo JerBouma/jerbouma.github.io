@@ -1068,7 +1068,7 @@ module DocsMetricPages
     return text if siblings.empty?
     links = siblings.map { |t, u| "[#{t}](#{u})" }
     list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
-    text + "\n\nThe same function with another argument gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page."
+    text + "\n\nThe same function with another argument gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page.\n{: .docs-siblings}"
   end
 
   # A docstring with several named methods describes each in a block of its own
@@ -1155,7 +1155,7 @@ module DocsMetricPages
     unless siblings.empty?
       links = siblings.map { |t, u| "[#{t}](#{u})" }
       list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
-      text += "\n\nThe #{list} #{links.size > 1 ? 'each have a page' : 'has a page'} of #{links.size > 1 ? 'their' : 'its'} own."
+      text += "\n\nThe #{list} #{links.size > 1 ? 'each have a page' : 'has a page'} of #{links.size > 1 ? 'their' : 'its'} own.\n{: .docs-siblings}"
     end
     all = blocks[:blocks].map { |b| b[:name] }
     parts.merge(:description => text, :summary => own.map { |b| b[:text] }.join("\n\n"),
