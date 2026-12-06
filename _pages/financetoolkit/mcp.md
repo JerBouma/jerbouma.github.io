@@ -16,11 +16,14 @@ redirect_from:
   - /projects/financetoolkit/mcp-server
 sidebar:
   nav: "financetoolkit-mcp"
+  connect:
+    title: Add it to your assistant
+    items:
+      - { name: ChatGPT, logo: openai, url: "#remote-server" }
+      - { name: Claude, logo: claude, url: "https://claude.ai/directory/financetoolkit" }
+      - { name: Gemini, logo: gemini, url: "#remote-server" }
+      - { name: Grok, logo: grok, url: "#remote-server" }
   cta:
-    - label: Add to Claude
-      note: One-click install
-      url: https://claude.ai/directory/financetoolkit
-      icon: fas fa-robot
     - label: See It in Action
       note: Example chats
       url: /projects/mcp-chat?server=ft
