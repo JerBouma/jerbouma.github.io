@@ -371,3 +371,919 @@ get_entropy_pooling:
       - 0.02
     volatility_views:
       MSFT: 0.3
+get_expected_returns_estimate--mean--variant:
+  question: What expected return did the historical mean estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: mean
+    show_columns: Mean
+get_expected_returns_estimate--geometric--variant:
+  question: What expected return did the geometric mean estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: geometric
+    show_columns: Geometric
+get_expected_returns_estimate--exponential--variant:
+  question: What expected return did the exponentially weighted mean estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: exponential
+    show_columns: Exponential
+get_expected_returns_estimate--exponential-geometric--variant:
+  question: What expected return did the exponentially weighted geometric mean estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: exponential_geometric
+    show_columns: Exponential Geometric
+get_expected_returns_estimate--capm--variant:
+  question: What expected return did the CAPM estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: capm
+    show_columns: CAPM
+get_expected_returns_estimate--bayes-stein--variant:
+  question: What expected return did the Bayes-Stein shrinkage estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: bayes_stein
+    show_columns: Bayes-Stein
+get_expected_returns_estimate--james-stein--variant:
+  question: What expected return did the James-Stein shrinkage estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: james_stein
+    show_columns: James-Stein
+get_expected_returns_estimate--bodnar-okhrin-parolya--variant:
+  question: What expected return did the Bodnar-Okhrin-Parolya shrinkage estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: bodnar_okhrin_parolya
+    show_columns: Bodnar-Okhrin-Parolya
+get_covariance_estimate--ledoit-wolf--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Ledoit-Wolf Shrinkage approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ledoit_wolf
+get_covariance_estimate--ledoit-wolf-constant-correlation--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Ledoit-Wolf Constant Correlation Shrinkage approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ledoit_wolf_constant_correlation
+get_covariance_estimate--ledoit-wolf-single-factor--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Ledoit-Wolf Single Factor Shrinkage approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ledoit_wolf_single_factor
+get_covariance_estimate--oas--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Oracle Approximating Shrinkage approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: oas
+get_covariance_estimate--shrunk--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Fixed Shrinkage approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: shrunk
+get_covariance_estimate--semicovariance--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Semicovariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: semicovariance
+get_covariance_estimate--exponential--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Exponentially Weighted Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: exponential
+get_covariance_estimate--denoised--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Denoised Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: denoised
+get_covariance_estimate--denoised-spectral--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Spectral Denoised Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: denoised_spectral
+get_covariance_estimate--denoised-shrink--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Targeted Shrinkage Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: denoised_shrink
+get_covariance_estimate--gerber--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Gerber Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: gerber
+get_covariance_estimate--detoned--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Detoned Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: detoned
+get_covariance_estimate--factor--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Factor Model Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: factor
+get_covariance_estimate--minimum-covariance-determinant--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Minimum Covariance Determinant approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: minimum_covariance_determinant
+get_covariance_estimate--jlogo--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the j-LoGo Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: jlogo
+get_covariance_estimate--geodesic--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Geodesic Shrinkage approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: geodesic
+get_covariance_estimate--regime-adjusted-ew--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Regime Adjusted Exponentially Weighted Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: regime_adjusted_ew
+get_covariance_estimate--denoised-detoned--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Denoised and Detoned Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: denoised_detoned
+get_covariance_estimate--nercome--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Nonparametric Eigenvalue-Regularized Covariance Matrix Estimator
+    approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: nercome
+get_covariance_estimate--ccc-garch--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Constant Conditional Correlation GARCH Covariance approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ccc_garch
+get_covariance_estimate--mm--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the MM-Estimator approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: mm
+get_covariance_estimate--rocke--variant:
+  question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Rocke S-Estimator approach?
+  indicator: get_covariance_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: rocke
+get_codependence_matrix--spearman--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Spearman Rank Correlation?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: spearman
+get_codependence_matrix--kendall--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Kendall Rank Correlation?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: kendall
+get_codependence_matrix--gerber--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Gerber Statistic?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: gerber
+get_codependence_matrix--detoned--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Detoned Correlation?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: detoned
+get_codependence_matrix--distance--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Distance Correlation?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: distance
+get_codependence_matrix--mutual-information--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Mutual Information?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: mutual_information
+get_codependence_matrix--lower-tail--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Lower Tail Dependence?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: lower_tail
+get_codependence_matrix--absolute-angular--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Absolute Angular Codependence?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: absolute_angular
+get_codependence_matrix--squared-angular--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Squared Angular Codependence?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: squared_angular
+get_codependence_matrix--gnpr--variant:
+  question: How strongly did Apple, Microsoft, Johnson & Johnson and ExxonMobil move together from 2021 to 2025, measured by Generic Non-Parametric Representation Codependence?
+  indicator: get_codependence_matrix
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: gnpr
+get_asset_clusters--ftca--variant:
+  question: Into which clusters do Apple, Microsoft, Johnson & Johnson and ExxonMobil fall, based on 2021 to 2025, using the Fast Threshold Clustering Algorithm method?
+  indicator: get_asset_clusters
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ftca
+get_asset_clusters--onc--variant:
+  question: Into which clusters do Apple, Microsoft, Johnson & Johnson and ExxonMobil fall, based on 2021 to 2025, using the Optimal Number of Clusters method?
+  indicator: get_asset_clusters
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: onc
+get_risk_parity_weights--mad--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Mean Absolute Deviation risk each, based on 2021 to 2025, with at most 30%
+    in healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: mad
+get_risk_parity_weights--semideviation--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Semideviation risk each, based on 2021 to 2025, with at most 30% in healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: semideviation
+get_risk_parity_weights--lower-partial-moment--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Lower Partial Moment risk each, based on 2021 to 2025, with at most 30% in
+    healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: lower_partial_moment
+get_risk_parity_weights--gini-mean-difference--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Gini Mean Difference risk each, based on 2021 to 2025, with at most 30% in
+    healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: gini_mean_difference
+get_risk_parity_weights--tail-gini--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Tail Gini risk each, based on 2021 to 2025, with at most 30% in healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: tail_gini
+get_risk_parity_weights--cvar-range--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Conditional Value at Risk Range risk each, based on 2021 to 2025, with at
+    most 30% in healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: cvar_range
+get_risk_parity_weights--tail-gini-range--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Tail Gini Range risk each, based on 2021 to 2025, with at most 30% in healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: tail_gini_range
+get_risk_parity_weights--ulcer-index--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Ulcer Index risk each, based on 2021 to 2025, with at most 30% in healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: ulcer_index
+get_risk_parity_weights--cvar--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Conditional Value at Risk each, based on 2021 to 2025, with at most 30% in
+    healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: cvar
+get_risk_parity_weights--cdar--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil came closest to an equal share of the portfolio Conditional Drawdown at Risk each, based on 2021 to 2025, with at most 30%
+    in healthcare?
+  indicator: get_risk_parity_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    sector_bounds:
+      Healthcare:
+      - 0
+      - 0.3
+    risk_measure: cdar
+get_black_litterman_weights--augmented--variant:
+  question: What weights does the Augmented Black-Litterman Model give Apple, Microsoft, Johnson & Johnson and ExxonMobil, with the views that ExxonMobil returns 10% and Apple beats Microsoft by 2 percentage
+    points, based on 2021 to 2025?
+  indicator: get_black_litterman_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    views:
+      XOM: 0.1
+      AAPL-MSFT: 0.02
+    method: augmented
+get_black_litterman_weights--bayesian--variant:
+  question: What weights does the Bayesian Black-Litterman Model give Apple, Microsoft, Johnson & Johnson and ExxonMobil, with views on the Fama and French factors of 3% for HML and 1% for SMB-HML, based
+    on 2021 to 2025?
+  indicator: get_black_litterman_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    factor_views:
+      HML: 0.03
+      SMB-HML: 0.01
+    method: bayesian
+get_mean_risk_weights--semideviation--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Semideviation, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: semideviation
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Semideviation,Semideviation Ratio
+get_mean_risk_weights--lower-partial-moment--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Lower Partial Moment, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: lower_partial_moment
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Lower Partial Moment,Lower Partial Moment Ratio
+get_mean_risk_weights--worst-realization--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Worst Realization, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: worst_realization
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Worst Realization,Worst Realization Ratio
+get_mean_risk_weights--gini-mean-difference--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Gini Mean Difference, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: gini_mean_difference
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Gini Mean Difference,Gini Mean Difference Ratio
+get_mean_risk_weights--tail-gini--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Tail Gini, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: tail_gini
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Tail Gini,Tail Gini Ratio
+get_mean_risk_weights--range--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Range, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: range
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Range,Range Ratio
+get_mean_risk_weights--cvar-range--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Conditional Value at Risk Range, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: cvar_range
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,CVaR Range,CVaR Range Ratio
+get_mean_risk_weights--tail-gini-range--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Tail Gini Range, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: tail_gini_range
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Tail Gini Range,Tail Gini Range Ratio
+get_mean_risk_weights--ulcer-index--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Ulcer Index, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: ulcer_index
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Ulcer Index,Ulcer Index Ratio
+get_mean_risk_weights--cvar--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Conditional Value at Risk, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: cvar
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,CVaR,CVaR Ratio
+get_mean_risk_weights--cdar--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Conditional Drawdown at Risk, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: cdar
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,CDaR,CDaR Ratio
+get_mean_risk_weights--maximum-drawdown--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Maximum Drawdown, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: maximum_drawdown
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Maximum Drawdown,Maximum Drawdown Ratio
+get_mean_risk_weights--average-drawdown--variant:
+  question: Which weights in Apple, Microsoft, Johnson & Johnson and ExxonMobil gave the highest return per unit of Average Drawdown, based on 2021 to 2025?
+  indicator: get_mean_risk_weights
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    risk_measure: average_drawdown
+    objective: maximum_ratio
+    show_columns: Weight,Expected Return,Average Drawdown,Average Drawdown Ratio
+get_risk_contributions--cvar--variant:
+  question: How much did each stock contribute to the Conditional Value at Risk of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: cvar
+get_risk_contributions--semideviation--variant:
+  question: How much did each stock contribute to the Semideviation of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: semideviation
+get_risk_contributions--mad--variant:
+  question: How much did each stock contribute to the Mean Absolute Deviation of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: mad
+get_risk_contributions--cdar--variant:
+  question: How much did each stock contribute to the Conditional Drawdown at Risk of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: cdar
+get_risk_contributions--var--variant:
+  question: How much did each stock contribute to the Value at Risk of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: var
+get_risk_contributions--evar--variant:
+  question: How much did each stock contribute to the Entropic Value at Risk of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: evar
+get_risk_contributions--worst-realization--variant:
+  question: How much did each stock contribute to the Worst Realization of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: worst_realization
+get_risk_contributions--gini-mean-difference--variant:
+  question: How much did each stock contribute to the Gini Mean Difference of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: gini_mean_difference
+get_risk_contributions--tail-gini--variant:
+  question: How much did each stock contribute to the Tail Gini of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: tail_gini
+get_risk_contributions--lower-partial-moment--variant:
+  question: How much did each stock contribute to the Lower Partial Moment of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: lower_partial_moment
+get_risk_contributions--kurtosis--variant:
+  question: How much did each stock contribute to the Kurtosis of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: kurtosis
+get_risk_contributions--maximum-drawdown--variant:
+  question: How much did each stock contribute to the Maximum Drawdown of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: maximum_drawdown
+get_risk_contributions--average-drawdown--variant:
+  question: How much did each stock contribute to the Average Drawdown of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: average_drawdown
+get_risk_contributions--drawdown-at-risk--variant:
+  question: How much did each stock contribute to the Drawdown at Risk of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: drawdown_at_risk
+get_risk_contributions--entropic-drawdown-at-risk--variant:
+  question: How much did each stock contribute to the Entropic Drawdown at Risk of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: entropic_drawdown_at_risk
+get_risk_contributions--ulcer-index--variant:
+  question: How much did each stock contribute to the Ulcer Index of a portfolio of 40% Apple, 30% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil from 2021 to 2025?
+  indicator: get_risk_contributions
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    weights:
+      AAPL: 0.4
+      MSFT: 0.3
+      JNJ: 0.2
+      XOM: 0.1
+    risk_measure: ulcer_index

@@ -485,3 +485,142 @@ get_federal_reserve_svensson_parameters:
     period: monthly
     start_date: "2026-05-01"
     end_date: "2026-10-31"
+get_asset_swap_spread:
+  question: What are the par and market value asset swap spreads of Apple's bonds, with their coupon, maturity and price?
+  tool: fixed_income
+  arguments: {issuer: APPLE INC, limit: 5, show_columns: "Coupon,Maturity,Price,Par Asset Swap Spread,Market Value Asset Swap Spread"}
+get_i_spread:
+  question: What are the I-spread and G-spread of Apple's bonds, with their coupon, maturity, yield to maturity and swap rate?
+  tool: fixed_income
+  arguments: {issuer: APPLE INC, limit: 5, show_columns: "Coupon,Maturity,Yield to Maturity,Swap Rate,I-Spread,G-Spread"}
+get_issuer_spreads:
+  question: What credit spread do Apple, Boeing and Intel pay over Treasuries at 2, 5 and 10 years?
+  tool: fixed_income
+  arguments: {issuer: "APPLE INC,BOEING,INTEL", maturity_years: "2,5,10"}
+get_duration--macaulay--variant:
+  question: What was the Macaulay duration of the benchmark 2- to 30-year US Treasuries on 5 November 2026?
+  indicator: get_duration
+  tool: fixed_income
+  arguments:
+    date: '2026-11-05'
+    show_columns: Security Type,Coupon,Maturity,Price,Macaulay's Duration
+    method: macaulay
+get_duration--effective--variant:
+  question: What was the effective duration of the benchmark 2- to 30-year US Treasuries on 5 November 2026?
+  indicator: get_duration
+  tool: fixed_income
+  arguments:
+    date: '2026-11-05'
+    show_columns: Security Type,Coupon,Maturity,Price,Effective Duration
+    method: effective
+get_duration--dollar--variant:
+  question: What was the dollar duration of the benchmark 2- to 30-year US Treasuries on 5 November 2026?
+  indicator: get_duration
+  tool: fixed_income
+  arguments:
+    date: '2026-11-05'
+    show_columns: Security Type,Coupon,Maturity,Price,Dollar Duration
+    method: dollar
+get_government_bond_yield--3-month--variant:
+  question: How did the 3-month interest rates in Japan, the United States and Germany move in each month from May to December 2023?
+  indicator: get_government_bond_yield
+  tool: rates
+  arguments:
+    countries: Japan,United States,Germany
+    short_term: true
+    period: monthly
+    start_date: '2023-05-01'
+    end_date: '2023-12-31'
+get_term_premium--kim-wright--variant:
+  question: What was the Kim-Wright term premium on 2-, 5- and 10-year US Treasuries each month from May to October 2026?
+  indicator: get_term_premium
+  tool: rates
+  arguments:
+    start_date: '2026-05-01'
+    end_date: '2026-10-31'
+    period: monthly
+    maturity_years: 2,5,10
+    show_columns: Term Premium
+    method: kim_wright
+get_fitted_bond_curve--nelson-siegel--variant:
+  question: What zero rates, discount factors and forward rates does a Nelson-Siegel curve fitted to the US Treasury bond prices of 5 November 2026 give from half a year to 30 years?
+  indicator: get_fitted_bond_curve
+  tool: fixed_income
+  arguments:
+    date: '2026-11-05'
+    method: nelson_siegel
+get_fitted_bond_curve--exponential-spline--variant:
+  question: What zero rates, discount factors and forward rates does a Vasicek-Fong exponential spline curve fitted to the US Treasury bond prices of 5 November 2026 give from half a year to 30 years?
+  indicator: get_fitted_bond_curve
+  tool: fixed_income
+  arguments:
+    date: '2026-11-05'
+    method: exponential_spline
+get_fitted_bond_curve--cubic-spline--variant:
+  question: What zero rates, discount factors and forward rates does a McCulloch cubic spline curve fitted to the US Treasury bond prices of 5 November 2026 give from half a year to 30 years?
+  indicator: get_fitted_bond_curve
+  tool: fixed_income
+  arguments:
+    date: '2026-11-05'
+    method: cubic_spline
+get_federal_reserve_rates--sofr--variant:
+  question: What were the Secured Overnight Financing Rate (SOFR) and its 1st, 25th, 75th and 99th percentiles on each trading day from 17 to 31 December 2025?
+  indicator: get_federal_reserve_rates
+  tool: rates
+  arguments:
+    rate: SOFR
+    start_date: '2025-12-17'
+    end_date: '2025-12-31'
+    show_columns: Rate,1st Percentile,25th Percentile,75th Percentile,99th Percentile
+get_european_central_bank_rates--lending--variant:
+  question: What was the ECB marginal lending facility rate on each day from 22 to 31 December 2025?
+  indicator: get_european_central_bank_rates
+  tool: rates
+  arguments:
+    start_date: '2025-12-22'
+    end_date: '2025-12-31'
+    rate: lending
+get_european_central_bank_rates--deposit--variant:
+  question: What was the ECB deposit facility rate on each day from 22 to 31 December 2025?
+  indicator: get_european_central_bank_rates
+  tool: rates
+  arguments:
+    start_date: '2025-12-22'
+    end_date: '2025-12-31'
+    rate: deposit
+get_federal_reserve_rates--obfr--variant:
+  question: What were the Overnight Bank Funding Rate (OBFR) and its 1st, 25th, 75th and 99th percentiles on each trading day from 17 to 31 December 2025?
+  indicator: get_federal_reserve_rates
+  tool: rates
+  arguments:
+    rate: OBFR
+    start_date: '2025-12-17'
+    end_date: '2025-12-31'
+    show_columns: Rate,1st Percentile,25th Percentile,75th Percentile,99th Percentile
+get_federal_reserve_rates--tgcr--variant:
+  question: What were the Tri-Party General Collateral Rate (TGCR) and its 1st, 25th, 75th and 99th percentiles on each trading day from 17 to 31 December 2025?
+  indicator: get_federal_reserve_rates
+  tool: rates
+  arguments:
+    rate: TGCR
+    start_date: '2025-12-17'
+    end_date: '2025-12-31'
+    show_columns: Rate,1st Percentile,25th Percentile,75th Percentile,99th Percentile
+get_federal_reserve_rates--bgcr--variant:
+  question: What were the Broad General Collateral Rate (BGCR) and its 1st, 25th, 75th and 99th percentiles on each trading day from 17 to 31 December 2025?
+  indicator: get_federal_reserve_rates
+  tool: rates
+  arguments:
+    rate: BGCR
+    start_date: '2025-12-17'
+    end_date: '2025-12-31'
+    show_columns: Rate,1st Percentile,25th Percentile,75th Percentile,99th Percentile
+get_nelson_siegel_svensson--nelson-siegel--variant:
+  question: What were the Nelson-Siegel parameters of Germany's yield curve on each day from 19 to 23 October 2026?
+  indicator: get_nelson_siegel_svensson
+  tool: rates
+  arguments:
+    countries: Germany
+    start_date: '2026-10-19'
+    end_date: '2026-10-23'
+    method: nelson_siegel

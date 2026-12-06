@@ -1167,3 +1167,168 @@ get_dividend_events:
     end_date: "2025-12-31"
     method: expected_yield
     limit: -6
+get_research_and_development_ratio--market-cap--variant:
+  question: How much did Nvidia, AMD and Intel spend on research and development relative to their market capitalization from 2021 to 2025?
+  indicator: get_research_and_development_ratio
+  tool: efficiency
+  arguments:
+    tickers: NVDA,AMD,INTC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: market_cap
+get_research_and_development_ratio--capital-to-assets--variant:
+  question: What was the research and development capital of Nvidia, AMD and Intel as a share of their total assets from 2021 to 2025?
+  indicator: get_research_and_development_ratio
+  tool: efficiency
+  arguments:
+    tickers: NVDA,AMD,INTC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: capital_to_assets
+get_research_and_development_ratio--surprise--variant:
+  question: In which years did Nvidia, AMD and Intel show a research and development surprise from 2021 to 2025?
+  indicator: get_research_and_development_ratio
+  tool: efficiency
+  arguments:
+    tickers: NVDA,AMD,INTC
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: surprise
+get_investment_to_assets--inventory--variant:
+  question: How much did Apple, Microsoft, Meta and ExxonMobil invest in inventory relative to their total assets from 2021 to 2025?
+  indicator: get_investment_to_assets
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,META,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: inventory
+get_fixed_asset_age--remaining-life--variant:
+  question: How many years of useful life did the property, plant and equipment of Apple, Microsoft, Coca-Cola and ExxonMobil have left from 2021 to 2025?
+  indicator: get_fixed_asset_age
+  tool: efficiency
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: remaining_life
+get_asset_liquidity--book--variant:
+  question: What was the book value of the liquid assets of Apple, Microsoft, Coca-Cola and ExxonMobil as a share of their total assets from 2021 to 2025?
+  indicator: get_asset_liquidity
+  tool: liquidity
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: book
+get_operating_profitability--ball--variant:
+  question: What was the Ball operating profitability of Johnson & Johnson, Pfizer, Merck and AbbVie, relative to their book equity, from 2021 to 2025?
+  indicator: get_operating_profitability
+  tool: profitability
+  arguments:
+    tickers: JNJ,PFE,MRK,ABBV
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: ball
+get_dividend_growth--streak--variant:
+  question: For how many consecutive years had Coca-Cola, Procter & Gamble and Johnson & Johnson raised their dividend, in each year from 2011 to 2025?
+  indicator: get_dividend_growth
+  tool: valuation
+  arguments:
+    tickers: KO,PG,JNJ
+    start_date: '2011-01-01'
+    end_date: '2025-12-31'
+    method: streak
+get_dividend_payout_ratio--total--variant:
+  question: What was the total payout ratio, dividends and buybacks as a share of net income, of Johnson & Johnson, McDonald's and Texas Instruments from 2021 to 2025?
+  indicator: get_dividend_payout_ratio
+  tool: valuation
+  arguments:
+    tickers: JNJ,MCD,TXN
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: total
+get_net_external_financing--equity--variant:
+  question: How much net equity financing did Apple, Microsoft, Coca-Cola and ExxonMobil raise or return, relative to their total assets, from 2021 to 2025?
+  indicator: get_net_external_financing
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: equity
+get_net_external_financing--debt--variant:
+  question: How much net debt financing did Apple, Microsoft, Coca-Cola and ExxonMobil raise or repay, relative to their total assets, from 2021 to 2025?
+  indicator: get_net_external_financing
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: debt
+get_enterprise_book_to_price--leverage-component--variant:
+  question: What was the leverage component of the enterprise book-to-price of Apple, Microsoft, Coca-Cola and ExxonMobil from 2021 to 2025?
+  indicator: get_enterprise_book_to_price
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: leverage_component
+get_enterprise_book_to_price--net-debt-to-price--variant:
+  question: What was the net debt to price ratio of Apple, Microsoft, Coca-Cola and ExxonMobil from 2021 to 2025?
+  indicator: get_enterprise_book_to_price
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: net_debt_to_price
+get_enterprise_book_to_price--assets-to-market--variant:
+  question: What was the assets to market ratio of Apple, Microsoft, Coca-Cola and ExxonMobil from 2021 to 2025?
+  indicator: get_enterprise_book_to_price
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: assets_to_market
+get_firm_age--recent-ipo--variant:
+  question: Which of Apple, Microsoft, Airbnb and Snowflake counted as a recent IPO at the end of each year from 2021 to 2025?
+  indicator: get_firm_age
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,ABNB,SNOW
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: recent_ipo
+get_dividend_events--expected-month--variant:
+  question: In which months of the second half of 2025 was a dividend expected from Apple, Microsoft and Coca-Cola, with data from 2023?
+  indicator: get_dividend_events
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: '2023-01-01'
+    end_date: '2025-12-31'
+    method: expected_month
+    limit: -6
+get_dividend_events--omission--variant:
+  question: Did Apple, Microsoft or Coca-Cola omit an expected dividend in any month of the second half of 2025, with data from 2023?
+  indicator: get_dividend_events
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: '2023-01-01'
+    end_date: '2025-12-31'
+    method: omission
+    limit: -6
+get_dividend_events--expected-yield--variant:
+  question: What dividend yield could investors expect from Apple, Microsoft and Coca-Cola in each month of the second half of 2025, with data from 2023?
+  indicator: get_dividend_events
+  tool: valuation
+  arguments:
+    tickers: AAPL,MSFT,KO
+    start_date: '2023-01-01'
+    end_date: '2025-12-31'
+    method: expected_yield
+    limit: -6

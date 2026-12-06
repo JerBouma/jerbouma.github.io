@@ -505,3 +505,219 @@ get_delta_hedging_backtest:
     sale_date: '2025-06-02'
     transaction_cost: 0.0005
     show_columns: Volatility,Realized Volatility,Option Value,Payoff,Transaction Costs,Profit and Loss
+get_local_volatility_surface:
+  question: What does the local volatility surface of JPMorgan Chase look like across strikes for its next four option expirations, using the SSVI fit?
+  tool: options
+  arguments: {tickers: JPM, method: ssvi, number_of_expirations: 4}
+get_heston_parameters:
+  question: What Heston model parameters (starting variance, mean reversion, long-run variance, volatility of volatility and correlation) fit the option prices of Apple and Microsoft?
+  tool: options
+  arguments: {tickers: "AAPL,MSFT"}
+get_binomial_model--jarrow-rudd--variant:
+  question: What does a five-step Jarrow-Rudd binomial tree look like for a one-year European call on Coca-Cola struck at the money from the close of 31 December 2025?
+  indicator: get_binomial_model
+  tool: options
+  arguments:
+    tickers: KO
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0
+    strike_step_size: 1
+    time_to_expiration: 1
+    time_steps: 5
+    method: jarrow_rudd
+get_binomial_model--tian--variant:
+  question: What does a five-step Tian binomial tree look like for a one-year European call on Coca-Cola struck at the money from the close of 31 December 2025?
+  indicator: get_binomial_model
+  tool: options
+  arguments:
+    tickers: KO
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0
+    strike_step_size: 1
+    time_to_expiration: 1
+    time_steps: 5
+    method: tian
+get_binomial_model--trigeorgis--variant:
+  question: What does a five-step Trigeorgis binomial tree look like for a one-year European call on Coca-Cola struck at the money from the close of 31 December 2025?
+  indicator: get_binomial_model
+  tool: options
+  arguments:
+    tickers: KO
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0
+    strike_step_size: 1
+    time_to_expiration: 1
+    time_steps: 5
+    method: trigeorgis
+get_binomial_model--leisen-reimer--variant:
+  question: What does a five-step Leisen-Reimer binomial tree look like for a one-year European call on Coca-Cola struck at the money from the close of 31 December 2025?
+  indicator: get_binomial_model
+  tool: options
+  arguments:
+    tickers: KO
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0
+    strike_step_size: 1
+    time_to_expiration: 1
+    time_steps: 5
+    method: leisen_reimer
+get_binomial_model--exact-inversion--variant:
+  question: What does a five-step exact inversion binomial tree look like for a one-year European call on Coca-Cola struck at the money from the close of 31 December 2025?
+  indicator: get_binomial_model
+  tool: options
+  arguments:
+    tickers: KO
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0
+    strike_step_size: 1
+    time_to_expiration: 1
+    time_steps: 5
+    method: exact_inversion
+get_asian_option--turnbull-wakeman--variant:
+  question: What was a arithmetic-average Asian call on ExxonMobil worth at the end of 2025 using the Turnbull-Wakeman approximation, for the expiries of 30 January, 1 March and 31 March 2026 and strikes
+    within 10% of the share price in $2 steps?
+  indicator: get_asian_option
+  tool: options
+  arguments:
+    tickers: XOM
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0.1
+    strike_step_size: 2
+    expiration_time_range: 91
+    method: turnbull_wakeman
+get_asian_option--curran--variant:
+  question: What was a arithmetic-average Asian call on ExxonMobil worth at the end of 2025 using the Curran approximation, for the expiries of 30 January, 1 March and 31 March 2026 and strikes within 10%
+    of the share price in $2 steps?
+  indicator: get_asian_option
+  tool: options
+  arguments:
+    tickers: XOM
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0.1
+    strike_step_size: 2
+    expiration_time_range: 91
+    method: curran
+get_asian_option--monte-carlo--variant:
+  question: What was a arithmetic-average Asian call on ExxonMobil worth at the end of 2025 using a Monte Carlo simulation, for the expiries of 30 January, 1 March and 31 March 2026 and strikes within 10%
+    of the share price in $2 steps?
+  indicator: get_asian_option
+  tool: options
+  arguments:
+    tickers: XOM
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0.1
+    strike_step_size: 2
+    expiration_time_range: 91
+    method: monte_carlo
+get_volatility_surface--ssvi--variant:
+  question: What does the implied volatility surface of JPMorgan Chase's call options look like across strikes for its next four expirations, fitted with the surface SVI (SSVI) parametrization?
+  indicator: get_volatility_surface
+  tool: options
+  arguments:
+    tickers: JPM
+    number_of_expirations: 4
+    method: ssvi
+get_volatility_surface--sabr--variant:
+  question: What does the implied volatility surface of JPMorgan Chase's call options look like across strikes for its next four expirations, fitted with the SABR model?
+  indicator: get_volatility_surface
+  tool: options
+  arguments:
+    tickers: JPM
+    number_of_expirations: 4
+    method: sabr
+get_spread_option--kirk--variant:
+  question: What was a call on how much Apple outperforms the S&P 500 (SPY) worth at the end of 2025 using the Kirk approximation, for the expiries of 30 January, 1 March and 31 March 2026 and spread strikes
+    within 10% of the share price?
+  indicator: get_spread_option
+  tool: options
+  arguments:
+    tickers: AAPL
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    strike_price_range: 0.1
+    expiration_time_range: 91
+    show_columns: 2026-01-30,2026-03-01,2026-03-31
+    method: kirk
+get_american_option--barone-adesi-whaley--variant:
+  question: What was an American put on Verizon worth at the end of 2025 using the Barone-Adesi-Whaley approximation, for the expiries of 30 January, 1 March and 31 March 2026 and strikes within 15% of
+    the share price in $1 steps?
+  indicator: get_american_option
+  tool: options
+  arguments:
+    tickers: VZ
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    put_option: true
+    strike_price_range: 0.15
+    strike_step_size: 1
+    expiration_time_range: 91
+    show_columns: 2026-01-30,2026-03-01,2026-03-31
+    method: barone_adesi_whaley
+get_american_option--ju-zhong--variant:
+  question: What was an American put on Verizon worth at the end of 2025 using the Ju-Zhong approximation, for the expiries of 30 January, 1 March and 31 March 2026 and strikes within 15% of the share price
+    in $1 steps?
+  indicator: get_american_option
+  tool: options
+  arguments:
+    tickers: VZ
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    put_option: true
+    strike_price_range: 0.15
+    strike_step_size: 1
+    expiration_time_range: 91
+    show_columns: 2026-01-30,2026-03-01,2026-03-31
+    method: ju_zhong
+get_american_option--finite-difference--variant:
+  question: What was an American put on Verizon worth at the end of 2025 using the finite difference method, for the expiries of 30 January, 1 March and 31 March 2026 and strikes within 15% of the share
+    price in $1 steps?
+  indicator: get_american_option
+  tool: options
+  arguments:
+    tickers: VZ
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    put_option: true
+    strike_price_range: 0.15
+    strike_step_size: 1
+    expiration_time_range: 91
+    show_columns: 2026-01-30,2026-03-01,2026-03-31
+    method: finite_difference
+get_american_option--bjerksund-stensland--variant:
+  question: What was an American put on Verizon worth at the end of 2025 using the Bjerksund-Stensland 2002 approximation, for the expiries of 30 January, 1 March and 31 March 2026 and strikes within 15%
+    of the share price in $1 steps?
+  indicator: get_american_option
+  tool: options
+  arguments:
+    tickers: VZ
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    put_option: true
+    strike_price_range: 0.15
+    strike_step_size: 1
+    expiration_time_range: 91
+    show_columns: 2026-01-30,2026-03-01,2026-03-31
+    method: bjerksund_stensland
+get_american_option--bjerksund-stensland-1993--variant:
+  question: What was an American put on Verizon worth at the end of 2025 using the Bjerksund-Stensland 1993 approximation, for the expiries of 30 January, 1 March and 31 March 2026 and strikes within 15%
+    of the share price in $1 steps?
+  indicator: get_american_option
+  tool: options
+  arguments:
+    tickers: VZ
+    start_date: '2025-01-01'
+    end_date: '2025-12-31'
+    put_option: true
+    strike_price_range: 0.15
+    strike_step_size: 1
+    expiration_time_range: 91
+    show_columns: 2026-01-30,2026-03-01,2026-03-31
+    method: bjerksund_stensland_1993
