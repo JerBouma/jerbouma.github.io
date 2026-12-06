@@ -6500,7 +6500,7 @@ The I-spread (interpolated spread) is the yield to maturity of a bond over the p
 The formula for the I-spread is as follows:
 
 $$
-I - \text{Spread} = \text{Yield to Maturity} - \text{Swap Rate}(T)
+\text{I-Spread} = \text{Yield to Maturity} - \text{Swap Rate}(T)
 $$
 
 Where the Yield to Maturity is a nominal annual rate compounded twice a year and Swap Rate(T) the par swap rate for the bond's years to maturity T on the 30/360 Bond Basis, with semi-annual fixed payments so that both rates are compounded alike (a short first period when T is not a whole number of half years). The swap rate is priced on the annually compounded US dollar zero curve of the bond's Price Date.
