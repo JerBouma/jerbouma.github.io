@@ -107,7 +107,7 @@ The model still decides what to calculate and writes the answer, which is what i
 
 ### 1400+ Metrics, From Ratios to Macro
 
-The Finance Toolkit does every calculation behind the answers: 1400+ metrics, from a single ratio to a valuation model, a risk measure, a regression or a forecast. The company data it starts from comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. You never pick a metric yourself: the assistant chooses from your question. Each one has its own page with the formula and an example:
+The Finance Toolkit does every calculation behind the answers: 1400+ metrics, from a single ratio to a valuation model, a risk measure, a regression or a forecast. The company data it starts from comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. You never pick a metric yourself: the assistant chooses from your question. Each one has its own page with the formula and an example.
 
 {% include mcp-metric-wall.html %}
 
