@@ -10,6 +10,8 @@
 # forks) and pepy.tech (all-time PyPI downloads), rounded down.
 
 headline: "Quantitative AI Developer Lead"
+# the CV keeps a personal address; the rest of the site uses info@jeroenbouma.com
+email: "jer.bouma@gmail.com"
 
 # the paragraphs at the top of /resume; the CV uses the first two as its profile
 intro:
