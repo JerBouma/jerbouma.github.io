@@ -6342,32 +6342,6 @@ body.ft-overview .page__content {
 .page__content .mcp-main__actions { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 
 // the areas the tools cover, on the MCP page under "Why the Finance Toolkit MCP"
-.page__content .mcp-areas {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 1.2em 0 14px;
-  @media (max-width: 1000px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 600px) { grid-template-columns: 1fr; }
-}
-.page__content .mcp-area {
-  padding: 16px;
-  border: 1px solid var(--card-border);
-  border-radius: 14px;
-  background: var(--card-bg);
-  .mcp-area__head {
-    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
-    i { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 10px;
-        background: color-mix(in srgb, var(--accent-color) 14%, transparent); color: var(--accent-color); font-size: 15px; }
-    strong { color: var(--text-primary); font-size: 0.98rem; line-height: 1.25; }
-    span { margin-left: auto; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
-           background: color-mix(in srgb, var(--accent-color) 12%, transparent); color: var(--accent-color);
-           font-size: 0.72rem; font-weight: 600; }
-  }
-  ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 !important; padding: 0 !important; list-style: none; }
-  li { margin: 0 !important; padding: 3px 9px; border: 1px solid var(--card-border); border-radius: 999px;
-       color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; }
-}
 .page__content .mcp-main__card[class*="--"] {
   border-top: 3px solid var(--brand);
   .mcp-main__icon { background: #fff; border: 1px solid var(--card-border); }
@@ -8108,3 +8082,21 @@ body.article-document {
 }
 :root[data-theme="dark"] .page__content .mcp-flow { --risk: #f59e0b; --safe: #34d399; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page__content .mcp-flow { --risk: #f59e0b; --safe: #34d399; } }
+
+// MCP page: a glimpse of every Finance Toolkit method (_includes/mcp-metric-wall.html)
+.page__content .mcp-wall {
+  margin: 1em 0 1.2em; padding: 14px 16px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg);
+  .mcp-wall__cloud {
+    display: flex; flex-wrap: wrap; gap: 5px; max-height: 92px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    a { padding: 2px 9px; border: 1px solid var(--card-border); border-radius: 999px; color: var(--text-secondary) !important;
+      font-size: 0.76rem; line-height: 1.45; text-decoration: none !important; white-space: nowrap; }
+  }
+  .mcp-wall__areas { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 10px !important; color: var(--text-muted); font-size: 0.8rem;
+    b { color: var(--text-primary); font-weight: 700; } }
+  .mcp-wall__all { color: var(--accent-color) !important; font-size: 0.86rem; font-weight: 600; text-decoration: none !important;
+    i { margin-left: 4px; font-size: 0.75rem; } }
+  .mcp-wall__all:hover { text-decoration: underline !important; }
+  @media (max-width: 600px) { .mcp-wall__cloud { max-height: 84px; } }
+}

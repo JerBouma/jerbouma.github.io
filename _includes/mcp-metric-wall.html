@@ -1,0 +1,8 @@
+{%- assign wall = site.data.ft_metric_wall -%}
+<div class="mcp-wall">
+  <div class="mcp-wall__cloud" aria-hidden="true">
+    {%- for m in wall.metrics limit: 160 %}<a href="{{ m.url }}" tabindex="-1">{{ m.title }}</a>{% endfor %}
+  </div>
+  <p class="mcp-wall__areas">{% for a in wall.areas %}<span><b>{{ a.count }}</b> {{ a.name }}</span>{% endfor %}</p>
+  <a class="mcp-wall__all" href="/projects/financetoolkit/docs">Every metric with its formula in the documentation <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</div>
