@@ -92,6 +92,8 @@ module DocsMetricPages
     "fixedincome" => {
       "get_option_adjusted_spread" => ["option-adjusted-spread", nil],
       "get_derivative_price"       => ["black-model", nil],
+      # the OECD short-term series is the 3-month interbank rate, not a bill yield
+      "3-month-government-bond-yield" => ["3-month-government-bond-yield", "get_government_bond_yield--3-month"],
     },
     "options" => { "get_bjerksund_stensland" => ["bjerksund-stensland-model", "get_american_option"] },
     "econometrics" => {
@@ -320,7 +322,7 @@ module DocsMetricPages
   # the next paragraph when the first one only says "Calculate the X", or
   # else the first one without the verb ("The Bollinger Bands, ...: bands
   # around a moving average ...").
-  CODE_VERB = /\A(?:Calculates?|Computes?|Gets?|Retrieves?|Returns?|Obtains?|Fetch(?:es)?|Estimates?|Runs?|Performs?|Fits?|Tests?)\s+/
+  CODE_VERB = /\A(?:Calculates?|Computes?|Gets?|Retrieves?|Returns?|Obtains?|Fetch(?:es)?|Estimates?|Runs?|Performs?|Fits?|Tests?|Collects?|Give|Search|Measures?|Calibrate|Build|List|Backtest|Simulate|Decompose|Mark|Finds?|Turn|Read|Summarize|Compare|Convert|Show|Screen|Remove|Load)\s+/
 
   def definition_first(paragraphs)
     first = paragraphs.first.to_s
@@ -704,8 +706,7 @@ module DocsMetricPages
   # Modules whose docstrings open the description with the concept in prose after the
   # summary line (the rule agreed with the Finance Toolkit); a module joins once its
   # docstrings follow it.
-  # modules whose released text opens with the concept (the v2.4.3 docstrings); empty until then
-  PROSE_MODULES = %w[].freeze
+  PROSE_MODULES = %w[toolkit discovery etf ratios economics models risk performance technicals econometrics options portfolio-optimization portfolio fixedincome].freeze
 
   # The docstring's first line is the summary for help() and code editors ("Calculate the
   # Sharpe ratio: ..."). In a module whose text follows the rule, the page's title and

@@ -31,11 +31,15 @@ pip install financetoolkit -U
 ## get_factor_analysis
 Factor analysis (predictive power) of the models.
 
-Whether the tickers that score high on a model, such as the Piotroski F-Score or the Altman Z-Score, go on to return more than those that score low. Per period, the information coefficient (IC) is the Spearman rank correlation between the model score of the tickers at the end of the period and their return over the following horizon: 1 means the score ranks the later returns perfectly, -1 in reverse and 0 that it says nothing about them. The IC measures skill in Grinold and Kahn's fundamental law of active management, $$\text{IR} \approx \text{IC} \times \sqrt{\text{breadth}}$$: a small but consistent IC across many tickers and periods gives a high information ratio.
+Factor analysis tests whether a model score says anything about future returns: whether the tickers that score high on a model, such as the Piotroski F-Score or the Altman Z-Score, go on to return more than those that score low. Its central measure is the information coefficient (IC), the Spearman rank correlation in each period between the model scores of the tickers at the end of the period and their returns over the following horizon. An IC of 1 means the score ranked the later returns perfectly, -1 that it ranked them in reverse and 0 that it said nothing about them.
 
-The summary has a row per model and horizon with the mean IC, its standard deviation, the IC information ratio (mean divided by standard deviation), the t-statistic of the mean with its p-value, the skewness and excess kurtosis of the IC, the share of periods with a positive IC, the number of periods, the top minus bottom spread (the mean forward return of the highest quantile minus that of the lowest), the annualized alpha and the beta of the factor-weighted long-short portfolio against the equally weighted tickers, the mean turnover of the top and bottom quantiles and the mean rank autocorrelation of the score from one period to the next. With detail, it returns one part of the analysis per period, quantile or group for a single model.
+The IC matters because it measures skill in Grinold and Kahn's fundamental law of active management, $$\text{IR} \approx \text{IC} \times \sqrt{\text{breadth}}$$: a small but consistent IC across many tickers and periods gives a high information ratio.
 
-The formula is as follows, with $$f_{i , t}$$ the factor of ticker i in period t, $$R_{i , t}$$ its forward return over the horizon h from period t, bar(f_t) and bar(R_t) the means over the N tickers (of the group of i for the demeaned return), Spearman the rank correlation over the tickers, P the number of periods per year and T the number of periods:
+Each model and horizon is summarised by the mean IC, its standard deviation, the IC information ratio (mean divided by standard deviation), the t-statistic of the mean with its p-value, the skewness and excess kurtosis of the IC, the share of periods with a positive IC and the number of periods. Next to these come the top minus bottom spread (the mean forward return of the highest quantile minus that of the lowest), the annualized alpha and the beta of the factor-weighted long-short portfolio against the equally weighted tickers, the mean turnover of the top and bottom quantiles and the mean rank autocorrelation of the score from one period to the next.
+
+In the formulas, $$f_{i , t}$$ is the factor of ticker i in period t and $$R_{i , t}$$ its forward return over the horizon h from period t. bar(f_t) and bar(R_t) are the means over the N tickers (over the group of i for the demeaned return), Spearman is the rank correlation over the tickers, P the number of periods per year and T the number of periods.
+
+The formula for the factor analysis is as follows:
 
 $$
 \text{IC}_{t} = \text{Spearman}(f_{i,t}, R_{i,t})
@@ -78,8 +82,6 @@ $$
 $$
 
 Where $$w_{i , t}$$ is the weight of the factor portfolio, $$R_{F , t}$$ its return, regressed on the return $$R_{U , t}$$ of the equally weighted tickers for its alpha and beta, the per period lines turn a mean return and its standard error over h periods into one period, and the standard error of a quantile is the standard deviation of its return over the periods divided by the square root of their number.
-
-The models are calculated per statement period and each period's score applies from the end of the fiscal period, or with point_in_time from the day it was filed, never earlier, so no day uses figures that were not known yet. The returns use the dividend and split adjusted close and start at the close of the period the score belongs to. Each ticker keeps its own history: a ticker without a score or a return in a period is left out of that period only.
 
 **References:**
 
@@ -158,6 +160,14 @@ analysis of the model.
 
 **Notes:**
 
+- The models are calculated per statement period and each period's score applies from
+the end of the fiscal period, or with point_in_time from the day it was filed, never
+earlier, so no day uses figures that were not known yet. The returns use the dividend
+and split adjusted close and start at the close of the period the score belongs to.
+Each ticker keeps its own history: a ticker without a score or a return in a period is
+left out of that period only.
+- The summary has a row per model and horizon. With detail, the result is one part of
+the analysis per period, quantile or group for a single model.
 - The IC is reported as measured: for a distress score where a higher value means
 more risk (Ohlson O, Zmijewski, Beneish M), a negative IC means the riskier
 companies went on to return less. Read the sign as the direction of the
@@ -223,11 +233,11 @@ Which returns:
 ## get_kaplan_zingales_index
 Calculates the Kaplan-Zingales (KZ) index of financial constraints: how hard it is for a firm to fund its investments with external finance.
 
-It is the index as constructed by Lamont, Polk and Saa-Requejo (2001). Kaplan and Zingales (1997) read the annual reports of the 49 low-dividend manufacturing firms of Fazzari, Hubbard and Petersen (1988), classified every firm-year from not to undoubtedly financially constrained and related the classes to accounting ratios with an ordered logit. Lamont, Polk and Saa-Requejo use Steven Kaplan's re-estimation of that logit on the five ratios available in Compustat as an index.
+The Kaplan-Zingales (KZ) index scores how financially constrained a firm is from five accounting ratios. It goes back to Kaplan and Zingales (1997), who read the annual reports of the 49 low-dividend manufacturing firms of Fazzari, Hubbard and Petersen (1988), classified every firm-year from not to undoubtedly financially constrained and related the classes to accounting ratios with an ordered logit.
 
-Lagged Net PPE is the net property, plant and equipment at the start of the window the flows cover. The dividends count by their size, as cash flow statements report the dividends paid as a negative amount.
+The index given here is that of Lamont, Polk and Saa-Requejo (2001), who turned Steven Kaplan's re-estimation of that logit on the five ratios available in Compustat into an index.
 
-The formula is as follows:
+The formula for the Kaplan-Zingales index is as follows:
 
 $$
 \text{Cash Flow to Capital} = \frac{\text{Income Before Extraordinary Items} + \text{Depreciation and Amortization}}{\text{Lagged Net PPE}}
@@ -253,7 +263,7 @@ $$
 \text{KZ} = -1.001909 \cdot \text{Cash Flow to Capital} + 0.2826389 \cdot Q + 3.139193 \cdot \text{Debt to Total Capital} - 39.3678 \cdot \text{Dividends to Capital} - 1.314759 \cdot \text{Cash to Capital}
 $$
 
-The variables follow the appendix of Lamont, Polk and Saa-Requejo (Compustat items):
+Where Lagged Net PPE is the net property, plant and equipment at the start of the window the flows cover. The variables follow the appendix of Lamont, Polk and Saa-Requejo (Compustat items):
 
 - Income Before Extraordinary Items (item 18): the net income from continuing operations, or the net income where it is not reported.
 - Depreciation and Amortization (item 14): that of the cash flow statement.
@@ -272,6 +282,9 @@ The Kaplan-Zingales index can be interpreted as follows:
 
 - paper | Lamont, Owen, Christopher Polk and Jesus Saa-Requejo. "Financial Constraints and Stock Returns." The Review of Financial Studies, Vol. 14, No. 2, 2001, pp. 529-554.
 - paper | Kaplan, Steven N. and Luigi Zingales. "Do Investment-Cash Flow Sensitivities Provide Useful Measures of Financing Constraints?" The Quarterly Journal of Economics, Vol. 112, No. 1, 1997, pp. 169-215.
+- paper | Fazzari, Steven M., R. Glenn Hubbard and Bruce C. Petersen. "Financing Constraints and Corporate Investment." Brookings Papers on Economic Activity, Vol. 1988, No. 1, 1988.
+- paper | Whited, Toni M. and Guojun Wu. "Financial Constraints Risk." The Review of Financial Studies, Vol. 19, No. 2, 2006, pp. 531-559.
+- paper | Hadlock, Charles J. and Joshua R. Pierce. "New Evidence on Measuring Financial Constraints: Moving Beyond the KZ Index." The Review of Financial Studies, Vol. 23, No. 5, 2010, pp. 1909-1940.
 
 **Args:**
 
@@ -303,6 +316,8 @@ pd.DataFrame: The Kaplan-Zingales index and its five ratios per ticker and perio
 
 **Notes:**
 
+- The dividends count by their size, as cash flow statements report the dividends paid
+as a negative amount.
 - The first period is NaN because the capital is that of the period before.
 - Kaplan and Zingales (1997) estimated the logit on low-dividend manufacturing firms
 with growing sales; Lamont, Polk and Saa-Requejo apply it to all manufacturing
@@ -347,11 +362,11 @@ Which returns:
 ## get_whited_wu_index
 Calculates the Whited-Wu (WW) index of financial constraints: how hard it is for a firm to fund its investments with external finance.
 
-It is the shadow value of external funds that Whited and Wu (2006) estimate from the Euler equation of a firm's investment on quarterly Compustat data for 1975-2001. Where the Kaplan-Zingales index comes from a classification of a few firms, this index is the cost of external finance implied by how firms invest, and leaves out Tobin's Q, which measures investment opportunities with much error. Sales growth and the industry's sales growth take its place: a constrained firm is one with good investment opportunities (a growing industry) it cannot fund (it grows less).
+The Whited-Wu (WW) index is the shadow value of external funds that Whited and Wu (2006) estimate from the Euler equation of a firm's investment on quarterly Compustat data for 1975-2001. Where the Kaplan-Zingales index comes from a classification of a few firms, this index is the cost of external finance implied by how firms invest.
 
-DIVPOS is 1 when the firm paid cash dividends (common or preferred) in the period and 0 when it paid none. Previous Revenue is that of the period before on yearly data and of the same quarter a year earlier on quarterly data. ISG is the average SG of the N tickers in the firm's industry, $$\text{SG}_{j}$$ the sales growth of ticker j.
+It also leaves out Tobin's Q, which measures investment opportunities with much error. Sales growth and the industry's sales growth take its place: a constrained firm is one with good investment opportunities (a growing industry) that it cannot fund (it grows less).
 
-The formula is as follows:
+The formula for the Whited-Wu index is as follows:
 
 $$
 \text{CF} = \frac{\text{Income Before Extraordinary Items} + \text{Depreciation and Amortization}}{\text{Total Assets}}
@@ -385,6 +400,8 @@ $$
 \text{WW} = -0.091 \cdot \text{CF} - 0.062 \cdot \text{DIVPOS} + 0.021 \cdot \text{TLTD} - 0.044 \cdot \text{LNTA} + 0.102 \cdot \text{ISG} - 0.035 \cdot \text{SG}
 $$
 
+Where DIVPOS is 1 when the firm paid cash dividends (common or preferred) in the period and 0 when it paid none, Previous Revenue is that of the period before on yearly data and of the same quarter a year earlier on quarterly data, ISG is the average SG of the N tickers in the firm's industry and $$\text{SG}_{j}$$ the sales growth of ticker j.
+
 The coefficients are those of equation 13 (column 4 of Table 1) of Whited and Wu (2006). The variables are those of Hennessy and Whited (2007) and Farre-Mensa and Ljungqvist (2016):
 
 - Income Before Extraordinary Items: the net income from continuing operations, or the net income where it is not reported.
@@ -392,11 +409,9 @@ The coefficients are those of equation 13 (column 4 of Table 1) of Whited and Wu
 - Total Assets and Long-Term Debt: at the end of the period.
 - The sales growth compares with the period before on yearly data and with the same quarter a year earlier on quarterly data, which leaves out the seasons.
 
-The industry sales growth is the average sales growth (equally weighted, the firm itself included) of the tickers in the Toolkit that share the firm's industry in their company profile (FinancialModelingPrep's industry, close to the three-digit SIC industries of Whited and Wu). A firm without industry peers in the Toolkit, or without a profile, uses its own sales growth: add companies of its industry to the tickers for an industry figure.
-
 The Whited-Wu index can be interpreted as follows:
 
-- A higher index means a more constrained firm. As with the Kaplan-Zingales index, the literature calls the top third of firms constrained and the bottom third unconstrained, each year; the index has no absolute cut-off.
+- A higher index means a more constrained firm. As with the Kaplan-Zingales index, the top third of firms ranked on it each year can be called constrained and the bottom third unconstrained; the index has no absolute cut-off.
 - The size term dominates the level: -0.044 * ln(assets in millions) is about -0.20 for a firm with $100 million of assets and -0.51 for one with $100 billion, so the index of most listed firms lies between about -0.6 and -0.1 on yearly data.
 
 **Also known as:** WW index, Whited-Wu, financing constraints, shadow cost of external funds.
@@ -436,11 +451,16 @@ pd.DataFrame: The Whited-Wu index and its six components per ticker and period.
 
 **Notes:**
 
+- The industry sales growth is the average sales growth (equally weighted, the firm
+itself included) of the tickers in the Toolkit that share the firm's industry in their
+company profile (FinancialModelingPrep's industry, close to the three-digit SIC
+industries of Whited and Wu). A firm without industry peers in the Toolkit, or without
+a profile, uses its own sales growth: add companies of its industry to the tickers for
+an industry figure.
 - The first period (the first four on quarterly data) is NaN because the sales growth
 needs a period to compare with.
 - On yearly statements the cash flow is a year's, four times a quarter's, so the CF
-term weighs more than in the quarterly estimation; this is how the index is
-commonly applied to yearly Compustat data (Hennessy and Whited 2007).
+term weighs more than in the quarterly estimation.
 - Whited and Wu's Tables 2 and 3 report quartile means of a "structural index" of
 0.55 to 0.80, a level equation 13 does not reproduce (it has no constant, and the
 Euler equation is estimated in first differences, which leaves the level
@@ -480,11 +500,11 @@ Which returns:
 ## get_size_age_index
 Calculates the size-age (SA) index of financial constraints of Hadlock and Pierce (2010).
 
-They coded the financial constraints of a random sample of firms from the text of their 10-K filings (1995-2004) and found that, of the usual measures, only size and age predict the constraints well: the Kaplan-Zingales ratios do not, once size and age are known. The index is their ordered logit on size and age alone, so it needs no market data and has few of the accounting choices that move the other indices.
+The size-age (SA) index measures how financially constrained a firm is from its size and age alone. Hadlock and Pierce (2010) coded the financial constraints of a random sample of firms from the text of their 10-K filings (1995-2004) and found that, of the usual measures, only size and age predict the constraints well: the Kaplan-Zingales ratios do not, once size and age are known.
 
-Real Total Assets is the total assets in millions of 2004 dollars, so the cap of 4500 is $4.5 billion.
+The index is their ordered logit on size and age, so it needs no market data and has few of the accounting choices that move the other indices.
 
-The formula is as follows:
+The formula for the size-age index is as follows:
 
 $$
 \text{Size} = \ln\left(\min\left(\text{Real Total Assets}, 4500\right)\right)
@@ -498,7 +518,7 @@ $$
 \text{SA} = -0.737 \cdot \text{Size} + 0.043 \cdot \text{Size}^{2} - 0.040 \cdot \text{Age}
 $$
 
-The variables are as follows:
+Where Real Total Assets is the total assets in millions of 2004 dollars, so the cap of 4500 is $4.5 billion. The variables are as follows:
 
 - Real Total Assets: the total assets at the end of the fiscal period divided by the US consumer price index (CPI-U, all items, from the Bank for International Settlements) of the month the period ends in, relative to its 2004 average; a month not published yet uses the latest published month.
 
@@ -510,7 +530,7 @@ The size-age index can be interpreted as follows:
 
 - A higher (less negative) index means a more constrained firm: a small, young firm.
 - Its lowest value is -4.64, for a firm at both caps ($4.5 billion of 2004 assets and 37 years listed). A new firm with $1 million of 2004 assets has 0, and a smaller one above 0 (its Size is negative). A firm listed 10 years with $100 million of 2004 assets has -2.88.
-- As with the other indices, the literature calls the top third of firms constrained and the bottom third unconstrained, each year; the index has no absolute cut-off.
+- As with the other indices, the top third of firms ranked on it each year can be called constrained and the bottom third unconstrained; the index has no absolute cut-off.
 
 **Also known as:** SA index, Hadlock-Pierce index, HP index, financing constraints.
 
@@ -582,7 +602,9 @@ Which returns:
 ## get_altman_z_score
 Calculates the Altman Z-Score, a financial metric used to predict the likelihood of a company going bankrupt.
 
-Edward Altman introduced the Z-Score in 1968 to predict bankruptcy from several accounting ratios at once rather than from one ratio at a time. With multiple discriminant analysis he weighed the ratios of 66 US manufacturers, half of which had filed for bankruptcy, into one score that best separates the companies that failed from those that did not. Every version of the score combines the liquidity, the accumulated and the current profitability and the leverage of a company, each scaled by its total assets or liabilities, and reads the result against two cut-offs: below the lower one companies resembled those that failed (the distress zone), above the upper one those that survived (the safe zone), and in between lies a grey zone.
+The Altman Z-Score predicts bankruptcy from several accounting ratios at once rather than from one ratio at a time. Edward Altman introduced it in 1968: with multiple discriminant analysis he weighed the ratios of 66 US manufacturers, half of which had filed for bankruptcy, into one score that best separates the companies that failed from those that did not.
+
+Every version of the score combines the liquidity, the accumulated and the current profitability and the leverage of a company, each scaled by its total assets or liabilities, and reads the result against two cut-offs: below the lower one companies resembled those that failed (the distress zone), above the upper one those that survived (the safe zone), and in between lies a grey zone.
 
 Share buybacks charged to retained earnings and accumulated losses both lower the retained earnings term, so a company that returns most of its earnings scores lower without being closer to distress, which is why the score is best read as a trend and next to its equity term. None of the versions is meant for banks or insurers, whose working capital and sales do not have the meaning the models were estimated on.
 
@@ -803,11 +825,11 @@ Which returns:
 ## get_ohlson_o_score
 Calculates the Ohlson O-Score, a financial metric used to predict the likelihood of a company going bankrupt.
 
-Unlike the Altman Z-Score, which is built with multiple discriminant analysis, the O-Score's coefficients come from a fitted logistic regression (logit) model. This is why the two models are usually reported side by side rather than one being treated as a replacement for the other: the Z-Score is only meaningful compared against Altman's empirically derived threshold bands, while the O-Score is directly interpretable as a probability of bankruptcy once passed through the logistic transform.
+The Ohlson O-Score predicts how likely a company is to go bankrupt from nine accounting variables covering its size, leverage, liquidity and profitability. Unlike the Altman Z-Score, which is built with multiple discriminant analysis, its coefficients come from a fitted logistic regression (logit) model.
 
-OENEG is 1 when the total liabilities exceed the total assets and 0 otherwise. INTWO is 1 when the net income was negative in both of the last two years and 0 otherwise. Net Income(t-1) is the net income of the year before, on quarterly data that of the same quarter a year earlier. O Score is the O-Score.
+The Z-Score is only meaningful against Altman's empirically derived threshold bands, while the O-Score is directly interpretable as a probability of bankruptcy once passed through the logistic transform.
 
-The formula is as follows:
+The formula for the Ohlson O-Score is as follows:
 
 $$
 \text{SIZE} = \ln\left(\frac{\text{Total Assets}}{\text{GNP Price Level Index}}\right)
@@ -861,6 +883,8 @@ $$
 \text{Bankruptcy Probability} = \frac{1}{1 + \exp\left(-\text{O Score}\right)}
 $$
 
+Where OENEG is 1 when the total liabilities exceed the total assets and 0 otherwise, INTWO is 1 when the net income was negative in both of the last two years and 0 otherwise, Net Income(t-1) is the net income of the year before (on quarterly data that of the same quarter a year earlier) and O Score is the O-Score.
+
 The Ohlson O-Score can be interpreted as follows:
 
 - Ohlson's (1980) original cutoff is a bankruptcy probability of 0.038 (3.8%), the threshold that minimized the sum of Type I and Type II misclassification errors on his sample. It is deliberately far below the naive 0.50 midpoint because bankruptcy is a rare event. Equivalently, in raw O-Score terms the cutoff sits at ln(0.038 / 0.962), i.e. approximately -3.23.
@@ -910,10 +934,9 @@ total assets are in the units of the statements, so for companies reporting in a
 currency the SIZE term (and the 0.038 cutoff) is only indicative.
 - Ohlson's original FUTL term uses "Funds from Operations", an accounting-flow concept that
 predates standardized cash flow statements. This implementation approximates Funds from
-Operations with Operating Cash Flow, the standard simplification used in modern
-reproductions of the O-Score.
-- The Beneish M-Score, Altman Z-Score, Piotroski F-Score and Ohlson O-Score are natural
-companions, using the same normalized financial statements as their input.
+Operations with Operating Cash Flow.
+- The Beneish M-Score, Altman Z-Score, Piotroski F-Score and Ohlson O-Score use the same
+normalized financial statements as their input.
 - As with the other bankruptcy and distress models, this is a probabilistic, not a
 definitive, indicator and should be combined with further fundamental analysis.
 
@@ -950,9 +973,9 @@ Which returns:
 ## get_zmijewski_score
 Calculates the Zmijewski Score, a financial metric used to predict the likelihood of a company going bankrupt.
 
-It is a simpler, three-variable model compared to both the Altman Z-Score and the Ohlson O-Score, and is commonly used as a robustness check when those two models disagree, since it is estimated on a different sample and with a different statistical technique (a probit model rather than discriminant analysis or logistic regression).
+The Zmijewski Score predicts how likely a company is to go bankrupt from three ratios: its return on assets, its leverage and its liquidity. It is simpler than both the Altman Z-Score and the Ohlson O-Score, and was estimated on a different sample and with a different statistical technique (a probit model rather than discriminant analysis or logistic regression).
 
-The formula is as follows:
+The formula for the Zmijewski Score is as follows:
 
 $$
 \text{Net Income to Total Assets} = \frac{\text{Net Income}}{\text{Total Assets}}
@@ -974,7 +997,7 @@ $$
 \text{Bankruptcy Probability} = \Phi(X)
 $$
 
-Phi is the standard normal cumulative distribution function.
+Where Phi is the standard normal cumulative distribution function.
 
 The Zmijewski Score can be interpreted as follows:
 
@@ -1055,9 +1078,9 @@ Which returns:
 ## get_springate_score
 Calculates the Springate Score, a financial metric used to predict the likelihood of a company going bankrupt.
 
-It follows the same multiple discriminant analysis methodology as the Altman Z-Score, but was calibrated on a smaller, Canadian-firm sample using four financial ratios instead of five.
+The Springate Score is a bankruptcy prediction model that follows the same multiple discriminant analysis methodology as the Altman Z-Score. It was calibrated on a smaller sample of Canadian firms and uses four financial ratios instead of five.
 
-The formula is as follows:
+The formula for the Springate Score is as follows:
 
 $$
 \text{Working Capital to Total Assets} = \frac{\text{Working Capital}}{\text{Total Assets}}
@@ -1156,9 +1179,9 @@ Which returns:
 ## get_grover_score
 Calculates the Grover Score, a financial metric used to predict the likelihood of a company going bankrupt.
 
-It was developed by re-estimating the coefficients of a reduced-form Altman Z-Score and adding a Return on Assets term, using a sample that paired each of Altman's original bankrupt firms with a matched non-bankrupt firm from the same industry and year.
+The Grover Score is a bankruptcy prediction model built by re-estimating the coefficients of a reduced-form Altman Z-Score and adding a return on assets term. Its sample paired each of Altman's original bankrupt firms with a matched non-bankrupt firm from the same industry and year.
 
-The formula is as follows:
+The formula for the Grover Score is as follows:
 
 $$
 \text{Working Capital to Total Assets} = \frac{\text{Working Capital}}{\text{Total Assets}}
@@ -1179,7 +1202,7 @@ $$
 The Grover Score can be interpreted as follows:
 
 - A Grover Score of -0.02 or lower indicates a high likelihood of bankruptcy.
-- A Grover Score of 0.01 or higher indicates a low likelihood of bankruptcy (per some secondary sources), leaving a gray area in between the two thresholds.
+- A higher Grover Score indicates a lower likelihood of bankruptcy.
 
 **Also known as:** Grover Score, G-Score, bankruptcy prediction, financial distress score.
 
@@ -1222,7 +1245,7 @@ further fundamental analysis.
 - EBIT is the reported Operating Income, as in the Altman Z-Score calculation elsewhere
 in this module. Return on
 Assets uses the point-in-time Total Assets balance (not averaged), matching the
-original Grover (2001) specification.
+original Grover specification.
 
 
 **As an example:**
@@ -1253,11 +1276,9 @@ Which returns:
 ## get_fulmer_h_score
 Calculates the Fulmer H-Score, a financial metric used to predict the likelihood of a company going bankrupt.
 
-Unlike the Altman Z-Score, which was built on relatively large, listed manufacturing companies, the Fulmer H-Score was calibrated on a matched-pair sample of small, failed and non-failed U.S. companies, using nine financial ratios selected via step-wise multiple discriminant analysis.
+The Fulmer H-Score is a bankruptcy prediction model for small companies. Unlike the Altman Z-Score, which was built on relatively large, listed manufacturing companies, it was calibrated on a matched-pair sample of small, failed and non-failed U.S. companies, using nine financial ratios selected via step-wise multiple discriminant analysis.
 
-Income Before Tax is the EBT, EBIT the reported Operating Income and H Score the H-Score.
-
-The formula is as follows:
+The formula for the Fulmer H-Score is as follows:
 
 $$
 V_{1} = \frac{\text{Retained Earnings}}{\text{Total Assets}}
@@ -1299,7 +1320,7 @@ $$
 \text{H Score} = 5.528 \cdot V_{1} + 0.212 \cdot V_{2} + 0.073 \cdot V_{3} + 1.270 \cdot V_{4} - 0.120 \cdot V_{5} + 2.335 \cdot V_{6} + 0.575 \cdot V_{7} + 1.083 \cdot V_{8} + 0.894 \cdot V_{9} - 6.075
 $$
 
-With `trailing`, the flows are summed over the trailing periods and the balance sheet items are those at the end of the period, the statement-date balances the score was estimated on.
+Where Income Before Tax is the EBT, EBIT the reported Operating Income and H Score the H-Score.
 
 The Fulmer H-Score can be interpreted as follows:
 
@@ -1341,6 +1362,8 @@ pd.DataFrame: DataFrame containing the Fulmer H-Score and its components.
 
 **Notes:**
 
+- With trailing, the flows are summed over the trailing periods and the balance sheet items
+are those at the end of the period, the statement-date balances the score was estimated on.
 - Because V7 and V9 involve a natural logarithm, periods where Tangible Total Assets
 is zero or negative, where EBIT and Interest Expense do not share the same sign, or
 where the company reports no Interest Expense at all, will produce NaN and therefore
@@ -1386,11 +1409,9 @@ Which returns:
 ## get_taffler_z_score
 Calculates the Taffler z-score, a discriminant model of financial distress estimated on UK listed industrial companies (Taffler, 1983).
 
-It combines profitability, working capital, financial risk and liquidity, and Agarwal and Taffler (2007) showed that it kept its predictive ability over 25 years of UK data. A negative score places a company in the at-risk region.
+The Taffler z-score is a discriminant model of financial distress that Taffler (1983) estimated on UK listed industrial companies. It combines profitability, working capital, financial risk and liquidity, and Agarwal and Taffler (2007) showed that it kept its predictive ability over 25 years of UK data.
 
-$$X_{1}$$ is the Profit Before Tax to Current Liabilities, $$X_{2}$$ the Current Assets to Total Liabilities, $$X_{3}$$ the Current Liabilities to Total Assets and $$X_{4}$$ the No-Credit Interval in days. Taffler Z is the Taffler z-score.
-
-The formula is as follows:
+The formula for the Taffler z-score is as follows:
 
 $$
 X_{1} = \frac{\text{Income Before Tax}}{\text{Total Current Liabilities}}
@@ -1415,6 +1436,8 @@ $$
 $$
 \text{Taffler Z} = 3.20 + 12.18 \cdot X_{1} + 2.50 \cdot X_{2} - 10.68 \cdot X_{3} + 0.029 \cdot X_{4}
 $$
+
+Where $$X_{1}$$ is the Profit Before Tax to Current Liabilities, $$X_{2}$$ the Current Assets to Total Liabilities, $$X_{3}$$ the Current Liabilities to Total Assets, $$X_{4}$$ the No-Credit Interval in days and Taffler Z the Taffler z-score.
 
 The Taffler z-score can be interpreted as follows:
 
@@ -1498,7 +1521,9 @@ Which returns:
 ## get_merton_distance_to_default
 Calculate the distance to default and probability of default with the Merton (1974) structural credit model.
 
-Merton (1974) saw the equity of a company as a call option on its assets with the face value of its debt as strike price: at the horizon the shareholders receive what the assets are worth beyond the debt, and the company defaults when the assets are worth less than the debt. The market value and the volatility of the assets cannot be observed, but they can be solved from those of the shares, which react to news every day, long before a rating changes. The distance to default is the number of standard deviations by which the asset value is expected to lie above the default point at the horizon, and the probability of default the chance that it ends below it. The default point is the short-term debt plus half of the long-term debt, the convention of Moody's KMV (Crosbie and Bohn, 2003), as debt that is not yet due gives a company room to continue for a while with assets below its total liabilities.
+The Merton model is a structural credit model: it sees the equity of a company as a call option on its assets with the face value of its debt as strike price (Merton, 1974). At the horizon the shareholders receive what the assets are worth beyond the debt, and the company defaults when the assets are worth less than the debt. The market value and the volatility of the assets cannot be observed, but they can be solved from those of the shares, which react to news every day, long before a rating changes.
+
+The distance to default is the number of standard deviations by which the asset value is expected to lie above the default point at the horizon, and the probability of default the chance that it ends below it. The default point is the short-term debt plus half of the long-term debt, the convention of Moody's KMV (Crosbie and Bohn, 2003), as debt that is not yet due gives a company room to continue for a while with assets below its total liabilities.
 
 The Merton Distance to Default solves the two equations of the model on the last day of the period for the asset value and the asset volatility, and gives the distance to default, the risk-neutral probability of default, the value and the credit spread of the debt, the recovery rate and the expected loss.
 
@@ -1550,7 +1575,7 @@ $$
 \text{Expected Loss} = \text{Probability of Default} \cdot (1 - \text{Recovery Rate})
 $$
 
-A larger distance to default means a safer company. The probability is risk-neutral: it ranks companies by credit risk well but tends to understate the actual default rate of safe ones, and the credit spread of a one-year horizon is close to zero for all but the riskiest companies, well below the spreads their bonds trade at.
+A larger distance to default means a safer company. The probability is risk-neutral, and the credit spread of a one-year horizon is close to zero for all but the riskiest companies, well below the spreads their bonds trade at.
 
 The Iterative Distance to Default is the procedure of Moody's KMV (Crosbie and Bohn, 2003) as Vassalou and Xing (2004) apply it. Instead of solving the two equations on one day, it solves the asset value of every day of the past year from that day's market value of the equity, estimates the asset volatility from those asset values and repeats both steps until the volatility settles. It uses the assets' own expected return, so its probability of default is an actual rather than a risk-neutral one; Vassalou and Xing used it to show that default risk is priced in equity returns.
 
@@ -1747,8 +1772,7 @@ Default (a decimal) as the last row.
 
 **Notes:**
 
-- The probability is the model's risk-neutral probability; it ranks companies by
-credit risk well but tends to understate the actual default rate of safe ones.
+- The probability is the model's risk-neutral probability.
 - Financial companies, whose debt is their raw material, are outside the model's
 intended use, and so is the debt of a captive finance arm (a carmaker's lending
 business), which raises the default point and the CreditGrades spread.
@@ -1810,11 +1834,11 @@ Which returns:
 ## get_campbell_hilscher_szilagyi_score
 Calculate the probability of failure of Campbell, Hilscher and Szilagyi (2008), a logit model that combines accounting figures with market data to predict failure.
 
-Failure is a bankruptcy filing, a delisting or a D (default) rating. It measures profitability and leverage against the market value of the assets rather than the book value, and adds the excess return of the shares, their volatility, the company's size, its cash, its market-to-book ratio and its share price. In the paper it predicts failure better than Shumway's (2001) model and than the Merton distance to default.
+The failure model of Campbell, Hilscher and Szilagyi (2008) predicts whether a company will fail, which means a bankruptcy filing, a delisting or a D (default) rating. It measures profitability and leverage against the market value of the assets rather than the book value, and adds the excess return of the shares, their volatility, the company's size, its cash, its market-to-book ratio and its share price. In the paper it predicts failure better than Shumway's (2001) model and than the Merton distance to default.
 
-The model is the 12-month-ahead logit of Table IV, column (3), of the paper. MTA is the market value of total assets. NIMTAAVG is the average of NIMTA over four quarters (NIMTA(t-k) is that of k quarters before) and EXRETAVG the average of the monthly EXRET over twelve months (EXRET(t-k) is that of k months before), with weights that halve every quarter. Index Return is the return of the S&P 500 and Index Market Value the total market value of the S&P 500. The Adjusted Book Equity follows Cohen, Polk and Vuolteenaho (2003), and a value that is still not positive becomes 1. SIGMA is the annualized volatility around zero of the N daily returns $$r_{i}$$ of the three months before, NaN with fewer than five non-zero returns.
+The model is the 12-month-ahead logit of Table IV, column (3), of the paper.
 
-The formula is as follows:
+The formula for the Campbell-Hilscher-Szilagyi model is as follows:
 
 $$
 \text{LPFD} = -9.164 - 20.264 \cdot \text{NIMTAAVG} + 1.416 \cdot \text{TLMTA} - 7.129 \cdot \text{EXRETAVG} + 1.411 \cdot \text{SIGMA} - 0.045 \cdot \text{RSIZE} - 2.132 \cdot \text{CASHMTA} + 0.075 \cdot \text{MB} - 0.058 \cdot \text{PRICE}
@@ -1876,7 +1900,9 @@ $$
 \text{PRICE} = \ln\left(\min\left(\text{Share Price}, 15\right)\right)
 $$
 
-Book Equity is Total Shareholder Equity plus Deferred Tax Liabilities minus Preferred Stock (Davis, Fama and French, 2000), the latter two counted as zero when not reported. The market value of equity is the closing price times the diluted weighted average shares, the returns are total returns (Adj Close) against the S&P 500 total return index (^SP500TR), and every market variable is measured on the day each period's figures apply from (the fiscal period end, or the filing day with point_in_time): no market data after that day is used.
+Where MTA is the market value of total assets. NIMTAAVG is the average of NIMTA over four quarters (NIMTA(t-k) is that of k quarters before) and EXRETAVG the average of the monthly EXRET over twelve months (EXRET(t-k) is that of k months before), with weights that halve every quarter. Index Return is the return of the S&P 500 and Index Market Value the total market value of the S&P 500. SIGMA is the annualized volatility around zero of the N daily returns $$r_{i}$$ of the three months before, NaN with fewer than five non-zero returns.
+
+The Adjusted Book Equity follows Cohen, Polk and Vuolteenaho (2003), and a value that is still not positive becomes 1. Book Equity is Total Shareholder Equity plus Deferred Tax Liabilities minus Preferred Stock (Davis, Fama and French, 2000), the latter two counted as zero when not reported.
 
 The probability is that of failing in the month 12 months ahead, given that the company survives until then. It is a monthly probability, not the probability of failing within a year. For comparison, between 0.4% and 3.7% of the companies in the paper's sample failed per year from 1983 to 2003 (Table I).
 
@@ -1910,11 +1936,16 @@ the CHS Score (LPFD) and the Failure Probability (a decimal).
 
 **Notes:**
 
+- The market value of equity is the closing price times the diluted weighted average
+shares, the returns are total returns (Adj Close) against the S&P 500 total return
+index (^SP500TR), and every market variable is measured on the day each period's
+figures apply from (the fiscal period end, or the filing day with point_in_time): no
+market data after that day is used.
 - Winsorization: the paper winsorizes every variable at the 5th and 95th
 percentiles of the monthly cross-section of all US companies, which a
 calculation per company cannot repeat. Each variable (NIMTA per quarter, EXRET
 per month) is clipped instead to the range the winsorized variables span in
-the paper's full - <u>sample (Table II, minimum and maximum):</u> NIMTA -0.069 to 0.028,
+the paper's full sample (Table II, minimum and maximum): NIMTA -0.069 to 0.028,
 TLMTA 0.036 to 0.923, EXRET -0.243 to 0.218, RSIZE -13.568 to -6.773, SIGMA
 0.153 to 1.353, CASHMTA 0.002 to 0.358, MB 0.358 to 6.471 and PRICE -0.065 to
 2.708. The variables are shown clipped, as they enter the score; a company
@@ -1980,11 +2011,11 @@ Which returns:
 ## get_shumway_score
 Calculate the bankruptcy probability of Shumway's (2001) hazard model, which combines two accounting ratios of Zmijewski's model with three market variables.
 
-The market variables are the company's size relative to the market, its excess return over the past year and the volatility of its returns that the market does not explain. Shumway estimated it as a discrete-time hazard model (a logit on every firm year), which uses every year a company is observed rather than one per company, and found that the market variables predict bankruptcy better than most accounting ratios.
+Shumway's (2001) hazard model predicts how likely a company is to file for bankruptcy from two accounting ratios of Zmijewski's model and three market variables: the company's size relative to the market, its excess return over the past year and the volatility of its returns that the market does not explain. Shumway estimated it as a discrete-time hazard model (a logit on every firm year), which uses every year a company is observed rather than one per company, and found that the market variables predict bankruptcy better than most accounting ratios.
 
-The model is Table 6 of the paper: Combined H is panel B (the combined model) and Market H panel A (the market model), and H in the probability is the score of the chosen model. NITA is the NI/TA and TLTA the TL/TA. EXRET is the return of the shares over the past twelve months, cumulated from the monthly returns $$\text{Return}_{m}$$, minus that of the S&P 500 total return index (Index $$\text{Return}_{m}$$), and Index Market Value is the total market value of the S&P 500. SIGMA is the standard deviation of the residuals $$e_{m}$$ of a regression of the twelve monthly returns of the shares on those of the S&P 500 (the standard error of the regression), a monthly figure.
+The model is Table 6 of the paper: Combined H is panel B (the combined model) and Market H panel A (the market model), and H in the probability is the score of the chosen model.
 
-The formula is as follows:
+The formula for the Shumway hazard model is as follows:
 
 $$
 \text{Combined H} = -13.303 - 1.982 \cdot \text{NITA} + 3.593 \cdot \text{TLTA} - 0.467 \cdot \text{RELSIZE} - 1.809 \cdot \text{EXRET} + 5.791 \cdot \text{SIGMA}
@@ -2022,6 +2053,8 @@ $$
 \text{SIGMA} = \sqrt{\frac{\sum_{m=1}^{12} e_{m}^{2}}{12 - 2}}
 $$
 
+Where NITA is the NI/TA and TLTA the TL/TA. EXRET is the return of the shares over the past twelve months, cumulated from the monthly returns $$\text{Return}_{m}$$, minus that of the S&P 500 total return index (Index $$\text{Return}_{m}$$), and Index Market Value is the total market value of the S&P 500. SIGMA is the standard deviation of the residuals $$e_{m}$$ of a regression of the twelve monthly returns of the shares on those of the S&P 500 (the standard error of the regression), a monthly figure.
+
 The probability is that of a bankruptcy filing in the year after the period, the statements and market data being known at its end. For comparison, 300 of the 39,745 firm years in Shumway's sample ended in bankruptcy (0.75%).
 
 **Also known as:** Shumway hazard model, hazard model bankruptcy probability, Shumway score.
@@ -2058,8 +2091,8 @@ Probability (a decimal).
 
 - Truncation: Shumway truncates every variable at the 1st and 99th percentiles of his
 sample, which a calculation per company cannot repeat. Each variable is clipped instead
-to the range it spans in the paper's sample after - <u>truncation (Table 1, minimum and
-maximum):</u> NI/TA -0.329 to 0.231, TL/TA 0.090 to 1.028, RELSIZE -13.616 to -6.115,
+to the range it spans in the paper's sample after truncation (Table 1, minimum and
+maximum): NI/TA -0.329 to 0.231, TL/TA 0.090 to 1.028, RELSIZE -13.616 to -6.115,
 EXRET -0.817 to 2.181 and SIGMA 0.030 to 0.325. A company larger than about 0.2% of the
 S&P 500 has the largest RELSIZE the paper used.
 - The market: Shumway compares with all NYSE and AMEX companies (the value-weighted CRSP
@@ -2071,8 +2104,8 @@ RELSIZE enters with -0.467, a total market value 25% too low moves the score by 
 probability are NaN.
 - The market value of equity is the closing price times the diluted weighted average
 shares, the returns are total returns (Adj Close), and every market variable is
-measured up to the day each period's figures apply - <u>from (the fiscal period end, or the
-filing day with point_in_time):</u> no later data is used. Shumway lags the statements by
+measured up to the day each period's figures apply from (the fiscal period end, or the
+filing day with point_in_time): no later data is used. Shumway lags the statements by
 at least six months so they are known; set point_in_time on the Toolkit to measure on
 the filing day instead.
 - On quarterly statements the net income is that of the trailing twelve months, as the
@@ -2112,9 +2145,9 @@ Which returns:
 ## get_synthetic_credit_rating
 Calculate a synthetic credit rating and the cost of debt that comes with it, from the interest coverage ratio (EBIT divided by interest expense), following Aswath Damodaran.
 
-Most companies have no traded bonds or rating of their own; the coverage ratio is the measure that explains ratings best, so it is mapped to the rating that companies with a similar ratio have, and to that rating's default spread over the risk free rate. The Rating and Default Spread come from Damodaran's synthetic rating table, and Pre Tax Cost of Debt is the Pre-tax Cost of Debt.
+A synthetic credit rating is the rating a company would get on the strength of its interest coverage ratio (EBIT divided by interest expense), following Aswath Damodaran. Most companies have no traded bonds or rating of their own, and the coverage ratio is the measure that explains ratings best. It is therefore mapped to the rating that companies with a similar ratio have, and to that rating's default spread over the risk free rate.
 
-The formula is as follows:
+The formula for the synthetic credit rating is as follows:
 
 $$
 \text{Interest Coverage Ratio} = \frac{\text{EBIT}}{\text{Interest Expense}}
@@ -2124,7 +2157,9 @@ $$
 \text{Pre Tax Cost of Debt} = \text{Risk Free Rate} + \text{Default Spread}
 $$
 
-The table, with this year's default spreads, is read from Damodaran's website. Large and small companies use different coverage ranges, as smaller companies need a higher coverage for the same rating.
+Where the Rating and Default Spread come from Damodaran's synthetic rating table, and Pre Tax Cost of Debt is the Pre-tax Cost of Debt.
+
+Large and small companies use different coverage ranges, as smaller companies need a higher coverage for the same rating.
 
 **Also known as:** implied credit rating, interest coverage rating, cost of debt.
 
@@ -2157,9 +2192,10 @@ Spread, Risk Free Rate and Pre-tax Cost of Debt.
 
 **Notes:**
 
+- The table, with this year's default spreads, is read from Damodaran's website.
 - A period without interest expense (reported as zero or not reported) and with a
 positive EBIT has an infinite coverage ratio, which Damodaran's tables map to the
-highest - <u>rating (Aaa/AAA):</u> there is no interest the operating income has to cover.
+highest rating (Aaa/AAA): there is no interest the operating income has to cover.
 Its coverage ratio shows as NaN. This also holds for a company with debt whose
 statements do not report its interest separately, such as Apple from its fiscal
 year 2024. The rating is NaN where the EBIT (Operating Income) is missing, and for
@@ -2209,7 +2245,9 @@ Which returns:
 ## get_dupont_analysis
 Perform a Dupont analysis to breakdown the return on equity (ROE) into its components.
 
-The return on equity (ROE) says how much a company earns on the capital of its shareholders, but not how it earns it. The DuPont decomposition, developed at the DuPont Corporation in the early twentieth century, writes the return on equity as a product of ratios that each stand for one driver, so that a change in the return can be traced to the margin, the use of the assets or the leverage behind it. The value of the decomposition is in comparing the factors with peers and over time: a retailer earns its return on equity through asset turnover, a software company through its margin and a bank through leverage. Soliman (2008) found that the components carry information about future profitability that the return on equity alone does not.
+The DuPont decomposition writes the return on equity (ROE) as a product of ratios that each stand for one driver. The return on equity says how much a company earns on the capital of its shareholders, but not how it earns it; the decomposition, named after the DuPont Corporation, traces a change in the return to the margin, the use of the assets or the leverage behind it.
+
+The value of the decomposition is in comparing the factors with peers and over time: two companies can earn the same return on equity, one through its asset turnover and the other through its margin or its leverage. Soliman (2008) found that the components carry information about future profitability that the return on equity alone does not.
 
 The DuPont Analysis splits the return on equity into three factors: the Net Profit Margin (profitability), the Asset Turnover (efficiency) and the Equity Multiplier (leverage).
 
@@ -2231,7 +2269,7 @@ $$
 \text{ROE} = \text{Net Profit Margin} \cdot \text{Asset Turnover} \cdot \text{Equity Multiplier}
 $$
 
-A rising return on equity driven only by the Equity Multiplier, for example through share buybacks that shrink the equity, is of lower quality than one driven by the margin or the turnover, and with negative equity the decomposition stops being meaningful.
+A rising return on equity driven only by the Equity Multiplier, for example through share buybacks that shrink the equity, comes from leverage rather than from the margin or the turnover, and with negative equity the decomposition stops being meaningful.
 
 The Extended DuPont Analysis splits the Net Profit Margin of the three-factor analysis further into the Tax Burden, the Interest Burden and the Operating Profit Margin, so that the effect of taxation, of financing costs and of operating performance on the return on equity can be read separately.
 
@@ -2261,7 +2299,7 @@ $$
 \text{ROE} = \text{Interest Burden Ratio} \cdot \text{Tax Burden Ratio} \cdot \text{Operating Profit Margin} \cdot \text{Asset Turnover} \cdot \text{Equity Multiplier}
 $$
 
-An Interest Burden Ratio of 1 means no net interest expense, and it falls as interest costs rise; the Tax Burden Ratio is one minus the effective tax rate. The first three factors multiply back to the Net Profit Margin, so both analyses give the same return on equity. As with the three-factor analysis, a return on equity that rises through the Equity Multiplier alone is of lower quality, and with negative equity the decomposition stops being meaningful.
+An Interest Burden Ratio of 1 means no net interest expense, and it falls as interest costs rise; the Tax Burden Ratio is one minus the effective tax rate. The first three factors multiply back to the Net Profit Margin, so both analyses give the same return on equity. As with the three-factor analysis, a return on equity that rises through the Equity Multiplier alone comes from leverage, and with negative equity the decomposition stops being meaningful.
 
 **Also known as:**
 
@@ -2357,11 +2395,11 @@ Which returns:
 ## get_nissim_penman_decomposition
 Perform the Nissim and Penman (2001) decomposition of the return on common equity (ROCE) into the return on the operations and the effect of how they are financed.
 
-Where the DuPont analyses split the return on equity into margins, turnover and an equity multiplier that mixes operating and financing liabilities, Nissim and Penman separate the operating activities from the financing activities. The return on common equity becomes the return on net operating assets (RNOA) plus a leverage effect: the financial leverage (FLEV) times the spread between the RNOA and the net borrowing cost (NBC). Borrowing raises the return on equity only while the operations earn more than the debt costs, and a company with net financial assets (negative FLEV) has a return on equity below its RNOA when its financial assets earn less than its operations.
+The Nissim and Penman (2001) decomposition splits the return on common equity (ROCE) into the return the operations earn and the effect of how they are financed. Where the DuPont analyses split the return on equity into margins, turnover and an equity multiplier that mixes operating and financing liabilities, Nissim and Penman separate the operating activities from the financing activities.
 
-RNOA is the Return on Net Operating Assets, NBC the Net Borrowing Cost, FLEV the Financial Leverage and ROCE the Return on Common Equity.
+The return on common equity then becomes the return on net operating assets (RNOA) plus a leverage effect: the financial leverage (FLEV) times the spread between the RNOA and the net borrowing cost (NBC). Borrowing raises the return on equity only while the operations earn more than the debt costs, and a company with net financial assets (negative FLEV) has a return on equity below its RNOA when its financial assets earn less than its operations.
 
-The formula is as follows:
+The formula for the Nissim and Penman decomposition is as follows:
 
 $$
 \text{Net Financial Expense} = (\text{Interest Expense} - \text{Interest Income}) \cdot (1 - \text{Effective Tax Rate})
@@ -2407,7 +2445,9 @@ $$
 \text{ROCE} = \text{RNOA} + \text{Leverage Effect}
 $$
 
-The return on net operating assets is the product of the margin and the turnover of the operations. Soliman (2008) finds that the changes in the two predict future changes in the RNOA and stock returns that analysts and investors only partly anticipate (the changes are the result with growth or a "diff" transform). PM is the Operating Profit Margin and ATO the Net Operating Asset Turnover.
+Where RNOA is the Return on Net Operating Assets, NBC the Net Borrowing Cost, FLEV the Financial Leverage and ROCE the Return on Common Equity.
+
+The return on net operating assets is in turn the product of the margin and the turnover of the operations, with PM the Operating Profit Margin and ATO the Net Operating Asset Turnover. Soliman (2008) finds that the changes in the two predict future changes in the RNOA and stock returns that analysts and investors only partly anticipate.
 
 The formula for the margin and the turnover is as follows:
 
@@ -2471,6 +2511,8 @@ Equity per ticker and period.
 
 **Notes:**
 
+- The changes in the margin and the turnover that Soliman (2008) studies are the result
+with growth or a "diff" transform.
 - The Return on Common Equity equals Net Income / Average Common Equity exactly, as the
 net operating assets are the net financial obligations plus the common equity and the
 operating income the net income plus the net financial expense. It differs from the
@@ -2532,13 +2574,13 @@ Which returns:
 ## get_return_decomposition
 The Return Decomposition splits the share price return over a window into the growth of the Earnings per Share and the change of the Price-to-Earnings ratio.
 
-The ratio is the multiple, and it adds the dividends paid over the window for the total return. It shows whether a share rose because the company earned more or because investors paid more for the same earnings, e.g. a share whose earnings beat expectations but whose price fell because its multiple contracted.
+The return decomposition separates the two sources of a share's price return over a window: the growth of its Earnings per Share and the change of the multiple investors pay for those earnings, the Price-to-Earnings ratio. Adding the dividends paid over the window gives the total return.
 
-Since the share price equals the Earnings per Share times the P/E ratio, the price relative over a window is the product of the earnings relative and the multiple relative, which is the earnings and valuation split of equity returns used in return attribution (e.g. Bogle, "Common Sense on Mutual Funds", and the building blocks of Grinold and Kroner, "The Equity Risk Premium", 2002).
+It shows whether a share rose because the company earned more or because investors paid more for the same earnings, e.g. a share whose earnings beat expectations but whose price fell because its multiple contracted.
 
-The window spans k periods (`lag`), so Price(t-k) and EPS(t-k) are those at its start, PE Change is the P/E Change and Window Dividends the Dividends per Share paid over the window.
+Since the share price equals the Earnings per Share times the P/E ratio, the price relative over a window is the product of the earnings relative and the multiple relative, which is the earnings and valuation split of equity returns used in return attribution (e.g. Bogle, "Common Sense on Mutual Funds").
 
-The formula is as follows:
+The formula for the return decomposition is as follows:
 
 $$
 1 + \text{Price Return} = (1 + \text{EPS Growth}) \cdot (1 + \text{PE Change})
@@ -2563,6 +2605,8 @@ $$
 $$
 \text{Total Return} = \text{Price Return} + \text{Dividend Return}
 $$
+
+Where the window spans k periods, so Price(t-k) and EPS(t-k) are those at its start, PE Change is the P/E Change and Window Dividends the Dividends per Share paid over the window.
 
 In logarithmic form the parts are log returns that add up.
 
@@ -2611,6 +2655,7 @@ Return per ticker (rows) and period (columns), as decimals.
 
 **Notes:**
 
+- The window of k periods is the lag.
 - The share price is the traded Close (adjusted for splits, not for dividends) at the end
 of each fiscal period, and the Earnings per Share is the Net Income over the weighted
 average (diluted) shares, as in `ratios.get_earnings_per_share`.
@@ -2660,11 +2705,9 @@ Which returns:
 ## get_sustainable_growth_rate
 The Sustainable Growth Rate (SGR) is the maximum rate at which a company can grow its revenue without new equity or more leverage.
 
-It uses internally generated funds only.
+The sustainable growth rate (SGR) is the fastest a company can grow its revenue with internally generated funds only, without issuing new equity or raising its leverage.
 
-Beginning Total Shareholder Equity is the Total Shareholder Equity at the beginning of the period.
-
-The formula is as follows:
+The formula for the sustainable growth rate is as follows:
 
 $$
 \text{Return on Equity} = \frac{\text{Net Income}}{\text{Beginning Total Shareholder Equity}}
@@ -2677,6 +2720,8 @@ $$
 $$
 \text{SGR} = \text{Return on Equity} \cdot \text{Retention Ratio}
 $$
+
+Where Beginning Total Shareholder Equity is the Total Shareholder Equity at the beginning of the period.
 
 The SGR assumes the company keeps its leverage and pays out only through dividends. Companies that return cash mainly through share buybacks have a low payout ratio on paper and a return on equity inflated by a shrinking equity base, so their SGR overstates what they can fund internally.
 
@@ -2712,11 +2757,11 @@ pd.DataFrame: DataFrame containing the Sustainable Growth Rate.
 
 **Notes:**
 
-- Growing faster than the SGR without external financing typically requires either
+- Growing faster than the SGR without external financing requires either
 improving profitability, reducing the dividend payout, or increasing leverage.
 - Following Higgins ("Analysis for Financial Management"), the Return on Equity is measured
-on the equity at the beginning of the - <u>period (the previous period's closing balance, or that of
-`trailing` periods back with `trailing` set):</u> the retained earnings then grow that equity by
+on the equity at the beginning of the period (the previous period's closing balance, or that of
+`trailing` periods back with `trailing` set): the retained earnings then grow that equity by
 exactly the SGR. The two forms are equal under the model's assumption that equity grows only
 through retained earnings: with that assumption the SGR equals ROE * b / (1 - ROE * b) with the
 Return on Equity measured on the ending equity. Share issuance, buybacks and other changes in
@@ -2750,11 +2795,9 @@ Which returns:
 ## get_internal_growth_rate
 The Internal Growth Rate (IGR) is the maximum rate at which a company can grow its revenue using only its retained earnings.
 
-It raises no external financing, neither debt nor equity.
+The internal growth rate (IGR) is the fastest a company can grow its revenue using only its retained earnings, without raising any external financing, neither debt nor equity.
 
-Ending Total Assets are the Total Assets at the end of the period.
-
-The formula is as follows:
+The formula for the internal growth rate is as follows:
 
 $$
 \text{Return on Assets} = \frac{\text{Net Income}}{\text{Ending Total Assets}}
@@ -2767,6 +2810,8 @@ $$
 $$
 \text{IGR} = \frac{\text{Return on Assets} \cdot \text{Retention Ratio}}{1 - (\text{Return on Assets} \cdot \text{Retention Ratio})}
 $$
+
+Where Ending Total Assets are the Total Assets at the end of the period.
 
 **Also known as:** IGR.
 
@@ -2838,9 +2883,11 @@ Which returns:
 ## get_fundamental_growth_rate
 Calculate Damodaran's fundamental growth rate of operating income.
 
-It is the growth that a company's reinvestment produces at its return on capital, with the reinvestment rate and the sales-to-capital ratio it is built from. Where the sustainable growth rate grows the equity with the retained net income, this grows the operating income with the capital reinvested in the operations, the growth a discounted cash flow valuation of the firm assumes.
+Damodaran's fundamental growth rate is the growth in operating income that a company's reinvestment produces at its return on capital. It comes with the reinvestment rate and the sales-to-capital ratio it is built from.
 
-The formula is as follows:
+Where the sustainable growth rate grows the equity with the retained net income, the fundamental growth rate grows the operating income with the capital reinvested in the operations. It is the growth a discounted cash flow valuation of the firm assumes.
+
+The formula for the fundamental growth rate is as follows:
 
 $$
 \text{NOPAT} = \text{EBIT} \cdot (1 - \text{Tax Rate})
@@ -2874,9 +2921,9 @@ $$
 \text{Sales to Capital} = \frac{\text{Revenue}}{\text{Beginning Invested Capital}}
 $$
 
-Beginning Invested Capital is the Invested Capital at the beginning of the period.
+Where Beginning Invested Capital is the Invested Capital at the beginning of the period.
 
-The reinvestment is NOPAT minus the Free Cash Flow to Firm of `get_free_cash_flow_to_firm`, so a company that reinvests less than its depreciation has a negative reinvestment rate and a negative fundamental growth. The sales-to-capital ratio links revenue growth to the reinvestment it needs: Reinvestment = Change in Revenue / Sales to Capital.
+The reinvestment is NOPAT minus the free cash flow to the firm, so a company that reinvests less than its depreciation has a negative reinvestment rate and a negative fundamental growth. The sales-to-capital ratio links revenue growth to the reinvestment it needs: Reinvestment = Change in Revenue / Sales to Capital.
 
 **Also known as:** Damodaran reinvestment rate, fundamental growth, expected growth in EBIT, reinvestment rate times return on capital, sales to capital ratio, sales to invested capital.
 
@@ -2915,6 +2962,7 @@ on Invested Capital, Fundamental Growth Rate and Sales to Capital, rates as deci
 
 **Notes:**
 
+- The reinvestment is NOPAT minus the Free Cash Flow to Firm of get_free_cash_flow_to_firm.
 - The tax rate is the effective tax rate kept within 0 and 1 (0 without a pre-tax profit), as
 in `get_economic_value_added`, and EBIT the reported Operating Income.
 - The Capital Expenditure is the purchase of property, plant and equipment of the cash flow
@@ -2963,11 +3011,11 @@ Which returns:
 ## get_rule_of_40
 Calculate the Rule of 40 score: the revenue growth plus the profit margin, the measure of software and other subscription companies that trade growth against profitability.
 
-A score of 40% (0.40) or more is seen as healthy: a company growing 30% a year should keep a margin of at least 10%, one that grows 10% a margin of 30%.
+The Rule of 40 is a rule of thumb for software and other subscription companies, which trade growth against profitability: their revenue growth plus their profit margin should reach 40% (0.40) or more. A company growing 30% a year should keep a margin of at least 10%, one that grows 10% a margin of 30%.
 
-Revenue(t-1) is the revenue a year earlier, and Score is the Rule of 40 Score. The Score adds the Free Cash Flow Margin or, with the EBITDA margin, the EBITDA Margin.
+The rule comes from venture capital practice for software companies (attributed to Brad Feld, 2015) and has no academic source. The margin is the free cash flow margin or the EBITDA margin.
 
-The formula is as follows:
+The formula for the Rule of 40 is as follows:
 
 $$
 \text{Revenue Growth} = \frac{\text{Revenue}}{\text{Revenue}_{t-1}} - 1
@@ -2989,7 +3037,7 @@ $$
 \text{Score} = \text{Revenue Growth} + \text{EBITDA Margin}
 $$
 
-The rule comes from venture capital practice for software companies (attributed to Brad Feld, 2015) and has no academic source; investors use the free cash flow margin and the EBITDA margin, which the `margin` parameter chooses between.
+Where Revenue(t-1) is the revenue a year earlier and Score is the Rule of 40 Score, which adds either the Free Cash Flow Margin or the EBITDA Margin.
 
 **Also known as:** Rule of 40, 40% rule, growth plus margin, SaaS rule of 40.
 
@@ -3028,6 +3076,7 @@ Margin) and the Rule of 40 Score, as decimals.
 
 **Notes:**
 
+- The margin parameter chooses between the free cash flow margin and the EBITDA margin.
 - The revenue growth compares with the same period a year earlier (four quarters back on
 quarterly data), so the first year has no score. Growth from a negative or zero revenue is
 NaN.
@@ -3062,7 +3111,9 @@ Which returns:
 ## get_piotroski_score
 Calculate the Piotroski Score, a comprehensive financial assessment tool that helps investors and analysts evaluate a company's financial health and fundamental strength.
 
-The Piotroski Score was developed by Joseph Piotroski and is based on a set of nine fundamental financial criteria. Each criterion is assigned a score of 0 or 1, and the scores are then summed to calculate the Piotroski Score.
+The Piotroski Score, developed by Joseph Piotroski, rates a company's financial strength on nine fundamental criteria. Each criterion scores 0 or 1 and the score is their sum, so the maximum of 9 indicates the highest financial strength and the minimum of 0 suggests potential financial weaknesses.
+
+Piotroski designed the F-Score to separate winners from losers among value stocks (high book-to-market), where scores of 8 or 9 marked the strongest companies and scores of 0 or 1 the weakest. Because most criteria compare this year with last year, the score measures the direction of change rather than the level of financial strength, and a single strong year after a weak one can score highly.
 
 The nine criteria are categorized into three groups:
 
@@ -3079,15 +3130,9 @@ The nine criteria are categorized into three groups:
    - Gross Margin Criteria: Examines the company's gross margin, a measure of profitability.
    - Asset Turnover Ratio Criteria: Evaluates the efficiency of asset utilization and sales generation.
 
-The Piotroski Score is calculated by summing the scores assigned to each of the nine criteria. The maximum possible score is 9, indicating the highest financial strength, while the minimum score is 0, suggesting potential financial weaknesses.
-
-Note that the Piostroski Score has been developed many decades ago and that it is important to always compare the same sectors. E.g. it could be that it is quite normal that a firm issues shares each year which nets a lower score even though it is a normal practice in that sector.
-
-Piotroski designed the F-Score to separate winners from losers among value stocks (high book-to-market), where scores of 8 or 9 marked the strongest companies and scores of 0 or 1 the weakest. Because most criteria compare this year with last year, the score measures the direction of change rather than the level of financial strength, and a single strong year after a weak one can score highly.
-
 Following Piotroski (2000), the Return on Assets, the Operating Cash Flow in the accruals signal and the Asset Turnover are scaled by the total assets at the beginning of the period, while the leverage signal divides long-term debt by the average of the beginning and ending total assets.
 
-The formula is as follows, where (t-1) is the same period a year earlier (the previous column on yearly data, four quarters back on quarterly data, so quarterly comparisons are year over year) and Beginning Total Assets are the total assets at the end of the previous period (`trailing` periods back when set, one year earlier with four trailing quarters):
+The formula for the Piotroski Score is as follows:
 
 $$
 \text{ROA} = \frac{\text{Net Income}}{\text{Beginning Total Assets}}
@@ -3153,11 +3198,9 @@ $$
 \text{Piotroski Score} = \sum_{c=1}^{9} \text{Criteria}_{c}
 $$
 
-ROA is the Return on Assets. Every criterion is 1 when the condition of its line holds and 0 otherwise, and the Piotroski Score adds the nine criteria $$\text{Criteria}_{c}$$, so it runs from 0 to 9.
+Where ROA is the Return on Assets, (t-1) is the same period a year earlier and Beginning Total Assets are the total assets at the end of the previous period. Every criterion is 1 when the condition of its line holds and 0 otherwise, and the Piotroski Score adds the nine criteria $$\text{Criteria}_{c}$$.
 
-With `trailing`, the flows (net income, operating cash flow, revenue, cost of goods sold and common stock issued) are summed over the trailing periods, while the balance sheet items (total assets, long term debt, current assets and current liabilities) are taken at the end of each period.
-
-With a currency on the Toolkit, the income and cash flow statement are converted at the average rate of each fiscal period and the balance sheet at its closing rate, so a criterion that divides a flow by assets (the return on assets, the accruals and the asset turnover) moves with the exchange rate as well and can differ from the score in the reporting currency. The score compares a company with itself, so the Toolkit without a currency and with convert_currency=False gives it on the statements as reported.
+A firm that issues shares each year scores lower on the share issuance criterion, so compare scores within a sector.
 
 **Also known as:** Piotroski F-score, financial strength, quality score.
 
@@ -3188,6 +3231,22 @@ pd.DataFrame: DataFrame containing the Piotroski F-Score and its components.
 Periods for which the financial statements have not been reported yet are returned as NaN
 rather than being scored zero across the board.
 
+**Notes:**
+
+- (t-1) is the previous column on yearly data and four quarters back on quarterly data, so
+quarterly comparisons are year over year. Beginning Total Assets are taken trailing periods
+back when trailing is set, one year earlier with four trailing quarters.
+- With trailing, the flows (net income, operating cash flow, revenue, cost of goods sold and
+common stock issued) are summed over the trailing periods, while the balance sheet items
+(total assets, long term debt, current assets and current liabilities) are taken at the end
+of each period.
+- With a currency on the Toolkit, the income and cash flow statement are converted at the
+average rate of each fiscal period and the balance sheet at its closing rate, so a criterion
+that divides a flow by assets (the return on assets, the accruals and the asset turnover)
+moves with the exchange rate as well and can differ from the score in the reporting
+currency. The score compares a company with itself, so the Toolkit without a currency and
+with convert_currency=False gives it on the statements as reported.
+
 **As an example:**
 
 ```python
@@ -3216,7 +3275,9 @@ Which returns:
 ## get_beneish_m_score
 The Beneish M-Score shows how likely it is that a company has manipulated its earnings.
 
-Messod Beneish built the M-Score to tell companies that manipulated their earnings from those that did not, from their financial statements alone. He compared companies known to have manipulated their earnings, most of them through enforcement actions of the SEC, with other companies of the same industries, and found that the manipulators had receivables growing faster than their sales, worsening gross margins, more of their assets in costs carried forward, fast sales growth and large accruals. Each of those signals is an index that compares a ratio with its value a year earlier, so an index of 1 means no change, and a probit model weighs the indices into one score: the higher the score, the more the company looks like the manipulators.
+The Beneish M-Score tells companies that manipulated their earnings from those that did not, from their financial statements alone. Messod Beneish compared companies known to have manipulated their earnings, most of them through enforcement actions of the SEC, with other companies of the same industries, and found that the manipulators had receivables growing faster than their sales, worsening gross margins, more of their assets in costs carried forward, fast sales growth and large accruals.
+
+Each of those signals is an index that compares a ratio with its value a year earlier, so an index of 1 means no change, and a probit model weighs the indices into one score: the higher the score, the more the company looks like the manipulators.
 
 Fast-growing companies are flagged more often because sales growth itself raises the score, and the model was estimated without financial companies and is not suited to banks and insurers, so a score above the threshold is a prompt to read the accounts, not a finding.
 
@@ -3420,9 +3481,9 @@ Which returns:
 ## get_magic_formula
 Calculate Joel Greenblatt's Magic Formula ranking, which shows the good businesses at a low price.
 
-Companies are ranked on two measures and the ranks are added; the lowest total combines a good business with a low price. The Earnings Yield shows how cheap the company is and the Return on Capital how good the business is.
+Joel Greenblatt's Magic Formula looks for good businesses at a low price. Companies are ranked on two measures and the ranks are added: the Earnings Yield shows how cheap the company is and the Return on Capital how good the business is, so the lowest total combines a good business with a low price.
 
-The formula is as follows:
+The formula for the Magic Formula is as follows:
 
 $$
 \text{Earnings Yield} = \frac{\text{EBIT}}{\text{Enterprise Value}}
@@ -3432,7 +3493,7 @@ $$
 \text{Return on Capital} = \frac{\text{EBIT}}{\text{Net Working Capital} + \text{Net Fixed Assets}}
 $$
 
-Net working capital excludes cash and short-term debt, so the return on capital measures the operating business. The ranking is across the Toolkit's tickers, so pass the universe to choose from.
+Net working capital excludes cash and short-term debt, so the return on capital measures the operating business.
 
 **Also known as:** Greenblatt formula, earnings yield and return on capital ranking.
 
@@ -3468,6 +3529,7 @@ ranks and the Magic Formula Rank (1 is the most attractive).
 
 **Notes:**
 
+- The ranking is across the Toolkit's tickers, so pass the universe to choose from.
 - With quarterly data and the default trailing twelve months, the first ranks are in
 the fourth quarter of statements. When the statements cover fewer periods, the
 result is empty and a warning names the number of periods needed; set an earlier
@@ -3503,7 +3565,7 @@ Which returns:
 ## get_mohanram_g_score
 Calculate Partha Mohanram's G-Score, which separates winners from losers among growth companies.
 
-It is a score from 0 to 8 for companies with a low book-to-market ratio, where value measures such as the Piotroski F-Score say little.
+Partha Mohanram's G-Score separates winners from losers among growth companies. It is a score from 0 to 8 for companies with a low book-to-market ratio, where value measures such as the Piotroski F-Score say little.
 
 Each signal is 1 when the company does better than the median of its peers, the Toolkit's tickers:
 
@@ -3511,7 +3573,7 @@ Each signal is 1 when the company does better than the median of its peers, the 
 - Naive extrapolation: a lower than median variance of the return on assets (G4) and of revenue growth (G5).
 - Accounting conservatism: research and development (G6), capital expenditure (G7) and advertising (G8, selling and marketing expenses) relative to assets above the median, as these investments depress current earnings.
 
-As in the paper, the return on assets, the cash flow return on assets and the three intensities are scaled by the total assets at the start of the year, the variances are taken over the past five years with at least three available, and a signal that cannot be calculated for a company (a missing item, or too short a history) scores 0.
+As in the paper, the return on assets, the cash flow return on assets and the three intensities are scaled by the total assets at the start of the year, and the variances are taken over the past five years with at least three available.
 
 **Also known as:** G-Score, growth stock score.
 
@@ -3552,6 +3614,8 @@ pd.DataFrame: Per ticker and period the eight signals and the G-Score.
 
 **Notes:**
 
+- A signal that cannot be calculated for a company (a missing item, or too short a
+history) scores 0.
 - The paper compares with industry medians; here the medians are those of the
 tickers given, so pass a peer group of the same industry.
 - The variances need three yearly values and revenue growth needs the year before
@@ -3597,15 +3661,13 @@ Which returns:
 ## get_dechow_f_score
 Calculate the Dechow F-Score, the probability that a company's financial statements are misstated relative to the average company.
 
-It was estimated on companies the SEC charged with misstating their earnings, and combines:
+The Dechow F-Score expresses the probability that a company's financial statements are misstated relative to the average company. Dechow, Ge, Larson and Sloan (2011) estimated it on companies the SEC charged with misstating their earnings, and it combines:
 
 - Accrual quality: RSST accruals (the change in non-cash working capital, non-current operating assets and financial assets), the changes in receivables and inventory, and the share of soft assets (assets other than cash and short-term investments and net property, plant and equipment).
 - Performance: the change in cash sales and in return on assets.
 - Incentives: whether the company issued long-term debt or stock.
 
-Delta is the change over the year (for the cash sales, the relative change), Issuance is 1 when the company issued long-term debt or stock and 0 otherwise, and F Score is the F-Score.
-
-The formula is as follows:
+The formula for the Dechow F-Score is as follows:
 
 $$
 \text{Predicted Value} = -7.893 + 0.790 \cdot \text{RSST Accruals} + 2.518 \cdot \Delta\text{Receivables} + 1.191 \cdot \Delta\text{Inventory} + 1.979 \cdot \text{Soft Assets} + 0.171 \cdot \Delta\text{Cash Sales} - 0.932 \cdot \Delta\text{ROA} + 1.029 \cdot \text{Issuance}
@@ -3618,6 +3680,8 @@ $$
 $$
 \text{F Score} = \frac{\text{Probability}}{0.0037}
 $$
+
+Where Delta is the change over the year (for the cash sales, the relative change), Issuance is 1 when the company issued long-term debt or stock and 0 otherwise, and F Score is the F-Score.
 
 An F-Score of 1 is average risk; above 1 the risk is elevated, above 1.85 substantial and above 2.45 high.
 
@@ -3694,7 +3758,7 @@ Which returns:
 ## get_montier_c_score
 Calculate James Montier's C-Score, a count from 0 to 6 of warning signs that a company is "cooking the books".
 
-Each sign is 1 when present:
+James Montier's C-Score counts the warning signs that a company is "cooking the books", from 0 to 6. Each sign is 1 when present:
 
 - A growing gap between net income and cash flow from operations.
 - Rising days sales outstanding: receivables growing faster than sales.
@@ -3775,9 +3839,11 @@ Which returns:
 ## get_quality_score
 The Quality Score follows the Quality Minus Junk (QMJ) score of Asness, Frazzini and Pedersen (2019).
 
-A company is of high quality when it is profitable, growing, safe and pays out to its shareholders. Every measure is ranked across the tickers given in each period and turned into a z-score, each of the four components is the z-score of the average of its measures, and the Quality Score is the z-score of their sum. A positive score is a higher quality than the average of the tickers given.
+The Quality Score rates how high the quality of a company is against the other tickers, following the Quality Minus Junk (QMJ) score of Asness, Frazzini and Pedersen (2019). A company is of high quality when it is profitable, growing, safe and pays out to its shareholders.
 
-A higher value of a measure is a higher quality, so the measures marked "low" enter with a minus sign. Profitability takes the Gross Profits to Assets (Novy-Marx 2013), Return on Equity, Return on Assets, Cash Flow to Assets, Gross Margin and Low Accruals. Growth takes the change in Gross Profits to Assets, Return on Equity, Return on Assets, Cash Flow to Assets and Gross Margin over `growth_years`. Safety takes a low Beta (of the period's returns against the benchmark), low leverage, a low Ohlson O-Score, a high Altman Z-Score and low earnings volatility (the standard deviation of the Return on Equity over `growth_years`). Payout takes the low equity issuance (Diluted Shares(t-1) are those of a year earlier), the low debt issuance and the net payout ratio. Z is the rank z-score across the tickers.
+Every measure is ranked across the tickers given in each period and turned into a z-score, each of the four components is the z-score of the average of its measures, and the Quality Score is the z-score of their sum. A positive score is a higher quality than the average of the tickers given.
+
+A higher value of a measure is a higher quality, so the measures marked "low" enter with a minus sign. Profitability takes the Gross Profits to Assets (Novy-Marx 2013), Return on Equity, Return on Assets, Cash Flow to Assets, Gross Margin and Low Accruals. Growth takes the change in Gross Profits to Assets, Return on Equity, Return on Assets, Cash Flow to Assets and Gross Margin over the growth years. Safety takes a low Beta (of the period's returns against the benchmark), low leverage, a low Ohlson O-Score, a high Altman Z-Score and low earnings volatility (the standard deviation of the Return on Equity over the growth years). Payout takes the low equity issuance, the low debt issuance and the net payout ratio.
 
 The formula for the measures is as follows:
 
@@ -3813,6 +3879,8 @@ $$
 \text{Quality Score} = Z(\text{Profitability} + \text{Growth} + \text{Safety} + \text{Payout})
 $$
 
+Where Diluted Shares(t-1) are those of a year earlier and Z is the rank z-score across the tickers.
+
 **Also known as:** QMJ, Quality Minus Junk, quality factor, quality composite.
 
 **References:**
@@ -3847,6 +3915,8 @@ and Payout, and the Quality Score.
 
 **Notes:**
 
+- The growth years are set with growth_years, for the growth measures and the earnings
+volatility alike.
 - The scores are relative to the tickers given: AQR ranks every stock in the market,
 while this ranks the tickers passed to the Toolkit, so pass a broad or comparable set
 (at least three tickers, preferably many more). With fewer than three, it is empty.
@@ -3891,9 +3961,9 @@ Which returns:
 ## get_value_score
 The Value Score ranks how cheap each company is against the others on six valuation yields at once, the value counterpart of the Quality Score.
 
-A single multiple can mislead (a loss makes the earnings yield useless, a large debt load flatters the price-to-sales ratio), so composites of several yields pick value more reliably: O'Shaughnessy's Value Composite Two combines these six, and Asness, Moskowitz and Pedersen (2013) find a value premium across markets and asset classes with composite measures. Every yield is ranked across the tickers given in each period and turned into a z-score, and the Value Score is the z-score of their average. A positive score is cheaper than the average of the tickers given.
+The Value Score rates how cheap a company is against the other tickers on six valuation yields at once, the value counterpart of the Quality Score. A single multiple can mislead (a loss makes the earnings yield useless, a large debt load flatters the price-to-sales ratio), so composites of several yields pick value more reliably: O'Shaughnessy's Value Composite Two combines these six, and Asness, Moskowitz and Pedersen (2013) find a value premium across markets and asset classes.
 
-A higher yield is cheaper. The dividends, buybacks and issuance count by their size, as cash flow statements report the cash paid out as a negative amount.
+Every yield is ranked across the tickers given in each period and turned into a z-score, and the Value Score is the z-score of their average. A higher yield is cheaper, so a positive score is cheaper than the average of the tickers given.
 
 The formula for the yields is as follows:
 
@@ -3955,6 +4025,8 @@ Score.
 
 **Notes:**
 
+- The dividends, buybacks and issuance count by their size, as cash flow statements
+report the cash paid out as a negative amount.
 - The scores are relative to the tickers given: pass a broad or comparable set (at least
 three tickers, preferably many more). With fewer than three, it is empty.
 - Yields rather than multiples are ranked, so a negative earnings or cash flow ranks as
@@ -3999,7 +4071,9 @@ Which returns:
 ## get_accrual_quality
 Calculate the accrual quality of Dechow and Dichev (2002).
 
-Accruals anticipate cash flows: a sale on credit is booked as revenue this year and collected next year, and an expense is booked before it is paid. Accruals that the cash flows of the year before, the year itself and the year after do not explain are estimation errors, so the variability of those errors measures the quality of the accruals and of the earnings they are part of. A higher value means lower quality. Francis et al. (2005) found that companies with poor accrual quality have a higher cost of capital.
+Accrual quality measures how reliably a company's accruals turn into cash. Accruals anticipate cash flows: a sale on credit is booked as revenue this year and collected next year, and an expense is booked before it is paid. Accruals that the cash flows of the year before, the year itself and the year after do not explain are estimation errors, so the variability of those errors measures the quality of the accruals and of the earnings they are part of.
+
+A higher value means lower quality. Francis et al. (2005) found that companies with poor accrual quality have a higher cost of capital.
 
 The Dechow-Dichev Accrual Quality of Dechow and Dichev (2002) maps the working capital accruals of a company into its operating cash flows of the year before, the year itself and the year after, and takes the variability of what the cash flows leave unexplained.
 
@@ -4243,11 +4317,11 @@ Which returns:
 ## get_graham_criteria
 Calculate the seven criteria Benjamin Graham sets for the stocks of the defensive investor in The Intelligent Investor (chapter 14), with the number met.
 
-They are an adequate size, a strong financial condition, earnings stability, a dividend record, earnings growth, a moderate price to earnings and a moderate price to assets. Graham meant them as a minimum of quality and a maximum of price for an investor who does not want to analyse companies in depth.
+Benjamin Graham's criteria for the defensive investor are seven tests a stock should pass: an adequate size, a strong financial condition, earnings stability, a dividend record, earnings growth, a moderate price to earnings and a moderate price to assets. Graham meant them as a minimum of quality and a maximum of price for an investor who does not want to analyse companies in depth.
 
-Recent EPS is the average EPS of the last 3 years and Past EPS that of the 3 years ending ten years earlier, (t-j) is j years earlier, and the minimum runs over the past 10 years (j = 0 to 9) for the earnings stability and the past 20 years (j = 0 to 19) for the dividend record. The strong financial condition asks for current assets of at least twice the current liabilities and long term debt of at most the net current assets, the earnings growth for a recent EPS at least a third above the past one, and the moderate price to assets for a positive recent EPS and book value, with Graham's 15 times earnings and 1.5 times book value (a lower multiple of the one allowing a higher multiple of the other). Criteria Evaluated is the number of criteria that could be evaluated.
+The strong financial condition asks for current assets of at least twice the current liabilities and long term debt of at most the net current assets, the earnings growth for a recent EPS at least a third above the past one, and the moderate price to assets for a positive recent EPS and book value, with Graham's 15 times earnings and 1.5 times book value (a lower multiple of the one allowing a higher multiple of the other).
 
-The formula is as follows:
+The formula for the Graham criteria is as follows:
 
 $$
 \text{Recent EPS} = \frac{\text{EPS} + \text{EPS}_{t-1} + \text{EPS}_{t-2}}{3}
@@ -4289,7 +4363,7 @@ $$
 \text{Criteria Met} = \sum_{c=1}^{7} \text{Criterion}_{c}
 $$
 
-Every criterion is 1 when the condition of its line holds, 0 when not and NaN when the statements do not go back far enough (the dividend record needs 20 years of statements, the earnings growth 13); Criteria Met adds the criteria that could be evaluated.
+Where Recent EPS is the average EPS of the last 3 years and Past EPS that of the 3 years ending ten years earlier, (t-j) is j years earlier, and the minimum runs over the past 10 years (j = 0 to 9) for the earnings stability and the past 20 years (j = 0 to 19) for the dividend record. Every criterion is 1 when the condition of its line holds and 0 when not; Criteria Met adds the criteria that could be evaluated, and Criteria Evaluated is their number.
 
 **Also known as:** Graham defensive investor criteria, Graham screen, Graham's seven criteria, defensive stock selection.
 
@@ -4317,6 +4391,8 @@ Criteria Evaluated.
 
 **Notes:**
 
+- A criterion is NaN when the statements do not go back far enough (the dividend record
+needs 20 years of statements, the earnings growth 13).
 - Graham's criteria for public utilities differ (debt below twice the equity at book
 value instead of the current ratio); these are the criteria for industrial companies.
 - The price is the close at the end of the fiscal period (traded, adjusted for splits),
@@ -4360,9 +4436,9 @@ Which returns:
 ## get_accruals_ratio
 Calculate the accruals ratios: the part of earnings that is not backed by cash, relative to the average of the total assets at the start and the end of the year.
 
-Richard Sloan showed that earnings driven by accruals are less persistent than cash earnings and that companies with high accruals earn lower future returns (the accrual anomaly). Delta is the change over the year.
+The accruals ratio is the part of a company's earnings that is not backed by cash, relative to its average total assets. Richard Sloan showed that earnings driven by accruals are less persistent than cash earnings and that companies with high accruals earn lower future returns (the accrual anomaly).
 
-The formula is as follows:
+The formula for the accruals ratios is as follows:
 
 $$
 \text{Balance Sheet Accruals Ratio} = \frac{(\Delta\text{Current Assets} - \Delta\text{Cash}) - (\Delta\text{Current Liabilities} - \Delta\text{Short Term Debt} - \Delta\text{Taxes Payable}) - \text{Depreciation}}{\text{Average Total Assets}}
@@ -4371,6 +4447,8 @@ $$
 $$
 \text{Cash Flow Accruals Ratio} = \frac{\text{Net Income} - \text{Cash Flow from Operations} - \text{Cash Flow from Investing}}{\text{Average Total Assets}}
 $$
+
+Where Delta is the change over the year.
 
 The balance sheet version is Sloan's (1996). The cash flow version, earnings minus free cash flow, takes the accruals from the cash flow statement instead: Hribar and Collins (2002) showed that balance sheet changes misstate accruals when a company acquires, divests or discontinues operations (their own measure is earnings before extraordinary items minus cash flow from operations), and subtracting the investing cash flow as well counts the investment in long-term operating assets as an accrual, as the broad accruals of Richardson, Sloan, Soliman and Tuna (2005) do. Values near zero or negative are a sign of high earnings quality.
 
@@ -4437,9 +4515,9 @@ Which returns:
 ## get_discretionary_accruals
 Calculate the discretionary accruals of the modified Jones model.
 
-They are the part of a company's accruals that its change in revenues and its fixed assets do not explain and that is therefore attributed to management's discretion. Jones (1991) modelled the accruals a company needs as a function of its change in revenues (working capital moves with sales) and its property, plant and equipment (depreciation). Dechow, Sloan and Sweeney (1995) subtracted the change in receivables from the change in revenues, because revenue booked on credit can itself be managed, and found this modified model the most powerful at detecting earnings management. Large positive discretionary accruals point at earnings that were managed up.
+Discretionary accruals are the part of a company's accruals that its change in revenues and its fixed assets do not explain, and that is therefore attributed to management's discretion. Jones (1991) modelled the accruals a company needs as a function of its change in revenues (working capital moves with sales) and its property, plant and equipment (depreciation). Dechow, Sloan and Sweeney (1995) subtracted the change in receivables from the change in revenues, because revenue booked on credit can itself be managed, and found this modified model the most powerful at detecting earnings management.
 
-The formula is as follows:
+The formula for the modified Jones model is as follows:
 
 $$
 \text{Total Accruals} = \frac{\text{Net Income} - \text{Cash Flow from Operations}}{\text{Total Assets}_{t-1}}
@@ -4461,7 +4539,9 @@ $$
 \text{Discretionary Accruals to Net Income} = \frac{\text{Discretionary Accruals} \cdot A_{t-1}}{\left\lvert \text{Net Income}\right\rvert}
 $$
 
-Here A(t-1) is the total assets at the start of the year, Delta Revenue and Delta Receivables the changes over the year and PPE the property, plant and equipment at the end of it. The second line is the estimation (Jones, 1991). The coefficients $$a_{1}$$, $$a_{2}$$ and $$a_{3}$$ are estimated with ordinary least squares without an intercept, as in Jones (1991); with an intercept a constant $$a_{0}$$ is added to the estimation and the Non-Discretionary Accruals (Kothari, Leone and Wasley, 2005).
+Where A(t-1) is the total assets at the start of the year, Delta Revenue and Delta Receivables the changes over the year and PPE the property, plant and equipment at the end of it. The second line is the estimation (Jones, 1991). The coefficients $$a_{1}$$, $$a_{2}$$ and $$a_{3}$$ are estimated with ordinary least squares without an intercept, as in Jones (1991); with an intercept a constant $$a_{0}$$ is added to the estimation and the Non-Discretionary Accruals (Kothari, Leone and Wasley, 2005).
+
+Large positive discretionary accruals point at earnings that were managed up.
 
 **Also known as:** modified Jones model, abnormal accruals, Jones model, earnings management, percent discretionary accruals.
 
@@ -4471,6 +4551,7 @@ Here A(t-1) is the total assets at the start of the year, Delta Revenue and Delt
 - paper | Dechow, P.M., Sloan, R.G. and Sweeney, A.P. (1995). "Detecting Earnings Management." The Accounting Review, 70(2), 193-225.
 - paper | Kothari, S.P., Leone, A.J. and Wasley, C.E. (2005). "Performance Matched Discretionary Accrual Measures." Journal of Accounting and Economics, 39(1), 163-197.
 - paper | Hafzalla, N., Lundholm, R. and Van Winkle, E.M. (2011). "Percent Accruals." The Accounting Review, 86(1), 209-236.
+- paper | Hribar, P. and Collins, D.W. (2002). "Errors in Estimating Accruals: Implications for Empirical Research." Journal of Accounting Research, 40(1), 105-134.
 - library | Referenced against statsmodels' [OLS](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.html){:target="_blank"} (time series)
 - library | Referenced against statsmodels' [OLS](https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.OLS.html){:target="_blank"} (with an intercept)
 
@@ -4538,9 +4619,9 @@ a `start_date` well over a decade back; the Toolkit's data plan may cover fewer
 years, in which case only the Total Accruals are returned. Lowering
 `min_observations` gives earlier but noisier estimates.
 - The cross-section design uses the companies of the same year, so it needs at
-least `min_observations` tickers that report every input. Many later papers
-estimate it per industry and year and add an intercept (Kothari, Leone and
-Wasley, 2005), which the intercept option does.
+least `min_observations` tickers that report every input. Kothari, Leone and
+Wasley (2005) estimate it per industry and year with an intercept, which the
+intercept option does.
 - Without an intercept the PPE term carries the average level of the accruals, so a
 company whose PPE intensity or size trends away from its estimation years gets
 discretionary accruals of one sign. In the example below AAPL's and MSFT's PPE
@@ -4589,9 +4670,11 @@ Which returns:
 ## get_accrual_components
 Calculate the accrual components of Richardson, Sloan, Soliman and Tuna (2005): which changes in the balance sheet make up a company's total accruals, each over the average total assets.
 
-Sloan (1996) measured the accruals as the change in working capital. Richardson et al. widen them to every part of the balance sheet that is not cash, split into operating and financial assets and liabilities, and rank the parts by how reliably they can be measured: the working capital and non-current operating parts are the least reliable, are the least persistent in earnings and predict the lowest future returns when high. The components are the asset growth signals of many anomaly studies (Fairfield, Whisenant and Yohn, 2003, find that the growth in net operating assets predicts lower returns as well as the accruals do).
+The accrual components of Richardson, Sloan, Soliman and Tuna (2005) show which changes in the balance sheet make up a company's total accruals. Sloan (1996) measured the accruals as the change in working capital. Richardson et al. widen them to every part of the balance sheet that is not cash, split into operating and financial assets and liabilities, and rank the parts by how reliably they can be measured: the working capital and non-current operating parts are the least reliable, are the least persistent in earnings and predict the lowest future returns when high.
 
-The formula is as follows:
+The components are the asset growth signals of many anomaly studies (Fairfield, Whisenant and Yohn, 2003, find that the growth in net operating assets predicts lower returns as well as the accruals do).
+
+The formula for the accrual components is as follows:
 
 $$
 \text{COA} = \text{Current Assets} - \text{Cash and Short Term Investments}
@@ -4629,13 +4712,14 @@ $$
 \text{Total Accruals} = \text{Change in Working Capital} + \text{Change in Net Non Current Operating Assets} + \text{Change in Net Financial Assets}
 $$
 
-COA are the Current Operating Assets, COL the Current Operating Liabilities, NCOA the Non-Current Operating Assets, NCOL the Non-Current Operating Liabilities, FINL the Financial Liabilities and Delta the change over the year. Every change is over the average of the total assets at the start and the end of the year. The total accruals are the change in the common equity other than the cash, the change of Total Assets - Total Liabilities - Preferred Stock - Cash, with the short term investments counted as financial assets.
+Where COA are the Current Operating Assets, COL the Current Operating Liabilities, NCOA the Non-Current Operating Assets, NCOL the Non-Current Operating Liabilities, FINL the Financial Liabilities and Delta the change over the year. Every change is over the average of the total assets at the start and the end of the year. The total accruals are the change in the common equity other than the cash, the change of Total Assets - Total Liabilities - Preferred Stock - Cash, with the short term investments counted as financial assets.
 
 **Also known as:** Richardson accruals, total accruals, change in net operating assets, change in working capital, change in net financial assets, balance sheet accruals.
 
 **References:**
 
 - paper | Richardson, S.A., Sloan, R.G., Soliman, M.T. and Tuna, I. (2005). "Accrual Reliability, Earnings Persistence and Stock Prices." Journal of Accounting and Economics, 39(3), 437-485.
+- paper | Sloan, R.G. (1996). "Do Stock Prices Fully Reflect Information in Accruals and Cash Flows about Future Earnings?" The Accounting Review, 71(3), 289-315.
 - paper | Fairfield, P.M., Whisenant, J.S. and Yohn, T.L. (2003). "Accrued Earnings and Growth: Implications for Future Profitability and Market Mispricing." The Accounting Review, 78(1), 353-371.
 
 **Args:**
@@ -4717,9 +4801,9 @@ Which returns:
 ## get_accounting_conservatism
 Calculate the accounting conservatism of Givoly and Hayn (2000): how much of a company's losses and write-downs it recognizes before its gains, measured by its accumulated negative non-operating accruals.
 
-Conservative accounting recognizes bad news early (impairments, provisions, restructuring charges) and good news only when realized. Those charges are accruals outside the working capital, so a company that is conservative keeps negative non-operating accruals for years, while the operating accruals reverse with its working capital. Givoly and Hayn found that the accumulated non-operating accruals of US companies turned increasingly negative from the 1980s, a sign of more conservative reporting.
+Accounting conservatism is the habit of recognizing bad news early (impairments, provisions, restructuring charges) and good news only when realized. Those charges are accruals outside the working capital, so a company that is conservative keeps negative non-operating accruals for years, while the operating accruals reverse with its working capital. Givoly and Hayn (2000) measure conservatism with those accumulated non-operating accruals, and found that those of US companies turned increasingly negative from the 1980s, a sign of more conservative reporting.
 
-The formula is as follows:
+The formula for the accounting conservatism is as follows:
 
 $$
 \text{Total Accruals} = \text{Net Income} + \text{Depreciation and Amortization} - \text{Cash Flow from Operations}
@@ -4741,7 +4825,7 @@ $$
 \text{Average Total Assets} = \frac{\sum_{j=0}^{Y - 1} \text{Total Assets}_{t-j}}{Y}
 $$
 
-Delta is the change over the year, (t-j) j years earlier and Y the number of years accumulated.
+Where Delta is the change over the year, (t-j) j years earlier and Y the number of years accumulated.
 
 A higher value means more conservative accounting; a negative value means the company booked more non-operating gains than charges over the years.
 
@@ -4807,9 +4891,11 @@ Which returns:
 ## get_benford_score
 Calculate how closely the first digits of a company's reported numbers follow Benford's law, a test of whether its financial statements look manipulated or in error.
 
-In many sets of naturally occurring numbers, such as the items of financial statements, the first digit is far more often small than large: a 1 in 30.1% of the numbers and a 9 in only 4.6%, a share of log10(1 + 1/d) for digit d (Benford, 1938). Numbers that were made up, rounded to targets or misstated tend to be spread more evenly. Amiram, Bozanic and Rouen (2015) call the mean absolute deviation of the first digits of all of a company's statement items in a year its Financial Statement Divergence (FSD) score, and find it higher before restatements and for companies with lower-quality earnings, and Nigrini (2012) gives the ranges of the deviation that conform to the law.
+Benford's law describes how first digits are spread in many sets of naturally occurring numbers, such as the items of financial statements: the first digit is far more often small than large, a 1 in 30.1% of the numbers and a 9 in only 4.6%, a share of log10(1 + 1/d) for digit d (Benford, 1938). Numbers that were made up, rounded to targets or misstated tend to be spread more evenly, which makes the law a test of whether financial statements look manipulated or in error.
 
-The formula is as follows:
+Amiram, Bozanic and Rouen (2015) call the mean absolute deviation of the first digits of all of a company's statement items in a year its Financial Statement Divergence (FSD) score, and find it higher before restatements and for companies with lower-quality earnings. Nigrini (2012) gives the ranges of the deviation that conform to the law.
+
+The formula for the Benford score is as follows:
 
 $$
 \text{Expected Share}_{d} = \frac{\ln\left(1 + \frac{1}{d}\right)}{\ln\left(10\right)}
@@ -4827,7 +4913,7 @@ $$
 \text{Critical Value} = \frac{1.36}{\sqrt{N}}
 $$
 
-The first digit d runs from 1 to 9, the maximum runs over d, the Mean Absolute Deviation is the FSD Score, and N is the number of items. The Critical Value is the Kolmogorov-Smirnov statistic above which the digits depart from Benford's law at the 5% level.
+Where the first digit d runs from 1 to 9, the maximum runs over d, the Mean Absolute Deviation is the FSD Score, and N is the number of items. The Critical Value is the Kolmogorov-Smirnov statistic above which the digits depart from Benford's law at the 5% level.
 
 **Also known as:** Benford's law, first digit test, FSD score, financial statement divergence, digit analysis.
 
@@ -4901,9 +4987,9 @@ Which returns:
 ## get_earnings_consistency
 Calculate how steadily a company's earnings per share grow: the number of periods in a row they rose against a year earlier, and how consistent their changes were.
 
-Loh and Warachka (2012) find that investors underreact to a streak of good earnings news, so that companies whose earnings rose for several quarters in a row keep earning higher returns, and Alwathainani (2009) that companies whose earnings grew consistently over the past years outperform those whose growth was erratic. Both are momentum signals of the earnings rather than the price.
+Earnings consistency describes how steadily a company's earnings per share grow: how many periods in a row they rose against a year earlier, and how consistent their changes were. Loh and Warachka (2012) find that investors underreact to a streak of good earnings news, so that companies whose earnings rose for several quarters in a row keep earning higher returns, and Alwathainani (2009) that companies whose earnings grew consistently over the past years outperform those whose growth was erratic. Both are momentum signals of the earnings rather than the price.
 
-The formula is as follows:
+The formula for the earnings consistency is as follows:
 
 $$
 \Delta\text{EPS} = \text{EPS} - \text{EPS}_{t-k}
@@ -4921,9 +5007,7 @@ $$
 \text{Earnings Consistency} = \frac{\operatorname{mean}\left(\Delta\text{EPS}\right)}{\operatorname{mean}\left(\left\lvert \Delta\text{EPS}\right\rvert\right)}
 $$
 
-EPS(t-k) is the EPS a year earlier, so the streak counts the consecutive periods up to t with a rise, up to 8; a period with an unknown change is NaN and starts the count again. The means run over the window of years up to t, so the consistency runs from -1 (every change a decline) to 1 (every change an increase).
-
-With quarterly statements every quarter is compared with the same quarter a year earlier, as in the papers.
+Where EPS(t-k) is the EPS a year earlier, so the streak counts the consecutive periods up to t with a rise, up to 8. The means run over the window of years up to t, so the consistency runs from -1 (every change a decline) to 1 (every change an increase).
 
 **Also known as:** earnings streak, number of earnings increases, earnings consistency, consecutive earnings increases.
 
@@ -4958,6 +5042,9 @@ Consistency.
 
 **Notes:**
 
+- A period with an unknown change is NaN and starts the streak again.
+- With quarterly statements every quarter is compared with the same quarter a year
+earlier, as in the papers.
 - The streak counts from the first change the statements allow, so it reaches its
 true length only when the start_date lies before the streak began; it is at most 8,
 as in Loh and Warachka.
@@ -4995,7 +5082,7 @@ Which returns:
 ## get_enterprise_value_breakdown
 Calculate the Enterprise Value (EV) breakdown, providing a detailed view of its components.
 
-The Enterprise Value breakdown includes the following components for each quarter or year:
+The Enterprise Value (EV) is the value of a company's operations to all of its capital providers: the market value of its shares plus its debt, preferred equity and minority interest, less the cash and marketable securities it holds. The breakdown shows each of these components for every quarter or year:
 
 - Share Price: The market price per share of the company's stock.
 - Market Capitalization (Market Cap): The total value of a company's outstanding common shares, i.e. the share price multiplied by the shares outstanding. Preferred shares are excluded here and enter as their own component below, so that they are counted once rather than twice.
@@ -5005,11 +5092,9 @@ The Enterprise Value breakdown includes the following components for each quarte
 - Cash and Cash Equivalents: The cash and the investments that are readily convertible to cash within three months, such as money market funds and Treasury bills.
 - Short Term Investments: The marketable securities that are not cash equivalents.
 
-Cash and marketable securities are deducted together (Damodaran), the same Enterprise Value as toolkit.ratios.get_enterprise_value returns.
+Cash and marketable securities are deducted together, as Damodaran does.
 
-The share price is the traded close at the end of each quarter or year, and the shares are the Weighted Average Shares without dilution when `diluted` is False.
-
-The formula is as follows:
+The formula for the Enterprise Value breakdown is as follows:
 
 $$
 \text{Market Capitalization} = \text{Share Price} \cdot \text{Weighted Average Shares Diluted}
@@ -5019,14 +5104,12 @@ $$
 \text{Enterprise Value} = \text{Market Capitalization} + \text{Total Debt} + \text{Preferred Equity} + \text{Minority Interest} - \text{Cash and Cash Equivalents} - \text{Short Term Investments}
 $$
 
-This breakdown is displayed in a DataFrame for each company and includes the option to show growth values as well.
-
 **Also known as:** EV breakdown, enterprise value components, EV bridge.
 
 **References:**
 
 - paper | Damodaran, A. (2012). "Investment Valuation." Wiley, 3rd edition, chapter 18 (earnings multiples).
-- paper | Damodaran, A. "Variables used in Datasets", the definitions of his data sets: [https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/variable.htm](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/variable.htm){:target="_blank"}
+- paper | [Damodaran, A. "Variables used in Datasets", the definitions of his data sets](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/variable.htm){:target="_blank"}
 
 **Args:**
 
@@ -5054,12 +5137,16 @@ pd.DataFrame: DataFrame containing the Enterprise Value breakdown, including the
 
 **Notes:**
 
+- The Enterprise Value is the same as toolkit.ratios.get_enterprise_value returns.
+- The share price is the traded close at the end of each quarter or year, and the shares
+are the Weighted Average Shares without dilution when diluted is False.
+- The breakdown is a DataFrame for each company and can show growth values as well.
 - All the inputs must be in the same currency and unit for accurate calculations.
 - The Enterprise Value is an important metric used for valuation and investment analysis.
 It represents the cost of acquiring the entire business: the equity is bought at its market
 value, the debt (and any preferred equity and minority interest) is assumed, and the acquired
 cash reduces the effective price, which is why cash is subtracted rather than added.
-- Enterprise Value is positive for essentially every going concern. It only turns negative
+- Enterprise Value only turns negative
 when a company's cash exceeds its market capitalization plus its debt, which is a sign of a
 cash-rich balance sheet priced below its net cash — not of financial distress. A distressed,
 heavily indebted company shows the opposite: an Enterprise Value far above its market
@@ -5098,7 +5185,9 @@ Which returns:
 ## get_tobins_q_ratio
 Calculate Tobin's Q Ratio, a valuation metric developed by economist James Tobin that compares the market value of a company to the cost of replacing its assets.
 
-The formula is as follows:
+Tobin's Q, developed by the economist James Tobin, compares the market value of a company with the cost of replacing its assets. The market value is that of the equity plus the liabilities, and the total assets stand in for the replacement cost.
+
+The formula for Tobin's Q Ratio is as follows:
 
 $$
 \text{Market Value of Equity} = \text{Share Price} \cdot \text{Total Shares Outstanding}
@@ -5184,9 +5273,9 @@ Which returns:
 ## get_weighted_average_cost_of_capital
 The Weighted Average Cost of Capital (WACC) is a financial metric used to estimate the cost of capital for a company.
 
-It represents the average rate of return a company must pay to its investors for using their capital. WACC takes into account the cost of both equity and debt, weighted by their respective proportions in the company's capital structure.
+The Weighted Average Cost of Capital (WACC) is the average rate of return a company must pay to its investors for using their capital. It takes into account the cost of both equity and debt, weighted by their respective proportions in the company's capital structure.
 
-The formula is as follows:
+The formula for the Weighted Average Cost of Capital is as follows:
 
 $$
 \text{Market Value of Equity} = \text{Share Price} \cdot \text{Total Shares Outstanding}
@@ -5212,17 +5301,13 @@ $$
 \text{WACC} = \left(\frac{\text{Market Value of Equity}}{\text{Total Market Value}}\right) \cdot \text{Cost of Equity} + \left(\frac{\text{Market Value of Debt}}{\text{Total Market Value}}\right) \cdot \text{Cost of Debt} \cdot (1 - \text{Corporate Tax Rate})
 $$
 
-Cost of Equity (Re): The cost of equity represents the return required by the company's shareholders or equity investors. It is the cost of raising funds by selling equity (such as common stock). The cost of equity is often estimated using methods like the Capital Asset Pricing Model (CAPM) or the Dividend Discount Model (DDM).
+The cost of equity (Re) is the return required by the company's shareholders or equity investors, the cost of raising funds by selling equity (such as common stock). It is often estimated with methods like the Capital Asset Pricing Model (CAPM) or the Dividend Discount Model (DDM).
 
-Cost of Debt (Rd): The cost of debt is the interest rate the company pays on its outstanding debt. It is the cost of raising funds through borrowing, such as issuing bonds or taking loans. The cost of debt is typically based on the prevailing interest rates in the market and the company's creditworthiness.
+The cost of debt (Rd) is the interest rate the company pays on its outstanding debt, the cost of raising funds through borrowing, such as issuing bonds or taking loans. It is typically based on the prevailing interest rates in the market and the company's creditworthiness.
 
-Corporate Tax Rate (Tc): The corporate tax rate is the percentage of a company's profits that is paid in taxes. It is used to calculate the tax shield on interest payments. Interest expenses on debt reduce taxable income, and the tax shield represents the tax savings resulting from these deductions.
+The corporate tax rate (Tc) is the percentage of a company's profits that is paid in taxes. Interest expenses on debt reduce taxable income, and the tax shield represents the tax savings resulting from these deductions.
 
-Market Value of Equity (E): The market value of equity is the total value of the company's outstanding shares of common stock. It is calculated by multiplying the current stock price by the number of shares outstanding.
-
-Market Value of Debt (D): The market value of debt is the total value of the company's outstanding debt obligations, such as bonds and loans. It represents the current market price of the debt instruments.
-
-Total Market Value of Capital (V): The total market value of capital is the sum of the market value of equity and the market value of debt ($$V = E + D$$). It represents the total value of the company's financing, both through equity and debt.
+The market value of equity (E) is the total value of the company's outstanding shares of common stock, the current stock price times the number of shares outstanding. The market value of debt (D) is the total value of the company's outstanding debt obligations, such as bonds and loans, at the current market price of the debt instruments. The total market value of capital (V) is their sum ($$V = E + D$$), the total value of the company's financing through equity and debt.
 
 The WACC is the discount rate for the free cash flow to the firm and the hurdle rate for new investments, so analysts usually build it from forward-looking inputs: a long-term government bond yield, an equity risk premium of a few percent, a beta measured over several years and the yield on the company's debt. Small changes matter: in a DCF with 2.5% perpetual growth, moving the WACC from 8% to 9% lowers the terminal value by about 15%.
 
@@ -5282,7 +5367,7 @@ pd.DataFrame: DataFrame containing the WACC values.
 
 **Notes:**
 
-- The Cost of Equity follows from the Capital Asset Pricing - <u>Model (CAPM):</u> the risk-free rate of
+- The Cost of Equity follows from the Capital Asset Pricing Model (CAPM): the risk-free rate of
 the period plus Beta times the market risk premium. That premium defaults to the equity risk
 premium of the company's country (Damodaran's Total Equity Risk Premium, about 4.5% for the
 United States), today's premium for every period, as the source keeps no history. Without it (no API key, or a country the
@@ -5342,9 +5427,11 @@ Which returns:
 ## get_optimal_capital_structure
 Calculate the optimal capital structure: the cost of capital each company would have at debt ratios from 0% to 90%, and the debt ratio at which it is lowest.
 
-Damodaran's cost of capital approach replaces equity with debt at today's firm value. Debt is cheaper than equity and its interest is tax-deductible, but more of it raises the beta of the equity and, as the interest coverage falls, lowers the rating and raises the cost of the debt. Up to the optimum the first effect wins and the WACC falls; beyond it the second does.
+The optimal capital structure is the mix of debt and equity at which a company's cost of capital is lowest. Damodaran's cost of capital approach finds it by replacing equity with debt at today's firm value. Debt is cheaper than equity and its interest is tax-deductible, but more of it raises the beta of the equity and, as the interest coverage falls, lowers the rating and raises the cost of the debt. Up to the optimum the first effect wins and the WACC falls; beyond it the second does.
 
-At each debt ratio the Debt and Equity split today's firm Value, and the Beta is relevered from the Unlevered Beta of today's debt and equity (Hamada). The Pre-tax Cost of Debt is the risk free rate plus the Default Spread of the synthetic rating of the Interest Coverage Ratio, iterated from the best rating until the rating no longer changes. The Effective Tax Rate (the column Tax Rate) only shields the interest the EBIT covers. The formula is as follows:
+At each debt ratio the Debt and Equity split today's firm Value, and the Beta is relevered from the Unlevered Beta of today's debt and equity (Hamada). The Pre-tax Cost of Debt is the risk free rate plus the Default Spread of the synthetic rating of the Interest Coverage Ratio, iterated from the best rating until the rating no longer changes. The Effective Tax Rate (the column Tax Rate) only shields the interest the EBIT covers.
+
+The formula for the optimal capital structure is as follows:
 
 $$
 \text{Unlevered Beta} = \frac{\text{Levered Beta}}{1 + \frac{(1 - \text{Tax Rate}) \cdot \text{Current Debt}}{\text{Current Equity}}}
@@ -5717,9 +5804,9 @@ Which returns:
 ## get_frankel_lee_value
 Calculate the intrinsic value of Frankel and Lee (1998) and its ratio to the share price (V/P): what the analysts' earnings forecasts make a share worth against what it costs.
 
-The value is the book value plus three years of residual income forecast from the analyst consensus, the third held as a perpetuity. Frankel and Lee show that V/P predicts returns better than the book-to-price ratio, as it adds the profitability that analysts expect to the book value; a V/P above 1 means the share is cheap against those forecasts at the cost of equity used.
+The Frankel and Lee (1998) value of a share is its book value plus three years of residual income forecast from the analyst consensus, the third held as a perpetuity. Its ratio to the share price, V/P, shows what the analysts' earnings forecasts make a share worth against what it costs. Frankel and Lee show that V/P predicts returns better than the book-to-price ratio, as it adds the profitability that analysts expect to the book value.
 
-The formula is as follows:
+The formula for the Frankel and Lee value is as follows:
 
 $$
 V = B_{0} + \frac{(\text{FROE}_{1} - r) \cdot B_{0}}{1 + r} + \frac{(\text{FROE}_{2} - r) \cdot B_{1}}{(1 + r)^{2}} + \frac{(\text{FROE}_{3} - r) \cdot B_{2}}{(1 + r)^{2} \cdot r}
@@ -5739,7 +5826,7 @@ $$
 
 Where $$B_{0}$$ is the book value of common equity per share at the end of the period, $$\text{EPS}_{t}$$ the analyst consensus EPS of the t-th fiscal year after it, $$P_{0}$$ the share price and r the cost of equity, a yearly rate, annually compounded.
 
-The estimates are the analysts' consensus from FinancialModelingPrep, as in `get_implied_cost_of_capital`, which requires an `api_key` and a Premium FMP subscription.
+A V/P above 1 means the share is cheap against those forecasts at the cost of equity used.
 
 **Also known as:** V/P, Frankel-Lee value, residual income value from analyst forecasts.
 
@@ -5781,6 +5868,8 @@ Intrinsic Value, Share Price and Value to Price per period.
 
 **Notes:**
 
+- The estimates are the analysts' consensus from FinancialModelingPrep, as in
+get_implied_cost_of_capital, which requires an api_key and a Premium FMP subscription.
 - $$\text{EPS}_{1}$$ to $$\text{EPS}_{3}$$ are the consensus estimates of the three fiscal years after the period (on
 quarterly data each the sum of four quarters), the Payout Ratio and the book value as in
 `get_implied_cost_of_capital`: dividends over the net income of the year (over 6% of the
@@ -5824,9 +5913,11 @@ Which returns:
 ## get_equity_duration
 Calculate the implied equity duration of Dechow, Sloan and Soliman (2004): the weighted average time, in years, at which the shareholders receive the cash flows that make up the market value of the shares.
 
-Like a bond's duration, it measures how sensitive the value of the shares is to the discount rate. Growth companies, whose value lies in cash flows far ahead, have a long duration and value companies a short one; Weber (2018) finds that short-duration shares earn higher returns. The cash flows to equity of the forecast years follow from a return on equity and a sales growth that revert to their long-run levels, with the book value growing at the sales growth; the part of the market value they do not explain is received as a perpetuity from the end of the forecast.
+The implied equity duration of Dechow, Sloan and Soliman (2004) is the weighted average time, in years, at which the shareholders receive the cash flows that make up the market value of the shares. Like a bond's duration, it measures how sensitive the value of the shares is to the discount rate. Growth companies, whose value lies in cash flows far ahead, have a long duration and value companies a short one; Weber (2018) finds that short-duration shares earn higher returns.
 
-The formula is as follows:
+The cash flows to equity of the forecast years follow from a return on equity and a sales growth that revert to their long-run levels, with the book value growing at the sales growth. The part of the market value they do not explain is received as a perpetuity from the end of the forecast.
+
+The formula for the implied equity duration is as follows:
 
 $$
 \text{ROE}_{t} = \text{Long Run ROE} + 0.57^{t} \cdot (\text{ROE}_{0} - \text{Long Run ROE})
@@ -5932,9 +6023,11 @@ Which returns:
 ## get_analyst_growth_forecast
 Calculate the EPS growth the analysts' consensus implies: for the next fiscal year, per year over the furthest years they cover, and the disparity between the two.
 
-The long-term growth forecast is among the most watched analyst numbers and among the most biased: La Porta (1996) finds that the companies analysts expect to grow fastest underperform, as the forecasts are too optimistic and the market believes them, and Da and Warachka (2011) that a long-term forecast far above the short-term one predicts lower returns. FinancialModelingPrep gives the consensus EPS per fiscal year rather than a long-term growth figure, so the growth is the compound growth between the consensus of the first and the furthest estimated year.
+The analyst growth forecast is the growth in earnings per share that the analysts' consensus implies, both for the next fiscal year and per year over the furthest years they cover. The long-term growth forecast is biased: La Porta (1996) finds that the companies analysts expect to grow fastest underperform, as the forecasts are too optimistic and the market believes them, and Da and Warachka (2011) that a long-term forecast far above the short-term one predicts lower returns.
 
-The formula is as follows:
+FinancialModelingPrep gives the consensus EPS per fiscal year rather than a long-term growth figure, so the long-term growth is the compound growth between the consensus of the first and the furthest estimated year.
+
+The formula for the analyst growth forecast is as follows:
 
 $$
 \text{Short Term Growth} = \frac{\text{EPS}_{\text{FY1}}}{\text{EPS}_{\text{FY0}}} - 1
@@ -5948,9 +6041,7 @@ $$
 \text{Growth Disparity} = \text{Long Term Growth} - \text{Short Term Growth}
 $$
 
-Where FY0 is the last fiscal year of the statements (its reported EPS), FY1 the year after it, FYn the furthest year whose consensus at least `min_analysts` analysts cover and Y the years between FY1 and FYn. Short Term Growth is the Short-Term Growth and Long Term Growth the Long-Term Growth.
-
-The estimates are the analysts' consensus from FinancialModelingPrep (see `Toolkit.get_analyst_estimates`), which requires an `api_key` and a Premium FMP subscription.
+Where FY0 is the last fiscal year of the statements (its reported EPS), FY1 the year after it, FYn the furthest year whose consensus enough analysts cover and Y the years between FY1 and FYn. Short Term Growth is the Short-Term Growth and Long Term Growth the Long-Term Growth.
 
 **Also known as:** long-term growth forecast, LTG, implied EPS growth, consensus growth, earnings forecast disparity, growth disparity.
 
@@ -5981,6 +6072,9 @@ decimals).
 
 **Notes:**
 
+- FYn is the furthest year that at least min_analysts analysts cover.
+- The estimates are the analysts' consensus from FinancialModelingPrep (see
+Toolkit.get_analyst_estimates), which requires an api_key and a Premium FMP subscription.
 - A growth rate is NaN where an EPS it compares is zero or negative, and the long-term
 growth also when only one year is estimated.
 - The estimates are today's consensus, so the result describes the expectations now; with
@@ -6019,17 +6113,17 @@ Which returns:
 ## get_analyst_forecast_dispersion
 Calculate the dispersion of the analysts' forecasts of the EPS, revenue or EBITDA: how far apart the highest and lowest estimate of a fiscal year lie relative to the consensus.
 
-Diether, Malloy and Scherbina (2002) find that shares with a higher dispersion of analyst forecasts earn lower returns: with short sales constrained, the price reflects the more optimistic investors when opinions differ widely. They measure dispersion as the standard deviation of the forecasts over the absolute mean forecast; FinancialModelingPrep gives the highest, lowest and average estimate but no standard deviation, so this takes the range of the forecasts instead.
+The analyst forecast dispersion measures how much analysts disagree about a company: how far apart the highest and lowest estimate of a fiscal year lie relative to the consensus. Diether, Malloy and Scherbina (2002) find that shares with a higher dispersion of analyst forecasts earn lower returns: with short sales constrained, the price reflects the more optimistic investors when opinions differ widely.
 
-The formula is as follows:
+They measure dispersion as the standard deviation of the forecasts over the absolute mean forecast. FinancialModelingPrep gives the highest, lowest and average estimate but no standard deviation, so the range of the forecasts takes its place.
+
+The formula for the analyst forecast dispersion is as follows:
 
 $$
 \text{Forecast Dispersion} = \frac{\text{Estimated EPS High} - \text{Estimated EPS Low}}{\left\lvert \text{Estimated EPS Average}\right\rvert}
 $$
 
-and the same with the estimates of the revenue or the EBITDA. Disagreement about the revenue separates uncertainty about the business from uncertainty about costs and accounting, which the EPS dispersion mixes.
-
-The estimates are the analysts' consensus from FinancialModelingPrep (see `Toolkit.get_analyst_estimates`), which requires an `api_key` and a Premium FMP subscription.
+The dispersion of the revenue and the EBITDA follows in the same way from their estimates. Disagreement about the revenue separates uncertainty about the business from uncertainty about costs and accounting, which the EPS dispersion mixes.
 
 **Also known as:** analyst disagreement, dispersion in analysts' earnings forecasts, EPS forecast range, revenue forecast dispersion, EBITDA forecast dispersion.
 
@@ -6061,6 +6155,8 @@ included.
 
 **Notes:**
 
+- The estimates are the analysts' consensus from FinancialModelingPrep (see
+Toolkit.get_analyst_estimates), which requires an api_key and a Premium FMP subscription.
 - The range grows with the number of analysts while the standard deviation does not, so
 compare companies with a similar coverage or set `min_analysts`. With two forecasts the
 range is twice their standard deviation (ddof=0) and √2 times it (ddof=1).
@@ -6104,7 +6200,7 @@ Which returns:
 ## get_economic_value_added
 Economic Value Added (EVA) shows the value a company creates above the return its capital providers require.
 
-Accounting profit charges the cost of debt against the earnings but not the cost of equity, so a company can report a profit while earning less than its shareholders could earn elsewhere at the same risk. Economic profit charges the cost of all the capital, which shows whether a company earns more on its capital than that capital costs. Stewart (1991) made it operational as Economic Value Added, with adjustments to the accounts, as a measure of performance and a basis for management compensation.
+Economic profit is the profit a company makes after charging the cost of all of its capital, which shows whether it earns more on its capital than that capital costs. Accounting profit charges the cost of debt against the earnings but not the cost of equity, so a company can report a profit while earning less than its shareholders could earn elsewhere at the same risk. Stewart (1991) made economic profit operational as Economic Value Added, with adjustments to the accounts, as a measure of performance and a basis for management compensation.
 
 The Economic Value Added (EVA) is the operating profit after tax less a charge for the capital invested to earn it, at the weighted average cost of capital. It is mostly used to compare value creation across business units or companies and over time.
 
@@ -6253,9 +6349,9 @@ Which returns:
 ## get_market_value_added
 Market Value Added (MVA) shows the difference between a company's market value and the capital invested in it.
 
-The market value is that of both its equity and its debt, and the capital is all that has historically been invested. It is the market-priced counterpart to Economic Value Added (EVA): where EVA measures a single period's excess return over the cost of capital, MVA reflects the market's cumulative, forward-looking verdict on all of a company's expected future EVA.
+Market Value Added (MVA) is the difference between a company's market value, that of both its equity and its debt, and all the capital that has historically been invested in it. It is the market-priced counterpart to Economic Value Added (EVA): where EVA measures a single period's excess return over the cost of capital, MVA reflects the market's cumulative, forward-looking verdict on all of a company's expected future EVA.
 
-The formula is as follows:
+The formula for the Market Value Added is as follows:
 
 $$
 \text{Market Value of Equity} = \text{Share Price} \cdot \text{Total Shares Outstanding}
@@ -6346,9 +6442,9 @@ Which returns:
 ## get_return_on_incremental_invested_capital
 Calculate the Return on Incremental Invested Capital (ROIIC): the growth in after-tax operating profit over the capital invested to produce it.
 
-Where the Return on Invested Capital measures the return on all the capital in place, ROIIC measures the return on the newest investments, which shows whether growth creates value: growth adds value only while the ROIIC exceeds the cost of capital.
+The Return on Incremental Invested Capital (ROIIC) is the growth in after-tax operating profit over the capital invested to produce it. Where the Return on Invested Capital measures the return on all the capital in place, ROIIC measures the return on the newest investments, which shows whether growth creates value: growth adds value only while the ROIIC exceeds the cost of capital.
 
-The formula is as follows, with n the number of years and t the year:
+The formula for the Return on Incremental Invested Capital is as follows:
 
 $$
 \text{NOPAT} = \text{EBIT} \cdot (1 - \text{Tax Rate})
@@ -6362,7 +6458,7 @@ $$
 \text{ROIIC}_{t} = \frac{\text{NOPAT}_{t} - \text{NOPAT}_{t-n}}{\text{Invested Capital}_{t-1} - \text{Invested Capital}_{t-1-n}}
 $$
 
-Following Mauboussin and Callahan, the invested capital is lagged by a year: the capital invested in a year earns its profit in the years after. A longer span (`years`, often 3 or 5) smooths the lumpy year-to-year changes.
+Where n is the number of years and t the year. Following Mauboussin and Callahan, the invested capital is lagged by a year: the capital invested in a year earns its profit in the years after. A longer span (such as 3 or 5 years) smooths the lumpy year-to-year changes.
 
 **Also known as:** ROIIC, incremental ROIC, return on new invested capital, RONIC.
 
@@ -6402,6 +6498,7 @@ Incremental Invested Capital (a decimal).
 
 **Notes:**
 
+- The span of n years is set with years.
 - NOPAT and the Invested Capital are those of `get_economic_value_added` (the effective tax
 rate kept within 0 and 1, EBIT the reported Operating Income), with the Invested Capital at
 the period end rather than averaged, as its change is what was invested.
@@ -6438,9 +6535,9 @@ Which returns:
 ## get_owner_earnings
 Calculate Warren Buffett's owner earnings: the cash a business could pay its owners while keeping its competitive position and unit volume.
 
-Buffett defines them in the 1986 Berkshire Hathaway letter as the reported earnings plus depreciation, depletion and amortization and other non-cash charges, less the average yearly capital expenditure the business needs to keep its position (and any additional working capital that requires).
+Owner earnings are the cash a business could pay its owners while keeping its competitive position and unit volume. Warren Buffett defines them in the 1986 Berkshire Hathaway letter as the reported earnings plus depreciation, depletion and amortization and other non-cash charges, less the average yearly capital expenditure the business needs to keep its position (and any additional working capital that requires).
 
-The formula is as follows:
+The formula for the owner earnings is as follows:
 
 $$
 \text{Owner Earnings} = \text{Net Income} + \text{Depreciation and Amortization} - \text{Maintenance Capital Expenditure} - \text{Change in Working Capital}
@@ -6537,7 +6634,9 @@ Which returns:
 ## get_normalized_earnings
 Normalized earnings show what a company earns in a typical year of its business cycle, rather than in the boom or bust of the latest year, the earnings to value a cyclical company on.
 
-A steel maker, chip maker or airline at the top of its cycle reports earnings that a multiple or a DCF should not carry forward, and at the bottom a loss that leaves no earnings to value. Damodaran (2012, chapter 22) normalizes such earnings over a whole cycle in three ways, which Graham and Dodd (1934) already did with the average earnings of seven to ten years:
+Normalized earnings are what a company earns in a typical year of its business cycle, rather than in the boom or bust of the latest year, and they are the earnings to value a cyclical company on. A steel maker, chip maker or airline at the top of its cycle reports earnings that a multiple or a DCF should not carry forward, and at the bottom a loss that leaves no earnings to value.
+
+Damodaran (2012, chapter 22) normalizes such earnings over a whole cycle in three ways, which Graham and Dodd (1934) already did with the average earnings of seven to ten years:
 
 - The average margin over the cycle times the current revenue, which keeps the growth of the company over the cycle and suits a company whose margins swing with the cycle.
 - The average return on capital over the cycle times the capital at the start of the period, which also keeps the growth and suits a company whose capital grew over the cycle.
@@ -6576,8 +6675,6 @@ $$
 $$
 \text{Normalized Net Income} = \operatorname{mean}\left(\text{Net Income}\right)
 $$
-
-Each mean covers the window up to and including the period, so no period uses later figures.
 
 **Also known as:** normalised earnings, mid-cycle earnings, cyclically adjusted earnings.
 
@@ -6622,6 +6719,8 @@ normalized values and the Normalized EPS.
 
 **Notes:**
 
+- Each mean covers the window up to and including the period, so no period uses later
+figures.
 - The Operating Income is the reported operating income, as in the other models of this module.
 - The Invested Capital is the Total Equity plus the Total Debt, as in `get_economic_value_added`,
 and the Shareholder Equity excludes the minority interests, as the Net Income is the income
@@ -6662,14 +6761,14 @@ Which returns:
 ## get_lintner_dividend_model
 Lintner's dividend model shows the payout ratio a company aims for and how fast it moves its dividend towards that target when its earnings change.
 
-Lintner (1956) interviewed the managers of 28 companies and found that they set the dividend against a target share of the earnings, but move it only part of the way to that target each year, so that they rarely have to cut it again. Regressing the yearly change in the dividends on the earnings and the dividends of the year before estimates both:
+Lintner's dividend model describes how companies set their dividends: they aim for a target share of the earnings, but move the dividend only part of the way to that target each year, so that they rarely have to cut it again. Lintner (1956) found this pattern when he interviewed the managers of 28 companies. Regressing the yearly change in the dividends on the earnings and the dividends of the year before estimates both parts:
 
 - The Speed of Adjustment: the share of the gap to the target dividend closed in a year. Close to 1, the dividend follows the earnings each year; close to 0, the dividend is smooth and hardly reacts to the earnings. Lintner's companies had a speed of about 0.3.
 - The Target Payout Ratio: the share of the earnings the company pays out in the long run, about 0.5 for Lintner's companies.
 
 Fama and Babiak (1968) confirmed the model on 392 companies, and Brav, Graham, Harvey and Michaely (2005) found that managers still smooth dividends this way, while share buybacks take the role of the flexible payout.
 
-The formula is as follows:
+The formula for Lintner's dividend model is as follows:
 
 $$
 \text{Dividends}_{t} - \text{Dividends}_{t-1} = a + b \cdot \text{Net Income}_{t} - c \cdot \text{Dividends}_{t-1} + e_{t}
@@ -6748,13 +6847,13 @@ Which returns:
 ## get_relative_valuation
 Relative valuation by regression shows the multiple each company would trade at given its growth, payout and risk, and how far its actual multiple lies above or below that.
 
-Comparing a company's P/E with the average of its peers ignores that a company with higher growth, a higher payout or lower risk deserves a higher multiple. Damodaran (2012, chapters 18 to 20) therefore regresses the multiple of every company in a market or sector on the fundamentals that drive it in a discounted cash flow model, and compares each company with the multiple the regression predicts for its fundamentals. The regression runs per period across the Toolkit's tickers:
+Relative valuation by regression estimates the multiple each company would trade at given its growth, payout and risk. Comparing a company's P/E with the average of its peers ignores that a company with higher growth, a higher payout or lower risk deserves a higher multiple. Damodaran (2012, chapters 18 to 20) therefore regresses the multiple of every company in a market or sector on the fundamentals that drive it in a discounted cash flow model, and compares each company with the multiple the regression predicts for its fundamentals. The regression runs per period across the Toolkit's tickers:
 
 - Price-to-Earnings on the expected growth, the payout ratio and the beta.
 - Price-to-Book on the return on equity, the expected growth, the payout ratio and the beta.
 - Price-to-Sales on the net profit margin, the expected growth, the payout ratio and the beta.
 
-The formula is as follows:
+The formula for the relative valuation is as follows:
 
 $$
 \text{Multiple}_{i} = a + \sum_{j=1}^{k} b_{j} \cdot \text{Fundamental}_{j,i} + e_{i}
@@ -6902,7 +7001,9 @@ Which returns:
 ## get_unlevered_beta
 Calculate the unlevered (asset) beta: the beta each company's shares would have without debt, its business risk apart from its financial leverage, with the formula of Hamada (1972), Harris and Pringle (1985) or Miles and Ezzell (1985).
 
-The beta of a company's shares measures the risk of its business and the risk its debt adds on top: the more debt, the more the shareholders' returns swing with those of the business. Removing the effect of the debt gives the unlevered or asset beta, the business risk alone, which can be compared across companies with different amounts of debt, averaged over an industry and relevered at a company's own leverage (Damodaran's bottom-up beta). The formulas differ in what they assume about the debt policy, and with it about the risk of the tax shields the debt brings (Fernandez, 2004). All of them can take a debt beta, the beta of the debt itself, which is close to zero for investment grade debt; a debt beta above zero suits companies whose debt trades well below investment grade, as its holders then share the business risk.
+The unlevered or asset beta is the beta a company's shares would have without debt: the risk of its business alone. The beta of the shares measures the risk of the business and the risk its debt adds on top: the more debt, the more the shareholders' returns swing with those of the business. Removing the effect of the debt gives a beta that can be compared across companies with different amounts of debt, averaged over an industry and relevered at a company's own leverage (Damodaran's bottom-up beta).
+
+The formulas differ in what they assume about the debt policy, and with it about the risk of the tax shields the debt brings (Fernandez, 2004). All of them can take a debt beta, the beta of the debt itself, which is close to zero for investment grade debt; a debt beta above zero suits companies whose debt trades well below investment grade, as its holders then share the business risk.
 
 The Hamada Unlevered Beta assumes a fixed amount of debt, whose tax shields are as risky as the debt itself. Hamada (1972) combined the capital structure theory of Modigliani and Miller with the Capital Asset Pricing Model to separate the business risk from the financial risk in the beta of the shares.
 
@@ -6920,7 +7021,7 @@ $$
 
 With a debt beta of zero this is the familiar Unlevered Beta = Levered Beta / (1 + (1 - Tax Rate) * Debt to Equity). Of the three formulas it gives the highest unlevered beta for the same leverage (with a debt beta below the Levered Beta), as it counts the debt net of its tax shield.
 
-The Harris-Pringle Unlevered Beta assumes that the company keeps its debt at a fixed share of its value, as most valuations do, so that the debt and its tax shields rise and fall with the value of the business and the tax shields are as risky as the assets (Harris and Pringle, 1985). The tax rate then drops out.
+The Harris-Pringle Unlevered Beta assumes that the company keeps its debt at a fixed share of its value, so that the debt and its tax shields rise and fall with the value of the business and the tax shields are as risky as the assets (Harris and Pringle, 1985). The tax rate then drops out.
 
 The formula for the Harris-Pringle Unlevered Beta starts from the Debt to Equity, the Total Debt over the market value of the equity:
 
@@ -7044,11 +7145,9 @@ Which returns:
 ## get_bottom_up_beta
 Calculate Damodaran's bottom-up beta: the unlevered beta of each company's industry, relevered at the company's own debt to equity, a steadier beta than a regression on the company's own returns.
 
-A regression beta of one company over a year or a few has a standard error of 0.2 to 0.3 and reflects the company's past mix of businesses and leverage. The average unlevered beta of the hundreds of companies in an industry is far more precise, and relevering it at the company's current debt to equity gives the beta of its business at its leverage today (Damodaran, Investment Valuation, chapter 8).
+Damodaran's bottom-up beta is the unlevered beta of a company's industry, relevered at the company's own debt to equity. A regression beta of one company over a year or a few has a standard error of 0.2 to 0.3 and reflects the company's past mix of businesses and leverage. The average unlevered beta of the hundreds of companies in an industry is far more precise, and relevering it at the company's current debt to equity gives the beta of its business at its leverage today (Damodaran, Investment Valuation, chapter 8).
 
-The Industry Unlevered Beta is Damodaran's unlevered beta of the industry, corrected for cash: the average regression beta unlevered at the industry's debt to equity, divided by one minus the industry's cash over firm value.
-
-The formula is as follows:
+The formula for the bottom-up beta is as follows:
 
 $$
 \text{Debt to Equity} = \frac{\text{Total Debt}}{\text{Market Value of Equity}}
@@ -7058,7 +7157,7 @@ $$
 \text{Bottom Up Beta} = \text{Industry Unlevered Beta} \cdot (1 + (1 - \text{Tax Rate}) \cdot \text{Debt to Equity})
 $$
 
-The industry of each company and its region are those Damodaran assigns it in his list of companies, found by its listing (or, for a share class or listing the list does not hold, by its name), and the industry betas those of his betas dataset for that region (United States, Europe, Japan, Australia, New Zealand and Canada, China, India or the other emerging markets).
+Where the Industry Unlevered Beta is Damodaran's unlevered beta of the industry, corrected for cash: the average regression beta unlevered at the industry's debt to equity, divided by one minus the industry's cash over firm value.
 
 **Also known as:** bottom-up beta, relevered industry beta, pure play beta.
 
@@ -7066,7 +7165,7 @@ The industry of each company and its region are those Damodaran assigns it in hi
 
 - paper | Damodaran, A. (2012). "Investment Valuation." Wiley, 3rd edition, chapter 8.
 - paper | Damodaran, A. "Betas by Sector" and "Industry Classifications", the data sets on his Current Data page: [https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html){:target="_blank"}
-- paper | Damodaran, A. "Betas by Sector" of earlier years, on his Archived Data page: [https://pages.stern.nyu.edu/~adamodar/New_Home_Page/dataarchived.html](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/dataarchived.html){:target="_blank"}
+- paper | [Damodaran, A. "Betas by Sector" of earlier years, on his Archived Data page](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/dataarchived.html){:target="_blank"}
 - paper | Hamada, R. S. (1972). "The Effect of the Firm's Capital Structure on the Systematic Risk of Common Stocks." The Journal of Finance, 27(2), 435-452.
 
 **Args:**
@@ -7100,6 +7199,11 @@ Bottom-Up Beta per period.
 
 **Notes:**
 
+- The industry of each company and its region are those Damodaran assigns it in his list of
+companies, found by its listing (or, for a share class or listing the list does not hold,
+by its name), and the industry betas those of his betas dataset for that region (United
+States, Europe, Japan, Australia, New Zealand and Canada, China, India or the other
+emerging markets).
 - Each period uses the industry betas Damodaran published at the start of its year: he
 updates them every January from the returns up to the previous year and archives each year's
 file, so the fiscal year 2023 uses the betas of January 2023 (his archive file of the 2022
@@ -7163,11 +7267,11 @@ Which returns:
 ## get_fama_french_cost_of_equity
 Calculate the cost of equity of the Fama and French three-factor model: the return each company's exposure to the market, size and value factors requires.
 
-Where the Capital Asset Pricing Model of `get_weighted_average_cost_of_capital` prices only the market risk, Fama and French (1997) estimate industry costs of equity from the loadings on all three factors times their long-run premiums. Small companies and value companies load positively on the size (SMB) and value (HML) factors and get a higher cost of equity than their market beta alone gives; large growth companies a lower one.
+The Fama and French cost of equity is the return a company's exposure to the market, size and value factors requires. Where the Capital Asset Pricing Model prices only the market risk, Fama and French (1997) estimate industry costs of equity from the loadings on all three factors times their long-run premiums. Small companies and value companies load positively on the size (SMB) and value (HML) factors and get a higher cost of equity than their market beta alone gives; large growth companies a lower one.
 
-The regression runs over the `window` months up to the period end. The premium $$\lambda_{F}$$ of each factor F is its average monthly return $$R_{F , m}$$ over the N months from the start of the factor file (July 1963) up to the period end, times 12.
+The loadings come from a regression over the months up to the period end. The premium $$\lambda_{F}$$ of each factor F is its average monthly return $$R_{F , m}$$ over the N months from the start of the factor file (July 1963) up to the period end, times 12.
 
-The formula is as follows:
+The formula for the Fama and French cost of equity is as follows:
 
 $$
 R_{i} - R_{f} = \alpha + \beta_{M} \cdot (R_{M} - R_{f}) + \beta_{\text{SMB}} \cdot \text{SMB} + \beta_{\text{HML}} \cdot \text{HML} + \epsilon
@@ -7181,7 +7285,7 @@ $$
 \text{Cost of Equity} = \text{Risk Free Rate} + \beta_{M} \cdot \lambda_{M} + \beta_{\text{SMB}} \cdot \lambda_{\text{SMB}} + \beta_{\text{HML}} \cdot \lambda_{\text{HML}}
 $$
 
-The monthly returns are compounded from the daily returns of the stock and of the factors of Kenneth French's data library (the market's total return and the one-month Treasury bill rate compounded apart, their difference the market factor). The risk-free rate is the Toolkit's risk-free rate (the 10-year Treasury yield unless set otherwise) at the fiscal period end, as in the Cost of Equity of the CAPM. The cost of equity is a yearly rate.
+The cost of equity is a yearly rate.
 
 **Also known as:** three-factor cost of equity, Fama-French cost of capital, FF3 required return.
 
@@ -7223,6 +7327,12 @@ HML Premium, the Risk Free Rate and the Cost of Equity.
 
 **Notes:**
 
+- The regression runs over the window months up to the period end.
+- The monthly returns are compounded from the daily returns of the stock and of the factors
+of Kenneth French's data library (the market's total return and the one-month Treasury
+bill rate compounded apart, their difference the market factor). The risk-free rate is the
+Toolkit's risk-free rate (the 10-year Treasury yield unless set otherwise) at the fiscal
+period end, as in the Cost of Equity of the CAPM in get_weighted_average_cost_of_capital.
 - The loadings need months of returns before the start date: the Toolkit's daily data
 reaches a year before it at most, so set the start date `window` months before the first
 period wanted (five years by default), or a smaller window.
@@ -7269,11 +7379,9 @@ Which returns:
 ## get_capitalized_research_and_development
 Capitalize the research and development expenses as Aswath Damodaran does: accounting treats R&D as an expense, while it is an investment whose benefit lasts several years.
 
-Every year's R&D becomes an asset amortized straight-line over its amortizable life, which changes the operating income, the net income, the book equity, the invested capital and with them the return on capital of research-intensive companies.
+Capitalizing research and development (R&D) treats it as the investment it is rather than as an expense: accounting books R&D as an expense, while its benefit lasts several years. Following Aswath Damodaran, every year's R&D becomes an asset amortized straight-line over its amortizable life, which changes the operating income, the net income, the book equity, the invested capital and with them the return on capital of research-intensive companies.
 
-RD is the research and development expense, RD(t-k) that of k years before year t, and Adjusted Invested Capital(t-1) the Adjusted Invested Capital at the beginning of the period (a year earlier).
-
-The formula is as follows, with n the amortizable life in years:
+The formula for the capitalized research and development is as follows:
 
 $$
 \text{Research Asset} = \sum_{k=0}^{n - 1} \frac{\text{RD}_{t-k} \cdot (n - k)}{n}
@@ -7302,6 +7410,8 @@ $$
 $$
 \text{Adjusted Return on Invested Capital} = \frac{\text{Adjusted Operating Income} \cdot (1 - \text{Tax Rate})}{\text{Adjusted Invested Capital}_{t-1}}
 $$
+
+Where n is the amortizable life in years, RD the research and development expense, RD(t-k) that of k years before year t, and Adjusted Invested Capital(t-1) the Adjusted Invested Capital at the beginning of the period (a year earlier).
 
 The expense of the current year is not amortized yet, and that of n years ago is written off in full this year, as in Damodaran's R&D converter.
 
@@ -7388,11 +7498,9 @@ Which returns:
 ## get_organization_capital
 Calculate the organization capital of Eisfeldt and Papanikolaou (2013): the stock of know-how, processes and talent a company builds with its selling, general and administrative expenses, as an amount and against its total assets.
 
-Accounting expenses this spending, while much of it builds lasting capabilities that the balance sheet does not show. Eisfeldt and Papanikolaou accumulate it with the perpetual inventory method, as is done for physical capital, and find that companies with more organization capital relative to their assets earn higher returns, as the key talent that embodies it can leave.
+Organization capital is the stock of know-how, processes and talent a company builds with its selling, general and administrative expenses. Accounting expenses this spending, while much of it builds lasting capabilities that the balance sheet does not show. Eisfeldt and Papanikolaou (2013) accumulate it with the perpetual inventory method, as is done for physical capital, and find that companies with more organization capital relative to their assets earn higher returns, as the key talent that embodies it can leave.
 
-$$\text{SGA}_{t}$$ is the selling, general and administrative expense of period t, $$\text{CPI}_{t}$$ the consumer price index (1 without `inflation_adjusted`) and period 0 the first year with expenses.
-
-The formula is as follows:
+The formula for the organization capital is as follows:
 
 $$
 \text{Organization Capital}_{0} = \frac{\frac{\text{SGA}_{0}}{\text{CPI}_{0}}}{g + \delta}
@@ -7410,7 +7518,7 @@ $$
 \text{Organization Capital to Assets} = \frac{\text{Organization Capital in Money}}{\text{Total Assets}}
 $$
 
-The paper uses a depreciation delta of 15% a year and starts the stock at its steady state for a growth g of 10%. The expenses are deflated by the US consumer price index (CPI-U, all items, as the Bank for International Settlements publishes it) of the month the fiscal period ends in, and the stock is shown in the money of each period, so it compares with the total assets of the same date.
+Where $$\text{SGA}_{t}$$ is the selling, general and administrative expense of period t, $$\text{CPI}_{t}$$ the consumer price index and period 0 the first year with expenses. The paper uses a depreciation delta of 15% a year and starts the stock at its steady state for a growth g of 10%. The stock is shown in the money of each period, so it compares with the total assets of the same date.
 
 **Also known as:** OrgCap, organizational capital, capitalized SG&A.
 
@@ -7450,6 +7558,9 @@ Capital and the Organization Capital to Assets.
 
 **Notes:**
 
+- The expenses are deflated by the US consumer price index (CPI-U, all items, as the Bank for
+International Settlements publishes it) of the month the fiscal period ends in. Without
+inflation_adjusted, $$\text{CPI}_{t}$$ is 1.
 - The stock starts in the first period with statements, so its level depends on the start date for
 the first years; an earlier start date gives a stock closer to the paper's, which starts with the
 first year in Compustat.
@@ -7487,11 +7598,9 @@ Which returns:
 ## get_cash_flow_return_on_investment
 Calculate the Cash Flow Return on Investment (CFROI) of Bartley Madden (the HOLT model): the internal rate of return of a company's assets seen as one project.
 
-The gross investment buys a gross cash flow for every year of the life of the depreciating assets, and the non-depreciating assets (working capital) come back at the end. Where the return on invested capital divides an accounting profit by depreciated book values, the CFROI compares cash flows with the original cost of the assets, which makes companies with old and new assets comparable.
+The Cash Flow Return on Investment (CFROI) of Bartley Madden (the HOLT model) is the internal rate of return of a company's assets seen as one project. The gross investment buys a gross cash flow for every year of the life of the depreciating assets, and the non-depreciating assets (working capital) come back at the end. Where the return on invested capital divides an accounting profit by depreciated book values, the CFROI compares cash flows with the original cost of the assets, which makes companies with old and new assets comparable.
 
-The Depreciating Assets are the gross property, plant and equipment (Gross PPE), or the net property, plant and equipment where the gross amount is not reported. N is the Asset Life, a fractional life taking the annuity formula for the sum.
-
-The formula is as follows, solved for the CFROI:
+The formula for the Cash Flow Return on Investment is as follows, solved for the CFROI:
 
 $$
 \text{Gross Cash Flow} = \text{Net Income} + \text{Depreciation and Amortization} + \text{Interest Expense}
@@ -7516,6 +7625,8 @@ $$
 $$
 \text{Gross Investment} = \sum_{t=1}^{N} \frac{\text{Gross Cash Flow}}{(1 + \text{CFROI})^{t}} + \frac{\text{Non Depreciating Assets}}{(1 + \text{CFROI})^{N}}
 $$
+
+Where the Depreciating Assets are the gross property, plant and equipment (Gross PPE), or the net property, plant and equipment where the gross amount is not reported, and N is the Asset Life, a fractional life taking the annuity formula for the sum.
 
 This is the simplified, nominal form of Madden's model that the statements allow. HOLT's CFROI also restates the gross investment and the cash flows for inflation (a real return), capitalizes operating leases and R&D and adds the rental expense to the cash flow; practitioner versions differ in these choices, so the levels are best compared between companies and over time rather than with a published CFROI.
 
@@ -7594,13 +7705,9 @@ Which returns:
 ## get_intrinsic_valuation
 Intrinsic value shows what a share is worth by its discounted future cash flows, independent of its market price.
 
-It is a fundamental concept in finance and investing that represents the true worth of an asset, security, or investment, independent of prevailing market sentiment. It is a concept often associated with the value investing philosophy, made famous by legendary investors like Benjamin Graham and Warren Buffett. Understanding intrinsic value is crucial for investors looking to make informed decisions about where to allocate their capital.
+A Discounted Cash Flow (DCF) valuation estimates the intrinsic value of a share, what it is worth independent of its market price, from the cash flows the business is expected to generate. Those cash flows are projected for a number of periods and discounted to the present to account for the time value of money, and a terminal value captures everything after them. Comparing the intrinsic value with the share price shows whether the market prices the share above or below it.
 
-This functionality uses DCF, or Discounted Cash Flow which is a widely used financial valuation method that allows investors and analysts to estimate the intrinsic value of an investment or business based on its expected future cash flows. It is a fundamental tool in finance and investment analysis, providing a systematic way to assess the present value of future cash flows while considering the time value of money.
-
-Cash Flow Projection_0 is the base cash flow and N the number of projection periods (`periods`).
-
-The formula is as follows:
+The formula for the Discounted Cash Flow valuation is as follows:
 
 $$
 \text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}_{t-1} \cdot (1 + \text{Growth Rate})
@@ -7630,9 +7737,11 @@ $$
 \text{Intrinsic Value} = \frac{\text{Equity Value}}{\text{Weighted Average Shares Diluted}}
 $$
 
-The base cash flow is by default the Free Cash Flow to the Firm (see `get_free_cash_flow_to_firm`), the cash flow available to both debt and equity holders. That is the cash flow the Weighted Average Cost of Capital discounts into an Enterprise Value, from which the debt is then subtracted.
+Where Cash Flow Projection_0 is the base cash flow and N the number of projection periods. The base cash flow is by default the Free Cash Flow to the Firm, the cash flow available to both debt and equity holders. That is the cash flow the Weighted Average Cost of Capital discounts into an Enterprise Value, from which the debt is then subtracted.
 
-The Free Cash Flow to Equity (see `get_free_cash_flow_to_equity`) is the cash flow left for the shareholders after the debt holders are paid, so it is discounted at the Cost of Equity and gives the Equity Value directly (Damodaran, Investment Valuation, chapter 14). The formula for the Free Cash Flow to Equity is as follows, with the FCFE Projections discounted at the Cost of Equity:
+The Free Cash Flow to Equity is the cash flow left for the shareholders after the debt holders are paid, so it is discounted at the Cost of Equity and gives the Equity Value directly (Damodaran, Investment Valuation, chapter 14).
+
+The formula for the Free Cash Flow to Equity is as follows, with the FCFE Projections discounted at the Cost of Equity:
 
 $$
 \text{Terminal Value} = \frac{\text{FCFE Projection}_{N} \cdot (1 + \text{Perpetual Growth Rate})}{\text{Cost of Equity} - \text{Perpetual Growth Rate}}
@@ -7646,7 +7755,9 @@ $$
 \text{Intrinsic Value} = \frac{\text{Equity Value}}{\text{Weighted Average Shares Diluted}}
 $$
 
-The terminal value can also come from the value driver formula of McKinsey or from an exit multiple. The growing perpetuity assumes the cash flow keeps growing with the reinvestment of the projection's last year, however much growth that reinvestment buys. The value driver formula ties the growth to the reinvestment it needs at a return on new capital (RONIC), so growth only adds value when RONIC exceeds the WACC. The exit multiple, common in banking and private equity, values the company at the end of the projection at a multiple of its EBITDA, which puts the market's pricing into the terminal value. NOPAT_{N+1} is the NOPAT of the first year after the projection, and the RONIC equals the WACC unless one is given. The formula for these terminal values is as follows:
+The terminal value can also come from the value driver formula of McKinsey or from an exit multiple. The growing perpetuity assumes the cash flow keeps growing with the reinvestment of the projection's last year, however much growth that reinvestment buys. The value driver formula ties the growth to the reinvestment it needs at a return on new capital (RONIC), so growth only adds value when RONIC exceeds the WACC. The exit multiple values the company at the end of the projection at a multiple of its EBITDA, which puts the market's pricing into the terminal value.
+
+The formula for these terminal values is as follows, with NOPAT_{N+1} the NOPAT of the first year after the projection and the RONIC equal to the WACC unless one is given:
 
 $$
 \text{NOPAT}_{N+1} = \text{NOPAT} \cdot (1 + \text{Growth Rate})^{N} \cdot (1 + \text{Perpetual Growth Rate})
@@ -7674,7 +7785,7 @@ $$
 \text{Enterprise Value} = \text{Invested Capital} + \text{Present Value of Economic Profits} + \text{Present Value of Continuing Value}
 $$
 
-In a five-year DCF the discounted terminal value is often 60% to 80% of the enterprise value, so the result is driven mostly by the gap between the WACC and the perpetual growth rate. Practitioners therefore show the intrinsic value as a range over several WACC and growth assumptions rather than a single number, and keep the perpetual growth rate at or below long-run nominal GDP growth.
+In a five-year DCF the discounted terminal value can make up most of the enterprise value, so the result is driven mostly by the gap between the WACC and the perpetual growth rate. The intrinsic value is therefore better read as a range over several WACC and growth assumptions than as a single number, with the perpetual growth rate at or below long-run nominal GDP growth (Koller, Goedhart and Wessels, 2020).
 
 **Also known as:** DCF, discounted cash flow, fair value, intrinsic value.
 
@@ -7752,6 +7863,8 @@ Economic Profits, the Continuing Value and its Present Value in place of the cas
 
 **Notes:**
 
+- N is the periods argument. The Free Cash Flow to the Firm and to Equity are those of
+get_free_cash_flow_to_firm and get_free_cash_flow_to_equity.
 - The results are highly dependent on the input. Therefore, think carefully about each input parameter to
 ensure the results are accurate (given your beliefs)
 - The growth rate, perpetual growth rate and WACC are annual rates, so the base cash flow is an annual
@@ -7815,9 +7928,9 @@ Which returns:
 ## get_free_cash_flow_to_firm
 Free Cash Flow to the Firm (FCFF) is the cash flow available to all providers of capital, both debt and equity holders.
 
-It is what is left after the company has paid all of its operating expenses and invested in the assets needed to sustain its operations. Because it is measured before any financing cash flows, FCFF is capital-structure neutral, making it the cash flow base typically discounted at the Weighted Average Cost of Capital (WACC) when valuing the Enterprise Value of a company directly.
+Free Cash Flow to the Firm (FCFF) is the cash flow available to all providers of capital, both debt and equity holders: what is left after the company has paid all of its operating expenses and invested in the assets needed to sustain its operations. Because it is measured before any financing cash flows, FCFF is capital-structure neutral, making it the cash flow base typically discounted at the Weighted Average Cost of Capital (WACC) when valuing the Enterprise Value of a company directly.
 
-The formula is as follows:
+The formula for the Free Cash Flow to the Firm is as follows:
 
 $$
 \text{NOPAT} = \text{EBIT} \cdot (1 - \text{Corporate Tax Rate})
@@ -7867,8 +7980,8 @@ Weighted Average Cost of Capital uses (see `get_weighted_average_cost_of_capital
 - The Capital Expenditure and Change in Working Capital line items from the cash flow
 statement are stored using a cash-flow-impact sign convention (a use of cash is
 negative). This method negates them internally so that they represent positive
-magnitudes (amount spent / amount of the increase), matching the standard academic
-FCFF formula. See `get_free_cash_flow_to_firm` in the Intrinsic module for details.
+magnitudes (amount spent / amount of the increase), matching the FCFF formula above.
+See `get_free_cash_flow_to_firm` in the Intrinsic module for details.
 - FCFF is the default base cash flow of `get_intrinsic_valuation`, which discounts it
 at the Weighted Average Cost of Capital.
 
@@ -7899,9 +8012,9 @@ Which returns:
 ## get_free_cash_flow_to_equity
 Free Cash Flow to Equity (FCFE) is the cash flow available to a company's common equity holders.
 
-It is what is left after all operating expenses, reinvestment needs, and net payments to (or from) debt holders have been accounted for. Unlike FCFF, FCFE is a levered cash flow measure and should be discounted at the Cost of Equity, not the Weighted Average Cost of Capital, when used to value equity directly.
+Free Cash Flow to Equity (FCFE) is the cash flow available to a company's common equity holders: what is left after all operating expenses, reinvestment needs, and net payments to (or from) debt holders have been accounted for. Unlike FCFF, FCFE is a levered cash flow measure and should be discounted at the Cost of Equity, not the Weighted Average Cost of Capital, when used to value equity directly.
 
-The formula is as follows:
+The formula for the Free Cash Flow to Equity is as follows:
 
 $$
 \text{FCFE} = \text{Net Income} + \text{Depreciation and Amortization} - \text{Capital Expenditure} - \text{Change in Net Working Capital} + \text{Net Borrowing}
@@ -7942,7 +8055,7 @@ pd.DataFrame: DataFrame containing the FCFE and its components.
 - The Capital Expenditure and Change in Working Capital line items from the cash flow
 statement are stored using a cash-flow-impact sign convention (a use of cash is
 negative). This method negates them internally so that they represent positive
-magnitudes, matching the standard academic FCFE formula. Net Debt Issued (used as
+magnitudes, matching the FCFE formula above. Net Debt Issued (used as
 Net Borrowing) is already reported using the cash-flow-impact convention (a positive
 value means the company was a net borrower) and is therefore used as-is.
 - FCFE is the natural cash-flow-based counterpart to Residual Income
@@ -7977,9 +8090,9 @@ Which returns:
 ## get_gordon_growth_model
 The Gordon Growth Model shows the intrinsic value of a stock from its expected future dividends.
 
-A share is worth the present value of the cash it pays its owners. When the dividends grow at a constant rate forever, that infinite sum of discounted dividends has a closed form: next year's dividend divided by the required rate of return minus the growth rate. Investors use it to compare the intrinsic value of a stock with its market price: an intrinsic value above the price may indicate that the stock is undervalued. The value reacts strongly to both rates when they lie close together, so it suits mature companies whose payouts grow steadily, and is best used together with other valuation methods.
+A dividend discount model values a share at the present value of the cash it pays its owners. It compares the intrinsic value of a stock with its market price: an intrinsic value above the price may indicate that the stock is undervalued.
 
-The Gordon Growth Model, the dividend discount model with constant growth, values a share by its dividends alone. It is named after Gordon (1959), who used it to study how dividends and earnings drive share prices.
+The Gordon Growth Model, the dividend discount model with constant growth, values a share by its dividends alone. It is named after Gordon (1959), who used it to study how dividends and earnings drive share prices. When the dividends grow at a constant rate forever, the infinite sum of discounted dividends has a closed form: next year's dividend divided by the required rate of return minus the growth rate. The value reacts strongly to both rates when they lie close together, so the model suits mature companies whose payouts grow steadily, and is best used together with other valuation methods.
 
 The formula for the Gordon Growth Model discounts next year's dividend, this year's Dividends Per Share grown once at the Growth Rate, at the Rate of Return (the return investors require) minus the Growth Rate (the rate at which the dividends grow forever):
 
@@ -8129,11 +8242,9 @@ Which returns:
 ## get_two_stage_dividend_discount_model
 The Two-Stage Dividend Discount Model extends the (single-stage) Gordon Growth Model to companies that are not expected to grow at a constant rate forever.
 
-It explicitly projects and discounts dividends over an initial high-growth phase, and then values everything from the end of that phase onward as a perpetuity growing at a lower, more sustainable stable rate (a Gordon Growth terminal value).
+The Two-Stage Dividend Discount Model extends the (single-stage) Gordon Growth Model to companies that are not expected to grow at a constant rate forever. It explicitly projects and discounts dividends over an initial high-growth phase, and then values everything from the end of that phase onward as a perpetuity growing at a lower, more sustainable stable rate (a Gordon Growth terminal value).
 
-N is the number of high-growth periods (`high_growth_periods`) and t runs from 1 to N.
-
-The formula is as follows:
+The formula for the Two-Stage Dividend Discount Model is as follows:
 
 $$
 \text{Dividend Projection}_{t} = \text{Dividends Per Share} \cdot (1 + \text{High Growth Rate})^{t}
@@ -8150,6 +8261,8 @@ $$
 $$
 \text{Intrinsic Value} = \text{High Growth Phase Present Value} + \frac{\text{Terminal Value}}{(1 + \text{Rate of Return})^{N}}
 $$
+
+Where N is the number of high-growth periods and t runs from 1 to N.
 
 With transition periods it becomes the Three-Stage Dividend Discount Model: between the high-growth and the stable phase, the growth rate declines in equal steps from the high to the stable rate, and those dividends are discounted explicitly as well. In transition period k (of n), dividends grow at High Growth Rate - (High Growth Rate - Stable Growth Rate) * k / (n + 1), and the Terminal Value is taken at the end of the transition phase.
 
@@ -8197,6 +8310,7 @@ one.
 
 **Notes:**
 
+- N is the high_growth_periods argument and n the transition_periods argument.
 - The results are highly dependent on the input. Therefore, think carefully about
 each input parameter to ensure the results are accurate (given your beliefs).
 - The Rate of Return must be greater than the Stable Growth Rate, otherwise the
@@ -8240,9 +8354,9 @@ Which returns:
 ## get_h_model
 The H-Model of Fuller and Hsia (1984) shows the value of a stock whose dividend growth declines linearly to a stable rate.
 
-The growth starts at a high rate and declines over a number of years, after which it grows at the stable rate forever. It is a closed-form approximation of the three-stage dividend discount model (see `get_two_stage_dividend_discount_model` with `transition_periods`): the Gordon Growth Model at the stable rate plus the value of the extra growth during the decline, which is about half the high-growth period (H) times the extra growth.
+The H-Model of Fuller and Hsia (1984) values a stock whose dividend growth starts at a high rate and declines linearly over a number of years, after which the dividends grow at the stable rate forever. It is a closed-form approximation of the three-stage dividend discount model: the Gordon Growth Model at the stable rate plus the value of the extra growth during the decline, which is about half the high-growth period (H) times the extra growth.
 
-The formula is as follows:
+The formula for the H-Model is as follows:
 
 $$
 H = \frac{\text{High Growth Periods}}{2}
@@ -8251,8 +8365,6 @@ $$
 $$
 \text{Intrinsic Value} = \frac{\text{Dividends Per Share} \cdot (1 + \text{Stable Growth Rate})}{\text{Rate of Return} - \text{Stable Growth Rate}} + \frac{\text{Dividends Per Share} \cdot H \cdot (\text{High Growth Rate} - \text{Stable Growth Rate})}{\text{Rate of Return} - \text{Stable Growth Rate}}
 $$
-
-Like the Gordon Growth Model, each period is valued off that period's actual annual Dividends per Share, which gives the intrinsic value over time.
 
 **Also known as:** H-Model, Fuller-Hsia model, H model dividend discount model.
 
@@ -8297,6 +8409,10 @@ pd.DataFrame: The intrinsic value per share for each period (rows) and ticker
 
 **Notes:**
 
+- The three-stage dividend discount model is get_two_stage_dividend_discount_model with
+transition_periods.
+- Like the Gordon Growth Model, each period is valued off that period's actual annual
+Dividends per Share, which gives the intrinsic value over time.
 - The results depend heavily on the inputs, in particular the high growth rate and
 how long it lasts. A rate of return within 2 percentage points of the stable growth
 rate is valued with a warning, as a tenth of a percentage point on either rate then
@@ -8338,9 +8454,9 @@ Which returns:
 ## get_justified_multiples
 The justified multiples are the Price-to-Earnings, Price-to-Book and Price-to-Sales ratios that a company's fundamentals justify.
 
-They are the multiples the dividend discount and residual income models imply for a constant payout ratio, Return on Equity and growth rate. Comparing them with the actual multiples shows whether the market prices a company above or below what its profitability, payout and growth justify at a given required rate of return.
+The justified multiples are the Price-to-Earnings, Price-to-Book and Price-to-Sales ratios that a company's fundamentals justify: the multiples the dividend discount and residual income models imply for a constant payout ratio, Return on Equity and growth rate. Comparing them with the actual multiples shows whether the market prices a company above or below what its profitability, payout and growth justify at a given required rate of return.
 
-The formula is as follows:
+The formula for the justified multiples is as follows:
 
 $$
 \text{Growth Rate} = \text{Return on Equity} \cdot (1 - \text{Payout Ratio})
@@ -8378,9 +8494,7 @@ $$
 \text{Price to Sales Ratio} = \frac{\text{Share Price}}{\frac{\text{Revenue}}{\text{Weighted Average Shares}}}
 $$
 
-Justified PE, PB and PS are the justified P/E, P/B and P/S.
-
-The Growth Rate is the sustainable growth rate above unless a growth rate is given.
+Where Justified PE, PB and PS are the justified P/E, P/B and P/S, and the Growth Rate is the sustainable growth rate of the first line unless a growth rate is given.
 
 **Also known as:** justified P/E, justified P/B, justified P/S, fundamental P/E, warranted multiples, justified price-to-sales.
 
@@ -8474,9 +8588,9 @@ Which returns:
 ## get_residual_income
 Residual Income is a measure of the profit a company generates in excess of the return required by its equity holders.
 
-It is the equity-side counterpart to Economic Value Added (EVA), and underpins the Residual Income Model, an alternative equity valuation lens to a traditional Discounted Cash Flow (DCF) that is particularly useful when a company's free cash flows are negative or unpredictable but its accounting earnings are more stable.
+Residual income is the profit a company generates in excess of the return required by its equity holders. It is the equity-side counterpart to Economic Value Added (EVA), and underpins the Residual Income Model, an alternative equity valuation lens to a traditional Discounted Cash Flow (DCF) that is also applies when a company's free cash flows are negative or unpredictable but its accounting earnings are more stable.
 
-The formula is as follows:
+The formula for the residual income is as follows:
 
 $$
 \text{Residual Income}_{t} = \text{Net Income}_{t} - (\text{Cost of Equity} \cdot \text{Book Value of Equity}_{t-1})
@@ -8564,9 +8678,9 @@ Which returns:
 ## get_present_value_of_growth_opportunities
 The Present Value of Growth Opportunities (PVGO) is a financial metric that represents the present value of a company's future growth opportunities.
 
-It is calculated as the difference between the share price and the value of the company's current earnings as a perpetuity without growth, i.e. Earnings per Share divided by the Cost of Equity.
+The Present Value of Growth Opportunities (PVGO) is the part of a share price that pays for a company's future growth. It is the difference between the share price and the value of the company's current earnings as a perpetuity without growth, the Earnings per Share divided by the Cost of Equity.
 
-The formula is as follows:
+The formula for the Present Value of Growth Opportunities is as follows:
 
 $$
 \text{PVGO} = \text{Close Price} - \frac{\text{Earnings per Share}}{\text{Cost of Equity}}
@@ -8654,9 +8768,9 @@ Which returns:
 ## get_graham_number
 Calculate the Graham Number, a conservative estimate of a stock's fair value based on its earnings and book value, as devised by Benjamin Graham.
 
-The Graham Number is intended as an upper bound on the price a defensive investor should pay for a stock. It is most meaningful for stable, profitable companies with positive book value - for companies with negative earnings or negative book value the result is not meaningful (the square root of a negative number is undefined and will show up as NaN).
+The Graham Number, devised by Benjamin Graham, is a conservative estimate of a stock's fair value based on its earnings and book value. It is intended as an upper bound on the price a defensive investor should pay for a stock, and is most meaningful for stable, profitable companies with positive book value; for companies with negative earnings or negative book value the result is not meaningful.
 
-The formula is as follows:
+The formula for the Graham Number is as follows:
 
 $$
 \text{Graham Number} = \sqrt{22.5 \cdot \text{Earnings per Share} \cdot \text{Book Value per Share}}
@@ -8700,6 +8814,8 @@ pd.DataFrame: DataFrame containing the Graham Number values.
 
 **Notes:**
 
+- With negative earnings or a negative book value the square root of a negative number is
+undefined and shows up as NaN.
 - Graham's limits of 15 times earnings and 1.5 times book value refer to annual earnings, so
 with quarterly data the Earnings per Share are the sum of the last four quarters by default.
 - Earnings and Book Value per Share use the Weighted Average Shares Diluted (or the
@@ -8737,19 +8853,17 @@ Which returns:
 ## get_graham_intrinsic_value
 Calculate the intrinsic value of a share with Benjamin Graham's growth formula.
 
-It is the value of a growth stock from its earnings, their expected growth and the yield of high grade corporate bonds. Graham gave the formula in The Intelligent Investor (fourth revised edition, 1973, chapter 11) as Earnings per Share x (8.5 + 2g), with 8.5 the price-to-earnings ratio of a company without growth and g the growth rate of its earnings expected over the next 7 to 10 years, in percent. In 1974 he scaled it by 4.4 / Y, with 4.4 the average yield of AAA corporate bonds in 1962 and Y their current yield, so that the value falls when interest rates rise.
+Benjamin Graham's growth formula values a growth stock from its earnings, their expected growth and the yield of high grade corporate bonds. Graham gave the formula in The Intelligent Investor (fourth revised edition, 1973, chapter 11) as Earnings per Share x (8.5 + 2g), with 8.5 the price-to-earnings ratio of a company without growth and g the growth rate of its earnings expected over the next 7 to 10 years, in percent. In 1974 he scaled it by 4.4 / Y, with 4.4 the average yield of AAA corporate bonds in 1962 and Y their current yield, so that the value falls when interest rates rise.
 
-Graham wrote g and Y in percent (5 for 5%). The growth rate and the bond yield of this method are decimals like every rate in the Finance Toolkit (0.05 for 5%), and the formula multiplies them by 100 before it applies Graham's constants, so the value is Graham's.
-
-The formula is as follows:
+The formula for Graham's intrinsic value is as follows:
 
 $$
 \text{Intrinsic Value} = \frac{\text{Earnings per Share} \cdot (8.5 + 2 \cdot g \cdot 100) \cdot 4.4}{Y \cdot 100}
 $$
 
-The bond yield is Moody's seasoned Aaa corporate bond yield, the yield to maturity of bonds with 20 years or more to maturity that Moody's publishes on their semi-annual coupon basis, used as published, as Graham's 4.4 was.
+Where g and Y are decimals (0.05 for 5%) multiplied by 100 to the percentages Graham wrote them in, so that his constants apply and the value is Graham's.
 
-Graham meant the formula as a way to compare growth stocks and warned that growth projections are unreliable: a higher g raises the value without limit, so the value of a fast grower rests mostly on the growth assumed. A company with a loss has no value by the formula, so it is NaN.
+Graham meant the formula as a way to compare growth stocks and warned that growth projections are unreliable: a higher g raises the value without limit, so the value of a fast grower rests mostly on the growth assumed. A company with a loss has no value by the formula.
 
 **Also known as:** Graham formula, Graham growth formula, Benjamin Graham intrinsic value, revised Graham formula.
 
@@ -8799,6 +8913,11 @@ pd.DataFrame: DataFrame containing the intrinsic value per share.
 
 **Notes:**
 
+- The growth rate and the bond yield are decimals like every rate in the Finance Toolkit.
+- The bond yield is Moody's seasoned Aaa corporate bond yield, the yield to maturity of bonds
+with 20 years or more to maturity that Moody's publishes on their semi-annual coupon basis,
+used as published, as Graham's 4.4 was.
+- A company with a loss is NaN.
 - Graham's formula takes the earnings of the last twelve months, so with quarterly data
 the Earnings per Share are the sum of the last four quarters by default; it is the Net
 Income divided by the Weighted Average Shares Diluted (or the Weighted Average Shares
@@ -8842,11 +8961,9 @@ Which returns:
 ## get_adjusted_present_value
 Calculate the Adjusted Present Value (APV) of Myers (1974): what a share is worth as the value of the company without debt plus the value its debt adds through the interest tax shields.
 
-A DCF at the Weighted Average Cost of Capital folds the tax benefit of debt into the discount rate, which assumes the debt stays a constant share of the company's value. The APV values the operations and the financing apart: the Free Cash Flow to Firm is discounted at the unlevered cost of capital, the return required on the assets alone, and the tax savings on the interest at the cost of debt, as they are as risky as the debt. It suits companies whose leverage changes, such as leveraged buyouts.
+The Adjusted Present Value (APV) of Myers (1974) values a company as if it had no debt and then adds the value its debt brings through the interest tax shields. A DCF at the Weighted Average Cost of Capital folds the tax benefit of debt into the discount rate, which assumes the debt stays a constant share of the company's value. The APV values the operations and the financing apart: the Free Cash Flow to Firm is discounted at the unlevered cost of capital, the return required on the assets alone, and the tax savings on the interest at the cost of debt, as they are as risky as the debt. It suits companies whose leverage changes, such as leveraged buyouts.
 
-Cash Flow Projection_0 is the Free Cash Flow to Firm, N the number of projection periods (`periods`) and g the Perpetual Growth Rate.
-
-The formula is as follows:
+The formula for the Adjusted Present Value is as follows:
 
 $$
 \text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}_{t-1} \cdot (1 + \text{Growth Rate})
@@ -8880,7 +8997,7 @@ $$
 \text{Unlevered Cost of Capital} = \text{Risk Free Rate} + \text{Unlevered Beta} \cdot \text{Equity Risk Premium}
 $$
 
-The debt is kept at its current level over the projection periods and grows at the perpetual growth rate after them, with the company. The rates are yearly rates, annually compounded.
+Where Cash Flow Projection_0 is the Free Cash Flow to Firm, N the number of projection periods and g the Perpetual Growth Rate. The debt is kept at its current level over the projection periods and grows at the perpetual growth rate after them, with the company. The rates are yearly rates, annually compounded.
 
 **Also known as:** APV, adjusted present value, Myers APV, valuation with tax shields.
 
@@ -8926,6 +9043,7 @@ Intrinsic Value.
 
 **Notes:**
 
+- N is the periods argument.
 - The Cost of Debt (Interest Expense over Total Debt) and the Tax Rate (the effective rate,
 within 0 and 1) are the latest of `get_weighted_average_cost_of_capital`, over a year with
 quarterly data. The Total Debt, cash, short term investments, minority interest, preferred
@@ -8987,11 +9105,11 @@ Which returns:
 ## get_reverse_discounted_cash_flow
 Calculate the growth rate the share price implies, a reverse Discounted Cash Flow (DCF), or the number of years of value-creating growth it implies (the competitive advantage period).
 
-Instead of estimating growth to arrive at a value, it takes the current share price as given and solves for the yearly cash flow growth over the projection periods at which the DCF value per share equals that price. The answer is the market's expectation, which can then be compared with the company's history: an implied growth far above what the company has achieved signals optimism.
+A reverse Discounted Cash Flow (DCF) turns the usual valuation around. Instead of estimating growth to arrive at a value, it takes the current share price as given and solves for the yearly cash flow growth over the projection periods at which the DCF value per share equals that price. The answer is the market's expectation, which can then be compared with the company's history: an implied growth far above what the company has achieved signals optimism.
 
-The DCF is the same as in `get_intrinsic_valuation`, by default on the Free Cash Flow to the Firm, with Cash Flow Projection_0 the base cash flow and N the number of projection periods. The Implied Growth Rate is the growth rate that solves the last line.
+The DCF is the same as that of the intrinsic valuation, by default on the Free Cash Flow to the Firm.
 
-The formula is as follows:
+The formula for the reverse Discounted Cash Flow is as follows:
 
 $$
 \text{Cash Flow Projection}_{t} = \text{Cash Flow Projection}_{t-1} \cdot (1 + \text{Implied Growth Rate})
@@ -9009,7 +9127,11 @@ $$
 \frac{\text{Equity Value}}{\text{Shares Outstanding}} = \text{Share Price}
 $$
 
-The market-implied competitive advantage period of Mauboussin and Johnson (1997) asks instead how long the company must keep investing at a return above its cost of capital for the share price to be right. The value of the current operations is the NOPAT as a perpetuity without growth (the steady-state value); every year of the period adds the value of that year's new investments, which earn the return on new invested capital (RONIC) forever. A company with a lasting moat earns a long period; Mauboussin and Johnson found most periods between 0 and 20 years. The formula for the competitive advantage period is as follows:
+Where Cash Flow Projection_0 is the base cash flow, N the number of projection periods and the Implied Growth Rate the growth rate that solves the last line.
+
+The market-implied competitive advantage period of Mauboussin and Johnson (1997) asks instead how long the company must keep investing at a return above its cost of capital for the share price to be right. The value of the current operations is the NOPAT as a perpetuity without growth (the steady-state value); every year of the period adds the value of that year's new investments, which earn the return on new invested capital (RONIC) forever. A company with a lasting moat earns a long period; Mauboussin and Johnson found most periods between 0 and 20 years.
+
+The formula for the competitive advantage period is as follows:
 
 $$
 \text{Steady State Value} = \frac{\text{NOPAT}}{\text{WACC}}
@@ -9031,7 +9153,7 @@ $$
 \text{where}\;\; \text{Net Cash} = \text{Cash} + \text{Short Term Investments} - \text{Total Debt} - \text{Minority Interest} - \text{Preferred Stock}
 $$
 
-The Competitive Advantage Period is the T that solves the fourth line, interpolated within the year in which the value reaches the share price. The column Steady-State Value is the value per share without the period, (Steady State Value + Net Cash) / Shares Outstanding.
+The Competitive Advantage Period is the T that solves the fourth line, interpolated within the year in which the value reaches the share price.
 
 **Also known as:** reverse DCF, market-implied growth, expectations investing, market-implied competitive advantage period (MICAP).
 
@@ -9093,6 +9215,9 @@ Steady-State Value per share and the Competitive Advantage Period in years.
 
 **Notes:**
 
+- The DCF is that of get_intrinsic_valuation.
+- The column Steady-State Value is the value per share without the competitive advantage
+period, (Steady State Value + Net Cash) / Shares Outstanding.
 - A negative cash flow, or a discount rate at or below the perpetual growth rate,
 has no implied growth rate and gives NaN.
 - The Historical Growth Rate counts four quarters as a year with quarterly data and
@@ -9136,9 +9261,9 @@ Which returns:
 ## get_earnings_power_value
 Calculate the Earnings Power Value (EPV), the value of a company's current earnings if they never grew.
 
-Bruce Greenwald uses it to separate what is known (today's earnings power) from what is speculative (growth): the operating margin is averaged over several years and applied to the latest yearly revenue, taxed, and capitalized at the cost of capital.
+The Earnings Power Value (EPV) is the value of a company's current earnings if they never grew. Bruce Greenwald uses it to separate what is known (today's earnings power) from what is speculative (growth): the operating margin is averaged over several years and applied to the latest yearly revenue, taxed, and capitalized at the cost of capital.
 
-The formula is as follows:
+The formula for the Earnings Power Value is as follows:
 
 $$
 \text{Normalized Operating Income} = \text{Average Operating Margin} \cdot \text{Latest Revenue}
@@ -9231,7 +9356,7 @@ Which returns:
 ## get_monte_carlo_intrinsic_valuation
 Calculate the distribution of the intrinsic value per share when the inputs of the Discounted Cash Flow model are uncertain.
 
-A single DCF value hides how sensitive it is to its assumptions; here the growth rate, the perpetual growth rate and the discount rate are drawn from normal distributions around their expected values in every simulation, and the DCF of `get_intrinsic_valuation` is calculated for each draw. The spread of the outcomes, and the probability that the value exceeds the share price, show how robust the conclusion is.
+A Monte Carlo valuation shows the distribution of the intrinsic value per share when the inputs of the Discounted Cash Flow (DCF) model are uncertain. A single DCF value hides how sensitive it is to its assumptions, so in every simulation the growth rate, the perpetual growth rate and the discount rate are drawn from normal distributions around their expected values, and the DCF of the intrinsic valuation is calculated for each draw. The spread of the outcomes, and the probability that the value exceeds the share price, show how robust the conclusion is.
 
 Draws in which the discount rate does not exceed the perpetual growth rate by at least half a percentage point are redrawn, as the terminal value is undefined there.
 
@@ -9315,11 +9440,11 @@ Which returns:
 ## get_peer_comparison
 Compare every company with its peers on valuation, profitability, growth and leverage.
 
-For each metric it shows the company's latest value, the median and mean of its peers and the company's percentile among them (the share of peers with a lower value), which tells at a glance whether a company is expensive or cheap, and better or worse run, than comparable companies.
+A peer comparison sets a company's valuation, profitability, growth and leverage against those of comparable companies. For each metric it places the company's latest value next to the median and mean of its peers and gives the company's percentile among them (the share of peers with a lower value), which tells at a glance whether a company is expensive or cheap, and better or worse run, than its peers.
 
-The metrics are the Price-to-Earnings, EV-to-EBITDA, Price-to-Book and Price-to-Sales ratios, the Gross, Operating and Net Profit Margin, the Return on Equity and on Invested Capital, Revenue Growth, the Debt-to-Equity ratio and the Dividend Yield, all of the latest period up to the Toolkit's end date: the fiscal year, or with quarterly data the quarter, with the ratios over the trailing year and the Revenue Growth over the same quarter a year earlier. The peers are retrieved with the Toolkit's settings (quarterly, point_in_time and convert_currency), so the Company column equals the Toolkit's own ratios of that period.
+The metrics are the Price-to-Earnings, EV-to-EBITDA, Price-to-Book and Price-to-Sales ratios, the Gross, Operating and Net Profit Margin, the Return on Equity and on Invested Capital, Revenue Growth, the Debt-to-Equity ratio and the Dividend Yield.
 
-The Peer Mean of the four valuation multiples is the harmonic mean of the positive values, the standard average of multiples: the arithmetic mean is dominated by peers with earnings (or book value, or sales) close to zero, and a negative multiple says nothing about the price paid. The other metrics use the arithmetic mean.
+The Peer Mean of the four valuation multiples is the harmonic mean of the positive values, the average of multiples Baker and Ruback (1999) favour: the arithmetic mean is dominated by peers with earnings (or book value, or sales) close to zero, and a negative multiple says nothing about the price paid. The other metrics use the arithmetic mean.
 
 **Also known as:** comparable companies analysis, comps, relative valuation, peer group analysis.
 
@@ -9349,6 +9474,11 @@ number of Peers with a value.
 
 **Notes:**
 
+- Every metric is that of the latest period up to the Toolkit's end date: the fiscal year,
+or with quarterly data the quarter, with the ratios over the trailing year and the
+Revenue Growth over the same quarter a year earlier. The peers are retrieved with the
+Toolkit's settings (quarterly, point_in_time and convert_currency), so the Company
+column equals the Toolkit's own ratios of that period.
 - A high percentile is not always good: for valuation ratios it means expensive,
 for margins and returns it means strong.
 - Retrieving the peers' financial statements takes a few seconds per peer.

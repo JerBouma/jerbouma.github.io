@@ -30,15 +30,13 @@ pip install "financetoolkit[econometrics]" -U
 ## get_iv_2sls
 Fit an Instrumental Variables regression by Two-Stage Least Squares (2SLS): the effect of an endogenous ticker on the dependent ticker, isolated with instrument tickers.
 
-The model is fitted with linearmodels' IV2SLS.
+Instrumental variables regression estimates the effect of one variable on another where ordinary least squares cannot. That happens when the regressor is endogenous: correlated with the error term, because the two variables determine each other (reverse causality) or because an omitted confounder drives both. Plain OLS of one on the other is then biased.
 
-**Also known as:** IV, 2SLS, IV-2SLS.
+An instrument solves this. It is a variable that moves the endogenous regressor but reaches the dependent variable, if at all, only through that regressor. Two-Stage Least Squares (2SLS) uses it in two steps: the first stage keeps only the part of the regressor that the instruments explain, and the second regresses the dependent variable on that part, which is free of the feedback.
 
-For more information about the method, and why plain OLS on an asset suspected of reverse-causality/omitted-confounder bias against another asset is unreliable, see `causal_inference_model.get_iv_2sls`.
+In a multi-asset return panel, two closely related assets may react to each other intraday, or one asset's return may partly reflect news about the other, so their returns are determined together. A supplier or peer whose moves affect the endogenous asset, but reach the dependent asset only through it, then recovers a cleaner estimate of the causal pass-through.
 
-A natural use case in a multi-asset return panel: suppose `endogenous_ticker`'s return is suspected to be simultaneously determined together with `dependent_ticker`'s return (e.g. two closely related assets that react to each other intraday, or one asset's return partly reflects news about the other) -- plain OLS of one on the other is then biased. An `instrument_tickers` asset that moves `endogenous_ticker` for reasons unrelated to `dependent_ticker`'s own error term (e.g. a supplier/peer whose moves affect `endogenous_ticker` but only reach `dependent_ticker`, if at all, THROUGH `endogenous_ticker`) allows recovering a cleaner estimate of the causal pass-through.
-
-The formula is as follows:
+The formula for the Two-Stage Least Squares estimator is as follows:
 
 $$
 \hat{X} = Z \cdot (Z' \cdot Z)^{-1} \cdot Z' \cdot X
@@ -56,7 +54,11 @@ $$
 \text{where}\;\; \hat{\sigma}^{2} = \frac{\sum_{t=1}^{n} (y_{t} - x'_{t} \cdot \hat{\beta})^{2}}{n - k}
 $$
 
-Z holds a constant (when one is added), the exogenous tickers and the instruments, and X the constant, the exogenous tickers and the endogenous tickers, all in `column` (Return by default). The first stage fits each endogenous ticker on Z (hat(X)), the second regresses y on the fitted values. The covariance is the unadjusted one with the small-sample correction (linearmodels IV2SLS), with n observations and k coefficients.
+Where Z holds a constant (when one is added), the exogenous variables and the instruments, and X the constant, the exogenous variables and the endogenous variables. The first stage fits each endogenous variable on Z, which gives hat(X), and the second regresses y on these fitted values. The covariance is the unadjusted one with the small-sample correction, with n observations and k coefficients.
+
+The coefficient on an endogenous variable is its estimated causal effect on the dependent variable. It is only as good as the instruments: they need to move the endogenous regressor clearly and be unrelated to the error term, and there must be at least as many instruments as endogenous regressors.
+
+**Also known as:** IV, 2SLS, IV-2SLS.
 
 **References:**
 
@@ -95,6 +97,10 @@ approach would report.
 **Notes:**
 
 - Requires linearmodels (`pip install financetoolkit[econometrics]`).
+- The model is fitted with linearmodels' IV2SLS on the column (Return by default) of every ticker.
+- The model function causal_inference_model.get_iv_2sls explains the method in more depth, including why plain
+OLS on an asset suspected of reverse causality or omitted-confounder bias against another asset is
+unreliable.
 
 **As an example:**
 
@@ -125,15 +131,11 @@ Which returns:
 ## get_difference_in_differences
 Fit a Difference-in-Differences (DiD) regression: the effect of an event on the treated tickers, as their change in return beyond that of the control tickers.
 
-**Also known as:** DiD, DD, difference-in-differences estimator.
+Difference-in-Differences (DiD) estimates the effect of an event that hits one group, the treated, but not another, the control, at a known date. It compares the change of the treated group from before to after the event with the change of the control group over the same window. The first difference removes the normal gap between the two groups and the second the move they share, such as a market-wide rally, so what remains is the effect of the event.
 
-For more information about the method, and why the `Treated x Post` interaction coefficient IS the DiD treatment-effect estimate, see `causal_inference_model.get_difference_in_differences`.
+Events can be an index-inclusion announcement, a regulatory change affecting only some companies or an earnings surprise. The question is whether the treated tickers behaved differently after the event, beyond both their normal average gap with the control tickers and the common market-wide move over the same before and after window.
 
-Builds a stacked (ticker, date) panel from every ticker in `treated_tickers` and `control_tickers`: each observation's outcome is that ticker's return on that date, `Treated` is 1 for every observation belonging to a `treated_tickers` asset (regardless of date) and 0 for `control_tickers` assets, and `Post` is 1 for observations on or after `treatment_date` (regardless of asset). This answers "did `treated_tickers` behave differently after `treatment_date`, beyond both their normal average gap versus `control_tickers` and the common market-wide move over that same before/after window?" -- e.g. isolating the effect of an event (an index-inclusion announcement, a regulatory change affecting only some tickers, an earnings surprise) that hits `treated_tickers` but not `control_tickers`, at a known date.
-
-With returns as the outcome, the `Treated x Post` coefficient is the change in the average return per period after the event, not the price impact around it, which is what `get_event_study` measures. The panel stacks tickers observed on the same dates, whose returns are correlated, while the standard errors treat every observation as independent, so the p-value tends to be too low for closely related tickers. The estimate rests on parallel trends, so the first check is whether both groups moved alike before the event.
-
-The formula is as follows:
+The formula for the Difference-in-Differences regression is as follows:
 
 $$
 y_{i,t} = \beta_{0} + \beta_{1} \cdot \text{Treated}_{i} + \beta_{2} \cdot \text{Post}_{t} + \delta \cdot \text{Treated}_{i} \cdot \text{Post}_{t} + \epsilon_{i,t}
@@ -143,7 +145,11 @@ $$
 \hat{\delta} = \left(\operatorname{mean}\left(y_{\text{treated},\text{post}}\right) - \operatorname{mean}\left(y_{\text{treated},\text{pre}}\right)\right) - \left(\operatorname{mean}\left(y_{\text{control},\text{post}}\right) - \operatorname{mean}\left(y_{\text{control},\text{pre}}\right)\right)
 $$
 
-The regression is fitted by OLS with classical standard errors on the stacked (ticker, date) panel of `column` (Return by default). $$\text{Treated}_{i}$$ is 1 for `treated_tickers` and 0 for the control tickers, and $$\text{Post}_{t}$$ is 1 on or after `treatment_date` and 0 before it.
+Where $$y_{i , t}$$ is the return of ticker i on date t, $$\text{Treated}_{i}$$ is 1 for the treated tickers and 0 for the control tickers, and $$\text{Post}_{t}$$ is 1 on or after the event date and 0 before it. The coefficient delta of the Treated x Post interaction is the treatment effect, equal to the difference of the four group means in the second line.
+
+With returns as the outcome, delta is the change in the average return per period after the event, not the price impact around it, which an event study measures. The estimate rests on parallel trends, so the first check is whether both groups moved alike before the event. The panel stacks tickers observed on the same dates, whose returns are correlated, while the standard errors treat every observation as independent, so the p-value tends to be too low for closely related tickers.
+
+**Also known as:** DiD, DD, difference-in-differences estimator.
 
 **References:**
 
@@ -180,6 +186,16 @@ pd.DataFrame: A coefficient table (Coefficient, Standard Error, t-Statistic, P-V
 with rows `Intercept`, `Treated`, `Post` and `Treated x Post` -- the last of
 which is the DiD treatment-effect estimate.
 
+**Notes:**
+
+- The regression is fitted by OLS with classical standard errors on a stacked (ticker, date) panel of the
+column (Return by default) of every treated and control ticker. Treated is 1 for every observation of a
+treated ticker regardless of the date, and Post is 1 for every observation on or after the treatment date
+regardless of the ticker.
+- Related measures: get_event_study.
+- The model function causal_inference_model.get_difference_in_differences explains the method in more depth,
+including why the Treated x Post coefficient is the treatment effect.
+
 **As an example:**
 
 ```python
@@ -214,13 +230,11 @@ Which returns:
 ## get_regression_discontinuity
 Estimate a Sharp Regression Discontinuity (RDD): the jump in the dependent ticker exactly where the running variable ticker crosses a cutoff.
 
-**Also known as:** RDD, sharp RD.
+A Regression Discontinuity Design (RDD) estimates the effect of a rule that switches on once a running variable crosses a cutoff. Observations just above and just below the cutoff are alike in almost every other respect, so a jump in the outcome exactly at the cutoff is attributed to crossing it. In a sharp design, crossing the cutoff switches the treatment on for every observation.
 
-For more information about the method, see `causal_inference_model.get_regression_discontinuity`.
+In markets, the running variable can be another asset or indicator whose threshold might trigger a discrete change: a psychological round-number price level, an index-inclusion market-cap threshold or a policy-relevant level of a macro indicator. The design fits a separate local linear regression of the dependent return on the centred running variable on each side of the cutoff and reads the gap between the two fitted lines exactly at the cutoff.
 
-Treats `running_variable_ticker`'s value as the running variable that (hypothetically) triggers some discrete change once it crosses `cutoff` -- e.g. testing whether `dependent_ticker`'s return behaves discontinuously around a round-number/threshold level of another asset or indicator (a psychological price level, an index-inclusion market-cap threshold, a macro indicator's policy-relevant threshold) fed in as `running_variable_ticker`. Fits separate local linear regressions of `dependent_ticker`'s return on the (cutoff-centered) `running_variable_ticker` value, one on each side of `cutoff`, and reports the gap between the two fitted lines exactly at the cutoff.
-
-The formula is as follows:
+The formula for the Sharp Regression Discontinuity is as follows:
 
 $$
 d_{t} = x_{t} - \texttt{cutoff}
@@ -246,7 +260,11 @@ $$
 t = \frac{\text{Discontinuity}}{\text{SE}}
 $$
 
-$$x_{t}$$ is the running ticker's `column` (Return by default), and only the observations with abs(d_t) < h are kept, with h = `bandwidth`, or half the range of $$x_{t}$$ by default. The local regression is fitted separately on each side ($$d_{t} < 0$$ and $$d_{t} \geq 0$$), by OLS for the uniform kernel (the default) or by WLS with the weights $$w_{t}$$ for the triangular kernel. The t-statistic follows a Student-t distribution with the two sides' residual degrees of freedom combined.
+Where $$x_{t}$$ is the running variable, $$d_{t}$$ its distance to the cutoff, h the bandwidth (only the observations with abs(d_t) < h are kept), a and b the intercept and slope of the local regression on one side, $$a_{\text{right}}$$ and $$a_{\text{left}}$$ the intercepts right and left of the cutoff, and $$w_{t}$$ the weight of the triangular kernel. The t-statistic follows a Student-t distribution with the two sides' residual degrees of freedom combined.
+
+A significant discontinuity means the dependent return behaves differently once the running variable crosses the cutoff, while a gap within its standard error shows no such jump.
+
+**Also known as:** RDD, sharp RD.
 
 **References:**
 
@@ -285,6 +303,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A one-column results table with the discontinuity estimate, its
 standard error/t-statistic/p-value, and the cutoff/bandwidth/sample sizes used.
 
+**Notes:**
+
+- $$x_{t}$$ is the running ticker's column (Return by default), and the bandwidth h defaults to half the range of
+$$x_{t}$$.
+- Each side ($$d_{t} < 0$$ and $$d_{t} \geq 0$$) is fitted by OLS for the uniform kernel (the default) or by WLS with the
+weights $$w_{t}$$ for the triangular kernel.
+- The model function causal_inference_model.get_regression_discontinuity explains the method in more depth.
+
 **As an example:**
 
 ```python
@@ -320,15 +346,11 @@ Which returns:
 ## get_propensity_score_matching
 Estimate the Average Treatment effect on the Treated (ATT) by Propensity Score Matching (PSM): how the dependent ticker's return differs in periods where the treatment ticker moves past a threshold, compared with similar periods where it does not.
 
-The periods are matched on the covariate tickers.
+Propensity Score Matching (PSM) estimates the effect of a treatment from observational data by comparing each treated observation with an untreated one that looked alike beforehand. Rosenbaum and Rubin (1983) showed that matching on a single number, the propensity score (the probability of being treated given the covariates), balances those covariates just as matching on all of them would. The average gap between the matched pairs is the Average Treatment effect on the Treated (ATT).
 
-**Also known as:** PSM, nearest-neighbor propensity matching.
+Here the treatment is a move of the treatment ticker past a threshold, by default a positive return, and the outcome is the return of the dependent ticker. The question is whether the dependent ticker's return differs in periods with such a move from what it would otherwise be, comparing only periods that look similar on the covariate tickers. The periods are matched on these covariates because the treatment ticker may move in the same periods or regimes that also independently affect the dependent ticker.
 
-For more information about the method, see `causal_inference_model.get_propensity_score_matching`.
-
-Derives a binary "treatment" indicator the same way `get_binary_choice_regression` derives its binary outcome: 1 if `treatment_ticker`'s return in a given period exceeds the treatment threshold (0.0, i.e. a positive return, by default), else 0. This lets PSM answer e.g. "on periods where `treatment_ticker` has an outsized/positive move, is `dependent_ticker`'s return different than it would otherwise be -- comparing only periods that LOOK similar on `covariate_tickers` (to control for the possibility that `treatment_ticker` tends to move on the same periods/regimes that also independently affect `dependent_ticker`)?"
-
-The formula is as follows:
+The formula for Propensity Score Matching is as follows:
 
 $$
 D_{t} = 1 \quad \text{if } \text{Treatment}_{t} > \texttt{treatment\_threshold}
@@ -358,7 +380,11 @@ $$
 \text{SE} = \frac{\operatorname{std}\left(y_{\text{treated}} - y_{\text{control}}\right)}{\sqrt{m}}
 $$
 
-$$\text{Treatment}_{t}$$ is the treatment ticker's `column` (Return by default) and `treatment_threshold` is 0 by default. The propensity score $$e (x_{t})$$ is a logit of $$D_{t}$$ on the covariate tickers plus a constant. Matching is on the logit ell_t: each treated period, in order, takes the nearest unmatched control period (one-to-one, without replacement) if abs(ell_treated - ell_control) <= caliper, with the default caliper above (standard deviation with ddof=1). The m matched pairs give the ATT; its standard error uses ddof=1 and the t-statistic a Student-t distribution with m - 1 degrees of freedom.
+Where $$D_{t}$$ is the treatment indicator, $$\text{Treatment}_{t}$$ the treatment ticker's return, $$x_{t}$$ the covariates plus a constant, $$e (x_{t})$$ the propensity score from a logit of $$D_{t}$$ on them, ell_t the logit of that score, std(ell) its standard deviation and m the number of matched pairs. Matching is on ell_t: each treated period, in order, takes the nearest unmatched control period (one-to-one, without replacement) if abs(ell_treated - ell_control) <= caliper.
+
+A positive ATT means the dependent ticker returned more in treated periods than in comparable untreated ones. Its t-statistic follows a Student-t distribution with m - 1 degrees of freedom. Matching only balances the covariates it is given, so an influence the covariate tickers do not capture still biases the estimate.
+
+**Also known as:** PSM, nearest-neighbor propensity matching.
 
 **References:**
 
@@ -399,6 +425,12 @@ number of matched pairs/treated/control observations.
 **Notes:**
 
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- The treatment indicator is derived the same way get_binary_choice_regression derives its binary outcome: 1
+when the treatment ticker's column (Return by default) exceeds the treatment threshold (0 by default) and 0
+otherwise.
+- The standard deviations of the default caliper and of the standard error use ddof=1.
+- Related measures: get_binary_choice_regression.
+- The model function causal_inference_model.get_propensity_score_matching explains the method in more depth.
 
 **As an example:**
 
@@ -437,9 +469,11 @@ Which returns:
 ## get_synthetic_control
 Construct a Synthetic Control (Abadie, Diamond & Hainmueller, 2010): a weighted combination of donor tickers that tracks the treated ticker before an event, with the effect of the event as the gap between the two after it.
 
-When a single company or market experiences an event (an acquisition, a regulatory change, an index inclusion) and there is no single obvious comparison, the synthetic control builds one from the data: a weighted average of unaffected "donor" tickers, with weights chosen so it tracks the treated ticker as closely as possible before the event. If that pre-event fit is good, the synthetic control's path after the event estimates what would have happened without it, and the gap is the estimated effect.
+A synthetic control is a comparison unit built from the data. When a single company or market experiences an event (an acquisition, a regulatory change, an index inclusion) and there is no single obvious comparison, Abadie, Diamond and Hainmueller (2010) combine unaffected "donor" units into a weighted average, with weights chosen so it tracks the treated unit as closely as possible before the event. If that pre-event fit is good, the synthetic control's path after the event estimates what would have happened without it, and the gap between the two is the estimated effect.
 
-The formula is as follows:
+Unlike difference-in-differences, this does not require the treated and comparison units to follow parallel trends, as the synthetic control is built to match the treated unit's own pre-event path.
+
+The formula for the Synthetic Control is as follows:
 
 $$
 W = \operatorname*{arg\,min}\left(\sum (\text{Treated}_{\text{pre}} - \text{Donors}_{\text{pre}} \cdot W)^{2}\right)
@@ -461,9 +495,9 @@ $$
 \text{RMSPE Ratio} = \frac{\sqrt{\operatorname{mean}\left(\text{Gap}_{\text{post}}^{2}\right)}}{\sqrt{\operatorname{mean}\left(\text{Gap}_{\text{pre}}^{2}\right)}}
 $$
 
-All series are the tickers' `column` (Return by default); "pre" are the dates before `treatment_period` and "post" the dates from it on. The weights W are found with SLSQP, subject to $$W \geq 0$$ and sum(W) = 1. The p-value is the share of the treated ticker's and every placebo donor's RMSPE ratios that are at least the treated ticker's ratio.
+Where Treated is the treated series, Donors the donor series, W the donor weights, subject to $$W \geq 0$$ and sum(W) = 1, "pre" the dates before the event and "post" the dates from it on, and RMSPE the root mean squared prediction error.
 
-Unlike difference-in-differences, this does not require the treated and comparison units to follow parallel trends, as the synthetic control is built to match the treated ticker's own pre-event path. Because there is only one treated unit, the p-value comes from placebo tests: the procedure is rerun with each donor as if it were treated, and the treated ticker's post/pre fit ratio is compared with theirs. Matching is done on the pre-event outcome path only, a common simplification of the original method.
+Because there is only one treated unit, the p-value comes from placebo tests: the procedure is rerun with each donor as if it were treated, and the treated ticker's post/pre fit ratio is compared with theirs. The p-value is the share of the treated ticker's and every placebo donor's RMSPE ratios that are at least the treated ticker's ratio, so a low p-value means few donors show a break after the event as large as the treated ticker's.
 
 **Also known as:** SCM, synthetic control method.
 
@@ -508,6 +542,8 @@ pass `donor_tickers` explicitly (e.g. including "Benchmark") or (better)
 construct the Toolkit with more tickers, since small donor pools give both a
 poorly-identified synthetic control and a very coarse placebo p-value (with
 `k` donors, the smallest achievable p-value is `1 / (k + 1)`).
+- All series are the tickers' column (Return by default), and the weights W are found with SLSQP.
+- Matching is done on the pre-event outcome path only; the original method also matches on other predictors.
 
 **As an example:**
 
@@ -543,13 +579,13 @@ Which returns:
 ## get_event_study
 Perform a market-model event study around a single event date: the return of a stock around an event beyond what its relation with the market explains (the abnormal return).
 
-The method follows MacKinlay, A.C. (1997), "Event Studies in Economics and Finance," Journal of Economic Literature, 35(1), 13-39 -- the canonical reference and still the dominant approach used to measure the stock-price impact of corporate events (earnings announcements, M&A deals, index additions/deletions, dividend changes, regulatory actions, etc.).
+An event study measures how a stock's price reacts to an event, such as an earnings announcement, a merger or acquisition, an index addition or deletion, a dividend change or a regulatory action. MacKinlay (1997) describes the method with the market model used here.
 
-A market model (`Return_t = alpha + beta * Benchmark_Return_t + e_t`) is fit via OLS over a clean "estimation window" ending `gap_days` before the event, then the Abnormal Return on each day of the "event window" around the event is the actual return minus the market-model-predicted expected return. These are cumulated into the Cumulative Abnormal Return (CAR) -- the stock-price impact attributable to the event, after stripping out what would have been expected from general market movements alone -- along with a t-test of whether CAR is significantly different from zero.
+The market model describes a stock's normal return through its relation with the market. Fitted over a clean estimation window that ends some time before the event, it predicts the expected return on each day of an event window around the event. The abnormal return is the actual return minus that expected return, and its sum over the event window, the Cumulative Abnormal Return (CAR), is the stock-price impact attributable to the event after stripping out what general market movements alone would explain. A t-test shows whether the CAR differs significantly from zero.
 
-The `event_date` is the first trading day on which the news can be priced, so for results released after the close it is the next trading day. The CAR runs from `pre_event_days` before to `post_event_days` after it (21 trading days by default), which also captures any leak ahead of the announcement. The t-test treats the abnormal returns as independent and uses the residual Variance of the estimation window, so a single event is weak evidence; studies average the CARs of many events of the same kind.
+The event date is the first trading day on which the news can be priced, so for results released after the close it is the next trading day. The event window opens some days before it, which also captures any leak ahead of the announcement.
 
-The formula is as follows:
+The formula for the market-model event study is as follows:
 
 $$
 R_{t} = \alpha + \beta \cdot R_{m,t} + \epsilon_{t}
@@ -575,7 +611,9 @@ $$
 \text{where}\;\; \hat{\sigma}^{2} = \frac{\sum \hat{\epsilon}_{t}^{2}}{N - 2}
 $$
 
-The market model is fitted by OLS on the daily `column` (Return by default) of the ticker ($$R_{t}$$) and the Benchmark ($$R_{m , t}$$) over the `estimation_window` (250) trading days that end `gap_days` (30) trading days before the event. The event window runs from `pre_event_days` before to `post_event_days` after the event (10 and 10). N is the number of estimation-window days and the t-statistic follows a Student-t distribution with N - 2 degrees of freedom.
+Where $$R_{t}$$ is the stock's return, $$R_{m , t}$$ the market return, alpha and beta the market model's coefficients, $$\text{AR}_{t}$$ the abnormal return on day t of the event window, L the number of days in the event window, hat(sigma)^2 the residual variance of the estimation window and N the number of days in the estimation window. The t-statistic follows a Student-t distribution with N - 2 degrees of freedom.
+
+A positive CAR means the stock rose more around the event than its relation with the market explains, a negative CAR that it fell more. The t-test treats the abnormal returns as independent and uses the residual variance of the estimation window, so a single event is weak evidence; studies average the CARs of many events of the same kind.
 
 **Also known as:** CAR analysis, abnormal returns analysis, market model event study.
 
@@ -620,6 +658,9 @@ window observations used.
 quarterly/yearly granularity would not be meaningful here.
 - The market/benchmark return series is the Toolkit instance's `"Benchmark"`
 column.
+- The market model is fitted by OLS on the daily column (Return by default) of the ticker ($$R_{t}$$) and the
+Benchmark ($$R_{m , t}$$) over the estimation window of 250 trading days that ends 30 trading days before the
+event. The event window runs from 10 trading days before to 10 after the event (21 trading days) by default.
 
 **As an example:**
 
@@ -653,9 +694,11 @@ Which returns:
 ## get_arch_lm_test
 Calculate Engle's ARCH-LM test: whether the volatility of every asset's returns clusters, with large squared returns following large ones, or the weighted portmanteau ARCH test of it.
 
-The Lagrange Multiplier (LM) test of Engle (1982) regresses squared, mean-demeaned returns on `lags` of themselves and tests whether the resulting R-squared is significantly different from zero. A significant result (low p-value) indicates that the return series exhibits volatility clustering, and a GARCH-family model is an appropriate choice for it. A high p-value suggests fitting GARCH would not be meaningful, since there is no detectable time-varying volatility to model.
+The ARCH-LM test asks whether the volatility of a return series clusters, with large squared returns following large ones: the null hypothesis is that there is no autoregressive conditional heteroskedasticity (ARCH), so the squared returns are not autocorrelated, and the alternative is that they are. Engle (1982) introduced it with the ARCH model, and it shows whether a model of time-varying volatility, such as one of the GARCH family, is needed at all.
 
-The formula is as follows:
+The Lagrange Multiplier (LM) test regresses the squared, demeaned returns on q lags of themselves and tests whether the R-squared of that regression is significantly different from zero. The weighted test of Fisher and Gallagher (2012) works from the autocorrelations of the squared returns instead and gives the first lags the most weight, so a test over many lags is not diluted by the later ones and keeps its power. It is the ARCH test R's rugarch reports for a fitted GARCH model.
+
+The formula for the ARCH-LM test is as follows:
 
 $$
 \epsilon_{t} = r_{t} - \operatorname{mean}\left(r\right)
@@ -681,9 +724,9 @@ $$
 \text{where}\;\; \text{Scale} = \frac{2 \cdot \left(2 \cdot q^{2} + 3 \cdot q + 1\right)}{3 \cdot q \cdot (q + 1)}
 $$
 
-with $$r_{t}$$ the returns of `period`, demeaned by their sample mean, q = `lags` (5 by default) and T - q the number of observations in the auxiliary regression. ARCH-LM is chi-squared with q degrees of freedom. $$Q_{W}$$ is the weighted test, with $$\rho_{k}$$ the autocorrelation of $$\epsilon_{t}^{2}$$ at lag k; its p-value comes from the Gamma distribution with the Shape and Scale above, which has the mean and variance of $$Q_{W}$$.
+Where $$r_{t}$$ are the returns, $$\epsilon_{t}$$ the returns demeaned by their sample mean, q the number of lags, T - q the number of observations in the auxiliary regression and $$R^{2}$$ its R-squared. ARCH-LM is chi-squared with q degrees of freedom. $$Q_{W}$$ is the weighted test, with $$\rho_{k}$$ the autocorrelation of $$\epsilon_{t}^{2}$$ at lag k; its p-value comes from the Gamma distribution with the Shape and Scale above, which has the mean and variance of $$Q_{W}$$.
 
-The weighted test of Fisher and Gallagher (2012) gives the first lags the most weight, so a test over many lags is not diluted by the later ones and keeps its power; it is the ARCH test R's rugarch reports for a fitted GARCH model.
+A significant result (low p-value) indicates that the returns exhibit volatility clustering, and a GARCH-family model is an appropriate choice for them. A high p-value suggests fitting a GARCH model would not be meaningful, since there is no detectable time-varying volatility to model.
 
 **Also known as:** ARCH-LM test, Engle's ARCH test, weighted ARCH-LM test, McLeod-Li test.
 
@@ -719,8 +762,7 @@ pd.DataFrame: The ARCH-LM (or weighted ARCH-LM) statistic and its p-value per as
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and runs the ARCH-LM
-test for each asset in the Toolkit instance.
+- q is the number of lags (5 by default).
 
 **As an example:**
 
@@ -749,9 +791,11 @@ Which returns:
 ## get_jarque_bera_test
 Calculate the Jarque-Bera test: whether every asset's returns are normally distributed, judged by their skewness and kurtosis.
 
-The test combines sample skewness and excess kurtosis into a single statistic that is chi-squared distributed with 2 degrees of freedom under the null hypothesis that returns are normally distributed. A significant result (low p-value) indicates that returns are not normally distributed, which is relevant when choosing between e.g. gaussian and Student-T based Value at Risk models.
+The Jarque-Bera test asks whether returns are normally distributed: the null hypothesis is that they are, the alternative that they are not. It judges this by two moments only, as a normal distribution has a skewness of 0 and a kurtosis of 3. Whether returns are normal matters when choosing between, for example, a Gaussian and a Student-t based Value at Risk model.
 
-The formula is as follows:
+The test combines the sample skewness and the excess kurtosis into a single statistic.
+
+The formula for the Jarque-Bera test is as follows:
 
 $$
 \text{JB} = \left(\frac{n}{6}\right) \cdot \left(S^{2} + \frac{(K - 3)^{2}}{4}\right)
@@ -769,7 +813,9 @@ $$
 \text{where}\;\; m_{k} = \frac{\sum_{t=1}^{n} \left(r_{t} - \operatorname{mean}\left(r\right)\right)^{k}}{n}
 $$
 
-with $$m_{k}$$ the (biased) central moments of the returns of `period`. JB is chi-squared with 2 degrees of freedom.
+Where n is the number of returns $$r_{t}$$, S their skewness, K their kurtosis and $$m_{k}$$ their (biased) central moments. Under the null hypothesis JB is chi-squared with 2 degrees of freedom.
+
+A significant result (low p-value) indicates that the returns are not normally distributed. The skewness and the kurtosis show which of the two departures drives it.
 
 **Also known as:** JB test, normality test.
 
@@ -800,8 +846,7 @@ pd.DataFrame: The Jarque-Bera statistic and its p-value per asset.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and runs the
-Jarque-Bera test for each asset in the Toolkit instance.
+- Related measures: get_normality_test.
 
 **As an example:**
 
@@ -830,9 +875,9 @@ Which returns:
 ## get_normality_test
 Calculate a normality test of every asset's returns: whether they are normally distributed, by the Shapiro-Wilk, Anderson-Darling, Lilliefors or D'Agostino-Pearson test.
 
-A normality test asks whether a sample could come from a normal distribution: the null hypothesis is that it does, the alternative that it comes from any other distribution. The question matters because the Gaussian Value at Risk, the Black-Scholes model and many statistical tests assume normally distributed returns, while returns tend to be skewed and fat-tailed. The tests differ in the departure from normality they are most sensitive to. Every one of them reads the same way: a p-value below the chosen significance level (such as 0.05) rejects normality, while a higher p-value only means the sample gives no evidence against it, not that the returns are normal. In a long sample a test rejects even a departure too small to matter, and in a short one it misses a large one.
+A normality test asks whether a sample could come from a normal distribution: the null hypothesis is that it does, the alternative that it comes from any other distribution. The question matters because the Gaussian Value at Risk, the Black-Scholes model and many statistical tests assume normally distributed returns, while returns can be skewed and fat-tailed. The tests differ in the departure from normality they are most sensitive to. Every one of them reads the same way: a p-value below the chosen significance level (such as 0.05) rejects normality, while a higher p-value only means the sample gives no evidence against it, not that the returns are normal. In a long sample a test rejects even a departure too small to matter, and in a short one it misses a large one.
 
-The Shapiro-Wilk Test (Shapiro and Wilk, 1965) compares the sorted returns with the values a normal sample of the same size is expected to have at each rank: it is the share of the variance of the returns that a straight line through the normal quantile plot explains. It was the first test built for normality with an unknown mean and variance, and in most comparisons it is the most powerful normality test against skewed and fat-tailed alternatives.
+The Shapiro-Wilk Test (Shapiro and Wilk, 1965) compares the sorted returns with the values a normal sample of the same size is expected to have at each rank: it is the share of the variance of the returns that a straight line through the normal quantile plot explains. It is built for normality with an unknown mean and variance.
 
 The formula for the Shapiro-Wilk Test starts from the returns sorted from small to large, $$y_{1}$$ to $$y_{n}$$, and weights $$a_{i}$$ that Royston (1992) approximates from the normal quantiles at (i - 3/8) / (n + 1/4). The statistic W divides the square of the weighted sum of the sorted returns by the sum of the squared deviations of the n returns $$r_{i}$$ from their mean:
 
@@ -852,7 +897,7 @@ $$
 
 A W well below 1, with a p-value below the significance level, rejects normality. The test says that the returns are not normal, not how: the skewness and kurtosis show which departure drives it.
 
-The Anderson-Darling Test (Anderson and Darling, 1952 and 1954) measures the distance between the empirical distribution of the standardized returns and the normal distribution, with weights that grow towards the tails. It improves on the Kolmogorov-Smirnov test, which only looks at the largest gap between the two distributions and is least sensitive in the tails, where returns depart from normality most.
+The Anderson-Darling Test (Anderson and Darling, 1952 and 1954) measures the distance between the empirical distribution of the standardized returns and the normal distribution, with weights that grow towards the tails. It improves on the Kolmogorov-Smirnov test, which only looks at the largest gap between the two distributions and is least sensitive in the tails.
 
 The formula for the Anderson-Darling Test first standardizes the sorted returns $$y_{1}$$ to $$y_{n}$$ with the mean of the returns r and their sample standard deviation s (with n - 1 in the denominator):
 
@@ -878,7 +923,7 @@ $$
 \text{P Value} = \exp\left(1.2937 - 5.709 \cdot A_{\text{adj}} + 0.0186 \cdot A_{\text{adj}}^{2}\right) \quad \text{if } A_{\text{adj}} \geq 0.6
 $$
 
-A large statistic, with a p-value below the significance level, rejects normality. Its weight on the tails makes it the test that reacts most to fat tails, so a few extreme returns can decide it.
+A large statistic, with a p-value below the significance level, rejects normality. Its weight on the tails makes it react to fat tails, so a few extreme returns can decide it.
 
 The Lilliefors Test (Lilliefors, 1967) is the Kolmogorov-Smirnov test for normality when the mean and the variance are estimated from the sample. The Kolmogorov-Smirnov test assumes a fully specified distribution; with estimated parameters the fitted normal lies closer to the data than the true one, its critical values are far too large and it rarely rejects. Lilliefors tabulated the distribution of the statistic for this case by simulation.
 
@@ -894,7 +939,7 @@ $$
 D = \max\left(\max\left(\frac{i}{n} - \Phi(z_{i})\right), \max\left(\Phi(z_{i}) - \frac{i - 1}{n}\right)\right)
 $$
 
-A large D, with a p-value below the significance level, rejects normality. The p-value comes from the approximation of Dallal and Wilkinson (1986) where that is at most 0.10 and from simulated normal samples otherwise. The largest gap tends to lie in the middle of the distribution, so the test gives fat tails no extra weight and detects them later than the Anderson-Darling Test.
+A large D, with a p-value below the significance level, rejects normality. The p-value comes from the approximation of Dallal and Wilkinson (1986) where that is at most 0.10 and from simulated normal samples otherwise. The largest gap tends to lie in the middle of the distribution, so the test gives fat tails no extra weight.
 
 The D'Agostino-Pearson Test (D'Agostino and Pearson, 1973) combines the skewness and the kurtosis of the returns into one omnibus statistic. Like the Jarque-Bera test it asks whether the returns are as symmetric and as thin-tailed as a normal sample, but it first transforms each moment into a standard normal variable, so it stays valid in small samples where the chi-squared approximation of the Jarque-Bera test does not.
 
@@ -927,12 +972,14 @@ Under normality $$K^{2}$$ is chi-squared with 2 degrees of freedom. A large $$K^
 
 - paper | Shapiro-Wilk Test: Shapiro, S.S. and Wilk, M.B. (1965). "An Analysis of Variance Test for Normality (Complete Samples)." Biometrika, 52(3/4), 591-611.
 - paper | Shapiro-Wilk Test: Royston, P. (1992). "Approximating the Shapiro-Wilk W-test for non-normality." Statistics and Computing, 2(3), 117-119.
+- paper | Shapiro-Wilk Test: Royston, P. (1995). "Remark AS R94: A Remark on Algorithm AS 181: The W-test for Normality." Journal of the Royal Statistical Society, Series C (Applied Statistics), 44(4), 547-551.
 - paper | Anderson-Darling Test: Anderson, T.W. and Darling, D.A. (1952). "Asymptotic Theory of Certain 'Goodness of Fit' Criteria Based on Stochastic Processes." Annals of Mathematical Statistics, 23(2), 193-212.
 - paper | Anderson-Darling Test: Anderson, T.W. and Darling, D.A. (1954). "A Test of Goodness of Fit." Journal of the American Statistical Association, 49(268), 765-769.
 - paper | Anderson-Darling Test: D'Agostino, R.B. and Stephens, M.A. (1986). "Goodness-of-Fit Techniques." Marcel Dekker, New York.
 - paper | Lilliefors Test: Lilliefors, H.W. (1967). "On the Kolmogorov-Smirnov Test for Normality with Mean and Variance Unknown." Journal of the American Statistical Association, 62(318), 399-402.
 - paper | Lilliefors Test: Dallal, G.E. and Wilkinson, L. (1986). "An Analytic Approximation to the Distribution of Lilliefors's Test Statistic for Normality." The American Statistician, 40(4), 294-296.
 - paper | D'Agostino-Pearson Test: D'Agostino, R.B. and Pearson, E.S. (1973). "Tests for Departure from Normality. Empirical Results for the Distributions of b₂ and √b₁." Biometrika, 60(3), 613-622.
+- paper | D'Agostino-Pearson Test: D'Agostino, R.B. (1970). "Transformation to Normality of the Null Distribution of g1." Biometrika, 57(3), 679-681.
 - paper | D'Agostino-Pearson Test: Anscombe, F.J. and Glynn, W.J. (1983). "Distribution of the Kurtosis Statistic b₂ for Normal Samples." Biometrika, 70(1), 227-234.
 - library | Referenced against scipy's [shapiro](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.shapiro.html){:target="_blank"} (Shapiro-Wilk Test)
 - library | Referenced against statsmodels' [normal_ad](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.normal_ad.html){:target="_blank"} (Anderson-Darling Test)
@@ -999,9 +1046,11 @@ Which returns:
 ## get_runs_test
 Calculate the Wald-Wolfowitz runs test of every asset's returns: whether returns above and below their mean (or median, or zero) follow each other at random.
 
-A run is a stretch of consecutive returns on the same side of the cutoff. Fewer runs than expected mean that returns stay on one side for a while (momentum, trends), more runs that they alternate (mean reversion). Unlike the Ljung-Box test it only looks at the side of each return, not its size, so a few large returns do not drive it.
+The runs test of Wald and Wolfowitz asks whether returns above and below a cutoff, such as their mean, their median or zero, follow each other at random: the null hypothesis is that their order is random, the alternative that it is not. A run is a stretch of consecutive returns on the same side of the cutoff. Unlike the Ljung-Box test, the runs test only looks at the side of each return, not its size, so a few large returns do not drive it.
 
-The formula is as follows:
+The test compares the number of runs with the number a random order of the same returns is expected to give.
+
+The formula for the runs test is as follows:
 
 $$
 n = n_{1} + n_{2}
@@ -1023,7 +1072,9 @@ $$
 \text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert Z\right\rvert\right)\right)
 $$
 
-with $$n_{1}$$ and $$n_{2}$$ the returns of `period` above and below the cutoff (returns equal to it are left out) and R the number of runs. Z is standard normal, with Phi its distribution function.
+Where $$n_{1}$$ and $$n_{2}$$ are the numbers of returns above and below the cutoff (returns equal to it are left out) and R is the number of runs. Z is standard normal under the null hypothesis, with Phi its distribution function.
+
+Fewer runs than expected (a negative Z) mean that returns stay on one side for a while (momentum, trends), more runs (a positive Z) that they alternate (mean reversion). A p-value below the chosen significance level rejects a random order.
 
 **Also known as:** Wald-Wolfowitz test, runs test for randomness, sign runs test.
 
@@ -1092,9 +1143,11 @@ Which returns:
 ## get_bds_test
 Calculate the BDS test of every asset's returns: whether they are independent and identically distributed, against any kind of dependence, linear or nonlinear.
 
-The test counts how often two stretches of `dimension` consecutive returns are close to each other and compares that with what independent returns would give. Returns with no autocorrelation can still fail it through volatility clustering, which makes calm and turbulent stretches resemble each other. Applied to the standardized residuals of a GARCH model, a pass means the model captured the dependence.
+The BDS test of Brock, Dechert, Scheinkman and LeBaron asks whether returns are independent and identically distributed: the null hypothesis is that they are, the alternative is any kind of dependence, linear or nonlinear. Tests of autocorrelation only see linear dependence, and returns with no autocorrelation can still fail this test through volatility clustering, which makes calm and turbulent stretches resemble each other.
 
-The formula is as follows:
+The test counts how often two stretches of m consecutive returns are close to each other and compares that with what independent returns would give.
+
+The formula for the BDS test is as follows:
 
 $$
 I_{s,t} = 1 \quad \text{if } \left\lvert r_{s} - r_{t}\right\rvert < \epsilon
@@ -1136,7 +1189,9 @@ $$
 \text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert W\right\rvert\right)\right)
 $$
 
-with r the returns of `period`, epsilon 1.5 times their standard deviation (ddof = 1), the middle of the 0.5 to 2 BDS recommend, and m = `dimension` (2 by default). The sum of $$C_{m}$$ runs over all pairs $$s < t$$, the sum of $$c_{t}$$ over every s other than t. $$C_{1 , m}$$ is $$C_{m}$$ for single returns ($$m = 1$$) over the last $$n_{m}$$ returns and C is $$C_{1}$$ over all n returns. W is standard normal under independence, with Phi its distribution function.
+Where r are the n returns, $$I_{s , t}$$ marks two returns closer than the distance epsilon, which is 1.5 times their standard deviation (ddof = 1), the middle of the 0.5 to 2 BDS recommend, and m is the embedding dimension. The sum of $$C_{m}$$ runs over all pairs $$s < t$$, the sum of $$c_{t}$$ over every s other than t. $$C_{1 , m}$$ is $$C_{m}$$ for single returns ($$m = 1$$) over the last $$n_{m}$$ returns and C is $$C_{1}$$ over all n returns. W is standard normal under independence, with Phi its distribution function.
+
+A large W (low p-value) rejects independence. Applied to the standardized residuals of a GARCH model, a pass means the model captured the dependence.
 
 **Also known as:** Brock-Dechert-Scheinkman test, BDS independence test, nonlinearity test.
 
@@ -1176,6 +1231,7 @@ the number of returns: ten years of daily returns make about 3 million pairs.
 - `independence_model.get_bds_test` takes another distance $$\epsilon$$.
 - The normal approximation needs a few hundred observations; with fewer, the test rejects
 too often.
+- m is the dimension (2 by default).
 
 **As an example:**
 
@@ -1207,9 +1263,9 @@ Which returns:
 ## get_ljung_box_test
 Calculate the Ljung-Box test: whether every asset's returns are autocorrelated up to a number of lags, the Box-Pierce test it refines, or their weighted versions of Fisher and Gallagher (2012).
 
-A portmanteau test asks whether a series is autocorrelated at any of the first h lags at once: the null hypothesis is that every autocorrelation up to lag h is zero, the alternative that at least one is not. Testing the lags one by one would find a significant one by chance among many; a portmanteau test sums the squared autocorrelations into one statistic instead. It serves both as a test of predictability (whether past returns say anything about the next one, as they would not for a random walk) and as a check of a fitted model, whose residuals should no longer be autocorrelated. A p-value below the chosen significance level (such as 0.05) rejects the absence of autocorrelation; a higher p-value means no autocorrelation is found up to that lag.
+The Ljung-Box Test (Ljung and Box, 1978) is a portmanteau test: it asks whether a series is autocorrelated at any of the first h lags at once. The null hypothesis is that every autocorrelation up to lag h is zero, the alternative that at least one is not. Testing the lags one by one would find a significant one by chance among many; a portmanteau test sums the squared autocorrelations into one statistic instead. Such a test serves both as a test of predictability (whether past returns say anything about the next one, as they would not for a random walk) and as a check of a fitted model, whose residuals should no longer be autocorrelated. A p-value below the chosen significance level (such as 0.05) rejects the absence of autocorrelation; a higher p-value means no autocorrelation is found up to that lag.
 
-The Ljung-Box Test (Ljung and Box, 1978) is the portmanteau test in general use. It refines the Box-Pierce Test, whose statistic is too small in short samples, so that it rejects too rarely: scaling each lag brings the distribution of the statistic close to its chi-squared limit in samples of the size of most return series.
+The Ljung-Box Test refines the Box-Pierce Test, whose statistic is too small in short samples, so that it rejects too rarely: scaling each lag brings the distribution of the statistic close to its chi-squared limit in moderate samples.
 
 The formula for the Ljung-Box Test starts from the sample autocorrelation $$\rho_{k}$$ of the n returns $$r_{t}$$ at lag k, the covariance of each return with the one k periods earlier divided by the variance:
 
@@ -1314,8 +1370,6 @@ per asset.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and runs the
-Ljung-Box test for each asset in the Toolkit instance.
 - The weighted Ljung-Box test is the one R's rugarch reports for a fitted GARCH model, and h is
 `lags` (10 by default). The degrees of freedom are not reduced for estimated parameters, as the
 test runs on the returns rather than on the residuals of a fitted model.
@@ -1403,7 +1457,7 @@ $$
 \text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert z\right\rvert\right)\right)
 $$
 
-A ratio above 1 with a p-value below the significance level points to momentum, a ratio below 1 to mean reversion. Daily returns cluster in volatility, and then z(q) rejects the random walk too often; the robust z*(q) is the safer reading for returns. The answer depends on q: returns can be close to a random walk at one horizon and not at another.
+A ratio above 1 with a p-value below the significance level points to momentum, a ratio below 1 to mean reversion. When returns cluster in volatility, z(q) rejects the random walk too often; the robust z*(q) is the safer reading for returns. The answer depends on q: returns can be close to a random walk at one horizon and not at another.
 
 The Chow-Denning Test (Chow and Denning, 1993) tests the variance ratios of several horizons at once. Running the Lo-MacKinlay Variance Ratio Test at many horizons and keeping the most significant one overstates the evidence, as one of many tests rejects by chance. The Chow-Denning Test controls for that search: its null hypothesis is that the variance ratio is 1 at every horizon, its alternative that it differs from 1 at one or more of them.
 
@@ -1531,8 +1585,6 @@ ratio, statistic and p-value.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and runs the
-Variance Ratio test for each asset in the Toolkit instance.
 - q is `q` (2 by default); the Chow-Denning Test always uses the horizons 2, 4, 8 and 16.
 - The p-values of the Wright tests are simulated with 2,000 random orderings of the ranks (or random
 signs) with a fixed seed, so they repeat exactly.
@@ -1736,8 +1788,6 @@ asset with fewer than 10 observations has NaN values.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and runs the
-CUSUM test for each asset in the Toolkit instance.
 - Unlike statsmodels' recursive_olsresiduals, which scales the recursive path with the
 standard deviation of the recursive residuals around their mean, the path here uses the
 residual variance of the full-sample fit, as Brown, Durbin and Evans (1975) do. The Chu-Stinchcombe-White
@@ -1780,9 +1830,11 @@ Which returns:
 ## get_sign_bias_test
 Calculate the sign bias test of Engle and Ng (1993): whether a fall raises the volatility of every asset by more than its GARCH-family model expects (sign bias), and whether large falls or large rises do (negative and positive size bias).
 
-A symmetric GARCH(1, 1) lets a fall and a rise of the same size raise the volatility equally. In equity returns falls tend to raise it by more (the leverage effect), so after a fall the squared standardized residuals stay larger than the model expects. The test regresses them on the sign and the size of the shock before them; a significant sign or negative size bias says the model misses that asymmetry and an asymmetric model, such as GJR-GARCH or APARCH, fits better.
+The sign bias test of Engle and Ng (1993) asks whether a fitted volatility model responds correctly to falls and rises: the null hypothesis is that the squared standardized residuals do not depend on the sign or the size of the shock before them, the alternative that they do. A symmetric GARCH(1, 1) lets a fall and a rise of the same size raise the volatility equally. In equity returns falls tend to raise it by more (the leverage effect), so after a fall the squared standardized residuals stay larger than the model expects.
 
-The formula is as follows:
+The test regresses the squared standardized residuals on the sign and the size of the shock before them.
+
+The formula for the sign bias test is as follows:
 
 $$
 z_{t} = \frac{e_{t}}{\sigma_{t}}
@@ -1808,7 +1860,9 @@ $$
 \text{Joint Statistic} = n \cdot R^{2}
 $$
 
-with $$e_{t}$$ the residuals of the `mean` model and $$z_{t}$$ the standardized residuals of the GARCH-family `method` (GARCH(1, 1) by default) fitted to the returns of `period` (see `toolkit.risk.get_garch`). The regression is fitted by OLS. The Sign Bias, Negative Size Bias and Positive Size Bias are the t-statistics of $$c_{1}$$, $$c_{2}$$ and $$c_{3}$$, with two-sided p-values from the t-distribution with n - 4 degrees of freedom. The Joint Statistic is chi-squared with 3 degrees of freedom, with n the observations of the regression.
+Where $$e_{t}$$ are the residuals of the mean model, $$\sigma_{t}$$ the volatility of the GARCH-family model, $$z_{t}$$ the standardized residuals, $$S_{\text{neg}}$$ and $$S_{\text{pos}}$$ mark a negative and a non-negative shock, and n is the number of observations of the regression, which is fitted by OLS. The Sign Bias, Negative Size Bias and Positive Size Bias are the t-statistics of $$c_{1}$$, $$c_{2}$$ and $$c_{3}$$, with two-sided p-values from the t-distribution with n - 4 degrees of freedom. The Joint Statistic is chi-squared with 3 degrees of freedom.
+
+A significant sign or negative size bias says the model misses the asymmetry, and an asymmetric model, such as GJR-GARCH or APARCH, fits better.
 
 **Also known as:** sign bias test, Engle-Ng test, size bias test, leverage effect test, asymmetric volatility test, GARCH residual diagnostics.
 
@@ -1856,6 +1910,9 @@ fit takes a second or more per asset of daily returns.
 test, the signed t-statistics show the direction (a negative size bias is negative when
 larger falls raise the volatility by more) and the joint statistic is the $$n \cdot R^{2}$$ of
 Engle and Ng (1993).
+- The model is the chosen GARCH-family model (GARCH(1, 1) by default) with the chosen mean model, fitted to
+the returns of the period.
+- Related measures: toolkit.risk.get_garch.
 
 **As an example:**
 
@@ -1891,9 +1948,11 @@ Which returns:
 ## get_pearson_goodness_of_fit_test
 Calculate the adjusted Pearson goodness of fit test of Palm (1996) and Vlaar and Palm (1993): whether the standardized residuals of every asset's GARCH-family model follow the innovation distribution the model assumes.
 
-Each standardized residual is turned into the probability of a value at most as large under the fitted distribution, which is uniform between 0 and 1 when the distribution fits. The probabilities are counted in equally wide bins and the counts compared with the equal number every bin should hold. Daily returns have fatter tails than a GARCH model with normal innovations allows, so the test usually rejects the normal distribution; a Student-t or skewed Student-t fits better when its p-value is larger.
+The adjusted Pearson goodness of fit test of Palm (1996) and Vlaar and Palm (1993) asks whether the standardized residuals of a GARCH-family model follow the innovation distribution the model assumes: the null hypothesis is that they do, the alternative that they do not. A model can capture the clustering of volatility and still assume the wrong distribution for the shocks, and with it the wrong probability of large moves.
 
-The formula is as follows:
+Each standardized residual is turned into the probability of a value at most as large under the fitted distribution, which is uniform between 0 and 1 when the distribution fits. The probabilities are counted in equally wide bins and the counts compared with the equal number every bin should hold.
+
+The formula for the adjusted Pearson goodness of fit test is as follows:
 
 $$
 u_{t} = F(z_{t})
@@ -1903,7 +1962,9 @@ $$
 \text{Pearson Statistic} = \sum_{i=1}^{g} \frac{\left(n_{i} - \frac{n}{g}\right)^{2}}{\frac{n}{g}}
 $$
 
-with $$z_{t}$$ the standardized residuals of the GARCH-family `method` (GARCH(1, 1) by default) with the `distribution` and `mean` model fitted to the returns of `period` (see `toolkit.risk.get_garch`), F the distribution function of the fitted standardized innovation distribution (with its fitted Shape and Skew), $$n_{i}$$ the number of $$u_{t}$$ in the bin from (i - 1) / g (included) to i / g (excluded) and g = `bins` (20 by default). The statistic is chi-squared with g - 1 degrees of freedom.
+Where $$z_{t}$$ are the standardized residuals, F the distribution function of the fitted standardized innovation distribution (with its fitted Shape and Skew), n the number of residuals, $$n_{i}$$ the number of $$u_{t}$$ in the bin from (i - 1) / g (included) to i / g (excluded) and g the number of bins. The statistic is chi-squared with g - 1 degrees of freedom.
+
+A large statistic (low p-value) rejects the assumed distribution. When returns have fatter tails than a GARCH model with normal innovations allows, the test rejects the normal distribution; a Student-t or skewed Student-t fits better when its p-value is larger.
 
 **Also known as:** adjusted Pearson goodness of fit test, chi-squared goodness of fit test, probability integral transform test, GARCH distribution test, GARCH residual diagnostics.
 
@@ -1953,6 +2014,9 @@ chi-squared p-value somewhat too large (Palm, 1996); read it as a guide.
 - rugarch reports the test for 20, 30, 40 and 50 bins.
 - Unlike rugarch, which leaves the empty bins above the highest occupied bin out of the
 sum, every empty bin counts here.
+- The model is the chosen GARCH-family model (GARCH(1, 1) by default) with the chosen distribution and mean
+model, fitted to the returns of the period, and g is the number of bins (20 by default).
+- Related measures: toolkit.risk.get_garch.
 
 **As an example:**
 
@@ -1981,11 +2045,13 @@ Which returns:
 ---
 
 ## get_nyblom_test
-Calculate the parameter stability test of Nyblom (1989) and Hansen (1992): whether the parameters of every asset's GARCH-family model stayed the same over the sample, or the volatility process changed (a calmer or more turbulent regime, a change in how quickly shocks fade)? With method="ols" it is Hansen's test of a linear model: whether every asset's Alpha, Beta against the benchmark and residual variance stayed the same.
+Calculate the parameter stability test of Nyblom (1989) and Hansen (1992): whether the parameters of every asset's GARCH-family model stayed the same over the sample or the volatility process changed (a calmer or more turbulent regime, a change in how quickly shocks fade), or for a linear model whether every asset's Alpha, Beta against the benchmark and residual variance stayed the same.
+
+The parameter stability test of Nyblom (1989) and Hansen (1992) asks whether the parameters of a model stayed the same over the sample: the null hypothesis is that they are constant, the alternative that they changed at some point that is not known in advance. In a GARCH-family model such a change means the volatility process changed, with a calmer or more turbulent regime or a change in how quickly shocks fade. In Hansen's linear model of the returns on the benchmark it is a change in the Alpha, the Beta or the residual variance.
 
 At the maximum of the likelihood the scores of every parameter (the derivatives of the log-likelihood of each return) sum to zero over the whole sample. When a parameter changes during the sample, their running sum wanders far from zero in between. The test measures that wandering for every parameter on its own and for all of them together, relative to the variance of the scores.
 
-The formula is as follows:
+The formula for the parameter stability test is as follows:
 
 $$
 S_{t} = \sum_{i=1}^{t} s_{i}
@@ -2003,7 +2069,7 @@ $$
 \text{Joint Statistic} = \frac{\sum_{t=1}^{T} S'_{t} \cdot V^{-1} \cdot S_{t}}{T}
 $$
 
-with $$s_{t}$$ the scores of return t: the derivatives of its log-likelihood with respect to the parameters of the GARCH-family `method` (GARCH(1, 1) by default) with the `distribution` and `mean` model fitted to the returns of `period` (see `toolkit.risk.get_garch_parameters`), and T the number of returns in the likelihood. The p-values come from the limiting distribution, the sum of the integrals of $$B_{j} (r)^{2}$$ over k independent Brownian bridges, with $$k = 1$$ for an individual statistic and the number of parameters for the joint statistic, by Imhof's (1961) integral.
+Where $$s_{t}$$ are the scores of return t, the derivatives of its log-likelihood with respect to the parameters of the model, $$S_{t}$$ their running sum and T the number of returns in the likelihood. The p-values come from the limiting distribution, the sum of the integrals of $$B_{j} (r)^{2}$$ over k independent Brownian bridges, with $$k = 1$$ for an individual statistic and the number of parameters for the joint statistic, by Imhof's (1961) integral.
 
 The formula for the linear model is as follows:
 
@@ -2023,7 +2089,7 @@ $$
 \text{Score}_{\text{Variance},t} = e_{t}^{2} - \frac{\sum e_{t}^{2}}{T}
 $$
 
-fitted by OLS, with $$b_{t}$$ the benchmark returns.
+Where $$r_{t}$$ are the returns of the asset, $$b_{t}$$ the benchmark returns and $$e_{t}$$ the residuals of the fit by OLS.
 
 Large statistics (small p-values) say the parameter is not stable. A parameter that the fit leaves on a bound of its search (such as an Omega or Alpha of 0) has scores that do not sum to zero, which inflates its statistic and the joint statistic.
 
@@ -2033,6 +2099,7 @@ Large statistics (small p-values) say the parameter is not stable. A parameter t
 
 - paper | Nyblom, J. (1989). "Testing for the Constancy of Parameters Over Time." Journal of the American Statistical Association, 84(405), 223-230.
 - paper | Hansen, B.E. (1992). "Testing for Parameter Instability in Linear Models." Journal of Policy Modeling, 14(4), 517-533.
+- paper | Imhof, J.P. (1961). "Computing the Distribution of Quadratic Forms in Normal Variables." Biometrika, 48(3/4), 419-426.
 - library | Referenced against statsmodels' [breaks_hansen](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.breaks_hansen.html){:target="_blank"} (linear model)
 - library | Shares similar logic as rugarch (R)'s [nyblom](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-tests.R#L110){:target="_blank"}
 
@@ -2083,6 +2150,9 @@ the time and those of Omega, Alpha and Beta 2% to 2.6%, so a rejection is a stro
 parameter change of moderate size can go unnoticed.
 - The realized GARCH needs a realized measure the test does not take, so it is not among
 the models.
+- The GARCH-family model is the chosen one (GARCH(1, 1) by default) with the chosen distribution and mean
+model, fitted to the returns of the period (see toolkit.risk.get_garch_parameters). With method="ols" the
+test is Hansen's test of the linear model.
 
 **As an example:**
 
@@ -2120,9 +2190,11 @@ Which returns:
 ## get_gmm_moment_test
 Calculate the GMM orthogonality test of Hansen (1982): whether the standardized residuals of every asset's GARCH-family model have the mean, variance, skewness and kurtosis of the innovation distribution the model assumes, with squares, cubes and fourth powers free of autocorrelation.
 
-A correctly specified model leaves standardized residuals that are independent draws from its innovation distribution, so a set of moments has a known value. Each moment is tested on its own with a t-statistic; the autocorrelations of the squares (Q2: volatility clustering the model misses), cubes (Q3) and fourth powers (Q4) and all conditions together are tested with Wald statistics.
+The GMM orthogonality test of Hansen (1982) asks whether the standardized residuals of a GARCH-family model behave as the model assumes: the null hypothesis is that they have the mean, variance, skewness and kurtosis of the innovation distribution and that their squares, cubes and fourth powers are free of autocorrelation, the alternative that at least one of these conditions fails. A correctly specified model leaves standardized residuals that are independent draws from its innovation distribution, so a set of moments has a known value.
 
-The formula is as follows:
+Each moment is tested on its own with a t-statistic. The autocorrelations of the squares (Q2), cubes (Q3) and fourth powers (Q4), and all conditions together, are tested with Wald statistics.
+
+The formula for the GMM orthogonality test is as follows:
 
 $$
 g_{\text{Mean},t} = z_{t}
@@ -2172,7 +2244,9 @@ $$
 \text{Q Statistic} = T \cdot \bar{g}' \cdot S^{-1} \cdot \bar{g}
 $$
 
-with $$z_{t}$$ the standardized residuals of the GARCH-family `method` (GARCH(1, 1) by default) with the `distribution` and `mean` model fitted to the returns of `period` (see `toolkit.risk.get_garch`), and s and kappa the skewness and kurtosis (not excess) of the fitted innovation distribution. Each condition has expectation 0 under the null, with $$j = 1$$, ..., `lags`. $$g_{t}$$ holds the conditions of return t over the T returns after the first `lags`. S is their covariance under the null of independent innovations: $$S_{a , b}$$ between the Mean, Variance, Skewness and Kurtosis conditions (powers a and b), with $$m_{k}$$ the moments of the fitted innovation distribution, $$E (a_{t} \cdot c_{t})^{2}$$ between the products of the centred powers a and c at the same lag, and 0 between different lags and between the moments and the products. The t Statistic has two-sided p-values from the normal distribution. The Q2, Q3 and Q4 Statistics take their `lags` conditions and are chi-squared with `lags` degrees of freedom; the Joint Statistic takes all 4 + 3 * `lags` conditions and is chi-squared with 4 + 3 * `lags` degrees of freedom.
+Where $$z_{t}$$ are the standardized residuals, and s and kappa the skewness and kurtosis (not excess) of the fitted innovation distribution. Each condition has expectation 0 under the null, with $$j = 1$$, ..., L for L lags. $$g_{t}$$ holds the conditions of return t over the T returns after the first L. S is their covariance under the null of independent innovations: $$S_{a , b}$$ between the Mean, Variance, Skewness and Kurtosis conditions (powers a and b), with $$m_{k}$$ the moments of the fitted innovation distribution, $$E (a_{t} \cdot c_{t})^{2}$$ between the products of the centred powers a and c at the same lag, and 0 between different lags and between the moments and the products.
+
+The t Statistic has two-sided p-values from the normal distribution. The Q2, Q3 and Q4 Statistics take their L conditions and are chi-squared with L degrees of freedom; the Joint Statistic takes all 4 + 3 * L conditions and is chi-squared with 4 + 3 * L degrees of freedom. A significant moment shows where the residuals depart from the assumed distribution, and a significant Q2 shows volatility clustering the model misses.
 
 **Also known as:** GMM orthogonality test, moment test, Hansen J test of standardized residuals, GARCH residual diagnostics, conditional moment test.
 
@@ -2221,8 +2295,8 @@ documentation of GMMTest defines.
 - The parameters are estimated, which the covariance of the conditions leaves out (as in
 rugarch), so read the p-values as a guide.
 - The conditions are correlated ($$z_{t}$$ with $$z_{t}^{3}$$, $$z_{t}^{2}$$ with $$z_{t}^{4}$$, Q2 with Q4), so the joint test can reject
-while none of the individual tests does: a negative skewness without the fatter tails that usually
-come with it is such a combination.
+while none of the individual tests does: a negative skewness without fatter tails is such a
+combination.
 - The covariance of the conditions is the one the null implies, where rugarch takes the sample covariance
 of all conditions. That sample covariance rests on 8th and 16th moments of the residuals: on simulated
 normal innovations its joint test at 5% rejects about 20% of the time at 2,500 observations, against
@@ -2236,6 +2310,9 @@ zero by construction (the score of Omega is a weighted sum of $$z_{t}^{2} - 1$$)
 test that moves with it, hardly ever reject.
 - A Student-t with a Shape of 4 or less has no kurtosis (3 or less: no skewness); its Kurtosis
 and Q4 (Skewness and Q3) conditions are then NaN and left out of the joint statistic.
+- The model is the chosen GARCH-family model (GARCH(1, 1) by default) with the chosen distribution and mean
+model, fitted to the returns of the period (see toolkit.risk.get_garch), and L is the number of lags (1 by
+default).
 
 **As an example:**
 
@@ -2280,13 +2357,9 @@ Which returns:
 ## get_markov_regime_switching
 Fit a Markov regime switching model to every asset: the hidden regimes, such as calm and turbulent markets, that set the mean and volatility of its returns.
 
-The regime is not observed and switches from one period to the next with fixed probabilities (Hamilton, 1989), and the model is fitted with statsmodels' MarkovRegression. With two regimes the model typically separates calm markets (a higher mean and a low volatility) from turbulent ones (a lower mean and a high volatility), and it says which regime the market is most likely in today, how persistent each regime is and how long it lasts on average.
+A Markov regime switching model describes a series whose behaviour depends on a regime that is not observed. Hamilton (1989) let that regime switch from one period to the next with fixed probabilities, so the model infers from the data which regime each date most likely belongs to. With two regimes it can separate calm markets (a higher mean and a low volatility) from turbulent ones (a lower mean and a high volatility), and it says which regime the market is most likely in today, how persistent each regime is and how long it lasts on average.
 
-The regimes are ordered from the lowest to the highest volatility, so Regime 1 is the calmest. Without a switching variance all regimes share one volatility, and they are ordered from the lowest to the highest mean instead, so Regime 1 is the one with the lowest mean. The expected duration of a regime is 1 / (1 - p), with p the probability of staying in it, in periods. The share is the part of the periods in which the regime was the most likely one.
-
-The likelihood of a mixture of regimes has local optima, so the model is fitted from its default starting values and from the best of 20 random perturbations of them, and the fit with the highest likelihood is kept. The random perturbations come from NumPy's global random state, so when competing optima are close, repeated calls can differ slightly; call np.random.seed beforehand for results that can be reproduced.
-
-The formula is as follows:
+The formula for the Markov regime switching model is as follows:
 
 $$
 y_{t} = \mu(S_{t}) + \sigma(S_{t}) \cdot \epsilon_{t}
@@ -2296,15 +2369,17 @@ $$
 \text{Expected Duration}_{j} = \frac{1}{1 - p_{j,j}}
 $$
 
-with $$y_{t}$$ the `column` series (Return by default), $$\epsilon_{t}$$ standard normal and $$S_{t}$$ the regime of date t, one of 1, ..., K with K = `regimes` (2 by default); sigma(S_t) is the same sigma for every regime without a switching variance. The regime follows a first-order Markov chain with constant transition probabilities $$p_{i , j}$$, the probability of regime j after regime i. mu, sigma and $$p_{i , j}$$ are fitted by Maximum Likelihood with the Hamilton filter (statsmodels MarkovRegression), keeping the best of the default start and 20 random perturbations. The smoothed probabilities are those of each regime per date given the whole sample; the Expected Duration is in periods; the Share is the fraction of dates where regime j has the highest smoothed probability; the Current Regime is that regime on the last date, with its smoothed probability.
+Where $$y_{t}$$ is the series, $$\epsilon_{t}$$ is standard normal and $$S_{t}$$ is the regime of date t, one of 1, ..., K, with mean $$\mu (S_{t})$$ and volatility sigma(S_t); without a switching variance, sigma(S_t) is the same sigma for every regime. The regime follows a first-order Markov chain with constant transition probabilities $$p_{i , j}$$, the probability of regime j after regime i, so $$p_{j , j}$$ is the probability of staying in regime j. mu, sigma and $$p_{i , j}$$ are fitted by Maximum Likelihood with the Hamilton filter.
 
-The formula for the Markov switching autoregression (`ar_order` p above 0) is as follows:
+The formula for the Markov switching autoregression is as follows:
 
 $$
 y_{t} - \mu(S_{t}) = \sum_{i=1}^{p} \phi_{i} \cdot (y_{t-i} - \mu(S_{t-i})) + \sigma(S_{t}) \cdot \epsilon_{t}
 $$
 
-The deviations from the mean of the regime of each date follow an AR(p) whose coefficients every regime shares, the model of Hamilton (1989) for the growth of GNP ($$p = 4$$), fitted with statsmodels' MarkovAutoregression; a shift of the regime moves the mean at once, while a shock fades with the autoregression.
+Where p is the order of the autoregression and $$\phi_{i}$$ its coefficients. The deviations from the mean of the regime of each date follow an AR(p) whose coefficients every regime shares, the model of Hamilton (1989) for the growth of GNP ($$p = 4$$). A shift of the regime moves the mean at once, while a shock fades with the autoregression.
+
+The regimes are ordered from the lowest to the highest volatility, so Regime 1 is the calmest. Without a switching variance all regimes share one volatility, and they are ordered from the lowest to the highest mean instead, so Regime 1 is the one with the lowest mean. The smoothed probabilities are those of each regime per date given the whole sample. The Expected Duration is the average length of a regime in periods, the Share the fraction of dates in which the regime has the highest smoothed probability, and the Current Regime that regime on the last date, with its smoothed probability.
 
 **Also known as:** Markov switching model, hidden Markov model, regime detection, bull and bear regimes, MS-AR, Markov switching autoregression.
 
@@ -2344,6 +2419,13 @@ of every regime per date.
 **Notes:**
 
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- $$y_{t}$$ is the column series (Return by default) and K the number of regimes (2 by default). The autoregression
+applies when the autoregressive order p is above 0.
+- The model is fitted with statsmodels' MarkovRegression, or MarkovAutoregression for the autoregression.
+- The likelihood of a mixture of regimes has local optima, so the model is fitted from its default starting
+values and from the best of 20 random perturbations of them, and the fit with the highest likelihood is
+kept. The random perturbations come from NumPy's global random state, so when competing optima are close,
+repeated calls can differ slightly; call np.random.seed beforehand for results that can be reproduced.
 
 **As an example:**
 
@@ -2382,9 +2464,9 @@ Which returns:
 ## get_unobserved_components
 Decompose every series into a stochastic trend, a cycle and noise with an unobserved components model: where the series is heading, how far it is above or below that path in its cycle, and how certain the trend is.
 
-The structural time series model of Harvey (1989) writes the series as the sum of components that are not observed, each a simple stochastic process, and estimates them with the Kalman filter and smoother. Unlike the Hodrick-Prescott filter, the smoothness of the trend and the length of the cycle are estimated from the data, and the trend comes with a standard error, so a band of ±1.96 standard errors shows how uncertain it is. A business cycle of GDP or industrial production, or a long swing in an asset price, shows up as the cycle.
+An unobserved components model, the structural time series model of Harvey (1989), writes a series as the sum of components that are not observed: a trend, a cycle and irregular noise, each a simple stochastic process. The components are estimated with the Kalman filter and smoother. Unlike the Hodrick-Prescott filter, the smoothness of the trend and the length of the cycle are estimated from the data, and the trend comes with a standard error that shows how uncertain it is. A business cycle of GDP or industrial production, or a long swing in an asset price, shows up as the cycle.
 
-The formula is as follows:
+The formula for the unobserved components model is as follows:
 
 $$
 y_{t} = \mu_{t} + \psi_{t} + \epsilon_{t}
@@ -2422,7 +2504,9 @@ $$
 \text{Irregular}_{t} = y_{t} - \mu_{t} - \psi_{t}
 $$
 
-with $$y_{t}$$ the `column` series (Adj Close by default), $$\mu_{t}$$ the trend, $$\psi_{t}$$ the cycle and $$\epsilon_{t}$$ the irregular noise, normal with mean 0. The trend is the local level (mu(t+1) = $$\mu_{t} + \eta_{t}$$), the local linear trend (mu(t+1) = $$\mu_{t} + \beta_{t} + \eta_{t}$$ with the slope $$\beta_{t}$$, a level and a slope that drift) or the smooth trend (mu(t+1) = $$\mu_{t} + \beta_{t}$$ with the same slope, an integrated random walk). The cycle is damped ($$0 < \rho < 1$$) and stochastic. The variances, rho and lambda are fitted by Maximum Likelihood with the Kalman filter, and the components are the smoothed estimates given the whole sample; the Trend Standard Error is the square root of the smoothed variance of $$\mu_{t}$$.
+Where $$y_{t}$$ is the series, $$\mu_{t}$$ the trend, $$\psi_{t}$$ the cycle and $$\epsilon_{t}$$ the irregular noise, normal with mean 0. The trend is the local level (mu(t+1) = $$\mu_{t} + \eta_{t}$$), the local linear trend (mu(t+1) = $$\mu_{t} + \beta_{t} + \eta_{t}$$ with the slope $$\beta_{t}$$, a level and a slope that drift) or the smooth trend (mu(t+1) = $$\mu_{t} + \beta_{t}$$ with the same slope, an integrated random walk). The cycle is damped ($$0 < \rho < 1$$) and stochastic, with frequency lambda. The variances, rho and lambda are fitted by Maximum Likelihood with the Kalman filter, and the components are the smoothed estimates given the whole sample.
+
+The trend shows where the series is heading and the cycle how far it lies above or below that path. The Trend Standard Error is the square root of the smoothed variance of $$\mu_{t}$$, so a band of ±1.96 standard errors around the trend shows how uncertain it is.
 
 **Also known as:** UCM, structural time series model, local level model, local linear trend, trend-cycle decomposition, output gap.
 
@@ -2467,6 +2551,7 @@ arrives.
 - A variance estimated at zero makes its component deterministic: a trend whose standard
 error is zero follows the data exactly, with nothing left as noise.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- $$y_{t}$$ is the column series (Adj Close by default).
 
 **As an example:**
 
@@ -2502,13 +2587,9 @@ Which returns:
 ## get_structural_breaks
 Find the structural breaks of every asset's series: the dates at which its mean shifts.
 
-The breaks follow the Bai and Perron (1998, 2003) method for multiple structural breaks. For every number of breaks the break dates that minimize the sum of squared residuals around a mean per segment are found exactly (by dynamic programming), and the number of breaks is chosen by the Bayesian information criterion. Every segment covers at least a share of the observations (the integer part of that share times the number of observations, as in Bai and Perron), so a break is not fitted to a few outliers.
+A structural break is a date at which a series changes character, such as a change in the regime of inflation or of interest rates, or in the average return of an asset. The method of Bai and Perron (1998, 2003) finds multiple breaks in the mean, and unlike the Chow test the break dates do not have to be known in advance. For every number of breaks, the break dates that minimize the sum of squared residuals around a mean per segment are found exactly by dynamic programming, and the number of breaks is chosen by the Bayesian information criterion (BIC). Every segment covers at least a share of the observations, so a break is not fitted to a few outliers.
 
-The BIC works well for series without serial correlation, such as returns, but tends to choose too many breaks when the series is serially correlated (Bai and Perron, 2003), as levels such as inflation or interest rates are: a persistent swing then looks like a shift in the mean. For such series, compare the segments for a few values of breaks rather than relying on the chosen number alone.
-
-Breaks show when a series changed character, such as the regimes of inflation or of interest rates, or a change in the average return of an asset. Unlike the Chow test, the break dates do not have to be known in advance.
-
-The formula is as follows:
+The formula for the structural breaks is as follows:
 
 $$
 y_{t} = \mu_{j} + \epsilon_{t}
@@ -2526,7 +2607,9 @@ $$
 \text{BIC}(m) = T \cdot \ln\left(\frac{\text{SSR}(m)}{T}\right) + (2 \cdot m + 1) \cdot \ln\left(T\right)
 $$
 
-with $$y_{t}$$ the `column` series (Return by default) on the dates of segment $$j = 1$$, ..., m + 1 and m breaks. The inner sum runs over the dates of segment j and the minimum over the break dates, found exactly by dynamic programming, with every segment at least h observations (`minimum_segment` = 0.15 by default). BIC(m) is computed for $$m = 0$$, ..., `max_breaks` (5 by default) and the m with the lowest BIC is chosen unless `breaks` is given. Per segment come its Start, End, Observations, Mean bar(y_j) and Standard Deviation (ddof=1).
+Where $$y_{t}$$ is the series on the dates of segment $$j = 1$$, ..., m + 1, m the number of breaks, $$\mu_{j}$$ the mean of segment j and bar(y_j) its sample mean, and T the number of observations. The inner sum runs over the dates of segment j and the minimum over the break dates, with every segment at least h observations: the integer part of the minimum share times the number of observations, as in Bai and Perron. The number of breaks with the lowest BIC is chosen.
+
+The mean and standard deviation of each segment show how the series behaved between two breaks. The BIC works well for series without serial correlation, such as returns, but tends to choose too many breaks when the series is serially correlated (Bai and Perron, 2003), as levels such as inflation or interest rates are: a persistent swing then looks like a shift in the mean. For such series, compare the segments for a few numbers of breaks rather than relying on the chosen number alone.
 
 **Also known as:** Bai-Perron test, multiple structural breaks, change point detection, regime shifts.
 
@@ -2561,6 +2644,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: Per asset and segment the Start, End, Observations, Mean and
 Standard Deviation, with the BIC of the chosen number of breaks.
 
+**Notes:**
+
+- $$y_{t}$$ is the column series (Return by default) and the minimum share 0.15 by default. BIC(m) is computed for m
+= 0 up to the maximum number of breaks (5 by default), unless a number of breaks is given.
+- Per segment come its Start, End, Observations, Mean bar(y_j) and Standard Deviation (ddof=1).
+- Related measures: get_change_points, get_chow_test.
+
 **As an example:**
 
 ```python
@@ -2588,11 +2678,11 @@ Which returns:
 ## get_change_points
 Find the change points of every asset's series: the dates at which its mean, its volatility or both change.
 
-The change points follow the PELT (Pruned Exact Linear Time) method of Killick, Fearnhead and Eckley (2012). It finds the exact segmentation that minimizes the Gaussian cost of every segment plus a penalty per change, with no upper limit on the number of changes, and prunes the candidate dates that can no longer be the last change, so it runs in about linear time.
+A change point is a date at which the mean, the volatility or both of a series change. The PELT (Pruned Exact Linear Time) method of Killick, Fearnhead and Eckley (2012) finds the exact segmentation that minimizes the Gaussian cost of every segment plus a penalty per change, with no upper limit on the number of changes. It prunes the candidate dates that can no longer be the last change, so it runs in about linear time.
 
-Where `get_structural_breaks` (Bai and Perron) looks for shifts in the mean with a common variance and at most a few breaks, PELT with the default mean and variance cost also splits the series where the volatility changes, which for returns separates calm and turbulent periods; the variance cost keeps the mean fixed and only lets the volatility change, the mean cost only the mean. Every segment is dated after the fact with the whole series, as a description of the past rather than a signal on the day.
+Where the method of Bai and Perron looks for shifts in the mean with a common variance and at most a few breaks, PELT with the mean and variance cost also splits the series where the volatility changes, which for returns separates calm and turbulent periods. The variance cost keeps the mean fixed and only lets the volatility change, the mean cost only the mean.
 
-The formula is as follows, with $$y_{t}$$ the `column` series (Return by default), n observations and a segment s of $$n_{s}$$ observations:
+The formula for the change points is as follows:
 
 $$
 C(s) = n_{s} \cdot \ln\left(\hat{\sigma}_{s}^{2}\right)
@@ -2622,7 +2712,9 @@ $$
 \beta = (p + 1) \cdot \ln\left(n\right)
 $$
 
-The costs are, in order, the mean and variance cost, the variance cost and the mean cost, with the sums over the dates t of segment s, bar(y) the mean of the whole series and hat(sigma) the robust standard deviation from the changes of the series. The segmentation minimizes the Objective over the N_changes change points, every segment at least `minimum_segment` observations (5 by default). beta is the BIC penalty, with $$p = 2$$ parameters per segment for the mean and variance cost and 1 for the mean or the variance cost plus 1 for the date of the change, unless `penalty` is given. Per segment come its Start, End, Observations, Mean and Standard Deviation (ddof=1).
+Where $$y_{t}$$ is the series of n observations and s a segment of $$n_{s}$$ observations. The costs are, in order, the mean and variance cost, the variance cost and the mean cost, with the sums over the dates t of segment s, bar(y_s) the mean of the segment, bar(y) the mean of the whole series and hat(sigma) the robust standard deviation from the changes of the series. The segmentation minimizes the Objective over the $$N_{\text{changes}}$$ change points. beta is the BIC penalty, with $$p = 2$$ parameters per segment for the mean and variance cost and 1 for the mean or the variance cost, plus 1 for the date of the change.
+
+Every segment is dated after the fact with the whole series, as a description of the past rather than a signal on the day. Its mean and standard deviation show how the series behaved between two changes.
 
 **Also known as:** PELT, change point detection, changepoints, variance change points, volatility regimes, segmentation, multiple structural breaks.
 
@@ -2666,13 +2758,17 @@ Standard Deviation, with the Penalty used.
 
 **Notes:**
 
-- Daily returns have fat tails, so the Gaussian cost splits them more often than a
+- When returns have fat tails, the Gaussian cost splits them more often than a
 volatility model would: weekly or monthly returns, or a larger penalty, give fewer
 and longer segments.
 - A variance is floored at 1e-6 times that of the whole series, so a segment of
 equal values has a finite cost, unlike ruptures, which adds 1e-6 to it instead.
 - The change points equal those of an exhaustive search; RiskLabAI's
 pelt_change_points calls ruptures.
+- $$y_{t}$$ is the column series (Return by default), the mean and variance cost is the default, every segment has
+at least 5 observations by default, and a given penalty replaces the BIC penalty.
+- Per segment come its Start, End, Observations, Mean and Standard Deviation (ddof=1).
+- Related measures: get_structural_breaks.
 
 **As an example:**
 
@@ -2702,13 +2798,9 @@ Which returns:
 ## get_time_varying_beta
 Estimate a time-varying regression of every asset with the Kalman filter, or by OLS on a rolling or expanding window: its alpha and beta as they change over time.
 
-The model is a statsmodels MLEModel state space model. The regression $$y_{t} = \alpha_{t} + \beta_{t} x_{t} + \epsilon_{t}$$ lets both coefficients take a random step every period; how large those steps are, and how much noise surrounds the regression, is estimated by maximum likelihood. A beta that drifts, such as a stock becoming more sensitive to the market, shows up without choosing the window of a rolling regression, while a beta that is constant stays flat.
+A time-varying regression lets the alpha and the beta of an asset against another series, such as the market, change over time. In its state space form, estimated with the Kalman filter, both coefficients take a random step every period; how large those steps are, and how much noise surrounds the regression, is estimated by maximum likelihood. A beta that drifts, such as a stock becoming more sensitive to the market, shows up without choosing the window of a rolling regression, while a beta that is constant stays flat.
 
-Every alpha and beta is the filtered estimate, updated with the observations up to its date only. The three variances that set how fast the estimates adapt are estimated on the whole sample, however, so the path is not entirely what would have been known at the time. The filter starts without prior knowledge of the coefficients, so the first date (or the first few, when the independent series starts with zeros) cannot separate the alpha from the beta and is NaN.
-
-By default every asset is regressed on the Benchmark of the Toolkit (or, with standalone data, on the second series).
-
-The formula is as follows:
+The formula for the Kalman filter regression is as follows:
 
 $$
 y_{t} = \alpha_{t} + \beta_{t} \cdot x_{t} + \epsilon_{t}
@@ -2722,9 +2814,9 @@ $$
 \beta_{t} = \beta_{t-1} + \zeta_{t}
 $$
 
-with $$y_{t}$$ the asset's and $$x_{t}$$ the independent asset's `column` series (Return by default), on the dates both have, and $$\epsilon_{t}$$, $$\eta_{t}$$ and $$\zeta_{t}$$ normal with mean 0 and variances $$\sigma_{\epsilon}^{2}$$, $$\sigma_{\alpha}^{2}$$ and $$\sigma_{\beta}^{2}$$: alpha and beta are random walks. The variances are fitted by Maximum Likelihood with the Kalman filter (diffusely initialized) on the series divided by their standard deviations, and scaled back. Alpha and Beta are the filtered states given $$y_{1}$$, $$\ldots , y_{t}$$; the Beta Standard Error is the square root of the filtered variance of $$\beta_{t}$$.
+Where $$y_{t}$$ is the asset's series and $$x_{t}$$ the independent series, on the dates both have, and $$\epsilon_{t}$$, $$\eta_{t}$$ and $$\zeta_{t}$$ are normal with mean 0 and variances $$\sigma_{\epsilon}^{2}$$, $$\sigma_{\alpha}^{2}$$ and $$\sigma_{\beta}^{2}$$, so alpha and beta are random walks. The variances are fitted by Maximum Likelihood with the Kalman filter. Alpha and Beta are the filtered states given $$y_{1}$$, $$\ldots , y_{t}$$, updated with the observations up to their date only, and the Beta Standard Error is the square root of the filtered variance of $$\beta_{t}$$. The three variances that set how fast the estimates adapt are estimated on the whole sample, however, so the path is not entirely what would have been known at the time.
 
-The rolling and expanding regressions fit OLS on the last `window` dates (252 by default), or on every date up to t from the `window`-th on:
+The rolling and expanding regressions instead fit OLS on the last m dates, or on every date up to t once m dates are available:
 
 $$
 (\hat{\alpha}_{t},\; \hat{\beta}_{t})' = (\sum_{s} x_{s}x_{s}')^{- 1} \cdot \sum_{s} x_{s}y_{s} \;\text{over the dates}\; s \;\text{in the window},\;\; \text{with}\;\; x_{s} = (1,\; x_{s})'
@@ -2779,6 +2871,12 @@ first full window for the rolling and expanding regressions).
 **Notes:**
 
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- By default every asset is regressed on the Benchmark of the Toolkit (or, with standalone data, on the second
+series), using the column series (Return by default). The window m is 252 dates by default.
+- The model is a statsmodels MLEModel state space model, diffusely initialized and fitted on the series
+divided by their standard deviations, and scaled back.
+- The filter starts without prior knowledge of the coefficients, so the first date (or the first few, when the
+independent series starts with zeros) cannot separate the alpha from the beta and is NaN.
 
 **As an example:**
 
@@ -2812,9 +2910,9 @@ Which returns:
 ## get_dcc_garch
 Estimate the dynamic conditional correlation between every pair of assets: how it changes over time, with the DCC-GARCH(1,1) model of Engle (2002).
 
-Every asset gets its own GARCH(1,1) volatility, and the correlation of the standardized returns follows a GARCH-like recursion around their long-run correlation. Correlations between assets tend to rise in crises, exactly when diversification is needed most. A rolling correlation sees that late and depends on its window; the DCC model updates the correlation every period, with a (how strongly it reacts to news) and b (how persistent it is) estimated by maximum likelihood.
+Dynamic conditional correlation is the correlation between two assets as it changes over time. Longin and Solnik (2001) find that the correlation of international equity markets rises in bear markets, when diversification is needed most. A rolling correlation sees that late and depends on its window, while the DCC-GARCH(1,1) model of Engle (2002) updates the correlation every period. Every asset gets its own GARCH(1,1) volatility, and the correlation of the standardized returns follows a GARCH-like recursion around their long-run correlation, with a (how strongly it reacts to news) and b (how persistent it is) estimated by maximum likelihood.
 
-The formula is as follows:
+The formula for the DCC-GARCH model is as follows:
 
 $$
 z_{i,t} = \frac{r_{i,t} - \operatorname{mean}\left(r_{i}\right)}{\sigma_{i,t}}
@@ -2840,13 +2938,14 @@ $$
 \text{Log Likelihood} = -0.5 \cdot \sum_{t=1}^{T} \left(\ln\left(\text{Det}(R_{t})\right) + z'_{t} \cdot R_{t}^{-1} \cdot z_{t}\right)
 $$
 
-with $$r_{i , t}$$ the `column` series (Return by default) on the dates all assets have and $$\sigma_{i , t}^{2}$$ each asset's GARCH(1,1) variance of the demeaned returns u. bar(Q) is the sample correlation of z and $$Q_{0}$$ = bar(Q). $$R_{t}$$ holds the conditional correlations and Det is the determinant. a and b maximize the correlation log-likelihood, with $$a \geq 0$$, $$b \geq 0$$ and $$a + b < 1$$.
+Where $$r_{i , t}$$ is the return of asset i and $$\sigma_{i , t}^{2}$$ its GARCH(1,1) variance of the demeaned returns u, with the parameters omega, alpha and beta. $$z_{i , t}$$ is the standardized return, bar(Q) the sample correlation of z and $$Q_{0}$$ = bar(Q). $$R_{t}$$ holds the conditional correlations and Det is the determinant. a and b maximize the correlation log-likelihood, with $$a \geq 0$$, $$b \geq 0$$ and $$a + b < 1$$.
 
 **Also known as:** DCC-GARCH, dynamic conditional correlation, time-varying correlation, multivariate GARCH.
 
 **References:**
 
 - paper | Engle, R. (2002). "Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models." Journal of Business & Economic Statistics, 20(3), 339-350.
+- paper | Longin, F. and Solnik, B. (2001). "Extreme Correlation of International Equity Markets." The Journal of Finance, 56(2), 649-676.
 
 **Args:**
 
@@ -2874,6 +2973,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The conditional correlation of every pair of assets per date, or
 the parameters of the model.
+
+**Notes:**
+
+- $$r_{i , t}$$ is the column series (Return by default) on the dates all assets have.
 
 **As an example:**
 
@@ -2910,13 +3013,13 @@ Which returns:
 ## get_pairs_trading
 Calculate the statistics of trading the spread between every pair of assets: how far the spread is from its mean and the position that gives.
 
-The hedge ratio follows from regressing one log price on the other; what remains is the spread, and when the two are cointegrated the spread reverts to its mean. Its z-score says how far it is from that mean in standard deviations, and threshold rules trade on it: short the spread (sell the first asset, buy the hedge ratio of the second) once the z-score rises above the entry threshold, buy it once it falls below minus the threshold, and close the position once the z-score crosses the exit threshold on its way back (below it for a short, above minus it for a long). A z-score that jumps past the band in one period still closes the position, and one that lands beyond the entry threshold on the other side reverses it. The half-life says how many periods the spread takes to close half its gap to the mean.
+Pairs trading bets on the spread between two assets returning to its mean. The hedge ratio follows from regressing one log price on the other; what remains is the spread, and when the two are cointegrated the spread reverts to its mean. Its z-score says how far it is from that mean in standard deviations, and the half-life how many periods the spread takes to close half its gap to the mean.
 
-Gatev, Goetzmann and Rouwenhorst (2006) open a position when the normalized prices of a pair drift two standard deviations (of their formation period) apart and close it when the prices cross, which is an exit threshold of 0; closing at 0.5 is a common variant that takes profits before the spread is fully back at its mean.
+Threshold rules trade on the z-score: short the spread (sell the first asset, buy the hedge ratio of the second) once the z-score rises above the entry threshold, buy it once it falls below minus the threshold, and close the position once the z-score crosses the exit threshold on its way back (below it for a short, above minus it for a long). A z-score that jumps past the band in one period still closes the position, and one that lands beyond the entry threshold on the other side reverses it.
 
-The hedge ratio and intercept are estimated on the whole period, so the spread, and with it every z-score and signal, uses information from after its date. A rolling window only makes the mean and standard deviation of the z-score backward-looking; a backtest without look-ahead estimates the hedge ratio on a formation period and trades in the period after it. The Engle-Granger p-value says whether there is a mean-reverting relationship to trade at all (below 0.05).
+Gatev, Goetzmann and Rouwenhorst (2006) open a position when the normalized prices of a pair drift two standard deviations (of their formation period) apart and close it when the prices cross, which is an exit threshold of 0; closing at 0.5 takes profits before the spread is fully back at its mean.
 
-The formula is as follows:
+The formula for pairs trading is as follows:
 
 $$
 y_{t} = c + h \cdot x_{t} + s_{t}
@@ -2942,7 +3045,9 @@ $$
 \text{Half Life} = -\frac{\ln\left(2\right)}{\ln\left(1 + \lambda\right)}
 $$
 
-with $$y_{t}$$ and $$x_{t}$$ the (log, by default) `column` levels (Adj Close by default) on the dates both have, fitted by OLS: h is the Hedge Ratio, c the Intercept and $$s_{t}$$ the Spread. The Z-Score $$Z_{t}$$ uses the standard deviation with ddof=1, over the full sample or a rolling window. A short signal (-1) holds until $$Z_{t}$$ < `exit_z_score` and a long signal (+1) until $$Z_{t}$$ > -`exit_z_score`, with 0 otherwise (2.0 and 0.5 by default). The Half-Life is infinite when lambda is (nearly) zero or positive. The Cointegration P-Value is that of the Engle-Granger test of $$y_{t}$$ on $$x_{t}$$.
+Where $$y_{t}$$ and $$x_{t}$$ are the price levels of the two assets, fitted by OLS, h is the Hedge Ratio, c the Intercept, $$s_{t}$$ the Spread and $$Z_{t}$$ its Z-Score. a and lambda come from the regression of the change in the spread on its previous level. A short signal (-1) holds until the z-score falls below the exit threshold and a long signal (+1) until it rises above minus the exit threshold, with 0 otherwise. The Half-Life is infinite when lambda is (nearly) zero or positive.
+
+The Cointegration P-Value, that of the Engle-Granger test of $$y_{t}$$ on $$x_{t}$$, says whether there is a mean-reverting relationship to trade at all (below 0.05). The hedge ratio and intercept are estimated on the whole period, so the spread, and with it every z-score and signal, uses information from after its date. A rolling window only makes the mean and standard deviation of the z-score backward-looking; a backtest without look-ahead estimates the hedge ratio on a formation period and trades in the period after it.
 
 **Also known as:** statistical arbitrage, spread trading, z-score strategy, half-life of mean reversion.
 
@@ -2987,6 +3092,9 @@ or, with time_series=True, the Spread, Z-Score and Signal per date.
 **Notes:**
 
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- $$y_{t}$$ and $$x_{t}$$ are the (log, by default) column levels (Adj Close by default) on the dates both have, and the
+entry and exit thresholds are 2.0 and 0.5 by default.
+- The Z-Score uses the standard deviation with ddof=1, over the full sample or a rolling window.
 
 **As an example:**
 
@@ -3014,11 +3122,11 @@ Which returns:
 ## get_optimal_trading_rule
 Find the optimal trading rule of every asset: the profit-taking and stop-loss levels with the highest Sharpe ratio for a long position.
 
-The log price follows the mean-reverting Ornstein-Uhlenbeck process fitted to it, with the Monte Carlo method of López de Prado (2018, chapter 13).
+The optimal trading rule is the pair of a profit-taking and a stop-loss level that gives a long position the highest Sharpe ratio. López de Prado (2018, chapter 13) finds it on synthetic data: the log price follows the mean-reverting Ornstein-Uhlenbeck process fitted to it, and the rules are compared on simulated paths of that process.
 
-The process is fitted to the log prices by a regression of each on the one before it, which gives how persistent the price is (Phi), the level it reverts to (the Long-Run Mean) and the size of its shocks (Sigma). Thousands of paths of that process are then simulated from the last price, and every pair of a profit-taking and a stop-loss level on a mesh, in units of Sigma, is tried on the same paths: a position is closed once the price rises above the profit-taking level, falls below the stop-loss level or has been held for the maximum holding period. The rule with the highest Sharpe ratio of the gains is the optimal one. A price far below its long-run mean (a positive Forecast) favours a wide profit-taking level, one above it a tight stop-loss; for a price that hardly reverts (Phi close to 1, a long Half-Life) the Sharpe ratios are close to zero and the rule matters little.
+The process is fitted to the log prices by a regression of each on the one before it, which gives how persistent the price is (Phi), the level it reverts to (the Long-Run Mean) and the size of its shocks (Sigma). Thousands of paths of that process are then simulated from the last price, and every pair of a profit-taking and a stop-loss level on a mesh, in units of Sigma, is tried on the same paths: a position is closed once the price rises above the profit-taking level, falls below the stop-loss level or has been held for the maximum holding period. The rule with the highest Sharpe ratio of the gains is the optimal one.
 
-The formula is as follows, with $$p_{t}$$ the log of the `column` (Adj Close by default):
+The formula for the optimal trading rule is as follows:
 
 $$
 p_{t} = c + \phi \cdot p_{t-1} + \sigma \cdot \epsilon_{t}
@@ -3052,13 +3160,16 @@ $$
 \text{Sharpe Ratio} = \frac{\operatorname{mean}\left(\text{Gain}\right)}{\operatorname{std}\left(\text{Gain}\right)}
 $$
 
-The first line is fitted by OLS, with sigma the standard deviation of the residuals (n - 2 degrees of freedom) and $$p_{0}$$ the last log price. The paths of $$y_{t}$$ start at $$y_{0} = 0$$ with standard normal $$\epsilon_{t}$$, for `simulations` paths (10,000 by default) of at most `maximum_holding_period` steps (100 by default). For every profit-taking and stop-loss threshold in h, 2h, ..., `maximum_threshold` (0.5 to 10 by default), the Gain of a path is $$y_{t}$$ at the first t where it is above the profit-taking threshold or below minus the stop-loss, or at the maximum holding period. The standard deviation uses ddof=1; the rule with the highest Sharpe Ratio is reported with its Mean and Standard Deviation (in sigma) and Average Holding Period.
+Where $$p_{t}$$ is the log price and the first line is fitted by OLS, with sigma the standard deviation of the residuals (n - 2 degrees of freedom) and $$p_{0}$$ the last log price. The paths of $$y_{t}$$ start at $$y_{0} = 0$$ with standard normal $$\epsilon_{t}$$, and the profit-taking and stop-loss thresholds run over h, 2h, ... up to the maximum threshold. The Gain of a path is $$y_{t}$$ at the first t where it is above the profit-taking threshold or below minus the stop-loss, or at the maximum holding period.
+
+A price far below its long-run mean (a positive Forecast) favours a wide profit-taking level, one above it a tight stop-loss. For a price that hardly reverts (Phi close to 1, a long Half-Life) the Sharpe ratios are close to zero and the rule matters little.
 
 **Also known as:** optimal trading rule, OTR, profit-taking and stop-loss, Ornstein-Uhlenbeck trading rule, mean reversion trading rule, synthetic backtest.
 
 **References:**
 
 - paper | López de Prado, M. (2018). "Advances in Financial Machine Learning." Wiley, chapter 13, "Backtesting on Synthetic Data".
+- paper | Broadie, M., Glasserman, P., & Kou, S. (1997). "A Continuity Correction for Discrete Barrier Options." Mathematical Finance, 7(4), 325-349.
 - library | Referenced against RiskLabAI's [ou_rule_metrics](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/backtest/ou_trading_rules.py#L148){:target="_blank"}
 - library | Shares similar logic as RiskLabAI's [fit_ornstein_uhlenbeck](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/backtest/ou_trading_rules.py#L269){:target="_blank"}
 - library | Shares similar logic as RiskLabAI's [optimal_ou_trading_rule](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/src/RiskLabAI/backtest/ou_trading_rules.py#L198){:target="_blank"}
@@ -3113,6 +3224,10 @@ maximum holding period and takes the standard deviation with ddof=0.
 log prices (`Econometrics(data=...)` without log prices), whose rise is a fall
 in the price.
 - The simulation takes about a second per asset with the defaults.
+- $$p_{t}$$ is the log of the column (Adj Close by default). The simulation runs 10,000 paths by default of at most
+100 steps (the maximum holding period), with thresholds from 0.5 to 10 by default.
+- The standard deviation uses ddof=1. The rule with the highest Sharpe Ratio is reported with its Mean and
+Standard Deviation (in sigma) and Average Holding Period.
 
 **As an example:**
 
@@ -3150,11 +3265,11 @@ Which returns:
 ## get_diebold_mariano_test
 Calculate the Diebold-Mariano (1995) test per asset: whether one of two volatility forecasting methods predicts the realized (squared return) Variance more accurately.
 
-Rather than comparing two different assets, this compares two different ways of forecasting the *same* asset's next-day Variance -- e.g. the simpler exponentially weighted (EWMA, see `Risk.get_ewma_volatility`) approach against a plain rolling-window Standard Deviation -- to determine whether one is significantly more accurate than the other for a given asset.
+The Diebold-Mariano test asks whether two forecasts of the same series are equally accurate: the null hypothesis is that their expected losses are equal, the alternative that one of them is more accurate. Here it compares two ways of forecasting the same asset's next-day variance, the exponentially weighted moving average (EWMA) and a plain rolling-window variance, to find whether one is significantly more accurate than the other for that asset.
 
-The squared return is a noisy stand-in for the true Variance. Patton (2011) shows that the squared-error loss still ranks two volatility forecasts correctly with such a proxy, while the absolute-error loss can rank them the wrong way round, so the squared-error loss is the safer choice. A negative statistic favors the first method.
+The test takes the difference of the losses of the two forecasts in every period and asks whether its mean differs from zero. The squared return is a noisy stand-in for the true variance. Patton (2011) shows that the squared-error loss still ranks two volatility forecasts correctly with such a proxy, while the absolute-error loss can rank them the wrong way round, so the squared-error loss is the safer choice.
 
-The formula is as follows:
+The formula for the Diebold-Mariano test is as follows:
 
 $$
 \text{Realized Variance}_{t} = r_{t}^{2}
@@ -3188,7 +3303,9 @@ $$
 \text{P Value} = 2 \cdot \left(1 - T_{n-1}\left(\left\lvert \text{DM}\right\rvert\right)\right)
 $$
 
-with $$\sigma_{t}^{2}$$ the EWMA forecast, lambda = `lambda_` (0.94 by default), so the forecast for t uses returns up to t - 1. The rolling forecast is the sample variance (ddof=1) of the `window` (22 by default) returns up to t - 1. $$f_{a , t}$$ and $$f_{b , t}$$ are the two forecasts, and the loss L is squared ($$e^{2}$$) or absolute (abs(e)). DM includes the Harvey, Leybourne and Newbold (1997) correction for a one-step horizon, and $$T_{n - 1}$$ is the distribution function of the Student-t distribution with n - 1 degrees of freedom.
+Where $$r_{t}$$ is the return and $$\sigma_{t}^{2}$$ the EWMA forecast with the decay lambda, so the forecast for t uses returns up to t - 1. The rolling forecast is the sample variance (ddof=1) of the returns in a window up to t - 1. $$f_{a , t}$$ and $$f_{b , t}$$ are the two forecasts, $$d_{t}$$ the difference of their losses over n periods, and the loss L is squared ($$e^{2}$$) or absolute (abs(e)). DM includes the Harvey, Leybourne and Newbold (1997) correction for a one-step horizon, and $$T_{n - 1}$$ is the distribution function of the Student-t distribution with n - 1 degrees of freedom.
+
+A negative statistic favours the first method and a positive one the second; a p-value below the chosen significance level says the difference in accuracy is significant.
 
 **Also known as:** DM test, forecast comparison test.
 
@@ -3196,6 +3313,7 @@ with $$\sigma_{t}^{2}$$ the EWMA forecast, lambda = `lambda_` (0.94 by default),
 
 - paper | Diebold, F.X., & Mariano, R.S. (1995). "Comparing Predictive Accuracy." Journal of Business & Economic Statistics, 13(3), 253-263.
 - paper | Patton, A.J. (2011). "Volatility Forecast Comparison Using Imperfect Volatility Proxies." Journal of Econometrics, 160(1), 246-256.
+- paper | Harvey, D., Leybourne, S., & Newbold, P. (1997). "Testing the Equality of Prediction Mean Squared Errors." International Journal of Forecasting, 13(2), 281-291.
 
 **Args:**
 
@@ -3234,6 +3352,8 @@ the comparison of the others.
 - Like `Risk.get_var_backtest`, this is calculated over the full return history rather than the
 `within_period` slices used elsewhere in this module, since the rolling/EWMA forecasts need more
 history than a single sub-period provides.
+- lambda is 0.94 and the rolling window 22 returns by default.
+- Related measures: Risk.get_ewma_volatility.
 
 **As an example:**
 
@@ -3264,9 +3384,9 @@ Which returns:
 ## get_mincer_zarnowitz_test
 Calculate the Mincer-Zarnowitz test per asset: whether a volatility forecast is unbiased and efficient, judged by regressing the realized variance on the forecast.
 
-A good forecast has an intercept of 0 and a slope of 1: the realized variance is on average what was forecast. A slope below 1 means the forecast moves more than the variance that follows (it overreacts), above 1 that it moves too little. The R-squared shows how much of the variation in the realized variance the forecast explains, the usual way to rank volatility forecasts of the same asset (Andersen and Bollerslev, 1998). The squared return is a noisy measure of the variance, so the R-squared stays low even for a good forecast.
+The Mincer-Zarnowitz test asks whether a forecast is unbiased and efficient: the null hypothesis is that a regression of the realized values on the forecast has an intercept of 0 and a slope of 1, so the realized value is on average what was forecast, and the alternative is that it does not. For a volatility forecast, the realized value is the realized variance, measured by the squared return.
 
-The formula is as follows:
+The formula for the Mincer-Zarnowitz test is as follows:
 
 $$
 \text{Realized Variance}_{t} = r_{t}^{2}
@@ -3292,7 +3412,9 @@ $$
 F = \frac{W}{2}
 $$
 
-with $$\sigma_{t}^{2}$$ the EWMA forecast, lambda = `lambda_` (0.94 by default), so the forecast for t uses returns up to t - 1. The rolling forecast is the sample variance (ddof=1) of the `window` (22 by default) returns up to t - 1. The regression is fitted by least squares with hat(beta) = (a, b)' and $$\beta_{0}$$ = (0, 1)', so W is the Wald statistic of $$a = 0$$ and $$b = 1$$, and F is F-distributed with 2 and n - 2 degrees of freedom. cov(hat(beta)) is the ordinary least squares covariance, or the Newey-West covariance with `lags` lags (0 by default).
+Where $$r_{t}$$ is the return and $$\sigma_{t}^{2}$$ the EWMA forecast with the decay lambda, so the forecast for t uses returns up to t - 1; the rolling forecast is the sample variance (ddof=1) of the returns in a window up to t - 1. The regression is fitted by least squares with hat(beta) = (a, b)' and $$\beta_{0}$$ = (0, 1)', so W is the Wald statistic of $$a = 0$$ and $$b = 1$$, and F is F-distributed with 2 and n - 2 degrees of freedom. cov(hat(beta)) is the ordinary least squares covariance, or the Newey-West covariance.
+
+A slope below 1 means the forecast moves more than the variance that follows (it overreacts), above 1 that it moves too little. The R-squared shows how much of the variation in the realized variance the forecast explains, the measure Andersen and Bollerslev (1998) judge volatility forecasts of the same asset by. The squared return is a noisy measure of the variance, so the R-squared stays low even for a good forecast.
 
 **Also known as:** MZ regression, forecast efficiency test, forecast unbiasedness test.
 
@@ -3333,6 +3455,8 @@ observations per asset.
 - The forecasts for period t use only the returns up to period t - 1, as in
 `get_diebold_mariano_test`, which compares two of these forecasts with each other.
 - Each asset uses its own return history.
+- lambda is 0.94 and the rolling window 22 returns by default; the Newey-West covariance applies with lags
+above 0 (0 by default).
 
 **As an example:**
 
@@ -3365,9 +3489,11 @@ Which returns:
 ## get_clark_west_test
 Calculate the Clark-West test per asset: whether an autoregressive forecast predicts the next return better than the historical average, the model it nests.
 
-The historical average is the benchmark of return predictability (Welch and Goyal, 2008); the AR(1) forecast adds yesterday's return as a predictor. The larger model has to estimate a slope that is zero when returns are unpredictable, which adds noise to its forecasts, so comparing the plain mean squared prediction errors (as the Diebold-Mariano test does) favours the historical average too much. Clark and West correct the larger model's errors for that noise and test one-sided: a positive statistic above 1.645 (5%) means the AR(1) forecast is better.
+The Clark-West test asks whether a larger forecasting model predicts better than a smaller model nested in it: the null hypothesis is that both are equally accurate, the one-sided alternative that the larger model is more accurate. Here the smaller model is the historical average, the benchmark of return predictability (Welch and Goyal, 2008), and the larger one the AR(1) forecast, which adds yesterday's return as a predictor.
 
-The formula is as follows:
+The larger model has to estimate a slope that is zero when returns are unpredictable, which adds noise to its forecasts, so comparing the plain mean squared prediction errors (as the Diebold-Mariano test does) favours the historical average too much. Clark and West correct the larger model's errors for that noise.
+
+The formula for the Clark-West test is as follows:
 
 $$
 \hat{y}_{1,t} = \frac{\sum_{i=1}^{\texttt{window}} r_{t-i}}{\texttt{window}}
@@ -3393,7 +3519,9 @@ $$
 \text{P Value} = 1 - \Phi(\text{CW})
 $$
 
-with hat(y_{1,t}) the historical average of the `window` (252 by default) returns up to t - 1 and hat(y_{2,t}) the AR(1) forecast, with a and b fitted by least squares on the `window` pairs of returns up to t - 1. s is the standard deviation of f (ddof = 1); with `lags` above 0 (0 by default) the standard error is its Newey-West version. The p-value is one-sided, with Phi the standard normal distribution function.
+Where $$r_{t}$$ is the return, hat(y_{1,t}) the historical average of the returns in the window up to t - 1 and hat(y_{2,t}) the AR(1) forecast, with a and b fitted by least squares on the pairs of returns in that window. $$f_{t}$$ is the adjusted difference of the squared errors over n forecasts, s its standard deviation (ddof = 1) and Phi the standard normal distribution function.
+
+The p-value is one-sided: a positive statistic above 1.645 (5%) means the AR(1) forecast is better.
 
 **Also known as:** CW test, MSPE-adjusted test, nested forecast comparison.
 
@@ -3432,6 +3560,8 @@ the AR(1) forecast and the number of observations per asset.
 - Both forecasts are out of sample: the forecast for period t uses the returns up to t - 1
 only. They are the forecasts `get_directional_accuracy_test` evaluates by their sign.
 - Each asset uses its own return history.
+- The window is 252 returns by default. With lags above 0 (0 by default) the standard error is its Newey-West
+version.
 
 **As an example:**
 
@@ -3464,9 +3594,9 @@ Which returns:
 ## get_local_projections
 Calculate the impulse response of every ticker to a shock in another by local projections: how much a ticker moves 0, 1, 2, ... periods after a one-unit move in the shock ticker (the independent ticker, the Benchmark by default), with a confidence band.
 
-Each horizon has its own regression of the ticker h periods ahead on the shock today, with lags of both as controls (Jordà, 2005), so no VAR has to describe the whole system and a misspecified one does not carry its errors into the later horizons. On returns, the response at horizon 0 is close to the beta to the shock ticker, and the later horizons show whether the move continues or reverses; the cumulative response is that of the sum of the returns up to each horizon, close to the response of the price.
+Local projections (Jordà, 2005) estimate an impulse response, how much a series moves 0, 1, 2, ... periods after a one-unit move in another series, the shock, with a separate regression for each horizon: the series h periods ahead on the shock today, with lags of both as controls. No VAR has to describe the whole system, so a misspecified one does not carry its errors into the later horizons.
 
-The formula is as follows:
+The formula for the local projections is as follows:
 
 $$
 y_{t+h} = \alpha_{h} + \beta_{h} \cdot s_{t} + \sum_{l=1}^{p} (\gamma_{h,l} \cdot y_{t-l} + \delta_{h,l} \cdot s_{t-l}) + \epsilon_{t+h}
@@ -3488,7 +3618,9 @@ $$
 z = \Phi_{\text{inv}}\left(\frac{1 + \texttt{confidence}}{2}\right)
 $$
 
-with y the ticker's `column` (Return by default), s the shock ticker's, $$h = 0$$, ..., H, H = `periods` (10 by default) and p = `lags` (1 by default). The cumulative response puts Y(t+h) on the left instead of y(t+h). The response at horizon h is $$\beta_{h}$$, with SE the Newey-West standard error with h + 1 lags and $$\text{Phi}_{\text{inv}}$$ the standard normal quantile function.
+Where y is the series, s the shock, $$h = 0$$, ..., H the horizon and p the number of lags. The cumulative response puts Y(t+h) on the left instead of y(t+h). The response at horizon h is $$\beta_{h}$$, with SE the Newey-West standard error with h + 1 lags and $$\text{Phi}_{\text{inv}}$$ the standard normal quantile function.
+
+On returns, the response at horizon 0 is close to the beta to the shock ticker, and the later horizons show whether the move continues or reverses. The cumulative response is that of the sum of the returns up to each horizon, close to the response of the price.
 
 **Also known as:** local projection impulse response, LP-IRF, Jordà local projections.
 
@@ -3529,6 +3661,8 @@ observations of every other ticker (columns) per horizon (rows, 0 = impact).
 - Each ticker is paired with the shock ticker on the dates both have.
 - The response is to a move of 1 in the shock's units, so for returns to a 100% return;
 multiply by a typical move (such as 0.01) to read it as the response to a 1% move.
+- y is the ticker's column (Return by default) and s that of the shock ticker, the independent ticker (the
+Benchmark by default). H is 10 periods and p 1 lag by default.
 
 **As an example:**
 
@@ -3560,13 +3694,9 @@ Which returns:
 ## get_arima_forecast
 Fit an ARIMA(p, d, q) model to every ticker's price series and forecast it: the future path of each series from its own past values and past forecast errors.
 
-The model is fitted with statsmodels' ARIMA.
+An ARIMA(p, d, q) model, the Box-Jenkins model, forecasts a series from its own past values and past forecast errors. It differences the series d times to remove a (stochastic) trend, then fits an autoregressive-moving-average model to the result, with p past values and q past errors.
 
-**Also known as:** Box-Jenkins model, autoregressive integrated moving average, auto ARIMA, automatic ARIMA order selection.
-
-An ARIMA(p, d, q) model differences the series `d` times to remove a (stochastic) trend, then fits an autoregressive-moving-average model to the result -- see `time_series_model.get_arima_forecast` for the full formula, estimation method (exact Maximum Likelihood via the Kalman filter) and its practical caveats.
-
-The formula is as follows:
+The formula for the ARIMA model is as follows:
 
 $$
 y_{t} = \Delta^{d} \cdot Y_{t}
@@ -3580,13 +3710,15 @@ $$
 \hat{Y}_{T+h} = \mathbb{E}\left[Y_{T+h}\right]
 $$
 
-with $$Y_{t}$$ the `column` level (Adj Close by default), differenced d times (d = 1 by default), $$p = q = 1$$ by default and mu the mean ($$d = 0$$) or drift ($$d \geq 1$$) of $$y_{t}$$ when a constant is added, and $$\mu = 0$$ otherwise. The model is fitted by exact Maximum Likelihood via the Kalman filter (statsmodels ARIMA). The forecast is the conditional mean given $$Y_{1}$$, $$\ldots , Y_{T}$$ for $$h = 1$$, ..., `forecast_steps`, in levels.
+Where $$Y_{t}$$ is the level of the series, $$y_{t}$$ that level differenced d times, mu the mean ($$d = 0$$) or drift ($$d \geq 1$$) of $$y_{t}$$ when a constant is added and 0 otherwise, $$\phi_{i}$$ and $$\theta_{j}$$ the autoregressive and moving-average coefficients and $$\epsilon_{t}$$ the forecast error. The model is fitted by exact Maximum Likelihood via the Kalman filter. The forecast is the conditional mean given $$Y_{1}$$, $$\ldots , Y_{T}$$ for every step h ahead, in levels.
 
-With `select_order`, every ticker gets its own order from the stepwise search of Hyndman and Khandakar (2008), as R's auto.arima does without seasonality:
+The order can also be chosen for every series with the stepwise search of Hyndman and Khandakar (2008), as R's auto.arima does without seasonality:
 
 - d: the series is differenced until the KPSS test no longer rejects stationarity at 5%, at most twice
 - p and q: from the lowest $$\text{AICc} = - 2 \cdot \ln L + 2 m + 2 m (m + 1) / (n - m - 1)$$, m the parameters, of ARIMA(2, d, 2), (1, d, 0), (0, d, 1) and (1, d, 1), then moving p and/or q by ±1 while that lowers the AICc, with $$1 \leq p + q \leq 5$$
 - The constant is kept only for $$d \leq 1$$
+
+**Also known as:** Box-Jenkins model, autoregressive integrated moving average, auto ARIMA, automatic ARIMA order selection.
 
 **References:**
 
@@ -3627,13 +3759,15 @@ its own history; a ticker without enough data has an empty (NaN) column.
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period`
-for every ticker in the Toolkit instance and fits an ARIMA model to each.
 - See `time_series_model.get_arima_forecast`'s `Notes` for this estimator's
 practical limitations (in particular, keep `p + q` small).
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
 - The order search fits 10 to 30 models per ticker and takes several seconds per ticker
 of daily data; the order chosen for every ticker is logged.
+- $$Y_{t}$$ is the column level (Adj Close by default), with $$d = 1$$ and $$p = q = 1$$ by default; the stepwise search
+runs with select_order.
+- The model is fitted with statsmodels' ARIMA. The model function time_series_model.get_arima_forecast
+explains the formula, the estimation and its practical caveats in more depth.
 
 **As an example:**
 
@@ -3670,7 +3804,7 @@ Which returns:
 ## get_exponential_smoothing_forecast
 Forecast every asset with exponential smoothing or the Theta method: a weighted average of its past values, with weights that fall off exponentially, extended with a trend and a season, and the prediction interval around it.
 
-Exponential smoothing forecasts a series with a weighted average of its past values whose weights fall off exponentially with their age, so the latest values count most and old ones fade without ever being cut off. It was developed in the 1950s for inventory and sales forecasting, where it needed little computation and adapted to changes in the level of demand. The methods differ in the parts they track: a level, a trend, a trend that fades and a seasonal pattern. Each is fitted here as a state space model with additive errors (Hyndman, Koehler, Ord and Snyder, 2008) by maximum likelihood, which gives the smoothing parameters and a prediction interval around the forecast that widens with the horizon. Exponential smoothing and the Theta Method serve as baselines that a more elaborate model has to beat. For the price of a liquid asset, which is close to a random walk, the forecasts say little beyond the last price: the prediction interval is the more informative part.
+Exponential smoothing forecasts a series with a weighted average of its past values whose weights fall off exponentially with their age, so the latest values count most and old ones fade without ever being cut off. It was developed in the 1950s for inventory and sales forecasting, where it needed little computation and adapted to changes in the level of demand. The methods differ in the parts they track: a level, a trend, a trend that fades and a seasonal pattern. Each is fitted here as a state space model with additive errors (Hyndman, Koehler, Ord and Snyder, 2008) by maximum likelihood, which gives the smoothing parameters and a prediction interval around the forecast that widens with the horizon. Exponential smoothing and the Theta Method serve as baselines that a more elaborate model has to beat. For a price that follows a random walk, the forecasts say little beyond the last price: the prediction interval is the more informative part.
 
 The Simple Exponential Smoothing (SES) of Brown (1959) tracks only the level of a series: it suits a series without a trend or season, whose mean wanders over time.
 
@@ -3758,7 +3892,7 @@ $$
 \hat{y}_{t+h} = \ell_{t} + h \cdot b_{t} + s_{t+h-m}
 $$
 
-It suits a series with a stable seasonal pattern, such as monthly sales or energy demand; the prices of liquid assets have little season. A season that grows with the level of the series fits better on its logarithm.
+It suits a series with a stable seasonal pattern, such as monthly sales or energy demand. A season that grows with the level of the series fits better on its logarithm.
 
 The Theta Method of Assimakopoulos and Nikolopoulos (2000) splits a series into lines of different curvature, the theta lines, forecasts each and combines them. Hyndman and Billah (2003) showed that its standard form is the Simple Exponential Smoothing with a drift of half the slope of a straight line fitted to the series. It was the most accurate method of the M3 forecasting competition (Makridakis and Hibon, 2000).
 
@@ -3870,7 +4004,7 @@ Which returns:
 ## get_seasonal_decomposition
 Decompose every series into its trend, its seasonal pattern and the remainder, and give the seasonally adjusted series: how much of a move is the usual pattern of the time of year (or week) and how much is news.
 
-A seasonal decomposition splits a series into a trend, the slow movement of its level; a seasonal part, the pattern that repeats every year, quarter or week; and a remainder, what neither explains. The series without its seasonal part is the seasonally adjusted series, the form in which statistical offices publish most macroeconomic data, as it shows whether a change is more than the usual pattern of the time of year. Seasonal patterns are strong in series published without seasonal adjustment, such as retail sales, employment, energy demand and consumer prices, and weak in the prices of liquid assets. The decompositions here are additive, the parts add up to the series, so a pattern that grows with the level of the series fits better on its logarithm. The trend and the season near the ends of the sample are the least certain and move as new data arrives.
+A seasonal decomposition splits a series into a trend, the slow movement of its level; a seasonal part, the pattern that repeats every year, quarter or week; and a remainder, what neither explains. The series without its seasonal part is the seasonally adjusted series, the form in which statistical offices publish many macroeconomic series, as it shows whether a change is more than the usual pattern of the time of year. Series published without seasonal adjustment, such as retail sales, employment, energy demand and consumer prices, still hold their seasonal pattern. The decompositions here are additive, the parts add up to the series, so a pattern that grows with the level of the series fits better on its logarithm. The trend and the season near the ends of the sample are the least certain and move as new data arrives.
 
 The Seasonal-Trend Decomposition Based on Loess (STL) of Cleveland, Cleveland, McRae and Terpenning (1990) estimates the trend and the season with local regressions (Loess) in turn. Unlike the Classical Decomposition it lets the seasonal pattern change slowly over the years, gives a trend up to the last date and, in its robust form, keeps outliers from bending the season.
 
@@ -4012,9 +4146,9 @@ Which returns:
 ## get_var_forecast
 Fit a Vector Autoregression (VAR) across every ticker and forecast it: how the tickers move together, each driven by the past values of all of them.
 
-A VAR models several series jointly: each ticker's value is regressed on `lags` past values of all tickers, including its own. Each asset's future can therefore depend on its own history and on the history of the others, without deciding in advance which one drives which.
+A Vector Autoregression (VAR) models several series jointly: each series is regressed on past values of all of them, including its own. Each asset's future can therefore depend on its own history and on the history of the others, without deciding in advance which one drives which.
 
-The formula is as follows:
+The formula for the Vector Autoregression is as follows:
 
 $$
 Y_{t} = c + \sum_{l=1}^{\texttt{lags}} \Phi_{l} \cdot Y_{t-l} + e_{t}
@@ -4028,7 +4162,9 @@ $$
 \hat{Y}_{s} = Y_{s} \quad \text{if } s \leq T
 $$
 
-Where $$Y_{t}$$ holds the values of all tickers' `column` (Return by default) at time t, `lags` is 1 by default and each $$\text{Phi}_{l}$$ is a matrix of coefficients. Each equation is an OLS regression on a constant and the `lags` lagged values of all tickers. Because every equation has the same regressors, the model is estimated exactly by a separate OLS regression per ticker. Forecasts are produced by running the fitted equations forward one step at a time, feeding each forecast back in as the most recent lag. The coefficients show how shocks spread between assets; `get_impulse_response_function` and `get_variance_decomposition` summarise that, and `get_granger_causality` tests whether one ticker helps predict another. A VAR assumes stationary series, so returns are generally more suitable than prices (see `get_unit_root_test`).
+Where $$Y_{t}$$ holds the values of all tickers at time t, c the constants, each $$\text{Phi}_{l}$$ a matrix of coefficients, $$e_{t}$$ the errors and T the last observation. Each equation is an OLS regression on a constant and the lagged values of all tickers. Because every equation has the same regressors, the model is estimated exactly by a separate OLS regression per ticker. Forecasts are produced by running the fitted equations forward one step at a time, feeding each forecast back in as the most recent lag.
+
+The coefficients show how shocks spread between assets. A VAR assumes stationary series, so returns are generally more suitable than prices.
 
 **Also known as:** VAR model, vector autoregressive model.
 
@@ -4064,13 +4200,14 @@ indexed `1, ..., forecast_steps` (periods ahead).
 
 **Notes:**
 
-- The method retrieves historical data based on the specified `period` for every
-ticker in the Toolkit instance and fits the VAR model jointly across all of them.
 - Unlike `get_vecm_forecast`, this operates on `column` directly (typically
 "Return", a stationary series) rather than price levels -- a VAR in levels is
 misspecified for non-stationary series (see
 `cointegration_model.get_johansen_cointegration`); use `get_vecm_forecast`
 instead if the assets' price levels are cointegrated.
+- $$Y_{t}$$ holds every ticker's column (Return by default), with 1 lag by default.
+- Related measures: get_impulse_response_function, get_variance_decomposition, get_granger_causality,
+get_unit_root_test.
 
 **As an example:**
 
@@ -4117,9 +4254,9 @@ Which returns:
 ## get_var_lag_order
 Calculate the information criteria of a Vector Autoregression (VAR) across every ticker for every lag order: how many past periods the VAR of `get_var_forecast` needs.
 
-More lags always fit the sample better but cost $$k^{2}$$ coefficients each, with k the number of tickers. The criteria weigh the fit against those coefficients; the order with the lowest value is the one to use, and `get_var_forecast(lags="bic")` picks it directly.
+The lag order of a Vector Autoregression is the number of past periods each of its equations uses. More lags always fit the sample better but cost $$k^{2}$$ coefficients each, with k the number of tickers. Information criteria weigh the fit against those coefficients, and the order with the lowest value is the one to use.
 
-The formula is as follows, with every order fitted on the same T observations (those after the first `max_lag`) and $$\hat{\Sigma}_{p}$$ = E'E / T the residual covariance of the VAR(p) with a constant on every ticker's `column` (Return by default):
+The formula for the information criteria is as follows:
 
 $$
 \text{AIC}(p) = \ln\left(\text{Det}(\hat{\Sigma}_{p})\right) + \frac{2 \cdot m}{T}
@@ -4141,7 +4278,7 @@ $$
 \text{FPE}(p) = \left(\frac{T + k \cdot p + 1}{T - k \cdot p - 1}\right)^{k} \cdot \text{Det}(\hat{\Sigma}_{p})
 $$
 
-with m the coefficients, k the tickers and Det the determinant.
+Where p is the lag order, every order is fitted on the same T observations (those after the largest order tried), $$\hat{\Sigma}_{p}$$ = E'E / T is the residual covariance of the VAR(p) with a constant, m the number of coefficients, k the number of tickers and Det the determinant.
 
 The BIC and HQ pick the true order as the sample grows; the AIC and FPE tend to pick longer lags, which can suit forecasting.
 
@@ -4174,6 +4311,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The AIC, BIC, HQ and FPE per lag order from 0 to `max_lag`.
 
+**Notes:**
+
+- The VAR is fitted on every ticker's column (Return by default) for every order up to max_lag, and
+get_var_forecast(lags="bic") picks the order directly.
+- Related measures: get_var_forecast.
+
 **As an example:**
 
 ```python
@@ -4205,9 +4348,9 @@ Which returns:
 ## get_var_diagnostics
 Calculate the diagnostics of a Vector Autoregression (VAR) across every ticker: whether the VAR of `get_var_forecast` is stable and whether its residuals are free of autocorrelation, normal and without volatility clustering.
 
-A VAR whose largest root reaches 1 explodes or wanders instead of returning to its mean, so its forecasts and impulse responses do not settle. Autocorrelated residuals say it needs more lags; non-normal residuals and volatility clustering, which daily returns nearly always have, leave the coefficients valid but make the classical standard errors and forecast intervals too narrow.
+The diagnostics of a Vector Autoregression check whether the fitted model can be trusted: whether it is stable, and whether its residuals are free of autocorrelation, normal and without volatility clustering. Each residual test has the absence of its problem as the null hypothesis. The stability check takes the moduli of the eigenvalues of the companion matrix of the coefficient matrices $$A_{1}$$, $$\ldots , A_{p}$$: the VAR is stable when the largest is below 1.
 
-The formula is as follows, with k the tickers, T the observations of the fit, p its lags and $$u_{t}$$ its residuals, $$C_{j} = \sum_{t} u_{t} u_{t - j}' / T$$ their autocovariances:
+The formula for the residual tests is as follows:
 
 $$
 Q = T^{2} \cdot \sum_{j=1}^{h} \frac{\text{Tr}\left(C'_{j} \cdot C_{0}^{-1} \cdot C_{j} \cdot C_{0}^{-1}\right)}{T - j}
@@ -4229,7 +4372,9 @@ $$
 \text{LM} = \frac{T_{a} \cdot k \cdot (k + 1) \cdot R_{m}^{2}}{2}
 $$
 
-The stability check takes the moduli of the eigenvalues of the companion matrix of $$A_{1}$$, $$\ldots , A_{p}$$: the VAR is stable when the largest is below 1. Q is the portmanteau (Hosking) statistic, chi-squared with $$k^{2} \cdot (h - p)$$ degrees of freedom, h = `max_lag` (10 by default), and Tr the trace. The normality (Lütkepohl) test uses P with P * P' the residual covariance and $$b_{1}$$ and $$b_{2}$$ the skewness and excess kurtosis of every component of w; JB is chi-squared with 2k degrees of freedom. The ARCH (multivariate LM) test regresses vech(u_t * $$u_{t}'$$) on a constant and its $$q = 5$$ lags, with hat(Omega) and hat(Omega_0) the residual covariances of that regression and of the constant only; LM is over its $$T_{a}$$ observations and chi-squared with $$q \cdot k^{2}$$ * (k + 1)^2 / 4 degrees of freedom.
+Where k is the number of tickers, T the observations of the fit, p its lags, $$u_{t}$$ its residuals and $$C_{j} = \sum_{t} u_{t} u_{t - j}' / T$$ their autocovariances. Q is the portmanteau (Hosking) statistic, chi-squared with $$k^{2} \cdot (h - p)$$ degrees of freedom up to the lag h, and Tr the trace. The normality (Lütkepohl) test uses P with P * P' the residual covariance and $$b_{1}$$ and $$b_{2}$$ the skewness and excess kurtosis of every component of w; JB is chi-squared with 2k degrees of freedom. The ARCH (multivariate LM) test regresses vech(u_t * $$u_{t}'$$) on a constant and its $$q = 5$$ lags, with hat(Omega) and hat(Omega_0) the residual covariances of that regression and of the constant only; LM is over its $$T_{a}$$ observations and chi-squared with $$q \cdot k^{2}$$ * (k + 1)^2 / 4 degrees of freedom.
+
+A VAR whose largest root reaches 1 explodes or wanders instead of returning to its mean, so its forecasts and impulse responses do not settle. Autocorrelated residuals say it needs more lags. Non-normal residuals and volatility clustering leave the coefficients valid but make the classical standard errors and forecast intervals too narrow.
 
 **Also known as:** VAR stability, VAR roots, multivariate portmanteau test, multivariate Ljung-Box test, multivariate Jarque-Bera test, multivariate ARCH test, VAR residual diagnostics.
 
@@ -4266,6 +4411,7 @@ degrees of freedom and p-value of the portmanteau, normality and ARCH tests.
 
 - The ARCH test has $$5 \cdot k^{2} (k + 1)^{2} / 4$$ degrees of freedom, 45 for two tickers, so it needs a long
 sample; without enough observations for the regression it is NaN.
+- The VAR is the one of get_var_forecast, and h is max_lag (10 by default).
 
 **As an example:**
 
@@ -4303,13 +4449,9 @@ Which returns:
 ## get_impulse_response_function
 Calculate the Impulse Response Function (IRF) of a Vector Autoregression across every ticker: how a shock to each ticker propagates through the whole system over the periods ahead.
 
-The shock is one standard deviation of the orthogonalized innovation by default and a unit shock to the reduced-form residual otherwise.
+An Impulse Response Function (IRF) traces how a shock to one series of a Vector Autoregression propagates through the whole system over the periods ahead: the response of every ticker to a shock in every ticker, including itself. Rather than forecasting the levels forward, it shows the dynamics the VAR has estimated. The shock is one standard deviation of the orthogonalized innovation by default and a unit shock to the reduced-form residual otherwise.
 
-**Also known as:** IRF.
-
-A natural companion to `get_var_forecast`: rather than forecasting the levels forward, this traces out each ticker's dynamic response to a shock in every ticker (including itself) -- see `time_series_model.get_impulse_response_function` for the full formula, the Cholesky-orthogonalization used to identify the shocks, and why the ordering of tickers is an identifying assumption.
-
-The formula is as follows:
+The formula for the Impulse Response Function is as follows:
 
 $$
 \Psi_{0} = I
@@ -4335,7 +4477,11 @@ $$
 \text{Response}_{i,j}(n) = \Theta_{n,i,j}
 $$
 
-with $$\text{Psi}_{n}$$ the moving-average matrices of the VAR(p) fitted on every ticker's `column` (Return by default), p = `lags` (1 by default), and P the lower-triangular Cholesky factor. $$\text{Theta}_{n} = \text{Psi}_{n} \cdot P$$ is orthogonalized (a one-standard-deviation shock); without orthogonalization $$\text{Theta}_{n} = \text{Psi}_{n}$$ (a unit reduced-form shock). The response of ticker i, n periods after a shock to ticker j, is the (i, j) element of $$\text{Theta}_{n}$$, for $$n = 0$$, ..., `periods`.
+Where $$\text{Psi}_{n}$$ are the moving-average matrices of the VAR(p), $$\text{Phi}_{l}$$ its coefficient matrices, hat(U) its residuals over T observations of k tickers, $$\text{Sigma}_{u}$$ their covariance and P its lower-triangular Cholesky factor. $$\text{Theta}_{n} = \text{Psi}_{n} \cdot P$$ is orthogonalized (a one-standard-deviation shock); without orthogonalization $$\text{Theta}_{n} = \text{Psi}_{n}$$ (a unit reduced-form shock). The response of ticker i, n periods after a shock to ticker j, is the (i, j) element of $$\text{Theta}_{n}$$.
+
+Because the orthogonalized shocks come from a Cholesky factor, the order of the tickers is an identifying assumption.
+
+**Also known as:** IRF.
 
 **References:**
 
@@ -4375,6 +4521,11 @@ contemporaneously prior to the others. That ordering follows the Toolkit
 instance's own ticker order and is not configurable here -- reorder the
 Toolkit instance's tickers themselves to change the Cholesky identification
 order -- see `time_series_model.get_impulse_response_function`'s `Notes`.
+- The VAR is fitted on every ticker's column (Return by default) with $$p = 1$$ lag by default, and n runs from 0
+to the number of periods.
+- The model function time_series_model.get_impulse_response_function explains the formula and the Cholesky
+orthogonalization in more depth.
+- Related measures: get_var_forecast.
 
 **As an example:**
 
@@ -4422,13 +4573,9 @@ Which returns:
 ## get_variance_decomposition
 Calculate the (orthogonalized) Forecast Error Variance Decomposition (FEVD) of a Vector Autoregression across every ticker: which share of each ticker's forecast error variance comes from the shock of each ticker.
 
-The shares are calculated for every horizon $$h = 1$$, ..., periods.
+The Forecast Error Variance Decomposition (FEVD) of a Vector Autoregression splits the variance of each ticker's forecast error at every horizon into the shares that come from the shock of each ticker. It is built from the orthogonalized impulse responses: the share of a shock is the part of the squared responses it accounts for.
 
-**Also known as:** FEVD, variance decomposition.
-
-The other natural companion to `get_var_forecast` (alongside `get_impulse_response_function`, which the FEVD is built from) -- see `time_series_model.get_variance_decomposition` for the full formula. A large own-shock share at short horizons that decays as the horizon grows is the classic signature of a ticker that is initially self-driven but increasingly explained by the rest of the system over time.
-
-The formula is as follows:
+The formula for the Forecast Error Variance Decomposition is as follows:
 
 $$
 \Theta_{n} = \Psi_{n} \cdot P
@@ -4438,7 +4585,11 @@ $$
 \omega_{i,j}(h) = \frac{\sum_{n=0}^{h - 1} \Theta_{n,i,j}^{2}}{\sum_{m=1}^{k} \sum_{n=0}^{h - 1} \Theta_{n,i,m}^{2}}
 $$
 
-with $$\text{Theta}_{n}$$ the orthogonalized moving-average matrices of `get_impulse_response_function`, from a VAR(p) on every ticker's `column` (Return by default), p = `lags` (1 by default), and Theta_{n,i,j} their (i, j) element. $$\omega_{i , j} (h)$$ is the share of ticker j's shock in ticker i's h-step forecast error variance, for $$h = 1$$, ..., `periods`.
+Where $$\text{Theta}_{n}$$ are the orthogonalized moving-average matrices of the impulse response function, from the moving-average matrices $$\text{Psi}_{n}$$ of the VAR(p) and the Cholesky factor P of its residual covariance, Theta_{n,i,j} their (i, j) element and k the number of tickers. $$\omega_{i , j} (h)$$ is the share of ticker j's shock in ticker i's h-step forecast error variance.
+
+A large own-shock share at short horizons that decays as the horizon grows marks a ticker that is self-driven at first and increasingly explained by the rest of the system over time.
+
+**Also known as:** FEVD, variance decomposition.
 
 **References:**
 
@@ -4472,6 +4623,10 @@ top-level column per response ticker, indexed `1, ..., periods` (horizon).
 
 - See `get_impulse_response_function`'s `Notes` on the Cholesky ordering --
 the same identifying assumption applies here.
+- The VAR is fitted on every ticker's column (Return by default) with $$p = 1$$ lag by default, and the shares are
+calculated for every horizon $$h = 1$$ up to the number of periods.
+- The model function time_series_model.get_variance_decomposition explains the formula in more depth.
+- Related measures: get_impulse_response_function, get_var_forecast.
 
 **As an example:**
 
@@ -4518,9 +4673,9 @@ Which returns:
 ## get_connectedness
 Calculate the Diebold-Yilmaz connectedness of the tickers: how much of each ticker's forecast error variance comes from shocks to the other tickers, in total, from and to each ticker and between each pair.
 
-A VAR(`lags`) is fitted on every ticker's `column` (Return by default) and its Generalized Forecast Error Variance Decomposition (Pesaran and Shin 1998) at horizon `periods` is read as a network: the share in row i and column j is how much ticker j transmits to ticker i. Unlike `get_variance_decomposition`, the generalized decomposition does not depend on the order of the tickers. On returns it measures return spillovers, on volatilities volatility spillovers. A total connectedness that rises sharply marks a crisis, when shocks travel between markets; a positive net connectedness marks a transmitter of shocks and a negative one a receiver.
+Connectedness, as Diebold and Yilmaz define it, measures how much of each series' forecast error variance comes from shocks to the other series: in total, from and to each series and between each pair. A Vector Autoregression is fitted on the series, and its Generalized Forecast Error Variance Decomposition (Pesaran and Shin, 1998) at a horizon is read as a network: the share in row i and column j is how much ticker j transmits to ticker i. Unlike the orthogonalized variance decomposition, the generalized decomposition does not depend on the order of the tickers. On returns it measures return spillovers, on volatilities volatility spillovers.
 
-The formula is as follows:
+The formula for the connectedness is as follows:
 
 $$
 \theta_{i,j}(H) = \frac{\sum_{h=0}^{H - 1} (e'_{i} \cdot \Psi_{h} \cdot \Sigma \cdot e_{j})^{2}}{\sigma_{j,j} \cdot \sum_{h=0}^{H - 1} e'_{i} \cdot \Psi_{h} \cdot \Sigma \cdot \Psi'_{h} \cdot e_{i}}
@@ -4546,7 +4701,9 @@ $$
 \text{Total Connectedness} = \frac{\sum_{i=1}^{N} \text{From Others}_{i}}{N}
 $$
 
-Where $$\text{Psi}_{h}$$ are the moving-average matrices of the VAR ($$\text{Psi}_{0} = I$$), Sigma the residual covariance matrix with diagonal $$\sigma_{j , j}$$, $$e_{i}$$ the i-th unit vector, $$S_{i , j} (H)$$ the normalized share, H = `periods` and N the number of tickers. Every value is a decimal: a total connectedness of 0.45 means 45% of the forecast error variance comes from shocks to other tickers.
+Where $$\text{Psi}_{h}$$ are the moving-average matrices of the VAR ($$\text{Psi}_{0} = I$$), Sigma the residual covariance matrix with diagonal $$\sigma_{j , j}$$, $$e_{i}$$ the i-th unit vector, $$S_{i , j} (H)$$ the normalized share, H the horizon and N the number of tickers.
+
+Every value is a decimal: a total connectedness of 0.45 means 45% of the forecast error variance comes from shocks to other tickers. A total connectedness that rises sharply marks a crisis, when shocks travel between markets; a positive net connectedness marks a transmitter of shocks and a negative one a receiver.
 
 **Also known as:** spillover index, Diebold-Yilmaz spillover table, generalized variance decomposition.
 
@@ -4585,6 +4742,9 @@ in the rows, transmitting ticker in the columns) with a "From Others" column and
 - The VAR uses the dates every ticker has a value on, and is the one of `get_var_forecast`.
 - The generalized decomposition is checked against one built from statsmodels' VAR moving-average
 matrices and residual covariance, which agree to machine precision.
+- The VAR is fitted on every ticker's column (Return by default) with 1 lag by default, and H is the number of
+periods (10 by default).
+- Related measures: get_variance_decomposition, get_rolling_connectedness.
 
 **As an example:**
 
@@ -4617,9 +4777,9 @@ Which returns:
 ## get_rolling_connectedness
 Calculate the Diebold-Yilmaz connectedness of the tickers over a rolling window: how the total connectedness and each ticker's net connectedness move over time.
 
-Every window of `window` observations gets its own VAR(`lags`) fit on every ticker's `column` (Return by default) and its own Generalized Forecast Error Variance Decomposition at horizon `periods` (see `get_connectedness`), dated by the last observation of the window, so a value only uses data up to its date. Diebold and Yilmaz (2012) use 200-day windows and a 10-day horizon. A total connectedness that jumps marks a period in which shocks travel between the tickers (2008, March 2020); a ticker whose net connectedness turns positive becomes a transmitter of shocks.
+Rolling connectedness follows the Diebold-Yilmaz connectedness of the tickers over time: how the total connectedness and each ticker's net connectedness move. Every window of observations gets its own Vector Autoregression and its own Generalized Forecast Error Variance Decomposition, dated by the last observation of the window, so a value only uses data up to its date. Diebold and Yilmaz (2012) use 200-day windows and a 10-day horizon.
 
-The formula is as follows:
+The formula for the rolling connectedness is as follows:
 
 $$
 \text{Total Connectedness}_{t} = \frac{\sum_{i=1}^{N} \left(\sum_{j=1}^{N} S_{i,j,t}(H) - S_{i,i,t}(H)\right)}{N}
@@ -4629,7 +4789,9 @@ $$
 \text{Net}_{i,t} = \sum_{j=1}^{N} (S_{j,i,t}(H) - S_{i,j,t}(H))
 $$
 
-Where $$S_{i , j , t} (H)$$ is the normalized generalized variance share of ticker i's H-step forecast error variance due to shocks to ticker j, from the VAR fitted on the `window` observations up to t, and N the number of tickers. Both are decimals.
+Where $$S_{i , j , t} (H)$$ is the normalized generalized variance share of ticker i's H-step forecast error variance due to shocks to ticker j, from the VAR fitted on the window of observations up to t, and N the number of tickers. Both are decimals.
+
+A total connectedness that jumps marks a period in which shocks travel between the tickers (2008 in Diebold and Yilmaz, 2012); a ticker whose net connectedness turns positive becomes a transmitter of shocks.
 
 **Also known as:** rolling spillover index, dynamic connectedness.
 
@@ -4670,6 +4832,9 @@ a column named after it, one row per window end date.
 
 - Every date fits a VAR and decomposes it, which takes a few thousandths of a second, so five years of
 daily data take about ten seconds.
+- Every window holds 200 observations by default, and its VAR is fitted on every ticker's column (Return by
+default) with 1 lag by default, with H the number of periods (10 by default).
+- Related measures: get_connectedness.
 
 **As an example:**
 
@@ -4701,19 +4866,17 @@ Which returns:
 ## get_vecm_forecast
 Fit a Vector Error Correction Model (VECM) across every (cointegrated) ticker and forecast it: how the prices move back towards their long-run equilibrium while following their short-run dynamics.
 
-The model is fitted with statsmodels' VECM.
+A Vector Error Correction Model (VECM) describes prices that are cointegrated: each wanders on its own, but a combination of them returns to a long-run equilibrium. It keeps a VAR's short-run dynamics while also letting each asset's price change react to how far the system sits from that equilibrium, the cointegrating relationships among the tickers.
 
-**Also known as:** VECM, error correction model (for the multivariate/cointegrated case).
-
-A VECM keeps a VAR's short-run dynamics while ALSO letting each asset's price change react to how far the system currently sits from its long-run equilibrium (the cointegrating relationship(s) among the tickers, taken from `cointegration_model.get_johansen_cointegration`) -- see `time_series_model.get_vecm_forecast` for the full formula, estimation method and verification notes.
-
-The formula is as follows:
+The formula for the Vector Error Correction Model is as follows:
 
 $$
 \Delta Y_{t} = \alpha \cdot \beta' \cdot Y_{t-1} + \sum_{i=1}^{k} \Gamma_{i} \cdot \Delta Y_{t-i} + c + \epsilon_{t}
 $$
 
-with $$Y_{t}$$ every ticker's `column` level (Adj Close by default), k = `lags` (1 by default) and c a constant outside the cointegrating relation (statsmodels VECM with an unrestricted constant), fitted by Maximum Likelihood. The rank r, the number of columns of alpha and beta, is the number of leading Johansen trace statistics (with a constant and `lags` lagged differences) that exceed their critical value at `significance` (5% by default); $$r = 0$$ raises an error. The forecast runs the fitted recursion forward `forecast_steps` periods, in levels.
+Where $$Y_{t}$$ holds every ticker's level and Delta $$Y_{t}$$ its change, beta' * Y(t-1) are the deviations from the cointegrating relations, alpha how strongly each price reacts to them, $$\text{Gamma}_{i}$$ the short-run coefficients of k lags and c a constant outside the cointegrating relation (an unrestricted constant), fitted by Maximum Likelihood. The rank r, the number of columns of alpha and beta, is the number of leading Johansen trace statistics (with a constant and the lagged differences) that exceed their critical value at the significance level; $$r = 0$$ raises an error. The forecast runs the fitted recursion forward, in levels.
+
+**Also known as:** VECM, error correction model (for the multivariate/cointegrated case).
 
 **References:**
 
@@ -4759,10 +4922,12 @@ returns instead.
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period`
-for every ticker in the Toolkit instance and fits the VECM jointly across all
-of them.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- $$Y_{t}$$ is every ticker's column level (Adj Close by default), with $$k = 1$$ lag and a significance level of 5% by
+default.
+- The model is fitted with statsmodels' VECM. The model function time_series_model.get_vecm_forecast explains
+the formula, the estimation and its verification in more depth, and the cointegrating relationships come
+from cointegration_model.get_johansen_cointegration.
 
 **As an example:**
 
@@ -4795,9 +4960,9 @@ Which returns:
 ## get_forecast_error
 Calculate the forecast error between every pair of tickers: how far apart the two series are in a typical period, as the Root Mean Squared Error or the Mean Absolute Error.
 
-A forecast error measure sums up how far a forecast lies from the values it forecasts in one number, in the units of the series itself. Here it compares two tickers directly, one taken as the forecast of the other: a simple, tracking-error style measure of how closely two series move together, such as a fund and its index or two listings of the same asset. A lower value means the two series track each other more closely. Both measures are per period, so a daily value is usually multiplied by the square root of 252 to annualize it.
+A forecast error measure sums up how far a forecast lies from the values it forecasts in one number, in the units of the series itself. Here it compares two tickers directly, one taken as the forecast of the other: a simple, tracking-error style measure of how closely two series move together, such as a fund and its index or two listings of the same asset. A lower value means the two series track each other more closely. Both measures are per period, so a daily value is multiplied by the square root of 252 to annualize it.
 
-The Root Mean Squared Error (RMSE) is the square root of the average squared difference between the two series. It is the forecast error measure that least squares minimizes and the one behind most model comparisons.
+The Root Mean Squared Error (RMSE) is the square root of the average squared difference between the two series. It is the forecast error measure that least squares minimizes.
 
 The formula for the Root Mean Squared Error is as follows:
 
@@ -4884,16 +5049,11 @@ Which returns:
 ## get_out_of_sample_validation
 Calculate the out-of-sample forecast error of an ARIMA or VAR forecast of every ticker: its RMSE and MAE on a holdout the model was not fitted on.
 
-The model is fitted only on a training portion of the history, forecasts the held-out remainder, and the forecast is scored against what actually happened.
+Out-of-sample validation measures how well a model forecasts data it was not fitted on. The model is fitted only on a training portion of the history and forecasts the held-out remainder, and the forecast is scored against what actually happened with the Root Mean Squared Error (RMSE) and the Mean Absolute Error (MAE).
 
-**Also known as:** hold-out validation, train/test split validation.
+The model is either an ARIMA fitted on each ticker's own training series, or a VAR fitted on the training series of each ticker together with the other tickers, of which only the ticker's own forecast is scored against its holdout.
 
-See `forecast_evaluation_model.get_out_of_sample_validation` for the general harness this wraps. Since that function takes a raw Python callable (not serializable for e.g. the MCP-facing tool layer), this controller method instead hardcodes the choice between the two forecasting models:
-
-- ARIMA: `time_series_model.get_arima_forecast` is fit on each ticker's own training-period series (`p`, `d`, `q`, `add_constant` control the model, same as `get_arima_forecast`).
-- VAR: `time_series_model.get_var_forecast` is fit on the training-period series of each ticker together with `other_tickers` (`lags` controls the VAR order, defaulting to every other ticker in the Toolkit instance if not given); only that ticker's own forecast column is scored against its holdout.
-
-The formula is as follows:
+The formula for the out-of-sample validation is as follows:
 
 $$
 \text{Training Size} = \left\lfloor \texttt{train\_fraction} \cdot n\right\rfloor
@@ -4907,7 +5067,11 @@ $$
 \text{MAE} = \frac{\sum \left\lvert Y_{t} - \hat{Y}_{t}\right\rvert}{H}
 $$
 
-with the training sample the first observations (80% by default) of the `column` level (Adj Close by default) and the remaining H observations the holdout, over which both sums run. hat(Y_t) is the H-step forecast of the model fitted on the training sample only, an ARIMA(p, d, q) (ARIMA(1, 1, 1) by default) or a VAR(`lags`) on the ticker and `other_tickers`.
+Where n is the number of observations, the training sample the first of them, $$Y_{t}$$ the level of the series and hat(Y_t) the H-step forecast of the model fitted on the training sample only, over the remaining H observations of the holdout, over which both sums run.
+
+Both errors are in the units of the series, and a lower value means a more accurate forecast.
+
+**Also known as:** hold-out validation, train/test split validation.
 
 **References:**
 
@@ -4964,6 +5128,14 @@ fewer than 2 tickers are available to form a VAR system.
 
 - Requires statsmodels for the ARIMA model, the default; the VAR model does not
 (`pip install financetoolkit[econometrics]`).
+- The training sample is the first 80% by default of the column level (Adj Close by default). The ARIMA model
+(time_series_model.get_arima_forecast) is an ARIMA(1, 1, 1) by default, with p, d, q and add_constant as in
+get_arima_forecast. The VAR model (time_series_model.get_var_forecast) has the order lags and uses
+other_tickers, by default every other ticker in the Toolkit instance.
+- The model function forecast_evaluation_model.get_out_of_sample_validation is the general harness. It takes a
+Python callable, which cannot pass through the MCP-facing tool layer, so the choice between the two models
+is fixed here.
+- Related measures: get_arima_forecast, get_var_forecast, get_forecast_error.
 
 **As an example:**
 
@@ -4993,9 +5165,11 @@ Which returns:
 ## get_berkowitz_test
 Calculate Berkowitz's likelihood ratio test of the one-period-ahead density forecasts of a return model: whether the forecast distributions match the returns in mean, variance and independence.
 
-A Value at Risk backtest only looks at one quantile; a density forecast says how likely every return is. The test transforms each realized return with the distribution function of its forecast (the probability integral transform, PIT), which is uniform and independent over time when the forecasts are right, takes the normal quantile of the PITs and tests whether those are independent standard normal: a mean away from 0 means the forecasts are biased, a standard deviation above 1 that they understate the risk and an autocorrelation that they miss its dynamics. With a tail probability, only the tail below that quantile is tested, the part a Value at Risk at that level depends on.
+Berkowitz's test asks whether the one-period-ahead density forecasts of a return model are right: the null hypothesis is that the forecast distributions match the returns in mean, variance and independence, the alternative that they do not. A Value at Risk backtest only looks at one quantile, while a density forecast says how likely every return is.
 
-The formula is as follows (with the default GARCH model and daily returns, for which the window is 504):
+The test transforms each realized return with the distribution function of its forecast (the probability integral transform, PIT), which is uniform and independent over time when the forecasts are right. It takes the normal quantile of the PITs and tests with a likelihood ratio whether those are independent standard normal. With a tail probability, only the tail below that quantile is tested, the part a Value at Risk at that level depends on.
+
+The formula for the Berkowitz test, with the default GARCH model and daily returns, for which the window is 504, is as follows:
 
 $$
 \text{PIT}_{t} = F\left(\frac{\text{Return}_{t} - \text{Mu}}{\text{Volatility}_{t}}\right)
@@ -5021,9 +5195,9 @@ $$
 \text{Berkowitz Statistic}_{\alpha} = -2 \cdot \left(\ln\left(L(0, 1)\right) - \ln\left(L(\hat{\mu}, \hat{\sigma})\right)\right)
 $$
 
-The PITs come from a GARCH(1, 1) with normal innovations fitted on the 504 returns before t, refitted every 21 returns, and $$\epsilon_{t}$$ is normal with mean 0 and variance $$\sigma^{2}$$. The Berkowitz Statistic is compared with a chi-squared distribution with 3 degrees of freedom. With alpha, every $$z_{t}$$ above q is censored at q, the AR(1) term is left out and the statistic is compared with a chi-squared distribution with 2 degrees of freedom.
+Where F is the distribution function of the standardized innovations with their fitted Shape and Skew, Mu the mean and $$\text{Volatility}_{t}$$ the volatility forecast, $$\text{Phi}_{\text{inv}}$$ the standard normal quantile function, $$\epsilon_{t}$$ normal with mean 0 and variance $$\sigma^{2}$$, L the exact Gaussian AR(1) likelihood and alpha the tail probability. The PITs come from a GARCH(1, 1) with normal innovations fitted on the 504 returns before t, refitted every 21 returns. The Berkowitz Statistic is compared with a chi-squared distribution with 3 degrees of freedom. With alpha, every $$z_{t}$$ above q is censored at q, the AR(1) term is left out and the statistic is compared with a chi-squared distribution with 2 degrees of freedom.
 
-Where L is the exact Gaussian AR(1) likelihood (see `forecast_evaluation_model.get_berkowitz_test`) and F the distribution function of the standardized innovations with their fitted Shape and Skew. The Gaussian model uses a normal distribution with the mean and standard deviation (ddof=1) of the `window` returns before t and the EWMA model a normal distribution with mean zero and the RiskMetrics variance with decay `lambda_`.
+A low p-value rejects the forecasts: a mean away from 0 means they are biased, a standard deviation above 1 that they understate the risk and an autocorrelation that they miss its dynamics.
 
 **Also known as:** density forecast test, PIT test, Berkowitz LR test.
 
@@ -5077,6 +5251,10 @@ tail observations, per asset.
 observation, the statistic here maximizes the exact likelihood of the paper, which differs by about 1%
 of the statistic on 800 observations.
 - A GARCH fit takes one to five seconds per asset and every refit a fraction of a second.
+- The Gaussian model uses a normal distribution with the mean and standard deviation (ddof=1) of the window of
+returns before t, and the EWMA model a normal distribution with mean zero and the RiskMetrics variance with
+the decay lambda_.
+- The model function forecast_evaluation_model.get_berkowitz_test gives the exact Gaussian AR(1) likelihood L.
 
 **As an example:**
 
@@ -5109,9 +5287,11 @@ Which returns:
 ## get_hong_li_test
 Calculate the nonparametric density forecast test of Hong and Li: whether the one-period-ahead forecast densities of a return model have the right shape and capture the dependence of the returns.
 
-Correct density forecasts turn the realized returns into probability integral transforms (PITs) that are independent and uniform on (0, 1), so every pair of a PIT and the PIT j periods before it is spread evenly over the unit square. The test estimates the joint density of those pairs with a kernel and measures how far it is from flat, for every lag: a forecast density of the wrong shape (too thin tails, a missed skew) and dependence the model misses (volatility clustering it does not follow) both move it away. Where `get_berkowitz_test` checks the mean, variance and first autocorrelation of the normal quantiles of the PITs, this test looks at the whole joint density.
+The nonparametric density forecast test of Hong and Li asks whether the one-period-ahead forecast densities of a return model have the right shape and capture the dependence of the returns: the null hypothesis is that the probability integral transforms (PITs) of the returns are independent and uniform on (0, 1), the alternative that they are not. Where the Berkowitz test checks the mean, variance and first autocorrelation of the normal quantiles of the PITs, this test looks at their whole joint density.
 
-The formula is as follows (with the default GARCH model and daily returns, for which the window is 504):
+Under correct density forecasts every pair of a PIT and the PIT j periods before it is spread evenly over the unit square. The test estimates the joint density of those pairs with a kernel and measures how far it is from flat, for every lag: a forecast density of the wrong shape (too thin tails, a missed skew) and dependence the model misses (volatility clustering it does not follow) both move it away.
+
+The formula for the Hong-Li test, with the default GARCH model and daily returns, for which the window is 504, is as follows:
 
 $$
 \text{PIT}_{t} = F\left(\frac{\text{Return}_{t} - \text{Mu}}{\text{Volatility}_{t}}\right)
@@ -5137,9 +5317,9 @@ $$
 W = \frac{\sum_{j=1}^{\texttt{lags}} Q(j)}{\sqrt{\texttt{lags}}}
 $$
 
-The PITs come from a GARCH(1, 1) with normal innovations fitted on the 504 returns before t, refitted every 21 returns (see `get_berkowitz_test`). $$K_{h}$$ is the boundary-modified quartic kernel and S the standard deviation of the PITs. M(j) is the double integral over $$x_{1}$$ and $$x_{2}$$ on the unit square. Q(j) is computed for $$j = 1$$, ..., `lags` and W is the portmanteau statistic.
+Where the PITs come from a GARCH(1, 1) with normal innovations fitted on the 504 returns before t and refitted every 21 returns, as in the Berkowitz test. $$g_{j}$$ is the kernel estimate of the joint density at lag j over n PITs, $$K_{h}$$ the boundary-modified quartic kernel with the bandwidth h and S the standard deviation of the PITs. M(j) is the double integral over $$x_{1}$$ and $$x_{2}$$ on the unit square, and $$A_{h}$$ and $$V_{0}$$ are the centring and scaling constants of Hong and Li (2005). Q(j) is computed for every lag j and W is the portmanteau statistic.
 
-Where $$A_{h}$$ and $$V_{0}$$ are the centring and scaling constants of Hong and Li (2005), see `forecast_evaluation_model.get_hong_li_test`. Only large values reject. The statistics are standard normal under the null only as the sample grows, and slowly, so the p-values come from their distribution simulated under the null (independent uniform PITs) for the same number of PITs and lags, see `forecast_evaluation_model.get_hong_li_p_value`. The Gaussian and EWMA models give the density forecasts of `get_berkowitz_test`.
+Only large values reject. The statistics are standard normal under the null only as the sample grows, and slowly, so the p-values come from their distribution simulated under the null (independent uniform PITs) for the same number of PITs and lags.
 
 **Also known as:** Hong-Li test, nonparametric density forecast test, PIT independence and uniformity test, HL portmanteau test.
 
@@ -5198,6 +5378,11 @@ simulation treats the PITs as those of a known model: estimating the model param
 the asymptotic distribution (Hong and Li, 2005), and the GARCH parameters here come from the returns
 before each forecast.
 - A GARCH fit takes one to five seconds per asset and every refit a fraction of a second.
+- The lags run from 1 to 4 by default. The Gaussian and EWMA models give the density forecasts of
+get_berkowitz_test.
+- The model functions forecast_evaluation_model.get_hong_li_test and
+forecast_evaluation_model.get_hong_li_p_value give the constants $$A_{h}$$ and $$V_{0}$$ and the simulated p-values.
+- Related measures: get_berkowitz_test.
 
 **As an example:**
 
@@ -5402,9 +5587,11 @@ Which returns:
 ## get_model_confidence_set
 Calculate the Model Confidence Set (MCS) of Hansen, Lunde and Nason: the volatility forecasting models that cannot be told apart from the best one.
 
-The Diebold-Mariano test compares two forecasts; the MCS compares any number of them. Every model forecasts the next period's variance of each asset from the returns before it, and its loss against the squared return is recorded. Starting from all models, the MCS tests whether they are equally good and, if not, eliminates the worst and tests again, until the remaining models cannot be told apart. The models left over form a set that contains the best model with a probability of at least 1 - alpha; the MCS p-value of a model says at which size it would leave the set.
+The Model Confidence Set (MCS) of Hansen, Lunde and Nason holds the forecasting models that cannot be told apart from the best one. The Diebold-Mariano test compares two forecasts; the MCS compares any number of them. Starting from all models, it tests whether they are equally good, the null hypothesis, and if not eliminates the worst and tests again, until the remaining models cannot be told apart. The models left over form a set that contains the best model with a probability of at least 1 - alpha.
 
-The formula is as follows (with the default max statistic, QLIKE loss and daily returns):
+Here every model forecasts the next period's variance of each asset from the returns before it, and its loss against the squared return is recorded. The squared-error loss and QLIKE rank volatility forecasts correctly with the squared return as a noisy proxy of the true variance (Patton, 2011); QLIKE (written without the terms that do not depend on the forecast) is less sensitive to the largest returns.
+
+The formula for the Model Confidence Set, with the default max statistic, QLIKE loss and daily returns, is as follows:
 
 $$
 \text{Loss}_{i,t} = \frac{\text{Return}_{t}^{2}}{\text{Forecast}_{i,t}} + \ln\left(\text{Forecast}_{i,t}\right)
@@ -5434,15 +5621,15 @@ $$
 \text{P Value} = \frac{\sum_{b=1}^{B} I_{b}}{B}
 $$
 
-The squared loss is ($$\text{Return}_{t}^{2}$$ - Forecast_{i,t})^2 instead. The p-value is over B stationary bootstrap resamples. While the p-value is below alpha, the model with the largest $$t_{i}$$ is eliminated and the test repeated; the MCS P-Value of a model is the largest p-value of the steps up to its elimination (1 for the last model).
+Where Loss_{i,t} is the loss of model i in period t, m the number of models still in the set, var(d_i) the bootstrap variance of $$d_{i}$$ and $$T_{b}$$ the statistic of the b-th of B stationary bootstrap resamples, centred at the full sample. The squared loss is ($$\text{Return}_{t}^{2}$$ - Forecast_{i,t})^2 instead, and the range statistic takes the largest $$\vert t_{ij} \vert$$ of all pairs. While the p-value is below alpha, the model with the largest $$t_{i}$$ is eliminated and the test repeated.
 
-Where m is the number of models still in the set, var(d_i) the bootstrap variance of $$d_{i}$$ and $$T_{b}$$ the statistic of the b-th resample centered at the full sample (see `forecast_evaluation_model.get_model_confidence_set`, also for the range statistic, the largest $$\vert t_{ij} \vert$$ of all pairs). The forecasts of the models are:
+The forecasts of the models are:
 
 - EWMA: the RiskMetrics variance $$\lambda \cdot \sigma_{t - 1}^{2} + (1 - \lambda) \cdot r_{t - 1}^{2}$$ with $$\lambda$$ = `lambda_`
 - Rolling: the sample variance (ddof=1) of the `window` returns before t
 - GARCH, GJR-GARCH and the other models of `Risk.get_garch`: the one-step variance of the GARCH-family model with a constant mean and normal innovations (quasi-maximum likelihood), refitted every `refit_every` returns on the `garch_window` returns before t
 
-Every model is compared on the dates all of them have a forecast. The squared-error loss and QLIKE rank volatility forecasts correctly with the squared return as a noisy proxy of the true variance (Patton 2011); QLIKE (written without the terms that do not depend on the forecast) is less sensitive to the largest returns.
+The MCS P-Value of a model is the largest p-value of the steps up to its elimination (1 for the last model): it says at which size the model would leave the set. Every model is compared on the dates all of them have a forecast.
 
 **Also known as:** MCS, model confidence set, Hansen-Lunde-Nason test, forecast model selection.
 
@@ -5499,6 +5686,10 @@ Confidence Set and its Rank (1 for the last model standing).
 the time at an alpha of 0.1 with four equally good models over 250 periods, against 8% for the max
 statistic), a property of the range statistic with the stationary bootstrap that arch's MCS shares;
 prefer the max statistic for short samples.
+- alpha is 0.1 and B 1,000 by default.
+- The model function forecast_evaluation_model.get_model_confidence_set explains the max and range statistics
+in more depth.
+- Related measures: get_diebold_mariano_test.
 
 **As an example:**
 
@@ -5605,7 +5796,7 @@ $$
 
 The consistent p-value is the one to read: below the significance level, the best ticker beats the benchmark after the search. The test says whether one does, not which ones; the Stepwise Multiple Testing Procedure names them.
 
-The Reality Check of White (2000) was the first test of the best of many strategies that accounts for the search: it compares the largest average excess return with its bootstrapped distribution when every strategy is exactly as good as the benchmark.
+The Reality Check of White (2000) tests the best of many strategies in a way that accounts for the search: it compares the largest average excess return with its bootstrapped distribution when every strategy is exactly as good as the benchmark.
 
 The formula for the Reality Check starts from the excess return $$d_{k , t}$$ of every ticker k over the benchmark in period t and its average over the n periods:
 
@@ -5762,9 +5953,9 @@ Which returns:
 ## get_ols
 Fit an Ordinary Least Squares (OLS) regression: how the dependent ticker moves with the independent tickers, such as a beta against an index, on the returns by default, or a robust (M-estimation) regression that outliers do not dominate.
 
-A linear regression explains one series, the dependent ticker, with a straight line (or plane) through one or more other series, the independent tickers. Each coefficient is the expected change in the dependent ticker for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this is the familiar way to estimate how strongly one asset moves with others, such as a beta against an index. The estimators differ in how much a single observation may pull the line: least squares squares every residual, the robust M-estimators weight an observation down once its residual is large.
+The Ordinary Least Squares (OLS) regression and its robust (M-estimation) counterparts are linear regressions: they explain one series, the dependent ticker, with a straight line (or plane) through one or more other series, the independent tickers. Each coefficient is the expected change in the dependent ticker for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this estimates how strongly one asset moves with others, such as a beta against an index. The estimators differ in how much a single observation may pull the line: least squares squares every residual, the robust M-estimators weight an observation down once its residual is large.
 
-The Ordinary Least Squares (OLS) regression, which goes back to Legendre and Gauss, chooses the coefficients that minimize the sum of squared residuals. Under the classical assumptions (linearity, no perfect multicollinearity, homoskedastic and uncorrelated errors) it is the best linear unbiased estimator (the Gauss-Markov theorem).
+The Ordinary Least Squares (OLS) regression chooses the coefficients that minimize the sum of squared residuals. Under the classical assumptions (linearity, no perfect multicollinearity, homoskedastic and uncorrelated errors) it is the best linear unbiased estimator (the Gauss-Markov theorem).
 
 The formula for the Ordinary Least Squares estimate solves the normal equations, with y the dependent series and X the independent series plus a constant column:
 
@@ -6033,9 +6224,11 @@ Which returns:
 ## get_wls
 Fit a Weighted Least Squares (WLS) regression: OLS of the dependent ticker on the independent tickers that gives noisier periods less weight.
 
-When the error variance differs across observations (heteroskedasticity) with a known or estimable structure, `Var(e_i) = sigma^2 / w_i`, OLS remains unbiased but is no longer the most efficient estimator. WLS restores efficiency by minimising the weighted sum of squared residuals, so noisier observations (low weight) count less than precise ones (high weight).
+Weighted Least Squares (WLS) is a regression that gives every observation its own weight. When the error variance differs across observations (heteroskedasticity) with a known or estimable structure, $$\operatorname{Var} (e_{i}) = \sigma^{2} / w_{i}$$, ordinary least squares remains unbiased but is no longer the most efficient estimator. WLS restores efficiency by minimising the weighted sum of squared residuals, so noisier observations (low weight) count less than precise ones (high weight).
 
-The formula is as follows:
+One use is down-weighting periods of high volatility, so that a few turbulent periods do not dominate the estimated relationship. By default the weights are estimated from the regression itself with the feasible GLS procedure of Wooldridge (2016): the logarithm of the squared OLS residuals is regressed on the independent tickers, and each period's weight is 1 / exp(fitted value), the inverse of its estimated error variance.
+
+The formula for the Weighted Least Squares regression is as follows:
 
 $$
 \hat{\beta} = (X' \cdot W \cdot X)^{-1} \cdot X' \cdot W \cdot y
@@ -6053,9 +6246,9 @@ $$
 t = \frac{\hat{\beta}_{j}}{\text{SE}(\hat{\beta}_{j})}
 $$
 
-with W the diagonal matrix of the `weights` $$w_{t}$$, the same as OLS of $$\sqrt{w_{t}} \cdot y_{t}$$ on $$\sqrt{w_{t}} \cdot x_{t}$$. y is the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant, on the dates where the returns and `weights` all have data. The covariance is the non-robust one; the t-statistics have p-values from a Student-t distribution with n - k degrees of freedom for it and from the standard normal distribution for the robust estimators; HAC is the Newey-West estimator without a small-sample correction.
+Where y is the dependent series, X the independent series plus a constant, W the diagonal matrix of the weights $$w_{t}$$, $$e_{t}$$ the residuals, n the number of observations and k the number of coefficients. This is the same as OLS of $$\sqrt{w_{t}} \cdot y_{t}$$ on $$\sqrt{w_{t}} \cdot x_{t}$$. With the non-robust covariance, the t-statistics have p-values from a Student-t distribution with n - k degrees of freedom.
 
-With equal weights WLS reduces to OLS. A typical use is down-weighting periods of high volatility, so that a few turbulent periods do not dominate the estimated relationship. By default the weights are estimated from the regression itself with the feasible GLS procedure of Wooldridge (2016): the logarithm of the squared OLS residuals is regressed on the independent tickers, and each period's weight is 1 / exp(fitted value), the inverse of its estimated error variance. Use `get_heteroskedasticity_test` to establish whether heteroskedasticity is present before choosing WLS over OLS.
+With equal weights WLS reduces to OLS. A heteroskedasticity test shows whether heteroskedasticity is present before choosing WLS over OLS.
 
 **Also known as:** weighted regression, feasible WLS.
 
@@ -6102,6 +6295,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: A coefficient table (Coefficient, Standard Error, t-Statistic, P-Value),
 indexed by regressor name.
 
+**Notes:**
+
+- y is the dependent ticker's column (Return by default) and X the independent tickers' column plus a
+constant, on the dates where the returns and the weights all have data.
+- The covariance is the non-robust one by default. The robust estimators have p-values from the standard
+normal distribution, and HAC is the Newey-West estimator without a small-sample correction.
+- Related measures: get_heteroskedasticity_test, get_ols, get_gls.
+
 **As an example:**
 
 ```python
@@ -6130,9 +6331,11 @@ Which returns:
 ## get_gls
 Fit a Generalized Least Squares (GLS) regression: least squares of the dependent ticker on the independent tickers that accounts for errors that are correlated over time.
 
-GLS generalises WLS to an arbitrary error covariance matrix `Var(e) = sigma^2 * Omega`. Where WLS only corrects for heteroskedasticity (a diagonal `Omega`), GLS also corrects for correlation between the errors of different observations, such as the autocorrelation that is common in financial time series (a non-diagonal `Omega`).
+Generalized Least Squares (GLS) is a regression that accounts for errors that are correlated with each other. It generalises weighted least squares to an arbitrary error covariance matrix, $$\operatorname{Var} (e) = \sigma^{2} \cdot \text{Omega}$$. Where weighted least squares only corrects for heteroskedasticity (a diagonal Omega), GLS also corrects for correlation between the errors of different observations, such as autocorrelation over time (a non-diagonal Omega). Aitken (1935) showed that under a correctly specified Omega it is the most efficient linear unbiased estimator.
 
-The formula is as follows:
+By default Omega is estimated from the regression itself as an AR(1) error structure, $$e_{t} = \rho \cdot e_{t - 1} + u_{t}$$: $$\rho$$ is the slope of the OLS residuals on their own lag and $$\Omega_{ij} = \rho^{\vert i - j \vert}$$, which makes this the Prais-Winsten estimator. Any other structure can be supplied.
+
+The formula for the Generalized Least Squares regression is as follows:
 
 $$
 \hat{\beta} = \left(X' \cdot \Omega^{-1} \cdot X\right)^{-1} \cdot X' \cdot \Omega^{-1} \cdot y
@@ -6146,9 +6349,9 @@ $$
 \text{where}\;\; \hat{\sigma}^{2} = \frac{e' \cdot \Omega^{-1} \cdot e}{n - k}
 $$
 
-with y the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant (when a constant is added).
+Where y is the dependent series, X the independent series plus a constant (when a constant is added), e the residuals, n the number of observations and k the number of coefficients.
 
-Under a correctly specified `Omega` this is the most efficient linear unbiased estimator. By default `Omega` is estimated from the regression itself as an AR(1) error structure, $$e_{t} = \rho \cdot e_{t - 1} + u_{t}$$: $$\rho$$ is the slope of the OLS residuals on their own lag and $$\Omega_{ij} = \rho^{\vert i - j \vert}$$, which makes this the Prais-Winsten estimator. Any other structure can be supplied as `omega`. `get_durbin_watson_test` helps establish whether the residuals are autocorrelated in the first place.
+A Durbin-Watson test helps establish whether the residuals are autocorrelated in the first place.
 
 **Also known as:** GLS, Prais-Winsten.
 
@@ -6187,6 +6390,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: A coefficient table (Coefficient, Standard Error, t-Statistic, P-Value),
 indexed by regressor name.
+
+**Notes:**
+
+- y is the dependent ticker's column (Return by default) and X the independent tickers' column, plus a
+constant when one is added. A covariance structure other than the AR(1) is passed as omega.
+- Related measures: get_durbin_watson_test, get_wls, get_ols.
 
 **As an example:**
 
@@ -6248,7 +6457,7 @@ $$
 \text{Pseudo R}^{2} = 1 - \frac{\ln\left(L(\hat{\beta})\right)}{\ln\left(L_{0}\right)}
 $$
 
-The coefficients are changes in the log-odds: a one-unit increase in an independent ticker changes the log-odds of a positive return by its coefficient, holding the others fixed, so a positive coefficient means a higher probability of a positive return. A Logit coefficient of 90 on the benchmark means the log-odds of an up period rise by about 0.9 for every 1% the benchmark moves. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The Pseudo $$R^{2}$$ is not on the scale of the $$R^{2}$$ of a linear regression and tends to be much lower for the same fit.
+The coefficients are changes in the log-odds: a one-unit increase in an independent ticker changes the log-odds of a positive return by its coefficient, holding the others fixed, so a positive coefficient means a higher probability of a positive return. A Logit coefficient of 90 on the benchmark means the log-odds of an up period rise by about 0.9 for every 1% the benchmark moves. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The Pseudo $$R^{2}$$ is not on the scale of the $$R^{2}$$ of a linear regression.
 
 The Probit Model, introduced by Bliss (1934), uses the standard normal distribution function as its link: the outcome is 1 when a latent normal variable, linear in the independent tickers, is positive.
 
@@ -6280,7 +6489,7 @@ $$
 \text{Pseudo R}^{2} = 1 - \frac{\ln\left(L(\hat{\beta})\right)}{\ln\left(L_{0}\right)}
 $$
 
-A positive coefficient means a higher probability of a positive return, but its size is a shift of the latent normal variable, not a change in the log-odds. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The Probit and Logit Model give very similar fitted probabilities, and their coefficients differ mainly in scale; the Probit Model is the convention in parts of the econometrics literature and underlies two-step estimators such as the Heckman selection correction.
+A positive coefficient means a higher probability of a positive return, but its size is a shift of the latent normal variable, not a change in the log-odds. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The logistic and the standard normal distribution functions have a similar shape, so the Probit and Logit Model give similar fitted probabilities and their coefficients differ mainly in scale (the logistic distribution has a standard deviation of pi / sqrt(3), about 1.8). The Probit Model underlies two-step estimators such as the selection correction of Heckman (1979).
 
 **Also known as:**
 
@@ -6291,6 +6500,7 @@ A positive coefficient means a higher probability of a positive return, but its 
 
 - paper | Logit Model: Berkson, J. (1944). "Application of the Logistic Function to Bio-Assay." Journal of the American Statistical Association, 39(227), 357-365.
 - paper | Probit Model: Bliss, C.I. (1934). "The Method of Probits." Science, 79(2037), 38-39.
+- paper | Probit Model: Heckman, J.J. (1979). "Sample Selection Bias as a Specification Error." Econometrica, 47(1), 153-161.
 
 **Args:**
 
@@ -6361,9 +6571,11 @@ Which returns:
 ## get_quantile_regression
 Fit a Quantile Regression: how a quantile of the dependent ticker, such as its worst 5% of returns, depends on the independent tickers.
 
-Where OLS estimates how the average (conditional mean) of the dependent ticker depends on the independent tickers, Quantile Regression estimates how a chosen quantile of it does. It minimises an asymmetric ("pinball") loss that is smallest at the conditional `tau`-quantile.
+Quantile Regression (Koenker and Bassett, 1978) estimates how a chosen quantile of the dependent series, such as its worst 5% of returns, depends on the independent series, where ordinary least squares estimates how its average (conditional mean) does. It minimises an asymmetric ("pinball") loss that is smallest at the conditional tau-quantile.
 
-The formula is as follows:
+At the median (a quantile of 0.5) this is the median regression, which is far less sensitive to outliers than OLS. Fitting at several quantiles (for example 0.05, 0.5 and 0.95) shows how the whole distribution of returns responds to the independent tickers, for example whether an asset's sensitivity to the market is larger in sell-offs (low quantiles) than in normal periods, which is directly relevant for downside risk.
+
+The formula for the Quantile Regression is as follows:
 
 $$
 \hat{\beta}_{\tau} = \operatorname*{arg\,min}\left(\sum_{t=1}^{n} \left(\tau \cdot \max\left(u_{t}, 0\right) + (1 - \tau) \cdot \max\left(-u_{t}, 0\right)\right)\right)
@@ -6373,11 +6585,9 @@ $$
 \text{where}\;\; u_{t} = y_{t} - x'_{t} \cdot \beta
 $$
 
-with tau = `tau` (0.5 by default), y the dependent ticker's `column` (Return by default) and X the independent tickers' `column` plus a constant (when a constant is added). The standard errors come from statsmodels' kernel sandwich estimator (Epanechnikov kernel, Hall-Sheather bandwidth), or, with bootstrap replicates, are the standard deviation (ddof=1) of hat(beta_tau) over the B resampled-pairs fits.
+Where tau is the quantile, $$y_{t}$$ the dependent series, $$x_{t}$$ the independent series plus a constant (when a constant is added), beta the coefficients and $$u_{t}$$ the residuals over n observations.
 
-At the median (a quantile of 0.5) this is the median regression, which is far less sensitive to outliers than OLS. Fitting at several quantiles (e.g. 0.05, 0.5 and 0.95) shows how the whole distribution of returns responds to the independent tickers, for example whether an asset's sensitivity to the market is larger in sell-offs (low quantiles) than in normal periods, which is directly relevant for downside risk.
-
-Comparing the coefficients at a low quantile with those at the median, or with the betas from `get_ols`, shows whether the sensitivity to the market rises in sell-offs. The table has no p-values: a coefficient more than about two standard errors from zero is significant at the 5% level.
+Comparing the coefficients at a low quantile with those at the median, or with the OLS betas, shows whether the sensitivity to the market rises in sell-offs. The table has no p-values: a coefficient more than about two standard errors from zero is significant at the 5% level.
 
 **Also known as:** QR.
 
@@ -6417,6 +6627,12 @@ pd.DataFrame: A coefficient table (Coefficient, Standard Error), indexed by regr
 **Notes:**
 
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- tau is 0.5 by default, y is the dependent ticker's column (Return by default) and X the independent tickers'
+column.
+- The standard errors come from statsmodels' kernel sandwich estimator (Epanechnikov kernel, Hall-Sheather
+bandwidth), or, with bootstrap replicates, are the standard deviation (ddof=1) of hat(beta_tau) over the B
+resampled-pairs fits.
+- Related measures: get_ols.
 
 **As an example:**
 
@@ -6448,14 +6664,11 @@ Which returns:
 ## get_fama_macbeth_regression
 Fit a Fama-MacBeth (1973) two-pass cross-sectional regression: the risk premium of every factor ticker, and whether it is priced across the asset tickers.
 
-The asset tickers are the cross-section of test assets and the factor tickers the risk factors whose risk premia are estimated.
+The Fama-MacBeth (1973) regression estimates the risk premium of a factor: how much investors are paid per unit of exposure to it, and whether it is priced across a cross-section of test assets. It runs in two passes. The time-series pass regresses each asset's returns on the factors to estimate its factor loadings (betas). The cross-sectional pass then regresses every period's returns of all assets on those betas, which gives one estimate of each factor's risk premium per period.
 
-The method runs in two passes:
+The risk premium is the average of the per-period estimates, and its standard error comes from how much those estimates vary over time, which accounts for correlation between the assets' residuals without having to model it.
 
-1. Time-series pass (per asset): regress each asset's returns on the factor(s) to estimate its factor loadings (betas).
-2. Cross-sectional pass (per period): regress that period's returns of all assets on those betas, which gives one estimate of each factor's risk premium per period.
-
-The formula is as follows:
+The formula for the Fama-MacBeth regression is as follows:
 
 $$
 R_{i,t} = \alpha_{i} + \beta'_{i} \cdot F_{t} + e_{i,t}
@@ -6477,11 +6690,9 @@ $$
 t = \frac{\hat{\gamma}}{\text{SE}(\hat{\gamma})}
 $$
 
-with R the asset tickers' `column` (Return by default) and F the factor tickers' `column` (the Benchmark by default). The first pass runs for each asset i over the full sample, the second for each period t (gamma_{0,t} only when a constant is added). The risk premium hat(gamma) and its standard error (ddof=1) are taken over the T periods, with p-values from a Student-t distribution with T - 1 degrees of freedom.
+Where $$R_{i , t}$$ is the return of asset i in period t and $$F_{t}$$ the factors. The first pass runs for each asset i over the full sample, the second for each period t (gamma_{0,t} only when a constant is added). The risk premium hat(gamma) and its standard error (ddof=1) are taken over the T periods, with p-values from a Student-t distribution with T - 1 degrees of freedom.
 
-The risk premium is the average of the per-period estimates, and its standard error comes from how much those estimates vary over time. That is the method's key contribution: it accounts for correlation between the assets' residuals without having to model it. A significant positive premium means investors are compensated for exposure to the factor. This uses a single full-sample set of betas (the textbook variant), not the original rolling-window betas.
-
-The first-pass betas are estimates, which makes the second-pass standard errors too small; the Shanken (1992) correction, not applied here, widens them. The returns are not in excess of the risk-free rate, so the intercept is the return of a zero-beta asset, which should be close to the risk-free rate if the factors price the assets.
+A significant positive premium means investors are compensated for exposure to the factor. The returns are not in excess of the risk-free rate, so the intercept is the return of a zero-beta asset, which should be close to the risk-free rate if the factors price the assets. The first-pass betas are estimates, which makes the second-pass standard errors too small; the Shanken (1992) correction, not applied here, widens them.
 
 **Also known as:** two-pass regression, Fama-MacBeth procedure.
 
@@ -6522,8 +6733,11 @@ P-Value), indexed by factor name (plus "Intercept" if present).
 (plus an intercept, when a constant is added) to be identified -- with only a
 couple of Toolkit tickers loaded, either leave out the constant or (better)
 construct the Toolkit with many tickers, since Fama-MacBeth is fundamentally a
-many-asset cross-sectional technique (dozens of assets is typical in practice),
-not a limitation of this method's implementation.
+many-asset cross-sectional technique, not a limitation of this method's implementation.
+- The asset tickers are the cross-section of test assets and the factor tickers the risk factors, with R the
+asset tickers' column (Return by default) and F the factor tickers' column (the Benchmark by default).
+- The first pass uses a single full-sample set of betas (the textbook variant), not the original
+rolling-window betas.
 
 **As an example:**
 
@@ -6554,16 +6768,11 @@ Which returns:
 ## get_fixed_effects
 Fit a Fixed Effects ("within") estimator: how a panel of dependent tickers moves with a regressor within every ticker, after removing what is specific to each ticker or date.
 
-**Also known as:** within estimator, FE, least squares dummy variable (LSDV) estimator.
+The Fixed Effects ("within") estimator fits a regression on a panel: many entities, such as every stock in the Toolkit, observed over time. It removes any purely entity-specific, time-invariant characteristic, such as a stock's typical risk premium, by demeaning every variable by its entity's mean before estimating the coefficients. What remains is how each entity moves with the regressor within its own history. Two-way fixed effects also remove what is specific to each date.
 
-Unlike this module's other regression methods (`get_ols`, `get_wls`, ...), which each compare a handful of individual ticker return series on equal footing, this treats `dependent_tickers` as a genuine panel of entities -- e.g. every stock in the `Toolkit` instance -- observed over time. The regressor `x` is built in exactly one of two ways (provide exactly one of the two arguments below):
+The regressor is either a common factor applied identically to every entity at each date, such as a market benchmark, mirroring a Fama-French-style factor regression, or a regressor per entity: each entity's own value of a different historical data column, such as whether the volume explains the return across the panel.
 
-- `independent_tickers`: a COMMON factor (or factors) applied identically to every entity at each date (e.g. a market benchmark, mirroring a Fama-French-style factor regression).
-- `independent_column`: a PER-ENTITY regressor -- each entity's own value of a *different* historical data column (e.g. does the volume explain the return, across the panel).
-
-Fixed Effects removes any purely entity-specific, time-invariant characteristic (e.g. a stock's typical risk premium) before estimating the regressor's coefficient(s), by demeaning every variable by its entity's mean. See `panel_data_model.get_fixed_effects` for the full formula and references.
-
-The formula is as follows:
+The formula for the Fixed Effects estimator is as follows:
 
 $$
 Y_{i,t} = y_{i,t} - \bar{y}_{i}
@@ -6585,7 +6794,9 @@ $$
 \lambda_{t} = \operatorname{mean}\left(y_{i,t} - x'_{i,t} \cdot \hat{\beta}_{\text{FE}}\right)
 $$
 
-with $$y_{i , t}$$ each dependent ticker's `column` (Return by default) and bar(y_i) and bar(x_i) the means of entity i over its dates (entity effects, the default); time effects also remove each date's mean (two-way fixed effects). The estimate has no separate constant (linearmodels PanelOLS, unadjusted covariance). $$\alpha_{i}$$ is the Entity Effect and $$\lambda_{t}$$ the Time Effect, the mean over the entities of date t.
+Where $$y_{i , t}$$ and $$x_{i , t}$$ are the dependent series and the regressor of entity i on date t, and bar(y_i) and bar(x_i) their means over the dates of entity i (entity effects); time effects also remove each date's mean. The estimate has no separate constant. $$\alpha_{i}$$ is the Entity Effect and $$\lambda_{t}$$ the Time Effect, the mean over the entities of date t.
+
+**Also known as:** within estimator, FE, least squares dummy variable (LSDV) estimator.
 
 **References:**
 
@@ -6640,6 +6851,12 @@ each date, so it cannot be combined with `time_effects=True`.
 **Notes:**
 
 - Requires linearmodels (`pip install financetoolkit[econometrics]`).
+- $$y_{i , t}$$ is each dependent ticker's column (Return by default). The common factor is given with
+independent_tickers and the per-entity regressor with independent_column; exactly one of the two is
+provided. Entity effects are on and time effects off by default.
+- The model is fitted with linearmodels' PanelOLS with the unadjusted covariance. The model function
+panel_data_model.get_fixed_effects explains the formula and its references in more depth.
+- Related measures: get_random_effects, get_hausman_test.
 
 **As an example:**
 
@@ -6672,11 +6889,9 @@ Which returns:
 ## get_random_effects
 Fit a Random Effects estimator: how a panel of dependent tickers moves with a regressor when every ticker's own effect is random and unrelated to it, by Swamy-Arora feasible Generalized Least Squares.
 
-**Also known as:** RE, GLS panel estimator, Swamy-Arora estimator.
+The Random Effects estimator fits a regression on a panel of entities observed over time, treating every entity's own effect as random and unrelated to the regressor. Unlike Fixed Effects, it keeps and estimates a single, population-average intercept rather than one intercept per entity. It is more efficient than Fixed Effects if the entity effects are indeed uncorrelated with the regressors. The Swamy-Arora feasible Generalized Least Squares estimator only partly demeans every variable, by a share $$\theta_{i}$$ that grows with the variance of the entity effects.
 
-See `get_fixed_effects` for how `dependent_tickers`/`independent_tickers`/ `independent_column` are shaped into a panel, and `panel_data_model.get_random_effects` for the full estimator formula, references, and how it compares to Fixed Effects. Unlike Fixed Effects, Random Effects retains and estimates a single, population-average intercept rather than one intercept per entity -- more efficient than Fixed Effects if entity effects are indeed uncorrelated with the regressor(s) (see `get_hausman_test` to check that assumption).
-
-The formula is as follows:
+The formula for the Random Effects estimator is as follows:
 
 $$
 \theta_{i} = 1 - \sqrt{\frac{\sigma_{\epsilon}^{2}}{\sigma_{\epsilon}^{2} + T_{i} \cdot \sigma_{u}^{2}}}
@@ -6698,7 +6913,11 @@ $$
 \hat{\beta}_{\text{RE}} = (X' \cdot X)^{-1} \cdot X' \cdot Y
 $$
 
-with the Swamy-Arora estimates of the idiosyncratic ($$\sigma_{\epsilon}^{2}$$) and entity ($$\sigma_{u}^{2}$$) variance components, bar(y_i) and bar(x_i) the means of entity i over its $$T_{i}$$ dates and $$y_{i , t}$$ each dependent ticker's `column` (Return by default). The constant column becomes $$\text{Constant}_{i}$$ and hat(beta_RE) is the OLS fit on the quasi-demeaned data (linearmodels RandomEffects).
+Where $$\sigma_{\epsilon}^{2}$$ and $$\sigma_{u}^{2}$$ are the Swamy-Arora estimates of the idiosyncratic and the entity variance components, $$y_{i , t}$$ and $$x_{i , t}$$ the dependent series and the regressor of entity i on date t, and bar(y_i) and bar(x_i) their means over its $$T_{i}$$ dates. The constant column becomes $$\text{Constant}_{i}$$, and hat(beta_RE) is the OLS fit on the quasi-demeaned data.
+
+With $$\theta_{i}$$ close to 0 the estimate approaches pooled OLS, with $$\theta_{i}$$ close to 1 the Fixed Effects estimate. The Hausman test checks whether the entity effects are unrelated to the regressors, the assumption Random Effects rests on.
+
+**Also known as:** RE, GLS panel estimator, Swamy-Arora estimator.
 
 **References:**
 
@@ -6751,6 +6970,11 @@ to estimate the model.
 **Notes:**
 
 - Requires linearmodels (`pip install financetoolkit[econometrics]`).
+- $$y_{i , t}$$ is each dependent ticker's column (Return by default), and the panel is shaped from the dependent
+tickers and independent_tickers or independent_column as in get_fixed_effects.
+- The model is fitted with linearmodels' RandomEffects. The model function panel_data_model.get_random_effects
+explains the formula, its references and how it compares to Fixed Effects in more depth.
+- Related measures: get_fixed_effects, get_hausman_test.
 
 **As an example:**
 
@@ -6779,11 +7003,9 @@ Which returns:
 ## get_hausman_test
 Calculate the Hausman specification test: whether the Fixed Effects and Random Effects fits of a panel of dependent tickers differ by more than chance, so that Random Effects is inconsistent.
 
-**Also known as:** Hausman specification test, fixed versus random effects test.
+The Hausman specification test asks whether the Fixed Effects and Random Effects fits of a panel differ by more than chance: the null hypothesis is that the entity effects are uncorrelated with the regressors, so both estimators are consistent and Random Effects is the efficient one, the alternative that they are correlated, so Random Effects is inconsistent while Fixed Effects remains consistent. It decides which of the two estimators to use.
 
-Random Effects is more efficient than Fixed Effects but relies on entity effects being uncorrelated with the regressor(s) -- if that assumption is violated, Random Effects is inconsistent while Fixed Effects remains consistent regardless. See `panel_data_model.get_hausman_test` for the full formula and references, and `get_fixed_effects`/`get_random_effects` for how the two models being compared are estimated (including how `independent_tickers`/`independent_column` shape the panel, and why `independent_column` is generally the more reliable choice here).
-
-The formula is as follows:
+The formula for the Hausman test is as follows:
 
 $$
 H = D' \cdot \left(\operatorname{var}\left(\hat{\beta}_{\text{FE}}\right) - \operatorname{var}\left(\hat{\beta}_{\text{RE}}\right)\right)^{-1} \cdot D
@@ -6801,7 +7023,11 @@ $$
 V_{\text{RE},\text{consistent}} = \frac{\operatorname{var}\left(\hat{\beta}_{\text{RE}}\right) \cdot s_{\text{FE}}^{2}}{s_{\text{RE}}^{2}}
 $$
 
-over the k slope coefficients the two models share (a pseudo-inverse when the difference is singular). With the efficient variance, var(hat(beta_FE)) is replaced by $$V_{\text{FE} , \text{efficient}}$$, and with the consistent variance var(hat(beta_RE)) by $$V_{\text{RE} , \text{consistent}}$$, so both rest on one disturbance variance (Stata's sigmamore and sigmaless). H is chi-squared with k degrees of freedom; Random Effects is rejected when the p-value is below 0.05. A negative H means that the difference of the variances is not positive definite in the sample: the P-Value and the preference are then NaN, and the efficient or consistent variance gives a statistic. hat(beta_FE) comes from `get_fixed_effects` with entity effects only and hat(beta_RE) from `get_random_effects`.
+Where hat(beta_FE) and hat(beta_RE) are the Fixed Effects (with entity effects only) and Random Effects estimates of the k slope coefficients the two models share, var their covariances and $$s_{\text{FE}}^{2}$$ and $$s_{\text{RE}}^{2}$$ their disturbance variances (a pseudo-inverse is used when the difference is singular). With the efficient variance, var(hat(beta_FE)) is replaced by $$V_{\text{FE} , \text{efficient}}$$, and with the consistent variance var(hat(beta_RE)) by $$V_{\text{RE} , \text{consistent}}$$, so both rest on one disturbance variance (Stata's sigmamore and sigmaless). H is chi-squared with k degrees of freedom.
+
+Random Effects is rejected when the p-value is below 0.05. A negative H means that the difference of the variances is not positive definite in the sample: the P-Value and the preference are then NaN, and the efficient or consistent variance gives a statistic.
+
+**Also known as:** Hausman specification test, fixed versus random effects test.
 
 **References:**
 
@@ -6854,6 +7080,10 @@ compare.
 **Notes:**
 
 - Requires linearmodels (`pip install financetoolkit[econometrics]`).
+- hat(beta_FE) comes from get_fixed_effects with entity effects only and hat(beta_RE) from get_random_effects,
+with the panel shaped by independent_tickers or independent_column as there; independent_column is generally
+the more reliable choice for this test.
+- The model function panel_data_model.get_hausman_test explains the formula and its references in more depth.
 
 **As an example:**
 
@@ -6884,9 +7114,9 @@ Which returns:
 ## get_level_significance
 Calculate how unusual the latest value of every series is: its percentile in the series' own history and the last dates the series was at least as high ("the highest since") and at least as low ("the lowest since"), next to its change since the first observation and the highest and lowest values of the range with their dates and the change from them.
 
-Where `get_move_significance` measures how unusual a move is, this measures how unusual a level is, which is the question for rates and macroeconomic series: a 10-year yield of 5.13% is "the highest since May 2002" when no month since then was as high, and an unemployment rate can be the lowest in decades without any single large move. Through the Toolkit it measures the prices of the tickers ("the highest close since"); with `Econometrics(data=...)` any series, such as the interest rates, inflation or unemployment of `Economics` and the yield curves of `FixedIncome`.
+The significance of a level is how unusual the latest value of a series is against its own history: its percentile among the earlier values, the last date the series was at least as high ("the highest since") or at least as low ("the lowest since"), and how far it has come from the start, the peak and the trough of the range. It suits rates and macroeconomic series, where the level can matter more than any single move: a 10-year yield of 5.13% is "the highest since May 2002" when no month since then was as high, and an unemployment rate can be the lowest in decades without any single large move.
 
-The formula is as follows:
+The formula for the level significance is as follows:
 
 $$
 \text{Percentile} = \frac{N_{\text{below}} + 0.5 \cdot N_{\text{equal}}}{N}
@@ -6924,7 +7154,7 @@ $$
 \text{where}\;\; \text{Peak}_{t} = \max\left(x(s)\right)
 $$
 
-with N the number of earlier observations $$s < T$$, N_below, N_equal and N_above those below, equal to and above x(T) (Rank is 1 for the highest of the history), Years the years between the first and the latest date, Peak(t) the highest value up to $$t (s \leq t)$$ and the Largest Drawdown the lowest over every t. The dates and counts are defined as follows:
+Where x(T) is the latest value of a series, x(0) its first observation and s runs over its earlier observations. N is the number of earlier observations $$s < T$$, and $$N_{\text{below}}$$, $$N_{\text{equal}}$$ and $$N_{\text{above}}$$ are those below, equal to and above x(T), so Rank is 1 for the highest of the history. Years are the years between the first and the latest date, Peak(t) is the highest value up to $$t (s \leq t)$$ and the Largest Drawdown is the lowest over every t. The dates and counts are defined as follows:
 
 $$
 \text{Highest Since:}\;\; \text{the last date}\; s < T \;\text{with} \;x(s) \geq x(T)
@@ -6956,7 +7186,9 @@ $$
 \text{Observations At Or Below Level:}\;\; \text{the number of}\; s \leq T \;\text{with} \;x(s) \leq \text{level}
 $$
 
-Where x(T) is the latest value of a series, x(0) its first observation and s runs over its earlier observations. An earlier value equal to the latest one counts as half (the percentile rank), so a policy rate that has not changed for years sits in the middle of its own ties. Highest Since is NaN when no earlier value was as high, which makes the latest value the highest of the history; Lowest Since likewise. The Change Since Start is the change between the first and the latest observation in the range, so the start and end date choose the two dates to compare (housing starts from January 2021 to their latest month, in monthly data); it is relative to the absolute first value, so a rise from a negative value is positive, and NaN when the first value is zero. The Highest and Lowest are the peak and trough of the range, the latest value included, with the first dates they were reached, so the start date works as the anchor of an event window: the rise from the start to the peak, the date of the peak and the fall from it to the latest value. The changes from them are relative to their absolute values, and NaN when they are zero. When the Econometrics data takes differences as its changes, every change, the Largest Drawdown included, is a difference in the unit of the series instead (percentage points for a rate: a 10-year yield from 5.29% to 4.94% is -0.0035), and the Multiple Since Start and Annualised Change are NaN. A value within 1e-9 times max(1, &#124;y&#124;) of a value y it is compared with (the level, the latest value or the peak to recover) counts as equal to it, so an inflation rate that reaches the model as 3.7 / 100 = 0.037000000000000005 is at the level 0.037 and not above it.
+An earlier value equal to the latest one counts as half (the percentile rank), so a policy rate that has not changed for years sits in the middle of its own ties. Highest Since is NaN when no earlier value was as high, which makes the latest value the highest of the history; Lowest Since likewise.
+
+The Change Since Start is the change between the first and the latest observation in the range, so the start and end date choose the two dates to compare (housing starts from January 2021 to their latest month, in monthly data). The Highest and Lowest are the peak and trough of the range, the latest value included, with the first dates they were reached, so the start date works as the anchor of an event window: the rise from the start to the peak, the date of the peak and the fall from it to the latest value.
 
 **Also known as:** highest since, lowest since, record high, multi-year high, level percentile, historical percentile, how unusual is the latest value, change since, change between two dates, cumulative change, event window, peak, trough, drawdown from the peak, change from the high, change from the low, multiple, compound annual growth rate (CAGR), annualised change, peak to trough, time to recover the peak, change in percentage points, how often at or below a level, the last time above a level.
 
@@ -7031,6 +7263,18 @@ far enough back, and read the Start Date column to see where each history begins
 - Each series uses its own history, so a series that starts later has a shorter one.
 - The latest value is the last observation up to the end date, which can be older than the
 end date for a series published with a lag; Latest Date says which it is.
+- Through the Toolkit it measures the prices of the tickers ("the highest close since"); with
+Econometrics(data=...) any series, such as the interest rates, inflation or unemployment of Economics and
+the yield curves of FixedIncome.
+- The changes are relative to the absolute first value, peak or trough, so a rise from a negative value is
+positive, and they are NaN when that value is zero. When the Econometrics data takes differences as its
+changes, every change, the Largest Drawdown included, is a difference in the unit of the series instead
+(percentage points for a rate: a 10-year yield from 5.29% to 4.94% is -0.0035), and the Multiple Since Start
+and Annualised Change are NaN.
+- A value within 1e-9 times max(1, &#124;y&#124;) of a value y it is compared with (the level, the latest value or the
+peak to recover) counts as equal to it, so an inflation rate that reaches the model as 3.7 / 100 =
+0.037000000000000005 is at the level 0.037 and not above it.
+- Related measures: get_move_significance, get_window_change_by_year, get_streaks.
 
 **As an example:**
 
@@ -7087,9 +7331,9 @@ Which returns:
 ## get_move_significance
 Calculate how unusual each move of every series is: the change in units of its trailing volatility and of its trailing Value at Risk, its percentile among the earlier moves and the date of the last move at least as large in the same direction ("the largest one-day rise since").
 
-A return only says how far a price moved, not whether that is a lot for the asset: a 3% day is ordinary for a volatile growth stock and exceptional for a utility or an index. Dividing the change by the volatility of the changes before it (the "sigma" of a move) makes moves comparable across series and calm or turbulent markets, the percentile says how many earlier moves were smaller, and "largest since" gives the familiar headline ("the biggest one-day fall since March 2020"). Through the Toolkit the changes are the returns of its tickers (total returns from Adj Close, compounded within each period for a period other than daily), and of the benchmark when it is included, so the Toolkit's Econometrics gives the significance of every return. With `Econometrics(data=...)` it measures any series, and when the data takes differences as its changes a yield, rate or spread moves in points, so a rise of the 2-year Treasury yield from 4.56% to 4.73% is a move of 0.0017, measured against the earlier daily moves of the same yield. Where `get_level_significance` asks how unusual a level is, this asks how unusual a change is.
+The significance of a move is how unusual a change of a series is for that series. A return only says how far a price moved, not whether that is a lot for the asset: a 3% day can be ordinary for a volatile stock and exceptional for a calm one. Dividing the change by the volatility of the changes before it (the "sigma" of a move) makes moves comparable across series and across calm or turbulent markets, and dividing it by the trailing Value at Risk does the same against the size of a bad move. The percentile says how many earlier moves were smaller, and "largest since" gives the familiar headline ("the biggest one-day fall since March 2020"). Where the significance of a level asks how unusual a level is, this asks how unusual a change is.
 
-The formula is as follows:
+The formula for the move significance is as follows:
 
 $$
 \text{Volatility Multiple}_{t} = \frac{\text{Change}_{t}}{\sigma_{t}}
@@ -7103,9 +7347,9 @@ $$
 \text{Percentile}_{t} = \frac{N_{\text{smaller},t} + 0.5 \cdot N_{\text{equal},t}}{N_{t}}
 $$
 
-with sigma(t) the standard deviation and VaR(t) the `alpha` quantile of the `window` changes Change(t - `window`), ..., Change(t - 1). N(t) is the number of earlier changes $$s < t$$, and N_smaller(t) and N_equal(t) those with an absolute change below and equal to abs(Change(t)). Largest Since(t) is the last $$s < t$$ with Change(s) <= Change(t) when Change(t) < 0, and with Change(s) >= Change(t) when Change(t) > 0.
+Where Change(t) is the change of the series in period t, sigma(t) the sample standard deviation (n - 1 degrees of freedom) and VaR(t) the historic Value at Risk, the alpha quantile interpolated linearly, both of the w changes Change(t - w), ..., Change(t - 1). N(t) is the number of earlier changes $$s < t$$, and $$N_{\text{smaller}} (t)$$ and $$N_{\text{equal}} (t)$$ are those with an absolute change below and equal to abs(Change(t)). Largest Since(t) is the last $$s < t$$ with Change(s) <= Change(t) when Change(t) < 0, and with Change(s) >= Change(t) when Change(t) > 0.
 
-The Change is the series' change as the Econometrics data defines it: a percentage change by default, or the difference or the series itself. The volatility $$\sigma$$ is the sample standard deviation (n - 1 degrees of freedom) and the quantile is the historic Value at Risk, interpolated linearly. Each measure only uses the changes before the period itself (no look-ahead), and Largest Since compares falls with falls and rises with rises, as a headline does. An earlier change of the same size counts as half in the percentile (the mid-rank, as in `get_level_significance`), so a rate that is unchanged on most days puts an unchanged day in the middle of its ties. The VaR Multiple is NaN when the trailing alpha quantile is zero or positive, as there is no loss to scale the change by.
+Each measure only uses the changes before the period itself (no look-ahead), and Largest Since compares falls with falls and rises with rises, as a headline does. An earlier change of the same size counts as half in the percentile (the mid-rank), so a rate that is unchanged on most days puts an unchanged day in the middle of its ties. The VaR Multiple is NaN when the trailing alpha quantile is zero or positive, as there is no loss to scale the change by.
 
 **Also known as:** sigma move, largest move since, biggest daily rise since, standardized change, yield move significance.
 
@@ -7149,6 +7393,14 @@ Since is NaN when no earlier move was as large, which makes the move the largest
 the start. Choose an early start date for a long history.
 - Each series uses its own history and only the dates it has a value for, so a market
 holiday is not a move of zero.
+- The Change is the series' change as the Econometrics data defines it: a percentage change by default, or the
+difference or the series itself. Through the Toolkit the changes are the returns of its tickers (total
+returns from Adj Close, compounded within each period for a period other than daily), and of the benchmark
+when it is included. With Econometrics(data=...) it measures any series, and when the data takes differences
+as its changes a yield, rate or spread moves in points, so a rise of the 2-year Treasury yield from 4.56% to
+4.73% is a move of 0.0017, measured against the earlier daily moves of the same yield.
+- w is the window and alpha the quantile of the Value at Risk.
+- Related measures: get_level_significance.
 
 **As an example:**
 
@@ -7176,17 +7428,17 @@ Which returns:
 ## get_window_change_by_year
 Calculate the change of every series over the same months of every year, such as February to October, with the rank of every year's change and the last earlier year with a change at least as large ("the largest since").
 
-Where `get_level_significance` measures one window, from the start date to the latest value, this compares the same window across years: "US consumer prices rose 3.3% from February to October, the most since 2022" is the Change, Rank and Largest Since of the latest year. Through the Toolkit it measures the prices of the tickers (a seasonal pattern, such as the return from May to October); with `Econometrics(data=...)` any series, such as the consumer price indices of `Economics`.
+The change over the same window of every year, such as from February to October, compares one stretch of the calendar across years. It answers a headline such as "US consumer prices rose 3.3% from February to October, the most since 2022", which is the Change, Rank and Largest Since of the latest year. Where the significance of a level measures one window, from the start date to the latest value, this compares the same window across years, which also shows a seasonal pattern, such as the return from May to October.
 
-The formula is as follows:
+The formula for the window change is as follows:
 
 $$
 \text{Change}(y) = \frac{x(\texttt{to\_month}, y) - x(\texttt{from\_month}, y)}{\left\lvert x(\texttt{from\_month}, y)\right\rvert}
 $$
 
-Rank (y) is the position of Change(y) among the changes of every year, 1 for the largest, and Largest Since (y) the last year $$s < y$$ with Change(s) >= Change(y).
+Where x(m, y) is the value of month m in year y, the last value of the month for a daily series. Rank (y) is the position of Change(y) among the changes of every year, 1 for the largest, and Largest Since (y) the last year $$s < y$$ with Change(s) >= Change(y), empty (<NA>) when no earlier year had a change as large.
 
-Where x(m, y) is the value of month m in year y, the last value of the month for a daily series. A window that ends in an earlier month than it starts (November to February) runs into the next year and is labelled by the year it ends; the same month for both gives the change over twelve months. A year without the value of either month has no change, so the current year is empty until its last month is published. Largest Since is empty (<NA>) when no earlier year had a change as large. When the Econometrics data takes differences as its changes, the Change is x(to_month, y) - x(from_month, y), in percentage points for a rate.
+A window that ends in an earlier month than it starts (November to February) runs into the next year and is labelled by the year it ends; the same month for both gives the change over twelve months. A year without the value of either month has no change, so the current year is empty until its last month is published.
 
 **Also known as:** same period each year, seasonal change, year-to-date comparison, change from February to October, largest since, fastest since, seasonality.
 
@@ -7225,6 +7477,11 @@ Largest Since are whole numbers, <NA> when there is none.
 as a year before the start date is not compared.
 - The change uses the levels, so the series should be an index or a price, not a
 rate: the change in an inflation rate is a relative change of a rate.
+- Through the Toolkit it measures the prices of the tickers; with Econometrics(data=...) any series, such as
+the consumer price indices of Economics.
+- When the Econometrics data takes differences as its changes, the Change is x(to_month, y) - x(from_month,
+y), in percentage points for a rate.
+- Related measures: get_level_significance.
 
 **As an example:**
 
@@ -7260,11 +7517,11 @@ Which returns:
 ## get_streaks
 Calculate the streak every series is on: whether its latest value is positive, negative or zero, since when it has been without a break and how long that is, the run before it, and the longest earlier run of the same sign, or with runs every run of the history.
 
-Where `get_level_significance` measures how unusual the latest level is, this measures how long a series has been on one side of zero, which is the question for inflation, growth and spreads: producer prices that fell year over year for 41 months in a row, a spread between two series that turned positive after three years, or a yield curve that has been inverted since a given month. On the returns it measures the changes instead: a price that rose for eight days in a row, or, when the Econometrics data takes differences as its changes, an unemployment rate that rose for six months in a row. Through the Toolkit it measures the prices of the tickers; with `Econometrics(data=...)` any series, such as the inflation rates of `Economics` or the yield curves of `FixedIncome`.
+A streak is how long a series has been on one side of zero, or of a level, without a break. It is the question for inflation, growth and spreads: producer prices that fell year over year for 41 months in a row, a spread between two series that turned positive after three years, or a yield curve that has been inverted since a given month. On the changes of a series it counts rises and falls instead: a price that rose for eight days in a row, or an unemployment rate that rose for six months in a row.
 
-A run is a stretch of consecutive observations with the same sign (positive, negative or zero, or above, below or at a level), counted in observations: months for a monthly series. The current run is the one the latest observation belongs to, the previous run the one just before it and the longest earlier run the longest run of the current sign before the current one (the most recent of them when several are as long). With runs the answer lists every run instead, the most recent last, with the furthest value each reached from the level: every stretch of euro area inflation above 3.7% since 1997, and how high it went.
+A run is a stretch of consecutive observations with the same sign (positive, negative or zero, or above, below or at a level), counted in observations: months for a monthly series. The current run is the one the latest observation belongs to, the previous run the one just before it and the longest earlier run the longest run of the current sign before the current one (the most recent of them when several are as long). The full list of runs gives every run of the history, the most recent last, with the furthest value each reached from the level: every stretch of euro area inflation above 3.7% since 1997, and how high it went.
 
-The formula is as follows:
+The formula for the streaks is as follows:
 
 $$
 \text{Sign}_{t} = 1 \quad \text{if } x_{t} - \text{Level} > \text{Tolerance}
@@ -7286,9 +7543,9 @@ $$
 \text{Run Length} = \text{End} - \text{Start} + 1
 $$
 
-with Level the `level`, 0 without one. A run is a maximal stretch of consecutive t with the same Sign(t) and its length is in observations. The Longest Earlier Run is the longest run with the sign of T that ended before the current one started. The Peak is the highest x(t) over a positive or above-level run, the lowest over a negative or below-level run and the level (0 without one) for a run at it; the Peak Date is the first date of the run the Peak was reached.
+Where x(t) is the value of a series at date t, T its latest date and Level the level, 0 without one. A run is a maximal stretch of consecutive t with the same Sign(t), and its length is in observations. The Longest Earlier Run is the longest run with the sign of T that ended before the current one started. The Peak is the highest x(t) over a positive or above-level run, the lowest over a negative or below-level run and the level (0 without one) for a run at it; the Peak Date is the first date of the run the Peak was reached.
 
-Where x(t) is the value of a series at date t and T its latest date. The tolerance makes a value within a rounding error of the level equal to it, so an inflation rate that reaches the model as 3.7 / 100 = 0.037000000000000005 is "At Level" for the level 0.037 and not above it.
+The tolerance makes a value within a rounding error of the level equal to it, so an inflation rate that reaches the model as 3.7 / 100 = 0.037000000000000005 is "At Level" for the level 0.037 and not above it.
 
 **Also known as:** streak, run length, consecutive months, months in a row, how long has it been negative, first positive since, every run above a level, spells, episodes above a threshold, how high did it get.
 
@@ -7349,6 +7606,12 @@ or Previous Run Start then equals.
 - A value at zero or at the level is a run of its own, so it ends a run above or below.
 - Each series uses its own history, and the latest value is the last observation up to
 the end date, which Latest Date shows.
+- Through the Toolkit it measures the prices of the tickers, and on the returns their rises and falls; with
+Econometrics(data=...) any series, such as the inflation rates of Economics or the yield curves of
+FixedIncome. When the Econometrics data takes differences as its changes, the runs of the changes are rises
+and falls in the unit of the series.
+- With runs=True the answer lists every run of the history instead of the current streak.
+- Related measures: get_level_significance.
 
 **As an example:**
 
@@ -7383,9 +7646,9 @@ Which returns:
 ## get_unit_root_test
 Calculate a unit root test per asset: whether the prices wander like a random walk or are stationary and revert to their mean.
 
-A unit root test asks whether a series wanders like a random walk, where every shock moves its level for good, or is stationary and returns to its mean or trend after a shock. The tests share the same null hypothesis, a unit root (a random walk, not mean-reverting), against the alternative that the series is stationary. Testing for it is a standard first step before modelling a price, spread or rate with mean-reverting methods, which assume stationarity, and before regressing one trending series on another, where a unit root in both makes the regression spurious. The tests differ in how they handle autocorrelated errors, structural breaks and the constant and trend, and in their power against a series that reverts only slowly. Not rejecting the unit root does not prove it: on a short sample a slowly reverting series and a random walk are hard to tell apart. The KPSS test swaps the null and the alternative and is the usual complement.
+A unit root test asks whether a series wanders like a random walk, where every shock moves its level for good, or is stationary and returns to its mean or trend after a shock. The tests share the same null hypothesis, a unit root (a random walk, not mean-reverting), against the alternative that the series is stationary. Testing for it matters before modelling a price, spread or rate with mean-reverting methods, which assume stationarity, and before regressing one trending series on another, where a unit root in both makes the regression spurious. The tests differ in how they handle autocorrelated errors, structural breaks and the constant and trend, and in their power against a series that reverts only slowly. Not rejecting the unit root does not prove it: on a short sample a slowly reverting series and a random walk are hard to tell apart. The KPSS test swaps the null and the alternative and so complements them.
 
-The Augmented Dickey-Fuller Test (ADF) is the standard unit root test. Dickey and Fuller (1979) derived the distribution of the t-statistic of the lagged level in a regression of the change of a series on its level, which under a unit root is not the Student-t distribution but lies further to the left. Said and Dickey (1984) augmented that regression with lagged changes, so that the test stays valid when the errors are autocorrelated, as they are for most economic series.
+The Augmented Dickey-Fuller Test (ADF) builds on Dickey and Fuller (1979), who derived the distribution of the t-statistic of the lagged level in a regression of the change of a series on its level, which under a unit root is not the Student-t distribution but lies further to the left. Said and Dickey (1984) augmented that regression with lagged changes, so that the test stays valid when the errors are autocorrelated.
 
 The formula for the Augmented Dickey-Fuller Test starts from a regression, fitted by OLS, of the change of the series on its lagged level, a constant and p lagged changes:
 
@@ -7623,7 +7886,7 @@ $$
 \text{MAIC}(k) = \ln\left(\hat{\sigma}_{k}^{2}\right) + \frac{2 \cdot (\tau(k) + k)}{T - k_{\text{max}}}
 $$
 
-Where $$y_{t}$$ is the level of the series, T the number of observations, $$z_{t}$$ the deterministic terms (1, or 1 and t with a trend) and $$Z_{\alpha}$$ and $$Y_{\alpha}$$ their quasi-differences and those of the series, $$b_{j}$$ the coefficients and hat(sigma_k)^2 the residual variance of the autoregression with k lags. All four statistics reject the unit root when they lie below the asymptotic critical values of Ng and Perron (2001), Table 1, and only critical values are published, so there are no p-values. The four usually agree; $$\text{MZ}_{t}$$ is the counterpart of the ADF statistic.
+Where $$y_{t}$$ is the level of the series, T the number of observations, $$z_{t}$$ the deterministic terms (1, or 1 and t with a trend) and $$Z_{\alpha}$$ and $$Y_{\alpha}$$ their quasi-differences and those of the series, $$b_{j}$$ the coefficients and hat(sigma_k)^2 the residual variance of the autoregression with k lags. All four statistics reject the unit root when they lie below the asymptotic critical values of Ng and Perron (2001), Table 1, and only critical values are published, so there are no p-values. $$\text{MZ}_{t}$$ is the counterpart of the ADF statistic.
 
 **Also known as:**
 
@@ -7640,6 +7903,7 @@ Where $$y_{t}$$ is the level of the series, T the number of observations, $$z_{t
 - paper | Augmented Dickey-Fuller Test: Said, S.E. and Dickey, D.A. (1984). "Testing for Unit Roots in Autoregressive-Moving Average Models of Unknown Order." Biometrika, 71(3), 599-607.
 - paper | Augmented Dickey-Fuller Test, Phillips-Perron Test, DF-GLS Test: MacKinnon, J.G. (1994). "Approximate Asymptotic Distribution Functions for Unit-Root and Cointegration Tests." Journal of Business & Economic Statistics, 12(2), 167-176.
 - paper | Augmented Dickey-Fuller Test, Phillips-Perron Test: Schwert, G.W. (1989). "Tests for Unit Roots: A Monte Carlo Investigation." Journal of Business & Economic Statistics, 7(2), 147-159.
+- paper | Phillips-Perron Test: MacKinnon, J.G. (2010). "Critical Values for Cointegration Tests." Queen's Economics Department Working Paper No. 1227.
 - paper | Phillips-Perron Test: Phillips, P.C.B., & Perron, P. (1988). "Testing for a Unit Root in Time Series Regression." Biometrika, 75(2), 335-346.
 - paper | Phillips-Perron Test: Newey, W.K. and West, K.D. (1987). "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix." Econometrica, 55(3), 703-708.
 - paper | Zivot-Andrews Test: Zivot, E., & Andrews, D.W.K. (1992). "Further Evidence on the Great Crash, the Oil-Price Shock, and the Unit-Root Hypothesis." Journal of Business & Economic Statistics, 10(3), 251-270.
@@ -7705,9 +7969,6 @@ asset with fewer than 10 observations has NaN values.
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period` and runs the
-chosen test for each asset in the Toolkit instance, on the level of `column` (Adj Close by
-default).
 - `regression` sets the deterministic terms: a constant by default, a constant and trend with
 "ct", and none with "n" (the Augmented Dickey-Fuller Test only). For the Zivot-Andrews Test it
 sets the break instead: the level ("c"), the trend ("t") or both ("ct").
@@ -7760,9 +8021,11 @@ Which returns:
 ## get_kpss_test
 Calculate the Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test per asset: whether the prices are stationary, around a constant or a trend, rather than having a unit root.
 
-KPSS is the natural complement to the Augmented Dickey-Fuller test (`get_unit_root_test`): where the ADF null hypothesis is that the series HAS a unit root, the KPSS null hypothesis is that the series IS stationary, with a unit root as the alternative. Running both together is standard practice to triangulate a confident conclusion -- ADF rejecting a unit root and KPSS failing to reject stationarity together give a confident stationarity conclusion, while the two tests disagreeing flags an ambiguous case.
+The Kwiatkowski-Phillips-Schmidt-Shin (KPSS) test asks whether a series is stationary, around a constant or a trend: the null hypothesis is that it is, the alternative that it has a unit root. It reverses the hypotheses of the Augmented Dickey-Fuller test, whose null hypothesis is the unit root, and Kwiatkowski et al. (1992) propose using the two together: the ADF test rejecting a unit root and the KPSS test failing to reject stationarity together point to stationarity, while the two tests disagreeing flags an ambiguous case.
 
-The formula is as follows:
+The test regresses the series on a constant, or a constant and a trend, and asks whether the cumulative sums of the residuals wander further than a stationary series allows.
+
+The formula for the KPSS test is as follows:
 
 $$
 Y_{t} = \alpha + e_{t}
@@ -7784,15 +8047,16 @@ $$
 \lambda^{2} = \frac{\sum_{t=1}^{n} \hat{e}_{t}^{2}}{n} + \left(\frac{2}{n}\right) \cdot \sum_{s=1}^{l} \left(1 - \frac{s}{l + 1}\right) \cdot \sum_{t=s + 1}^{n} \hat{e}_{t} \cdot \hat{e}_{t-s}
 $$
 
-with $$Y_{t}$$ the `column` level (Adj Close by default), fitted by OLS with a constant (the default, the first line) or with a constant and a trend (the second line). l = `lags` or, by default, the Hobijn, Franses and Ooms (2004) automatic bandwidth. The p-value is interpolated from the KPSS (1992) critical value table, so it is bounded between 0.01 and 0.10.
+Where $$Y_{t}$$ is the level of the series, fitted by OLS with a constant (the default, the first line) or with a constant and a trend (the second line), hat(e_t) are the residuals, $$S_{t}$$ their cumulative sum over n observations and $$\lambda^{2}$$ the long-run variance with l lags.
+
+A large statistic rejects stationarity. The p-value is interpolated from the KPSS (1992) critical value table, so it is bounded between 0.01 and 0.10.
 
 **Also known as:** KPSS test, stationarity test.
-
-The test runs statsmodels' kpss.
 
 **References:**
 
 - paper | Kwiatkowski, D., Phillips, P.C.B., Schmidt, P., & Shin, Y. (1992). "Testing the Null Hypothesis of Stationarity against the Alternative of a Unit Root." Journal of Econometrics, 54(1-3), 159-178.
+- paper | Hobijn, B., Franses, P.H. and Ooms, M. (2004). "Generalizations of the KPSS-test for Stationarity." Statistica Neerlandica, 58(4), 483-502.
 
 **Args:**
 
@@ -7821,9 +8085,11 @@ per asset. An asset with fewer than 10 observations has NaN values.
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period` and runs the
-KPSS test for each asset in the Toolkit instance.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- $$Y_{t}$$ is the column level (Adj Close by default). l is the number of lags given or, by default, the Hobijn,
+Franses and Ooms (2004) automatic bandwidth.
+- The test runs statsmodels' kpss.
+- Related measures: get_unit_root_test.
 
 **As an example:**
 
@@ -7859,9 +8125,9 @@ Which returns:
 ## get_engle_granger_cointegration
 Calculate the Engle-Granger test for every ordered pair of tickers: whether the two prices are cointegrated, held together by a long-run equilibrium so that the spread reverts.
 
-Two individually non-stationary series, such as two stock prices that each follow a random walk, are cointegrated if some linear combination of them is stationary: they share a long-run equilibrium even though each wanders on its own in the short run. This is the statistical foundation of pairs trading. If two assets are cointegrated, the spread between them reverts to its equilibrium level, so the spread itself can be traded, with the slope of the regression of one price on the other as the hedge ratio. A residual-based test of cointegration asks whether the residual of that regression, the spread, has a unit root (no cointegration, the null hypothesis) or is stationary (cointegration, the alternative). The result depends on which ticker is the dependent one, so the two orderings of a pair can disagree; the Johansen test treats the pair without that choice. Cointegration found in one window often breaks down in the next, so a relation is usually tested again on a later sample before it is relied on.
+The Engle-Granger Test (EG) is the two-step test of Engle and Granger (1987) for cointegration. Two individually non-stationary series, such as two stock prices that each follow a random walk, are cointegrated if some linear combination of them is stationary: they share a long-run equilibrium even though each wanders on its own in the short run. If two assets are cointegrated, the spread between them reverts to its equilibrium level, so the spread itself can be traded, with the slope of the regression of one price on the other as the hedge ratio. A residual-based test of cointegration asks whether the residual of that regression, the spread, has a unit root (no cointegration, the null hypothesis) or is stationary (cointegration, the alternative). The result depends on which ticker is the dependent one, so the two orderings of a pair can disagree; the Johansen test treats the pair without that choice. Cointegration found in one window can break down in the next; testing again on a later sample shows whether the relation holds.
 
-The Engle-Granger Test (EG) is the two-step test of Engle and Granger (1987): estimate the long-run relation by OLS, then run an Augmented Dickey-Fuller test on its residuals. It is the simplest and most widely used test of cointegration between two series. Because the residuals come from a fitted regression, which makes them look as stationary as possible, the statistic needs its own, more negative, critical values instead of those of the ordinary unit root test.
+The first step estimates the long-run relation by OLS, the second runs an Augmented Dickey-Fuller test on its residuals. Because the residuals come from a fitted regression, which makes them look as stationary as possible, the statistic needs its own, more negative, critical values instead of those of the ordinary unit root test.
 
 The formula for the Engle-Granger Test starts with the OLS regression of the dependent price on the independent one, whose residual $$u_{t}$$ is the spread:
 
@@ -7979,6 +8245,8 @@ Where $$A_{t}$$ and $$B_{t}$$ are the two prices, $$\mu_{1}$$ the level before t
 
 - paper | Engle-Granger Test: Engle, R.F. and Granger, C.W.J. (1987). "Co-integration and Error Correction: Representation, Estimation, and Testing." Econometrica, 55(2), 251-276.
 - paper | Engle-Granger Test, Phillips-Ouliaris Test: MacKinnon, J.G. (1994). "Approximate Asymptotic Distribution Functions for Unit-Root and Cointegration Tests." Journal of Business & Economic Statistics, 12(2), 167-176.
+- paper | Engle-Granger Test, Phillips-Ouliaris Test: MacKinnon, J.G. (2010). "Critical Values for Cointegration Tests." Queen's Economics Department Working Paper No. 1227.
+- paper | Engle-Granger Test: Schwert, G.W. (1989). "Tests for Unit Roots: A Monte Carlo Investigation." Journal of Business & Economic Statistics, 7(2), 147-159.
 - paper | Phillips-Ouliaris Test: Phillips, P.C.B. and Ouliaris, S. (1990). "Asymptotic Properties of Residual Based Tests for Cointegration." Econometrica, 58(1), 165-193.
 - paper | Gregory-Hansen Test: Gregory, A.W. and Hansen, B.E. (1996). "Residual-Based Tests for Cointegration in Models with Regime Shifts." Journal of Econometrics, 70(1), 99-126.
 - library | Referenced against statsmodels' [coint](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.coint.html){:target="_blank"} (Engle-Granger Test)
@@ -8026,9 +8294,6 @@ published).
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period` for every
-ticker in the Toolkit instance and runs the chosen test on every ordered pair, on the level
-of `column` (Adj Close by default).
 - The ADF lag search on the residuals runs up to `max_lag`, by default the Schwert (1989) rule
 capped at (n - 5) // 3; `lags` sets the truncation lag of the Phillips-Ouliaris long-run
 variances and of Zt* and Z alpha* of the Gregory-Hansen Test.
@@ -8071,9 +8336,9 @@ Which returns:
 ## get_johansen_cointegration
 Calculate the Johansen test across every ticker: how many long-run equilibrium relationships (cointegrating relations) hold the prices together.
 
-The Engle-Granger test only handles two assets and imposes an arbitrary normalization (which asset is "dependent"). Johansen's test generalizes this to `N >= 2` assets at once by testing the rank of the long-run coefficient matrix in a Vector Error Correction Model (VECM) fit to all assets jointly. The estimated rank equals the number of independent cointegrating (long-run equilibrium) relationships among the assets: rank 0 means none of them are cointegrated, rank `N` means the whole system is already stationary in levels, and a rank in between means that many independent stationary combinations exist among the `N` individually non-stationary price series.
+The Johansen test finds how many long-run equilibrium relationships, cointegrating relations, hold a group of prices together. The Engle-Granger test only handles two assets and imposes an arbitrary normalization (which asset is "dependent"). Johansen's test generalizes this to $$N \geq 2$$ assets at once by testing the rank of the long-run coefficient matrix in a Vector Error Correction Model (VECM) fitted to all assets jointly. The null hypothesis of each step is that the rank is at most r, the alternative that it is larger.
 
-The formula is as follows:
+The formula for the Johansen test is as follows:
 
 $$
 \Delta Y_{t} = \Pi \cdot Y_{t-1} + \sum_{i=1}^{k} \Gamma_{i} \cdot \Delta Y_{t-i} + \mu + \epsilon_{t}
@@ -8087,11 +8352,11 @@ $$
 \text{Max Eigenvalue}(r) = -T \cdot \ln\left(1 - \lambda_{r+1}\right)
 $$
 
-with $$Y_{t}$$ the vector of `column` levels (Adj Close by default), k = `lags` (1 by default) and the deterministic term mu: none (Johansen's case 1), an unrestricted constant (the default, case 3) or a linear trend (the levels are linearly detrended before the test, evaluated against the case 5 critical values). $$\lambda_{1} \geq \ldots \geq \lambda_{N}$$ are the eigenvalues of the reduced-rank regression of Delta $$Y_{t}$$ on Y(t-1), both corrected for the lagged differences and mu. Each statistic rejects "rank <= r" at the 5% level when it exceeds its 95% critical value.
+Where $$Y_{t}$$ is the vector of price levels of the N assets, Pi the long-run coefficient matrix, $$\text{Gamma}_{i}$$ the short-run coefficients of k lags, T the number of observations and mu the deterministic term: none (Johansen's case 1), an unrestricted constant (the default, case 3) or a linear trend (the levels are linearly detrended before the test, evaluated against the case 5 critical values). $$\lambda_{1} \geq \ldots \geq \lambda_{N}$$ are the eigenvalues of the reduced-rank regression of Delta $$Y_{t}$$ on Y(t-1), both corrected for the lagged differences and mu.
+
+Each statistic rejects "rank <= r" at the 5% level when it exceeds its 95% critical value. The estimated rank equals the number of independent cointegrating relationships among the assets: rank 0 means none of them are cointegrated, rank N means the whole system is already stationary in levels, and a rank in between means that many independent stationary combinations exist among the N individually non-stationary price series.
 
 **Also known as:** Johansen test, Johansen procedure, VECM rank test.
-
-The test runs statsmodels' coint_johansen.
 
 **References:**
 
@@ -8130,9 +8395,10 @@ is NaN.
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period` for every ticker
-in the Toolkit instance and runs the Johansen test jointly across all of them.
 - Requires statsmodels (`pip install financetoolkit[econometrics]`).
+- $$Y_{t}$$ holds the column levels (Adj Close by default), with $$k = 1$$ lag by default.
+- The test runs statsmodels' coint_johansen.
+- Related measures: get_engle_granger_cointegration, get_johansen_restriction_test, get_vecm_forecast.
 
 **As an example:**
 
@@ -8164,7 +8430,7 @@ Which returns:
 ## get_cointegrating_regression
 Calculate the cointegrating regression for every ordered pair of tickers: the long-run hedge ratio of one price on another, estimated efficiently and with standard errors that are valid when the prices are cointegrated.
 
-When two prices are cointegrated, the OLS slope of one on the other is consistent, it converges to the true long-run relation even faster than in an ordinary regression, but its standard errors and t-statistics are not valid: the regression errors are autocorrelated and correlated with the shocks of the regressor, which biases the slope in finite samples and makes its distribution non-standard. A cointegrating regression estimator corrects this, so that the slope, the hedge ratio of a pairs trade, comes with a standard error that can be used to judge it. The estimators assume that the pair is cointegrated; a cointegration test comes first.
+A cointegrating regression estimator gives the slope of one cointegrated price on another, the hedge ratio of a pairs trade, with a standard error that can be used to judge it. When two prices are cointegrated, the OLS slope of one on the other is consistent, it converges to the true long-run relation even faster than in an ordinary regression, but its standard errors and t-statistics are not valid: the regression errors are autocorrelated and correlated with the shocks of the regressor, which biases the slope in finite samples and makes its distribution non-standard. A cointegrating regression estimator corrects this. The estimators assume that the pair is cointegrated; a cointegration test comes first (see get_engle_granger_cointegration).
 
 The Dynamic OLS (DOLS) of Stock and Watson (1993) corrects the regression by adding leads and lags of the changes of the regressor. These soak up the correlation between the regression errors and the regressor's shocks, so that the remaining errors only need a correction for their autocorrelation. It is simple, as it is an ordinary regression with extra terms.
 
@@ -8305,6 +8571,7 @@ Where $$A_{t}$$ and $$B_{t}$$ are the prices of the dependent and the independen
 - paper | Dynamic OLS: Stock, J.H. and Watson, M.W. (1993). "A Simple Estimator of Cointegrating Vectors in Higher Order Integrated Systems." Econometrica, 61(4), 783-820.
 - paper | Fully Modified OLS: Phillips, P.C.B. and Hansen, B.E. (1990). "Statistical Inference in Instrumental Variables Regression with I(1) Processes." Review of Economic Studies, 57(1), 99-125.
 - paper | Canonical Cointegrating Regression: Park, J.Y. (1992). "Canonical Cointegrating Regressions." Econometrica, 60(1), 119-143.
+- paper | Dynamic OLS: Schwert, G.W. (1989). "Tests for Unit Roots: A Monte Carlo Investigation." Journal of Business & Economic Statistics, 7(2), 147-159.
 - library | Referenced against arch's [DynamicOLS](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.DynamicOLS.html){:target="_blank"} (Dynamic OLS)
 - library | Referenced against arch's [FullyModifiedOLS](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.FullyModifiedOLS.html){:target="_blank"} (Fully Modified OLS)
 - library | Referenced against arch's [CanonicalCointegratingReg](https://bashtage.github.io/arch/unitroot/generated/arch.unitroot.cointegration.CanonicalCointegratingReg.html){:target="_blank"} (Canonical Cointegrating Regression)
@@ -8338,9 +8605,6 @@ long-run variance and the bandwidth (and, for Dynamic OLS, the leads and lags).
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period` for every
-ticker in the Toolkit instance and estimates the regression on every ordered pair, on the
-level of `column` (Adj Close by default).
 - `leads_lags` sets the leads and lags p of the Dynamic OLS; when it is not given, p is the
 value from 0 to floor(T^(1/3)) that minimises the BIC, every candidate fitted on the same
 sample. `bandwidth` sets the truncation lag l of the long-run (co)variances, by default the
@@ -8380,9 +8644,11 @@ Which returns:
 ## get_ardl_bounds_test
 Calculate the ARDL bounds test for every ordered pair of tickers: whether a long-run relation runs from the second ticker to the first, without first having to decide whether each series has a unit root.
 
-The Engle-Granger and Johansen tests need both series to be integrated of order one. The bounds test of Pesaran, Shin and Smith (2001) works whether the regressor is stationary, integrated or a mix: it tests the lagged levels in an error correction regression and compares the F-statistic with two bounds, one for a stationary and one for an integrated regressor. Above the upper bound a long-run relation exists either way, below the lower bound it does not, and in between the answer depends on the regressor's order of integration. This makes it a common test for macroeconomic series and rates, where unit root tests are often inconclusive.
+The ARDL bounds test of Pesaran, Shin and Smith (2001) asks whether a long-run relation runs from one series to another: the null hypothesis is that there is no such level relationship, the alternative that there is. The Engle-Granger and Johansen tests need both series to be integrated of order one. The bounds test works whether the regressor is stationary, integrated or a mix, so the order of integration of each series does not have to be decided first. This helps where unit root tests are inconclusive.
 
-The formula is as follows:
+The test fits an autoregressive distributed lag (ARDL) model in its error correction form, tests the lagged levels with an F-statistic and compares it with two bounds, one for a stationary and one for an integrated regressor.
+
+The formula for the ARDL bounds test is as follows:
 
 $$
 \Delta y_{t} = c_{0} + c_{1} \cdot t + \pi_{y} \cdot y_{t-1} + \pi_{x} \cdot x_{t-1} + \sum_{i=1}^{p - 1} \phi_{i} \cdot \Delta y_{t-i} + \sum_{j=0}^{q - 1} \psi_{j} \cdot \Delta x_{t-j} + u_{t}
@@ -8400,7 +8666,9 @@ $$
 \theta = -\frac{\hat{\pi}_{x}}{\hat{\pi}_{y}}
 $$
 
-The first line is the conditional error correction form of an ARDL(p, q), fitted by OLS, with the trend $$c_{1} \cdot t$$ only when one is included, y the dependent and x the independent ticker's `column` level (Adj Close by default). p = `lags` and q = `exogenous_lags`, or the pair from 1 to `max_lag` (4 by default) that minimises the AIC on a shared sample. F is the Wald F-statistic of $$\pi_{y} = 0$$ and $$\pi_{x} = 0$$, and t guards against a degenerate relation with $$\pi_{y} = 0$$. theta is the long-run coefficient and hat(pi_y) the speed of adjustment. The pair is cointegrated when F is above its upper bound and t below its upper bound, not cointegrated when F is below its lower bound or t above its lower bound, and inconclusive otherwise, at 5% with the asymptotic bounds of Pesaran, Shin and Smith (2001) for one regressor (case III with a constant, case V with a constant and trend).
+Where y is the dependent and x the independent series. The first line is the conditional error correction form of an ARDL(p, q), fitted by OLS, with the trend $$c_{1} \cdot t$$ only when one is included. F is the Wald F-statistic of $$\pi_{y} = 0$$ and $$\pi_{x} = 0$$ over n observations and k coefficients, and t guards against a degenerate relation with $$\pi_{y} = 0$$. theta is the long-run coefficient and hat(pi_y) the speed of adjustment.
+
+Above the upper bound a long-run relation exists either way, below the lower bound it does not, and in between the answer depends on the regressor's order of integration. The pair is cointegrated when F is above its upper bound and t below its upper bound, not cointegrated when F is below its lower bound or t above its lower bound, and inconclusive otherwise, at 5% with the asymptotic bounds of Pesaran, Shin and Smith (2001) for one regressor (case III with a constant, case V with a constant and trend).
 
 **Also known as:** ARDL bounds test, PSS bounds test, ARDL cointegration, UECM, conditional error correction model, autoregressive distributed lag.
 
@@ -8440,12 +8708,13 @@ adjustment, the long-run coefficient and the orders p and q.
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period` for every
-ticker in the Toolkit instance and runs the test on every ordered pair.
 - The bounds are asymptotic; statsmodels' bounds_test gives simulated finite-sample
 p-values for the same F-statistic.
 - The orders start at 1, so the regression always holds the current change of x
 (statsmodels' order search also tries q = 0).
+- y and x are the dependent and the independent ticker's column level (Adj Close by default). p and q are lags
+and exogenous_lags, or by default the pair from 1 to max_lag (4 by default) that minimises the AIC on a
+shared sample.
 
 **As an example:**
 
@@ -8476,9 +8745,9 @@ Which returns:
 ## get_johansen_restriction_test
 Calculate the Johansen restriction tests per ticker: whether a ticker is part of the long-run relations of the group (exclusion) and whether it adjusts to them or leads (weak exogeneity).
 
-Once `get_johansen_cointegration` finds r long-run relations among the prices, the VECM $$\Delta Y_{t} = \alpha \cdot \beta' \cdot Y_{t - 1} + \sum (i = 1 \ldots k) \Gamma_{i} \cdot \Delta Y_{t - i} + \mu + \epsilon_{t}$$ splits them into $$\beta$$, the relations themselves, and $$\alpha$$, the speed at which each price corrects a deviation. A ticker whose row of $$\beta$$ is zero does not belong in any relation and can be dropped. A ticker whose row of $$\alpha$$ is zero does not correct: the others move towards it, so it leads price discovery and in a pairs trade it is the leg that does not revert.
+The Johansen restriction tests ask what role each price plays in the long-run relations of a cointegrated group. Once the Johansen test finds r long-run relations among the prices, the VECM $$\Delta Y_{t} = \alpha \cdot \beta' \cdot Y_{t - 1} + \sum (i = 1 \ldots k) \Gamma_{i} \cdot \Delta Y_{t - i} + \mu + \epsilon_{t}$$ splits them into $$\beta$$, the relations themselves, and $$\alpha$$, the speed at which each price corrects a deviation. The exclusion test has as its null hypothesis that a ticker's row of $$\beta$$ is zero, so it does not belong in any relation and can be dropped. The weak exogeneity test has as its null hypothesis that a ticker's row of $$\alpha$$ is zero, so it does not correct: the others move towards it, it leads price discovery and in a pairs trade it is the leg that does not revert.
 
-The formula is as follows:
+The formula for the Johansen restriction tests is as follows:
 
 $$
 S_{i,j} = \frac{\sum_{t=1}^{T} R_{i,t} \cdot R'_{j,t}}{T}
@@ -8496,7 +8765,9 @@ $$
 \text{LR} = T \cdot \sum_{j=1}^{r} \ln\left(\frac{1 - \lambda_{R,j}}{1 - \lambda_{U,j}}\right)
 $$
 
-with $$R_{0 , t}$$ and $$R_{1 , t}$$ the residuals of Delta $$Y_{t}$$ and Y(t-1) on Delta Y(t-1), ..., Delta Y(t-k) and the deterministic terms, Y the `column` levels (Adj Close by default), k = `lags` and Det the determinant. The unrestricted eigenvalues $$\lambda_{U , 1} \geq \ldots \geq \lambda_{U , N}$$ solve the first problem; the third line is the exclusion of ticker i (beta = H * phi, H the identity without column i). For the weak exogeneity of ticker i (alpha = A * psi, A the identity without column i), the restricted eigenvalues $$\lambda_{R}$$ solve the same problem with $$S_{0 , 0}$$, $$S_{0 , 1}$$ and $$S_{1 , 1}$$ corrected for $$R_{0 , t}$$ of ticker i, and $$S_{0 , 0}$$ and $$S_{0 , 1}$$ reduced to the other tickers. LR is chi-squared with r degrees of freedom under the restriction, with r = `rank`, or the rank of the Johansen trace test at 5% by default.
+Where $$R_{0 , t}$$ and $$R_{1 , t}$$ are the residuals of Delta $$Y_{t}$$ and Y(t-1) on Delta Y(t-1), ..., Delta Y(t-k) and the deterministic terms, Y the price levels, k the number of lags and Det the determinant. The unrestricted eigenvalues $$\lambda_{U , 1} \geq \ldots \geq \lambda_{U , N}$$ solve the first problem; the third line is the exclusion of ticker i (beta = H * phi, H the identity without column i). For the weak exogeneity of ticker i (alpha = A * psi, A the identity without column i), the restricted eigenvalues $$\lambda_{R}$$ solve the same problem with $$S_{0 , 0}$$, $$S_{0 , 1}$$ and $$S_{1 , 1}$$ corrected for $$R_{0 , t}$$ of ticker i, and $$S_{0 , 0}$$ and $$S_{0 , 1}$$ reduced to the other tickers.
+
+LR is chi-squared with r degrees of freedom under the restriction, so a low p-value rejects it: the ticker belongs in the relations, or it does adjust to them.
 
 **Also known as:** weak exogeneity test, exclusion test, alpha restriction, beta restriction, Johansen restriction test, long-run exclusion, price leadership.
 
@@ -8533,12 +8804,13 @@ reason is logged.
 
 **Notes:**
 
-- The method retrieves historical price data based on the specified `period` for every
-ticker in the Toolkit instance and tests the restrictions jointly across all of them.
 - The statistics were checked against a direct numerical maximisation of the restricted
 VECM likelihood. With det_order 1 the trend enters the short-run regression
 (unrestricted), whereas `get_johansen_cointegration` detrends the levels first, so the
 default rank can come from a slightly different model.
+- Y holds the column levels (Adj Close by default), with $$k = 1$$ lag by default. r is the rank given, or by
+default the rank of the Johansen trace test at 5%.
+- Related measures: get_johansen_cointegration.
 
 **As an example:**
 
@@ -8569,11 +8841,9 @@ Which returns:
 ## get_granger_causality
 Calculate the Granger causality test for every ordered pair of tickers: whether the past returns of the second help predict the first beyond its own past.
 
-"Granger causality" is a statement about predictive power, not true causation: one asset is said to Granger-cause another if past values of the first, combined with past values of the second itself, predict the second significantly better than past values of the second alone.
+Granger causality is a statement about predictive power, not true causation: one asset is said to Granger-cause another if past values of the first, combined with past values of the second itself, predict the second significantly better than past values of the second alone. The Granger causality test of Granger (1969) has as its null hypothesis that the past values of the first add nothing, the alternative that they help predict the second.
 
-On daily data a significant result can reflect trading hours rather than information: of two markets that close at different times, the one that closes later already contains news the other only prices the next day, so it appears to predict it. The result also depends on `max_lag`, so it is usually checked at a few lag lengths, and across many pairs some significant results arise by chance alone.
-
-The formula is as follows:
+The formula for the Granger causality test is as follows:
 
 $$
 A_{t} = c + \sum_{i=1}^{p} a_{i} \cdot A_{t-i} + e_{t}
@@ -8587,7 +8857,9 @@ $$
 F = \frac{\frac{\text{RSS}_{r} - \text{RSS}_{u}}{p}}{\frac{\text{RSS}_{u}}{T - 2 \cdot p - 1}}
 $$
 
-with the restricted regression first and the unrestricted second, A the dependent and B the independent ticker's `column` (Return by default), p = `max_lag` (5 by default) and T the number of observations after the lags. F is F-distributed with p and T - 2p - 1 degrees of freedom.
+Where the restricted regression comes first and the unrestricted second, A is the dependent and B the independent series, p the number of lags, $$\text{RSS}_{r}$$ and $$\text{RSS}_{u}$$ the residual sums of squares of the two regressions and T the number of observations after the lags. F is F-distributed with p and T - 2p - 1 degrees of freedom.
+
+A low p-value means the past of B helps predict A. On daily data a significant result can reflect trading hours rather than information: of two markets that close at different times, the one that closes later already contains news the other only prices the next day, so it appears to predict it. The result also depends on the number of lags, so checking a few lag lengths shows how robust it is, and across many pairs some significant results arise by chance alone.
 
 **Also known as:** Granger causality test, predictive causality, lead-lag test.
 
@@ -8623,8 +8895,8 @@ directional, so both orderings of every pair are included.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` for every
-ticker in the Toolkit instance and runs the Granger causality test on every ordered pair.
+- A and B are the dependent and the independent ticker's column (Return by default), and p is max_lag (5 by
+default).
 
 **As an example:**
 
@@ -8653,9 +8925,9 @@ Which returns:
 ## get_fractional_difference
 Calculate the fractional difference of the log prices per asset: a stationary series that keeps most of the memory of the prices, (1 - L)^d with a d between 0 and 1.
 
-A price series has a unit root, so models that need a stationary input usually take returns, the first difference ($$d = 1$$), which throws away the memory of the series: the return of today says nothing about where the price stands. López de Prado (2018) shows that a fractional d, often between 0.2 and 0.6 for prices, already gives a stationary series that keeps most of that memory (a correlation with the prices well above that of the returns). Find the smallest such d with `get_minimum_fractional_difference`.
+The fractional difference of a series is a difference of a non-integer order d between 0 and 1: (1 - L)^d with L the lag operator. A price series has a unit root, so models that need a stationary input usually take returns, the first difference ($$d = 1$$), which throws away the memory of the series: the return of today says nothing about where the price stands. López de Prado (2018) shows that a fractional d well below 1 already gives a stationary series that keeps most of that memory, with a correlation with the prices well above that of the returns.
 
-The formula is as follows, with $$X_{t}$$ the log of the `column` (Adj Close by default):
+The formula for the fractional difference is as follows:
 
 $$
 \omega_{0} = 1
@@ -8677,7 +8949,9 @@ $$
 \text{Weight Loss}_{t} = \frac{\sum_{j=t + 1}^{n - 1} \left\lvert \omega_{j}\right\rvert}{\sum_{j=0}^{n - 1} \left\lvert \omega_{j}\right\rvert}
 $$
 
-with $$\omega_{k}$$ the binomial weights of (1 - L)^d (Hosking, 1981). The fixed-width window (FFD) sums up to L, the last lag whose weight is at least the threshold (1e-5 by default) in absolute value, so every date has the same weights. The expanding window sums over the whole history up to t and is kept from the first date at which the Weight Loss, the share of the weight that falls before the start of the series, is at most the threshold (0.01 by default). $$d = 0$$ returns the log prices, $$d = 1$$ the log returns.
+Where $$X_{t}$$ is the log price and $$\omega_{k}$$ are the binomial weights of (1 - L)^d (Hosking, 1981). The fixed-width window (FFD) sums up to L, the last lag whose weight is at least the threshold in absolute value, so every date has the same weights. The expanding window sums over the whole history up to t and is kept from the first date at which the Weight Loss, the share of the weight that falls before the start of the series over its n observations, is at most the threshold.
+
+$$d = 0$$ returns the log prices and $$d = 1$$ the log returns; in between, the smaller d, the more memory the series keeps.
 
 **Also known as:** fractional differentiation, fractionally differenced prices, FFD, fixed-width window fracdiff, memory-preserving stationarity transform.
 
@@ -8728,6 +9002,9 @@ fixed-width window spans about 3,400 observations for $$d = 0.2$$, 1,460 for $$d
 for $$d = 0.8$$, so a small d needs a long history: on a shorter one the result is NaN throughout. A
 larger threshold shortens the window (1e-4: about 500, 280 and 64; 0.01: about 10).
 - The weights, the skipped values and the series agree with RiskLabAI to 1e-14.
+- $$X_{t}$$ is the log of the column (Adj Close by default). The threshold is 1e-5 for the fixed-width window and
+0.01 for the expanding window by default.
+- Related measures: get_minimum_fractional_difference.
 
 **As an example:**
 
@@ -8759,7 +9036,9 @@ Which returns:
 ## get_minimum_fractional_difference
 Calculate the minimum order of fractional differentiation d that makes the log prices stationary, per asset: the smallest d at which the fixed-width fractional difference passes the Augmented Dickey-Fuller test, the stationary series that keeps the most memory of the prices (López de Prado, 2018, section 5.6).
 
-The formula is as follows, with $$X_{t}$$ the log of the `column` (Adj Close by default):
+The minimum order of fractional differentiation is the smallest d at which the fractionally differenced log prices are stationary. It gives the stationary series that keeps the most memory of the prices (López de Prado, 2018, section 5.6): every d is tried in steps from 0 to 1, the fixed-width fractional difference is tested with the Augmented Dickey-Fuller test, and the smallest d that passes is kept, together with the correlation of its series with the log prices, the memory kept.
+
+The formula for the minimum fractional difference is as follows:
 
 $$
 X_{d} = \text{FFD}(X, d)
@@ -8769,7 +9048,9 @@ $$
 \text{Correlation} = \operatorname{corr}\left(X_{d}, X\right)
 $$
 
-for $$d = 0$$, 0.1, ..., 1 (`step`), with FFD of `get_fractional_difference` with the weight threshold (0.01 by default), and the ADF test on $$X_{d}$$ with `get_unit_root_test` (constant, lags by AIC up to `max_lag`, 1 by default), as in López de Prado's Snippet 5.4. The minimum d is the smallest d whose ADF p-value is below 1 - `confidence` (0.05 by default), refined in steps of `step` / 10 between the last d that fails and the first that passes. The Correlation is taken over the dates of $$X_{d}$$: the memory kept.
+Where X is the log price and FFD the fixed-width fractional difference of order d. The ADF test on $$X_{d}$$ uses a constant and lags chosen by the AIC, as in López de Prado's Snippet 5.4. The minimum d is the smallest d whose ADF p-value is below one minus the confidence level, refined in steps of a tenth of the step between the last d that fails and the first that passes. The Correlation is taken over the dates of $$X_{d}$$.
+
+A small minimum d means the prices are close to stationary and keep most of their memory once differenced; a d close to 1 means little memory survives, as with returns.
 
 **Also known as:** minimum d, optimal fractional differentiation, minimum FFD, memory-preserving stationarity.
 
@@ -8821,6 +9102,10 @@ Observations, Critical Value 5%, Correlation, Window Width and Stationary per d.
 threshold of 0.01, the defaults here.
 - A d whose window is longer than the history leaves fewer than 10 values to test and
 shows NaN; pass a larger threshold or a longer history.
+- X is the log of the column (Adj Close by default). d runs over 0, 0.1, ..., 1 by default (step), the
+fixed-width window uses the weight threshold (0.01 by default) of get_fractional_difference, and the ADF
+test of get_unit_root_test uses lags up to max_lag (1 by default) and a confidence level of 0.95 by default.
+- Related measures: get_fractional_difference, get_unit_root_test.
 
 **As an example:**
 
@@ -8854,9 +9139,11 @@ Which returns:
 ## get_bubble_test
 Calculate the GSADF test of Phillips, Shi and Yu (2015) or the SADF test of Phillips, Wu and Yu (2011) for explosive behaviour, a bubble, in the log prices, per asset.
 
-The ADF test looks for mean reversion (a left tail); these tests look at the right tail: a price that grows faster than a random walk, as in a bubble, gives a large positive ADF statistic over the window of the bubble. The SADF test runs the ADF regression on every window from the first observation that is at least the minimum window long and takes the largest statistic; the GSADF test also moves the start of the window, so it finds a bubble that came after an earlier one collapsed. A statistic above its critical value rejects the random walk in favour of explosive behaviour somewhere in the sample; which dates are explosive follows from `get_bubble_episodes`.
+A bubble test asks whether a price grows explosively, faster than a random walk, at some point in the sample: the null hypothesis is a random walk, the alternative explosive behaviour somewhere in the sample. The ADF test looks for mean reversion (a left tail); these tests look at the right tail: a price that grows faster than a random walk, as in a bubble, gives a large positive ADF statistic over the window of the bubble.
 
-The formula is as follows, with $$y_{t}$$ the log of the `column` (Adj Close by default) and T observations:
+The SADF test of Phillips, Wu and Yu (2011) runs the ADF regression on every window from the first observation that is at least the minimum window long and takes the largest statistic. The GSADF test of Phillips, Shi and Yu (2015) also moves the start of the window, so it finds a bubble that came after an earlier one collapsed.
+
+The formula for the bubble test is as follows:
 
 $$
 \Delta y_{t} = \alpha + \beta \cdot y_{t-1} + \sum_{i=1}^{k} \gamma_{i} \cdot \Delta y_{t-i} + \epsilon_{t}
@@ -8882,7 +9169,9 @@ $$
 \text{BSADF}(r_{2}) = \max\left(\text{ADF}(r_{1}, r_{2})\right)
 $$
 
-with the regression on the observations $$r_{1}$$ to $$r_{2}$$, k = `lag_order` and w the minimum window of PSY (2015). SADF takes the maximum over $$r_{2} \geq w - 1$$, GSADF over $$r_{2}$$ and BSADF over $$r_{1} \leq r_{2} - w + 1$$. The critical values and the p-value come from `simulations` random walks $$y_{t}$$ = y(t-1) + $$1 / T + \epsilon_{t}$$, with standard normal $$\epsilon_{t}$$ and the same T, w and k: the 90%, 95% and 99% quantiles of the simulated statistic and the share of simulated statistics at least as large.
+Where $$y_{t}$$ is the log price over T observations, the regression runs on the observations $$r_{1}$$ to $$r_{2}$$ with k lagged differences, and w is the minimum window of PSY (2015). SADF takes the maximum over $$r_{2} \geq w - 1$$, GSADF over $$r_{2}$$ and BSADF over $$r_{1} \leq r_{2} - w + 1$$. The critical values and the p-value come from random walks $$y_{t}$$ = y(t-1) + $$1 / T + \epsilon_{t}$$, with standard normal $$\epsilon_{t}$$ and the same T, w and k: the 90%, 95% and 99% quantiles of the simulated statistic and the share of simulated statistics at least as large.
+
+A statistic above its critical value rejects the random walk in favour of explosive behaviour somewhere in the sample; which dates are explosive follows from the date-stamping of the bubble episodes.
 
 **Also known as:** GSADF test, SADF test, sup ADF, generalized sup ADF, PSY test, PWY test, explosive root test, right-tailed unit root test, bubble detection.
 
@@ -8941,6 +9230,9 @@ number of observations share one simulation, which is kept for the session.
 - Each asset is tested over the dates it has a value.
 - Every window statistic agrees with statsmodels' adfuller to 1e-10, and the simulated
 critical values with those of PSY (2015, Table 1).
+- $$y_{t}$$ is the log of the column (Adj Close by default), k is lag_order (0 by default) and the critical values
+come from 2,000 simulated random walks by default.
+- Related measures: get_bubble_episodes, get_chow_dickey_fuller_test.
 
 **As an example:**
 
@@ -8977,9 +9269,9 @@ Which returns:
 ## get_bubble_episodes
 Date-stamp the explosive episodes (bubbles) of the log prices, per asset, with the backward SADF (BSADF) sequence of Phillips, Shi and Yu (2015) or the forward ADF sequence of Phillips, Wu and Yu (2011).
 
-For every date, the BSADF statistic is the largest ADF statistic of the windows that end on that date, so it only uses data up to the date: it rises once the prices start to grow explosively and falls back when the bubble collapses. A bubble starts on the first date its statistic crosses above the critical value of that date and ends on the last date before it falls back. PSY (2015) show that the backward windows date-stamp a bubble that follows an earlier one, which the forward sequence of PWY (2011) misses.
+Bubble episodes are the stretches of dates on which a price behaved explosively. The backward SADF (BSADF) sequence of Phillips, Shi and Yu (2015) date-stamps them: for every date, the BSADF statistic is the largest ADF statistic of the windows that end on that date, so it only uses data up to the date. It rises once the prices start to grow explosively and falls back when the bubble collapses. A bubble starts on the first date its statistic crosses above the critical value of that date and ends on the last date before it falls back. PSY (2015) show that the backward windows date-stamp a bubble that follows an earlier one, which the forward ADF sequence of Phillips, Wu and Yu (2011) misses.
 
-The formula is as follows, with $$y_{t}$$ the log of the `column` (Adj Close by default) and the $$\text{ADF} (r_{1} , r_{2})$$ statistics and minimum window w of `get_bubble_test`:
+The formula for the bubble episodes is as follows:
 
 $$
 \text{BSADF}(r_{2}) = \max\left(\text{ADF}(r_{1}, r_{2})\right)
@@ -8993,7 +9285,9 @@ $$
 \text{Minimum Duration} = \max\left(1, \text{Round}\left(\ln\left(T\right)\right)\right)
 $$
 
-with the maximum over $$r_{1} \leq r_{2} - w + 1$$ (the backward sequence); the forward sequence takes ADF(0, $$r_{2}$$) instead. $$\text{CV} (r_{2})$$ is the `confidence` quantile (95% by default) of the same statistic at $$r_{2}$$ over `simulations` random walks $$y_{t}$$ = y(t-1) + $$1 / T + \epsilon_{t}$$. An episode is a run of bubble dates of at least `minimum_duration` observations, by default the rounded ln(T) (delta * log(T) with $$\delta = 1$$ in PSY, 2015).
+Where $$y_{t}$$ is the log price over T observations, $$\text{ADF} (r_{1} , r_{2})$$ is the ADF statistic of the regression on the observations $$r_{1}$$ to $$r_{2}$$ and w the minimum window, as in the bubble test. The maximum runs over $$r_{1} \leq r_{2} - w + 1$$ (the backward sequence); the forward sequence takes ADF(0, $$r_{2}$$) instead. $$\text{CV} (r_{2})$$ is the quantile at the confidence level of the same statistic at $$r_{2}$$ over simulated random walks $$y_{t}$$ = y(t-1) + $$1 / T + \epsilon_{t}$$.
+
+An episode is a run of bubble dates of at least the minimum duration, by default the rounded ln(T) (delta * log(T) with $$\delta = 1$$ in PSY, 2015).
 
 **Also known as:** BSADF, backward sup ADF, PSY date-stamping, bubble dating, explosive episodes, exuberance periods.
 
@@ -9054,6 +9348,9 @@ not reject the random walk for the whole sample (as for NVDA below). PSY (2015) 
 the dating as a monitoring device and the GSADF test as the verdict on the sample.
 - An asset without an episode in the range, such as KO below, has no rows; a warning names
 it, so the empty answer is not read as missing data.
+- $$y_{t}$$ is the log of the column (Adj Close by default), the confidence level 95% and the simulations 2,000 by
+default.
+- Related measures: get_bubble_test.
 
 **As an example:**
 
@@ -9084,9 +9381,11 @@ Which returns:
 ## get_chow_dickey_fuller_test
 Calculate the Chow-type Dickey-Fuller test for a switch from a random walk to explosive behaviour at an unknown date, per asset (López de Prado, 2018, section 17.3.3; Homm and Breitung, 2012).
 
-The regression lets the log prices follow a random walk up to a break date and an explosive process after it, and the statistic is the t-statistic of the explosive coefficient. Every date in the middle of the sample is tried as the break; the largest statistic (SDFC) is compared with critical values simulated under a random walk, and its date is the most likely start of the explosive regime. Unlike the Chow test of `get_chow_test`, which tests a known break in the coefficients of a regression, the break date is unknown and the alternative is a bubble.
+The Chow-type Dickey-Fuller test asks whether a price switched from a random walk to explosive behaviour at a date that is not known in advance (Homm and Breitung, 2012; López de Prado, 2018, section 17.3.3): the null hypothesis is a random walk throughout, the alternative a bubble from some date on. Unlike the Chow test, which tests a known break in the coefficients of a regression, the break date is unknown and the alternative is a bubble.
 
-The formula is as follows, with $$y_{t}$$ the log of the `column` (Adj Close by default) minus its first value, so the test does not depend on the level of the prices:
+The regression lets the log prices follow a random walk up to a break date and an explosive process after it, and the statistic is the t-statistic of the explosive coefficient. Every date in the middle of the sample is tried as the break.
+
+The formula for the Chow-type Dickey-Fuller test is as follows:
 
 $$
 \Delta y_{t} = \delta \cdot y_{t-1} \cdot D_{t}(\tau) + \epsilon_{t}
@@ -9108,9 +9407,9 @@ $$
 \text{SDFC} = \max\left(\text{DFC}(\tau)\right)
 $$
 
-with tau the break date and SE from the residuals of all T - 1 changes. SDFC is the supremum over the break dates (Andrews, 1993), over tau from floor(`trim` * T) to T - 1 - floor(`trim` * T). The critical values and the p-value come from `simulations` Gaussian random walks of the same length started at zero.
+Where $$y_{t}$$ is the log price minus its first value, so the test does not depend on the level of the prices, tau is the break date and SE comes from the residuals of all T - 1 changes. SDFC is the supremum over the break dates (Andrews, 1993), over tau from floor(s * T) to T - 1 - floor(s * T), with s the share of the sample trimmed at each end.
 
-The book writes the regression on the log prices as they are; here their first value is subtracted, so the statistic does not change with the price level.
+The largest statistic (SDFC) is compared with critical values simulated under a random walk, and its date is the most likely start of the explosive regime.
 
 **Also known as:** DFC, SDFC, Chow-type Dickey-Fuller, sup DFC, Homm-Breitung test, explosive break test.
 
@@ -9154,6 +9453,12 @@ $$\text{DFC} (\tau)$$ per date and asset.
 
 - The test is right-tailed: a large positive statistic points to explosive behaviour after
 the break date. A falling or mean-reverting series gives negative statistics.
+- $$y_{t}$$ is the log of the column (Adj Close by default) minus its first value. The book writes the regression on
+the log prices as they are; here their first value is subtracted, so the statistic does not change with the
+price level.
+- The critical values and the p-value come from Gaussian random walks of the same length started at zero,
+1,000 by default, and s is trim (0.15 by default).
+- Related measures: get_chow_test, get_bubble_test.
 
 **As an example:**
 
@@ -9189,7 +9494,7 @@ Which returns:
 ## get_long_memory_test
 Test every series for long memory: whether its shocks fade so slowly that it is fractionally integrated, with a memory parameter d above 0 (persistent) or below 0 (anti-persistent), rather than having short memory as an ARMA process.
 
-A series has long memory when its shocks fade so slowly that its autocorrelations decay hyperbolically, like $$k^{2 d - 1}$$ at lag k, instead of exponentially as for an ARMA process. Such a series is fractionally integrated with a memory parameter d: differencing it d times, a fraction, leaves short memory. $$d = 0$$ is short memory, $$0 < d < 0.5$$ long memory that is still stationary (persistent), $$- 0.5 < d < 0$$ anti-persistence, d from 0.5 up to 1 a non-stationary but mean-reverting series and $$d = 1$$ a unit root. A long memory test asks whether d differs from 0: the null hypothesis is short memory, the alternative long memory or anti-persistence. Returns of liquid assets usually show d close to 0, while their absolute or squared returns (volatility) and many macroeconomic series such as inflation show d clearly above 0. The Hurst exponent of the series is d + 0.5, and the fractional difference removes the memory once d is known.
+A long memory test asks whether a series has long memory: shocks that fade so slowly that its autocorrelations decay hyperbolically, like $$k^{2 d - 1}$$ at lag k, instead of exponentially as for an ARMA process. Such a series is fractionally integrated with a memory parameter d: differencing it d times, a fraction, leaves short memory. $$d = 0$$ is short memory, $$0 < d < 0.5$$ long memory that is still stationary (persistent), $$- 0.5 < d < 0$$ anti-persistence, d from 0.5 up to 1 a non-stationary but mean-reverting series and $$d = 1$$ a unit root. The test asks whether d differs from 0: the null hypothesis is short memory, the alternative long memory or anti-persistence. Lo (1991) finds little evidence of long memory in US stock returns, while Ding, Granger and Engle (1993) find it in the absolute returns of the S&P 500. The Hurst exponent of the series is d + 0.5, and the fractional difference removes the memory once d is known.
 
 The Geweke-Porter-Hudak Estimator (GPH) of Geweke and Porter-Hudak (1983) estimates d from the periodogram near frequency zero. The spectral density of a fractionally integrated series rises like a power of the frequency towards zero, with d in the exponent, so the slope of the log periodogram on a function of the lowest frequencies estimates d. It needs no model for the short-run dynamics, as long as only frequencies close to zero are used.
 
@@ -9311,6 +9616,7 @@ Where $$x_{j}$$ is the series, bar(x) its mean, n the number of observations, th
 - paper | Geweke-Porter-Hudak Estimator: Robinson, P.M. (1995a). "Log-Periodogram Regression of Time Series with Long Range Dependence." The Annals of Statistics, 23(3), 1048-1072.
 - paper | Local Whittle Estimator: Robinson, P.M. (1995b). "Gaussian Semiparametric Estimation of Long Range Dependence." The Annals of Statistics, 23(5), 1630-1661.
 - paper | Modified Rescaled Range Test: Lo, A.W. (1991). "Long-Term Memory in Stock Market Prices." Econometrica, 59(5), 1279-1313.
+- paper | Geweke-Porter-Hudak Estimator, Local Whittle Estimator, Modified Rescaled Range Test: Ding, Z., Granger, C.W.J. and Engle, R.F. (1993). "A Long Memory Property of Stock Market Returns and a New Model." Journal of Empirical Finance, 1(1), 83-106.
 - paper | Modified Rescaled Range Test: Andrews, D.W.K. (1991). "Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation." Econometrica, 59(3), 817-858.
 
 **Args:**
@@ -9384,9 +9690,9 @@ Which returns:
 ## get_linear_regression
 Calculate the rolling Linear Regression of a price series: the end point of the least-squares line over the window, its slope, intercept and angle, and the Time Series Forecast one period ahead.
 
-Over every window, a straight line is fitted through the prices by ordinary least squares. Its end point is a moving average that lags less than a simple average, as it follows the trend of the window rather than its middle (Chande and Kroll call it the linear regression indicator), the slope is the trend in price per period, and the Time Series Forecast extends the line by one period. A price above a rising regression line is read as a confirmed uptrend, and the slope turning negative as the trend of the window turning down.
+A rolling linear regression fits a straight line through the prices of every window by ordinary least squares. Its end point is a moving average that lags less than a simple average, as it follows the trend of the window rather than its middle; Chande and Kroll call it the linear regression indicator. The slope of the line is the trend in price per period, and the Time Series Forecast extends the line by one period.
 
-The formula is as follows, with time $$x = 0$$, ..., window - 1 from the oldest price of the window to the latest:
+The formula for the Linear Regression is as follows:
 
 $$
 b_{1} = \frac{\sum \left(\left(x - \operatorname{mean}\left(x\right)\right) \cdot \left(\text{Close} - \operatorname{mean}\left(\text{Close}\right)\right)\right)}{\sum \left(x - \operatorname{mean}\left(x\right)\right)^{2}}
@@ -9408,7 +9714,9 @@ $$
 \text{Angle} = \frac{\arctan\left(b_{1}\right) \cdot 180}{\pi}
 $$
 
-with the Slope $$b_{1}$$ and the Intercept $$b_{0}$$, the line at the oldest period of the window. The Linear Regression is the line at the latest period, the Time Series Forecast the line one period ahead and the Angle is in degrees.
+Where x is the time, 0, ..., n - 1 from the oldest price of a window of n prices to the latest, $$b_{1}$$ the Slope and $$b_{0}$$ the Intercept, the line at the oldest period of the window. The Linear Regression is the line at the latest period, the Time Series Forecast the line one period ahead and the Angle is in degrees.
+
+A price above a rising regression line lies above the trend of the window, and a negative slope means the trend of the window points down.
 
 **Also known as:** LINEARREG, linear regression indicator, end-point moving average, least squares moving average, LSMA, TSF, time series forecast, linear regression slope, intercept, angle.
 
@@ -9455,6 +9763,7 @@ asset, each over the dates it has a value. The first value needs a full window o
 - The slope is in price per period and the angle depends on the scale of the prices, so neither compares
 across securities with different share prices; the Correlation Trend Indicator
 (`toolkit.technicals.get_correlation_trend_indicator`) does.
+- The window is 14 periods by default.
 
 **As an example:**
 
@@ -9486,9 +9795,9 @@ Which returns:
 ## get_slope
 Calculate the Slope of a price series: the average change in price per period over a window.
 
-The slope is the rise over the run between the price a window ago and the latest price.
+The slope of a price series is the rise over the run between the price a window ago and the latest price: the average change in price per period over the window. The slope over one period is the change from the previous close.
 
-The formula is as follows:
+The formula for the Slope is as follows:
 
 $$
 \text{Slope} = \frac{\text{Close} - \text{Close}_{t-\text{window}}}{\texttt{window}}
@@ -9498,7 +9807,9 @@ $$
 \text{Angle} = \frac{\arctan\left(\text{Slope}\right) \cdot 180}{\pi}
 $$
 
-The slope over one period is the change from the previous close. Only the two ends of the window count: the least-squares slope, which uses every price of the window, is the Slope of `get_linear_regression`.
+Where Close is the latest price, Close(t-window) the price a window ago and the Angle is in degrees.
+
+Only the two ends of the window count, so a single unusual price at either end moves the slope; the least-squares slope of a linear regression uses every price of the window.
 
 **Also known as:** slope, rise over run, average change per period, angle.
 
@@ -9543,6 +9854,8 @@ over the dates it has a value. The first value needs a full window of data from 
 gives radians unless asked for degrees).
 - The slope is in price per period, so it does not compare across securities with different share
 prices.
+- The window is 1 period by default.
+- Related measures: get_linear_regression.
 
 **As an example:**
 
@@ -9574,21 +9887,23 @@ Which returns:
 ## get_correlation
 Calculate the Pearson Correlation of every series with another: how closely they move together, with the benchmark, another ticker of the Toolkit (or series of the data) or another price column of the same ticker, such as the high against the low as in TA-Lib.
 
-The correlation is +1 when the two series move up and down together in a straight-line relation, -1 when they move in opposite directions and around 0 when they are unrelated. By default it correlates the returns, so it shows whether the moves of two assets go together. On price levels (the adjusted close), two series that both trend have a high correlation even when their daily moves are unrelated, so it then shows whether two prices follow the same course rather than whether their returns are related.
+The Pearson correlation measures how closely two series move together in a straight-line relation. It is +1 when the two series move up and down together, -1 when they move in opposite directions and around 0 when they are unrelated. A series can be correlated with the benchmark, another ticker or another price column of the same ticker, such as the high against the low.
 
-The formula is as follows:
+The formula for the Correlation is as follows:
 
 $$
 \text{Correlation} = \frac{\text{Covariance}(X, Y)}{\text{StdDev}(X) \cdot \text{StdDev}(Y)}
 $$
 
-with X the `column` series of each asset and Y that of `against`, over the whole sample or over every rolling window.
+Where X is the series of each asset and Y the series it is compared with, over the whole sample or over every rolling window.
 
-With `lags`, it is the cross-correlation, the correlation with `against` shifted forward or back, which shows which of the two leads:
+The cross-correlation is the correlation with the other series shifted forward or back, which shows which of the two leads:
 
 $$
 \rho(k) = \operatorname{Corr}(X_{t},\; Y_{t+k}) \;\text{for}\; k = - \text{lags} \;\ldots \;\text{lags},\;\; \text{over the dates where both exist};\;\; \text{a large } \rho (k) \text{ at a positive } k \text{ means the asset moves first and against follows } k \text{ periods later}
 $$
+
+By default the correlation is that of the returns, so it shows whether the moves of two assets go together. On price levels (the adjusted close), two series that both trend have a high correlation even when their daily moves are unrelated, so it then shows whether two prices follow the same course rather than whether their returns are related.
 
 **Also known as:** CORREL, Pearson correlation coefficient, rolling correlation, correlation with the benchmark, cross-correlation, CCF, lead-lag correlation.
 
@@ -9645,6 +9960,8 @@ a stock. With `rolling`, the first value needs a full window of data from the st
 series as given; TA-Lib's default compares the high with the low.
 - A window in which either series is flat has no correlation and is missing, where TA-Lib and pandas-ta-
 classic give 0.
+- X is the column series (Return by default) of each asset and Y that of against; the cross-correlation
+applies with lags.
 
 **As an example:**
 
@@ -9676,9 +9993,9 @@ Which returns:
 ## get_percentile
 Calculate the Percentile of a series: the value below which a given share of the observations lies, by default the median (0.5), such as the upper quartile (0.75).
 
-The rolling median is a moving average that a single outlier, such as one day with a spike, does not pull along, as it depends only on the order of the prices.
+A percentile of a series is the value below which a given share of its observations lies: the 0.5 percentile is the median and the 0.75 percentile the upper quartile. The rolling median is a moving average that a single outlier, such as one day with a spike, does not pull along, as it depends only on the order of the prices.
 
-The formula is as follows, per method, with n the number of observations of the whole sample or of the rolling window:
+The formula for the Percentile is as follows:
 
 $$
 \text{Position} = \texttt{percentile} \cdot (n - 1)
@@ -9700,7 +10017,7 @@ $$
 \text{where}\;\; k = \left\lceil \texttt{percentile} \cdot n\right\rceil
 $$
 
-with $$y_{0} \leq \ldots \leq y_{n - 1}$$ the sorted values, positions counted from 0. Linear interpolates between the two values around the position (Hyndman and Fan's definition 7); the 0.5 percentile is the median, the middle value or the mean of the two middle values. Nearest Rank is the k-th smallest value (Hyndman and Fan's definition 1).
+Where n is the number of observations of the whole sample or of the rolling window and $$y_{0} \leq \ldots \leq y_{n - 1}$$ are the sorted values, positions counted from 0. Linear interpolates between the two values around the position (Hyndman and Fan's definition 7); the 0.5 percentile is then the median, the middle value or the mean of the two middle values. Nearest Rank is the k-th smallest value (Hyndman and Fan's definition 1).
 
 **Also known as:** PERCENTILE, MEDIAN, quantile, rolling quantile, moving percentile, moving median, simple moving median, SMM.
 
@@ -9756,6 +10073,7 @@ start date.
 quantile. The linear 0.5 percentile, the median, agrees with TA-Lib's MEDIAN, pandas-ta-classic's median
 and finta's SMM (whose default window is 9).
 - The percentile is a decimal (0.5 is the median) where TA-Lib takes a percentage.
+- The percentile is 0.5 and the method the linear interpolation by default.
 
 **As an example:**
 
@@ -9787,9 +10105,9 @@ Which returns:
 ## get_percent_rank
 Calculate the Percent Rank of a price series: the share of the earlier prices that are lower than the latest price, over the full history or a rolling window.
 
-A Percent Rank of 1 means the price is above every earlier price, a new high for the window, and 0 that it is at or below all of them. It ranks the price within its history, and Connors uses it in ConnorsRSI to rank the latest return.
+The Percent Rank of a price is the share of the earlier prices that are lower than it, which ranks the price within its history. A Percent Rank of 1 means the price is above every earlier price, a new high for the window, and 0 that it is at or below all of them. Connors uses it in ConnorsRSI to rank the latest return.
 
-The formula is as follows:
+The formula for the Percent Rank is as follows:
 
 $$
 \text{Percent Rank} = \frac{\sum_{i=1}^{\texttt{window}} I_{i}}{\texttt{window}}
@@ -9803,7 +10121,7 @@ $$
 I_{i} = 0 \quad \text{if } \text{Close}_{t-i} \geq \text{Close}_{t}
 $$
 
-with `window` = n - 1, every earlier observation, over the full history.
+Where Close(t) is the latest price and the window holds the earlier prices it is compared with: every earlier observation (n - 1 of them) over the full history, or the prices of the rolling window.
 
 **Also known as:** PERCENTRANK, percentile rank, percent rank.
 
@@ -9881,15 +10199,17 @@ Which returns:
 ## get_z_score
 Calculate the Z-Score of a price series: the number of standard deviations the latest price lies above or below its average, over the full history or a rolling window.
 
-A rolling Z-Score of 2 puts the price two standard deviations above its average of the window, on the upper Bollinger Band of the same window measured with the sample standard deviation. Mean-reversion strategies read large absolute values as stretched prices.
+The Z-Score of a price is the number of standard deviations it lies above or below its average. A rolling Z-Score of 2 puts the price two standard deviations above its average of the window, on the upper Bollinger Band of the same window measured with the sample standard deviation.
 
-The formula is as follows:
+The formula for the Z-Score is as follows:
 
 $$
 Z - \text{Score} = \frac{\text{Close} - \text{Mean}(\text{Close})}{\text{StdDev}(\text{Close})}
 $$
 
-with the mean and the sample standard deviation (ddof=1) of the full history or of every rolling window.
+Where Mean(Close) and StdDev(Close) are the mean and the sample standard deviation (ddof=1) of the full history or of every rolling window.
+
+A large absolute value marks a price far from its average.
 
 **Also known as:** z-score, standard score, ZSCORE, normalized price.
 
@@ -9967,15 +10287,15 @@ Which returns:
 ## get_mean_absolute_deviation
 Calculate the Mean Absolute Deviation of a price series: the average distance of the prices from their mean, over the full history or a rolling window.
 
-It measures the dispersion of the prices like the standard deviation, but without squaring the deviations, so a single large deviation weighs less. Lambert's Commodity Channel Index divides by it.
+The Mean Absolute Deviation of a price series is the average distance of the prices from their mean. It measures the dispersion of the prices like the standard deviation, but without squaring the deviations, so a single large deviation weighs less. Lambert's Commodity Channel Index divides by it.
 
-The formula is as follows:
+The formula for the Mean Absolute Deviation is as follows:
 
 $$
 \text{Mean Absolute Deviation} = \frac{\sum_{i=0}^{n - 1} \left\lvert \text{Close}_{t-i} - \operatorname{mean}\left(\text{Close}\right)\right\rvert}{n}
 $$
 
-with n the number of observations of the full history or of the rolling window, and the average of those same observations.
+Where n is the number of observations of the full history or of the rolling window, and mean(Close) the average of those same observations.
 
 **Also known as:** AVGDEV, average deviation, mean deviation, MAD, MD.
 
@@ -10056,17 +10376,17 @@ Which returns:
 ## get_standard_error
 Calculate the Standard Error of the mean of a price series: how uncertain the average price is as an estimate of the mean, over the full history or a rolling window.
 
-The standard error is the standard deviation divided by the square root of the number of observations.
+The standard error of the mean measures how uncertain the average of a series is as an estimate of its true mean. It is the standard deviation divided by the square root of the number of observations, so it shrinks as more observations are averaged.
 
-For a rolling window it is the uncertainty of the moving average as an estimate of the mean price of the window: the moving average plus and minus two standard errors spans roughly where that mean lies.
-
-The formula is as follows:
+The formula for the Standard Error is as follows:
 
 $$
 \text{Standard Error} = \frac{\text{StdDev}(\text{Close})}{\sqrt{n}}
 $$
 
-with the sample standard deviation (ddof=1) and n the number of observations of the full history or of the rolling window.
+Where StdDev(Close) is the sample standard deviation (ddof=1) and n the number of observations of the full history or of the rolling window.
+
+For a rolling window it is the uncertainty of the moving average as an estimate of the mean price of the window: the moving average plus and minus two standard errors spans roughly where that mean lies.
 
 **Also known as:** STDERR, standard error of the mean, SEM.
 
@@ -10142,7 +10462,7 @@ Which returns:
 ## get_entropy
 Calculate the Entropy of a series, by default the returns: how irregular and unpredictable it is, from the sample entropy of Richman and Moorman to the entropies of encoded returns of López de Prado, over the full history or a rolling window.
 
-An entropy measures how irregular and unpredictable a series is. It is low for a series that repeats itself, trends or is driven by a few cycles, and high for a series that looks like noise. The entropies come from information theory (Shannon, 1948) and from the study of physiological signals such as heart rate and EEG, where they tell regular rhythms from irregular ones; López de Prado (2018) applies them to financial series as features of how much structure the returns hold. They differ in what they count: matching stretches of values, the order of values, the spread of the power spectrum, or the symbols of encoded returns. On daily returns, which are close to noise, most entropies sit near their maximum, so they are of most use to compare assets or periods with each other, such as a rolling value over time, rather than as an absolute level.
+An entropy measures how irregular and unpredictable a series is. It is low for a series that repeats itself, trends or is driven by a few cycles, and high for a series that looks like noise. The entropies come from information theory (Shannon, 1948) and from the study of physiological signals such as heart rate and EEG, where they tell regular rhythms from irregular ones; López de Prado (2018) applies them to financial series as features of how much structure the returns hold. They differ in what they count: matching stretches of values, the order of values, the spread of the power spectrum, or the symbols of encoded returns. On returns that are close to noise, the entropies sit near their maximum, so they are of most use to compare assets or periods with each other, such as a rolling value over time, rather than as an absolute level.
 
 The Sample Entropy (SampEn) of Richman and Moorman (2000) is the negative logarithm of the conditional probability that two stretches of m values that are alike stay alike at the next value. It improves on the Approximate Entropy, which counts every stretch as a match of itself: leaving out these self-matches removes the bias towards regularity in short series and makes the value depend less on the length of the series.
 
@@ -10166,7 +10486,7 @@ $$
 
 A low Sample Entropy means stretches that are alike tend to stay alike, a regular series; a high value an irregular one. It has no unit and depends on m and r, so values are only comparable at the same settings. When no two templates match, as in a very short series, it is undefined.
 
-The Approximate Entropy (ApEn) of Pincus (1991) is the average logarithmic likelihood that stretches of m values that are alike stay alike at the next value. It was the first regularity statistic built for the short and noisy series of clinical data, where the entropies of dynamical systems theory need far more observations.
+The Approximate Entropy (ApEn) of Pincus (1991) is the average logarithmic likelihood that stretches of m values that are alike stay alike at the next value. It was built for the short and noisy series of clinical data, where the entropies of dynamical systems theory need far more observations.
 
 The formula for the Approximate Entropy first sets the tolerance r, a multiple c of the sample standard deviation of the series x (c is 0.2 by default):
 
@@ -10262,7 +10582,7 @@ It is in bits per symbol: with the binary encoding the maximum is 1 bit, when ri
 
 The Lempel-Ziv Entropy is the number of distinct phrases of the Lempel-Ziv (1978) parsing of the returns encoded into symbols, divided by the number of symbols, as López de Prado (2018) defines it: a measure of how compressible the series of symbols is. The returns become symbols first: binary (1 for a rise and 0 for a fall, returns of 0 left out), by quantile (the decile of the return with 10 bins) or by standard deviation (the bucket of one standard deviation the return falls in).
 
-The formula for the Lempel-Ziv Entropy cuts the N symbols, from the start, into the shortest phrases not seen before, and counts them as N_phrases:
+The formula for the Lempel-Ziv Entropy cuts the N symbols, from the start, into the shortest phrases not seen before, and counts them as $$N_{\text{phrases}}$$:
 
 $$
 H = \frac{N_{\text{phrases}}}{N}
@@ -10447,15 +10767,17 @@ Which returns:
 ## get_lempel_ziv_complexity
 Calculate the Lempel-Ziv Complexity of a series, by default of the direction of the returns: the number of new patterns needed to write the series down, over the full history or a rolling window.
 
-The returns are encoded into symbols (by default 1 for a rise and 0 for a fall) and parsed from the start into phrases, each the longest stretch that can be copied from earlier in the series plus one new symbol. A series that repeats itself needs few phrases, a random one many. Normalized, the complexity approaches 1 for independent, equally likely symbols and falls towards 0 for a regular series, so on daily returns it is mostly close to 1 and of use to compare assets or periods with each other.
+The Lempel-Ziv Complexity of a series counts the number of new patterns needed to write it down. The series, by default the direction of the returns, is encoded into symbols (1 for a rise and 0 for a fall) and parsed from the start into phrases, each the longest stretch that can be copied from earlier in the series plus one new symbol. A series that repeats itself needs few phrases, a random one many.
 
-The formula is as follows:
+The formula for the normalized Lempel-Ziv Complexity is as follows:
 
 $$
 \text{Normalized c}(N) = \frac{c(N) \cdot \log_{k}\left(N\right)}{N}
 $$
 
-with c(N) the number of phrases of the Lempel-Ziv (1976) parsing of the N symbols and k the number of possible symbols: 2 for the binary encoding, the number of bins for the quantile encoding and the number of distinct symbols for the sigma encoding.
+Where c(N) is the number of phrases of the Lempel-Ziv (1976) parsing of the N symbols and k the number of possible symbols: 2 for the binary encoding, the number of bins for the quantile encoding and the number of distinct symbols for the sigma encoding.
+
+Normalized, the complexity approaches 1 for independent, equally likely symbols and falls towards 0 for a regular series, so on returns that are close to noise it is close to 1 and of use to compare assets or periods with each other.
 
 **Also known as:** LZ complexity, LZ76, Lempel-Ziv-Welch complexity, LZC.
 
@@ -10506,7 +10828,7 @@ The (normalized) complexity per asset, or with `rolling` per date (a column per 
 - Each asset is measured over the dates it has a value. With `rolling`, the first value
 needs a full window of data from the start date.
 - It equals antropy's lziv_complexity of the same symbols; antropy leaves the encoding to
-the user (often above or below the median, which for returns is close to the sign).
+the user (such as above or below the median, which for returns is close to the sign).
 
 **As an example:**
 
@@ -10538,9 +10860,9 @@ Which returns:
 ## get_hjorth_parameters
 Calculate the Hjorth parameters of a series, by default the returns: its Activity, Mobility and Complexity, and the number of times it crosses zero, over the full history or a rolling window.
 
-The Activity is the variance. The Mobility, the standard deviation of the changes relative to that of the series, is a mean frequency: it is about Sqrt(2) = 1.41 for independent returns, lower when returns persist and higher when they alternate. The Complexity compares the Mobility of the changes with that of the series and grows as the series looks less like a single smooth wave. The Zero Crossings count how often the returns change sign.
+The Hjorth parameters describe a series, by default the returns, with three numbers that Hjorth (1970) introduced for EEG signals: its Activity, Mobility and Complexity. The Activity is the variance. The Mobility, the standard deviation of the changes relative to that of the series, is a mean frequency. The Complexity compares the Mobility of the changes with that of the series and grows as the series looks less like a single smooth wave. The Zero Crossings count how often the series changes sign.
 
-The formula is as follows:
+The formula for the Hjorth parameters is as follows:
 
 $$
 \text{Activity} = \operatorname{var}\left(x\right)
@@ -10554,7 +10876,9 @@ $$
 \text{Complexity} = \frac{\sqrt{\frac{\operatorname{var}\left(D_{2}\right)}{\operatorname{var}\left(D_{1}\right)}}}{\text{Mobility}}
 $$
 
-with $$D_{1}$$ the first and $$D_{2}$$ the second differences of x and var the sample variance (ddof=1). The Zero Crossings are the number of sign changes of x, values of exactly 0 skipped.
+Where x is the series, $$D_{1}$$ its first and $$D_{2}$$ its second differences and var the sample variance (ddof=1). The Zero Crossings are the number of sign changes of x, values of exactly 0 skipped.
+
+The Mobility is about Sqrt(2) = 1.41 for independent returns, lower when returns persist and higher when they alternate.
 
 **Also known as:** Hjorth activity, Hjorth mobility, Hjorth complexity, zero-crossing rate.
 
@@ -10625,7 +10949,7 @@ Which returns:
 ## get_spectral_density
 Calculate the spectral density of every series: how much of its variance comes from cycles of each length, so a peak marks a cycle in the series.
 
-The spectral density splits the variance of a series over frequencies, from slow cycles (a frequency near 0) to the fastest one that can be seen, a cycle of two periods (0.5). A frequency f is a cycle of 1 / f periods: 0.25 on quarterly data is a yearly season, and 0.02 to 0.17 on quarterly data the business cycle of 1.5 to 12 years. Returns without memory have a flat density, as white noise has the same power at every frequency; a peak at a frequency shows a cycle, and a density that rises towards 0 shows persistence. Where the autocorrelation function shows the dependence of a series lag by lag, the spectral density shows it cycle by cycle.
+The spectral density splits the variance of a series over frequencies, from slow cycles (a frequency near 0) to the fastest one that can be seen, a cycle of two periods (0.5). A frequency f is a cycle of 1 / f periods: 0.25 on quarterly data is a yearly season, and 0.03 to 0.17 on quarterly data the business cycle of 1.5 to 8 years (6 to 32 quarters, Baxter and King, 1999). Returns without memory have a flat density, as white noise has the same power at every frequency; a peak at a frequency shows a cycle, and a density that rises towards 0 shows persistence. Where the autocorrelation function shows the dependence of a series lag by lag, the spectral density shows it cycle by cycle.
 
 The Periodogram of Schuster (1898), introduced to search for hidden periodicities in meteorological data, is the squared size of the discrete Fourier transform of the series at each frequency: how strongly the series correlates with a sine and cosine wave of that frequency.
 
@@ -10676,6 +11000,7 @@ Averaging S segments divides the variance of the estimate by about S, so peaks t
 
 - paper | Periodogram, Welch Method: Priestley, M.B. (1981). "Spectral Analysis and Time Series." Academic Press.
 - paper | Periodogram: Schuster, A. (1898). "On the investigation of hidden periodicities with application to a supposed 26 day period of meteorological phenomena." Terrestrial Magnetism, 3(1), 13-41.
+- paper | Periodogram, Welch Method: Baxter, M. and King, R.G. (1999). "Measuring Business Cycles: Approximate Band-Pass Filters for Economic Time Series." The Review of Economics and Statistics, 81(4), 575-593.
 - paper | Welch Method: Welch, P.D. (1967). "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms." IEEE Transactions on Audio and Electroacoustics, 15(2), 70-73.
 - library | Referenced against scipy's [signal.periodogram](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html){:target="_blank"} (Periodogram)
 - library | Referenced against scipy's [signal.welch](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html){:target="_blank"} (Welch Method)
@@ -10741,9 +11066,9 @@ Which returns:
 ## get_coherence
 Calculate the coherence and phase of every series with another: how strongly the two move together at each cycle length, a correlation per frequency, and which one leads.
 
-Two series can be unrelated from day to day and still share their slow cycles, or the other way around; the coherence separates the two. It is near 1 at the frequencies where one series is a linear filter of the other (the same cycle, possibly shifted) and near 0 where they are unrelated. The phase is the shift of the shared cycle: a negative phase at frequency f means the other series lags by -Phase / ($$2 \pi f$$) periods.
+The coherence of two series is a correlation per frequency: how strongly they move together at each cycle length. Two series can be unrelated from day to day and still share their slow cycles, or the other way around; the coherence separates the two. The phase is the shift of the shared cycle, which shows which of the two leads.
 
-The formula is as follows:
+The formula for the Coherence is as follows:
 
 $$
 S_{\text{xy}}(f_{k}) = \frac{2}{S \cdot \sum w_{t}^{2}} \cdot \sum_{s=1}^{S} \text{Conj}(X_{s}(f_{k})) \cdot Y_{s}(f_{k})
@@ -10757,9 +11082,9 @@ $$
 \text{Phase}(f) = \text{Arg}(S_{\text{xy}}(f))
 $$
 
-with $$S_{\text{xx}}$$, $$S_{\text{yy}}$$ and $$S_{\text{xy}}$$ Welch's (1967) estimates of the spectral densities of x (the series, `column`, Return by default) and y (the series it is compared with) and of their cross-spectrum, over the S segments of L values (`segment_length`) that overlap by half, each with its mean removed and tapered by a Hann window $$w_{t}$$; Conj is the complex conjugate. The coherence lies between 0 and 1 and the phase, the angle Arg of the cross-spectrum, is in radians between -pi and pi.
+Where $$S_{\text{xx}}$$, $$S_{\text{yy}}$$ and $$S_{\text{xy}}$$ are Welch's (1967) estimates of the spectral densities of x (the series) and y (the series it is compared with) and of their cross-spectrum, over the S segments of L values that overlap by half, each with its mean removed and tapered by a Hann window $$w_{t}$$. $$X_{s}$$ and $$Y_{s}$$ are the Fourier transforms of segment s and Conj is the complex conjugate.
 
-A single segment always gives a coherence of 1, so the default segment is 256 values or, for a shorter sample, half of it (three segments).
+The coherence lies between 0 and 1: near 1 at the frequencies where one series is a linear filter of the other (the same cycle, possibly shifted) and near 0 where they are unrelated. The phase, the angle Arg of the cross-spectrum, is in radians between -pi and pi, and a negative phase at frequency f means the other series lags by -Phase / ($$2 \pi f$$) periods.
 
 **Also known as:** spectral coherence, coherency, squared coherence, cross-spectrum, cross-spectral analysis, phase spectrum, lead-lag by frequency.
 
@@ -10767,6 +11092,7 @@ A single segment always gives a coherence of 1, so the default segment is 256 va
 
 - paper | Granger, C.W.J. and Hatanaka, M. (1964). "Spectral Analysis of Economic Time Series." Princeton University Press.
 - paper | Priestley, M.B. (1981). "Spectral Analysis and Time Series." Academic Press.
+- paper | Welch, P.D. (1967). "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms." IEEE Transactions on Audio and Electroacoustics, 15(2), 70-73.
 - library | Referenced against scipy's [signal.coherence](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.coherence.html){:target="_blank"}
 - library | Referenced against scipy's [signal.csd](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.csd.html){:target="_blank"} (phase)
 
@@ -10793,6 +11119,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: Per asset the Coherence and Phase with the series it is compared with,
 per frequency (cycles per period, from 0 to 0.5), over the dates both have.
+
+**Notes:**
+
+- x is the column series (Return by default) and L is segment_length. A single segment always gives a
+coherence of 1, so the default segment is 256 values or, for a shorter sample, half of it (three segments).
+- Related measures: get_spectral_density.
 
 **As an example:**
 
@@ -10826,9 +11158,9 @@ Which returns:
 ## get_two_sample_t_test
 Calculate a two-sample t-test for every pair of tickers: whether their means (of the returns by default) differ by more than chance explains, or a nonparametric test of their distributions or a test of equal variances.
 
-A two-sample test asks whether two samples, such as the daily returns of two assets, could come from the same distribution, or whether they differ by more than chance explains. The tests differ in what they compare: the means, the whole distribution, the differences paired by date, or the variances, and in what they assume about the shape of the returns, whose fat tails break the normality that the classical tests rest on.
+A two-sample test asks whether two samples, such as the daily returns of two assets, could come from the same distribution, or whether they differ by more than chance explains. The tests differ in what they compare: the means, the whole distribution, the differences paired by date, or the variances, and in what they assume about the shape of the returns, where fat tails break the normality that the classical tests rest on.
 
-The Two-Sample t-Test compares the means of two samples. Student (1908) derived the t-distribution for a mean estimated from a small sample; its two-sample form tests the null hypothesis that two samples come from distributions with the same mean, against the two-sided alternative that the means differ. Applied to returns it answers whether one asset has had a genuinely different average return than another. Welch (1947) dropped the assumption that the two samples share the same variance, which assets rarely do, and Welch's t-test is the version used by default; Student's pooled t-test assumes equal variances.
+The Two-Sample t-Test compares the means of two samples. Student (1908) derived the t-distribution for a mean estimated from a small sample; its two-sample form tests the null hypothesis that two samples come from distributions with the same mean, against the two-sided alternative that the means differ. Applied to returns it answers whether one asset has had a genuinely different average return than another. Welch (1947) dropped the assumption that the two samples share the same variance, and Welch's t-test is the version used by default; Student's pooled t-test assumes equal variances.
 
 The formula for the Two-Sample t-Test in Welch's version divides the difference of the means by its standard error from each sample's own variance, with the Welch-Satterthwaite degrees of freedom:
 
@@ -10854,7 +11186,7 @@ $$
 \text{DF} = n_{a} + n_{b} - 2
 $$
 
-Where bar(x_a) and bar(x_b) are the means, $$s_{a}^{2}$$ and $$s_{b}^{2}$$ the sample variances (with n - 1 in the denominator) and $$n_{a}$$ and $$n_{b}$$ the sizes of the two samples. t follows the t-distribution with DF degrees of freedom: the equal means null is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with a positive t meaning the first sample has the higher mean. Student's version is slightly more powerful, but only valid when the variances are truly equal. Daily returns are so noisy compared with their mean that even large differences in average return are rarely significant over a few years, and returns that are correlated over time or with each other make the p-value too small.
+Where bar(x_a) and bar(x_b) are the means, $$s_{a}^{2}$$ and $$s_{b}^{2}$$ the sample variances (with n - 1 in the denominator) and $$n_{a}$$ and $$n_{b}$$ the sizes of the two samples. t follows the t-distribution with DF degrees of freedom: the equal means null is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with a positive t meaning the first sample has the higher mean. Student's version is slightly more powerful, but only valid when the variances are truly equal. When returns are volatile compared with their mean, even large differences in average return need many observations to be significant, and returns that are correlated over time or with each other make the p-value too small.
 
 The Mann-Whitney U Test of Mann and Whitney (1947), equivalent to the Wilcoxon rank-sum test, compares the two samples through their ranks instead of their values. It tests the null hypothesis that the two samples come from the same distribution against the alternative that one tends to give larger values than the other. Using ranks makes it robust to outliers and fat tails, where the t-test loses power.
 
@@ -10904,7 +11236,7 @@ $$
 D = \max\left(\left\lvert F_{a}(x) - F_{b}(x)\right\rvert\right)
 $$
 
-Where $$F_{a} (x)$$ and $$F_{b} (x)$$ are the shares of each sample at or below x. D lies between 0 and 1: the larger the gap, the stronger the evidence that the distributions differ. Its p-value comes from the Kolmogorov distribution for $$n_{a} \cdot n_{b} / (n_{a} + n_{b})$$ observations, with $$n_{a}$$ and $$n_{b}$$ the sizes of the samples, and the null is rejected when it is below the significance level (0.05 for the 5% level). The test is most sensitive near the middle of the distributions and has little power against differences in the tails, where returns differ most.
+Where $$F_{a} (x)$$ and $$F_{b} (x)$$ are the shares of each sample at or below x. D lies between 0 and 1: the larger the gap, the stronger the evidence that the distributions differ. Its p-value comes from the Kolmogorov distribution for $$n_{a} \cdot n_{b} / (n_{a} + n_{b})$$ observations, with $$n_{a}$$ and $$n_{b}$$ the sizes of the samples, and the null is rejected when it is below the significance level (0.05 for the 5% level). The test is most sensitive near the middle of the distributions and has little power against differences in the tails.
 
 The Levene Test of Levene (1960) asks whether two samples are equally dispersed: the null hypothesis is equal variances, the alternative that one sample is more volatile than the other. It runs an analysis of variance on the absolute deviations from each sample's mean, which makes it less sensitive to non-normal data than the Bartlett Test.
 
@@ -11013,9 +11345,8 @@ variances the statistic, its p-value and the two standard deviations.
 
 - The tests compare `column` (Return by default) of every pair of tickers. The Two-Sample
 t-Test is Welch's version by default and Student's pooled version with `equal_variance`.
-- The two return series are compared as independent samples (not paired by date), which is
-the standard use of a two-sample t-test -- if a date-by-date, paired comparison is needed
-instead, take the difference of the two return series and run a one-sample test on it. The
+- The two return series are compared as independent samples (not paired by date) -- if a date-by-date, paired
+comparison is needed instead, take the difference of the two return series and run a one-sample test on it. The
 Wilcoxon Signed-Rank Test is the exception: it pairs the two series on the dates both have.
 - The Mann-Whitney U Test and the Wilcoxon Signed-Rank Test take their two-sided p-values from
 the normal approximation, and the Kolmogorov-Smirnov Test from the Kolmogorov distribution
@@ -11049,9 +11380,9 @@ Which returns:
 ## get_f_test
 Calculate a nested-model F-test: whether extra tickers jointly improve the fit of a regression of the dependent ticker on a smaller set of tickers.
 
-Two OLS regressions of `dependent_ticker` are fitted internally: a "restricted" one on `restricted_independent_tickers` and an "unrestricted" one that adds the extra tickers. The test checks the null hypothesis that the `q` extra tickers are jointly zero, i.e. that adding them does not explain the dependent ticker any better, by comparing how much the Residual Sum of Squares (RSS) drops when they are added.
+The nested-model F-test asks whether extra regressors jointly improve the fit of a regression: the null hypothesis is that the coefficients of the q extra regressors are all zero, so adding them does not explain the dependent variable any better, the alternative that at least one is not. It compares two regressions, a restricted one on a smaller set of regressors and an unrestricted one that adds the extra regressors, by how much the Residual Sum of Squares (RSS) drops when they are added.
 
-The formula is as follows:
+The formula for the F-test is as follows:
 
 $$
 F = \frac{\frac{\text{RSS}_{\text{restricted}} - \text{RSS}_{\text{unrestricted}}}{q}}{\frac{\text{RSS}_{\text{unrestricted}}}{n - k_{\text{unrestricted}}}}
@@ -11061,7 +11392,9 @@ $$
 q = k_{\text{unrestricted}} - k_{\text{restricted}}
 $$
 
-Both models are OLS regressions of the dependent ticker's `column` (Return by default), with a constant when one is added. Where q is the number of added regressors, `n` the number of observations and `k_unrestricted` the number of parameters of the larger model. Under the null, `F` follows an F(q, n - k_unrestricted) distribution. A low p-value means the extra tickers meaningfully improve the fit as a group, even when none of them is significant individually. `get_likelihood_ratio_test` is the asymptotic Maximum Likelihood counterpart.
+Where q is the number of added regressors, n the number of observations and k_unrestricted and k_restricted the numbers of parameters of the two models. Under the null, F follows an F(q, n - k_unrestricted) distribution.
+
+A low p-value means the extra regressors meaningfully improve the fit as a group, even when none of them is significant individually.
 
 **Also known as:** nested F-test, restricted vs. unrestricted F-test, partial F-test.
 
@@ -11092,6 +11425,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.Series: The F-statistic, its numerator/denominator degrees of freedom, its p-value,
 and whether the added regressors are jointly significant at the 5% level.
+
+**Notes:**
+
+- Both models are OLS regressions of the dependent ticker's column (Return by default), with a constant when
+one is added; the restricted model uses restricted_independent_tickers.
+- Related measures: get_likelihood_ratio_test, get_wald_test.
 
 **As an example:**
 
@@ -11125,11 +11464,9 @@ Which returns:
 ## get_likelihood_ratio_test
 Calculate a nested-model Likelihood Ratio (LR) test: whether extra tickers jointly raise the likelihood of a regression of the dependent ticker on a smaller set of tickers.
 
-The test is the Maximum Likelihood analogue of the F-test of `get_f_test`.
+The nested-model Likelihood Ratio (LR) test asks whether extra regressors jointly raise the likelihood of a regression: the null hypothesis is that the coefficients of the q extra regressors are all zero, the alternative that at least one is not. It is the Maximum Likelihood analogue of the nested F-test. Instead of an F-statistic, a restricted and an unrestricted model are compared through the ratio of their likelihoods, which for linear models with normal errors reduces to a function of the two Residual Sums of Squares (RSS).
 
-As with `get_f_test`, a "restricted" and an "unrestricted" OLS regression of `dependent_ticker` are fitted internally and the null hypothesis is that the `q` extra tickers are jointly zero. Instead of an F-statistic, the two models are compared through the ratio of their likelihoods, which for linear models with normal errors reduces to a function of the two Residual Sums of Squares (RSS).
-
-The formula is as follows:
+The formula for the Likelihood Ratio test is as follows:
 
 $$
 \text{LR} = -2 \cdot \left(\ln\left(L_{\text{restricted}}\right) - \ln\left(L_{\text{unrestricted}}\right)\right)
@@ -11139,9 +11476,9 @@ $$
 \text{LR} = n \cdot \ln\left(\frac{\text{RSS}_{\text{restricted}}}{\text{RSS}_{\text{unrestricted}}}\right)
 $$
 
-Both models are OLS regressions of the dependent ticker's `column` (Return by default), with a constant when one is added, so the two lines are equal.
+Where L is the likelihood of each model and n the number of observations. Both models are OLS regressions, so the two lines are equal. Under the null the statistic is asymptotically chi-squared distributed with q degrees of freedom (Wilks, 1938).
 
-Under the null this is asymptotically chi-squared distributed with `q` degrees of freedom. Where the F-test is exact in small samples under the classical assumptions, the LR test relies on a large-sample approximation: both agree for long return histories and can differ somewhat for short ones. A low p-value means the extra tickers meaningfully improve the model.
+A low p-value means the extra regressors meaningfully improve the model. Where the F-test is exact in small samples under the classical assumptions, the LR test relies on a large-sample approximation: both agree for long return histories and can differ somewhat for short ones.
 
 **Also known as:** LR test, Wilks' likelihood ratio test.
 
@@ -11174,6 +11511,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.Series: The LR statistic, its degrees of freedom, its p-value, and whether the added
 regressors are jointly significant at the 5% level.
 
+**Notes:**
+
+- Both models are OLS regressions of the dependent ticker's column (Return by default), with a constant when
+one is added.
+- Related measures: get_f_test.
+
 **As an example:**
 
 ```python
@@ -11205,9 +11548,9 @@ Which returns:
 ## get_wald_test
 Calculate a Wald test: whether the coefficients of a regression of the dependent ticker on the independent tickers satisfy a set of linear restrictions, such as a beta of 1.
 
-A single OLS regression is fitted internally and the test checks the null hypothesis `H0: R @ beta = r`, where `R` (`restriction_matrix`) encodes `q` linear restrictions on the coefficients and `r` (`restriction_values`) holds their hypothesised values (zero by default). This generalises the t-test reported for each coefficient to combinations of coefficients, for example that two coefficients are jointly zero, that a coefficient equals a specific value (such as a beta of exactly 1), or that two tickers have the same coefficient.
+The Wald test asks whether the coefficients of a regression satisfy a set of linear restrictions: the null hypothesis is $$R \cdot \beta = r$$, where R encodes q linear restrictions on the coefficients and r holds their hypothesised values (zero by default), the alternative that at least one restriction fails. This generalises the t-test reported for each coefficient to combinations of coefficients, for example that two coefficients are jointly zero, that a coefficient equals a specific value (such as a beta of exactly 1), or that two tickers have the same coefficient. It needs only the one unrestricted regression.
 
-The formula is as follows:
+The formula for the Wald test is as follows:
 
 $$
 W = D' \cdot \left(R \cdot \operatorname{cov}\left(\hat{\beta}\right) \cdot R'\right)^{-1} \cdot D
@@ -11225,9 +11568,9 @@ $$
 \operatorname{cov}\left(\hat{\beta}\right) = \hat{\sigma}^{2} \cdot (X' \cdot X)^{-1}
 $$
 
-F is F-distributed with q and n - k degrees of freedom. hat(beta) and its classical covariance come from the OLS regression of the dependent ticker's `column` (Return by default), with a constant when one is added.
+Where hat(beta) are the OLS coefficients, X the regressors, hat(sigma)^2 the residual variance and cov(hat(beta)) the classical covariance. W is asymptotically chi-squared distributed with q degrees of freedom, and $$F = W / q$$ is reported alongside it for small samples, F-distributed with q and n - k degrees of freedom over n observations and k coefficients. For a single restriction F equals the squared t-statistic of that coefficient.
 
-Which is asymptotically chi-squared distributed with `q` degrees of freedom. `W / q` is reported alongside it as an F-statistic for small samples; for a single restriction it equals the squared t-statistic of that coefficient. A low p-value means the data reject the restriction(s).
+A low p-value means the data reject the restrictions.
 
 **Also known as:** Wald chi-squared test.
 
@@ -11271,6 +11614,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.Series: The Wald (chi-squared) statistic and its p-value, the small-sample F-statistic
 and its p-value, the number of restrictions, and whether they are rejected at the 5% level.
 
+**Notes:**
+
+- The regression is the OLS regression of the dependent ticker's column (Return by default), with a constant
+when one is added. R is restriction_matrix and r restriction_values.
+
 **As an example:**
 
 ```python
@@ -11307,14 +11655,11 @@ Which returns:
 ## get_hausman_wu_test
 Calculate a regression-based Hausman-Wu test: whether a ticker is endogenous in a regression of the dependent ticker, correlated with its error term, so that OLS is biased and an instrumental-variables fit is needed.
 
-OLS requires every regressor to be uncorrelated with the error term. When that fails, for example because of an omitted common driver, reverse causality or measurement error, the regressor is "endogenous" and OLS is biased; an instrumental-variables approach such as `get_iv_2sls` is then needed. This test checks whether that is the case before committing to a full IV fit, using two auxiliary OLS regressions:
+The regression-based Hausman-Wu test asks whether a regressor is endogenous: the null hypothesis is that it is uncorrelated with the error term (exogenous), the alternative that it is correlated with it. OLS requires every regressor to be uncorrelated with the error term. When that fails, for example because of an omitted common driver, reverse causality or measurement error, OLS is biased and an instrumental-variables approach such as Two-Stage Least Squares is needed. This test checks whether that is the case before committing to a full instrumental-variables fit.
 
-1. Regress `suspect_ticker` on the instruments (and the other tickers, if given) and keep the residuals: the part of `suspect_ticker` that the instruments do not explain.
-2. Regress `dependent_ticker` on `suspect_ticker`, those residuals (and the other tickers) and test whether the coefficient on the residuals is zero.
+The test uses two auxiliary OLS regressions. The first regresses the suspect regressor on the instruments (and the other regressors, if given) and keeps the residuals: the part of the suspect regressor that the instruments do not explain. The second regresses the dependent variable on the suspect regressor, those residuals and the other regressors, and tests whether the coefficient on the residuals is zero. If the suspect regressor is exogenous the residuals add no information, so their coefficient should be statistically zero.
 
-If `suspect_ticker` is exogenous the residuals add no information, so their coefficient should be statistically zero. A low p-value is evidence that `suspect_ticker` is endogenous and that the OLS estimate is unreliable. The test is only as good as the instruments: they must be correlated with `suspect_ticker` but not with the error term.
-
-The formula is as follows:
+The formula for the Hausman-Wu test is as follows:
 
 $$
 X_{t} = \pi_{0} + \pi' \cdot Z_{t} + \delta' \cdot W_{t} + v_{t}
@@ -11328,7 +11673,9 @@ $$
 t = \frac{\hat{\rho}}{\text{SE}(\hat{\rho})}
 $$
 
-The first stage is the OLS regression of `suspect_ticker` (X) on a constant, the instruments (Z) and `other_independent_tickers` (W), keeping the residuals hat(v_t); the second the OLS regression of `dependent_ticker` (y). t uses the classical OLS standard error and a Student-t distribution with n - k degrees of freedom; endogeneity is flagged when the p-value is below 0.05. All variables are the tickers' `column` (Return by default).
+Where X is the suspect regressor, Z the instruments, W the other regressors, hat(v_t) the residuals of the first stage and y the dependent variable. t uses the classical OLS standard error and a Student-t distribution with n - k degrees of freedom over n observations and k coefficients.
+
+Endogeneity is flagged when the p-value is below 0.05: the OLS estimate is then unreliable. The test is only as good as the instruments: they must be correlated with the suspect regressor but not with the error term.
 
 **Also known as:** Hausman test, Durbin-Wu-Hausman test, regression test for endogeneity.
 
@@ -11362,6 +11709,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.Series: The coefficient on the first-stage residuals, its t-statistic and p-value, and
 whether `suspect_ticker` is flagged as endogenous at the 5% level.
 
+**Notes:**
+
+- X is suspect_ticker, Z the instrument tickers, W other_independent_tickers and y dependent_ticker, all the
+tickers' column (Return by default); the first stage has a constant.
+- Related measures: get_iv_2sls.
+
 **As an example:**
 
 ```python
@@ -11393,7 +11746,7 @@ Which returns:
 ## get_heteroskedasticity_test
 Calculate a test for heteroskedasticity: whether the residual variance of a regression of the dependent ticker on the independent tickers moves with them or changes over time, with the Breusch-Pagan test, White's test or the Goldfeld-Quandt test.
 
-OLS standard errors assume that the residual variance is constant (homoskedasticity). When it is not, the coefficients stay unbiased, but the standard errors, t-statistics and p-values of the regression are unreliable. A test for heteroskedasticity asks whether the residual variance is constant, the null hypothesis, or moves with the regressors or over time, the alternative. In returns it usually does: errors grow when the market moves more, and volatility clusters in turbulent periods. A rejection calls for a robust (heteroskedasticity-consistent) covariance or weighted least squares.
+The Breusch-Pagan test, White's test and the Goldfeld-Quandt test are tests for heteroskedasticity: they ask whether the residual variance of a regression is constant (homoskedasticity), the null hypothesis, or moves with the regressors or over time, the alternative. OLS standard errors assume that the residual variance is constant. When it is not, the coefficients stay unbiased, but the standard errors, t-statistics and p-values of the regression are unreliable. In returns it can move: errors grow when the market moves more, and volatility clusters in turbulent periods. A rejection calls for a robust (heteroskedasticity-consistent) covariance or weighted least squares.
 
 The Breusch-Pagan Test of Breusch and Pagan (1979) regresses the squared residuals on the regressors and asks whether they explain any of the residual variance. Koenker (1981) studentized the statistic, so that it no longer assumes normally distributed errors, which matters for fat-tailed returns; that form is the one used here.
 
@@ -11531,7 +11884,7 @@ Which returns:
 ## get_durbin_watson_test
 Calculate the Durbin-Watson statistic: whether consecutive residuals of a regression of the dependent ticker on the independent tickers are correlated (first-order autocorrelation), or the Breusch-Godfrey test of autocorrelation up to a number of lags.
 
-OLS standard errors assume that the residuals of consecutive periods are uncorrelated. When they are autocorrelated, the coefficients stay unbiased but the standard errors are unreliable, usually too small, and positive autocorrelation in the residuals often signals an omitted trend or lagged effect. A test of autocorrelation asks whether the residuals are uncorrelated over time, the null hypothesis, or correlated with their own past, the alternative. A rejection calls for a HAC (heteroskedasticity and autocorrelation consistent) covariance or generalised least squares with autocorrelated errors.
+The Durbin-Watson statistic and the Breusch-Godfrey test are tests of autocorrelation: they ask whether the residuals of a regression are uncorrelated over time, the null hypothesis, or correlated with their own past, the alternative. OLS standard errors assume that the residuals of consecutive periods are uncorrelated. When they are autocorrelated, the coefficients stay unbiased but the standard errors are unreliable, and positive autocorrelation in the residuals can signal an omitted trend or lagged effect. A rejection calls for a HAC (heteroskedasticity and autocorrelation consistent) covariance or generalised least squares with autocorrelated errors.
 
 The Durbin-Watson Test of Durbin and Watson (1950, 1951) is the classical test of first-order autocorrelation in the residuals of a regression: it compares each residual with the one before it.
 
@@ -11623,7 +11976,7 @@ lagged residuals p of the Breusch-Godfrey Test (1 by default), whose rejection f
 the LM test.
 - Unlike the other tests in this module, the Durbin-Watson statistic does not carry a formal p-value/reject flag at a
 stated significance level -- see `specification_tests_model.get_durbin_watson_test` for why.
-Its interpretation flag is a rule of thumb: below 1.5 likely positive, above 2.5 likely
+Its interpretation flag reads below 1.5 as likely positive and above 2.5 as likely
 negative autocorrelation.
 
 **As an example:**
@@ -11654,7 +12007,7 @@ Which returns:
 ## get_non_nested_test
 Calculate a test between two non-nested regressions of the dependent ticker: whether the regression on the independent tickers (model A) or the one on the alternative tickers (model B) explains it, when neither is a special case of the other.
 
-Two explanations of the same returns, such as a sector ETF against the market, or one factor set against another, cannot be compared with an F-test when neither model is a special case of the other: the models are non-nested. A non-nested test takes one model as the null hypothesis and asks whether the other model explains something it misses, the alternative. Each test is run both ways, model A against model B and model B against model A. Rejecting one and not the other favours the one not rejected; rejecting both says each misses something the other has, and rejecting neither says the data cannot tell them apart. Unlike an information criterion, the tests can reject both models.
+A non-nested test compares two explanations of the same returns, such as a sector ETF against the market, or one factor set against another, when neither model is a special case of the other: the models are non-nested, so they cannot be compared with an F-test. The test takes one model as the null hypothesis and asks whether the other model explains something it misses, the alternative. Each test is run both ways, model A against model B and model B against model A. Rejecting one and not the other favours the one not rejected; rejecting both says each misses something the other has, and rejecting neither says the data cannot tell them apart. Unlike an information criterion, the tests can reject both models.
 
 The J Test of Davidson and MacKinnon (1981) adds the fitted values of the rival model to the tested model as one extra regressor: if the tested model is right, the rival's predictions should add nothing to it. It turns the comparison into a single t-test.
 
@@ -11686,7 +12039,7 @@ $$
 F = \frac{\frac{\text{SSR}_{A} - \text{SSR}}{q}}{\frac{\text{SSR}}{n - k}}
 $$
 
-Where y is the dependent series, $$X_{A}$$ the regressors of model A with a constant, $$Z_{B}$$ the regressors of model B that model A does not have, a and b their coefficients, u the error, $$\text{SSR}_{A}$$ and SSR the residual sums of squares of model A and of the combined model, q the number of columns of $$Z_{B}$$, n the number of observations and k the number of parameters of the combined model. F is F(q, n - k) distributed under the null that model A encompasses model B: model A is rejected when the p-value is below the significance level (0.05 for the 5% level). With many added regressors it loses power compared with the J Test, which adds only one.
+Where y is the dependent series, $$X_{A}$$ the regressors of model A with a constant, $$Z_{B}$$ the regressors of model B that model A does not have, a and b their coefficients, u the error, $$\text{SSR}_{A}$$ and SSR the residual sums of squares of model A and of the combined model, q the number of columns of $$Z_{B}$$, n the number of observations and k the number of parameters of the combined model. F is F(q, n - k) distributed under the null that model A encompasses model B: model A is rejected when the p-value is below the significance level (0.05 for the 5% level). With many added regressors it spends more degrees of freedom than the J Test, which adds only one.
 
 The Cox Test of Cox (1961, 1962), in the form of Pesaran (1974) for linear regressions, compares the log-likelihoods of the two models with the difference expected if the tested model were right. It is the original non-nested test, built on the likelihood ratio.
 
@@ -11739,6 +12092,7 @@ Where $$\text{SSR}_{A}$$ and $$\text{SSR}_{B}$$ are the residual sums of squares
 - paper | Cox Test: Cox, D.R. (1961). "Tests of Separate Families of Hypotheses." Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability, 1, 105-123.
 - paper | Cox Test: Cox, D.R. (1962). "Further Results on Tests of Separate Families of Hypotheses." Journal of the Royal Statistical Society, Series B, 24(2), 406-424.
 - paper | Cox Test: Pesaran, M.H. (1974). "On the General Problem of Model Selection." Review of Economic Studies, 41(2), 153-171.
+- paper | J Test, Cox Test: Godfrey, L.G. and Pesaran, M.H. (1983). "Tests of Non-Nested Regression Models: Small Sample Adjustments and Monte Carlo Evidence." Journal of Econometrics, 21(1), 133-154.
 - library | Referenced against statsmodels' [compare_j](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_j.html){:target="_blank"} (J Test)
 - library | Referenced against statsmodels' [compare_encompassing](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_encompassing.html){:target="_blank"} (Encompassing Test)
 - library | Referenced against statsmodels' [compare_cox](https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.compare_cox.html){:target="_blank"} (Cox Test)
@@ -11807,20 +12161,23 @@ Which returns:
 ## get_vif
 Calculate the Variance Inflation Factor (VIF) of every ticker: how much its correlation with the other tickers (multicollinearity) inflates the variance of its coefficient when they are regressors together.
 
-Multicollinearity, where one regressor can (nearly) be predicted from the others, does not bias regression coefficients but inflates their standard errors. Individual coefficients can then look insignificant, and swing wildly between samples, even when the regressors jointly explain the dependent variable well. VIF measures this for each ticker by regressing it on all the other tickers.
+The Variance Inflation Factor (VIF) measures multicollinearity: how much the correlation of a regressor with the other regressors inflates the variance of its coefficient. Multicollinearity, where one regressor can (nearly) be predicted from the others, does not bias regression coefficients but inflates their standard errors. Individual coefficients can then look insignificant, and swing wildly between samples, even when the regressors jointly explain the dependent variable well. The VIF measures this for each regressor by regressing it on all the others.
 
-The formula is as follows:
+The formula for the Variance Inflation Factor is as follows:
 
 $$
 \text{VIF}_{i} = \frac{1}{1 - R_{i}^{2}}
 $$
 
-Where $$R_{i}^{2}$$ is the R-squared of the OLS regression of ticker i's `column` (Return by default) on a constant and every other ticker's `column`. A VIF of 1 means the ticker is uncorrelated with the others; a VIF of `V` means the variance of its coefficient is `V` times larger than it would be without multicollinearity. As a rule of thumb, a VIF above 10 (or above 5 for a stricter cutoff) signals problematic multicollinearity. This is common with assets that move closely together, such as several stocks from the same sector, and is worth checking before using them together as independent tickers in `get_ols` or the other regression methods.
+Where $$R_{i}^{2}$$ is the R-squared of the OLS regression of regressor i on a constant and every other regressor.
+
+A VIF of 1 means the regressor is uncorrelated with the others; a VIF of V means the variance of its coefficient is V times larger than it would be without multicollinearity. Marquardt (1970) treats a VIF above 10 as a sign of harmful multicollinearity. Assets that move closely together, such as several stocks from the same sector, have high VIFs, which is worth checking before using them together as independent tickers in a regression.
 
 **Also known as:** VIF.
 
 **References:**
 
+- paper | Marquardt, D.W. (1970). "Generalized Inverses, Ridge Regression, Biased Linear Estimation, and Nonlinear Estimation." Technometrics, 12(3), 591-612.
 - library | Referenced against statsmodels' [variance_inflation_factor](https://www.statsmodels.org/stable/generated/statsmodels.stats.outliers_influence.variance_inflation_factor.html){:target="_blank"}
 
 **Args:**
@@ -11845,7 +12202,9 @@ pd.Series: The VIF of each asset, indexed by ticker.
 
 - Unlike the other methods in this module, `get_vif` has no `dependent_ticker` -- VIF is a
 property of the regressors alone, independent of any particular dependent variable.
-- `VIF > 10` is the conventional rule-of-thumb threshold for concerning multicollinearity.
+- `VIF > 10` is the threshold of Marquardt (1970) for harmful multicollinearity.
+- Every regressor is a ticker's column (Return by default).
+- Related measures: get_ols.
 
 **As an example:**
 
@@ -11875,7 +12234,7 @@ Which returns:
 ## get_ramsey_reset_test
 Calculate a test of the functional form: whether a linear regression of the dependent ticker on the independent tickers misses a non-linear term, with Ramsey's RESET test, the Rainbow test or the Harvey-Collier test.
 
-A test of the functional form asks whether a linear regression describes the relation correctly, the null hypothesis, or misses a non-linear term, a transformation or a relevant variable, the alternative. A misspecified form biases the coefficients and leaves structure in the residuals. The tests say that something is missing, not what: a rejection is a signal to reconsider the specification, for example with a squared or interaction term or a log transformation, not a prescription.
+Ramsey's RESET test, the Rainbow test and the Harvey-Collier test are tests of the functional form: they ask whether a linear regression describes the relation correctly, the null hypothesis, or misses a non-linear term, a transformation or a relevant variable, the alternative. A misspecified form biases the coefficients and leaves structure in the residuals. The tests say that something is missing, not what: a rejection is a signal to reconsider the specification, for example with a squared or interaction term or a log transformation, not a prescription.
 
 The Ramsey RESET Test (regression equation specification error test) of Ramsey (1969) uses the fact that the fitted values of a misspecified linear regression still carry information about the missing piece. It adds powers of the fitted values to the regression and checks whether they are jointly significant, comparing the original (restricted) with the augmented (unrestricted) model.
 
@@ -12018,7 +12377,7 @@ Which returns:
 ## get_chow_test
 Calculate the Chow test: whether the coefficients of a regression of the dependent ticker on the independent tickers changed at a given break date (a structural break), or the Quandt-Andrews test when the date is unknown.
 
-A test for a structural break asks whether the coefficients of a regression stayed the same throughout the sample, the null hypothesis, or changed at some date, the alternative: an asset's beta shifting after a merger, a regulatory change or a market regime change. A single regression over a sample with a break is misspecified, as its coefficients average two different relations.
+The Chow test and the Quandt-Andrews test are tests for a structural break: they ask whether the coefficients of a regression stayed the same throughout the sample, the null hypothesis, or changed at some date, the alternative: an asset's beta shifting after a merger, a regulatory change or a market regime change. A single regression over a sample with a break is misspecified, as its coefficients average two different relations.
 
 The Chow Test of Chow (1960) checks for a break at a date chosen in advance. It splits the sample at that date into a period before and a period after, fits the regression on each part and on the full sample, and asks with an F-test whether letting the coefficients differ between the two periods reduces the residual sum of squares by more than chance explains.
 
@@ -12028,7 +12387,7 @@ $$
 F = \frac{\frac{\text{RSS}_{\text{pooled}} - (\text{RSS}_{1} + \text{RSS}_{2})}{k}}{\frac{\text{RSS}_{1} + \text{RSS}_{2}}{n - 2 \cdot k}}
 $$
 
-Where RSS_pooled is the residual sum of squares of the full-sample regression, $$\text{RSS}_{1}$$ and $$\text{RSS}_{2}$$ those of the regressions before and after the break date, k the number of parameters (including the constant) and n the total number of observations. F follows an F(k, n - 2 * k) distribution under the null of no break: a break at the date is found when the p-value is below the significance level (0.05 for the 5% level). The date must be chosen before looking at the data; testing many candidate dates and keeping the most significant overstates the evidence, which is what the Quandt-Andrews Test corrects. The test also assumes the same residual variance in both periods, and a change in variance alone can lead it to reject.
+Where $$\text{RSS}_{\text{pooled}}$$ is the residual sum of squares of the full-sample regression, $$\text{RSS}_{1}$$ and $$\text{RSS}_{2}$$ those of the regressions before and after the break date, k the number of parameters (including the constant) and n the total number of observations. F follows an F(k, n - 2 * k) distribution under the null of no break: a break at the date is found when the p-value is below the significance level (0.05 for the 5% level). The date must be chosen before looking at the data; testing many candidate dates and keeping the most significant overstates the evidence, which is what the Quandt-Andrews Test corrects. The test also assumes the same residual variance in both periods, and a change in variance alone can lead it to reject.
 
 The Quandt-Andrews Test is the Chow Test for a break at an unknown date. Quandt (1960) proposed taking the largest Chow statistic over all candidate dates; Andrews (1993) derived the distribution of that maximum, which lies well above the F-distribution, because the date was searched for.
 

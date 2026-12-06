@@ -31,6 +31,8 @@ pip install financetoolkit -U
 ## collect_all_metrics
 Collect all risk metrics of every asset in one table: its volatility, tail risk, drawdowns and distribution side by side.
 
+A risk overview puts the volatility, tail risk, drawdowns and distribution of every asset in one table, as risk has more than one face. Volatility measures how much the returns of an asset swing around their mean, the value at risk and the conditional value at risk how much it can lose on a bad day, the drawdowns how far it has fallen from an earlier peak and how long it took to recover, and the skewness and kurtosis how far the shape of its returns departs from the normal distribution. Putting these measures next to each other per period shows which kind of risk dominates an asset and how its risk profile changes over time, a starting point for comparing assets and for deciding which risk needs a closer look.
+
 **References:**
 
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
@@ -61,8 +63,6 @@ pd.Series or pd.DataFrame: Risk metrics calculated based on the specified parame
 **Notes:**
 
 - The method calculates various risk metrics for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the ratio values
-using the specified `lag`.
 
 **As an example:**
 
@@ -96,11 +96,11 @@ Which returns:
 ## get_factor_analysis
 Calculate the factor analysis (predictive power) of the risk metrics: whether the tickers that score high on a metric go on to return more than those that score low.
 
-Per period, the information coefficient (IC) is the Spearman rank correlation between the metric of the tickers in the period and their return over the following horizon: 1 means the metric ranks the later returns perfectly, -1 in reverse and 0 that it says nothing about them. The IC measures skill in Grinold and Kahn's fundamental law of active management, $$\text{IR} \approx \text{IC} \times \sqrt{\text{breadth}}$$: a small but consistent IC across many tickers and periods gives a high information ratio.
+Factor analysis tests whether a risk metric predicts returns. Its central measure is the information coefficient (IC) of each period: the Spearman rank correlation between the metric of the tickers in the period and their return over the following horizon. An IC of 1 means the metric ranks the later returns perfectly, -1 in reverse and 0 that it says nothing about them. The IC measures skill in Grinold and Kahn's fundamental law of active management, $$\text{IR} \approx \text{IC} \times \sqrt{\text{breadth}}$$: a small but consistent IC across many tickers and periods gives a high information ratio.
 
-The summary has a row per metric and horizon with the mean IC, its standard deviation, the IC information ratio (mean divided by standard deviation), the t-statistic of the mean with its p-value, the skewness and excess kurtosis of the IC, the share of periods with a positive IC, the number of periods, the top minus bottom spread (the mean forward return of the highest quantile minus that of the lowest), the annualized alpha and the beta of the factor-weighted long-short portfolio against the equally weighted tickers, the mean turnover of the top and bottom quantiles and the mean rank autocorrelation of the metric from one period to the next. With detail, it returns one part of the analysis per period, quantile or group for a single metric.
+The summary of a metric and horizon holds the mean IC, its standard deviation, the IC information ratio (mean divided by standard deviation), the t-statistic of the mean with its p-value, the skewness and excess kurtosis of the IC, the share of periods with a positive IC and the number of periods. It adds the top minus bottom spread (the mean forward return of the highest quantile minus that of the lowest), the annualized alpha and the beta of the factor-weighted long-short portfolio against the equally weighted tickers, the mean turnover of the top and bottom quantiles and the mean rank autocorrelation of the metric from one period to the next. A detailed view shows one part of the analysis per period, quantile or group for a single metric.
 
-The formula is as follows, with $$f_{i , t}$$ the factor of ticker i in period t, $$R_{i , t}$$ its forward return over the horizon h from period t, bar(f_t) and bar(R_t) the means over the N tickers (of the group of i for the demeaned return), Spearman the rank correlation over the tickers, P the number of periods per year and T the number of periods:
+The formula for the factor analysis is as follows:
 
 $$
 \text{IC}_{t} = \text{Spearman}(f_{i,t}, R_{i,t})
@@ -142,9 +142,7 @@ $$
 \text{Quantile Standard Error} = \frac{\operatorname{std}\left(\text{Quantile Return}_{t}\right)}{\sqrt{T}}
 $$
 
-Where $$w_{i , t}$$ is the weight of the factor portfolio, $$R_{F , t}$$ its return, regressed on the return $$R_{U , t}$$ of the equally weighted tickers for its alpha and beta, the per period lines turn a mean return and its standard error over h periods into one period, and the standard error of a quantile is the standard deviation of its return over the periods divided by the square root of their number.
-
-Each metric is measured within each period (e.g. the volatility of a month's daily returns) and compared with the returns from the close of the period's last trading day onwards, using the dividend and split adjusted close, so a metric never overlaps the returns it is compared with. Each ticker keeps its own history: a ticker without a value or a return in a period is left out of that period only.
+Where $$f_{i , t}$$ is the factor of ticker i in period t, $$R_{i , t}$$ its forward return over the horizon h from period t, bar(f_t) and bar(R_t) the means over the N tickers (of the group of i for the demeaned return), Spearman the rank correlation over the tickers, P the number of periods per year and T the number of periods. $$w_{i , t}$$ is the weight of the factor portfolio and $$R_{F , t}$$ its return, regressed on the return $$R_{U , t}$$ of the equally weighted tickers for its alpha and beta. The per period lines turn a mean return and its standard error over h periods into one period, and the standard error of a quantile is the standard deviation of its return over the periods divided by the square root of their number.
 
 **References:**
 
@@ -218,6 +216,11 @@ analysis of the metric.
 
 **Notes:**
 
+- Each metric is measured within each period (e.g. the volatility of a month's daily
+returns) and compared with the returns from the close of the period's last trading day
+onwards, using the dividend and split adjusted close, so a metric never overlaps the
+returns it is compared with. Each ticker keeps its own history: a ticker without a
+value or a return in a period is left out of that period only.
 - The IC is reported as measured: the low-volatility anomaly, where the least
 volatile stocks go on to return more, shows as a negative IC for the volatility.
 Read the sign as the direction of the relationship.
@@ -284,13 +287,11 @@ Which returns:
 ## get_tail_dependence_coefficient
 Calculate the Upper and Lower Tail Dependence Coefficients between `ticker_a` and `ticker_b`: how likely one asset is in extreme distress given that the other one already is.
 
-Without a pair, every ticker is paired with the benchmark, which tells how likely each company is to be in distress when the market is.
+The Tail Dependence Coefficient is the probability that one asset is in extreme distress given that the other one already is. The Upper Tail Dependence Coefficient looks at joint rallies and the Lower Tail Dependence Coefficient at joint crashes. Paired with the market, it tells how likely a company is to be in distress when the market is.
 
-Correlation only captures the *average* co-movement between two assets -- it says nothing about whether they are more likely to crash together than an equivalent gaussian relationship would imply. The Tail Dependence Coefficient answers that specific question directly: the probability that one asset is in extreme distress, given that the other one already is.
+Correlation only captures the average co-movement between two assets. It says nothing about whether they are more likely to crash together than an equivalent gaussian relationship would imply, and that is the question the Tail Dependence Coefficient answers.
 
-The empirical estimate at $$q = 0.95$$ rests on the few days on which both assets are in their worst (or best) 5% at the same time, so it needs several years of daily data to be stable. A gaussian dependence of any correlation below 1 implies zero tail dependence, so a Lower Tail Dependence Coefficient well above zero means that diversification between the two assets is weakest exactly when it is needed.
-
-The formula is as follows (with the default empirical estimate and a q of 0.95):
+The formula for the empirical Tail Dependence Coefficient is as follows:
 
 $$
 \text{Upper Tail Dependence} = \frac{N_{\text{AB},U}}{N_{A,U}}
@@ -300,7 +301,9 @@ $$
 \text{Lower Tail Dependence} = \frac{N_{\text{AB},L}}{N_{A,L}}
 $$
 
-Where A and B are the values of `ticker_a` and `ticker_b` on their common dates and $$Q_{A}$$ and $$Q_{B}$$ their empirical quantiles, $$N_{A , U}$$ the number of dates with $$A > Q_{A} (q)$$, $$N_{\text{AB} , U}$$ the number with both $$A > Q_{A} (q)$$ and $$B > Q_{B} (q)$$, $$N_{A , L}$$ the number with $$A \leq Q_{A} (1 - q)$$ and $$N_{\text{AB} , L}$$ the number with both $$A \leq Q_{A} (1 - q)$$ and $$B \leq Q_{B} (1 - q)$$. With the gaussian copula both coefficients are 0 (1 only for a correlation of exactly 1), and with the Student-T copula both are $$2 \cdot t_{v + 1} (- \sqrt{(v + 1) \cdot (1 - \rho) / (1 + \rho)})$$, with v = `dof`, rho the Pearson correlation and $$t_{v + 1}$$ the Student-T distribution function.
+Where A and B are the values of the two assets on their common dates and $$Q_{A}$$ and $$Q_{B}$$ their empirical quantiles, $$N_{A , U}$$ the number of dates with $$A > Q_{A} (q)$$, $$N_{\text{AB} , U}$$ the number with both $$A > Q_{A} (q)$$ and $$B > Q_{B} (q)$$, $$N_{A , L}$$ the number with $$A \leq Q_{A} (1 - q)$$ and $$N_{\text{AB} , L}$$ the number with both $$A \leq Q_{A} (1 - q)$$ and $$B \leq Q_{B} (1 - q)$$. With the gaussian copula both coefficients are 0 (1 only for a correlation of exactly 1), and with the Student-T copula both are $$2 \cdot t_{v + 1} (- \sqrt{(v + 1) \cdot (1 - \rho) / (1 + \rho)})$$, with v the degrees of freedom, rho the Pearson correlation and $$t_{v + 1}$$ the Student-T distribution function.
+
+The empirical estimate at $$q = 0.95$$ rests on the few days on which both assets are in their worst (or best) 5% at the same time, so it needs several years of daily data to be stable. A gaussian dependence of any correlation below 1 implies zero tail dependence, so a Lower Tail Dependence Coefficient well above zero means that diversification between the two assets is weakest exactly when it is needed.
 
 **Also known as:** tail dependence, extremal dependence coefficient.
 
@@ -348,8 +351,8 @@ pair, or a DataFrame with a row per ticker paired with `ticker_b` (or the benchm
 
 **Notes:**
 
-- The method retrieves historical data based on the specified `period` for each pair of
-assets and estimates the tail dependence coefficient between them.
+- Without a pair, every ticker is paired with the benchmark.
+- The formula shows the default empirical estimate with a q of 0.95.
 
 **As an example:**
 
@@ -380,21 +383,17 @@ Which returns:
 ## get_copula_parameters
 Calibrate a bivariate copula between `ticker_a` and `ticker_b`: how their returns move together apart from their own distributions, including how often their crashes or rallies coincide.
 
-It is fitted on the pseudo-observations (ranks) of their returns: the Clayton, Gumbel and Frank parameters by maximum likelihood, the gaussian correlation from the normal scores, and the Student-T correlation from Kendall's tau with the degrees of freedom by maximum likelihood (Demarta & McNeil, 2005).
+A copula separates the dependence structure between two assets from their individual (marginal) return distributions (Sklar's theorem), so the two can be modelled independently. Calibrating a copula shows how the returns of two assets move together apart from their own distributions, including how often their crashes or rallies coincide. Five families are supported, each capturing a different shape of dependence:
 
-When `ticker_a`/`ticker_b` are not given, every unique pair among the Toolkit's tickers is calibrated instead.
-
-A copula separates the dependence structure between two assets from their individual (marginal) return distributions (Sklar's theorem), letting the two be modeled independently. Five families are supported, each capturing a different shape of dependence:
-
-- Gaussian: zero tail dependence -- crashes and rallies are no more likely to happen together than the correlation alone implies. Included mainly as a baseline, since real asset returns typically show more joint tail risk than this.
+- Gaussian: zero tail dependence, so crashes and rallies are no more likely to happen together than the correlation alone implies. It is included mainly as a baseline, as asset returns can show more joint tail risk than this (McNeil, Frey and Embrechts, 2015).
 - Student-T: symmetric, nonzero tail dependence in both tails.
-- Clayton: nonzero *lower* tail dependence only -- assets crash together more than they rally together. The most common choice for equity return pairs.
-- Gumbel: nonzero *upper* tail dependence only -- assets rally together more than they crash together.
-- Frank: zero tail dependence in both tails, but (unlike gaussian) can represent negative dependence and is symmetric around independence.
+- Clayton: nonzero lower tail dependence only, as assets crash together more than they rally together.
+- Gumbel: nonzero upper tail dependence only, as assets rally together more than they crash together.
+- Frank: zero tail dependence in both tails, but (unlike the gaussian) it can represent negative dependence and is symmetric around independence.
 
-See `get_best_fitting_copula` to compare all five by AIC on the same pair of assets, and see `get_copula_simulation` to draw joint scenarios from the fitted copula.
+Each copula is fitted on the pseudo-observations (ranks) of the returns: the Clayton, Gumbel and Frank parameters by maximum likelihood, the gaussian correlation from the normal scores, and the Student-T correlation from Kendall's tau with the degrees of freedom by maximum likelihood (Demarta & McNeil, 2005).
 
-The formula is as follows:
+The formula for the copula parameters is as follows:
 
 $$
 u_{i} = \frac{\text{Rank}(A_{i})}{n + 1}
@@ -420,7 +419,9 @@ $$
 \text{AIC} = 2 \cdot k - 2 \cdot \text{Log Likelihood}
 $$
 
-Where A and B are the values of the two assets on their n common dates, Rank the ascending rank, $$\text{Phi}_{\text{inv}}$$ the standard normal quantile, Kendall Tau the rank correlation of Kendall, c the copula density (the Student-T copula maximizes over its Degrees of Freedom too) and k the number of fitted parameters (2 for the Student-T, 1 otherwise). The search bounds are [2.05, 60] for the Degrees of Freedom and, for Theta, [0.0001, 100] (Clayton), [1, 50] (Gumbel) and [-50, 50] (Frank). The implied tail dependence is $$2^{- 1 / \text{Theta}}$$ in the lower tail for Clayton, $$2 - 2^{1 / \text{Theta}}$$ in the upper tail for Gumbel, $$2 \cdot t_{v + 1} (- \sqrt{(v + 1) \cdot (1 - \text{Rho}) / (1 + \text{Rho})})$$ in both tails for the Student-T and 0 otherwise.
+Where A and B are the values of the two assets on their n common dates, Rank the ascending rank, $$\text{Phi}_{\text{inv}}$$ the standard normal quantile, Kendall Tau the rank correlation of Kendall, c the copula density (the Student-T copula maximizes over its Degrees of Freedom too) and k the number of fitted parameters (2 for the Student-T, 1 otherwise). The search bounds are [2.05, 60] for the Degrees of Freedom and, for Theta, [0.0001, 100] (Clayton), [1, 50] (Gumbel) and [-50, 50] (Frank).
+
+The implied tail dependence is $$2^{- 1 / \text{Theta}}$$ in the lower tail for Clayton, $$2 - 2^{1 / \text{Theta}}$$ in the upper tail for Gumbel, $$2 \cdot t_{v + 1} (- \sqrt{(v + 1) \cdot (1 - \text{Rho}) / (1 + \text{Rho})})$$ in both tails for the Student-T and 0 otherwise.
 
 **Also known as:** copula calibration, copula fit, dependence modeling.
 
@@ -470,8 +471,8 @@ pair when neither ticker is given.
 
 **Notes:**
 
-- The method retrieves historical data based on the specified `period` and calibrates the
-requested copula between the given pair, or every pair, of tickers.
+- Without a pair, every unique pair among the Toolkit's tickers is calibrated.
+- Related measures: get_best_fitting_copula, get_copula_simulation.
 
 **As an example:**
 
@@ -505,13 +506,11 @@ Which returns:
 ## get_copula_simulation
 Simulate joint return scenarios of `ticker_a` and `ticker_b` from a bivariate copula: draws that keep how the two move together, including in their tails.
 
-The copula is calibrated as in `get_copula_parameters`.
+A copula simulation draws joint return scenarios of two assets that keep how the two move together, including in their tails. This is what a copula-based portfolio Monte Carlo simulation needs: draws that preserve the calibrated dependence structure, including the tail dependence of the Student-T, Clayton and Gumbel families, which a plain multivariate gaussian simulation, without tail dependence, does not have.
 
-When `ticker_a`/`ticker_b` are not given, every unique pair among the Toolkit's tickers is calibrated and simulated instead, as columns grouped under a top-level (Ticker A, Ticker B) column per pair.
+The copula is calibrated on the ranks of the returns as for the copula parameters, and each draw is mapped back to returns through the empirical distribution of each asset's own history.
 
-This is what a copula-based portfolio Monte Carlo simulation needs: draws that preserve the calibrated dependence structure -- including tail dependence, for the Student-T, Clayton and Gumbel families -- rather than the (typically understated) joint crash risk a plain multivariate gaussian simulation would produce.
-
-The formula is as follows (with the default gaussian copula and empirical margins):
+The formula for the copula simulation with a gaussian copula and empirical margins is as follows:
 
 $$
 U = \Phi(Z_{1})
@@ -529,7 +528,7 @@ $$
 \text{Simulated Return B} = \text{Quantile}(B, V)
 $$
 
-Where $$Z_{1}$$ and $$Z_{2}$$ are standard normal draws with correlation Rho, Phi is the standard normal distribution function, Rho is fitted as in `get_copula_parameters` and Quantile is the empirical quantile (linear interpolation) of each asset's own history. The Student-T copula scales ($$Z_{1} , Z_{2}$$) by $$\sqrt{v / W}$$, with $$W \sim \chi^{2} (v)$$, and maps them with the Student-T distribution function; the Clayton, Gumbel and Frank copulas draw U and T uniformly and solve $$C (V \vert U) = T$$ for V.
+Where $$Z_{1}$$ and $$Z_{2}$$ are standard normal draws with correlation Rho, Phi is the standard normal distribution function, Rho is fitted as for the copula parameters and Quantile is the empirical quantile (linear interpolation) of each asset's own history. The Student-T copula scales ($$Z_{1} , Z_{2}$$) by $$\sqrt{v / W}$$, with $$W \sim \chi^{2} (v)$$, and maps them with the Student-T distribution function; the Clayton, Gumbel and Frank copulas draw U and T uniformly and solve $$C (V \vert U) = T$$ for V.
 
 **Also known as:** copula Monte Carlo, dependence simulation, scenario generation.
 
@@ -581,8 +580,10 @@ empirical margins) for a single given pair, or with columns grouped by
 
 **Notes:**
 
-- The method retrieves historical data based on the specified `period`, calibrates the
-requested copula, and simulates from it, for the given pair or every pair of tickers.
+- Without a pair, every unique pair among the Toolkit's tickers is calibrated and simulated, as columns
+grouped under a top-level (Ticker A, Ticker B) column per pair.
+- The formula shows the default gaussian copula with empirical margins.
+- Related measures: get_copula_parameters, get_best_fitting_copula.
 
 **As an example:**
 
@@ -614,17 +615,17 @@ Which returns:
 ## get_best_fitting_copula
 Calculate which copula family best describes how `ticker_a` and `ticker_b` move together, by comparing all five supported families on their AIC (Akaike Information Criterion).
 
-Each family is calibrated as in `get_copula_parameters`. The lower the AIC, the better the fit relative to its number of parameters, so the top row is the best-fitting family.
+The best-fitting copula is the family, out of the Gaussian, Student-T, Clayton, Gumbel and Frank copulas, that best describes how two assets move together. The families are compared on the Akaike Information Criterion (AIC), which rewards a close fit and penalizes the number of parameters, so a family with an extra parameter has to fit clearly better to win. Each family is calibrated as for the copula parameters.
 
-When `ticker_a`/`ticker_b` are not given, every unique pair among the Toolkit's tickers is compared instead.
-
-The formula is as follows:
+The formula for the Akaike Information Criterion is as follows:
 
 $$
 \text{AIC} = 2 \cdot k - 2 \cdot \text{Log Likelihood}
 $$
 
-Where the Log-Likelihood is that of each family fitted as in `get_copula_parameters` and k the number of fitted parameters (2 for the Student-T copula, 1 for the others).
+Where the Log-Likelihood is that of each family fitted on the ranks of the returns and k the number of fitted parameters (2 for the Student-T copula, 1 for the others).
+
+The lower the AIC, the better the fit relative to the number of parameters, so the family with the lowest AIC describes the pair best.
 
 **Also known as:** copula selection, copula comparison.
 
@@ -674,8 +675,9 @@ with a "Best Copula" column and that family's fitted stats).
 
 **Notes:**
 
-- The method retrieves historical data based on the specified `period` and calibrates every
-supported copula family for the given pair, or every pair, of tickers.
+- Without a pair, every unique pair among the Toolkit's tickers is compared.
+- The families are sorted by AIC, so the top row is the best-fitting family.
+- Related measures: get_copula_parameters, get_copula_simulation.
 
 **As an example:**
 
@@ -709,13 +711,11 @@ Which returns:
 ## get_covar
 Calculate the (Delta-)CoVaR of `ticker`: how much worse its Value at Risk gets when `conditioning_ticker` is in its own distress state, the spillover of tail risk.
 
-Without a pair, it measures how much each ticker's distress adds to the tail risk of the benchmark (the market as the "system"), as in Adrian & Brunnermeier (2016).
+The CoVaR is the Value at Risk of one asset given that another asset is in distress, at its own Value at Risk. Ordinary Value at Risk treats each asset in isolation, which misses systemic risk: the distress of one asset can spill over and worsen the risk of another. The CoVaR measures that spillover of tail risk, and the Delta-CoVaR isolates the marginal, distress-specific contribution by subtracting the same construction evaluated in the normal (median) state instead.
 
-Ordinary Value at Risk treats each asset in isolation, which misses systemic risk -- the fact that one asset's distress can spill over and worsen another's risk. CoVaR directly measures that spillover: it is the VaR of `ticker`, conditional on `conditioning_ticker` itself being at its own `alpha`-VaR, estimated via a linear Quantile Regression of `ticker`'s returns on `conditioning_ticker`'s returns at quantile `alpha`. The Delta-CoVaR isolates the marginal, distress-specific contribution by subtracting the same construction evaluated in the "normal" (median) state instead.
+CoVaR was introduced to measure systemic risk. In its original application the asset is a financial-system index (or a bank's peers) and the conditioning asset a single institution, so the Delta-CoVaR reads as that institution's contribution to system-wide tail risk. Both are estimated with a linear quantile regression of the returns of the asset on those of the conditioning asset at quantile alpha.
 
-CoVaR was introduced to measure systemic risk: in its original application `ticker` is a financial-system index (or a bank's peers) and `conditioning_ticker` a single institution, so the Delta-CoVaR reads as that institution's contribution to system-wide tail risk. Because the quantile regression is fitted at the `alpha` quantile, it needs several years of daily data, and the result is a statement about co-movement in the tails, not about causality.
-
-The formula is as follows (with the default alpha of 0.05):
+The formula for the CoVaR is as follows:
 
 $$
 Q_{\alpha}(A) = \text{Intercept} + \text{Slope} \cdot B
@@ -729,7 +729,9 @@ $$
 \Delta\text{CoVaR} = \text{Slope} \cdot (\text{VaR}_{B} - \text{Median}(B))
 $$
 
-Where $$Q_{\alpha} (A)$$ is the alpha-quantile of A given B, A are the values of `ticker` and B those of `conditioning_ticker` on their common dates, the Intercept and Slope come from a linear quantile regression at quantile alpha (minimizing the check loss) and $$\text{VaR}_{B}$$ is the empirical alpha-quantile of B.
+Where A are the values of the asset and B those of the conditioning asset on their common dates, $$Q_{\alpha} (A)$$ is the alpha-quantile of A given B, the Intercept and Slope come from a linear quantile regression at quantile alpha (minimizing the check loss) and $$\text{VaR}_{B}$$ is the empirical alpha-quantile of B.
+
+Because the quantile regression is fitted at the alpha quantile, it needs several years of daily data, and the result is a statement about co-movement in the tails, not about causality.
 
 **Also known as:** Conditional Value at Risk (systemic risk sense), Delta-CoVaR.
 
@@ -772,8 +774,9 @@ DataFrame with a row per conditioning ticker otherwise.
 
 **Notes:**
 
-- The method retrieves historical data based on the specified `period` for each pair of
-assets and estimates the CoVaR of `ticker` conditional on `conditioning_ticker`.
+- Without a pair, it measures how much each ticker's distress adds to the tail risk of the benchmark (the
+market as the "system"), as in Adrian & Brunnermeier (2016).
+- The formula shows the default alpha of 0.05.
 
 **As an example:**
 
@@ -802,9 +805,11 @@ Which returns:
 ## get_marginal_expected_shortfall
 Calculate the Marginal Expected Shortfall (MES) of each ticker per period: its average return on the days the market (the benchmark) is in its worst `alpha` tail.
 
-Acharya, Pedersen, Philippon and Richardson (2017) show that a financial institution's contribution to the Expected Shortfall of the system is its MES, the return it is expected to make when the system as a whole is in its tail. Measured over a year of daily returns on the 5% worst days of the market, the MES of the financial firms before 2007 predicted which of them lost the most in the crisis. Where the CoVaR asks how much the system suffers when a firm is in distress, the MES asks how much a firm suffers when the system is; it is the market component of SRISK (see `get_srisk`).
+The Marginal Expected Shortfall (MES) is the average return of an asset on the days the market is in its worst alpha tail. Acharya, Pedersen, Philippon and Richardson (2017) show that a financial institution's contribution to the Expected Shortfall of the system is its MES, the return it is expected to make when the system as a whole is in its tail.
 
-The formula is as follows (with the default alpha of 0.05):
+Measured over a year of daily returns on the 5% worst days of the market, the MES of the financial firms before 2007 predicted which of them lost the most in the crisis. Where the CoVaR asks how much the system suffers when a firm is in distress, the MES asks how much a firm suffers when the system is. It is the market component of SRISK.
+
+The formula for the Marginal Expected Shortfall is as follows:
 
 $$
 \text{VaR}_{\alpha} = \text{Quantile}(\text{Market Return}, \alpha)
@@ -822,7 +827,7 @@ $$
 I_{t} = 0 \quad \text{if } \text{Market Return}_{t} > \text{VaR}_{\alpha}
 $$
 
-Where $$\text{VaR}_{\alpha}$$ is the alpha-quantile of the market returns within the period, so the MES is the average return on the days the market return is at or below it, and the returns are the daily returns of the Adjusted Close within the period on the days the ticker and the market both have a return, and the quantile interpolates linearly between the two nearest returns. The MES is reported as a return, negative for a loss, like the Value at Risk and the Conditional Value at Risk (the paper reports the loss, -MES). With `rolling`, the days of the last `rolling` periods are used together.
+Where $$\text{VaR}_{\alpha}$$ is the alpha-quantile of the market returns within the period, interpolated linearly between the two nearest returns, so the MES is the average return on the days the market return is at or below it.
 
 **Also known as:** MES, marginal expected shortfall, systemic expected shortfall, tail beta.
 
@@ -873,6 +878,12 @@ pd.DataFrame: The MES as a return, with the periods as the index and the tickers
 
 **Notes:**
 
+- The returns are the daily returns of the Adjusted Close within the period on the days the ticker and the
+market both have a return. With rolling, the days of the last rolling periods are used together.
+- The MES is reported as a return, negative for a loss, like the Value at Risk and the Conditional Value at
+Risk (the paper reports the loss, -MES).
+- The formula shows the default alpha of 0.05.
+- Related measures: get_srisk, get_covar.
 - Each ticker is paired with the market on the days both have a return: a market return on a day the
 ticker did not trade is compounded into the next shared date, so the other tickers of the Toolkit (e.g.
 a cryptocurrency that trades every day) do not change a ticker's MES.
@@ -914,9 +925,11 @@ Which returns:
 ## get_srisk
 Calculate SRISK, the capital each firm is expected to need in a crisis, per period, with the Long-Run Marginal Expected Shortfall (LRMES) it is based on and each firm's share of the total.
 
-Brownlees and Engle (2017) define SRISK as the capital shortfall of a firm conditional on a severe market decline: in a crisis the market falls by 40% over six months, the firm's equity falls by its LRMES, and the firm has to hold a prudential share k of its assets (8% for U.S. firms) as equity. The firms with the largest SRISK contribute most to the undercapitalization of the financial system in a crisis, which NYU Stern's V-Lab publishes as its systemic risk ranking (SRISK%). It is meant for financial firms, whose liabilities are mostly debt; for other firms the liabilities include operating items.
+SRISK is the capital a firm is expected to need in a crisis. Brownlees and Engle (2017) define it as the capital shortfall of a firm conditional on a severe market decline: in a crisis the market falls by 40% over six months, the firm's equity falls by its Long-Run Marginal Expected Shortfall (LRMES), and the firm has to hold a prudential share k of its assets (8% for U.S. firms) as equity.
 
-The formula is as follows (with the default decline of 0.4 and capital ratio of 0.08):
+The firms with the largest SRISK contribute most to the undercapitalization of the financial system in a crisis, which NYU Stern's V-Lab publishes as its systemic risk ranking (SRISK%). It is meant for financial firms, whose liabilities are mostly debt; for other firms the liabilities include operating items.
+
+The formula for SRISK is as follows:
 
 $$
 \text{Beta} = \frac{\operatorname{cov}\left(\text{Return}, \text{Market Return}\right)}{\operatorname{var}\left(\text{Market Return}\right)}
@@ -934,7 +947,7 @@ $$
 \text{SRISK Share} = \frac{\max\left(\text{SRISK}, 0\right)}{\sum_{i=1}^{N} \max\left(\text{SRISK}_{i}, 0\right)}
 $$
 
-Where the sum of the SRISK Share runs over the N tickers, Beta is the market beta from the daily returns of the Adjusted Close within the period on the days the ticker and the market (the benchmark) both have a return, k the capital ratio, Total Liabilities those of the balance sheet and Market Cap the Close on the ticker's last trading day of the period times the Weighted Average Shares Diluted. The LRMES is the approximation V-Lab publishes (1 - exp(log(1 - d) * Beta)), reported as a return, negative for a loss, like the Marginal Expected Shortfall; 1 + LRMES is the share of the equity left after the crisis. With `rolling`, the beta uses the days of the last `rolling` periods.
+Where Beta is the market beta of the firm, decline the fall of the market in the crisis (d), k the capital ratio, Total Liabilities those of the balance sheet, Market Cap the market value of the equity and N the number of tickers. The LRMES is the approximation V-Lab publishes (1 - exp(log(1 - d) * Beta)), and 1 + LRMES is the share of the equity left after the crisis.
 
 **Also known as:** systemic risk, capital shortfall, SRISK%, long-run marginal expected shortfall, LRMES.
 
@@ -992,6 +1005,14 @@ in currency units, the others decimals.
 
 **Notes:**
 
+- The beta is estimated from the daily returns of the Adjusted Close within the period on the days the ticker
+and the market (the benchmark) both have a return. With rolling, the beta uses the days of the last rolling
+periods.
+- The Market Cap is the Close on the ticker's last trading day of the period times the Weighted Average Shares
+Diluted.
+- The LRMES is reported as a return, negative for a loss, like the Marginal Expected Shortfall.
+- The formula shows the default decline of 0.4 and capital ratio of 0.08.
+- Related measures: get_marginal_expected_shortfall.
 - SRISK is positive for a capital shortfall and negative for a surplus. Each firm keeps its signed
 SRISK; the SRISK Share (V-Lab's SRISK%) only adds the shortfalls, as a surplus does not offset another
 firm's shortfall in a crisis, so a firm with a surplus has a share of 0.
@@ -1041,9 +1062,11 @@ Which returns:
 ## get_absorption_ratio
 Calculate the Absorption Ratio of the Toolkit's tickers: the share of their total variance that a few common drivers (the largest eigenvectors) explain, how tightly they move together and so how fragile the market they make up is, with its standardized shift as the early warning signal.
 
-Kritzman, Li, Page and Rigobon (2011) take the eigenvectors (principal components) of the covariance matrix of a set of assets, such as the industries of a stock market. When a few eigenvectors absorb most of the variance, the assets are tightly coupled and a shock spreads quickly and broadly; when the variance is spread over many, the market is more resilient. The level of the ratio matters less than its change: in the paper all of the 1% worst monthly drawdowns of the U.S. stock market followed a rise of the 15-day average of the ratio by more than one standard deviation above its one-year average.
+The Absorption Ratio is the share of the total variance of a set of assets that a few common drivers explain. It shows how tightly the assets move together and so how fragile the market they make up is.
 
-The formula is as follows:
+Kritzman, Li, Page and Rigobon (2011) take the eigenvectors (principal components) of the covariance matrix of a set of assets, such as the industries of a stock market. When a few eigenvectors absorb most of the variance, the assets are tightly coupled and a shock spreads quickly and broadly; when the variance is spread over many, the market is more resilient. The standardized shift of the ratio serves as the early warning signal.
+
+The formula for the Absorption Ratio is as follows:
 
 $$
 \text{Absorption Ratio} = \frac{\sum_{i=1}^{n} \sigma_{E,i}^{2}}{\sum_{j=1}^{N} \sigma_{A,j}^{2}}
@@ -1057,7 +1080,9 @@ $$
 \text{Standardized Shift} = \frac{\text{SMA}(\text{AR}, \texttt{short\_window}) - \text{SMA}(\text{AR}, \texttt{long\_window})}{\text{StdDev}(\text{AR}, \texttt{long\_window})}
 $$
 
-Where $$\sigma_{E , i}^{2}$$ is the variance of the i-th eigenvector (its eigenvalue, from the largest down), $$\sigma_{A , j}^{2}$$ the variance of ticker j, N the number of tickers, Round the rounding to the nearest whole number and n the number of eigenvectors, about one fifth of the tickers as in the paper. AR is the Absorption Ratio, averaged over the last 15 days (`short_window`) and the last year of 252 days (`long_window`). The covariance matrix of every day is estimated from the last 500 daily returns with exponential weights that halve every 250 days into the past, and the standard deviation of the shift is that of the ratio over the last year (with n - 1 in the denominator).
+Where $$\sigma_{E , i}^{2}$$ is the variance of the i-th eigenvector (its eigenvalue, from the largest down), $$\sigma_{A , j}^{2}$$ the variance of ticker j, N the number of tickers, Round the rounding to the nearest whole number and n the number of eigenvectors, about one fifth of the tickers as in the paper. AR is the Absorption Ratio, averaged over the last 15 days (the short window) and the last year of 252 days (the long window).
+
+The level of the ratio matters less than its change: in the paper all of the 1% worst monthly drawdowns of the U.S. stock market followed a rise of the 15-day average of the ratio by more than one standard deviation above its one-year average.
 
 **Also known as:** absorption ratio, AR, principal components systemic risk, market fragility, AR shift.
 
@@ -1111,6 +1136,9 @@ left out next to stocks.
 least three years before the dates of interest.
 - With fewer than ten tickers one eigenvector is used and the ratio is the share of the first principal
 component.
+- The covariance matrix of every day is estimated from the last 500 daily returns with exponential weights
+that halve every 250 days into the past, and the standard deviation of the shift is that of the ratio over
+the last year (with n - 1 in the denominator).
 
 **As an example:**
 
@@ -1146,9 +1174,11 @@ Which returns:
 ## get_financial_turbulence
 Calculate the Financial Turbulence of the Toolkit's tickers: how unusual their returns of a day are given their history, in the size of the moves and in how they move together, split into the Magnitude Surprise and the Correlation Surprise.
 
-Kritzman and Li (2010) measure turbulence as the Mahalanobis distance of the day's returns of a set of assets from their historical mean, which uses the historical covariance matrix: a day is turbulent when the returns are large given the volatilities, or when assets that usually move together move apart (or the other way around). Turbulent days cluster, and the returns of risk premia are lower while they last. Kinlaw and Turkington (2014) split the turbulence into a Magnitude Surprise, the same distance without the correlations, and a Correlation Surprise, the ratio of the two. Periods of high Correlation Surprise were followed by higher volatility and lower returns than periods with the same Magnitude Surprise and usual correlations.
+Financial Turbulence measures how unusual the returns of a set of assets are on a day given their history, in the size of the moves and in how the assets move together. Kritzman and Li (2010) measure it as the Mahalanobis distance of the day's returns from their historical mean, which uses the historical covariance matrix: a day is turbulent when the returns are large given the volatilities, or when assets that usually move together move apart (or the other way around). Turbulent days cluster, and the returns of risk premia are lower while they last.
 
-The formula is as follows:
+Kinlaw and Turkington (2014) split the turbulence into a Magnitude Surprise, the same distance without the correlations, and a Correlation Surprise, the ratio of the two. Periods of high Correlation Surprise were followed by higher volatility and lower returns than periods with the same Magnitude Surprise and usual correlations.
+
+The formula for the Financial Turbulence is as follows:
 
 $$
 \text{Turbulence} = \frac{d' \cdot \Sigma^{-1} \cdot d}{N}
@@ -1166,7 +1196,9 @@ $$
 \text{where}\;\; d = y - \mu
 $$
 
-Where y are the returns of the N tickers on the day, mu and Sigma the mean and the sample covariance matrix (with n - 1 in the denominator) of their returns before that day and D the diagonal of Σ (the variances, without the correlations). The division by N follows Kinlaw and Turkington, so the Turbulence and the Magnitude Surprise average about 1, and above 1 the day is more unusual than an average day. A Correlation Surprise above 1 means the tickers moved against their usual correlations. The history starts with 756 daily returns (3 years) and grows to the last 2520 (10 years), as in Kinlaw and Turkington.
+Where y are the returns of the N tickers on the day, mu and Sigma the mean and the sample covariance matrix (with n - 1 in the denominator) of their returns before that day and D the diagonal of Σ (the variances, without the correlations).
+
+The division by N follows Kinlaw and Turkington, so the Turbulence and the Magnitude Surprise average about 1, and above 1 the day is more unusual than an average day. A Correlation Surprise above 1 means the tickers moved against their usual correlations.
 
 **Also known as:** financial turbulence, turbulence index, Mahalanobis distance, correlation surprise, magnitude surprise, multivariate unusualness.
 
@@ -1218,6 +1250,8 @@ left out next to stocks.
 dates of interest. Kinlaw and Turkington aggregate the days of a month into a monthly signal; a moving
 average through `transform` (such as "sma:21") does the same.
 - The day itself is not part of its history, so every value is out of sample.
+- The history starts with 756 daily returns (3 years) and grows to the last 2520 (10 years), as in Kinlaw and
+Turkington.
 
 **As an example:**
 
@@ -1253,15 +1287,17 @@ Which returns:
 ## get_tail_ratio
 Calculate the Tail Ratio: how large the best returns of an investment portfolio or asset are compared with its worst returns.
 
-The Tail Ratio compares the size of the right (gain) tail to the left (loss) tail of the return distribution. A Tail Ratio above 1 indicates that best-case gains outsize worst-case losses.
+The Tail Ratio compares the right (gain) tail of the return distribution with the left (loss) tail: how large the best returns are compared with the worst returns at the same distance from the centre.
 
-The formula is as follows:
+The formula for the Tail Ratio is as follows:
 
 $$
 \text{Tail Ratio} = \frac{\left\lvert \text{Quantile}(\text{Returns}, 1 - \alpha)\right\rvert}{\left\lvert \text{Quantile}(\text{Returns}, \alpha)\right\rvert}
 $$
 
-The quantiles interpolate linearly, and a left-tail quantile of 0 gives NaN.
+Where alpha is the share of returns in each tail, so Quantile(Returns, 1 - alpha) is the return that the best alpha share of the returns lies above and Quantile(Returns, alpha) the one that the worst alpha share lies below.
+
+A Tail Ratio above 1 indicates that best-case gains outsize worst-case losses.
 
 **Also known as:** gain-to-pain tail ratio.
 
@@ -1308,9 +1344,7 @@ pd.Series: Tail Ratio values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the Tail
-Ratio for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of Tail Ratio values using the specified `lag`.
+- The quantiles interpolate linearly, and a left-tail quantile of 0 gives NaN.
 
 **As an example:**
 
@@ -1342,15 +1376,15 @@ Which returns:
 ## get_skewness
 Calculate the Skewness: how asymmetric the returns of an investment portfolio or asset are, negative when the large deviations from the mean are losses.
 
-Skewness is a statistical measure used in finance to assess the asymmetry in the distribution of returns for an investment portfolio or asset over a defined period. It offers valuable insights into the shape of the return distribution, indicating whether returns are skewed towards the positive or negative side of the mean. Skewness is a crucial tool for investors and analysts seeking to understand the potential risk and return characteristics of an investment, aiding in the assessment of the distribution's tails and potential outliers. It provides a means to gauge the level of skew in returns, enabling more informed investment decisions and risk management strategies.
+Skewness measures the asymmetry of the distribution of returns: whether the returns are skewed towards the positive or the negative side of the mean. A negative skewness means that the large deviations from the mean are losses, a positive one that they are gains. It shows the part of the risk that the volatility leaves out, the shape of the tails and the potential outliers, which helps in judging the risk and return characteristics of an investment.
 
-The formula is as follows:
+The formula for the Skewness is as follows:
 
 $$
 \text{Skewness} = \frac{n}{(n - 1) \cdot (n - 2)} \cdot \sum_{t=1}^{n} \left(\frac{\text{Return}_{t} - \text{Mean}}{\text{Std}}\right)^{3}
 $$
 
-Where n is the number of returns and Std the sample standard deviation (with n - 1 in the denominator), which is the bias-adjusted sample skewness (G1) of pandas and Excel's SKEW.
+Where n is the number of returns, Mean their average and Std the sample standard deviation (with n - 1 in the denominator). This is the bias-adjusted sample skewness (G1) of pandas and Excel's SKEW.
 
 **Also known as:** return distribution asymmetry, tail skew.
 
@@ -1394,9 +1428,6 @@ pd.Series: Skewness values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates Skew for each
-asset in the Toolkit instance.
-- With growth, the method calculates the growth of Skewness values using the specified `lag`.
 - Returns that do not vary (a constant price, such as a suspended stock) have no Skewness and give NaN.
 
 **As an example:**
@@ -1429,11 +1460,11 @@ Which returns:
 ## get_kurtosis
 Calculate the Kurtosis: how heavy the tails of the returns of an investment portfolio or asset are, how likely extreme returns are compared with a normal distribution.
 
-Kurtosis is a statistical measure used in finance to evaluate the shape of the probability distribution of returns for an investment portfolio or asset over a defined time period. It assesses the "tailedness" of the return distribution, indicating whether returns have fatter or thinner tails compared to a normal distribution. Kurtosis plays a critical role in risk assessment by revealing the potential presence of extreme outliers or the likelihood of heavy tails in the return data. This information aids investors and analysts in understanding the degree of risk associated with an investment and assists in making more informed decisions regarding risk tolerance. In essence, kurtosis serves as a valuable tool for comprehending the distribution characteristics of returns, offering insights into the potential for rare but significant events in the financial markets.
+Kurtosis measures the tailedness of the distribution of returns: whether the returns have fatter or thinner tails than a normal distribution. A high kurtosis reveals extreme outliers or heavy tails in the returns, the potential for rare but significant events that the volatility alone does not show.
 
-By default this is Pearson's kurtosis, which is 3 for a normal distribution; Fisher's definition gives the excess kurtosis, which is 0. Daily stock returns typically show an excess kurtosis of several points, and within a single year one exceptional day (an earnings shock, a market-wide gap) can push it above 10, so a high value often reflects one event rather than a persistently fat-tailed distribution.
+Pearson's kurtosis is 3 for a normal distribution. Fisher's definition subtracts the 3 and gives the excess kurtosis, which is 0 for a normal distribution.
 
-The formula is as follows:
+The formula for the Kurtosis is as follows:
 
 $$
 \text{Kurtosis} = \text{Excess Kurtosis} + 3
@@ -1447,7 +1478,9 @@ $$
 z_{t} = \frac{\text{Return}_{t} - \text{Mean}}{\text{Std}}
 $$
 
-Where n is the number of returns and Std the sample standard deviation (with n - 1 in the denominator), which is the bias-adjusted sample excess kurtosis (G2) of pandas and Excel's KURT. Fisher's definition returns the Excess Kurtosis.
+Where n is the number of returns, Mean their average and Std the sample standard deviation (with n - 1 in the denominator). This is the bias-adjusted sample excess kurtosis (G2) of pandas and Excel's KURT.
+
+Within a single year one exceptional day (an earnings shock, a market-wide gap) can push the kurtosis of daily returns far up, so a high value can reflect one event rather than a persistently fat-tailed distribution.
 
 **Also known as:** tail heaviness, fat tails, leptokurtosis.
 
@@ -1493,10 +1526,8 @@ pd.Series: Kurtosis values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates Kurtosis for each
-asset in the Toolkit instance.
-- With growth, the method calculates the growth of Kurtosis values using the specified `lag`.
 - Returns that do not vary (a constant price, such as a suspended stock) have no Kurtosis and give NaN.
+- By default the result is Pearson's kurtosis; Fisher's definition returns the Excess Kurtosis.
 
 **As an example:**
 
@@ -1530,9 +1561,9 @@ Calculate the Hill Estimator of the tail index of returns: how heavy the tail of
 
 The tail index measures how fast the probability of an extreme return falls as the return gets more extreme. Financial returns have fat tails: crashes and spikes occur far more often than the normal distribution allows, and the sample skewness and kurtosis say little about how fat, as a handful of observations dominate them and the population values need not even exist. Extreme value theory describes the tail with a power law instead, in which the probability of a loss larger than x falls as x to the power minus alpha, the tail index. Its reciprocal $$\xi = 1 / \alpha$$ is the shape of the tail, the extreme value index: a positive shape is a heavy, power-law tail (as in the Student-t distribution), a shape of 0 a thin tail that falls exponentially (as in the normal distribution) and a negative shape a tail with an end point. The estimators use only the k largest losses, the order statistics of the tail, so they describe the tail without assuming a distribution for the rest of the returns.
 
-The smaller the tail index, the heavier the tail: every moment of an order at or above the tail index is infinite, so with a tail index below 4 the kurtosis does not exist and below 2 not even the variance. For daily stock returns the tail index typically lies between about 2 and 5 (Cont, 2001), while the normal distribution has an infinite tail index. Every estimate depends on k: a small k is noisy and a large k pulls in returns from the centre of the distribution, so practitioners plot the estimate against a range of k (a Hill plot) and read it where it is stable.
+The smaller the tail index, the heavier the tail: every moment of an order at or above the tail index is infinite, so with a tail index below 4 the kurtosis does not exist and below 2 not even the variance. For daily stock returns the tail index typically lies between about 2 and 5 (Cont, 2001), while the normal distribution has an infinite tail index. Every estimate depends on k: a small k is noisy and a large k pulls in returns from the centre of the distribution, so the estimate is plotted against a range of k (a Hill plot) and read where it is stable.
 
-The Hill Estimator, introduced by Bruce Hill in 1975, is the maximum likelihood estimator of the shape of a power-law tail: the average log distance of the k largest losses from the threshold where the tail starts. It is the most widely used and, for a heavy tail, the most precise of the three estimators, but it assumes a positive shape and changes when all returns are shifted by a constant.
+The Hill Estimator, introduced by Bruce Hill in 1975, is the maximum likelihood estimator of the shape of a power-law tail: the average log distance of the k largest losses from the threshold where the tail starts. It is, for a heavy tail, the most precise of the three estimators, but it assumes a positive shape and changes when all returns are shifted by a constant.
 
 The formula for the Hill Estimator starts from the shape of the tail, the average log ratio of the k largest losses $$X_{1} \geq X_{2} \geq \ldots \geq X_{k}$$ to the threshold $$X_{k + 1}$$, the next largest loss:
 
@@ -1641,8 +1672,6 @@ order statistics used, per asset, with the rows named after the estimator.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Hill Estimator for each asset in the Toolkit instance.
 - The losses X are the negated returns for tail="left" and the returns for tail="right", and only the
 strictly positive ones count, so for the left tail only days with a loss contribute. The number of order
 statistics k is `k` when it is an integer, or that fraction of the strictly positive values, rounded down
@@ -1680,9 +1709,11 @@ Which returns:
 ## get_return_distribution
 Calculate the Return Distribution: how many of each asset's returns fall in each bin of equal width, the table behind a histogram of the returns.
 
-The bins are centred on multiples of the width, so with a width of 0.02 (two percentage points) they are centred on ..., -0.02, 0, 0.02, ..., each running from half a width below its centre to half a width above it. It shows the shape the summary statistics (Volatility, Skewness, Kurtosis) condense into single numbers: whether the returns cluster around zero, lean to one side or have a few far out in the tails.
+The return distribution counts how many of an asset's returns fall in each bin of equal width, the table behind a histogram of the returns. It shows the shape that the summary statistics (Volatility, Skewness, Kurtosis) condense into single numbers: whether the returns cluster around zero, lean to one side or have a few far out in the tails.
 
-The formula is as follows:
+The bins are centred on multiples of the width, so with a width of 0.02 (two percentage points) they are centred on ..., -0.02, 0, 0.02, ..., each running from half a width below its centre to half a width above it.
+
+The formula for the Return Distribution is as follows:
 
 $$
 \text{Bin} = \left\lfloor \frac{\text{Return}}{\text{Bin Width}} + 0.5\right\rfloor
@@ -1696,7 +1727,7 @@ $$
 \text{Relative Count} = \frac{\text{Count}}{n}
 $$
 
-Where Bin is the bin of a return, Count the number of returns in the bin and n the asset's number of returns. With `relative`, the result is the Relative Count.
+Where Bin is the bin of a return, Count the number of returns in the bin and n the asset's number of returns.
 
 **Also known as:** return histogram, frequency distribution of returns.
 
@@ -1723,6 +1754,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The count (or share) of returns per bin centre (rows) and asset (columns),
 from the bin of the lowest return to that of the highest, empty bins between them included.
+
+**Notes:**
+
+- With relative, the result is the Relative Count.
 
 **As an example:**
 
@@ -1758,15 +1793,15 @@ Which returns:
 ## get_variance
 Calculate the Variance: how widely the daily returns of an investment portfolio or asset spread around their mean in each period.
 
-Variance measures the spread or dispersion of returns around the mean. A higher Variance indicates more variability in the returns, while a lower Variance suggests that the returns are closer to the mean.
+Variance measures the spread or dispersion of returns around their mean. A higher Variance indicates more variability in the returns, while a lower Variance suggests that the returns are closer to the mean. It is the risk measure of Markowitz's portfolio theory.
 
-The formula is as follows:
+The formula for the Variance is as follows:
 
 $$
 \text{Variance} = \operatorname{var}\left(\text{Daily Return}\right) \cdot \text{Trading Days per Period}
 $$
 
-Where var is the sample variance (with n - 1 in the denominator) of the daily returns within the period and the trading days per period are 252 / 52 (weekly), 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly). A ticker with returns on weekends, such as a cryptocurrency, has a return on every calendar day and uses 365 days a year instead (365 / 52 weekly). With `rolling`, the result is the sample variance of the last `rolling` returns of the chosen period itself, without scaling.
+Where var is the sample variance (with n - 1 in the denominator) of the daily returns within the period, scaled to the length of the period by the number of trading days per period.
 
 **Also known as:** dispersion, spread.
 
@@ -1808,7 +1843,11 @@ pd.Series: Variance values with time as the index.
 
 - The method retrieves the daily historical return data and calculates the Variance for
 the specified `period` for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of Variance values using the specified `lag`.
+- The trading days per period are 252 / 52 (weekly), 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly). A
+ticker with returns on weekends, such as a cryptocurrency, has a return on every calendar day and uses 365 days
+a year instead (365 / 52 weekly).
+- With rolling, the result is the sample variance of the last rolling returns of the chosen period itself,
+without scaling.
 
 **As an example:**
 
@@ -1840,17 +1879,15 @@ Which returns:
 ## get_mean_absolute_deviation
 Calculate the Mean Absolute Deviation (MAD): how far the daily returns of an investment portfolio or asset lie from their mean on average in each period.
 
-MAD measures the average absolute distance of each return from the mean return. Unlike Variance and Volatility, it does not square the deviations, making it less sensitive to outliers.
+The Mean Absolute Deviation (MAD) is the average absolute distance of the returns from their mean. Unlike the Variance and Volatility, it does not square the deviations, which makes it less sensitive to outliers. Konno and Yamazaki (1991) use it in place of the variance in their portfolio optimization model.
 
-The formula is as follows:
+The formula for the Mean Absolute Deviation is as follows:
 
 $$
 \text{Mean Absolute Deviation} = \frac{\sum_{t=1}^{n} \left\lvert \text{Return}_{t} - \text{Mean}\right\rvert}{n}
 $$
 
-Where the returns are the n daily returns within each period, without scaling to the period length.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the measure is computed over a rolling window of `rolling` such returns, rather than from the daily returns within each period.
+Where Mean is the average of the n daily returns within the period.
 
 **References:**
 
@@ -1892,7 +1929,9 @@ pd.Series: Mean Absolute Deviation values with time as the index.
 
 - The method retrieves the daily historical return data and calculates the MAD for
 the specified `period` for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of MAD values using the specified `lag`.
+- The returns are the daily returns within each period, without scaling to the period length.
+- With rolling, period sets the frequency of the returns themselves and the measure is computed over a
+rolling window of that many such returns, rather than from the daily returns within each period.
 
 **As an example:**
 
@@ -1924,19 +1963,17 @@ Which returns:
 ## get_coefficient_of_variation
 Calculate the Coefficient of Variation (CV): how large the spread of the daily returns of an investment portfolio or asset is relative to their mean in each period.
 
-The Coefficient of Variation is the ratio of the standard deviation to the mean of returns, which normalizes dispersion relative to the average return. This makes it useful for comparing the relative volatility of assets with different average returns, which a raw standard deviation cannot do.
+The Coefficient of Variation (CV) is the ratio of the standard deviation to the mean of the returns, which normalizes the dispersion relative to the average return. This makes it useful for comparing the relative volatility of assets with different average returns, which a raw standard deviation cannot do.
 
-The Coefficient of Variation is only meaningful when the mean return is clearly positive. In a period with an average daily return close to zero it explodes, and in a down period it turns negative, so for returns it is best read over periods with a positive mean, or replaced by a Sharpe ratio, which is its inverse with the risk-free rate subtracted.
-
-The formula is as follows:
+The formula for the Coefficient of Variation is as follows:
 
 $$
 \text{Coefficient of Variation} = \frac{\text{Std}(\text{Daily Returns})}{\text{Mean}(\text{Daily Returns})}
 $$
 
-Where both are taken over the daily returns within each period, with Std the sample standard deviation (with n - 1 in the denominator), without scaling to the period length.
+Where Std is the sample standard deviation (with n - 1 in the denominator) and Mean the average, both of the daily returns within each period.
 
-For a rolling period, `period` instead sets the frequency of the returns themselves and the measure is computed over a rolling window of `rolling` such returns, rather than from the daily returns within each period.
+The Coefficient of Variation is only meaningful when the mean return is clearly positive. In a period with an average daily return close to zero it explodes, and in a down period it turns negative, so for returns it is best read over periods with a positive mean, or replaced by a Sharpe ratio, which is its inverse with the risk-free rate subtracted.
 
 **Also known as:** relative standard deviation.
 
@@ -1978,7 +2015,9 @@ pd.Series: Coefficient of Variation values with time as the index.
 
 - The method retrieves the daily historical return data and calculates the CV for
 the specified `period` for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of CV values using the specified `lag`.
+- The returns are the daily returns within each period, without scaling to the period length.
+- With rolling, period sets the frequency of the returns themselves and the measure is computed over a
+rolling window of that many such returns, rather than from the daily returns within each period.
 
 **As an example:**
 
@@ -2008,15 +2047,15 @@ Which returns:
 ## get_autocorrelation
 Calculate the Autocorrelation Function (ACF) of each asset's daily returns: how strongly a return is related to the returns before it, for a range of lags.
 
-The ACF measures the correlation between a return series and a lagged version of itself. A significant ACF at a given lag indicates that returns are not fully independent over time, which is relevant for assessing return predictability and volatility clustering (as opposed to a trading-signal use case, which is why this lives in the Risk module rather than Technicals).
+The Autocorrelation Function (ACF) measures the correlation between a return series and a lagged version of itself, for a range of lags. A significant autocorrelation at a given lag indicates that returns are not fully independent over time, which is relevant for assessing return predictability and volatility clustering.
 
-The formula is as follows:
+The formula for the Autocorrelation Function is as follows:
 
 $$
 \text{ACF}(k) = \frac{\sum_{t=1}^{n - k} (r_{t} - \text{Mean}) \cdot (r_{t+k} - \text{Mean})}{\sum_{t=1}^{n} (r_{t} - \text{Mean})^{2}}
 $$
 
-Where $$r_{t}$$ are the n daily returns (missing values dropped), the numerator runs over $$t = 1$$, ..., n - k, the denominator over all n returns, and $$k = 1$$, ..., `lags` (10 by default). A lag of n or more has no pairs of returns and is NaN.
+Where $$r_{t}$$ are the n daily returns, Mean their average and k the lag, from 1 up to the number of lags. The numerator runs over $$t = 1$$, ..., n - k and the denominator over all n returns.
 
 **References:**
 
@@ -2035,6 +2074,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 **Returns:**
 
 pd.DataFrame: The ACF value for each lag (rows) and each asset (columns).
+
+**Notes:**
+
+- Missing returns are dropped, the number of lags is 10 by default, and a lag of n or more has no pairs of
+returns and is NaN.
+- The ACF serves to assess the risk in the returns rather than as a trading signal, which is why it is part
+of the risk measures rather than the technical indicators.
 
 **As an example:**
 
@@ -2072,13 +2118,13 @@ Which returns:
 ## get_hurst_exponent
 Calculate the Hurst Exponent of each asset: its long-term memory, which shows whether the price is mean-reverting, trending, or a random walk.
 
-The Hurst Exponent (H) measures the long-term memory of a series: whether a move tends to be followed by a move in the same direction or by a reversal. Harold Edwin Hurst found it in the yearly floods of the Nile, whose wet and dry years cluster more than independent years would, and Benoit Mandelbrot carried it over to prices. Each method measures how fast some spread of the price path grows with the horizon: for a random walk it grows with the square root of the horizon, which gives $$H = 0.5$$. The Hurst Exponent is interpreted as follows:
+The Hurst Exponent (H) measures the long-term memory of a series: whether a move tends to be followed by a move in the same direction or by a reversal. Hurst (1951) found it in the yearly floods of the Nile, whose wet and dry years cluster more than independent years would, and Peters (1994) applied it to prices. Each method measures how fast some spread of the price path grows with the horizon: for a random walk it grows with the square root of the horizon, which gives $$H = 0.5$$. The Hurst Exponent is interpreted as follows:
 
 - $$H < 0.5$$: the series is mean-reverting (anti-persistent).
 - $$H = 0.5$$: the series is a random walk (no memory).
 - $$H > 0.5$$: the series is trending (persistent).
 
-For liquid stocks the estimate is usually close to 0.5, and from daily data over short horizons it describes short-term behaviour only. A value slightly away from 0.5 over a few years is usually within the estimation noise rather than evidence of a tradable pattern, so the exponent is mostly of use to compare assets with each other or a rolling estimate over time.
+From daily data over short horizons it describes short-term behaviour only. Lo (1991) found little evidence of long memory in stock returns once short-term dependence is allowed for, and a value slightly away from 0.5 over a few years can be estimation noise rather than evidence of a tradable pattern, so the exponent is mostly of use to compare assets with each other or a rolling estimate over time.
 
 The Generalized Hurst Exponent of Di Matteo, Aste and Dacorogna (2005) measures how the q-th moment of the price changes grows with the horizon over which they are measured. With $$q = 2$$ it is the scaling of the standard deviation of the changes, the classic Hurst exponent; other orders show whether small and large moves scale alike. It uses every overlapping change, so it needs less data than the window-based methods.
 
@@ -2102,7 +2148,7 @@ $$
 
 H(2) above 0.5 is a trending and below 0.5 a mean-reverting price. For fat-tailed returns H(1) above H(2) points to multifractality: small and large moves scale differently (Di Matteo, 2007).
 
-The Rescaled Range Analysis (R/S analysis) is the original method of Hurst (1951), applied to prices by Mandelbrot and Wallis (1969) and Peters (1994). It measures how far the cumulative sum of the returns wanders from its trend within a window, in units of the standard deviation of the window, and how that range grows with the length of the window.
+The Rescaled Range Analysis (R/S analysis) is the original method of Hurst (1951), studied further by Mandelbrot and Wallis (1969) and applied to prices by Peters (1994). It measures how far the cumulative sum of the returns wanders from its trend within a window, in units of the standard deviation of the window, and how that range grows with the length of the window.
 
 The formula for the Rescaled Range Analysis starts from the profile of a window of n log returns x: the cumulative sum of their deviations from the window mean, for $$k = 1$$, ..., n:
 
@@ -2256,7 +2302,7 @@ Which returns:
 ## get_fractal_dimension
 Calculate the Fractal Dimension of each asset's log price path: how rough the path is, between 1 for a straight line and 2 for a path that fills the plane.
 
-The fractal dimension measures how rough a path is: how much of the plane it fills rather than how far it travels. A straight line has a dimension of 1 and a path so jagged that it fills the plane a dimension of 2; a price path lies in between. For a self-affine path the dimension is 2 - H, with H the Hurst exponent, so a random walk has a dimension of 1.5, a trending path a lower and a mean-reverting path a higher one. The measures come from the analysis of physiological signals (EEG and other waveforms) and work on the log prices of N periods. Price paths are close to random walks, so the dimensions are mostly of use to compare assets with each other or a rolling estimate over time.
+The fractal dimension measures how rough a path is: how much of the plane it fills rather than how far it travels. A straight line has a dimension of 1 and a path so jagged that it fills the plane a dimension of 2; a price path lies in between. For a self-affine path the dimension is 2 - H, with H the Hurst exponent, so a random walk has a dimension of 1.5, a trending path a lower and a mean-reverting path a higher one. The measures come from the analysis of irregular time series and waveforms (Katz and Petrosian from EEG and other physiological signals) and work on the log prices of N periods. The dimensions are mostly of use to compare assets with each other or a rolling estimate over time.
 
 The Higuchi Fractal Dimension (HFD), introduced by Tomoyuki Higuchi in 1988 for irregular time series, measures how the length of the path grows as it is measured with a finer step. Halving the step leaves the length of a straight line unchanged, while a rough path reveals more wiggles with every finer step: the faster its length grows, the higher the dimension. Of the three dimensions it is the one that estimates the 2 - H of a self-affine path; the Katz and Petrosian dimensions measure the same roughness on scales of their own.
 
@@ -2389,9 +2435,9 @@ Which returns:
 ## get_correlation_dimension
 Calculate the Correlation Dimension of each asset's log returns by the Grassberger-Procaccia algorithm: the dimension of the set that stretches of consecutive returns fill, low for a deterministic process.
 
-A deterministic, chaotic process fills a set of a low dimension however many returns a stretch holds; for noise the dimension grows with the embedding dimension (close to it for independent returns). Daily returns behave mostly like noise, so a value well below the embedding dimension is the exception, and comparing several embedding dimensions shows whether the dimension levels off.
+The Correlation Dimension is the dimension of the set that stretches of consecutive returns fill. The algorithm of Grassberger and Procaccia (1983) estimates it from the correlation integral, the share of pairs of stretches that lie closer together than a radius, and how fast that share grows with the radius. A deterministic, chaotic process fills a set of a low dimension however many returns a stretch holds; for noise the dimension grows with the embedding dimension (close to it for independent returns).
 
-The formula is as follows:
+The formula for the Correlation Dimension is as follows:
 
 $$
 C(r) = \frac{2 \cdot N_{r}}{M \cdot (M - 1)}
@@ -2401,7 +2447,9 @@ $$
 D_{2} = \text{Slope}\left(\ln\left(C(r)\right), \ln\left(r\right)\right)
 $$
 
-Where $$X_{i} = (x_{i} , x_{i + \tau} , \ldots , x_{i + (m - 1) \tau})$$ are the M vectors of the delay embedding of the log returns, $$N_{r}$$ the number of pairs $$i < j$$ with Norm(X_i - $$X_{j}$$) < r, so C(r) is the share of the M * (M - 1) / 2 pairs of vectors closer than r, Norm the Euclidean norm and Slope(y, x) the least squares slope of y on x, by default over the radii (3% apart) at which C(r) lies between 0.0001 and 0.01.
+Where $$X_{i} = (x_{i} , x_{i + \tau} , \ldots , x_{i + (m - 1) \tau})$$ are the M vectors of the delay embedding of the log returns x, with m the embedding dimension and tau the delay, $$N_{r}$$ the number of pairs $$i < j$$ with Norm(X_i - $$X_{j}$$) < r, so C(r) is the share of the M * (M - 1) / 2 pairs of vectors closer than r, Norm the Euclidean norm and Slope(y, x) the least squares slope of y on x over the radii.
+
+A value well below the embedding dimension points to a low-dimensional process, and comparing several embedding dimensions shows whether the dimension levels off.
 
 **Also known as:** D2, Grassberger-Procaccia dimension, correlation integral.
 
@@ -2433,6 +2481,7 @@ pd.Series: The correlation dimension per asset.
 
 **Notes:**
 
+- By default the slope runs over radii 3% apart at which C(r) lies between 0.0001 and 0.01.
 - Every pair of vectors is compared, so the time grows with the square of the number of
 returns: about 0.6 seconds for ten years of daily returns.
 - With the radii given, it equals a direct count of the pairs closer than every radius. nolds'
@@ -2471,7 +2520,7 @@ Calculate the Lyapunov Exponent of each asset's log returns: the rate, per perio
 
 The Lyapunov exponent measures how fast two nearly identical states of a dynamic system move apart: the average rate, per period, at which a small difference grows (a positive exponent) or dies out (a negative one). It is the defining measure of chaos, a sensitive dependence on the starting point that makes even a deterministic process unpredictable beyond a few periods. A price series shows only one variable of whatever system drives it, so the methods first rebuild the dynamics from a delay embedding: vectors of returns spaced a fixed number of periods apart, which by Takens' theorem trace out a path with the same exponents as the underlying system.
 
-A positive largest exponent points to chaos, a value around 0 or below to a regular process. For noise, such as daily returns, the estimate is not 0 but depends on the embedding, so the exponent is mostly of use to compare assets or periods with each other rather than as a test for chaos.
+A positive largest exponent points to chaos, a value around 0 or below to a regular process. For noise the estimate is not 0 but depends on the embedding, so the exponent is mostly of use to compare assets or periods with each other rather than as a test for chaos.
 
 The Rosenstein Lyapunov Exponent, from the method of Rosenstein, Collins and De Luca (1993), estimates the largest exponent by following pairs of nearby points of the reconstructed path and measuring how fast they drift apart. It was designed for short and noisy series, for which earlier methods needed far more data.
 
@@ -2602,9 +2651,11 @@ Which returns:
 ## get_partial_moment
 Calculate the Lower (or Upper) Partial Moment: how often and how far the returns of an investment portfolio or asset fall below (or rise above) a minimum acceptable return.
 
-A partial moment measures only one side of the return distribution: the lower partial moment averages the shortfalls below a minimum acceptable return (MAR) raised to a power, the order, and the upper partial moment does the same for the returns above it. The order sets what is measured: order 0 is how often the returns fall below the MAR (the downside frequency), order 1 how far they fall below it on average (the downside potential, the expected shortfall below the target), order 2 the downside variance behind the Sortino Ratio and higher orders the weight of the extreme losses. Investors who care about losses rather than about deviations in either direction use them in place of the variance, and the ratio of an upper to a lower partial moment is the Omega Ratio (order 1) and the Upside Potential Ratio's building block.
+A partial moment measures only one side of the return distribution: the lower partial moment averages the shortfalls below a minimum acceptable return (MAR) raised to a power, the order, and the upper partial moment does the same for the returns above it. The order sets what is measured: order 0 is how often the returns fall below the MAR (the downside frequency), order 1 how far they fall below it on average (the downside potential, the expected shortfall below the target), order 2 the downside variance behind the Sortino Ratio and higher orders the weight of the extreme losses.
 
-The formula is as follows:
+Fishburn (1977) puts a lower partial moment in place of the variance for investors who care about losses rather than about deviations in either direction, and the ratio of an upper to a lower partial moment is the Omega Ratio (order 1) and the Upside Potential Ratio's building block.
+
+The formula for the Lower and Upper Partial Moments is as follows:
 
 $$
 \text{Lower Partial Moment} = \frac{\sum_{t=1}^{n} \max\left(\text{MAR} - \text{Return}_{t}, 0\right)^{\texttt{order}}}{n}
@@ -2614,7 +2665,7 @@ $$
 \text{Upper Partial Moment} = \frac{\sum_{t=1}^{n} \max\left(\text{Return}_{t} - \text{MAR}, 0\right)^{\texttt{order}}}{n}
 $$
 
-Where n is the number of all returns, so the returns on the other side of the MAR count as zero rather than being left out. Of order 0 the moment counts the returns strictly below (or above) the MAR, as a share of all returns. Raised to the power 1 / order (its root), order 2 becomes the Downside Deviation (the lower side) or the Upside Deviation (the upper side). With the mean of each sample as the MAR it gives the semi-moments around the mean (order 2: the semi-variance with n in the denominator).
+Where MAR is the minimum acceptable return, order the power the distances are raised to and n the number of all returns, so the returns on the other side of the MAR count as zero rather than being left out. Of order 0 the moment counts the returns strictly below (or above) the MAR, as a share of all returns. Raised to the power 1 / order (its root), order 2 becomes the Downside Deviation (the lower side) or the Upside Deviation (the upper side). With the mean of each sample as the MAR it gives the semi-moments around the mean (order 2: the semi-variance with n in the denominator).
 
 **Also known as:** LPM, UPM, downside potential, downside frequency, upside frequency, upside potential, shortfall probability, semi-moment.
 
@@ -2678,11 +2729,6 @@ pd.Series &#124; pd.DataFrame: Partial Moment values, per ticker, or per period 
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Partial Moment for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Partial Moment values using the
-specified `lag`.
 - The lower partial moment of order 1 agrees with PerformanceAnalytics' DownsidePotential and
 Riskfolio-Lib's LPM of order 1, order 0 equals DownsideFrequency (UpsideFrequency on the upper side)
 and the upper side of order 1 and 2 equals the potential and the variance of UpsideRisk.
@@ -2724,13 +2770,13 @@ Calculate a Central Moment: the average deviation of the returns of an investmen
 
 A central moment is the average deviation from the mean return raised to a power, the order. The second central moment is the (population) variance, the third measures the asymmetry of the return distribution in squared-and-cubed return units (negative when the large deviations are losses) and the fourth the weight of the tails. Unlike the Skewness and Kurtosis, which divide by a power of the standard deviation, they keep the scale of the returns, so a volatile asset has larger moments, and they are the building blocks of the moment-based risk measures of portfolio optimization, such as the square-root kurtosis.
 
-The formula is as follows:
+The formula for the Central Moment is as follows:
 
 $$
 \text{Central Moment} = \frac{\sum_{t=1}^{n} (\text{Return}_{t} - \text{Mean})^{\texttt{order}}}{n}
 $$
 
-Where Mean is the average return and n the number of returns of the sample (the population moment, without a bias adjustment).
+Where Mean is the average return, n the number of returns of the sample and order the power the deviations are raised to (the population moment, without a bias adjustment).
 
 **Also known as:** moment about the mean, third central moment, fourth central moment, square-root kurtosis (its square root for order 4).
 
@@ -2779,11 +2825,6 @@ pd.Series &#124; pd.DataFrame: Central Moment values, per ticker, or per period 
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Central Moment for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Central Moment values using the
-specified `lag`.
 - Order 3 and 4 agree with skfolio's third_central_moment and fourth_central_moment and
 PerformanceAnalytics' centeredmoment. Riskfolio-Lib's Kurtosis is the square root of order 4 and
 its EvenMoment of p the (order 2p) moment to the power 1 / p.
@@ -2820,15 +2861,17 @@ Which returns:
 ## get_worst_realization
 Calculate the Worst Realization: the lowest return of an investment portfolio or asset, the loss on the worst day (or week, month) of the sample.
 
-The Worst Realization is the most conservative measure of the risk in the left tail: the loss on the worst day (or week, month) of the sample. It is the limit of the Value at Risk and Conditional Value at Risk as their tail probability goes to 0, and the risk measure of Young's (1998) minimax portfolio, which minimizes the worst loss rather than the variance. As it rests on a single observation it moves in jumps and depends on the length of the sample: a longer history can only add worse days.
+The Worst Realization is the lowest return of the sample, the loss on the worst day (or week, month). It is the most conservative measure of the risk in the left tail: the limit of the Value at Risk and Conditional Value at Risk as their tail probability goes to 0, and the risk measure of Young's (1998) minimax portfolio, which minimizes the worst loss rather than the variance.
 
-The formula is as follows:
+The formula for the Worst Realization is as follows:
 
 $$
 \text{Worst Realization} = \min\left(\text{Return}_{t}\right)
 $$
 
-The result is a return, negative for a loss, as the Value at Risk and Conditional Value at Risk of the Toolkit are.
+Where $$\text{Return}_{t}$$ are the returns of the sample.
+
+As it rests on a single observation, the Worst Realization moves in jumps and depends on the length of the sample: a longer history can only add worse days.
 
 **Also known as:** worst return, minimax risk, maximum loss.
 
@@ -2874,13 +2917,10 @@ pd.Series &#124; pd.DataFrame: Worst Realization values, per ticker, or per peri
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Worst Realization for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Worst Realization values using the
-specified `lag`.
 - Riskfolio-Lib's WR and skfolio's worst_realization report the loss as a positive number
 (-min(Return)); the Toolkit keeps the sign of the return.
+- The result is a return, negative for a loss, as the Value at Risk and Conditional Value at Risk of the
+Toolkit are.
 
 **As an example:**
 
@@ -2914,13 +2954,13 @@ Calculate the Gini Mean Difference (GMD): how far apart two returns of an invest
 
 The Gini Mean Difference is the average absolute difference between two returns drawn from the sample, a measure of dispersion that, unlike the standard deviation, does not square the deviations and needs no mean to measure them from. Yitzhaki (1982) showed that, unlike the variance, it is consistent with second-degree stochastic dominance, which makes it a sound risk measure for returns that are not normally distributed. For a normal distribution it equals $$2 \sigma / \sqrt{\pi}$$, about 1.13 times the standard deviation.
 
-The formula is as follows:
+The formula for the Gini Mean Difference is as follows:
 
 $$
 \text{Gini Mean Difference} = \frac{\sum_{i=1}^{n} \sum_{j=1}^{n} \left\lvert \text{Return}_{i} - \text{Return}_{j}\right\rvert}{n \cdot (n - 1)}
 $$
 
-Where the double sum runs over every pair of the n returns. It is calculated as an ordered weighted average (OWA) of the returns sorted from low to high, with weight 2 * (2i - 1 - n) / (n * (n - 1)) on the i-th lowest (Cajas 2021), and equals twice the second L-moment (`get_l_moment`).
+Where the double sum runs over every pair of the n returns. It is calculated as an ordered weighted average (OWA) of the returns sorted from low to high, with weight 2 * (2i - 1 - n) / (n * (n - 1)) on the i-th lowest (Cajas 2021), and equals twice the second L-moment.
 
 **Also known as:** GMD, Gini's mean difference, mean absolute difference.
 
@@ -2968,11 +3008,6 @@ pd.Series &#124; pd.DataFrame: Gini Mean Difference values, per ticker, or per p
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Gini Mean Difference for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Gini Mean Difference values using the
-specified `lag`.
 - The result agrees with Riskfolio-Lib's GMD and skfolio's gini_mean_difference.
 
 **As an example:**
@@ -3005,9 +3040,9 @@ Which returns:
 ## get_tail_gini
 Calculate the Tail Gini: the loss in the worst tail of the returns of an investment portfolio or asset, weighing the worst returns within that tail most.
 
-The Tail Gini of Furman, Wang and Zitikis (2017) measures the variability within the loss tail, the alpha share of the worst returns. Cajas (2021) writes it as a weighted average of the Conditional Value at Risk at tail probabilities from 0.0001 up to alpha, which puts more weight on the worst returns within the tail than the Conditional Value at Risk at alpha, which weighs every return in the tail equally. It is therefore always at or below the Conditional Value at Risk and above the Worst Realization.
+The Tail Gini of Furman, Wang and Zitikis (2017) measures the loss in the worst tail of the returns, the alpha share of the worst returns, together with the variability within that tail. Cajas (2021) writes it as a weighted average of the Conditional Value at Risk at tail probabilities from 0.0001 up to alpha, which puts more weight on the worst returns within the tail than the Conditional Value at Risk at alpha, which weighs every return in the tail equally. It is therefore always at or below the Conditional Value at Risk and above the Worst Realization.
 
-The formula is as follows (with the default alpha of 0.05 and 100 points):
+The formula for the Tail Gini is as follows:
 
 $$
 \text{Tail Gini} = \sum_{j=1}^{m} c_{j} \cdot \text{CVaR}(\alpha_{j})
@@ -3025,7 +3060,7 @@ $$
 c_{m} = \frac{\alpha_{m} - \alpha_{m-1}}{\alpha}
 $$
 
-Where $$c_{j}$$ for $$j = 2$$, ..., m - 1 is the third line, $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ are m = `points` evenly spaced tail probabilities from 0.0001 to alpha and $$\text{CVaR} (\alpha_{j})$$ is the average of the $$\alpha_{j}$$ share of the lowest returns, the return at the boundary counting with its fraction (the ordered weighted average of Cajas 2021). The result is a return, negative for a loss, as the Conditional Value at Risk of the Toolkit is.
+Where $$c_{j}$$ for $$j = 2$$, ..., m - 1 is the third line, $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ are m evenly spaced tail probabilities from 0.0001 to alpha (the number of points) and $$\text{CVaR} (\alpha_{j})$$ is the average of the $$\alpha_{j}$$ share of the lowest returns, the return at the boundary counting with its fraction (the ordered weighted average of Cajas 2021).
 
 **Also known as:** TG, Gini shortfall, tail Gini risk.
 
@@ -3075,15 +3110,12 @@ pd.Series &#124; pd.DataFrame: Tail Gini values, per ticker, or per period (or d
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Tail Gini for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Tail Gini values using the
-specified `lag`.
 - The result agrees with Riskfolio-Lib's TG with the opposite sign: Riskfolio-Lib reports the loss as
 a positive number. Its Conditional Value at Risk is the exact one of Rockafellar and Uryasev
 (2002), which can differ slightly from the average of the returns below the interpolated quantile
 that `get_conditional_value_at_risk` takes.
+- The result is a return, negative for a loss, as the Conditional Value at Risk of the Toolkit is.
+- The default alpha is 0.05 with 100 points.
 
 **As an example:**
 
@@ -3115,9 +3147,11 @@ Which returns:
 ## get_risk_range
 Calculate a Range measure: how far the gain tail of the returns of an investment portfolio or asset lies from its loss tail.
 
-The Range is the distance between the best and the worst return. Cajas (2021) generalizes it to the tails: the VaR Range is the distance between the 1 - beta and the alpha quantile, the CVaR Range between the average return in the best beta share and in the worst alpha share of the returns and the Tail Gini Range between the Tail Gini of the gains and of the losses. They measure the width of the distribution where it matters most, without the assumption of symmetry behind the standard deviation, and with beta different from alpha they weigh the gains and the losses differently. The VaR Range at $$\alpha = \beta = 0.25$$ is the interquartile range. The EVaR Range does the same with the historic Entropic Value at Risk, the most severe of these tail measures.
+The Range is the distance between the best and the worst return. Cajas (2021) generalizes it to the tails: the VaR Range is the distance between the 1 - beta and the alpha quantile, the CVaR Range between the average return in the best beta share and in the worst alpha share of the returns and the Tail Gini Range between the Tail Gini of the gains and of the losses. The EVaR Range does the same with the historic Entropic Value at Risk, the most severe of these tail measures.
 
-The formula is as follows:
+These ranges measure the width of the distribution where it matters most, without the assumption of symmetry behind the standard deviation, and with beta different from alpha they weigh the gains and the losses differently. The VaR Range at $$\alpha = \beta = 0.25$$ is the interquartile range.
+
+The formula for the Range measures is as follows:
 
 $$
 \text{Range} = \max\left(\text{Return}\right) - \min\left(\text{Return}\right)
@@ -3139,7 +3173,7 @@ $$
 \text{EVaR Range} = -\text{EVaR}(-\text{Return}, \beta) - \text{EVaR}(\text{Return}, \alpha)
 $$
 
-Where the quantiles are interpolated linearly and the CVaR is the average of the returns beyond the quantile (the returns at or below Quantile(Return, alpha) for the losses and at or above Quantile(Return, 1 - beta) for the gains), as in the historic `get_value_at_risk` and `get_conditional_value_at_risk`, the Tail Gini is that of `get_tail_gini` and the EVaR the historic one of `get_entropic_value_at_risk`, each a return, negative for a loss, and measured on the negated returns for the gains. The result is a positive decimal.
+Where alpha is the share of the returns in the loss tail and beta that in the gain tail, the quantiles are interpolated linearly and the CVaR is the average of the returns beyond the quantile (the returns at or below Quantile(Return, alpha) for the losses and at or above Quantile(Return, 1 - beta) for the gains), as in the historic Value at Risk and Conditional Value at Risk. The Tail Gini is the Tail Gini of the losses and the EVaR the historic Entropic Value at Risk, each a return, negative for a loss, and measured on the negated returns for the gains.
 
 **Also known as:** return range, VaR range, CVaR range, Tail Gini range, EVaR range, tail spread.
 
@@ -3197,16 +3231,13 @@ pd.Series &#124; pd.DataFrame: Range values, per ticker, or per period (or date)
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Risk Range for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Risk Range values using the
-specified `lag`.
 - The Range, the Tail Gini Range and the EVaR Range agree with Riskfolio-Lib's RG, TGRG and EVRG.
 Riskfolio-Lib's VRG and CVRG take the order statistic at ceil(alpha * n) instead of the interpolated quantile and the exact
 Conditional Value at Risk of Rockafellar and Uryasev (2002), so the VaR Range and CVaR Range differ
 slightly from them and equal the difference of the Toolkit's own historic Value at Risk and
 Conditional Value at Risk of the gains and the losses instead.
+- The result is a positive decimal.
+- Related measures: get_value_at_risk, get_conditional_value_at_risk, get_tail_gini, get_entropic_value_at_risk.
 
 **As an example:**
 
@@ -3240,7 +3271,7 @@ Calculate an L-moment, or an L-moment ratio: the location, spread, asymmetry or 
 
 L-moments (Hosking 1990) describe the location, scale and shape of a distribution as the ordinary moments do, but as linear combinations of the sorted returns rather than powers of the deviations. This makes them far less sensitive to a few extreme returns and well defined whenever the mean is: the L-skewness and L-kurtosis of a sample are bounded and nearly unbiased, where the sample skewness and kurtosis of fat-tailed returns are dominated by the largest move. The first L-moment is the mean, the second a measure of scale (half the Gini Mean Difference), and the ratios of the third and fourth to the second, the L-skewness and L-kurtosis, measure the asymmetry and the tails. For a normal distribution the L-skewness is 0 and the L-kurtosis 0.1226.
 
-The formula is as follows:
+The formula for the L-moments is as follows:
 
 $$
 \lambda_{k} = \sum_{i=1}^{n} w_{i} \cdot \text{Return}_{i}
@@ -3310,11 +3341,6 @@ pd.Series &#124; pd.DataFrame: L-moment values, per ticker, or per period (or da
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-L-moment for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the L-moment values using the
-specified `lag`.
 - The L-moments agree with Riskfolio-Lib's L_Moment and scipy's lmoment, and the ratios with the
 standardized L-moments of scipy's lmoment.
 - A sample needs at least `order` returns, fewer give NaN.
@@ -3349,9 +3375,11 @@ Which returns:
 ## get_l_moment_risk_measure
 Calculate the L-moment Convex Risk Measure: one risk figure for the spread, skew and tails of the returns of an investment portfolio or asset, robust to outliers.
 
-Cajas (2023) combines the L-moments of order 2 up to `order` into one convex risk measure: a weighted sum of the L-scale, minus the L-moment of order 3 (so a negative skew adds risk), plus that of order 4 and so on, with weights that are non-negative, sum to 1 and decrease with the order. The weights are chosen so that the ordered weighted average they imply puts at least as much weight on every worse return, which keeps the measure convex and therefore usable in portfolio optimization. It captures the dispersion, the skew and the tails of the returns in one figure that is as robust to outliers as the L-moments themselves.
+The L-moment Convex Risk Measure of Cajas (2023) combines the L-moments of order 2 up to a chosen order into one convex risk measure: a weighted sum of the L-scale, minus the L-moment of order 3 (so a negative skew adds risk), plus that of order 4 and so on, with weights that are non-negative, sum to 1 and decrease with the order. It captures the dispersion, the skew and the tails of the returns in one figure that is as robust to outliers as the L-moments themselves.
 
-The formula is as follows:
+The weights are chosen so that the ordered weighted average they imply puts at least as much weight on every worse return, which keeps the measure convex and therefore usable in portfolio optimization.
+
+The formula for the L-moment Convex Risk Measure is as follows:
 
 $$
 \text{L Moment Convex Risk Measure} = \sum_{k=2}^{\texttt{order}} \phi_{k} \cdot (-1)^{k} \cdot \lambda_{k}
@@ -3373,7 +3401,7 @@ $$
 \phi_{k} \geq \phi_{k+1}
 $$
 
-Where $$\lambda_{k}$$ is the L-moment of order k (`get_l_moment`), the last four lines are the constraints on the weights and the $$\phi_{k}$$ follow from the method: the minimum squared differences method minimizes the squared differences between the neighbouring weights of the ordered weighted average, the minimum sum of squares method the sum of its squared weights and the constant relative risk aversion method sets $$\phi_{k}$$ in proportion to $$\Pi_{i = 1 \ldots k - 1}$$ (risk_aversion + i - 1) / k!, after which the ordered weights are made non-decreasing. The result is a positive decimal.
+Where $$\lambda_{k}$$ is the L-moment of order k, order the highest order included and max_weight the largest weight of a single order. The last four lines are the constraints on the weights, and the $$\phi_{k}$$ follow from the method: the minimum squared differences method minimizes the squared differences between the neighbouring weights of the ordered weighted average, the minimum sum of squares method the sum of its squared weights and the constant relative risk aversion method sets $$\phi_{k}$$ in proportion to $$\Pi_{i = 1 \ldots k - 1}$$ (risk_aversion + i - 1) / k!, after which the ordered weights are made non-decreasing.
 
 **Also known as:** L-moment CRM, L-moment based convex risk measure.
 
@@ -3428,11 +3456,8 @@ pd.Series &#124; pd.DataFrame: L-moment Convex Risk Measure values, per ticker, 
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-L-moment Convex Risk Measure for each asset in the Toolkit instance, each on its own returns (a ticker that
-listed later or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the L-moment Convex Risk Measure values using
-the specified `lag`.
+- The result is a positive decimal.
+- Related measures: get_l_moment.
 - With constant relative risk aversion the result agrees with Riskfolio-Lib's L_Moment_CRM. For the
 minimum squared differences and minimum sum of squares methods the weights
 solve a small convex program over the order - 1 weights with scipy (SLSQP) where Riskfolio-Lib uses
@@ -3474,15 +3499,15 @@ Which returns:
 ## get_skewness_kurtosis_ratio
 Calculate the Skewness-Kurtosis Ratio: how lopsided the returns of an investment portfolio or asset are relative to how heavy their tails are, higher being better.
 
-The Skewness-Kurtosis Ratio (Bacon 2008) divides the skewness by the kurtosis, combining the two shape statistics an investor in fat-tailed assets cares about into one number: a positive skew is attractive and fat tails are not, so a higher ratio is better. It is used to rank funds whose returns are far from normal, where the Sharpe Ratio's reliance on the standard deviation misleads.
+The Skewness-Kurtosis Ratio (Bacon 2008) divides the skewness by the kurtosis, combining the two shape statistics an investor in fat-tailed assets cares about into one number. A positive skew is attractive and fat tails are not, so a higher ratio is better. It is meant for funds whose returns are far from normal, where the Sharpe Ratio's reliance on the standard deviation misleads.
 
-The formula is as follows:
+The formula for the Skewness-Kurtosis Ratio is as follows:
 
 $$
 \text{Skewness-Kurtosis Ratio} = \frac{\text{Skewness}}{\text{Kurtosis}}
 $$
 
-Where the Skewness is that of `get_skewness` and the Kurtosis that of `get_kurtosis`, Pearson's kurtosis (3 for a normal distribution), both the bias-adjusted sample estimates.
+Where the Skewness and the Kurtosis are the bias-adjusted sample estimates, with Pearson's kurtosis (3 for a normal distribution).
 
 **Also known as:** skewness to kurtosis ratio.
 
@@ -3527,15 +3552,11 @@ pd.Series &#124; pd.DataFrame: Skewness-Kurtosis Ratio values, per ticker, or pe
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Skewness-Kurtosis Ratio for each asset in the Toolkit instance, each on its own returns (a ticker that
-listed later or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Skewness-Kurtosis Ratio values using
-the specified `lag`.
 - PerformanceAnalytics' SkewnessKurtosisRatio divides the population (moment) skewness by the
 population kurtosis; the Toolkit uses its bias-adjusted sample estimates of both, as in
 `get_skewness` and `get_kurtosis`, which differ by about 0.4% of the ratio for three years of daily
 returns and more for short samples.
+- Related measures: get_skewness, get_kurtosis.
 
 **As an example:**
 
@@ -3567,9 +3588,9 @@ Which returns:
 ## get_conditional_drawdown_at_risk
 Calculate the Conditional Drawdown at Risk (CDaR) of an investment portfolio or asset's returns: the average of the deepest drawdowns, those beyond the Drawdown at Risk.
 
-Conditional Drawdown at Risk (CDaR) extends the concept of Value at Risk and Conditional Value at Risk to the drawdown series instead of the return series. It is calculated as the average of the worst drawdowns that exceed the Drawdown at Risk (DaR), i.e. the alpha-quantile of the drawdown distribution, giving insight into the depth of the most severe drawdowns an investment portfolio or asset could experience.
+The Conditional Drawdown at Risk (CDaR) extends the Value at Risk and Conditional Value at Risk from the returns to the drawdowns, the declines below the running peak. It is the average of the worst drawdowns, those at or beyond the Drawdown at Risk (DaR), the alpha-quantile of the drawdown distribution, and so shows the depth of the most severe drawdowns an investment portfolio or asset could experience.
 
-The formula is as follows (with the default alpha of 0.05):
+The formula for the Conditional Drawdown at Risk is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Return}_{s})
@@ -3603,7 +3624,7 @@ $$
 I_{t} = 0 \quad \text{if } \text{Drawdown}_{t} > \text{DaR}
 $$
 
-Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$), the uncompounded drawdown of Chekhlov, Uryasev and Zabarankin (2005). The CDaR is the average of the n drawdowns at or below the DaR.
+Where $$\text{Wealth}_{t}$$ is the value of 1 invested at the start, $$\text{Peak}_{t}$$ its running high, alpha the share of the periods in the tail and n the number of periods, so the CDaR is the average of the drawdowns at or below the DaR.
 
 **Also known as:** CDaR, uncompounded CDaR, absolute CDaR.
 
@@ -3653,13 +3674,16 @@ pd.Series: CDaR values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates CDaR for each
-asset in the Toolkit instance.
-- With growth, the method calculates the growth of CDaR values using the specified `lag`.
 - Riskfolio-Lib's CDaR_Rel and CDaR_Abs and skfolio's cdar take the exact tail average of Rockafellar and
 Uryasev (2002), which counts the drawdown at the boundary with a fraction, and report the loss as a
 positive number; the Toolkit averages the drawdowns up to the interpolated quantile, as its historic
 CVaR does, which differs from them by up to 2e-4 on three years of daily returns.
+- Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the
+quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts.
+- Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from
+their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$), the uncompounded
+drawdown of Chekhlov, Uryasev and Zabarankin (2005).
+- The formula shows the default alpha of 0.05.
 
 **As an example:**
 
@@ -3691,9 +3715,11 @@ Which returns:
 ## get_conditional_expected_drawdown
 Calculate the Conditional Expected Drawdown (CED) of an investment portfolio or asset's returns: the average of the worst Maximum Drawdowns over paths of a fixed length.
 
-The Maximum Drawdown of the whole history is a single number that depends on how long the history is. Goldberg and Mahmoud (2017) fix the length instead: the Maximum Drawdown of every path of `window` returns forms a distribution, and the CED is the tail average of it, as the CVaR is of the returns. With a window of 21 daily returns it reads as how deep the decline within a bad month gets, on average over the worst 5% of months. Where the Conditional Drawdown at Risk averages the drawdown of single days, the CED averages the worst decline of whole paths, and unlike the Maximum Drawdown it is a tail average, so a single crash moves it less and it does not grow with the length of the data.
+The Conditional Expected Drawdown (CED) is the average of the worst Maximum Drawdowns over paths of a fixed length. The Maximum Drawdown of the whole history is a single number that depends on how long the history is. Goldberg and Mahmoud (2017) fix the length instead: the Maximum Drawdowns of all paths of the same number of returns form a distribution, and the CED is the tail average of it, as the CVaR is of the returns.
 
-The formula is as follows (with the default window of 21 and alpha of 0.05):
+With a window of 21 daily returns it reads as how deep the decline within a bad month gets, on average over the worst 5% of months. Where the Conditional Drawdown at Risk averages the drawdown of single days, the CED averages the worst decline of whole paths, and unlike the Maximum Drawdown it is a tail average, so a single crash moves it less and it does not grow with the length of the data.
+
+The formula for the Conditional Expected Drawdown is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{u=s}^{t} (1 + \text{Return}_{u})
@@ -3719,13 +3745,14 @@ $$
 k = \left\lfloor m \cdot \alpha\right\rfloor
 $$
 
-Where $$\text{MDD}_{s}$$ is the Maximum Drawdown of the path of `window` returns that starts at s, with Wealth and Peak at 1 before its first return and the minimum over the t of the path, and $$D_{1} \leq D_{2} \leq \ldots$$ are the m Maximum Drawdowns in ascending order. The paths overlap, one starting at every return, so n returns give $$m = n$$ - window + 1 paths. The tail average is the exact one of Rockafellar and Uryasev (2002), the average of the deepest m · alpha paths with the one at the boundary counted with its fraction. Overlapping paths often share their Maximum Drawdown, so a cut at an interpolated quantile, as the Toolkit's CDaR and historic CVaR make, would take or leave such ties on the last digit of the rounding. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak.
+Where $$\text{MDD}_{s}$$ is the Maximum Drawdown of the path of w returns (the window) that starts at s, with Wealth and Peak at 1 before its first return and the minimum over the t of the path, $$D_{1} \leq D_{2} \leq \ldots$$ are the m Maximum Drawdowns in ascending order and alpha is the share of the paths in the tail. The paths overlap, one starting at every return, so n returns give $$m = n - w + 1$$ paths. The tail average is the exact one of Rockafellar and Uryasev (2002), the average of the deepest m · alpha paths with the one at the boundary counted with its fraction.
 
 **Also known as:** CED, conditional expected drawdown, expected maximum drawdown in the tail.
 
 **References:**
 
 - paper | Goldberg, L.R. and Mahmoud, O. (2017). "Drawdown: From Practice to Theory and Back Again." Mathematics and Financial Economics, 11(3), 275-297.
+- paper | Rockafellar, R.T. and Uryasev, S. (2002). "Conditional Value-at-Risk for General Loss Distributions." Journal of Banking & Finance, 26(7), 1443-1471.
 - library | Shares similar logic as RiskLabAI's [conditional_expected_drawdown](https://github.com/RiskLabAI/RiskLabAI.py/blob/v3.2.0/RiskLabAI/backtest/robust_statistics.py#L88){:target="_blank"}
 
 **Args:**
@@ -3769,14 +3796,16 @@ date) and ticker.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the CED
-for each asset in the Toolkit instance, each on its own returns. A period with fewer than `window`
-returns has no path and gives NaN.
 - RiskLabAI's conditional_expected_drawdown takes alpha as the confidence level (0.90 for the worst 10%)
 and reports the drawdown as a positive number; the Toolkit takes the tail probability, as for the
 CDaR, and keeps the sign of a return.
 - With fewer than 1 / alpha paths the tail holds less than one path and the CED is the deepest
 Maximum Drawdown of any path.
+- Overlapping paths often share their Maximum Drawdown, so a cut at an interpolated quantile, as the Toolkit's
+CDaR and historic CVaR make, would take or leave such ties on the last digit of the rounding.
+- Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from
+their peak.
+- The formula shows the default window of 21 and alpha of 0.05.
 
 **As an example:**
 
@@ -3808,9 +3837,9 @@ Which returns:
 ## get_drawdown_at_risk
 Calculate the Drawdown at Risk (DaR) of an investment portfolio or asset's returns: how deep below its high the asset is in all but the worst alpha share of the periods.
 
-The Drawdown at Risk is the Value at Risk of the drawdown series: the depth below the running peak that the asset was at or beyond in only an alpha share of the periods (5% for the default alpha). Where the Maximum Drawdown rests on the single worst moment of the sample, the DaR describes how deep the drawdowns usually get in bad times, and the Conditional Drawdown at Risk (`get_conditional_drawdown_at_risk`) averages the drawdowns beyond it. Chekhlov, Uryasev and Zabarankin (2005) introduced it as a constraint for portfolio optimization: a fund manager whose clients leave after a deep drawdown cares about how often the portfolio is far below its high, not only about its volatility.
+The Drawdown at Risk (DaR) is the Value at Risk of the drawdown series: the depth below the running peak that the asset was at or beyond in only an alpha share of the periods (5% for the default alpha). Chekhlov, Uryasev and Zabarankin (2005) introduced it as a constraint for portfolio optimization: a fund manager whose clients leave after a deep drawdown cares about how often the portfolio is far below its high, not only about its volatility.
 
-The formula is as follows (with the default alpha of 0.05):
+The formula for the Drawdown at Risk is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Return}_{s})
@@ -3832,7 +3861,9 @@ $$
 \text{DaR} = \text{Quantile}(\text{Drawdown}, \alpha)
 $$
 
-Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$). The result is a negative decimal (0 when the asset was at a high in more than 1 - alpha of the periods).
+Where $$\text{Wealth}_{t}$$ is the value of 1 invested at the start, $$\text{Peak}_{t}$$ its running high and alpha the share of the periods in the tail.
+
+Where the Maximum Drawdown rests on the single worst moment of the sample, the DaR describes how deep the drawdowns usually get in bad times, and the Conditional Drawdown at Risk averages the drawdowns beyond it.
 
 **Also known as:** DaR, drawdown quantile, uncompounded DaR, absolute DaR.
 
@@ -3881,12 +3912,15 @@ pd.Series &#124; pd.DataFrame: DaR values, per ticker, or per period (or date) a
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the DaR
-for each asset in the Toolkit instance, each on its own returns.
-- With growth, the method calculates the growth of DaR values using the specified `lag`.
-- Riskfolio-Lib's $$\text{DaR}_{\text{Rel}}$$ and $$\text{DaR}_{\text{Abs}}$$ and skfolio's drawdown_at_risk take the order statistic at
+- Riskfolio-Lib's DaR_Rel and $$\text{DaR}_{\text{Abs}}$$ and skfolio's drawdown_at_risk take the order statistic at
 ceil(alpha * n) of the sorted drawdowns instead of the interpolated quantile and report the drawdown
 as a positive number; on three years of daily returns they differ by up to 1e-3.
+- Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), the
+quantile interpolates linearly, and Wealth starts at 1, so a decline from the start of the window counts.
+- Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from
+their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$).
+- The result is a negative decimal (0 when the asset was at a high in more than 1 - alpha of the periods).
+- Related measures: get_conditional_drawdown_at_risk, get_maximum_drawdown.
 
 **As an example:**
 
@@ -3918,9 +3952,9 @@ Which returns:
 ## get_entropic_drawdown_at_risk
 Calculate the Entropic Drawdown at Risk (EDaR) of an investment portfolio or asset's returns: the tightest entropic bound on the deep drawdowns, between the CDaR and the Maximum Drawdown.
 
-The Entropic Drawdown at Risk is the historic Entropic Value at Risk (the historic method of `get_entropic_value_at_risk`) of the drawdown series: the tightest bound on the drawdowns that follows from the Chernoff inequality. It is at least as severe as the Drawdown at Risk and the Conditional Drawdown at Risk at the same alpha and at most as severe as the Maximum Drawdown, and as a coherent risk measure it is the drawdown counterpart of the EVaR in Cajas' (2021) entropic portfolio optimization. It weighs the deepest drawdowns more than the CDaR does, without resting on the single worst moment as the Maximum Drawdown does.
+The Entropic Drawdown at Risk (EDaR) is the historic Entropic Value at Risk of the drawdown series: the tightest bound on the drawdowns that follows from the Chernoff inequality. As a coherent risk measure it is the drawdown counterpart of the EVaR in Cajas' (2021) entropic portfolio optimization.
 
-The formula is as follows (with the default alpha of 0.05):
+The formula for the Entropic Drawdown at Risk is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Return}_{s})
@@ -3942,7 +3976,9 @@ $$
 \text{EDaR} = -\min\left(z \cdot \ln\left(\frac{\operatorname{mean}\left(\exp\left(-\frac{\text{Drawdown}_{t}}{z}\right)\right)}{\alpha}\right)\right)
 $$
 
-Where the minimum (the infimum) runs over the risk aversion $$z > 0$$. Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), and Wealth starts at 1, so a decline from the start of the window counts. The bound is minimized over the risk aversion z numerically (on the logarithm of 1 / z, with scipy's brentq). Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$). The result is a negative decimal.
+Where $$\text{Wealth}_{t}$$ is the value of 1 invested at the start, $$\text{Peak}_{t}$$ its running high, alpha the share of the periods in the tail and the minimum (the infimum) runs over the risk aversion $$z > 0$$.
+
+The EDaR is at least as severe as the Drawdown at Risk and the Conditional Drawdown at Risk at the same alpha and at most as severe as the Maximum Drawdown. It weighs the deepest drawdowns more than the CDaR does, without resting on the single worst moment as the Maximum Drawdown does.
 
 **Also known as:** EDaR, entropic drawdown, uncompounded EDaR, absolute EDaR.
 
@@ -3992,11 +4028,16 @@ pd.Series &#124; pd.DataFrame: EDaR values, per ticker, or per period (or date) 
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the EDaR
-for each asset in the Toolkit instance, each on its own returns.
-- With growth, the method calculates the growth of EDaR values using the specified `lag`.
 - Equals Riskfolio-Lib's EDaR_Rel and EDaR_Abs and skfolio's edar, which report the drawdown as a
 positive number.
+- Every period counts towards the drawdown distribution, including those at a high (a drawdown of 0), and
+Wealth starts at 1, so a decline from the start of the window counts.
+- The bound is minimized over the risk aversion z numerically (on the logarithm of 1 / z, with scipy's
+brentq).
+- Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from
+their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$).
+- The result is a negative decimal, and the formula shows the default alpha of 0.05.
+- Related measures: get_entropic_value_at_risk.
 
 **As an example:**
 
@@ -4028,11 +4069,9 @@ Which returns:
 ## get_maximum_drawdown
 Calculate the Maximum Drawdown (MDD) of an investment portfolio or asset's returns: the largest decline from a high to a low, the worst loss an investor who bought at the top would have seen.
 
-Maximum Drawdown (MDD) is a risk management metric that quantifies the largest historical loss of an investment portfolio or asset experienced over a specified time horizon. It provides insights into the downside risk associated with an investment and helps investors make informed decisions about risk tolerance.
+The Maximum Drawdown (MDD) is the largest decline of an investment portfolio or asset from a high to a later low over a given time horizon, the worst loss an investor who bought at the top would have seen. It sums up the downside risk of an investment in one figure that is easy to grasp, which helps investors judge their risk tolerance.
 
-The Maximum Drawdown is a single-path statistic: it depends entirely on the window chosen, so a figure over a window that includes a market crash and one over a window that starts after it are not comparable. It says how deep the worst fall was, not how long it lasted, which is why it is usually read together with the drawdown duration and recovery time (see `get_maximum_drawdown_duration` and `get_maximum_drawdown_recovery_time`), and it underlies return-to-risk ratios such as the Calmar ratio.
-
-The formula is as follows:
+The formula for the Maximum Drawdown is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Return}_{s})
@@ -4054,7 +4093,9 @@ $$
 \text{Maximum Drawdown} = \min\left(\text{Drawdown}_{t}\right)
 $$
 
-Wealth starts at 1, so a decline from the start of the window counts as well, and the result is a negative decimal (0 when the value never fell below a previous high). Without compounding the drawdowns are measured on the summed returns, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$), which is the Maximum Drawdown of Chekhlov, Uryasev and Zabarankin (2005) and Riskfolio-Lib's $$\text{MDD}_{\text{Abs}}$$. With `rolling`, every window starts from a wealth of 1 at its first return, so it is the deepest decline within the trailing window.
+Where $$\text{Wealth}_{t}$$ is the value of 1 invested at the start and $$\text{Peak}_{t}$$ its running high, so $$\text{Drawdown}_{t}$$ is the decline from the highest value so far.
+
+The Maximum Drawdown is a single-path statistic: it depends entirely on the window chosen, so a figure over a window that includes a market crash and one over a window that starts after it are not comparable. It says how deep the worst fall was, not how long it lasted, so read it together with the drawdown duration and recovery time. It underlies return-to-risk ratios such as the Calmar ratio.
 
 **Also known as:** max drawdown, peak-to-trough decline, rolling maximum drawdown, uncompounded drawdown, absolute drawdown.
 
@@ -4108,15 +4149,20 @@ pd.Series: Maximum Drawdown values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates MMD for each
-asset in the Toolkit instance.
 - Without `within_period`, the drawdown is measured on the returns of the chosen period, so the
 yearly period only compares year-end values: it is 0 when every year in the range closed at a
 new high, even if prices fell within a year. Use the daily period for the deepest decline, or
 the within-period version for the deepest decline within each year.
-- With growth, the method calculates the growth of MMD values using the specified `lag`.
-- Equals empyrical's max_drawdown and roll_max_drawdown, Riskfolio-Lib's $$\text{MDD}_{\text{Rel}}$$ and $$\text{MDD}_{\text{Abs}}$$ and skfolio's
+- Equals empyrical's max_drawdown and roll_max_drawdown, Riskfolio-Lib's MDD_Rel and $$\text{MDD}_{\text{Abs}}$$ and skfolio's
 max_drawdown, which report the decline as a positive number.
+- Wealth starts at 1, so a decline from the start of the window counts as well, and the result is a negative
+decimal (0 when the value never fell below a previous high).
+- Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from
+their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$), which is the Maximum
+Drawdown of Chekhlov, Uryasev and Zabarankin (2005) and Riskfolio-Lib's MDD_Abs.
+- With rolling, every window starts from a wealth of 1 at its first return, so it is the deepest decline
+within the trailing window.
+- Related measures: get_maximum_drawdown_duration, get_maximum_drawdown_recovery_time.
 
 **As an example:**
 
@@ -4148,17 +4194,15 @@ Which returns:
 ## get_maximum_drawdown_duration
 Calculate the Maximum Drawdown Duration of an investment portfolio or asset's returns: how many periods the largest drawdown took from its peak to its lowest point.
 
-The Maximum Drawdown Duration is the number of periods between the peak and the lowest point of the largest drawdown, giving insight into how long the worst loss of value took to unfold.
+The Maximum Drawdown Duration is the number of periods between the peak and the lowest point of the largest drawdown. It shows how long the worst loss of value took to unfold, which the depth of the Maximum Drawdown alone does not tell.
 
-The formula is as follows:
+The formula for the Maximum Drawdown Duration is as follows:
 
 $$
 \text{Maximum Drawdown Duration} = t_{\text{Trough}} - t_{\text{Peak}}
 $$
 
-Where t_Trough is the period of the lowest Drawdown (see `get_maximum_drawdown`) and $$t_{\text{Peak}}$$ the last period at or before it in which Wealth stood at the high that drawdown is measured from. When that high is the starting value of 1, $$t_{\text{Peak}}$$ is the period before the first return.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the duration is computed over a rolling window of `rolling` such returns, each window starting from a wealth of 1 at its first return.
+Where $$t_{\text{Trough}}$$ is the period of the lowest Drawdown, the bottom of the Maximum Drawdown, and $$t_{\text{Peak}}$$ the last period at or before it in which Wealth stood at the high that drawdown is measured from. When that high is the starting value of 1, $$t_{\text{Peak}}$$ is the period before the first return.
 
 **Also known as:** drawdown length.
 
@@ -4201,9 +4245,9 @@ pd.Series: Maximum Drawdown Duration values, in number of periods, with time as 
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the Maximum
-Drawdown Duration for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the duration values using the specified `lag`.
+- With rolling, period sets the frequency of the returns themselves and the duration is computed over a
+rolling window of that many such returns, each window starting from a wealth of 1 at its first return.
+- Related measures: get_maximum_drawdown, get_maximum_drawdown_recovery_time.
 
 **As an example:**
 
@@ -4235,17 +4279,15 @@ Which returns:
 ## get_maximum_drawdown_recovery_time
 Calculate the Maximum Drawdown Recovery Time of an investment portfolio or asset's returns: how many periods the asset took to climb back to its high after the bottom of its largest drawdown.
 
-The Maximum Drawdown Recovery Time is the number of periods it takes for the cumulative return to climb back to its previous peak after the lowest point of the largest drawdown. If the drawdown has not yet been recovered from within the selected period, this returns NaN.
+The Maximum Drawdown Recovery Time is the number of periods it takes for the cumulative return to climb back to its previous peak after the lowest point of the largest drawdown. Together with the Maximum Drawdown Duration it shows how long the worst drawdown lasted from start to finish.
 
-The formula is as follows:
+The formula for the Maximum Drawdown Recovery Time is as follows:
 
 $$
 \text{Maximum Drawdown Recovery Time} = t_{\text{Recovery}} - t_{\text{Trough}}
 $$
 
-Where t_Trough is the period of the lowest Drawdown (see `get_maximum_drawdown`) and t_Recovery the first period at or after it in which Wealth is back at or above the high that drawdown is measured from.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the recovery time is computed over a rolling window of `rolling` such returns, each window starting from a wealth of 1 at its first return.
+Where $$t_{\text{Trough}}$$ is the period of the lowest Drawdown, the bottom of the Maximum Drawdown, and $$t_{\text{Recovery}}$$ the first period at or after it in which Wealth is back at or above the high that drawdown is measured from.
 
 **Also known as:** time to recovery, drawdown recovery.
 
@@ -4289,10 +4331,10 @@ pd.Series: Maximum Drawdown Recovery Time values, in number of periods, with tim
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the Maximum
-Drawdown Recovery Time for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the recovery time values using the
-specified `lag`.
+- A drawdown that has not been recovered from within the selected period gives NaN.
+- With rolling, period sets the frequency of the returns themselves and the recovery time is computed over a
+rolling window of that many such returns, each window starting from a wealth of 1 at its first return.
+- Related measures: get_maximum_drawdown, get_maximum_drawdown_duration.
 
 **As an example:**
 
@@ -4324,13 +4366,13 @@ Which returns:
 ## get_drawdown_series
 Calculate the drawdown in every period: how far an asset stands below its highest value so far, or the gain it needs to get back there.
 
-The drawdown series, also known as the underwater curve, shows the whole history of losses from a previous high instead of only the worst one. It is 0 at every new high and negative while the value is below one, so its lowest point is the Maximum Drawdown (see `get_maximum_drawdown`) and the stretches below 0 are the drawdowns that `get_drawdown_table` lists.
+The drawdown series, also known as the underwater curve, shows how far an asset stands below its highest value so far in every period: the whole history of losses from a previous high instead of only the worst one. It is 0 at every new high and negative while the value is below one, so its lowest point is the Maximum Drawdown and the stretches below 0 are the drawdowns of the drawdown table.
 
 Losses and gains are not symmetric: after a fall of 20% the asset needs a gain of 25% to be back at its high, after a fall of 50% a gain of 100%. The recovery version of the series shows that gain, the return needed from each period's value to get back to the running peak.
 
-With the Deepest Since dates, every period below the peak also gets the last earlier date with a drawdown at least as deep, the familiar headline ("the deepest drawdown since April"), as `get_move_significance` (Econometrics) gives the "largest since" date of a single move.
+With the Deepest Since dates, every period below the peak also gets the last earlier date with a drawdown at least as deep, the familiar headline ("the deepest drawdown since April"), as the move significance of the Econometrics module gives the "largest since" date of a single move.
 
-The formula is as follows:
+The formula for the drawdown series is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Return}_{s})
@@ -4352,9 +4394,7 @@ $$
 \text{Recovery Needed}_{t} = \frac{\text{Peak}_{t}}{\text{Wealth}_{t}} - 1
 $$
 
-The Recovery Needed equals $$- \text{Drawdown}_{t} / (1 + \text{Drawdown}_{t})$$, and Deepest Since is, for $$\text{Drawdown}_{t} < 0$$, the last date $$s < t$$ with $$\text{Drawdown}_{s} \leq \text{Drawdown}_{t}$$.
-
-Returns are total returns (Adj Close). Wealth starts at 1 at the first close of the window, so a decline from the start of the window counts as well.
+Where $$\text{Wealth}_{t}$$ is the value of 1 invested at the start and $$\text{Peak}_{t}$$ its running high. The Recovery Needed equals $$- \text{Drawdown}_{t} / (1 + \text{Drawdown}_{t})$$, and Deepest Since is, for $$\text{Drawdown}_{t} < 0$$, the last date $$s < t$$ with $$\text{Drawdown}_{s} \leq \text{Drawdown}_{t}$$.
 
 **Also known as:** underwater curve, underwater plot, drawdown curve, distance from the high, gain needed to recover, breakeven return, recovery return.
 
@@ -4393,6 +4433,9 @@ and the tickers.
 
 **Notes:**
 
+- Returns are total returns (Adj Close). Wealth starts at 1 at the first close of the window, so a decline
+from the start of the window counts as well.
+- Related measures: get_maximum_drawdown, get_drawdown_table, get_move_significance.
 - Each ticker keeps its own history: a ticker that listed during the window starts at its first close
 and is NaN before it.
 - A longer period only compares the closes of each period, so a monthly period shows shallower
@@ -4445,9 +4488,9 @@ Which returns:
 ## get_drawdown_table
 List the largest drawdowns of each asset with their peak, trough and recovery dates, depth and length: whether an asset has one bad episode or recurring ones, and how long they took to recover.
 
-Where the Maximum Drawdown gives only the single worst decline, the drawdown table shows the largest declines side by side: when each started (the last high before it), when it bottomed out, when the asset was back at its high and how many periods each phase took. It shows whether an asset has one bad episode or recurring ones, and how long recoveries usually take, which a single figure hides. Recovery Needed is the gain needed from the trough to be back at the peak, which is larger than the drawdown itself: a 50% fall needs a 100% gain.
+The drawdown table lists the largest drawdowns of an asset side by side, where the Maximum Drawdown gives only the single worst decline: when each started (the last high before it), when it bottomed out, when the asset was back at its high and how many periods each phase took. It shows whether an asset has one bad episode or recurring ones, and how long recoveries usually take, which a single figure hides.
 
-The formula is as follows:
+The formula for the drawdown table is as follows:
 
 $$
 \text{Drawdown}_{t} = \frac{\text{Wealth}_{t}}{\text{Peak}_{t}} - 1
@@ -4493,9 +4536,9 @@ $$
 \text{Length Years} = \frac{\text{Length Days}}{365.25}
 $$
 
-Where $$t_{\text{Peak}}$$, t_Trough and t_Recovery are the periods and Date_Peak, Date_Trough and Date_Recovery the dates of the Peak, Trough and Recovery, and To Trough Days, To Recovery Days, Length Days and Length Years are the columns To Trough (Days), To Recovery (Days), Length (Days) and Length (Years). The Drawdown is the drawdown series of `get_drawdown_series`, with its $$\text{Wealth}_{t}$$ and $$\text{Peak}_{t}$$. A drawdown runs from the Peak (the last period at a high) to the Recovery (the first period back at that high), with its Trough at the lowest Drawdown in between. To Trough, To Recovery and Length count periods (trading days for daily data), the columns marked (Days) count calendar days between the same dates (the last day of each period for weekly or longer periods), and Length (Years) is Length (Days) in years of 365.25 days. Calendar time compares assets on exchanges with other holidays, and reads as the time an investor waited. The Recovery Ratio compares the way back with the way down: above 1 the recovery took longer than the decline. The Recovery Return is the gain from the trough to the close of the recovery, which can be more than the Recovery Needed when that close lies above the old peak.
+Where $$\text{Drawdown}_{t}$$ is the drawdown series, with $$\text{Wealth}_{t}$$ the value of 1 invested at the start and $$\text{Peak}_{t}$$ its running high, $$t_{\text{Peak}}$$, $$t_{\text{Trough}}$$ and $$t_{\text{Recovery}}$$ are the periods and Date_Peak, Date_Trough and Date_Recovery the dates of the Peak, Trough and Recovery. A drawdown runs from the Peak (the last period at a high) to the Recovery (the first period back at that high), with its Trough at the lowest Drawdown in between. To Trough, To Recovery and Length count periods (trading days for daily data), the Days measures count calendar days between the same dates (the last day of each period for weekly or longer periods), and Length Years is Length Days in years of 365.25 days.
 
-Each drawdown is dated by its peak, valley and recovery, so it starts on the peak rather than on the first period below it. The deepest drawdown matches `get_maximum_drawdown`, `get_maximum_drawdown_duration` (To Trough) and `get_maximum_drawdown_recovery_time` (To Recovery).
+Calendar time compares assets on exchanges with other holidays, and reads as the time an investor waited. The Recovery Needed is the gain needed from the trough to be back at the peak, which is larger than the drawdown itself: a 50% fall needs a 100% gain. The Recovery Ratio compares the way back with the way down: above 1 the recovery took longer than the decline. The Recovery Return is the gain from the trough to the close of the recovery, which can be more than the Recovery Needed when that close lies above the old peak.
 
 **Also known as:** worst drawdowns, drawdown details, drawdown periods, gain needed to recover, recovery duration ratio, recovery return.
 
@@ -4534,6 +4577,11 @@ still needed from the latest value is the last Recovery Needed of `get_drawdown_
 - Each ticker keeps its own history: a ticker that listed during the window starts at its first close.
 - The table depends on the window: a drawdown that started before the start date is measured from
 the first close of the window.
+- To Trough Days, To Recovery Days, Length Days and Length Years are the columns To Trough (Days), To Recovery
+(Days), Length (Days) and Length (Years).
+- Each drawdown is dated by its peak, valley and recovery, so it starts on the peak rather than on the first
+period below it. The deepest drawdown matches get_maximum_drawdown, get_maximum_drawdown_duration (To Trough)
+and get_maximum_drawdown_recovery_time (To Recovery).
 
 **As an example:**
 
@@ -4569,9 +4617,11 @@ Which returns:
 ## get_drawdown_statistics
 Summarize the drawdowns of each asset: how many there were, how deep they were on average, how much their depth varied, how long they took to reach the bottom and to recover, how much of the time the asset spent below its high and where the drawdown that is still open stands.
 
-Where the drawdown table (`get_drawdown_table`) lists the largest drawdowns one by one, the statistics average over all of them, which is what Bacon (2008) uses to describe the drawdown risk of a fund: a manager with many shallow drawdowns that recover quickly and one with a few deep, long ones can have the same Maximum Drawdown. The Coverage is the share of the periods spent below the running high, and the Active measures describe the drawdown the asset is in at the end of the window: how deep it is, how long ago the high was and the bottom was, and how much of the decline has been made good.
+The drawdown statistics summarize all drawdowns of an asset, where the drawdown table lists the largest ones one by one. Bacon (2008) uses such averages to describe the drawdown risk of a fund: a manager with many shallow drawdowns that recover quickly and one with a few deep, long ones can have the same Maximum Drawdown.
 
-The formula is as follows:
+The Coverage is the share of the periods spent below the running high, and the Active measures describe the drawdown the asset is in at the end of the window: how deep it is, how long ago the high was and the bottom was, and how much of the decline has been made good.
+
+The formula for the drawdown statistics is as follows:
 
 $$
 \text{Drawdown}_{t} = \frac{\text{Wealth}_{t}}{\text{Peak}_{t}} - 1
@@ -4629,7 +4679,9 @@ $$
 \text{Active Recovery} = 1 - \frac{\text{Drawdown}_{T}}{\text{Drawdown}_{\text{Trough}}}
 $$
 
-Where $$\text{Drawdown}_{t}$$, with its $$\text{Wealth}_{t}$$ and $$\text{Peak}_{t}$$, is the drawdown series of `get_drawdown_series`, $$\text{Depth}_{j}$$ the depth (the lowest Drawdown) of the j-th of the d drawdowns of `get_drawdown_table`, with $$t_{\text{Peak} , j}$$, $$t_{\text{Trough} , j}$$ and $$t_{\text{Recovery} , j}$$ its periods, n the number of returns, the sums over $$j = 1$$, ..., R run over the R drawdowns that recovered before the end of the window, N_Below is the number of periods with $$\text{Drawdown}_{t} < 0$$, T the last period and, for the Active measures, $$t_{\text{Peak}}$$ the last period at the high and t_Trough the period of the lowest Drawdown since. The lengths count periods (trading days for daily data) and Average Length (Days) the calendar days from peak to recovery. Average Drawdown is negative, Drawdown Deviation positive. The Active Recovery is the share of the decline from the peak to the trough that has been made good (0 at the trough, 1 back at the peak).
+Where $$\text{Drawdown}_{t}$$ is the drawdown series, with $$\text{Wealth}_{t}$$ the value of 1 invested at the start and $$\text{Peak}_{t}$$ its running high, $$\text{Depth}_{j}$$ the depth (the lowest Drawdown) of the j-th of the d drawdowns, with $$t_{\text{Peak} , j}$$, $$t_{\text{Trough} , j}$$ and $$t_{\text{Recovery} , j}$$ its periods, and n the number of returns. The sums over $$j = 1$$, ..., R run over the R drawdowns that recovered before the end of the window, $$N_{\text{Below}}$$ is the number of periods with $$\text{Drawdown}_{t} < 0$$, T the last period and, for the Active measures, $$t_{\text{Peak}}$$ the last period at the high and $$t_{\text{Trough}}$$ the period of the lowest Drawdown since.
+
+The Active Recovery is the share of the decline from the peak to the trough that has been made good (0 at the trough, 1 back at the peak).
 
 **Also known as:** drawdown summary, average drawdown, drawdown deviation, average drawdown length, average recovery time, average drawdown days, time under water, current drawdown, open drawdown, recovery duration ratio.
 
@@ -4677,6 +4729,9 @@ counts calendar days from the first day below the peak, Average Length (Days) fr
 same names on the wealth path (the recovery averages over its recovered drawdowns).
 - At a high there is no open drawdown: the Active Drawdown and Active Duration are 0 and the other
 Active measures NaN.
+- The lengths count periods (trading days for daily data) and Average Length (Days) the calendar days from
+peak to recovery. Average Drawdown is negative, Drawdown Deviation positive.
+- Related measures: get_drawdown_table, get_drawdown_series.
 
 **As an example:**
 
@@ -4718,25 +4773,17 @@ Which returns:
 ## get_ulcer_index
 Calculate the Ulcer Index of an investment portfolio or asset's returns: how deep and how long its drawdowns are, the root mean square of the declines from a recent high.
 
-The Ulcer Index is a financial metric used to assess the risk and volatility of an investment portfolio or asset. Developed by Peter Martin in the 1980s, the Ulcer Index is particularly useful for evaluating the downside risk and drawdowns associated with investments.
+The Ulcer Index, developed by Peter Martin in the 1980s, measures the downside risk of an investment portfolio or asset as the root mean square of its declines from a recent high. It differs from traditional volatility measures like the standard deviation or variance because it focuses on the depth and duration of drawdowns rather than the dispersion of returns.
 
-The Ulcer Index differs from traditional volatility measures like standard deviation or variance because it focuses on the depth and duration of drawdowns rather than the dispersion of returns.
-
-The formula is as follows (with the default window of 14):
+The formula for the Ulcer Index is as follows:
 
 $$
 \text{Ulcer Index} = \sqrt{\frac{\sum_{t=1}^{n} \left(\frac{\text{Wealth}_{t} - \text{Highest High}_{t}}{\text{Highest High}_{t}}\right)^{2}}{n}}
 $$
 
-Where $$\text{Wealth}_{t}$$ compounds the daily returns within each period from a starting value of 1, Highest $$\text{High}_{t}$$ is the highest Wealth over the trailing 14 observations (the starting value of 1 included while fewer are available) and n is the number of daily returns in the period.
-
-Martin measures every drawdown from the highest value so far (no window); the default trailing 14-period high is the variant StockCharts popularised. While fewer than `window` observations are available, the high is taken over the observations so far, so periods shorter than the window still have a value. The result is a decimal (0.05 is a root mean squared drawdown of 5%), where Martin quotes percentages.
+Where $$\text{Wealth}_{t}$$ compounds the daily returns within each period from a starting value of 1, Highest $$\text{High}_{t}$$ is the highest Wealth over the trailing window of observations (the starting value of 1 included while fewer are available) and n is the number of daily returns in the period.
 
 The Ulcer Index punishes both the depth and the length of drawdowns, so an asset that falls 10% and stays there for months scores worse than one that drops 10% and recovers within a week, which a volatility figure would not show. It is the risk measure behind the Martin ratio (excess return divided by the Ulcer Index) and is read best relative to peers over the same window, since the default 14-period lookback gives lower values than a since-inception high-water mark.
-
-Without compounding the drawdowns are the absolute declines of 1 plus the summed returns from their high, ($$\text{Wealth}_{t}$$ - Highest $$\text{High}_{t}$$) with $$\text{Wealth}_{t} = 1 + \sum \text{Return}_{s}$$, instead of the relative ones.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the index is computed over a rolling window of `rolling` such returns, each window starting from a wealth of 1 at its first return. The drawdowns are still measured from the high of the last `window` returns within it.
 
 **Also known as:** UI, drawdown risk, uncompounded ulcer index.
 
@@ -4785,9 +4832,15 @@ pd.Series: UI values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates UI for each
-asset in the Toolkit instance.
-- With growth, the method calculates the growth of UI values using the specified `lag`.
+- Martin measures every drawdown from the highest value so far (no window); the default trailing 14-period
+high is the variant StockCharts popularised. While fewer than window observations are available, the high is
+taken over the observations so far, so periods shorter than the window still have a value.
+- The result is a decimal (0.05 is a root mean squared drawdown of 5%), where Martin quotes percentages.
+- Without compounding the drawdowns are the absolute declines of 1 plus the summed returns from their high,
+($$\text{Wealth}_{t}$$ - Highest $$\text{High}_{t}$$) with $$\text{Wealth}_{t} = 1 + \sum \text{Return}_{s}$$, instead of the relative ones.
+- With rolling, period sets the frequency of the returns themselves and the index is computed over a rolling
+window of that many such returns, each window starting from a wealth of 1 at its first return. The drawdowns
+are still measured from the high of the last window returns within it.
 
 **As an example:**
 
@@ -4819,11 +4872,9 @@ Which returns:
 ## get_pain_index
 Calculate the Pain Index of an investment portfolio or asset's returns: the average depth below its high over every day of a period, the area under water per day.
 
-The Pain Index, developed by Zephyr Associates and described by Bacon (2013), measures the downside risk of an investment portfolio or asset as the average depth of its drawdowns over every day of a period, the days at a new high counting as a drawdown of 0.
+The Pain Index, developed by Zephyr Associates and described by Bacon (2013), measures the downside risk of an investment portfolio or asset as the average depth of its drawdowns over every day of a period, the days at a new high counting as a drawdown of 0: the area under water per day.
 
-Like the Ulcer Index it grows with both the depth and the duration of the drawdowns, so an asset that falls 10% and stays there for months scores worse than one that drops 10% and recovers within a week. Where the Ulcer Index takes the root mean square of the drawdowns, which makes the deepest ones dominate, the Pain Index takes their plain average: the area under water divided by the number of days. It is the risk measure behind the Pain Ratio (excess return divided by the Pain Index, see `toolkit.performance.get_pain_ratio`).
-
-The formula is as follows:
+The formula for the Pain Index is as follows:
 
 $$
 \text{Wealth}_{t} = \prod_{s=1}^{t} (1 + \text{Return}_{s})
@@ -4845,9 +4896,9 @@ $$
 \text{Pain Index} = \frac{\sum_{t=1}^{n} \left\lvert \text{Drawdown}_{t}\right\rvert}{n}
 $$
 
-Where $$\text{Wealth}_{t}$$ compounds the daily returns within each period from a starting value of 1, so a loss on the first day of the period is a drawdown as well, the drawdowns are measured from the highest wealth since the start of the period and n is the number of daily returns in the period. The result is a positive decimal (0.05 is an average drawdown of 5%). Each ticker is measured over its own trading days, and the days before its first or after its last return (a later listing, a delisting) are no observations of it.
+Where $$\text{Wealth}_{t}$$ compounds the daily returns within each period from a starting value of 1, so a loss on the first day of the period is a drawdown as well, $$\text{Peak}_{t}$$ is the highest wealth since the start of the period and n is the number of daily returns in the period.
 
-For a rolling period, `period` instead sets the frequency of the returns themselves and the index is computed over a rolling window of `rolling` such returns, each window starting from a wealth of 1 at its first return.
+Like the Ulcer Index it grows with both the depth and the duration of the drawdowns, so an asset that falls 10% and stays there for months scores worse than one that drops 10% and recovers within a week. Where the Ulcer Index takes the root mean square of the drawdowns, which makes the deepest ones dominate, the Pain Index takes their plain average: the area under water divided by the number of days. It is the risk measure behind the Pain Ratio (excess return divided by the Pain Index).
 
 **Also known as:** average drawdown, mean drawdown.
 
@@ -4889,8 +4940,12 @@ pd.DataFrame: Pain Index values with the periods as index and the tickers as col
 
 - The method retrieves the daily returns within each `period` and calculates the Pain Index for each
 asset in the Toolkit instance.
-- With growth, the method calculates the growth of the Pain Index values using the
-specified `lag`.
+- The result is a positive decimal (0.05 is an average drawdown of 5%).
+- Each ticker is measured over its own trading days, and the days before its first or after its last return
+(a later listing, a delisting) are no observations of it.
+- With rolling, period sets the frequency of the returns themselves and the index is computed over a rolling
+window of that many such returns, each window starting from a wealth of 1 at its first return.
+- Related measures: get_ulcer_index, toolkit.performance.get_pain_ratio.
 
 **As an example:**
 
@@ -4922,7 +4977,7 @@ Which returns:
 ## get_average_drawdown
 Calculate the Average Drawdown of an investment portfolio or asset's returns: how deep a typical setback is, or how far below its high the asset typically was.
 
-The Average Drawdown has two definitions. Bacon (2008), PerformanceAnalytics and ffn average the depth of the drawdown episodes: every decline from a high until the asset is back at it counts once, with its deepest point. Chekhlov, Uryasev and Zabarankin (2005), Riskfolio-Lib and skfolio average the drawdown of every period instead, the periods at a high counting as 0, which weighs a drawdown by how long it lasted (the Pain Index, `get_pain_index`, is that average per year as a positive number). The episode average says how deep a typical setback is, the period average how far below its high the asset typically was. Both are less dominated by a single crash than the Maximum Drawdown.
+The Average Drawdown has two definitions. Bacon (2008), PerformanceAnalytics and ffn average the depth of the drawdown episodes: every decline from a high until the asset is back at it counts once, with its deepest point. Chekhlov, Uryasev and Zabarankin (2005), Riskfolio-Lib and skfolio average the drawdown of every period instead, the periods at a high counting as 0, which weighs a drawdown by how long it lasted (the Pain Index is that average per year as a positive number).
 
 The formula for the episode average, the default, is as follows:
 
@@ -4946,13 +5001,17 @@ $$
 \text{Average Drawdown} = \frac{\sum_{j=1}^{d} \text{Trough}_{j}}{d}
 $$
 
-Where $$\text{Trough}_{j}$$ is the lowest Drawdown of the j-th of the d episodes below a high (one that has not recovered by the end of the window included). The formula for the observation average is as follows:
+Where $$\text{Wealth}_{t}$$ is the value of 1 invested at the start, $$\text{Peak}_{t}$$ its running high and $$\text{Trough}_{j}$$ the lowest Drawdown of the j-th of the d episodes below a high (one that has not recovered by the end of the window included).
+
+The formula for the observation average is as follows:
 
 $$
 \text{Average Drawdown} = \frac{\sum_{t=1}^{n} \text{Drawdown}_{t}}{n}
 $$
 
-Where n is the number of returns. Wealth starts at 1, so a decline from the start of the window counts. Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$). The result is a negative decimal (0 when the value never fell below a previous high).
+Where n is the number of returns.
+
+The episode average says how deep a typical setback is, the period average how far below its high the asset typically was. Both are less dominated by a single crash than the Maximum Drawdown.
 
 **Also known as:** ADD, average drawdown depth, mean drawdown, uncompounded average drawdown.
 
@@ -5006,17 +5065,18 @@ pd.Series &#124; pd.DataFrame: Average Drawdown values, per ticker, or per perio
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the Average
-Drawdown for each asset in the Toolkit instance, each on its own returns.
-- With growth, the method calculates the growth of the Average Drawdown values using the
-specified `lag`.
 - The episode average agrees with PerformanceAnalytics' AverageDrawdown and ffn's avg_drawdown, the
-observation average with Riskfolio-Lib's $$\text{ADD}_{\text{Rel}}$$ and $$\text{ADD}_{\text{Abs}}$$ and skfolio's average_drawdown;
+observation average with Riskfolio-Lib's ADD_Rel and $$\text{ADD}_{\text{Abs}}$$ and skfolio's average_drawdown;
 PerformanceAnalytics and the Python libraries other than ffn report the drawdown as a positive number.
 PerformanceAnalytics' arithmetic version divides the decline of 1 + the summed returns by its peak, where the uncompounded drawdown here
 (and in Riskfolio-Lib and skfolio) takes the absolute decline.
 - The Sterling Ratio of `toolkit.performance` averages the depths of the 3 deepest episodes only (Bacon's
 Average Largest Drawdown); with at least as many as there are episodes it is the episode average.
+- Wealth starts at 1, so a decline from the start of the window counts.
+- Without compounding the drawdowns are measured on the summed returns instead, as an absolute decline from
+their peak ($$\text{Drawdown}_{t} = \text{Sum}_{t}$$ - max(0, max(Sum_s for s <= t)), with $$\text{Sum}_{t} = \sum \text{Return}_{s}$$).
+- The result is a negative decimal (0 when the value never fell below a previous high).
+- Related measures: get_pain_index, get_maximum_drawdown.
 
 **As an example:**
 
@@ -5048,29 +5108,26 @@ Which returns:
 ## get_amihud_illiquidity
 Calculate the Amihud (2002) Illiquidity ratio per asset: how much the price moves per dollar traded, high for an illiquid asset.
 
-The Amihud ratio measures the average price impact of trading -- how much the price moves per dollar of trading volume. A high value means that even a small amount of trading moves the price a lot (the asset is illiquid), while a low value means the asset can absorb a large amount of trading with little price impact (the asset is liquid).
+The Amihud (2002) Illiquidity ratio measures the average price impact of trading: how much the price moves per dollar of trading volume. A high value means that even a small amount of trading moves the price a lot (the asset is illiquid), while a low value means the asset can absorb a large amount of trading with little price impact (the asset is liquid).
 
-The Amihud ratio is mainly a cross-sectional measure: it ranks stocks by how much a given dollar volume moves the price and is used as a liquidity factor in asset pricing. Its level depends on the scale, the frequency and the price level of the market, so compare stocks within the same market and period, and expect the ratio of large caps to be several orders of magnitude below that of small caps.
-
-For a rolling period, `period` instead sets the frequency of the returns themselves and the ratio is computed over a rolling window of `rolling` such returns: the average over the window of each return's size per dollar traded.
-
-The formula is as follows (with the default scale of 1,000,000):
+The formula for the Amihud Illiquidity ratio is as follows:
 
 $$
 \text{Amihud Illiquidity} = \operatorname{mean}\left(\frac{\left\lvert \text{Return}_{t}\right\rvert}{\text{Close}_{t} \cdot \text{Volume}_{t}}\right) \cdot \texttt{scale}
 $$
 
-Where the mean runs over the periods of the chosen frequency (within each period with `within_period`), and periods without dollar volume are skipped.
+Where $$\text{Return}_{t}$$, $$\text{Close}_{t}$$ and $$\text{Volume}_{t}$$ are the return, closing price and volume of period t, the mean runs over the periods of the chosen frequency and scale is a constant that makes the small ratios readable.
 
 Brennan, Huh and Subrahmanyam (2013) split the ratio into the days the price rose and those it fell, and find that only the illiquidity of the down days is priced: investors pay for the ability to sell without moving the price. The up and down ratios take the mean over the returns above and below zero only.
 
-- Brennan, M. J., Huh, S.-W. and Subrahmanyam, A. (2013). "An Analysis of the Amihud Illiquidity Premium." The Review of Asset Pricing Studies, 3(1), 133-176.
+The Amihud ratio is mainly a cross-sectional measure: it ranks stocks by how much a given dollar volume moves the price and is used as a liquidity factor in asset pricing. Its level depends on the scale, the frequency and the price level of the market, so compare stocks within the same market and period.
 
 **Also known as:** Amihud illiquidity ratio, ILLIQ, price impact ratio, up and down Amihud, downside illiquidity.
 
 **References:**
 
 - paper | Amihud, Y. (2002). "Illiquidity and Stock Returns: Cross-Section and Time-Series Effects." Journal of Financial Markets, 5(1), 31-56.
+- paper | Brennan, M. J., Huh, S.-W. and Subrahmanyam, A. (2013). "An Analysis of the Amihud Illiquidity Premium." The Review of Asset Pricing Studies, 3(1), 133-176.
 
 **Args:**
 
@@ -5111,10 +5168,10 @@ pd.Series: Amihud Illiquidity values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return, Close price and Volume data based on the specified
-`period` and calculates the Amihud Illiquidity ratio for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the Amihud Illiquidity values
-using the specified `lag`.
+- With within_period, the mean runs over the days within each period, and periods without dollar volume are
+skipped. The formula shows the default scale of 1,000,000.
+- With rolling, period sets the frequency of the returns themselves and the ratio is computed over a rolling
+window of that many such returns: the average over the window of each return's size per dollar traded.
 
 A `scale` of one billion is used in the example below: liquid stocks trade so much dollar volume
 relative to their typical daily price move that the default `scale` of 1,000,000 (as in Amihud's
@@ -5151,7 +5208,7 @@ Calculate the price impact of trading per asset and period: how much the price m
 
 Price impact is the move of the price that trading itself causes: buying pushes the price up and selling pushes it down, and the less liquid the market, the larger the move per unit traded. It is the side of liquidity that matters for larger orders, beyond the bid-ask spread a small order pays, and market microstructure theory explains it, from the model of Kyle (1985) onwards, as the protection of market makers against better-informed traders. Without trade and quote data the impact is estimated from daily prices and volume: most measures relate the size of the daily price moves to the amount traded on those days, over the days within a period.
 
-The measures are mostly used to compare assets and periods: a rising price impact is a market that has become thinner. Their level depends on the size of the asset (a large cap trades billions of dollars a day), so compare assets of a similar size or look at the changes over time.
+The measures are mostly used to compare assets and periods: a rising price impact is a market that has become thinner. Their level depends on the size of the asset and the amount it trades, so compare assets of a similar size or look at the changes over time.
 
 The Kyle Lambda is the price impact of the model of Kyle (1985), in which market makers cannot tell informed from uninformed orders and move the price by lambda per share of net order flow, so lambda measures the depth of the market. López de Prado (2018, section 19.4.1) estimates it from bars, signing the volume with the tick rule.
 
@@ -5440,11 +5497,9 @@ Which returns:
 ## get_roll_spread
 Calculate the Roll (1984) implied bid-ask spread per asset: the cost of a round trip implied by the bounce of the price between the bid and the ask.
 
-Roll's model shows that, under a stylized microstructure model in which the true (efficient) price follows a random walk and observed trade prices randomly bounce between the bid and the ask, the effective spread can be backed out purely from the serial covariance of consecutive price changes, without needing any actual quote data. If the estimated covariance is zero or positive, no valid estimate can be backed out and NaN is returned instead.
+The Roll (1984) implied bid-ask spread is the cost of a round trip implied by the bounce of the price between the bid and the ask. Roll's model shows that, under a stylized microstructure in which the true (efficient) price follows a random walk and observed trade prices randomly bounce between the bid and the ask, the effective spread can be backed out purely from the serial covariance of consecutive price changes, without needing any quote data.
 
-The Roll measure is used when no quote data is available, typically for less liquid stocks or historical studies. On daily closes of liquid large caps it mostly picks up price noise rather than the bid-ask bounce, and in trending periods the autocovariance is positive and no estimate exists, so treat it as a rough, relative measure.
-
-The formula is as follows:
+The formula for the Roll Spread is as follows:
 
 $$
 \text{Roll Spread} = 2 \cdot \sqrt{-\operatorname{cov}\left(\Delta P_{t}, \Delta P_{t-1}\right)}
@@ -5458,7 +5513,9 @@ $$
 \Delta P_{t} = P_{t} - P_{t-1}
 $$
 
-Where P is the Close price, $$\Delta P_{t} = P_{t} - P_{t - 1}$$ and Cov the sample autocovariance (with n - 1 in the denominator) of consecutive price changes; a covariance of zero or above gives NaN.
+Where P is the Close price and cov the sample autocovariance (with n - 1 in the denominator) of consecutive price changes. The Relative Roll Spread expresses the spread as a share of the mean price.
+
+The Roll measure needs no quote data, so it suits markets and periods without quotes. Where the spread is small relative to the daily price changes, it picks up price noise more than the bid-ask bounce, and in trending periods the autocovariance is positive and no estimate exists, so treat it as a rough, relative measure.
 
 **Also known as:** Roll's implied spread, Roll measure.
 
@@ -5488,8 +5545,7 @@ autocovariance was negative (i.e. whether a valid estimate could be backed out),
 
 **Notes:**
 
-- The method retrieves historical Close price data based on the specified `period` and calculates
-the Roll Spread for each asset in the Toolkit instance.
+- If the estimated covariance is zero or positive, no valid estimate can be backed out and the result is NaN.
 
 **As an example:**
 
@@ -5522,7 +5578,7 @@ Calculate the bid-ask spread per asset and period: the cost of a round trip, est
 
 The bid-ask spread is the gap between the price at which a market maker sells (the ask) and the price at which it buys (the bid): the cost of a round trip that every trader pays, and the most direct measure of the liquidity of an asset. Quote data to measure it is expensive and often unavailable, for older periods and smaller markets in particular, so a line of research estimates the spread from daily prices alone. The daily High is almost always a trade at the ask and the daily Low a trade at the bid, while the Open and the Close are trades at either. The range of a day and the distance of the Open and Close to it therefore hold both the volatility and the spread, and each estimator separates the two in its own way.
 
-The estimators are mostly used where no quotes are available (historical studies, smaller markets) and rank assets well by their spread. For liquid large caps the spread is a few basis points, close to the estimation error and dominated by the volatility within the day, so read it as a relative measure there.
+The estimators are meant for where no quotes are available (historical studies, smaller markets). Where the spread is only a few basis points, it is close to the estimation error and dominated by the volatility within the day, so read it as a relative measure there.
 
 The Efficient Discrete Generalized Estimator (EDGE) of Ardia, Guidotti and Kroencke (2024) uses all four prices of the day. It takes the mid-range, the average of the High and the Low, as a proxy for the efficient price; the returns between it and the Open and the Close bounce with the spread. Four such estimators, two at the open and two at the close (one of them a generalization of the Abdi-Ranaldo Spread), are combined with the weights that minimize the variance of the estimate, and two probabilities correct for days without trades, which repeat the previous Close. It is estimated from all pairs of consecutive trading days of the period at once.
 
@@ -5624,7 +5680,7 @@ $$
 \text{FHT Spread} = 2 \cdot \sigma \cdot \Phi_{\text{inv}}\left(\frac{1 + z}{2}\right)
 $$
 
-A period without a day unchanged has a spread of 0, so the estimator separates mostly smaller and less traded stocks, where unchanged days are common. A spread of 0.005 is a round-trip cost of 0.5% of the price.
+A period without a day unchanged has a spread of 0, so the estimator separates only the assets with unchanged days. A spread of 0.005 is a round-trip cost of 0.5% of the price.
 
 **Also known as:**
 
@@ -5731,9 +5787,11 @@ Which returns:
 ## get_bekker_parkinson_volatility
 Calculate the Bekker-Parkinson Volatility per asset and period: the volatility in the daily High/Low range once the bid-ask spread of Corwin and Schultz (2012) is taken out.
 
-The daily High is almost always a trade at the ask and the daily Low one at the bid, so the range of a day holds both the volatility and the spread, and a range-based volatility such as Parkinson's overstates the volatility of an asset with a wide spread. Corwin and Schultz write the expected squared range of one day and of two days in terms of the spread and the volatility; the spread part does not grow with the length of the window while the volatility part does. Solving the two equations for the spread gives the Corwin-Schultz spread (`get_bid_ask_spread`), and solving them for the volatility gives this estimate, as López de Prado (2018, section 19.3.4 and snippet 19.2) does; RiskLabAI names it the Bekker-Parkinson volatility.
+The Bekker-Parkinson Volatility is the volatility in the daily High/Low range once the bid-ask spread is taken out. The daily High is almost always a trade at the ask and the daily Low one at the bid, so the range of a day holds both the volatility and the spread, and a range-based volatility such as Parkinson's overstates the volatility of an asset with a wide spread.
 
-The formula is as follows:
+Corwin and Schultz (2012) write the expected squared range of one day and of two days in terms of the spread and the volatility; the spread part does not grow with the length of the window while the volatility part does. Solving the two equations for the spread gives the Corwin-Schultz spread, and solving them for the volatility gives this estimate, as López de Prado (2018, section 19.3.4 and snippet 19.2) does; RiskLabAI names it the Bekker-Parkinson volatility.
+
+The formula for the Bekker-Parkinson Volatility is as follows:
 
 $$
 \beta = \ln\left(\frac{H_{t}}{L_{t}}\right)^{2} + \ln\left(\frac{H_{t+1}}{L_{t+1}}\right)^{2}
@@ -5755,7 +5813,7 @@ $$
 \text{Bekker Parkinson Volatility} = \operatorname{mean}\left(\sigma_{t}\right) \cdot \sqrt{\text{Trading Days per Period}}
 $$
 
-Where H and L are the daily High and Low of two consecutive trading days t and t+1 of the asset, with the overnight adjustment of day t+1 of the Corwin-Schultz spread. $$\sigma_{t}$$ is the volatility of the log price (continuously compounded) over one day; the mean, over the days within the period, is scaled to the period as the Parkinson Volatility of `get_volatility` is, by the square root of the trading days per period (252 / 12 for monthly, or 365 / 12 for a ticker that trades on weekends).
+Where H and L are the daily High and Low of two consecutive trading days t and t+1 of the asset, with the overnight adjustment of day t+1 of the Corwin-Schultz spread, and $$\sigma_{t}$$ is the volatility of the log price (continuously compounded) over one day. The mean over the days within the period is scaled to the period by the square root of the trading days per period, as the Parkinson Volatility is.
 
 **Also known as:** Corwin-Schultz volatility, spread-adjusted high-low volatility.
 
@@ -5803,6 +5861,8 @@ set to 0 before the average is taken, as in López de Prado's snippet 19.2.
 - RiskLabAI's `bekker_parkinson_volatility_estimates` averages $$\beta$$ over a rolling window of days but takes
 $$\gamma$$ of the last pair only, and does not adjust for the overnight return. Here $$\sigma$$ is taken per pair and
 averaged per period, as the Corwin-Schultz spread is; per pair the two use the same formula.
+- The trading days per period are 252 / 12 for monthly, or 365 / 12 for a ticker that trades on weekends.
+- Related measures: get_bid_ask_spread, get_volatility.
 
 **As an example:**
 
@@ -5835,11 +5895,9 @@ Which returns:
 ## get_share_turnover
 Calculate the Share Turnover per asset and period: the number of shares traded relative to the number of shares outstanding, high for a liquid asset.
 
-Datar, Naik and Radcliffe (1998) use the turnover as a liquidity proxy: a share that changes hands often can be traded at a lower cost. They find that stocks with a lower turnover earn higher returns, also after controlling for size, the book-to-market ratio and the market beta. The turnover of a period is the share of the outstanding shares that was traded in it, the sum of the daily turnover within the period.
+Share Turnover is the number of shares traded in a period relative to the number of shares outstanding. Datar, Naik and Radcliffe (1998) use it as a liquidity proxy: a share that changes hands often can be traded at a lower cost. They find that stocks with a lower turnover earn higher returns, also after controlling for size, the book-to-market ratio and the market beta.
 
-The paper measures the turnover per month and averages it over the three months before the month of the returns, which a rolling window of 3 gives with the default monthly period. A turnover of 0.1 means that 10% of the shares outstanding changed hands; a value above 1 means more shares were traded than there are outstanding.
-
-The formula is as follows:
+The formula for the Share Turnover is as follows:
 
 $$
 \text{Daily Turnover}_{t} = \frac{\text{Volume}_{t}}{\text{Weighted Average Shares}_{t}}
@@ -5849,7 +5907,9 @@ $$
 \text{Share Turnover} = \sum_{t=1}^{n} \text{Daily Turnover}_{t}
 $$
 
-Where the sum runs over the n days within the period, Volume is the number of shares traded on day t and Weighted Average Shares the number of shares of the last fiscal period that ended on or before day t. With `rolling`, the result is the mean of the Share Turnover of the last `rolling` periods.
+Where the sum runs over the n days within the period, $$\text{Volume}_{t}$$ is the number of shares traded on day t and Weighted Average $$\text{Shares}_{t}$$ the number of shares of the last fiscal period that ended on or before day t.
+
+A turnover of 0.1 means that 10% of the shares outstanding changed hands; a value above 1 means more shares were traded than there are outstanding.
 
 Chordia, Subrahmanyam and Anshuman (2001) find that stocks whose trading activity varies more earn lower returns. The formula for the variability of the turnover is as follows:
 
@@ -5861,15 +5921,14 @@ $$
 \text{Turnover Coefficient of Variation} = \frac{\text{Turnover Volatility}}{\text{SMA}(\text{Share Turnover}, \texttt{window})}
 $$
 
-Where StdDev and SMA are the sample standard deviation (ddof = 1) and the average over the last `window` periods.
-
-- Chordia, T., Subrahmanyam, A. and Anshuman, V.R. (2001). "Trading Activity and Expected Stock Returns." Journal of Financial Economics, 59(1), 3-32.
+Where StdDev and SMA are the sample standard deviation (ddof = 1) and the average over the last window periods.
 
 **Also known as:** turnover ratio, share turnover rate, trading turnover, turnover volatility, variability of trading activity, std_turn.
 
 **References:**
 
 - paper | Datar, V. T., Naik, N. Y., & Radcliffe, R. (1998). "Liquidity and Stock Returns: An Alternative Test." Journal of Financial Markets, 1(2), 203-219.
+- paper | Chordia, T., Subrahmanyam, A. and Anshuman, V.R. (2001). "Trading Activity and Expected Stock Returns." Journal of Financial Economics, 59(1), 3-32.
 
 **Args:**
 
@@ -5917,6 +5976,9 @@ positive share count.
 financial statements are NaN.
 - The share count is not adjusted within a fiscal period, so a stock split during a period changes the
 turnover until the statements of the period after the split apply.
+- The paper measures the turnover per month and averages it over the three months before the month of the
+returns, which a rolling window of 3 gives with the default monthly period. With rolling, the result is the
+mean of the Share Turnover of the last rolling periods.
 
 **As an example:**
 
@@ -5949,9 +6011,11 @@ Which returns:
 ## get_idiosyncratic_volatility
 Calculate the Idiosyncratic Volatility per asset and period: the volatility of the part of the returns the factors do not explain.
 
-Ang, Hodrick, Xing and Zhang (2006) regress the daily excess returns of every stock on the Fama and French three factors within each month and take the standard deviation of the residuals. Stocks with a high idiosyncratic volatility earn strikingly low returns in the following month, the idiosyncratic volatility puzzle: a diversified investor is not exposed to this risk, so it should not be priced at all, let alone negatively. With the CAPM the regression is the market model on the excess return of the benchmark instead, and with the q-factor model of Hou, Xue and Zhang (2015) it runs on the market, size, investment and return on equity factors (the q5 model of Hou, Mo, Xue and Zhang (2021) adds expected growth), the variant of their anomaly replications.
+Idiosyncratic Volatility is the volatility of the part of the returns that the factors do not explain. Ang, Hodrick, Xing and Zhang (2006) regress the daily excess returns of every stock on the Fama and French three factors within each month and take the standard deviation of the residuals. Stocks with a high idiosyncratic volatility earn strikingly low returns in the following month, the idiosyncratic volatility puzzle: a diversified investor is not exposed to this risk, so it should not be priced at all, let alone negatively.
 
-The formula is as follows (with the default Fama and French three factors):
+The factors can also be those of the CAPM, in which the regression is the market model on the excess return of the benchmark, or those of the q-factor model of Hou, Xue and Zhang (2015), the market, size, investment and return on equity factors (the q5 model of Hou, Mo, Xue and Zhang (2021) adds expected growth), the variant of their anomaly replications.
+
+The formula for the Idiosyncratic Volatility with the Fama and French three factors is as follows:
 
 $$
 \text{Excess Return}_{t} = \alpha + \beta_{1} \cdot \text{Mkt RF}_{t} + \beta_{2} \cdot \text{SMB}_{t} + \beta_{3} \cdot \text{HML}_{t} + \epsilon_{t}
@@ -5973,7 +6037,7 @@ $$
 \text{Excess Return}_{t} = \alpha + \beta_{1} \cdot \text{MKT}_{t} + \beta_{2} \cdot \text{ME}_{t} + \beta_{3} \cdot \text{IA}_{t} + \beta_{4} \cdot \text{ROE}_{t} + \epsilon_{t}
 $$
 
-Where Mkt RF is the market factor Mkt-RF, the regression runs on the daily returns within the period, std is the sample standard deviation (with n - 1 in the denominator) of the residuals and the trading days per period are 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly), the scaling of the Volatility of the Risk module; annualized it is √252 for every period. A period with fewer than 15 daily returns (the paper's minimum) is NaN.
+Where Mkt RF is the market factor Mkt-RF, SMB and HML the size and value factors, MKT, ME, IA and ROE the market, size, investment and return on equity factors of the q-factor model and $$\epsilon_{t}$$ the residual of day t. The regression runs on the daily returns within the period, and std is the sample standard deviation (with n - 1 in the denominator) of the residuals, scaled to the period by the trading days per period.
 
 **Also known as:** IVOL, idiosyncratic risk, residual volatility, specific risk.
 
@@ -6025,6 +6089,9 @@ columns.
 
 **Notes:**
 
+- The trading days per period are 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly), the scaling of the
+Volatility of the Risk module; annualized it is √252 for every period.
+- A period with fewer than 15 daily returns (the paper's minimum) is NaN.
 - The returns are the daily returns of the Adjusted Close on the asset's own trading days.
 - With the Fama and French factors, the excess return is the return minus the risk-free rate (RF) of the
 Fama and French dataset, the one-month Treasury bill the factors are built with, as in the paper.
@@ -6068,9 +6135,11 @@ Which returns:
 ## get_idiosyncratic_skewness
 Calculate the Idiosyncratic Skewness per asset and period: the skewness of the part of the returns the factors do not explain, positive for a stock with lottery-like jumps up.
 
-Bali, Engle and Murray (2016) regress the daily excess returns of every stock on the Fama and French three factors (or the market alone) within each month and take the skewness of the residuals. Stocks with a high idiosyncratic skewness earn lower returns the next month in equal-weighted portfolios: investors who like lottery-like payoffs overpay for them, as Boyer, Mitton and Vorkink (2010) find for expected idiosyncratic skewness. Total skewness mixes in the skewness of the market and the co-skewness with it; the residuals leave only the asymmetry that belongs to the stock itself.
+Idiosyncratic Skewness is the skewness of the part of the returns that the factors do not explain, positive for a stock with lottery-like jumps up. Total skewness mixes in the skewness of the market and the co-skewness with it; the residuals leave only the asymmetry that belongs to the stock itself.
 
-The formula is as follows (with the default Fama and French three factors):
+Bali, Engle and Murray (2016) regress the daily excess returns of every stock on the Fama and French three factors (or the market alone) within each month and take the skewness of the residuals. Stocks with a high idiosyncratic skewness earn lower returns the next month in equal-weighted portfolios: investors who like lottery-like payoffs overpay for them, as Boyer, Mitton and Vorkink (2010) find for expected idiosyncratic skewness.
+
+The formula for the Idiosyncratic Skewness with the Fama and French three factors is as follows:
 
 $$
 \text{Excess Return}_{t} = \alpha + \beta_{1} \cdot \text{Mkt RF}_{t} + \beta_{2} \cdot \text{SMB}_{t} + \beta_{3} \cdot \text{HML}_{t} + \epsilon_{t}
@@ -6090,7 +6159,7 @@ $$
 \text{Excess Return}_{t} = \alpha + \beta_{1} \cdot \text{MKT}_{t} + \beta_{2} \cdot \text{ME}_{t} + \beta_{3} \cdot \text{IA}_{t} + \beta_{4} \cdot \text{ROE}_{t} + \epsilon_{t}
 $$
 
-Where Mkt RF is the market factor Mkt-RF, the regression runs on the daily returns within the period, n is the number of days and std the sample standard deviation (with n - 1 in the denominator) of the residuals: the bias-adjusted sample skewness (G1) of the Skewness. A period with fewer than 15 daily returns is NaN.
+Where Mkt RF is the market factor Mkt-RF, SMB and HML the size and value factors, MKT, ME, IA and ROE the market, size, investment and return on equity factors of the q-factor model and $$\epsilon_{t}$$ the residual of day t. The regression runs on the daily returns within the period, n is the number of days and std the sample standard deviation (with n - 1 in the denominator) of the residuals: the bias-adjusted sample skewness (G1) of the Skewness.
 
 **Also known as:** ISKEW, idiosyncratic skewness, residual skewness, IdioSkew.
 
@@ -6141,6 +6210,7 @@ columns.
 
 **Notes:**
 
+- A period with fewer than 15 daily returns is NaN.
 - The returns are the daily returns of the Adjusted Close on the asset's own trading days.
 - With the Fama and French factors, the excess return is the return minus the risk-free rate (RF) of the
 Fama and French dataset. The dataset is published with a delay of a month or more, so the most recent
@@ -6184,11 +6254,11 @@ Which returns:
 ## get_vpin
 Calculate the Volume-Synchronized Probability of Informed Trading (VPIN) of Easley, López de Prado and O'Hara (2012) per asset and day, from daily bars: how one-sided, and thus toxic, the order flow is.
 
-VPIN measures the toxicity of the order flow, the share of the volume that is one-sided: informed traders buy (or sell) persistently, while uninformed trading roughly balances. The volume is cut into buckets of the same size (a volume clock rather than a time clock), the volume of each bucket is split into buys and sells with the Bulk Volume Classification (a large rise is mostly buying, a day without a change half buying and half selling) and VPIN is the mean order imbalance over the last 50 buckets. A high VPIN means a one-sided market in which market makers lose to informed traders and may withdraw; the paper finds that VPIN was at its highest in the hours before the flash crash of 6 May 2010.
+The Volume-Synchronized Probability of Informed Trading (VPIN) measures the toxicity of the order flow, the share of the volume that is one-sided: informed traders buy (or sell) persistently, while uninformed trading roughly balances. A high VPIN means a one-sided market in which market makers lose to informed traders and may withdraw; Easley, López de Prado and O'Hara (2012) find that VPIN was at its highest in the hours before the flash crash of 6 May 2010.
 
-This is a coarse approximation of a measure designed for intraday data. The paper fills 50 buckets a day from one-minute bars, so its VPIN measures the toxicity within a day. On daily bars the finest classification is a whole day, which nets the buying and selling within it, and a bucket holds about a day of volume, so VPIN here is a slow-moving estimate of the one-sidedness of the volume over about 50 trading days. Use it to compare assets and periods, not as the published intraday VPIN or as a warning of an intraday liquidity crash.
+The volume is cut into buckets of the same size (a volume clock rather than a time clock), the volume of each bucket is split into buys and sells with the Bulk Volume Classification (a large rise is mostly buying, a day without a change half buying and half selling) and VPIN is the mean order imbalance over the last 50 buckets.
 
-The formula is as follows:
+The formula for the VPIN is as follows:
 
 $$
 \Delta P_{t} = P_{t} - P_{t-1}
@@ -6206,7 +6276,9 @@ $$
 \text{VPIN} = \frac{\sum_{\tau=1}^{n} \left\lvert V_{S,\tau} - V_{B,\tau}\right\rvert}{n \cdot V}
 $$
 
-Where $$V_{B , \tau}$$ is the buy volume of the volume in bucket tau, the sum runs over the last n buckets, P is the Adjusted Close and $$V_{t}$$ the Volume of day t, Z the cumulative distribution function of the standard normal distribution (or of the Student-t distribution with `degrees_of_freedom`), $$\sigma_{P}$$ the sample standard deviation (with n - 1 in the denominator) of the price changes of the last `window` days, V the volume of a bucket and n the number of `buckets`.
+Where P is the Adjusted Close and $$V_{t}$$ the Volume of day t, Z the cumulative distribution function of the standard normal distribution (or of the Student-t distribution), $$\sigma_{P}$$ the sample standard deviation (with n - 1 in the denominator) of the price changes over a trailing window of days, $$V_{B , \tau}$$ the buy volume of the volume in bucket tau, V the volume of a bucket and n the number of buckets the sum runs over.
+
+On daily bars VPIN is a coarse approximation of a measure designed for intraday data. The paper fills 50 buckets a day from one-minute bars, so its VPIN measures the toxicity within a day. On daily bars the finest classification is a whole day, which nets the buying and selling within it, and a bucket holds about a day of volume, so VPIN here is a slow-moving estimate of the one-sidedness of the volume over about 50 trading days. Use it to compare assets and periods, not as the published intraday VPIN or as a warning of an intraday liquidity crash.
 
 **Also known as:** volume-synchronized probability of informed trading, flow toxicity, order flow toxicity, bulk volume classification, BVC.
 
@@ -6255,6 +6327,8 @@ first `window` days are classified and `buckets` buckets are complete, so start 
 a year before the first date of interest.
 - The days are those the asset traded on; the Adjusted Close keeps a dividend from counting as selling.
 - Every bucket holds the same volume V, so the mean imbalance of the buckets is divided by that volume.
+- The Student-t distribution is used with degrees_of_freedom, $$\sigma_{P}$$ is taken over the last window days and
+n is the number of buckets.
 
 **As an example:**
 
@@ -6286,7 +6360,7 @@ Which returns:
 ## get_zero_trading_days
 Calculate how often an asset does not trade or its price does not move, per period: the share of trading days with a return of zero or without volume, or Liu's (2006) turnover-adjusted measure.
 
-Trading discontinuity is one of the oldest signs of illiquidity: an asset that often does not trade, or whose price does not move while the market does, is costly to trade. A price only moves once the change of its value exceeds the cost of trading on it, so the more often the price stands still, the higher that cost. The measures need nothing but daily prices and volume, which makes them some of the best liquidity proxies for markets and periods without quote data. Large caps rarely have a day without a price change or without volume, so the measures separate mostly small and less traded stocks.
+The zero trading days measures count how often an asset does not trade or its price does not move, a trading discontinuity that is a sign of illiquidity: an asset that often does not trade, or whose price does not move while the market does, is costly to trade. A price only moves once the change of its value exceeds the cost of trading on it, so the more often the price stands still, the higher that cost. The measures need nothing but daily prices and volume, which makes them of use for markets and periods without quote data. An asset that trades and moves every day scores 0, so the measures separate only the assets with days without a price change or without volume.
 
 The Zero Return Days measure is the share of the trading days of a period on which the price does not change. Lesmond, Ogden and Trzcinka (1999) estimate the transaction costs of a stock from it: informed traders only trade when the value has moved by more than the cost, so on the other days the price stays put.
 
@@ -6306,7 +6380,7 @@ $$
 \text{Zero Volume Days} = \frac{N_{V}}{N}
 $$
 
-A higher share is a less liquid asset, which can go days without a trade. For most listed stocks the share is 0, so the measure separates only the least traded assets.
+A higher share is a less liquid asset, which can go days without a trade. For an asset that trades every day the share is 0, so the measure separates only the assets that go days without a trade.
 
 The Liu Liquidity Measure (LM) of Liu (2006) is the number of zero-volume days, standardised to a month of 21 trading days and adjusted by the turnover to break ties between stocks with the same count: of two stocks that both trade every day, the one with the lower turnover is the less liquid. Liu shows that a liquidity-augmented CAPM with this measure explains the size and value premia; the 12-month version, LM12, is the main measure of the paper.
 
@@ -6409,9 +6483,9 @@ Which returns:
 ## get_price_delay
 Calculate the price delay of Hou and Moskowitz (2005) per asset and period: how much of the market's news the price takes up only in the weeks after, a measure of the frictions that slow the spread of information.
 
-The weekly returns of the asset are regressed on the benchmark's returns of the same week and of the four weeks before. A price that reacts at once has all of its market sensitivity in the same week; a delayed one has part of it in the lagged returns. Hou and Moskowitz find that the most delayed firms are small, followed by few analysts and institutions, and earn a large premium that the size, value and liquidity premia do not explain.
+The price delay of Hou and Moskowitz (2005) measures how much of the market's news the price of an asset takes up only in the weeks after, a measure of the frictions that slow the spread of information. The weekly returns of the asset are regressed on the benchmark's returns of the same week and of the four weeks before. A price that reacts at once has all of its market sensitivity in the same week; a delayed one has part of it in the lagged returns.
 
-The formula is as follows:
+The formula for the price delay is as follows:
 
 $$
 r_{t} = \alpha + \beta \cdot r_{m,t} + \sum_{n=1}^{4} \delta_{n} \cdot r_{m,t-n} + \epsilon_{t}
@@ -6433,7 +6507,9 @@ $$
 D_{3} = \frac{\sum_{n=1}^{4} \frac{n \cdot \delta_{n}}{\text{SE}(\delta_{n})}}{\frac{\beta}{\text{SE}(\beta)} + \sum_{n=1}^{4} \frac{\delta_{n}}{\text{SE}(\delta_{n})}}
 $$
 
-Where the first line is the unrestricted and the second the restricted regression, $$R_{U}^{2}$$ and $$R_{R}^{2}$$ their R-squared, $$D_{1}$$, $$D_{2}$$ and $$D_{3}$$ the D1, D2 and D3 of the result, $$r_{t}$$ the weekly return of the asset, $$r_{m , t}$$ that of the benchmark and SE the standard error of a coefficient. D1 is the share of the explained variation that only the lags explain, from 0 (no delay) to 1; D2 weighs the lagged coefficients by how late they are, and D3 does so with the coefficients scaled by their precision.
+Where the first line is the unrestricted and the second the restricted regression, $$R_{U}^{2}$$ and $$R_{R}^{2}$$ their R-squared, $$r_{t}$$ the weekly return of the asset, $$r_{m , t}$$ that of the benchmark, $$\delta_{n}$$ the coefficient of the benchmark return n weeks before and SE the standard error of a coefficient.
+
+$$D_{1}$$ is the share of the explained variation that only the lags explain, from 0 (no delay) to 1; $$D_{2}$$ weighs the lagged coefficients by how late they are, and $$D_{3}$$ does so with the coefficients scaled by their precision. Hou and Moskowitz find that the most delayed firms are small, followed by few analysts and institutions, and earn a large premium that the size, value and liquidity premia do not explain.
 
 **Also known as:** price delay, Hou-Moskowitz delay, information diffusion, D1 delay, PriceDelayRsq, PriceDelaySlope, PriceDelayTstat.
 
@@ -6477,6 +6553,7 @@ the data only serve as lags.
 the individual estimates are noisy; a single stock's D2 and D3 can be far outside [0, 1] when its
 coefficients nearly cancel.
 - The benchmark has no delay against itself.
+- $$D_{1}$$, $$D_{2}$$ and $$D_{3}$$ are the D1, D2 and D3 of the result.
 
 **As an example:**
 
@@ -6509,9 +6586,9 @@ Which returns:
 ## get_value_at_risk
 Calculate the Value at Risk (VaR) of an investment portfolio or asset's returns: the return that a period only falls below with a small probability alpha, a bad-case loss.
 
-The Value at Risk (VaR) is a risk measure: the return that a period only falls below with a small probability alpha, so a 5% VaR of -0.03 means a loss of more than 3% in about one period out of twenty. It is the most widely used measure of downside risk in banking and asset management: risk managers set limits with it and the Basel rules built banks' market-risk capital on it (their current framework uses the Expected Shortfall), because it sums up the risk of a position in one number in the unit that matters, the loss. The VaR is a return (negative for a loss). The methods differ in how they estimate the tail of the returns, from the plain history to fitted distributions and volatility models.
+The Value at Risk (VaR) is a risk measure: the return that a period only falls below with a small probability alpha, so a 5% VaR of -0.03 means a loss of more than 3% in about one period out of twenty. Risk managers set limits with it (Jorion, 2006) and the Basel rules of 1996 built banks' market-risk capital on it (their current framework of 2019 uses the Expected Shortfall), as it sums up the risk of a position in one number in the unit that matters, the loss. The VaR is a return (negative for a loss). The methods differ in how they estimate the tail of the returns, from the plain history to fitted distributions and volatility models.
 
-A VaR says how bad a period gets at the chosen confidence level, not how bad the periods beyond it are, so two assets with the same VaR can have very different tails (see the Conditional Value at Risk for that). Compare assets over the same period and confidence level. Scaling a daily VaR to a longer horizon with the square root of time assumes independent returns, which tends to understate risk when volatility clusters.
+A VaR says how bad a period gets at the chosen confidence level, not how bad the periods beyond it are, so two assets with the same VaR can have very different tails (see the Conditional Value at Risk for that). Assets compare only over the same period and confidence level. Scaling a daily VaR to a longer horizon with the square root of time assumes independent and identically distributed returns, which volatility clustering breaks.
 
 The Historical VaR is the empirical quantile of the returns: no distribution is assumed, the past returns are the distribution.
 
@@ -6531,7 +6608,7 @@ $$
 \text{Gaussian VaR} = \text{Mean} + z \cdot \text{Std}
 $$
 
-Where Mean and Std are the average and the sample standard deviation of the returns (with n - 1 in the denominator), z the standard normal quantile at alpha and alpha the tail probability (0.05 for the 95% confidence level). It needs only the mean and the standard deviation, but returns have fatter tails than the normal distribution, so at small alphas it tends to understate the loss.
+Where Mean and Std are the average and the sample standard deviation of the returns (with n - 1 in the denominator), z the standard normal quantile at alpha and alpha the tail probability (0.05 for the 95% confidence level). It needs only the mean and the standard deviation, but for returns with fatter tails than the normal distribution it understates the loss at small alphas.
 
 The Cornish-Fisher VaR, also called the modified VaR, corrects the Gaussian VaR for the skewness and excess kurtosis of the returns with the Cornish-Fisher expansion of the quantile.
 
@@ -6549,7 +6626,7 @@ $$
 
 Negative skewness and fat tails make it worse than the Gaussian VaR; for very skewed or fat-tailed returns the expansion itself becomes unreliable.
 
-The Student-T VaR takes the quantile of a Student-T distribution fitted to the returns, whose fat tails suit financial returns better than the normal distribution.
+The Student-T VaR takes the quantile of a Student-T distribution fitted to the returns, which allows for fatter tails than the normal distribution.
 
 The formula for the Student-T VaR is as follows:
 
@@ -6619,7 +6696,7 @@ $$
 \alpha \cdot \mathbb{E}\left[\max\left(\text{Return} - \text{Expectile VaR}, 0\right)\right] = (1 - \alpha) \cdot \mathbb{E}\left[\max\left(\text{Expectile VaR} - \text{Return}, 0\right)\right]
 $$
 
-Where E is the expected value over the returns and alpha the tail probability (0.05 for the 95% confidence level). It weighs how large the losses below it are, not only how often they occur, and is the only risk measure that is both coherent and elicitable (Bellini, Klar, Müller and Rosazza Gianin, 2014). It lies closer to the mean than the quantile at the same alpha: for normal returns the 1% quantile matches about the 0.15% expectile.
+Where E is the expected value over the returns and alpha the tail probability (0.05 for the 95% confidence level). It weighs how large the losses below it are, not only how often they occur, and for an alpha of at most one half it is coherent and elicitable (Bellini, Klar, Müller and Rosazza Gianin, 2014), the only law-invariant risk measure with both properties (Ziegel, 2016). It lies closer to the mean than the quantile at the same alpha: for normal returns the 1% quantile matches about the 0.15% expectile.
 
 **Also known as:**
 
@@ -6646,6 +6723,9 @@ Where E is the expected value over the returns and alpha the tail probability (0
 - paper | Filtered Historical VaR: Hull, J. and White, A. (1998). "Incorporating Volatility Updating into the Historical Simulation Method for Value-at-Risk." Journal of Risk, 1(1), 5-19.
 - paper | Expectile VaR: Newey, W.K. and Powell, J.L. (1987). "Asymmetric Least Squares Estimation and Testing." Econometrica, 55(4), 819-847.
 - paper | Expectile VaR: Bellini, F., Klar, B., Müller, A. and Rosazza Gianin, E. (2014). "Generalized Quantiles as Risk Measures." Insurance: Mathematics and Economics, 54, 41-48.
+- paper | Expectile VaR: Ziegel, J.F. (2016). "Coherence and Elicitability." Mathematical Finance, 26(4), 901-918.
+- paper | Historical VaR: Basel Committee on Banking Supervision (1996). "Amendment to the Capital Accord to Incorporate Market Risks."
+- paper | Historical VaR: Basel Committee on Banking Supervision (2019). "Minimum capital requirements for market risk."
 - library | Referenced against scipy's [gaussian_kde](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html){:target="_blank"} (Kernel VaR)
 - library | Referenced against arch's [GARCH](https://bashtage.github.io/arch/univariate/generated/arch.univariate.GARCH.html){:target="_blank"} (GARCH VaR)
 - library | Shares similar logic as PerformanceAnalytics (R)'s [VaR](https://github.com/braverock/PerformanceAnalytics/blob/v2.0.4/R/VaR.R#L329){:target="_blank"} (Historical VaR, Gaussian VaR, Cornish-Fisher VaR)
@@ -6725,9 +6805,6 @@ pd.Series: VaR values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates VaR for each
-asset in the Toolkit instance.
-- With growth, the method calculates the growth of VaR values using the specified `lag`.
 - The VaR is calculated over the whole period, per period with `within_period` or over each trailing
 window of `rolling` returns. With the GARCH and filtered historical methods and `rolling`, the model is
 refitted every `refit_every` returns on the `rolling` returns before it, and the value at each date is
@@ -6770,9 +6847,9 @@ Calculate the Conditional Value at Risk (CVaR) of an investment portfolio or ass
 
 The Conditional Value at Risk (CVaR), also called the Expected Shortfall (ES), is the average return of the periods that fall at or below the Value at Risk (VaR). Where the VaR says how bad a period gets at the chosen confidence level, the CVaR says how bad the periods beyond it are on average: a 5% CVaR of -0.045 means that the worst one in twenty periods lose 4.5% on average. At the same alpha the CVaR is always at least as bad as the VaR, and the gap between the two shows how fat the tail is.
 
-The CVaR exists because the VaR has two flaws. Artzner, Delbaen, Eber and Heath (1999) set out the properties a coherent risk measure needs, and the VaR fails one of them, subadditivity: the VaR of a portfolio can exceed the sum of the VaRs of its parts, so it can penalise diversification. The VaR also ignores everything beyond its quantile, so a position with rare but catastrophic losses can have the same VaR as a much safer one. The CVaR is coherent (Acerbi and Tasche, 2002) and weighs the size of the losses in the tail, and Rockafellar and Uryasev (2000) showed that it can be minimized as a linear program, which made it a standard objective in portfolio optimization. The Basel Committee's minimum capital requirements for market risk (the Fundamental Review of the Trading Book) replaced the 99% VaR with the 97.5% Expected Shortfall for banks' market-risk capital.
+The CVaR exists because the VaR has two flaws. Artzner, Delbaen, Eber and Heath (1999) set out the properties a coherent risk measure needs, and the VaR fails one of them, subadditivity: the VaR of a portfolio can exceed the sum of the VaRs of its parts, so it can penalise diversification. The VaR also ignores everything beyond its quantile, so a position with rare but catastrophic losses can have the same VaR as a much safer one. The CVaR is coherent (Acerbi and Tasche, 2002) and weighs the size of the losses in the tail, and Rockafellar and Uryasev (2000) showed that it can be minimized as a linear program in portfolio optimization. The Basel Committee's minimum capital requirements for market risk (the Fundamental Review of the Trading Book) replaced the 99% VaR with the 97.5% Expected Shortfall for banks' market-risk capital.
 
-The CVaR is a return (negative for a loss). It rests on the few returns in the tail (a year of daily returns at the 95% confidence level leaves about 12 days), so a single extreme day can move it a lot; a longer window or a fitted distribution gives a steadier figure. Compare assets over the same period and confidence level. The methods differ in how they estimate the tail, from the plain history to fitted distributions and volatility models.
+The CVaR is a return (negative for a loss). It rests on the few returns in the tail (a year of daily returns at the 95% confidence level leaves about 12 days), so a single extreme day can move it a lot; a longer window or a fitted distribution gives a steadier figure. Assets compare only over the same period and confidence level. The methods differ in how they estimate the tail, from the plain history to fitted distributions and volatility models.
 
 Several tail probabilities $$\alpha_{1}$$ to $$\alpha_{K}$$ can be combined into the Weighted Conditional Value at Risk (Weighted CVaR), the weighted sum of the CVaR at each of them.
 
@@ -6816,7 +6893,7 @@ $$
 \text{Gaussian CVaR} = \text{Mean} - \frac{\text{Std} \cdot \text{NormalPDF}(z)}{\alpha}
 $$
 
-Where Mean and Std are the average and the sample standard deviation of the returns (with n - 1 in the denominator), z the standard normal quantile at alpha, NormalPDF the standard normal density and alpha the tail probability (0.05 for the 95% confidence level). At the 95% confidence level the Gaussian CVaR lies about 2.06 standard deviations below the mean, against 1.645 for the Gaussian VaR. It needs only the mean and the standard deviation, but returns have fatter tails than the normal distribution, so it tends to understate the loss.
+Where Mean and Std are the average and the sample standard deviation of the returns (with n - 1 in the denominator), z the standard normal quantile at alpha, NormalPDF the standard normal density and alpha the tail probability (0.05 for the 95% confidence level). At the 95% confidence level the Gaussian CVaR lies about 2.06 standard deviations below the mean, against 1.645 for the Gaussian VaR. It needs only the mean and the standard deviation, but for returns with fatter tails than the normal distribution it understates the loss.
 
 The Cornish-Fisher CVaR, also called the modified CVaR or modified Expected Shortfall, averages the Cornish-Fisher VaR over the tail: it corrects the Gaussian CVaR for the skewness and excess kurtosis of the returns. The Cornish-Fisher expansion corrects a quantile rather than a density, so the tail has no closed form and the average is taken over many quantiles.
 
@@ -6840,7 +6917,7 @@ $$
 
 Negative skewness and fat tails make it worse than the Gaussian CVaR, and for close-to-normal returns it converges to the Gaussian CVaR. The expansion is only monotone for moderate skewness and excess kurtosis (Maillard, 2012): beyond that it bends back in the far tail and the Cornish-Fisher CVaR understates the loss.
 
-The Student-T CVaR averages the tail of a Student-T distribution fitted to the returns, whose fat tails suit financial returns better than the normal distribution.
+The Student-T CVaR averages the tail of a Student-T distribution fitted to the returns, which allows for fatter tails than the normal distribution.
 
 The formula for the Student-T CVaR first takes the quantile t of the standard Student-T distribution with v degrees of freedom at 1 - alpha, with alpha the tail probability (0.05 for the 95% confidence level) and InverseStudentT the quantile function of that distribution:
 
@@ -7089,9 +7166,6 @@ pd.Series: CVaR values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates CVaR for each
-asset in the Toolkit instance.
-- With growth, the method calculates the growth of CVaR values using the specified `lag`.
 - With a list of tail probabilities in `alpha`, the result is the Weighted CVaR with the weights
 `alpha_weights` (equal weights by default); each CVaR in it uses the chosen `method`.
 - The Student-T CVaR is NaN for $$v \leq 1$$, the Laplace CVaR for an `alpha` above 0.5 and the EVT CVaR for a
@@ -7140,9 +7214,9 @@ Which returns:
 ## get_generalized_pareto_fit
 Fit a Generalized Pareto Distribution to the losses above a threshold (Peak-over-Threshold): how heavy the tail of each asset's losses is, with the shape and scale behind the Extreme Value Theory VaR.
 
-By the Pickands-Balkema-de Haan theorem, the losses above a high threshold follow a Generalized Pareto Distribution (GPD) for a wide class of return distributions. The shape xi says how heavy the tail is: above 0 a power-law tail (as Student-t returns, with tail index 1 / xi; daily stock returns typically give 0.1 to 0.4), 0 an exponential tail (as normal returns) and below 0 a tail with a finite end point. The fitted shape and scale give the Extreme Value Theory VaR and CVaR (`get_value_at_risk` and `get_conditional_value_at_risk` with the "evt" method). A shape of 1 or more means the tail has no mean, so the EVT CVaR is NaN. The fit depends on the threshold: `get_mean_excess_function` helps to choose one.
+The Generalized Pareto Distribution (GPD) describes the losses above a high threshold. By the Pickands-Balkema-de Haan theorem, these losses follow a GPD for a wide class of return distributions, which is the basis of the Peak-over-Threshold method of Extreme Value Theory. The shape xi says how heavy the tail is: above 0 a power-law tail (as Student-t returns, with tail index 1 / xi), 0 an exponential tail (as normal returns) and below 0 a tail with a finite end point.
 
-The formula is as follows:
+The formula for the Generalized Pareto fit is as follows:
 
 $$
 \text{Loss}_{i} = -\text{Return}_{i}
@@ -7168,7 +7242,9 @@ $$
 \text{Exceedance Probability} = \frac{N_{u}}{n}
 $$
 
-Where $$y_{i}$$ are the excesses of every $$\text{Loss}_{i} > u$$, the shape xi and the scale beta maximize the sum of $$\ln (f (y_{i}))$$, u is the `threshold_percentile` percentile of the losses (linear interpolation) or the given `threshold`, $$N_{u}$$ the number of losses above u and n the number of returns of the asset. The Maximum Likelihood fit maximizes the profile likelihood in $$\theta = \xi / \beta$$ (Grimshaw 1993), and the standard errors are the asymptotic ones of Smith (1987), which hold for $$\xi > - 0.5$$ (NaN below). The resulting EVT VaR at a tail probability alpha is u + (beta / xi) * ((alpha / p)^(-xi) - 1) as a loss, with the exponential limit u - beta * ln(alpha / p) at $$\xi = 0$$.
+Where $$\text{Return}_{i}$$ are the returns of the asset, u the threshold, $$y_{i}$$ the excesses of every $$\text{Loss}_{i} > u$$, f the density of the GPD, $$N_{u}$$ the number of losses above u and n the number of returns. The shape xi and the scale beta maximize the sum of $$\ln (f (y_{i}))$$: the Maximum Likelihood fit maximizes the profile likelihood in $$\theta = \xi / \beta$$ (Grimshaw 1993), and the standard errors are the asymptotic ones of Smith (1987), which hold for $$\xi > - 0.5$$ (NaN below).
+
+The fitted shape and scale give the Extreme Value Theory VaR and CVaR. The EVT VaR at a tail probability alpha is u + (beta / xi) * ((alpha / p)^(-xi) - 1) as a loss, with p the Exceedance Probability and the exponential limit u - beta * ln(alpha / p) at $$\xi = 0$$. A shape of 1 or more means the tail has no mean, so the EVT CVaR is NaN. The fit depends on the threshold, and the Mean Excess Function helps to choose one.
 
 **Also known as:** GPD fit, peaks over threshold, POT, extreme value theory tail fit.
 
@@ -7205,6 +7281,9 @@ threshold; with fewer the shape, scale and standard errors are NaN.
 
 - scipy's genpareto.fit with the location fixed at 0 maximizes the same likelihood with a Nelder-Mead
 search; the estimates agree to about four significant digits and its log-likelihood is never higher.
+- The threshold u is the threshold_percentile percentile of the losses (linear interpolation) or the given
+threshold.
+- Related measures: get_value_at_risk, get_conditional_value_at_risk, get_mean_excess_function.
 
 **As an example:**
 
@@ -7238,9 +7317,9 @@ Which returns:
 ## get_mean_excess_function
 Calculate the Mean Excess Function of the losses: the average amount by which the losses exceed a range of thresholds, the plot used to choose the threshold of a Generalized Pareto fit.
 
-Above a threshold where the losses follow a Generalized Pareto Distribution, the mean excess is a straight line in the threshold with slope xi / (1 - xi): rising for a heavy (power-law) tail, flat for an exponential tail and falling for a tail with an end point. A good threshold for `get_generalized_pareto_fit` and the Extreme Value Theory VaR is the lowest one above which the line is close to straight; the last points rest on a handful of losses and are noisy.
+The Mean Excess Function gives, for a range of thresholds, the average amount by which the losses exceed each threshold. Its plot helps to choose the threshold of a Generalized Pareto fit: above a threshold where the losses follow a Generalized Pareto Distribution, the mean excess is a straight line in the threshold with slope xi / (1 - xi), rising for a heavy (power-law) tail, flat for an exponential tail and falling for a tail with an end point.
 
-The formula is as follows:
+The formula for the Mean Excess Function is as follows:
 
 $$
 \text{Loss}_{i} = -\text{Return}_{i}
@@ -7250,7 +7329,9 @@ $$
 e(u) = \frac{\sum_{i=1}^{n} \max\left(\text{Loss}_{i} - u, 0\right)}{N_{u}}
 $$
 
-Where $$N_{u}$$ is the number of losses above u, so e(u) is the average excess of those losses, and u is the quantile of each asset's losses at each of `quantiles` (linear interpolation).
+Where $$\text{Return}_{i}$$ are the n returns, u the threshold and $$N_{u}$$ the number of losses above u, so e(u) is the average excess of those losses.
+
+A good threshold for the Generalized Pareto fit and the Extreme Value Theory VaR is the lowest one above which the line is close to straight; the last points rest on a handful of losses and are noisy.
 
 **Also known as:** mean excess plot, mean residual life plot, ME plot.
 
@@ -7276,6 +7357,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The threshold, the mean excess and the number of exceedances for each quantile,
 with a top-level column per asset.
+
+**Notes:**
+
+- The thresholds u are the quantiles of each asset's losses at each of the given quantiles (linear
+interpolation).
+- Related measures: get_generalized_pareto_fit, get_value_at_risk.
 
 **As an example:**
 
@@ -7306,23 +7393,25 @@ Which returns:
 ## get_entropic_value_at_risk
 Calculate the Entropic Value at Risk (EVaR) of an investment portfolio or asset's returns: an upper bound on the VaR and CVaR from the Chernoff inequality, the most conservative of the three.
 
-Entropic Value at Risk (EVaR) is a risk management metric that quantifies upper bound for the value at risk (VaR) and the conditional value at risk (CVaR) over a specified time horizon and confidence level. EVaR is obtained from the Chernoff inequality. It provides insights into the downside risk associated with an investment and helps investors make informed decisions about risk tolerance.
+The Entropic Value at Risk (EVaR) of Ahmadi-Javid (2012) is an upper bound on the Value at Risk (VaR) and the Conditional Value at Risk (CVaR) at the same confidence level, obtained from the Chernoff inequality. It is the most conservative of the three and, like the CVaR, a coherent risk measure, which helps investors judge the downside risk of an investment and their risk tolerance.
 
-By default the EVaR is calculated under the assumption that returns are normally distributed, for which the Chernoff bound has a closed form. The historic method uses the empirical moment generating function of the returns instead, so it reflects their skewness and fat tails and always lies between the historical CVaR and the worst return.
+The EVaR can assume normally distributed returns, for which the Chernoff bound has a closed form. The historic method uses the empirical moment generating function of the returns instead, so it reflects their skewness and fat tails and always lies between the historical CVaR and the worst return.
 
-The formula is as follows (with the default gaussian method and an alpha of 0.05):
+The formula for the Entropic Value at Risk with normally distributed returns is as follows:
 
 $$
 \text{EVaR} = \text{Mean} - \text{Std} \cdot \sqrt{-2 \cdot \ln\left(\alpha\right)}
 $$
 
-Where alpha is the tail probability (0.05 for the 95% confidence level) and Std the sample standard deviation (with n - 1 in the denominator). It is an upper bound of the gaussian VaR and CVaR at the same confidence level. Since it only uses the mean and the standard deviation of the returns, it does not reflect their skewness or fat tails, and at high confidence levels it can be less severe than the historical CVaR of an asset with heavy tails. The formula with the historic method is as follows:
+Where Mean is the average return, Std the sample standard deviation (with n - 1 in the denominator) and alpha the tail probability (0.05 for the 95% confidence level). It is an upper bound of the gaussian VaR and CVaR at the same confidence level. Since it only uses the mean and the standard deviation of the returns, it does not reflect their skewness or fat tails, and at high confidence levels it can be less severe than the historical CVaR of an asset with heavy tails.
+
+The formula for the historic Entropic Value at Risk is as follows:
 
 $$
 \text{EVaR} = -\min\left(z \cdot \ln\left(\frac{\operatorname{mean}\left(\exp\left(-\frac{\text{Return}_{i}}{z}\right)\right)}{\alpha}\right)\right)
 $$
 
-Where the minimum (the infimum) runs over $$z > 0$$, z is the risk aversion of the entropic risk measure (see `get_entropic_risk_measure`), the bound is minimized over it numerically (on the logarithm of 1 / z, with scipy's brentq) and the mean runs over the n returns. When the worst return holds a share of the returns of at least alpha (for instance fewer than 20 returns at an alpha of 0.05), the EVaR is that worst return.
+Where the minimum (the infimum) runs over $$z > 0$$, the risk aversion of the entropic risk measure, and the mean runs over the n returns. When the worst return holds a share of the returns of at least alpha (for instance fewer than 20 returns at an alpha of 0.05), the EVaR is that worst return.
 
 **Also known as:** EVaR, historical EVaR, entropic VaR, Chernoff bound.
 
@@ -7371,11 +7460,11 @@ pd.Series: EVaR values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates EVaR for each
-asset in the Toolkit instance.
-- With growth, the method calculates the growth of EVaR values using the specified `lag`.
 - The historic EVaR agrees with Riskfolio-Lib's EVaR_Hist and skfolio's evar, which report the loss as a
 positive number; the Toolkit keeps the sign of a return, as for the VaR and CVaR.
+- The gaussian method is the default. The historic bound is minimized over z numerically (on the logarithm
+of 1 / z, with scipy's brentq).
+- Related measures: get_entropic_risk_measure, get_entropic_drawdown_at_risk.
 
 **As an example:**
 
@@ -7407,15 +7496,17 @@ Which returns:
 ## get_entropic_risk_measure
 Calculate the Entropic Risk Measure (ERM) of an investment portfolio or asset's returns at a given risk aversion: the entropic bound on the tail loss of an investor with that risk aversion.
 
-The Entropic Risk Measure is the certainty equivalent loss of an investor with exponential utility, shifted by the confidence level: by the Chernoff inequality the loss exceeds it with a probability of at most alpha, whatever the risk aversion z. The Entropic Value at Risk is its smallest value over z (the historic method of `get_entropic_value_at_risk`), so the ERM at any risk aversion is at least as severe as the historic EVaR, and equal to it at the z that minimizes it. A z close to the size of the returns (about 0.01 for daily returns) gives a value near the EVaR; a large z gives a value dominated by z * ln(1 / alpha).
+The Entropic Risk Measure (ERM) is the certainty equivalent loss of an investor with exponential utility and risk aversion z, shifted by the confidence level: by the Chernoff inequality the loss exceeds it with a probability of at most alpha, whatever the risk aversion. The Entropic Value at Risk is its smallest value over z, so the ERM at any risk aversion is at least as severe as the historic EVaR, and equal to it at the z that minimizes it.
 
-The formula is as follows (with the default risk aversion of 1 and an alpha of 0.05):
+The formula for the Entropic Risk Measure is as follows:
 
 $$
 \text{ERM} = -z \cdot \ln\left(\frac{\operatorname{mean}\left(\exp\left(-\frac{\text{Return}_{i}}{z}\right)\right)}{\alpha}\right)
 $$
 
-Where z is the risk aversion and the mean runs over the returns. The result is a return, negative for a loss, as the VaR, CVaR and EVaR of the Toolkit are.
+Where z is the risk aversion, alpha the tail probability and the mean runs over the returns $$\text{Return}_{i}$$.
+
+A z close to the size of the returns (about 0.01 for daily returns) gives a value near the EVaR; a large z gives a value dominated by z * ln(1 / alpha).
 
 **Also known as:** ERM, entropic risk, exponential utility risk measure.
 
@@ -7464,12 +7555,12 @@ pd.Series &#124; pd.DataFrame: ERM values, per ticker, or per period (or date) a
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the ERM
-for each asset in the Toolkit instance, each on its own returns.
-- With growth, the method calculates the growth of ERM values using the specified `lag`.
 - Equals Riskfolio-Lib's Entropic_RM and skfolio's entropic_risk_measure, which report the loss as a
 positive number; the Toolkit keeps the sign of a return. The exponential average is taken in log
 space (logsumexp), so a small risk aversion does not overflow.
+- The result is a return, negative for a loss, as the VaR, CVaR and EVaR of the Toolkit are.
+- The default risk aversion is 1 with an alpha of 0.05.
+- Related measures: get_entropic_value_at_risk.
 
 **As an example:**
 
@@ -7501,9 +7592,11 @@ Which returns:
 ## get_higher_moment_coherent_risk
 Calculate the Higher Moment Coherent Risk (HMCR) of an investment portfolio or asset's returns: a tail loss like the CVaR that weighs the deepest losses more, by default the Coherent Second Moment (CSM).
 
-The Conditional Value at Risk averages the losses beyond a threshold, so a loss twice as deep counts twice. The Higher Moment Coherent Risk measures those losses with a higher moment instead: of order 2 it takes the root mean square of the losses beyond the threshold, so a loss twice as deep counts four times inside the square, and the measure reacts more to fat tails than the CVaR does. It stays a coherent risk measure (Krokhmal 2007): it scales with the position, shifts with cash, rewards diversification and rises with the losses, which makes it a portfolio objective (the minimum CSM portfolio) that the variance and the VaR are not.
+The Higher Moment Coherent Risk (HMCR) of Krokhmal (2007) is a tail loss like the Conditional Value at Risk that weighs the deepest losses more. The CVaR averages the losses beyond a threshold, so a loss twice as deep counts twice. The HMCR measures those losses with a higher moment instead: of order 2, the Coherent Second Moment (CSM), it takes the root mean square of the losses beyond the threshold, so a loss twice as deep counts four times inside the square, and the measure reacts more to fat tails than the CVaR does.
 
-The formula is as follows (with the default order of 2 and an alpha of 0.05):
+It stays a coherent risk measure: it scales with the position, shifts with cash, rewards diversification and rises with the losses, which makes it a portfolio objective (the minimum CSM portfolio) that the variance and the VaR are not.
+
+The formula for the Higher Moment Coherent Risk is as follows:
 
 $$
 \text{Loss} = -\text{Return}
@@ -7513,7 +7606,9 @@ $$
 \text{HMCR} = \min\left(\zeta + \left(\frac{1}{\alpha}\right) \cdot \operatorname{mean}\left(\max\left(\text{Loss} - \zeta, 0\right)^{\texttt{order}}\right)^{\frac{1}{\texttt{order}}}\right)
 $$
 
-Where the minimum runs over zeta, a threshold (the minimum is found by bisection on the derivative, which the convexity of the objective makes increasing) and the mean runs over the n returns. With an order of 1 it is the CVaR in the minimization form of Rockafellar and Uryasev (2002). A higher order weighs the deepest losses more, so the HMCR rises with the order towards the worst return. The result is a return, negative for a loss, as the VaR, CVaR and EVaR of the Toolkit are.
+Where alpha is the tail probability, order the moment, the minimum runs over zeta, a threshold, and the mean runs over the n returns. With an order of 1 it is the CVaR in the minimization form of Rockafellar and Uryasev (2002).
+
+A higher order weighs the deepest losses more, so the HMCR rises with the order towards the worst return.
 
 **Also known as:** HMCR, Coherent Second Moment, CSM, higher moment risk, second moment coherent risk.
 
@@ -7560,9 +7655,6 @@ pd.Series &#124; pd.DataFrame: HMCR values, per ticker, or per period (or date) 
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the HMCR
-for each asset in the Toolkit instance, each on its own returns.
-- With growth, the method calculates the growth of HMCR values using the specified `lag`.
 - The HMCR of order 1 is the exact tail average of Rockafellar and Uryasev (2002), which counts the
 return at the boundary with a fraction; `get_conditional_value_at_risk` averages the returns up to the
 interpolated quantile, so the two differ slightly.
@@ -7574,6 +7666,10 @@ measure does not depend on the number of returns.
 holding less than one return's worth of the moment (for an order of 1, n <= 1 / alpha). For an order of 2
 and an alpha of 0.05 that is any sample of 400 returns or fewer, so within a year of daily returns the CSM is the
 worst day; use the whole history, a rolling window above 400 returns or a larger alpha.
+- The minimum is found by bisection on the derivative, which the convexity of the objective makes increasing.
+- The result is a return, negative for a loss, as the VaR, CVaR and EVaR of the Toolkit are.
+- The default order is 2 with an alpha of 0.05.
+- Related measures: get_conditional_value_at_risk, get_expected_quadratic_shortfall.
 
 **As an example:**
 
@@ -7604,9 +7700,11 @@ Which returns:
 ## get_expected_quadratic_shortfall
 Calculate the Expected Quadratic Shortfall (EQS) of an investment portfolio or asset's returns: the average squared loss in the worst alpha share of the periods.
 
-Where the Conditional Value at Risk averages the worst alpha share of the returns, the Expected Quadratic Shortfall averages the worst alpha share of the squared losses, so a loss twice as deep counts four times. It is the semi-variance restricted to the tail: gains and small losses do not count. It is convex and rises with the losses, which makes it a portfolio objective that a linear program can minimize, but it is not a coherent risk measure: it is in squared returns, so doubling the position quadruples it, and adding cash does not lower it by that amount. Its square root is the root mean square of the tail losses, on the scale of the returns. For a coherent measure that weighs the tail by its second moment, see `get_higher_moment_coherent_risk` (the Coherent Second Moment).
+The Expected Quadratic Shortfall (EQS) is the average squared loss in the worst alpha share of the periods. Where the Conditional Value at Risk averages the worst alpha share of the returns, the EQS averages the worst alpha share of the squared losses, so a loss twice as deep counts four times. It is the semi-variance restricted to the tail: gains and small losses do not count.
 
-The formula is as follows (with the default alpha of 0.05):
+The EQS is convex and rises with the losses, which makes it a portfolio objective that a linear program can minimize, but it is not a coherent risk measure: it is in squared returns, so doubling the position quadruples it, and adding cash does not lower it by that amount. Its square root is the root mean square of the tail losses, on the scale of the returns. The Coherent Second Moment of the Higher Moment Coherent Risk is a coherent measure that weighs the tail by its second moment.
+
+The formula for the Expected Quadratic Shortfall is as follows:
 
 $$
 \text{Squared Loss}_{i} = \max\left(-\text{Return}_{i}, 0\right)^{2}
@@ -7616,7 +7714,7 @@ $$
 \text{EQS} = \min\left(\zeta + \frac{\sum_{i=1}^{n} \max\left(\text{Squared Loss}_{i} - \zeta, 0\right)}{n \cdot \alpha}\right)
 $$
 
-Where the minimum runs over the threshold zeta and the sum over the n returns. The minimum is the average of the n * alpha largest squared losses, the squared loss at the boundary counted with the fraction of it inside the tail (the Conditional Value at Risk of Rockafellar and Uryasev (2002) applied to the squared losses). The result is positive, in squared returns.
+Where $$\text{Return}_{i}$$ are the n returns, alpha the tail probability and the minimum runs over the threshold zeta. The minimum is the average of the n * alpha largest squared losses, the squared loss at the boundary counted with the fraction of it inside the tail (the Conditional Value at Risk of Rockafellar and Uryasev (2002) applied to the squared losses).
 
 **Also known as:** EQS, expected squared shortfall, tail semi-variance.
 
@@ -7661,13 +7759,12 @@ pd.Series &#124; pd.DataFrame: EQS values, per ticker, or per period (or date) a
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the EQS
-for each asset in the Toolkit instance, each on its own returns.
-- With growth, the method calculates the growth of EQS values using the specified `lag`.
 - The values are small for daily returns (a tail of 3% losses gives about 0.0009), so set `rounding`
 to 6 or more decimals, or take the square root.
 - PortfolioAnalytics' EQS objective squares the positive part of the portfolio returns, the gains, while
 its ES and CSM objectives next to it work on the losses; the Toolkit squares the losses.
+- The result is positive, in squared returns. The default alpha is 0.05.
+- Related measures: get_higher_moment_coherent_risk, get_conditional_value_at_risk.
 
 **As an example:**
 
@@ -7699,9 +7796,9 @@ Which returns:
 ## get_marginal_value_at_risk
 Calculate the Marginal Value at Risk (Marginal VaR) of each asset in a portfolio: how much the portfolio's VaR changes when the weight of that asset rises a little.
 
-Ordinary VaR (see `get_value_at_risk`) treats each asset in isolation. Marginal VaR instead measures how much the *portfolio's* VaR would change for an infinitesimal increase in a given asset's portfolio weight - i.e. the sensitivity of portfolio risk to each holding, not the risk of the holding on its own.
+The Marginal Value at Risk (Marginal VaR) of an asset is how much the VaR of a portfolio changes for an infinitesimal increase in the weight of that asset. Ordinary VaR treats each asset in isolation; the Marginal VaR measures the sensitivity of the portfolio's risk to each holding, not the risk of the holding on its own.
 
-The formula is as follows (with the default historic method):
+The formula for the Marginal Value at Risk is as follows:
 
 $$
 \text{Portfolio Return} = \sum_{i=1}^{N} w_{i} \cdot \text{Return}_{i}
@@ -7715,11 +7812,15 @@ $$
 \text{Marginal VaR}_{i} = \text{Beta}_{i} \cdot \text{Portfolio VaR}
 $$
 
-Where the weights $$w_{i}$$ of the N assets are normalized to sum to 1, the covariance and variance are sample estimates (with n - 1 in the denominator) on the dates all assets have a return (the returns of a date only some of them traded on are compounded into the next date all of them traded on), and Portfolio VaR is the VaR of the portfolio return under the chosen method (see `get_value_at_risk`). The beta-based sensitivity is exact for a zero-mean elliptical distribution and an approximation otherwise; the gaussian method uses the exact derivative instead. The formula for it is as follows, with $$z_{\alpha}$$ the standard normal quantile at alpha:
+Where $$w_{i}$$ are the weights of the N assets, normalized to sum to 1, the covariance and variance are sample estimates (with n - 1 in the denominator) and Portfolio VaR is the VaR of the portfolio return. The beta-based sensitivity is exact for a zero-mean elliptical distribution and an approximation otherwise; the gaussian method uses the exact derivative instead.
+
+The formula for the Gaussian Marginal Value at Risk is as follows:
 
 $$
 \text{Gaussian Marginal VaR}_{i} = \text{Mean}_{i} + \frac{z_{\alpha} \cdot \operatorname{cov}\left(\text{Return}_{i}, \text{Portfolio Return}\right)}{\operatorname{std}\left(\text{Portfolio Return}\right)}
 $$
+
+Where $$\text{Mean}_{i}$$ is the average return of asset i and $$z_{\alpha}$$ the standard normal quantile at alpha.
 
 An asset with $$\text{Beta}_{i} > 1$$ contributes disproportionately to portfolio risk, while $$\text{Beta}_{i} < 1$$ (and especially $$\text{Beta}_{i} < 0$$) indicates a diversifying holding.
 
@@ -7760,9 +7861,10 @@ pd.Series: The Marginal VaR of each asset.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` for
-every ticker in the Toolkit instance and computes each asset's Marginal VaR against
-the weighted portfolio built from `weights`.
+- The returns are those of the dates all assets have a return (the returns of a date only some of them traded
+on are compounded into the next date all of them traded on), and the Portfolio VaR uses the chosen method of
+get_value_at_risk, the historic method by default.
+- Related measures: get_component_value_at_risk, get_value_at_risk.
 
 **As an example:**
 
@@ -7792,9 +7894,9 @@ Which returns:
 ## get_component_value_at_risk
 Calculate the Component Value at Risk (Component VaR) of each asset in a portfolio: the part of the portfolio's VaR that each holding accounts for.
 
-Component VaR allocates total portfolio VaR across its constituent assets, such that the allocations sum exactly back to the portfolio VaR - an "Euler" (or "fully consistent") risk decomposition.
+The Component Value at Risk (Component VaR) allocates the VaR of a portfolio across its assets, such that the allocations sum exactly back to the portfolio VaR: an Euler (or fully consistent) risk decomposition. Where the Marginal VaR measures each asset's risk sensitivity, the Component VaR measures its actual contribution in the same units as the portfolio VaR, which makes it directly usable to identify which holdings account for the largest share of portfolio risk.
 
-The formula is as follows (with the default historic method):
+The formula for the Component Value at Risk is as follows:
 
 $$
 \text{Component VaR}_{i} = w_{i} \cdot \text{Marginal VaR}_{i}
@@ -7804,9 +7906,7 @@ $$
 \sum_{i=1}^{N} \text{Component VaR}_{i} = \text{Portfolio VaR}
 $$
 
-Where the weights $$w_{i}$$ of the N assets are normalized to sum to 1 and Marginal $$\text{VaR}_{i}$$ is that of `get_marginal_value_at_risk`: $$\text{Beta}_{i}$$ * Portfolio VaR by default, or the exact derivative with the gaussian method.
-
-Where Marginal VaR measures each asset's risk *sensitivity*, Component VaR measures its actual *contribution* in the same units as portfolio VaR, making it directly usable to identify which holdings account for the largest share of portfolio risk.
+Where $$w_{i}$$ are the weights of the N assets, normalized to sum to 1, and Marginal $$\text{VaR}_{i}$$ is the Marginal Value at Risk of asset i: $$\text{Beta}_{i}$$ * Portfolio VaR by default, or the exact derivative with the gaussian method.
 
 Component VaR is the basis of risk budgeting: a holding with a 20% weight that accounts for 45% of the portfolio VaR stands out immediately, and a component with the opposite sign of the portfolio VaR marks a holding that hedges the rest. The components always add up to the portfolio VaR, but the beta-based allocation is exact only for normally (elliptically) distributed returns and an approximation for the historical distribution used by default.
 
@@ -7849,9 +7949,8 @@ their sum (the total portfolio VaR), for validation.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` for
-every ticker in the Toolkit instance and computes each asset's Component VaR against
-the weighted portfolio built from `weights`.
+- The Portfolio VaR uses the chosen method of get_value_at_risk, the historic method by default.
+- Related measures: get_marginal_value_at_risk, get_value_at_risk.
 
 **As an example:**
 
@@ -7885,11 +7984,13 @@ Which returns:
 ## get_var_backtest
 Backtest a Value at Risk model against realized returns: whether its breaches come as often and as independently as they should.
 
-A Value at Risk estimate is only useful if it is actually well-calibrated against reality. This method builds a rolling, out-of-sample VaR path (each VaR estimate uses only the `window` returns preceding it, never the return it is compared against) and tests it with Kupiec's Proportion of Failures test (is the overall breach rate consistent with `alpha`?), Christoffersen's independence and conditional coverage tests (are breaches spread out over time, or do they cluster together?), Christoffersen and Pelletier's duration test (does the time between breaches have no memory?), McNeil and Frey's exceedance residual test of the Expected Shortfall (are the losses beyond the VaR as large as the CVaR says?) and the tick loss, which ranks VaR models.
+A VaR backtest compares a rolling, out-of-sample VaR path, in which each estimate uses only the returns before it and never the return it is compared against, with the returns that followed. A Value at Risk estimate is only useful if it is well calibrated against reality: its breaches, the periods with a return below the VaR, should come as often as the tail probability says and independently of each other.
 
-Regulators backtest VaR on the number of exceptions over the last 250 trading days (the Basel traffic-light approach at 99% confidence), and Kupiec's test formalises the same question. With few exceptions the test has little power, so a model that passes is not necessarily well calibrated. Clustered exceptions, which Christoffersen's and the duration test detect, are the usual failure of historical VaR when volatility rises; the GARCH method follows the volatility from day to day.
+Kupiec's Proportion of Failures test checks whether the overall breach rate is consistent with the tail probability alpha. Christoffersen's independence and conditional coverage tests check whether breaches are spread out over time or cluster together, and Christoffersen and Pelletier's duration test whether the time between breaches has no memory. McNeil and Frey's exceedance residual test of the Expected Shortfall checks whether the losses beyond the VaR are as large as the CVaR says, and the tick loss ranks VaR models.
 
-The formula is as follows (with the default historic method, an alpha of 0.05 and daily returns, for which the window is 252):
+The Basel Committee (1996) backtests VaR on the number of exceptions over the last 250 trading days (the traffic-light approach at 99% confidence), and Kupiec's test formalises the same question. With few exceptions the test has little power, so a model that passes is not necessarily well calibrated. Clustered exceptions, which Christoffersen's and the duration test detect, come from a VaR that does not follow rising volatility, as the historical VaR does not; the GARCH method follows the volatility from day to day.
+
+The formula for the VaR backtest is as follows:
 
 $$
 \text{Breach}_{t} = 1 \quad \text{if } \text{Return}_{t} < \text{VaR}_{t}
@@ -7897,6 +7998,14 @@ $$
 
 $$
 \text{Breach}_{t} = 0 \quad \text{if } \text{Return}_{t} \geq \text{VaR}_{t}
+$$
+
+$$
+\text{Breaches} = \sum_{t=1}^{n} \text{Breach}_{t}
+$$
+
+$$
+\text{Expected Breaches} = \alpha \cdot n
 $$
 
 $$
@@ -7927,15 +8036,18 @@ $$
 \text{Tick Loss} = \frac{\sum_{t=1}^{n} (\alpha - \text{Breach}_{t}) \cdot (\text{Return}_{t} - \text{VaR}_{t})}{n}
 $$
 
-Where $$\text{VaR}_{t}$$ is the alpha quantile of the 252 returns before t, n is the number of out-of-sample VaR estimates and x the number of breaches. hat(a) and hat(b) are the estimates of the Weibull likelihood and $$a_{0}$$ the estimate with $$b = 1$$. L(pi) is the likelihood of the breach sequence with a single breach probability pi, and $$L (\pi_{01} , \pi_{11})$$ that of a first-order Markov chain in which the breach probability depends on whether the previous period was a breach. L(a, b) is the Weibull likelihood of the number of periods between breaches, with the periods before the first and after the last breach as censored durations, and $$b = 1$$ the exponential distribution of a model without memory ($$b_{\text{hat}}$$ below 1 means breaches cluster). CVaR_t is the Conditional Value at Risk of the same window and distribution and $$\text{Volatility}_{t}$$ the standard deviation (with n - 1 in the denominator) of the window (the volatility forecast with the GARCH method); the McNeil-Frey p-value is the share of `n_bootstrap` resamples of the residuals less their mean whose statistic is at least as large (one-sided). The Kupiec and Christoffersen statistics are compared with a $$\chi^{2}$$ distribution with one degree of freedom and the conditional coverage statistic with two. The duration p-value is a Monte Carlo p-value, as Christoffersen and Pelletier (2004) use: (1 + the number of statistics at least as large) / 1,000 over 999 random orderings of the same breaches, the exact distribution under the null given the number of breaches (the $$\chi^{2}$$ distribution rejects a correct 5% VaR over 1,000 periods about 9% of the time at 5%).
+Where $$\text{VaR}_{t}$$ is the alpha quantile of the returns in the window before t, n is the number of out-of-sample VaR estimates and x the number of breaches. L(pi) is the likelihood of the breach sequence with a single breach probability pi, and $$L (\pi_{01} , \pi_{11})$$ that of a first-order Markov chain in which the breach probability depends on whether the previous period was a breach. L(a, b) is the Weibull likelihood of the number of periods between breaches, with the periods before the first and after the last breach as censored durations, hat(a) and hat(b) its estimates, $$a_{0}$$ the estimate with $$b = 1$$ and $$b = 1$$ the exponential distribution of a model without memory ($$b_{\text{hat}}$$ below 1 means breaches cluster). CVaR_t is the Conditional Value at Risk of the same window and distribution and $$\text{Volatility}_{t}$$ the standard deviation (with n - 1 in the denominator) of the window (the volatility forecast with the GARCH method).
 
-With the GARCH method, $$\text{VaR}_{t} = \text{Mu} + \text{Volatility}_{t} \cdot F^{-1} (\alpha)$$ and CVaR_t = $$\text{Mu} + \text{Volatility}_{t} \cdot E [z \vert z \leq F^{-1} (\alpha)]$$ come from the GARCH-family model `garch_method` with innovations `garch_distribution`, refitted every `refit_every` returns on the `window` returns before it (see `get_value_at_risk`).
+The McNeil-Frey p-value is the share of bootstrap resamples of the residuals less their mean whose statistic is at least as large (one-sided). The Kupiec and Christoffersen statistics are compared with a $$\chi^{2}$$ distribution with one degree of freedom and the conditional coverage statistic with two. The duration p-value is a Monte Carlo p-value, as Christoffersen and Pelletier (2004) use: (1 + the number of statistics at least as large) / 1,000 over 999 random orderings of the same breaches, the exact distribution under the null given the number of breaches (the $$\chi^{2}$$ distribution rejects a correct 5% VaR over 1,000 periods about 9% of the time at 5%).
+
+With the GARCH method, $$\text{VaR}_{t} = \text{Mu} + \text{Volatility}_{t} \cdot F^{-1} (\alpha)$$ and CVaR_t = $$\text{Mu} + \text{Volatility}_{t} \cdot E [z \vert z \leq F^{-1} (\alpha)]$$ come from a GARCH-family model with constant mean Mu and innovations z with distribution F, refitted at a fixed interval on the window of returns before it.
 
 **Also known as:** VaR validation, VaR backtest, POF test, conditional coverage test, duration test, exceedance residual test, quantile loss.
 
 **References:**
 
 - paper | Kupiec, P.H. (1995). "Techniques for Verifying the Accuracy of Risk Measurement Models." The Journal of Derivatives, 3(2), 73-84.
+- paper | Basel Committee on Banking Supervision (1996). "Supervisory Framework for the Use of 'Backtesting' in Conjunction with the Internal Models Approach to Market Risk Capital Requirements."
 - paper | Christoffersen, P.F. (1998). "Evaluating Interval Forecasts." International Economic Review, 39(4), 841-862.
 - paper | Christoffersen, P.F. and Pelletier, D. (2004). "Backtesting Value-at-Risk: A Duration-Based Approach." Journal of Financial Econometrics, 2(1), 84-108.
 - paper | McNeil, A.J. and Frey, R. (2000). "Estimation of Tail-Related Risk Measures for Heteroscedastic Financial Time Series: An Extreme Value Approach." Journal of Empirical Finance, 7(3-4), 271-300.
@@ -7990,8 +8102,8 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame: The statistic and p-value of every requested test (named after the test), the
-Weibull Shape of the duration test, the number of breaches of the McNeil-Frey test and the Tick
+pd.DataFrame: The Observations (n), the Breaches (x) and the Expected Breaches (alpha * n), then the
+statistic and p-value of every requested test (named after the test), the Weibull Shape of the duration test, the number of breaches of the McNeil-Frey test and the Tick
 Loss, per asset.
 
 **Notes:**
@@ -8006,6 +8118,11 @@ Christoffersen's over the n - 1 transitions, as rugarch's VaRTest does.
 test here scales them by the volatility forecast and bootstraps the p-value, as in the paper. rugarch's
 VaRloss smooths the breach indicator and reports the loss per period in percentage points; the Tick
 Loss here is the exact average in decimals.
+- The formula shows the default historic method, an alpha of 0.05 and daily returns, for which the window is
+252.
+- With the GARCH method the model is garch_method with innovations garch_distribution, refitted every
+refit_every returns on the window returns before it (see get_value_at_risk). The McNeil-Frey p-value uses
+$$n_{\text{bootstrap}}$$ resamples.
 
 **As an example:**
 
@@ -8024,19 +8141,22 @@ toolkit.risk.get_var_backtest(test="kupiec")
 
 Which returns:
 
-|                  |   EURUSD |   USDJPY |   GBPUSD |   Benchmark |
-|:-----------------|---------:|---------:|---------:|------------:|
-| Kupiec Statistic |   2.0936 |   1.8323 |   0.0402 |      0.1736 |
-| P-Value          |   0.1479 |   0.1759 |   0.841  |      0.677  |
+|                   |    EURUSD |    USDJPY |    GBPUSD |   Benchmark |
+|:------------------|----------:|----------:|----------:|------------:|
+| Observations      | 1086      | 1099      | 1091      |   1002      |
+| Breaches          |   65      |   65      |   56      |     53      |
+| Expected Breaches |   54.3    |   54.95   |   54.55   |     50.1    |
+| Kupiec Statistic  |    2.0936 |    1.8323 |    0.0402 |      0.1736 |
+| P-Value           |    0.1479 |    0.1759 |    0.841  |      0.677  |
 
 ---
 
 ## get_acerbi_szekely_test
 Backtest a Conditional Value at Risk (Expected Shortfall) model against realized returns with the Acerbi-Szekely (2014) Z2 statistic: whether the losses beyond the VaR are as severe as the CVaR predicted.
 
-`get_var_backtest` above only backtests the VaR estimate itself -- it checks how often (and how independently) the VaR threshold is breached, but says nothing about the *severity* of the losses on those breach days, which is exactly the extra information a CVaR (Expected Shortfall) estimate is supposed to add over VaR. This method builds a rolling, out-of-sample CVaR (and VaR) path and compares the actual loss on each breach day to the CVaR that was supposed to describe the average loss on such days.
+The Acerbi-Szekely (2014) Z2 test backtests a Conditional Value at Risk (Expected Shortfall) model: whether the losses beyond the VaR are as severe as the CVaR predicted. A VaR backtest only checks how often (and how independently) the VaR threshold is breached, but says nothing about the severity of the losses on those breach days, which is exactly the extra information a CVaR estimate is supposed to add over the VaR. The test builds a rolling, out-of-sample CVaR (and VaR) path and compares the actual loss on each breach day with the CVaR that was supposed to describe the average loss on such days.
 
-The formula is as follows (with the default historic method, an alpha of 0.05 and daily returns, for which the window is 252):
+The formula for the Acerbi-Szekely test is as follows:
 
 $$
 Z_{2} = \frac{\sum_{t=1}^{n} \frac{\text{Return}_{t} \cdot \text{Breach}_{t}}{\text{CVaR}_{t}}}{n \cdot \alpha} - 1
@@ -8046,7 +8166,9 @@ $$
 \text{P Value} = 1 - \Phi\left(\frac{Z_{2}}{\text{Standard Error}}\right)
 $$
 
-Where $$Z_{2}$$ and P Value are the Z2 and P-Value of the result, Phi is the standard normal distribution, $$\text{VaR}_{t}$$ and CVaR_t are estimated from the `window` returns before t (see `get_var_backtest`), $$\text{Breach}_{t}$$ is 1 if $$\text{Return}_{t} < \text{VaR}_{t}$$ and 0 otherwise, n is the number of estimates and the Standard Error is the sample standard deviation (with n - 1 in the denominator) of Z2 over `n_bootstrap` paired bootstrap resamples. Returns and CVaR are both negative, so Z2 is about 0 for a well-calibrated model and positive when the realized tail losses exceed the CVaR (the opposite sign of the paper, which counts losses as positive).
+Where Phi is the standard normal distribution, $$\text{VaR}_{t}$$ and CVaR_t are estimated from the window of returns before t, $$\text{Breach}_{t}$$ is 1 if $$\text{Return}_{t} < \text{VaR}_{t}$$ and 0 otherwise, alpha is the tail probability, n is the number of estimates and the Standard Error is the sample standard deviation (with n - 1 in the denominator) of Z2 over paired bootstrap resamples.
+
+Returns and CVaR are both negative, so Z2 is about 0 for a well-calibrated model and positive when the realized tail losses exceed the CVaR (the opposite sign of the paper, which counts losses as positive).
 
 **Also known as:** Acerbi-Szekely test, ES backtest, Z2 test.
 
@@ -8108,6 +8230,10 @@ history than a single sub-period provides. Each asset is rolled over its own ava
 rolling path does not carry those, so the p-value is approximated with a paired bootstrap of the
 observed (return, VaR, CVaR) triples and a normal approximation (see
 `backtesting_model.get_acerbi_szekely_test`).
+- $$Z_{2}$$ and P Value are the Z2 and P-Value of the result, and the bootstrap uses $$n_{\text{bootstrap}}$$ resamples.
+- The formula shows the default historic method, an alpha of 0.05 and daily returns, for which the window is
+252.
+- Related measures: get_var_backtest.
 
 **As an example:**
 
@@ -8136,13 +8262,13 @@ Which returns:
 ## get_garch
 Calculate the conditional variance ($$\sigma_{t}^{2}$$) of the returns with a GARCH model: how volatile each period is expected to be given the shocks before it, as volatility clusters.
 
-The conditional variance is the variance of a return given everything known before it. Returns themselves are hard to predict, but their size is not: large moves follow large moves and small moves follow small moves, so turbulent and calm periods alternate (volatility clustering). Engle (1982) captured this with the Autoregressive Conditional Heteroskedasticity (ARCH) model, in which the variance of a period depends on the squared shocks of the periods before it, and Bollerslev (1986) generalized it to GARCH by letting the variance also depend on its own past, which describes long clusters with few parameters. The variants change how a shock feeds into the variance: bad news can weigh more than good news, the volatility can be modelled in logs or in another power, and a shock can fade slowly or never.
+The conditional variance of a GARCH model is the variance of a return given everything known before it. Returns themselves are hard to predict, but their size is not: large moves follow large moves and small moves follow small moves, so turbulent and calm periods alternate (volatility clustering). Engle (1982) captured this with the Autoregressive Conditional Heteroskedasticity (ARCH) model, in which the variance of a period depends on the squared shocks of the periods before it, and Bollerslev (1986) generalized it to GARCH by letting the variance also depend on its own past, which describes long clusters with few parameters. The variants change how a shock feeds into the variance: bad news can weigh more than good news, the volatility can be modelled in logs or in another power, and a shock can fade slowly or never.
 
 Every model works with the shock $$e_{t}$$ of a period, the return $$r_{t}$$ less its expected value (the return itself when the mean is zero), and the standardized shock $$z_{t} = e_{t} / \sigma_{t}$$, which the model assumes to be drawn from a fixed distribution with mean 0 and variance 1, such as the normal or the fat-tailed Student-t. The parameters are those that make the observed returns most likely (maximum likelihood), and the model then filters a variance for every period; its square root is the conditional volatility.
 
 A high conditional variance marks a turbulent period. How fast it returns to its long-run level after a shock, the persistence, sets how long a turbulent period lasts; daily returns typically show a persistence close to one, the observation behind the integrated GARCH (Engle and Bollerslev, 1986). The variance is only as good as the model: when the standardized shocks are not independent draws from the assumed distribution, the model misses part of the dynamics.
 
-The Generalized Autoregressive Conditional Heteroskedasticity Model (GARCH) of Bollerslev (1986) makes the variance of a period a weighted sum of a constant, the last squared shock and the last variance, the GARCH(1, 1) that is the workhorse of volatility modelling.
+The Generalized Autoregressive Conditional Heteroskedasticity Model (GARCH) of Bollerslev (1986) makes the variance of a period a weighted sum of a constant, the last squared shock and the last variance, the GARCH(1, 1).
 
 The formula for the Generalized Autoregressive Conditional Heteroskedasticity Model is as follows:
 
@@ -8276,7 +8402,7 @@ $$
 
 The short-run component fades with Alpha + Beta, the long-run component with Rho; Engle and Lee require Alpha + Beta below Rho and Rho below 1, so the long-run component is the more persistent. A turbulent spell then shows as a spike of the variance above $$q_{t}$$, and a lasting shift of the risk level as a rise of $$q_{t}$$.
 
-The Fractionally Integrated GARCH (FIGARCH) of Baillie, Bollerslev and Mikkelsen (1996) lets a shock fade hyperbolically rather than by a fixed factor per period, the long memory that the squared returns of most assets show.
+The Fractionally Integrated GARCH (FIGARCH) of Baillie, Bollerslev and Mikkelsen (1996) lets a shock fade hyperbolically rather than by a fixed factor per period, the long memory that squared and absolute returns can show (Ding, Granger and Engle, 1993).
 
 The formula for the Fractionally Integrated GARCH starts from the fractional difference (1 - L)^D of Granger and Joyeux (1980) and Hosking (1981), with L the lag operator and D between 0 and 1, whose weights $$\pi_{k}$$ decay hyperbolically:
 
@@ -8436,8 +8562,6 @@ pd.DataFrame &#124; pd.Series: GARCH values
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates GARCH for each
-asset in the Toolkit instance.
 - Every asset is fitted on its own available returns, so an asset with a shorter history (or a gap)
 does not shorten the sample of the others; dates without a return for an asset are NaN.
 - The EGARCH fit is a deterministic multi-start search that takes far longer than the GARCH and
@@ -8446,7 +8570,7 @@ GARCH-in-mean filter also run step by step and take several times longer than th
 realized GARCH (eight parameters) and the ARFIMA mean (a fractional difference over the whole sample in
 every step of the search) take 10 to 15 seconds per ticker of ten years of daily returns, FIGARCH 2 to 5;
 the others take one to a few seconds.
-- The realized GARCH takes daily returns over the entire - <u>period (not within periods):</u> its realized measure is
+- The realized GARCH takes daily returns over the entire period (not within periods): its realized measure is
 the daily Parkinson variance, which leaves out the overnight move and so sits below the close-to-close
 variance; Xi and Phi absorb that level. A day without a positive High-Low range takes the expected measure
 given its return.
@@ -8456,7 +8580,6 @@ Beta <= D + Phi); where the fit stays inside the arch bounds both agree.
 - Every model other than GARCH, GJR-GARCH and EGARCH with normal innovations and a zero mean is fitted on
 the returns divided by their standard deviation, which puts every parameter on a scale of about 1, and the
 parameters are converted back (see `get_garch_parameters`).
-- With growth, the method calculates the growth of GARCH values using the specified `lag`.
 - Take the square root for the conditional volatility; see `get_garch_forecast` for the variance forecast
 beyond the last observation and `get_garch_parameters` for the fitted parameters, their constraints and the
 fit diagnostics. The parameters are fitted on the whole sample, so the variance of an early period uses
@@ -8531,11 +8654,11 @@ Which returns:
 ## get_garch_forecast
 Calculate the GARCH variance forecast ($$\sigma_{2}$$): the conditional variance a GARCH model expects for each period after the last return, as a volatility shock fades towards its long-run level.
 
-The model is a GARCH(1, 1), or one of its variants (see `get_garch`): the asymmetric GJR-GARCH(1, 1, 1) and EGARCH(1, 1), IGARCH(1, 1), APARCH(1, 1), the TGARCH, NGARCH, AVGARCH and NAGARCH sub-models of family GARCH, the component GARCH, FIGARCH(1, d, 1) and the realized GARCH, with any of its innovation distributions and mean models.
+The GARCH variance forecast is the conditional variance that a fitted GARCH model expects for each period after the last return. GARCH (Generalized Autoregressive Conditional Heteroskedasticity) is a stochastic model for time series that captures volatility clusters, used for instance for stock returns and inflation, and generalises the ARCH models. After a shock the forecast fades from the latest variance towards the long-run level of the model, at a speed set by its persistence.
 
-GARCH (Generalized autoregressive conditional heteroskedasticity) is stochastic model for time series, which is for instance used to model volatility clusters, stock return and inflation. It is a generalisation of the ARCH models.
+The model is a GARCH(1, 1) or one of its variants: the asymmetric GJR-GARCH(1, 1, 1) and EGARCH(1, 1), IGARCH(1, 1), APARCH(1, 1), the TGARCH, NGARCH, AVGARCH and NAGARCH sub-models of family GARCH, the component GARCH, FIGARCH(1, d, 1) and the realized GARCH, with any of its innovation distributions and mean models.
 
-The formula for GARCH is as follows:
+The formula for the GARCH forecast is as follows:
 
 $$
 \sigma_{n+h}^{2} = \sigma_{L}^{2} + \left(\sigma_{n+1}^{2} - \sigma_{L}^{2}\right) \cdot (\text{Alpha} + \text{Beta})^{h - 1}
@@ -8575,7 +8698,7 @@ $$
 \sigma_{n+h}^{2} = \sigma_{n+1}^{2} + (h - 1) \cdot \Omega
 $$
 
-The formula for APARCH, TGARCH, NGARCH, AVGARCH and NAGARCH is as follows, with $$s_{t} = \sigma_{t}^{d}$$ the power of the volatility, d the power of the model (Delta, 1 for TGARCH and AVGARCH, 2 for NAGARCH) and P the persistence (see `get_garch_parameters`):
+The formula for APARCH, TGARCH, NGARCH, AVGARCH and NAGARCH is as follows, with $$s_{t} = \sigma_{t}^{d}$$ the power of the volatility, d the power of the model (Delta, 1 for TGARCH and AVGARCH, 2 for NAGARCH) and P the persistence of the model:
 
 $$
 s_{n+h} = \Omega + P \cdot s_{n+h-1}
@@ -8611,7 +8734,7 @@ $$
 \sigma_{n+h}^{2} = \exp\left(\ln\left(\sigma_{n+h}^{2}\right)\right)
 $$
 
-Where n is the last observation, $$h = 1$$, ..., `forecast_steps` (10 by default) the forecast step, $$\sigma_{n + 1}^{2}$$ the one-step-ahead variance of the fitted recursion (see `get_garch`) and $$\sigma_{L}^{2}$$ the long-run variance. The leverage term of GJR-GARCH enters at its expectation, Gamma / 2, as a negative shock is as likely as a positive one; the shock terms of EGARCH drop out at their expectation of zero, so its forecast is the exponential of the expected log variance. The other models also take the shock terms at their expectation over the innovation distribution, which makes the recursion of the power of the volatility linear; transforming its forecast back, like the exponential of EGARCH, understates the expected variance somewhat (Jensen's inequality) when the power is not 2. With a skewed distribution the leverage term of GJR-GARCH enters at Gamma * $$E [z^{2} 1 (z < 0)]$$ instead of Gamma / 2, and EGARCH's shock term at Alpha * ($$E \vert z \vert - \sqrt{2 / \pi}$$). The mean model only changes the residuals the recursion runs on.
+Where n is the last observation, $$h = 1$$, ..., H the forecast step up to the number of forecast steps H, $$\sigma_{n + 1}^{2}$$ the one-step-ahead variance of the fitted recursion and $$\sigma_{L}^{2}$$ the long-run variance. The leverage term of GJR-GARCH enters at its expectation, Gamma / 2, as a negative shock is as likely as a positive one; the shock terms of EGARCH drop out at their expectation of zero, so its forecast is the exponential of the expected log variance. The other models also take the shock terms at their expectation over the innovation distribution, which makes the recursion of the power of the volatility linear; transforming its forecast back, like the exponential of EGARCH, understates the expected variance somewhat (Jensen's inequality) when the power is not 2. With a skewed distribution the leverage term of GJR-GARCH enters at Gamma * $$E [z^{2} 1 (z < 0)]$$ instead of Gamma / 2, and EGARCH's shock term at Alpha * ($$E \vert z \vert - \sqrt{2 / \pi}$$). The mean model only changes the residuals the recursion runs on.
 
 **Also known as:** volatility forecast, predicted volatility, GJR-GARCH forecast, EGARCH forecast, APARCH forecast, IGARCH forecast, component GARCH forecast.
 
@@ -8676,8 +8799,6 @@ pd.DataFrame &#124; pd.Series: sigma_2 forecast values
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the sigma_2
-forecast for each asset in the Toolkit instance.
 - Every asset is fitted on its own available returns, so an asset with a shorter history (or a gap)
 does not shorten the sample of the others.
 - The EGARCH fit is a deterministic multi-start search that takes far longer than the GARCH and
@@ -8687,8 +8808,8 @@ others take one to a few seconds per ticker of ten years of daily returns.
 - Every model other than GARCH, GJR-GARCH and EGARCH with normal innovations and a zero mean is fitted on
 the returns divided by their standard deviation, which puts every parameter on a scale of about 1, and the
 parameters are converted back (see `get_garch_parameters`).
-- With growth, the method calculates the growth of the forecasted sigma_2 values using
-the specified `lag`.
+- The number of forecast steps H defaults to 10.
+- Related measures: get_garch, get_garch_parameters, get_garch_simulation.
 
 **As an example:**
 
@@ -8725,9 +8846,9 @@ Which returns:
 ## get_garch_parameters
 Calculate the parameters of a GARCH model fitted to the returns: how strongly volatility reacts to a shock, how long it lasts and the level it reverts to.
 
-The model is a GARCH(1, 1), or one of its variants (see `get_garch`), fitted to the historical returns, with the estimated Omega, Alpha and Beta parameters for each asset, with the Gamma of the leverage effect for GJR-GARCH, EGARCH, APARCH, TGARCH and AVGARCH, the power Delta of APARCH and NGARCH, the Shift of AVGARCH and NAGARCH, the Rho and Phi of the long-run component of component GARCH, the Phi, D and Beta of FIGARCH, the Beta, Gamma and measurement equation (Xi, Phi, Tau 1, Tau 2, Sigma U) of the realized GARCH, the parameters of the mean model (Mu, AR(1), MA(1), Lambda, Fractional D) and the Shape and Skew of the innovation distribution. With the diagnostics, it adds the persistence, half-life and unconditional variance of the model, the log-likelihood and information criteria, and the standard and robust standard error of every parameter.
+GARCH (Generalized Autoregressive Conditional Heteroskedasticity) is a stochastic model for time series that captures volatility clustering. Its parameters say how strongly volatility reacts to a shock, how long the shock lasts and the level the volatility reverts to. A positive Gamma of GJR-GARCH, or a negative Gamma of EGARCH, indicates the presence of a leverage effect (negative shocks raise volatility by more than positive ones of the same size), which symmetric GARCH cannot represent.
 
-GARCH (Generalized autoregressive conditional heteroskedasticity) is a stochastic model for time series, used to model volatility clustering. A positive Gamma of GJR-GARCH, or a negative Gamma of EGARCH, indicates the presence of a leverage effect (negative shocks raise volatility by more than positive ones of the same size), which symmetric GARCH cannot represent.
+The model is a GARCH(1, 1), or one of its variants, fitted to the historical returns. Its parameters are Omega, Alpha and Beta, with the Gamma of the leverage effect for GJR-GARCH, EGARCH, APARCH, TGARCH and AVGARCH, the power Delta of APARCH and NGARCH, the Shift of AVGARCH and NAGARCH, the Rho and Phi of the long-run component of component GARCH, the Phi, D and Beta of FIGARCH, the Beta, Gamma and measurement equation (Xi, Phi, Tau 1, Tau 2, Sigma U) of the realized GARCH, the parameters of the mean model (Mu, AR(1), MA(1), Lambda, Fractional D) and the Shape and Skew of the innovation distribution. The diagnostics add the persistence, half-life and unconditional variance of the model, the log-likelihood and information criteria, and the standard and robust standard error of every parameter.
 
 The formula for GARCH is as follows:
 
@@ -8747,7 +8868,7 @@ $$
 \ln\left(\sigma_{t}^{2}\right) = \Omega + \text{Alpha} \cdot \left(\left\lvert z_{t-1}\right\rvert - \sqrt{\frac{2}{\pi}}\right) + \Gamma \cdot z_{t-1} + \text{Beta} \cdot \ln\left(\sigma_{t-1}^{2}\right)
 $$
 
-The other models follow the recursions of `get_garch`. The formula for the log-likelihood is as follows, with $$e_{t}$$ the residuals of the mean model and f the density of the standardized innovation distribution:
+The other models follow their own variance recursions. The formula for the log-likelihood is as follows, with $$e_{t}$$ the residuals of the mean model and f the density of the standardized innovation distribution:
 
 $$
 \text{Log Likelihood} = \sum_{t=1}^{n} \left(\ln\left(f(z_{t})\right) - \frac{\ln\left(\sigma_{t}^{2}\right)}{2}\right)
@@ -8865,9 +8986,7 @@ The other models (and GARCH, GJR-GARCH and EGARCH with another distribution or m
 
 The persistence is the factor by which a shock carries over to the next period on average, and the half-life the number of periods until half of it has faded. The expectations over the innovation distribution are evaluated numerically. The information criteria are per observation, as in R's rugarch, so the lowest value marks the preferred model among fits on the same returns. The standard errors come from the Hessian H of the log-likelihood and the robust ones (Bollerslev and Wooldridge, 1992) also from the outer product J of the scores of every observation, both by central finite differences; the robust ones remain valid when the innovation distribution is misspecified (quasi maximum likelihood).
 
-Unlike `get_garch` and `get_garch_forecast`, which return a (forecasted) conditional variance path, this method returns the fitted parameters themselves. This is useful when the parameters are needed directly, for example to seed a separate volatility simulation.
-
-For daily equity returns, the GARCH Alpha is typically between 0.05 and 0.15 and Alpha + Beta (the persistence) between 0.95 and 0.99, meaning a volatility shock fades over weeks rather than days. The long-run variance the model reverts to is Omega / (1 - Alpha - Beta). A fit far outside these ranges is a reason to check the data and the window before using the parameters.
+With Alpha + Beta (the persistence) close to 1, a volatility shock of daily returns fades over weeks rather than days. The long-run variance the model reverts to is Omega / (1 - Alpha - Beta).
 
 **Also known as:** GARCH weights, GARCH coefficients, conditional variance parameters, GJR-GARCH parameters, EGARCH parameters, leverage parameters, APARCH parameters, degrees of freedom, persistence, half-life, unconditional variance, long-run variance, information criteria, GARCH standard errors.
 
@@ -8883,6 +9002,8 @@ For daily equity returns, the GARCH Alpha is typically between 0.05 and 0.15 and
 - paper | Fernández, C. and Steel, M.F.J. (1998). "On Bayesian Modeling of Fat Tails and Skewness." Journal of the American Statistical Association, 93(441), 359-371.
 - paper | Johnson, N.L. (1949). "Systems of Frequency Curves Generated by Methods of Translation." Biometrika, 36(1/2), 149-176.
 - paper | Bollerslev, T. and Wooldridge, J.M. (1992). "Quasi-Maximum Likelihood Estimation and Inference in Dynamic Models with Time-Varying Covariances." Econometric Reviews, 11(2), 143-172.
+- paper | Conrad, C. and Haag, B.R. (2006). "Inequality Constraints in the Fractionally Integrated GARCH Model." Journal of Financial Econometrics, 4(3), 413-449.
+- paper | Hansen, P.R., Huang, Z. and Shek, H.H. (2012). "Realized GARCH: A Joint Model for Returns and Realized Measures of Volatility." Journal of Applied Econometrics, 27(6), 877-906.
 - library | Referenced against arch's [GARCH](https://bashtage.github.io/arch/univariate/generated/arch.univariate.GARCH.html){:target="_blank"}
 - library | Referenced against arch's [GARCH](https://bashtage.github.io/arch/univariate/generated/arch.univariate.GARCH.html){:target="_blank"} (GJR-GARCH)
 - library | Referenced against arch's [EGARCH](https://bashtage.github.io/arch/univariate/generated/arch.univariate.EGARCH.html){:target="_blank"}
@@ -8934,8 +9055,6 @@ IGARCH) and, with the diagnostics, the diagnostics below them.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and fits the model
-for each asset in the Toolkit instance.
 - Every asset is fitted on its own available returns, so an asset with a shorter history (or a gap)
 does not shorten the sample of the others.
 - GJR-GARCH nests GARCH ($$\gamma = 0$$), so its fit never ends at a lower log-likelihood than the
@@ -8944,6 +9063,8 @@ GARCH(1, 1) fit: if the search does, the GARCH weights with a Gamma of 0 are ret
 prone to unstable, boundary-hugging fits on short return histories, which include quarterly
 data over a few years. Prefer daily or weekly returns. Its fit is a deterministic multi-start search
 that takes far longer than the others, about 45 seconds per ticker of daily returns.
+- The fitted parameters serve directly, for example to seed a separate volatility simulation, where get_garch
+and get_garch_forecast give the (forecasted) conditional variance path.
 
 **As an example:**
 
@@ -8973,15 +9094,15 @@ Which returns:
 ## get_news_impact_curve
 Calculate the news impact curve of Engle and Ng (1993) of a GARCH-family model fitted to the returns of each asset: how a shock of each size moves the next period's volatility, the conditional variance of the next period as a function of this period's shock, with this period's variance at the unconditional (long-run) variance of the model.
 
-The curve shows how a model lets news move volatility. For GARCH it is a parabola that is symmetric around zero: a fall raises the next variance by as much as a rise of the same size. The asymmetric models (GJR-GARCH, EGARCH, APARCH, TGARCH, AVGARCH and NAGARCH) let it rise more steeply to the left when they find a leverage effect, so bad news raises volatility by more than good news, and the power models bend it into a different shape than a parabola.
+The news impact curve of Engle and Ng (1993) shows how a GARCH-family model lets news move volatility: the conditional variance of the next period as a function of this period's shock, with this period's variance at the unconditional (long-run) variance of the model. For GARCH it is a parabola that is symmetric around zero: a fall raises the next variance by as much as a rise of the same size. The asymmetric models (GJR-GARCH, EGARCH, APARCH, TGARCH, AVGARCH and NAGARCH) let it rise more steeply to the left when they find a leverage effect, so bad news raises volatility by more than good news, and the power models bend it into a different shape than a parabola.
 
-The formula is as follows, with the residual $$e_{t} = z \cdot \sigma$$ and the variance $$\sigma_{t}^{2} = \sigma^{2}$$ put into the variance recursion of the model (see `get_garch`):
+The formula for the news impact curve puts the residual $$e_{t} = z \cdot \sigma$$ and the variance $$\sigma_{t}^{2} = \sigma^{2}$$ into the variance recursion of the model:
 
 $$
 \text{News Impact}(z) = \sigma_{t+1}^{2}
 $$
 
-Where z is the shock in unconditional standard deviations (-5 to 5 in steps of 0.5) and $$\sigma^{2}$$ the unconditional variance of the model (see `get_garch_parameters`). The long-run component of component GARCH is also set to $$\sigma^{2}$$. IGARCH and FIGARCH (with D > 0) have no unconditional variance, so their curve is NaN; the curve of EGARCH is taken at exp(Omega / (1 - Beta)), the exponential of its long-run log variance.
+Where z is the shock in unconditional standard deviations and $$\sigma^{2}$$ the unconditional variance of the model. The long-run component of component GARCH is also set to $$\sigma^{2}$$. IGARCH and FIGARCH (with D > 0) have no unconditional variance, so their curve is NaN; the curve of EGARCH is taken at exp(Omega / (1 - Beta)), the exponential of its long-run log variance.
 
 The formula for the realized GARCH, whose shock moves the next log variance through its measurement equation (Hansen, Huang and Shek, 2012), is as follows:
 
@@ -8998,6 +9119,7 @@ $$
 **References:**
 
 - paper | Engle, R.F. and Ng, V.K. (1993). "Measuring and Testing the Impact of News on Volatility." The Journal of Finance, 48(5), 1749-1778.
+- paper | Hansen, P.R., Huang, Z. and Shek, H.H. (2012). "Realized GARCH: A Joint Model for Returns and Realized Measures of Volatility." Journal of Applied Econometrics, 27(6), 877-906.
 - library | Shares similar logic as rugarch (R)'s [newsimpact](https://github.com/cran/rugarch/blob/1.5-6/R/rugarch-methods.R#L2287){:target="_blank"}
 
 **Args:**
@@ -9034,6 +9156,8 @@ pd.DataFrame: The conditional variance of the next period per asset, indexed by 
 - The variance is that of a single period of the chosen `period`; its square root is the volatility.
 - A fit with a persistence of at least 1 - 10^-6 is treated as integrated, as IGARCH, so its curve is NaN:
 its unconditional variance Omega / (1 - P) is unbounded as the persistence P approaches 1.
+- The shocks z run from -5 to 5 in steps of 0.5.
+- Related measures: get_garch, get_garch_parameters.
 
 **As an example:**
 
@@ -9066,11 +9190,9 @@ Which returns:
 ## get_garch_simulation
 Calculate a GARCH simulation of each asset: the spread of the returns (or the conditional volatility) a GARCH-family model fitted to its returns expects for the periods after the last return.
 
-The paths are summarized per period: the mean and the 5th, 25th, 50th, 75th and 95th percentiles.
+A GARCH simulation draws many paths of the returns (or the conditional volatility) that a GARCH-family model fitted to the returns of an asset expects for the periods after the last return. Unlike the GARCH variance forecast, which gives the expected variance, the simulation shows the whole spread of outcomes the model implies, including the fat tails and skewness of the innovation distribution and the way a large shock raises the volatility of the periods after it. The percentiles of the cumulative return give a GARCH-based Value at Risk over the horizon.
 
-Unlike `get_garch_forecast`, which gives the expected variance, the simulation shows the whole spread of outcomes the model implies, including the fat tails and skewness of the innovation distribution and the way a large shock raises the volatility of the periods after it. The percentiles of the cumulative return give a GARCH-based Value at Risk over the horizon.
-
-The formula is as follows, for $$h = 1$$, ..., `forecast_steps`:
+The formula for the GARCH simulation is as follows, for every forecast step h:
 
 $$
 e_{n+h} = \sigma_{n+h} \cdot z_{n+h}
@@ -9080,13 +9202,13 @@ $$
 r_{n+h} = \text{Mean}_{n+h} + e_{n+h}
 $$
 
-Where n is the last return, $$\sigma_{n + 1}^{2}$$ the one-step-ahead variance of the fitted model, $$\sigma_{n + h + 1}^{2}$$ follows from the variance recursion of the model (see `get_garch`), z is drawn from the fitted innovation distribution and $$\text{Mean}_{n + h} = 0$$, Mu, Mu + $$\text{AR} (1) \cdot r_{n + h - 1} + \text{MA} (1) \cdot e_{n + h - 1}$$ or Mu + $$\text{Lambda} \cdot \sigma_{n + h}$$ by the mean model (the last return and residual start the ARMA mean; the ARFIMA mean continues its fractional difference over every return). FIGARCH continues its sum over the squared residuals of the returns, and the realized GARCH draws its realized measure from the measurement equation with a normal error u ~ N(0, Sigma $$U^{2}$$). The cumulative return compounds the simulated returns, $$(1 + r_{n + 1}) \cdot \ldots \cdot (1 + r_{n + h}) - 1$$, treating them as simple returns.
+Where n is the last return, $$\sigma_{n + 1}^{2}$$ the one-step-ahead variance of the fitted model, $$\sigma_{n + h + 1}^{2}$$ follows from the variance recursion of the model, z is drawn from the fitted innovation distribution and $$\text{Mean}_{n + h} = 0$$, Mu, Mu + $$\text{AR} (1) \cdot r_{n + h - 1} + \text{MA} (1) \cdot e_{n + h - 1}$$ or Mu + $$\text{Lambda} \cdot \sigma_{n + h}$$ by the mean model (the last return and residual start the ARMA mean; the ARFIMA mean continues its fractional difference over every return). FIGARCH continues its sum over the squared residuals of the returns, and the realized GARCH draws its realized measure from the measurement equation with a normal error u ~ N(0, Sigma $$U^{2}$$). The cumulative return compounds the simulated returns, $$(1 + r_{n + 1}) \cdot \ldots \cdot (1 + r_{n + h}) - 1$$, treating them as simple returns.
 
 With bootstrap fits, the bootstrap forecast density of Pascual, Romo and Ruiz (2006) replaces the fitted innovation distribution with the model's own standardized residuals and adds the uncertainty of the estimated parameters:
 
 - z*_t drawn with replacement from the standardized residuals $$z_{t}$$ of the fit (and, for the realized GARCH, the measurement error of the same day)
-- a series r*_1, ..., r*_n as long as the returns simulated from the fitted parameters with those draws, starting after the last return, and the model fitted to it again, `bootstrap_fits` times
-- every refitted model filters the actual returns to its own $$\sigma_{n + 1}^{2}$$ and simulates `simulations` / `bootstrap_fits` of the paths from there with the resampled z*
+- a series r*_1, ..., r*_n as long as the returns simulated from the fitted parameters with those draws, starting after the last return, and the model fitted to it again, once for every bootstrap fit
+- every refitted model filters the actual returns to its own $$\sigma_{n + 1}^{2}$$ and simulates an equal share of the paths from there with the resampled z*
 - no bootstrap fits (0) keeps the fitted parameters and only resamples the residuals (the partial bootstrap)
 
 The spread of the first period's volatility then shows the parameter uncertainty, which a simulation from the fitted parameters does not have.
@@ -9146,6 +9268,8 @@ periods after the last return.
 - Every bootstrap refit is a local search from the fitted parameters (with the multi-start search when it
 starts or ends on a bound), about 0.5 seconds for GARCH(1, 1) on ten years of daily returns, several
 seconds for FIGARCH, the realized GARCH and the ARFIMA mean.
+- The paths are summarized per period: the mean and the 5th, 25th, 50th, 75th and 95th percentiles.
+- Related measures: get_garch_forecast, get_garch.
 
 **As an example:**
 
@@ -9184,15 +9308,15 @@ Which returns:
 ## get_volatility
 Calculate the Volatility: how much the returns of an investment portfolio or asset fluctuate in each period, from the daily prices.
 
-Volatility measures the amount of dispersion or variability in returns. It is the square root of the Variance. A higher Volatility indicates greater variability, while a lower Volatility suggests that returns are closer to the mean.
+Volatility measures the amount of dispersion or variability in returns: it is the square root of the Variance. A higher Volatility indicates greater variability, while a lower Volatility suggests that returns are closer to the mean.
 
-By default this is the close-to-close Volatility, i.e. the standard deviation of the daily returns. One of five range-based estimators can be used instead, each of which uses more of the day's price action than just the close and is therefore more statistically efficient (i.e. needs fewer observations to reach the same precision), at the cost of additional assumptions about how prices move:
+The close-to-close Volatility is the standard deviation of the daily returns. The range-based estimators use more of the day's price action than just the close and are therefore more statistically efficient (they need fewer observations to reach the same precision), at the cost of additional assumptions about how prices move:
 
-- Parkinson - uses the daily trading range (High vs Low) rather than the close-to-close return, assuming prices follow a continuous geometric Brownian motion with no drift and no overnight jumps.
-- Garman-Klass - extends Parkinson by also incorporating the Open and Close, which allows it to account for the opening jump and makes it more efficient still (assuming, as Parkinson does, no drift and no overnight jumps beyond the modeled open).
-- Rogers-Satchell - drift-independent, meaning it remains unbiased even when the underlying asset has a non-zero expected return over the period, at the cost of still assuming no overnight jumps.
-- Yang-Zhang - a weighted combination of the overnight (close-to-open) Variance, the open-to-close Variance and the Rogers-Satchell Variance. It is both drift-independent and accounts for overnight jumps, which makes it the most statistically efficient of the range-based estimators implemented here.
-- Garman-Klass Yang-Zhang - Garman-Klass with the squared overnight (close-to-open) return of Yang and Zhang added, so it accounts for overnight jumps while keeping the Garman-Klass term for the session (still assuming no drift).
+- Parkinson: uses the daily trading range (High vs Low) rather than the close-to-close return, assuming prices follow a continuous geometric Brownian motion with no drift and no overnight jumps.
+- Garman-Klass: extends Parkinson by also incorporating the Open and Close, which allows it to account for the opening jump and makes it more efficient still (assuming, as Parkinson does, no drift and no overnight jumps beyond the modeled open).
+- Rogers-Satchell: drift-independent, meaning it remains unbiased even when the underlying asset has a non-zero expected return over the period, at the cost of still assuming no overnight jumps.
+- Yang-Zhang: a weighted combination of the overnight (close-to-open) Variance, the open-to-close Variance and the Rogers-Satchell Variance. It is both drift-independent and accounts for overnight jumps, which makes it the most statistically efficient of these range-based estimators.
+- Garman-Klass Yang-Zhang: Garman-Klass with the squared overnight (close-to-open) return of Yang and Zhang added, so it accounts for overnight jumps while keeping the Garman-Klass term for the session (still assuming no drift).
 
 The compounded Volatility keeps the close-to-close returns but scales them differently: rather than the square root of time, it gives the standard deviation of the period's return when the daily returns compound, the exact value for independent daily returns with the measured mean and variance. It exceeds the close-to-close Volatility when the returns are large (a cryptocurrency's yearly Volatility) and barely differs for small ones.
 
@@ -9202,7 +9326,7 @@ $$
 \text{Volatility} = \operatorname{std}\left(\text{Daily Return}\right) \cdot \sqrt{\text{Trading Days per Period}}
 $$
 
-Where std is the sample standard deviation (with n - 1 in the denominator) of the daily returns within the period and the trading days per period are 252 / 52 (weekly), 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly). A ticker with returns on weekends, such as a cryptocurrency, has a return on every calendar day and uses 365 days a year instead (365 / 52 weekly), so its Volatility is not understated against the stocks. The range-based estimators take the square root of a daily variance and scale it the same way, with H, L, O and C the daily High, Low, Open and Close, C(t-1) the previous Close, mean the average and var the sample variance (with n - 1 in the denominator) over the n days in the period, and the compounded Volatility uses the daily returns r directly, with g their geometric mean and P the trading days per period.
+Where std is the sample standard deviation (with n - 1 in the denominator) of the daily returns within the period, scaled to the period by the trading days per period.
 
 The formula for the range-based and the compounded Volatility is as follows:
 
@@ -9238,7 +9362,7 @@ $$
 g = \prod_{i=1}^{n} (1 + r_{i})^{1/n} - 1
 $$
 
-With `rolling`, the result is the sample standard deviation of the last `rolling` returns of the chosen period itself, without scaling.
+Where H, L, O and C are the daily High, Low, Open and Close, C(t-1) the previous Close, mean the average and var the sample variance (with n - 1 in the denominator) over the n days in the period. The range-based estimators take the square root of a daily variance and scale it as the close-to-close Volatility does, and the compounded Volatility uses the daily returns r directly, with g their geometric mean and P the trading days per period.
 
 **Also known as:** standard deviation of returns. The range-based estimators are also known as Parkinson's range-based or high-low Volatility, Garman-Klass range-based Volatility, Rogers-Satchell drift-independent Volatility, Yang-Zhang drift-independent overnight-aware Volatility and GK-YZ Volatility.
 
@@ -9296,9 +9420,14 @@ estimators need the Open, High, Low and Close.
 - A range-based estimator leaves out each day on which a price it uses is 0 or below (a bad bar, as some
 feeds report for illiquid days), since its logarithm is undefined; the period is measured over the
 remaining days. The Yang-Zhang overnight return also needs the previous Close.
-- With growth, the method calculates the growth of Volatility values using the specified `lag`.
 - backtesting.py (Zach Lûster) applies the compounded Volatility to the daily returns of a whole backtest
 with 252 (or 365) days, and TTR scales the range-based estimators by a fixed number of days per year.
+- The close-to-close Volatility is the default. The trading days per period are 252 / 52 (weekly), 252 / 12
+(monthly), 252 / 4 (quarterly) or 252 (yearly). A ticker with returns on weekends, such as a cryptocurrency,
+has a return on every calendar day and uses 365 days a year instead (365 / 52 weekly), so its Volatility is not
+understated against the stocks.
+- With rolling, the result is the sample standard deviation of the last rolling returns of the chosen period
+itself, without scaling.
 
 **As an example:**
 
@@ -9330,9 +9459,11 @@ Which returns:
 ## get_har_rv_forecast
 Calculate the Corsi (2009) Heterogeneous Autoregressive Realized Volatility (HAR-RV) forecast: the daily Realized Variance each asset is expected to have next, from its daily, weekly and monthly averages.
 
-Volatility clustering happens across multiple, overlapping time horizons at once. HAR-RV captures this cheaply -- without the numerical optimization a GARCH-family fit requires (see `get_garch`) -- by regressing future daily Realized Variance on trailing daily, weekly and monthly average Realized Variance components. The daily Realized Variance itself can be constructed in several ways: the simplest is the squared daily return, while the OHLC range-based estimators (see `get_volatility`, which offers the same estimators) use the daily (pre-period-aggregation) term behind each of those estimators instead, which is more statistically efficient since it uses the daily trading range rather than only the close-to-close move.
+The Heterogeneous Autoregressive Realized Volatility (HAR-RV) model of Corsi (2009) forecasts the daily Realized Variance of an asset from its daily, weekly and monthly averages. Volatility clustering happens across multiple, overlapping time horizons at once, and HAR-RV captures this cheaply, without the numerical optimization a GARCH-family fit requires, by regressing future daily Realized Variance on trailing daily, weekly and monthly average Realized Variance components.
 
-The formula is as follows (with the squared return, a weekly window of 5 days, a monthly window of 22 days and a horizon of 1 day):
+The daily Realized Variance itself can be constructed in several ways. The simplest is the squared daily return, while the OHLC range-based estimators of the Volatility use the daily term behind each of those estimators instead (before it is aggregated over a period), which is more statistically efficient since it uses the daily trading range rather than only the close-to-close move.
+
+The formula for the HAR-RV forecast is as follows:
 
 $$
 \text{RV}_{t} = \text{Return}_{t}^{2}
@@ -9350,7 +9481,7 @@ $$
 \text{RV Forecast} = b_{0} + b_{d} \cdot \text{RV}_{t} + b_{w} \cdot \text{RV}_{W} + b_{m} \cdot \text{RV}_{M}
 $$
 
-Where $$\text{RV}_{W}$$ and $$\text{RV}_{M}$$ are the weekly and monthly averages, $$b_{0}$$, $$b_{d}$$, $$b_{w}$$ and $$b_{m}$$ are estimated once by ordinary least squares over each asset's full history, and the RV Forecast, the forecast of RV(t+1), is shown at date t. The range-based estimators replace $$\text{RV}_{t}$$ with the daily Parkinson, Garman-Klass or Rogers-Satchell variance term (see `get_volatility`).
+Where $$\text{RV}_{t}$$ is the Realized Variance of day t, $$\text{RV}_{W}$$ and $$\text{RV}_{M}$$ are the weekly and monthly averages and $$b_{0}$$, $$b_{d}$$, $$b_{w}$$ and $$b_{m}$$ are estimated by ordinary least squares. The range-based estimators replace $$\text{RV}_{t}$$ with the daily Parkinson, Garman-Klass or Rogers-Satchell variance term.
 
 **Also known as:** HAR-RV model, Corsi's HAR model, Heterogeneous Autoregressive model.
 
@@ -9394,8 +9525,11 @@ pd.Series: The HAR-RV forecast of Realized Variance with time as the index.
 
 - The method retrieves daily historical price data and calculates the HAR-RV forecast for each
 asset in the Toolkit instance.
-- With growth, the method calculates the growth of the HAR-RV forecast values
-using the specified `lag`.
+- The formula shows the squared return, a weekly window of 5 days, a monthly window of 22 days and a horizon of
+1 day.
+- The coefficients are estimated once over each asset's full history, and the RV Forecast, the forecast of
+RV(t+1), is shown at date t.
+- Related measures: get_volatility, get_garch.
 
 In the example below, the last row is the forecast for the first trading day after the end date,
 which has not been observed yet.
@@ -9431,14 +9565,14 @@ Which returns:
 ## get_realized_variance
 Calculate the Realized Variance of every day from its intraday returns: how much the price moved within the day, split into the upside and downside semivariance and into the continuous part and the jumps.
 
-The realized variance sums the squared intraday returns of a day and converges to its integrated variance plus its squared jumps as the bars get shorter (Andersen, Bollerslev, Diebold and Labys, 2003). It measures each day's volatility on its own, where the close-to-close Volatility (see `get_volatility`) needs many days.
+The realized variance sums the squared intraday returns of a day and converges to its integrated variance plus its squared jumps as the bars get shorter (Andersen, Bollerslev, Diebold and Labys, 2003). It measures each day's volatility on its own, where the close-to-close Volatility needs many days.
 
 - Realized Variance and Realized Volatility: the sum of the squared intraday returns and its square root.
-- Positive and Negative Semivariance: the part of the realized variance from the rises and from the falls (Barndorff-Nielsen, Kinnebrock and Shephard, 2010). The downside semivariance tells most about the volatility to come.
+- Positive and Negative Semivariance: the part of the realized variance from the rises and from the falls (Barndorff-Nielsen, Kinnebrock and Shephard, 2010). In their study the downside semivariance told most about the volatility to come.
 - Bipower Variation: the integrated variance without the jumps, from the products of neighbouring absolute returns, as a single jump only enters next to an ordinary return (Barndorff-Nielsen and Shephard, 2004).
-- Jump Variation: the part of the realized variance the bipower variation leaves out. See `get_jump_test` for whether it is significant.
+- Jump Variation: the part of the realized variance the bipower variation leaves out. The jump test shows whether it is significant.
 
-The formula is as follows, with $$r_{j}$$ the M intraday log returns of a day:
+The formula for the Realized Variance is as follows, with $$r_{j}$$ the M intraday log returns of a day:
 
 $$
 r_{1} = \ln\left(\frac{\text{Close}_{1}}{\text{Open}_{1}}\right)
@@ -9547,9 +9681,9 @@ Which returns:
 ## get_jump_test
 Calculate the jump test of every day from its intraday returns: whether the price jumped within the day, from how far its realized variance exceeds its bipower variation.
 
-Without jumps the realized variance and the bipower variation (see `get_realized_variance`) estimate the same integrated variance, and their relative gap is asymptotically normal (Barndorff-Nielsen and Shephard, 2006). The test uses the ratio statistic with the tripower quarticity, bounded below as in the formula, which Huang and Tauchen (2005) found to keep its size best on finite samples. A day with a significant statistic has its jump variation as its jump component (Andersen, Bollerslev and Diebold, 2007), such as the day of an earnings announcement or a macroeconomic release.
+A jump test asks whether the price of an asset jumped within a day. Without jumps the realized variance and the bipower variation estimate the same integrated variance, and their relative gap is asymptotically normal (Barndorff-Nielsen and Shephard, 2006). The test uses the ratio statistic with the tripower quarticity, bounded below as in the formula, which Huang and Tauchen (2005) found to keep its size best on finite samples. A day with a significant statistic has its jump variation as its jump component (Andersen, Bollerslev and Diebold, 2007), such as the day of an earnings announcement or a macroeconomic release.
 
-The formula is as follows, with M the number of intraday returns of the day:
+The formula for the jump test is as follows, with M the number of intraday returns of the day:
 
 $$
 \text{Relative Jump} = \frac{\text{Realized Variance} - \text{Bipower Variation}}{\text{Realized Variance}}
@@ -9579,7 +9713,7 @@ $$
 \text{where}\;\; \mu_{q} = \frac{2^{2/3} \cdot \Gamma\left(\frac{7}{6}\right)}{\Gamma\left(\frac{1}{2}\right)}
 $$
 
-Where $$r_{j}$$ are the intraday log returns and the Realized Variance and Bipower Variation those of `get_realized_variance`, Phi is the standard normal distribution and $$\text{Phi}_{\text{inv}}$$ its quantile, so the p-value is one-sided (the z-Statistic and p-Value of the result), and $$\mu_{q}$$ = E&#124;Z&#124;^(4/3) of a standard normal Z. The tripower quarticity estimates the integrated quarticity, which sets the variance of the statistic.
+Where $$r_{j}$$ are the intraday log returns, the Realized Variance and Bipower Variation those of the day, alpha the significance level, Phi the standard normal distribution and $$\text{Phi}_{\text{inv}}$$ its quantile, so the p-value is one-sided, and $$\mu_{q}$$ = E&#124;Z&#124;^(4/3) of a standard normal Z. The tripower quarticity estimates the integrated quarticity, which sets the variance of the statistic.
 
 **Also known as:** BNS jump test, Barndorff-Nielsen Shephard jump test, Huang-Tauchen test, ratio jump statistic, intraday jump detection, jump component.
 
@@ -9611,6 +9745,8 @@ asymptotics need many returns a day: with hourly bars ($$M = 7$$) the test has l
 - A day without movement or with fewer than three returns has no statistic.
 - Testing many days flags about alpha of the days without a jump by chance; Andersen, Bollerslev and
 Diebold (2007) use $$\alpha = 0.001$$ for that reason.
+- Z Statistic and P Value are the z-Statistic and p-Value of the result.
+- Related measures: get_realized_variance.
 
 **As an example:**
 
@@ -9645,15 +9781,15 @@ Which returns:
 ## get_excess_volatility
 Calculate the Excess Volatility: how much the returns of an investment portfolio or asset above the risk free rate fluctuate in each period.
 
-Excess Volatility is the Volatility of the Excess Return, i.e. the daily return minus the risk free rate, scaled to the given period in the same way as the Volatility.
+Excess Volatility is the Volatility of the Excess Return, the daily return minus the risk free rate, scaled to the given period in the same way as the Volatility. It measures how much the returns above the risk free rate fluctuate, the risk that the Sharpe ratio sets the excess return against.
 
-The formula is as follows:
+The formula for the Excess Volatility is as follows:
 
 $$
 \text{Excess Volatility} = \operatorname{std}\left(\text{Daily Return} - \text{Daily Risk Free Rate}\right) \cdot \sqrt{\text{Trading Days per Period}}
 $$
 
-Where std is the sample standard deviation (with n - 1 in the denominator) over the days within the period, the annualized risk free rate is converted to the rate earned with each return (a trading day of it, 1 / 252 of a year, or for a ticker that trades on weekends the calendar days since its previous return, on 365 days a year), and the trading days per period are 252 / 52 (weekly), 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly), or 365 days a year for a ticker with returns on weekends. With `rolling`, the result is the sample standard deviation of the last `rolling` excess returns of the chosen period itself, without scaling, with the risk free rate compounded over the dates in each period on which the ticker has a return.
+Where std is the sample standard deviation (with n - 1 in the denominator) over the days within the period and the Daily Risk Free Rate is the annualized risk free rate converted to the rate earned with each return.
 
 **Also known as:** standard deviation of excess returns.
 
@@ -9698,8 +9834,13 @@ pd.Series: Excess Volatility values with time as the index.
 - The method retrieves the daily historical return data and calculates the Excess Volatility for
 the specified `period` for each asset in the Toolkit instance.
 - The risk-free rate is often represented by the return of a risk-free investment, such as a Treasury bond.
-- With growth, the method calculates the growth of Excess Volatility values using
-the specified `lag`.
+- The risk free rate earned with each return is a trading day of it, 1 / 252 of a year, or for a ticker that
+trades on weekends the calendar days since its previous return, on 365 days a year. The trading days per
+period are 252 / 52 (weekly), 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly), or 365 days a year for
+a ticker with returns on weekends.
+- With rolling, the result is the sample standard deviation of the last rolling excess returns of the chosen
+period itself, without scaling, with the risk free rate compounded over the dates in each period on which the
+ticker has a return.
 
 **As an example:**
 
@@ -9733,21 +9874,21 @@ Calculate the Downside Deviation: how widely the returns of an investment portfo
 
 The Downside Deviation, also known as semi-deviation, measures the dispersion of the returns below a minimum acceptable return (MAR), isolating the volatility of negative outcomes from the volatility of the overall return distribution. It underlies risk-adjusted return measures such as the Sortino Ratio and the Omega Ratio.
 
-The formula is as follows:
+The formula for the Downside Deviation is as follows:
 
 $$
 \text{Downside Deviation} = \sqrt{\frac{\sum_{t=1}^{n} \min\left(\text{Return}_{t} - \text{MAR}, 0\right)^{2}}{n}}
 $$
 
-Where n is the number of all returns, so returns above the MAR count as a shortfall of zero rather than being left out.
+Where MAR is the minimum acceptable return and n the number of all returns, so returns above the MAR count as a shortfall of zero rather than being left out.
 
-With the mean as the minimum acceptable return it is the Semi-Deviation of Markowitz (1959), the dispersion below each sample's own mean:
+With the mean as the minimum acceptable return it is the Semi-Deviation of Markowitz (1959), the dispersion below each sample's own mean. The formula for the Semi-Deviation is as follows:
 
 $$
 \text{Semi Deviation} = \sqrt{\frac{\sum_{t=1}^{n} \min\left(\text{Return}_{t} - \text{Mean}, 0\right)^{2}}{n - 1}}
 $$
 
-Divided by n - 1, as the sample variance is, since the mean is estimated from the same returns. Its square is the semi-variance.
+Where Mean is the average return and the sum is divided by n - 1, as the sample variance is, since the mean is estimated from the same returns. Its square is the semi-variance.
 
 **Also known as:** semi-deviation, semi-variance (its square), downside risk, downside volatility.
 
@@ -9800,10 +9941,6 @@ pd.Series: Downside Deviation values with time as the index.
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Downside Deviation for each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the Downside Deviation values using
-the specified `lag`.
 - With the default MAR of 0 the result agrees with PerformanceAnalytics' DownsideDeviation over all
 returns. With the mean as the MAR it agrees with Riskfolio-Lib's SemiDeviation and skfolio's
 semi_deviation (skfolio's semi_variance is its square), while PerformanceAnalytics' SemiDeviation
@@ -9838,15 +9975,15 @@ Which returns:
 ## get_upside_deviation
 Calculate the Upside Deviation: how widely the returns of an investment portfolio or asset rise above a minimum acceptable return, the volatility an investor welcomes.
 
-The Upside Deviation is the mirror image of the Downside Deviation: it measures the dispersion of the returns above a minimum acceptable return (MAR), the volatility an investor welcomes. Next to the Downside Deviation it shows whether an asset's volatility comes from its gains or from its losses, and their ratio is the Variability Skewness (`get_volatility_skewness`).
+The Upside Deviation is the mirror image of the Downside Deviation: it measures the dispersion of the returns above a minimum acceptable return (MAR), the volatility an investor welcomes. Next to the Downside Deviation it shows whether an asset's volatility comes from its gains or from its losses, and their ratio is the Variability Skewness.
 
-The formula is as follows:
+The formula for the Upside Deviation is as follows:
 
 $$
 \text{Upside Deviation} = \sqrt{\frac{\sum_{t=1}^{n} \max\left(\text{Return}_{t} - \text{MAR}, 0\right)^{2}}{n}}
 $$
 
-Where n is the number of all returns, so returns below the MAR count as zero rather than being left out. Its square is the upside variance and the upper partial moment of order 1 the upside potential (`get_partial_moment` on the upper side).
+Where MAR is the minimum acceptable return and n the number of all returns, so returns below the MAR count as zero rather than being left out. Its square is the upside variance, and the upper partial moment of order 1 is the upside potential.
 
 **Also known as:** upside risk, upside volatility, upside semi-deviation.
 
@@ -9894,12 +10031,8 @@ pd.Series &#124; pd.DataFrame: Upside Deviation values, per ticker, or per perio
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Upside Deviation for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Upside Deviation values using the
-specified `lag`.
 - The result agrees with the upside risk of PerformanceAnalytics' UpsideRisk over all returns.
+- Related measures: get_downside_deviation, get_volatility_skewness, get_partial_moment.
 
 **As an example:**
 
@@ -9933,7 +10066,7 @@ Calculate the Volatility Skewness or Variability Skewness: whether the returns o
 
 The Volatility Skewness (Bacon 2008) divides the upside variance by the downside variance around a minimum acceptable return (MAR): above 1 the returns spread out more on the gain side than on the loss side, below 1 the volatility comes mostly from losses. The Variability Skewness is its square root, the Upside Deviation over the Downside Deviation, on the scale of the returns. Both describe the asymmetry of the return distribution without the third moment, which a single extreme return can dominate.
 
-The formula is as follows:
+The formula for the Volatility Skewness is as follows:
 
 $$
 \text{Volatility Skewness} = \frac{\sum_{t=1}^{n} \max\left(\text{Return}_{t} - \text{MAR}, 0\right)^{2}}{\sum_{t=1}^{n} \max\left(\text{MAR} - \text{Return}_{t}, 0\right)^{2}}
@@ -9943,7 +10076,7 @@ $$
 \text{Variability Skewness} = \sqrt{\text{Volatility Skewness}}
 $$
 
-Where the sums run over all n returns of the sample, so it is the upside variance over the downside variance, both divided by the number of all returns, and the Variability Skewness equals the Upside Deviation over the Downside Deviation. A sample without a return below the MAR gives NaN.
+Where MAR is the minimum acceptable return and the sums run over all n returns of the sample, so it is the upside variance over the downside variance, both divided by the number of all returns, and the Variability Skewness equals the Upside Deviation over the Downside Deviation.
 
 **Also known as:** variability skewness, upside to downside variance ratio.
 
@@ -9993,13 +10126,10 @@ pd.Series &#124; pd.DataFrame: Volatility Skewness values, per ticker, or per pe
 
 **Notes:**
 
-- The method retrieves historical return data based on the specified `period` and calculates the
-Volatility Skewness for each asset in the Toolkit instance, each on its own returns (a ticker that listed later
-or misses a date another ticker traded is measured on the returns it has).
-- With growth, the method calculates the growth of the Volatility Skewness values using the
-specified `lag`.
 - The result agrees with the volatility and variability statistics of PerformanceAnalytics'
 VolatilitySkewness.
+- A sample without a return below the MAR gives NaN.
+- Related measures: get_upside_deviation, get_downside_deviation.
 
 **As an example:**
 
@@ -10031,9 +10161,9 @@ Which returns:
 ## get_ewma_volatility
 Calculate the exponentially weighted moving average (EWMA) Volatility: how volatile the daily returns of an investment portfolio or asset are now, weighing recent returns most, following RiskMetrics.
 
-Unlike a fixed-window rolling Volatility, EWMA Volatility weights recent observations more heavily than older ones, so it reacts faster to changes in the underlying volatility regime. It is a simpler, more interpretable alternative to a full GARCH fit.
+The exponentially weighted moving average (EWMA) Volatility of RiskMetrics weighs recent returns more heavily than older ones. Unlike a fixed-window rolling Volatility, it reacts faster to changes in the underlying volatility regime, and it is a simpler, more interpretable alternative to a full GARCH fit.
 
-The formula is as follows:
+The formula for the EWMA Volatility is as follows:
 
 $$
 \text{EWMA Variance} = \lambda \cdot \text{EWMA Variance}_{t-1} + (1 - \lambda) \cdot \text{Return}_{t-1}^{2}
@@ -10043,9 +10173,9 @@ $$
 \text{EWMA Volatility} = \sqrt{\text{EWMA Variance}}
 $$
 
-Where lambda is 0.94 by default and Return(t-1) the previous daily return, so the value on a day only uses the returns before it. The recursion starts from the first squared return.
+Where lambda is the decay factor and Return(t-1) the previous daily return, so the value on a day only uses the returns before it.
 
-With the RiskMetrics decay factor of 0.94, about 70% of the weight sits on the last 20 trading days, so EWMA Volatility reacts within days to a market shock and falls back almost as quickly. The values are daily; multiply them by the square root of 252 (365 for a ticker that trades on weekends) for an annualized figure comparable with the yearly `get_volatility`.
+With the RiskMetrics decay factor of 0.94, about 70% of the weight sits on the last 20 trading days, so EWMA Volatility reacts within days to a market shock and falls back almost as quickly.
 
 **Also known as:** RiskMetrics volatility, exponentially weighted volatility.
 
@@ -10085,11 +10215,12 @@ pd.Series: Daily EWMA Volatility values with time as the index.
 
 - The method retrieves the daily historical return data and calculates the EWMA Volatility for
 each asset in the Toolkit instance.
-- With growth, the method calculates the growth of the EWMA Volatility values using
-the specified `lag`.
 - arch's EWMAVariance runs the same recursion but starts it from a backcast of the first
 returns, while this one starts from the first squared return, so the two differ by
 $$\lambda^{t}$$ times the difference of their starting values and agree once that has decayed.
+- lambda is 0.94 by default, and the recursion starts from the first squared return.
+- The values are daily; multiply them by the square root of 252 (365 for a ticker that trades on weekends) for
+an annualized figure comparable with the yearly get_volatility.
 
 **As an example:**
 

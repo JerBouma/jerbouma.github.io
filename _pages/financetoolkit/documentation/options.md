@@ -29,13 +29,13 @@ pip install financetoolkit -U
 {% include financetoolkit-getting-started/options.md %}
 
 ## get_option_chains
-Get the Option Chains: the currently available options of each ticker as reported by Yahoo Finance, with their prices, volume, open interest and implied volatility.
+Get the Option Chains: the available options of each ticker as reported by Yahoo Finance, with their prices, volume, open interest and implied volatility.
 
-This returns the Expiration Date, Contract Symbol, Last Trade Date, Last Price, Bid, Ask, Change, Percent Change, Volume, Open Interest, Implied Volatility, whether the option is In The Money and the Currency.
+An option chain is the list of all option contracts listed on an underlying, the calls and the puts, by expiration date and strike price. For each contract it shows the last traded price, the bid and the ask, the change on the day, the volume and open interest, the implied volatility and whether the option is in the money. The chains come from Yahoo Finance.
 
-Every ticker has its own expiration dates (one lists weekly options, another only monthly ones). Without an expiration date each ticker shows its nearest expiry; with one, a ticker that has no options expiring on that date is left out with a warning that lists its own expiration dates.
+The chain shows where the market prices an underlying's options: the bid-ask spread and the open interest say how liquid a contract is, and the implied volatilities across strikes and expirations form the volatility smile and term structure that option models are calibrated to.
 
-The data comes from Yahoo Finance. When Yahoo Finance has no options for a ticker, it is advised to use the theoretical calculations as provided by the Black Scholes Model as well as the Greeks to get a better understanding of the option prices over time.
+Every ticker has its own expiration dates: one lists weekly options, another only monthly ones. When Yahoo Finance has no options for a ticker, the theoretical prices of the Black-Scholes model and the Greeks give an understanding of what its options would be worth over time.
 
 **Also known as:** calls, puts, strike prices, expiry dates, option data.
 
@@ -71,6 +71,14 @@ Volatility, In The Money and Currency) as the columns. When every ticker shares
 the expiration date, it is also stored as the DataFrame's name. If
 show_expiration_dates is True, it returns the expiration dates instead.
 
+**Notes:**
+
+- The columns are the Expiration Date, Contract Symbol, Last Trade Date, Last Price, Bid, Ask, Change,
+Percent Change, Volume, Open Interest, Implied Volatility, In The Money and Currency.
+- Without an expiration date each ticker shows its nearest expiry; with one, a ticker that has no options
+expiring on that date is left out with a warning that lists its own expiration dates.
+- Related measures: get_black_scholes_model, collect_all_greeks.
+
 **As an example:**
 
 ```python
@@ -102,39 +110,35 @@ Which returns:
 ## collect_all_greeks
 Calculate all Greeks of an option based on the Black Scholes Model: how the option value responds to the price of the underlying asset, the strike price, the volatility, time, the risk free rate and the dividend yield.
 
-This will return the following Greeks per Strike Price and Expiration Date:
+The Greeks are the sensitivities of an option's value to the inputs of its pricing model, most of them named after Greek letters. Traders use them to measure and hedge the risks of an option position: how much it gains or loses when the stock moves, when volatility changes, as time passes or when rates and dividends change. Here they follow from the Black-Scholes model for European-style options, with a continuously compounded risk free rate and dividend yield.
 
-**First Order Greeks:**
+The first order Greeks measure how the option value responds to a small change in one input:
 
-- Delta: measures the rate of change of the theoretical option value with respect to changes in the underlying asset's price.
+- Delta: the rate of change of the theoretical option value with respect to the underlying asset's price.
 - Dual Delta: the first derivative of the option price with respect to the strike price. Up to the discount factor and a sign it is the risk-neutral probability of the option finishing in the money, negative for a call and positive for a put.
-- Vega: measures sensitivity to volatility. Vega is the derivative of the option value with respect to the volatility of the underlying asset.
-- Theta: measures the sensitivity of the value of the derivative to the passage of time, the "time decay."
-- Rho: measures sensitivity to the interest rate: it is the derivative of the option value with respect to the risk-free interest rate (for the relevant outstanding term).
-- Epsilon: measures the change in option value per unit (1.00) change in the dividend yield, the derivative of the value with respect to the dividend yield, a measure of the dividend risk.
-- Lambda: measures the percentage change in option value per percentage change in the underlying price, a measure of leverage, sometimes called gearing. This greek is also sometimes called Omega or Elasticity.
+- Vega: the sensitivity to volatility, the derivative of the option value with respect to the volatility of the underlying asset.
+- Theta: the sensitivity of the value of the option to the passage of time, the "time decay."
+- Rho: the sensitivity to the interest rate, the derivative of the option value with respect to the risk-free interest rate (for the relevant outstanding term).
+- Epsilon: the change in option value per unit (1.00) change in the dividend yield, the derivative of the value with respect to the dividend yield, a measure of the dividend risk.
+- Lambda: the percentage change in option value per percentage change in the underlying price, a measure of leverage, sometimes called gearing. This greek is also sometimes called Omega or Elasticity.
 
-**Second Order Greeks:**
+The second order Greeks measure how the first order Greeks themselves change:
 
-- Gamma: measures the rate of change in the delta with respect to changes in the underlying price. Gamma is the second derivative of the value function with respect to the underlying price.
+- Gamma: the rate of change in the delta with respect to changes in the underlying price, the second derivative of the value function with respect to the underlying price.
 - Dual Gamma: the second derivative of the option value with respect to the strike price rather than the underlying price. It is the discounted risk-neutral probability density of the underlying at expiration.
-- Vanna: also referred to as DvegaDspot and DdeltaDvol, is a second-order derivative of the option value, once to the underlying spot price and once to volatility.
-- Charm: Charm or delta decay measures the instantaneous rate of change of delta over the passage of time.
-- Vomma: also referred to as volga, vega convexity, or DvegaDvol measures second-order sensitivity to volatility. Vomma is the second derivative of the option value with respect to the volatility, or, stated another way, vomma measures the rate of change to vega as volatility changes.
-- Veta: also referred to as DvegaDtime, measures the rate of change in the vega with respect to the passage of time. Veta is the second derivative of the value function; once to volatility and once to time.
-- Vera: also referred to as rhova, measures the rate of change in rho with respect to volatility. Vera is the second derivative of the value function; once to volatility and once to interest rate.
+- Vanna: also referred to as DvegaDspot and DdeltaDvol, a second-order derivative of the option value, once to the underlying spot price and once to volatility.
+- Charm: also referred to as delta decay, the instantaneous rate of change of delta over the passage of time.
+- Vomma: also referred to as volga, vega convexity, or DvegaDvol, the second-order sensitivity to volatility: the second derivative of the option value with respect to the volatility, or, stated another way, the rate of change to vega as volatility changes.
+- Veta: also referred to as DvegaDtime, the rate of change in the vega with respect to the passage of time, the second derivative of the value function once to volatility and once to time.
+- Vera: also referred to as rhova, the rate of change in rho with respect to volatility, the second derivative of the value function once to volatility and once to interest rate.
 - Partial Derivative: the second derivative of the option price with respect to the strike price, the rate at which the dual delta changes with the strike.
 
-**Third Order Greeks:**
+The third order Greeks measure how the second order Greeks change in turn:
 
-- Speed: measures the rate of change in Gamma with respect to changes in the underlying price.
-- Zomma: measures the rate of change of Gamma with respect to changes in volatility.
-- Color: also referred to as gamma decay or DgammaDtime measures the rate of change of gamma over the passage of time.
-- Ultima: measures the sensitivity of the option vomma with respect to change in volatility.
-
-For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
-
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
+- Speed: the rate of change in Gamma with respect to changes in the underlying price.
+- Zomma: the rate of change of gamma with respect to changes in volatility.
+- Color: also referred to as gamma decay or DgammaDtime, the rate of change of gamma over the passage of time.
+- Ultima: the sensitivity of the option vomma with respect to change in volatility.
 
 **References:**
 
@@ -180,6 +184,19 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: the greeks values containing the tickers and strike prices as the index and the
 time to expiration and greeks as the columns.
+
+**Notes:**
+
+- By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most
+recent date are used; changing the start date prices the option as of that date instead. The volatility is
+the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365
+for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date
+relative to its close, so an earlier start date only uses what was known on that date.
+- The exception is a date in the first year of the price history: without a full year before it, the
+volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first
+date that has one or, when no date has a full year before it, that of the latest calendar year in the
+data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the
+pricing date to avoid this.
 
 **As an example:**
 
@@ -232,19 +249,17 @@ Which returns:
 ## collect_first_order_greeks
 Calculate the first order Greeks of an option based on the Black Scholes Model: how the option value responds to the price of the underlying asset, the strike price, the volatility, time, the risk free rate and the dividend yield.
 
-This will return the following Greeks per Strike Price and Expiration Date:
+The Greeks are the sensitivities of an option's value to the inputs of its pricing model, most of them named after Greek letters. Traders use them to measure and hedge the risks of an option position: how much it gains or loses when the stock moves, when volatility changes, as time passes or when rates and dividends change. Here they follow from the Black-Scholes model for European-style options, with a continuously compounded risk free rate and dividend yield.
 
-- Delta: measures the rate of change of the theoretical option value with respect to changes in the underlying asset's price.
+The first order Greeks measure how the option value responds to a small change in one input:
+
+- Delta: the rate of change of the theoretical option value with respect to the underlying asset's price.
 - Dual Delta: the first derivative of the option price with respect to the strike price. Up to the discount factor and a sign it is the risk-neutral probability of the option finishing in the money, negative for a call and positive for a put.
-- Vega: measures sensitivity to volatility. Vega is the derivative of the option value with respect to the volatility of the underlying asset.
-- Theta: measures the sensitivity of the value of the derivative to the passage of time, the "time decay."
-- Rho: measures sensitivity to the interest rate: it is the derivative of the option value with respect to the risk-free interest rate (for the relevant outstanding term).
-- Epsilon: measures the change in option value per unit (1.00) change in the dividend yield, the derivative of the value with respect to the dividend yield, a measure of the dividend risk.
-- Lambda: measures the percentage change in option value per percentage change in the underlying price, a measure of leverage, sometimes called gearing. This greek is also sometimes called Omega or Elasticity.
-
-For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
-
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
+- Vega: the sensitivity to volatility, the derivative of the option value with respect to the volatility of the underlying asset.
+- Theta: the sensitivity of the value of the option to the passage of time, the "time decay."
+- Rho: the sensitivity to the interest rate, the derivative of the option value with respect to the risk-free interest rate (for the relevant outstanding term).
+- Epsilon: the change in option value per unit (1.00) change in the dividend yield, the derivative of the value with respect to the dividend yield, a measure of the dividend risk.
+- Lambda: the percentage change in option value per percentage change in the underlying price, a measure of leverage, sometimes called gearing. This greek is also sometimes called Omega or Elasticity.
 
 **References:**
 
@@ -291,6 +306,19 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the first order greek values containing the tickers and strike prices as the index
 and the time to expiration and greeks as the columns.
 
+**Notes:**
+
+- By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most
+recent date are used; changing the start date prices the option as of that date instead. The volatility is
+the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365
+for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date
+relative to its close, so an earlier start date only uses what was known on that date.
+- The exception is a date in the first year of the price history: without a full year before it, the
+volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first
+date that has one or, when no date has a full year before it, that of the latest calendar year in the
+data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the
+pricing date to avoid this.
+
 **As an example:**
 
 ```python
@@ -326,11 +354,9 @@ Which returns:
 ## get_delta
 Calculate the delta of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the price of the underlying asset.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The delta is the rate of change of the option price with respect to the price of the underlying asset.
+The delta is the rate of change of an option's value with respect to the price of the underlying asset. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual delta can differ from it.
 
-The delta calculation is the theoretical value of the delta. The actual delta can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the delta is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -344,7 +370,7 @@ $$
 \text{Put Option Delta} = -\exp\left(-q \cdot t\right) \cdot N(-d_{1})
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Delta can be interpreted as follows:
 
@@ -353,7 +379,7 @@ The Delta can be interpreted as follows:
 
 Note that the delta of a call option is always between 0 and $$e^{- q \cdot t}$$, while the delta of a put option is always between $$- e^{- q \cdot t}$$ and 0. Without a dividend yield those bounds collapse to the familiar 0 to 1 and -1 to 0.
 
-Delta is read as the hedge ratio: a call with a delta of 0.6 moves about $0.60 for a $1 move in the stock, so a market maker that is short calls on 100 shares buys 60 shares to stay neutral. It is often used as a quick gauge of how far in or out of the money an option is (traders talk of "25-delta" puts), and loosely as the chance of finishing in the money, although that (risk-neutral) probability is N(d2), which `get_dual_delta` gives up to discounting and sign. Delta changes with the stock price and with time (see gamma and charm), so a delta hedge has to be rebalanced.
+Delta is read as the hedge ratio: a call with a delta of 0.6 moves about $0.60 for a $1 move in the stock, so a market maker that is short calls on 100 shares buys 60 shares to stay neutral. It is often used as a quick gauge of how far in or out of the money an option is (traders talk of "25-delta" puts), and loosely as the chance of finishing in the money, although that (risk-neutral) probability is N(d2), which the dual delta gives up to discounting and sign. Delta changes with the stock price and with time (see gamma and charm), so a delta hedge has to be rebalanced.
 
 **Also known as:** option price sensitivity to underlying, hedge ratio.
 
@@ -443,11 +469,9 @@ Which returns:
 ## get_dual_delta
 Calculate the dual delta of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the strike price.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The dual delta is the first derivative of the option price with respect to the strike price; up to the discount factor and its sign it is the risk-neutral probability of the option finishing in the money.
+The dual delta is the first derivative of an option's value with respect to the strike price rather than to the price of the underlying asset. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual dual delta can differ from it.
 
-The dual delta calculation is the theoretical value of the dual delta. The actual dual delta can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the dual delta is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -465,9 +489,9 @@ $$
 \text{Put Dual Delta} = \exp\left(-r \cdot t\right) \cdot N(-d_{2})
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
-The Dual Delta is the sensitivity of the option value to the strike price rather than to the underlying price. Up to the discount factor and a sign it is the risk-neutral probability that the option finishes in the money: a call Dual Delta of -0.5 corresponds to a roughly 50% chance of finishing in the money. It is negative for a call, since raising the strike lowers the call's value, and positive for a put.
+Up to the discount factor and a sign the Dual Delta is the risk-neutral probability that the option finishes in the money: a call Dual Delta of -0.5 corresponds to a roughly 50% chance of finishing in the money. It is negative for a call, since raising the strike lowers the call's value, and positive for a put.
 
 **Also known as:** strike delta, binary option delta.
 
@@ -562,11 +586,9 @@ Which returns:
 ## get_vega
 Calculate the vega of an option based on the Black Scholes Model: how much the option value changes for a one percentage point change in the volatility of the underlying asset.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The vega is the rate of change of the option price with respect to the volatility of the underlying asset.
+The vega is the rate of change of an option's value with respect to the volatility of the underlying asset. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vega can differ from it.
 
-The vega calculation is the theoretical value of the vega. The actual vega can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the vega is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -576,18 +598,16 @@ $$
 \text{Vega} = \frac{S \cdot \exp\left(-q \cdot t\right) \cdot \phi(d_{1}) \cdot \sqrt{t}}{100}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
-
-The division by 100 expresses Vega per 1 percentage point change in volatility, the usual market quote. The higher order volatility Greeks (Vanna, Vomma, Zomma, Vera, Ultima) are reported unscaled, per 1.00 of volatility; only Vega and Veta carry this factor.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Vega can be interpreted as follows:
 
 - If Vega is positive, it indicates that the option value will increase as the volatility increases, and vice versa.
 - If Vega is negative, it implies that the option value will decrease as the volatility increases, and vice versa.
 
-Note that the vega of a call option and put option are equal to each other.
+The vega of a call option and a put option are equal.
 
-Vega is quoted per volatility point: a vega of 0.25 means the option gains about $0.25 when volatility rises from 20% to 21%. It is largest for at-the-money options and grows with the square root of the time to expiry, so long-dated options are mostly a bet on volatility while short-dated ones are mostly a bet on gamma. Desks sum vega across positions per expiry, since short- and long-dated implied volatilities rarely move by the same amount.
+Vega is quoted per volatility point: a vega of 0.25 means the option gains about $0.25 when volatility rises from 20% to 21%. It is largest for at-the-money options and grows with the square root of the time to expiry, so a long-dated option is more sensitive to volatility than a short-dated one.
 
 **Also known as:** option sensitivity to volatility changes.
 
@@ -634,6 +654,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the vega values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- The division by 100 expresses Vega per 1 percentage point change in volatility, the usual market quote. The
+higher order volatility Greeks (Vanna, Vomma, Zomma, Vera, Ultima) are reported unscaled, per 1.00 of
+volatility; only Vega and Veta carry this factor.
+
 **As an example:**
 
 ```python
@@ -675,11 +701,9 @@ Which returns:
 ## get_theta
 Calculate the theta of an option based on the Black Scholes Model: how much the option value changes as time passes, its time decay.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The theta is the rate of change of the option price with respect to the passage of time.
+The theta is the rate of change of an option's value as time passes, its time decay. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual theta can differ from it.
 
-The theta calculation is the theoretical value of the theta. The actual theta can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the theta is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -697,9 +721,7 @@ $$
 \text{Put Theta} = \frac{-\frac{\exp\left(-q \cdot t\right) \cdot (S \cdot \phi(d_{1}) \cdot \sigma)}{2 \cdot \sqrt{t}} + r \cdot K \cdot \exp\left(-r \cdot t\right) \cdot N(-d_{2}) - q \cdot S \cdot \exp\left(-q \cdot t\right) \cdot N(-d_{1})}{365}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
-
-Theta is the derivative with respect to calendar time elapsed, not with respect to the remaining time to maturity, and the division by 365 expresses it per calendar day rather than per year. Charm, Veta and Color measure the same passage of time in the same direction.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Theta can be interpreted as follows:
 
@@ -755,6 +777,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the theta values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- Theta is the derivative with respect to calendar time elapsed, not with respect to the remaining time to
+maturity, and the division by 365 expresses it per calendar day rather than per year. Charm, Veta and Color
+measure the same passage of time in the same direction.
+
 **As an example:**
 
 ```python
@@ -793,11 +821,9 @@ Which returns:
 ## get_rho
 Calculate the rho of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the risk free rate.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The rho is the rate of change of the option price with respect to the risk free interest rate.
+The rho is the rate of change of an option's value with respect to the risk free interest rate. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual rho can differ from it.
 
-The rho calculation is the theoretical value of the rho. The actual rho can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the rho is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -815,14 +841,12 @@ $$
 \text{Put Rho} = -K \cdot t \cdot \exp\left(-r \cdot t\right) \cdot N(-d_{2})
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Rho can be interpreted as follows:
 
 - If Rho is positive, it indicates that the option value will increase as the risk free rate increases, and vice versa.
 - If Rho is negative, it implies that the option value will decrease as the risk free rate increases, and vice versa.
-
-Rho is reported unscaled, as the amount of money per share of the underlying that the value of the option gains or loses per 1.00 change in the risk-free rate. Divide by 100 for the more commonly quoted move per 1.0% per annum (100 basis points). Epsilon and Vera follow the same unscaled convention, while Vega and Veta are already divided by 100.
 
 **Also known as:** option sensitivity to interest rate.
 
@@ -871,6 +895,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the rho values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- Rho is reported unscaled, as the amount of money per share of the underlying that the value of the option
+gains or loses per 1.00 change in the risk—free rate. Divide by 100 for the more commonly quoted move per
+1.0% per annum (100 basis points). Epsilon and Vera follow the same unscaled convention, while Vega and Veta
+are already divided by 100.
+
 **As an example:**
 
 ```python
@@ -907,11 +938,9 @@ Which returns:
 ## get_epsilon
 Calculate the epsilon of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the dividend yield.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The epsilon is the rate of change of the option price with respect to the dividend yield.
+The epsilon is the rate of change of an option's value with respect to the dividend yield of the underlying asset, a measure of the dividend risk. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual epsilon can differ from it.
 
-The epsilon calculation is the theoretical value of the epsilon. The actual epsilon can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the epsilon is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -925,9 +954,7 @@ $$
 \text{Put Epsilon} = S \cdot t \cdot \exp\left(-q \cdot t\right) \cdot N(-d_{1})
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
-
-Epsilon is reported unscaled, per 1.00 change in the dividend yield, matching Rho and Vera.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Epsilon can be interpreted as follows:
 
@@ -981,6 +1008,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the epsilon values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- Epsilon is reported unscaled, per 1.00 change in the dividend yield, matching Rho and Vera.
+
 **As an example:**
 
 ```python
@@ -1018,11 +1049,9 @@ Which returns:
 ## get_lambda
 Calculate the lambda of an option based on the Black Scholes Model: the percentage change in the option value per percentage change in the price of the underlying asset, the leverage the option gives.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The lambda, or elasticity, is the percentage change in the option price for a 1% change in the price of the underlying asset, i.e. the leverage the option gives.
+The lambda, or elasticity, is the percentage change in an option's value for a 1% change in the price of the underlying asset, i.e. the leverage the option gives. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual lambda can differ from it.
 
-The lambda calculation is the theoretical value of the lambda. The actual lambda can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the lambda is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1056,7 +1085,7 @@ $$
 \text{Put Lambda} = \frac{\text{Put Delta} \cdot \text{Stock Price}}{\text{Put Option Price}}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Lambda can be interpreted as follows:
 
@@ -1151,20 +1180,18 @@ Which returns:
 ## collect_second_order_greeks
 Calculate the second order Greeks of an option based on the Black Scholes Model: how the first order Greeks themselves respond to the price of the underlying asset, the strike price, the volatility and time.
 
-This will return the following Greeks per Strike Price and Expiration Date:
+The Greeks are the sensitivities of an option's value to the inputs of its pricing model, most of them named after Greek letters. Traders use them to measure and hedge the risks of an option position: how much it gains or loses when the stock moves, when volatility changes, as time passes or when rates and dividends change. Here they follow from the Black-Scholes model for European-style options, with a continuously compounded risk free rate and dividend yield.
 
-- Gamma: measures the rate of change in the delta with respect to changes in the underlying price. Gamma is the second derivative of the value function with respect to the underlying price.
+The second order Greeks measure how the first order Greeks themselves change with the price of the underlying asset, the strike price, the volatility and time:
+
+- Gamma: the rate of change in the delta with respect to changes in the underlying price, the second derivative of the value function with respect to the underlying price.
 - Dual Gamma: the second derivative of the option value with respect to the strike price rather than the underlying price. It is the discounted risk-neutral probability density of the underlying at expiration.
-- Vanna: also referred to as DvegaDspot and DdeltaDvol, is a second-order derivative of the option value, once to the underlying spot price and once to volatility.
-- Charm: Charm or delta decay measures the instantaneous rate of change of delta over the passage of time.
-- Vomma: also referred to as volga, vega convexity, or DvegaDvol measures second-order sensitivity to volatility. Vomma is the second derivative of the option value with respect to the volatility, or, stated another way, vomma measures the rate of change to vega as volatility changes.
-- Veta: also referred to as DvegaDtime, measures the rate of change in the vega with respect to the passage of time. Veta is the second derivative of the value function; once to volatility and once to time.
-- Vera: also referred to as rhova, measures the rate of change in rho with respect to volatility. Vera is the second derivative of the value function; once to volatility and once to interest rate.
+- Vanna: also referred to as DvegaDspot and DdeltaDvol, a second-order derivative of the option value, once to the underlying spot price and once to volatility.
+- Charm: also referred to as delta decay, the instantaneous rate of change of delta over the passage of time.
+- Vomma: also referred to as volga, vega convexity, or DvegaDvol, the second-order sensitivity to volatility: the second derivative of the option value with respect to the volatility, or, stated another way, the rate of change to vega as volatility changes.
+- Veta: also referred to as DvegaDtime, the rate of change in the vega with respect to the passage of time, the second derivative of the value function once to volatility and once to time.
+- Vera: also referred to as rhova, the rate of change in rho with respect to volatility, the second derivative of the value function once to volatility and once to interest rate.
 - Partial Derivative: the second derivative of the option price with respect to the strike price, the rate at which the dual delta changes with the strike.
-
-For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
-
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
 
 **References:**
 
@@ -1209,6 +1236,19 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the second order greeks values containing the tickers and strike prices as the index and the
 time to expiration and greeks as the columns.
 
+**Notes:**
+
+- By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most
+recent date are used; changing the start date prices the option as of that date instead. The volatility is
+the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365
+for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date
+relative to its close, so an earlier start date only uses what was known on that date.
+- The exception is a date in the first year of the price history: without a full year before it, the
+volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first
+date that has one or, when no date has a full year before it, that of the latest calendar year in the
+data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the
+pricing date to avoid this.
+
 **As an example:**
 
 ```python
@@ -1244,11 +1284,9 @@ Which returns:
 ## get_gamma
 Calculate the gamma of an option based on the Black Scholes Model: how much the delta changes for a 1.00 change in the price of the underlying asset.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The gamma is the rate of change of the delta with respect to the price of the underlying asset.
+The gamma is the rate of change of the delta with respect to the price of the underlying asset, the second derivative of the option value with respect to that price. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual gamma can differ from it.
 
-The gamma calculation is the theoretical value of the gamma. The actual gamma can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the gamma is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1258,16 +1296,16 @@ $$
 \Gamma = \frac{\exp\left(-q \cdot t\right) \cdot \phi(d_{1})}{S \cdot \sigma \cdot \sqrt{t}}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Gamma can be interpreted as follows:
 
 - If Gamma is high, it indicates that the option's Delta is highly sensitive to changes in the underlying asset's price. The option's Delta will change more significantly with small movements in the stock price.
 - If Gamma is low, it suggests that the option's Delta is relatively insensitive to changes in the underlying asset's price. The option's Delta changes more gradually with movements in the stock price.
 
-Note that the gamma of a call option and put option are equal to each other.
+The gamma of a call option and a put option are equal.
 
-Gamma is largest for at-the-money options close to expiry, which is where a delta hedge needs the most frequent rebalancing and where a short option position can lose money fastest on a sharp move. Because it is per $1 move in the underlying, it is not comparable across stocks with different prices; risk reports therefore use dollar gamma (Gamma x $$S^{2} / 100$$, the change in the dollar delta for a 1% move) when they add up gamma across underlyings.
+Gamma is largest for at-the-money options close to expiry, which is where a delta hedge needs the most frequent rebalancing and where a short option position can lose money fastest on a sharp move. Because it is per $1 move in the underlying, it is not comparable across stocks with different prices; dollar gamma (Gamma x $$S^{2} / 100$$, the change in the dollar delta for a 1% move) puts it on a scale that can be added up across underlyings.
 
 **Also known as:** rate of change of delta, option convexity.
 
@@ -1350,11 +1388,9 @@ Which returns:
 ## get_dual_gamma
 Calculate the dual gamma of an option based on the Black Scholes Model: how much the dual delta changes for a 1.00 change in the strike price.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The dual gamma is the second derivative of the option price with respect to the strike price, i.e. the rate of change of the dual delta as the strike price changes. It is the strike-space counterpart of gamma and describes the (discounted) risk-neutral probability density of the underlying finishing at the strike.
+The dual gamma is the second derivative of an option's value with respect to the strike price, i.e. the rate of change of the dual delta as the strike price changes. It is the strike-space counterpart of gamma and describes the (discounted) risk-neutral probability density of the underlying finishing at the strike. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual dual gamma can differ from it.
 
-The dual gamma calculation is the theoretical value of the dual gamma. The actual dual gamma can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the dual gamma is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1368,9 +1404,9 @@ $$
 \text{Dual Gamma} = \frac{\exp\left(-r \cdot t\right) \cdot \phi(d_{2})}{K \cdot \sigma \cdot \sqrt{t}}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution. Note that Dual Gamma is a second derivative with respect to the strike price, so it is the strike and not the stock price that appears in the denominator.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution. Note that Dual Gamma is a second derivative with respect to the strike price, so it is the strike and not the stock price that appears in the denominator.
 
-Note that the dual gamma of a call option and put option are equal to each other.
+The dual gamma of a call option and a put option are equal.
 
 **Also known as:** strike gamma, binary option gamma.
 
@@ -1452,11 +1488,9 @@ Which returns:
 ## get_vanna
 Calculate the vanna of an option based on the Black Scholes Model: how much the delta changes for a 1.00 change in the volatility, or equally the vega for a 1.00 change in the price of the underlying asset.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The vanna is the rate of change of the vega with respect to the price of the underlying asset.
+The vanna is the rate of change of the vega with respect to the price of the underlying asset, or equally of the delta with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vanna can differ from it.
 
-The vanna calculation is the theoretical value of the vanna. The actual vanna can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the vanna is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1470,14 +1504,14 @@ $$
 \text{Vanna} = -\exp\left(-q \cdot t\right) \cdot \phi(d_{1}) \cdot \left(\frac{d_{2}}{\sigma}\right)
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Vanna can be interpreted as follows:
 
 - If Vanna is positive, it indicates that the Delta of the option becomes more positive as both the underlying asset's price and implied volatility increase, and more negative as they both decrease.
 - If Vanna is negative, it suggests that the Delta of the option becomes more negative as both the underlying asset's price and implied volatility increase, and more positive as they both decrease.
 
-Note that the vanna of a call option and put option are equal to each other.
+The vanna of a call option and a put option are equal.
 
 **Also known as:** delta-vega cross-derivative.
 
@@ -1566,11 +1600,9 @@ Which returns:
 ## get_charm
 Calculate the charm of an option based on the Black Scholes Model: how much the delta changes as time passes, the delta decay.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The charm is the rate of change of the delta with respect to the time to expiration.
+The charm, or delta decay, is the rate of change of the delta as time passes. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual charm can differ from it.
 
-The charm calculation is the theoretical value of the charm. The actual charm can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the charm is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1588,9 +1620,7 @@ $$
 \text{Put Charm} = -q \cdot \exp\left(-q \cdot t\right) \cdot N(-d_{1}) - \frac{\exp\left(-q \cdot t\right) \cdot \phi(d_{1}) \cdot \left(2 \cdot (r - q) \cdot t - d_{2} \cdot \sigma \cdot \sqrt{t}\right)}{2 \cdot t \cdot \sigma \cdot \sqrt{t}}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
-
-Charm is the derivative with respect to calendar time elapsed, in the same direction as Theta, but it is reported per year rather than per day. Divide by 365 for delta decay per calendar day. Color follows the same per-year convention.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Charm can be interpreted as follows:
 
@@ -1642,6 +1672,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the charm values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- Charm is the derivative with respect to calendar time elapsed, in the same direction as Theta, but it is
+reported per year rather than per day. Divide by 365 for delta decay per calendar day. Color follows the
+same per-year convention.
+
 **As an example:**
 
 ```python
@@ -1690,11 +1726,9 @@ Which returns:
 ## get_vomma
 Calculate the vomma of an option based on the Black Scholes Model: how much the vega changes for a 1.00 change in the volatility, the convexity of the option value in the volatility.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The vomma is the rate of change of the vega with respect to the volatility of the underlying asset.
+The vomma, or volga, is the rate of change of the vega with respect to the volatility of the underlying asset, the convexity of the option value in the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vomma can differ from it.
 
-The vomma calculation is the theoretical value of the vomma. The actual vomma can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the vomma is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1708,7 +1742,7 @@ $$
 \text{Vomma} = \frac{S \cdot \exp\left(-q \cdot t\right) \cdot \phi(d_{1}) \cdot \sqrt{t} \cdot (d_{1} \cdot d_{2})}{\sigma}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The vomma can be interpreted as follows:
 
@@ -1805,11 +1839,9 @@ Which returns:
 ## get_vera
 Calculate the vera of an option based on the Black Scholes Model: how much the rho changes for a 1.00 change in the volatility.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The vera is the rate of change of the rho with respect to volatility.
+The vera, or rhova, is the rate of change of the rho with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vera can differ from it.
 
-The vera calculation is the theoretical value of the vera. The actual vera can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the vera is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1823,16 +1855,14 @@ $$
 \text{Vera} = -K \cdot t \cdot \exp\left(-r \cdot t\right) \cdot \phi(d_{2}) \cdot \left(\frac{d_{1}}{\sigma}\right)
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
-
-Vera is reported unscaled, per 1.00 of volatility and per 1.00 of the risk free rate, matching Rho.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Vera can be interpreted as follows:
 
 - If Vera is positive, it indicates that the option's Rho becomes more positive as implied volatility rises. In other words, the option gains sensitivity to the risk free rate when volatility increases.
 - If Vera is negative, it suggests that the option's Rho becomes more negative as implied volatility rises. The option loses sensitivity to the risk free rate when volatility increases.
 
-Note that the vera of a call option and put option are equal to each other.
+The vera of a call option and a put option are equal.
 
 **Also known as:** rho-vega cross-derivative.
 
@@ -1877,6 +1907,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the vera values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- Vera is reported unscaled, per 1.00 of volatility and per 1.00 of the risk free rate, matching Rho.
+
 **As an example:**
 
 ```python
@@ -1920,11 +1954,9 @@ Which returns:
 ## get_veta
 Calculate the veta of an option based on the Black Scholes Model: how much the vega changes as time passes.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The veta is the rate of change of the vega with respect to the time to expiration.
+The veta is the rate of change of the vega as time passes. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual veta can differ from it.
 
-The veta calculation is the theoretical value of the veta. The actual veta can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the veta is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -1938,11 +1970,7 @@ $$
 \text{Veta} = \frac{S \cdot \exp\left(-q \cdot t\right) \cdot \phi(d_{1}) \cdot \sqrt{t} \cdot \left(q + \frac{(r - q) \cdot d_{1}}{\sigma \cdot \sqrt{t}} - \frac{1 + d_{1} \cdot d_{2}}{2 \cdot t}\right)}{100 \cdot 365}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and N the cumulative standard normal distribution.
-
-This expression equals dVega/dt, the change in Vega as calendar time passes (the negative of the derivative with respect to the remaining time to maturity t), and is used as is, without a change of sign. Veta thus, like Theta, Charm and Color, measures the change per unit of time that passes: an option close to the money loses Vega as expiry approaches, so its Veta is typically negative.
-
-It is common practice to divide the mathematical result of veta by 100 times the number of days per year to express it as the change in Vega (per percentage point of volatility) per calendar day. This is also done here.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and N the cumulative standard normal distribution.
 
 The Veta can be interpreted as follows:
 
@@ -1992,6 +2020,15 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the veta values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- This expression equals dVega/dt, the change in Vega as calendar time passes (the negative of the derivative
+with respect to the remaining time to maturity t), and is used as is, without a change of sign. Veta thus,
+like Theta, Charm and Color, measures the change per unit of time that passes: an option close to the money
+loses Vega as expiry approaches, so its Veta is typically negative.
+- The mathematical result of veta is divided by 100 times the number of days per year to express it as the
+change in Vega (per percentage point of volatility) per calendar day.
+
 **As an example:**
 
 ```python
@@ -2033,17 +2070,17 @@ Which returns:
 ## get_partial_derivative
 Calculate the partial derivative of an option based on the Black Scholes Model: how fast the dual delta changes with the strike price, the second derivative of the option value with respect to the strike price.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The partial derivative is the second derivative of the option price with respect to the strike price, the rate at which the dual delta changes with the strike.
+The partial derivative is the second derivative of an option's value with respect to the strike price, the rate at which the dual delta changes with the strike. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual partial derivative can differ from it.
 
-Note that this uses a single, flat assumed volatility (the same value at every strike price) rather than the market's actual implied volatility smile. This means it is NOT the Breeden-Litzenberger risk-neutral density -- with a flat volatility input the second derivative can only ever recover a lognormal density, regardless of what the real market smile looks like, which defeats the entire purpose of that theorem. For the actual market-implied (smile-consistent) risk-neutral density, see `get_risk_neutral_density`, which uses this same second-derivative relationship but applied to a volatility surface calibrated to real market option prices instead of a flat assumption.
-
-The formula is as follows:
+The formula for the partial derivative is as follows:
 
 $$
 \text{Partial Derivative} = \exp\left(-r \cdot t\right) \cdot \left(\frac{1}{K}\right) \cdot \left(\frac{1}{\sqrt{2 \cdot \pi \cdot \sigma^{2} \cdot t}}\right) \cdot \exp\left(-\left(\frac{1}{2 \cdot \sigma^{2} \cdot t}\right) \cdot \left(\ln\left(\frac{K}{S}\right) - \left((r - q) - \left(0.5 \cdot \sigma^{2}\right)\right) \cdot t\right)^{2}\right)
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility and t is the time to expiration. This expression is algebraically identical to exp(-r * t) * phi(d_2) / ($$K \cdot \sigma \cdot \sqrt{t}$$), i.e. to the Dual Gamma, since both are the second derivative of the option price with respect to the strike price.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility and t is the time to expiration in years. This expression is algebraically identical to exp(-r * t) * phi(d_2) / (K * sigma * sqrt(t)), i.e. to the Dual Gamma, since both are the second derivative of the option price with respect to the strike price.
+
+The partial derivative uses a single, flat assumed volatility (the same value at every strike price) rather than the market's actual implied volatility smile. It is therefore not the Breeden-Litzenberger risk-neutral density: with a flat volatility input the second derivative can only ever recover a lognormal density, regardless of what the real market smile looks like, so it does not show the density the market implies. The market-implied (smile-consistent) risk-neutral density applies this same second-derivative relationship to a volatility surface calibrated to real market option prices instead.
 
 **Also known as:** second strike derivative, lognormal risk-neutral density.
 
@@ -2051,6 +2088,7 @@ Where S is the stock price, K is the strike price, r is the continuously compoun
 
 - paper | Black, F. and Scholes, M. (1973). "The Pricing of Options and Corporate Liabilities." Journal of Political Economy, 81(3), 637-654.
 - paper | Merton, R.C. (1973). "Theory of Rational Option Pricing." The Bell Journal of Economics and Management Science, 4(1), 141-183.
+- paper | Breeden, D.T. and Litzenberger, R.H. (1978). "Prices of State-Contingent Claims Implicit in Option Prices." The Journal of Business, 51(4), 621-651.
 - paper | Hull, J.C. (2022). "Options, Futures, and Other Derivatives." Pearson, 11th edition, chapter 19.
 - paper | Haug, E.G. (2007). "The Complete Guide to Option Pricing Formulas." McGraw-Hill, 2nd edition.
 
@@ -2087,6 +2125,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: the partial derivative values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
+
+**Notes:**
+
+- Related measures: get_dual_gamma, get_risk_neutral_density.
 
 **As an example:**
 
@@ -2137,16 +2179,14 @@ Which returns:
 ## collect_third_order_greeks
 Calculate the third order Greeks of an option based on the Black Scholes Model: how the second order Greeks themselves respond to the price of the underlying asset, the volatility and time.
 
-This will return the following Greeks per Strike Price and Expiration Date:
+The Greeks are the sensitivities of an option's value to the inputs of its pricing model, most of them named after Greek letters. Traders use them to measure and hedge the risks of an option position: how much it gains or loses when the stock moves, when volatility changes, as time passes or when rates and dividends change. Here they follow from the Black-Scholes model for European-style options, with a continuously compounded risk free rate and dividend yield.
 
-- Speed: measures the rate of change in Gamma with respect to changes in the underlying price.
-- Zomma: measures the rate of change of gamma with respect to changes in volatility.
-- Color: also referred to as gamma decay or DgammaDtime measures the rate of change of gamma over the passage of time.
-- Ultima: measures the sensitivity of the option vomma with respect to change in volatility.
+The third order Greeks measure how the second order Greeks change in turn with the price of the underlying asset, the volatility and time:
 
-For a deeper explanation, please have a look at: [https://en.wikipedia.org/wiki/Greeks_(finance)](https://en.wikipedia.org/wiki/Greeks_(finance)){:target="_blank"} and the references to the literature as found on this page.
-
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
+- Speed: the rate of change in Gamma with respect to changes in the underlying price.
+- Zomma: the rate of change of gamma with respect to changes in volatility.
+- Color: also referred to as gamma decay or DgammaDtime, the rate of change of gamma over the passage of time.
+- Ultima: the sensitivity of the option vomma with respect to change in volatility.
 
 **References:**
 
@@ -2188,6 +2228,19 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: the third order greeks values containing the tickers and strike prices as the index and the
 time to expiration and greeks as the columns.
+
+**Notes:**
+
+- By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most
+recent date are used; changing the start date prices the option as of that date instead. The volatility is
+the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365
+for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date
+relative to its close, so an earlier start date only uses what was known on that date.
+- The exception is a date in the first year of the price history: without a full year before it, the
+volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first
+date that has one or, when no date has a full year before it, that of the latest calendar year in the
+data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the
+pricing date to avoid this.
 
 **As an example:**
 
@@ -2242,11 +2295,9 @@ Which returns:
 ## get_speed
 Calculate the speed of an option based on the Black Scholes Model: how much the gamma changes for a 1.00 change in the price of the underlying asset.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The speed is the rate of change of the gamma with respect to the price of the underlying asset.
+The speed is the rate of change of the gamma with respect to the price of the underlying asset. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual speed can differ from it.
 
-The speed calculation is the theoretical value of the speed. The actual speed can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the speed is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -2256,14 +2307,14 @@ $$
 \text{Speed} = -\exp\left(-q \cdot t\right) \cdot \left(\left(\frac{\phi(d_{1})}{S^{2} \cdot \sigma \cdot \sqrt{t}}\right)\right) \cdot \left(\left(\frac{d_{1}}{\sigma \cdot \sqrt{t}}\right) + 1\right)
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration and phi is the standard normal probability density.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years and phi is the standard normal probability density.
 
 The Speed can be interpreted as follows:
 
 - If Speed is positive, the option's Gamma rises as the underlying price rises, so the position's convexity builds up on the way up.
 - If Speed is negative, the option's Gamma falls as the underlying price rises, which is the usual case just below the strike where Gamma is already close to its peak.
 
-Note that the speed of a call option and put option are equal to each other.
+The speed of a call option and a put option are equal.
 
 **Also known as:** gamma rate of change.
 
@@ -2342,11 +2393,9 @@ Which returns:
 ## get_zomma
 Calculate the zomma of an option based on the Black Scholes Model: how much the gamma changes for a 1.00 change in the volatility.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The zomma is the rate of change of the gamma with respect to volatility.
+The zomma is the rate of change of the gamma with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual zomma can differ from it.
 
-The zomma calculation is the theoretical value of the zomma. The actual zomma can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the zomma is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -2360,14 +2409,14 @@ $$
 \text{Zomma} = \frac{\exp\left(-q \cdot t\right) \cdot (\phi(d_{1}) \cdot (d_{1} \cdot d_{2} - 1))}{S \cdot \sigma^{2} \cdot \sqrt{t}}
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration and phi is the standard normal probability density. This is equivalently Gamma * $$(d_{1} \cdot d_{2} - 1) / \sigma$$, and it is reported unscaled, per 1.00 of volatility.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years and phi is the standard normal probability density. This is equivalently Gamma * $$(d_{1} \cdot d_{2} - 1) / \sigma$$.
 
 The Zomma can be interpreted as follows:
 
 - If Zomma is positive, the option's Gamma rises as implied volatility rises, which is typical for strikes well away from the money.
 - If Zomma is negative, the option's Gamma falls as implied volatility rises, which is typical for strikes near the money where Gamma is already at its peak.
 
-Note that the zomma of a call option and put option are equal to each other.
+The zomma of a call option and a put option are equal.
 
 **Also known as:** gamma sensitivity to volatility.
 
@@ -2412,6 +2461,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the zomma values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- Zomma is reported unscaled, per 1.00 of volatility.
+
 **As an example:**
 
 ```python
@@ -2451,11 +2504,9 @@ Which returns:
 ## get_color
 Calculate the color of an option based on the Black Scholes Model: how much the gamma changes as time passes.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The color is the rate of change of the gamma with respect to time to expiration.
+The color, or gamma decay, is the rate of change of the gamma as time passes. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual color can differ from it.
 
-The color calculation is the theoretical value of the color. The actual color can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the color is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -2469,16 +2520,14 @@ $$
 \text{Color} = \exp\left(-q \cdot t\right) \cdot \left(\frac{\phi(d_{1})}{2 \cdot S \cdot t \cdot \sigma \cdot \sqrt{t}}\right) \cdot \left(2 \cdot q \cdot t + 1 + \left(\frac{2 \cdot (r - q) \cdot t - d_{2} \cdot \sigma \cdot \sqrt{t}}{\sigma \cdot \sqrt{t}}\right) \cdot d_{1}\right)
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration and phi is the standard normal probability density.
-
-This expression equals dGamma/dt, the change in Gamma as calendar time passes (the negative of the derivative with respect to the remaining time to maturity t), so Color, like Theta, Charm and Veta, measures the change per unit of time that passes. Tables that print the expression with a leading minus sign give the derivative with respect to the time to maturity instead. The result is per year, matching Charm; divide by 365 for gamma decay per calendar day.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years and phi is the standard normal probability density.
 
 The Color can be interpreted as follows:
 
 - If Color is positive, the option's Gamma builds up with each day that passes, which is what happens to a near-the-money option as expiration approaches.
 - If Color is negative, the option's Gamma bleeds away with each day that passes, which is what happens to a strike far from the money that is running out of time to reach it.
 
-Note that the color of a call option and put option are equal to each other.
+The color of a call option and a put option are equal.
 
 **Also known as:** gamma time decay.
 
@@ -2523,6 +2572,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the color values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- This expression equals dGamma/dt, the change in Gamma as calendar time passes (the negative of the
+derivative with respect to the remaining time to maturity t), so Color, like Theta, Charm and Veta, measures
+the change per unit of time that passes. Tables that print the expression with a leading minus sign give the
+derivative with respect to the time to maturity instead. The result is per year, matching Charm; divide by
+365 for gamma decay per calendar day.
+
 **As an example:**
 
 ```python
@@ -2559,11 +2616,9 @@ Which returns:
 ## get_ultima
 Calculate the ultima of an option based on the Black Scholes Model: how much the vomma changes for a 1.00 change in the volatility.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. The ultima is the rate of change of the vomma with respect to volatility.
+The ultima is the rate of change of the vomma with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual ultima can differ from it.
 
-The ultima calculation is the theoretical value of the ultima. The actual gamma can differ from this value due to several factors such as the volatility of the underlying asset, the time to expiration, the risk free rate and more.
-
-The formula is as follows:
+The formula for the ultima is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -2577,14 +2632,14 @@ $$
 \text{Ultima} = \left(-\frac{\text{Vega}}{\sigma^{2}}\right) \cdot \left(d_{1} \cdot d_{2} \cdot (1 - d_{1} \cdot d_{2}) + d_{1}^{2} + d_{2}^{2}\right)
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration, phi is the standard normal probability density and Vega is the unscaled S * exp(-q * t) * phi(d_1) * sqrt(t), i.e. the Vega before the division by 100 that `get_vega` applies. Ultima itself is likewise reported unscaled, per 1.00 of volatility.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years, phi is the standard normal probability density and Vega is the unscaled vega.
 
 The Ultima can be interpreted as follows:
 
 - If Ultima is positive, the option's Vomma rises as implied volatility rises, so the volatility convexity of the position builds up in a rising volatility regime.
 - If Ultima is negative, the option's Vomma falls as implied volatility rises, which is the usual case for strikes near the money.
 
-Note that the ultima of a call option and put option are equal to each other.
+The ultima of a call option and a put option are equal.
 
 **Also known as:** third-order vega.
 
@@ -2629,6 +2684,11 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: the ultima values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- Vega in the formula is the unscaled S * exp(-q * t) * phi(d_1) * sqrt(t), i.e. the vega before the division
+by 100 of the vega measure. Ultima itself is likewise reported unscaled, per 1.00 of volatility.
+
 **As an example:**
 
 ```python
@@ -2663,9 +2723,11 @@ Which returns:
 ---
 
 ## get_put_call_ratio
-Calculate the put-call ratio of every expiry, by volume and by open interest: how many puts are traded or held per call, which is usually read as hedging demand or bearish sentiment when above one.
+Calculate the put-call ratio of every expiry, by volume and by open interest: how many puts are traded or held per call, above one when more puts than calls are traded or held.
 
-The ratio is the number of puts divided by the number of calls, and an unusually low ratio is read as complacency. The volume ratio reflects today's trading; the open interest ratio the positions that remain.
+The put-call ratio compares the number of put options on an underlying with the number of call options. Puts gain when the price falls and calls when it rises, so the ratio shows how investors position around a stock: a ratio above one means more puts than calls, so more positions that gain from or protect against a fall, and a ratio below one the other way round.
+
+The ratio is the number of puts divided by the number of calls. By volume it reflects today's trading, by open interest the positions that remain.
 
 **Also known as:** PCR, put/call ratio, options sentiment.
 
@@ -2712,7 +2774,11 @@ Which returns:
 ---
 
 ## get_max_pain
-Calculate the max pain strike of every expiry: the expiry price at which the options outstanding would pay their holders the least, the sum over every call of open interest times max(price - strike, 0) and over every put of open interest times max(strike - price, 0) being smallest. Option writers, often market makers, profit most there, and some traders expect the price to drift towards it as the expiry nears; the evidence for that is mixed, so it is best read as a description of where open interest is concentrated.
+Calculate the max pain strike of every expiry: the expiry price at which the options outstanding would pay their holders the least, the sum over every call of open interest times max(price - strike, 0) and over every put of open interest times max(strike - price, 0) being smallest.
+
+Max pain is the price at which the options on a stock would expire with the least value to their holders. At expiration a call pays the amount by which the price exceeds its strike and a put the amount by which it falls short of it. Weighted by the open interest, these payouts add up to what all option holders receive at a given expiry price, and the max pain strike is the price where that sum is smallest.
+
+Option writers pay out the least there, and some traders expect the price to drift towards it as the expiry nears. It is best read as a description of where open interest is concentrated.
 
 **Also known as:** max pain theory, option pain, maximum pain.
 
@@ -2760,11 +2826,19 @@ Which returns:
 ---
 
 ## get_gamma_exposure
-Calculate the dealer gamma exposure (GEX): the dollar value of shares market makers would have to buy or sell for every 1% move in the underlying to keep their option books delta-neutral. Following the common convention, dealers are assumed long the calls and short the puts that investors trade. The exposure is positive for calls and negative for puts, summed over strikes and expiries, with 100 shares per contract and a 1% move. The formula is as follows:
+Calculate the dealer gamma exposure (GEX): the dollar value of shares market makers would have to buy or sell for every 1% move in the underlying to keep their option books delta-neutral.
+
+Gamma exposure (GEX) estimates how much stock the market makers who take the other side of option trades must buy or sell to stay hedged. A market maker hedges the options it holds with shares, and as the price moves the delta of each option changes by its gamma, so the hedge has to be adjusted. Summed over strikes and expiries and weighted by the open interest, this gives the dollar value of shares the dealers would trade for a 1% move in the underlying.
+
+Following SqueezeMetrics (2017), dealers are assumed long the calls and short the puts that investors trade, so the exposure is positive for calls and negative for puts.
+
+The formula for the gamma exposure is as follows:
 
 $$
 \text{Gamma Exposure} = \Gamma \cdot \text{Open Interest} \cdot 100 \cdot \text{Price}^{2} \cdot 0.01
 $$
+
+Where Gamma is the gamma of each option, 100 the number of shares per contract, Price the price of the underlying and 0.01 the 1% move.
 
 With positive exposure dealers buy dips and sell rallies, which dampens volatility; with negative exposure they trade in the direction of the move and amplify it. The gamma flip point is the price at which the total exposure changes sign.
 
@@ -2773,7 +2847,6 @@ With positive exposure dealers buy dips and sell rallies, which dampens volatili
 **References:**
 
 - paper | SqueezeMetrics (2017). "Gamma Exposure (GEX)." White paper.
-- paper | Perfiliev, S. (2021). "How to Calculate Gamma Exposure (GEX) and Zero Gamma Level." [https://perfiliev.com/blog/how-to-calculate-gamma-exposure-and-zero-gamma-level/](https://perfiliev.com/blog/how-to-calculate-gamma-exposure-and-zero-gamma-level/){:target="_blank"}
 
 **Args:**
 
@@ -2832,7 +2905,11 @@ Which returns:
 ---
 
 ## get_implied_volatility_term_structure
-Calculate the term structure of implied volatility: the at-the-money implied volatility of every expiry, interpolated at the current price and averaged over calls and puts. Normally longer expiries carry a higher volatility (contango); an inverted curve, with short-dated options dearer than long-dated ones, shows that the market expects turbulence soon, as around earnings or in a sell-off.
+Calculate the term structure of implied volatility: the at-the-money implied volatility of every expiry, interpolated at the current price and averaged over calls and puts.
+
+The term structure of implied volatility shows how the volatility the options market prices in changes with the time to expiration. Taking the at-the-money volatility of each expiry, averaged over calls and puts, leaves out the effect of the strike, so the curve shows how much movement the market expects over each horizon.
+
+A curve in which longer expiries carry a higher volatility is in contango. An inverted curve, with short-dated options dearer than long-dated ones, shows that the market expects more movement soon than later.
 
 **Also known as:** volatility term structure, IV curve, volatility curve.
 
@@ -2896,9 +2973,11 @@ Which returns:
 ---
 
 ## get_volatility_skew
-Calculate the volatility skew of every expiry: how much more the market pays for downside than for upside protection (the risk reversal) and how much both tails cost relative to the centre (the butterfly), from the 25-delta and 10-delta options, the standard way to compare skew across underlyings and dates.
+Calculate the volatility skew of every expiry: how much more the market pays for downside than for upside protection (the risk reversal) and how much both tails cost relative to the centre (the butterfly), from the 25-delta and 10-delta options, so skew compares across underlyings and dates.
 
-The formula for each delta Δ (25 for 0.25) is as follows, with $$\text{IV}_{\text{Call}} (\Delta)$$ and $$\text{IV}_{\text{Put}} (\Delta)$$ the implied volatility of the Δ-delta call and put and ATM IV the at-the-money volatility:
+The volatility skew describes how implied volatility differs across the strikes of one expiry. Measuring it at a fixed delta rather than at a fixed strike makes it comparable across underlyings and dates. Two measures summarise it: the risk reversal, how much more the market pays for downside than for upside protection, and the butterfly, how much both tails cost relative to the centre.
+
+The formula for the risk reversal and the butterfly at each delta is as follows:
 
 $$
 \text{Risk Reversal}(\Delta) = \text{IV}_{\text{Call}}(\Delta) - \text{IV}_{\text{Put}}(\Delta)
@@ -2908,11 +2987,9 @@ $$
 \text{Butterfly}(\Delta) = \frac{\text{IV}_{\text{Call}}(\Delta) + \text{IV}_{\text{Put}}(\Delta)}{2} - \text{ATM IV}
 $$
 
-Risk Reversal(Δ) and Butterfly(Δ) are the Δ-Delta Risk Reversal and Butterfly columns.
+Where Delta is the delta of the options (25 for 0.25), $$\text{IV}_{\text{Call}} (\text{Delta})$$ and $$\text{IV}_{\text{Put}} (\text{Delta})$$ the implied volatility of the call and the put with that delta and ATM IV the at-the-money volatility.
 
-For equities the risk reversal is usually negative: out-of-the-money puts are dearer than calls because investors pay for crash protection. A more negative risk reversal means more fear of a fall; the butterfly measures how much both tails cost relative to the centre. The 10-delta options lie further in the tails, so their risk reversal and butterfly show the price of crash and tail protection that the 25-delta options only partly reflect.
-
-The implied volatility of each option is solved from its mid price with the Black-Scholes formula, the continuously compounded risk free rate and dividend yield, as get_implied_volatility does, so the skew agrees with get_implied_volatility of the same chain. Where the price admits no solution (no quote, or a price outside the no-arbitrage bounds) the implied volatility Yahoo Finance quotes is used. The delta of each option is its Black-Scholes spot delta, $$e^{- \text{qT}} N (d_{1})$$ for a call and $$- e^{- \text{qT}}$$ N(-d1) for a put, from that implied volatility, and the volatility at exactly the delta is interpolated linearly in delta between the quoted strikes around it (not from a fitted smile). The at-the-money volatility is that of calls and puts interpolated at the stock price and averaged.
+For equities the risk reversal is usually negative: out-of-the-money puts are dearer than calls. A more negative risk reversal means more fear of a fall; the butterfly measures how much both tails cost relative to the centre. The 10-delta options lie further in the tails, so their risk reversal and butterfly show the price of crash and tail protection that the 25-delta options only partly reflect.
 
 **Also known as:** risk reversal, volatility smile, skew, butterfly spread volatility, 25-delta skew, 10-delta skew, smile strangle.
 
@@ -2953,6 +3030,15 @@ of the last historical date (both continuously compounded), so leave end_date at
 today: a warning is logged when the history ends more than 5 days before today.
 - A delta that the quoted strikes of an expiry do not reach (often 10 delta on the
 nearest expiries, which list few far out-of-the-money strikes) is NaN.
+- Risk Reversal(Delta) and Butterfly(Delta) are the Delta-Delta Risk Reversal and Butterfly columns.
+- The implied volatility of each option is solved from its mid price with the Black-Scholes formula, the
+continuously compounded risk free rate and dividend yield, as get_implied_volatility does, so the skew
+agrees with get_implied_volatility of the same chain. Where the price admits no solution (no quote, or a
+price outside the no-arbitrage bounds) the implied volatility Yahoo Finance quotes is used. The delta of
+each option is its Black-Scholes spot delta, $$e^{- \text{qT}} N (d_{1})$$ for a call and $$- e^{- \text{qT}}$$ N(-d1) for a put, from
+that implied volatility, and the volatility at exactly the delta is interpolated linearly in delta between
+the quoted strikes around it (not from a fitted smile). The at-the-money volatility is that of calls and
+puts interpolated at the stock price and averaged.
 
 **As an example:**
 
@@ -2981,7 +3067,11 @@ Which returns:
 ---
 
 ## get_implied_move
-Calculate the move the options market expects up to every expiry: the size of the move, in either direction, that the price of the at-the-money straddle (buying the call and the put at the strike closest to the current price) prices in. The formula is as follows:
+Calculate the move the options market expects up to every expiry: the size of the move, in either direction, that the price of the at-the-money straddle (buying the call and the put at the strike closest to the current price) prices in.
+
+The implied move is the size of the price move, in either direction, that the options market expects up to an expiry. It is read from the at-the-money straddle, buying the call and the put at the strike closest to the current price. The straddle pays the absolute move, so its price is the market's expected size of the move, regardless of direction.
+
+The formula for the implied move is as follows:
 
 $$
 \text{Implied Move} = \frac{\text{Call Price} + \text{Put Price}}{\text{Stock Price}}
@@ -2999,9 +3089,9 @@ $$
 \text{Bid Ask Spread} = \frac{\text{Call Ask} - \text{Call Bid} + \text{Put Ask} - \text{Put Bid}}{\text{Straddle Price}}
 $$
 
-The Upper and Lower Range are the Expected Range and the Bid Ask Spread is the Bid-Ask Spread column.
+Where the Straddle Price is the Call Price plus the Put Price. The Upper and Lower Range give the range the market expects the price to end in, and the Bid Ask Spread shows how firmly the straddle is quoted.
 
-The straddle pays the absolute move, so its price is the market's expected size of the move, regardless of direction. Around earnings the first expiry after the next earnings date is used, which gives the move the market prices for the earnings announcement (an expiry on the announcement day itself settles at that day's close, before the usual after-the-close announcement).
+Around earnings the first expiry after the next earnings date gives the move the market prices for the earnings announcement (an expiry on the announcement day itself settles at that day's close, before an announcement made after the close).
 
 **Also known as:** expected move, straddle move, earnings move, implied earnings move.
 
@@ -3052,6 +3142,7 @@ the chain quotes none, the traded Close of the last historical date is used. The
 risk free rate and dividend yield come from the historical data as well, so
 leave end_date at today: a warning is logged when the history ends more than 5
 days before today.
+- The Upper and Lower Range are the Expected Range and the Bid Ask Spread is the Bid-Ask Spread column.
 
 **As an example:**
 
@@ -3075,7 +3166,9 @@ Which returns:
 ## get_model_free_implied_volatility
 Calculate the model-free implied volatility with the Cboe VIX methodology, for any ticker with listed options: the volatility the options market expects over the coming days, without a pricing model.
 
-Rather than inverting a pricing model, it reads the expected variance directly from the prices of out-of-the-money options across all strikes, weighted by $$1 / K^{2}$$, for the two expiries around the target maturity, and interpolates their variances to a constant maturity. The formula is as follows:
+Model-free implied volatility is the volatility the options market expects over a coming period, read from option prices without a pricing model. Rather than inverting a model such as Black-Scholes for one option, it reads the expected variance directly from the prices of out-of-the-money options across all strikes, weighted by $$1 / K^{2}$$, for the two expiries around the target maturity, and interpolates their variances to a constant maturity. This is the methodology of the Cboe Volatility Index (VIX).
+
+The formula for the model-free implied volatility is as follows:
 
 $$
 \sigma^{2} = \frac{2}{T} \cdot \sum_{i=1}^{n} \frac{\Delta K_{i}}{K_{i}^{2}} \cdot \exp\left(R \cdot T\right) \cdot Q(K_{i}) - \frac{1}{T} \cdot \left(\frac{F}{K_{0}} - 1\right)^{2}
@@ -3085,9 +3178,9 @@ $$
 \text{Volatility} = \sqrt{\text{Variance}(\texttt{days})}
 $$
 
-Where Variance(`days`) is the variance interpolated between the two expiries at `days`.
+Where T is the time to expiration in years, $$K_{i}$$ the strike of the i-th out-of-the-money option, Delta $$K_{i}$$ the interval between the strikes around it, $$Q (K_{i})$$ the midpoint of its bid and ask, R the continuously compounded risk free rate, F the forward price and $$K_{0}$$ the first strike at or below the forward price. The variance of the two expiries is interpolated at the target number of days.
 
-Applied to the S&P 500 index options ("^SPX") over 30 days it approximates the VIX, within about a tenth of a volatility point: the Cboe counts the time to expiry in minutes, uses Treasury rates for each expiry and the Friday expiries between 23 and 37 days away. For a single stock it gives the equivalent volatility index.
+Applied to the S&P 500 index options ("^SPX") over 30 days it approximates the VIX, which differs in that the Cboe counts the time to expiry in minutes, uses Treasury rates for each expiry and the Friday expiries between 23 and 37 days away. For a single stock it gives the equivalent volatility index.
 
 **Also known as:** VIX methodology, model-free volatility, variance swap volatility.
 
@@ -3127,6 +3220,8 @@ expiration date, in minutes over the 525,600 minutes of a year as in the Cboe me
 the variance of a term and its weight in the interpolation use that same time.
 - The risk free rate comes from the historical data, so leave end_date at today: a
 warning is logged when the history ends more than 5 days before today.
+- Variance(days) in the formula is the variance interpolated between the two expiries at the days
+argument.
 
 **As an example:**
 
@@ -3148,9 +3243,11 @@ Which returns:
 ---
 
 ## get_volatility_risk_premium
-Calculate the volatility risk premium: the model-free implied volatility over the coming `days` minus the volatility the stock actually realized over the same span in the past, and the same in variance units. Implied volatility usually exceeds realized volatility, because investors pay a premium for protection, which is the return option sellers earn. A premium that turns negative means the market prices less movement than it has just seen, often after a shock.
+Calculate the volatility risk premium: the model-free implied volatility over the coming days minus the volatility the stock actually realized over the same span in the past, and the same in variance units.
 
-The realized volatility is the standard deviation of the daily returns over the last `days` calendar days, annualized with the square root of 252. The formula is as follows:
+The volatility risk premium is the gap between the volatility the options market prices in and the volatility the stock actually delivers. Implied volatility usually exceeds realized volatility (Carr and Wu, 2009), a premium investors pay for protection and option sellers earn. A premium that turns negative means the market prices less movement than it has just seen.
+
+The formula for the volatility risk premium is as follows:
 
 $$
 \text{Realized Volatility} = \operatorname{std}\left(\text{Return}\right) \cdot \sqrt{252}
@@ -3164,7 +3261,9 @@ $$
 \text{Variance Risk Premium} = \text{Implied Volatility}^{2} - \text{Realized Volatility}^{2}
 $$
 
-Both compare the implied figure with the realized one of the past, which is known today, as Bollerslev, Tauchen and Zhou (2009) do. Carr and Wu (2009) measure the premium after the fact instead: the variance realized over the coming `days` minus the variance swap rate, which is negative on average.
+Where Implied Volatility is the model-free implied volatility and std(Return) the standard deviation of the daily returns over the same number of calendar days in the past.
+
+Both compare the implied figure with the realized one of the past, which is known today, as Bollerslev, Tauchen and Zhou (2009) do. Carr and Wu (2009) measure the premium after the fact instead: the variance realized over the coming days minus the variance swap rate, which is negative on average.
 
 **Also known as:** VRP, implied minus realized volatility, variance risk premium.
 
@@ -3198,6 +3297,8 @@ end_date at today so both describe the same moment: a warning is logged when the
 history ends more than 5 days before today.
 - A `days` beyond the longest usable expiry raises a ValueError, see
 get_model_free_implied_volatility.
+- The realized volatility is the standard deviation of the daily returns over the last days calendar days,
+annualized with the square root of 252.
 
 **As an example:**
 
@@ -3222,9 +3323,9 @@ Which returns:
 ## get_risk_neutral_moments
 Calculate the risk-neutral (option-implied) volatility, skewness and kurtosis of the log return up to every expiry: the shape of the return distribution that the option prices imply, with the method of Bakshi, Kapadia and Madan (2003).
 
-Any payoff can be built from a position in the underlying and a strip of out-of-the-money options (Carr and Madan, 2001), so the prices of the quadratic, cubic and quartic contracts on the log return follow from the option prices, and with them the moments the market prices in, without a pricing model. A negative skewness means the options price a larger chance of a fall than of a rise of the same size; a kurtosis above 3 means fatter tails than a normal distribution.
+The risk-neutral moments describe the shape of the return distribution that option prices imply. Any payoff can be built from a position in the underlying and a strip of out-of-the-money options (Carr and Madan, 2001), so the prices of the quadratic, cubic and quartic contracts on the log return follow from the option prices, and with them the volatility, skewness and kurtosis the market prices in, without a pricing model.
 
-The formula is as follows, with $$R = \ln (S_{T} / K_{0})$$, $$y_{i} = \ln (K_{i} / K_{0})$$ and the strikes $$K_{i}$$, prices $$Q (K_{i})$$ and intervals $$\Delta K_{i}$$ of the VIX methodology:
+The formula for the risk-neutral moments is as follows:
 
 $$
 V = \sum_{i=1}^{n} \frac{2 \cdot (1 - y_{i}) \cdot Q(K_{i}) \cdot \Delta K_{i}}{K_{i}^{2}}
@@ -3258,9 +3359,9 @@ $$
 \text{Expected Log Return} = \mu - \ln\left(\frac{F}{K_{0}}\right)
 $$
 
-The Expected Log Return is $$E [\ln (S_{T} / F)]$$.
+Where $$R = \ln (S_{T} / K_{0})$$ is the log return, $$y_{i} = \ln (K_{i} / K_{0})$$, $$K_{i}$$, $$Q (K_{i})$$ and Delta $$K_{i}$$ the strikes, prices and intervals of the VIX methodology, F the forward price, $$K_{0}$$ the first strike at or below it, r the continuously compounded risk free rate and T the time to expiration in years. V, W and X are the prices of the quadratic, cubic and quartic contracts and the Expected Log Return is $$E [\ln (S_{T} / F)]$$.
 
-The integrals of the paper are discretised as in the Cboe VIX methodology: the forward price F follows from put-call parity at the strike where call and put prices are closest, $$K_{0}$$ is the first strike at or below it, $$Q (K_{i})$$ is the put price below $$K_{0}$$, the call price above and their average at $$K_{0}$$, and $$\Delta K_{i}$$ is half the distance between the neighbouring strikes (the distance to the one neighbour at the ends). Puts and calls are added away from $$K_{0}$$ while they have a bid, up to two consecutive strikes without one. The paper expands around the spot price without dividends ($$F / S = e^{\text{rT}}$$); the expansion around $$K_{0}$$ keeps the replication exact and takes in dividends through the forward price, and leaves the skewness and kurtosis unchanged. r is the continuously compounded risk free rate.
+A negative skewness means the options price a larger chance of a fall than of a rise of the same size; a kurtosis above 3 means fatter tails than a normal distribution.
 
 **Also known as:** option-implied moments, implied skewness, implied kurtosis, BKM moments.
 
@@ -3307,6 +3408,14 @@ when bids are missing, an expiry has no strip and its moments are NaN.
 expiration date, in minutes over the 525,600 minutes of a year. The risk free rate
 comes from the historical data, so leave end_date at today: a warning is logged
 when the history ends more than 5 days before today.
+- The integrals of the paper are discretised as in the Cboe VIX methodology: the forward price F follows
+from put-call parity at the strike where call and put prices are closest, $$K_{0}$$ is the first strike at or
+below it, $$Q (K_{i})$$ is the put price below $$K_{0}$$, the call price above and their average at $$K_{0}$$, and Delta $$K_{i}$$
+is half the distance between the neighbouring strikes (the distance to the one neighbour at the ends).
+Puts and calls are added away from $$K_{0}$$ while they have a bid, up to two consecutive strikes without one.
+- The paper expands around the spot price without dividends ($$F / S = e^{\text{rT}}$$); the expansion around $$K_{0}$$
+keeps the replication exact and takes in dividends through the forward price, and leaves the skewness and
+kurtosis unchanged.
 
 **As an example:**
 
@@ -3334,9 +3443,11 @@ Which returns:
 ---
 
 ## get_skew_index
-Calculate a SKEW index with the Cboe SKEW Index methodology, for any ticker with listed options: the risk-neutral skewness S of the log return over the coming `days`, read from the prices of out-of-the-money options and expressed as 100 - 10 S. A SKEW of 100 means the options price a symmetric distribution; the higher the index, the more the options price a large fall (tail risk). The Cboe SKEW of the S&P 500 has mostly ranged between 110 and 150.
+Calculate a SKEW index with the Cboe SKEW Index methodology, for any ticker with listed options: the risk-neutral skewness S of the log return over the coming days, read from the prices of out-of-the-money options and expressed as 100 - 10 S.
 
-The formula is as follows, per expiry with $$R = \ln (S_{T} / F_{0})$$, $$y_{i} = \ln (K_{i} / F_{0})$$ and the strikes $$K_{i}$$, prices $$Q (K_{i})$$ and intervals $$\Delta K_{i}$$ of the VIX methodology:
+The SKEW index measures the tail risk the options market prices in: the risk-neutral skewness of the log return, read from the prices of out-of-the-money options and expressed on a scale on which 100 is a symmetric distribution. The higher the index, the more the options price a large fall.
+
+The formula for the skewness of each expiry is as follows:
 
 $$
 P_{1} = -\exp\left(r \cdot T\right) \cdot \sum_{i=1}^{n} \frac{Q(K_{i}) \cdot \Delta K_{i}}{K_{i}^{2}} + \epsilon_{1}
@@ -3366,7 +3477,9 @@ $$
 S = \frac{P_{3} - 3 \cdot P_{1} \cdot P_{2} + 2 \cdot P_{1}^{3}}{\left(P_{2} - P_{1}^{2}\right)^{3/2}}
 $$
 
-The formula over the near and next term around `days` is as follows:
+Where $$R = \ln (S_{T} / F_{0})$$ is the log return, $$y_{i} = \ln (K_{i} / F_{0})$$, $$K_{i}$$, $$Q (K_{i})$$ and Delta $$K_{i}$$ the strikes, prices and intervals of the VIX methodology, $$P_{1}$$, $$P_{2}$$ and $$P_{3}$$ the prices of R, $$R^{2}$$ and $$R^{3}$$, $$F_{0}$$ the forward price, $$K_{0}$$ the first strike at or below it, r the continuously compounded risk free rate and T the time to expiration in years. The epsilon terms correct for the expansion around the forward price $$F_{0}$$ while the puts and calls are split at $$K_{0}$$.
+
+The formula over the near and next term around the target number of days is as follows:
 
 $$
 w = \frac{T_{\text{next}} - T_{\text{days}}}{T_{\text{next}} - T_{\text{near}}}
@@ -3380,7 +3493,7 @@ $$
 \text{SKEW Index} = 100 - 10 \cdot \text{Skewness}
 $$
 
-$$P_{1}$$, $$P_{2}$$ and $$P_{3}$$ are the prices of R, $$R^{2}$$ and $$R^{3}$$, the $$\epsilon$$ terms correct for the expansion around the forward price $$F_{0}$$ while the puts and calls are split at $$K_{0}$$, the first strike at or below it, and r is the continuously compounded risk free rate. The terms, the forward price, $$K_{0}$$ and the strikes used are those of the VIX methodology (see get_model_free_implied_volatility), as the white paper prescribes. $$\epsilon_{2}$$ holds the full $$\ln (K_{0} / F_{0})^{2}$$ of the expansion of $$R^{2}$$ around $$K_{0}$$, where the white paper prints half of it (see market_metrics_model.get_cboe_skewness); for index options the difference is negligible. Unlike the variance of the VIX, the skewness is interpolated linearly in time. Applied to the S&P 500 index options ("^SPX") over 30 days it approximates the Cboe SKEW Index, which uses the Cboe's own quotes and Treasury bill rates per expiry.
+Where $$T_{\text{near}}$$ and $$T_{\text{next}}$$ are the times to the near and next expiry and $$T_{\text{days}}$$ the target time. Unlike the variance of the VIX, the skewness is interpolated linearly in time. Applied to the S&P 500 index options ("^SPX") over 30 days it approximates the Cboe SKEW Index, which uses the Cboe's own quotes and Treasury bill rates per expiry.
 
 **Also known as:** Cboe SKEW, tail risk index, black swan index, implied skewness index.
 
@@ -3423,6 +3536,10 @@ options that expire on a Friday, more than 23 and less than 37 days away, so for
 expiration date, in minutes over the 525,600 minutes of a year. The risk free rate
 comes from the historical data, so leave end_date at today: a warning is logged
 when the history ends more than 5 days before today.
+- The terms, the forward price, $$K_{0}$$ and the strikes used are those of the VIX methodology (see
+get_model_free_implied_volatility), as the white paper prescribes. $$\epsilon_{2}$$ holds the full
+$$\ln (K_{0} / F_{0})^{2}$$ of the expansion of $$R^{2}$$ around $$K_{0}$$, where the white paper prints half of it (see
+market_metrics_model.get_cboe_skewness); for index options the difference is negligible.
 
 **As an example:**
 
@@ -3448,7 +3565,9 @@ Which returns:
 ## get_variance_swap
 Calculate the fair strike of a variance swap up to every expiry from the option chain: the variance at which a swap on the stock's realized variance is worth nothing today, replicated with the discrete strike weights of Demeterfi, Derman, Kamal and Zou (1999), and with a strike the value of a swap, also of one traded in the past.
 
-A variance swap pays the variance the stock realizes up to maturity minus the strike; the fair strike is the price of a portfolio of out-of-the-money options that replicates the log contract, whose payoff grows with the realized variance whatever the path. The weight $$w (K_{i})$$ of each strike is the change in the slope of f at $$K_{i}$$, with f linear between the strikes, and the realized variance is taken over the m returns since `trade_date`. The formula is as follows:
+A variance swap pays the variance the stock realizes up to maturity minus the strike agreed at the start. Its fair strike is the variance at which the swap is worth nothing today: the price of a portfolio of out-of-the-money options that replicates the log contract, whose payoff grows with the realized variance whatever the path. Once traded, the swap's value follows from the variance realized so far and the fair variance of the time that remains.
+
+The formula for the variance swap is as follows:
 
 $$
 f(S) = \frac{2}{T} \cdot \left(\frac{S - S_{\text{star}}}{S_{\text{star}}} - \ln\left(\frac{S}{S_{\text{star}}}\right)\right)
@@ -3478,7 +3597,7 @@ $$
 \text{Value} = \exp\left(-r \cdot (T - t)\right) \cdot \left(\frac{t}{T} \cdot \text{Realized Variance} + \frac{T - t}{T} \cdot \text{Fair Variance} - \texttt{strike}^{2}\right)
 $$
 
-with the forward price F and the boundary strike $$S_{\text{star}} = K_{0}$$, the highest strike at or below it, from put-call parity as in the Cboe VIX methodology, the $$n_{p}$$ puts $$P (K_{p})$$ below $$S_{\text{star}}$$ and the $$n_{c}$$ calls $$C (K_{c})$$ above it, and r the continuously compounded risk free rate. The Cboe Variance column is the VIX methodology's variance of the same expiry (see get_model_free_implied_volatility): it discretises the same integral with the midpoint rule, so the two agree when the strikes are close together and the Fair Variance replicates the payoff at the quoted strikes exactly when they are not.
+Where the weight $$w (K_{i})$$ of each strike is the change in the slope of f at $$K_{i}$$, with f linear between the strikes, F the forward price and $$S_{\text{star}} = K_{0}$$ the boundary strike, the highest strike at or below it, both from put-call parity as in the Cboe VIX methodology, $$P (K_{p})$$ the $$n_{p}$$ puts below $$S_{\text{star}}$$ and $$C (K_{c})$$ the $$n_{c}$$ calls above it, r the continuously compounded risk free rate, T the time to expiration in years, t the time since the trade date, m the number of returns since the trade date and strike the swap's strike.
 
 **Also known as:** variance swap rate, variance strike, fair variance, DDKZ replication.
 
@@ -3532,6 +3651,10 @@ counts those returns against the returns still to come, the weekdays up to the
 expiry, and the value discounts over the time to expiration with the risk free rate
 of the historical data (continuously compounded). Leave end_date at today: a warning
 is logged when the history ends more than 5 days before today.
+- The Cboe Variance column is the VIX methodology's variance of the same expiry (see
+get_model_free_implied_volatility): it discretises the same integral with the midpoint rule, so the two
+agree when the strikes are close together and the Fair Variance replicates the payoff at the quoted
+strikes exactly when they are not.
 
 **As an example:**
 
@@ -3559,9 +3682,11 @@ Which returns:
 ---
 
 ## get_delta_hedging_backtest
-Calculate the realized profit and loss of selling a European option on each ticker and delta hedging it on the ticker's own prices until it expires `days` trading days later: how much the hedged seller gained or lost when the volatility the stock realized differed from the one the option was sold at (Hull, 2022, chapter 19).
+Calculate the realized profit and loss of selling a European option on each ticker and delta hedging it on the ticker's own prices until it expires a chosen number of trading days later: how much the hedged seller gained or lost when the volatility the stock realized differed from the one the option was sold at (Hull, 2022, chapter 19).
 
-The option is sold at its Black-Scholes value $$V_{0}$$ at the volatility $$\sigma$$ on the sale date, the hedge holds its delta $$\Delta_{i}$$ in shares, pays a proportional cost k on every trade, receives the dividends $$D_{i}$$ on the shares held and keeps the rest in cash at the risk free rate. The formula is as follows:
+Delta hedging is how an option seller removes the exposure to the direction of the stock: it holds the option's delta in shares and adjusts that holding as the price moves. What remains is a position on volatility, and its profit and loss shows what the volatility the option was sold at earned against the volatility the stock then realized.
+
+The formula for the hedged profit and loss is as follows:
 
 $$
 \text{Cash}_{0} = V_{0} - \Delta_{0} \cdot S_{0} - k \cdot \left\lvert \Delta_{0}\right\rvert \cdot S_{0}
@@ -3575,7 +3700,9 @@ $$
 \text{Profit and Loss} = \exp\left(-r \cdot T\right) \cdot (\text{Cash}_{T} + \Delta_{T} \cdot S_{T} - \text{Payoff}(S_{T}))
 $$
 
-The profit and loss shows what the volatility the option was sold at earned against the volatility the stock then realized: the seller gains about ½ $$\Gamma S^{2} (\sigma^{2} - \sigma_{\text{realized}}^{2})$$ per unit of time (Wilmott, 2006), so a positive result means the stock moved less than the option priced, less the costs of hedging (Leland, 1985).
+Where $$V_{0}$$ is the Black-Scholes value of the option at the volatility sigma on the sale date, $$\text{Delta}_{i}$$ the delta held in shares, $$S_{i}$$ the stock price, k the proportional cost paid on every trade, $$D_{i}$$ the dividends received on the shares held, $$\text{Cash}_{i}$$ the rest kept in cash at the continuously compounded risk free rate r, Delta t the time step, T the time to expiration and Payoff(S_T) what the option pays at expiration.
+
+The seller gains about ½ $$\Gamma S^{2} (\sigma^{2} - \sigma_{\text{realized}}^{2})$$ per unit of time (Wilmott, 2006), so a positive result means the stock moved less than the option priced, less the costs of hedging (Leland, 1985).
 
 **Also known as:** delta hedging P&L, hedged option P&L, gamma scalping backtest, realized hedging error.
 
@@ -3664,7 +3791,9 @@ Which returns:
 ## get_delta_hedging_simulation
 Calculate the distribution of the hedging error of selling a European option and delta hedging it: how much the hedged seller can gain or lose across simulated Geometric Brownian Motion paths of the stock from its price on the start date.
 
-Each path is hedged as in get_delta_hedging_backtest: the option is sold at its Black-Scholes value at the implied volatility, the hedge holds its delta, rebalanced every `rebalancing_days` trading days at a proportional cost, while the stock moves with the volatility, with $$\Delta t = 1 / 252$$ and Z a standard normal draw. The formula is as follows:
+A delta hedge that is rebalanced only at discrete times does not remove all risk: between the rebalances the hedge drifts away from the option, which leaves a hedging error. Simulating many paths of the stock shows the distribution of that error. Each path is hedged as in the delta hedging backtest: the option is sold at its Black-Scholes value at the implied volatility and the hedge holds its delta, rebalanced at a fixed number of trading days at a proportional cost, while the stock moves with its own volatility.
+
+The formula for the simulation is as follows:
 
 $$
 S_{t+\Delta t} = S_{t} \cdot \exp\left(\left(r - q - \frac{\sigma^{2}}{2}\right) \cdot \Delta t + \sigma \cdot \sqrt{\Delta t} \cdot Z\right)
@@ -3678,11 +3807,9 @@ $$
 \text{Approximate Standard Deviation} = \frac{\sqrt{\frac{\pi}{4}} \cdot \text{Vega} \cdot \sigma}{\sqrt{N}}
 $$
 
-The profit and loss is that of each path.
+Where S(t) is the stock price, r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the volatility, Delta $$t = 1 / 252$$ the time step, Z a standard normal draw, Cash_T and Delta_T the cash and shares of the hedge at expiration, Payoff(S_T) what the option pays, Vega the option's vega and N the number of rebalances. The profit and loss is that of each path.
 
-Hedging at discrete times leaves an error whose mean is near zero and whose standard deviation falls with the square root of the number of rebalances N, as Boyle and Emanuel (1980) and Derman and Kamal (1999) derive for an at-the-money option; the last column gives their approximation. An implied volatility above the volatility gives the seller a profit on average, transaction costs a loss that grows as the hedge is rebalanced more often (Leland, 1985).
-
-FinancePy's simulate_hedge_paths reports the profit and loss at expiration rather than discounted and closes the hedge in cash at expiration.
+Hedging at discrete times leaves an error whose mean is near zero and whose standard deviation falls with the square root of the number of rebalances N, as Boyle and Emanuel (1980) and Derman and Kamal (1999) derive for an at-the-money option; the Approximate Standard Deviation is their approximation. An implied volatility above the volatility gives the seller a profit on average, transaction costs a loss that grows as the hedge is rebalanced more often (Leland, 1985).
 
 **Also known as:** hedging error distribution, discrete hedging simulation, delta hedging Monte Carlo.
 
@@ -3745,6 +3872,9 @@ error, since the hedge removes the exposure to the direction of the stock.
 compounded, paid on the shares held; the risk free rate is continuously compounded.
 - The approximate standard deviation holds near the money without costs; the
 simulated one also covers other strikes and costs.
+- FinancePy's simulate_hedge_paths reports the profit and loss at expiration rather than discounted and
+closes the hedge in cash at expiration.
+- Related measures: get_delta_hedging_backtest.
 
 **As an example:**
 
@@ -3775,11 +3905,13 @@ Which returns:
 ## get_exchange_option
 Calculate the price of an option to exchange a second asset (the benchmark by default) for each ticker, an outperformance option: what the right to receive the ticker for the second asset at expiration is worth, with the formula of Margrabe (1978).
 
-The option receives one share of the ticker and delivers the number of units of the second asset that are worth the exchange ratio times the ticker's price today, so at an exchange ratio of 1 it pays at expiration what the ticker gained over the second asset since today, if anything, per share of the ticker.
+An exchange option is the right to swap one asset for another at expiration, and on two stocks it is the right to the outperformance of one over the other. Margrabe (1978) priced it in closed form: measured in units of the second asset the payoff is a call on the ratio of the two prices, so the risk-free rate drops out and the volatility is that of the ratio.
 
-Measured in units of the second asset the payoff is a call on the ratio of the two prices, so the risk-free rate drops out and the volatility is that of the ratio. An American option may be exercised at any time, which is an American call on the ticker with the second asset as strike, a risk-free rate of q2 and a dividend yield of q1 (Bjerksund and Stensland, 1993), priced with the QD+ exercise boundary and its integral (Li, 2010; Andersen, Lake and Offengenden, 2016), within about 0.1% of a 999-step Leisen-Reimer tree. Without a dividend yield on the ticker early exercise is never optimal and the American option is worth the European one.
+The option receives one share of the ticker and delivers the number of units of the second asset that are worth the exchange ratio times the ticker's price today. At an exchange ratio of 1 it therefore pays at expiration what the ticker gained over the second asset since today, if anything, per share of the ticker.
 
-The formula is as follows:
+An American exchange option may be exercised at any time. It is an American call on the ticker with the second asset as strike, a risk-free rate of q2 and a dividend yield of q1 (Bjerksund and Stensland, 1993), priced with the QD+ exercise boundary and its integral (Li, 2010; Andersen, Lake and Offengenden, 2016), within about 0.1% of a 999-step Leisen-Reimer tree. Without a dividend yield on the ticker early exercise is never optimal and the American option is worth the European one.
+
+The formula for the exchange option is as follows:
 
 $$
 S_{2} = \text{Exchange Ratio} \cdot S_{1}
@@ -3801,18 +3933,19 @@ $$
 d_{2} = d_{1} - \sigma \cdot \sqrt{T}
 $$
 
-$$S_{2}$$ is the value today of the units of the second asset delivered.
+Where $$S_{1}$$ is the ticker's price, $$S_{2}$$ the value today of the units of the second asset delivered, $$\sigma_{1}$$ and sigma_2 the annualized volatilities of the two assets, rho the correlation of their returns, $$q_{1}$$ and $$q_{2}$$ the continuously compounded dividend yields, T the time to expiration in years and N the cumulative standard normal distribution.
 
-Where S1 is the ticker's price (the traded close on the pricing date), S2 the second asset's price, $$\sigma_{1}$$ and $$\sigma_{2}$$ the annualized volatilities (the standard deviation of the daily returns over the trailing 252 trading days of each times √252), $$\rho$$ the correlation of the daily returns of the two over the trailing 252 days on which both traded, q1 and q2 the dividend yields (ln(1 + dividend yield), continuously compounded), T the time to expiration in years (days / 365) and N the cumulative standard normal distribution.
-
-Options on other two-asset payoffs, and the exchange option on prices and correlations of your own, are priced by the model functions in financetoolkit.options.multiasset.multi_asset_model.
-
-See: Margrabe, W. (1978), "The Value of an Option to Exchange One Asset for Another", Journal of Finance, 33(1), 177-186; Bjerksund, P. & Stensland, G. (1993), "American Exchange Options and a Put-Call Transformation: A Note", Journal of Business Finance & Accounting, 20(5), 761-764; Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., chapter 5. The American value is checked against a Leisen-Reimer tree of 999 steps on the call it equals (QuantLib's AnalyticAmericanMargrabeEngine takes the Bjerksund-Stensland (1993) approximation, a lower bound about 1% below it).
+The less the two assets move together, the more volatile their ratio and the more the option is worth.
 
 **Also known as:** Margrabe option, exchange option, outperformance option, swap option.
 
 **References:**
 
+- paper | Margrabe, W. (1978). "The Value of an Option to Exchange One Asset for Another." Journal of Finance, 33(1), 177-186.
+- paper | Bjerksund, P. and Stensland, G. (1993). "American Exchange Options and a Put-Call Transformation: A Note." Journal of Business Finance & Accounting, 20(5), 761-764.
+- paper | Li, M. (2010). "Analytical Approximations for the Critical Stock Prices of American Options: A Performance Comparison." Review of Derivatives Research, 13(1), 75-99.
+- paper | Andersen, L., Lake, M. and Offengenden, D. (2016). "High-Performance American Option Pricing." Journal of Computational Finance, 20(1), 39-87.
+- paper | Haug, E. G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, chapter 5.
 - library | Referenced against QuantLib's [AnalyticEuropeanMargrabeEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_european_margrabe_engine.html){:target="_blank"}
 - library | Shares similar logic as QuantLib's [AnalyticAmericanMargrabeEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_american_margrabe_engine.html){:target="_blank"}
 
@@ -3850,6 +3983,19 @@ expiration dates as the columns.
 InvalidArgumentError: If exchange_ratio is not positive.
 ValueError: If the second asset is not in the historical data.
 
+**Notes:**
+
+- $$S_{1}$$ is the ticker's traded close on the pricing date, $$\sigma_{1}$$ and sigma_2 the standard deviations of the
+daily returns over the trailing 252 trading days times sqrt(252), rho the correlation of the daily returns
+over the trailing 252 days on which both traded, $$q_{1}$$ and $$q_{2}$$ the dividend yields as ln(1 + dividend yield)
+and T the days to expiration divided by 365.
+- The American value is checked against a Leisen-Reimer tree of 999 steps on the call it equals
+(QuantLib's AnalyticAmericanMargrabeEngine takes the Bjerksund-Stensland (1993) approximation, a lower
+bound about 1% below it).
+- Options on other two-asset payoffs, and the exchange option on prices and correlations of your own, are
+priced by the model functions in financetoolkit.options.multiasset.multi_asset_model.
+- Related measures: get_spread_option.
+
 **As an example:**
 
 ```python
@@ -3877,11 +4023,11 @@ Which returns:
 ---
 
 ## get_spread_option
-Calculate the price of a European spread option of each ticker over a second asset (the benchmark by default): what an option on how much the ticker gains over the second asset is worth, with the closed-form approximation of Bjerksund and Stensland (2011) or of Kirk (1995).
+Calculate the price of a European spread option of each ticker over a second asset (the benchmark by default): what an option on how much the ticker gains over the second asset is worth, with the closed-form approximation of Bjerksund and Stensland (2014) or of Kirk (1995).
 
-A spread option pays the difference between two prices less a strike: a call pays max(S1 - S2 - K, 0) at expiration and a put max(K - S1 + S2, 0). Spread options trade on the crack spread between crude oil and its products, the spark spread between power and gas and the calendar spread between futures of two maturities, and on two stocks they price the right to the outperformance of one over the other. The difference of two lognormal prices is not lognormal and can be negative, so a spread option has no exact closed-form price, except at a strike of zero, where it is the option to exchange one asset for the other that Margrabe priced exactly (get_exchange_option). The approximations work on the forward prices of the two assets and are exact at that strike of zero.
+A spread option pays the difference between two prices less a strike: a call pays max(S1 - S2 - K, 0) at expiration and a put max(K - S1 + S2, 0). Spread options trade on the crack spread between crude oil and its products, the spark spread between power and gas and the calendar spread between futures of two maturities, and on two stocks they price the right to the outperformance of one over the other. The difference of two lognormal prices is not lognormal and can be negative, so a spread option has no exact closed-form price, except at a strike of zero, where it is the option to exchange one asset for the other that Margrabe priced exactly.
 
-The Kirk Approximation (Kirk, 1995) treats the second asset's forward price plus the strike as the price of one lognormal asset, which turns the spread option into an option to exchange that asset for the first and prices it with Margrabe's formula. It is the simplest closed form for a spread option.
+The Kirk Approximation (Kirk, 1995) treats the second asset's forward price plus the strike as the price of one lognormal asset, which turns the spread option into an option to exchange that asset for the first and prices it with Margrabe's formula.
 
 The formula for the Kirk Approximation starts from the forward prices $$F_{1}$$ and $$F_{2}$$ of the two assets, with $$S_{1}$$ and $$S_{2}$$ their prices today, r the continuously compounded risk free rate, $$q_{1}$$ and $$q_{2}$$ their continuously compounded dividend yields and T the time to expiration in years:
 
@@ -4039,6 +4185,7 @@ the daily returns over the trailing 252 days on which both traded and T the days
 revised in 2011.
 - Spread options on prices, strikes and correlations of your own (such as a crack or a calendar spread of
 futures) are priced by the model function financetoolkit.options.multiasset.multi_asset_model.get_spread_option.
+- Related measures: get_exchange_option.
 
 **As an example:**
 
@@ -4082,9 +4229,7 @@ Which returns:
 ## get_black_scholes_model
 Calculate the Black Scholes Model: what European calls and puts on each ticker are worth today, for a range of strike prices and times to expiration, when the stock follows a lognormal process with a constant volatility.
 
-The Black Scholes Model is a mathematical model used to estimate the price of European-style options. It is widely used by traders and investors to determine the theoretical value of an option, and to assess the potential risks and rewards of a position.
-
-Within Risk Management, defining the theoretical value of an option is important to assess the potential risk and rewards of an option position. A position that could be used to hedge a portfolio, for example, is a long put option. The theoretical value of this option can be used to determine the potential risk and rewards of this position.
+The Black Scholes Model gives the value of a European option, one that can only be exercised at expiration, when the price of the underlying stock follows a lognormal process with a constant volatility. It gives the theoretical value of an option and, with that, the potential risks and rewards of a position. A long put held to hedge a portfolio, for example, can be valued with it to see what the protection is worth.
 
 The Black Scholes Model is based on several assumptions, including the following:
 
@@ -4093,9 +4238,7 @@ The Black Scholes Model is based on several assumptions, including the following
 - The risk-free rate and volatility of the underlying stock are known and constant.
 - The returns on the underlying stock are normally distributed.
 
-By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most recent date are used; changing the start date prices the option as of that date instead. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date relative to its close, so an earlier start date only uses what was known on that date. The exception is a date in the first year of the price history: without a full year before it, the volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first date that has one or, when no date has a full year before it, that of the latest calendar year in the data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the pricing date to avoid this.
-
-The formula is as follows:
+The formula for the Black Scholes Model is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -4113,13 +4256,15 @@ $$
 \text{Put Option Price} = K \cdot \exp\left(-r \cdot t\right) \cdot N(-d_{2}) - S \cdot \exp\left(-q \cdot t\right) \cdot N(-d_{1})
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration and N is the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the annualized volatility, t is the time to expiration in years and N is the cumulative standard normal distribution.
 
-The model price is only as good as its volatility input, and here that input is realised (historical) volatility, while traded options are priced off implied volatility, which usually differs from it and varies by strike and expiry. Practitioners therefore use the Black Scholes value as a benchmark and compare it with market prices from `get_option_chains`, or back the market's volatility out with `get_implied_volatility`. Deep out-of-the-money options are most sensitive to that choice, since the model's flat volatility ignores the skew.
+The model price is only as good as its volatility input, and here that input is realised (historical) volatility, while traded options are priced off implied volatility, which can differ from it and varies by strike and expiry. The Black Scholes value is therefore a benchmark to compare with the market prices of the option chains, from which the market's volatility can be backed out as the implied volatility. Deep out-of-the-money options are most sensitive to that choice, since the model's flat volatility ignores the skew.
 
-Dividends are paid in cash on their ex-dividend dates, which the dividend yield q spreads evenly over the year. For short options that difference matters: an option that expires just after an ex-date loses the whole dividend, one that expires just before it none of it. With the escrowed or the Haug-Haug-Lewis dividend model the dividend yield is replaced by the projected cash dividends: the latest dividend per share before the pricing date, repeated at the median interval between its last ex-dates (see options_model.get_projected_dividends), so a past pricing date only uses what was known on that date.
+Dividends are paid in cash on their ex-dividend dates, which the dividend yield q spreads evenly over the year. For short options that difference matters: an option that expires just after an ex-date loses the whole dividend, one that expires just before it none of it. The escrowed and the Haug-Haug-Lewis dividend models therefore replace the dividend yield with the projected cash dividends.
 
-The escrowed model (Hull, 2022, chapter 17) applies the Black-Scholes formula with $$q = 0$$ to the stock price net of the present value of the dividends up to expiration. The formula for the escrowed model is as follows:
+The escrowed model (Hull, 2022, chapter 17) applies the Black-Scholes formula with $$q = 0$$ to the stock price net of the present value of the dividends up to expiration.
+
+The formula for the escrowed model is as follows:
 
 $$
 S_{\text{star}} = S - \sum_{i=1}^{m} D_{i} \cdot \exp\left(-r \cdot t_{i}\right)
@@ -4133,18 +4278,28 @@ $$
 \text{Escrowed Put} = K \cdot \exp\left(-r \cdot t\right) \cdot N(-d_{2}) - S_{\text{star}} \cdot N(-d_{1})
 $$
 
-With $$d_{1}$$ and $$d_{2}$$ those of the Black-Scholes formula on $$S_{\text{star}}$$ with $$q = 0$$. In the Haug-Haug-Lewis model (Haug, Haug and Lewis, 2003) the stock price drops by $$D_{i}$$ at $$t_{i}$$ and the option value is integrated over the lognormal stock price at each ex-date, from the Black-Scholes value after the last dividend backwards. The formula for the Haug-Haug-Lewis model is as follows:
+Where $$d_{1}$$ and $$d_{2}$$ are those of the Black-Scholes formula on $$S_{\text{star}}$$ with $$q = 0$$, $$D_{i}$$ is the cash dividend with ex-date $$t_{i}$$ years after the pricing date and m is the number of dividends up to expiration.
+
+In the Haug-Haug-Lewis model (Haug, Haug and Lewis, 2003) the stock price drops by $$D_{i}$$ at $$t_{i}$$ and the option value is integrated over the lognormal stock price at each ex-date, from the Black-Scholes value after the last dividend backwards.
+
+The formula for the Haug-Haug-Lewis model is as follows:
 
 $$
 V_{i}(x) = \exp\left(-r \cdot (t_{i+1} - t_{i})\right) \cdot \mathbb{E}\left[V_{i+1}(S(t_{i+1}) - D_{i+1})\right]
 $$
 
-Where $$D_{i}$$ is the cash dividend with ex-date $$t_{i}$$ years after the pricing date, m is the number of dividends up to expiration and E is the expectation over the lognormal stock price $$S (t_{i + 1})$$ given $$S (t_{i}) = x$$. The escrowed model is the market convention; it applies the volatility to $$S_{\text{star}}$$ instead of S, which the Haug-Haug-Lewis method does not, so the latter gives slightly higher prices when the dividends are large.
+Where $$D_{i}$$ is the cash dividend with ex-date $$t_{i}$$ years after the pricing date, r is the continuously compounded risk free rate and E is the expectation over the lognormal stock price $$S (t_{i + 1})$$ given $$S (t_{i}) = x$$.
+
+The escrowed model applies the volatility to $$S_{\text{star}}$$ instead of S, which the Haug-Haug-Lewis method does not, so the latter gives slightly higher prices when the dividends are large.
 
 **Also known as:** BSM, Black-Scholes-Merton, option pricing model, escrowed dividend model, discrete dividends.
 
 **References:**
 
+- paper | Black, F. and Scholes, M. (1973). "The Pricing of Options and Corporate Liabilities." Journal of Political Economy, 81(3), 637-654.
+- paper | Merton, R.C. (1973). "Theory of Rational Option Pricing." The Bell Journal of Economics and Management Science, 4(1), 141-183.
+- paper | Hull, J.C. (2022). "Options, Futures, and Other Derivatives." Pearson, 11th edition, chapter 17.
+- paper | Haug, E.G., Haug, J. and Lewis, A. (2003). "Back to Basics: A New Approach to the Discrete Dividend Problem." Wilmott Magazine, September, 37-47.
 - library | Referenced against QuantLib's [AnalyticDividendEuropeanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_dividend_european_engine.html){:target="_blank"} (escrowed)
 - library | Referenced against QuantLib's [CashDividendEuropeanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_cash_dividend_european_engine.html){:target="_blank"} (Haug-Haug-Lewis)
 
@@ -4189,6 +4344,23 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: Black Scholes values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most
+recent date are used; changing the start date prices the option as of that date instead. The volatility is
+the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365
+for a ticker that trades every day) and the dividend yield the dividends of the 365 days up to that date
+relative to its close, so an earlier start date only uses what was known on that date.
+- The exception is a date in the first year of the price history: without a full year before it, the
+volatility is taken over the returns there are (from 21 on) and the dividend yield is that of the first
+date that has one or, when no date has a full year before it, that of the latest calendar year in the
+data. A warning then names the inputs used; set the Toolkit's start_date a year or more before the
+pricing date to avoid this.
+- With the escrowed or the Haug-Haug-Lewis dividend model the projected cash dividends are the latest
+dividend per share before the pricing date, repeated at the median interval between its last ex-dates (see
+options_model.get_projected_dividends), so a past pricing date only uses what was known on that date.
+- Related measures: get_option_chains, get_implied_volatility.
+
 **As an example:**
 
 ```python
@@ -4229,7 +4401,9 @@ Which returns:
 ## get_binomial_model
 Calculate the Binomial Option Pricing Model: what European and American calls and puts on each ticker are worth at every node of a binomial tree of stock prices, from the payoffs at expiration back to today.
 
-A binomial tree divides the time to expiration into n steps of equal length and lets the stock price move up by a factor u or down by a factor d in every step, so that after n steps it can end at n + 1 prices. Under the risk-neutral probability p of an up move, the stock earns the risk free rate less its dividend yield on average, and an option is valued backwards from its payoffs at expiration: at every node it is worth the discounted expected value of the two nodes that follow, and an American option at least what exercising it there pays. As the number of steps grows, the prices at expiration approach the lognormal distribution of the Black-Scholes model and the price of a European option converges to its Black-Scholes price. The tree is the standard way to value early exercise, as an American option has no closed-form price. Trees differ in how they choose u, d and p, which sets how fast and how smoothly the price converges as the number of steps grows.
+A binomial tree divides the time to expiration into n steps of equal length and lets the stock price move up by a factor u or down by a factor d in every step, so that after n steps it can end at n + 1 prices. Under the risk-neutral probability p of an up move, the stock earns the risk free rate less its dividend yield on average, and an option is valued backwards from its payoffs at expiration: at every node it is worth the discounted expected value of the two nodes that follow, and an American option at least what exercising it there pays.
+
+As the number of steps grows, the prices at expiration approach the lognormal distribution of the Black-Scholes model and the price of a European option converges to its Black-Scholes price. The tree values early exercise, for which an American option has no closed-form price. Trees differ in how they choose u, d and p, which sets how fast and how smoothly the price converges as the number of steps grows.
 
 Every tree prices the option in the same way. After j up moves and n - j down moves, the stock price S today has become $$S_{j}$$, where a call with strike price K pays its value above the strike and a put its value below:
 
@@ -4245,7 +4419,7 @@ $$
 \text{Put Payoff} = \max\left(K - S_{j}, 0\right)
 $$
 
-Every node before expiration is worth the discounted expected value of the node after an up move, $$V_{u}$$, and after a down move, $$V_{d}$$, with r the continuously compounded risk free rate, Delta t the length of a step and V_European the value of holding the option; an American option is worth the larger of that value and its exercise value at the node, with $$S_{i}$$ the stock price at the node:
+Every node before expiration is worth the discounted expected value of the node after an up move, $$V_{u}$$, and after a down move, $$V_{d}$$, with r the continuously compounded risk free rate, Delta t the length of a step and $$V_{\text{European}}$$ the value of holding the option; an American option is worth the larger of that value and its exercise value at the node, with $$S_{i}$$ the stock price at the node:
 
 $$
 V_{\text{European}} = \exp\left(-r \cdot \Delta t\right) \cdot (p \cdot V_{u} + (1 - p) \cdot V_{d})
@@ -4411,7 +4585,7 @@ $$
 
 The tree is built for one strike, so every strike has its own tree, and it needs an odd number of steps. As the price no longer oscillates, a tree of few steps already gives a close European price, and the price of one number of steps can be compared with that of the next.
 
-The Exact Inversion Tree is the Leisen-Reimer Tree with the Peizer-Pratt inversion replaced by the exact inverse of the binomial distribution: the probability for which a tree of n steps ends above its middle with exactly the normal probability. Joshi (2010) studied this tree and gave a fourth-order expansion of the inverse. It prices a European option at its Black-Scholes value at every odd number of steps and converges fastest of the trees for American options.
+The Exact Inversion Tree is the Leisen-Reimer Tree with the Peizer-Pratt inversion replaced by the exact inverse of the binomial distribution: the probability for which a tree of n steps ends above its middle with exactly the normal probability. Joshi (2010) studied this tree and gave a fourth-order expansion of the inverse. It prices a European option at its Black-Scholes value at every odd number of steps.
 
 The formula for the Exact Inversion Tree starts from the terms $$d_{1}$$ and $$d_{2}$$ of the Black-Scholes model, with S the stock price, K the strike price, r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years:
 
@@ -4517,8 +4691,7 @@ time steps as the columns.
 **Notes:**
 
 - The index holds the tickers, the strike prices and the movements, the up (U) and down (D) moves that lead to
-a node, and the columns the dates of the time steps, so each strike shows the tree as a table, as in
-[https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method](https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method){:target="_blank"}.
+a node, and the columns the dates of the time steps, so each strike shows the tree as a table.
 - By default the stock price (the traded close), risk free rate, dividend yield and volatility of the most
 recent date are used; a start date prices the option as of that date instead. The volatility is the
 annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a
@@ -4571,11 +4744,9 @@ Which returns:
 ## get_stock_price_simulation
 Simulate the Stock Price based on the Binomial Model: the prices each ticker can reach after every combination of up and down movements up to expiration.
 
-The binomial model is a mathematical model used to estimate the price of European and American style options. It creates a binomial tree of price paths for the underlying asset based on the stock price, its volatility and the time to expiration: each step multiplies the price by $$u = e^{\sigma \cdot \sqrt{\Delta t}}$$ or by $$d = 1 / u$$. The stock price is then simulated based on these up and down movements.
+A binomial tree describes the prices a stock can reach by the time an option expires. The time to expiration is split into steps, and in every step the price moves up by a factor u or down by a factor d, sized to the volatility of the stock, so after n steps it can end at n + 1 prices. The tree is the basis of the binomial model, which values European and American style options backwards from the prices at expiration.
 
-By default the most recent stock price is used, you can alter this by changing the start date. The volatility is the annualized standard deviation of the daily returns over the year before that date (252 returns, or 365 for a ticker that trades every day), so an earlier start date only uses what was known on that date.
-
-The formula is as follows:
+The formula for the binomial stock price tree is as follows:
 
 $$
 u = \exp\left(\sigma \cdot \sqrt{\Delta t}\right)
@@ -4589,11 +4760,9 @@ $$
 \text{Stock Price}_{j} = S \cdot u^{j} \cdot d^{n - j}
 $$
 
-Where S is the stock price, $$\sigma$$ is the volatility, $$\Delta t$$ is the length of a time step (the time to expiration divided by the number of time steps), u and d are the up and down movements, j is the number of up movements and n is the number of time steps. The risk free rate and the dividend yield do not affect the tree.
+Where S is the stock price, sigma is the annualized volatility, Delta t is the length of a time step (the time to expiration in years divided by the number of time steps), u and d are the up and down movements, j is the number of up movements and n is the number of time steps. The risk free rate and the dividend yield do not affect the tree.
 
-The resulting output is a DataFrame containing the tickers and movements as the index and the time to expiration as the columns. The movements index contains the number of up movements and the number of down movements. The output is the binomial tree displayed in a table. E.g. when using 10 time steps, the table from each company will contain the actual binomial tree's stock prices as also depicted in the image found here: [https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method](https://en.wikipedia.org/wiki/Binomial_options_pricing_model#Method){:target="_blank"}
-
-**Hint:** consider plotting the resulting DataFrame for each company to visualize the binomial tree. For example for below's example use `stock_price_simulation.loc['AMD'].T.plot(legend=False)`
+Every column of the table is a time step and every row a combination of up and down movements, so the table is the binomial tree itself. Plotted per ticker it shows the fan of prices the stock can reach, which widens with the volatility and the time to expiration.
 
 **Also known as:** binomial tree, stock price tree, stock price path, lattice.
 
@@ -4635,6 +4804,17 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: Simulated Stock Price values containing the tickers and movements as the index and the
 time steps as the columns.
 
+**Notes:**
+
+- By default the most recent stock price is used; changing the start date uses the price on that date. The
+volatility is the annualized standard deviation of the daily returns over the year before that date (252
+returns, or 365 for a ticker that trades every day), so an earlier start date only uses what was known on
+that date.
+- The movements index contains the number of up movements and the number of down movements. With 10 time
+steps the table of each company holds the stock prices of a binomial tree of 10 steps.
+- Plotting the result per company visualizes the binomial tree, for the example below with
+stock_price_simulation.loc['AMD'].T.plot(legend=False).
+
 **As an example:**
 
 ```python
@@ -4670,17 +4850,17 @@ Which returns:
 ## get_put_call_parity
 Calculate the Put-Call Parity gap, the amount by which Black-Scholes call and put prices deviate from the no-arbitrage relationship between them.
 
-Put-Call Parity states that, for European options sharing the same strike price and time to expiration, the following relationship must hold in order to prevent arbitrage: $$C - P = S \cdot e^{- q \cdot t} - K \cdot e^{- r \cdot t}$$.
+Put-Call Parity is the no-arbitrage relationship between the prices of a European call and a European put with the same strike price and time to expiration: $$C - P = S \cdot e^{- q \cdot t} - K \cdot e^{- r \cdot t}$$. Owning the call and selling the put pays the same at expiration as owning the stock and borrowing the present value of the strike, so both positions must cost the same today; otherwise buying one and selling the other gives a riskless profit.
 
-The formula is as follows:
+The formula for the parity gap is as follows:
 
 $$
 \text{Parity Gap} = (C - P) - \left(S \cdot e^{-q \cdot t} - K \cdot e^{-r \cdot t}\right)
 $$
 
-Where C is the Black-Scholes call option price, P is the Black-Scholes put option price, S is the stock price, K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)) and t is the time to expiration in years (days / 365).
+Where C is the Black-Scholes call option price, P is the Black-Scholes put option price, S is the stock price, K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield and t is the time to expiration in years.
 
-This method computes the Black-Scholes call and put price for each ticker, strike price and time to expiration and then calculates the parity gap, i.e. the amount by which (C - P) deviates from $$S \cdot e^{- qt} - K \cdot e^{- rt}$$. Because both prices come from the same Black-Scholes model and inputs, the gap is (up to floating point precision) always zero - this is a useful diagnostic to confirm that a set of option prices is internally consistent, or, when plugging in externally observed call and put prices, to detect potential arbitrage.
+Because both prices come from the same Black-Scholes model and inputs, the gap is (up to floating point precision) always zero. That makes it a useful diagnostic to confirm that a set of option prices is internally consistent, or, when plugging in externally observed call and put prices, to detect potential arbitrage.
 
 **Also known as:** Put-Call Parity, PCP, the no-arbitrage relationship between calls and puts.
 
@@ -4724,6 +4904,10 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: The Put-Call Parity gap containing the tickers and strike prices as the index and the
 time to expiration as the columns. Values should be (approximately) zero.
 
+**Notes:**
+
+- The dividend yield is ln(1 + dividend yield) and the time to expiration the days divided by 365.
+
 **As an example:**
 
 ```python
@@ -4761,9 +4945,9 @@ Which returns:
 ## get_garman_kohlhagen
 Calculate the Garman-Kohlhagen Model: what European calls and puts on each currency pair are worth, the Black-Scholes model with the foreign interest rate in the role of a dividend yield.
 
-Because holding foreign currency earns the foreign risk-free rate (analogous to a continuous dividend yield on a stock), the Garman-Kohlhagen model uses the foreign risk-free rate in place of the dividend yield used in the standard Black-Scholes model.
+The Garman-Kohlhagen Model prices European options on currencies. Holding foreign currency earns the foreign risk-free rate, much as holding a stock earns a continuous dividend yield, so the model is the Black-Scholes model with the foreign risk-free rate in place of the dividend yield.
 
-The formula is as follows:
+The formula for the Garman-Kohlhagen Model is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - r_{f} + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -4781,7 +4965,9 @@ $$
 \text{Put Option Price} = K \cdot \exp\left(-r \cdot t\right) \cdot N(-d_{2}) - S \cdot \exp\left(-r_{f} \cdot t\right) \cdot N(-d_{1})
 $$
 
-Where S is the spot exchange rate, K is the strike price, r is the continuously compounded domestic risk-free rate, $$r_{f}$$ is the continuously compounded foreign risk-free rate, $$\sigma$$ is the volatility, t is the time to expiration and N is the cumulative standard normal distribution.
+Where S is the spot exchange rate, K is the strike price, r is the continuously compounded domestic risk-free rate, $$r_{f}$$ is the continuously compounded foreign risk-free rate, sigma is the annualized volatility of the exchange rate, t is the time to expiration in years and N is the cumulative standard normal distribution.
+
+The higher the foreign rate is against the domestic one, the lower the forward exchange rate and so the lower the value of a call on the foreign currency and the higher that of a put.
 
 **Also known as:** the Black-Scholes model for currency options, FX option pricing model.
 
@@ -4870,9 +5056,9 @@ Which returns:
 ## get_binary_option
 Calculate the price of a Binary (Digital) Option: what a payoff of all or nothing at expiration is worth, a fixed cash amount or the stock itself when the option ends in the money, using the Black-Scholes framework.
 
-A binary option pays out a fixed amount if the option expires in-the-money and nothing otherwise. Two variants are supported: the cash-or-nothing option (the default) pays a fixed cash amount and the asset-or-nothing option pays the value of the underlying asset if the option expires in-the-money.
+A binary, or digital, option has an all-or-nothing payoff: it pays out when it expires in the money and nothing otherwise. The cash-or-nothing option pays a fixed cash amount and the asset-or-nothing option pays the value of the underlying asset. In the Black-Scholes framework the cash-or-nothing option is worth the discounted risk-neutral probability of finishing in the money times the cash amount.
 
-The cash payout defaults to 1. The formula is as follows:
+The formula for the binary option is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -4898,7 +5084,7 @@ $$
 \text{Asset Put} = S \cdot \exp\left(-q \cdot t\right) \cdot N(-d_{1})
 $$
 
-Where Cash Call and Cash Put are the cash-or-nothing options, Asset Call and Asset Put the asset-or-nothing options, S is the stock price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), t is the time to expiration in years (days / 365) and N is the cumulative standard normal distribution.
+Where Cash Call and Cash Put are the cash-or-nothing options, which pay the cash payout, Asset Call and Asset Put the asset-or-nothing options, S is the stock price, K is the strike price, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, sigma is the annualized volatility, t is the time to expiration in years and N is the cumulative standard normal distribution.
 
 **Also known as:** digital option, all-or-nothing option, cash-or-nothing option, asset-or-nothing option.
 
@@ -4951,6 +5137,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: Binary Option values containing the tickers and strike prices as the index and the
 time to expiration as the columns.
 
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+- The cash payout defaults to 1.
+
 **As an example:**
 
 ```python
@@ -4993,7 +5186,9 @@ Which returns:
 ## get_american_option
 Calculate American option prices: what calls and puts on each ticker that may be exercised at any time up to expiration are worth, with the method of choice.
 
-Listed options on single stocks are American: they can be exercised at any time up to expiration. Exercising early gives up the option's remaining time value but captures the interest on the strike of a put, or the dividends a call holder would miss, which makes an in-the-money put, or a call on a stock with a high dividend yield, worth more than the European option the Black-Scholes model prices. Early exercise pays once the stock price crosses the early exercise boundary, a critical stock price that changes with the time to expiration, and as that boundary has no closed form, neither has the American option. Its price is the European price plus an early exercise premium, which is either approximated in closed form, found from the boundary solved numerically, or found by solving the Black-Scholes equation on a grid. A call on a stock without dividends is never exercised early, and is worth the European price.
+Listed options on single stocks are American: they can be exercised at any time up to expiration. Exercising early gives up the option's remaining time value but captures the interest on the strike of a put, or the dividends a call holder would miss, which makes an in-the-money put, or a call on a stock with a high dividend yield, worth more than the European option the Black-Scholes model prices. A call on a stock without dividends is never exercised early, and is worth the European price.
+
+Early exercise pays once the stock price crosses the early exercise boundary, a critical stock price that changes with the time to expiration, and as that boundary has no closed form, neither has the American option. Its price is the European price plus an early exercise premium, which is either approximated in closed form, found from the boundary solved numerically, or found by solving the Black-Scholes equation on a grid.
 
 The QD+ Approximation (Li, 2010) values the American put as its European value plus the early exercise premium, which Kim (1990) wrote as an integral over the early exercise boundary, and approximates that boundary at every time to expiration with the smooth-pasting condition of the Ju-Zhong form of the premium. Andersen, Lake and Offengenden (2016) combined the two into a fast pricing method: the boundary is solved at the points of the integral, so it is never interpolated.
 
@@ -5055,7 +5250,7 @@ $$
 C(S, K, r, q) = P(K, S, q, r)
 $$
 
-It is the most accurate of the approximations, within about 0.3% of the exact value across typical inputs, and slower than the closed forms as it solves the boundary at every point of the integral.
+Li (2010) found it more accurate than the earlier approximations he compared. It is slower than the closed forms as it solves the boundary at every point of the integral.
 
 The Barone-Adesi-Whaley Approximation (Barone-Adesi and Whaley, 1987) writes the early exercise premium as a power of the stock price, which solves the Black-Scholes equation once a term of the equation is left out. The premium is scaled so that the option value meets the exercise value at the critical stock price $$S_{\text{star}}$$, beyond which exercising is optimal.
 
@@ -5101,7 +5296,7 @@ $$
 V = \phi \cdot (S - K) \quad \text{if } \phi \cdot (S_{\text{star}} - S) \leq 0
 $$
 
-It is fast and within about 1% of the exact value for most options, but several percent off for maturities of a year or more.
+It is fast and accurate for short maturities, but less so for long ones (Ju and Zhong, 1999).
 
 The Ju-Zhong Approximation (Ju and Zhong, 1999) corrects the Barone-Adesi-Whaley Approximation for the term it leaves out, the derivative of the early exercise premium to $$h = 1$$ - exp(-rT), which it keeps to first order. That divides the premium by 1 - chi(S), a quadratic in the log distance of the stock price from the critical stock price.
 
@@ -5169,11 +5364,11 @@ $$
 V = \phi \cdot (S - K) \quad \text{if } \phi \cdot (S_{\text{star}} - S) \leq 0
 $$
 
-It is as fast as the Barone-Adesi-Whaley Approximation and within about 0.3% of the exact value for most options, including the longer maturities where the Barone-Adesi-Whaley Approximation is several percent off.
+It is as fast as the Barone-Adesi-Whaley Approximation and more accurate, most of all for the longer maturities (Ju and Zhong, 1999).
 
 The QD Fixed Point Method (Andersen, Lake and Offengenden, 2016) solves the early exercise boundary rather than approximating it. At the boundary the put is worth its exercise value, which gives an integral equation in the boundary (Kim, 1990) that Andersen, Lake and Offengenden rewrite as a fixed point and iterate from the QD+ boundary until it no longer changes. It converges to the exact American value.
 
-The formula for the QD Fixed Point Method solves the boundary B(tau) of a put with strike price K at every time to expiration tau as the fixed point of their FP-A equation, with r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility, n and N the standard normal density and cumulative distribution function, $$d_{\text{Plus}}$$ and d_Minus the terms of the Black-Scholes model at a time t and a ratio x of two prices, and Integral(0, tau, f) the integral of f over u from 0 to tau:
+The formula for the QD Fixed Point Method solves the boundary B(tau) of a put with strike price K at every time to expiration tau as the fixed point of their FP-A equation, with r the continuously compounded risk free rate, q the continuously compounded dividend yield, sigma the annualized volatility, n and N the standard normal density and cumulative distribution function, $$d_{\text{Plus}}$$ and $$d_{\text{Minus}}$$ the terms of the Black-Scholes model at a time t and a ratio x of two prices, and Integral(0, tau, f) the integral of f over u from 0 to tau:
 
 $$
 d_{\text{Plus}}(t, x) = \frac{\ln\left(x\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -5237,7 +5432,7 @@ It is a general method rather than a formula for this one option, and its precis
 
 The Bjerksund-Stensland 2002 Approximation (Bjerksund and Stensland, 2002) values the American call as the strategy that exercises once the stock price reaches a flat trigger price. It splits the option's life into two periods, each with its own flat trigger price, which brings the price closer to the exact American value than the single trigger price of their 1993 version. As the strategy is a feasible one, the price is a lower bound of the exact value.
 
-The formula for the Bjerksund-Stensland 2002 Approximation starts from the trigger prices, with K the strike price, r the continuously compounded risk free rate, $$b = r - q$$ the cost of carry with q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years. The trigger price I(t) of a period of length t lies between $$B_{0}$$, the trigger price just before expiration, and B_Infinity, that of a perpetual option, and the life is split at $$t_{1}$$:
+The formula for the Bjerksund-Stensland 2002 Approximation starts from the trigger prices, with K the strike price, r the continuously compounded risk free rate, $$b = r - q$$ the cost of carry with q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years. The trigger price I(t) of a period of length t lies between $$B_{0}$$, the trigger price just before expiration, and $$B_{\text{Infinity}}$$, that of a perpetual option, and the life is split at $$t_{1}$$:
 
 $$
 \beta = \left(0.5 - \frac{b}{\sigma^{2}}\right) + \sqrt{\left(\frac{b}{\sigma^{2}} - 0.5\right)^{2} + \frac{2 \cdot r}{\sigma^{2}}}
@@ -5311,7 +5506,7 @@ A call whose cost of carry b is at least r is never exercised early and is worth
 
 The Bjerksund-Stensland 1993 Approximation (Bjerksund and Stensland, 1993) is the original version: it values the American call as the strategy that exercises once the stock price reaches one flat trigger price over the option's whole life. It is faster than the 2002 version and lies slightly further below the exact American value.
 
-The formula for the Bjerksund-Stensland 1993 Approximation starts from the trigger price I, with K the strike price, r the continuously compounded risk free rate, $$b = r - q$$ the cost of carry with q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years. The trigger price lies between $$B_{0}$$, the trigger price just before expiration, and B_Infinity, that of a perpetual option:
+The formula for the Bjerksund-Stensland 1993 Approximation starts from the trigger price I, with K the strike price, r the continuously compounded risk free rate, $$b = r - q$$ the cost of carry with q the continuously compounded dividend yield, sigma the annualized volatility and T the time to expiration in years. The trigger price lies between $$B_{0}$$, the trigger price just before expiration, and $$B_{\text{Infinity}}$$, that of a perpetual option:
 
 $$
 \beta = \left(0.5 - \frac{b}{\sigma^{2}}\right) + \sqrt{\left(\frac{b}{\sigma^{2}} - 0.5\right)^{2} + \frac{2 \cdot r}{\sigma^{2}}}
@@ -5389,6 +5584,8 @@ A call whose cost of carry b is at least r is never exercised early and is worth
 - paper | Bjerksund-Stensland 2002 Approximation: Bjerksund, P. and Stensland, G. (2002). "Closed Form Valuation of American Options." Working paper, Norwegian School of Economics (NHH).
 - paper | Bjerksund-Stensland 1993 Approximation: Bjerksund, P. and Stensland, G. (1993). "Closed-Form Approximation of American Options." Scandinavian Journal of Management, 9, S87-S99.
 - paper | Bjerksund-Stensland 2002 Approximation, Bjerksund-Stensland 1993 Approximation: Haug, E.G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, sections 3.1.4 and 3.1.3.
+- paper | QD+ Approximation, QD Fixed Point Method: McDonald, R.L. and Schroder, M.D. (1998). "A Parity Result for American Options." Journal of Computational Finance, 1(3), 5-13.
+- paper | QD+ Approximation, Barone-Adesi-Whaley Approximation, Ju-Zhong Approximation, QD Fixed Point Method: Battauz, A., De Donno, M. and Sbuelz, A. (2015). "Real Options and American Derivatives: The Double Continuation Region." Management Science, 61(5), 1094-1107.
 - library | Referenced against QuantLib's [QdPlusAmericanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_qd_plus_american_engine.html){:target="_blank"} (QD+ Approximation)
 - library | Referenced against QuantLib's [BaroneAdesiWhaleyApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_barone_adesi_whaley_approximation_engine.html){:target="_blank"} (Barone-Adesi-Whaley Approximation)
 - library | Referenced against QuantLib's [JuQuadraticApproximationEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_ju_quadratic_approximation_engine.html){:target="_blank"} (Ju-Zhong Approximation)
@@ -5517,11 +5714,11 @@ Which returns:
 ## get_cev_model
 Calculate European option prices in the constant elasticity of variance (CEV) model of Cox (1975): what calls and puts on each ticker are worth when the volatility rises as the stock price falls, with the non-central chi-squared formula of Schroder (1989).
 
-In the CEV model the stock's volatility depends on its price, $$\sigma (S) = \delta \cdot S^{\beta - 1}$$. With an elasticity $$\beta$$ below 1 the volatility rises as the price falls (the leverage effect), so out-of-the-money puts are worth more and out-of-the-money calls less than in the Black-Scholes model ($$\beta = 1$$): the downward sloping skew of equity options. $$\beta = 0.5$$ is the square-root process and $$\beta = 0$$ an absolute (normal) volatility. The stock is absorbed at zero.
+The constant elasticity of variance (CEV) model lets the volatility of a stock depend on its price, $$\sigma (S) = \delta \cdot S^{\beta - 1}$$. With an elasticity $$\beta$$ below 1 the volatility rises as the price falls (the leverage effect), so out-of-the-money puts are worth more and out-of-the-money calls less than in the Black-Scholes model ($$\beta = 1$$): a downward sloping skew. $$\beta = 0.5$$ is the square-root process and $$\beta = 0$$ an absolute (normal) volatility. The stock is absorbed at zero.
 
-The historical volatility is taken as the local volatility at today's price, $$\delta = \sigma \cdot S^{1 - \beta}$$, so the at-the-money options are priced close to Black-Scholes and $$\beta$$ only adds the skew. $$\beta$$ is a model choice rather than data: fitted to an option chain it is typically between 0 and 1 for stocks and indices.
+The historical volatility is taken as the local volatility at today's price, $$\delta = \sigma \cdot S^{1 - \beta}$$, so the at-the-money options are priced close to Black-Scholes and $$\beta$$ only adds the skew. $$\beta$$ is a model choice rather than data.
 
-The formula is as follows:
+The formula for the CEV model is as follows:
 
 $$
 \delta = \sigma \cdot S^{1 - \beta}
@@ -5559,14 +5756,14 @@ $$
 \text{Put} = \exp\left(-r \cdot T\right) \cdot (K \cdot (1 - \text{Chi Sq}(x, \nu, y)) - F \cdot \text{Chi Sq}(y, \nu + 2, x))
 $$
 
-Where S is the stock price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), $$\beta$$ is the elasticity, T is the time to expiration in years (days / 365), F is the futures price of the expiration and Chi Sq(z, k, $$\lambda$$) is the distribution function of the non-central chi-squared distribution with k degrees of freedom and non-centrality $$\lambda$$. With $$\beta = 1$$ the values are those of the Black-Scholes model. At zero days to expiration the value is the exercise value.
-
-See: Cox, J. C. (1975), "Notes on Option Pricing I: Constant Elasticity of Variance Diffusions", working paper, Stanford University (reprinted in The Journal of Portfolio Management, 23(2), 1996); Schroder, M. (1989), "Computing the Constant Elasticity of Variance Option Pricing Formula", The Journal of Finance, 44(1), 211-219.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, sigma is the annualized volatility, beta is the elasticity, T is the time to expiration in years, F is the futures price of the expiration and Chi Sq(z, k, $$\lambda$$) is the distribution function of the non-central chi-squared distribution with k degrees of freedom and non-centrality $$\lambda$$. With $$\beta = 1$$ the values are those of the Black-Scholes model. At zero days to expiration the value is the exercise value.
 
 **Also known as:** CEV model, constant elasticity of variance, CEV option price, leverage effect skew.
 
 **References:**
 
+- paper | Cox, J. C. (1975). "Notes on Option Pricing I: Constant Elasticity of Variance Diffusions." Working paper, Stanford University (reprinted in The Journal of Portfolio Management, 23(2), 1996).
+- paper | Schroder, M. (1989). "Computing the Constant Elasticity of Variance Option Pricing Formula." The Journal of Finance, 44(1), 211-219.
 - library | Referenced against QuantLib's [AnalyticCEVEngine](https://github.com/lballabio/QuantLib/blob/v1.44/ql/pricingengines/vanilla/analyticcevengine.hpp#L62){:target="_blank"}
 
 **Args:**
@@ -5608,6 +5805,12 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.DataFrame: CEV option values containing the tickers and strike prices as the index and the time to
 expiration as the columns.
 
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+
 **As an example:**
 
 ```python
@@ -5647,9 +5850,9 @@ Which returns:
 ## get_black_76_model
 Calculate the Black (1976) model: what European calls and puts on futures and forwards are worth, the Black-Scholes model with each ticker's price taken as the futures price.
 
-A futures price already contains the cost of carry of the underlying (interest, storage, dividends or the convenience yield of a commodity), so it grows at no rate under the risk-neutral measure and the option only discounts its payoff. Use it for tickers that quote futures prices, such as commodities (GCUSD for gold, CLUSD for crude oil) and index futures. It assumes the option expires with the futures contract, so the futures price of each expiration is the one quoted today; for an option that expires before its futures contract the price is the same with the time to the option's expiration.
+The Black (1976) model prices European options on futures and forwards. A futures price already contains the cost of carry of the underlying (interest, storage, dividends or the convenience yield of a commodity), so it grows at no rate under the risk-neutral measure and the option only discounts its payoff. It suits tickers that quote futures prices, such as commodities (GCUSD for gold, CLUSD for crude oil) and index futures. It assumes the option expires with the futures contract, so the futures price of each expiration is the one quoted today; for an option that expires before its futures contract the price is the same with the time to the option's expiration.
 
-The formula is as follows:
+The formula for the Black (1976) model is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{F}{K}\right) + \left(\frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -5667,14 +5870,13 @@ $$
 \text{Put Option Price} = \exp\left(-r \cdot t\right) \cdot (K \cdot N(-d_{2}) - F \cdot N(-d_{1}))
 $$
 
-Where F is the futures price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, $$\sigma$$ is the annualized volatility of the futures price (the standard deviation of the daily returns over the trailing 252 trading days times √252), t is the time to expiration in years (days / 365) and N is the standard normal distribution. At zero days to expiration the value is the exercise value. The implied volatility of a quoted option on a futures contract is ``black_scholes_model.get_black_76_implied_volatility``.
-
-See: Black, F. (1976), "The Pricing of Commodity Contracts", Journal of Financial Economics, 3(1-2), 167-179.
+Where F is the futures price, K is the strike price, r is the continuously compounded risk-free rate, sigma is the annualized volatility of the futures price, t is the time to expiration in years and N is the standard normal distribution. At zero days to expiration the value is the exercise value.
 
 **Also known as:** Black-76, Black's model, options on futures, options on forwards, commodity options.
 
 **References:**
 
+- paper | Black, F. (1976). "The Pricing of Commodity Contracts." Journal of Financial Economics, 3(1-2), 167-179.
 - library | Referenced against QuantLib's [blackFormula](https://www.quantlib.org/reference/namespace_quant_lib.html#adfe71f9b0b157cae6e4bd53faaa676af){:target="_blank"}
 - library | Shares similar logic as FinancePy's [Black](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/black.py#L18){:target="_blank"}
 
@@ -5711,6 +5913,13 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: Black-76 values containing the tickers and strike prices as the index and the time to
 expiration as the columns.
+
+**Notes:**
+
+- F is the traded close on the pricing date, sigma the standard deviation of the daily returns over the
+trailing 252 trading days times sqrt(252) and t the days to expiration divided by 365.
+- The implied volatility of a quoted option on a futures contract is
+black_scholes_model.get_black_76_implied_volatility.
 
 **As an example:**
 
@@ -5751,9 +5960,9 @@ Which returns:
 ## get_monte_carlo_option_price
 Calculate option prices through Monte Carlo simulation: what European calls and puts on each ticker are worth on simulated Geometric Brownian Motion (GBM) stock price paths, or American ones by least-squares Monte Carlo (Longstaff and Schwartz, 2001).
 
-The Monte Carlo method prices an option by simulating a large number of possible future paths for the underlying stock price under the risk-neutral measure, computing the option's payoff at expiration for each simulated path, and then discounting the average payoff back to the present.
+Monte Carlo simulation prices an option by simulating a large number of possible future paths for the underlying stock price under the risk-neutral measure, computing the option's payoff at expiration for each simulated path, and then discounting the average payoff back to the present. It needs no closed form, so it also prices payoffs that have none, at the cost of a sampling error.
 
-The paths are simulated over `time_steps` steps (100 by default) and the payoffs averaged over the simulated paths (10,000 by default). The formula is as follows:
+The formula for the Monte Carlo price is as follows:
 
 $$
 \Delta t = \frac{T}{\texttt{time\_steps}}
@@ -5775,9 +5984,11 @@ $$
 \text{Standard Error} = \frac{\operatorname{std}\left(\text{Discounted Payoff}\right)}{\sqrt{\texttt{simulations}}}
 $$
 
-Where S(t) is the stock price at time t (starting from the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365), Z is a standard normal random variable and std is the sample standard deviation (ddof=1) over the paths.
+Where S(t) is the stock price at time t, K is the strike price, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, sigma is the annualized volatility, T is the time to expiration in years, Z is a standard normal random variable, std is the sample standard deviation over the paths, and the time steps and simulations are the numbers of steps and paths.
 
-An American option can be exercised at each of the time steps: stepping back from expiration, the discounted cash flows of the paths in the money are regressed on a constant and the weighted Laguerre polynomials $$e^{- x / 2} \cdot L_{n} (x)$$, $$n = 0$$, 1, 2, of $$x = S (t) / K$$, and a path is exercised where its exercise value beats the fitted continuation value (see ``monte_carlo_model.get_longstaff_schwartz_option``). The formula for the American option is as follows, with $$\phi = 1$$ for a call and -1 for a put:
+An American option can be exercised at each of the time steps: stepping back from expiration, the discounted cash flows of the paths in the money are regressed on a constant and the weighted Laguerre polynomials $$e^{- x / 2} \cdot L_{n} (x)$$, $$n = 0$$, 1, 2, of $$x = S (t) / K$$, and a path is exercised where its exercise value beats the fitted continuation value (Longstaff and Schwartz, 2001).
+
+The formula for the American option is as follows:
 
 $$
 C_{t} = \beta_{0} + \sum_{n=1}^{2} \beta_{n} \cdot \exp\left(-\frac{x}{2}\right) \cdot L_{n}(x)
@@ -5795,7 +6006,7 @@ $$
 \text{American Price} = \max\left(\phi \cdot (S - K), \operatorname{mean}\left(\exp\left(-r \cdot \Delta t\right) \cdot \text{Cash Flow}(\Delta t)\right)\right)
 $$
 
-Where C(t) is the continuation value, fitted on the in-the-money paths at t.
+Where C(t) is the continuation value, fitted on the in-the-money paths at t, $$\beta_{n}$$ are the regression coefficients, $$L_{n}$$ the Laguerre polynomials and phi is 1 for a call and -1 for a put.
 
 Two variance reductions and quasi-random numbers narrow the standard error at the same number of paths (Glasserman, 2003, chapters 4 and 5):
 
@@ -5815,16 +6026,15 @@ $$
 
 Where Y is the discounted payoff of a path.
 
-All strike prices of an expiry are priced on the same simulated paths (common random numbers), which keeps the prices consistent across strikes and means the paths are simulated once per expiry rather than once per strike. The European expiries share one set of standardised shocks, each scaled to its own time to expiration, which with a seed gives the prices of simulating every expiry with that seed.
-
-As it is a simulation, the result comes with sampling error. Showing the standard error additionally returns the standard error of each estimate - as a rule of thumb, the true price lies within plus or minus 2 times the standard error roughly 95% of the time. The seed makes the results reproducible; without one (None) every call draws new paths.
-
-See: Boyle, P. P. (1977), "Options: A Monte Carlo Approach", Journal of Financial Economics, 4(3), 323-338; Longstaff, F. A., & Schwartz, E. S. (2001), "Valuing American Options by Simulation: A Simple Least-Squares Approach", The Review of Financial Studies, 14(1), 113-147; Glasserman, P. (2003), "Monte Carlo Methods in Financial Engineering", Springer. The libraries below draw their own random numbers, which give other paths.
+As it is a simulation, the result comes with sampling error. The standard error measures it: as a rule of thumb, the true price lies within plus or minus 2 times the standard error roughly 95% of the time.
 
 **Also known as:** Monte Carlo option pricing, simulation-based option pricing.
 
 **References:**
 
+- paper | Boyle, P. P. (1977). "Options: A Monte Carlo Approach." Journal of Financial Economics, 4(3), 323-338.
+- paper | Longstaff, F. A. and Schwartz, E. S. (2001). "Valuing American Options by Simulation: A Simple Least-Squares Approach." The Review of Financial Studies, 14(1), 113-147.
+- paper | Glasserman, P. (2003). "Monte Carlo Methods in Financial Engineering." Springer.
 - library | Shares similar logic as QuantLib's [MCEuropeanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_m_c_european_engine.html){:target="_blank"} (European)
 - library | Shares similar logic as QuantLib's [MCAmericanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_m_c_american_engine.html){:target="_blank"} (American)
 - library | Shares similar logic as FinancePy's [equity_lsmc](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/models/equity_lsmc.py#L39){:target="_blank"} (American)
@@ -5879,6 +6089,21 @@ Carlo, exercisable at each time step. Defaults to False.
 pd.DataFrame: Monte Carlo option values containing the tickers and strike prices as the index and the
 time to expiration as the columns. If show_standard_error is True, a tuple of (prices, standard_errors)
 is returned instead.
+
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+- The paths are simulated over the time steps (100 by default) and the payoffs averaged over the simulated
+paths (10,000 by default).
+- The American option is priced by monte_carlo_model.get_longstaff_schwartz_option.
+- All strike prices of an expiry are priced on the same simulated paths (common random numbers), which keeps
+the prices consistent across strikes and means the paths are simulated once per expiry rather than once
+per strike. The European expiries share one set of standardised shocks, each scaled to its own time to
+expiration, which with a seed gives the prices of simulating every expiry with that seed.
+- The seed makes the results reproducible; without one (None) every call draws new paths. The libraries
+below draw their own random numbers, which give other paths.
 
 **As an example:**
 
@@ -5935,8 +6160,6 @@ A barrier option is a path-dependent option whose payoff (and existence) depends
 - Down barrier: the barrier is below the current stock price.
 - Up barrier: the barrier is above the current stock price.
 
-The barrier level is defined relative to the current stock price as a percentage, e.g. a value of 0.9 sets the barrier at 90% of the current stock price (a sensible default for a down barrier).
-
 Besides the single barrier watched continuously over the whole life, the barrier can be:
 
 - Double: a lower barrier and an upper barrier, each a percentage of the stock price; the knock-out pays only when the stock price stays between the two, priced with the series of Ikeda and Kunitomo (1992) for flat barriers.
@@ -5944,7 +6167,7 @@ Besides the single barrier watched continuously over the whole life, the barrier
 - Soft: a band between the barrier and a second, soft barrier through which the option knocks out gradually (Hart & Ross, 1994): a soft down-and-out pays the vanilla payoff times (min S - L) / (U - L), the share of the band the lowest price did not reach, which is the average of the hard barrier prices over the band.
 - Discretely watched (daily, weekly or monthly): checked only at each close, which is priced by moving the barriers away from the stock price by $$e^{0.5826 \cdot \sigma \cdot \sqrt{\Delta} t}$$, with $$\Delta t = \tfrac{1}{252}$$, 1/52 or 1/12 (Broadie, Glasserman & Kou, 1997). A daily barrier is crossed noticeably less often than a continuous one, so it is worth setting for a knock-out with a barrier close to the stock price.
 
-The formula for a single barrier is as follows (Reiner & Rubinstein, 1991, in the notation of Haug, 2007), with H = `barrier_percentage` * S (0.9 by default), $$\phi = 1$$ for a call and -1 for a put and $$\eta = 1$$ for a down barrier and -1 for an up barrier:
+The formula for a single barrier (Reiner and Rubinstein, 1991, in the notation of Haug, 2007) is as follows:
 
 $$
 b = r - q
@@ -6066,7 +6289,9 @@ $$
 \text{Up and In Put} = C + E \quad \text{if } K \leq H
 $$
 
-The down-and-out call is the default. The formula for the double knock-out is as follows, with the lower barrier L = `barrier_percentage` * S and the upper barrier U = `upper_barrier_percentage` * S:
+Where H is the barrier, phi is 1 for a call and -1 for a put, eta is 1 for a down barrier and -1 for an up barrier and the rebate is paid in the scenario where the option does not exist.
+
+The formula for the double knock-out, with a lower barrier L and an upper barrier U, is as follows:
 
 $$
 \text{Double Knock Out Call} = S \cdot \exp\left((b - r) \cdot T\right) \cdot \sum_{n=-\infty}^{\infty} \left(\left(\frac{U^{n}}{L^{n}}\right)^{\mu_{D}} \cdot (N(d_{1,n}) - N(d_{2,n})) - \left(\frac{L^{n + 1}}{U^{n} \cdot S}\right)^{\mu_{D}} \cdot (N(d_{3,n}) - N(d_{4,n}))\right) - K \cdot \exp\left(-r \cdot T\right) \cdot \sum_{n=-\infty}^{\infty} \left(\left(\frac{U^{n}}{L^{n}}\right)^{\mu_{D} - 2} \cdot \left(N\left(d_{1,n} - \sigma \cdot \sqrt{T}\right) - N\left(d_{2,n} - \sigma \cdot \sqrt{T}\right)\right) - \left(\frac{L^{n + 1}}{U^{n} \cdot S}\right)^{\mu_{D} - 2} \cdot \left(N\left(d_{3,n} - \sigma \cdot \sqrt{T}\right) - N\left(d_{4,n} - \sigma \cdot \sqrt{T}\right)\right)\right)
@@ -6096,25 +6321,33 @@ $$
 K_{L} = \max\left(K, L\right)
 $$
 
-$$K_{L}$$ is the lowest price at which the call pays; the put is priced the same way over the prices between L and min(K, U). With $$t_{1}$$ = `window_share` * T for a start window, BS the Black-Scholes price over $$T - t_{1}$$ and $$I_{S} = 1$$ when $$\eta \cdot S (t_{1}) > \eta \cdot H$$ and 0 otherwise, the formula for the partial-time knock-out with a start window is as follows:
+Where $$K_{L}$$ is the lowest price at which the call pays; the put is priced the same way over the prices between L and min(K, U).
+
+The formula for the partial-time knock-out with a start window is as follows:
 
 $$
 \text{Start Window Knock Out} = \exp\left(-r \cdot t_{1}\right) \cdot \left(\mathbb{E}\left[\text{BS}(S(t_{1})) \cdot I_{S}\right] - \left(\frac{H}{S}\right)^{2 \cdot \mu} \cdot \mathbb{E}\left[\text{BS}\left(S(t_{1}) \cdot \left(\frac{H}{S}\right)^{2}\right) \cdot I_{R}\right]\right)
 $$
 
-Where $$I_{R} = 1$$ when $$\eta \cdot S (t_{1})$$ * (H / S)^2 > $$\eta \cdot H$$ and 0 otherwise. With $$t_{1}$$ = (1 - `window_share`) * T for an end window and KO the single barrier knock-out price above over $$T - t_{1}$$, the formula for the partial-time knock-out with an end window is as follows:
+Where $$t_{1}$$ is the end of the start window, a share of T, BS the Black-Scholes price over $$T - t_{1}$$, $$I_{S} = 1$$ when $$\eta \cdot S (t_{1}) > \eta \cdot H$$ and 0 otherwise and $$I_{R} = 1$$ when $$\eta \cdot S (t_{1})$$ * (H / S)^2 > $$\eta \cdot H$$ and 0 otherwise.
+
+The formula for the partial-time knock-out with an end window is as follows:
 
 $$
 \text{End Window Knock Out} = \exp\left(-r \cdot t_{1}\right) \cdot \mathbb{E}\left[\text{KO}(S(t_{1})) \cdot I_{S}\right]
 $$
 
-Both expectations are closed form with the bivariate normal distribution. With the soft barrier band from L to U (the barrier and the soft barrier), the formula for the soft knock-out is as follows:
+Where $$t_{1}$$ is the start of the end window, the share of T before it, and KO the single barrier knock-out price above over $$T - t_{1}$$. Both expectations are closed form with the bivariate normal distribution.
+
+The formula for the soft knock-out, with the soft barrier band from L to U, is as follows:
 
 $$
 \text{Soft Knock Out} = \frac{1}{U - L} \cdot \text{Integral}(L, U, \text{Knock Out}(H))
 $$
 
-Where Integral(L, U, f) is the integral of f over H from L to U. A discretely watched barrier moves away from the stock price, with $$\Delta t = \tfrac{1}{252}$$, 1/52 or 1/12 for daily, weekly or monthly monitoring. The formula for discrete monitoring is as follows:
+Where L and U are the barrier and the soft barrier and Integral(L, U, f) is the integral of f over H from L to U.
+
+A discretely watched barrier moves away from the stock price. The formula for discrete monitoring is as follows:
 
 $$
 H_{\text{Discrete}} = H \cdot \exp\left(0.5826 \cdot \sigma \cdot \sqrt{\Delta t}\right) \quad \text{if } H > S
@@ -6130,16 +6363,20 @@ $$
 \text{Knock In} = \text{Black Scholes Price} - \text{Knock Out}
 $$
 
-Where S is the stock price (the traded close on the pricing date), K is the strike price, H is the barrier, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365), N is the cumulative standard normal distribution and the rebate defaults to 0.
+Where Delta t is 1/252, 1/52 or 1/12 for daily, weekly or monthly monitoring, S is the stock price, K is the strike price, H is the barrier, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, sigma is the annualized volatility, T is the time to expiration in years and N is the cumulative standard normal distribution.
 
 A useful identity is in-out parity: without a rebate, a knock-in option plus its corresponding knock-out option (same direction and barrier) equals the price of the equivalent vanilla Black-Scholes option, since the underlying either does or does not touch the barrier. With a rebate, both legs pay it in the scenario where they do not exist, so the sum exceeds the vanilla price by the value of those rebates.
-
-See: Reiner, E., & Rubinstein, M. (1991), "Breaking Down the Barriers", Risk, 4(8), 28-35; Ikeda, M., & Kunitomo, N. (1992), "Pricing Options with Curved Boundaries", Mathematical Finance, 2(4), 275-298; Heynen, R. C., & Kat, H. M. (1994), "Partial Barrier Options", The Journal of Financial Engineering, 3(3/4), 253-274; Hart, I., & Ross, M. (1994), "Striking Continuity", Risk, 7(6), 51-56; Broadie, M., Glasserman, P., & Kou, S. (1997), "A Continuity Correction for Discrete Barrier Options", Mathematical Finance, 7(4), 325-349; Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., section 4.17.
 
 **Also known as:** knock-in option, knock-out option, down-and-out, down-and-in, up-and-out, up-and-in option, double barrier option, partial barrier option, window barrier option, soft barrier option, discrete barrier option.
 
 **References:**
 
+- paper | Reiner, E. and Rubinstein, M. (1991). "Breaking Down the Barriers." Risk, 4(8), 28-35.
+- paper | Ikeda, M. and Kunitomo, N. (1992). "Pricing Options with Curved Boundaries." Mathematical Finance, 2(4), 275-298.
+- paper | Heynen, R. C. and Kat, H. M. (1994). "Partial Barrier Options." The Journal of Financial Engineering, 3(3/4), 253-274.
+- paper | Hart, I. and Ross, M. (1994). "Striking Continuity." Risk, 7(6), 51-56.
+- paper | Broadie, M., Glasserman, P. and Kou, S. (1997). "A Continuity Correction for Discrete Barrier Options." Mathematical Finance, 7(4), 325-349.
+- paper | Haug, E. G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, section 4.17.
 - library | Referenced against QuantLib's [AnalyticDoubleBarrierEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_double_barrier_engine.html){:target="_blank"} (double)
 - library | Referenced against QuantLib's [AnalyticPartialTimeBarrierOptionEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_partial_time_barrier_option_engine.html){:target="_blank"} (partial-time)
 - library | Referenced against QuantLib's [AnalyticSoftBarrierEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_soft_barrier_engine.html){:target="_blank"} (soft)
@@ -6213,6 +6450,18 @@ upper barrier for "double"), since such a barrier is breached at the start and e
 be the rebate (knock-out) or the vanilla price (knock-in); or when a rebate is combined with a
 double, partial-time or soft barrier, or two of those are combined, or monitoring is not one of its values.
 
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+- The barrier level is defined relative to the current stock price as a percentage, e.g. a value of 0.9
+sets the barrier at 90% of the current stock price (a sensible default for a down barrier). The lower
+barrier of a double barrier is barrier_percentage times S and the upper one upper_barrier_percentage
+times S; a start window ends at window_share times T and an end window starts at (1 - window_share)
+times T.
+- The down-and-out call is the default and the rebate defaults to 0.
+
 **As an example:**
 
 ```python
@@ -6256,7 +6505,7 @@ Which returns:
 ## get_asian_option
 Calculate the price of an average price Asian option: what an option on each ticker is worth whose payoff depends on the average stock price over its life rather than the price at expiration.
 
-An Asian option pays on the average A of the stock price over its life rather than on the price at expiration: a call pays max(A - K, 0) and a put max(K - A, 0), with K the strike price. Averaging makes the payoff harder to move by trading near expiration and lowers its variance, which typically makes an Asian option cheaper than the equivalent vanilla option; commodity and currency hedgers use it to lock in an average price over a period. The average is taken continuously, or over n equally spaced fixings, the first a 1/n-th of the life from now and the last at expiration. The arithmetic average, the kind that is traded, has no known distribution when the price is lognormal, so its price is approximated, while the geometric average of lognormal prices is itself lognormal and has an exact price.
+An Asian option pays on the average A of the stock price over its life rather than on the price at expiration: a call pays max(A - K, 0) and a put max(K - A, 0), with K the strike price. Averaging makes the payoff harder to move by trading near expiration and lowers its variance, which typically makes an Asian option cheaper than the equivalent vanilla option, and it locks in an average price over a period. The average is taken continuously, or over n equally spaced fixings, the first a 1/n-th of the life from now and the last at expiration. The arithmetic average, the kind that is traded, has no known distribution when the price is lognormal, so its price is approximated, while the geometric average of lognormal prices is itself lognormal and has an exact price.
 
 The Geometric Average Option (Kemna and Vorst, 1990) pays on the geometric average G of the stock price. As the logarithm of G is normally distributed, it is a Black-Scholes option on a price with its own mean and variance. The geometric average never exceeds the arithmetic average, so its call is a lower bound for the arithmetic call and its put an upper bound for the arithmetic put, and Kemna and Vorst use it as the control variate for a simulation of the arithmetic option.
 
@@ -6348,7 +6597,7 @@ $$
 
 It is fast and close at low volatilities and short maturities, but loses accuracy as both grow, as the distribution of the arithmetic average moves further from a lognormal one (off by up to 0.8 on a stock price of 100 at 60% volatility over two years).
 
-The Curran Approximation (Curran, 1994) conditions on the geometric average G. On the paths where G ends above the strike, the arithmetic average does too ($$A \geq G \geq K$$), so that part of the price is exact; only the paths where G ends below the strike are approximated. It is the most accurate of the closed-form approximations.
+The Curran Approximation (Curran, 1994) conditions on the geometric average G. On the paths where G ends above the strike, the arithmetic average does too ($$A \geq G \geq K$$), so that part of the price is exact; only the paths where G ends below the strike are approximated.
 
 The formula for the Curran Approximation starts from the mean $$\mu_{i}$$ and the variance $$\sigma_{i}^{2}$$ of the log price at each fixing $$t_{i} = i \cdot T / n$$, and the mean $$\mu_{G}$$ and the variance $$\sigma_{G}^{2}$$ of the log of the geometric average, with S the stock price, $$b = r - q$$ the cost of carry with r the continuously compounded risk free rate and q the continuously compounded dividend yield, sigma the annualized volatility, T the time to expiration in years and n the number of fixings:
 
@@ -6552,7 +6801,9 @@ Which returns:
 ## get_lookback_option
 Calculate the closed-form price of a lookback option: what an option on each ticker is worth whose payoff depends on the highest or lowest stock price over its life.
 
-The formulas are those of Conze and Viswanathan (1991) for a fixed strike, Goldman, Sosin and Gatto (1979) for a floating strike and Heynen and Kat (1994) for a partial-time lookback.
+A lookback option pays on the best price the stock reached over the option's life, so its holder looks back at expiration and buys at the lowest or sells at the highest price. That removes the risk of timing the market badly, which makes a lookback option more expensive than the vanilla option. The formulas are those of Conze and Viswanathan (1991) for a fixed strike, Goldman, Sosin and Gatto (1979) for a floating strike and Heynen and Kat (1994) for a partial-time lookback.
+
+The three kinds of lookback options are the following:
 
 - Fixed strike: the call pays $$\max (S_{\text{max}} - K , 0)$$ and the put $$\max (K - S_{\text{min}} , 0)$$, the best price reached against the strike.
 - Floating strike: the call pays $$S (T) - S_{\text{min}}$$, buying at the lowest price, and the put $$S_{\text{max}} - S (T)$$, selling at the highest. It has no strike, so the result has a row per ticker.
@@ -6560,7 +6811,7 @@ The formulas are those of Conze and Viswanathan (1991) for a fixed strike, Goldm
 
 The options start on the pricing date, so the highest and lowest price so far are the stock price.
 
-Every case shares x and the Correction, with E the extreme so far. The formula is as follows:
+The formula for the term x and the Correction that every case shares is as follows:
 
 $$
 x = \frac{\ln\left(\frac{S}{E}\right) + \left(b + \frac{\sigma^{2}}{2}\right) \cdot T}{\sigma \cdot \sqrt{T}}
@@ -6610,26 +6861,32 @@ $$
 \text{Floating Put} = E \cdot \exp\left(-r \cdot T\right) \cdot N\left(-x + \sigma \cdot \sqrt{T}\right) - S \cdot \exp\left((b - r) \cdot T\right) \cdot N(-x) + S \cdot \exp\left(-r \cdot T\right) \cdot \text{Correction}(1)
 $$
 
-A partial fixed strike lookback is watched from $$t_{1}$$ = (1 - `lookback_period`) * T and is the fixed strike price above over $$T - t_{1}$$ at the stock price $$S (t_{1})$$, in closed form with the bivariate normal distribution. The formula for the partial fixed strike lookback is as follows:
+A partial fixed strike lookback is watched only over the last part of the life, from $$t_{1}$$ on, and is the fixed strike price above over $$T - t_{1}$$ at the stock price $$S (t_{1})$$, in closed form with the bivariate normal distribution.
+
+The formula for the partial fixed strike lookback is as follows:
 
 $$
 \text{Partial Fixed} = \exp\left(-r \cdot t_{1}\right) \cdot \mathbb{E}\left[\text{Fixed}(S(t_{1}), T - t_{1})\right]
 $$
 
-A partial floating strike lookback is watched up to $$t_{1}$$ = `lookback_period` * T. Its call takes c, the Black-Scholes call on a unit stock price, at the strike exp(-X), with $$X = \ln (S (t_{1}) / S_{\text{min}} (t_{1}))$$, which is distributed as the running maximum of a Brownian motion with drift $$b + \sigma^{2} / 2$$ (time reversal); the expectation is integrated over its density. The formula for the partial floating strike call is as follows:
+A partial floating strike lookback is watched only over the first part of the life, up to $$t_{1}$$. Its call takes c, the Black-Scholes call on a unit stock price, at the strike exp(-X), with $$X = \ln (S (t_{1}) / S_{\text{min}} (t_{1}))$$, which is distributed as the running maximum of a Brownian motion with drift $$b + \sigma^{2} / 2$$ (time reversal); the expectation is integrated over its density.
+
+The formula for the partial floating strike call is as follows:
 
 $$
 \text{Partial Floating Call} = S \cdot \exp\left((b - r) \cdot t_{1}\right) \cdot \mathbb{E}\left[c\left(\exp\left(-X\right), T - t_{1}\right)\right]
 $$
 
-Where S is the stock price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$b = r - q$$ is the cost of carry, $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365), E() in the partial lookbacks is the risk-neutral expectation and N is the cumulative standard normal distribution. Where $$b = 0$$ the formulas are taken at b = ±0.00001 and averaged, which equals their limit to within $$O (b^{2})$$.
-
-See: Goldman, M. B., Sosin, H. B., & Gatto, M. A. (1979), "Path Dependent Options: Buy at the Low, Sell at the High", The Journal of Finance, 34(5), 1111-1127; Conze, A., & Viswanathan (1991), "Path Dependent Options: The Case of Lookback Options", The Journal of Finance, 46(5), 1893-1907; Heynen, R. C., & Kat, H. M. (1994), "Selective Memory", Risk, 7(11), 73-76; Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., section 4.15.
+Where S is the stock price, E the extreme so far, K is the strike price, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, $$b = r - q$$ is the cost of carry, sigma is the annualized volatility, T is the time to expiration in years, $$t_{1}$$ the time at which the watched part of a partial lookback starts or ends, E() in the partial lookbacks is the risk-neutral expectation and N is the cumulative standard normal distribution. Where $$b = 0$$ the formulas are taken at b = ±0.00001 and averaged, which equals their limit to within $$O (b^{2})$$.
 
 **Also known as:** lookback option, fixed strike lookback, floating strike lookback, partial lookback, hindsight option, no-regret option.
 
 **References:**
 
+- paper | Goldman, M. B., Sosin, H. B. and Gatto, M. A. (1979). "Path Dependent Options: Buy at the Low, Sell at the High." The Journal of Finance, 34(5), 1111-1127.
+- paper | Conze, A. and Viswanathan (1991). "Path Dependent Options: The Case of Lookback Options." The Journal of Finance, 46(5), 1893-1907.
+- paper | Heynen, R. C. and Kat, H. M. (1994). "Selective Memory." Risk, 7(11), 73-76.
+- paper | Haug, E. G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, section 4.15.
 - library | Referenced against QuantLib's [AnalyticContinuousFixedLookbackEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_continuous_fixed_lookback_engine.html){:target="_blank"} (fixed strike)
 - library | Referenced against QuantLib's [AnalyticContinuousFloatingLookbackEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_continuous_floating_lookback_engine.html){:target="_blank"} (floating strike)
 - library | Referenced against QuantLib's [AnalyticContinuousPartialFixedLookbackEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_continuous_partial_fixed_lookback_engine.html){:target="_blank"} (partial fixed strike)
@@ -6683,6 +6940,17 @@ floating strike) as the index and the time to expiration as the columns.
 
 InvalidArgumentError: If strike_type is not "fixed" or "floating" or lookback_period is not above 0 and at most 1.
 
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+- A fixed strike call pays $$\max (S_{\text{max}} - K , 0)$$ and put $$\max (K - S_{\text{min}} , 0)$$; a floating strike call pays
+$$S (T) - S_{\text{min}}$$ and put $$S_{\text{max}} - S (T)$$. A floating strike option has no strike, so the result has a row per
+ticker.
+- A partial lookback has a lookback period below 1: a fixed strike one is watched from
+$$t_{1}$$ = (1 - lookback_period) * T and a floating strike one up to $$t_{1}$$ = lookback_period * T.
+
 **As an example:**
 
 ```python
@@ -6722,18 +6990,18 @@ Which returns:
 ## get_touch_option
 Calculate the closed-form price of a one-touch, no-touch, double one-touch or double no-touch option: what a binary option on whether the stock price of each ticker touches a barrier before expiration is worth.
 
-The formulas are those of Reiner and Rubinstein (1991) for a single barrier and Hui (1996) for two barriers.
+A touch option is a binary option on whether the stock price touches a barrier before expiration. It pays a fixed cash amount, either when the barrier is touched or when it is not, which makes it a direct bet on how far the price will travel rather than where it ends. The formulas are those of Reiner and Rubinstein (1991) for a single barrier and Hui (1996) for two barriers.
 
-A touch option is a binary option on whether the stock price touches a barrier before expiration:
+The four kinds of touch options are the following:
 
-- One-touch: pays the cash payout once the barrier at barrier_percentage of the stock price is touched, at that moment or at expiration (see payment).
+- One-touch: pays the cash payout once the barrier is touched, at that moment or at expiration.
 - No-touch: pays the cash payout at expiration when the barrier is never touched.
-- Double one-touch: pays at expiration when either the lower barrier (barrier_percentage) or the upper barrier (upper_barrier_percentage) is touched.
+- Double one-touch: pays at expiration when either the lower or the upper barrier is touched.
 - Double no-touch: pays at expiration when the stock price stays between the two barriers.
 
-A barrier below the stock price (barrier_percentage below 1) is touched when the price falls to it, one above (barrier_percentage above 1) when the price rises to it. The price of a one-touch paid at expiration is the discounted risk-neutral probability of touching the barrier, so with a cash payout of 1 and the discounting removed it reads as that probability.
+A barrier below the stock price is touched when the price falls to it, one above when the price rises to it. The price of a one-touch paid at expiration is the discounted risk-neutral probability of touching the barrier, so with a cash payout of 1 and the discounting removed it reads as that probability.
 
-The cash payout defaults to 1. The formula for the single barrier is as follows:
+The formula for the single barrier is as follows:
 
 $$
 P_{\text{Touch}} = N\left(\frac{\eta \cdot (h - \nu \cdot T)}{\sigma \cdot \sqrt{T}}\right) + \left(\frac{H}{S}\right)^{2 \cdot \mu} \cdot N\left(\frac{\eta \cdot (h + \nu \cdot T)}{\sigma \cdot \sqrt{T}}\right)
@@ -6769,7 +7037,9 @@ $$
 \text{Double One Touch} = \texttt{cash\_payout} \cdot \exp\left(-r \cdot T\right) \cdot (1 - P_{\text{Stay}})
 $$
 
-A discretely watched barrier moves away from the stock price, with $$\Delta t = \tfrac{1}{252}$$, 1/52 or 1/12 for daily, weekly or monthly monitoring (Broadie, Glasserman & Kou, 1997). The formula for discrete monitoring is as follows:
+A discretely watched barrier moves away from the stock price (Broadie, Glasserman and Kou, 1997).
+
+The formula for discrete monitoring is as follows:
 
 $$
 H_{\text{Discrete}} = H \cdot \exp\left(0.5826 \cdot \sigma \cdot \sqrt{\Delta t}\right) \quad \text{if } H > S
@@ -6779,14 +7049,16 @@ $$
 H_{\text{Discrete}} = H \cdot \exp\left(-0.5826 \cdot \sigma \cdot \sqrt{\Delta t}\right) \quad \text{if } H < S
 $$
 
-Where S is the stock price (the traded close on the pricing date), H is the barrier, $$h = \ln (H / S)$$, $$l = \ln (L / S)$$ and $$u = \ln (U / S)$$ with L and U the lower and upper barrier, $$Z = u - l$$, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\nu = r - q - \sigma^{2} / 2$$, $$\mu = \nu / \sigma^{2}$$, $$\lambda = \sqrt{\mu^{2} + 2 r / \sigma^{2}}$$, $$\eta = 1$$ for a barrier below and -1 for one above the stock price, $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365) and N is the cumulative standard normal distribution. P_Touch is the probability of touching the barrier and $$P_{\text{Stay}}$$ the probability of staying between the barriers from the method of images, summed until its terms are below machine precision; Hui (1996) writes the same probability as a sine series.
-
-See: Reiner, E., & Rubinstein, M. (1991), "Unscrambling the Binary Code", Risk, 4(9), 75-83; Hui, C. H. (1996), "One-Touch Double Barrier Binary Option Values", Applied Financial Economics, 6(4), 343-346; Broadie, M., Glasserman, P., & Kou, S. (1997), "A Continuity Correction for Discrete Barrier Options", Mathematical Finance, 7(4), 325-349; Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., section 4.19.
+Where S is the stock price, H is the barrier, $$h = \ln (H / S)$$, $$l = \ln (L / S)$$ and $$u = \ln (U / S)$$ with L and U the lower and upper barrier, $$Z = u - l$$, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, $$\nu = r - q - \sigma^{2} / 2$$, $$\mu = \nu / \sigma^{2}$$, $$\lambda = \sqrt{\mu^{2} + 2 r / \sigma^{2}}$$, $$\eta = 1$$ for a barrier below and -1 for one above the stock price, sigma is the annualized volatility, T is the time to expiration in years, Delta t is 1/252, 1/52 or 1/12 for daily, weekly or monthly monitoring, N is the cumulative standard normal distribution and the cash payout is the amount paid. $$P_{\text{Touch}}$$ is the probability of touching the barrier and $$P_{\text{Stay}}$$ the probability of staying between the barriers from the method of images, summed until its terms are below machine precision; Hui (1996) writes the same probability as a sine series.
 
 **Also known as:** one-touch option, no-touch option, double one-touch, double no-touch, American digital option, barrier binary option, touch probability.
 
 **References:**
 
+- paper | Reiner, E. and Rubinstein, M. (1991). "Unscrambling the Binary Code." Risk, 4(9), 75-83.
+- paper | Hui, C. H. (1996). "One-Touch Double Barrier Binary Option Values." Applied Financial Economics, 6(4), 343-346.
+- paper | Broadie, M., Glasserman, P. and Kou, S. (1997). "A Continuity Correction for Discrete Barrier Options." Mathematical Finance, 7(4), 325-349.
+- paper | Haug, E. G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, section 4.19.
 - library | Referenced against QuantLib's [AnalyticDigitalAmericanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_digital_american_engine.html){:target="_blank"} (one-touch)
 - library | Referenced against QuantLib's [AnalyticBinaryBarrierEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_binary_barrier_engine.html){:target="_blank"} (no-touch)
 - library | Referenced against QuantLib's [AnalyticDoubleBarrierBinaryEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_double_barrier_binary_engine.html){:target="_blank"} (double one-touch, double no-touch)
@@ -6842,6 +7114,16 @@ InvalidArgumentError: If option_type, payment or monitoring is not one of its va
 than the one-touch is asked to pay at the hit, barrier_percentage is not above 0, the barrier is at the
 current stock price or a double touch option's barriers do not lie on either side of it.
 
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+- The barrier is barrier_percentage times the stock price, and the upper barrier of a double touch option
+upper_barrier_percentage times it: barrier_percentage below 1 sets a barrier below the stock price, above
+1 one above it. The payment argument sets whether a one-touch pays at the hit or at expiration.
+- The cash payout defaults to 1.
+
 **As an example:**
 
 ```python
@@ -6874,11 +7156,11 @@ Which returns:
 ## get_chooser_option
 Calculate the closed-form price of a simple chooser option: what the right to decide at the choice time whether the option on each ticker becomes a European call or a European put is worth, with the formula of Rubinstein (1991).
 
-The call and the put share the strike price and expiration, so the chooser is worth at least as much as either and at most as much as the straddle of both.
+A chooser option gives its holder the right to decide at a later choice time whether it becomes a European call or a European put. The call and the put share the strike price and expiration, so the chooser is worth at least as much as either and at most as much as the straddle of both: it suits an investor who expects a large move but not its direction.
 
 The choice is made after a share of the life, the choice period: at a choice period of 0 the chooser is the larger of the call and the put today, at 1 a straddle. By put-call parity at the choice time t the chooser is a call on (K, T) plus a put on ($$K \cdot e^{- (r - q) (T - t)} , t$$), scaled by $$e^{- q (T - t)}$$.
 
-The formula is as follows:
+The formula for the chooser option is as follows:
 
 $$
 t = \texttt{choice\_period} \cdot T
@@ -6896,16 +7178,14 @@ $$
 \text{Chooser} = S \cdot \exp\left(-q \cdot T\right) \cdot N(d) - K \cdot \exp\left(-r \cdot T\right) \cdot N\left(d - \sigma \cdot \sqrt{T}\right) - S \cdot \exp\left(-q \cdot T\right) \cdot N(-y) + K \cdot \exp\left(-r \cdot T\right) \cdot N\left(-y + \sigma \cdot \sqrt{t}\right)
 $$
 
-Where S is the stock price (the traded close on the pricing date), K is the strike price, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365) and N is the cumulative standard normal distribution.
-
-A complex chooser, which chooses between a call and a put with their own strike and expiration, is priced by the model function financetoolkit.options.pricing.compound_model.get_chooser_option with put_strike_price and put_time_to_expiration.
-
-See: Rubinstein, M. (1991), "Options for the Undecided", Risk, 4(4), 43; Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., section 4.10.
+Where t is the choice time, the choice period times T, S is the stock price, K is the strike price, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, sigma is the annualized volatility, T is the time to expiration in years and N is the cumulative standard normal distribution.
 
 **Also known as:** chooser option, as-you-like-it option, pay now choose later option.
 
 **References:**
 
+- paper | Rubinstein, M. (1991). "Options for the Undecided." Risk, 4(4), 43.
+- paper | Haug, E. G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, section 4.10.
 - library | Referenced against QuantLib's [AnalyticSimpleChooserEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_simple_chooser_engine.html){:target="_blank"}
 - library | Shares similar logic as FinancePy's [EquityChooserOption](https://github.com/domokane/FinancePy/blob/V1.1.2/financepy/products/equity/equity_chooser_option.py#L67){:target="_blank"}
 
@@ -6950,6 +7230,15 @@ to expiration as the columns.
 
 InvalidArgumentError: If choice_period is not at least 0 and at most 1.
 
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+- A complex chooser, which chooses between a call and a put with their own strike and expiration, is priced
+by the model function financetoolkit.options.pricing.compound_model.get_chooser_option with
+put_strike_price and put_time_to_expiration.
+
 **As an example:**
 
 ```python
@@ -6989,13 +7278,15 @@ Which returns:
 ## get_forward_start_option
 Calculate the closed-form price of a forward-start option: what a European option on each ticker is worth whose strike is set later at a share of the stock price then, with the formula of Rubinstein (1990), or of a cliquet (ratchet) option, a series of them, or of their performance versions.
 
+A forward-start option is a European option whose strike is not known today: it is set later, at the start of the option, to a share of the stock price then, the moneyness. A series of forward-start options, each starting when the previous one ends, forms a cliquet or ratchet option, which locks in the gains of every period.
+
+The three kinds are the following:
+
 - Forward-start (one period): a European option whose strike is set after the start period of the life to moneyness times the stock price then, paying $$\max (S (T) - \alpha \cdot S (t_{1}) , 0)$$ for a call.
 - Cliquet (more than one period): the time from the start to expiration is split into equal periods, and each period is a forward-start option whose strike is reset to moneyness times the stock price at its start and whose payoff is paid at its end. With a start period of 0 the first period starts today.
 - Performance: each period pays the return S(t(i+1)) / S(ti) beyond the moneyness instead, max(S(t(i+1)) / S(ti) - $$\alpha$$, 0) for a call, a decimal per unit of notional.
 
-The options have no strike today, so the result has a row per ticker.
-
-With $$t_{1}$$ = `start_period` * T and the periods from $$t_{1}$$ to T split in `periods` equal parts, the formula is as follows:
+The formula for the forward-start option is as follows:
 
 $$
 t_{i} = t_{1} + \frac{(i - 1) \cdot (T - t_{1})}{m}
@@ -7025,14 +7316,14 @@ $$
 \text{where}\;\; d_{1} = \frac{\ln\left(\frac{1}{\alpha}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot \tau}{\sigma \cdot \sqrt{\tau}}
 $$
 
-The first BS line is the call and the second the put. Where m is the number of periods, S is the stock price (the traded close on the pricing date), $$\alpha$$ is the moneyness, r is the continuously compounded risk-free rate, q is the continuous dividend yield (ln(1 + dividend yield)), $$\sigma$$ is the annualized volatility (the standard deviation of the daily returns over the trailing 252 trading days times √252), T is the time to expiration in years (days / 365) and N is the cumulative standard normal distribution. A performance option is a forward-start option divided by S only when $$r = q$$.
-
-See: Rubinstein, M. (1990), "Pay Now, Choose Later", Risk, 3(2); Haug, E. G. (2007), The Complete Guide to Option Pricing Formulas, 2nd ed., section 4.6.
+Where the first BS line is the call and the second the put, $$t_{1}$$ is the start, the start period times T, m is the number of periods, S is the stock price, $$\alpha$$ is the moneyness, r is the continuously compounded risk-free rate, q is the continuously compounded dividend yield, sigma is the annualized volatility, T is the time to expiration in years and N is the cumulative standard normal distribution. A performance option is a forward-start option divided by S only when $$r = q$$.
 
 **Also known as:** forward-start option, delayed option, cliquet option, ratchet option, performance option.
 
 **References:**
 
+- paper | Rubinstein, M. (1990). "Pay Now, Choose Later." Risk, 3(2).
+- paper | Haug, E. G. (2007). "The Complete Guide to Option Pricing Formulas." 2nd edition, McGraw-Hill, section 4.6.
 - library | Referenced against QuantLib's [AnalyticCliquetEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_cliquet_engine.html){:target="_blank"} (cliquet)
 - library | Referenced against QuantLib's [AnalyticPerformanceEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_performance_engine.html){:target="_blank"} (performance)
 - library | Shares similar logic as QuantLib's [ForwardEuropeanEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_forward_vanilla_engine.html){:target="_blank"} (forward-start)
@@ -7083,6 +7374,14 @@ as the columns.
 InvalidArgumentError: If start_period is not at least 0 and below 1, moneyness is not positive or periods is not
 a positive whole number.
 
+**Notes:**
+
+- S is the traded close on the pricing date, q the dividend yield as ln(1 + dividend yield), sigma the
+standard deviation of the daily returns over the trailing 252 trading days times sqrt(252) and T the days
+to expiration divided by 365.
+- $$t_{1}$$ is start_period times T and the time from $$t_{1}$$ to T is split into periods equal parts.
+- The options have no strike today, so the result has a row per ticker.
+
 **As an example:**
 
 ```python
@@ -7115,22 +7414,25 @@ Which returns:
 ## get_strategy_payoff
 Calculate the net expiration profit and loss (P&L) profile of a multi-leg option (and, optionally, stock) strategy: what the combined position earns or loses at expiration across a range of stock prices.
 
-A strategy is expressed as a list of "legs". Each leg is a dictionary describing either an option position or a stock position:
+An option strategy combines several option positions, and sometimes a stock position, into one trade with a payoff no single option has. Its expiration profile shows what the combined position earns or loses at each stock price at expiration, which makes its maximum profit, maximum loss and break-even prices visible at a glance.
 
-- For an option leg: "instrument": "option" (default), "strike_price" (float, required), "put_option" (bool, defaults to False), "position" ("long" or "short", defaults to "long"), "premium" (float, defaults to 0).
-- For a stock leg: "instrument": "stock", "position" ("long" or "short", defaults to "long"), "premium" (float, the entry price, defaults to 0).
-
-This single, generic building block can express many common strategies by combining legs, for example:
+Common strategies combine legs as follows:
 
 - Straddle: long call + long put, same strike.
+
 - Strangle: long call + long put, different (OTM) strikes.
+
 - Bull call spread: long call (lower strike) + short call (higher strike).
+
 - Bear put spread: long put (higher strike) + short put (lower strike).
+
 - Covered call: long stock + short call.
+
 - Protective put: long stock + long put.
+
 - Iron condor: short put + long put (lower strikes) + short call + long call (higher strikes).
 
-The formula is as follows, for each stock price at expiration S(T) and one unit per leg:
+The formula for the strategy payoff is as follows:
 
 $$
 \text{Call Leg Value} = \max\left(S(T) - K, 0\right)
@@ -7156,7 +7458,7 @@ $$
 \text{Strategy PnL} = \sum_{l=1}^{L} \text{Leg PnL}_{l}
 $$
 
-The first Leg PnL line is a long leg and the second a short leg, and L is the number of legs. Where K is the leg's strike price and the premium is the price paid (long) or received (short) for the leg, or the entry price of a stock leg. The P&L (PnL) is not discounted.
+Where S(T) is the stock price at expiration, the first Leg PnL line is a long leg and the second a short leg, L is the number of legs, K is the leg's strike price and the premium is the price paid (long) or received (short) for the leg, or the entry price of a stock leg, each for one unit per leg. The P&L (PnL) is not discounted.
 
 **Also known as:** option strategy payoff diagram, P&L profile.
 
@@ -7192,6 +7494,14 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: The strategy's net P&L with the range of stock prices at expiration as the index and the
 tickers as the columns.
+
+**Notes:**
+
+- A strategy is a list of legs, each a dictionary that describes an option or a stock position:
+an option leg has "instrument": "option" (default), "strike_price" (float, required), "put_option"
+(bool, defaults to False), "position" ("long" or "short", defaults to "long") and "premium" (float,
+defaults to 0); a stock leg has "instrument": "stock", "position" ("long" or "short", defaults to
+"long") and "premium" (float, the entry price, defaults to 0).
 
 **As an example:**
 
@@ -7263,11 +7573,9 @@ Which returns:
 ## get_implied_volatility
 Calculate the Implied Volatility (IV): the volatility at which the Black Scholes Model (or the American price) reproduces the actual option prices, for any of the available expiration dates.
 
-Implied Volatility (IV) is a measure of how much the market expects the price of the underlying asset to fluctuate in the future. It is a key component of options pricing and can also be used to calculate the theoretical value of an option.
+Implied Volatility (IV) is a measure of how much the market expects the price of the underlying asset to fluctuate in the future. Of the inputs of an option pricing model it is the only one that cannot be observed, so it is read back from the price at which the option trades: it is the volatility at which the model price equals the market price. It is a key component of options pricing and can also be used to calculate the theoretical value of an option.
 
-The price of the underlying quoted with the option chain and the most recent risk free rate and dividend yield are used, and the implied volatility is the volatility at which the Black Scholes price equals the option's mid price, the middle of its bid and ask (the last traded price when the option has no two-sided quote, for example outside market hours). A strike without a two-sided quote and without open interest or volume has no implied volatility: its last trade can be weeks old, from when the underlying stood elsewhere.
-
-The formula is as follows:
+The formula for the Black Scholes price of a call and a put is as follows:
 
 $$
 d_{1} = \frac{\ln\left(\frac{S}{K}\right) + \left(r - q + \frac{\sigma^{2}}{2}\right) \cdot t}{\sigma \cdot \sqrt{t}}
@@ -7285,7 +7593,7 @@ $$
 \text{Put Option Price} = K \cdot \exp\left(-r \cdot t\right) \cdot N(-d_{2}) - S \cdot \exp\left(-q \cdot t\right) \cdot N(-d_{1})
 $$
 
-Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, $$\sigma$$ is the volatility, t is the time to expiration (the minutes up to 16:00 New York time on the expiration date over the 525,600 minutes of a year, as the Cboe counts it) and N is the cumulative standard normal distribution.
+Where S is the stock price, K is the strike price, r is the continuously compounded risk free rate, q is the continuous dividend yield, sigma is the volatility, t is the time to expiration in years and N is the cumulative standard normal distribution.
 
 The formula for the Implied Volatility is as follows:
 
@@ -7293,15 +7601,11 @@ $$
 \text{Black Scholes Price}(\text{Implied Volatility}) - \text{Actual Option Price} = 0
 $$
 
-Solved for the Implied Volatility, the $$\sigma$$ at which the theoretical price equals the actual price.
+Solved for the Implied Volatility, the sigma at which the theoretical price equals the actual price, the middle of the option's bid and ask. Since that price rises strictly with sigma, there is one such volatility for every price within the no-arbitrage bounds; prices outside them have none.
 
-To determine the Implied Volatility, the Black Scholes Model is used to calculate the theoretical option price in which sigma ($$\sigma$$) is the only unknown variable. Since that price rises strictly with $$\sigma$$, the implied volatility is the root of the difference between the theoretical and actual option price, found with Brent's method on the interval [1e-6, 5]. Prices outside the no-arbitrage bounds have no root and return NaN.
+Listed options on single stocks are American and can be exercised before expiration, which the Black Scholes price leaves out. For American options the implied volatility is the sigma at which the American price of the QD+ method (Li, 2010; Andersen, Lake and Offengenden, 2016) equals the mid price. The European volatility attributes the value of exercising early to a higher volatility, so in-the-money puts and calls on stocks with a high dividend yield show a lower American implied volatility; for out-of-the-money options the two hardly differ. Index options such as those on the S&P 500 (^SPX) are European.
 
-Listed options on single stocks are American and can be exercised before expiration, which the Black Scholes price leaves out. For American options the implied volatility is the $$\sigma$$ at which the American price of the QD+ method (Li, 2010; Andersen, Lake and Offengenden, 2016, see ``get_american_option``) equals the mid price, found with Brent's method on [0.001, 5]. The European volatility attributes the value of exercising early to a higher volatility, so in-the-money puts and calls on stocks with a high dividend yield show a lower American implied volatility; for out-of-the-money options the two hardly differ. Index options such as those on the S&P 500 (^SPX) are European. The prices of QuantLib's QdPlusAmericanEngine invert to the volatility they were priced at.
-
-Mid prices and the underlying price quoted with the chain describe the same moment, unlike last traded prices, which can be hours or days old for illiquid strikes. Deep in-the-money and far out-of-the-money strikes still have wide quotes and can show extreme values (above 100%) that say more about the spread than about the market's view. Practitioners read the smile around the money, where trading is liquid, and use `get_volatility_surface`, which filters outliers and fits a smooth curve, when they need values across all strikes.
-
-The quotes, the underlying price quoted with them and the time to expiration are live, while the risk free rate and the dividend yield come from the last historical date, as does the stock price when a chain quotes no price of the underlying. When that date lies more than five days before today (for example with an end_date in the past), a warning is logged.
+Deep in-the-money and far out-of-the-money strikes have wide quotes and can show extreme values (above 100%) that say more about the spread than about the market's view. The smile is most reliable around the money, and a fitted volatility surface (get_volatility_surface), which filters outliers and fits a smooth curve, gives values across all strikes.
 
 **Also known as:** IV, option-implied volatility.
 
@@ -7343,6 +7647,27 @@ exist the result is returned in full. Defaults to None, which keeps every column
 pd.Series &#124; list[str]: Implied Volatility values indexed by ticker and strike price, with the expiration
 date as the Series name. If show_expiration_dates is True, it returns the expiration dates.
 
+**Notes:**
+
+- The price of the underlying quoted with the option chain and the most recent risk free rate and dividend
+yield are used, and the implied volatility is solved at the option's mid price, the middle of its bid and
+ask (the last traded price when the option has no two-sided quote, for example outside market hours). A
+strike without a two-sided quote and without open interest or volume has no implied volatility: its last
+trade can be weeks old, from when the underlying stood elsewhere.
+- The time to expiration is the minutes up to 16:00 New York time on the expiration date over the 525,600
+minutes of a year, as the Cboe counts it.
+- The European implied volatility is the root of the difference between the theoretical and actual option
+price, found with Brent's method on the interval [1e-6, 5]; prices outside the no-arbitrage bounds return
+NaN. The American one is found with Brent's method on [0.001, 5]. The prices of QuantLib's
+QdPlusAmericanEngine invert to the volatility they were priced at.
+- Mid prices and the underlying price quoted with the chain describe the same moment, unlike last traded
+prices, which can be hours or days old for illiquid strikes.
+- The quotes, the underlying price quoted with them and the time to expiration are live, while the risk free
+rate and the dividend yield come from the last historical date, as does the stock price when a chain
+quotes no price of the underlying. When that date lies more than five days before today (for example with
+an end_date in the past), a warning is logged.
+- Related measures: get_american_option, get_volatility_surface.
+
 **As an example:**
 
 ```python
@@ -7370,11 +7695,11 @@ Which returns:
 ---
 
 ## get_volatility_surface
-Calibrate an implied volatility surface across multiple expiries: the smooth smile of each expiry that fits the market-implied smile (see `get_implied_volatility`), a raw SVI curve (Gatheral 2004) per expiry, an SSVI surface (Gatheral and Jacquier 2014) across all expiries at once, or a SABR smile (Hagan et al. 2002) per expiry.
+Calibrate an implied volatility surface across multiple expiries: the smooth smile of each expiry that fits the market-implied smile, a raw SVI curve (Gatheral 2004) per expiry, an SSVI surface (Gatheral and Jacquier 2014) across all expiries at once, or a SABR smile (Hagan et al. 2002) per expiry.
 
 The implied volatility of listed options differs by strike and by expiration: the smile, or skew, of one expiry and the term structure across expiries. The market quotes it only at the strikes and expirations that trade, with noise from wide bid-ask spreads, so a parametric model is fitted to the quotes. That gives a smooth surface that prices and interpolates options at strikes and expirations that do not trade, feeds local and stochastic volatility models, and shows where quotes are inconsistent with each other. A useful surface is free of static arbitrage: of butterfly arbitrage, where an option's price would not be convex in the strike, and of calendar-spread arbitrage, where an option of a longer expiry would be worth less than the same option of a shorter one.
 
-The Stochastic Volatility Inspired Parametrization (SVI) of Gatheral (2004) describes the smile of one expiry with five parameters. Gatheral derived its form from the large-maturity limit of the Heston stochastic volatility model, and its total variance grows linearly in the log strike in both wings, the steepest growth an arbitrage-free smile allows. Gatheral devised it at Merrill Lynch in 1999.
+The Stochastic Volatility Inspired Parametrization (SVI) of Gatheral (2004) describes the smile of one expiry with five parameters. Gatheral derived its form from the large-maturity limit of the Heston stochastic volatility model, and its total variance grows linearly in the log strike in both wings, the steepest growth an arbitrage-free smile allows (Lee, 2004). Gatheral devised it at Merrill Lynch in 1999.
 
 The formula for the Stochastic Volatility Inspired Parametrization gives the total implied variance w, the implied volatility squared times the time to expiration t in years, at the log-moneyness $$k = \ln (K / F)$$, with K the strike price and F the forward price, $$F = S \cdot \exp ((r - q) \cdot t)$$ with S the price of the underlying, r the continuously compounded risk free rate and q the continuously compounded dividend yield:
 
@@ -7406,7 +7731,7 @@ $$
 
 Where rho between -1 and 1 sets the skew of every slice, eta the curvature of the smile and gamma how that curvature falls as the at-the-money variance grows with the expiry. The fit takes $$\theta_{t}$$ from each expiry's at-the-money total variance and keeps eta * (1 + abs(rho)) <= 2 with $$0 < \gamma \leq \tfrac{1}{2}$$, which keeps every slice free of butterfly arbitrage and the surface free of calendar-spread arbitrage when $$\theta_{t}$$ rises with the expiry. With three parameters for the whole surface it follows each smile less closely than the Stochastic Volatility Inspired Parametrization.
 
-The SABR Model (Hagan, Kumar, Lesniewski and Woodward, 2002), short for stochastic alpha, beta, rho, lets the forward price follow a process whose volatility is itself random and correlated with it. Hagan et al. expand the implied volatility of a European option in the time to expiration, which gives a closed formula for the smile of one expiry. It is the standard smile model of the interest rate market and a common alternative for equities, and unlike local volatility it moves the smile in the same direction as the forward.
+The SABR Model (Hagan, Kumar, Lesniewski and Woodward, 2002), short for stochastic alpha, beta, rho, lets the forward price follow a process whose volatility is itself random and correlated with it. Hagan et al. expand the implied volatility of a European option in the time to expiration, which gives a closed formula for the smile of one expiry. Unlike local volatility it moves the smile in the same direction as the forward.
 
 The formula for the SABR Model gives the implied volatility sigma(K) at the strike price K from the forward price F, $$F = S \cdot \exp ((r - q) \cdot T)$$ with S the price of the underlying, r the continuously compounded risk free rate, q the continuously compounded dividend yield and T the time to expiration in years:
 
@@ -7442,6 +7767,7 @@ Where alpha is the initial volatility of the forward, beta between 0 and 1 the e
 
 - paper | Stochastic Volatility Inspired Parametrization: Gatheral, J. (2004). "A Parsimonious Arbitrage-Free Implied Volatility Parameterization with Application to the Valuation of Volatility Derivatives." Global Derivatives & Risk Management, Madrid.
 - paper | Stochastic Volatility Inspired Parametrization, Surface SVI Parametrization: Gatheral, J. and Jacquier, A. (2014). "Arbitrage-Free SVI Volatility Surfaces." Quantitative Finance, 14(1), 59-71.
+- paper | Stochastic Volatility Inspired Parametrization: Lee, R.W. (2004). "The Moment Formula for Implied Volatility at Extreme Strikes." Mathematical Finance, 14(3), 469-480.
 - paper | SABR Model: Hagan, P.S., Kumar, D., Lesniewski, A.S. and Woodward, D.E. (2002). "Managing Smile Risk." Wilmott Magazine, September, 84-108.
 - paper | SABR Model: West, G. (2005). "Calibration of the SABR Model in Illiquid Markets." Applied Mathematical Finance, 12(4), 371-385.
 - library | Referenced against QuantLib's [sabrVolatility](https://github.com/lballabio/QuantLib/blob/v1.44/ql/termstructures/volatility/sabr.cpp#L163){:target="_blank"} (SABR Model)
@@ -7613,9 +7939,11 @@ Which returns:
 ---
 
 ## get_local_volatility_surface
-Calculate the Dupire (1994) local volatility surface: the volatility of the stock at each price and time that reproduces the SVI or SSVI implied volatility surface fitted to the option chains (see `get_volatility_surface`).
+Calculate the Dupire (1994) local volatility surface: the volatility of the stock at each price and time that reproduces the SVI or SSVI implied volatility surface fitted to the option chains.
 
-The Dupire Local Volatility (Dupire, 1994) is the volatility, as a function of the price of the underlying and the time, of the only diffusion of the stock price that reprices every European option of an implied volatility surface. Dupire showed that the prices of European options at all strikes and expirations determine that function. Where the implied volatility at a strike is an average of the volatility along the paths to expiration, the local volatility is the instantaneous volatility the market prices for the moment the underlying stands at the strike K at the time T. It is the input of local volatility models, which price path-dependent options consistently with the smile, and it shows the skew more steeply than the implied volatility, about twice as steep near the money. The surface it starts from is either the Stochastic Volatility Inspired Parametrization, fitted per expiry, or the Surface SVI Parametrization, fitted to all expiries at once (see get_volatility_surface); the formula is the same for both.
+The Dupire Local Volatility (Dupire, 1994) is the volatility, as a function of the price of the underlying and the time, of the only diffusion of the stock price that reprices every European option of an implied volatility surface. Dupire showed that the prices of European options at all strikes and expirations determine that function.
+
+Where the implied volatility at a strike is an average of the volatility along the paths to expiration, the local volatility is the instantaneous volatility the market prices for the moment the underlying stands at the strike K at the time T. It is the input of local volatility models, which price path-dependent options consistently with the smile, and it shows the skew more steeply than the implied volatility, about twice as steep near the money. The surface it starts from is either the Stochastic Volatility Inspired Parametrization, fitted per expiry, or the Surface SVI Parametrization, fitted to all expiries at once; the formula is the same for both.
 
 The formula for the Dupire Local Volatility writes the Dupire equation in the total implied variance w(k, T), the implied volatility squared times the time to expiration T in years, at the log-moneyness $$k = \ln (K / F_{T})$$, with $$F_{T}$$ the forward price of the expiry, $$F_{T} = S \cdot \exp ((r - q) \cdot T)$$ with S the price of the underlying, r the continuously compounded risk free rate and q the continuously compounded dividend yield. With $$w_{k}$$ and $$w_{kk}$$ the first and second derivative of w in k, the function g(k) measures how convex the option prices are in the strike:
 
@@ -7693,6 +8021,7 @@ construction where the at-the-money variance rises with the expiry.
 (1 - strike_price_range) to (1 + strike_price_range) times it, the same for every expiry, and every expiry
 has its own forward price, so the same strike is another log-moneyness at each expiry.
 - The risk free rate is converted to continuous compounding and the dividend yield is ln(1 + dividend yield).
+- Related measures: get_volatility_surface.
 
 **As an example:**
 
@@ -7727,11 +8056,13 @@ Which returns:
 ---
 
 ## get_risk_neutral_density
-Calculate the market-implied risk-neutral probability density of the underlying's price at expiration: how likely the market prices each price at expiration, via the Breeden-Litzenberger (1978) theorem, applied to a volatility smile calibrated to real market option prices (see `get_implied_volatility`) rather than a single flat assumed volatility.
+Calculate the market-implied risk-neutral probability density of the underlying's price at expiration: how likely the market prices each price at expiration, via the Breeden-Litzenberger (1978) theorem, applied to a volatility smile calibrated to real market option prices rather than a single flat assumed volatility.
 
-`get_partial_derivative` computes the same second-derivative relationship but with one flat volatility value applied at every strike -- with a flat volatility input, the second derivative can only ever recover a lognormal density regardless of what the real market smile looks like, which defeats the entire purpose of the theorem. This method instead first calibrates a raw SVI (Gatheral 2004) curve to the actual market smile (see `get_volatility_surface`) and evaluates the density from that.
+The risk-neutral density is the probability distribution of the underlying's price at expiration that option prices imply. Breeden and Litzenberger (1978) showed that it is the second derivative of the call price with respect to the strike, grown at the risk-free rate, so it can be read from the prices of calls across strikes. It shows how likely the market prices each outcome, including the skew and fat tails that a lognormal distribution leaves out.
 
-The formula is as follows:
+The density is only as good as the smile it starts from. With one flat volatility at every strike the second derivative can only ever recover a lognormal density, regardless of what the real market smile looks like, so it would not show the density the market implies. The density therefore starts from a raw SVI curve (Gatheral, 2004) calibrated to the actual market smile.
+
+The formula for the risk-neutral density is as follows:
 
 $$
 f(K) = \exp\left(r \cdot t\right) \cdot C_{\text{KK}}(K)
@@ -7741,15 +8072,11 @@ $$
 \text{where}\;\; C_{\text{KK}}(K) = \frac{C(K - h) - 2 \cdot C(K) + C(K + h)}{h^{2}}
 $$
 
-Where C(K) is the Black-Scholes call price at strike K, using the SVI-smoothed implied volatility at that strike, r is the continuously compounded risk-free rate and t is the time to expiration. $$C_{\text{KK}}$$ is the second derivative of the call price in the strike, approximated numerically by the three-point central difference of the where line on a fine, evenly-spaced strike grid with spacing h, since the smile only gives implied volatility at a sparse set of traded strikes. The first and last grid points have no neighbor on one side and are left out.
+Where C(K) is the Black-Scholes call price at strike K, using the SVI-smoothed implied volatility at that strike, r is the continuously compounded risk-free rate and t is the time to expiration in years. $$C_{\text{KK}}$$ is the second derivative of the call price in the strike, approximated numerically by the three-point central difference on a fine, evenly-spaced strike grid with spacing h, since the smile only gives implied volatility at a sparse set of traded strikes.
 
-The option chains, the price of the underlying quoted with them and the time to expiration (to 16:00 New York time on the expiration date) are live, while the risk free rate and the dividend yield come from the last historical date; a warning is logged when that date lies more than five days before today.
-
-See the paper: Breeden, D.T., & Litzenberger, R.H. (1978), "Prices of State-Contingent Claims Implicit in Option Prices", Journal of Business, 51(4), 621-651. [https://www.jstor.org/stable/2352653](https://www.jstor.org/stable/2352653){:target="_blank"}
+A density that goes negative at some strike indicates a butterfly-arbitrage violation (the call price is not convex in the strike) in the underlying market quotes or the SVI fit, which a well-calibrated, liquid smile should not produce.
 
 **Also known as:** Breeden-Litzenberger, implied risk-neutral distribution.
-
-Notes: A warning is logged (not raised) for any ticker whose density goes negative at some strike -- this indicates a butterfly-arbitrage violation (the call price is not convex in the strike) in the underlying market quotes or the SVI fit, which a well-calibrated, liquid smile should not produce.
 
 **References:**
 
@@ -7799,6 +8126,15 @@ expiration date.
 
 pd.DataFrame: The risk-neutral probability density, indexed by strike
 price, with one column per ticker.
+
+**Notes:**
+
+- The first and last grid points have no neighbour on one side and are left out.
+- The option chains, the price of the underlying quoted with them and the time to expiration (to 16:00 New
+York time on the expiration date) are live, while the risk free rate and the dividend yield come from the
+last historical date; a warning is logged when that date lies more than five days before today.
+- A warning is logged (not raised) for any ticker whose density goes negative at some strike.
+- Related measures: get_implied_volatility, get_volatility_surface, get_partial_derivative.
 
 **As an example:**
 
@@ -7899,13 +8235,13 @@ Which returns:
 ## get_heston_parameters
 Calibrate the Heston (1993) stochastic volatility model to each ticker's option chain: the one set of parameters per ticker that reproduces the market's implied volatility across the term structure, from about a month to a year and a half, at once.
 
-In the Heston model the variance of the stock follows a mean-reverting square-root process correlated with the stock, $$dS = (r - q) S dt + \sqrt{v} S$$ dW_1 and $$dv = \kappa (\theta - v) dt + \sigma \sqrt{v}$$ dW_2 with dW_1 dW_2 = $$\rho dt$$. Its five parameters read directly: $$\sqrt{v_{0}}$$ is today's volatility, $$\sqrt{\theta}$$ the volatility the market expects in the long run, $$\kappa$$ how fast it gets there (a half-life of $$\ln (2) / \kappa$$ years), $$\sigma$$ the volatility of the variance (the curvature of the smile) and $$\rho$$ the correlation of the stock with its variance (the skew: negative for equities, whose volatility rises as they fall).
+The Heston (1993) model is a stochastic volatility model: the variance of the stock follows a mean-reverting square-root process correlated with the stock, $$dS = (r - q) S dt + \sqrt{v} S$$ dW_1 and $$dv = \kappa (\theta - v) dt + \sigma \sqrt{v}$$ dW_2 with dW_1 dW_2 = $$\rho dt$$. With one set of parameters it produces both the smile and the term structure of implied volatility, and calibrating it means finding the parameters at which its prices match the market's.
 
-By default the fit uses the listed expiration nearest to each of 1, 2, 3, 6, 9, 12 and 18 months (expiration_months), leaving out those less than 14 calendar days away, so that $$\kappa$$ and $$\theta$$, which describe how the variance moves across the term structure, are pinned down by expirations far apart. Each expiration contributes its out-of-the-money quotes: the puts below the forward price and the calls above it. Those are the liquid side of the chain; an in-the-money option is mostly its exercise value, so its implied volatility is dominated by the bid-ask spread. The implied volatility of each side (see `get_implied_volatility`) is cleaned of outliers with the same median-absolute-deviation filter as `get_volatility_surface`.
+Its five parameters read directly: $$\sqrt{v_{0}}$$ is today's volatility, $$\sqrt{\theta}$$ the volatility the market expects in the long run, $$\kappa$$ how fast it gets there (a half-life of $$\ln (2) / \kappa$$ years), $$\sigma$$ the volatility of the variance (the curvature of the smile) and $$\rho$$ the correlation of the stock with its variance (the skew: negative when the variance rises as the stock falls).
 
-The parameters minimize the vega-weighted price errors, to first order the errors in implied volatility, with a soft-l1 loss so that a few stale quotes cannot dominate. Quotes whose vega is below 5% of the at-the-money vega of their expiration are left out. The fit is a bounded least squares from two fixed starting points (see `heston_model.get_heston_parameters`), with every expiration priced by the COS method of Fang and Oosterlee (2008) with as many terms as the fitted parameters need, so the same quotes always give the same parameters.
+The fit uses expirations far apart, so that $$\kappa$$ and $$\theta$$, which describe how the variance moves across the term structure, are pinned down. Each expiration contributes its out-of-the-money quotes: the puts below the forward price and the calls above it. An in-the-money option is mostly its exercise value, so its implied volatility is dominated by the bid-ask spread. The parameters minimize the vega-weighted price errors, to first order the errors in implied volatility, with a soft-l1 loss so that a few stale quotes cannot dominate.
 
-The formula is as follows:
+The formula for the Heston calibration is as follows:
 
 $$
 \phi(u) = \exp\left(C + D \cdot v_{0}\right)
@@ -7923,20 +8259,18 @@ $$
 \text{Feller Ratio} = \frac{2 \cdot \kappa \cdot \theta}{\sigma^{2}}
 $$
 
-Where $$\phi (u)$$ is the characteristic function of $$\ln (S_{T} / F)$$ in the form of Albrecher et al. (2007), Re the real part, i the imaginary unit, Integral(0, Infinity, f) the integral of f over u from 0 to infinity, and the parameters minimize the Loss, with Soft Loss the soft-l1 loss.
+Where phi(u) is the characteristic function of $$\ln (S_{T} / F)$$ in the form of Albrecher et al. (2007), Re the real part, i the imaginary unit, Integral(0, Infinity, f) the integral of f over u from 0 to infinity and Soft Loss the soft-l1 loss. S is the price of the underlying, K the strike, F the forward price, r the continuously compounded risk-free rate, q the continuously compounded dividend yield, T the time to expiration in years and $$\sigma_{i}$$ the market implied volatility of quote i (a put and a call of the same strike have the same implied volatility error, as both models satisfy put-call parity).
 
-Where S is the price of the underlying quoted with the nearest chain, K the strike, F the forward price, r the continuously compounded risk-free rate, q the continuous dividend yield, T the time to expiration in years (to 16:00 New York time on the expiration date) and $$\sigma_{i}$$ the market implied volatility of quote i (a put and a call of the same strike have the same implied volatility error, as both models satisfy put-call parity). A Feller ratio of 1 or more keeps the variance above zero. It is reported rather than imposed: fits to equity smiles commonly break it, because the steep skew asks for a high $$\sigma$$.
-
-The RMSE is the root mean squared difference between the implied volatility of the fitted Heston prices, from a COS series converged to 1e-10 per unit of the strike, and the market's, over the quotes fitted.
-
-See: Heston, S. L. (1993), "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options", The Review of Financial Studies, 6(2), 327-343; Albrecher, H., Mayer, P., Schoutens, W. and Tistaert, J. (2007), "The Little Heston Trap", Wilmott Magazine; Fang, F. and Oosterlee, C. W. (2008), "A Novel Pricing Method for European Options Based on Fourier-Cosine Series Expansions", SIAM Journal on Scientific Computing, 31(2), 826-848.
+A Feller ratio of 1 or more keeps the variance above zero. It is reported rather than imposed: a steep skew asks for a high $$\sigma$$, which can break it.
 
 **Also known as:** Heston calibration, stochastic volatility calibration, Heston model fit.
 
-Notes: Heston is calibrated across the term structure because its parameters describe it: with one expiration, or several within a few weeks, $$\kappa$$ and $$\theta$$ are hardly identified separately and $$\kappa$$ and $$\sigma$$ run to their bounds. The expirations under 14 days are left out by default: their smiles are dominated by jump risk (earnings and other events) and by the bid-ask spread, which a diffusion like Heston cannot produce without an implausibly fast mean reversion and volatile variance. The At Bound column names the parameters that end at a bound of the search (v0 and $$\theta$$ from 0.0001 to 4, $$\kappa$$ from 0.001 to 20, a half-life of under two weeks at 20, $$\sigma$$ from 0.01 to 5 and $$\rho$$ from -0.999 to 0.999), and a warning is logged with it. A parameter at its bound is a sign that the quotes ask for more than the model has, such as jumps or a humped term structure, and the other parameters then compensate for it, so they are less meaningful. Even within the bounds $$\kappa$$ and $$\sigma$$ trade off: a faster mean reversion with a more volatile variance gives much the same smile, so on a real surface the fit is flat along that direction and two similar smiles can give a quite different $$\kappa$$. The long-run level $$\theta$$, the Feller ratio and the at-the-money term structure are far better determined than $$\kappa$$ and $$\sigma$$ separately. Listed options on single stocks are American; the fit treats their implied volatility as European, as `get_volatility_surface` does. The Heston prices themselves are available as `heston_model.get_heston_price`.
-
 **References:**
 
+- paper | Heston, S. L. (1993). "A Closed-Form Solution for Options with Stochastic Volatility with Applications to Bond and Currency Options." The Review of Financial Studies, 6(2), 327-343.
+- paper | Gatheral, J. (2006). "The Volatility Surface: A Practitioner's Guide." Wiley.
+- paper | Albrecher, H., Mayer, P., Schoutens, W. and Tistaert, J. (2007). "The Little Heston Trap." Wilmott Magazine.
+- paper | Fang, F. and Oosterlee, C. W. (2008). "A Novel Pricing Method for European Options Based on Fourier-Cosine Series Expansions." SIAM Journal on Scientific Computing, 31(2), 826-848.
 - library | Referenced against QuantLib's [HestonModelHelper](https://www.quantlib.org/reference/class_quant_lib_1_1_heston_model_helper.html){:target="_blank"}
 - library | Referenced against QuantLib's [AnalyticHestonEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_analytic_heston_engine.html){:target="_blank"}
 - library | Shares similar logic as QuantLib's [COSHestonEngine](https://www.quantlib.org/reference/class_quant_lib_1_1_c_o_s_heston_engine.html){:target="_blank"}
@@ -7977,6 +8311,37 @@ At Bound, the parameters that end at a bound of the search (empty when none does
 
 ValueError: If no ticker lists an expiration 14 days or more away.
 
+**Notes:**
+
+- Heston is calibrated across the term structure because its parameters describe it: with one expiration,
+or several within a few weeks, $$\kappa$$ and $$\theta$$ are hardly identified separately and $$\kappa$$ and $$\sigma$$ run to their bounds.
+The expirations under 14 days are left out by default: their smiles are dominated by jump risk (earnings
+and other events) and by the bid-ask spread, which a diffusion like Heston cannot produce without an
+implausibly fast mean reversion and volatile variance.
+- The At Bound column names the parameters that end at a bound of the search (v0 and $$\theta$$ from 0.0001 to 4, $$\kappa$$
+from 0.001 to 20, a half-life of under two weeks at 20, $$\sigma$$ from 0.01 to 5 and $$\rho$$ from -0.999 to 0.999), and
+a warning is logged with it. A parameter at its bound is a sign that the quotes ask for more than the model
+has, such as jumps or a humped term structure, and the other parameters then compensate for it, so they
+are less meaningful.
+- Even within the bounds $$\kappa$$ and $$\sigma$$ trade off: a faster mean reversion with a more volatile variance gives
+much the same smile, so on a real surface the fit is flat along that direction and two similar smiles can
+give a quite different $$\kappa$$. The long-run level $$\theta$$, the Feller ratio and the at-the-money term structure are
+far better determined than $$\kappa$$ and $$\sigma$$ separately.
+- Listed options on single stocks are American; the fit treats their implied volatility as European, as
+get_volatility_surface does. The Heston prices themselves are available as heston_model.get_heston_price.
+- By default the fit uses the listed expiration nearest to each of 1, 2, 3, 6, 9, 12 and 18 months
+(expiration_months), leaving out those less than 14 calendar days away. The implied volatility of each
+side (see get_implied_volatility) is cleaned of outliers with the same median-absolute-deviation filter as
+get_volatility_surface.
+- Quotes whose vega is below 5% of the at-the-money vega of their expiration are left out. The fit is a
+bounded least squares from two fixed starting points (see heston_model.get_heston_parameters), with every
+expiration priced by the COS method of Fang and Oosterlee (2008) with as many terms as the fitted
+parameters need, so the same quotes always give the same parameters.
+- S is the price of the underlying quoted with the nearest chain and T runs to 16:00 New York time on the
+expiration date.
+- The RMSE is the root mean squared difference between the implied volatility of the fitted Heston prices,
+from a COS series converged to 1e-10 per unit of the strike, and the market's, over the quotes fitted.
+
 **As an example:**
 
 ```python
@@ -7999,11 +8364,11 @@ Which returns:
 ## get_heston_nandi_model
 Calculate European option prices in the GARCH model of Heston and Nandi (2000): what calls and puts on each ticker are worth when its variance follows a GARCH process with a leverage effect, with the GARCH parameters fitted on each ticker's own daily returns.
 
-Where the Black-Scholes model takes one volatility for the whole life of the option, the Heston-Nandi model lets the daily variance follow a GARCH(1, 1) process with a leverage effect: it starts from the variance the GARCH filter forecasts for tomorrow, reverts to its long-run level at the speed the returns show, and rises more after a fall than after a rise. The prices therefore follow the current volatility regime of the stock and carry a skew, without any option prices as input. It is the GARCH option pricing model with a closed form.
+The Heston-Nandi model prices options on a stock whose variance changes from day to day. Where the Black-Scholes model takes one volatility for the whole life of the option, the Heston-Nandi model lets the daily variance follow a GARCH(1, 1) process with a leverage effect: it starts from the variance the GARCH filter forecasts for tomorrow, reverts to its long-run level at the speed the returns show, and rises more after a fall than after a rise. The prices therefore follow the current volatility regime of the stock and carry a skew, without any option prices as input. It is a GARCH option pricing model with a closed form.
 
-The parameters are fitted by maximum likelihood on the daily log returns (from the Adj Close) over the risk-free rate of the historical data up to the pricing date (see `garch_option_model.get_heston_nandi_parameters`), so a past pricing date only uses what was known then. Under the risk-neutral measure the price of risk $$\lambda$$ becomes -½ and the asymmetry $$\gamma$$ becomes $$\gamma + \lambda$$ + ½, and the price follows from the moment generating function of the log price by Fourier inversion.
+The parameters are fitted by maximum likelihood on the daily log returns over the risk-free rate, so a past pricing date only uses what was known then. Under the risk-neutral measure the price of risk $$\lambda$$ becomes -½ and the asymmetry $$\gamma$$ becomes $$\gamma + \lambda$$ + ½, and the price follows from the moment generating function of the log price by Fourier inversion.
 
-The formula is as follows:
+The formula for the Heston-Nandi model is as follows:
 
 $$
 R_{t} - \frac{r_{t}}{252} = \lambda \cdot h_{t} + \sqrt{h_{t}} \cdot z_{t}
@@ -8021,11 +8386,7 @@ $$
 \text{Call} = S \cdot \exp\left(-q \cdot T\right) - \frac{\sqrt{F \cdot K} \cdot \exp\left(-r \cdot T\right)}{\pi} \cdot \text{Integral}\left(0, \infty, \frac{\text{Re}\left(\exp\left(i \cdot u \cdot \ln\left(\frac{F}{K}\right)\right) \cdot \phi_{X}\left(u - \frac{i}{2}\right)\right)}{u^{2} + \frac{1}{4}}\right)
 $$
 
-With A and B from a backward recursion over the trading days, Re the real part, i the imaginary unit and Integral(0, Infinity, f) the integral of f over u from 0 to infinity.
-
-Where $$R_{t}$$ is the daily log return, $$r_{t}$$ the risk-free rate of that day, $$h_{t}$$ the conditional variance, $$z_{t}$$ the standard normal shock, $$\omega$$, $$\alpha$$, $$\beta$$, $$\gamma$$ and $$\lambda$$ the fitted parameters, S the traded close on the pricing date, K the strike, h the variance forecast for the next trading day, r the continuously compounded risk-free rate, q the continuous dividend yield (ln(1 + dividend yield)), T the number of trading days to expiration over 252 and $$\phi_{X}$$ the characteristic function of $$\ln (S_{T} / F)$$ with F the forward price. The trading days to an expiration are the weekdays after the pricing date up to and including it, so an expiration on a weekend has the value of the Friday before it and one on the next weekday is one GARCH step away. The prices are computed with the COS method of Fang and Oosterlee (2008), which agrees with the Fourier integral within 1e-10 here and prices all strikes of an expiration at once.
-
-See: Heston, S. L. and Nandi, S. (2000), "A Closed-Form GARCH Option Valuation Model", The Review of Financial Studies, 13(3), 585-625. Checked against a Monte Carlo simulation of the risk-neutral process and the Black-Scholes price at $$\alpha = \beta = 0$$.
+Where $$R_{t}$$ is the daily log return, $$r_{t}$$ the risk-free rate of that day, $$h_{t}$$ the conditional variance, $$z_{t}$$ the standard normal shock, omega, alpha, beta, gamma and lambda the fitted parameters, S the price on the pricing date, K the strike, h the variance forecast for the next trading day, r the continuously compounded risk-free rate, q the continuously compounded dividend yield, T the time to expiration in years, A and B the result of a backward recursion over the trading days, $$\phi_{X}$$ the characteristic function of $$\ln (S_{T} / F)$$ with F the forward price, Re the real part, i the imaginary unit and Integral(0, Infinity, f) the integral of f over u from 0 to infinity.
 
 **Also known as:** Heston-Nandi model, GARCH option pricing, HN-GARCH.
 
@@ -8074,6 +8435,19 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 pd.DataFrame: Heston-Nandi option values with the tickers and strike prices as the index and the
 expiration dates as the columns, or with show_parameters the fitted parameters per ticker.
+
+**Notes:**
+
+- The parameters are fitted on the daily log returns of the Adj Close over the risk-free rate of the
+historical data up to the pricing date (see garch_option_model.get_heston_nandi_parameters).
+- S is the traded close on the pricing date, q is ln(1 + dividend yield) and T is the number of trading days
+to expiration over 252. The trading days to an expiration are the weekdays after the pricing date up to and
+including it, so an expiration on a weekend has the value of the Friday before it and one on the next
+weekday is one GARCH step away.
+- The prices are computed with the COS method of Fang and Oosterlee (2008), which agrees with the Fourier
+integral within 1e-10 here and prices all strikes of an expiration at once.
+- The prices are checked against a Monte Carlo simulation of the risk-neutral process and the Black-Scholes
+price at $$\alpha = \beta = 0$$.
 
 **As an example:**
 
