@@ -12,7 +12,7 @@ require "kramdown"
 # The rendered HTML is read with kramdown's own HTML parser (no extra gem).
 module DocsMarkdownCopies
   SITE_URL = "https://www.jeroenbouma.com"
-  DROP = /(?:\A|\s)(?:docs-next|ft-chart-actions|ft-chart|sr-only)(?:\s|\z)|nav__/
+  DROP = /(?:\A|\s)(?:docs-next|ft-chart-actions|ft-chart|sr-only|docs-example__bar)(?:\s|\z)|nav__/
 
   module_function
 

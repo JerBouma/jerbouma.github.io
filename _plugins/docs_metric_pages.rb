@@ -624,6 +624,25 @@ module DocsMetricPages
     ["Example", names.join(", "), period].reject { |x| x.nil? || x.empty? }.map { |x| CGI.escapeHTML(x) }.join(" · ")
   end
 
+  # The example card: a tab bar (Python, then the same question for ChatGPT or Claude)
+  # with what the example runs on at its right, and one panel per tab, the first
+  # one open (assets/js/docs-tabs.js). The h2 stays for the outline, search and the
+  # Markdown copy; the bar shows its text.
+  def example_card(label, panels)
+    meta = label.sub(/\AExample(?: · )?/, "")
+    out = +%(<div class="docs-example docs-tabs" markdown="1">\n<h2 class="docs-example__label" id="example">#{label}</h2>\n)
+    out << %(<div class="docs-tabs__bar docs-example__bar" role="tablist">)
+    panels.each_with_index do |(tab, icon, _), i|
+      out << %(<button type="button" role="tab" class="docs-tabs__tab#{' is-active' if i.zero?}" aria-selected="#{i.zero?}"><i class="#{icon}" aria-hidden="true"></i>#{tab}</button>)
+    end
+    out << %(<span class="docs-example__meta">#{meta}</span>) unless meta.empty?
+    out << "</div>\n"
+    panels.each_with_index do |(_, _, body), i|
+      out << %(<div class="docs-tabs__panel" role="tabpanel" markdown="1"#{' hidden' unless i.zero?}>\n\n#{body.strip}\n\n</div>\n)
+    end
+    out << "</div>\n\n"
+  end
+
   # Tabs (Chart and Table, Python and the MCP question): the first panel shows,
   # the buttons switch (assets/js/docs-tabs.js). Panels hold Markdown.
   def tabs(id, panels)
@@ -648,13 +667,13 @@ module DocsMetricPages
 
   # A page without a question of its own still says how to use it through the server
   def mcp_pointer(name)
-    "To use #{name.start_with?('The ') ? name.sub('The ', 'the ') : "the #{name}"} in Claude or ChatGPT, add the Finance Toolkit MCP server at #{MCP_LINK} and ask for it in plain English.\n{: .docs-boilerplate}\n\n"
+    "To use #{name.start_with?('The ') ? name.sub('The ', 'the ') : "the #{name}"} in ChatGPT or Claude, add the Finance Toolkit MCP server at #{MCP_LINK} and ask for it in plain English.\n{: .docs-boilerplate}\n\n"
   end
 
   def mcp_question(site, key, fn_name)
     spec = site.data.dig("financetoolkit_mcp", key, fn_name)
     return "" unless spec
-    out = +"To ask this in Claude or ChatGPT, add the Finance Toolkit MCP server at #{MCP_LINK}, then ask:\n{: .docs-boilerplate}\n\n"
+    out = +"To ask this in ChatGPT or Claude, add the Finance Toolkit MCP server at #{MCP_LINK}, then ask:\n{: .docs-boilerplate}\n\n"
     out << %(<div class="ca-q docs-mcp-question" id="mcp-question"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>#{CGI.escapeHTML(spec['question'].to_s.strip)}</p></div>\n\n)
   end
 
@@ -768,29 +787,29 @@ module DocsMetricPages
         code = code.sub(/(?:\.(?:tail|head)\(\d*\)|\.iloc\[(?:\[[^\]]*\]|[^\],\[]*)\])(\s*```\s*)\z/, '\1')
         result = full
       end
-      # the example sits in a card of its own under the description: a quiet
-      # label with what it runs on, the code and the question, then the result
-      # the label is the section's heading, styled as the card's quiet label
-      out << %(<div class="docs-example" markdown="1">\n<h2 class="docs-example__label" id="example">#{example_label(code)}</h2>\n\n)
-      # one lead-in with the install, the Python code, then the same question through
-      # the Finance Toolkit MCP right under it (no tabs: both are short)
+      # the example sits in a card under the description: the code in one tab, the
+      # same question for ChatGPT or Claude in the other, then what it returns
+      python = +""
       unless code.strip.empty?
-        out << "Install the [Finance Toolkit](/projects/financetoolkit) with `pip install financetoolkit -U`, then call `#{fn_name}`:\n{: .docs-boilerplate}\n\n"
-        out << code.rstrip << "\n\n"
+        python << "Install with `pip install financetoolkit -U`, then:\n{: .docs-example__install}\n\n"
+        python << code.rstrip << "\n\n"
         # the parameters matter to whoever runs the code, so they fold away under
         # it, behind a Parameters button in the code's header (assets/js/copyCode.js)
         unless parameters.empty?
-          out << parameters_table(site, fn_name, parameters)
-                   .sub('<div class="docs-params">', %(<div class="docs-params docs-params--panel" id="parameters" aria-label="Parameters of #{fn_name}" hidden>)) << "\n"
+          python << parameters_table(site, fn_name, parameters)
+                      .sub('<div class="docs-params">', %(<div class="docs-params docs-params--panel" id="parameters" aria-label="Parameters of #{fn_name}" hidden>)) << "\n"
         end
         # the docstring's Notes fold away the same way, behind a Notes button
         unless notes.empty?
-          out << %(<div class="docs-notes docs-notes--panel" id="notes" aria-label="Notes on #{fn_name}" hidden markdown="1">\n\n#{notes}\n\n</div>\n\n)
+          python << %(<div class="docs-notes docs-notes--panel" id="notes" aria-label="Notes on #{fn_name}" hidden markdown="1">\n\n#{notes}\n\n</div>\n\n)
         end
       end
-      out << (mcp.empty? ? mcp_pointer(name) : mcp)
+      panels = []
+      panels << ["Python", "fab fa-python", python] unless python.empty?
+      panels << ["Ask ChatGPT or Claude", "fas fa-comments", mcp.empty? ? mcp_pointer(name) : mcp]
+      out << example_card(example_label(code), panels)
       unless result.empty?
-        out << "Which returns:\n\n"
+        out << "Which returns:\n{: .docs-example__returns}\n\n"
         # the chart (_data/financetoolkit_docs_charts/<module>.yml) with a Table button in its
         # top right that lays the full table over it; ft-charts.js adds a Data (CSV) button
         own = "/assets/data/financetoolkit-docs-charts/#{key}/#{chart_id}.json"
@@ -803,7 +822,6 @@ module DocsMetricPages
           out << result << "\n\n"
         end
       end
-      out << "\n</div>\n\n"
       out << own_data(fn_name, parameters) if key == "econometrics"
     end
     if !parameters.empty? && !out.include?('id="parameters"')
@@ -1433,11 +1451,9 @@ module DocsMetricPages
       out << "<!--terms-->\n\n" << c["description"].to_s.strip << "\n\n<!--/terms-->\n\n"
       code, _, result = c["example"].to_s.partition(/^Which returns:[ \t]*$/)
       unless code.strip.empty?
-        out << %(<div class="docs-example" markdown="1">\n<h2 class="docs-example__label" id="example">#{example_label(code)}</h2>\n\n)
-        out << "Install the [Finance Toolkit](/projects/financetoolkit) with `pip install financetoolkit -U`, then:\n{: .docs-boilerplate}\n\n"
-        out << code.strip << "\n\n"
-        out << "Which returns:\n\n" << result.strip << "\n\n" unless result.strip.empty?
-        out << "\n</div>\n\n"
+        python = "Install with `pip install financetoolkit -U`, then:\n{: .docs-example__install}\n\n#{code.strip}\n"
+        out << example_card(example_label(code), [["Python", "fab fa-python", python]])
+        out << "Which returns:\n{: .docs-example__returns}\n\n" << result.strip << "\n\n" unless result.strip.empty?
       end
       out << references_section(c["references"].to_s)
       metrics, related = [], []
