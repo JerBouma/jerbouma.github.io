@@ -10204,7 +10204,7 @@ The Z-Score of a price is the number of standard deviations it lies above or bel
 The formula for the Z-Score is as follows:
 
 $$
-Z - \text{Score} = \frac{\text{Close} - \text{Mean}(\text{Close})}{\text{StdDev}(\text{Close})}
+\text{Z-Score} = \frac{\text{Close} - \text{Mean}(\text{Close})}{\text{StdDev}(\text{Close})}
 $$
 
 Where Mean(Close) and StdDev(Close) are the mean and the sample standard deviation (ddof=1) of the full history or of every rolling window.
