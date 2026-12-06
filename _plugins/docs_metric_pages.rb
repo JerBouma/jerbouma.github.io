@@ -1156,7 +1156,9 @@ module DocsMetricPages
     unless siblings.empty?
       links = siblings.map { |t, u| "[#{t}](#{u})" }
       list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
-      text += "\n\nThe #{list} #{links.size > 1 ? 'each have a page' : 'has a page'} of #{links.size > 1 ? 'their' : 'its'} own.\n{: .docs-siblings}"
+      # the other methods of the same function, said as such: "The Polarized Fractal
+      # Efficiency has a page" on the Efficiency Ratio's page left the link unexplained
+      text += "\n\nWith another method, the same function gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page.\n{: .docs-siblings}"
     end
     all = blocks[:blocks].map { |b| b[:name] }
     parts.merge(:description => text, :summary => own.map { |b| b[:text] }.join("\n\n"),

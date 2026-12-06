@@ -34,6 +34,17 @@ exclude:
   - liquidity ratio
   - carry
   - discounting
+  - holding period
+  - return attribution
+  - capital investment
+  - monte carlo simulation
+  - discount rate
+  - default probability
+  - drawdown risk
+  - abnormal return
+  - earnings growth
+  - crypto news
+  - bond yields
 local:
   - bias
   - percentile
@@ -53,6 +64,26 @@ local:
   - ultima
   - veta
   - turnover
+  - efficiency ratio
+  - turnover ratio
+  - hedge ratio
+  - calendar spread
+  - tax burden
+  - interest payments
+  - concentration
+  - tracking
+  - MOM
+  - PSY
+  - EWMA
+  - epsilon
+  - HILO
+  - CCC
+  - CFO
+  - rate of change
+  - average price
+  - debt ratio
+  - transition probabilities
+  - leverage factor
 # pin: names several pages carry, linked to the one that defines them
 pin:
   expected shortfall: /projects/financetoolkit/docs/risk/conditional-value-at-risk-cvar
