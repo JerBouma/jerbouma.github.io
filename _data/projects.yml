@@ -28,7 +28,7 @@ maintained:
       since: "2026"
       lead: "The Finance Toolkit for AI assistants. Ask a question in plain English and the assistant fetches the data and runs the calculation, with every number computed by the same open-source formulas."
       links:
-        - { label: "Example conversations", url: "/projects/financetoolkit/mcp#example-conversations" }
+        - { label: "See it in action", url: "/projects/mcp-chat?server=ft" }
   - name: "Finance Database"
     url: /projects/financedatabase
     github: "https://github.com/JerBouma/FinanceDatabase"

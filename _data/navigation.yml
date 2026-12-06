@@ -125,8 +125,6 @@ financetoolkit:
 financetoolkit-mcp:
   - title: Introduction
     url: /projects/financetoolkit/mcp#site-nav
-  - title: <font color="#0284c7">Playground</font>
-    url: /projects/mcp-chat?server=ft
   - title: "Why this MCP"
     url: /projects/financetoolkit/mcp#why-the-finance-toolkit-mcp
   - title: "Installation"
@@ -136,38 +134,17 @@ financetoolkit-mcp:
         url: /projects/financetoolkit/mcp#remote-server
       - title: Local Clients
         url: /projects/financetoolkit/mcp#local-clients
-  - title: <font color="#d67f05">Documentation</font>
-    url: /projects/financetoolkit/docs
-  - title: "Example Conversations"
-    url: /projects/financetoolkit/mcp#example-conversations
+  - title: "How It Works"
+    url: /projects/financetoolkit/mcp#how-it-works
     children:
-      - title: ASML Investment Case
-        url: /projects/financetoolkit/mcp#ex-asml
-      - title: European Banks
-        url: /projects/financetoolkit/mcp#ex-bank-solvency
-      - title: US Economic Cycle
-        url: /projects/financetoolkit/mcp#ex-us-cycle
-      - title: Diversification
-        url: /projects/financetoolkit/mcp#ex-diversification
-  - title: "FAQ"
-    url: /projects/financetoolkit/mcp#faq
-  - title: "Under the Hood"
-    url: /projects/financetoolkit/mcp/architecture
-    children:
-      - title: Modules
-        url: /projects/financetoolkit/mcp/architecture#module-overview
-      - title: Startup
-        url: /projects/financetoolkit/mcp/architecture#startup-sequence
-      - title: Router Pattern
-        url: /projects/financetoolkit/mcp/architecture#the-router-pattern
-      - title: Dispatch
-        url: /projects/financetoolkit/mcp/architecture#dispatch-categories
-      - title: OAuth & API Keys
-        url: /projects/financetoolkit/mcp/architecture#oauth-21-and-api-key-resolution
-      - title: Utilities
-        url: /projects/financetoolkit/mcp/architecture#utility-tools
-      - title: Setup Wizard
-        url: /projects/financetoolkit/mcp/architecture#setup-wizard
+      - title: Finding the Right Calculation
+        url: /projects/financetoolkit/mcp#finding-the-right-calculation
+      - title: What Comes Back
+        url: /projects/financetoolkit/mcp#what-comes-back
+      - title: Your API Key
+        url: /projects/financetoolkit/mcp#your-api-key-stays-with-you
+      - title: Running It Yourself
+        url: /projects/financetoolkit/mcp#running-it-yourself
 financetoolkit-docs:
   - title: Modules
     children:

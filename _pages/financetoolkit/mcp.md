@@ -11,18 +11,34 @@ layout: single
 last_modified_at: 2026-10-05
 redirect_from:
   - /mcp
+  - /projects/financetoolkit/mcp/architecture
+  - /projects/financetoolkit/mcp-architecture
   - /projects/financetoolkit/mcp-server
 sidebar:
   nav: "financetoolkit-mcp"
+  connect:
+    title: Add it to your assistant
+    items:
+      - { name: ChatGPT, logo: openai, url: "#remote-server" }
+      - { name: Claude, logo: claude, url: "https://claude.ai/directory/financetoolkit" }
+      - { name: Gemini, logo: gemini, url: "#remote-server" }
+      - { name: Grok, logo: grok, url: "#remote-server" }
+      - { name: Copilot, logo: copilot, url: "#remote-server" }
   cta:
-    label: Add to Claude
-    note: One-click install
-    url: https://claude.ai/directory/financetoolkit
-    icon: fas fa-robot
+    - label: See It in Action
+      note: Example chats
+      url: /projects/mcp-chat?server=ft
+      icon: fas fa-comments
+      color: "#0284c7"
+    - label: Documentation
+      note: Every formula
+      url: /projects/financetoolkit/docs
+      icon: fas fa-book
+      color: "#d67f05"
 image: /assets/images/projects/FinanceToolkitMCP.jpg
 ---
 
-<div class="page-header-action notebook-viewer-actions"><a href="/projects/mcp-chat?server=ft"><i class="fas fa-comments"></i> Playground</a><a href="/projects/financetoolkit/docs"><i class="fas fa-book"></i> Documentation</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
+<div class="page-header-action notebook-viewer-actions"><a href="/projects/mcp-chat?server=ft"><i class="fas fa-comments"></i> See It in Action</a><a href="/projects/financetoolkit/docs"><i class="fas fa-book"></i> Documentation</a><a href="https://github.com/JerBouma/FinanceToolkit#mcp-server" target="_blank" rel="noopener"><i class="fab fa-github"></i> View on GitHub</a></div>
 
 <div class="ft-hero ft-hero--compact">
   <div class="mcp-video-wrapper ft-hero__video">
@@ -46,7 +62,11 @@ The Finance Toolkit MCP server takes the calculation out of the model's hands. I
 
 ## Why the Finance Toolkit MCP
 
-There is a growing number of MCP servers for financial data, from the official Financial Modeling Prep and Yahoo Finance servers to dozens of community wrappers. Most of them expose raw API endpoints, such as a quote, an income statement or a list of prices, and leave the analysis to the language model. That is exactly where language models are least reliable.
+There is a growing number of MCP servers for financial data, from the official Financial Modeling Prep and Yahoo Finance servers to dozens of community wrappers. Most of them hand the assistant raw data, such as a quote, an income statement or a list of prices, and leave the analysis to the language model. That is exactly where language models are least reliable.
+
+### The Model Reasons, the Code Calculates
+
+A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. It is far less reliable at arithmetic over hundreds of data points or at sticking to one definition of a ratio. The Finance Toolkit MCP splits the work along that line: the assistant decides what to calculate and writes the answer, and every number comes from the open-source Finance Toolkit, whose formulas are all in the [documentation](/projects/financetoolkit/docs):
 
 <div class="mcp-compare">
 <table>
@@ -61,25 +81,95 @@ There is a growing number of MCP servers for financial data, from the official F
 </table>
 </div>
 
-The Finance Toolkit behind the server has been downloaded over 600,000 times and every formula is in the [documentation](/projects/financetoolkit/docs), so a number from a chat can be traced back to its calculation. I designed the 33 categorical tools so that small and large models alike use them reliably.
+The Finance Toolkit behind the server has been downloaded over 600,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
 
-If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
+### 1400+ Metrics, From Ratios to Macro
+
+Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. On top of that sit 1400+ methods in 33 tools, plus three to search them. You never pick one yourself: the assistant chooses from your question.
+
+<div class="mcp-areas">
+  <div class="mcp-area">
+    <div class="mcp-area__head"><i class="fas fa-scale-balanced" aria-hidden="true"></i><strong>Ratios and Models</strong><span>9 tools</span></div>
+    <ul><li>P/E and EV/EBITDA</li><li>ROIC and margins</li><li>DCF and residual income</li><li>WACC</li><li>Altman Z-Score</li><li>Piotroski F-Score</li><li>Beneish M-Score</li></ul>
+  </div>
+  <div class="mcp-area">
+    <div class="mcp-area__head"><i class="fas fa-shield-halved" aria-hidden="true"></i><strong>Risk, Performance and Options</strong><span>9 tools</span></div>
+    <ul><li>Value at Risk and CVaR</li><li>Sharpe and Sortino</li><li>Fama-French alphas</li><li>GARCH</li><li>Black-Scholes and Greeks</li><li>CoVaR and SRISK</li><li>ESG scores</li></ul>
+  </div>
+  <div class="mcp-area">
+    <div class="mcp-area__head"><i class="fas fa-chart-line" aria-hidden="true"></i><strong>Technical Indicators</strong><span>4 tools</span></div>
+    <ul><li>RSI</li><li>MACD</li><li>Bollinger Bands</li><li>Moving averages</li><li>On-Balance Volume</li><li>McClellan oscillator</li></ul>
+  </div>
+  <div class="mcp-area">
+    <div class="mcp-area__head"><i class="fas fa-chart-pie" aria-hidden="true"></i><strong>Portfolios and ETFs</strong><span>3 tools</span></div>
+    <ul><li>Risk parity and HRP</li><li>Black-Litterman</li><li>Efficient frontier</li><li>Walk-forward backtests</li><li>ETF overlap</li><li>Brinson attribution</li></ul>
+  </div>
+  <div class="mcp-area">
+    <div class="mcp-area__head"><i class="fas fa-square-root-variable" aria-hidden="true"></i><strong>Econometrics</strong><span>3 tools</span></div>
+    <ul><li>Panel regressions</li><li>VAR and VECM</li><li>ARIMA forecasts</li><li>Unit root tests</li><li>Granger causality</li><li>Difference-in-differences</li></ul>
+  </div>
+  <div class="mcp-area">
+    <div class="mcp-area__head"><i class="fas fa-earth-europe" aria-hidden="true"></i><strong>Macro and Fixed Income</strong><span>5 tools</span></div>
+    <ul><li>GDP and inflation</li><li>Central bank rates</li><li>Yield curves</li><li>Government debt</li><li>Unemployment</li><li>Bond duration and spreads</li></ul>
+  </div>
+</div>
+
+<details class="ft-details" id="all-tools" markdown="1">
+  <summary><i class="fas fa-table" aria-hidden="true"></i> <b>All 33 tools and the three search tools</b></summary>
+
+| Category | Tool | Description |
+| Fundamentals | `discovery` | Stock and ETF screener, gainers/losers, most active |
+| Fundamentals | `market_data` | Historical prices, financial statements, company profile, real-time quote |
+| Fundamentals | `environment` | ESG scores, carbon footprint, renewable energy usage |
+| Fundamentals | `performance` | Sharpe ratio, Sortino ratio, Alpha, Beta, CAPM, Fama-French, Carhart, market timing, minimum track record length |
+| Fundamentals | `risk` | Value at Risk, CVaR, VaR backtests, drawdowns, skewness, kurtosis, L-moments, tail indexes, Hurst exponent |
+| Fundamentals | `volatility_models` | GARCH models with forecasts and simulations, realized variance and jump tests, HAR-RV forecast, EWMA volatility |
+| Fundamentals | `market_liquidity` | Amihud illiquidity, price impact, Roll and bid-ask spreads, share turnover, VPIN, idiosyncratic volatility |
+| Fundamentals | `systemic_risk` | Copulas, tail dependence, CoVaR, marginal expected shortfall, SRISK, absorption ratio, financial turbulence |
+| Fundamentals | `options` | Black-Scholes pricing, binomial tree, Greeks, implied volatility, exotic options |
+| Portfolios and ETFs | `etf` | ETF holdings, sector and country weightings, overlap, concentration, tracking error, premium or discount to NAV |
+| Portfolios and ETFs | `portfolio` | Optimal weights (minimum variance, maximum Sharpe, risk parity, HRP, HERC, nested clustered optimization, Black-Litterman, Michaud resampling and more), efficient frontier, walk-forward backtests, discrete allocation, stress tests, look-through exposure, Brinson attribution |
+| Portfolios and ETFs | `portfolio_performance` | Value, returns, positions and money-weighted return of a portfolio from its transactions, holdings, weights or a classic preset such as 60/40 |
+| Econometrics | `econometrics` | Regression (OLS to panels, IV, Fama-MacBeth, cointegrating), VAR with lag selection, VECM, ARIMA and exponential smoothing forecasts, seasonal and trend-cycle decompositions, spectral density, local projections, regimes, connectedness, and how unusual a level, a move or a streak is, also for the indicators of other tools |
+| Econometrics | `statistical_tests` | Unit root, bubble and cointegration tests, Granger causality, normality, runs, BDS, variance ratio and long memory tests, structural breaks, forecast comparisons and specification tests |
+| Econometrics | `causal_inference` | Difference-in-differences, event studies, synthetic control, regression discontinuity, propensity score matching |
+| Ratios and Models | `efficiency` | Asset/inventory turnover, days of sales outstanding, cash conversion cycle |
+| Ratios and Models | `liquidity` | Current ratio, quick ratio, cash ratio, working capital |
+| Ratios and Models | `profitability` | Gross/net/operating margin, ROE, ROA, ROIC, ROCE |
+| Ratios and Models | `solvency` | Debt-to-equity, interest coverage, net debt to EBITDA |
+| Ratios and Models | `valuation` | P/E, EPS, EV/EBITDA, P/B, P/S, dividend yield, free cash flow yield, market cap to GDP |
+| Ratios and Models | `models` | DCF and other valuation models (dividend discount, residual income, APV, reverse DCF), EVA, Tobin's Q, normalized earnings, relative valuation, analyst forecasts, FCFF/FCFE |
+| Ratios and Models | `cost_of_capital` | WACC, optimal capital structure, unlevered and bottom-up beta, Fama-French cost of equity, implied cost of capital |
+| Ratios and Models | `distress_models` | Altman Z-Score, Ohlson O-Score, Merton distance to default, synthetic credit rating, financial constraint indexes, with their zones |
+| Ratios and Models | `quality_models` | Piotroski F-Score, Beneish M-Score, Quality Minus Junk, accruals and earnings quality, DuPont analysis, growth rates, magic formula, rule of 40 |
+| Technical Indicators | `momentum` | RSI, MACD, Stochastic oscillator, Williams %R, Aroon |
+| Technical Indicators | `overlap` | Moving averages (simple, exponential, weighted, Hull and more), Bollinger Bands, Keltner Channels |
+| Technical Indicators | `volatility` | Average True Range, True Range, volatility series |
+| Technical Indicators | `breadth` | McClellan oscillator, OBV, Advance/Decline line, Chaikin |
+| Macro and Fixed Income | `macroeconomics` | GDP, CPI, inflation, purchasing power, producer, export and import prices, commodity prices, ship transits through chokepoints, trade balances, investment, consumption |
+| Macro and Fixed Income | `government` | Government debt, deficit, expenditure (also by function), interest expenditure, revenue, tax rates |
+| Macro and Fixed Income | `jobs` | Unemployment, population, poverty, income inequality |
+| Macro and Fixed Income | `rates` | Central bank rates, government bond yields, EURIBOR, US Treasury par yield curve, TIPS real yields, nominal yields split into real yield and breakeven inflation |
+| Macro and Fixed Income | `fixed_income` | Every US Treasury and thousands of corporate bonds: price, YTM, duration, convexity, Z-spread, key rate duration, par/forward rates, issuer spreads at fixed maturities, mortgage payments and amortization |
+| Search | `search_metric_categories` | Lists all categories and the number of tools each contains |
+| Search | `search_by_category` | Lists every metric available within a given category |
+| Search | `search_metrics` | Finds the right tool and indicator for a question, in analyst wording ("how expensive is the stock", "bankruptcy risk", "option greeks"), abbreviations such as P/E or VaR, and with typos. Every hit comes as a ready call line, and the exact name of an indicator gives its full description and parameters |
+
+</details>
+
+Finding a ticker by company name or ISIN is what the [Finance Database MCP server](/projects/financedatabase/mcp) does: it searches 300,000+ stocks, ETFs and indices and works well next to this one. Every metric is described in the [Finance Toolkit documentation](/projects/financetoolkit/docs), with its formula and an example question.
 
 ## Installation
 
 The hosted server needs nothing installed: pick your assistant below, and the first time it uses the Finance Toolkit a browser page asks for your [FMP API key](/fmp){:target="_blank"}, once. To run it on your own machine instead, see the [local server](#local-clients) further down.
 
+The server and the Finance Toolkit are open source under the MIT license, and the hosted server is free to use. The only thing you need is the FMP API key: the free plan is enough to try it out, and the paid plans add the full history, all exchanges and higher request limits. To see what it does before setting anything up, the [Playground](/projects/mcp-chat?server=ft) replays the answers the server gave to hundreds of example questions, with the tool calls, the formulas and the charts.
+
 ### Remote Server
 
 <div class="mcp-main">
-  <div class="mcp-main__card">
-    <div class="mcp-main__head"><span class="mcp-main__icon"><i class="fas fa-robot" aria-hidden="true"></i></span><div><strong>Claude</strong><span>Claude.ai and Claude Desktop</span></div></div>
-    <p>The Finance Toolkit is in Claude's connector directory. Open it, click <b>Connect</b> and enter your FMP API key.</p>
-    <a class="mcp-main__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Connect in Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-    <a class="mcp-main__alt" href="#remote-claude-desktop">Or add it by hand as a custom connector</a>
-  </div>
-  <div class="mcp-main__card">
-    <div class="mcp-main__head"><span class="mcp-main__icon"><i class="fas fa-comment-dots" aria-hidden="true"></i></span><div><strong>ChatGPT</strong><span>As a custom plugin</span></div></div>
+  <div class="mcp-main__card mcp-main__card--chatgpt">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/openai.svg" alt="" width="26" height="26"></span><div><strong>ChatGPT</strong><span>As a custom plugin</span></div></div>
     <ol class="mcp-main__steps">
       <li>Open Plugins, click <b>+</b> and choose <b>Add custom MCP server</b></li>
       <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button></li>
@@ -88,34 +178,47 @@ The hosted server needs nothing installed: pick your assistant below, and the fi
     <a class="mcp-main__btn" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Open ChatGPT plugins <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     <a class="mcp-main__alt" href="#remote-chatgpt">Full steps</a>
   </div>
+  <div class="mcp-main__card mcp-main__card--claude">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/claude.svg" alt="" width="26" height="26"></span><div><strong>Claude</strong><span>Claude.ai and Claude Desktop</span></div></div>
+    <p>The Finance Toolkit is in Claude's connector directory. Open it, click <b>Connect</b> and enter your FMP API key.</p>
+    <a class="mcp-main__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Connect in Claude <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-claude-desktop">Or add it by hand as a custom connector</a>
+  </div>
+  <div class="mcp-main__card mcp-main__card--gemini">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/gemini.svg" alt="" width="26" height="26"></span><div><strong>Gemini</strong><span>As a custom MCP server in Developer Mode</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>Open <b>Settings → Developer Mode</b> and click <b>Create new</b></li>
+      <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button> and click <b>Next</b></li>
+      <li>Link your Google account and enter your FMP API key</li>
+    </ol>
+    <a class="mcp-main__btn" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-gemini-app">Full steps</a>
+  </div>
+  <div class="mcp-main__card mcp-main__card--grok">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/grok.svg" alt="" width="26" height="26"></span><div><strong>Grok</strong><span>As a custom connector</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>Open <b>Connectors</b>, click <b>New connector</b> and choose <b>Custom</b></li>
+      <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button></li>
+      <li>Save it and sign in with your FMP API key</li>
+    </ol>
+    <a class="mcp-main__btn" href="https://grok.com/connectors" target="_blank" rel="noopener">Open Grok connectors <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a class="mcp-main__alt" href="#remote-grok">Full steps</a>
+  </div>
+  <div class="mcp-main__card mcp-main__card--copilot mcp-main__card--wide">
+    <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/copilot.svg" alt="" width="26" height="26"></span><div><strong>Microsoft Copilot</strong><span>Through a Copilot Studio agent</span></div></div>
+    <ol class="mcp-main__steps">
+      <li>In an agent: <b>Add a tool → Model Context Protocol</b></li>
+      <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button>, choose <b>OAuth 2.0</b></li>
+      <li>Sign in with your FMP key and publish the agent</li>
+    </ol>
+    <div class="mcp-main__actions">
+      <a class="mcp-main__btn" href="https://copilotstudio.microsoft.com" target="_blank" rel="noopener">Open Copilot Studio <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="mcp-main__alt" href="#remote-copilot">Full steps</a>
+    </div>
+  </div>
 </div>
 
-<div class="mcp-clients">
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fas fa-i-cursor" aria-hidden="true"></i></span><strong>Cursor</strong><a class="mcp-client__guide" href="#remote-cursor">Steps</a></div>
-    <a class="mcp-client__btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=finance-toolkit&config=eyJ1cmwiOiJodHRwczovL2ZpbmFuY2V0b29sa2l0Lmplcm9lbmJvdW1hLmNvbS9tY3AifQ%3D%3D">Add to Cursor <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-  </div>
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fab fa-microsoft" aria-hidden="true"></i></span><strong>VS Code</strong><a class="mcp-client__guide" href="#remote-vs-code">Steps</a></div>
-    <a class="mcp-client__btn" href="https://vscode.dev/redirect/mcp/install?name=finance-toolkit&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffinancetoolkit.jeroenbouma.com%2Fmcp%22%7D">Add to VS Code <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-  </div>
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fas fa-terminal" aria-hidden="true"></i></span><strong>Claude Code</strong><a class="mcp-client__guide" href="#remote-claude-code">Steps</a></div>
-    <button type="button" class="mcp-copy" data-copy="claude mcp add --transport http --scope user finance-toolkit https://financetoolkit.jeroenbouma.com/mcp" title="Copy the command"><code>claude mcp add --transport http --scope user finance-toolkit https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-  </div>
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fas fa-code" aria-hidden="true"></i></span><strong>Codex CLI</strong><a class="mcp-client__guide" href="#remote-codex">Steps</a></div>
-    <button type="button" class="mcp-copy" data-copy="codex mcp add finance-toolkit --url https://financetoolkit.jeroenbouma.com/mcp" title="Copy the command"><code>codex mcp add finance-toolkit --url https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-  </div>
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fab fa-google" aria-hidden="true"></i></span><strong>Gemini CLI</strong><a class="mcp-client__guide" href="#remote-gemini">Steps</a></div>
-    <button type="button" class="mcp-copy" data-copy="gemini mcp add --transport http finance-toolkit https://financetoolkit.jeroenbouma.com/mcp" title="Copy the command"><code>gemini mcp add --transport http finance-toolkit https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-  </div>
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fas fa-plug" aria-hidden="true"></i></span><strong>Any other client</strong></div>
-    <button type="button" class="mcp-copy" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><code>https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-  </div>
-</div>
+<p class="mcp-other">Claude Code, Cursor, VS Code, Codex CLI, Gemini CLI, Mistral Le Chat and Devin Desktop have their own steps below. Any other client takes the URL: <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button></p>
 
 <div class="ft-tabs ft-tabs--guides" data-label="Step-by-step guide for" markdown="1">
 
@@ -134,6 +237,65 @@ The hosted server needs nothing installed: pick your assistant below, and the fi
   5. Click **Add**. The first time Claude uses the connector, a browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once and the server remembers it.
 
   On a Team or Enterprise plan, an owner adds the connector once under **Organization settings → Connectors** (**Add → Custom → Web**), after which members click **Connect** next to it under **Customize → Connectors**.
+
+</details>
+
+<details class="ft-details" id="remote-gemini-app" markdown="1">
+  <summary><img class="ft-details__logo" src="/assets/images/logos/gemini.svg" alt=""> <h3>Gemini</h3></summary>
+
+  The Gemini app on the web connects MCP servers through its Developer Mode. Whether it shows up depends on your account and country.
+
+  1. Open [gemini.google.com](https://gemini.google.com){:target="_blank"}, click the gear next to your name at the bottom left and choose **Developer Mode**.
+  2. In **Choose an app**, click **Create new**.
+  3. Under **MCP server URL**, paste the URL and click **Next**:
+     ```
+     https://financetoolkit.jeroenbouma.com/mcp
+     ```
+  4. Gemini asks you to link your Google account to the server. Continue, and a browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once and click **Authorize Access**.
+  5. In a chat, type **@** to pick the Finance Toolkit, or just ask a financial question.
+
+</details>
+
+<details class="ft-details" id="remote-grok" markdown="1">
+  <summary><img class="ft-details__logo ft-details__logo--mono" src="/assets/images/logos/grok.svg" alt=""> <h3>Grok</h3></summary>
+
+  1. Open [Connectors](https://grok.com/connectors){:target="_blank"} on grok.com, click **New connector** and choose **Custom**.
+  2. Enter a name, e.g. *Finance Toolkit*, and paste the URL:
+     ```
+     https://financetoolkit.jeroenbouma.com/mcp
+     ```
+  3. Save it. The first time Grok uses the connector, a browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once.
+
+</details>
+
+<details class="ft-details" id="remote-copilot" markdown="1">
+  <summary><img class="ft-details__logo" src="/assets/images/logos/copilot.svg" alt=""> <h3>Microsoft Copilot</h3></summary>
+
+  Microsoft 365 Copilot reaches MCP servers through an agent you build in Copilot Studio, which needs a Copilot Studio licence or trial on your work account.
+
+  1. In [Copilot Studio](https://copilotstudio.microsoft.com){:target="_blank"}, open an agent or click **Create → New agent**.
+  2. Go to **Tools**, click **Add a tool**, then **New tool**, and choose **Model Context Protocol**.
+  3. Enter a server name, e.g. *Finance Toolkit*, a short description such as *Financial ratios, valuation, risk and macro data*, and paste the URL:
+     ```
+     https://financetoolkit.jeroenbouma.com/mcp
+     ```
+  4. Under **Authentication**, choose **OAuth 2.0** and then **Dynamic discovery**: Copilot Studio registers itself with the server, so there's no client ID or secret to fill in. Click **Create**.
+  5. Click **Next**, open the **Connection** list and choose **Create new connection**. A browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once, then click **Add and configure**.
+  6. To use it in Microsoft 365 Copilot or Teams, **Publish** the agent and add it under **Channels → Teams and Microsoft 365 Copilot**. Each person who uses it connects once with their own FMP key.
+
+</details>
+
+<details class="ft-details" id="remote-mistral" markdown="1">
+  <summary><img class="ft-details__logo" src="/assets/images/logos/mistral.svg" alt=""> <h3>Mistral Le Chat</h3></summary>
+
+  On a team plan, only an admin can add connectors.
+
+  1. Open [Le Chat](https://chat.mistral.ai){:target="_blank"}, go to **Connectors** and click **+ Add Connector**.
+  2. Open the **Custom MCP Connector** tab, enter a name, e.g. *Finance Toolkit*, and paste the URL:
+     ```
+     https://financetoolkit.jeroenbouma.com/mcp
+     ```
+  3. Connect it. A browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once.
 
 </details>
 
@@ -180,6 +342,10 @@ The hosted server needs nothing installed: pick your assistant below, and the fi
 <details class="ft-details" id="remote-vs-code" markdown="1">
   <summary><i class="fab fa-microsoft"></i> <h3>VS Code and GitHub Copilot</h3></summary>
 
+  <a class="mcp-client__btn" href="https://vscode.dev/redirect/mcp/install?name=finance-toolkit&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffinancetoolkit.jeroenbouma.com%2Fmcp%22%7D">Add to VS Code <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+
+  The button adds the server in one click. To add it by hand instead:
+
   1. Open the **Command Palette** (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **MCP: Add Server**.
   2. Select **HTTP** as the server type.
   3. Enter the URL `https://financetoolkit.jeroenbouma.com/mcp` and the server ID *finance-toolkit*.
@@ -191,7 +357,9 @@ The hosted server needs nothing installed: pick your assistant below, and the fi
 <details class="ft-details" id="remote-cursor" markdown="1">
   <summary><i class="fas fa-i-cursor"></i> <h3>Cursor</h3></summary>
 
-  Add the server to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` in your project, creating the file if needed:
+  <a class="mcp-client__btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=finance-toolkit&config=eyJ1cmwiOiJodHRwczovL2ZpbmFuY2V0b29sa2l0Lmplcm9lbmJvdW1hLmNvbS9tY3AifQ%3D%3D">Add to Cursor <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+
+  The button adds the server in one click. To add it by hand instead, add the server to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` in your project, creating the file if needed:
 
   ```json
   {
@@ -253,27 +421,20 @@ The hosted server needs nothing installed: pick your assistant below, and the fi
 
 ### Local Clients
 
-The local server runs on your own machine through `uvx`, for clients that can start a local process (Claude.ai and ChatGPT can't, so they use the hosted server).
+The local server runs on your own machine, for clients that can start a local process. One command sets it up: it finds your clients' config files and writes the entry, your FMP API key included:
 
-<div class="mcp-clients mcp-clients--two">
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fas fa-robot" aria-hidden="true"></i></span><strong>Claude Desktop</strong><a class="mcp-client__guide" href="#local-claude-desktop">Steps</a></div>
-    <a class="mcp-client__btn" href="https://github.com/JerBouma/FinanceToolkit/releases/latest/download/financetoolkit.mcpb">Download the extension <i class="fas fa-download" aria-hidden="true"></i></a>
-  </div>
-  <div class="mcp-client">
-    <div class="mcp-client__head"><span class="mcp-client__icon"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><strong>Any other client</strong></div>
-    <button type="button" class="mcp-copy" data-copy="uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup" title="Copy the command"><code>uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-  </div>
-</div>
+<button type="button" class="mcp-copy mcp-copy--wide" data-copy="uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup" title="Copy the command"><code>uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
 
-Double-click the extension and Claude Desktop asks for your FMP API key. The setup wizard does the same for every other client: it finds their config files and writes the entry, key included. To do it by hand, choose your client below and replace `FINANCIAL_MODELING_PREP_KEY` with your [FMP API key](/fmp){:target="_blank"}; the [API keys and environment variables](#local-api-keys) card covers the `.env` file option and the optional FRED key.
+To add it by hand instead, choose your client below and replace `FINANCIAL_MODELING_PREP_KEY` in its entry with your [FMP API key](/fmp){:target="_blank"}.
 
 <div class="ft-tabs ft-tabs--guides" data-label="Step-by-step guide for" markdown="1">
 
 <details class="ft-details" id="local-claude-desktop" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
 
-  The [Finance Toolkit extension](https://github.com/JerBouma/FinanceToolkit/releases/latest/download/financetoolkit.mcpb) installs with a double-click and asks for your FMP API key. To edit the config file by hand instead:
+  <a class="mcp-client__btn" href="https://github.com/JerBouma/FinanceToolkit/releases/latest/download/financetoolkit.mcpb">Download the extension <i class="fas fa-download" aria-hidden="true"></i></a>
+
+  The extension installs with a double-click and asks for your FMP API key. To edit the config file by hand instead:
 
   Open **Settings → Developer → Edit Config** in Claude Desktop, add the entry inside `mcpServers` of `claude_desktop_config.json` and restart Claude Desktop. The file lives in:
 
@@ -447,374 +608,202 @@ Double-click the extension and Claude Desktop asks for your FMP API key. The set
 
 </div>
 
-<details class="ft-details ft-details--warning" id="local-api-keys" markdown="1">
-  <summary><i class="fas fa-key"></i> <h3>API keys and environment variables</h3></summary>
+## How It Works
 
-  In every snippet `uvx` is the *command* and the rest are *args*. The `env` block takes either `FINANCIAL_MODELING_PREP_API_KEY` with the key inline, or `FINANCETOOLKIT_ENV_FILE` with the path to a `.env` file that contains `FINANCIAL_MODELING_PREP_API_KEY=FINANCIAL_MODELING_PREP_KEY`; when both are present the inline key wins.
+You ask a question in plain English. The assistant looks up which calculation fits, asks the server for it and writes its answer around the numbers that come back. This section explains each step in plain words. Under **Technical details** you find how the code does it, for those who want to extend the server or check how it handles their key. The code itself is on [GitHub](https://github.com/JerBouma/FinanceToolkit/tree/main/financetoolkit/mcp_server){:target="_blank"}.
 
-  A second key, `FRED_API_KEY`, is optional and free. Moody's US corporate bond yields need it. Most other US series come straight from their publishers without it, and a few go back further with it, such as nonfarm payrolls from 1939. The setup wizard picks it up automatically from your environment or `.env` file; [register for one here](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"}.
+### Finding the Right Calculation
 
-  `financetoolkit[mcp]` also installs the `econometrics` extra, so `statsmodels` and `linearmodels` come along and the `econometrics` tool works out of the box.
+Giving an assistant 1400+ separate tools to choose from would confuse it, so the server groups them by theme into 33 tools, such as `valuation`, `risk` or `macroeconomics`. Each tool takes the name of the metric to calculate, and up to five at once. When the assistant connects, the server tells it to search first: the search tool understands the way analysts phrase things ("how expensive is the stock", "bankruptcy risk"), abbreviations such as P/E and VaR, and typos, and returns the exact call to make. If the assistant still asks the wrong tool, the tool that has the metric answers instead, and a misspelled name is read as the closest one that exists. That is also why smaller models such as Claude Haiku or GPT-5 mini work well with it.
 
-</details>
+<details class="ft-details ft-details--tech" id="tech-routing" markdown="1">
+  <summary><i class="fas fa-code" aria-hidden="true"></i> <b>Technical details</b></summary>
 
-## Example Conversations
+The server lives in `financetoolkit/mcp_server/` and is built around a **router pattern**: rather than exposing each method as its own MCP tool, it registers 33 categorical master tools, each with an `indicator` parameter that selects the metric at call time.
 
-Four questions of the kind an analyst or portfolio manager would ask, each answered by Claude through the server. None of them is a single lookup: Claude decides which calculations it needs, chains them across tools and builds its conclusion on the results. Every number and chart below comes from a Finance Toolkit calculation, with data up to October 2, 2026.
+#### Modules
 
-The server returns the same calculated data to every model, and I designed its 33 categorical tools to be simple enough for smaller models as well: GPT-5 mini, Claude Haiku and similar models pick the right tools and report the same numbers. A larger model mostly adds depth, such as the follow-up calculations and caveats you see here.
+| Module | Role |
+|:---|:---|
+| `mcp_controller.py` | Entry points (`main`, `setup`, `inspector`), config loading, server assembly, transport wiring |
+| `auth/auth_model.py` | Per-request FMP API key resolution, token encryption and verification, OAuth 2.1 routes, HTTP auth middleware |
+| `registry/registry_controller.py` | Builds and registers the categorical router tools on the FastMCP instance |
+| `inspection/inspection_controller.py` | Static introspection of controller classes: method discovery and signature building |
+| `registry/provider_model.py` | Routes tool calls to the correct Finance Toolkit module; manages Toolkit instance caching |
+| `registry/tools_model.py` | Registers the three built-in search tools (categories, metrics per category, metric search) |
+| `registry/formatting_model.py` | Converts any Finance Toolkit result (DataFrame, Series, dict, scalar) to a compact table of `columns` and `rows`, applies `limit` and `show_columns`, and cuts oversized answers to their most recent rows |
+| `registry/coercion_model.py` | Best-effort type coercion for string values arriving from LLMs |
+| `registry/diagnostics_model.py` | Collects the warnings and errors logged while a tool call runs, so an answer without data can say why, such as a missing API key or an unreachable source |
+| `registry/series_model.py` | Resolves the indicator references the econometrics tool takes as input series |
+| `setup/setup_model.py` | Interactive and CLI setup wizard: writes client configs |
+| `analytics/` | Optional usage counter and its `/stats` page for a hosted server, with the totals per outcome (data, cut to size, empty, invalid or error) per tool and indicator, without arguments or other user input; off unless `FT_MCP_ANALYTICS=1` |
 
-A shorter, silent loop of the server at work:
+The data itself is cached by the Finance Toolkit's own SQLite cache (`financetoolkit/cache/`), the same one the Python package uses.
 
-<div class="mcp-video-wrapper">
-  <video class="mcp-demo-video" autoplay muted playsinline loop preload="metadata"
-         width="1280" height="720" poster="/assets/images/projects/FinanceToolkitMCP.webp">
-    <source src="/assets/video/mcp-demo.mp4" type="video/mp4">
-  </video>
-</div>
+#### The Router Pattern
 
-<div class="ca-nav ca-nav--4">
-  <a href="#ex-asml"><i class="fas fa-microchip" aria-hidden="true"></i>An investment case for ASML</a>
-  <a href="#ex-bank-solvency"><i class="fas fa-landmark" aria-hidden="true"></i>Europe's most solid bank</a>
-  <a href="#ex-us-cycle"><i class="fas fa-earth-americas" aria-hidden="true"></i>Where is the US cycle?</a>
-  <a href="#ex-diversification"><i class="fas fa-shuffle" aria-hidden="true"></i>What really diversifies?</a>
-</div>
+`ToolRegistry` reads the `tool_groups` list from `config.yaml`. Each entry is converted to a `RouterGroupSpec` NamedTuple that describes one master tool: its name, the controller class to introspect, and how methods are discovered.
 
-<div class="mcp-show" id="ex-asml">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Build an investment case for ASML against Applied Materials, Lam Research and KLA: profitability, valuation, returns and risk. Is its premium justified?</p></div>
-<div class="mcp-show__meta"><span><b>6</b> tool calls</span><span><b>4</b> companies</span><span><b>150+</b> calculated values</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What Claude calculated</summary><ol><li><code>profitability</code><span>Return on invested capital, 2020 to 2025</span></li><li><code>profitability</code><span>Gross margin, 2020 to 2025</span></li><li><code>valuation</code><span>EV/EBITDA, 2020 to 2026</span></li><li><code>valuation</code><span>Price-to-earnings, 2020 to 2026</span></li><li><code>performance</code><span>Annual returns since 2021, against the S&P 500</span></li><li><code>risk</code><span>Maximum drawdown since 2021</span></li></ol></details>
+For each group, `ControllerInspector` either:
+- **Parses the source** of a nominated `collect_*` method on the controller class to find every `self.get_*()` call in the order they appear, or
+- **Falls back** to an alphabetical scan of all `get_` methods on the class.
 
-<div class="mcp-show__grid">
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-asml-quality" src="/assets/data/article-charts.json" label="ROIC and gross margin of ASML and peers" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-asml-price" src="/assets/data/article-charts.json" label="ROIC against EV/EBITDA" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-asml-valuation" src="/assets/data/article-charts.json" label="EV/EBITDA and P/E of ASML and peers over time" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-asml-annual" src="/assets/data/article-charts.json" label="Annual returns of ASML and peers" %}</div>
-<div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="mcp-asml-risk" src="/assets/data/article-charts.json" label="Growth of a dollar and maximum drawdown" %}</div>
-</div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> Claude's conclusion</p><p>ASML's premium has turned into a discount. It earned the highest return on invested capital of the four in 2025 (33.0%), yet trades at 27.6 times EBITDA, below KLA (30.7x) and Lam Research (34.8x). The market has rewarded the peers' cyclical recovery instead: a dollar in ASML at the start of 2021 grew to $3.93, against $8.42 for KLA and $7.70 for Lam. KLA stands out on quality and resilience, with the highest gross margin (60.9%) and the shallowest drawdown (−35%), but it has also re-rated the most since. ASML is the only one of the four whose valuation is lower today than in 2020.</p></div>
-<div class="ca-nums"><span><b>33.0%</b>ASML ROIC 2025, the highest</span><span><b>27.6x vs 34.8x</b>EV/EBITDA, ASML vs Lam</span><span><b>$3.93 vs $8.42</b>$1 since 2021, ASML vs KLA</span></div>
-</div>
+This produces an ordered list of indicator names. `_build_router_wrapper()` then constructs a single `wrapper(**kwargs)` closure that:
 
-<div class="mcp-show" id="ex-bank-solvency">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Which of Europe's largest banks is the most solid, and does the market pay for it?</p></div>
-<div class="mcp-show__meta"><span><b>5</b> tool calls</span><span><b>8</b> banks</span><span><b>100+</b> calculated values</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What Claude calculated</summary><ol><li><code>quality_models</code><span>Equity multiplier (total assets per unit of equity), 2021 to 2025</span></li><li><code>solvency</code><span>Debt to equity and debt service coverage</span></li><li><code>profitability</code><span>Return on equity, 2023 to 2025</span></li><li><code>valuation</code><span>Price to book, 2023 to 2025</span></li><li><code>market_data</code><span>Balance sheets, converted to US dollars</span></li></ol></details>
+1. Reads the `indicator` argument, one name or a list of up to five, and matches it to the method list. An indicator of another tool is answered by that tool, a misspelling is read as the known name, and an unknown name gets suggestions from every tool.
+2. Coerces all typed parameters from strings via `coercion_model.coerce_value()`.
+3. Validates required inputs (`tickers` for equity tools, date formats).
+4. Delegates to `ToolkitProvider.call_method()`.
+5. Passes the result through `formatting_model.format_result()` and returns a compact table of `columns` and `rows`, with `_notes` on anything left out, ignored, assumed or converted and `_sources` naming the publishers the data comes from.
 
-<div class="mcp-show__grid">
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-banks-lev" src="/assets/data/article-charts.json" label="Equity multiplier of eight European banks" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-banks-levtrend" src="/assets/data/article-charts.json" label="Equity multiplier since 2021" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-banks-value" src="/assets/data/article-charts.json" label="Return on equity against price to book" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-banks-pb" src="/assets/data/article-charts.json" label="Price to book since 2023" %}</div>
-<div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="mcp-banks-roe" src="/assets/data/article-charts.json" label="Return on equity of eight European banks, 2023 against 2025" %}</div>
-</div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> Claude's conclusion</p><p>UniCredit is the most solid bank of the group and the most profitable: the thickest equity buffer (an equity multiplier of 12.6x), the highest debt service coverage and a return on equity of 17.3%. The market does pay for it: UniCredit's price to book went from 0.61 in 2023 to 1.64, the highest of the group. The cheapest banks are cheap for a reason: BNP Paribas trades at 0.68 times book with a 9.2% return on equity and among the most leverage, Société Générale earns 7.2%.</p></div>
-<div class="ca-nums"><span><b>12.6x</b>UniCredit equity multiplier, lowest</span><span><b>17.3%</b>UniCredit return on equity</span><span><b>1.64x vs 0.68x</b>price to book, UniCredit vs BNP</span></div>
-</div>
+The wrapper's `__signature__` is replaced with a proper `inspect.Signature` so that FastMCP can introspect it and generate accurate JSON Schema for the LLM. Each parameter's description comes from the docstrings of the methods behind the tool, so the assistant reads the same explanation as the documentation. With `FT_MCP_COMPACT_TOOLS=1` a tool's description is cut to its first sentence and its parameters lose their descriptions, so a client that loads every tool on each run reads a few hundred characters per tool instead of tens of thousands; `search_metrics` with an indicator's name still gives what it calculates and its parameters.
 
-<div class="mcp-show" id="ex-us-cycle">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Where is the US economy in the cycle? Look at the yield curve, inflation, the policy rate, unemployment and growth.</p></div>
-<div class="mcp-show__meta"><span><b>5</b> tool calls</span><span><b>4</b> years of daily yields</span><span><b>1,100+</b> data points</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What Claude calculated</summary><ol><li><code>rates</code><span>US Treasury yield curve, daily since 2022</span></li><li><code>macroeconomics</code><span>Inflation rate</span></li><li><code>rates</code><span>Central bank policy rate</span></li><li><code>jobs</code><span>Unemployment rate</span></li><li><code>macroeconomics</code><span>Real GDP growth</span></li></ol></details>
+#### Dispatch Categories
 
-<div class="mcp-show__grid">
-<div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="mcp-macro-curve" src="/assets/data/article-charts.json" label="US 10-year minus 2-year Treasury spread" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-macro-rates" src="/assets/data/article-charts.json" label="US inflation against the policy rate" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-macro-real" src="/assets/data/article-charts.json" label="US unemployment and real GDP growth" %}</div>
-<div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="mcp-macro-shape" src="/assets/data/article-charts.json" label="US Treasury curve shape and yield levels" %}</div>
-</div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> Claude's conclusion</p><p>Late in the cycle, but not in recession. The yield curve inverted from July 2022 to September 2024, at its deepest −1.08 percentage points in July 2023, the classic recession signal. The recession never came: real GDP grew 2.5% to 2.9% a year in 2022 to 2024, and unemployment rose only gradually, from 3.6% to 4.4%. With inflation back at 1.9% in 2025 and the policy rate at 4.3%, the real policy rate is still clearly positive, which leaves the Fed room to ease. The curve is upward sloping again, at +0.45 percentage points, but at a higher level: the 10-year yield is 5.28%, up from 4.10% a year ago.</p></div>
-<div class="ca-nums"><span><b>+0.45 pp</b>10y − 2y spread today</span><span><b>1.9%</b>inflation 2025</span><span><b>4.3%</b>policy rate 2025</span><span><b>4.4%</b>unemployment 2025</span></div>
-</div>
+Every tool group has a `category` that controls how `ToolkitProvider` routes the call:
 
-<div class="mcp-show" id="ex-diversification">
-<div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>My portfolio is heavy in Nvidia and Microsoft. Which of JPMorgan, ExxonMobil and Johnson & Johnson actually diversifies it?</p></div>
-<div class="mcp-show__meta"><span><b>3</b> tool calls</span><span><b>5</b> stocks plus the S&P 500</span><span><b>3</b> portfolios compared</span></div>
-<details class="mcp-show__trace"><summary><i class="fas fa-list-check" aria-hidden="true"></i> What Claude calculated</summary><ol><li><code>performance</code><span>Correlation matrix of weekly returns, October 2023 to October 2026</span></li><li><code>performance</code><span>Quarterly returns</span></li><li><code>performance</code><span>Three equal-weighted portfolios built from the quarterly returns</span></li></ol></details>
+| Category | Behavior |
+|:---|:---|
+| `ticker` | Instantiates a `Toolkit(tickers=…)` object and calls a method on one of its sub-modules (e.g. `ratios`, `models`, `options`) |
+| `toolkit` | Same Toolkit instance, but calls a method directly on the `Toolkit` class (e.g. `get_historical_data`) |
+| `standalone` | Instantiates `Economics` or `FixedIncome` directly, no tickers required |
+| `discovery` | Instantiates `Discovery(api_key=…)`, no tickers or dates required |
+| `mixed` | Per-method routing table: each indicator maps to its own `(module, category)` pair |
 
-<div class="mcp-show__grid">
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-div-corr" src="/assets/data/article-charts.json" label="Correlation matrix of weekly returns" %}</div>
-<div class="mcp-show__cell">{% include ft-chart.html id="mcp-div-quarters" src="/assets/data/article-charts.json" label="Quarterly returns of NVDA, MSFT, XOM and JNJ" %}</div>
-<div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="mcp-div-portfolios" src="/assets/data/article-charts.json" label="Equal-weighted portfolios with and without XOM and JNJ" %}</div>
-</div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-robot" aria-hidden="true"></i> Claude's conclusion</p><p>ExxonMobil and Johnson & Johnson are the real diversifiers; JPMorgan mostly adds more market exposure. JPMorgan moves with Nvidia (a correlation of 0.34) and with the market (0.63). ExxonMobil and J&amp;J are negatively correlated with both Nvidia and Microsoft and barely related to the S&amp;P 500. The quarters that matter confirm it: in the first quarter of 2025, Nvidia fell 19.3% and Microsoft 10.7% while ExxonMobil rose 11.6% and J&amp;J 15.6%, and in the first quarter of 2026 Microsoft lost 23.3% while ExxonMobil gained 41.9%. Claude then builds the portfolios: adding the two halves the volatility of quarterly returns (8.8% against 18.8%) and limits the worst quarter to −2.2% instead of −15.0%, for a lower but still strong return ($2.51 against $3.06 per dollar since late 2023).</p></div>
-<div class="ca-nums"><span><b>−0.23</b>MSFT and XOM correlation</span><span><b>0.63</b>JPM and S&amp;P 500 correlation</span><span><b>−2.2% vs −15.0%</b>worst quarter, diversified vs tech only</span></div>
-</div>
+#### Search Tools
 
-## FAQ
+`UtilityToolRegistry` registers three tools that operate on the tool index rather than routing to a controller:
 
-The questions that come up most often about the server, its data sources and how it compares to other financial MCP servers. Anything missing? Open an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
+- `search_metric_categories`: lists all registered categories and the number of tools in each.
+- `search_by_category`: lists every indicator within a given category.
+- `search_metrics`: ranks individual indicators, not tools, and returns each hit as a ready call line with its tool. The exact name of an indicator returns its full description and parameters instead. It understands analyst wording ("how expensive is the stock", "bankruptcy risk", "option greeks"), abbreviations such as P/E and VaR, and typos.
 
-<details class="ft-details" markdown="1">
-  <summary><h3>Is the Finance Toolkit MCP server free?</h3></summary>
+When a client connects, the server sends instructions that point the assistant to `search_metrics` first.
 
-  Yes. The server and the [Finance Toolkit](/projects/financetoolkit) it is built on are open source under the MIT license (see the [repository](https://github.com/JerBouma/FinanceToolkit){:target="_blank"}) and the hosted server is free to use. The only thing you need is a [Financial Modeling Prep API key](/fmp){:target="_blank"}; the free plan is enough to try the server, and the paid plans add full history, all exchanges and higher request limits.
+To explore the tools interactively, run `uvx --from "financetoolkit[mcp]" financetoolkit-mcp-inspector`.
 
 </details>
 
-<details class="ft-details" markdown="1">
-  <summary><h3>Can I try it before setting it up?</h3></summary>
+### What Comes Back
 
-  Yes, in the [Playground](/projects/mcp-chat?server=ft). It replays the answers the server gave to hundreds of example prompts, with the tool calls, the formulas and the charts. These are saved answers, not live data: for your own questions, add the server to your assistant as described under [Installation](#installation).
+Each answer is a small table with the field names and the values, with rates and ratios written as decimals (0.05 is 5%). The assistant keeps it small by asking only for what it needs: the last five years, a few columns, one value per week instead of per day, a series rebased to 100 or a ranking of the companies within each year. Next to the numbers, every answer says what was left out, assumed or converted (a ticker without data, a fiscal year mapped to a calendar year, a currency conversion) and which publishers the data comes from, so the assistant can mention both. An answer that is still too large is cut to its most recent rows, with a note on how to narrow the question. The data is cached, so asking about the same companies again is quick.
 
-</details>
+<details class="ft-details ft-details--tech" id="tech-answers" markdown="1">
+  <summary><i class="fas fa-code" aria-hidden="true"></i> <b>Technical details</b></summary>
 
-<details class="ft-details" markdown="1">
-  <summary><h3>Which AI assistants and clients does it work with?</h3></summary>
+Every indicator tool takes these options:
 
-  Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under [Remote Server](#remote-server) and [Local Clients](#local-clients); other clients work the same way with the URL or the `uvx` command from those cards.
+- `limit` works like head and tail: `5` returns the first five periods, `-5` the last five. With several tickers in rows, it takes them per ticker.
+- `show_columns` keeps only the fields you name, in any casing.
+- `sample` (`weekly`, `monthly`, `quarterly` or `yearly`) keeps the last row of every period of a daily answer, so a 200-day moving average can be read once a week. It works together with `limit`.
+- `rebase_to` indexes a time series to 100 at its average over a base period: a year, a month, a day or a range such as `'2019-2020'`.
+- The `performance`, `risk`, `volatility_models`, `market_liquidity`, `systemic_risk`, `models`, `cost_of_capital`, `distress_models`, `quality_models` and `portfolio` tools take `risk_free_rate`: the US Treasury yield to use, `13w` (the 13-week bill), `5y`, `10y` (the default) or `30y`.
+- An answer over 60,000 characters is cut to its most recent rows, with a note on how to narrow the request.
+- Earnings call transcripts come back in full, one company and one fiscal period per call.
+- Parameters that make a call very large are capped, such as 10,000 simulated draws or a backtest lookback of 504 days; a call over a limit is refused with the limit. On the hosted server a call stops after 180 seconds and each user has at most three calls running at a time.
+- Notes in `_notes` say what was left out, ignored, assumed or converted: tickers without data, unknown columns, data that only exists yearly, a sample yield curve, assumed bond inputs, fiscal years mapped to calendar years and currency conversion.
+- `_sources` names the publishers the data comes from, such as the IMF, Eurostat or Financial Modeling Prep.
+- `rank=true` ranks the tickers or countries within every period, from the highest value to the lowest, with how far each stands from its neighbour.
 
-</details>
+#### Caching
 
-<details class="ft-details" markdown="1">
-  <summary><h3>How do I add the server to my client?</h3></summary>
-
-  For the remote server, give your client the URL and enter your FMP API key on the OAuth page that opens the first time:
-
-  ```
-  https://financetoolkit.jeroenbouma.com/mcp
-  ```
-
-  Clients with a command line take it in one go, for example Claude Code:
-
-  ```bash
-  claude mcp add --transport http finance-toolkit https://financetoolkit.jeroenbouma.com/mcp
-  ```
-
-  For the local server, let the wizard write the config entry for you:
-
-  ```bash
-  uvx --from "financetoolkit[mcp]" financetoolkit-mcp-setup
-  ```
-
-  The exact steps and settings dialogs per client are in the [Remote Server](#remote-server) and [Local Clients](#local-clients) cards.
+`ToolkitProvider` caches `Toolkit` instances by a key derived from tickers, date range, quarterly flag, and a hash of the API key, so repeated calls for the same parameters reuse an existing instance. Standalone module instances are cached the same way. The provider keeps at most 64 `Toolkit` instances and 4 `Economics`, `FixedIncome` and `Discovery` instances, and drops the least recently used one first. An instance unused for 30 minutes is dropped as well and its memory handed back to the operating system, so a server that runs for days doesn't keep data it no longer answers from. An `Economics` instance holds the Global Macro Database, so one copy of that dataset is shared per process. Full DataFrame results are written to and read from `SQLiteCache` with configurable TTL.
 
 </details>
 
-<details class="ft-details" markdown="1">
-  <summary><h3>Do I need to install Python?</h3></summary>
+### Your API Key Stays With You
 
-  No. The [remote server](#remote-server) needs nothing installed. The [local server](#local-clients) runs through [uv](https://docs.astral.sh/uv/getting-started/installation/){:target="_blank"}, which downloads the right Python and the package by itself, so even then you never install Python or run `pip` yourself.
+The first time your assistant uses the hosted server, a browser page asks for your [FMP API key](/fmp){:target="_blank"}. The server doesn't store it. It locks the key inside an encrypted token that your assistant keeps and sends along with every question, and the server unlocks it only for the length of that one request. The token lasts 24 hours and renews itself for up to 90 days, so an assistant you use stays signed in. On a local install the key never leaves your computer: it sits in your client's config or in a `.env` file.
 
-</details>
+A [FRED key](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} is optional and free. It adds Moody's US corporate bond yields and a few longer US series, such as nonfarm payrolls from 1939; everything else works without it.
 
-<details class="ft-details" markdown="1">
-  <summary><h3>Can I run the server locally?</h3></summary>
+<details class="ft-details ft-details--tech" id="tech-keys" markdown="1">
+  <summary><i class="fas fa-code" aria-hidden="true"></i> <b>Technical details</b></summary>
 
-  Yes. Run the setup wizard and pick your client, it writes the config entry including your API key:
+The sign-in only applies to a server that runs the server over an HTTP transport (`MCP_TRANSPORT=sse` or `MCP_TRANSPORT=streamable-http`). For local clients running over stdio the API key comes from the environment and no OAuth handshake is needed.
 
-  ```bash
-  uvx --from "financetoolkit[mcp]" financetoolkit-mcp-setup
-  ```
+#### Why OAuth
 
-  Or add the entry to your client's MCP config by hand:
+When the server is hosted at a remote URL, MCP clients (Claude Desktop, VS Code, Cursor, …) need a standard way to authenticate without the user manually pasting credentials into a config file. The MCP specification defines an OAuth 2.1 profile for exactly this purpose. The Finance Toolkit server implements that profile in full, including the PKCE extension that protects against authorization code interception.
 
-  ```json
-  {
-    "mcpServers": {
-      "finance-toolkit": {
-        "command": "uvx",
-        "args": ["--from", "financetoolkit[mcp]", "financetoolkit-mcp"],
-        "env": { "FINANCIAL_MODELING_PREP_API_KEY": "FINANCIAL_MODELING_PREP_KEY" }
-      }
-    }
-  }
-  ```
+The server carries **no user database**: it never writes the FMP API key to disk. Instead, the key is sealed inside an encrypted token that the client holds and sends with every request.
 
-  Config file locations per client are in the [Local Clients](#local-clients) cards, the `.env` file option and the optional FRED key in the [API keys and environment variables](#local-api-keys) card, and Claude Desktop users can skip all of this with the [MCPB bundle](#local-claude-desktop).
+#### The OAuth Flow Step by Step
 
-  To host the server yourself over HTTP, start it with `MCP_TRANSPORT=streamable-http`. Every request stands on its own, so a conversation that resumes after a pause doesn't lose its connection. With `FINANCIAL_MODELING_PREP_API_KEY` set on the server, callers still sign in or bring their own key, unless you also set `FT_MCP_ALLOW_ANONYMOUS=1` to let them use yours.
+The complete flow from first connection to authorized tool call:
 
-</details>
+1. **Discovery:** The MCP client connects to `/mcp` or `/sse` without a token. `MCPAuthMiddleware` returns HTTP 401 with a `WWW-Authenticate: Bearer resource_metadata="…/.well-known/oauth-protected-resource"` header. The client fetches that URL to learn the authorization server location, then fetches `/.well-known/oauth-authorization-server` for the full OAuth metadata (authorization endpoint, token endpoint, PKCE methods, scopes).
 
-<details class="ft-details" markdown="1">
-  <summary><h3>Is my Financial Modeling Prep API key stored on the server?</h3></summary>
+2. **Dynamic client registration:** The client POSTs its `client_name` and `redirect_uris` to `/oauth/register`. The server returns a `client_id` that holds the name and redirect URIs, signed with a key derived from the server secret, so registration stores nothing and the redirect URIs cannot be swapped: an authorization only goes back to one of the client's own URIs.
 
-  No. During the OAuth login your key is sealed inside a signed token that your MCP client holds and sends with every request; the server reads it for the duration of that request and never writes it to disk or a database. That token lasts 24 hours and your client renews it with a refresh token that lasts 90 days, so a client in use stays signed in. The full flow is on the [Under the Hood](/projects/financetoolkit/mcp/architecture#oauth-21-and-api-key-resolution) page.
+3. **Authorization request:** The client generates a PKCE `code_verifier` (a cryptographically random string) and derives `code_challenge = BASE64URL(SHA-256(code_verifier))`. It redirects the user's browser to `/oauth/authorize?client_id=…&redirect_uri=…&code_challenge=…&code_challenge_method=S256&state=…`.
 
-</details>
+4. **User consent:** The server renders a branded HTML page asking for the user's FMP API key. The user enters the key and clicks "Authorize". The form POSTs to `/oauth/authorize`.
 
-<details class="ft-details" markdown="1">
-  <summary><h3>What data does the server cover?</h3></summary>
+5. **Authorization code issuance:** The server keeps the FMP key, `client_id`, `redirect_uri`, `code_challenge` and `code_challenge_method` in memory under a random, single-use authorization code that expires after 5 minutes. The browser is redirected to `redirect_uri?code=<code>&state=<state>`.
 
-  Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: historical prices, financial statements, profiles, ESG scores and estimates for stocks and ETFs on exchanges worldwide, subject to your FMP plan. Macroeconomic data comes from the OECD and, optionally, [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"}. [Which tools does the server expose?](#faq-tools) lists what is computed on top of that, and the [Finance Toolkit documentation](/projects/financetoolkit/docs) describes every metric and model in detail.
+6. **Token exchange:** The client POSTs to `/oauth/token` with `grant_type=authorization_code`, the `code`, and the original `code_verifier`. The server: (a) takes the code out of memory, so it works only once and only before it expires, (b) checks that `client_id` and `redirect_uri` match the authorization, and (c) validates PKCE by computing `BASE64URL(SHA-256(code_verifier))` and comparing it with the stored `code_challenge` using a constant-time `hmac.compare_digest`. If all checks pass, the server issues an access token that lasts 24 hours and a refresh token that lasts 90 days. Both hold the FMP key (and the FRED key, when given) encrypted. When the access token expires, the client POSTs `grant_type=refresh_token` and receives a new pair, so a client in use stays signed in.
 
-</details>
+7. **Authorized requests:** The client sends every subsequent MCP request with an `Authorization: Bearer <access_token>` header. `MCPAuthMiddleware` intercepts the request, calls `get_api_key_from_request()`, which decrypts the token, checks that it is an access token that has not expired, and reads the FMP key from it. The key is then available to `ToolkitProvider.call_method()` via `resolve_api_key()` for the lifetime of that request only. Nothing is written to disk.
 
-<details class="ft-details" id="faq-tools" markdown="1">
-  <summary><h3>Which tools does the server expose?</h3></summary>
+#### Token Encryption
 
-  The 1400+ Finance Toolkit methods are grouped into 33 categorical tools, each taking an `indicator` parameter that selects the exact metric (e.g. `valuation` with `indicator='get_price_to_earnings_ratio'`), plus three search tools to navigate them. You never pick these by hand: the assistant chooses the tool and indicator from your plain-English question. Equity tools accept `tickers` (e.g. `'AAPL,MSFT'`), macro tools accept `countries` (e.g. `'United States,Germany'`), and all accept `start_date`, `end_date` and `quarterly`. `indicator` also takes a list of up to five indicators of the same tool, each answered under its own name as if it were asked alone. When the assistant asks a tool for an indicator that belongs to another tool, the tool that has it answers, with a note.
+The access and refresh tokens are encrypted with Fernet (AES-128-CBC with an HMAC-SHA256) under a key derived from the server secret, so a token that shows up in a log, a proxy or another client does not reveal the keys. The secret is loaded from the `FT_MCP_SECRET_KEY` environment variable if set, or generated on first run and kept in `~/.config/financetoolkit/.mcp_secret`. Rotating it ends every token at once.
 
-| Category | Tool | Description |
+#### API Key Resolution Order
+
+`resolve_api_key()` checks the following sources in priority order for every tool call:
+
+| Priority | Source | Used when |
 |:---|:---|:---|
-| Fundamentals | `discovery` | Stock and ETF screener, gainers/losers, most active |
-| Fundamentals | `market_data` | Historical prices, financial statements, company profile, real-time quote |
-| Fundamentals | `environment` | ESG scores, carbon footprint, renewable energy usage |
-| Fundamentals | `performance` | Sharpe ratio, Sortino ratio, Alpha, Beta, CAPM, Fama-French, Carhart, market timing, minimum track record length |
-| Fundamentals | `risk` | Value at Risk, CVaR, VaR backtests, drawdowns, skewness, kurtosis, L-moments, tail indexes, Hurst exponent |
-| Fundamentals | `volatility_models` | GARCH models with forecasts and simulations, realized variance and jump tests, HAR-RV forecast, EWMA volatility |
-| Fundamentals | `market_liquidity` | Amihud illiquidity, price impact, Roll and bid-ask spreads, share turnover, VPIN, idiosyncratic volatility |
-| Fundamentals | `systemic_risk` | Copulas, tail dependence, CoVaR, marginal expected shortfall, SRISK, absorption ratio, financial turbulence |
-| Fundamentals | `options` | Black-Scholes pricing, binomial tree, Greeks, implied volatility, exotic options |
-| Portfolios and ETFs | `etf` | ETF holdings, sector and country weightings, overlap, concentration, tracking error, premium or discount to NAV |
-| Portfolios and ETFs | `portfolio` | Optimal weights (minimum variance, maximum Sharpe, risk parity, HRP, HERC, nested clustered optimization, Black-Litterman, Michaud resampling and more), efficient frontier, walk-forward backtests, discrete allocation, stress tests, look-through exposure, Brinson attribution |
-| Portfolios and ETFs | `portfolio_performance` | Value, returns, positions and money-weighted return of a portfolio from its transactions, holdings, weights or a classic preset such as 60/40 |
-| Econometrics | `econometrics` | Regression (OLS to panels, IV, Fama-MacBeth, cointegrating), VAR with lag selection, VECM, ARIMA and exponential smoothing forecasts, seasonal and trend-cycle decompositions, spectral density, local projections, regimes, connectedness, and how unusual a level, a move or a streak is, also for the indicators of other tools |
-| Econometrics | `statistical_tests` | Unit root, bubble and cointegration tests, Granger causality, normality, runs, BDS, variance ratio and long memory tests, structural breaks, forecast comparisons and specification tests |
-| Econometrics | `causal_inference` | Difference-in-differences, event studies, synthetic control, regression discontinuity, propensity score matching |
-| Ratios and Models | `efficiency` | Asset/inventory turnover, days of sales outstanding, cash conversion cycle |
-| Ratios and Models | `liquidity` | Current ratio, quick ratio, cash ratio, working capital |
-| Ratios and Models | `profitability` | Gross/net/operating margin, ROE, ROA, ROIC, ROCE |
-| Ratios and Models | `solvency` | Debt-to-equity, interest coverage, net debt to EBITDA |
-| Ratios and Models | `valuation` | P/E, EPS, EV/EBITDA, P/B, P/S, dividend yield, free cash flow yield, market cap to GDP |
-| Ratios and Models | `models` | DCF and other valuation models (dividend discount, residual income, APV, reverse DCF), EVA, Tobin's Q, normalized earnings, relative valuation, analyst forecasts, FCFF/FCFE |
-| Ratios and Models | `cost_of_capital` | WACC, optimal capital structure, unlevered and bottom-up beta, Fama-French cost of equity, implied cost of capital |
-| Ratios and Models | `distress_models` | Altman Z-Score, Ohlson O-Score, Merton distance to default, synthetic credit rating, financial constraint indexes, with their zones |
-| Ratios and Models | `quality_models` | Piotroski F-Score, Beneish M-Score, Quality Minus Junk, accruals and earnings quality, DuPont analysis, growth rates, magic formula, rule of 40 |
-| Technical Indicators | `momentum` | RSI, MACD, Stochastic oscillator, Williams %R, Aroon |
-| Technical Indicators | `overlap` | Moving averages (simple, exponential, weighted, Hull and more), Bollinger Bands, Keltner Channels |
-| Technical Indicators | `volatility` | Average True Range, True Range, volatility series |
-| Technical Indicators | `breadth` | McClellan oscillator, OBV, Advance/Decline line, Chaikin |
-| Macro and Fixed Income | `macroeconomics` | GDP, CPI, inflation, purchasing power, producer, export and import prices, commodity prices, ship transits through chokepoints, trade balances, investment, consumption |
-| Macro and Fixed Income | `government` | Government debt, deficit, expenditure (also by function), interest expenditure, revenue, tax rates |
-| Macro and Fixed Income | `jobs` | Unemployment, population, poverty, income inequality |
-| Macro and Fixed Income | `rates` | Central bank rates, government bond yields, EURIBOR, US Treasury par yield curve, TIPS real yields, nominal yields split into real yield and breakeven inflation |
-| Macro and Fixed Income | `fixed_income` | Every US Treasury and thousands of corporate bonds: price, YTM, duration, convexity, Z-spread, key rate duration, par/forward rates, issuer spreads at fixed maturities, mortgage payments and amortization |
-| Search | `search_metric_categories` | Lists all categories and the number of tools each contains |
-| Search | `search_by_category` | Lists every metric available within a given category |
-| Search | `search_metrics` | Finds the right tool and indicator for a question, in analyst wording ("how expensive is the stock", "bankruptcy risk", "option greeks"), abbreviations such as P/E or VaR, and with typos. Every hit comes as a ready call line, and the exact name of an indicator gives its full description and parameters |
+| 1 | `x-fmp-api-key` / `x-financial-modeling-prep-api-key` header | Direct header injection (advanced clients) |
+| 2 | `Authorization: Bearer <token>` header | Standard OAuth access token (holds the FMP key, encrypted) |
+| 3 | `fmp_api_key` / `api_key` / `fmp_key` query parameter | Query-string access (fallback) |
+| 4 | `FINANCIAL_MODELING_PREP_API_KEY` env var | Local stdio transport, or the server's own key for HTTP callers when `FT_MCP_ALLOW_ANONYMOUS=1` is set as well |
 
-  Looking up a ticker by company name or ISIN is left to the [Finance Database MCP server](/projects/financedatabase/mcp), which searches 300,000+ instruments and pairs naturally with this one.
+When an access token is found in any of these positions, it is decrypted and its expiry checked before the key is read. An expired or invalid token is answered with a 401 so the client signs in again, and is never passed on as a key. Any other string is accepted as a bare API key. The env-var path is checked last so that a per-request key from an OAuth flow always takes precedence. On a local install that variable comes from the client's config: the `env` block of the server entry holds either `FINANCIAL_MODELING_PREP_API_KEY` with the key inline, or `FINANCETOOLKIT_ENV_FILE` with the path to a `.env` file that contains `FINANCIAL_MODELING_PREP_API_KEY=FINANCIAL_MODELING_PREP_KEY`. When both are present, the inline key wins.
 
-  Each tool wraps dozens of underlying Finance Toolkit functions; the [Finance Toolkit documentation](/projects/financetoolkit/docs) describes every metric, model and parameter that can be reached through them, each with an example question. To explore interactively, run `uvx --from "financetoolkit[mcp]" financetoolkit-mcp-inspector`.
+The optional FRED key follows the same pattern through `resolve_fred_api_key()`: the `x-fred-api-key` header, a `fred_api_key` claim on the bearer token, a `fred_api_key` / `fred_key` query parameter, and finally the `FRED_API_KEY` environment variable as the server-wide fallback. It is resolved per request and passed to the Economics and Fixed Income modules; when it is absent those modules simply skip the handful of FRED-backed indicators and everything else continues to work. The key is free ([register for one here](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"}). Moody's US corporate bond yields need it, and a few series go back further with it, such as nonfarm payrolls from 1939; most other US series come straight from their publishers without it.
+
+#### Security Properties
+
+- **No server-side credential storage**: the FMP API key lives only in the user's browser during the consent step, in memory for the at most 5 minutes until the authorization code is exchanged, and in the encrypted access token (24 hours) and refresh token (90 days) held by the MCP client. The server never writes it to a database or log.
+- **PKCE (S256)**: prevents an attacker who intercepts the authorization code redirect from exchanging the code for a token, because they do not have the `code_verifier` that only the originating client holds.
+- **Encrypted tokens**: tokens are encrypted and authenticated, so a forged or tampered token is rejected before any key is read, and a token in a log reveals nothing. An access token only works as an access token and a refresh token only as a refresh token.
+- **Constant-time comparison**: `hmac.compare_digest` is used for PKCE validation and for the signed `client_id`, removing timing side-channels.
+- **Endpoint isolation**: `MCPAuthMiddleware` only protects `/sse`, `/messages`, and `/mcp`. The discovery endpoints (`/.well-known/*`), OAuth routes (`/oauth/*`), and `/health` are always open so clients can complete the authorization flow without a chicken-and-egg problem.
+- **stdio is unaffected**: all of the above is bypassed entirely for local stdio clients. The FMP key is read once at startup from the process environment and never touches the HTTP layer.
 
 </details>
 
-<details class="ft-details" id="faq-answers" markdown="1">
-  <summary><h3>What does an answer from the server look like?</h3></summary>
+### Running It Yourself
 
-  Each answer is a compact table, `columns` with the field names and `rows` with the values, with rates and ratios as decimals (`0.05` is 5%). It is kept small enough for an assistant to read:
+The local server runs the same code on your own computer. You don't need to install Python for it: [uv](https://docs.astral.sh/uv/getting-started/installation/){:target="_blank"} downloads the right Python and the package by itself. The setup command from [Local Clients](#local-clients) finds your assistants' config files, adds the Finance Toolkit next to any servers that are already there and saves your FMP key (and a FRED key, if you have one) in a `.env` file. It also installs the extra packages the `econometrics` tool needs, so that tool works straight away. To share one server with a team, you can host it over HTTP as well; [Hosting the Finance Toolkit MCP Server](/articles/hosting-the-finance-toolkit-mcp-server) walks through that.
 
-  - `limit` works like head and tail: `5` returns the first five periods, `-5` the last five. With several tickers in rows, it takes them per ticker.
-  - `show_columns` keeps only the fields you name, in any casing.
-  - `sample` (`weekly`, `monthly`, `quarterly` or `yearly`) keeps the last row of every period of a daily answer, so a 200-day moving average can be read once a week. It works together with `limit`.
-  - `rebase_to` indexes a time series to 100 at its average over a base period: a year, a month, a day or a range such as `'2019-2020'`.
-  - The `performance`, `risk`, `volatility_models`, `market_liquidity`, `systemic_risk`, `models`, `cost_of_capital`, `distress_models`, `quality_models` and `portfolio` tools take `risk_free_rate`: the US Treasury yield to use, `13w` (the 13-week bill), `5y`, `10y` (the default) or `30y`.
-  - An answer over 60,000 characters is cut to its most recent rows, with a note on how to narrow the request.
-  - Earnings call transcripts come back in full, one company and one fiscal period per call.
-  - Parameters that make a call very large are capped, such as 10,000 simulated draws or a backtest lookback of 504 days; a call over a limit is refused with the limit. On the hosted server a call stops after 180 seconds and each user has at most three calls running at a time.
-  - Notes in `_notes` say what was left out, ignored, assumed or converted: tickers without data, unknown columns, data that only exists yearly, a sample yield curve, assumed bond inputs, fiscal years mapped to calendar years and currency conversion.
-  - `_sources` names the publishers the data comes from, such as the IMF, Eurostat or Financial Modeling Prep.
-  - `rank=true` ranks the tickers or countries within every period, from the highest value to the lowest, with how far each stands from its neighbour.
+<details class="ft-details ft-details--tech" id="tech-self-hosting" markdown="1">
+  <summary><i class="fas fa-code" aria-hidden="true"></i> <b>Technical details</b></summary>
 
-  The server also sends instructions to the assistant when it connects, so it knows how to find the right tool with `search_metrics` before it starts.
+#### Startup Sequence
+
+When the server process starts (`uvx … financetoolkit-mcp`), `mcp_controller._build_mcp_app()` runs these steps in order:
+
+1. **Load environment**: resolves the FMP API key from the process environment, a local `.env` file, or the global Finance Toolkit config path (`~/.config/financetoolkit/.env`). When the key is already present in the environment (e.g. injected by the client's `env` block) the file lookup is skipped entirely.
+2. **Read `config.yaml`**: a single YAML file in the same package directory drives all registration: which controller classes exist (`module_class_map`), which methods to skip (`skip_methods`), which parameters the wrapper always handles (`init_handled_params`), and the full ordered list of tool groups (`tool_groups`).
+3. **Instantiate subsystems**: a `ToolkitProvider` (with its `SQLiteCache`), a `ControllerInspector`, a `ToolRegistry`, and a `UtilityToolRegistry` are all constructed and wired together.
+4. **Register tools**: `ToolRegistry.register_all_tools()` registers the router groups, then `UtilityToolRegistry.register_all_tools()` registers the utility tools.
+5. **Register OAuth routes**: `register_auth_routes(mcp)` attaches the OAuth 2.1 endpoints and the `/health` route to the FastMCP instance.
+6. **Start transport**: the `MCP_TRANSPORT` environment variable selects the runtime mode. `stdio` (the default) is used for local clients; `sse` and `streamable-http` are used for hosted deployments. For HTTP transports, `MCPAuthMiddleware` and `CORSMiddleware` are layered onto the Starlette app before Uvicorn starts. The server listens on `MCP_HOST`, which defaults to `127.0.0.1` (this computer only), and behind a reverse proxy `FORWARDED_ALLOW_IPS` names the proxies whose forwarded headers it trusts. A hosted server also answers a call with a timeout after 180 seconds and lets each user (an API key) run at most three calls at a time. The HTTP transports keep no session: every request stands on its own, and an address pasted with a trailing space or dot still reaches `/mcp`.
+
+#### Setup Wizard
+
+`setup_model.py` powers both the interactive wizard (`financetoolkit-mcp-setup`) and the non-interactive `--client` CLI path. It locates and merges the `finance-toolkit` MCP entry into each client's JSON config file without disturbing other server entries, and writes the FMP API key to `~/.config/financetoolkit/.env`. It picks up a `FRED_API_KEY` from your environment or `.env` file as well. The `financetoolkit[mcp]` package it installs includes the `econometrics` extra, so `statsmodels` and `linearmodels` come along and the `econometrics` tool works out of the box.
+
+#### Hosting It Over HTTP
+
+Start the server with `MCP_TRANSPORT=streamable-http`. Every request stands on its own, so a conversation that resumes after a pause doesn't lose its connection. With `FINANCIAL_MODELING_PREP_API_KEY` set on the server, callers still sign in or bring their own key, unless you also set `FT_MCP_ALLOW_ANONYMOUS=1` to let them use yours.
 
 </details>
 
-<details class="ft-details" markdown="1">
-  <summary><h3>How is this different from the Financial Modeling Prep or Yahoo Finance MCP servers?</h3></summary>
-
-  Those servers return raw data and leave the calculations to the language model. The Finance Toolkit MCP computes 1400+ metrics, ratios, models and indicators with the open-source [Finance Toolkit](/projects/financetoolkit) code, so the numbers are consistent, documented and reproducible regardless of which model you use. [Why the Finance Toolkit MCP](#why-the-finance-toolkit-mcp) goes into this in more depth.
-
-</details>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is the Finance Toolkit MCP server free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The server and the Finance Toolkit it is built on are open source under the MIT license (see the repository) and the hosted server is free to use. The only thing you need is a Financial Modeling Prep API key; the free plan is enough to try the server, and the paid plans add full history, all exchanges and higher request limits."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I try it before setting it up?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, in the Playground. It replays the answers the server gave to hundreds of example prompts, with the tool calls, the formulas and the charts. These are saved answers, not live data: for your own questions, add the server to your assistant as described under Installation."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which AI assistants and clients does it work with?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Any client that speaks the Model Context Protocol. There are step-by-step cards for Claude, Claude Code, ChatGPT, Codex CLI, VS Code, Cursor, Devin Desktop (Windsurf) and Gemini CLI under Remote Server and Local Clients; other clients work the same way with the URL or the uvx command from those cards."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I add the server to my client?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "For the remote server, give your client the URL and enter your FMP API key on the OAuth page that opens the first time: https://financetoolkit.jeroenbouma.com/mcp Clients with a command line take it in one go, for example Claude Code: claude mcp add --transport http finance-toolkit https://financetoolkit.jeroenbouma.com/mcp For the local server, let the wizard write the config entry for you: uvx --from \"financetoolkit[mcp]\" financetoolkit-mcp-setup The exact steps and settings dialogs per client are in the Remote Server and Local Clients cards."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need to install Python?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. The remote server needs nothing installed. The local server runs through uv, which downloads the right Python and the package by itself, so even then you never install Python or run pip yourself."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I run the server locally?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Run the setup wizard and pick your client, it writes the config entry including your API key: uvx --from \"financetoolkit[mcp]\" financetoolkit-mcp-setup Or add the entry to your client's MCP config by hand: { \"mcpServers\": { \"finance-toolkit\": { \"command\": \"uvx\", \"args\": [\"--from\", \"financetoolkit[mcp]\", \"financetoolkit-mcp\"], \"env\": { \"FINANCIAL_MODELING_PREP_API_KEY\": \"FINANCIAL_MODELING_PREP_KEY\" } } } } Config file locations per client are in the Local Clients cards, the .env file option and the optional FRED key in the API keys and environment variables card, and Claude Desktop users can skip all of this with the MCPB bundle."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my Financial Modeling Prep API key stored on the server?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. During the OAuth login your key is sealed inside a signed token that your MCP client holds and sends with every request; the server reads it for the duration of that request and never writes it to disk or a database. That token lasts 24 hours and your client renews it with a refresh token that lasts 90 days, so a client in use stays signed in. The full flow is on the Under the Hood page."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What data does the server cover?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Company data comes from Financial Modeling Prep: historical prices, financial statements, profiles, ESG scores and estimates for stocks and ETFs on exchanges worldwide, subject to your FMP plan. Macroeconomic data comes from the OECD and, optionally, FRED. The question on which tools the server exposes lists what is computed on top of that, and the Finance Toolkit documentation describes every metric and model in detail."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which tools does the server expose?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The 1400+ Finance Toolkit methods are grouped into 33 categorical tools, each taking an indicator parameter that selects the exact metric, plus three search tools to navigate them: discovery, market_data, environment, performance, risk, volatility_models, market_liquidity, systemic_risk, options, econometrics, statistical_tests, causal_inference, etf, portfolio, portfolio_performance, efficiency, liquidity, profitability, solvency, valuation, models, cost_of_capital, distress_models, quality_models, momentum, overlap, volatility, breadth, macroeconomics, government, jobs, rates, fixed_income, search_metric_categories, search_by_category and search_metrics. The assistant chooses the tool and indicator from your plain-English question; equity tools accept tickers, macro tools accept countries, and all accept start_date, end_date and quarterly. indicator also takes a list of up to five indicators of the same tool, and an indicator asked of the wrong tool is answered by the tool that has it, with a note. Looking up a ticker by name or ISIN is left to the Finance Database MCP server."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does an answer from the server look like?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Each answer is a compact table of columns and rows, with rates and ratios as decimals (0.05 is 5%), kept small enough for an assistant to read. limit works like head and tail (5 returns the first five periods, -5 the last five, per ticker when tickers are rows), show_columns keeps only the fields you name, sample keeps the last row of every week, month, quarter or year of a daily answer, rebase_to indexes a time series to 100 over a base period, an answer over 60,000 characters is cut to its most recent rows with a note on how to narrow the request, and earnings call transcripts come back in full, one company and one fiscal period per call. The performance, risk, models and portfolio tools take risk_free_rate ('13w', '5y', '10y' or '30y'). Very large calls are refused with the limit, and on the hosted server a call stops after 180 seconds with at most three calls per user at a time. Notes say what was left out, ignored, assumed or converted, and _sources names the publishers the data comes from. rank=true ranks the tickers or countries within every period. The server also sends instructions to the assistant when it connects."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is this different from the Financial Modeling Prep or Yahoo Finance MCP servers?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Those servers return raw data and leave the calculations to the language model. The Finance Toolkit MCP computes 1400+ metrics, ratios, models and indicators with the open-source Finance Toolkit code, so the numbers are consistent, documented and reproducible regardless of which model you use. Why the Finance Toolkit MCP goes into this in more depth."
-      }
-    }
-  ]
-}
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

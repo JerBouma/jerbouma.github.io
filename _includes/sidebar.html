@@ -15,12 +15,35 @@
         {% if s.text %}{{ s.text | markdownify }}{% endif %}
         {% if s.nav %}{% include nav_list nav=s.nav %}{% endif %}
       {% endfor %}
-      {% if page.sidebar.cta %}{% assign cta = page.sidebar.cta %}
-        <a class="sidebar-cta" href="{{ cta.url }}" target="_blank" rel="noopener">
-          <span class="sidebar-cta__icon"><i class="{{ cta.icon | default: 'fas fa-plug' }}" aria-hidden="true"></i></span>
-          <span class="sidebar-cta__text"><strong>{{ cta.label }}</strong>{% if cta.note %}<span>{{ cta.note }}</span>{% endif %}</span>
-          <i class="fas fa-arrow-right sidebar-cta__arrow" aria-hidden="true"></i>
-        </a>
+      {%- comment -%} A row of assistant logos under a call-to-action title
+        (page.sidebar.connect); links to other sites open in a new tab. {%- endcomment -%}
+      {% if page.sidebar.connect %}{% assign connect = page.sidebar.connect %}
+        <div class="sidebar-connect">
+          <strong class="sidebar-connect__title">{{ connect.title }}</strong>
+          <div class="sidebar-connect__row">
+          {% for c in connect.items %}
+            {% assign external = c.url | slice: 0, 4 %}
+            <a class="sidebar-connect__btn" href="{{ c.url }}" title="{{ c.name }}"{% if external == "http" %} target="_blank" rel="noopener"{% endif %}>
+              <span class="sidebar-connect__icon"><img src="/assets/images/logos/{{ c.logo }}.svg" alt="" width="24" height="24"></span>
+              <span class="sidebar-connect__name">{{ c.name }}</span>
+            </a>
+          {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+      {%- comment -%} One button or a list of them; the first is the main one, the rest are quieter.
+        External links open in a new tab. {%- endcomment -%}
+      {% if page.sidebar.cta %}
+        <div class="sidebar-ctas">
+        {% for cta in page.sidebar.cta %}
+          {% assign external = cta.url | slice: 0, 4 %}
+          <a class="sidebar-cta{% unless forloop.first %} sidebar-cta--secondary{% endunless %}" href="{{ cta.url }}"{% if cta.color %} style="--cta: {{ cta.color }}"{% endif %}{% if external == "http" %} target="_blank" rel="noopener"{% endif %}>
+            <span class="sidebar-cta__icon"><i class="{{ cta.icon | default: 'fas fa-plug' }}" aria-hidden="true"></i></span>
+            <span class="sidebar-cta__text"><strong>{{ cta.label }}</strong>{% if cta.note %}<span>{{ cta.note }}</span>{% endif %}</span>
+            <i class="fas fa-arrow-right sidebar-cta__arrow" aria-hidden="true"></i>
+          </a>
+        {% endfor %}
+        </div>
       {% endif %}
       {% if page.sidebar.nav %}
         {% include nav_list nav=page.sidebar.nav %}

@@ -252,7 +252,7 @@ Each of the four answers combines several calculations, and each would be hard t
 
 The limits are the usual ones. The data is only as good as the filings and the provider, and fiscal years, currencies and share classes need the care the server's notes point out. The 2015 start of the chip comparison needs a paid FMP plan, since the free plan covers five years. RSI readings, factor loadings and investment ratios describe what happened, and they don't forecast it. None of this is investment advice.
 
-The [MCP server page](/projects/financetoolkit/mcp#example-conversations) has four more worked conversations, and [How to Connect Claude to Live Financial Data](/articles/connect-claude-to-financial-data) has ten shorter questions to try. Problems or ideas for a new tool are welcome as an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
+The [Playground](/projects/mcp-chat?server=ft) has more worked conversations, and [How to Connect Claude to Live Financial Data](/articles/connect-claude-to-financial-data) has ten shorter questions to try. Problems or ideas for a new tool are welcome as an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
 
 > **Try this with the Finance Toolkit MCP:** *"Compare the operating margin, return on invested capital and EV/EBITDA of ASML, Applied Materials, Lam Research and KLA over the last five years. Which one does the market pay the most for per unit of return on capital?"*
 

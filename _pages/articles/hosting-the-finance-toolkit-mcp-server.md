@@ -30,7 +30,7 @@ When people connect Claude, ChatGPT or Cursor to `https://financetoolkit.jeroenb
 
 That may sound like a hobby setup for a public service, but an MCP server is an unusually good fit for it. It needs little compute, it holds no user data, and the parts that matter for a public endpoint (TLS, protection against abuse, a stable address) are what Cloudflare already provides for free. This article explains how the pieces fit together and what to think about if you want to host an MCP server of your own.
 
-**The code side of the server (the router pattern behind its 22 categorical tools, the OAuth 2.1 flow and how API keys are handled) is covered on the [Under the Hood](/projects/financetoolkit/mcp/architecture) page. This article is about where and how it runs.**
+**The code side of the server (the router pattern behind its 22 categorical tools, the OAuth 2.1 flow and how API keys are handled) is covered under [How It Works](/projects/financetoolkit/mcp#how-it-works) on the server's page. This article is about where and how it runs.**
 
 ## Why Not a Cloud Platform?
 
@@ -155,7 +155,7 @@ The first time a user connects, the server has no token for them yet. It answers
 curl -s https://financetoolkit.jeroenbouma.com/.well-known/oauth-authorization-server
 ```
 
-The client then opens the login page, the user enters their FMP key once, and from then on every request carries the signed token. The [Under the Hood](/projects/financetoolkit/mcp/architecture#oauth-21-and-api-key-resolution) page covers that flow step by step.
+The client then opens the login page, the user enters their FMP key once, and from then on every request carries the signed token. [Your API Key Stays With You](/projects/financetoolkit/mcp#tech-keys) covers that flow step by step.
 
 ## Keeping It Running
 

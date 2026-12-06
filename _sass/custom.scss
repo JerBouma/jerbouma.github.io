@@ -5710,6 +5710,17 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-orange) 20%, transparent);
 }
 
+// "Technical details" under each How It Works step on the MCP page: the same
+// card, marked with a code icon instead of the dot, and a little quieter
+.ft-details--tech {
+  margin: 10px 0 22px;
+  > summary { font-size: 0.88rem; color: var(--text-muted); }
+  > summary::before { content: none; }
+  > summary > i { color: var(--accent-color); }
+  &[open] > summary { color: var(--text-primary); }
+  h4 { margin-top: 1.4em; }
+}
+
 // Related-metric buttons on the generated metric pages reuse the module
 // switcher pills; only the spacing differs.
 .ft-module-switcher.docs-related {
@@ -6307,6 +6318,91 @@ body.ft-overview .page__content {
   &:hover { filter: brightness(1.08); transform: translateY(-1px); }
   :root[data-theme="dark"] &, :root:not([data-theme="light"]) & { color: #0b1220 !important; }
 }
+// The four big assistants, each in its own colour with its logo on a white plate
+.page__content .mcp-main__card--claude { --brand: #d97757; }
+.page__content .mcp-main__card--chatgpt { --brand: #10a37f; }
+.page__content .mcp-main__card--gemini { --brand: #3186ff; }
+.page__content .mcp-main__card--grok { --brand: #111111; }
+.page__content .mcp-main__card--copilot { --brand: #2870ea; }
+// the fifth card spans both columns as one lower row: name, steps, buttons
+.page__content .mcp-main__card--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  ol.mcp-main__steps li:last-child { margin-bottom: 0 !important; }
+  .mcp-main__head strong { white-space: nowrap; }
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr; gap: 12px;
+    .mcp-main__actions { align-items: stretch; }
+  }
+}
+.page__content .mcp-main__actions { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+// the areas the tools cover, on the MCP page under "Why the Finance Toolkit MCP"
+.page__content .mcp-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 1.2em 0 14px;
+  @media (max-width: 1000px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+.page__content .mcp-area {
+  padding: 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  .mcp-area__head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+    i { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 10px;
+        background: color-mix(in srgb, var(--accent-color) 14%, transparent); color: var(--accent-color); font-size: 15px; }
+    strong { color: var(--text-primary); font-size: 0.98rem; line-height: 1.25; }
+    span { margin-left: auto; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+           background: color-mix(in srgb, var(--accent-color) 12%, transparent); color: var(--accent-color);
+           font-size: 0.72rem; font-weight: 600; }
+  }
+  ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 !important; padding: 0 !important; list-style: none; }
+  li { margin: 0 !important; padding: 3px 9px; border: 1px solid var(--card-border); border-radius: 999px;
+       color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; }
+}
+.page__content .mcp-main__card[class*="--"] {
+  border-top: 3px solid var(--brand);
+  .mcp-main__icon { background: #fff; border: 1px solid var(--card-border); }
+  .mcp-main__icon img { width: 26px; height: 26px; }
+  ol.mcp-main__steps li::before { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
+  a.mcp-main__btn { background: var(--brand); color: #fff !important; }
+  a.mcp-main__alt:hover { color: var(--brand) !important; }
+}
+// Grok is black on white: in dark mode its accents turn white
+:root[data-theme="dark"] .page__content .mcp-main__card--grok { --brand: #f5f5f5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page__content .mcp-main__card--grok { --brand: #f5f5f5; }
+}
+:root[data-theme="dark"] .page__content .mcp-main__card--grok a.mcp-main__btn { color: #0b1220 !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page__content .mcp-main__card--grok a.mcp-main__btn { color: #0b1220 !important; }
+}
+.page__content p.mcp-other {
+  margin: 0 0 1.2em !important;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+// a brand logo in a guide's title, where the others have a Font Awesome icon
+.ft-details > summary img.ft-details__logo {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  border-radius: 3px;
+}
+:root[data-theme="dark"] .ft-details > summary img.ft-details__logo--mono { filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ft-details > summary img.ft-details__logo--mono { filter: invert(1); }
+}
+.ft-details a.mcp-client__btn { margin: 0.4em 0 0.8em; }
+
 .page__content a.mcp-main__alt {
   align-self: center;
   color: var(--text-muted) !important;
@@ -6509,6 +6605,47 @@ body.ft-overview .page__content {
   strong { font-size: 0.9rem; }
   .sidebar-cta__text span { color: var(--text-muted); font-size: 0.74rem; }
   .sidebar-cta__arrow { margin-left: auto; color: var(--accent-color); font-size: 0.8rem; }
+}
+
+// the assistant logos at the top of the MCP page's sidebar (page.sidebar.connect)
+.sidebar-connect {
+  margin: 0 0 12px;
+  padding: 12px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-color) 10%, var(--card-bg));
+  .sidebar-connect__title { display: block; margin: 0 4px 10px; color: var(--text-primary); font-size: 0.9rem; }
+  .sidebar-connect__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(36px, 1fr)); gap: 2px; }
+  a.sidebar-connect__btn {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    min-width: 0; color: var(--text-muted) !important; text-decoration: none !important; font-size: 0.6rem; letter-spacing: -0.01em; line-height: 1.2;
+    transition: transform 0.2s ease, color 0.2s ease;
+    &:hover { transform: translateY(-1px); color: var(--text-primary) !important; }
+    &:hover .sidebar-connect__icon { border-color: var(--accent-color); }
+  }
+  .sidebar-connect__icon {
+    display: grid; place-items: center; width: 36px; height: 36px;
+    border: 1px solid var(--card-border); border-radius: 10px; background: #fff;
+    transition: border-color 0.2s ease;
+    img { width: 20px; height: 20px; }
+  }
+}
+.mcpc-side .sidebar-connect { margin: 0 0 4px; }
+
+// several buttons stacked: the first stays the main one, the others take their own colour
+.sidebar .sidebar-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+  a.sidebar-cta { margin: 0; }
+}
+.sidebar a.sidebar-cta[style*="--cta"] {
+  border-color: color-mix(in srgb, var(--cta) 50%, transparent);
+  background: color-mix(in srgb, var(--cta) 10%, var(--card-bg));
+  &:hover { border-color: var(--cta); }
+  .sidebar-cta__icon { background: var(--cta); }
+  .sidebar-cta__arrow { color: var(--cta); }
 }
 
 // small credit line under an image taken from another source
@@ -7917,3 +8054,6 @@ body.article-document {
   color: var(--accent-color) !important;
   border-color: rgba(56, 189, 248, 0.25) !important;
 }
+
+// the local setup command, on its own line under the Local Clients intro
+.page__content button.mcp-copy--wide { margin: 0 0 1em; }
