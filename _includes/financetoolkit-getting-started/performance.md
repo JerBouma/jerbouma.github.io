@@ -129,7 +129,7 @@ All four correlate positively with the market, from 0.41 for Walmart to 0.65 for
 
 ### Using the Fama-French Dataset Directly
 
-The functions behind the `Toolkit` can also be used on their own. For example, the daily Fama-French factor returns from [Kenneth French's data library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), which go back to 1963. To download them:
+The functions behind the `Toolkit` can also be used on their own. For example, the daily Fama-French factor returns from [Kenneth French's data library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}, which go back to 1963. To download them:
 
 ```python
 from financetoolkit.performance import performance_model
