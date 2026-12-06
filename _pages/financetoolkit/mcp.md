@@ -66,25 +66,37 @@ There is a growing number of MCP servers for financial data, from the official F
 
 ### The Model Reasons, the Code Calculates
 
-A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. It is far less reliable at arithmetic over hundreds of data points, at lining up fiscal years and currencies, or at sticking to one definition of a ratio. The Finance Toolkit MCP splits the work along that line. The assistant decides what to calculate and writes the answer. The open-source Finance Toolkit does every calculation, from a single ratio to a ranking of companies, a trend filter or a series rebased to 100, and every formula is in the [documentation](/projects/financetoolkit/docs):
+A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. The Finance Toolkit MCP takes those steps away from the model. Here is one question, answered through a server that only hands over raw data and through this one:
 
-<div class="mcp-compare">
-<table>
-<thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Raw data servers</th><th>Finance Toolkit MCP</th></tr></thead>
-<tbody>
-<tr><th scope="row">What the assistant receives</th><td data-label="Raw data servers">Prices and financial statements</td><td data-label="Finance Toolkit MCP">Calculated ratios, models, risk metrics and indicators, plus the underlying data</td></tr>
-<tr><th scope="row">Who does the arithmetic</th><td data-label="Raw data servers">The language model</td><td data-label="Finance Toolkit MCP">The open-source Finance Toolkit, including growth rates, rankings, moving averages, trends and seasonal adjustment</td></tr>
-<tr><th scope="row">Same question, two chats</th><td data-label="Raw data servers">Often two different numbers</td><td data-label="Finance Toolkit MCP">The same number, in any assistant</td></tr>
-<tr><th scope="row">Definitions</th><td data-label="Raw data servers">Implicit, chosen by the model</td><td data-label="Finance Toolkit MCP"><a href="/projects/financetoolkit/docs">Documented</a> for every metric</td></tr>
-<tr><th scope="row">Fiscal years and currencies</th><td data-label="Raw data servers">Left to the model</td><td data-label="Finance Toolkit MCP">Lined up per company, with every conversion stated</td></tr>
-<tr><th scope="row">Macroeconomic data</th><td data-label="Raw data servers">Rarely included</td><td data-label="Finance Toolkit MCP">100+ indicators for 60+ countries from central banks, statistics offices, the OECD, the IMF and FRED</td></tr>
-</tbody>
-</table>
+<div class="mcp-flow">
+  <p class="mcp-flow__q"><i class="fas fa-comments" aria-hidden="true"></i> Rank these ten banks by return on equity in every year since 2018</p>
+  <div class="mcp-flow__lanes">
+  <div class="mcp-flow__lane mcp-flow__lane--raw">
+    <div class="mcp-flow__head"><strong>Raw data server</strong><span>The model does the maths</span></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads the question</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i>Server</span><span class="mcp-flow__text">Sends ten sets of financial statements</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Chooses a definition of return on equity<small>Another chat may choose another one</small></span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Lines up fiscal years and converts currencies<small>Banks close their books in different months</small></span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Works out dozens of ratios and sorts them<small>One slip changes the ranking</small></span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum"><b>3 steps</b> where a wrong number can slip in, with nothing to check it against</p>
+  </div>
+  <div class="mcp-flow__lane mcp-flow__lane--ft">
+    <div class="mcp-flow__head"><strong>Finance Toolkit MCP</strong><span>The code does the maths</span></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads the question</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Picks the calculation: return on equity, ranked per year</span></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Fetches the statements, lines up fiscal years, converts currencies, calculates and ranks<small>One documented formula, the same result in every chat</small></span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum"><b>Every number</b> comes from open-source code you can look up in the <a href="/projects/financetoolkit/docs">documentation</a></p>
+  </div>
+  </div>
 </div>
 
-Two questions show the difference. *"Rank these ten banks by return on equity in every year since 2018"* gives a raw data server's assistant ten sets of statements, a ratio to work out and fiscal years to line up before it can sort anything. Here it is one call that comes back ranked, with how far each bank trails the next. *"Is Germany's industrial production above or below its trend, and since when?"* needs a Hodrick-Prescott filter, which the server runs before the numbers reach the chat. For a full analysis of a company, its financial strength, a portfolio, an economy or the week ahead, the server also has ready-made analyses that list every calculation in order.
-
-The Finance Toolkit behind the server has been downloaded over 750,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
+The model still decides what to calculate and writes the answer, which is what it is good at. The Finance Toolkit behind the server has been downloaded over 750,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
 
 ### 1400+ Metrics, From Ratios to Macro
 
