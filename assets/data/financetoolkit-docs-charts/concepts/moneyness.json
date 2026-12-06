@@ -1,0 +1,1 @@
+{"charts":{"moneyness":{"title":"Delta by Strike","type":"line","x":["240","250","260","270","280","290","300"],"series":[{"name":"2026-01-30","data":[0.9217,0.8363,0.7116,0.5608,0.406,0.2694,0.1638]}],"format":"decimal","subtitle":"Apple call options expiring on 30 January 2026; in the money near 1, out of the money near 0","xname":"Strike price"}}}

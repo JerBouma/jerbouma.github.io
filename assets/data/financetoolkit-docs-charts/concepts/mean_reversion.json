@@ -1,0 +1,1 @@
+{"charts":{"mean_reversion":{"title":"Hurst Exponent","type":"hbar","x":["^GSPC","^VIX"],"series":[{"name":"Hurst Exponent","data":[0.4412,0.3189]}],"format":"ratio","subtitle":"0.5 is a random walk; above it trends persist, below it they reverse"}}}

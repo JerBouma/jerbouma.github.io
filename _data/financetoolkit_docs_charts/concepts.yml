@@ -1,0 +1,206 @@
+# Charts on the concept pages, keyed by the concept's id in
+# _data/financetoolkit_concepts.yml; the example is the concept's own.
+backwardation:
+  chart: line
+  columns: [{Front: Front contract}, {Far: Twelfth contract}]
+  format: price
+  title: Crude Oil Futures
+  subtitle: Backwardation when the front contract trades above the far one
+contango:
+  chart: line
+  columns: [{Front: Front contract}, {Far: Twelfth contract}]
+  format: price
+  title: Gold Futures
+  subtitle: Contango when the far contract trades above the front one
+cost_of_carry:
+  chart: line
+  format: percent
+  levels: [0]
+  title: Roll Yield
+  subtitle: Annualized; positive in backwardation, negative in contango
+arbitrage:
+  chart: tabs
+  title: FX Forward Rates
+  tabs:
+  - label: Euro and Swiss franc
+    chart: line
+    transpose: true
+    columns: [Euro Area, Switzerland]
+    format: decimal
+    xname: Maturity
+    subtitle: Units of each currency per US dollar, spot and forward
+  - label: Japanese yen
+    chart: line
+    transpose: true
+    columns: [Japan]
+    format: decimal
+    xname: Maturity
+    subtitle: Yen per US dollar, spot and forward
+risk_neutral_pricing:
+  chart: none
+  reason: A binomial tree holds a value per node, which reads as a table of up and down moves
+the_greeks:
+  chart: tabs
+  title: First-Order Greeks
+  tabs:
+  - label: Delta
+    chart: line
+    columns: [Delta, Dual Delta]
+    format: decimal
+    xname: Strike price
+    subtitle: Call options on Apple, by strike
+  - label: Vega and theta
+    chart: line
+    columns: [Vega, Theta]
+    format: decimal
+    xname: Strike price
+    subtitle: Call options on Apple, by strike
+  - label: Rho and epsilon
+    chart: line
+    columns: [Rho, Epsilon]
+    format: decimal
+    xname: Strike price
+    subtitle: Call options on Apple, by strike
+moneyness:
+  chart: line
+  format: decimal
+  xname: Strike price
+  title: Delta by Strike
+  subtitle: Apple call options expiring on 30 January 2026; in the money near 1, out of the money near 0
+term_structure_of_interest_rates:
+  chart: line
+  transpose: true
+  format: percent
+  xname: Maturity
+  title: US Treasury Yield Curve
+  subtitle: Fitted zero-coupon yields per maturity, a line per month
+compounding:
+  chart: line
+  x: Maturity
+  columns: [Discount Yield, Bond-Equivalent Yield]
+  format: percent
+  title: Treasury Bill Yields
+  subtitle: Per bill, by maturity
+time_value_of_money:
+  chart: line
+  columns: [Payment, Rate]
+  axis2: [Rate]
+  format: amount
+  format2: percent
+  title: Monthly Mortgage Payment
+  subtitle: At the 30-year mortgage rate of the week (right axis)
+real_and_nominal_interest_rates:
+  chart: line
+  format: percent
+  levels: [0]
+  title: Real Policy Rate
+  subtitle: Policy rate less inflation
+risk_free_rate:
+  chart: line
+  format: percent
+  title: Treasury Yields
+  subtitle: Year-end close per maturity
+credit_spread:
+  chart: line
+  format: percent
+  title: HQM Corporate Bond Spread
+  subtitle: Over Treasuries, by maturity
+risk_premium:
+  chart: line
+  columns: [Implied Equity Risk Premium, Treasury Bond Rate]
+  format: percent
+  title: Implied Equity Risk Premium
+  subtitle: The return the S&P 500 price implies over the 10-year Treasury yield
+leverage:
+  chart: line
+  transpose: true
+  format: ratio
+  title: Debt to Equity
+diversification:
+  chart: none
+  reason: Four measures of one portfolio on different scales
+fat_tails:
+  chart: bar
+  format: ratio
+  levels: [0]
+  title: Excess Kurtosis
+  subtitle: Fatness of the tails of the daily returns per year; 0 is a normal distribution
+volatility_clustering:
+  chart: bar
+  transpose: true
+  columns: [Alpha, Beta]
+  stack: true
+  levels: [1]
+  format: ratio
+  title: GARCH Persistence
+  subtitle: Alpha plus Beta; the closer to 1, the longer a volatility shock lasts
+mean_reversion:
+  chart: hbar
+  columns: [{0: Hurst Exponent}]
+  sort: desc
+  format: ratio
+  title: Hurst Exponent
+  subtitle: 0.5 is a random walk; above it trends persist, below it they reverse
+random_walk:
+  chart: bar
+  transpose: true
+  columns: [Variance Ratio]
+  levels: [1]
+  format: ratio
+  title: Variance Ratio
+  subtitle: 1 is a random walk; above 1 returns trend, below 1 they revert
+market_efficiency:
+  chart: bar
+  transpose: true
+  columns: [Z-Statistic]
+  levels: [-1.96, 1.96]
+  format: ratio
+  title: Runs Test
+  subtitle: Z-statistic per series; outside the dashed lines, randomness is rejected at 5%
+stationarity:
+  chart: bar
+  transpose: true
+  columns: [ADF Statistic, Critical Value 5%]
+  format: ratio
+  title: ADF Statistic
+  subtitle: Below the 5% critical value, the unit root is rejected
+heteroskedasticity:
+  chart: none
+  reason: A test statistic and its p-value
+annualization:
+  chart: bar
+  format: ratio
+  title: Annualized Sharpe Ratio
+  subtitle: Excess return per unit of volatility, per year
+benchmark:
+  chart: bar
+  format: ratio
+  title: Information Ratio
+  subtitle: Active return against QQQ per unit of tracking error, per year
+factor_models:
+  chart: bar
+  transpose: true
+  rows:
+    - {Mkt-RF Slope: Market}
+    - {SMB Slope: Size (SMB)}
+    - {HML Slope: Value (HML)}
+    - {RMW Slope: Profitability (RMW)}
+    - {CMA Slope: Investment (CMA)}
+  format: ratio
+  title: Fama-French Factor Loadings
+  subtitle: The slope of IWM on each factor, a bar per year
+overbought_and_oversold:
+  chart: line
+  format: number
+  levels: [30, 70]
+  title: Relative Strength Index
+  subtitle: 14 days; above 70 overbought, below 30 oversold
+survivorship_bias:
+  chart: none
+  reason: A list of delisted stocks
+look_ahead_bias:
+  chart: line
+  format: multiple
+  expr: toolkit.ratios.get_price_to_earnings_ratio(show_daily=True).loc["2025-07-01":]
+  title: Point-in-Time P/E Ratio
+  subtitle: Daily; it changes on the day each earnings report is published

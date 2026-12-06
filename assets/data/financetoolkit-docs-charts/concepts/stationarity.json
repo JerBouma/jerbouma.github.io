@@ -1,0 +1,1 @@
+{"charts":{"stationarity":{"title":"ADF Statistic","type":"bar","x":["^GSPC","^VIX"],"series":[{"name":"ADF Statistic","data":[0.1693,-5.6898]},{"name":"Critical Value 5%","data":[-2.8639,-2.8638]}],"format":"ratio","subtitle":"Below the 5% critical value, the unit root is rejected"}}}

@@ -1,0 +1,1 @@
+{"charts":{"random_walk":{"title":"Variance Ratio","type":"bar","x":["SPY","EURUSD","BTCUSD"],"series":[{"name":"Variance Ratio","data":[0.8806,0.9381,0.9659]},{"name":"1","data":[1,1,1],"reference":true}],"format":"ratio","subtitle":"1 is a random walk; above 1 returns trend, below 1 they revert"}}}

@@ -93,7 +93,17 @@ MAX_ROWS = 2000
 
 
 def example_code(module: str, function: str) -> str:
-    """The Python example of a function's section on its module's docs page."""
+    """The Python example of a function's section on its module's docs page.
+
+    The concept pages (module "concepts", keyed by the concept's id) take theirs from
+    _data/financetoolkit_concepts.yml.
+    """
+    if module == "concepts":
+        concept = yaml.safe_load((ROOT / "_data" / "financetoolkit_concepts.yml").read_text())[function]
+        code = re.search(r"```python\n(.*?)```", concept.get("example") or "", re.S)
+        if not code:
+            raise KeyError(f"concept {function} has no example")
+        return code.group(1)
     page = (DOCS / f"{module}.md").read_text()
     section = re.search(rf"^## {re.escape(function)}\n(.*?)(?=^## |\Z)", page, re.S | re.M)
     if not section:
