@@ -136,49 +136,6 @@ Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: price
   </div>
 </div>
 
-<details class="ft-details" id="all-tools" markdown="1">
-  <summary><i class="fas fa-table" aria-hidden="true"></i> <b>All 33 tools and the three search tools</b></summary>
-
-| Category | Tool | Description |
-| Fundamentals | `discovery` | Stock and ETF screener, gainers/losers, most active |
-| Fundamentals | `market_data` | Historical prices, financial statements, company profile, real-time quote |
-| Fundamentals | `environment` | ESG scores, carbon footprint, renewable energy usage |
-| Fundamentals | `performance` | Sharpe ratio, Sortino ratio, Alpha, Beta, CAPM, Fama-French, Carhart, market timing, minimum track record length |
-| Fundamentals | `risk` | Value at Risk, CVaR, VaR backtests, drawdowns, skewness, kurtosis, L-moments, tail indexes, Hurst exponent |
-| Fundamentals | `volatility_models` | GARCH models with forecasts and simulations, realized variance and jump tests, HAR-RV forecast, EWMA volatility |
-| Fundamentals | `market_liquidity` | Amihud illiquidity, price impact, Roll and bid-ask spreads, share turnover, VPIN, idiosyncratic volatility |
-| Fundamentals | `systemic_risk` | Copulas, tail dependence, CoVaR, marginal expected shortfall, SRISK, absorption ratio, financial turbulence |
-| Fundamentals | `options` | Black-Scholes pricing, binomial tree, Greeks, implied volatility, exotic options |
-| Portfolios and ETFs | `etf` | ETF holdings, sector and country weightings, overlap, concentration, tracking error, premium or discount to NAV |
-| Portfolios and ETFs | `portfolio` | Optimal weights (minimum variance, maximum Sharpe, risk parity, HRP, HERC, nested clustered optimization, Black-Litterman, Michaud resampling and more), efficient frontier, walk-forward backtests, discrete allocation, stress tests, look-through exposure, Brinson attribution |
-| Portfolios and ETFs | `portfolio_performance` | Value, returns, positions and money-weighted return of a portfolio from its transactions, holdings, weights or a classic preset such as 60/40 |
-| Econometrics | `econometrics` | Regression (OLS to panels, IV, Fama-MacBeth, cointegrating), VAR with lag selection, VECM, ARIMA and exponential smoothing forecasts, seasonal and trend-cycle decompositions, spectral density, local projections, regimes, connectedness, and how unusual a level, a move or a streak is, also for the indicators of other tools |
-| Econometrics | `statistical_tests` | Unit root, bubble and cointegration tests, Granger causality, normality, runs, BDS, variance ratio and long memory tests, structural breaks, forecast comparisons and specification tests |
-| Econometrics | `causal_inference` | Difference-in-differences, event studies, synthetic control, regression discontinuity, propensity score matching |
-| Ratios and Models | `efficiency` | Asset/inventory turnover, days of sales outstanding, cash conversion cycle |
-| Ratios and Models | `liquidity` | Current ratio, quick ratio, cash ratio, working capital |
-| Ratios and Models | `profitability` | Gross/net/operating margin, ROE, ROA, ROIC, ROCE |
-| Ratios and Models | `solvency` | Debt-to-equity, interest coverage, net debt to EBITDA |
-| Ratios and Models | `valuation` | P/E, EPS, EV/EBITDA, P/B, P/S, dividend yield, free cash flow yield, market cap to GDP |
-| Ratios and Models | `models` | DCF and other valuation models (dividend discount, residual income, APV, reverse DCF), EVA, Tobin's Q, normalized earnings, relative valuation, analyst forecasts, FCFF/FCFE |
-| Ratios and Models | `cost_of_capital` | WACC, optimal capital structure, unlevered and bottom-up beta, Fama-French cost of equity, implied cost of capital |
-| Ratios and Models | `distress_models` | Altman Z-Score, Ohlson O-Score, Merton distance to default, synthetic credit rating, financial constraint indexes, with their zones |
-| Ratios and Models | `quality_models` | Piotroski F-Score, Beneish M-Score, Quality Minus Junk, accruals and earnings quality, DuPont analysis, growth rates, magic formula, rule of 40 |
-| Technical Indicators | `momentum` | RSI, MACD, Stochastic oscillator, Williams %R, Aroon |
-| Technical Indicators | `overlap` | Moving averages (simple, exponential, weighted, Hull and more), Bollinger Bands, Keltner Channels |
-| Technical Indicators | `volatility` | Average True Range, True Range, volatility series |
-| Technical Indicators | `breadth` | McClellan oscillator, OBV, Advance/Decline line, Chaikin |
-| Macro and Fixed Income | `macroeconomics` | GDP, CPI, inflation, purchasing power, producer, export and import prices, commodity prices, ship transits through chokepoints, trade balances, investment, consumption |
-| Macro and Fixed Income | `government` | Government debt, deficit, expenditure (also by function), interest expenditure, revenue, tax rates |
-| Macro and Fixed Income | `jobs` | Unemployment, population, poverty, income inequality |
-| Macro and Fixed Income | `rates` | Central bank rates, government bond yields, EURIBOR, US Treasury par yield curve, TIPS real yields, nominal yields split into real yield and breakeven inflation |
-| Macro and Fixed Income | `fixed_income` | Every US Treasury and thousands of corporate bonds: price, YTM, duration, convexity, Z-spread, key rate duration, par/forward rates, issuer spreads at fixed maturities, mortgage payments and amortization |
-| Search | `search_metric_categories` | Lists all categories and the number of tools each contains |
-| Search | `search_by_category` | Lists every metric available within a given category |
-| Search | `search_metrics` | Finds the right tool and indicator for a question, in analyst wording ("how expensive is the stock", "bankruptcy risk", "option greeks"), abbreviations such as P/E or VaR, and with typos. Every hit comes as a ready call line, and the exact name of an indicator gives its full description and parameters |
-
-</details>
-
 Finding a ticker by company name or ISIN is what the [Finance Database MCP server](/projects/financedatabase/mcp) does: it searches 300,000+ stocks, ETFs and indices and works well next to this one. Every metric is described in the [Finance Toolkit documentation](/projects/financetoolkit/docs), with its formula and an example question.
 
 ## Installation
