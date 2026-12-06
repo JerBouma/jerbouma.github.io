@@ -1922,7 +1922,7 @@ Which returns:
 ## get_return_contributions
 Calculate how much each position added to the portfolio's return in every period.
 
-Return contribution splits the portfolio's return into the part each position added. Every day a position contributes its weight in the portfolio at the previous close times its return, $$c_{i,t} = w_{i,t} - 1 r_{i,t}$$, and over a longer period the daily contributions are carried by the growth of the portfolio since the period began, $$C_{i} = \sum_{t} c_{i,t} \Pi_{s < t} (1 + R_{s})$$, so they add up to the compounded return of the portfolio (Bacon, 2008). It shows which holdings drove the result of a week, month, quarter or year.
+Return contribution splits the portfolio's return into the part each position added. Every day a position contributes its weight in the portfolio at the previous close times its return, $$c_{i , t} = w_{i , t - 1} \cdot r_{i , t}$$, and over a longer period the daily contributions are carried by the growth of the portfolio since the period began, $$C_{i} = \sum_{t} c_{i , t} \cdot \Pi_{s < t} (1 + R_{s})$$, so they add up to the compounded return of the portfolio (Bacon, 2008). It shows which holdings drove the result of a week, month, quarter or year.
 
 **Also known as:** contribution to return, return attribution by position.
 

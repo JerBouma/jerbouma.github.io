@@ -1544,7 +1544,7 @@ financetoolkit-docs-technicals:
         url: /projects/financetoolkit/docs/technicals#collect_overlap_indicators
       - title: Moving Average
         url: /projects/financetoolkit/docs/technicals#get_moving_average
-      - title: "Wilder's Moving Average"
+      - title: "Wilder Moving Average"
         url: /projects/financetoolkit/docs/technicals#get_moving_average--wilder
       - title: "SuperSmoother"
         url: /projects/financetoolkit/docs/technicals#get_moving_average--super-smoother

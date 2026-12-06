@@ -431,7 +431,7 @@ performance:
       - 'The Smart Sharpe ratio of quantstats'
       - 'Where n is the number of excess returns'
   get_sharpe_ratio--lo:
-    block: Lo Adjusted Sharpe Ratio
+    block: Lo Annualized Sharpe Ratio
     argument: 'method="lo"'
     output: |
       | Date   |     SPY |     TLT |     GLD |   BTCUSD |
@@ -987,11 +987,8 @@ risk:
     block: Expectile VaR
   get_volatility:
     refs: []
-    cut:
-      - ["- Parkinson - ", "The formula for the close-to-close"]
-      - ["Parkinson Variance}", "With `rolling`"]
-    trim: [" One of five range-based estimators", " The range-based estimators take", " The range-based estimators are also known as"]
   get_volatility--parkinson:
+    block: Parkinson Volatility
     argument: 'method="parkinson"'
     refs: ["Parkinson, M.", "TTR (R)"]
     output: |
@@ -1002,13 +999,8 @@ risk:
       | 2023   |   0.0736 |   0.4564 |  0.1084 |  0.1332 |      0.1101 |
       | 2024   |   0.0597 |   0.5585 |  0.0973 |  0.1479 |      0.0989 |
       | 2025   |   0.0744 |   0.4548 |  0.1491 |  0.1911 |      0.152  |
-    intro: Parkinson Volatility
-    match:
-      - 'Volatility measures the amount of dispersion'
-      - '- Parkinson - '
-      - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H and L the daily High and Low and Mean the average over the days in the period:'
-      - 'Parkinson Variance}'
   get_volatility--garman-klass:
+    block: Garman-Klass Volatility
     argument: 'method="garman_klass"'
     refs: ["Garman, M.B.", "TTR (R)"]
     output: |
@@ -1019,13 +1011,8 @@ risk:
       | 2023   |   0.0736 |   0.4633 |  0.1058 |  0.1365 |      0.1089 |
       | 2024   |   0.0603 |   0.5686 |  0.0975 |  0.1492 |      0.0997 |
       | 2025   |   0.0744 |   0.468  |  0.1437 |  0.1913 |      0.1441 |
-    intro: Garman-Klass Volatility
-    match:
-      - 'Volatility measures the amount of dispersion'
-      - '- Garman-Klass - '
-      - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close and Mean the average over the days in the period:'
-      - '{Garman Klass Variance} ='
   get_volatility--rogers-satchell:
+    block: Rogers-Satchell Volatility
     argument: 'method="rogers_satchell"'
     refs: ["Rogers, L.C.G.", "TTR (R)"]
     output: |
@@ -1036,13 +1023,8 @@ risk:
       | 2023   |   0.0732 |   0.4632 |  0.1039 |  0.1376 |      0.1075 |
       | 2024   |   0.0599 |   0.5701 |  0.0993 |  0.1479 |      0.1015 |
       | 2025   |   0.0745 |   0.4753 |  0.1391 |  0.1878 |      0.1392 |
-    intro: Rogers-Satchell Volatility is
-    match:
-      - 'Volatility measures the amount of dispersion'
-      - '- Rogers-Satchell - '
-      - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close and Mean the average over the days in the period:'
-      - '{Rogers Satchell Variance} ='
   get_volatility--yang-zhang:
+    block: Yang-Zhang Volatility
     argument: 'method="yang_zhang"'
     refs: ["Yang, D.", "Rogers, L.C.G.", "TTR (R)"]
     output: |
@@ -1053,15 +1035,8 @@ risk:
       | 2023   |   0.0736 |   0.4594 |  0.1205 |  0.1477 |      0.1324 |
       | 2024   |   0.0604 |   0.5645 |  0.1227 |  0.1606 |      0.1315 |
       | 2025   |   0.0771 |   0.4676 |  0.1736 |  0.2071 |      0.1864 |
-    intro: Yang-Zhang Volatility is
-    match:
-      - 'Volatility measures the amount of dispersion'
-      - '- Yang-Zhang - '
-      - text: 'The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{t-1}$$ the previous Close, Mean the average and Var the sample variance over the days in the period:'
-      - '{Yang Zhang Variance} ='
-      - 'k = \frac{0.34}'
-      - '{Rogers Satchell Variance} ='
   get_volatility--garman-klass-yang-zhang:
+    block: Garman-Klass Yang-Zhang Volatility
     argument: 'method="garman_klass_yang_zhang"'
     output: |
       | Date   |   EURUSD |   BTCUSD |   ^GSPC |   GCUSD |   Benchmark |
@@ -1072,13 +1047,8 @@ risk:
       | 2024   |   0.0612 |   0.5686 |  0.1219 |  0.1624 |      0.1311 |
       | 2025   |   0.077  |   0.468  |  0.1743 |  0.2101 |      0.1861 |
     refs: ["Garman, M.B.", "Yang, D.", "TTR (R)"]
-    intro: Garman-Klass Yang-Zhang Volatility is
-    match:
-      - 'Volatility measures the amount of dispersion'
-      - '- Garman-Klass Yang-Zhang - '
-      - text: "The Volatility is the square root of this daily variance, scaled to the period in the same way as the close-to-close Volatility (with 252 trading days a year, or 365 for a ticker that trades every day such as a cryptocurrency), with H, L, O and C the daily High, Low, Open and Close, $$C_{t-1}$$ the previous Close and Mean the average over the days in the period:"
-      - '{Garman Klass Yang Zhang Variance} ='
   get_volatility--compounded:
+    block: Compounded Volatility
     argument: 'method="compounded"'
     output: |
       | Date   |   EURUSD |   BTCUSD |   ^GSPC |   GCUSD |   Benchmark |
@@ -1089,10 +1059,6 @@ risk:
       | 2024   |   0.0553 |   1.2632 |  0.1565 |  0.1954 |      0.1574 |
       | 2025   |   0.0824 |   0.4111 |  0.2203 |  0.3236 |      0.2317 |
     refs: ["backtesting.py"]
-    match:
-      - 'Volatility measures the amount of dispersion'
-      - 'The compounded Volatility keeps the close-to-close returns'
-      - '{Compounded Volatility} ='
 fixedincome:
   get_fitted_bond_curve--nelson-siegel:
     argument: 'method="nelson_siegel"'
@@ -1390,7 +1356,7 @@ fixedincome:
       | 2025-12-29 |      0.02 |
       | 2025-12-30 |      0.02 |
       | 2025-12-31 |      0.02 |
-    match: ['The deposit facility rate is one of', 'With ample excess liquidity']
+    match: ['The deposit facility rate is the interest', 'With ample excess liquidity']
   get_government_bond_yield--3-month:
     argument: 'short_term=True'
     output: |
@@ -1449,7 +1415,7 @@ technicals:
       | 2025-12-29 | 6651.62 |     655.981 |
       | 2025-12-30 | 6656.52 |     656.495 |
       | 2025-12-31 | 6660.3  |     656.898 |
-    block: Wilder's Moving Average
+    block: Wilder Moving Average
   get_moving_average--super-smoother:
     argument: 'method="super_smoother"'
     output: |
@@ -4243,10 +4209,29 @@ portfolio-optimization:
       | XOM  |                  0.052  |
     block: Bodnar-Okhrin-Parolya Shrinkage
   get_expected_returns_estimate--centroid:
-    argument: 'method="centroid"'
+    argument: 'method="centroid", ranking=["XOM", "MSFT", "AAPL", "JNJ"]'
+    example: |
+      ```python
+      from financetoolkit import Toolkit
+
+      toolkit = Toolkit(
+          ["AAPL", "MSFT", "JNJ", "XOM"],
+          api_key="FINANCIAL_MODELING_PREP_KEY",
+          start_date="2021-01-01",
+          end_date="2025-12-31",
+      )
+
+      toolkit.portfolio.get_expected_returns_estimate(
+          method="centroid", ranking=["XOM", "MSFT", "AAPL", "JNJ"]
+      )
+      ```
     output: |
-      | 0   |
-      |-----|
+      |      |   Centroid |
+      |:-----|-----------:|
+      | AAPL |    -0.0825 |
+      | MSFT |     0.0762 |
+      | JNJ  |    -0.1731 |
+      | XOM  |     0.2795 |
     block: Centroid Expected Return
   get_risk_contributions--cvar:
     argument: 'risk_measure="cvar"'

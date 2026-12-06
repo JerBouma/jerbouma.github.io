@@ -1915,7 +1915,7 @@ $$
 \text{VFI} = \text{EMA}\left(\frac{\text{Sum}(\text{Signed Volume}, \texttt{window})}{\text{Average Volume}}, \texttt{smooth\_window}\right)
 $$
 
-Where the Volatility is the population standard deviation of the log changes of the Typical Price over 30 periods, the Average Volume covers the n periods before the current one, and the two coefficients set the cutoff and the cap on the volume.
+Where the volatility is the population standard deviation of the log changes of the Typical Price over 30 periods, the Average Volume covers the n periods before the current one, and the two coefficients set the cutoff and the cap on the volume.
 
 Katsanos read a VFI above zero as a bullish flow of money and below zero as a bearish one, a crossing of zero as a change in trend and a divergence from price as an early warning. The VFI is in units of the average volume (a sum of up to n periods), so it is comparable across tickers.
 
@@ -3286,7 +3286,7 @@ $$
 \text{Quadrature} = H(\text{Detrender})
 $$
 
-Where Price is the close, x(t-k) the value of x k periods ago and H the Hilbert transform, whose bandwidth follows the Period of the period before: the period of the homodyne discriminator before its last smoothing (see the Dominant Cycle Period).
+Where Price is the close, x(t-k) the value of x k periods ago and H the Hilbert transform, whose bandwidth follows the Period of the period before: the period of the homodyne discriminator before its last smoothing, which the Hilbert Transform Dominant Cycle Period smooths and reports.
 
 **References:**
 
@@ -3363,7 +3363,7 @@ Calculate the Hilbert Transform SineWave (HT_SINE), or the MESA Sine Wave over a
 
 A sine wave indicator measures where the price stands within its cycle, its phase, and plots the sine of that phase together with a lead sine, the sine of the phase advanced by 45 degrees. John Ehlers developed it to time the turns of a cycle without the lag of an oscillator: while the price cycles, the two lines cross shortly before the turning points of the cycle, the sine crossing above the lead sine at a low and below it at a high. While the price trends, the phase barely moves and the two lines run apart without crossing, which tells a cycle from a trend.
 
-The Hilbert Transform SineWave (HT_SINE) of John Ehlers (2001) measures the phase over the dominant cycle period, which it measures from the price itself with the Hilbert transform, so the window follows the cycle as it lengthens or shortens. Angles are in degrees.
+The Hilbert Transform SineWave (HT_SINE) of John Ehlers (2001) takes the phase over the dominant cycle period, estimated from the price itself with the Hilbert transform, so the window follows the cycle as it lengthens or shortens. Angles are in degrees.
 
 The formula for the Hilbert Transform SineWave first smooths the price with a four-period weighted moving average:
 
@@ -4416,7 +4416,7 @@ $$
 
 Where Price is the close, Filter(t-k) the smoothed price k periods ago and SuperSmoother(x, k) Ehlers' two-pole low-pass filter that removes the cycles shorter than k periods. The Reflex swings around zero with the cycle: its peaks and troughs mark the turns of the cycle, at about the time they happen rather than after them.
 
-The Trendflex keeps the differences between the latest smoothed price and each smoothed price of the window as they are, so it measures how far the price has moved away from its recent path: the trend.
+The Trendflex sums the differences between the latest smoothed price and each smoothed price of the window without adjusting them, so it measures how far the price has moved away from its recent path: the trend.
 
 The formula for the Trendflex first smooths the price with a two-pole SuperSmoother whose critical period is half the window of n periods:
 
@@ -4630,7 +4630,7 @@ Calculate the events of an event filter: the dates something happens that is wor
 An event filter picks out the dates on which something happens that is worth labeling, so that a model is trained on those dates rather than on every date. Sampling on events keeps the labels of a quiet market from outnumbering those of the moves that matter.
 
 - CUSUM filter: the symmetric CUSUM filter of López de Prado, after the quality control charts of Page (1954) and the trading rule of Lam and Yam (1997). It sums the log returns since the last event of each direction and reports an event when a sum moves beyond a threshold of daily volatilities, after which that sum starts again from zero. A price hovering around a level triggers no events, unlike a band crossing, as it takes a full run of the threshold to set one off.
-- Z-score filter: the z-score filter: an event when the price lies at least a threshold of standard deviations from its average over the last n periods, a filter after the z-score peak detection of van Brakel (2014).
+- Z-score filter: an event when the price lies at least a threshold of standard deviations from its average over the last n periods, a filter after the z-score peak detection of van Brakel (2014).
 
 The formula for the event filter is as follows:
 
@@ -4741,7 +4741,7 @@ Which returns:
 ## get_triple_barrier_labels
 Calculate the triple-barrier labels of López de Prado: for every date (or event) the first of three barriers the price reaches.
 
-The triple-barrier method labels a date by what the price does next, the way a trade with a profit target, a stop-loss and a time limit would end. A profit-taking barrier lies a multiple of the daily volatility above the price, a stop-loss barrier a multiple below it and a vertical barrier a fixed number of periods later. The label is 1 when the upper barrier is reached first, -1 for the lower barrier and the sign of the return at the vertical barrier. Unlike a label on the return over a fixed horizon, it follows the path of the price, and its barriers widen and narrow with the volatility.
+The triple-barrier method labels a date by what the price does next, the way a trade with a profit target, a stop-loss and a time limit would end. A profit-taking barrier lies a multiple of the daily volatility above the price, a stop-loss barrier a multiple below it and a vertical barrier a fixed number of periods later. The label is 1 when the upper barrier is reached first and -1 when the lower barrier is; when the vertical barrier comes first, the label is the sign of the return at that point. Unlike a label on the return over a fixed horizon, it follows the path of the price, and its barriers widen and narrow with the volatility.
 
 With a side for each bet, such as the crossovers of a moving average, the labels are meta-labels: the returns are those of the bet (multiplied by the side) and the label is 1 when the bet made money and 0 when it did not. A second model trained on them learns when to act on the first model's signals and how much to bet, rather than which side to take.
 
@@ -4873,7 +4873,7 @@ $$
 \text{Scaled Threshold} = \texttt{threshold} \cdot \sigma_{t} \cdot \sqrt{\texttt{horizon}}
 $$
 
-Where $$x_{t}$$ is $$r_{t}$$, or $$r_{t}$$ minus the mean or median $$r_{t}$$ of the tickers, or minus the Benchmark's $$r_{t}$$. The threshold $$\tau_{t}$$ is the fixed threshold, or the Scaled Threshold when volatility scaled, with $$\sigma_{t}$$ the volatility of the returns up to the date. The Label is 1 when $$x_{t} > \tau_{t}$$, -1 when $$x_{t} < - \tau_{t}$$ and 0 otherwise.
+Where $$x_{t}$$ is $$r_{t}$$, or $$r_{t}$$ minus the mean or median $$r_{t}$$ of the tickers, or minus the Benchmark's $$r_{t}$$. The threshold $$\tau_{t}$$ is the fixed threshold, or the Scaled Threshold when the threshold is scaled by volatility, with $$\sigma_{t}$$ the volatility of the returns up to the date. The Label is 1 when $$x_{t} > \tau_{t}$$, -1 when $$x_{t} < - \tau_{t}$$ and 0 otherwise.
 
 Labels look forward by construction: the label of a date is the return of the periods after it. López de Prado points out that a fixed threshold ignores the volatility, so that quiet periods are labeled 0 and volatile ones rarely, which the scaled threshold and the triple-barrier labels address.
 
@@ -5135,7 +5135,7 @@ Which returns:
 ## get_matrix_flag_labels
 Calculate the matrix flag labels: how closely the prices of the last window periods fit a bull (or bear) flag, a sharp move followed by a consolidation that chartists read as the pause before the move continues.
 
-Matrix flag labels measure by template matching how closely prices fit a flag, a chart pattern of a sharp move followed by a consolidation, which chartists read as the pause before the move continues. The prices of a window are laid out as a 10 x 10 grid of their price deciles (rows) over ten consecutive parts of the window (columns), and a template of weights rewards the cells the flag passes through and penalises the others. The score is the sum of the weighted grid; with a threshold the label is 1 from that score.
+Matrix flag labels measure by template matching how closely prices fit a flag, a chart pattern of a sharp move followed by a consolidation, which chartists read as the pause before the move continues. The prices of a window are laid out as a 10 x 10 grid of their price deciles (rows) over ten consecutive parts of the window (columns), and a template of weights rewards the cells the flag passes through and penalises the others. The score is the sum of the weighted grid. With a threshold, the label is 1 when the score reaches the threshold and 0 otherwise.
 
 The templates are those of Leigh, Modani, Purvis and Roberts (2002) and of Cervelló-Royo, Guijarro and Michniuk (2015), who proposed a flag whose weights are concentrated in the consolidation. The bear templates are the bull templates upside down, the highest decile becoming the lowest.
 
@@ -5235,9 +5235,9 @@ $$
 u_{i} = \operatorname{mean}\left(\frac{1}{c_{t}}\right)
 $$
 
-Where Open_{i,t} is 1 when label i is open on t (Start_i <= t <= End_i, with $$\text{End}_{i}$$ the date the holding period after $$\text{Start}_{i}$$) and 0 otherwise, the sum runs over the labels i, and the mean of $$u_{i}$$ runs over the dates from $$\text{Start}_{i}$$ to $$\text{End}_{i}$$.
+Where Open_{i,t} is 1 when label i is open on t (Start_i <= t <= End_i, where $$\text{End}_{i}$$ is the date one holding period after $$\text{Start}_{i}$$) and 0 otherwise, the sum runs over the labels i, and the mean of $$u_{i}$$ runs over the dates from $$\text{Start}_{i}$$ to $$\text{End}_{i}$$.
 
-Both look forward by construction, as the spans of the labels do: the uniqueness of a label depends on the labels after it.
+The concurrency and the uniqueness look forward by construction, as the spans of the labels do: the uniqueness of a label depends on the labels after it.
 
 **Also known as:** label concurrency, number of concurrent events, average uniqueness, sample uniqueness, overlapping labels.
 
@@ -7443,7 +7443,7 @@ $$
 
 A higher gamma smooths more and lags more; Ehlers uses $$\gamma = 0.5$$. He buys when the Laguerre RSI crosses back above 20 and sells when it crosses back below 80. Because it reaches 0 and 100 often and stays there in a trend, it is read by its crossings back from the extremes rather than by its level.
 
-The Dynamic Momentum Index is an RSI by Tushar Chande and Stanley Kroll whose period changes with the volatility. A fixed period is a compromise: short enough to react in a fast market is too nervous in a quiet one. The Dynamic Momentum Index shortens its period when the recent volatility is above its average and lengthens it when it is below, so it reacts quickly in volatile markets and stays calm in quiet ones.
+The Dynamic Momentum Index is an RSI by Tushar Chande and Stanley Kroll whose period changes with the volatility. A fixed period is a compromise: a period short enough to react in a fast market is too nervous in a quiet one. The Dynamic Momentum Index shortens its period when the recent volatility is above its average and lengthens it when it is below, so it reacts quickly in volatile markets and stays calm in quiet ones.
 
 The formula for the Dynamic Momentum Index starts from a volatility index: the standard deviation of the close over the last v periods, divided by its own simple moving average over the last a periods:
 
@@ -7675,7 +7675,7 @@ $$
 
 Blau smooths over $$r = 25$$ and then $$s = 13$$ periods, and the signal line runs over 7 periods by default. The TSI is 100 when every change was up and -100 when every change was down. The TSI crossing zero means the smoothed momentum has turned, and crossing its signal line is the faster trigger. Divergences between the TSI and the price warn that a trend loses strength.
 
-The SMI Ergodic Indicator is the True Strength Index with short smoothing periods, also by William Blau, together with its signal line and the gap between the two, the SMI Ergodic Oscillator. The shorter smoothing makes it react faster than the TSI, and the oscillator shows the crossings of the indicator and its signal line as a histogram, in the way the MACD histogram shows those of the MACD.
+The SMI Ergodic Indicator of William Blau is the True Strength Index with short smoothing periods. It comes with a signal line, and the gap between the indicator and its signal line is the SMI Ergodic Oscillator. The shorter smoothing makes it react faster than the TSI, and the oscillator shows the crossings of the indicator and its signal line as a histogram, in the way the MACD histogram shows those of the MACD.
 
 The formula for the SMI Ergodic Indicator starts from the momentum, the change of the closing price over one period, and smooths it and its absolute value with an exponential moving average over the last r periods and then over the last s periods:
 
@@ -8602,7 +8602,7 @@ $$
 
 The Efficiency Ratio runs from 0, pure noise, to 1, a straight trend, and does not say in which direction the price moved. High values mark a trend that trend-following methods can follow, low values a range where they are whipsawed. Its level depends on the window: over a longer window the noise adds up while the net change does not, so the ratio is lower for the same market.
 
-The Polarized Fractal Efficiency (PFE) measures the same efficiency with the geometry of the path. Hans Hannula drew the price as a line in which each period is one step in time and the price change the step in height, and compared the straight-line distance from the first to the last price of the window with the length of that line. Unlike the Efficiency Ratio it carries the sign of the move, so it shows the direction of an efficient move as well as its efficiency.
+The Polarized Fractal Efficiency (PFE) measures how efficiently the price moved, the share of its path that the net change covers, with the geometry of the path. Hans Hannula drew the price as a line in which each period is one step in time and the price change the step in height, and compared the straight-line distance from the first to the last price of the window with the length of that line. Unlike the Efficiency Ratio it carries the sign of the move, so it shows the direction of an efficient move as well as its efficiency.
 
 The formula for the Polarized Fractal Efficiency starts from the straight-line distance between the closing price now and n periods earlier, n steps apart in time:
 
@@ -9260,7 +9260,13 @@ $$
 J = 3 \cdot K - 2 \cdot D
 $$
 
-Where RSV is the raw stochastic value and Wilder's moving average the recursion $$K (t) = K (t - 1)$$ + (RSV(t) - K(t - 1)) / k, with k its window, written SMA(RSV, 3, 1) in the formula language of Asian charting platforms. The KDJ has no single primary source; it extends Lane's stochastic.
+Where RSV is the raw stochastic value. Wilder's moving average with window k is the following recursion, written SMA(RSV, 3, 1) in the formula language of Asian charting platforms:
+
+$$
+K_{t} = K_{t-1} + \frac{\text{RSV}_{t} - K_{t-1}}{k}
+$$
+
+The KDJ has no single primary source; it extends Lane's stochastic.
 
 **Also known as:** KDJ, KDJ stochastic, random index.
 
@@ -11947,9 +11953,9 @@ $$
 
 Where Close(t-Lag) is the close Lag periods ago and EMA(x, n) the exponential moving average of x over n periods, with $$\alpha = 2 / (n + 1)$$. The ZLEMA turns with the price, almost without lag, but the extrapolation makes it noisier than the EMA.
 
-The Wilder's Moving Average (RMA), also called Wilder's smoothing or the smoothed moving average, is the average J. Welles Wilder (1978) built his Relative Strength Index, Average True Range and Average Directional Index on: an EMA with a smoothing factor of 1 / n instead of 2 / (n + 1).
+The Wilder Moving Average (RMA), also called Wilder's smoothing or the smoothed moving average, is the average J. Welles Wilder (1978) built his Relative Strength Index, Average True Range and Average Directional Index on: an EMA with a smoothing factor of 1 / n rather than 2 / (n + 1).
 
-The formula for the Wilder's Moving Average is as follows:
+The formula for the Wilder Moving Average is as follows:
 
 $$
 \text{RMA} = \text{RMA}_{t-1} + \frac{\text{Close} - \text{RMA}_{t-1}}{n}
@@ -12402,7 +12408,7 @@ Where Price is the close and x(t-k) the value of x k periods ago. Because it ave
 - Double Exponential Moving Average: DEMA
 - Triple Exponential Moving Average: TEMA
 - Zero Lag Exponential Moving Average: ZLEMA, ZLMA, zero lag moving average
-- Wilder's Moving Average: RMA, SMMA, Wilder's smoothing, smoothed moving average, running moving average
+- Wilder Moving Average: Wilder's moving average, RMA, SMMA, Wilder's smoothing, smoothed moving average, running moving average
 - Triangular Moving Average: TRIMA, TMA, SWMA, symmetric weighted moving average
 - Weighted Moving Average: WMA, linear weighted moving average, linearly weighted moving average
 - Hull Moving Average: HMA, Hull MA
@@ -12429,7 +12435,7 @@ Where Price is the close and x(t-k) the value of x k periods ago. Because it ave
 - paper | Double Exponential Moving Average: Mulloy, P.G. (1994). "Smoothing Data with Faster Moving Averages." Technical Analysis of Stocks & Commodities, 12(1).
 - paper | Triple Exponential Moving Average: Mulloy, P.G. (1994). "Smoothing Data with Less Lag." Technical Analysis of Stocks & Commodities, 12(2).
 - paper | Zero Lag Exponential Moving Average: Ehlers, J.F. & Way, R. (2010). "Zero Lag (Well, Almost)." Technical Analysis of Stocks & Commodities, November 2010.
-- paper | Wilder's Moving Average: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
+- paper | Wilder Moving Average: Wilder, J.W. Jr. (1978). "New Concepts in Technical Trading Systems." Trend Research.
 - paper | Hull Moving Average: Hull, A. (2005). "Hull Moving Average."
 - paper | Sine Weighted Moving Average: Everget (2018). "Sine Weighted Moving Average." TradingView script.
 - paper | Kaufman Adaptive Moving Average: Kaufman, P.J. (1998). "Trading Systems and Methods." 3rd ed. Wiley.
@@ -12480,7 +12486,7 @@ Where Price is the close and x(t-k) the value of x k periods ago. Because it ave
 - library | Referenced against pandas-ta-classic's [ssf](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/ssf.py#L28){:target="_blank"} (SuperSmoother)
 - library | Referenced against TA-Lib's [HT_TRENDLINE](https://ta-lib.org/functions/ht_trendline.html){:target="_blank"} (Hilbert Transform Instantaneous Trendline)
 - library | Referenced against pandas-ta-classic's [ht_trendline](https://github.com/xgboosted/pandas-ta-classic/blob/0.9.0/pandas_ta_classic/overlap/ht_trendline.py#L14){:target="_blank"} (Hilbert Transform Instantaneous Trendline)
-- library | Shares similar logic as TA-Lib's [RMA](https://ta-lib.org/functions/rma.html){:target="_blank"} (Wilder's Moving Average)
+- library | Shares similar logic as TA-Lib's [RMA](https://ta-lib.org/functions/rma.html){:target="_blank"} (Wilder Moving Average)
 - library | Shares similar logic as Tulip Indicators' [vwma](https://tulipindicators.org/vwma){:target="_blank"} (Volume Weighted Moving Average)
 
 **Args:**
@@ -12512,7 +12518,7 @@ values. Defaults to False.
 - <u>method (str, optional):</u> The moving average. Options are: "simple" (Simple Moving Average),
 "exponential" (Exponential Moving Average), "double_exponential" (Double Exponential Moving
 Average), "triple_exponential" (Triple Exponential Moving Average), "zero_lag" (Zero Lag
-Exponential Moving Average), "wilder" (Wilder's Moving Average), "triangular" (Triangular Moving
+Exponential Moving Average), "wilder" (Wilder Moving Average), "triangular" (Triangular Moving
 Average), "weighted" (Weighted Moving Average), "hull" (Hull Moving Average), "sine" (Sine
 Weighted Moving Average), "fibonacci" (Fibonacci Weighted Moving Average), "pascal" (Pascal
 Weighted Moving Average), "kaufman_adaptive" (Kaufman Adaptive Moving Average), "t3" (Tillson T3
@@ -12572,7 +12578,7 @@ Moving Average (MA) values in price units.
 Wilder, triangular, weighted and Hull moving averages agree with TA-Lib's SMA, EMA, DEMA, TEMA,
 ZLEMA, RMA, TRIMA, WMA and HMA, and the triangular, sine, Fibonacci and Pascal's weighted
 averages agree with pandas-ta-classic's swma, sinwma, fwma and pwma.
-- The EMA, the Wilder's Moving Average and the McGinley Dynamic are seeded with SMA(Close, `window`) on the
+- The EMA, the Wilder Moving Average and the McGinley Dynamic are seeded with SMA(Close, `window`) on the
 `window`-th period, as TA-Lib and StockCharts do, which leaves the first `window` - 1 periods of the price
 history empty. The DEMA, TRIX, MACD, Percentage Price Oscillator, Force Index, Elder Ray Index, Keltner
 Channels and Chaikin and McClellan Oscillators use the same EMA and start once their own EMAs are seeded;
@@ -13642,7 +13648,7 @@ $$
 
 A price above the pivot point reads as bullish for the period and below it as bearish; the resistance and support levels serve as targets and as places where a move may stall, and a break through one points to a move to the next (Person, 2004).
 
-The Fibonacci Pivot Points take the same pivot point as the Classic Pivot Points and place the levels at the Fibonacci ratios of the previous period's range from it.
+The Fibonacci Pivot Points place three levels of resistance and support around the classic pivot point, at the Fibonacci ratios of the previous period's range.
 
 The formula for the Fibonacci Pivot Points starts from the pivot point P, the average of the previous period's high H, low L and close C:
 
@@ -13650,7 +13656,7 @@ $$
 P = \frac{H + L + C}{3}
 $$
 
-The levels lie the fraction $$\text{Ratio}_{n}$$ of the previous period's range H - L above and below it, with $$\text{Ratio}_{n} 0.382$$, 0.618 and 1.0 for $$n = 1$$, 2 and 3:
+The levels lie the fraction $$\text{Ratio}_{n}$$ of the previous period's range H - L above and below it, where $$\text{Ratio}_{n}$$ is 0.382, 0.618 and 1.0 for $$n = 1$$, 2 and 3:
 
 $$
 \text{Fibonacci R}_{n} = P + \text{Ratio}_{n} \cdot (H - L)
@@ -13670,7 +13676,7 @@ $$
 P = \frac{H + L + C}{3}
 $$
 
-The levels lie 1.1 times the previous period's range H - L, divided by $$\text{Divisor}_{n}$$, above and below the previous close C, with $$\text{Divisor}_{n} 12$$, 6, 4 and 2 for $$n = 1$$, 2, 3 and 4:
+The levels lie 1.1 times the previous period's range H - L, divided by $$\text{Divisor}_{n}$$, above and below the previous close C, where $$\text{Divisor}_{n}$$ is 12, 6, 4 and 2 for $$n = 1$$, 2, 3 and 4:
 
 $$
 \text{Camarilla R}_{n} = C + \frac{(H - L) \cdot 1.1}{\text{Divisor}_{n}}
@@ -15088,14 +15094,10 @@ $$
 $$
 
 $$
-\text{Rank} = \text{Count}_{t}
-$$
-
-$$
 \text{Forward Return}_{n} = \frac{\text{Price}_{t+n}}{\text{Price}} - 1
 $$
 
-Where $$\text{Count}_{t}$$ is the number of values up to and including date t that are at most the value on t and $$N_{t}$$ the number of values up to t, so a Rank of 1 is the lowest value so far and $$N_{t}$$ the highest. The Forward Return runs from the close of the crossing to the close n trading periods later, on the dividend and split adjusted close.
+Where $$\text{Count}_{t}$$, the Rank, is the number of values up to and including date t that are at most the value on t and $$N_{t}$$ the number of values up to t, so a Rank of 1 is the lowest value so far and $$N_{t}$$ the highest. The Forward Return runs from the close of the crossing to the close n trading periods later, on the dividend and split adjusted close.
 
 A crossing below the lower threshold is the period the indicator falls below the line, entering the zone, and a crossing above the upper threshold the period it rises above the line. The average forward return after the crossings is shown next to the average forward return over every period, so the effect of the signal can be read against the drift of the share itself.
 
@@ -15959,7 +15961,7 @@ $$
 \text{ATR} = \text{Wilder MA}(\text{TR}, n)
 $$
 
-Wilder used $$n = 14$$. The ATR is in price units, which makes it a basis for stop distances, such as two ATRs below the entry, and for sizing positions to equal risk. A rising ATR means the price swings more, a falling one that it calms down. For the same reason it is in price units, it cannot be compared across assets or over long periods in which the price changed a lot.
+Wilder used $$n = 14$$. The ATR is in price units, which makes it a basis for stop distances, such as two ATRs below the entry, and for sizing positions to equal risk. A rising ATR means the price swings more, a falling one that it calms down. Because it is in price units, the ATR cannot be compared across assets or over long periods in which the price changed a lot.
 
 The Normalized Average True Range (NATR) is the Average True Range as a share of the closing price. John Forman proposed it to compare volatility across markets: an ATR of 2 means much more for a stock at 20 than for one at 200, while the NATR gives both as a percentage of their price.
 
@@ -16597,7 +16599,7 @@ Which returns:
 ## get_keltner_channels
 Calculate the Keltner Channels or the Aberration bands: bands a multiple of the Average True Range above and below an average of the price, which show breakouts and overbought and oversold levels.
 
-The Keltner Channels are an envelope around a moving average of the price whose width follows the volatility, measured by the Average True Range. Chester Keltner introduced the first version in 1960 as a trading rule for commodities; the version with an exponential moving average of the close and Average True Range bands, came later and is the one StockCharts describes. Unlike the Bollinger Bands, whose width follows the standard deviation of the close, the Keltner Channels follow the range of each period, including its gaps, so a single large close moves them less.
+The Keltner Channels are an envelope around a moving average of the price whose width follows the volatility, measured by the Average True Range. Chester Keltner introduced the first version in 1960 as a trading rule for commodities; the version with an exponential moving average of the close and Average True Range bands came later and is the one StockCharts describes. Unlike the Bollinger Bands, whose width follows the standard deviation of the close, the Keltner Channels follow the range of each period, including its gaps, so a single large close moves them less.
 
 The formula for the Keltner Channels starts from the middle line, the exponential moving average of the closing price over the last n periods:
 

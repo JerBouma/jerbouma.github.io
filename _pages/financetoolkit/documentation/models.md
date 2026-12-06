@@ -3275,7 +3275,7 @@ Which returns:
 ## get_beneish_m_score
 The Beneish M-Score shows how likely it is that a company has manipulated its earnings.
 
-The Beneish M-Score tells companies that manipulated their earnings from those that did not, from their financial statements alone. Messod Beneish compared companies known to have manipulated their earnings, most of them through enforcement actions of the SEC, with other companies of the same industries, and found that the manipulators had receivables growing faster than their sales, worsening gross margins, more of their assets in costs carried forward, fast sales growth and large accruals.
+The Beneish M-Score separates companies that manipulated their earnings from those that did not, using their financial statements alone. Messod Beneish compared companies known to have manipulated their earnings, most of them through enforcement actions of the SEC, with other companies of the same industries, and found that the manipulators had receivables growing faster than their sales, worsening gross margins, more of their assets in costs carried forward, fast sales growth and large accruals.
 
 Each of those signals is an index that compares a ratio with its value a year earlier, so an index of 1 means no change, and a probit model weighs the indices into one score: the higher the score, the more the company looks like the manipulators.
 
@@ -5282,11 +5282,7 @@ $$
 $$
 
 $$
-\text{Market Value of Debt} = \text{Total Debt}
-$$
-
-$$
-\text{Total Market Value} = \text{Market Value of Equity} + \text{Market Value of Debt}
+\text{Total Market Value} = \text{Market Value of Equity} + \text{Total Debt}
 $$
 
 $$
@@ -5298,7 +5294,7 @@ $$
 $$
 
 $$
-\text{WACC} = \left(\frac{\text{Market Value of Equity}}{\text{Total Market Value}}\right) \cdot \text{Cost of Equity} + \left(\frac{\text{Market Value of Debt}}{\text{Total Market Value}}\right) \cdot \text{Cost of Debt} \cdot (1 - \text{Corporate Tax Rate})
+\text{WACC} = \left(\frac{\text{Market Value of Equity}}{\text{Total Market Value}}\right) \cdot \text{Cost of Equity} + \left(\frac{\text{Total Debt}}{\text{Total Market Value}}\right) \cdot \text{Cost of Debt} \cdot (1 - \text{Corporate Tax Rate})
 $$
 
 The cost of equity (Re) is the return required by the company's shareholders or equity investors, the cost of raising funds by selling equity (such as common stock). It is often estimated with methods like the Capital Asset Pricing Model (CAPM) or the Dividend Discount Model (DDM).
@@ -5650,7 +5646,7 @@ $$
 
 The rate rises with the short-term growth above the perpetual growth; like the Easton Model it rests on the estimates of two years, so a revision of either moves it.
 
-The Gordon Growth Model, as Hou, van Dijk and Zhang (2012) apply it, takes the expected earnings yield of the next year as the cost of equity: with all earnings paid out and no growth, the dividend discount model of Gordon (1962) reduces to the next year's earnings over the price.
+The Gordon Growth Model cost of equity, as Hou, van Dijk and Zhang (2012) apply it, is the expected earnings yield of the next year: with all earnings paid out and no growth, the dividend discount model of Gordon (1962) reduces to the next year's earnings over the price.
 
 The formula for the Gordon Growth Model divides the consensus EPS estimate of the next fiscal year $$\text{EPS}_{1}$$ by the share price $$P_{0}$$ at the end of the period:
 
@@ -6041,7 +6037,7 @@ $$
 \text{Growth Disparity} = \text{Long Term Growth} - \text{Short Term Growth}
 $$
 
-Where FY0 is the last fiscal year of the statements (its reported EPS), FY1 the year after it, FYn the furthest year whose consensus enough analysts cover and Y the years between FY1 and FYn. Short Term Growth is the Short-Term Growth and Long Term Growth the Long-Term Growth.
+Where FY0 is the last fiscal year of the statements (its reported EPS), FY1 the year after it, FYn the furthest year whose consensus enough analysts cover and Y the years between FY1 and FYn. Short Term Growth is the growth over the next fiscal year and Long Term Growth the compound growth per year from FY1 to FYn.
 
 **Also known as:** long-term growth forecast, LTG, implied EPS growth, consensus growth, earnings forecast disparity, growth disparity.
 
@@ -6224,7 +6220,7 @@ $$
 \text{EVA Spread} = \text{Return on Invested Capital} - \text{Weighted Average Cost of Capital}
 $$
 
-The Economic Value Added charges the cost of the capital against the NOPAT, which equals the EVA Spread times the Invested Capital:
+The Economic Value Added subtracts the cost of the capital from the NOPAT; the result equals the EVA Spread times the Invested Capital:
 
 $$
 \text{EVA} = \text{NOPAT} - \text{Weighted Average Cost of Capital} \cdot \text{Invested Capital}
@@ -7019,7 +7015,7 @@ $$
 \text{Unlevered Beta} = \frac{\text{Levered Beta} + \beta_{D} \cdot (1 - \text{Tax Rate}) \cdot \text{Debt to Equity}}{1 + (1 - \text{Tax Rate}) \cdot \text{Debt to Equity}}
 $$
 
-With a debt beta of zero this is the familiar Unlevered Beta = Levered Beta / (1 + (1 - Tax Rate) * Debt to Equity). Of the three formulas it gives the highest unlevered beta for the same leverage (with a debt beta below the Levered Beta), as it counts the debt net of its tax shield.
+With a debt beta of zero this is the familiar Unlevered Beta = Levered Beta / (1 + (1 - Tax Rate) * Debt to Equity). It gives a higher unlevered beta than the Harris-Pringle and Miles-Ezzell formulas for the same leverage (with a debt beta below the Levered Beta), as it counts the debt net of its tax shield.
 
 The Harris-Pringle Unlevered Beta assumes that the company keeps its debt at a fixed share of its value, so that the debt and its tax shields rise and fall with the value of the business and the tax shields are as risky as the assets (Harris and Pringle, 1985). The tax rate then drops out.
 
@@ -7035,7 +7031,7 @@ $$
 \text{Unlevered Beta} = \frac{\text{Levered Beta} + \beta_{D} \cdot \text{Debt to Equity}}{1 + \text{Debt to Equity}}
 $$
 
-With a debt beta of zero this is the "practitioners'" formula of Fernandez (2004). Of the three formulas it gives the lowest unlevered beta for the same leverage.
+With a debt beta of zero this is the "practitioners'" formula of Fernandez (2004). It gives a lower unlevered beta than the Hamada and Miles-Ezzell formulas for the same leverage.
 
 The Miles-Ezzell Unlevered Beta assumes that the company rebalances its debt to a target share of its value once a year: the tax shield of the coming year is known and as risky as the debt, those of later years as risky as the assets (Miles and Ezzell, 1980, 1985).
 
@@ -7057,7 +7053,7 @@ $$
 \text{Unlevered Beta} = \frac{\text{Levered Beta} + \beta_{D} \cdot x \cdot \text{Debt to Equity}}{1 + x \cdot \text{Debt to Equity}}
 $$
 
-As x lies just below 1, the Miles-Ezzell Unlevered Beta lies between the other two and close to the Harris-Pringle Unlevered Beta.
+As x lies just below 1, the Miles-Ezzell Unlevered Beta lies between the Hamada and the Harris-Pringle Unlevered Beta, close to the Harris-Pringle Unlevered Beta.
 
 **Also known as:**
 
@@ -7607,10 +7603,6 @@ $$
 $$
 
 $$
-\text{Depreciating Assets} = \text{Gross PPE}
-$$
-
-$$
 \text{Non Depreciating Assets} = \text{Total Current Assets} - (\text{Total Current Liabilities} - \text{Short Term Debt})
 $$
 
@@ -7705,7 +7697,7 @@ Which returns:
 ## get_intrinsic_valuation
 Intrinsic value shows what a share is worth by its discounted future cash flows, independent of its market price.
 
-A Discounted Cash Flow (DCF) valuation estimates the intrinsic value of a share, what it is worth independent of its market price, from the cash flows the business is expected to generate. Those cash flows are projected for a number of periods and discounted to the present to account for the time value of money, and a terminal value captures everything after them. Comparing the intrinsic value with the share price shows whether the market prices the share above or below it.
+The intrinsic value of a share is what it is worth independent of its market price. A Discounted Cash Flow (DCF) valuation estimates it from the cash flows the business is expected to generate: those cash flows are projected for a number of periods and discounted to the present to account for the time value of money, and a terminal value captures everything after them. Comparing the intrinsic value with the share price shows whether the market prices the share above or below it.
 
 The formula for the Discounted Cash Flow valuation is as follows:
 
@@ -8090,7 +8082,7 @@ Which returns:
 ## get_gordon_growth_model
 The Gordon Growth Model shows the intrinsic value of a stock from its expected future dividends.
 
-A dividend discount model values a share at the present value of the cash it pays its owners. It compares the intrinsic value of a stock with its market price: an intrinsic value above the price may indicate that the stock is undervalued.
+The intrinsic value of a stock in a dividend discount model is the present value of the cash the stock pays its owners. Compared with the market price, an intrinsic value above the price may indicate that the stock is undervalued.
 
 The Gordon Growth Model, the dividend discount model with constant growth, values a share by its dividends alone. It is named after Gordon (1959), who used it to study how dividends and earnings drive share prices. When the dividends grow at a constant rate forever, the infinite sum of discounted dividends has a closed form: next year's dividend divided by the required rate of return minus the growth rate. The value reacts strongly to both rates when they lie close together, so the model suits mature companies whose payouts grow steadily, and is best used together with other valuation methods.
 
@@ -8588,7 +8580,7 @@ Which returns:
 ## get_residual_income
 Residual Income is a measure of the profit a company generates in excess of the return required by its equity holders.
 
-Residual income is the profit a company generates in excess of the return required by its equity holders. It is the equity-side counterpart to Economic Value Added (EVA), and underpins the Residual Income Model, an alternative equity valuation lens to a traditional Discounted Cash Flow (DCF) that is also applies when a company's free cash flows are negative or unpredictable but its accounting earnings are more stable.
+Residual income is the profit a company generates in excess of the return required by its equity holders. It is the equity-side counterpart to Economic Value Added (EVA), and underpins the Residual Income Model, an alternative equity valuation lens to a traditional Discounted Cash Flow (DCF) that also applies when a company's free cash flows are negative or unpredictable but its accounting earnings are more stable.
 
 The formula for the residual income is as follows:
 

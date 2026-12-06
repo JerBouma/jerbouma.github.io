@@ -1281,7 +1281,7 @@ Retrieve the total return of the ICE BofA Indices: the gain of holding US corpor
 
 The total return of an ICE BofA index is the gain of holding the US corporate bonds of a given maturity or rating category, as an index value. ICE Data Indices calculates it and FRED (Federal Reserve Bank of St. Louis) republishes it.
 
-The total return is the actual rate of return of an investment or a pool of investments over a given evaluation period. It includes interest, capital gains, dividends and distributions realized over that period, so for a bond index it combines the coupons with the changes in the bonds' prices.
+The total return includes the interest, capital gains, dividends and distributions realized over a period, so for a bond index it combines the coupons with the changes in the bonds' prices.
 
 **References:**
 
@@ -1352,9 +1352,9 @@ Which returns:
 ## get_ice_bofa_yield_to_worst
 Retrieve the semi-annual yield to worst of the ICE BofA Indices: the lowest yield US corporate bonds of a given maturity or rating category pay if their issuers redeem them at the least favourable moment for investors.
 
-The yield to worst of an ICE BofA index is the lowest yield the US corporate bonds of a given maturity or rating category pay if their issuers redeem them at the least favourable moment for investors. ICE Data Indices calculates it and FRED (Federal Reserve Bank of St. Louis) republishes it.
+The yield to worst of an ICE BofA index is the lowest yield the US corporate bonds of a given maturity or rating category pay, short of a default, if their issuers redeem them at the least favourable moment for investors. ICE Data Indices calculates it and FRED (Federal Reserve Bank of St. Louis) republishes it.
 
-Yield to worst is the lowest potential yield that a bond can generate without the issuer defaulting. The standard US convention for this series is to use semi-annual coupon payments, whereas the standard in the foreign markets is to use coupon payments with frequencies of annual, semi-annual, quarterly, and monthly. These series state every index in semi-annual terms, so the yields are compounded twice a year whatever the coupon frequency.
+The standard US convention for this series is to use semi-annual coupon payments, whereas the standard in the foreign markets is to use coupon payments with frequencies of annual, semi-annual, quarterly, and monthly. These series state every index in semi-annual terms, so the yields are compounded twice a year whatever the coupon frequency.
 
 **References:**
 
@@ -3315,9 +3315,9 @@ Which returns:
 ## get_nelson_siegel_svensson
 Fit the Nelson-Siegel-Svensson model to the zero-coupon yield curve of a country on every date: the level, slope and curvature factors that describe each curve with a few parameters.
 
-The Nelson-Siegel-Svensson Model (NSS) is a parametric curve model: it describes the whole yield curve with a handful of parameters. A government yield curve is observed at a dozen maturities, each with its own noise, and a parametric curve model smooths out the noise of individual maturities, gives a yield for any maturity in between and turns the history of curves into a history of a few factors, the level, the slope and the curvature, which move with monetary policy and the economic cycle. The models here are fitted to continuously compounded zero-coupon rates, as central banks fit them, so their parameters are continuously compounded rates that compare with the published ones; the yields they give at chosen maturities are converted to annual compounding.
+A parametric curve model describes the whole yield curve with a handful of parameters. A government yield curve is observed at a dozen maturities, each with its own noise, and a parametric curve model smooths out the noise of individual maturities, gives a yield for any maturity in between and turns the history of curves into a history of a few factors, the level, the slope and the curvature, which move with monetary policy and the economic cycle. The models here are fitted to continuously compounded zero-coupon rates, as central banks fit them, so their parameters are continuously compounded rates that compare with the published ones; the yields they give at chosen maturities are converted to annual compounding.
 
-The Nelson-Siegel-Svensson Model is the Nelson-Siegel Model with a second hump. Svensson (1994) added a second curvature term with its own decay, which gives the curve the flexibility to fit the long end and the more complex shapes of the forward curve. It is the model central banks such as the European Central Bank, the Bundesbank and the Federal Reserve (Gürkaynak, Sack and Wright, 2007) publish their curves with.
+The Nelson-Siegel-Svensson Model (NSS) describes the yield curve with a level, a slope and two humps, six parameters. Svensson (1994) added the second hump, a curvature term with its own decay, to the Nelson-Siegel Model, which gives the curve the flexibility to fit the long end and the more complex shapes of the forward curve. It is the model central banks such as the European Central Bank, the Bundesbank and the Federal Reserve (Gürkaynak, Sack and Wright, 2007) publish their curves with.
 
 The formula for the Nelson-Siegel-Svensson Model builds the zero rate at a maturity of m years from the loadings of its factors, the weight each factor gets at that maturity. The slope loading $$L_{1}$$ is 1 at the shortest maturity and decays to 0 at a speed set by the first decay $$\tau_{1}$$:
 
@@ -3462,7 +3462,7 @@ $$
 \text{Total} = \frac{P(T - h)}{P(T)} - (1 + r)^{h}
 $$
 
-Where Roll Down is the Roll-Down and:
+Where:
 
 $$
 z(m) = \text{The zero-coupon rate of maturity}\; m,\;\; \text{annually compounded}
@@ -4367,23 +4367,7 @@ $$
 \text{Change} = \frac{\text{Payment}}{\text{Payment}_{0}} - 1
 $$
 
-Where:
-
-$$
-\text{Payment}_{0} = \text{Payment on the first date}
-$$
-
-$$
-L = \text{Principal},\;\; \text{the amount borrowed}
-$$
-
-$$
-r = \frac{\text{Rate}}{\text{payments per year}},\;\; \text{the rate per payment}
-$$
-
-$$
-n = \text{years} \cdot \text{payments per year},\;\; \text{the number of payments}
-$$
+Where L is the principal, the amount borrowed, r the rate per payment (the rate divided by the payments per year), n the number of payments (the years times the payments per year) and Payment_0 the Payment on the first date, the base of the Change.
 
 **Also known as:** mortgage payment, monthly payment, annuity payment, mortgage calculator, loan calculator, cost of a mortgage.
 
@@ -4461,23 +4445,7 @@ $$
 \text{Change} = \frac{\text{Affordable Loan}}{\text{Affordable Loan}_{0}} - 1
 $$
 
-Where:
-
-$$
-\text{Affordable Loan}_{0} = \text{Affordable Loan on the first date}
-$$
-
-$$
-P = \text{Payment per period}
-$$
-
-$$
-r = \frac{\text{Rate}}{\text{payments per year}},\;\; \text{the rate per payment}
-$$
-
-$$
-n = \text{years} \cdot \text{payments per year},\;\; \text{the number of payments}
-$$
+Where P is the payment per period, r the rate per payment (the rate divided by the payments per year), n the number of payments (the years times the payments per year) and Affordable Loan_0 the Affordable Loan on the first date, the base of the Change.
 
 **Also known as:** affordability, how much can I borrow, mortgage affordability, borrowing capacity, loan amount from payment.
 
@@ -5001,7 +4969,7 @@ Fit the US Treasury zero-coupon curve to the prices of every Treasury note and b
 
 The fitted bond curve is the term structure that the roughly 330 Treasury notes and bonds themselves imply, at every maturity, where a constant maturity curve is quoted at a dozen maturities. Fitting the curve to the bonds also measures each bond against it: a bond priced above the curve is rich, one priced below it cheap. The curve is a discount function d(t), the value today of 1 paid t years from now, and the methods differ in the shape they give it, from a parametric curve with a handful of parameters to a spline that follows the prices more closely.
 
-The fit is the same for every discount function. Each bond's price on the curve is its coupons and principal discounted with it:
+Every method fits its discount function to the bond prices. Each bond's price on the curve is its coupons and principal discounted with it:
 
 $$
 \text{Model Price}_{i} = \sum \left(\text{CF}_{i,k} \cdot d(t_{i,k})\right)
@@ -5764,11 +5732,9 @@ The key interest rates of the European Central Bank (ECB) are the rates its Gove
 
 The main refinancing operations (MRO) rate is the interest rate banks pay when they borrow money from the ECB for one week. When they do this, they have to provide collateral to guarantee that the money will be paid back.
 
-The marginal lending facility rate is the interest rate banks pay when they borrow from the ECB overnight, again against collateral such as securities.
+The marginal lending facility rate is the interest rate banks pay when they borrow from the ECB overnight against collateral such as securities. It forms the top of the corridor of the key rates.
 
-The deposit facility rate is the interest banks receive for depositing money with the central bank overnight. Like the other two, the Governing Council reviews it every six weeks as part of its monetary policy.
-
-The marginal lending rate forms the top of the corridor and the deposit facility rate the bottom, with the main refinancing rate in between. With ample excess liquidity in the banking system the deposit facility rate is the rate that steers money markets: the euro short-term rate (€STR) trades just below it. The main refinancing rate matters more when banks rely on the ECB's weekly operations for funding.
+The deposit facility rate is the interest banks receive for depositing money with the central bank overnight. It forms the bottom of the corridor of the key rates, with the marginal lending rate at the top and the main refinancing rate in between, and the Governing Council reviews it, with the other key rates, every six weeks as part of its monetary policy. With ample excess liquidity in the banking system the deposit facility rate is the rate that steers money markets: the euro short-term rate (€STR) trades just below it. The main refinancing rate matters more when banks rely on the ECB's weekly operations for funding.
 
 **Also known as:** ECB rates, deposit facility rate.
 
@@ -5852,7 +5818,7 @@ The Overnight Bank Funding Rate (OBFR) is the volume-weighted median of overnigh
 
 The Tri-Party General Collateral Rate (TGCR) is the volume-weighted median of transaction-level tri-party repo data collected from the Bank of New York Mellon: overnight repurchase agreements secured by Treasuries.
 
-The Broad General Collateral Rate (BGCR) is the volume-weighted median of the same tri-party repo transactions plus the GCF Repo transaction data obtained from the U.S. Department of the Treasury's Office of Financial Research (OFR).
+The Broad General Collateral Rate (BGCR) is the volume-weighted median of the tri-party repo transactions behind the TGCR, overnight repurchase agreements secured by Treasuries, plus the GCF Repo transaction data obtained from the U.S. Department of the Treasury's Office of Financial Research (OFR).
 
 The Secured Overnight Financing Rate (SOFR) is the volume-weighted median of the transactions behind the BGCR plus the bilateral Treasury repo transactions cleared through FICC's DVP service, which the OFR also provides: the broadest measure of the cost of borrowing cash overnight against Treasuries.
 
