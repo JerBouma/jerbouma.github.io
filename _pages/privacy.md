@@ -54,4 +54,4 @@ I publish the Finance Toolkit's daily videos and weekly posts to its own YouTube
 
 ## Questions
 
-For any question about privacy, or to ask what data I hold about you and have it removed, email me at [jer.bouma@gmail.com](mailto:jer.bouma@gmail.com). If this policy changes, I update this page and its effective date.
+For any question about privacy, or to ask what data I hold about you and have it removed, email me at [info@jeroenbouma.com](mailto:info@jeroenbouma.com). If this policy changes, I update this page and its effective date.

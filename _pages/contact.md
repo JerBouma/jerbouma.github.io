@@ -18,11 +18,11 @@ I always enjoy talking about financial theory, quantitative finance, new financi
   <p class="hp-kicker">Get in touch</p>
   <h2 class="hp-h2">Where to reach me</h2>
   <div class="ct-grid">
-    <a class="ct-card" href="mailto:jer.bouma@gmail.com">
+    <a class="ct-card" href="mailto:info@jeroenbouma.com">
       <i class="fas fa-envelope" aria-hidden="true"></i>
       <h3>Email</h3>
       <p>The best way to reach me for collaborations, speaking requests and anything else.</p>
-      <span class="ct-card__go">jer.bouma@gmail.com <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+      <span class="ct-card__go">info@jeroenbouma.com <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
     </a>
     <a class="ct-card" href="https://www.linkedin.com/in/boumajeroen/" target="_blank" rel="noopener">
       <i class="fab fa-linkedin" aria-hidden="true"></i>

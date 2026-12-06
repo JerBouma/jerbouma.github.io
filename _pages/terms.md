@@ -44,4 +44,4 @@ How these tools handle data is described in my [Privacy Policy](/privacy#youtube
 
 ## Questions
 
-For any question about these terms, email me at [jer.bouma@gmail.com](mailto:jer.bouma@gmail.com). If these terms change, I update this page and its effective date.
+For any question about these terms, email me at [info@jeroenbouma.com](mailto:info@jeroenbouma.com). If these terms change, I update this page and its effective date.
