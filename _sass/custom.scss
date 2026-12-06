@@ -8075,9 +8075,9 @@ body.article-document {
   .mcp-flow__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px;
     strong { color: var(--text-primary); font-size: 1rem; }
     span { color: var(--lane); font-size: 0.78rem; font-weight: 600; white-space: nowrap; } }
-  ol { margin: 0 !important; padding: 0 !important; list-style: none; display: grid; gap: 8px; }
+  ol { flex: 1; margin: 0 !important; padding: 0 !important; list-style: none; display: grid; grid-auto-rows: 1fr; gap: 8px; }
   .mcp-flow__step {
-    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
+    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: center; gap: 6px 10px;
     margin: 0 !important; padding: 9px 10px; border: 1px solid var(--card-border); border-radius: 10px;
     color: var(--text-secondary); font-size: 0.86rem; line-height: 1.4;
   }
@@ -8089,7 +8089,7 @@ body.article-document {
   .mcp-flow__step--risk { border-color: color-mix(in srgb, var(--risk) 55%, transparent); background: color-mix(in srgb, var(--risk) 8%, transparent);
     color: var(--text-primary); small { color: var(--risk); } }
   .mcp-flow__step--safe { border-color: color-mix(in srgb, var(--safe) 55%, transparent); background: color-mix(in srgb, var(--safe) 9%, transparent);
-    color: var(--text-primary); padding-top: 14px; padding-bottom: 14px; small { color: var(--safe); } }
+    color: var(--text-primary); small { color: var(--safe); } }
   .mcp-flow__who { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 2px 8px; border-radius: 999px;
     font-size: 0.72rem; font-weight: 600; white-space: nowrap;
     i { font-size: 0.7rem; } }
@@ -8103,6 +8103,7 @@ body.article-document {
     a { color: inherit !important; } }
   @media (max-width: 900px) {
     .mcp-flow__lanes { grid-template-columns: 1fr; }
+    ol { grid-auto-rows: auto; }
   }
 }
 :root[data-theme="dark"] .page__content .mcp-flow { --risk: #f59e0b; --safe: #34d399; }

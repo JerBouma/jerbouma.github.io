@@ -94,6 +94,7 @@ A language model is good at understanding your question, choosing what to look a
     <div class="mcp-flow__head"><strong>Finance Toolkit MCP</strong></div>
     <ol>
     <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-database" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Fetches data from trusted sources and lines up fiscal years and currencies</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
     <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Does the calculations</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
     <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
     </ol>
