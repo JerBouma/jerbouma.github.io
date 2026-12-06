@@ -66,22 +66,44 @@ There is a growing number of MCP servers for financial data, from the official F
 
 ### The Model Reasons, the Code Calculates
 
-A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. It is far less reliable at arithmetic over hundreds of data points or at sticking to one definition of a ratio. The Finance Toolkit MCP splits the work along that line: the assistant decides what to calculate and writes the answer, and every number comes from the open-source Finance Toolkit, whose formulas are all in the [documentation](/projects/financetoolkit/docs):
+A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. Without any server, it searches the web and takes whichever numbers it finds, with whatever definition that page used. The Finance Toolkit MCP takes the calculating away from the model:
 
-<div class="mcp-compare">
-<table>
-<thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Raw data servers</th><th>Finance Toolkit MCP</th></tr></thead>
-<tbody>
-<tr><th scope="row">What the assistant receives</th><td data-label="Raw data servers">Prices and financial statements</td><td data-label="Finance Toolkit MCP">Calculated ratios, models, risk metrics and indicators, plus the underlying data</td></tr>
-<tr><th scope="row">Who does the arithmetic</th><td data-label="Raw data servers">The language model</td><td data-label="Finance Toolkit MCP">The open-source Finance Toolkit</td></tr>
-<tr><th scope="row">Same question, two chats</th><td data-label="Raw data servers">Often two different numbers</td><td data-label="Finance Toolkit MCP">The same number</td></tr>
-<tr><th scope="row">Definitions</th><td data-label="Raw data servers">Implicit, chosen by the model</td><td data-label="Finance Toolkit MCP"><a href="/projects/financetoolkit/docs">Documented</a> for every metric</td></tr>
-<tr><th scope="row">Macroeconomic data</th><td data-label="Raw data servers">Rarely included</td><td data-label="Finance Toolkit MCP">60+ countries from the OECD, the Global Macro Database and FRED</td></tr>
-</tbody>
-</table>
+<div class="mcp-flow">
+  <div class="mcp-flow__lanes">
+  <div class="mcp-flow__lane mcp-flow__lane--none">
+    <div class="mcp-flow__head"><strong>No server</strong></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Searches the web for numbers</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum">Numbers from whichever page it finds, with unknown definitions</p>
+  </div>
+  <div class="mcp-flow__lane mcp-flow__lane--raw">
+    <div class="mcp-flow__head"><strong>Raw data server</strong></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i>Server</span><span class="mcp-flow__text">Sends raw data</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum">One slip or a different definition, and the answer changes</p>
+  </div>
+  <div class="mcp-flow__lane mcp-flow__lane--ft">
+    <div class="mcp-flow__head"><strong>Finance Toolkit MCP</strong></div>
+    <ol>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-database" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Fetches data from trusted sources and lines up fiscal years and currencies</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Does the calculations</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    </ol>
+    <p class="mcp-flow__sum">The same, <a href="/projects/financetoolkit/docs">documented</a> calculation every time</p>
+  </div>
+  </div>
 </div>
 
-The Finance Toolkit behind the server has been downloaded over 600,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
+The model still decides what to calculate and writes the answer, which is what it is good at. The Finance Toolkit behind the server has been downloaded over 750,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
 
 ### 1400+ Metrics, From Ratios to Macro
 
@@ -696,7 +718,10 @@ Every indicator tool takes these options:
 - `limit` works like head and tail: `5` returns the first five periods, `-5` the last five. With several tickers in rows, it takes them per ticker.
 - `show_columns` keeps only the fields you name, in any casing.
 - `sample` (`weekly`, `monthly`, `quarterly` or `yearly`) keeps the last row of every period of a daily answer, so a 200-day moving average can be read once a week. It works together with `limit`.
-- `rebase_to` indexes a time series to 100 at its average over a base period: a year, a month, a day or a range such as `'2019-2020'`.
+- `indicator` takes up to five indicators of one tool as a list, each answered under its own name with the same arguments.
+- `rebase_to` indexes a time series to 100 at its average over a base period: a year, a quarter such as `'2023Q4'`, a month, a day or a range such as `'2019-2020'`.
+- `transform` applies steps to a time series in order, such as `sma:12`, `yoy`, `zscore:60`, `percentile:120`, `drawdown`, `compound`, `deseasonalize` (STL) or `hp_trend` and `hp_cycle` (Hodrick-Prescott), chained as `'log,hp_cycle'`.
+- `point_in_time` returns financial statements and macroeconomic data as they were published at the time, so a backtest doesn't use figures that came out later.
 - The `performance`, `risk`, `volatility_models`, `market_liquidity`, `systemic_risk`, `models`, `cost_of_capital`, `distress_models`, `quality_models` and `portfolio` tools take `risk_free_rate`: the US Treasury yield to use, `13w` (the 13-week bill), `5y`, `10y` (the default) or `30y`.
 - An answer over 60,000 characters is cut to its most recent rows, with a note on how to narrow the request.
 - Earnings call transcripts come back in full, one company and one fiscal period per call.

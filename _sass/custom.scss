@@ -8057,3 +8057,54 @@ body.article-document {
 
 // the local setup command, on its own line under the Local Clients intro
 .page__content button.mcp-copy--wide { margin: 0 0 1em; }
+
+// MCP page: the same question through a raw data server and through the Finance Toolkit MCP
+.page__content .mcp-flow {
+  --risk: #d97706; --safe: #059669;
+  margin: 1.2em 0 1.4em;
+  .mcp-flow__q {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 12px !important; padding: 12px 16px;
+    border: 1px solid var(--card-border); border-radius: 16px 16px 16px 4px; background: var(--card-bg);
+    color: var(--text-primary); font-weight: 600; font-size: 0.98rem;
+    i { color: var(--accent-color); }
+  }
+  .mcp-flow__lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .mcp-flow__lane { display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--card-border); border-top: 3px solid var(--lane); border-radius: 14px; background: var(--card-bg); }
+  .mcp-flow__lane--none, .mcp-flow__lane--raw { --lane: var(--risk); }
+  .mcp-flow__lane--ft { --lane: var(--safe); }
+  .mcp-flow__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+    strong { color: var(--text-primary); font-size: 1rem; }
+    span { color: var(--lane); font-size: 0.78rem; font-weight: 600; white-space: nowrap; } }
+  ol { flex: 1; margin: 0 !important; padding: 0 !important; list-style: none; display: grid; grid-auto-rows: 1fr; gap: 8px; }
+  .mcp-flow__step {
+    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: center; gap: 6px 10px;
+    margin: 0 !important; padding: 9px 10px; border: 1px solid var(--card-border); border-radius: 10px;
+    color: var(--text-secondary); font-size: 0.86rem; line-height: 1.4;
+  }
+  .mcp-flow__who { grid-column: 1 / -1; }
+  .mcp-flow__step + .mcp-flow__step::before {
+    content: ""; position: absolute; left: 18px; top: -9px; width: 1px; height: 8px; background: var(--card-border);
+  }
+  .mcp-flow__text small { display: block; margin-top: 2px; font-size: 0.76rem; color: var(--text-muted); }
+  .mcp-flow__step--risk { border-color: color-mix(in srgb, var(--risk) 55%, transparent); background: color-mix(in srgb, var(--risk) 8%, transparent);
+    color: var(--text-primary); small { color: var(--risk); } }
+  .mcp-flow__step--safe { border-color: color-mix(in srgb, var(--safe) 55%, transparent); background: color-mix(in srgb, var(--safe) 9%, transparent);
+    color: var(--text-primary); small { color: var(--safe); } }
+  .mcp-flow__who { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+    i { font-size: 0.7rem; } }
+  .mcp-flow__who--model { background: color-mix(in srgb, var(--accent-color) 12%, transparent); color: var(--accent-color); }
+  .mcp-flow__who--server { background: color-mix(in srgb, var(--text-muted) 15%, transparent); color: var(--text-secondary); }
+  .mcp-flow__who--ft { background: color-mix(in srgb, var(--safe) 15%, transparent); color: var(--safe); }
+  .mcp-flow__mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 0.8rem; font-weight: 800; }
+  .mcp-flow__step--risk .mcp-flow__mark { background: var(--risk); }
+  .mcp-flow__step--safe .mcp-flow__mark { background: var(--safe); i { font-size: 0.7rem; } }
+  .mcp-flow__sum { margin: auto 0 0 !important; padding-top: 12px; color: var(--lane); font-size: 0.88rem; font-weight: 600;
+    a { color: inherit !important; } }
+  @media (max-width: 900px) {
+    .mcp-flow__lanes { grid-template-columns: 1fr; }
+    ol { grid-auto-rows: auto; }
+  }
+}
+:root[data-theme="dark"] .page__content .mcp-flow { --risk: #f59e0b; --safe: #34d399; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page__content .mcp-flow { --risk: #f59e0b; --safe: #34d399; } }
