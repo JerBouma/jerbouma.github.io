@@ -66,20 +66,25 @@ There is a growing number of MCP servers for financial data, from the official F
 
 ### The Model Reasons, the Code Calculates
 
-A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. It is far less reliable at arithmetic over hundreds of data points or at sticking to one definition of a ratio. The Finance Toolkit MCP splits the work along that line: the assistant decides what to calculate and writes the answer, and every number comes from the open-source Finance Toolkit, whose formulas are all in the [documentation](/projects/financetoolkit/docs):
+A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. It is far less reliable at arithmetic over hundreds of data points, at lining up fiscal years and currencies, or at sticking to one definition of a ratio. The Finance Toolkit MCP splits the work along that line. The assistant decides what to calculate and writes the answer. The open-source Finance Toolkit does every calculation, from a single ratio to a ranking of companies, a trend filter or a series rebased to 100, and every formula is in the [documentation](/projects/financetoolkit/docs):
 
 <div class="mcp-compare">
 <table>
 <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Raw data servers</th><th>Finance Toolkit MCP</th></tr></thead>
 <tbody>
 <tr><th scope="row">What the assistant receives</th><td data-label="Raw data servers">Prices and financial statements</td><td data-label="Finance Toolkit MCP">Calculated ratios, models, risk metrics and indicators, plus the underlying data</td></tr>
-<tr><th scope="row">Who does the arithmetic</th><td data-label="Raw data servers">The language model</td><td data-label="Finance Toolkit MCP">The open-source Finance Toolkit</td></tr>
-<tr><th scope="row">Same question, two chats</th><td data-label="Raw data servers">Often two different numbers</td><td data-label="Finance Toolkit MCP">The same number</td></tr>
+<tr><th scope="row">Who does the arithmetic</th><td data-label="Raw data servers">The language model</td><td data-label="Finance Toolkit MCP">The open-source Finance Toolkit, including growth rates, rankings, moving averages, trends and seasonal adjustment</td></tr>
+<tr><th scope="row">Same question, two chats</th><td data-label="Raw data servers">Often two different numbers</td><td data-label="Finance Toolkit MCP">The same number, in any assistant</td></tr>
 <tr><th scope="row">Definitions</th><td data-label="Raw data servers">Implicit, chosen by the model</td><td data-label="Finance Toolkit MCP"><a href="/projects/financetoolkit/docs">Documented</a> for every metric</td></tr>
-<tr><th scope="row">Macroeconomic data</th><td data-label="Raw data servers">Rarely included</td><td data-label="Finance Toolkit MCP">60+ countries from the OECD, the Global Macro Database and FRED</td></tr>
+<tr><th scope="row">Fiscal years and currencies</th><td data-label="Raw data servers">Left to the model</td><td data-label="Finance Toolkit MCP">Lined up per company, with every conversion stated</td></tr>
+<tr><th scope="row">Banks and insurers</th><td data-label="Raw data servers">Judged on the same ratios as any other company</td><td data-label="Finance Toolkit MCP">Kept away from interest coverage, EBITDA ratios and the Altman Z-Score</td></tr>
+<tr><th scope="row">Where the numbers come from</th><td data-label="Raw data servers">Rarely stated</td><td data-label="Finance Toolkit MCP">Named in every answer</td></tr>
+<tr><th scope="row">Macroeconomic data</th><td data-label="Raw data servers">Rarely included</td><td data-label="Finance Toolkit MCP">100+ indicators for 60+ countries from central banks, statistics offices, the OECD, the IMF and FRED</td></tr>
 </tbody>
 </table>
 </div>
+
+Two questions show the difference. *"Rank these ten banks by return on equity in every year since 2018"* gives a raw data server's assistant ten sets of statements, a ratio to work out and fiscal years to line up before it can sort anything. Here it is one call that comes back ranked, with how far each bank trails the next. *"Is Germany's industrial production above or below its trend, and since when?"* needs a Hodrick-Prescott filter, which the server runs before the numbers reach the chat. For a full analysis of a company, its financial strength, a portfolio, an economy or the week ahead, the server also has ready-made analyses that list every calculation in order.
 
 The Finance Toolkit behind the server has been downloaded over 600,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
 
@@ -696,7 +701,10 @@ Every indicator tool takes these options:
 - `limit` works like head and tail: `5` returns the first five periods, `-5` the last five. With several tickers in rows, it takes them per ticker.
 - `show_columns` keeps only the fields you name, in any casing.
 - `sample` (`weekly`, `monthly`, `quarterly` or `yearly`) keeps the last row of every period of a daily answer, so a 200-day moving average can be read once a week. It works together with `limit`.
-- `rebase_to` indexes a time series to 100 at its average over a base period: a year, a month, a day or a range such as `'2019-2020'`.
+- `indicator` takes up to five indicators of one tool as a list, each answered under its own name with the same arguments.
+- `rebase_to` indexes a time series to 100 at its average over a base period: a year, a quarter such as `'2023Q4'`, a month, a day or a range such as `'2019-2020'`.
+- `transform` applies steps to a time series in order, such as `sma:12`, `yoy`, `zscore:60`, `percentile:120`, `drawdown`, `compound`, `deseasonalize` (STL) or `hp_trend` and `hp_cycle` (Hodrick-Prescott), chained as `'log,hp_cycle'`.
+- `point_in_time` returns financial statements and macroeconomic data as they were published at the time, so a backtest doesn't use figures that came out later.
 - The `performance`, `risk`, `volatility_models`, `market_liquidity`, `systemic_risk`, `models`, `cost_of_capital`, `distress_models`, `quality_models` and `portfolio` tools take `risk_free_rate`: the US Treasury yield to use, `13w` (the 13-week bill), `5y`, `10y` (the default) or `30y`.
 - An answer over 60,000 characters is cut to its most recent rows, with a note on how to narrow the request.
 - Earnings call transcripts come back in full, one company and one fiscal period per call.
