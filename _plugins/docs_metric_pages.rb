@@ -751,7 +751,10 @@ module DocsMetricPages
   def skip_code_opener(desc, key = nil)
     blocks = desc.split(/\n\s*\n/)
     first, second = blocks[0].to_s, blocks[1].to_s
-    return desc unless first.match?(CODE_VERB)
+    # the modules written in prose open their explanation in the second paragraph; line 1
+    # is the docstring's summary for help() and the IDE, whatever verb it starts with
+    # ("Date-stamp ...", "Recognise ...", or a one-line definition the next paragraph repeats)
+    return desc unless first.match?(CODE_VERB) || PROSE_MODULES.include?(key)
     return desc if second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
     unless PROSE_MODULES.include?(key)
       single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
