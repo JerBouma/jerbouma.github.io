@@ -165,7 +165,7 @@ Get the Composite Leading Indicator (CLI) of a variety of countries: early signa
 
 The Composite Leading Indicator (CLI) is designed to give early signals of turning points in the business cycle, the fluctuation of economic activity around its long-term potential level. It shows short-term economic movements in qualitative rather than quantitative terms.
 
-The OECD publishes it as a harmonised, amplitude-adjusted index at monthly frequency, oscillating around a long-run average of 100, for around 22 countries and aggregates, fewer than the confidence indices. A reading above 100 points to above-trend activity ahead and a reading below 100 to below-trend activity.
+The OECD publishes it as a harmonised, amplitude-adjusted index at monthly frequency, oscillating around a long-run average of 100, for around 22 countries and aggregates. A reading above 100 points to above-trend activity ahead and a reading below 100 to below-trend activity.
 
 The CLI is read for its direction and turning points rather than its level: a reading below 100 that is still rising signals a recovery ahead, one above 100 that is falling a slowdown. The latest months are estimated from incomplete data and are revised, sometimes enough to change the signal, so a turning point is usually only confirmed after several months. It is used alongside business confidence and PMIs to anticipate changes in GDP growth by about six to nine months.
 
@@ -8946,9 +8946,9 @@ Which returns:
 ## get_money_supply
 Get the money supply of a variety of countries: the amount of money in circulation, from cash to the broader aggregates.
 
-Money is whatever households and companies can spend directly or turn into spending quickly: cash, bank deposits and other liquid assets. Central banks measure it in aggregates from narrow to broad, each adding assets that are a little less liquid than the one before, and watch how it relates to spending and prices, as the quantity theory of money links the growth of money to inflation.
+Money is whatever households and companies can spend directly or turn into spending quickly: cash, bank deposits and other liquid assets. Central banks watch how it relates to spending and prices, as the quantity theory of money links the growth of money to inflation.
 
-The Money Supply is the stock of money in circulation in a country, measured in five aggregates from the narrowest, M0, to the broadest, M4. Friedman and Schwartz (1963) traced the money stock of the United States over almost a century and found that its swings went together with those of income and prices, most dramatically when it fell by about a third in the contraction of 1929-1933.
+The Money Supply is the stock of money in circulation in a country, measured in five aggregates from the narrowest, M0, to the broadest, M4, each adding assets that are a little less liquid than the one before. Friedman and Schwartz (1963) traced the money stock of the United States over almost a century and found that its swings went together with those of income and prices, most dramatically when it fell by about a third in the contraction of 1929-1933.
 
 The formula for the Money Supply starts from the narrowest aggregate, $$M_{0}$$, the physical currency plus the accounts at the central bank that can be exchanged for it:
 
@@ -9707,7 +9707,7 @@ $$
 \text{Balanced Approach Rate} = \text{Neutral Rate} + \text{Inflation Rate} + 0.5 \cdot (\text{Inflation Rate} - \text{Inflation Target}) + 1.0 \cdot \text{Output Gap}
 $$
 
-It then weighs that rate against Policy Rate(t-1), the policy rate of the year before, with rho the weight of the previous quarter's rate. Four quarterly adjustments in a year put $$\rho^{4}$$ on the previous year's rate (0.52 at 0.85):
+It then weighs that rate against Policy Rate(t-1), the policy rate a year earlier. With rho the weight each quarterly adjustment puts on the rate of the quarter before, four adjustments in a year put $$\rho^{4}$$ on the rate of a year earlier (0.52 at 0.85):
 
 $$
 \text{Inertial Taylor Rule Rate} = \rho^{4} \cdot \text{Policy Rate}_{t-1} + \left(1 - \rho^{4}\right) \cdot \text{Balanced Approach Rate}
@@ -10702,7 +10702,7 @@ $$
 
 Laubach and Williams found that the natural rate of the United States varied considerably over time and moved with the trend growth rate of output. It covers the United States only.
 
-The Holston-Laubach-Williams Natural Rate of Holston, Laubach and Williams (2017) applies the same model to the United States, Canada and the euro area, with the trend growth entering one for one. Since 2023 it accounts for the COVID-19 pandemic with a time-varying volatility and a supply shock indicator.
+The Holston-Laubach-Williams Natural Rate of Holston, Laubach and Williams (2017) applies the Laubach-Williams model to the United States, Canada and the euro area, with the trend growth entering one for one. Since 2023 it accounts for the COVID-19 pandemic with a time-varying volatility and a supply shock indicator.
 
 The formula for the Holston-Laubach-Williams Natural Rate defines the Output Gap as the gap between the log of real GDP and the log of potential real GDP:
 

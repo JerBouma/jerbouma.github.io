@@ -1690,7 +1690,7 @@ Which returns:
 ## get_industry_performance
 Get the average daily price change of the companies in each industry of an exchange, as a decimal (0.0125 means +1.25%).
 
-Industry performance is the average daily price change of the companies in an industry, a finer view than the sectors of which parts of the market lead and which lag. Financial Modeling Prep calculates it per exchange, as a decimal (0.0125 means +1.25%).
+Industry performance is the average daily price change of the companies in an industry. It shows which parts of the market lead and which lag, in finer detail than sector performance. Financial Modeling Prep calculates it per exchange, as a decimal (0.0125 means +1.25%).
 
 It comes as a snapshot of every industry on one date or as the history of one industry over time, not both at once. Without a date or an industry, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 

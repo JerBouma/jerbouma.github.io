@@ -2244,7 +2244,7 @@ $$
 \text{Q Statistic} = T \cdot \bar{g}' \cdot S^{-1} \cdot \bar{g}
 $$
 
-Where $$z_{t}$$ are the standardized residuals, and s and kappa the skewness and kurtosis (not excess) of the fitted innovation distribution. Each condition has expectation 0 under the null, with $$j = 1$$, ..., L for L lags. $$g_{t}$$ holds the conditions of return t over the T returns after the first L. S is their covariance under the null of independent innovations: $$S_{a , b}$$ between the Mean, Variance, Skewness and Kurtosis conditions (powers a and b), with $$m_{k}$$ the moments of the fitted innovation distribution, $$E (a_{t} \cdot c_{t})^{2}$$ between the products of the centred powers a and c at the same lag, and 0 between different lags and between the moments and the products.
+Where $$z_{t}$$ are the standardized residuals, and s and kappa the skewness and kurtosis (not excess) of the fitted innovation distribution. Each condition has expectation 0 under the null, with $$j = 1$$, ..., L for L lags. $$g_{t}$$ holds the conditions of return t over the T returns after the first L. S is their covariance under the null of independent innovations: $$S_{a , b}$$ between the mean, variance, skewness and kurtosis conditions (powers a and b), with $$m_{k}$$ the moments of the fitted innovation distribution, $$E (a_{t} \cdot c_{t})^{2}$$ between the products of the centred powers a and c at the same lag, and 0 between different lags and between the moments and the products.
 
 The t Statistic has two-sided p-values from the normal distribution. The Q2, Q3 and Q4 Statistics take their L conditions and are chi-squared with L degrees of freedom; the Joint Statistic takes all 4 + 3 * L conditions and is chi-squared with 4 + 3 * L degrees of freedom. A significant moment shows where the residuals depart from the assumed distribution, and a significant Q2 shows volatility clustering the model misses.
 
@@ -2283,7 +2283,7 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pd.DataFrame: The t-statistic and p-value of the Mean, Variance, Skewness and Kurtosis
+pd.DataFrame: The t-statistic and p-value of the mean, variance, skewness and kurtosis
 conditions, the Q2, Q3, Q4 and Joint statistics with their p-values, the lags and the
 observations, per asset.
 
@@ -2305,10 +2305,10 @@ about 5% here (7% at 1,000).
 8). With a fitted Shape of 8 or less the covariance of the four moments is their sample covariance
 (taking only the missing entries from the sample would leave a matrix that is not positive
 semi-definite, with a negative joint statistic), and the tests reject too often.
-- On the residuals of a fitted GARCH(1, 1) with normal innovations, the Variance condition is close to
-zero by construction (the score of Omega is a weighted sum of $$z_{t}^{2} - 1$$), so its test, and the Kurtosis
+- On the residuals of a fitted GARCH(1, 1) with normal innovations, the variance condition is close to
+zero by construction (the score of Omega is a weighted sum of $$z_{t}^{2} - 1$$), so its test, and the kurtosis
 test that moves with it, hardly ever reject.
-- A Student-t with a Shape of 4 or less has no kurtosis (3 or less: no skewness); its Kurtosis
+- A Student-t with a Shape of 4 or less has no kurtosis (3 or less: no skewness); its kurtosis
 and Q4 (Skewness and Q3) conditions are then NaN and left out of the joint statistic.
 - The model is the chosen GARCH-family model (GARCH(1, 1) by default) with the chosen distribution and mean
 model, fitted to the returns of the period (see toolkit.risk.get_garch), and L is the number of lags (1 by
@@ -4789,7 +4789,7 @@ $$
 \text{Net}_{i,t} = \sum_{j=1}^{N} (S_{j,i,t}(H) - S_{i,j,t}(H))
 $$
 
-Where $$S_{i , j , t} (H)$$ is the normalized generalized variance share of ticker i's H-step forecast error variance due to shocks to ticker j, from the VAR fitted on the window of observations up to t, and N the number of tickers. Both are decimals.
+Where $$S_{i , j , t} (H)$$ is the normalized generalized variance share of ticker i's H-step forecast error variance due to shocks to ticker j, from the VAR fitted on the window of observations up to t, and N the number of tickers. The Total Connectedness and the Net Connectedness are decimals.
 
 A total connectedness that jumps marks a period in which shocks travel between the tickers (2008 in Diebold and Yilmaz, 2012); a ticker whose net connectedness turns positive becomes a transmitter of shocks.
 
@@ -4960,9 +4960,9 @@ Which returns:
 ## get_forecast_error
 Calculate the forecast error between every pair of tickers: how far apart the two series are in a typical period, as the Root Mean Squared Error or the Mean Absolute Error.
 
-A forecast error measure sums up how far a forecast lies from the values it forecasts in one number, in the units of the series itself. Here it compares two tickers directly, one taken as the forecast of the other: a simple, tracking-error style measure of how closely two series move together, such as a fund and its index or two listings of the same asset. A lower value means the two series track each other more closely. Both measures are per period, so a daily value is multiplied by the square root of 252 to annualize it.
+A forecast error measure sums up how far a forecast lies from the values it forecasts in one number, in the units of the series itself. Here it compares two tickers directly, one taken as the forecast of the other: a simple, tracking-error style measure of how closely two series move together, such as a fund and its index or two listings of the same asset. A lower value means the two series track each other more closely. A forecast error measure is per period, so a daily value is multiplied by the square root of 252 to annualize it.
 
-The Root Mean Squared Error (RMSE) is the square root of the average squared difference between the two series. It is the forecast error measure that least squares minimizes.
+The Root Mean Squared Error (RMSE) is the square root of the average squared difference between a series and its forecast, here a second ticker. It is the forecast error measure that least squares minimizes.
 
 The formula for the Root Mean Squared Error is as follows:
 
@@ -4972,7 +4972,7 @@ $$
 
 Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. Squaring the differences makes the Root Mean Squared Error dominated by a few large gaps. For a fund against its index it comes close to the tracking error but is not the same: the tracking error is the standard deviation of the return differences, which leaves out their average, while the Root Mean Squared Error includes it.
 
-The Mean Absolute Error (MAE) is the average absolute difference between the two series: every difference counts in proportion to its size.
+The Mean Absolute Error (MAE) is the average absolute difference between a series and its forecast, here a second ticker: every difference counts in proportion to its size.
 
 The formula for the Mean Absolute Error is as follows:
 
@@ -4980,7 +4980,7 @@ $$
 \text{MAE} = \frac{\sum_{t=1}^{n} \left\lvert a_{t} - b_{t}\right\rvert}{n}
 $$
 
-Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. As it does not square the differences, the Mean Absolute Error is less sensitive to occasional outliers than the Root Mean Squared Error, and it is never larger than it: the gap between the two shows how uneven the differences are.
+Where $$a_{t}$$ and $$b_{t}$$ are the values of the two series on the n dates where both have one. As it does not square the differences, the Mean Absolute Error is less sensitive to occasional outliers than the Root Mean Squared Error, and it is never larger than it: the gap between the Mean Absolute Error and the Root Mean Squared Error shows how uneven the differences are.
 
 **Also known as:**
 
@@ -5421,7 +5421,7 @@ Which returns:
 ## get_directional_accuracy_test
 Calculate a directional accuracy test: whether a return forecast predicts the direction of the next return better than chance, with the Pesaran-Timmermann or the Anatolyev-Gerko test.
 
-A directional accuracy test asks whether a return forecast predicts the direction of the next return better than chance: the null hypothesis is that the forecast and the return are independent, the one-sided alternative that the forecast gets the direction right more often (or, weighted by size, earns more) than chance. A forecast that is right about the sign more than half of the time is not necessarily useful: in a rising market a forecast that is always positive is right on most days. These tests compare the forecast with what an uninformed forecast with the same share of positive calls would achieve. The forecast is by default time-series momentum (Moskowitz, Ooi and Pedersen, 2012), the average of the w returns before period t, a year of returns by default:
+A directional accuracy test asks whether a return forecast predicts the direction of the next return better than chance: the null hypothesis is that the forecast and the return are independent, the one-sided alternative that the forecast gets the direction right more often (or, weighted by size, earns more) than chance. A forecast that is right about the sign more than half of the time is not necessarily useful: in a rising market a forecast that is always positive is right on most days. A directional accuracy test compares the forecast with what an uninformed forecast with the same share of positive calls would achieve. The forecast is by default time-series momentum (Moskowitz, Ooi and Pedersen, 2012), the average of the w returns before period t, a year of returns by default:
 
 $$
 \text{Forecast}_{t} = \frac{\sum_{i=1}^{w} \text{Return}_{t-i}}{w}
@@ -5953,7 +5953,7 @@ Which returns:
 ## get_ols
 Fit an Ordinary Least Squares (OLS) regression: how the dependent ticker moves with the independent tickers, such as a beta against an index, on the returns by default, or a robust (M-estimation) regression that outliers do not dominate.
 
-The Ordinary Least Squares (OLS) regression and its robust (M-estimation) counterparts are linear regressions: they explain one series, the dependent ticker, with a straight line (or plane) through one or more other series, the independent tickers. Each coefficient is the expected change in the dependent ticker for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this estimates how strongly one asset moves with others, such as a beta against an index. The estimators differ in how much a single observation may pull the line: least squares squares every residual, the robust M-estimators weight an observation down once its residual is large.
+A linear regression explains one series, the dependent ticker, with a straight line (or plane) through one or more other series, the independent tickers. Each coefficient is the expected change in the dependent ticker for a one-unit change in that independent ticker, holding the others fixed, and the intercept is what remains when all of them are zero. With returns this estimates how strongly one asset moves with others, such as a beta against an index. The estimators differ in how much a single observation may pull the line: least squares squares every residual, the robust M-estimators weight an observation down once its residual is large.
 
 The Ordinary Least Squares (OLS) regression chooses the coefficients that minimize the sum of squared residuals. Under the classical assumptions (linearity, no perfect multicollinearity, homoskedastic and uncorrelated errors) it is the best linear unbiased estimator (the Gauss-Markov theorem).
 
@@ -6425,9 +6425,9 @@ Which returns:
 ## get_binary_choice_regression
 Fit a binary choice regression: how the probability that the dependent ticker's return is positive depends on the independent tickers, with the Logistic or the Probit Regression.
 
-A binary choice regression explains an outcome that is either 1 or 0, here whether the dependent ticker's return is positive, with one or more other series. A linear regression on such an outcome can predict probabilities below 0 or above 1; a binary choice model passes the linear combination of the independent tickers through a distribution function, which maps any value onto the range from 0 to 1. Both models are fitted by maximum likelihood. They answer whether an asset tends to be up when the others move a certain way, rather than by how much, which is what a linear regression estimates. The coefficients are per unit of the independent ticker's return, and a unit is a return of 100%. With returns of the same period as regressors the model describes co-movement and predicts nothing; a forecast needs regressors known in advance, such as the returns of the previous period.
+A binary choice regression explains an outcome that is either 1 or 0, here whether the dependent ticker's return is positive, with one or more other series. A linear regression on such an outcome can predict probabilities below 0 or above 1; a binary choice model passes the linear combination of the independent tickers through a distribution function, which maps any value onto the range from 0 to 1. A binary choice model is fitted by maximum likelihood. It answers whether an asset tends to be up when the others move a certain way, rather than by how much, which is what a linear regression estimates. The coefficients are per unit of the independent ticker's return, and a unit is a return of 100%. With returns of the same period as regressors the model describes co-movement and predicts nothing; a forecast needs regressors known in advance, such as the returns of the previous period.
 
-The Logit Model, introduced by Berkson (1944), uses the logistic function as its link: the log-odds of a positive return are linear in the independent tickers.
+The Logit Model, introduced by Berkson (1944), uses the logistic function as its link: the log-odds of a positive return, ln(p / (1 - p)) for a probability p, are linear in the independent tickers.
 
 The formula for the Logit Model first turns the dependent ticker's return $$r_{t}$$ into the binary outcome $$y_{t}$$:
 
@@ -6489,7 +6489,7 @@ $$
 \text{Pseudo R}^{2} = 1 - \frac{\ln\left(L(\hat{\beta})\right)}{\ln\left(L_{0}\right)}
 $$
 
-A positive coefficient means a higher probability of a positive return, but its size is a shift of the latent normal variable, not a change in the log-odds. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The logistic and the standard normal distribution functions have a similar shape, so the Probit and Logit Model give similar fitted probabilities and their coefficients differ mainly in scale (the logistic distribution has a standard deviation of pi / sqrt(3), about 1.8). The Probit Model underlies two-step estimators such as the selection correction of Heckman (1979).
+A positive coefficient means a higher probability of a positive return, but its size is a shift of the latent normal variable, not a change in the log-odds, ln(p / (1 - p)) for a probability p, that a Logit coefficient measures. A p-value below the chosen significance level (such as 0.05) means the coefficient differs from zero. The logistic and the standard normal distribution functions have a similar shape, so the Probit and Logit Model give similar fitted probabilities and their coefficients differ mainly in scale (the logistic distribution has a standard deviation of pi / sqrt(3), about 1.8). The Probit Model underlies two-step estimators such as the selection correction of Heckman (1979).
 
 **Also known as:**
 
@@ -7517,7 +7517,7 @@ Which returns:
 ## get_streaks
 Calculate the streak every series is on: whether its latest value is positive, negative or zero, since when it has been without a break and how long that is, the run before it, and the longest earlier run of the same sign, or with runs every run of the history.
 
-A streak is how long a series has been on one side of zero, or of a level, without a break. It is the question for inflation, growth and spreads: producer prices that fell year over year for 41 months in a row, a spread between two series that turned positive after three years, or a yield curve that has been inverted since a given month. On the changes of a series it counts rises and falls instead: a price that rose for eight days in a row, or an unemployment rate that rose for six months in a row.
+A streak is how long a series has been on one side of zero, or of a level, without a break. Streaks answer questions about inflation, growth and spreads: producer prices that fell year over year for 41 months in a row, a spread between two series that turned positive after three years, or a yield curve that has been inverted since a given month. On the changes of a series a streak counts rises and falls: a price that rose for eight days in a row, or an unemployment rate that rose for six months in a row.
 
 A run is a stretch of consecutive observations with the same sign (positive, negative or zero, or above, below or at a level), counted in observations: months for a monthly series. The current run is the one the latest observation belongs to, the previous run the one just before it and the longest earlier run the longest run of the current sign before the current one (the most recent of them when several are as long). The full list of runs gives every run of the history, the most recent last, with the furthest value each reached from the level: every stretch of euro area inflation above 3.7% since 1997, and how high it went.
 
@@ -9530,7 +9530,7 @@ $$
 
 Where $$x_{t}$$ is the series, bar(x) its mean, n the number of observations, a the bandwidth power (0.5 by default), i the imaginary unit, c the constant and $$u_{j}$$ the error. Without long memory the Statistic is standard normal: the short memory null is rejected when the two-sided p-value is below the significance level (0.05 for the 5% level), with d above 0 pointing to persistence and below 0 to anti-persistence. The bandwidth trades bias against variance: more frequencies lower the standard error, but let short-run autocorrelation bias d, so a strongly autocorrelated short-memory series can look like one with long memory.
 
-The Local Whittle Estimator of Robinson (1995b), also called the Gaussian semiparametric estimator, estimates d from the same low frequencies as the Geweke-Porter-Hudak Estimator, but by maximising a local Whittle likelihood of the periodogram instead of a log regression. It needs no assumption of normality and has a smaller variance than the log-periodogram regression for the same frequencies.
+The Local Whittle Estimator of Robinson (1995b), also called the Gaussian semiparametric estimator, estimates the memory parameter d, the fraction of differencing that leaves short memory (above 0 persistent, below 0 anti-persistent), from the periodogram at the lowest frequencies. Where the Geweke-Porter-Hudak (GPH) Estimator regresses the log periodogram on those frequencies, it maximises a local Whittle likelihood of the periodogram. It needs no assumption of normality and has a smaller variance than the log-periodogram regression for the same frequencies.
 
 The formula for the Local Whittle Estimator starts from the periodogram I of the series at the m lowest Fourier frequencies $$\lambda_{j}$$, $$j = 1$$, ..., m:
 
@@ -9889,7 +9889,7 @@ Calculate the Pearson Correlation of every series with another: how closely they
 
 The Pearson correlation measures how closely two series move together in a straight-line relation. It is +1 when the two series move up and down together, -1 when they move in opposite directions and around 0 when they are unrelated. A series can be correlated with the benchmark, another ticker or another price column of the same ticker, such as the high against the low.
 
-The formula for the Correlation is as follows:
+The formula for the correlation is as follows:
 
 $$
 \text{Correlation} = \frac{\text{Covariance}(X, Y)}{\text{StdDev}(X) \cdot \text{StdDev}(Y)}
@@ -11764,7 +11764,7 @@ $$
 
 Where $$e_{t}$$ are the residuals of the regression, $$x_{t}$$ the regressors, $$a_{0}$$ and a the coefficients and $$v_{t}$$ the error of the auxiliary regression, n the number of observations and $$R_{\text{aux}}^{2}$$ its R-squared. LM is asymptotically chi-squared with k - 1 degrees of freedom under the null, with k the number of parameters of the auxiliary regression: homoskedasticity is rejected when the p-value is below the significance level (0.05 for the 5% level), the larger LM the more of the residual variance the regressors explain. It only detects a variance that moves linearly with the regressors.
 
-The White Test of White (1980) is the more general version: its auxiliary regression adds the squares and cross-products of the regressors, so it also detects a residual variance that moves non-linearly with them, without specifying the form of the heteroskedasticity. White introduced it together with the heteroskedasticity-consistent covariance that corrects for it.
+The White Test of White (1980) generalises the Breusch-Pagan Test: its auxiliary regression adds the squares and cross-products of the regressors, so it also detects a residual variance that moves non-linearly with them, without specifying the form of the heteroskedasticity. White introduced it together with the heteroskedasticity-consistent covariance that corrects for it.
 
 The formula for the White Test regresses the squared OLS residuals on the regressors, their squares and their cross-products by OLS:
 
@@ -11780,7 +11780,7 @@ $$
 
 Where $$e_{t}$$ are the residuals of the regression, $$x_{i , t}$$ regressor i, $$a_{i}$$, $$b_{i}$$ and $$c_{i , j}$$ the coefficients (the cross-products over i < j), $$v_{t}$$ the error of the auxiliary regression, n the number of observations and $$R_{\text{aux}}^{2}$$ its R-squared. LM is chi-squared with as many degrees of freedom as the auxiliary regression has terms besides $$a_{0}$$: homoskedasticity is rejected when the p-value is below the significance level (0.05 for the 5% level). It makes fewer assumptions than the Breusch-Pagan Test, at the cost of power with many regressors, as the number of auxiliary terms grows quadratically; a rejection can also come from a misspecified mean instead of heteroskedasticity.
 
-The Goldfeld-Quandt Test of Goldfeld and Quandt (1965) splits the sample in time instead: it fits the regression again on the first and on the second half and compares their residual variances, so it detects a variance that rose or fell over the sample, a calmer or a more turbulent period.
+The Goldfeld-Quandt Test of Goldfeld and Quandt (1965) splits the sample in time: it fits the regression separately on the first and on the second half and compares their residual variances, so it detects a variance that rose or fell over the sample, a calmer or a more turbulent period.
 
 The formula for the Goldfeld-Quandt Test splits the n observations into a first part of $$n_{1}$$ and a second part of $$n_{2}$$:
 

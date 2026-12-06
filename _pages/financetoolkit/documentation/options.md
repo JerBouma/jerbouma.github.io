@@ -354,7 +354,7 @@ Which returns:
 ## get_delta
 Calculate the delta of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the price of the underlying asset.
 
-The delta is the rate of change of an option's value with respect to the price of the underlying asset. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual delta can differ from it.
+The delta is the rate of change of an option's value with respect to the price of the underlying asset. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual delta can differ from it.
 
 The formula for the delta is as follows:
 
@@ -469,7 +469,7 @@ Which returns:
 ## get_dual_delta
 Calculate the dual delta of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the strike price.
 
-The dual delta is the first derivative of an option's value with respect to the strike price rather than to the price of the underlying asset. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual dual delta can differ from it.
+The dual delta is the first derivative of an option's value with respect to the strike price rather than to the price of the underlying asset. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual dual delta can differ from it.
 
 The formula for the dual delta is as follows:
 
@@ -586,7 +586,7 @@ Which returns:
 ## get_vega
 Calculate the vega of an option based on the Black Scholes Model: how much the option value changes for a one percentage point change in the volatility of the underlying asset.
 
-The vega is the rate of change of an option's value with respect to the volatility of the underlying asset. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vega can differ from it.
+The vega is the rate of change of an option's value with respect to the volatility of the underlying asset. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vega can differ from it.
 
 The formula for the vega is as follows:
 
@@ -701,7 +701,7 @@ Which returns:
 ## get_theta
 Calculate the theta of an option based on the Black Scholes Model: how much the option value changes as time passes, its time decay.
 
-The theta is the rate of change of an option's value as time passes, its time decay. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual theta can differ from it.
+The theta is the rate of change of an option's value as time passes, its time decay. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual theta can differ from it.
 
 The formula for the theta is as follows:
 
@@ -938,7 +938,7 @@ Which returns:
 ## get_epsilon
 Calculate the epsilon of an option based on the Black Scholes Model: how much the option value changes for a 1.00 change in the dividend yield.
 
-The epsilon is the rate of change of an option's value with respect to the dividend yield of the underlying asset, a measure of the dividend risk. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual epsilon can differ from it.
+The epsilon is the rate of change of an option's value with respect to the dividend yield of the underlying asset, a measure of the dividend risk. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual epsilon can differ from it.
 
 The formula for the epsilon is as follows:
 
@@ -1049,7 +1049,7 @@ Which returns:
 ## get_lambda
 Calculate the lambda of an option based on the Black Scholes Model: the percentage change in the option value per percentage change in the price of the underlying asset, the leverage the option gives.
 
-The lambda, or elasticity, is the percentage change in an option's value for a 1% change in the price of the underlying asset, i.e. the leverage the option gives. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual lambda can differ from it.
+The lambda, or elasticity, is the percentage change in an option's value for a 1% change in the price of the underlying asset, i.e. the leverage the option gives. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual lambda can differ from it.
 
 The formula for the lambda is as follows:
 
@@ -1284,7 +1284,7 @@ Which returns:
 ## get_gamma
 Calculate the gamma of an option based on the Black Scholes Model: how much the delta changes for a 1.00 change in the price of the underlying asset.
 
-The gamma is the rate of change of the delta with respect to the price of the underlying asset, the second derivative of the option value with respect to that price. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual gamma can differ from it.
+The gamma is the rate of change of the delta with respect to the price of the underlying asset, the second derivative of the option value with respect to that price. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual gamma can differ from it.
 
 The formula for the gamma is as follows:
 
@@ -1388,7 +1388,7 @@ Which returns:
 ## get_dual_gamma
 Calculate the dual gamma of an option based on the Black Scholes Model: how much the dual delta changes for a 1.00 change in the strike price.
 
-The dual gamma is the second derivative of an option's value with respect to the strike price, i.e. the rate of change of the dual delta as the strike price changes. It is the strike-space counterpart of gamma and describes the (discounted) risk-neutral probability density of the underlying finishing at the strike. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual dual gamma can differ from it.
+The dual gamma is the second derivative of an option's value with respect to the strike price, i.e. the rate of change of the dual delta as the strike price changes. It is the strike-space counterpart of gamma and describes the (discounted) risk-neutral probability density of the underlying finishing at the strike. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual dual gamma can differ from it.
 
 The formula for the dual gamma is as follows:
 
@@ -1488,7 +1488,7 @@ Which returns:
 ## get_vanna
 Calculate the vanna of an option based on the Black Scholes Model: how much the delta changes for a 1.00 change in the volatility, or equally the vega for a 1.00 change in the price of the underlying asset.
 
-The vanna is the rate of change of the vega with respect to the price of the underlying asset, or equally of the delta with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vanna can differ from it.
+The vanna is the rate of change of the vega with respect to the price of the underlying asset, or equally of the delta with respect to the volatility. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vanna can differ from it.
 
 The formula for the vanna is as follows:
 
@@ -1600,7 +1600,7 @@ Which returns:
 ## get_charm
 Calculate the charm of an option based on the Black Scholes Model: how much the delta changes as time passes, the delta decay.
 
-The charm, or delta decay, is the rate of change of the delta as time passes. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual charm can differ from it.
+The charm, or delta decay, is the rate of change of the delta as time passes. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual charm can differ from it.
 
 The formula for the charm is as follows:
 
@@ -1726,7 +1726,7 @@ Which returns:
 ## get_vomma
 Calculate the vomma of an option based on the Black Scholes Model: how much the vega changes for a 1.00 change in the volatility, the convexity of the option value in the volatility.
 
-The vomma, or volga, is the rate of change of the vega with respect to the volatility of the underlying asset, the convexity of the option value in the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vomma can differ from it.
+The vomma, or volga, is the rate of change of the vega with respect to the volatility of the underlying asset, the convexity of the option value in the volatility. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vomma can differ from it.
 
 The formula for the vomma is as follows:
 
@@ -1839,7 +1839,7 @@ Which returns:
 ## get_vera
 Calculate the vera of an option based on the Black Scholes Model: how much the rho changes for a 1.00 change in the volatility.
 
-The vera, or rhova, is the rate of change of the rho with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vera can differ from it.
+The vera, or rhova, is the rate of change of the rho with respect to the volatility. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual vera can differ from it.
 
 The formula for the vera is as follows:
 
@@ -1954,7 +1954,7 @@ Which returns:
 ## get_veta
 Calculate the veta of an option based on the Black Scholes Model: how much the vega changes as time passes.
 
-The veta is the rate of change of the vega as time passes. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual veta can differ from it.
+The veta is the rate of change of the vega as time passes. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual veta can differ from it.
 
 The formula for the veta is as follows:
 
@@ -2070,7 +2070,7 @@ Which returns:
 ## get_partial_derivative
 Calculate the partial derivative of an option based on the Black Scholes Model: how fast the dual delta changes with the strike price, the second derivative of the option value with respect to the strike price.
 
-The partial derivative is the second derivative of an option's value with respect to the strike price, the rate at which the dual delta changes with the strike. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual partial derivative can differ from it.
+The partial derivative is the second derivative of an option's value with respect to the strike price, the rate at which the dual delta changes with the strike. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual partial derivative can differ from it.
 
 The formula for the partial derivative is as follows:
 
@@ -2393,7 +2393,7 @@ Which returns:
 ## get_zomma
 Calculate the zomma of an option based on the Black Scholes Model: how much the gamma changes for a 1.00 change in the volatility.
 
-The zomma is the rate of change of the gamma with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual zomma can differ from it.
+The zomma is the rate of change of the gamma with respect to the volatility. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual zomma can differ from it.
 
 The formula for the zomma is as follows:
 
@@ -2504,7 +2504,7 @@ Which returns:
 ## get_color
 Calculate the color of an option based on the Black Scholes Model: how much the gamma changes as time passes.
 
-The color, or gamma decay, is the rate of change of the gamma as time passes. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual color can differ from it.
+The color, or gamma decay, is the rate of change of the gamma as time passes. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual color can differ from it.
 
 The formula for the color is as follows:
 
@@ -2616,7 +2616,7 @@ Which returns:
 ## get_ultima
 Calculate the ultima of an option based on the Black Scholes Model: how much the vomma changes for a 1.00 change in the volatility.
 
-The ultima is the rate of change of the vomma with respect to the volatility. Like the other Greeks it is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual ultima can differ from it.
+The ultima is the rate of change of the vomma with respect to the volatility. It is a theoretical value of the Black-Scholes model for European-style options, which assumes among others a constant volatility and risk free rate; the actual ultima can differ from it.
 
 The formula for the ultima is as follows:
 
@@ -5190,7 +5190,7 @@ Listed options on single stocks are American: they can be exercised at any time 
 
 Early exercise pays once the stock price crosses the early exercise boundary, a critical stock price that changes with the time to expiration, and as that boundary has no closed form, neither has the American option. Its price is the European price plus an early exercise premium, which is either approximated in closed form, found from the boundary solved numerically, or found by solving the Black-Scholes equation on a grid.
 
-The QD+ Approximation (Li, 2010) values the American put as its European value plus the early exercise premium, which Kim (1990) wrote as an integral over the early exercise boundary, and approximates that boundary at every time to expiration with the smooth-pasting condition of the Ju-Zhong form of the premium. Andersen, Lake and Offengenden (2016) combined the two into a fast pricing method: the boundary is solved at the points of the integral, so it is never interpolated.
+The QD+ Approximation (Li, 2010) values the American put as its European value plus the early exercise premium, which Kim (1990) wrote as an integral over the early exercise boundary, and approximates that boundary at every time to expiration with the smooth-pasting condition of the Ju-Zhong form of the premium. Andersen, Lake and Offengenden (2016) combined Kim's integral with Li's approximation of the boundary into a fast pricing method: the boundary is solved at the points of the integral, so it is never interpolated.
 
 The formula for the QD+ Approximation starts from the exponent lambda of the quadratic approximation at a time to expiration tau, with r the continuously compounded risk free rate, q the continuously compounded dividend yield and sigma the annualized volatility:
 
@@ -6639,7 +6639,7 @@ $$
 
 For a continuous average the sums become integrals over the time to expiration. It lies within 0.05 of a simulation with 200,000 paths on a stock price of 100 at volatilities up to 60% and maturities up to two years, and within 0.002 at 15% volatility.
 
-The Monte Carlo Simulation simulates paths of the stock price, averages each path arithmetically and discounts the mean payoff. It corrects the simulation error with the Geometric Average Option as control variate (Kemna and Vorst, 1990): its simulated and exact prices differ by an error that is closely correlated with that of the arithmetic option.
+The Monte Carlo Simulation prices the arithmetic Asian option by simulating paths of the stock price, averaging each path arithmetically and discounting the mean payoff. It corrects the simulation error with the Geometric Average Option as control variate (Kemna and Vorst, 1990): its simulated and exact prices differ by an error that is closely correlated with that of the arithmetic option.
 
 The formula for the Monte Carlo Simulation moves the stock price S from one fixing to the next over steps of length Delta t, with $$b = r - q$$ the cost of carry with r the continuously compounded risk free rate and q the continuously compounded dividend yield, sigma the annualized volatility and Z a standard normal draw:
 
@@ -7601,7 +7601,7 @@ $$
 \text{Black Scholes Price}(\text{Implied Volatility}) - \text{Actual Option Price} = 0
 $$
 
-Solved for the Implied Volatility, the sigma at which the theoretical price equals the actual price, the middle of the option's bid and ask. Since that price rises strictly with sigma, there is one such volatility for every price within the no-arbitrage bounds; prices outside them have none.
+The equation is solved for the Implied Volatility, the sigma at which the theoretical price equals the actual price, the middle of the option's bid and ask. Since that price rises strictly with sigma, there is one such volatility for every price within the no-arbitrage bounds; prices outside them have none.
 
 Listed options on single stocks are American and can be exercised before expiration, which the Black Scholes price leaves out. For American options the implied volatility is the sigma at which the American price of the QD+ method (Li, 2010; Andersen, Lake and Offengenden, 2016) equals the mid price. The European volatility attributes the value of exercising early to a higher volatility, so in-the-money puts and calls on stocks with a high dividend yield show a lower American implied volatility; for out-of-the-money options the two hardly differ. Index options such as those on the S&P 500 (^SPX) are European.
 

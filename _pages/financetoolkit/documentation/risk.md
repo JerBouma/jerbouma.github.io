@@ -1374,11 +1374,11 @@ Which returns:
 ---
 
 ## get_skewness
-Calculate the Skewness: how asymmetric the returns of an investment portfolio or asset are, negative when the large deviations from the mean are losses.
+Calculate the skewness: how asymmetric the returns of an investment portfolio or asset are, negative when the large deviations from the mean are losses.
 
 Skewness measures the asymmetry of the distribution of returns: whether the returns are skewed towards the positive or the negative side of the mean. A negative skewness means that the large deviations from the mean are losses, a positive one that they are gains. It shows the part of the risk that the volatility leaves out, the shape of the tails and the potential outliers, which helps in judging the risk and return characteristics of an investment.
 
-The formula for the Skewness is as follows:
+The formula for the skewness is as follows:
 
 $$
 \text{Skewness} = \frac{n}{(n - 1) \cdot (n - 2)} \cdot \sum_{t=1}^{n} \left(\frac{\text{Return}_{t} - \text{Mean}}{\text{Std}}\right)^{3}
@@ -1396,17 +1396,17 @@ Where n is the number of returns, Mean their average and Std the sample standard
 
 - <u>period (str, optional):</u> The data frequency for returns. Options are: "daily", "weekly", "monthly",
 "quarterly", "yearly". Defaults to "daily".
-- <u>within_period (bool, optional):</u> Whether to calculate the Skewness within the specified period or for the
-entire period. Thus whether to look at the Skewness within a specific year (if period = 'yearly') or look
+- <u>within_period (bool, optional):</u> Whether to calculate the skewness within the specified period or for the
+entire period. Thus whether to look at the skewness within a specific year (if period = 'yearly') or look
 at the entirety of all years. Defaults to False.
 Note that this requires intraday data when period = 'daily', since a
 single day only nests observations when intraday data was fetched.
-- <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set, Skewness is
+- <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set, skewness is
 calculated over a rolling window of this many periods across the full return history instead of
 per `period`. At least 3. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
-- <u>growth (bool, optional):</u> Whether to calculate the growth of the Skewness values over time.
+- <u>growth (bool, optional):</u> Whether to calculate the growth of the skewness values over time.
 Defaults to False.
 - <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1428,7 +1428,7 @@ pd.Series: Skewness values with time as the index.
 
 **Notes:**
 
-- Returns that do not vary (a constant price, such as a suspended stock) have no Skewness and give NaN.
+- Returns that do not vary (a constant price, such as a suspended stock) have no skewness and give NaN.
 
 **As an example:**
 
@@ -1458,13 +1458,13 @@ Which returns:
 ---
 
 ## get_kurtosis
-Calculate the Kurtosis: how heavy the tails of the returns of an investment portfolio or asset are, how likely extreme returns are compared with a normal distribution.
+Calculate the kurtosis: how heavy the tails of the returns of an investment portfolio or asset are, how likely extreme returns are compared with a normal distribution.
 
 Kurtosis measures the tailedness of the distribution of returns: whether the returns have fatter or thinner tails than a normal distribution. A high kurtosis reveals extreme outliers or heavy tails in the returns, the potential for rare but significant events that the volatility alone does not show.
 
 Pearson's kurtosis is 3 for a normal distribution. Fisher's definition subtracts the 3 and gives the excess kurtosis, which is 0 for a normal distribution.
 
-The formula for the Kurtosis is as follows:
+The formula for the kurtosis is as follows:
 
 $$
 \text{Kurtosis} = \text{Excess Kurtosis} + 3
@@ -1492,19 +1492,19 @@ Within a single year one exceptional day (an earnings shock, a market-wide gap) 
 
 - <u>period (str, optional):</u> The data frequency for returns. Options are: "daily", "weekly", "monthly",
 "quarterly", "yearly". Defaults to "daily".
-- <u>within_period (bool, optional):</u> Whether to calculate the Kurtosis within the specified period or for the
-entire period. Thus whether to look at the Kurtosis within a specific year (if period = 'yearly') or look
+- <u>within_period (bool, optional):</u> Whether to calculate the kurtosis within the specified period or for the
+entire period. Thus whether to look at the kurtosis within a specific year (if period = 'yearly') or look
 at the entirety of all years. Defaults to False.
 Note that this requires intraday data when period = 'daily', since a
 single day only nests observations when intraday data was fetched.
 - <u>fisher (bool, optional):</u> Whether to use Fisher's definition of kurtosis (kurtosis = 0.0
 for a normal distribution). Defaults to False.
-- <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set, Kurtosis is
+- <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set, kurtosis is
 calculated over a rolling window of this many periods across the full return history instead of
 per `period`. At least 4. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
-- <u>growth (bool, optional):</u> Whether to calculate the growth of the Kurtosis values over time.
+- <u>growth (bool, optional):</u> Whether to calculate the growth of the kurtosis values over time.
 Defaults to False.
 - <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -1526,7 +1526,7 @@ pd.Series: Kurtosis values with time as the index.
 
 **Notes:**
 
-- Returns that do not vary (a constant price, such as a suspended stock) have no Kurtosis and give NaN.
+- Returns that do not vary (a constant price, such as a suspended stock) have no kurtosis and give NaN.
 - By default the result is Pearson's kurtosis; Fisher's definition returns the Excess Kurtosis.
 
 **As an example:**
@@ -1559,11 +1559,11 @@ Which returns:
 ## get_hill_estimator
 Calculate the Hill Estimator of the tail index of returns: how heavy the tail of each asset's return distribution is, smaller for a heavier tail.
 
-The tail index measures how fast the probability of an extreme return falls as the return gets more extreme. Financial returns have fat tails: crashes and spikes occur far more often than the normal distribution allows, and the sample skewness and kurtosis say little about how fat, as a handful of observations dominate them and the population values need not even exist. Extreme value theory describes the tail with a power law instead, in which the probability of a loss larger than x falls as x to the power minus alpha, the tail index. Its reciprocal $$\xi = 1 / \alpha$$ is the shape of the tail, the extreme value index: a positive shape is a heavy, power-law tail (as in the Student-t distribution), a shape of 0 a thin tail that falls exponentially (as in the normal distribution) and a negative shape a tail with an end point. The estimators use only the k largest losses, the order statistics of the tail, so they describe the tail without assuming a distribution for the rest of the returns.
+The Hill, Pickands and Moment Estimators measure how heavy the tail of a return distribution is through the tail index: how fast the probability of an extreme return falls as the return gets more extreme. Financial returns have fat tails: crashes and spikes occur far more often than the normal distribution allows, and the sample skewness and kurtosis say little about how fat, as a handful of observations dominate them and the population values need not even exist. Extreme value theory describes the tail with a power law instead, in which the probability of a loss larger than x falls as x to the power minus alpha, the tail index. Its reciprocal $$\xi = 1 / \alpha$$ is the shape of the tail, the extreme value index: a positive shape is a heavy, power-law tail (as in the Student-t distribution), a shape of 0 a thin tail that falls exponentially (as in the normal distribution) and a negative shape a tail with an end point. The estimators use only the k largest losses, the order statistics of the tail, so they describe the tail without assuming a distribution for the rest of the returns.
 
 The smaller the tail index, the heavier the tail: every moment of an order at or above the tail index is infinite, so with a tail index below 4 the kurtosis does not exist and below 2 not even the variance. For daily stock returns the tail index typically lies between about 2 and 5 (Cont, 2001), while the normal distribution has an infinite tail index. Every estimate depends on k: a small k is noisy and a large k pulls in returns from the centre of the distribution, so the estimate is plotted against a range of k (a Hill plot) and read where it is stable.
 
-The Hill Estimator, introduced by Bruce Hill in 1975, is the maximum likelihood estimator of the shape of a power-law tail: the average log distance of the k largest losses from the threshold where the tail starts. It is, for a heavy tail, the most precise of the three estimators, but it assumes a positive shape and changes when all returns are shifted by a constant.
+The Hill Estimator, introduced by Bruce Hill in 1975, is the maximum likelihood estimator of the shape of a power-law tail: the average log distance of the k largest losses from the threshold where the tail starts. For a heavy tail it is more precise than the Pickands and Moment Estimators, but it assumes a positive shape and changes when all returns are shifted by a constant.
 
 The formula for the Hill Estimator starts from the shape of the tail, the average log ratio of the k largest losses $$X_{1} \geq X_{2} \geq \ldots \geq X_{k}$$ to the threshold $$X_{k + 1}$$, the next largest loss:
 
@@ -1791,11 +1791,11 @@ Which returns:
 ---
 
 ## get_variance
-Calculate the Variance: how widely the daily returns of an investment portfolio or asset spread around their mean in each period.
+Calculate the variance: how widely the daily returns of an investment portfolio or asset spread around their mean in each period.
 
-Variance measures the spread or dispersion of returns around their mean. A higher Variance indicates more variability in the returns, while a lower Variance suggests that the returns are closer to the mean. It is the risk measure of Markowitz's portfolio theory.
+Variance measures the spread or dispersion of returns around their mean. A higher variance indicates more variability in the returns, while a lower variance suggests that the returns are closer to the mean. It is the risk measure of Markowitz's portfolio theory.
 
-The formula for the Variance is as follows:
+The formula for the variance is as follows:
 
 $$
 \text{Variance} = \operatorname{var}\left(\text{Daily Return}\right) \cdot \text{Trading Days per Period}
@@ -1816,11 +1816,11 @@ Where var is the sample variance (with n - 1 in the denominator) of the daily re
 "yearly".
 - <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set,
 Variance is calculated over a rolling window of this many periods (e.g. period='monthly'
-and rolling=6 gives the rolling 6-month Variance) instead of one value per `period`.
+and rolling=6 gives the rolling 6-month variance) instead of one value per `period`.
 At least 2. Defaults to None.
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
-- <u>growth (bool, optional):</u> Whether to calculate the growth of the Variance values over time. Defaults to False.
+- <u>growth (bool, optional):</u> Whether to calculate the growth of the variance values over time. Defaults to False.
 - <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
 combined with growth=True, standardizes the growth values instead of the raw
@@ -1841,7 +1841,7 @@ pd.Series: Variance values with time as the index.
 
 **Notes:**
 
-- The method retrieves the daily historical return data and calculates the Variance for
+- The method retrieves the daily historical return data and calculates the variance for
 the specified `period` for each asset in the Toolkit instance.
 - The trading days per period are 252 / 52 (weekly), 252 / 12 (monthly), 252 / 4 (quarterly) or 252 (yearly). A
 ticker with returns on weekends, such as a cryptocurrency, has a return on every calendar day and uses 365 days
@@ -1879,7 +1879,7 @@ Which returns:
 ## get_mean_absolute_deviation
 Calculate the Mean Absolute Deviation (MAD): how far the daily returns of an investment portfolio or asset lie from their mean on average in each period.
 
-The Mean Absolute Deviation (MAD) is the average absolute distance of the returns from their mean. Unlike the Variance and Volatility, it does not square the deviations, which makes it less sensitive to outliers. Konno and Yamazaki (1991) use it in place of the variance in their portfolio optimization model.
+The Mean Absolute Deviation (MAD) is the average absolute distance of the returns from their mean. Unlike the variance and volatility, it does not square the deviations, which makes it less sensitive to outliers. Konno and Yamazaki (1991) use it in place of the variance in their portfolio optimization model.
 
 The formula for the Mean Absolute Deviation is as follows:
 
@@ -2118,7 +2118,7 @@ Which returns:
 ## get_hurst_exponent
 Calculate the Hurst Exponent of each asset: its long-term memory, which shows whether the price is mean-reverting, trending, or a random walk.
 
-The Hurst Exponent (H) measures the long-term memory of a series: whether a move tends to be followed by a move in the same direction or by a reversal. Hurst (1951) found it in the yearly floods of the Nile, whose wet and dry years cluster more than independent years would, and Peters (1994) applied it to prices. Each method measures how fast some spread of the price path grows with the horizon: for a random walk it grows with the square root of the horizon, which gives $$H = 0.5$$. The Hurst Exponent is interpreted as follows:
+The Hurst Exponent (H) measures the long-term memory of a series: whether a move tends to be followed by a move in the same direction or by a reversal. Hurst (1951) found it in the yearly floods of the Nile, whose wet and dry years cluster more than independent years would, and Peters (1994) applied it to prices. The Hurst Exponent is interpreted as follows:
 
 - $$H < 0.5$$: the series is mean-reverting (anti-persistent).
 - $$H = 0.5$$: the series is a random walk (no memory).
@@ -2126,7 +2126,7 @@ The Hurst Exponent (H) measures the long-term memory of a series: whether a move
 
 From daily data over short horizons it describes short-term behaviour only. Lo (1991) found little evidence of long memory in stock returns once short-term dependence is allowed for, and a value slightly away from 0.5 over a few years can be estimation noise rather than evidence of a tradable pattern, so the exponent is mostly of use to compare assets with each other or a rolling estimate over time.
 
-The Generalized Hurst Exponent of Di Matteo, Aste and Dacorogna (2005) measures how the q-th moment of the price changes grows with the horizon over which they are measured. With $$q = 2$$ it is the scaling of the standard deviation of the changes, the classic Hurst exponent; other orders show whether small and large moves scale alike. It uses every overlapping change, so it needs less data than the window-based methods.
+The Generalized Hurst Exponent of Di Matteo, Aste and Dacorogna (2005) measures how the q-th moment of the price changes grows with the horizon over which they are measured. With $$q = 2$$ it is the scaling of the standard deviation of the changes, the classic Hurst exponent; other orders show whether small and large moves scale alike. It uses every overlapping change, so it needs less data than a method that splits the returns into windows.
 
 The formula for the Generalized Hurst Exponent starts from the change $$d_{t}$$ of the log prices $$X = \ln (P)$$ over tau periods, taken at every period t:
 
@@ -2146,9 +2146,9 @@ $$
 \ln\left(K_{q}(\tau)\right) = c + q \cdot H(q) \cdot \ln\left(\tau\right)
 $$
 
-H(2) above 0.5 is a trending and below 0.5 a mean-reverting price. For fat-tailed returns H(1) above H(2) points to multifractality: small and large moves scale differently (Di Matteo, 2007).
+For a random walk the changes spread with the square root of the horizon, which gives $$H (q) = 0.5$$; H(2) above 0.5 is a trending and below 0.5 a mean-reverting price. For fat-tailed returns H(1) above H(2) points to multifractality: small and large moves scale differently (Di Matteo, 2007).
 
-The Rescaled Range Analysis (R/S analysis) is the original method of Hurst (1951), studied further by Mandelbrot and Wallis (1969) and applied to prices by Peters (1994). It measures how far the cumulative sum of the returns wanders from its trend within a window, in units of the standard deviation of the window, and how that range grows with the length of the window.
+The Rescaled Range Analysis (R/S analysis) is the original method of Hurst (1951), studied further by Mandelbrot and Wallis (1969) and applied to prices by Peters (1994). It measures how far the cumulative sum of the returns wanders from its trend within a window, in units of the standard deviation of the window, and how that range grows with the length of the window: for returns without memory it grows with the square root of the window length, which gives $$H = 0.5$$.
 
 The formula for the Rescaled Range Analysis starts from the profile of a window of n log returns x: the cumulative sum of their deviations from the window mean, for $$k = 1$$, ..., n:
 
@@ -2653,7 +2653,7 @@ Calculate the Lower (or Upper) Partial Moment: how often and how far the returns
 
 A partial moment measures only one side of the return distribution: the lower partial moment averages the shortfalls below a minimum acceptable return (MAR) raised to a power, the order, and the upper partial moment does the same for the returns above it. The order sets what is measured: order 0 is how often the returns fall below the MAR (the downside frequency), order 1 how far they fall below it on average (the downside potential, the expected shortfall below the target), order 2 the downside variance behind the Sortino Ratio and higher orders the weight of the extreme losses.
 
-Fishburn (1977) puts a lower partial moment in place of the variance for investors who care about losses rather than about deviations in either direction, and the ratio of an upper to a lower partial moment is the Omega Ratio (order 1) and the Upside Potential Ratio's building block.
+Fishburn (1977) puts a lower partial moment in place of the variance for investors who care about losses rather than about deviations in either direction, and the ratio of an upper to a lower partial moment of order 1 is the Omega Ratio. Partial moments are also the building blocks of the Upside Potential Ratio.
 
 The formula for the Lower and Upper Partial Moments is as follows:
 
@@ -2768,7 +2768,7 @@ Which returns:
 ## get_central_moment
 Calculate a Central Moment: the average deviation of the returns of an investment portfolio or asset from their mean raised to a power, the spread, asymmetry or tails in the returns' own units.
 
-A central moment is the average deviation from the mean return raised to a power, the order. The second central moment is the (population) variance, the third measures the asymmetry of the return distribution in squared-and-cubed return units (negative when the large deviations are losses) and the fourth the weight of the tails. Unlike the Skewness and Kurtosis, which divide by a power of the standard deviation, they keep the scale of the returns, so a volatile asset has larger moments, and they are the building blocks of the moment-based risk measures of portfolio optimization, such as the square-root kurtosis.
+A central moment is the average deviation from the mean return raised to a power, the order. The second central moment is the (population) variance, the third measures the asymmetry of the return distribution in squared-and-cubed return units (negative when the large deviations are losses) and the fourth the weight of the tails. Unlike the skewness and kurtosis, which divide by a power of the standard deviation, they keep the scale of the returns, so a volatile asset has larger moments, and they are the building blocks of the moment-based risk measures of portfolio optimization, such as the square-root kurtosis.
 
 The formula for the Central Moment is as follows:
 
@@ -2826,7 +2826,7 @@ pd.Series &#124; pd.DataFrame: Central Moment values, per ticker, or per period 
 **Notes:**
 
 - Order 3 and 4 agree with skfolio's third_central_moment and fourth_central_moment and
-PerformanceAnalytics' centeredmoment. Riskfolio-Lib's Kurtosis is the square root of order 4 and
+PerformanceAnalytics' centeredmoment. Riskfolio-Lib's kurtosis is the square root of order 4 and
 its EvenMoment of p the (order 2p) moment to the power 1 / p.
 - The moments of daily returns are small numbers (order 4 of a stock is about 1e-7), so use the
 rounding parameter to show them.
@@ -3507,7 +3507,7 @@ $$
 \text{Skewness-Kurtosis Ratio} = \frac{\text{Skewness}}{\text{Kurtosis}}
 $$
 
-Where the Skewness and the Kurtosis are the bias-adjusted sample estimates, with Pearson's kurtosis (3 for a normal distribution).
+Where the skewness and the kurtosis are the bias-adjusted sample estimates, with Pearson's kurtosis (3 for a normal distribution).
 
 **Also known as:** skewness to kurtosis ratio.
 
@@ -4660,10 +4660,6 @@ $$
 $$
 
 $$
-\text{Active Drawdown} = \text{Drawdown}_{T}
-$$
-
-$$
 \text{Active Duration} = T - t_{\text{Peak}}
 $$
 
@@ -4681,7 +4677,7 @@ $$
 
 Where $$\text{Drawdown}_{t}$$ is the drawdown series, with $$\text{Wealth}_{t}$$ the value of 1 invested at the start and $$\text{Peak}_{t}$$ its running high, $$\text{Depth}_{j}$$ the depth (the lowest Drawdown) of the j-th of the d drawdowns, with $$t_{\text{Peak} , j}$$, $$t_{\text{Trough} , j}$$ and $$t_{\text{Recovery} , j}$$ its periods, and n the number of returns. The sums over $$j = 1$$, ..., R run over the R drawdowns that recovered before the end of the window, $$N_{\text{Below}}$$ is the number of periods with $$\text{Drawdown}_{t} < 0$$, T the last period and, for the Active measures, $$t_{\text{Peak}}$$ the last period at the high and $$t_{\text{Trough}}$$ the period of the lowest Drawdown since.
 
-The Active Recovery is the share of the decline from the peak to the trough that has been made good (0 at the trough, 1 back at the peak).
+The Active Drawdown is the drawdown of the last period, Drawdown_T. The Active Recovery is the share of the decline from the peak to the trough that has been made good (0 at the trough, 1 back at the peak).
 
 **Also known as:** drawdown summary, average drawdown, drawdown deviation, average drawdown length, average recovery time, average drawdown days, time under water, current drawdown, open drawdown, recovery duration ratio.
 
@@ -5324,7 +5320,7 @@ $$
 \text{Amivest Liquidity} = \frac{\sum_{t=1}^{n} \text{DV}_{t}}{\sum_{t=1}^{n} \left\lvert R_{t}\right\rvert}
 $$
 
-A high Amivest Liquidity Ratio is a liquid asset, the opposite direction of the other measures. It is undefined for a period without a price move.
+A high Amivest Liquidity Ratio marks a liquid asset, unlike an illiquidity measure such as the Amihud ratio, where a high value marks an illiquid one. It is undefined for a period without a price move.
 
 The Return-to-Turnover Ratio of Florackis, Gregoriou and Kostakis (2011) is the Amihud illiquidity ratio with the turnover of the day in place of its dollar volume. The dollar volume is larger for a larger company by construction, so the Amihud ratio partly measures size; the turnover, the share of the company that trades, does not.
 
@@ -6159,7 +6155,7 @@ $$
 \text{Excess Return}_{t} = \alpha + \beta_{1} \cdot \text{MKT}_{t} + \beta_{2} \cdot \text{ME}_{t} + \beta_{3} \cdot \text{IA}_{t} + \beta_{4} \cdot \text{ROE}_{t} + \epsilon_{t}
 $$
 
-Where Mkt RF is the market factor Mkt-RF, SMB and HML the size and value factors, MKT, ME, IA and ROE the market, size, investment and return on equity factors of the q-factor model and $$\epsilon_{t}$$ the residual of day t. The regression runs on the daily returns within the period, n is the number of days and std the sample standard deviation (with n - 1 in the denominator) of the residuals: the bias-adjusted sample skewness (G1) of the Skewness.
+Where Mkt RF is the market factor Mkt-RF, SMB and HML the size and value factors, MKT, ME, IA and ROE the market, size, investment and return on equity factors of the q-factor model and $$\epsilon_{t}$$ the residual of day t. The regression runs on the daily returns within the period, n is the number of days and std the sample standard deviation (with n - 1 in the denominator) of the residuals. The formula is the bias-adjusted sample skewness (G1), which the skewness of the Risk module also uses.
 
 **Also known as:** ISKEW, idiosyncratic skewness, residual skewness, IdioSkew.
 
@@ -6670,7 +6666,7 @@ $$
 \text{GARCH VaR} = \text{Mu} + \text{Volatility}_{t+1} \cdot \text{InverseF}(\alpha)
 $$
 
-Where Mu is the constant mean and $$\text{Volatility}_{t + 1}$$ the one-step volatility forecast of a GARCH-family model fitted by maximum likelihood, InverseF the quantile function of its standardized innovations (normal, Student-t or skewed) and alpha the tail probability (0.05 for the 95% confidence level). Volatility clusters: a turbulent day tends to follow a turbulent day. The GARCH VaR builds that in, so it responds to the latest volatility where the other methods weigh every return of the period equally: it rises quickly in a turbulent market and falls back as the market calms. That makes it the VaR of tomorrow given today, rather than the VaR of an average day of the period.
+Where Mu is the constant mean and $$\text{Volatility}_{t + 1}$$ the one-step volatility forecast of a GARCH-family model fitted by maximum likelihood, InverseF the quantile function of its standardized innovations (normal, Student-t or skewed) and alpha the tail probability (0.05 for the 95% confidence level). Volatility clusters: a turbulent day tends to follow a turbulent day. The GARCH VaR builds that in, so it responds to the latest volatility where a VaR estimated from the returns of the period weighs every return equally: it rises quickly in a turbulent market and falls back as the market calms. That makes it the VaR of tomorrow given today, rather than the VaR of an average day of the period.
 
 The Filtered Historical VaR, from filtered historical simulation (FHS), combines the GARCH VaR with the Historical VaR: it takes the empirical quantile of the standardized residuals of the GARCH fit instead of a distribution's quantile.
 
@@ -6851,7 +6847,7 @@ The CVaR exists because the VaR has two flaws. Artzner, Delbaen, Eber and Heath 
 
 The CVaR is a return (negative for a loss). It rests on the few returns in the tail (a year of daily returns at the 95% confidence level leaves about 12 days), so a single extreme day can move it a lot; a longer window or a fitted distribution gives a steadier figure. Assets compare only over the same period and confidence level. The methods differ in how they estimate the tail, from the plain history to fitted distributions and volatility models.
 
-Several tail probabilities $$\alpha_{1}$$ to $$\alpha_{K}$$ can be combined into the Weighted Conditional Value at Risk (Weighted CVaR), the weighted sum of the CVaR at each of them.
+The Weighted Conditional Value at Risk (Weighted CVaR) combines several tail probabilities $$\alpha_{1}$$ to $$\alpha_{K}$$: it is the weighted sum of the CVaR at each of them.
 
 The formula for the Weighted Conditional Value at Risk is as follows:
 
@@ -7029,7 +7025,7 @@ $$
 \text{GARCH CVaR} = \text{Mu} + \text{Volatility}_{t+1} \cdot \text{ES}_{z}
 $$
 
-Volatility clusters: a turbulent day tends to follow a turbulent day. The GARCH CVaR builds that in, so it responds to the latest volatility where the other methods weigh every return of the period equally: it rises quickly in a turbulent market and falls back as the market calms. That makes it the CVaR of tomorrow given today, rather than the CVaR of an average day of the period.
+Volatility clusters: a turbulent day tends to follow a turbulent day. The GARCH CVaR builds that in, so it responds to the latest volatility where a CVaR estimated from the returns of the period weighs every return equally: it rises quickly in a turbulent market and falls back as the market calms. That makes it the CVaR of tomorrow given today, rather than the CVaR of an average day of the period.
 
 The Filtered Historical CVaR, from filtered historical simulation (FHS), combines the GARCH CVaR with the Historical CVaR: it averages the empirical tail of the standardized residuals of the GARCH fit instead of the tail of an assumed distribution.
 
@@ -8354,7 +8350,7 @@ $$
 
 Where $$\sigma_{t}$$ is the conditional volatility of period t, e(t-1) the shock of the period before, Omega a positive constant, Alpha the reaction to the last shock, Beta the weight of the last volatility and Delta the positive power. A power below 2 weighs large shocks less than the GARCH does, a power above 2 more. Like the GARCH it treats falls and rises alike.
 
-The Absolute Value GARCH (AVGARCH) is the absolute value model of the family GARCH of Hentschel (1995): the volatility reacts to the size of the last standardized shock, which can be shifted as well as rotated, so the smallest reaction need not come from a shock of zero.
+The Absolute Value GARCH (AVGARCH) is the absolute value model within the family of GARCH models of Hentschel (1995): the volatility reacts to the size of the last standardized shock, which can be shifted as well as rotated, so the smallest reaction need not come from a shock of zero.
 
 The formula for the Absolute Value GARCH first measures the shock $$e_{t}$$ in units of the conditional volatility $$\sigma_{t}$$, the standardized shock $$z_{t}$$:
 
@@ -9308,19 +9304,11 @@ Which returns:
 ## get_volatility
 Calculate the Volatility: how much the returns of an investment portfolio or asset fluctuate in each period, from the daily prices.
 
-Volatility measures the amount of dispersion or variability in returns: it is the square root of the Variance. A higher Volatility indicates greater variability, while a lower Volatility suggests that returns are closer to the mean.
+Volatility measures the amount of dispersion or variability in returns: it is the square root of the variance. A higher volatility indicates greater variability, while a lower volatility suggests that returns are closer to the mean. The close-to-close volatility uses only the daily closes. The range-based estimators (Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang and Garman-Klass Yang-Zhang) use more of the day's price action and are therefore more statistically efficient (they need fewer observations to reach the same precision), at the cost of additional assumptions about how prices move. The compounded volatility scales the daily returns as they compound rather than with the square root of time.
 
-The close-to-close Volatility is the standard deviation of the daily returns. The range-based estimators use more of the day's price action than just the close and are therefore more statistically efficient (they need fewer observations to reach the same precision), at the cost of additional assumptions about how prices move:
+The Close-to-Close Volatility is the standard deviation of the daily returns, scaled to the period.
 
-- Parkinson: uses the daily trading range (High vs Low) rather than the close-to-close return, assuming prices follow a continuous geometric Brownian motion with no drift and no overnight jumps.
-- Garman-Klass: extends Parkinson by also incorporating the Open and Close, which allows it to account for the opening jump and makes it more efficient still (assuming, as Parkinson does, no drift and no overnight jumps beyond the modeled open).
-- Rogers-Satchell: drift-independent, meaning it remains unbiased even when the underlying asset has a non-zero expected return over the period, at the cost of still assuming no overnight jumps.
-- Yang-Zhang: a weighted combination of the overnight (close-to-open) Variance, the open-to-close Variance and the Rogers-Satchell Variance. It is both drift-independent and accounts for overnight jumps, which makes it the most statistically efficient of these range-based estimators.
-- Garman-Klass Yang-Zhang: Garman-Klass with the squared overnight (close-to-open) return of Yang and Zhang added, so it accounts for overnight jumps while keeping the Garman-Klass term for the session (still assuming no drift).
-
-The compounded Volatility keeps the close-to-close returns but scales them differently: rather than the square root of time, it gives the standard deviation of the period's return when the daily returns compound, the exact value for independent daily returns with the measured mean and variance. It exceeds the close-to-close Volatility when the returns are large (a cryptocurrency's yearly Volatility) and barely differs for small ones.
-
-The formula for the close-to-close Volatility is as follows:
+The formula for the Close-to-Close Volatility is as follows:
 
 $$
 \text{Volatility} = \operatorname{std}\left(\text{Daily Return}\right) \cdot \sqrt{\text{Trading Days per Period}}
@@ -9328,19 +9316,51 @@ $$
 
 Where std is the sample standard deviation (with n - 1 in the denominator) of the daily returns within the period, scaled to the period by the trading days per period.
 
-The formula for the range-based and the compounded Volatility is as follows:
+The Parkinson Volatility of Parkinson (1980) uses the daily trading range (High against Low) rather than the close-to-close return, assuming prices follow a continuous geometric Brownian motion with no drift and no overnight jumps.
+
+The formula for the Parkinson Volatility is as follows:
 
 $$
 \text{Parkinson Variance} = \frac{\operatorname{mean}\left(\ln\left(\frac{H}{L}\right)^{2}\right)}{4 \cdot \ln\left(2\right)}
 $$
 
 $$
+\text{Parkinson Volatility} = \sqrt{\text{Parkinson Variance} \cdot \text{Trading Days per Period}}
+$$
+
+Where H and L are the daily High and Low and mean the average over the days in the period.
+
+The Garman-Klass Volatility of Garman and Klass (1980) extends the Parkinson volatility with the Open and Close, which accounts for the move from the open to the close and makes it more efficient still, under the same assumptions of no drift and no overnight jumps.
+
+The formula for the Garman-Klass Volatility is as follows:
+
+$$
 \text{Garman Klass Variance} = \operatorname{mean}\left(0.5 \cdot \ln\left(\frac{H}{L}\right)^{2} - \left(2 \cdot \ln\left(2\right) - 1\right) \cdot \ln\left(\frac{C}{O}\right)^{2}\right)
 $$
 
 $$
+\text{Garman-Klass Volatility} = \sqrt{\text{Garman Klass Variance} \cdot \text{Trading Days per Period}}
+$$
+
+Where H, L, O and C are the daily High, Low, Open and Close and mean the average over the days in the period.
+
+The Rogers-Satchell Volatility of Rogers and Satchell (1991) is drift-independent: it remains unbiased when the asset has a non-zero expected return over the period, at the cost of still assuming no overnight jumps.
+
+The formula for the Rogers-Satchell Volatility is as follows:
+
+$$
 \text{Rogers Satchell Variance} = \operatorname{mean}\left(\ln\left(\frac{H}{C}\right) \cdot \ln\left(\frac{H}{O}\right) + \ln\left(\frac{L}{C}\right) \cdot \ln\left(\frac{L}{O}\right)\right)
 $$
+
+$$
+\text{Rogers-Satchell Volatility} = \sqrt{\text{Rogers Satchell Variance} \cdot \text{Trading Days per Period}}
+$$
+
+Where H, L, O and C are the daily High, Low, Open and Close and mean the average over the days in the period.
+
+The Yang-Zhang Volatility of Yang and Zhang (2000) is a weighted combination of the overnight (close-to-open) variance, the open-to-close variance and the Rogers-Satchell variance. It is both drift-independent and accounts for overnight jumps, which makes it the most statistically efficient of these range-based estimators.
+
+The formula for the Yang-Zhang Volatility is as follows:
 
 $$
 \text{Yang Zhang Variance} = \operatorname{var}\left(\ln\left(\frac{O}{C_{t-1}}\right)\right) + k \cdot \operatorname{var}\left(\ln\left(\frac{C}{O}\right)\right) + (1 - k) \cdot \text{Rogers Satchell Variance}
@@ -9351,8 +9371,28 @@ k = \frac{0.34}{1.34 + \frac{n + 1}{n - 1}}
 $$
 
 $$
+\text{Yang-Zhang Volatility} = \sqrt{\text{Yang Zhang Variance} \cdot \text{Trading Days per Period}}
+$$
+
+Where O and C are the daily Open and Close, C(t-1) the previous Close and var the sample variance (with n - 1 in the denominator) over the n days in the period.
+
+The Garman-Klass Yang-Zhang Volatility is the Garman-Klass volatility with the squared overnight (close-to-open) return of Yang and Zhang (2000) added, so it accounts for overnight jumps while keeping the Garman-Klass term for the session (still assuming no drift).
+
+The formula for the Garman-Klass Yang-Zhang Volatility is as follows:
+
+$$
 \text{Garman Klass Yang Zhang Variance} = \operatorname{mean}\left(\ln\left(\frac{O}{C_{t-1}}\right)^{2} + 0.5 \cdot \ln\left(\frac{H}{L}\right)^{2} - \left(2 \cdot \ln\left(2\right) - 1\right) \cdot \ln\left(\frac{C}{O}\right)^{2}\right)
 $$
+
+$$
+\text{Garman-Klass Yang-Zhang Volatility} = \sqrt{\text{Garman Klass Yang Zhang Variance} \cdot \text{Trading Days per Period}}
+$$
+
+Where H, L, O and C are the daily High, Low, Open and Close, C(t-1) the previous Close and mean the average over the days in the period.
+
+The Compounded Volatility keeps the close-to-close returns but scales them differently: rather than with the square root of time, it gives the standard deviation of the period's return when the daily returns compound, the exact value for independent daily returns with the measured mean and variance. It exceeds the close-to-close volatility when the returns are large (a cryptocurrency's yearly volatility) and barely differs for small ones.
+
+The formula for the Compounded Volatility is as follows:
 
 $$
 \text{Compounded Volatility} = \sqrt{\left(\operatorname{var}\left(r\right) + (1 + g)^{2}\right)^{P} - (1 + g)^{2 \cdot P}}
@@ -9362,18 +9402,18 @@ $$
 g = \prod_{i=1}^{n} (1 + r_{i})^{1/n} - 1
 $$
 
-Where H, L, O and C are the daily High, Low, Open and Close, C(t-1) the previous Close, mean the average and var the sample variance (with n - 1 in the denominator) over the n days in the period. The range-based estimators take the square root of a daily variance and scale it as the close-to-close Volatility does, and the compounded Volatility uses the daily returns r directly, with g their geometric mean and P the trading days per period.
+Where r are the daily returns, var their sample variance (with n - 1 in the denominator), g their geometric mean and P the trading days per period.
 
-**Also known as:** standard deviation of returns. The range-based estimators are also known as Parkinson's range-based or high-low Volatility, Garman-Klass range-based Volatility, Rogers-Satchell drift-independent Volatility, Yang-Zhang drift-independent overnight-aware Volatility and GK-YZ Volatility.
+**Also known as:** standard deviation of returns. The range-based estimators are also known as Parkinson's range-based or high-low volatility, Garman-Klass range-based volatility, Rogers-Satchell drift-independent volatility, Yang-Zhang drift-independent overnight-aware volatility and GK-YZ volatility.
 
 **References:**
 
-- paper | Parkinson, M. (1980). "The Extreme Value Method for Estimating the Variance of the Rate of Return." Journal of Business, 53(1), 61-65.
+- paper | Parkinson, M. (1980). "The Extreme Value Method for Estimating the variance of the Rate of Return." Journal of Business, 53(1), 61-65.
 - paper | Garman, M.B., & Klass, M.J. (1980). "On the Estimation of Security Price Volatilities from Historical Data." Journal of Business, 53(1), 67-78.
-- paper | Rogers, L.C.G., & Satchell, S.E. (1991). "Estimating Variance from High, Low and Closing Prices." Annals of Applied Probability, 1(4), 504-512.
-- paper | Yang, D., & Zhang, Q. (2000). "Drift-Independent Volatility Estimation Based on High, Low, Open, and Close Prices." Journal of Business, 73(3), 477-492.
+- paper | Rogers, L.C.G., & Satchell, S.E. (1991). "Estimating variance from High, Low and Closing Prices." Annals of Applied Probability, 1(4), 504-512.
+- paper | Yang, D., & Zhang, Q. (2000). "Drift-Independent volatility Estimation Based on High, Low, Open, and Close Prices." Journal of Business, 73(3), 477-492.
 - library | Shares similar logic as TTR (R)'s [volatility](https://github.com/joshuaulrich/TTR/blob/v0.24.4/R/volatility.R#L139){:target="_blank"} (Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang, Garman-Klass Yang-Zhang)
-- library | Shares similar logic as backtesting.py's [compute_stats](https://github.com/kernc/backtesting.py/blob/0.6.4/backtesting/_stats.py#L140){:target="_blank"} (compounded, Volatility (Ann.) [%])
+- library | Shares similar logic as backtesting.py's [compute_stats](https://github.com/kernc/backtesting.py/blob/0.6.4/backtesting/_stats.py#L140){:target="_blank"} (compounded, volatility (Ann.) [%])
 
 **Args:**
 
@@ -9382,16 +9422,17 @@ Where H, L, O and C are the daily High, Low, Open and Close, C(t-1) the previous
 "yearly".
 - <u>rolling (int, optional):</u> The rolling window size to use for the calculation. If set,
 Volatility is calculated over a rolling window of this many periods (e.g. period='monthly'
-and rolling=6 gives the rolling 6-month Volatility) instead of one value per `period`: the
+and rolling=6 gives the rolling 6-month volatility) instead of one value per `period`: the
 standard deviation of the period's returns, not annualized (multiply by √12 for monthly
 returns). Only available for method="close_to_close". At least 2. Defaults to None.
-- <u>method (str, optional):</u> The Volatility estimator, as described above. Options are: "close_to_close"
-(close-to-close), "parkinson" (Parkinson), "garman_klass" (Garman-Klass), "rogers_satchell"
-(Rogers-Satchell), "yang_zhang" (Yang-Zhang), "garman_klass_yang_zhang" (Garman-Klass Yang-Zhang),
-"compounded" (compounded). Defaults to "close_to_close".
+- <u>method (str, optional):</u> The volatility estimator, as described above. Options are: "close_to_close"
+(Close-to-Close Volatility), "parkinson" (Parkinson Volatility), "garman_klass" (Garman-Klass
+Volatility), "rogers_satchell" (Rogers-Satchell Volatility), "yang_zhang" (Yang-Zhang Volatility),
+"garman_klass_yang_zhang" (Garman-Klass Yang-Zhang Volatility), "compounded" (Compounded
+Volatility). Defaults to "close_to_close".
 - <u>rounding (int &#124; None, optional):</u> The number of decimals to round the results to. Defaults to None, which uses
 the rounding of the Toolkit (4 unless set otherwise).
-- <u>growth (bool, optional):</u> Whether to calculate the growth of the Volatility values over time.
+- <u>growth (bool, optional):</u> Whether to calculate the growth of the volatility values over time.
 Defaults to False.
 - <u>lag (int &#124; list[int], optional):</u> The lag to use for the growth calculation. Defaults to 1.
 - <u>standardize (bool, optional):</u> Whether to standardize (Z-Score) the result. When
@@ -9413,18 +9454,18 @@ pd.Series: Volatility values with time as the index.
 
 **Notes:**
 
-- The method retrieves the daily historical price data and calculates the Volatility for
+- The method retrieves the daily historical price data and calculates the volatility for
 the specified `period` for each asset in the Toolkit instance. The close-to-close estimator
 only needs the daily returns, Parkinson needs the High and Low, and the remaining
 estimators need the Open, High, Low and Close.
 - A range-based estimator leaves out each day on which a price it uses is 0 or below (a bad bar, as some
 feeds report for illiquid days), since its logarithm is undefined; the period is measured over the
 remaining days. The Yang-Zhang overnight return also needs the previous Close.
-- backtesting.py (Zach Lûster) applies the compounded Volatility to the daily returns of a whole backtest
+- backtesting.py (Zach Lûster) applies the compounded volatility to the daily returns of a whole backtest
 with 252 (or 365) days, and TTR scales the range-based estimators by a fixed number of days per year.
-- The close-to-close Volatility is the default. The trading days per period are 252 / 52 (weekly), 252 / 12
+- The close-to-close volatility is the default. The trading days per period are 252 / 52 (weekly), 252 / 12
 (monthly), 252 / 4 (quarterly) or 252 (yearly). A ticker with returns on weekends, such as a cryptocurrency,
-has a return on every calendar day and uses 365 days a year instead (365 / 52 weekly), so its Volatility is not
+has a return on every calendar day and uses 365 days a year instead (365 / 52 weekly), so its volatility is not
 understated against the stocks.
 - With rolling, the result is the sample standard deviation of the last rolling returns of the chosen period
 itself, without scaling.
@@ -9461,7 +9502,7 @@ Calculate the Corsi (2009) Heterogeneous Autoregressive Realized Volatility (HAR
 
 The Heterogeneous Autoregressive Realized Volatility (HAR-RV) model of Corsi (2009) forecasts the daily Realized Variance of an asset from its daily, weekly and monthly averages. Volatility clustering happens across multiple, overlapping time horizons at once, and HAR-RV captures this cheaply, without the numerical optimization a GARCH-family fit requires, by regressing future daily Realized Variance on trailing daily, weekly and monthly average Realized Variance components.
 
-The daily Realized Variance itself can be constructed in several ways. The simplest is the squared daily return, while the OHLC range-based estimators of the Volatility use the daily term behind each of those estimators instead (before it is aggregated over a period), which is more statistically efficient since it uses the daily trading range rather than only the close-to-close move.
+The daily Realized Variance itself can be constructed in several ways. The simplest is the squared daily return, while the OHLC range-based estimators of the volatility use the daily term behind each of those estimators instead (before it is aggregated over a period), which is more statistically efficient since it uses the daily trading range rather than only the close-to-close move.
 
 The formula for the HAR-RV forecast is as follows:
 
@@ -9565,7 +9606,7 @@ Which returns:
 ## get_realized_variance
 Calculate the Realized Variance of every day from its intraday returns: how much the price moved within the day, split into the upside and downside semivariance and into the continuous part and the jumps.
 
-The realized variance sums the squared intraday returns of a day and converges to its integrated variance plus its squared jumps as the bars get shorter (Andersen, Bollerslev, Diebold and Labys, 2003). It measures each day's volatility on its own, where the close-to-close Volatility needs many days.
+The realized variance sums the squared intraday returns of a day and converges to its integrated variance plus its squared jumps as the bars get shorter (Andersen, Bollerslev, Diebold and Labys, 2003). It measures each day's volatility on its own, where the close-to-close volatility needs many days.
 
 - Realized Variance and Realized Volatility: the sum of the squared intraday returns and its square root.
 - Positive and Negative Semivariance: the part of the realized variance from the rises and from the falls (Barndorff-Nielsen, Kinnebrock and Shephard, 2010). In their study the downside semivariance told most about the volatility to come.
@@ -9781,7 +9822,7 @@ Which returns:
 ## get_excess_volatility
 Calculate the Excess Volatility: how much the returns of an investment portfolio or asset above the risk free rate fluctuate in each period.
 
-Excess Volatility is the Volatility of the Excess Return, the daily return minus the risk free rate, scaled to the given period in the same way as the Volatility. It measures how much the returns above the risk free rate fluctuate, the risk that the Sharpe ratio sets the excess return against.
+Excess Volatility is the volatility of the Excess Return, the daily return minus the risk free rate, scaled to the given period in the same way as the volatility. It measures how much the returns above the risk free rate fluctuate, the risk that the Sharpe ratio sets the excess return against.
 
 The formula for the Excess Volatility is as follows:
 

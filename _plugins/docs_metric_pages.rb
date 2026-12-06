@@ -83,6 +83,7 @@ module DocsMetricPages
       "get_percentage_price_oscillator"        => ["percentage-price-oscillator", "get_moving_average_convergence_divergence--percentage"],
       "get_stochastic_relative_strength_index" => ["stochastic-rsi", "get_stochastic_oscillator--rsi"],
       "get_kaufman_adaptive_moving_average"    => ["kaufman-adaptive-moving-average-kama", "get_moving_average--kaufman-adaptive"],
+      "wilders-moving-average"                 => ["wilders-moving-average", "get_moving_average--wilder"],
     },
     "models" => {
       "get_gorden_growth_model"      => ["gordon-growth-model-ggm", "get_gordon_growth_model"],
@@ -748,15 +749,17 @@ module DocsMetricPages
   # search description already say it and the next paragraph defines the concept, so the
   # page starts there. A summary with nothing readable after it (only a formula, a list or
   # a note) stays. Other modules keep the older rule: only a short one-line summary goes.
-  def skip_code_opener(desc, key = nil)
+  def skip_code_opener(desc, key = nil, method_page = false)
     blocks = desc.split(/\n\s*\n/)
     first, second = blocks[0].to_s, blocks[1].to_s
     # the modules written in prose open their explanation in the second paragraph; line 1
     # is the docstring's summary for help() and the IDE, whatever verb it starts with
-    # ("Date-stamp ...", "Recognise ...", or a one-line definition the next paragraph repeats)
-    return desc unless first.match?(CODE_VERB) || PROSE_MODULES.include?(key)
+    # ("Date-stamp ...", "Recognise ...", or a one-line definition the next paragraph repeats).
+    # A method's page opens with the method's own sentence, which stays.
+    prose = PROSE_MODULES.include?(key) && !method_page
+    return desc unless first.match?(CODE_VERB) || prose
     return desc if second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
-    unless PROSE_MODULES.include?(key)
+    unless prose
       single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
       return desc unless single && plain(first).length < 110 && !second.match?(CODE_VERB)
     end
@@ -766,7 +769,7 @@ module DocsMetricPages
   def content_for(site, name, key, fn_name, parts, related, mcp_key = fn_name, chart_id = fn_name)
     cls = CLASSES[key]
     out = +""
-    description = readable_definition_link(skip_code_opener(parts[:description], key))
+    description = readable_definition_link(skip_code_opener(parts[:description], key, mcp_key.end_with?("--variant")))
     # "Also known as" is a list of names for search, set small and grey under the text
     description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
     parameters = parameters_for(parts[:arguments])
@@ -1117,6 +1120,15 @@ module DocsMetricPages
   # symbols stand for and how to read it. Paragraphs before the first block are
   # the function's general introduction; "Also known as" and "See definition"
   # close the text. Returns nil for a function with fewer than two blocks.
+  # A method block opens with its name ("The Parkinson Volatility of ..."), or, for an
+  # optimization, with the optimization of that measure ("The Mean-MAD Optimization
+  # weighs the expected return of a portfolio against its Mean Absolute Deviation")
+  def block_opener?(para, name)
+    n = Regexp.escape(name)
+    para.lstrip.match?(/\AThe #{n}(?![\w-])/) ||
+      para.lstrip.match?(/\AThe [\w-]+(?: [\w-]+)* Optimization weighs [^.]*? against its #{n}(?![\w-])/)
+  end
+
   def method_blocks(desc)
     paras = desc.split(/\n\s*\n/)
     # the formula's lead-in starts "The formula for the <Name>" and may go on to
@@ -1129,14 +1141,14 @@ module DocsMetricPages
       # a name ends in a capitalised word ("Kernel VaR", not "Kernel VaR is")
       name = words.size.downto(1).lazy.map { |k| words[0...k].join(" ").sub(/[,:;.]\z/, "") }
                   .select { |cand| cand.split.last.match?(/[A-Z0-9]/) }  # "t-Test" counts
-                  .find { |cand| (0...i).any? { |j| paras[j].lstrip.match?(/\AThe #{Regexp.escape(cand)}(?![\w-])/) } }
+                  .find { |cand| (0...i).any? { |j| block_opener?(paras[j], cand) } }
       [i, name] if name
     end
     return nil if intros.size < 2
     starts = []
     intros.each do |i, name|
       floor = starts.empty? ? 0 : intros[starts.size - 1][0] + 1
-      s = (floor...i).find { |j| paras[j].lstrip.match?(/\AThe #{Regexp.escape(name)}(?![\w-])/) }
+      s = (floor...i).find { |j| block_opener?(paras[j], name) }
       starts << [s || i, name]
     end
     tail = paras.index { |p| p.lstrip.start_with?("**Also known as:**", "**See definition:**") } || paras.size

@@ -878,7 +878,7 @@ Calculate how many whole shares to buy of each asset to hold weights with a port
 Discrete allocation turns target weights into the number of whole shares to buy. Weights rarely come out in whole shares, so some cash is left over and the weights held differ a little from the targets; the smaller the portfolio value compared to the share prices, the larger the difference. With $$t_{i} = w_{i} V$$ the target amount of asset i and $$p_{i}$$ its price, there are two ways to choose the shares:
 
 - The integer programme: the number of shares $$n_{i}$$ that minimizes the absolute deviation from the target amounts with the leftover cash c counted as a holding with a target of zero, $$\min \sum \vert t_{i} - n_{i} p_{i} \vert + c$$ with $$\sum n_{i} p_{i} + c = V$$ and $$c \geq 0$$, solved as an integer programme (Cornuejols, Peña and Tütüncü, 2018).
-- The greedy allocation: every position is first rounded down to whole shares and the leftover cash then buys one more share at a time of the asset furthest below its target amount, while its price fits the cash. Quick and close to the integer programme, which can do better by leaving out a share of one asset to buy more of another.
+- The greedy allocation: every position is first rounded down to whole shares and the leftover cash then buys one more share at a time of the asset furthest below its target amount, while its price fits the cash. It is quick and its result is close to that of the integer programme, which can do better by leaving out a share of one asset to buy more of another.
 
 A short weight becomes a negative number of shares, with the proceeds funding the long positions: weights that sum to one keep a net investment of the portfolio value. Short positions are rounded to a larger short, so the leftover cash is never negative. The integer programme holds a long position at no more than the whole shares that reach its target, but leaves the size of a short position open: one more share short raises the cash for a long share that is further below its own target, which can lower the total deviation.
 
@@ -2494,7 +2494,7 @@ $$
 
 A value of 1 means the two always crash together, 0 that they never share a tail period; with a tail of a few periods the estimate moves in large steps.
 
-The Absolute Angular Codependence treats a negative correlation as as close as a positive one of the same size: the absolute value of the Pearson correlation of the covariance estimate (López de Prado, 2020, chapter 3).
+The Absolute Angular Codependence treats a negative correlation as just as close as a positive one of the same size: the absolute value of the Pearson correlation of the covariance estimate (López de Prado, 2020, chapter 3).
 
 The formula for the Absolute Angular Codependence and its distance $$d_{i , j}$$ is as follows:
 
@@ -2677,9 +2677,9 @@ Which returns:
 ## get_asset_clusters
 Group the assets into clusters of assets that move together, the clusters that HERC and NCO allocate across.
 
-Clustering groups the assets by how much they move together, on the distance of a codependence, so that a portfolio can spread its risk across groups rather than across individual assets that partly duplicate each other. The methods differ in whether they need a number of clusters and in the shape of the groups they find.
+Clustering groups the assets by how much they move together, on the distance of a codependence, so that a portfolio, such as one of Hierarchical Equal Risk Contribution (HERC) or Nested Clustered Optimization (NCO), can spread its risk across groups rather than across individual assets that partly duplicate each other. The methods differ in whether they need a number of clusters and in the shape of the groups they find.
 
-The Hierarchical Clustering builds a tree of the assets by merging, step by step, the two closest groups under the chosen linkage, and cuts it into a number of clusters, the clusters that HERC and NCO allocate across. Without a number, the cut is at the sharpest bend of the within-cluster dispersion, the two-order difference of the gap statistic (Yue, Wang and Wei, 2008), or at the highest standardized silhouette (López de Prado, 2020).
+The Hierarchical Clustering method builds a tree of the assets by merging, step by step, the two closest groups under the chosen linkage, and cuts it into a number of clusters. Without a number, the cut is at the sharpest bend of the within-cluster dispersion, the two-order difference of the gap statistic (Yue, Wang and Wei, 2008), or at the highest standardized silhouette (López de Prado, 2020).
 
 The formula for the Hierarchical Clustering choice of the number of clusters starts from the pooled within-cluster dispersion $$W_{k}$$ of the cut into k clusters (Tibshirani, Walther and Hastie, 2001), with $$D_{r}$$ the sum of the squared distances between the $$n_{r}$$ assets of cluster r:
 
@@ -3457,7 +3457,7 @@ Which returns:
 ## get_return_contributions
 Calculate how much each asset added to the portfolio's return in every period.
 
-Return contribution splits the portfolio's return into the part each asset added, so it shows which holdings drove the result of a week, month, quarter or year. Every day an asset contributes its weight at the start of the day times its return, $$c_{i,t} = w_{i,t} - 1 r_{i,t}$$, which add up to the portfolio's daily return $$R_{t} = \sum c_{i,t}$$. Over a longer period the daily contributions are carried by the growth of the portfolio since the period began: $$C_{i} = \sum_{t} c_{i,t} \Pi_{s < t} (1 + R_{s})$$, the contribution in money divided by the value at the start of the period, so the contributions add up to the compounded return $$\Pi (1 + R_{t}) - 1$$ (Bacon, 2008).
+Return contribution splits the portfolio's return into the part each asset added, so it shows which holdings drove the result of a week, month, quarter or year. Every day an asset contributes its weight at the start of the day times its return, $$c_{i , t} = w_{i , t - 1} \cdot r_{i , t}$$, which add up to the portfolio's daily return $$R_{t} = \sum_{i} c_{i , t}$$. Over a longer period the daily contributions are carried by the growth of the portfolio since the period began: $$C_{i} = \sum_{t} c_{i , t} \cdot \Pi_{s < t} (1 + R_{s})$$, the contribution in money divided by the value at the start of the period, so the contributions add up to the compounded return $$\Pi (1 + R_{t}) - 1$$ (Bacon, 2008).
 
 **Also known as:** contribution to return, return attribution by asset, performance contribution.
 
@@ -5452,7 +5452,7 @@ Calculate the Hierarchical Equal Risk Contribution (HERC) weights, which split t
 
 Hierarchical Equal Risk Contribution (Raffinot, 2018) splits the weight top-down over clusters of similar assets by their risk. The assets are clustered by their correlations and the dendrogram is cut into clusters. Within a cluster every asset gets a weight in inverse proportion to its variance; between clusters the weight is split top-down along the dendrogram, each branch getting a weight in inverse proportion to its risk, the sum of the variances of its clusters. Unlike Hierarchical Risk Parity, which halves the ordered list of assets, the splits follow the tree, so assets that belong together are never split up, and the weight is allocated over the clusters rather than over the assets: riskier clusters get less.
 
-The clustering uses the correlation distance $$\sqrt{(1 - \rho) / 2}$$ with Ward linkage, as in the paper. Without a number of clusters, it is the one at the sharpest bend of the pooled within-cluster dispersion, the two-order difference of the gap statistic (Yue, Wang and Wei, 2008; Tibshirani, Walther and Hastie, 2001), or with the standardized silhouette the one whose clusters have the highest mean over standard deviation of the silhouette coefficients (López de Prado, 2020; Rousseeuw, 1987).
+The clustering uses the correlation distance $$\sqrt{(1 - \rho) / 2}$$ with Ward linkage, as in the paper. Without a given number of clusters, the number of clusters is the one at the sharpest bend of the pooled within-cluster dispersion, the two-order difference of the gap statistic (Yue, Wang and Wei, 2008; Tibshirani, Walther and Hastie, 2001), or with the standardized silhouette the number whose clusters have the highest mean over standard deviation of the silhouette coefficients (López de Prado, 2020; Rousseeuw, 1987).
 
 The risk of a cluster is that of its inverse risk portfolio: the variance by default, or, as in the paper, another risk measure of the historical returns, such as the CVaR or the CDaR. With equal weights within the clusters, the assets of a cluster share its weight equally while the clusters are still split by the risk of their inverse risk portfolios, the HERC2 variant of Riskfolio-Lib.
 
@@ -5979,7 +5979,7 @@ A mean-risk portfolio is the portfolio with the lowest risk, the lowest risk at 
 
 There are two objectives. The minimum risk portfolio minimizes the risk measure, at a target expected return when one is given. The maximum ratio portfolio maximizes the expected excess return over the risk measure, with the transformation of Charnes and Cooper (1962) that turns the ratio into a problem of the same kind as the minimum risk one; with the volatility as the measure, it would be the maximum Sharpe ratio portfolio.
 
-The Mean Absolute Deviation is the average absolute deviation of the portfolio returns from their mean. Konno and Yamazaki (1991) proposed it as the risk of a portfolio model that a linear programme solves, so that large portfolios can be optimized as linear programmes, and showed that it gives the mean-variance portfolios when returns are normally distributed.
+The Mean-MAD Optimization weighs the expected return of a portfolio against its Mean Absolute Deviation, the average absolute deviation of the portfolio returns from their mean. Konno and Yamazaki (1991) proposed this measure as the risk of a portfolio model that a linear programme solves, so that large portfolios can be optimized as linear programmes, and showed that it gives the mean-variance portfolios when returns are normally distributed.
 
 The formula for the Mean Absolute Deviation starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and $$\mu_{p}$$ their average:
 
@@ -5993,7 +5993,7 @@ $$
 
 Each deviation counts in proportion to its size, so single extreme periods weigh less than in the variance, and gains count as much as losses.
 
-The Semideviation is the deviation of the portfolio returns below a minimum acceptable return, the downside risk that Markowitz (1959) proposed as the semivariance and that Estrada (2008) made practical for portfolio optimization. Returns above the threshold do not count, so the portfolio is not penalized for its upside.
+The Mean-Semideviation Optimization weighs the expected return of a portfolio against its Semideviation, the deviation of the portfolio returns below a minimum acceptable return: the downside risk that Markowitz (1959) proposed as the semivariance and that Estrada (2008) made practical for portfolio optimization. Returns above the threshold do not count, so the portfolio is not penalized for its upside.
 
 The formula for the Semideviation starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the minimum acceptable return tau:
 
@@ -6005,7 +6005,7 @@ $$
 \text{SD} = \sqrt{\frac{\sum_{t=1}^{T} \min\left(X_{t} - \tau, 0\right)^{2}}{T}}
 $$
 
-Below the average return $$\mu_{p}$$ of the portfolio instead of a fixed threshold, it divides by T - 1:
+With the average return $$\mu_{p}$$ of the portfolio as the threshold rather than a fixed tau, the Semideviation divides by T - 1:
 
 $$
 \text{SD} = \sqrt{\frac{\sum_{t=1}^{T} \min\left(X_{t} - \mu_{p}, 0\right)^{2}}{T - 1}}
@@ -6013,7 +6013,7 @@ $$
 
 The squares make deep losses weigh most. A threshold of zero penalizes losses only, and the mean as the threshold penalizes every period below average, whose square is about half the variance for symmetric returns.
 
-The Lower Partial Moment is the first lower partial moment of the portfolio returns, the average shortfall below a minimum acceptable return (Bawa, 1975). It counts how much the portfolio falls short of the threshold on average, and nothing for the periods above it.
+The Mean-LPM Optimization weighs the expected return of a portfolio against its Lower Partial Moment, the first lower partial moment of the portfolio returns: the average shortfall below a minimum acceptable return (Bawa, 1975). It counts how much the portfolio falls short of the threshold on average, and nothing for the periods above it.
 
 The formula for the Lower Partial Moment starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the minimum acceptable return tau:
 
@@ -6025,9 +6025,9 @@ $$
 \text{LPM} = \frac{\sum_{t=1}^{T} \max\left(\tau - X_{t}, 0\right)}{T}
 $$
 
-Unlike the Semideviation, a shortfall counts in proportion to its size rather than its square, so the portfolio that minimizes it accepts an occasional deep loss in exchange for fewer small ones.
+A shortfall counts in proportion to its size rather than its square, so the portfolio that minimizes it accepts an occasional deep loss in exchange for fewer small ones.
 
-The Worst Realization is the largest loss of the portfolio over the sample, the minimax rule of Young (1998): the portfolio is judged by its single worst period.
+The Mean-Worst Realization Optimization weighs the expected return of a portfolio against its Worst Realization, the largest loss of the portfolio over the sample: the minimax rule of Young (1998), which judges the portfolio by its single worst period.
 
 The formula for the Worst Realization starts from the return $$X_{t}$$ of the portfolio in each of the periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and takes the lowest of them with the sign turned:
 
@@ -6039,9 +6039,9 @@ $$
 \text{WR} = -\min\left(X_{t}\right)
 $$
 
-It is the most conservative of the measures and rests on a single period, so the weights can change completely when another period becomes the worst; it suits an investor who must survive the worst case seen.
+It is the most conservative of the mean-risk measures and rests on a single period, so the weights can change completely when another period becomes the worst; it suits an investor who must survive the worst case seen.
 
-The Gini Mean Difference is the average absolute difference between the portfolio returns of two periods (Yitzhaki, 1982). Shalit and Yitzhaki (1984) built a mean-Gini portfolio theory on it, which ranks portfolios consistently with expected utility for a wider set of return distributions than the variance does.
+The Mean-Gini Optimization weighs the expected return of a portfolio against its Gini Mean Difference, the average absolute difference between the portfolio returns of two periods (Yitzhaki, 1982). Shalit and Yitzhaki (1984) built a mean-Gini portfolio theory on it, which ranks portfolios consistently with expected utility for a wider set of return distributions than the variance does.
 
 The formula for the Gini Mean Difference starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets:
 
@@ -6055,7 +6055,7 @@ $$
 
 It measures dispersion like the volatility, but with absolute rather than squared differences, so it is less sensitive to a few extreme periods; gains and losses count alike.
 
-The Tail Gini is a loss measure of the worst alpha share of the portfolio returns that, unlike the Conditional Value at Risk, also counts how far the losses within that tail spread out (Furman, Wang and Zitikis, 2017). It is a weighted sum of the Conditional Value at Risk at tail probabilities up to alpha, an ordered weighted average of the sorted returns (Cajas, 2021).
+The Mean-Tail Gini Optimization weighs the expected return of a portfolio against its Tail Gini, a loss measure of the worst alpha share of the portfolio returns that, unlike the Conditional Value at Risk, also counts how far the losses within that tail spread out (Furman, Wang and Zitikis, 2017). The Tail Gini is a weighted sum of the Conditional Value at Risk at tail probabilities up to alpha, an ordered weighted average of the sorted returns (Cajas, 2021).
 
 The formula for the Tail Gini starts from the Conditional Value at Risk $$\text{CVaR} (\alpha_{j})$$ of the portfolio returns $$X_{t}$$, the sum of the weights $$w_{i}$$ times the returns $$r_{i , t}$$ of the N assets, at $$m = 100$$ tail probabilities $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ spaced evenly from 0.0001, weighed with the coefficients $$c_{j}$$, the middle one for every $$1 < j < m$$:
 
@@ -6081,7 +6081,7 @@ $$
 
 The worst returns within the tail weigh more than in the Conditional Value at Risk, so the portfolio that minimizes it avoids the assets behind the very worst periods.
 
-The Range is the difference between the best and the worst return of the portfolio over the sample, the width of its returns (Cajas, 2021).
+The Mean-Range Optimization weighs the expected return of a portfolio against its Range, the difference between the best and the worst return of the portfolio over the sample, the width of its returns (Cajas, 2021).
 
 The formula for the Range starts from the return $$X_{t}$$ of the portfolio in each of the periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets:
 
@@ -6095,7 +6095,7 @@ $$
 
 It rests on two periods only and penalizes the best period as much as the worst, so it suits a search for steady returns rather than a protection against losses.
 
-The Conditional Value at Risk Range is the Conditional Value at Risk of the losses plus that of the gains: the average of the worst alpha share of the returns subtracted from the average of the best alpha share, a measure of the width of both tails (Cajas, 2021).
+The Mean-CVaR Range Optimization weighs the expected return of a portfolio against its Conditional Value at Risk Range, the Conditional Value at Risk of the losses plus that of the gains: the average of the worst alpha share of the returns subtracted from the average of the best alpha share, a measure of the width of both tails (Cajas, 2021).
 
 The formula for the Conditional Value at Risk Range starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and the tail probabilities $$p_{t}$$ of the lowest returns and $$q_{t}$$ of the highest: 1 / (alpha * T) for each of the floor(alpha * T) returns furthest in the tail, what is left of a total of 1 for the next one and zero for the others, with alpha the tail probability:
 
@@ -6109,7 +6109,7 @@ $$
 
 It sits between the Range, which takes a single period in each tail, and a dispersion measure of all periods; a narrow range means neither tail stretches far.
 
-The Tail Gini Range is the Tail Gini of the losses plus that of the gains, the width of both tails of the portfolio returns with the most extreme returns in each weighing most (Cajas, 2021).
+The Mean-Tail Gini Range Optimization weighs the expected return of a portfolio against its Tail Gini Range, the Tail Gini of the losses plus that of the gains, the width of both tails of the portfolio returns with the most extreme returns in each weighing most (Cajas, 2021).
 
 The formula for the Tail Gini Range starts from the Tail Gini of the portfolio returns $$X_{t}$$, the sum of the weights $$w_{i}$$ times the returns $$r_{i , t}$$ of the N assets, and the Tail Gini of the returns with the sign turned, each a weighted sum of the Conditional Value at Risk at $$m = 100$$ tail probabilities $$\alpha_{1} < \ldots < \alpha_{m} = \alpha$$ spaced evenly from 0.0001, with the coefficients $$c_{j}$$, the middle one for every $$1 < j < m$$:
 
@@ -6133,9 +6133,9 @@ $$
 c_{m} = \frac{\alpha_{m} - \alpha_{m-1}}{\alpha}
 $$
 
-Like the Conditional Value at Risk Range it penalizes extreme gains as much as extreme losses, with the most extreme returns weighing more.
+It penalizes extreme gains as much as extreme losses, with the most extreme returns weighing more.
 
-The Ulcer Index is the root mean square of the drawdowns of the uncompounded cumulative return of the portfolio (Martin and McCann, 1989). Squaring the drawdowns penalizes deep and long drawdowns most.
+The Mean-Ulcer Optimization weighs the expected return of a portfolio against its Ulcer Index, the root mean square of the drawdowns of the uncompounded cumulative return of the portfolio (Martin and McCann, 1989). Squaring the drawdowns penalizes deep and long drawdowns most.
 
 The formula for the Ulcer Index starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero:
 
@@ -6153,7 +6153,7 @@ $$
 
 A portfolio that recovers quickly from its falls has a low Ulcer Index even with a volatile return.
 
-The Conditional Value at Risk (CVaR) is the average loss in the worst alpha share of the periods, the expected shortfall. Rockafellar and Uryasev (2000) showed that its minimization over the weights is a linear programme over the historical returns, which accounts for skewed and fat-tailed returns without a model of their distribution. Its maximum ratio portfolio is the maximum STARR (stable tail adjusted return ratio) portfolio of Martin, Rachev and Siboulet (2003), the maximum Sharpe ratio portfolio with the tail loss in place of the volatility.
+The Mean-CVaR Optimization weighs the expected return of a portfolio against its Conditional Value at Risk (CVaR), the average loss in the worst alpha share of the periods, also called the expected shortfall. Rockafellar and Uryasev (2000) showed that minimizing the CVaR over the weights is a linear programme over the historical returns, which accounts for skewed and fat-tailed returns without a model of their distribution. The maximum ratio portfolio of the Mean-CVaR Optimization is the maximum STARR (stable tail adjusted return ratio) portfolio of Martin, Rachev and Siboulet (2003), the maximum Sharpe ratio portfolio with the tail loss in place of the volatility.
 
 The formula for the Conditional Value at Risk starts from the return $$X_{t}$$ of the portfolio in each of the T periods, with $$w_{i}$$ the weight and $$r_{i , t}$$ the return of asset i of the N assets, and takes, with alpha the tail probability, the value of the expression below at the $$\zeta_{0}$$ that minimizes it, which is the Value at Risk:
 
@@ -6167,7 +6167,7 @@ $$
 
 It only looks at the losses in the tail, which makes it a coherent measure of risk that rewards diversification, but with $$\alpha = 0.05$$ it rests on one period in twenty, so the weights move more from one sample to the next than those of the minimum variance portfolio.
 
-The Conditional Drawdown at Risk (CDaR) is the average of the worst alpha share of the drawdowns of the uncompounded cumulative return of the portfolio (Chekhlov, Uryasev and Zabarankin, 2005), the Conditional Value at Risk applied to the drawdowns rather than to the returns. With alpha close to 0 it approaches the maximum drawdown, with $$\alpha = 1$$ the average drawdown.
+The Mean-CDaR Optimization weighs the expected return of a portfolio against its Conditional Drawdown at Risk (CDaR), the average of the worst alpha share of the drawdowns of the uncompounded cumulative return of the portfolio (Chekhlov, Uryasev and Zabarankin, 2005): the Conditional Value at Risk applied to the drawdowns rather than to the returns. With alpha close to 0 the CDaR approaches the maximum drawdown, with $$\alpha = 1$$ the average drawdown.
 
 The formula for the Conditional Drawdown at Risk starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero:
 
@@ -6187,7 +6187,7 @@ $$
 
 It suits an investor or manager who is judged on drawdowns; consecutive drawdown periods belong to the same episode, so the tail rests on few independent falls.
 
-The Maximum Drawdown is the largest fall of the uncompounded cumulative return of the portfolio from a peak over the sample.
+The Mean-Maximum Drawdown Optimization weighs the expected return of a portfolio against its Maximum Drawdown, the largest fall of the uncompounded cumulative return of the portfolio from a peak over the sample.
 
 The formula for the Maximum Drawdown starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero:
 
@@ -6205,7 +6205,7 @@ $$
 
 It describes a single episode, so the weights fit the worst fall of the sample and can change completely with another sample.
 
-The Average Drawdown is the average drawdown of the uncompounded cumulative return of the portfolio over all periods (Chekhlov, Uryasev and Zabarankin, 2005).
+The Mean-Average Drawdown Optimization weighs the expected return of a portfolio against its Average Drawdown, the average drawdown of the uncompounded cumulative return of the portfolio over all periods (Chekhlov, Uryasev and Zabarankin, 2005).
 
 The formula for the Average Drawdown starts from the uncompounded cumulative return $$Y_{t}$$ of the portfolio, with $$w_{i}$$ the weight and $$r_{i , s}$$ the return of asset i of the N assets in period s, and its drawdowns $$D_{t}$$ below the running peak $$P_{t}$$, the highest Y up to t and at least zero, averaged over the T periods:
 
@@ -7419,11 +7419,11 @@ Which returns:
 ## get_black_litterman_weights
 Calculate the Black-Litterman expected returns and the weights they lead to.
 
-The model of Black and Litterman (1992) starts from the returns at which holding the market portfolio is optimal and moves them towards the views of the investor, in proportion to the confidence in each. Historical average returns make mean-variance weights extreme and unstable; starting from the market keeps the weights at the market weights without views, and only the views move them away.
+Historical average returns make mean-variance weights extreme and unstable. Black-Litterman expected returns start from the returns at which holding the market portfolio is optimal, so that without views the weights are the market weights, and only the views of the investor move them away, in proportion to the confidence in each.
 
 Views are absolute ({"AAPL": 0.10}: AAPL returns 10% a year in total, risk free rate included) or relative ({"AAPL-MSFT": 0.02}: AAPL beats MSFT by 2% a year). Without a confidence, a view is as uncertain as the variance of the view portfolio scaled by tau, the uncertainty of the implied returns relative to the covariance (He and Litterman, 1999); a confidence c scales that by (1 - c) / c, the method of Idzorek (2005) in the closed form of Walters (2014), so a confidence of 0.5 keeps that uncertainty and one close to 1 moves the return all the way to the view. The risk aversion is 2.5 by default, the value He and Litterman (1999) use for the world market, or the one the benchmark implies, its annualized average excess return over its annualized variance. The weights are the mean-variance portfolio of the posterior returns with the same risk aversion. Without views, or with relative views only, the risk free rate shifts every return by the same amount and leaves the weights unchanged; an absolute view is compared with the implied total return, so there it matters.
 
-The Black-Litterman Model combines the implied returns of the market with views on the assets. The implied excess returns are the reverse optimization of the market weights: the returns for which the market portfolio is the mean-variance optimum. A Bayesian update then blends them with the views, each weighed by its uncertainty.
+The Black-Litterman Model of Black and Litterman (1992) combines the implied returns of the market with views on the assets. The implied excess returns are the reverse optimization of the market weights: the returns for which the market portfolio is the mean-variance optimum. A Bayesian update then blends them with the views, each weighed by its uncertainty.
 
 The formula for the Black-Litterman Model starts from the implied returns Pi, with delta the risk aversion, Sigma the annualized covariance matrix of the assets, $$w_{m}$$ the market weights and $$r_{f}$$ the risk free rate, which makes them total returns like the absolute views:
 

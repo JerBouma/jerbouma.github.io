@@ -241,7 +241,7 @@ Which returns:
 ## get_country_weightings
 Get how every fund is allocated across countries, as decimals, the largest weights of the first fund first.
 
-A fund's country weightings show how its assets are spread across countries, as decimals, as Financial Modeling Prep publishes them, which shows the currency and political risk the fund carries.
+A fund's country weightings show how its assets are spread across countries, as decimals, and with that the currency and political risk the fund carries. Financial Modeling Prep publishes them.
 
 Tickers that are not an ETF or fund return no data, which is logged. They are not removed from the Toolkit instance.
 
@@ -926,7 +926,7 @@ The return excluding some holdings or sectors is the return a fund would have ha
 
 The contributions are those of get_contribution: weights rolled back from the fund's current holdings to the start of the period, and price returns from the close before the start date to the close on the end date. The same caveat applies: the longer the period, the more the rolled back weights drift from the fund's actual weights.
 
-Only the priced holdings count. What get_contribution puts in the remainder (cash, holdings without a price and that drift) would otherwise all fall on the holdings that remain and, once most of the fund is excluded, dominate their return. The return of all priced holdings, the same calculation without excluding anything, is therefore the like-for-like comparison; for a stock index fund it is close to the fund's own return.
+Only the priced holdings count. What get_contribution puts in the remainder (cash, holdings without a price and the drift of the rolled back weights) would otherwise all fall on the holdings that remain and, once most of the fund is excluded, dominate their return. The return of all priced holdings, the same calculation without excluding anything, is therefore the like-for-like comparison; for a stock index fund it is close to the fund's own return.
 
 **Also known as:** index ex technology, equal footing return, return without the largest holdings, ex-sector return.
 

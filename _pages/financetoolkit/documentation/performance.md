@@ -158,7 +158,7 @@ $$
 
 For a liquid stock the slopes on the neighbouring periods are close to zero and the Dimson Beta is close to the Ordinary Least Squares Beta; a clearly higher Dimson Beta points to a delayed reaction to the market.
 
-The Scholes-Williams Beta corrects for nonsynchronous trading as well, with three simple regressions instead of one multiple regression. Scholes and Williams (1977) showed that the slopes on the previous, the same and the next benchmark return, divided by one plus twice the autocorrelation of the benchmark, give a consistent Beta when prices are recorded at different times than the market's.
+The Scholes-Williams Beta corrects for nonsynchronous trading with three simple regressions. Scholes and Williams (1977) showed that the slopes on the previous, the same and the next benchmark return, divided by one plus twice the autocorrelation of the benchmark, give a consistent Beta when prices are recorded at different times than the market's.
 
 The formula for the Scholes-Williams Beta starts from three simple slopes of the asset return $$R_{a , t}$$ on the benchmark return $$R_{m}$$ of the previous, the same and the next period:
 
@@ -180,7 +180,7 @@ $$
 \text{Beta}_{\text{SW}} = \frac{\text{Beta}_{\text{lag}} + \text{Beta}_{0} + \text{Beta}_{\text{lead}}}{1 + 2 \cdot \rho_{m}}
 $$
 
-As with the Dimson Beta, a value clearly above the Ordinary Least Squares Beta points to a delayed reaction to the market.
+A value clearly above the Ordinary Least Squares Beta points to a delayed reaction to the market.
 
 The Upside Beta is the Ordinary Least Squares Beta over the periods in which the benchmark rose only. Together with the Downside Beta it shows whether an asset follows the market more closely in one direction than in the other, which a single Beta averages away.
 
@@ -754,7 +754,7 @@ $$
 \text{Excess Return} = \text{Intercept} + \text{Slope} \cdot \text{Factor Value} + \text{Residuals}
 $$
 
-So for a given factor, the Excess Return equals the entire regression. The Excess Return is the asset return minus the risk-free rate of the Fama and French dataset, so it differs from the excess return of the historical data, which uses the risk-free rate the Toolkit is initialised with.
+The Excess Return is the asset return minus the risk-free rate of the Fama and French dataset, so it differs from the excess return of the historical data, which uses the risk-free rate the Toolkit is initialised with.
 
 The slopes show how much influence each factor has on a stock and how much of its return each explains. The market factor (Mkt-RF) is the one factor of the CAPM, while the other factors can differ greatly from one stock to another.
 
@@ -1443,9 +1443,9 @@ $$
 
 Where SR is the Sharpe Ratio, n the number of excess returns and rho their first-order autocorrelation, so the autocorrelation at lag k is taken as rho to the power k. Without autocorrelation the penalty is 1 and the Smart Sharpe Ratio equals the Sharpe Ratio; the stronger the autocorrelation, the lower it is. It simplifies the correction of Lo (2002), which uses the autocorrelation at every lag rather than powers of the first one, and it penalizes negative autocorrelation as well, which in fact lowers the risk over several periods.
 
-The Lo Adjusted Sharpe Ratio is the annualized Sharpe Ratio of Lo (2002), with the annualization corrected for serially correlated returns. Multiplying a Sharpe Ratio by the square root of the number of returns in a year assumes independent returns; with autocorrelated returns (smoothed prices of illiquid assets and hedge funds, momentum or mean reversion) the variance of a yearly return is no longer that many times the variance of one return, and the usual annualization overstates or understates the ratio.
+The Lo Annualized Sharpe Ratio is the Sharpe Ratio annualized as Lo (2002) proposes, with the annualization corrected for serially correlated returns. Multiplying a Sharpe Ratio by the square root of the number of returns in a year assumes independent returns; with autocorrelated returns (smoothed prices of illiquid assets and hedge funds, momentum or mean reversion) the variance of a yearly return is no longer that many times the variance of one return, and the usual annualization overstates or understates the ratio.
 
-The formula for the Lo Adjusted Sharpe Ratio first sets the annualization factor eta(q), from the number q of returns in a year and the sample autocorrelations $$\rho_{k}$$ of the excess returns at every lag k:
+The formula for the Lo Annualized Sharpe Ratio first sets the annualization factor eta(q), from the number q of returns in a year and the sample autocorrelations $$\rho_{k}$$ of the excess returns at every lag k:
 
 $$
 \eta(q) = \frac{q}{\sqrt{q + 2 \cdot \sum_{k=1}^{q - 1} (q - k) \cdot \rho_{k}}}
@@ -1454,7 +1454,7 @@ $$
 It then scales the Sharpe Ratio SR of one return with that factor in place of the square root of q:
 
 $$
-\text{Lo Adjusted Sharpe Ratio} = \eta(q) \cdot \text{SR}
+\text{Lo Annualized Sharpe Ratio} = \eta(q) \cdot \text{SR}
 $$
 
 Without autocorrelation eta(q) equals the square root of q. Positive autocorrelation lowers the ratio below the usual annualized Sharpe Ratio and negative autocorrelation raises it. Lo found that for hedge funds with smoothed returns the usual annualization overstates the Sharpe Ratio considerably. It needs a long sample, as the autocorrelations at many lags are themselves estimated with error.
@@ -1499,7 +1499,7 @@ As $$\text{SR}_{\text{star}}$$ grows with the number of trials, the DSR is never
 
 - Sharpe Ratio: SR, reward-to-variability ratio, risk-adjusted return
 - Smart Sharpe Ratio: smart Sharpe, autocorrelation-penalized Sharpe ratio
-- Lo Adjusted Sharpe Ratio: Lo Sharpe ratio, Lo annualized Sharpe ratio, autocorrelation-adjusted Sharpe ratio
+- Lo Annualized Sharpe Ratio: Lo Sharpe ratio, Lo adjusted Sharpe ratio, autocorrelation-adjusted Sharpe ratio
 - Adjusted Sharpe Ratio: ASR, Pezier-White adjusted Sharpe ratio, skewness and kurtosis adjusted Sharpe ratio
 - Probabilistic Sharpe Ratio: PSR, Sharpe ratio significance probability
 - Deflated Sharpe Ratio: DSR, selection-bias-adjusted Sharpe ratio, backtest overfitting Sharpe ratio
@@ -1508,9 +1508,9 @@ As $$\text{SR}_{\text{star}}$$ grows with the number of trials, the DSR is never
 
 - paper | Sharpe Ratio: Sharpe, W.F. (1966). "Mutual Fund Performance." Journal of Business, 39(1), 119-138.
 - paper | Sharpe Ratio: Sharpe, W.F. (1994). "The Sharpe Ratio." Journal of Portfolio Management, 21(1), 49-58.
-- paper | Smart Sharpe Ratio, Lo Adjusted Sharpe Ratio: Lo, A.W. (2002). "The Statistics of Sharpe Ratios." Financial Analysts Journal, 58(4), 36-52.
-- paper | Lo Adjusted Sharpe Ratio: Moran, P.A.P. (1948). "Some Theorems on Time Series: II. The Significance of the Serial Correlation Coefficient." Biometrika, 35(3/4), 255-260.
-- paper | Lo Adjusted Sharpe Ratio: Newey, W.K. and West, K.D. (1994). "Automatic Lag Selection in Covariance Matrix Estimation." Review of Economic Studies, 61(4), 631-653.
+- paper | Smart Sharpe Ratio, Lo Annualized Sharpe Ratio: Lo, A.W. (2002). "The Statistics of Sharpe Ratios." Financial Analysts Journal, 58(4), 36-52.
+- paper | Lo Annualized Sharpe Ratio: Moran, P.A.P. (1948). "Some Theorems on Time Series: II. The Significance of the Serial Correlation Coefficient." Biometrika, 35(3/4), 255-260.
+- paper | Lo Annualized Sharpe Ratio: Newey, W.K. and West, K.D. (1994). "Automatic Lag Selection in Covariance Matrix Estimation." Review of Economic Studies, 61(4), 631-653.
 - paper | Adjusted Sharpe Ratio: Pezier, J. and White, A. (2008). "The Relative Merits of Alternative Investments in Passive Portfolios." Journal of Alternative Investments, 10(4), 37-49.
 - paper | Probabilistic Sharpe Ratio: Bailey, D.H. and López de Prado, M. (2012). "The Sharpe Ratio Efficient Frontier." Journal of Risk, 15(2), 3-44.
 - paper | Deflated Sharpe Ratio: Bailey, D.H. and López de Prado, M. (2014). "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality." Journal of Portfolio Management, 40(5), 94-107.
@@ -1541,7 +1541,7 @@ period = 'monthly' and set rolling to 12 you obtain the rolling 12-month Sharpe 
 At least 2. Defaults to None, which calculates the Sharpe ratio within each period.
 - <u>method (str, optional):</u> Which Sharpe ratio to calculate, as described above. Options are:
 "standard" (Sharpe Ratio), "smart" (Smart Sharpe Ratio, with an autocorrelation penalty), "lo"
-(Lo Adjusted Sharpe Ratio, always annualized), "adjusted" (Adjusted Sharpe Ratio, for skewness and
+(Lo Annualized Sharpe Ratio, always annualized), "adjusted" (Adjusted Sharpe Ratio, for skewness and
 kurtosis), "probabilistic" (Probabilistic Sharpe Ratio, a probability), "deflated" (Deflated
 Sharpe Ratio, a probability). Defaults to "standard".
 - <u>benchmark_sharpe_ratio (float, optional):</u> The hypothesized or benchmark Sharpe ratio
@@ -1610,7 +1610,7 @@ a rolling window of `rolling` such returns.
 - The result is not annualized by default: it is a per-observation Sharpe ratio, so a value computed from
 daily returns is roughly SQRT(252) smaller than the annualized figure usually quoted (SQRT(52), SQRT(12) and
 SQRT(4) for weekly, monthly and quarterly returns). `annualize` multiplies by that factor.
-- The Lo Adjusted Sharpe Ratio sums the autocorrelations over `lags` lags and takes those beyond them as 0,
+- The Lo Annualized Sharpe Ratio sums the autocorrelations over `lags` lags and takes those beyond them as 0,
 as sample autocorrelations at lags close to the sample size rest on a handful of pairs. Each $$\rho_{k}$$ is
 corrected for its small-sample bias −(n − k) / (n · (n − 1)) (Moran, 1948), which the (q − k) weights
 would otherwise turn into an overstated ratio on short samples. Fewer than 30 observations give NaN: a week or a
@@ -1716,7 +1716,7 @@ $$
 
 Where SoR is the Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and Phi the standard normal distribution function. Close to 1 the Sortino Ratio is very likely positive, near 0.5 the evidence is inconclusive. That standard error was derived for the Sharpe ratio; for the Sortino ratio it has no formal justification, so read the probability as indicative.
 
-The Probabilistic Adjusted Sortino Ratio is the same probability for the Adjusted Sortino Ratio, the Sortino Ratio divided by the square root of 2, as quantstats defines it.
+The Probabilistic Adjusted Sortino Ratio is the probability that the true Adjusted Sortino Ratio of an asset is above zero, with the standard error of the Probabilistic Sharpe Ratio of Bailey and López de Prado (2012) applied to it. The Adjusted Sortino Ratio is the Sortino Ratio divided by the square root of 2, as quantstats defines it.
 
 The formula for the Probabilistic Adjusted Sortino Ratio is as follows:
 
@@ -1724,7 +1724,7 @@ $$
 \text{PASoR} = \Phi\left(\frac{\text{ASoR} \cdot \sqrt{n - 1}}{\sqrt{1 - \gamma_{3} \cdot \text{ASoR} + \frac{\gamma_{4} - 1}{4} \cdot \text{ASoR}^{2}}}\right)
 $$
 
-Where ASoR is the Adjusted Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and Phi the standard normal distribution function. The smaller ratio gives a probability closer to 0.5 than the Probabilistic Sortino Ratio of the same returns, and like it, it is an approximation to read as indicative.
+Where ASoR is the Adjusted Sortino Ratio of one return, n the number of excess returns, $$\gamma_{3}$$ their skewness, $$\gamma_{4}$$ their kurtosis (3 for a normal distribution) and Phi the standard normal distribution function. As the Adjusted Sortino Ratio is smaller than the Sortino Ratio, the probability lies closer to 0.5 than the Probabilistic Sortino Ratio of the same returns. That standard error was derived for the Sharpe ratio, so read the probability as indicative.
 
 **Also known as:**
 
@@ -3145,7 +3145,7 @@ $$
 \text{Down Percent} = \frac{N_{\text{Down},\text{Beat}}}{N_{\text{Down}}}
 $$
 
-Where the Capture Ratio averages over every day, the Upside Capture Ratio (Up) over the days the benchmark rose and the Downside Capture Ratio (Down) over the days it fell. $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Down}}$$ below 0; $$N_{\text{Up} , \text{Gain}}$$ counts those up days with a Return above 0, $$N_{\text{Down} , \text{Loss}}$$ the down days with a Return below 0, and $$N_{\text{Up} , \text{Beat}}$$ and $$N_{\text{Down} , \text{Beat}}$$ the up and down days with a Return above the Benchmark Return. The averages are geometric by default (Morningstar), as in the Average Return line, over the same n days for the asset and the benchmark, all from the daily returns within each period.
+Where the Capture Ratio averages over every day, the Upside Capture Ratio (Up) over the days the benchmark rose and the Downside Capture Ratio (Down) over the days it fell. $$N_{\text{Up}}$$ is the number of days with a Benchmark Return above 0 and $$N_{\text{Down}}$$ below 0; $$N_{\text{Up} , \text{Gain}}$$ counts those up days with a return above 0, $$N_{\text{Down} , \text{Loss}}$$ the down days with a return below 0, and $$N_{\text{Up} , \text{Beat}}$$ and $$N_{\text{Down} , \text{Beat}}$$ the up and down days with a return above the Benchmark Return. The averages are geometric by default (Morningstar), as in the Average Return line, over the same n days for the asset and the benchmark, all from the daily returns within each period.
 
 An Up/Down Capture Ratio above 1 means the asset kept more of the benchmark's gains than of its losses. A high Up Number with a low Down Number shows an asset that rises with the market but falls less often; the Up and Down Percent are the up and down market win rates (batting averages).
 
@@ -3562,7 +3562,7 @@ $$
 w_{\text{high}} = \frac{\text{Benchmark}_{\text{middle}} - \text{Benchmark}_{\text{low}}}{\text{Benchmark}_{\text{high}} - \text{Benchmark}_{\text{low}}}
 $$
 
-Where the daily returns within each period are sorted by the benchmark return, and low, middle and high are the days with the lowest, the median (position n // 2) and the highest benchmark return. H compares the asset's return on the median day with the straight line through its returns on the two extreme days. A negative H means the returns are concave in the market's (fragile: the losses accelerate in a large fall), a positive H that they are convex (antifragile).
+Where the daily returns within each period are sorted by the benchmark return, and low, middle and high are the days with the lowest, the median (position n // 2) and the highest benchmark return. H compares the asset's return on the median day with the straight line through its returns on the two extreme days. A negative H means the returns are concave in the market's returns (fragile: the losses accelerate in a large fall), a positive H that they are convex (antifragile).
 
 **Also known as:** fragility heuristic, beta fragility heuristic.
 
@@ -6445,7 +6445,7 @@ $$
 
 Where $$\text{SR}_{a}$$ and $$\text{SR}_{b}$$ are the Sharpe ratios of one return of the asset and the benchmark (the mean excess return over its standard deviation), rho the correlation of their excess returns, n the number of dates both have an excess return and Phi the standard normal distribution function. The more the two move together, the smaller the standard error and the easier a difference is to detect. It assumes independent normal returns, and Ledoit and Wolf (2008) showed that it rejects too often when returns have fat tails or are serially correlated, as daily returns usually are.
 
-The Ledoit-Wolf Test of Ledoit and Wolf (2008) replaces that standard error with a heteroskedasticity and autocorrelation consistent (HAC) one, so that it stays valid for fat-tailed and serially correlated returns. It works from four moments of the two excess return series, their means and the means of their squares, and gets the standard error of the difference by the delta method from the long-run covariance of those moments.
+The Ledoit-Wolf Test of Ledoit and Wolf (2008) uses a heteroskedasticity and autocorrelation consistent (HAC) standard error, so that it stays valid for fat-tailed and serially correlated returns. It works from four moments of the two excess return series, their means and the means of their squares, and gets the standard error of the difference by the delta method from the long-run covariance of those moments.
 
 The formula for the Ledoit-Wolf Test starts from the difference Delta of the two Sharpe ratios, written in the means $$\mu_{a}$$ and $$\mu_{b}$$ of the excess returns of the asset and the benchmark and the means $$\gamma_{a}$$ and $$\gamma_{b}$$ of their squares:
 
@@ -6483,7 +6483,7 @@ $$
 \text{P Value} = 2 \cdot \left(1 - \Phi\left(\left\lvert z\right\rvert\right)\right)
 $$
 
-For independent, normal returns both tests estimate the same standard error as the sample grows; with fat tails or serial correlation only the Ledoit-Wolf Test keeps the chance of a false rejection at the chosen level.
+For independent, normal returns the Ledoit-Wolf Test and the Jobson-Korkie-Memmel Test estimate the same standard error as the sample grows; with fat tails or serial correlation only the Ledoit-Wolf Test keeps the chance of a false rejection at the chosen level.
 
 **Also known as:**
 
@@ -6875,7 +6875,7 @@ $$
 \text{Serenity Index} = \frac{\text{Period Return} - \text{Risk Free Rate}}{\text{Ulcer Index} \cdot \text{Pitfall Indicator}}
 $$
 
-Where each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period. The Conditional Drawdown at Risk (CDaR) is the average of the worst alpha share of the daily drawdowns within the period and the Volatility the standard deviation of the daily returns within the period scaled to the period (times the square root of the trading days in it), so the Pitfall Indicator counts how many standard deviations the worst drawdowns reach.
+Where each day's $$\text{Drawdown}_{t}$$ is measured from the highest value since the start of the period. The Conditional Drawdown at Risk (CDaR) is the average of the worst alpha share of the daily drawdowns within the period and the volatility the standard deviation of the daily returns within the period scaled to the period (times the square root of the trading days in it), so the Pitfall Indicator counts how many standard deviations the worst drawdowns reach.
 
 Two assets with the same Ulcer Performance Index get a lower Serenity Index when one of them has the deeper tail of drawdowns.
 
@@ -6931,7 +6931,7 @@ from quantstats; with quantstats' components the formula gives its value (to 1e-
 - For a rolling period, `period` instead sets the frequency of the returns themselves and the index is
 computed over a rolling window of `rolling` such returns: the excess return of the window, compounded
 and less the risk free rate compounded over the same periods, the Ulcer Index and Conditional Drawdown
-at Risk of the window (from a wealth of 1 at its start) and the Volatility of its returns scaled to
+at Risk of the window (from a wealth of 1 at its start) and the volatility of its returns scaled to
 the window with the square root of `rolling`.
 - Related measures: get_ulcer_performance_index.
 

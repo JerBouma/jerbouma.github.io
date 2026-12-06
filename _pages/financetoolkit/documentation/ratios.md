@@ -966,7 +966,7 @@ $$
 \text{Cash Conversion Cycle} = \text{Days of Sales in Inventory} + \text{Days of Sales Outstanding} - \text{Days of Accounts Payable Outstanding}
 $$
 
-A negative cash conversion cycle means suppliers are paid after customers have paid, so growth releases cash instead of absorbing it. Read the cycle through its three parts, the days of inventory, sales and payables outstanding, because a shorter cycle can come from stretching suppliers as well as from faster-moving inventory.
+A negative cash conversion cycle means suppliers are paid after customers have paid, so growth releases cash instead of absorbing it. The three parts of the cycle, the days of inventory, sales and payables outstanding, show where a change comes from, because a shorter cycle can come from stretching suppliers as well as from faster-moving inventory.
 
 **Also known as:** CCC, Cash-to-Cash Cycle, C2C, Net Operating Cycle.
 
@@ -2968,27 +2968,11 @@ Capital allocation is how a company divides its money between investing in the b
 The formula for the capital allocation takes each of the six uses of capital as a positive amount, and then each use's share of their sum:
 
 $$
-\text{Capital Expenditure} = \left\lvert \text{Capital Expenditure}\right\rvert
-$$
-
-$$
-\text{Research and Development} = \text{Research and Development Expenses}
-$$
-
-$$
 \text{Acquisitions} = \max\left(-\text{Acquisitions}, 0\right)
 $$
 
 $$
 \text{Working Capital} = \max\left(-\text{Change in Working Capital}, 0\right)
-$$
-
-$$
-\text{Dividends} = \left\lvert \text{Dividends Paid}\right\rvert
-$$
-
-$$
-\text{Share Repurchases} = \left\lvert \text{Common Stock Repurchased}\right\rvert
 $$
 
 $$
@@ -3250,8 +3234,9 @@ property, plant and equipment the net amount at the end of the period.
 - The depreciation and amortization of the cash flow statement includes the amortization of
 intangible assets, which shortens the ages and lives of companies with many acquired intangibles.
 - The accumulated depreciation and the gross property, plant and equipment are reported by Yahoo
-Finance statements only, so the average age and useful life are NaN with FinancialModelingPrep
-data. A depreciation of zero or less gives NaN.
+Finance statements only, so the average age and useful life need the Toolkit initialised with
+enforce_source="YahooFinance"; with FinancialModelingPrep statements they return an empty table and log
+the reason. A depreciation of zero or less gives NaN.
 
 **As an example:**
 
@@ -9190,7 +9175,7 @@ $$
 \text{Cash Interest Coverage} = \frac{\text{Cash Flow from Operations} + \text{Interest Paid} + \text{Income Taxes Paid}}{\text{Interest Paid}}
 $$
 
-Under US GAAP the interest and taxes paid are part of the cash flow from operations, so they are added back. IFRS lets companies report the interest paid under financing activities instead, in which case adding it back overstates the coverage by one.
+Under US GAAP the interest and taxes paid are part of the cash flow from operations, so they are added back. IFRS lets companies report the interest paid under financing activities instead, in which case adding it back to a cash flow that never deducted it overstates the coverage by exactly 1.
 
 The FFO cash interest coverage is one of the supplementary ratios of S&P Global Ratings. It uses the funds from operations, the cash earnings before working capital, so it does not swing with the working capital and does not depend on where the interest paid is reported (S&P Global Ratings, "Corporate Methodology: Ratios And Adjustments", 2013).
 
@@ -9292,7 +9277,7 @@ $$
 \text{FFO to Debt} = \frac{\text{FFO}}{\text{Total Debt}}
 $$
 
-S&P's EBITDA excludes share-based compensation payable in shares, so it is added back, and impairments, which the operating income here includes. S&P's adjusted debt also adds leases, pension deficits and other debt-like items and deducts surplus cash, which the statements do not allow to repeat.
+S&P's EBITDA excludes share-based compensation payable in shares, which is why the formula adds it back. S&P's EBITDA also excludes impairments, which the operating income here includes. S&P's adjusted debt adds leases, pension deficits and other debt-like items and deducts surplus cash, adjustments the financial statements do not provide the data for.
 
 S&P maps the ratio to its financial risk profiles: above 60% is minimal risk, 45% to 60% modest, 30% to 45% intermediate, 20% to 30% significant, 12% to 20% aggressive and below 12% highly leveraged (standard volatility table; companies with more volatile cash flows are held to stricter thresholds).
 
@@ -12647,7 +12632,7 @@ Which returns:
 ## get_retention_ratio
 Calculate the retention ratio, the share of net income the company keeps rather than pays out as dividends.
 
-The retention ratio is the part of a company's earnings that it keeps for future growth instead of paying it out. It shows how sustainable the dividend payments are and how the company divides its profits. Times the return on equity it gives the sustainable growth rate.
+The retention ratio is the part of a company's earnings that it keeps for future growth instead of paying it out. It shows how sustainable the dividend payments are and how the company divides its profits. Multiplied by the return on equity, it gives the sustainable growth rate.
 
 The formula for the retention ratio is as follows:
 
@@ -13463,7 +13448,7 @@ $$
 \text{EV to Invested Capital} = \frac{\text{Enterprise Value}}{\text{Invested Capital}}
 $$
 
-A ratio above 1 means the market expects the company to earn more than its cost of capital on the capital invested, a ratio below 1 that it expects less. Read together with the return on invested capital, a high ROIC with a low EV/IC points to value.
+A ratio above 1 means the market expects the company to earn more than its cost of capital on the capital invested, a ratio below 1 that it expects less. A high return on invested capital (ROIC) combined with a low EV/IC points to value.
 
 **Also known as:** EV/IC, enterprise value to invested capital, firm market-to-book.
 
@@ -14136,7 +14121,7 @@ $$
 
 It equals the Net Debt over the Market Cap times (Enterprise Book to Price - 1), so it is positive for an indebted company whose operations trade below their book value and negative for one whose operations trade above it. Penman, Richardson and Tuna find that, for the same Enterprise Book-to-Price, a higher leverage component predicts lower returns, contrary to what a higher risk from leverage would imply.
 
-The Net Debt to Price is the net debt over the market value of the equity: the leverage at market value that Penman, Richardson and Tuna use beside the two components.
+The Net Debt to Price is the net debt over the market value of the equity: the leverage at market value that Penman, Richardson and Tuna use beside the Enterprise Book to Price and the Leverage Component.
 
 The formula for the Net Debt to Price starts from the Net Debt, the Total Debt and the Preferred Stock minus the Cash and Short Term Investments:
 
