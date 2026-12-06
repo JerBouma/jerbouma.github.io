@@ -152,6 +152,7 @@ financetoolkit-mcp:
   - title: "FAQ"
     url: /projects/financetoolkit/mcp#faq
   - title: "Under the Hood"
+    collapsed: true
     url: /projects/financetoolkit/mcp/architecture
     children:
       - title: Modules
@@ -3849,6 +3850,7 @@ financescenarios-mcp:
   - title: "FAQ"
     url: /projects/financescenarios/mcp#faq
   - title: "Under the Hood"
+    collapsed: true
     url: /projects/financescenarios/mcp/architecture
     children:
       - title: Modules
@@ -4344,6 +4346,7 @@ financedatabase-mcp:
   - title: "FAQ"
     url: /projects/financedatabase/mcp#faq
   - title: "Under the Hood"
+    collapsed: true
     url: /projects/financedatabase/mcp/architecture
     children:
       - title: Modules

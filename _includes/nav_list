@@ -59,6 +59,8 @@
             {% unless group_has_active or page_has_active == false and group_count <= 1 %}{% assign group_open = false %}{% endunless %}
           {% endif %}
           {% if nav.title == "Modules" %}{% assign group_open = false %}{% endif %}
+          {%- comment -%} A group marked collapsed (Under the Hood) stays shut, except on its own page {%- endcomment -%}
+          {% if nav.collapsed and nav.url != page.url %}{% assign group_open = false %}{% endif %}
           {% assign peek = false %}
           {% if docs_nav and group_open == false %}
             {% assign group_open = true %}
