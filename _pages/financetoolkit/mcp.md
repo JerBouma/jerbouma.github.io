@@ -107,34 +107,9 @@ The model still decides what to calculate and writes the answer, which is what i
 
 ### 1400+ Metrics, From Ratios to Macro
 
-Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. On top of that sit 1400+ methods in 33 tools, plus three to search them. You never pick one yourself: the assistant chooses from your question.
+Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. On top of that sit 1400+ methods in 33 tools, plus three to search them. You never pick one yourself: the assistant chooses from your question. Every method has its own page with the formula and an example, and you can search them all here:
 
-<div class="mcp-areas">
-  <div class="mcp-area">
-    <div class="mcp-area__head"><i class="fas fa-scale-balanced" aria-hidden="true"></i><strong>Ratios and Models</strong><span>9 tools</span></div>
-    <ul><li>P/E and EV/EBITDA</li><li>ROIC and margins</li><li>DCF and residual income</li><li>WACC</li><li>Altman Z-Score</li><li>Piotroski F-Score</li><li>Beneish M-Score</li></ul>
-  </div>
-  <div class="mcp-area">
-    <div class="mcp-area__head"><i class="fas fa-shield-halved" aria-hidden="true"></i><strong>Risk, Performance and Options</strong><span>9 tools</span></div>
-    <ul><li>Value at Risk and CVaR</li><li>Sharpe and Sortino</li><li>Fama-French alphas</li><li>GARCH</li><li>Black-Scholes and Greeks</li><li>CoVaR and SRISK</li><li>ESG scores</li></ul>
-  </div>
-  <div class="mcp-area">
-    <div class="mcp-area__head"><i class="fas fa-chart-line" aria-hidden="true"></i><strong>Technical Indicators</strong><span>4 tools</span></div>
-    <ul><li>RSI</li><li>MACD</li><li>Bollinger Bands</li><li>Moving averages</li><li>On-Balance Volume</li><li>McClellan oscillator</li></ul>
-  </div>
-  <div class="mcp-area">
-    <div class="mcp-area__head"><i class="fas fa-chart-pie" aria-hidden="true"></i><strong>Portfolios and ETFs</strong><span>3 tools</span></div>
-    <ul><li>Risk parity and HRP</li><li>Black-Litterman</li><li>Efficient frontier</li><li>Walk-forward backtests</li><li>ETF overlap</li><li>Brinson attribution</li></ul>
-  </div>
-  <div class="mcp-area">
-    <div class="mcp-area__head"><i class="fas fa-square-root-variable" aria-hidden="true"></i><strong>Econometrics</strong><span>3 tools</span></div>
-    <ul><li>Panel regressions</li><li>VAR and VECM</li><li>ARIMA forecasts</li><li>Unit root tests</li><li>Granger causality</li><li>Difference-in-differences</li></ul>
-  </div>
-  <div class="mcp-area">
-    <div class="mcp-area__head"><i class="fas fa-earth-europe" aria-hidden="true"></i><strong>Macro and Fixed Income</strong><span>5 tools</span></div>
-    <ul><li>GDP and inflation</li><li>Central bank rates</li><li>Yield curves</li><li>Government debt</li><li>Unemployment</li><li>Bond duration and spreads</li></ul>
-  </div>
-</div>
+{% include mcp-metric-wall.html %}
 
 Finding a ticker by company name or ISIN is what the [Finance Database MCP server](/projects/financedatabase/mcp) does: it searches 300,000+ stocks, ETFs and indices and works well next to this one. Every metric is described in the [Finance Toolkit documentation](/projects/financetoolkit/docs), with its formula and an example question.
 
