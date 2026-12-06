@@ -709,7 +709,7 @@ $$
 $$
 
 $$
-\text{ARCH} - \text{LM} = (T - q) \cdot R^{2}
+\text{ARCH-LM} = (T - q) \cdot R^{2}
 $$
 
 $$
