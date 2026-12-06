@@ -225,6 +225,12 @@
       history.replaceState(null, '', location.pathname + q + location.hash);
     } catch (e) {}
     Array.prototype.forEach.call(root.querySelectorAll('.mcpc-side__cta:not(.mcpc-side__py), .mcpc-bar__live'), function (a) { a.setAttribute('href', mcpPage(s)); });
+    // the assistant buttons go to the setup steps of the same server; links to other sites open in a new tab
+    Array.prototype.forEach.call(root.querySelectorAll('[data-href-ft]'), function (a) {
+      var href = a.getAttribute(s === 'fd' ? 'data-href-fd' : 'data-href-ft');
+      a.setAttribute('href', href);
+      if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+    });
     // the Python package of the same server
     var py = root.querySelector('.mcpc-side__py');
     if (py) py.setAttribute('href', s === 'fd' ? '/projects/financedatabase' : '/projects/financetoolkit');

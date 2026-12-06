@@ -23,6 +23,7 @@ sidebar:
       - { name: Claude, logo: claude, url: "https://claude.ai/directory/financetoolkit" }
       - { name: Gemini, logo: gemini, url: "#remote-server" }
       - { name: Grok, logo: grok, url: "#remote-server" }
+      - { name: Copilot, logo: copilot, url: "#remote-server" }
   cta:
     - label: See It in Action
       note: Example chats
