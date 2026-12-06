@@ -230,12 +230,12 @@ The real policy rate is the policy rate minus inflation, with German inflation s
 
 <div class="ca-take"><p>The US real rate turned positive in 2023; the ECB's, measured against German inflation, only in 2024, after −2.3% in 2023.</p></div>
 
-Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [MCP server page](/projects/financetoolkit/mcp#example-conversations) has the full conversations for six more questions.
+Every answer maps to a documented Finance Toolkit method, so you can look up exactly how a number was calculated in the [documentation](/projects/financetoolkit/docs). The [Playground](/projects/mcp-chat?server=ft) has the full conversations for many more questions.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
   <p>These ten examples use a fraction of what the server can do. Connect it in a minute and ask about any company, index, sector or economy: the answers are calculated, not recalled from memory.</p>
-  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/financetoolkit/mcp#example-conversations" class="hp-btn hp-btn--ghost">More examples</a></p>
+  <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
 ## Tips for Better Answers
