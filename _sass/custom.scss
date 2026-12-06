@@ -8083,43 +8083,20 @@ body.article-document {
 :root[data-theme="dark"] .page__content .mcp-flow { --risk: #f59e0b; --safe: #34d399; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .page__content .mcp-flow { --risk: #f59e0b; --safe: #34d399; } }
 
-// MCP page: every Finance Toolkit method as one searchable wall (_includes/mcp-metric-wall.html)
+// MCP page: a glimpse of every Finance Toolkit method (_includes/mcp-metric-wall.html)
 .page__content .mcp-wall {
-  margin: 1.2em 0 1.4em; padding: 16px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card-bg);
-  .mcp-wall__top { display: grid; gap: 10px; margin-bottom: 14px; }
-  .mcp-wall__search {
-    display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 14px; border: 1px solid var(--card-border); border-radius: 12px;
-    background: var(--input-bg, transparent);
-    i { color: var(--text-muted); font-size: 0.9rem; }
-    input { flex: 1; min-width: 0; padding: 11px 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: 0.95rem; box-shadow: none; margin: 0; }
-    &:focus-within { border-color: var(--accent-color); }
-  }
-  .mcp-wall__areas { display: flex; flex-wrap: wrap; gap: 6px;
-    button { padding: 4px 11px; border: 1px solid var(--card-border); border-radius: 999px; background: transparent; color: var(--text-secondary);
-      font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
-    button:hover { border-color: var(--card-hover-border); color: var(--text-primary); }
-    button.is-on { border-color: var(--accent-color); background: color-mix(in srgb, var(--accent-color) 14%, transparent); color: var(--accent-color); }
-    button small { margin-left: 3px; font-size: 0.7rem; font-weight: 500; opacity: 0.75; } }
+  margin: 1em 0 1.2em; padding: 14px 16px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg);
   .mcp-wall__cloud {
-    position: relative; display: flex; flex-wrap: wrap; gap: 5px; max-height: 330px; overflow: hidden;
-    a { padding: 3px 9px; border: 1px solid var(--card-border); border-radius: 999px; color: var(--text-secondary) !important;
-      font-size: 0.78rem; line-height: 1.45; text-decoration: none !important; white-space: nowrap; }
-    a:hover { border-color: var(--accent-color); color: var(--accent-color) !important; }
-    a[hidden] { display: none; }
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent);
+    display: flex; flex-wrap: wrap; gap: 5px; max-height: 92px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    a { padding: 2px 9px; border: 1px solid var(--card-border); border-radius: 999px; color: var(--text-secondary) !important;
+      font-size: 0.76rem; line-height: 1.45; text-decoration: none !important; white-space: nowrap; }
   }
-  .mcp-wall__none { margin: 4px 0 !important; color: var(--text-muted); font-size: 0.88rem; }
-  &.is-open .mcp-wall__cloud, &.is-filtered .mcp-wall__cloud { max-height: none; }
-  &.is-open .mcp-wall__cloud, &.is-filtered .mcp-wall__cloud { -webkit-mask-image: none; mask-image: none; }
-  &.is-filtered .mcp-wall__cloud { max-height: 420px; overflow-y: auto; }
-  .mcp-wall__more { display: block; margin: 10px auto 0; padding: 8px 16px; border: 1px solid var(--card-border); border-radius: 999px;
-    background: transparent; color: var(--accent-color); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-  .mcp-wall__more:hover { border-color: var(--accent-color); }
-  .mcp-wall__more[hidden], .mcp-wall__none[hidden] { display: none; }
-  @media (max-width: 600px) {
-    .mcp-wall__cloud { max-height: 260px; }
-    .mcp-wall__areas { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none;
-      button { flex: none; } }
-  }
+  .mcp-wall__areas { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 10px !important; color: var(--text-muted); font-size: 0.8rem;
+    b { color: var(--text-primary); font-weight: 700; } }
+  .mcp-wall__all { color: var(--accent-color) !important; font-size: 0.86rem; font-weight: 600; text-decoration: none !important;
+    i { margin-left: 4px; font-size: 0.75rem; } }
+  .mcp-wall__all:hover { text-decoration: underline !important; }
+  @media (max-width: 600px) { .mcp-wall__cloud { max-height: 84px; } }
 }

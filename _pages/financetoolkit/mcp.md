@@ -107,11 +107,11 @@ The model still decides what to calculate and writes the answer, which is what i
 
 ### 1400+ Metrics, From Ratios to Macro
 
-Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. On top of that sit 1400+ methods in 33 tools, plus three to search them. You never pick one yourself: the assistant chooses from your question. Every method has its own page with the formula and an example, and you can search them all here:
+Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"}: prices, financial statements, profiles, ESG scores and analyst estimates for stocks and ETFs worldwide, as far as your FMP plan reaches. Macroeconomic data for 60+ countries comes from public sources such as the OECD, the IMF, Eurostat and the Global Macro Database, and from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html){:target="_blank"} with a free FRED key. On top of that sit 1400+ methods in 33 tools, plus three to search them. You never pick one yourself: the assistant chooses from your question. Every method has its own page with the formula and an example:
 
 {% include mcp-metric-wall.html %}
 
-Finding a ticker by company name or ISIN is what the [Finance Database MCP server](/projects/financedatabase/mcp) does: it searches 300,000+ stocks, ETFs and indices and works well next to this one. Every metric is described in the [Finance Toolkit documentation](/projects/financetoolkit/docs), with its formula and an example question.
+Finding a ticker by company name or ISIN is what the [Finance Database MCP server](/projects/financedatabase/mcp) does: it searches 300,000+ stocks, ETFs and indices and works well next to this one.
 
 ## Installation
 

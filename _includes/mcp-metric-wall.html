@@ -1,44 +1,8 @@
 {%- assign wall = site.data.ft_metric_wall -%}
-<div class="mcp-wall" data-mcp-wall>
-  <div class="mcp-wall__top">
-    <label class="mcp-wall__search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span class="visually-hidden">Search the metrics</span><input type="search" placeholder="Search 1400+ metrics, e.g. drawdown or GARCH" autocomplete="off" data-mcp-wall-q></label>
-    <div class="mcp-wall__areas" role="group" aria-label="Filter by area">
-      <button type="button" class="is-on" data-area="">All</button>
-      {%- for a in wall.areas %}<button type="button" data-area="{{ a.name }}">{{ a.name }} <small>{{ a.count }}</small></button>{% endfor %}
-    </div>
+<div class="mcp-wall">
+  <div class="mcp-wall__cloud" aria-hidden="true">
+    {%- for m in wall.metrics limit: 160 %}<a href="{{ m.url }}" tabindex="-1">{{ m.title }}</a>{% endfor %}
   </div>
-  <div class="mcp-wall__cloud" data-mcp-wall-cloud>
-    {%- for m in wall.metrics %}<a href="{{ m.url }}" data-area="{{ m.area }}">{{ m.title }}</a>{% endfor %}
-    <p class="mcp-wall__none" hidden>No metric matches that. Try another word, or ask the assistant: it searches by meaning too.</p>
-  </div>
-  <button type="button" class="mcp-wall__more" data-mcp-wall-more>Show all metrics</button>
+  <p class="mcp-wall__areas">{% for a in wall.areas %}<span><b>{{ a.count }}</b> {{ a.name }}</span>{% endfor %}</p>
+  <a class="mcp-wall__all" href="/projects/financetoolkit/docs">Every metric with its formula in the documentation <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
 </div>
-<script>
-(function () {
-  var w = document.querySelector('[data-mcp-wall]'); if (!w) return;
-  var q = w.querySelector('[data-mcp-wall-q]'), cloud = w.querySelector('[data-mcp-wall-cloud]'),
-      more = w.querySelector('[data-mcp-wall-more]'), none = w.querySelector('.mcp-wall__none'),
-      links = cloud.querySelectorAll('a'), area = '';
-  function apply() {
-    var t = q.value.trim().toLowerCase(), n = 0;
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i], ok = (!area || a.dataset.area === area) && (!t || a.textContent.toLowerCase().indexOf(t) > -1);
-      a.hidden = !ok; if (ok) n++;
-    }
-    none.hidden = n > 0;
-    var filtered = !!(t || area);
-    w.classList.toggle('is-filtered', filtered);
-    more.hidden = filtered || w.classList.contains('is-open');
-  }
-  q.addEventListener('input', apply);
-  w.querySelectorAll('[data-area]').forEach(function (b) {
-    if (b.tagName !== 'BUTTON') return;
-    b.addEventListener('click', function () {
-      area = b.dataset.area;
-      w.querySelectorAll('button[data-area]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-      apply();
-    });
-  });
-  more.addEventListener('click', function () { w.classList.add('is-open'); more.hidden = true; });
-})();
-</script>
