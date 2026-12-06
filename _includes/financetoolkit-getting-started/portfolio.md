@@ -4,7 +4,7 @@ The Portfolio module analyses your own portfolio from a list of transactions: wh
 
 ### The Portfolio Template
 
-The module reads your transactions from an XLSX, XLS or CSV file in a fixed format. The template, which doubles as the example portfolio used in this section, is in the Finance Toolkit repository on GitHub as [example_portfolio.xlsx](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/portfolio/example_datasets/example_portfolio.xlsx) and [example_portfolio.csv](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/portfolio/example_datasets/example_portfolio.csv). It has the following columns:
+The module reads your transactions from an XLSX, XLS or CSV file in a fixed format. The template, which doubles as the example portfolio used in this section, is in the Finance Toolkit repository on GitHub as [example_portfolio.xlsx](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/portfolio/example_datasets/example_portfolio.xlsx){:target="_blank"} and [example_portfolio.csv](https://github.com/JerBouma/FinanceToolkit/blob/main/financetoolkit/portfolio/example_datasets/example_portfolio.csv){:target="_blank"}. It has the following columns:
 
 | Column       | What it holds                                                    | Example      |
 |:-------------|:-----------------------------------------------------------------|:-------------|
