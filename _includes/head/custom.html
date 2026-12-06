@@ -24,7 +24,9 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>
   window.MathJax = {
-    output: { displayOverflow: "linebreak" },
+    // a formula wider than the screen shrinks to fit, so it keeps its one line
+    // ("Name = fraction") instead of breaking with the name above the rest
+    output: { displayOverflow: "scale" },
     // screen readers get each formula as hidden MathML, which they read natively;
     // MathJax's own speech generation (about 1.2 MB of extra downloads) stays off
     options: { menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: true } } }
@@ -32,7 +34,7 @@
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"></script>
 <style>
-  /* Fallback for formulas the line-breaker can't split (e.g. one huge \text). */
+  /* Fallback for a formula MathJax can't fit. */
   mjx-container[display="true"] {
     display: block;
     max-width: 100%;
