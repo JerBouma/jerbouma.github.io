@@ -451,6 +451,16 @@ get_expected_returns_estimate--bodnar-okhrin-parolya--variant:
     end_date: '2025-12-31'
     method: bodnar_okhrin_parolya
     show_columns: Bodnar-Okhrin-Parolya
+get_expected_returns_estimate--centroid--variant:
+  question: What expected returns does the centroid estimator give Apple, Microsoft, Johnson & Johnson and ExxonMobil when I rank ExxonMobil first, then Microsoft, Apple and Johnson & Johnson, based on 2021 to 2025?
+  indicator: get_expected_returns_estimate
+  tool: portfolio
+  arguments:
+    tickers: AAPL,MSFT,JNJ,XOM
+    start_date: '2021-01-01'
+    end_date: '2025-12-31'
+    method: centroid
+    ranking: [XOM, MSFT, AAPL, JNJ]
 get_covariance_estimate--ledoit-wolf--variant:
   question: What is the annualized covariance matrix of Apple, Microsoft, Johnson & Johnson and ExxonMobil, based on 2021 to 2025, using the Ledoit-Wolf Shrinkage approach?
   indicator: get_covariance_estimate
