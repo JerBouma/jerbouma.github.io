@@ -86,7 +86,7 @@ A language model is good at understanding your question, choosing what to look a
 
 Two questions show the difference. *"Rank these ten banks by return on equity in every year since 2018"* gives a raw data server's assistant ten sets of statements, a ratio to work out and fiscal years to line up before it can sort anything. Here it is one call that comes back ranked, with how far each bank trails the next. *"Is Germany's industrial production above or below its trend, and since when?"* needs a Hodrick-Prescott filter, which the server runs before the numbers reach the chat. For a full analysis of a company, its financial strength, a portfolio, an economy or the week ahead, the server also has ready-made analyses that list every calculation in order.
 
-The Finance Toolkit behind the server has been downloaded over 600,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
+The Finance Toolkit behind the server has been downloaded over 750,000 times, so a number from a chat can be traced back to a calculation that many people already use. If you only need a quote or a headline number, a raw data server is fine. If you want to ask *"which of these banks is the most solvent, and why"* and get an answer you can defend, that is what I built this server for.
 
 ### 1400+ Metrics, From Ratios to Macro
 
