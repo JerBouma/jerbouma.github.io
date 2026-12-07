@@ -122,7 +122,7 @@ The server and the Finance Toolkit are open source under the MIT license, and th
 
 Each assistant below connects to the same server URL:
 
-<button type="button" class="mcp-copy mcp-copy--wide" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the server URL"><code>https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+<button type="button" class="mcp-copy mcp-copy--wide mcp-copy--url" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the server URL"><span class="mcp-copy__tag"><i class="fas fa-plug" aria-hidden="true"></i> Server URL</span><code>https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
 
 <div class="mcp-main" id="remote-server">
   <div class="mcp-main__card mcp-main__card--chatgpt">
