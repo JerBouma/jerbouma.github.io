@@ -828,7 +828,8 @@ module DocsMetricPages
           out << result << "\n\n"
         end
       end
-      out << own_data(fn_name, parameters) if key == "econometrics"
+      # skipped when the docstring example already runs on own data, so the page doesn't show it twice
+      out << own_data(fn_name, parameters) if key == "econometrics" && code !~ /Econometrics\(\s*data\s*=/
     end
     if !parameters.empty? && !out.include?('id="parameters"')
       out << "## Parameters\n{: #parameters}\n\n"
