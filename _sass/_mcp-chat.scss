@@ -76,7 +76,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
   .mcpc-list__item.is-active { background: var(--mcpc-hover); color: var(--text-primary); font-weight: 600; i { color: var(--accent-color); } }
   .mcpc-count { flex: none; color: var(--text-muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .mcpc-side__label { margin: 14px 10px 4px; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; }
-  .mcpc-list, .mcpc-recent, .mcpc-topics { margin: 0 !important; padding: 0 !important; list-style: none; li { margin: 0 !important; padding: 0 !important; } li::before { display: none; } }
+  .mcpc-list, .mcpc-topics { margin: 0 !important; padding: 0 !important; list-style: none; li { margin: 0 !important; padding: 0 !important; } li::before { display: none; } }
   // right under New chat: the way to ask anything with live data
   .mcpc-side__cta {
     display: flex; gap: 10px; align-items: flex-start; margin: 0 0 4px; padding: 10px 12px; border-radius: 12px;
