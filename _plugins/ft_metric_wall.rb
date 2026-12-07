@@ -37,7 +37,13 @@ module FtMetricWall
       mixed = []
       queues = lanes.values.map(&:dup)
       mixed.concat(queues.map(&:shift).compact) until queues.all?(&:empty?)
-      site.data["ft_metric_wall"] = { "areas" => lanes.map { |k, v| { "name" => k, "count" => v.size } }, "metrics" => mixed }
+      # rounded down so the "+" stays true: to 50 from 100 up, to 10 below; ETFs (a handful) left out of the line
+      areas = lanes.reject { |k, _| k == "ETFs" }.map do |k, v|
+        n = v.size
+        step = n >= 100 ? 50 : 10
+        { "name" => k, "count" => "#{(n / step) * step}+", "exact" => n }
+      end
+      site.data["ft_metric_wall"] = { "areas" => areas, "metrics" => mixed }
     end
   end
 
