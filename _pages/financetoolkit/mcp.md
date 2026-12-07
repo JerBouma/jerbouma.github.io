@@ -120,12 +120,16 @@ The hosted server needs nothing installed: pick your assistant below, and the fi
 
 The server and the Finance Toolkit are open source under the MIT license, and the hosted server is free to use. The only thing you need is the FMP API key: the free plan is enough to try it out, and the paid plans add the full history, all exchanges and higher request limits. To see what it does before setting anything up, the [Playground](/projects/mcp-chat?server=ft) replays the answers the server gave to hundreds of example questions, with the tool calls, the formulas and the charts.
 
+Each assistant below connects to the same server URL:
+
+<button type="button" class="mcp-copy mcp-copy--wide" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the server URL"><code>https://financetoolkit.jeroenbouma.com/mcp</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+
 <div class="mcp-main" id="remote-server">
   <div class="mcp-main__card mcp-main__card--chatgpt">
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/openai.svg" alt="" width="26" height="26"></span><div><strong>ChatGPT</strong><span>As a custom plugin</span></div></div>
     <ol class="mcp-main__steps">
       <li>Open Plugins, click <b>+</b> and choose <b>Add custom MCP server</b></li>
-      <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button></li>
+      <li>Paste the server URL</li>
       <li>Choose <b>OAuth</b> and create it as a plugin</li>
     </ol>
     <a class="mcp-main__btn" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Open ChatGPT plugins <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -141,7 +145,7 @@ The server and the Finance Toolkit are open source under the MIT license, and th
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/gemini.svg" alt="" width="26" height="26"></span><div><strong>Gemini</strong><span>As a custom MCP server in Developer Mode</span></div></div>
     <ol class="mcp-main__steps">
       <li>Open <b>Settings → Developer Mode</b> and click <b>Create new</b></li>
-      <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button> and click <b>Next</b></li>
+      <li>Paste the server URL and click <b>Next</b></li>
       <li>Link your Google account and enter your FMP API key</li>
     </ol>
     <a class="mcp-main__btn" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -151,7 +155,7 @@ The server and the Finance Toolkit are open source under the MIT license, and th
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/grok.svg" alt="" width="26" height="26"></span><div><strong>Grok</strong><span>As a custom connector</span></div></div>
     <ol class="mcp-main__steps">
       <li>Open <b>Connectors</b>, click <b>New connector</b> and choose <b>Custom</b></li>
-      <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button></li>
+      <li>Paste the server URL</li>
       <li>Save it and sign in with your FMP API key</li>
     </ol>
     <a class="mcp-main__btn" href="https://grok.com/connectors" target="_blank" rel="noopener">Open Grok connectors <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -161,7 +165,7 @@ The server and the Finance Toolkit are open source under the MIT license, and th
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/copilot.svg" alt="" width="26" height="26"></span><div><strong>Microsoft Copilot</strong><span>Through a Copilot Studio agent</span></div></div>
     <ol class="mcp-main__steps">
       <li>In an agent: <b>Add a tool → Model Context Protocol</b></li>
-      <li>Paste the URL <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button>, choose <b>OAuth 2.0</b></li>
+      <li>Paste the server URL, choose <b>OAuth 2.0</b></li>
       <li>Sign in with your FMP key and publish the agent</li>
     </ol>
     <div class="mcp-main__actions">
