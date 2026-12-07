@@ -72,6 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
     group.classList.add("has-active");
     var sel = group.querySelector(".ft-tabs__select");
     if (sel) sel.value = details.id;
+    if (group.ftShow) group.ftShow(details);
   }
 
   document.querySelectorAll(".ft-tabs").forEach(function (group) {
@@ -79,28 +80,78 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!cards.length) return;
     // guides: a select box picks the client; nothing shows until one is chosen
     if (group.classList.contains("ft-tabs--guides")) {
-      var label = document.createElement("label");
+      var label = document.createElement("div");
       label.className = "ft-tabs__bar ft-tabs__pick";
-      label.innerHTML = '<span>' + (group.dataset.label || "Steps for") + '</span>';
+      label.innerHTML = '<span class="ft-tabs__pick-icon" aria-hidden="true"><i class="fas fa-list-check"></i></span>' +
+        '<div class="ft-tabs__pick-text"><strong>' + (group.dataset.label || "Steps for") + '</strong></div>';
+      var text = label.querySelector(".ft-tabs__pick-text");
+      group.querySelectorAll(":scope > .ft-tabs__hint").forEach(function (h) { text.appendChild(h); });
+      var intros = group.querySelectorAll(":scope > .ft-tabs__intro");
       var select = document.createElement("select");
       select.className = "ft-tabs__select";
-      select.innerHTML = '<option value="">Choose a client</option>';
+      select.setAttribute("aria-label", group.dataset.label || "Steps for");
+      // hosted (remote-...) and local (local-...) guides share one box: each client is listed once,
+      // and a client with both gets a small switch above its steps
+      var modeOf = function (d) { return /^local-/.test(d.id) ? "local" : "remote"; };
+      var keyOf = function (d) { return d.id.replace(/^(remote|local)-/, ""); };
+      var byKey = {}, order = [];
       cards.forEach(function (d) {
+        var k = keyOf(d);
+        if (!byKey[k]) { byKey[k] = {}; order.push(k); }
+        byKey[k][modeOf(d)] = d;
+      });
+      select.innerHTML = '<option value="">Choose a client</option>';
+      order.forEach(function (k) {
+        var d = byKey[k].remote || byKey[k].local;
         var o = document.createElement("option");
-        o.value = d.id;
-        o.textContent = d.querySelector("summary h3").textContent;
+        o.value = k;
+        o.textContent = d.dataset.client || d.querySelector("summary h3").textContent;
         select.appendChild(o);
       });
+      var sw = document.createElement("div");
+      sw.className = "ft-tabs__variant";
+      sw.setAttribute("role", "group");
+      sw.setAttribute("aria-label", "Where the server runs");
+      [["remote", "Hosted server"], ["local", "On your own machine"]].forEach(function (m) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.mode = m[0];
+        btn.textContent = m[1];
+        btn.addEventListener("click", function () {
+          var d = byKey[select.value] && byKey[select.value][m[0]];
+          if (d) activateTab(d);
+        });
+        sw.appendChild(btn);
+      });
+      function setMode(mode) { intros.forEach(function (n) { n.hidden = n.dataset.mode !== mode; }); }
+      // called by activateTab (select, switch, links to a client)
+      group.ftShow = function (d) {
+        var k = keyOf(d), mode = modeOf(d), both = byKey[k] && byKey[k].remote && byKey[k].local;
+        select.value = k;
+        sw.hidden = !both;
+        sw.querySelectorAll("button").forEach(function (btn) {
+          var on = btn.dataset.mode === mode;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        setMode(mode);
+      };
+      group.ftSetMode = function (mode) { setMode(mode); };
       select.addEventListener("change", function () {
-        var d = select.value && document.getElementById(select.value);
-        if (d) { activateTab(d); return; }
+        var e = byKey[select.value];
+        if (e) { activateTab(e.remote || e.local); return; }
         cards.forEach(function (c) { c.open = false; c.classList.remove("is-active"); });
         group.classList.remove("has-active");
+        sw.hidden = true;
+        setMode("");
       });
       label.appendChild(select);
-      group.insertBefore(label, cards[0]);
+      group.insertBefore(label, group.firstElementChild);
+      sw.hidden = true;
+      group.insertBefore(sw, label.nextSibling);
       group.classList.add("is-tabbed");
       cards.forEach(function (c) { c.open = false; });
+      setMode("");
       return;
     }
     var bar = document.createElement("div");
@@ -129,6 +180,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var el; try { el = document.querySelector(location.hash); } catch (e) { el = null; }
       var d = el && el.closest(".ft-tabs > details");
       if (d) activateTab(d);
+      var intro = el && el.closest(".ft-tabs__intro");
+      if (intro) intro.parentNode.ftSetMode(intro.dataset.mode);
     }
     openDetails();
   };
@@ -138,6 +191,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var el; try { el = document.querySelector(new URL(a.href).hash); } catch (err) { return; }
     var d = el && el.closest(".ft-tabs > details");
     if (d) activateTab(d);
+    var intro = el && el.closest(".ft-tabs__intro");
+    if (intro) intro.parentNode.ftSetMode(intro.dataset.mode);
   });
 
   // copy buttons on the install cards

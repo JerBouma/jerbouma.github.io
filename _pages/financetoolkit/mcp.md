@@ -69,34 +69,35 @@ There is a growing number of MCP servers for financial data, from the official F
 A language model is good at understanding your question, choosing what to look at and explaining what the numbers mean. Where it slips is the calculating: sticking to one definition of a ratio, lining up fiscal years and currencies, and doing arithmetic over hundreds of numbers. Without any server, it searches the web and takes whichever numbers it finds, with whatever definition that page used. The Finance Toolkit MCP takes the calculating away from the model:
 
 <div class="mcp-flow">
+  <p class="mcp-flow__legend"><span class="mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i> Model</span><span class="mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i> Server</span><span class="mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i> Finance Toolkit</span></p>
   <div class="mcp-flow__lanes">
   <div class="mcp-flow__lane mcp-flow__lane--none">
     <div class="mcp-flow__head"><strong>No server</strong></div>
     <ol>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
-    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Searches the web for numbers</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
-    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Searches the web for numbers</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Explains the result</span></li>
     </ol>
     <p class="mcp-flow__sum">Numbers from whichever page it finds, with unknown definitions</p>
   </div>
   <div class="mcp-flow__lane mcp-flow__lane--raw">
     <div class="mcp-flow__head"><strong>Raw data server</strong></div>
     <ol>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i>Server</span><span class="mcp-flow__text">Sends raw data</span></li>
-    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--server"><i class="fas fa-database" aria-hidden="true"></i><span class="visually-hidden">Server</span></span><span class="mcp-flow__text">Sends raw data</span></li>
+    <li class="mcp-flow__step mcp-flow__step--risk"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Does the calculations itself</span><b class="mcp-flow__mark" aria-label="Room for error">!</b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Explains the result</span></li>
     </ol>
     <p class="mcp-flow__sum">One slip or a different definition, and the answer changes</p>
   </div>
   <div class="mcp-flow__lane mcp-flow__lane--ft">
     <div class="mcp-flow__head"><strong>Finance Toolkit MCP</strong></div>
     <ol>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Reads your question</span></li>
-    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-database" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Fetches data from trusted sources and lines up fiscal years and currencies</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
-    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i>Finance Toolkit</span><span class="mcp-flow__text">Does the calculations</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
-    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i>Model</span><span class="mcp-flow__text">Explains the result</span></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Reads your question</span></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-database" aria-hidden="true"></i><span class="visually-hidden">Finance Toolkit</span></span><span class="mcp-flow__text">Fetches trusted data, lines up fiscal years and currencies</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step mcp-flow__step--safe"><span class="mcp-flow__who mcp-flow__who--ft"><i class="fas fa-calculator" aria-hidden="true"></i><span class="visually-hidden">Finance Toolkit</span></span><span class="mcp-flow__text">Does the calculations</span><b class="mcp-flow__mark"><i class="fas fa-check" aria-hidden="true"></i></b></li>
+    <li class="mcp-flow__step"><span class="mcp-flow__who mcp-flow__who--model"><i class="fas fa-brain" aria-hidden="true"></i><span class="visually-hidden">Model</span></span><span class="mcp-flow__text">Explains the result</span></li>
     </ol>
     <p class="mcp-flow__sum">The same, <a href="/projects/financetoolkit/docs">documented</a> calculation every time</p>
   </div>
@@ -115,13 +116,11 @@ Finding a ticker by company name or ISIN is what the [Finance Database MCP serve
 
 ## Installation
 
-The hosted server needs nothing installed: pick your assistant below, and the first time it uses the Finance Toolkit a browser page asks for your [FMP API key](/fmp){:target="_blank"}, once. To run it on your own machine instead, see the [local server](#local-clients) further down.
+The hosted server needs nothing installed: pick your assistant below, and the first time it uses the Finance Toolkit a browser page asks for your [FMP API key](/fmp){:target="_blank"}, once. To run it on your own machine instead, pick your assistant in the guides below and choose [On your own machine](#local-clients).
 
 The server and the Finance Toolkit are open source under the MIT license, and the hosted server is free to use. The only thing you need is the FMP API key: the free plan is enough to try it out, and the paid plans add the full history, all exchanges and higher request limits. To see what it does before setting anything up, the [Playground](/projects/mcp-chat?server=ft) replays the answers the server gave to hundreds of example questions, with the tool calls, the formulas and the charts.
 
-### Remote Server
-
-<div class="mcp-main">
+<div class="mcp-main" id="remote-server">
   <div class="mcp-main__card mcp-main__card--chatgpt">
     <div class="mcp-main__head"><span class="mcp-main__icon"><img src="/assets/images/logos/openai.svg" alt="" width="26" height="26"></span><div><strong>ChatGPT</strong><span>As a custom plugin</span></div></div>
     <ol class="mcp-main__steps">
@@ -172,11 +171,21 @@ The server and the Finance Toolkit are open source under the MIT license, and th
   </div>
 </div>
 
-<p class="mcp-other">Claude Code, Cursor, VS Code, Codex CLI, Gemini CLI, Mistral Le Chat and Devin Desktop have their own steps below. Any other client takes the URL: <button type="button" class="mcp-copy mcp-copy--chip" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the URL"><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy URL</span></button></p>
 
-<div class="ft-tabs ft-tabs--guides" data-label="Step-by-step guide for" markdown="1">
+<div class="ft-tabs ft-tabs--guides" data-label="Step-by-step guides" markdown="1">
+<div class="ft-tabs__hint">Pick your assistant for the steps to add the server.</div>
 
-<details class="ft-details" id="remote-claude-desktop" markdown="1">
+<div class="ft-tabs__intro" data-mode="local" id="local-clients" markdown="1">
+
+One command sets it up: it finds your clients' config files and writes the entry, your FMP API key included:
+
+<button type="button" class="mcp-copy mcp-copy--wide" data-copy="uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup" title="Copy the command"><code>uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
+
+To add it by hand instead, follow the steps below and replace `FINANCIAL_MODELING_PREP_KEY` in its entry with your [FMP API key](/fmp){:target="_blank"}.
+
+</div>
+
+<details class="ft-details" id="remote-claude-desktop" data-client="Claude" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude (custom connector)</h3></summary>
 
   The [connector directory](https://claude.ai/directory/financetoolkit){:target="_blank"} is the quickest way in. To add the server by hand instead:
@@ -371,17 +380,17 @@ The server and the Finance Toolkit are open source under the MIT license, and th
 
 </details>
 
-</div>
+<details class="ft-details" id="remote-other" markdown="1">
+  <summary><i class="fas fa-plug"></i> <h3>Any other client</h3></summary>
 
-### Local Clients
+  Any client that supports remote MCP servers can use the hosted server. Add it as a server with this URL:
+  ```
+  https://financetoolkit.jeroenbouma.com/mcp
+  ```
+  The first time the client uses it, a browser page asks for your [FMP API key](/fmp){:target="_blank"}, once.
 
-The local server runs on your own machine, for clients that can start a local process. One command sets it up: it finds your clients' config files and writes the entry, your FMP API key included:
+</details>
 
-<button type="button" class="mcp-copy mcp-copy--wide" data-copy="uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup" title="Copy the command"><code>uvx --from &quot;financetoolkit[mcp]&quot; financetoolkit-mcp-setup</code><span class="mcp-copy__label"><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>
-
-To add it by hand instead, choose your client below and replace `FINANCIAL_MODELING_PREP_KEY` in its entry with your [FMP API key](/fmp){:target="_blank"}.
-
-<div class="ft-tabs ft-tabs--guides" data-label="Step-by-step guide for" markdown="1">
 
 <details class="ft-details" id="local-claude-desktop" markdown="1">
   <summary><i class="fas fa-robot"></i> <h3>Claude Desktop</h3></summary>
@@ -735,7 +744,7 @@ The optional FRED key follows the same pattern through `resolve_fred_api_key()`:
 
 ### Running It Yourself
 
-The local server runs the same code on your own computer. You don't need to install Python for it: [uv](https://docs.astral.sh/uv/getting-started/installation/){:target="_blank"} downloads the right Python and the package by itself. The setup command from [Local Clients](#local-clients) finds your assistants' config files, adds the Finance Toolkit next to any servers that are already there and saves your FMP key (and a FRED key, if you have one) in a `.env` file. It also installs the extra packages the `econometrics` tool needs, so that tool works straight away. To share one server with a team, you can host it over HTTP as well; [Hosting the Finance Toolkit MCP Server](/articles/hosting-the-finance-toolkit-mcp-server) walks through that.
+The local server runs the same code on your own computer. You don't need to install Python for it: [uv](https://docs.astral.sh/uv/getting-started/installation/){:target="_blank"} downloads the right Python and the package by itself. The setup command in the [local guides](#local-clients) finds your assistants' config files, adds the Finance Toolkit next to any servers that are already there and saves your FMP key (and a FRED key, if you have one) in a `.env` file. It also installs the extra packages the `econometrics` tool needs, so that tool works straight away. To share one server with a team, you can host it over HTTP as well; [Hosting the Finance Toolkit MCP Server](/articles/hosting-the-finance-toolkit-mcp-server) walks through that.
 
 <details class="ft-details ft-details--tech" id="tech-self-hosting" markdown="1">
   <summary><i class="fas fa-code" aria-hidden="true"></i> <b>Technical details</b></summary>
