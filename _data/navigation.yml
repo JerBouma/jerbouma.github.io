@@ -129,11 +129,6 @@ financetoolkit-mcp:
     url: /projects/financetoolkit/mcp#why-the-finance-toolkit-mcp
   - title: "Installation"
     url: /projects/financetoolkit/mcp#installation
-    children:
-      - title: Remote Server
-        url: /projects/financetoolkit/mcp#remote-server
-      - title: Local Clients
-        url: /projects/financetoolkit/mcp#local-clients
   - title: "How It Works"
     url: /projects/financetoolkit/mcp#how-it-works
     children:
