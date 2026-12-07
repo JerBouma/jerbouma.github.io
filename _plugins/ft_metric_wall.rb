@@ -11,6 +11,16 @@ module FtMetricWall
     ["discovery", "Discovery"], [nil, "Company Data"],
   ].freeze
 
+  # the line under the wall: areas combined into a few groups, each rounded down to 50 ("350+")
+  GROUPS = [
+    ["Ratios, models and company data", ["Ratios", "Models", "Company Data", "ETFs", "Discovery"]],
+    ["Economics and econometrics", ["Economics", "Econometrics"]],
+    ["Performance and portfolios", ["Performance", "Portfolio"]],
+    ["Technical indicators", ["Technicals"]],
+    ["Options and bonds", ["Options", "Fixed Income"]],
+    ["Risk measures", ["Risk"]],
+  ].freeze
+
   class Generator < Jekyll::Generator
     priority :highest
 
@@ -37,7 +47,13 @@ module FtMetricWall
       mixed = []
       queues = lanes.values.map(&:dup)
       mixed.concat(queues.map(&:shift).compact) until queues.all?(&:empty?)
-      site.data["ft_metric_wall"] = { "areas" => lanes.map { |k, v| { "name" => k, "count" => v.size } }, "metrics" => mixed }
+      areas = GROUPS.map do |name, parts|
+        n = parts.sum { |a| lanes.key?(a) ? lanes[a].size : 0 }
+        { "name" => name, "count" => "#{(n / 50) * 50}+", "exact" => n }
+      end
+      missing = lanes.keys - GROUPS.flat_map(&:last)
+      Jekyll.logger.warn("FtMetricWall:", "areas without a group: #{missing.join(', ')}") unless missing.empty?
+      site.data["ft_metric_wall"] = { "areas" => areas, "metrics" => mixed }
     end
   end
 
