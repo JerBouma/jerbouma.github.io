@@ -8087,6 +8087,34 @@ body.article-document {
 
 // the local setup command, on its own line under the Local Clients intro
 .page__content button.mcp-copy--wide { margin: 0 0 1em; }
+// the hosted server's URL above the assistant cards: the one thing every setup needs
+.page__content button.mcp-copy--url {
+  gap: 14px;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent-color) 55%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-color) 8%, var(--card-bg));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color) 8%, transparent);
+  code { color: var(--accent-color) !important; font-size: 1rem !important; font-weight: 600; }
+  .mcp-copy__tag {
+    flex: 0 0 auto;
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    i { margin-right: 4px; color: var(--accent-color); }
+  }
+  .mcp-copy__label { padding: 7px 14px; background: var(--accent-color); color: #fff; font-size: 0.85rem; }
+  &:hover { border-color: var(--accent-color); }
+  @media (max-width: 560px) {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    code { flex: 1 1 100%; order: 3; font-size: 0.88rem !important; }
+    .mcp-copy__label { margin-left: auto; }
+  }
+}
 
 // MCP page: the same question through a raw data server and through the Finance Toolkit MCP
 .page__content .mcp-flow {
