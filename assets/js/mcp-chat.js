@@ -65,7 +65,8 @@
   if (!SERVERS[server]) server = 'ft';
   var busy = false;
   var jump = $('.mcpc-jump');
-  var RECENT_KEY = 'mcpc-recent';
+  // an older version kept a list of recent chats here
+  try { localStorage.removeItem('mcpc-recent'); } catch (e) {}
   var topic = null;
   var fdAsof = '';
 
@@ -206,7 +207,6 @@
     df = {};
     items.forEach(prepare);
     renderTopics();
-    renderRecent();
     renderWelcome();
   });
 
@@ -235,7 +235,6 @@
     var py = root.querySelector('.mcpc-side__py');
     if (py) py.setAttribute('href', s === 'fd' ? '/projects/financedatabase' : '/projects/financetoolkit');
     renderList();
-    renderRecent();
     renderTopics();
     renderWelcome();
     showMatches();
@@ -257,31 +256,6 @@
     featured().forEach(function (it) {
       list.appendChild(sideButton(it.icon, it.title, function () { open(it); }, ['data-id', it.id]));
     });
-    markActive();
-  }
-  // the chats of this reader, newest first, as in the chat apps' sidebar; reopening one
-  // shows the answer at once
-  var recent = [];
-  try { recent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(function (x) { return x && x.id && x.q; }); } catch (e) {}
-  function remember(text, it) {
-    recent = [{ id: it.id, q: text }].concat(recent.filter(function (x) { return x.id !== it.id; })).slice(0, 8);
-    try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) {}
-    renderRecent();
-  }
-  function renderRecent() {
-    var list = $('.mcpc-recent');
-    list.innerHTML = '';
-    recent.forEach(function (x) {
-      var it = byId(x.id);
-      if (!it) return;
-      list.appendChild(sideButton('fa-message', x.q, function () {
-        clear();
-        if (!inPool(it)) setServer(it.server);
-        instant = true;
-        ask(x.q, it);
-      }, ['data-id', it.id]));
-    });
-    $('.mcpc-recent-label').hidden = !list.children.length;
     markActive();
   }
   function byId(id) { return items.filter(function (x) { return x.id === id; })[0]; }
@@ -566,7 +540,6 @@
   function play(text, it, switched) {
     var id = ++runId;
     setBusy(true);
-    remember(text, it);
     root.setAttribute('data-active', it.id);
     markActive();
     try { history.replaceState(null, '', '#' + it.id); } catch (e) {}
