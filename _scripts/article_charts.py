@@ -16,7 +16,7 @@ Articles covered:
   targets and 13F counts change over time, so they can't be fetched again);
   the Finance Toolkit dashboard is recalculated with prices up to that date.
 - The history series (/articles/black-death-economic-effects,
-  /articles/oil-price-crash-2014, ...): one
+  /articles/oil-price-crash-2014, /articles/china-wto-accession, ...): one
   event from economic history per article, from the Finance Toolkit's
   historical datasets. These need no key and end at a fixed date, so a rerun
   gives the same charts. Run only these with `python _scripts/article_charts.py history`.
@@ -540,6 +540,87 @@ def oil_crash_charts() -> dict:
     return charts
 
 
+# --- History series, part 3: China joins the WTO ------------------------------
+
+GMDB_SOURCE = "Global Macro Database (M\u00fcller, Xu, Lehbib and Chen, 2025)"
+WDI_RESERVES_SOURCE = "World Bank, World Development Indicators (total reserves including gold, from the IMF)"
+
+
+def by_year(frame: pd.DataFrame) -> pd.DataFrame:
+    frame = frame.copy()
+    frame.index = [int(str(year)) for year in frame.index]
+    return frame
+
+
+def wto_charts() -> dict:
+    """The charts of /articles/china-wto-accession."""
+    economics = Economics(start_date="1990-01-01", end_date="2020-12-31")
+    charts = {}
+
+    ratio = by_year(economics.get_exports_to_gdp_ratio(countries=["China", "Germany", "United States"])).loc[1990:2020]
+    charts["wto-exports-gdp"] = line(
+        "Exports as a share of GDP", ratio,
+        {"China": "China", "Germany": "Germany", "United States": "United States"}, "percent", 4,
+        subtitle="Exports of goods and services as a percentage of GDP, yearly, 1990 to 2020",
+        note=["Exports are measured as a share of the country's own GDP, so the ratio can fall while exports keep growing, when the rest of the economy grows faster. That is what happened in China after 2008."],
+        source=GMDB_SOURCE)
+
+    usd = by_year(economics.get_exports(usd=True)).loc[1990:2020]
+    # Venezuela's dollar exports jump to over 5 trillion in 2017, a conversion error in its hyperinflation
+    world = usd.drop(columns=["Venezuela"]).sum(axis=1, min_count=1)
+    levels = usd[["China", "Germany", "United States"]] * 1e6
+    share = (usd["China"] / world).to_frame("China")
+    charts["wto-exports-usd"] = {
+        "type": "tabs",
+        "title": "Exports of China, Germany and the United States",
+        "subtitle": "Exports of goods and services in current US dollars, and China's share of the exports of all countries, yearly, 1990 to 2020",
+        "note": [
+            "The world total adds up the dollar exports of every country in the database, about 215 to 220 a year. Venezuela is left out: its dollar exports jump to over $5 trillion in 2017, a conversion error during its hyperinflation.",
+            "Values are in dollars of the time, not adjusted for inflation, so the growth in dollars is larger than the growth in volume.",
+        ],
+        "source": GMDB_SOURCE,
+        "tabs": [
+            tab("In US dollars", line("Exports in current US dollars", levels,
+                                      {"China": "China", "Germany": "Germany", "United States": "United States"}, "usd", 0)),
+            tab("Share of world exports", line("China's share of world exports", share, {"China": "China"}, "percent", 4, area=True)),
+        ],
+    }
+
+    balance = by_year(economics.get_current_account_balance_to_gdp_ratio(countries=["China", "United States"])).loc[1990:2020]
+    charts["wto-current-account"] = line(
+        "Current account balance", balance, {"China": "China", "United States": "United States"}, "percent", 4,
+        subtitle="Current account balance as a percentage of GDP, yearly, 1990 to 2020",
+        note=["The current account is the trade balance in goods and services plus income and transfers from abroad. A surplus means a country earns more from the rest of the world than it spends there, and lends the difference abroad."],
+        source=GMDB_SOURCE)
+
+    reserves = by_year(Economics(start_date="1995-01-01", end_date="2020-12-31").get_foreign_exchange_reserves(countries=["China", "Japan"])).loc[1995:2020] * 1e6
+    fx = Economics(start_date="1993-01-01", end_date="2015-12-31").get_exchange_rates(period="daily")
+    fx.index = fx.index.astype(str)
+    yuan = fx.loc["1993-01-01":"2015-12-31", ["China"]].dropna()
+    charts["wto-reserves"] = {
+        "type": "tabs",
+        "title": "China's reserves and the yuan",
+        "subtitle": "Total reserves including gold at the end of each year in current US dollars, 1995 to 2020, and yuan per US dollar, daily, 1993 to 2015",
+        "note": [
+            "Reserves are a stock at the end of each year in dollars, so they also change with exchange rates and the gold price, not only with purchases.",
+            "A higher yuan line is a weaker yuan. On 1 January 1994 China unified its official and market exchange rates, which moved the official rate from 5.81 to 8.72 per dollar. The rate was then held close to 8.28 per dollar from 1998 until 21 July 2005.",
+        ],
+        "source": f"{WDI_RESERVES_SOURCE}; {BIS_FX_SOURCE}",
+        "tabs": [
+            tab("Reserves", line("Total reserves of China and Japan", reserves, {"China": "China", "Japan": "Japan"}, "usd", 0)),
+            tab("Yuan per dollar", line("Yuan per US dollar", yuan, {"China": "Yuan per US dollar"}, "number", 4)),
+        ],
+    }
+
+    vietnam = by_year(economics.get_exports_to_gdp_ratio(countries=["Vietnam", "China"])).loc[1995:2020]
+    charts["wto-then-now"] = line(
+        "Exports as a share of GDP, Vietnam and China", vietnam, {"Vietnam": "Vietnam", "China": "China"}, "percent", 4,
+        subtitle="Exports of goods and services as a percentage of GDP, yearly, 1995 to 2020",
+        note=["Vietnam joined the WTO on 11 January 2007. Its exports were already large compared with its economy, because much of what it exports is assembled from imported parts, which also makes its import ratio high."],
+        source=GMDB_SOURCE)
+    return charts
+
+
 # --- Binomial trees: how the tree price converges ----------------------------
 
 def binomial_charts() -> dict:
@@ -577,7 +658,7 @@ def binomial_charts() -> dict:
     }}
 
 
-HISTORY = [black_death_charts, oil_crash_charts]
+HISTORY = [black_death_charts, oil_crash_charts, wto_charts]
 NO_KEY = HISTORY + [binomial_charts]
 
 
