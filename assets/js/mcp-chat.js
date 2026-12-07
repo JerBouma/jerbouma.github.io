@@ -869,12 +869,16 @@
       if (ex) {
         var lab = ex.querySelector('.docs-example__label');
         label = lab ? lab.textContent.trim() : '';
-        var res = ex.querySelector('.docs-result');
+        // the result sits inside the example card or right after it, up to the next heading
+        var around = Array.prototype.slice.call(ex.children);
+        for (var s = ex.nextElementSibling; s && !/^H[1-6]$/.test(s.tagName); s = s.nextElementSibling) around.push(s);
+        var res = null;
+        around.some(function (c) { res = c.matches('.docs-result') ? c : c.querySelector('.docs-result'); return res; });
         if (res) {
           result = { chart: res.querySelector('.ft-chart'), table: res.querySelector('.docs-output') };
         } else {
           var after = false, parts = [];
-          Array.prototype.forEach.call(ex.children, function (c) {
+          around.forEach(function (c) {
             if (after) parts.push(c);
             if (c.tagName === 'P' && /^Which returns/.test(c.textContent.trim())) after = true;
           });
