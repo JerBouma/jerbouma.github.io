@@ -765,7 +765,8 @@ module DocsMetricPages
     return desc if second.lstrip.start_with?("$$", "- ", "|", "**") || plain(second).length < 60
     unless prose
       single = plain(first).split(/(?<=[.!?])\s+(?=[A-Z(])/).size == 1
-      return desc unless single && plain(first).length < 110 && !second.match?(CODE_VERB)
+      # one sentence of any length: the definition that follows says it again, in full
+      return desc unless single && !second.match?(CODE_VERB)
     end
     blocks.drop(1).join("\n\n")
   end
