@@ -1,3 +1,4 @@
+require "time"
 # Fills in `last_modified_at` for every page and document from the git history
 # (the commit that last touched the source file), unless the front matter sets
 # it explicitly. jekyll-sitemap turns the value into <lastmod> and
@@ -36,8 +37,17 @@ module LastModified
   end
 
   def self.apply(item)
-    return unless item.data["last_modified_at"].nil?
     return unless item.respond_to?(:relative_path)
+    set = item.data["last_modified_at"]
+    unless set.nil?
+      # a hand-set "Updated:" date on a page (not an article, whose date marks a content change
+      # on purpose) follows the last commit when that is later, so it can't go stale
+      return if item.data["collection"] == "article"
+      git = dates(item.site)[item.relative_path]
+      was = set.respond_to?(:to_time) ? set.to_time : (Time.parse(set.to_s) rescue nil)
+      item.data["last_modified_at"] = git if git && was && git.to_date > was.to_date
+      return
+    end
     date = dates(item.site)[item.relative_path]
     if date.nil?
       file = File.join(item.site.source, item.relative_path)
