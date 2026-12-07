@@ -8032,6 +8032,28 @@ body.article-document {
   line-height: 1.6;
 }
 
+// more than four related pages: the line becomes the box's label over a list in columns
+.page__content p.docs-siblings:has(+ ul.docs-siblings-list) {
+  margin-bottom: 0;
+  padding-bottom: 0.2em;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.page__content ul.docs-siblings-list {
+  margin: 0 0 1.3em;
+  padding: 0.2em 1em 0.7em 2.2em;
+  border: 1px solid var(--card-border);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  color: var(--text-secondary);
+  font-size: 0.9em;
+  line-height: 1.6;
+  columns: 2 15em;
+
+  li { margin: 0; break-inside: avoid; }
+}
+
 // The full table laid over a method's chart by its Table button (_includes pattern of the
 // article charts): the panel scrolls, the table keeps its sticky header
 .page__content .docs-result {

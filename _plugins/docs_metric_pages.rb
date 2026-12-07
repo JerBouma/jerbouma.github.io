@@ -71,6 +71,9 @@ module DocsMetricPages
   # method page that took its place ("get_moving_average--hull")]. Old links and
   # anchors forward there; a method page under the old slug needs no redirect.
   REMOVED = {
+    "discovery" => {
+      "sector-performance-sector-performance" => ["sector-performance-sector-performance", "get_sectors_performance"],
+    },
     "technicals"  => {
       "get_exponential_moving_average"         => ["exponential-moving-average-ema", "get_moving_average--exponential"],
       "get_double_exponential_moving_average"  => ["double-exponential-moving-average-dema", "get_moving_average--double-exponential"],
@@ -132,6 +135,7 @@ module DocsMetricPages
       "get_reinvestment_rate" => ["reinvestment-rate", "get_retention_ratio"],
     },
     "risk" => {
+      "component-value-at-risk-cvar" => ["component-value-at-risk-cvar", "get_component_value_at_risk"],
       "get_move_significance" => ["move-significance", "/projects/financetoolkit/docs/econometrics/move-significance"],
       "get_corwin_schultz_spread" => ["corwin-schultz-spread", "get_bid_ask_spread--corwin-schultz"],
       "get_abdi_ranaldo_spread"   => ["abdi-ranaldo-spread", "get_bid_ask_spread--abdi-ranaldo"],
@@ -771,7 +775,14 @@ module DocsMetricPages
     out = +""
     description = readable_definition_link(skip_code_opener(parts[:description], key, mcp_key.end_with?("--variant")))
     # "Also known as" is a list of names for search, set small and grey under the text
-    description = description.gsub(/^(\*\*Also known as:\*\*.*)$/) { "#{Regexp.last_match(1)}\n{: .docs-aka}" }
+    # a name that only repeats the page's title ("KPSS test" on the KPSS Test page) goes
+    norm = ->(t) { t.downcase.sub(/\s*\([^)]*\)\z/, "").gsub(/[-\s]+/, " ").sub(/ (indicator|ratio|oscillator|index|test)\z/, "").strip }
+    titles = [norm.(name)]
+    description = description.gsub(/^\*\*Also known as:\*\*[ \t]*(.+)$/) do
+      names = Regexp.last_match(1).sub(/\.\z/, "").split(/,\s*(?![^()]*\))/)
+      kept = names.reject { |n| titles.include?(norm.(n)) }.uniq { |n| norm.(n) }
+      kept.empty? ? "" : "**Also known as:** #{kept.join(', ')}.\n{: .docs-aka}"
+    end
     parameters = parameters_for(parts[:arguments])
     notes = parts.key?(:notes) ? parts[:notes].to_s : notes_for(parts[:arguments].to_s)
     mcp = mcp_question(site, key, mcp_key)
@@ -1079,6 +1090,8 @@ module DocsMetricPages
       text = text.sub(/\A[A-Z][\w-]*(?: [A-Z][\w-]*)+: /, "") if bullet
       ["text", text, bullet]
     end
+    # two matches inside one paragraph take it once
+    pieces = pieces.uniq { |kind, text, _| [kind, text] }
     # a docstring bullet reads "- Parkinson - uses the daily trading range…"; the
     # variant's name goes in front ("Parkinson Volatility uses…")
     if intro && (at = pieces.index { |_, _, bullet| bullet } || pieces.index { |kind, _, _| kind == "text" })
@@ -1111,7 +1124,7 @@ module DocsMetricPages
     return text if siblings.empty?
     links = siblings.map { |t, u| "[#{t}](#{u})" }
     list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
-    text + "\n\nThe same function with another argument gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page.\n{: .docs-siblings}"
+    text + (links.size > 4 ? "\n\nRelated variants, each on its own page:\n{: .docs-siblings}\n\n" + links.map { |l| "- #{l}" }.join("\n") + "\n{: .docs-siblings-list}" : "\n\n#{links.size > 1 ? 'Related variants, each on its own page' : 'A related variant has its own page'}: #{list}.\n{: .docs-siblings}")
   end
 
   # A docstring with several named methods describes each in a block of its own
@@ -1209,7 +1222,7 @@ module DocsMetricPages
       list = links.size > 1 ? "#{links[0..-2].join(', ')} and #{links[-1]}" : links[0]
       # the other methods of the same function, said as such: "The Polarized Fractal
       # Efficiency has a page" on the Efficiency Ratio's page left the link unexplained
-      text += "\n\nWith another method, the same function gives the #{list}, #{links.size > 1 ? 'each ' : ''}on its own page.\n{: .docs-siblings}"
+      text += (links.size > 4 ? "\n\nRelated methods, each on its own page:\n{: .docs-siblings}\n\n" + links.map { |l| "- #{l}" }.join("\n") + "\n{: .docs-siblings-list}" : "\n\n#{links.size > 1 ? 'Related methods, each on its own page' : 'A related method has its own page'}: #{list}.\n{: .docs-siblings}")
     end
     all = blocks[:blocks].map { |b| b[:name] }
     parts.merge(:description => text, :summary => own.map { |b| b[:text] }.join("\n\n"),
@@ -1222,14 +1235,42 @@ module DocsMetricPages
     block = blocks[:blocks].find { |b| b[:name] == variant["block"] }
     intro = blocks[:intro].dup
     intro.shift if intro.first.to_s.match?(CODE_VERB)
-    # the method first, the function's general context after it
+    # The function's general introduction is written for the whole family and stays on the
+    # function's own page. A method's page keeps only the paragraphs that define symbols its
+    # formula uses (the shock e_t of every GARCH model), with the formulas right under them,
+    # as the setup before the method; a closing line links to the family's page.
+    setup = setup_paragraphs(intro, block[:text])
     closing = own_aka(blocks[:closing], [block[:name]])
-    text = ([block[:text]] + intro + closing).join("\n\n")
+    family = base && base[:url] ? ["The [#{base[:title]}](#{base[:url]}) page explains what the related methods share and lists all of them.\n{: .docs-siblings}"] : []
+    # the setup follows the method's opening paragraph, which names it
+    own = block[:text].split(/\n\s*\n/)
+    own = own.take(1) + setup + own.drop(1)
+    text = (own + family + closing).join("\n\n")
     example = variant["example"] ? variant["example"].strip : variant_example(parts[:example], fn_name, variant["argument"], variant["drop"])
     example += "\n\nWhich returns:\n\n#{variant['output'].strip}" if variant["output"]
     all = blocks[:blocks].map { |b| b[:name] }
     { :description => text, :arguments => parts[:arguments], :example => example, :summary => block[:text],
       :references => block_references(parts[:references], [block[:name]], all, false) }
+  end
+
+  # Paragraphs of a function's introduction that a method's formula depends on: a paragraph
+  # with inline math whose symbols the method's text uses, and the display formulas after it.
+  def setup_paragraphs(intro, block_text)
+    keep = []
+    intro.each_with_index do |para, i|
+      next if para.strip.start_with?("$$", "- ", "|")
+      # variables such as e_{t} or \sigma_{t}, not values or conditions such as H = 0.5
+      symbols = para.scan(/\$\$(.+?)\$\$/m).flatten.map(&:strip)
+                    .select { |x| x.length >= 2 && x.match?(/[_\\]/) && !x.match?(/[=<>]/) }
+      next unless symbols.any? { |sym| block_text.include?(sym) }
+      keep << para
+      j = i + 1
+      while j < intro.size && intro[j].strip.start_with?("$$")
+        keep << intro[j]
+        j += 1
+      end
+    end
+    keep.uniq
   end
 
   def variant_example(example, fn_name, argument, drop = [])
