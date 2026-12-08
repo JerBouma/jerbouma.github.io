@@ -100,7 +100,7 @@
         {% endif %}
         {% else %}
         {% if nav.url %}
-          <a href="{{ nav.url | relative_url }}"{% if nav.url == page.url %} class="active"{% endif %}><span class="nav__sub-title">{{ nav.title }}</span></a>
+          <a href="{{ nav.url | relative_url }}"{% if nav.url == page.url %} class="active"{% endif %}><span class="nav__sub-title{% if nav.strong %} nav__sub-title--strong{% endif %}">{{ nav.title }}</span></a>
         {% else %}
           <span class="nav__sub-title">{{ nav.title }}</span>
         {% endif %}

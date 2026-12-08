@@ -127,8 +127,14 @@ financetoolkit-mcp:
     url: /projects/financetoolkit/mcp#site-nav
   - title: "Why this MCP"
     url: /projects/financetoolkit/mcp#why-the-finance-toolkit-mcp
+    children:
+      - title: The Model Reasons, the Code Calculates
+        url: /projects/financetoolkit/mcp#the-model-reasons-the-code-calculates
+      - title: 1400+ Metrics, From Ratios to Macro
+        url: /projects/financetoolkit/mcp#1400-metrics-from-ratios-to-macro
   - title: "Installation"
     url: /projects/financetoolkit/mcp#installation
+    strong: true
   - title: "How It Works"
     url: /projects/financetoolkit/mcp#how-it-works
     children:

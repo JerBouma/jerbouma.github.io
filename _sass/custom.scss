@@ -2450,6 +2450,10 @@ body.wide-no-sidebar:not(.no-title) {
     transition: color 0.2s ease, background 0.2s ease;
   }
 
+  // a section that should stand out from the rest (`strong: true` in _data/navigation.yml),
+  // such as Installation on the MCP page
+  .nav__sub-title.nav__sub-title--strong { color: var(--text-primary) !important; }
+
   // Top-level nav items (parent groups)
   > ul.nav__items > li {
     margin-bottom: 4px;
