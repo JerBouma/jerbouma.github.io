@@ -1,4 +1,5 @@
 require "json"
+require_relative "article_chart_data"
 require "kramdown"
 
 # The Medium version of every live article, shown on the unlisted page
@@ -182,7 +183,7 @@ module MediumVersions
 
   def chart_specs(site)
     @chart_specs ||= begin
-      JSON.parse(File.read(File.join(site.source, "assets/data/article-charts.json")))["charts"] || {}
+      ArticleChartData.charts(site)
     rescue StandardError
       {}
     end

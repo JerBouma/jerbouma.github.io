@@ -4,15 +4,14 @@
 # and points the page's charts at it. article-charts.json stays the one file that is
 # edited and committed; the per-page files exist only in the build.
 require "json"
+require_relative "article_chart_data"
 
 module ChartDataPerPage
   SOURCE = "/assets/data/article-charts.json"
   ATTR = %r{data-chart="([^"]+)" data-src="#{Regexp.escape(SOURCE)}\?v=(\d+)"}
 
   def self.charts(site)
-    @charts = nil if @charts_for != site.time
-    @charts_for = site.time
-    @charts ||= JSON.parse(File.read(File.join(site.source, SOURCE)))["charts"]
+    ArticleChartData.charts(site)
   end
 
   def self.split(page)
