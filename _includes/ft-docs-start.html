@@ -1,10 +1,10 @@
 {%- comment -%}
-  The opening of every Finance Toolkit docs page (written by assets/python/docs.py): the API key
-  first, then the two ways to use the module, in an AI assistant through the MCP server and in Python.
+  The opening of every Finance Toolkit docs page (written by assets/python/docs.py): a one-line
+  API key note (left out when the module needs no key), then the two ways to use the module, in an AI assistant through the MCP server and in Python.
   Parameters:
     key      "fmp" (default): the module needs a Financial Modeling Prep key
              "partly": only some functions need one (Fixed Income)
-             "none": no key needed (Economics)
+             "none": no key needed, no note (Economics)
     mcp      "no" when the module isn't on the MCP server (Portfolio Attribution)
     install  the pip command, when the module needs an extra (Econometrics)
     note     a sentence under the install command
@@ -12,37 +12,22 @@
 {%- assign key = include.key | default: "fmp" -%}
 {%- assign install = include.install | default: "pip install financetoolkit -U" -%}
 <div class="ft-start">
-{%- if key == "none" %}
-  <div class="ft-start__key ft-start__key--free">
-    <i class="fas fa-check" aria-hidden="true"></i>
-    <div class="ft-start__key-text">
-      <p class="ft-start__title">No API key needed for this module</p>
-      <p>It reads public sources directly, such as the Global Macro Database, the OECD, FRED, Eurostat and the Bank for International Settlements. The rest of the Finance Toolkit runs on a <a href="/fmp" target="_blank" rel="noopener">Financial Modeling Prep API key</a>.</p>
-    </div>
-  </div>
-{%- else %}
+{%- unless key == "none" %}
   <div class="ft-start__key">
     <i class="fas fa-key" aria-hidden="true"></i>
-    <div class="ft-start__key-text">
-      {%- if key == "partly" %}
-      <p class="ft-start__title">Some of this module needs a Financial Modeling Prep API key</p>
-      <p>The Treasury prices and the market data come from public sources and need no key. The corporate bond spreads over Treasuries use the Treasury par yield curve from Financial Modeling Prep, which needs your own API key. So does the rest of the Finance Toolkit, in Python and through the MCP server alike.</p>
-      {%- else %}
-      <p class="ft-start__title">You need a Financial Modeling Prep API key</p>
-      <p>The prices, financial statements and company data behind this module come from Financial Modeling Prep, with your own API key{% unless include.mcp == "no" %}, in Python and through the MCP server alike{% endunless %}. The free plan covers 250 requests a day, five years of history and companies listed in the US. The paid plans add 30+ years of annual and quarterly statements and every exchange.</p>
-      {%- endif %}
-    </div>
-    <div class="ft-start__key-action">
-      <a class="ft-start__button" href="/fmp" target="_blank" rel="noopener">Get an API key</a>
-      <span>15% off the paid plans, and it supports the project</span>
-    </div>
+    {%- if key == "partly" %}
+    <p class="ft-start__key-text"><b>The bond spreads need a Financial Modeling Prep API key.</b> The Treasury data is free.</p>
+    {%- else %}
+    <p class="ft-start__key-text"><b>Needs a Financial Modeling Prep API key.</b> The free plan is enough to try it; paid plans add 30+ years and every exchange.</p>
+    {%- endif %}
+    <a class="ft-start__button" href="/fmp" target="_blank" rel="noopener">Get a key, 15% off</a>
   </div>
-{%- endif %}
+{%- endunless %}
   <div class="ft-start__ways ft-howto-scope{% if include.mcp == "no" %} ft-start__ways--one{% endif %}">
   {%- unless include.mcp == "no" %}
     <div class="ft-start__way ft-start__way--ai">
       <p class="ft-start__way-title"><i class="fas fa-comment-dots" aria-hidden="true"></i> In an AI assistant</p>
-      <p>Connect the hosted Finance Toolkit MCP server to your assistant and ask in plain English. There is nothing to install, and the first time it asks for your key. Pick yours:</p>
+      <p>Ask in plain English through the hosted MCP server, with nothing to install. Pick yours:</p>
       <div class="ft-start__assistants">
         <a href="/projects/financetoolkit/mcp#remote-chatgpt" data-howto="chatgpt" aria-expanded="false" title="ChatGPT: show the steps"><img src="/assets/images/logos/openai.svg" alt="" width="22" height="22"><span>ChatGPT</span></a>
         <a href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener" title="Claude: add it from the connector directory"><img src="/assets/images/logos/claude.svg" alt="" width="22" height="22"><span>Claude</span></a>
