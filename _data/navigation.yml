@@ -323,7 +323,7 @@ financetoolkit-docs-discovery:
       url: /projects/financetoolkit/docs/discovery#get_stock_list
     - title: Floating Shares
       url: /projects/financetoolkit/docs/discovery#get_stock_shares_float
-    - title: Sector Performance
+    - title: Sector Performance History
       url: /projects/financetoolkit/docs/discovery#get_sectors_performance
     - title: Biggest Gainers
       url: /projects/financetoolkit/docs/discovery#get_biggest_gainers
@@ -1811,7 +1811,7 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_value_at_risk--filtered-historic
       - title: "Expectile VaR"
         url: /projects/financetoolkit/docs/risk#get_value_at_risk--expectile
-      - title: "Conditional Value at Risk (cVaR)"
+      - title: "Conditional Value at Risk (CVaR)"
         url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk
       - title: "Gaussian CVaR"
         url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--gaussian
@@ -1837,7 +1837,7 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_conditional_drawdown_at_risk
       - title: "Marginal Value at Risk (mVaR)"
         url: /projects/financetoolkit/docs/risk#get_marginal_value_at_risk
-      - title: "Component Value at Risk (cVaR)"
+      - title: "Component Value at Risk"
         url: /projects/financetoolkit/docs/risk#get_component_value_at_risk
       - title: "CoVaR"
         url: /projects/financetoolkit/docs/risk#get_covar
