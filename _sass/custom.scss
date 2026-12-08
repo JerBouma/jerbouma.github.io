@@ -5894,17 +5894,9 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 6px;
-  position: sticky;
-  bottom: 0;
-  z-index: 2;
-  margin: 14px 0 0;
-  padding: 10px 2px 4px;
-  border-top: 1px solid var(--card-border);
-  // opaque, as the list scrolls under it: the colour of the page card behind the sidebar
-  background: #172133;
+  margin: -6px 0 16px;
+  padding: 0 2px;
   color: var(--text-muted);
-
-  :root[data-theme="light"] & { background: #f9fafc; }
   font-size: 12.5px;
   line-height: 1.5;
 
@@ -5920,9 +5912,6 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
 
     &:hover { color: var(--accent-color); border-color: rgba(56, 189, 248, 0.4); }
   }
-
-  // phones: the sidebar is folded behind the menu button, the line sits at its end
-  @media (max-width: 1023px) { position: static; }
 }
 
 .page__content p.docs-browse-hint {
