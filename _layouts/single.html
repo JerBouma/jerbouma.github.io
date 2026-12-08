@@ -17,6 +17,9 @@ layout: default
     {% include breadcrumbs.html %}
   {% endunless %}
 {% endif %}
+{%- comment -%} The Finance Toolkit docs: every function also runs in ChatGPT or Claude through the
+MCP server, said once under the breadcrumbs, above the sidebar and the page. {%- endcomment -%}
+{% if page.url contains "/projects/financetoolkit/docs" %}<p class="docs-assist-bar"><span>Ask in plain English:</span> <a href="/projects/financetoolkit/mcp#remote-chatgpt">ChatGPT</a> <a href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Claude</a></p>{% endif %}
 
 <div id="main" role="main">
   {% include sidebar.html %}
