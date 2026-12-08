@@ -14,13 +14,7 @@ sidebar:
 
 The Portfolio Optimization module builds portfolios from the tickers of a Toolkit: minimum variance, maximum Sharpe ratio, mean-variance, risk parity, Hierarchical Risk Parity, minimum CVaR and Black-Litterman weights, the efficient frontier, risk contributions, stress tests and attribution.
 
-Use it in Claude, ChatGPT or another AI assistant through the [Finance Toolkit MCP](/projects/financetoolkit/mcp), or install the Python package:
-
-```python
-pip install financetoolkit -U
-```
-
-{% include docs-search.html %}
+{% include ft-docs-start.html %}
 
 {% include financetoolkit-getting-started/portfolio-optimization.md %}
 
