@@ -1,0 +1,69 @@
+{%- comment -%}
+  Setup steps for the hosted Finance Toolkit MCP server, shown in place on the docs pages: a
+  link with data-howto="chatgpt|gemini|grok" inside the same .ft-howto-scope opens the matching
+  panel instead of leaving for the MCP page (its href stays as the fallback). Claude needs no
+  steps: it links straight to its connector. The steps follow the full guides on
+  /projects/financetoolkit/mcp; change them there and here together.
+{%- endcomment -%}
+{%- capture url_copy -%}<button type="button" class="ft-howto__url" data-copy="https://financetoolkit.jeroenbouma.com/mcp" title="Copy the server URL"><code>https://financetoolkit.jeroenbouma.com/mcp</code><span><i class="far fa-copy" aria-hidden="true"></i> Copy</span></button>{%- endcapture -%}
+<div class="ft-howto" data-howto-panel="chatgpt" hidden>
+  <p class="ft-howto__title"><img src="/assets/images/logos/openai.svg" alt="" width="18" height="18"> ChatGPT</p>
+  <ol>
+    <li>Open Plugins, click <b>+</b> and choose <b>Add custom MCP server</b>.</li>
+    <li>Name it <i>Finance Toolkit</i> and paste the server URL under <b>Connection</b>: {{ url_copy }}</li>
+    <li>Choose <b>OAuth</b>, confirm, then select <b>Create as a plugin</b> and install it.</li>
+    <li>In a chat, type <b>@</b> and pick <i>Finance Toolkit</i>. The first time, a browser window asks for your <a href="/fmp" target="_blank" rel="noopener">FMP API key</a>.</li>
+  </ol>
+  <a class="ft-howto__open" href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Open ChatGPT plugins <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+<div class="ft-howto" data-howto-panel="gemini" hidden>
+  <p class="ft-howto__title"><img src="/assets/images/logos/gemini.svg" alt="" width="18" height="18"> Gemini</p>
+  <ol>
+    <li>On gemini.google.com, click the gear at the bottom left and choose <b>Developer Mode</b>. Whether it shows depends on your account and country.</li>
+    <li>Under <b>Choose an app</b>, click <b>Create new</b>, paste the server URL and click <b>Next</b>: {{ url_copy }}</li>
+    <li>Link your Google account, enter your <a href="/fmp" target="_blank" rel="noopener">FMP API key</a> once and click <b>Authorize Access</b>.</li>
+    <li>In a chat, type <b>@</b> to pick the Finance Toolkit, or just ask a financial question.</li>
+  </ol>
+  <a class="ft-howto__open" href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+<div class="ft-howto" data-howto-panel="grok" hidden>
+  <p class="ft-howto__title"><img src="/assets/images/logos/grok.svg" alt="" width="18" height="18"> Grok</p>
+  <ol>
+    <li>Open <b>Connectors</b>, click <b>New connector</b> and choose <b>Custom</b>.</li>
+    <li>Name it <i>Finance Toolkit</i> and paste the server URL: {{ url_copy }}</li>
+    <li>Save it. The first time Grok uses it, a browser window asks for your <a href="/fmp" target="_blank" rel="noopener">FMP API key</a>.</li>
+  </ol>
+  <a class="ft-howto__open" href="https://grok.com/connectors" target="_blank" rel="noopener">Open Grok connectors <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+{%- unless ft_howto_script %}{% assign ft_howto_script = true %}
+<script>
+  (function () {
+    if (window.ftHowto) return;
+    window.ftHowto = true;
+    document.addEventListener('click', function (e) {
+      var copy = e.target.closest('.ft-howto__url');
+      if (copy) {
+        if (navigator.clipboard) navigator.clipboard.writeText(copy.getAttribute('data-copy')).catch(function () {});
+        var label = copy.querySelector('span');
+        label.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied';
+        setTimeout(function () { label.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i> Copy'; }, 1600);
+        return;
+      }
+      var link = e.target.closest('[data-howto]');
+      if (!link) return;
+      var scope = link.closest('.ft-howto-scope');
+      if (!scope) return;
+      e.preventDefault();
+      var name = link.getAttribute('data-howto');
+      scope.querySelectorAll('[data-howto-panel]').forEach(function (p) {
+        p.hidden = p.getAttribute('data-howto-panel') !== name || !p.hidden;
+      });
+      scope.querySelectorAll('[data-howto]').forEach(function (a) {
+        var open = a === link && !scope.querySelector('[data-howto-panel="' + name + '"]').hidden;
+        a.classList.toggle('is-open', open);
+        a.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+  })();
+</script>
+{%- endunless %}

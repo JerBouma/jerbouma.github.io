@@ -38,18 +38,17 @@
     </div>
   </div>
 {%- endif %}
-  <div class="ft-start__ways{% if include.mcp == "no" %} ft-start__ways--one{% endif %}">
+  <div class="ft-start__ways ft-howto-scope{% if include.mcp == "no" %} ft-start__ways--one{% endif %}">
   {%- unless include.mcp == "no" %}
-    <div class="ft-start__way">
+    <div class="ft-start__way ft-start__way--ai">
       <p class="ft-start__way-title"><i class="fas fa-comment-dots" aria-hidden="true"></i> In an AI assistant</p>
       <p>Connect the hosted Finance Toolkit MCP server to your assistant and ask in plain English. There is nothing to install, and the first time it asks for your key. Pick yours:</p>
       <div class="ft-start__assistants">
-        <a href="/projects/financetoolkit/mcp#remote-chatgpt" title="ChatGPT"><img src="/assets/images/logos/openai.svg" alt="" width="22" height="22"><span>ChatGPT</span></a>
+        <a href="/projects/financetoolkit/mcp#remote-chatgpt" data-howto="chatgpt" aria-expanded="false" title="ChatGPT: show the steps"><img src="/assets/images/logos/openai.svg" alt="" width="22" height="22"><span>ChatGPT</span></a>
         <a href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener" title="Claude: add it from the connector directory"><img src="/assets/images/logos/claude.svg" alt="" width="22" height="22"><span>Claude</span></a>
-        <a href="/projects/financetoolkit/mcp#remote-gemini-app" title="Gemini"><img src="/assets/images/logos/gemini.svg" alt="" width="22" height="22"><span>Gemini</span></a>
-        <a href="/projects/financetoolkit/mcp#remote-grok" title="Grok"><img src="/assets/images/logos/grok.svg" alt="" width="22" height="22"><span>Grok</span></a>
+        <a href="/projects/financetoolkit/mcp#remote-gemini-app" data-howto="gemini" aria-expanded="false" title="Gemini: show the steps"><img src="/assets/images/logos/gemini.svg" alt="" width="22" height="22"><span>Gemini</span></a>
+        <a href="/projects/financetoolkit/mcp#remote-grok" data-howto="grok" aria-expanded="false" title="Grok: show the steps"><img src="/assets/images/logos/grok.svg" alt="" width="22" height="22"><span>Grok</span></a>
       </div>
-      <p class="ft-start__links"><a href="/projects/financetoolkit/mcp#installation">Other assistants</a></p>
     </div>
   {%- endunless %}
     <div class="ft-start__way">
@@ -59,5 +58,8 @@
       {%- if include.note %}<p>{{ include.note }}</p>{% endif %}
       <p>The <a href="#getting-started">Getting Started</a> section below loads your first companies.</p>
     </div>
+  {%- unless include.mcp == "no" %}
+    <div class="ft-start__howtos">{% include ft-assistant-howto.html %}</div>
+  {%- endunless %}
   </div>
 </div>
