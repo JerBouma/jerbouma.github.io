@@ -1,8 +1,8 @@
 ---
 title: "China's WTO Entry: How Exports Rose to 36% of GDP"
 seo_title: "China WTO Accession Economic Impact: Exports to 36% of GDP"
-date: 2026-12-11 07:00:00 +0100
-last_modified_at: 2026-12-11
+date: 2026-12-09 07:00:00 +0100
+last_modified_at: 2026-12-09
 permalink: /articles/china-wto-accession
 excerpt: "China joined the WTO on 11 December 2001. Within five years its exports rose from 22% to 36% of GDP, and by 2013 it exported more than any other country."
 description: "China's WTO accession and its economic impact: exports rose from 22% to 36% of GDP in five years, the surplus reached 10% of GDP and reserves $3.9 trillion."
