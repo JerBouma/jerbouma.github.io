@@ -4,11 +4,14 @@ layout: null
 # Every crawler is welcome: search engines, AI search indexers, user-triggered
 # AI fetchers and AI training crawlers alike. Pages that should stay out of
 # search results carry a noindex tag instead of being blocked here, so
-# crawlers can actually see it. Assets (CSS, JS, notebooks) must stay
-# crawlable: the notebook pages fetch their .ipynb files client-side.
+# crawlers can actually see it; the Medium copies below are the exception.
+# Assets (CSS, JS, notebooks) must stay crawlable: the notebook pages fetch
+# their .ipynb files client-side.
 User-agent: *
 Allow: /
-# unlisted drafts page, not meant for search results
+# the unlisted Medium versions of the articles: copies of pages that are
+# already here, kept away from search engines and AI crawlers alike
+Disallow: /m7r4
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: {{ site.url }}/sitemap.xml
