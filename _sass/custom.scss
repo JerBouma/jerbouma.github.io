@@ -554,6 +554,53 @@ img[width="1512"] {
 
 // Module switcher — makes it obvious other Finance Toolkit modules exist,
 // beyond the collapsed "Modules" sidebar section.
+// The opening of the Finance Toolkit docs pages (_includes/ft-docs-start.html): the API key,
+// then the MCP server and Python side by side
+.ft-start { margin: 1.4em 0 2em; }
+.ft-start__key {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 16px 18px; margin-bottom: 14px;
+  border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 14px;
+  background: rgba(245, 158, 11, 0.08);
+  > i { font-size: 1.3rem; color: #f59e0b; flex: 0 0 auto; }
+  &--free { border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.07); > i { color: #34d399; } }
+}
+.ft-start__key-text { flex: 1 1 380px; min-width: 0;
+  p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); }
+  p + p { margin-top: 4px; }
+}
+.ft-start__title { font-weight: 700; color: var(--text-primary) !important; font-size: 1rem !important; }
+.ft-start__key-action { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto;
+  span { font-size: 0.75rem; color: var(--text-muted); max-width: 190px; text-align: center; line-height: 1.35; }
+}
+.page__content a.ft-start__button {
+  display: inline-block; padding: 9px 18px; border-radius: 10px;
+  background: #f59e0b; color: #111827 !important; font-weight: 700; font-size: 0.92rem;
+  text-decoration: none !important; white-space: nowrap;
+  &:hover { background: #fbbf24; }
+}
+.ft-start__ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  &--one { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); }
+}
+.ft-start__way {
+  padding: 16px 18px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg);
+  min-width: 0;
+  p { margin: 0 0 8px; font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); }
+  p:last-child { margin-bottom: 0; }
+  .highlighter-rouge { margin: 0 0 10px !important; }
+}
+.ft-start__way-title { font-weight: 700; color: var(--text-primary) !important; font-size: 1rem !important;
+  i { color: var(--accent-color); margin-right: 6px; }
+}
+.ft-start__assistants { display: flex; flex-wrap: wrap; gap: 8px;
+  a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px;
+      background: #fff; border: 1px solid var(--card-border); transition: transform 0.15s ease, border-color 0.15s ease; }
+  a:hover { transform: translateY(-2px); border-color: var(--card-hover-border, #38bdf8); }
+  img { width: 22px; height: 22px; margin: 0; }
+}
+.ft-start__links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; font-weight: 600; }
+
 .ft-module-switcher {
   display: flex;
   flex-wrap: wrap;

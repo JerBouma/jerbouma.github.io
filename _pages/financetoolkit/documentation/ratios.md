@@ -19,13 +19,7 @@ sidebar:
 
 The Ratios Module contains 130+ ratios divided into 5 categories: efficiency, liquidity, profitability, solvency and valuation. Each ratio is calculated using the data from the Toolkit module.
 
-Use it in Claude, ChatGPT or another AI assistant through the [Finance Toolkit MCP](/projects/financetoolkit/mcp), or install the Python package:
-
-```python
-pip install financetoolkit -U
-```
-
-{% include docs-search.html %}
+{% include ft-docs-start.html %}
 
 {% include financetoolkit-getting-started/ratios.md %}
 

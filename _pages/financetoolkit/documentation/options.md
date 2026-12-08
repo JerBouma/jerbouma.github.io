@@ -18,13 +18,7 @@ sidebar:
 
 The Options module calculates important options metrics including First, Second and Third Order Greeks, the Black-Scholes Model, Option Chains, Implied Volatilities, Breeden–Litzenberger and more.
 
-Use it in Claude, ChatGPT or another AI assistant through the [Finance Toolkit MCP](/projects/financetoolkit/mcp), or install the Python package:
-
-```python
-pip install financetoolkit -U
-```
-
-{% include docs-search.html %}
+{% include ft-docs-start.html %}
 
 {% include financetoolkit-getting-started/options.md %}
 

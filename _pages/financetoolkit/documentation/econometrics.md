@@ -17,13 +17,7 @@ sidebar:
 
 The Econometrics module contains statistical tests and estimators for financial time series and panel data. It covers unit root and cointegration tests, regression estimators (OLS, WLS, GLS, quantile, logit, probit, Fama-MacBeth), causal inference methods (instrumental variables, difference-in-differences, regression discontinuity, propensity score matching, synthetic control), panel data estimators, specification and diagnostic tests, time series forecasting (ARIMA, VAR, VECM) and event studies.
 
-Use it in Claude, ChatGPT or another AI assistant through the [Finance Toolkit MCP](/projects/financetoolkit/mcp), or in Python. Unlike the other modules, this one depends on `statsmodels` and `linearmodels`. These are bundled in the optional `econometrics` extra, so install the Finance Toolkit with:
-
-```python
-pip install "financetoolkit[econometrics]" -U
-```
-
-{% include docs-search.html %}
+{% include ft-docs-start.html install='pip install "financetoolkit[econometrics]" -U' note="This module depends on statsmodels and linearmodels, which come with the econometrics extra." %}
 
 {% include financetoolkit-getting-started/econometrics.md %}
 

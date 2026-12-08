@@ -1419,26 +1419,27 @@ _LOCAL_PATH = os.environ.get("DOCS_LOCAL_PATH", "")
 if "--local" in sys.argv and not _LOCAL_PATH:
     _LOCAL_PATH = _DEFAULT_LOCAL_PATH
 
+# The opening of every module page: the API key, then the MCP server and Python
+# (_includes/ft-docs-start.html).
 _INSTALL_SNIPPET = """\
-Use it in Claude, ChatGPT or another AI assistant through the [Finance Toolkit MCP](/projects/financetoolkit/mcp), or install the Python package:
-
-```python
-pip install financetoolkit -U
-```
-
-{% include algolia.html %}
+{% include ft-docs-start.html %}
 
 """
 
 # The Portfolio class is not in the MCP.
 _INSTALL_SNIPPET_PYTHON = """\
-To install the FinanceToolkit it simply requires the following:
+{% include ft-docs-start.html mcp="no" %}
 
-```python
-pip install financetoolkit -U
-```
+"""
 
-{% include algolia.html %}
+# Economics needs no API key, Fixed Income only for part of it.
+_INSTALL_SNIPPET_NO_KEY = """\
+{% include ft-docs-start.html key="none" %}
+
+"""
+
+_INSTALL_SNIPPET_PART_KEY = """\
+{% include ft-docs-start.html key="partly" %}
 
 """
 
@@ -2022,7 +2023,7 @@ sidebar:
 
 The Fixed Income module covers a wide variety of calculations including the Effective Yield, Macaulay Duration, Modified Duration, Convexity, Yield to Maturity and derivative pricing models such as Black and Bachelier (used for Swaptions and other instruments).
 
-{_INSTALL_SNIPPET}""",
+{_INSTALL_SNIPPET_PART_KEY}""",
     },
     {
         "url": f"{_BASE}/risk/risk_controller.py",
@@ -2085,13 +2086,7 @@ sidebar:
 
 The Econometrics module contains statistical tests and estimators for financial time series and panel data. It covers unit root and cointegration tests, regression estimators (OLS, WLS, GLS, quantile, logit, probit, Fama-MacBeth), causal inference methods (instrumental variables, difference-in-differences, regression discontinuity, propensity score matching, synthetic control), panel data estimators, specification and diagnostic tests, time series forecasting (ARIMA, VAR, VECM) and event studies.
 
-Use it in Claude, ChatGPT or another AI assistant through the [Finance Toolkit MCP](/projects/financetoolkit/mcp), or in Python. Unlike the other modules, this one depends on `statsmodels` and `linearmodels`. These are bundled in the optional `econometrics` extra, so install the Finance Toolkit with:
-
-```python
-pip install "financetoolkit[econometrics]" -U
-```
-
-{{% include algolia.html %}}
+{{% include ft-docs-start.html install='pip install "financetoolkit[econometrics]" -U' note="This module depends on statsmodels and linearmodels, which come with the econometrics extra." %}}
 
 """,
     },
@@ -2114,7 +2109,7 @@ sidebar:
 
 The Economics module provides insights for 60+ countries into key economic indicators such as the Consumer Price Index (CPI), Gross Domestic Product (GDP), Unemployment Rates and government interest rates. It can also be used as a standalone module.
 
-{_INSTALL_SNIPPET}""",
+{_INSTALL_SNIPPET_NO_KEY}""",
     },
     {
         "url": f"{_BASE}/etf/etf_controller.py",
@@ -2164,7 +2159,7 @@ The Portfolio Optimization module builds portfolios from the tickers of a Toolki
         "url": f"{_BASE}/portfolio/portfolio_controller.py",
         "location": "_pages/financetoolkit/documentation/portfolio.md",
         "header": f"""---
-title: Portfolio
+title: Portfolio Attribution
 excerpt: The Portfolio module is meant to calculate important portfolio metrics allows you to compare your own portfolio to a benchmark, seeing performance of individual assets and directly load the portfolio into the Finance Toolkit.
 description: The Portfolio module is meant to calculate important portfolio metrics allows you to compare your own portfolio to a benchmark, seeing performance of individual assets and directly load the portfolio into the Finance Toolkit.
 author_profile: false

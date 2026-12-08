@@ -1,5 +1,5 @@
 ---
-title: Portfolio
+title: Portfolio Attribution
 seo_title: "Portfolio Tracking in Python | Finance Toolkit"
 seo_title_suffix: false
 excerpt: The Portfolio module is meant to calculate important portfolio metrics allows you to compare your own portfolio to a benchmark, seeing performance of individual assets and directly load the portfolio into the Finance Toolkit.
@@ -18,13 +18,7 @@ sidebar:
 
 The Portfolio module calculates important portfolio metrics, allowing you to compare your portfolio against a benchmark, analyze individual asset performance and load your portfolio directly into the Finance Toolkit.
 
-To install the FinanceToolkit it simply requires the following:
-
-```python
-pip install financetoolkit -U
-```
-
-{% include docs-search.html %}
+{% include ft-docs-start.html mcp="no" %}
 
 {% include financetoolkit-getting-started/portfolio.md %}
 

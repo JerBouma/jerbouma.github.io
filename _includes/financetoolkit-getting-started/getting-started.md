@@ -4,7 +4,11 @@ The Finance Toolkit computes 1400+ financial ratios, indicators and models from 
 
 ### Data and API Keys
 
-Most data comes from Financial Modeling Prep, which needs an API key. The free plan allows 250 requests a day, five years of history and companies listed on US exchanges; the paid plans give 30+ years of annual and quarterly statements. You can get a key [through this link](/fmp){:target="_blank"}, which also gives 15% off the paid plans and supports the project. Without a key, or when a request is outside your plan, the Toolkit falls back to Yahoo Finance; set `enforce_source="FinancialModelingPrep"` to switch that off.
+**You need a Financial Modeling Prep API key for almost everything in the Finance Toolkit.** The prices, financial statements and company data behind the ratios, models, risk and performance measures all come from Financial Modeling Prep. Only the Economics module and part of Fixed Income read public sources without a key.
+
+[Get your API key here](/fmp){:target="_blank"}. The free plan is enough to try it out: 250 requests a day, five years of history and companies listed in the US. The paid plans add 30+ years of annual and quarterly statements and every exchange, and through this link they are 15% off, which also supports the project.
+
+Pass the key as `api_key` when you load the Toolkit, as in the example below. Without a key, or when a request is outside your plan, the Toolkit falls back to Yahoo Finance, which has less history. Set `enforce_source="FinancialModelingPrep"` to switch that off.
 
 ### Loading the Toolkit
 

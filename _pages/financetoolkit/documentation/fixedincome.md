@@ -18,13 +18,7 @@ sidebar:
 
 The Fixed Income module covers a wide variety of calculations including the Effective Yield, Macaulay Duration, Modified Duration, Convexity, Yield to Maturity and derivative pricing models such as Black and Bachelier (used for Swaptions and other instruments).
 
-Use it in Claude, ChatGPT or another AI assistant through the [Finance Toolkit MCP](/projects/financetoolkit/mcp), or install the Python package:
-
-```python
-pip install financetoolkit -U
-```
-
-{% include docs-search.html %}
+{% include ft-docs-start.html key="partly" %}
 
 {% include financetoolkit-getting-started/fixed-income.md %}
 

@@ -14,8 +14,6 @@ sidebar:
     nav: "financetoolkit-docs-external-datasets"
 ---
 
-{% include docs-search.html %}
-
 {% include financetoolkit-getting-started/external-datasets.md %}
 
 {% include ft-charts-script.html %}
