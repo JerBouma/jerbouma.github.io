@@ -2,7 +2,7 @@
 title: "The 2014 Oil Price Crash: Why Brent Fell 72%"
 seo_title: "Oil Price Crash 2014 Explained: Why Brent Fell 72%"
 date: 2026-11-29 09:00:00 +0100
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-08
 permalink: /articles/oil-price-crash-2014
 excerpt: "Brent crude fell 72% between June 2014 and January 2016, while copper and aluminium fell far less. Too much oil, not too little demand, and no producer willing to cut."
 description: "The 2014 oil price crash explained: Brent fell 72% from June 2014 to January 2016 as US shale grew and OPEC refused to cut, with World Bank and BIS data."
@@ -30,7 +30,7 @@ cover:
 
 In June 2014, a barrel of Brent crude oil cost $111.90 on average. In January 2016 it cost $30.80, a fall of 72% in nineteen months, at a time when the world economy kept growing.
 
-Why did the oil price collapse without a recession to cause it? Mostly because there was too much oil: US shale production had grown for years, and in November 2014 OPEC decided not to cut its own output to make room for it. Other commodities fell far less, and the price stayed low until the large producers agreed to cut, two years later. That makes it a clear example of how a supply shock differs from a demand shock in commodity markets. This second article of a weekly series on economic history follows the crash from 2014 to 2016 with the World Bank's monthly commodity prices and the Bank for International Settlements' daily exchange rates.
+Why did the oil price collapse without a recession to cause it? Mostly because there was too much oil: US shale production had grown for years, and in November 2014 OPEC decided not to cut its own output to make room for it. Other commodities fell far less, and the price stayed low until the large producers agreed to cut, two years later. That makes it a clear example of how a supply shock differs from a demand shock in commodity markets. I follow the crash from 2014 to 2016 with the World Bank's monthly commodity prices and the Bank for International Settlements' daily exchange rates.
 
 ## Brent Lost 72% in Nineteen Months
 
@@ -192,7 +192,6 @@ Brent fell from $63.60 in January 2020 to $23.30 in April, and within weeks the 
 
 **Brent was back at its January 2020 level by March 2021, and spent only two months at half its starting price or less.** Demand came back as well, so the cut is not the whole story. Next to it, though, 2014 shows how long a glut lasts when no large producer will make room. The series to watch for it are the ones in this article: the oil price against industrial metals, to tell supply from demand, the Brent-WTI spread for where the extra oil comes from, and the currencies of the exporters for who pays for it.
 
-The next article in the series looks at China's entry into the World Trade Organization in 2001.
 
 ### Data and method
 

@@ -30,7 +30,7 @@ cover:
 
 On 11 December 2001, China became the 143rd member of the World Trade Organization, after almost fifteen years of negotiations. That year, its exports of goods and services were worth 22.1% of its GDP. Five years later they were worth 36.0%.
 
-What did joining the WTO change for China's trade, and for everyone else's? China cut its own tariffs as part of the deal. For its exporters, the bigger change was that access to the US market stopped depending on a yearly vote in Congress. Its exports more than tripled in dollars in five years, and the money they earned piled up as a current account surplus and as central bank reserves. A trade agreement matters for investment as much as for tariffs, because a factory built for export needs years of open markets to pay off. This third article of a weekly series on economic history follows China's trade from 1990 to 2020 with the Global Macro Database, the World Bank's reserve data and the Bank for International Settlements' daily exchange rates.
+What did joining the WTO change for China's trade, and for everyone else's? China cut its own tariffs as part of the deal. For its exporters, the bigger change was that access to the US market stopped depending on a yearly vote in Congress. Its exports more than tripled in dollars in five years, and the money they earned piled up as a current account surplus and as central bank reserves. A trade agreement matters for investment as much as for tariffs, because a factory built for export needs years of open markets to pay off. I follow China's trade from 1990 to 2020 with the Global Macro Database, the World Bank's reserve data and the Bank for International Settlements' daily exchange rates.
 
 ## Exports Rose From 22% to 36% of GDP
 
@@ -145,7 +145,6 @@ Vietnam's exports were already 63.0% of its GDP in 2006, because much of what it
 
 **Twelve years after joining the WTO, Vietnam's exports were worth 85.2% of its GDP, against 63.0% the year before it joined.** Part of that growth came from factories that moved out of China as Chinese wages rose. The series to watch for a shift like this are the ones in this article: exports to GDP for how far an economy opens up, the current account for whether it spends or lends what it earns, and the reserves and the exchange rate for how hard its central bank leans against a rising currency.
 
-The next article in the series looks at Mexico's Tequila crisis of 1994.
 
 ### Data and method
 

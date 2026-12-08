@@ -2,7 +2,7 @@
 title: "The Black Death's Economic Effects on English Wages"
 seo_title: "The Black Death's Economic Effects on Wages"
 date: 2026-11-17
-last_modified_at: 2026-11-18
+last_modified_at: 2026-12-08
 permalink: /articles/black-death-economic-effects
 excerpt: "England lost 46% of its population between 1348 and 1351. Real wages roughly doubled over the next century and stayed high until the population came back."
 description: "Economic effects of the Black Death in England: population fell 46% in three years and real wages doubled, from the Bank of England's data since 1086."
@@ -29,7 +29,7 @@ cover:
 
 In 1348, England had 4.81 million people. Three years later, after the Black Death had passed through, it had 2.60 million. That is a fall of 46%, the largest three-year drop in population in the Bank of England's record of the English economy, which starts in 1086.
 
-What happens to wages, prices and output when nearly half of the workforce disappears while the land, the buildings and the tools are all still there? In England, the real wage of an ordinary worker roughly doubled within a century, mostly because pay rose while prices did not, and it stayed high for as long as the population stayed low. That makes it one of the clearest natural experiments on what scarce labour does to its price. This first article of a weekly series on economic history follows England from 1250 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}".
+What happens to wages, prices and output when nearly half of the workforce disappears while the land, the buildings and the tools are all still there? In England, the real wage of an ordinary worker roughly doubled within a century, mostly because pay rose while prices did not, and it stayed high for as long as the population stayed low. That makes it one of the clearest natural experiments on what scarce labour does to its price. I follow England from 1250 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}".
 
 ## Almost Half of England Gone in Three Years
 
@@ -256,7 +256,6 @@ data = data.loc["1905":"1925"]
 
 The scarcity ended in the slump of 1921, when unemployment jumped to 11%, yet hours stayed at about 46 a week through 1925 and the labour share stayed above 73%. Modern labour shocks are far smaller, and modern economies replace workers with machines more easily than a 14th-century farm. The mechanism is the same, though, and so are the series to watch for it: the working-age population, the unemployment rate, average hours and the labour share of income. The same series show [how unemployment held up in five large economies while their central banks raised rates after 2022](/articles/macroeconomic-indicators-finance-toolkit).
 
-The next article in the series looks at a more recent shock, the oil price crash of 2014 to 2016.
 
 ### Data and method
 
