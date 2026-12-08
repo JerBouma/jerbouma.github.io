@@ -131,6 +131,15 @@ jobs:
               shutil.copyfile("_site/assets/images/default/share-banner.jpg", f"{d}/{item['key']}.jpg")
           print("Share images: default banner used for every page")
           PY
+      - name: Render the Medium chart images
+        # Every chart of the Medium versions on the unlisted /m7r4 page as a
+        # static image (_plugins/medium_versions.rb writes the list,
+        # _scripts/build-medium-images.js draws them from the built site).
+        # Reuses the Playwright install from the CV step and never blocks a deploy.
+        continue-on-error: true
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          CHROME="$CHROME" NODE_PATH=_scripts/node_modules node _scripts/build-medium-images.js
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5

@@ -1,0 +1,149 @@
+---
+title: Medium
+permalink: /m7r4
+layout: single
+classes: custom-document
+author_profile: false
+sitemap: false
+noindex: true
+search: false
+share: false
+---
+{%- comment -%}
+  Unlisted page: every live article converted for Medium by
+  _plugins/medium_versions.rb, ready to paste into a new story. Kept out of the
+  sitemap, site search and llms.txt, marked noindex and disallowed in
+  robots.txt, and nothing links to it.
+{%- endcomment -%}
+<div class="m7">
+
+<div class="m7-controls">
+  <label class="m7-select"><span>Article</span>
+    <select id="m7-article">
+      {%- for a in site.data.medium_articles %}
+      <option value="{{ a.id }}">{{ a.title }}</option>
+      {%- endfor %}
+    </select>
+  </label>
+</div>
+
+<details class="m7-help">
+<summary><i class="fab fa-medium" aria-hidden="true"></i> How to copy an article to Medium, and what Medium can't show</summary>
+<ol>
+  <li>On Medium, open a new story. Copy the <strong>Title</strong> below and paste it in the title line, press Enter, then click <strong>Copy story</strong> and paste. The images come along with the paste; if one doesn't, open the image link in the preview and drag it in.</li>
+  <li>Under <em>Story settings → Advanced settings</em>, turn on <strong>This story was originally published elsewhere</strong> and paste the <strong>Canonical link</strong>, so search engines credit the original.</li>
+  <li>When publishing, paste the <strong>Subtitle</strong> into the preview subtitle and add the <strong>Tags</strong> one by one.</li>
+</ol>
+<p>Medium can't show everything an article has, so the story differs from the original:</p>
+<ul>
+  <li><strong>Charts are images.</strong> Each chart is redrawn as a picture at every deploy, in the light theme. A chart with tabs becomes one picture per tab, and a dashboard of charts one picture. Zooming, hovering and the Python, MCP, Data and Notes buttons stay on the site.</li>
+  <li><strong>No tables.</strong> Tables become plain-text code blocks with the columns lined up.</li>
+  <li><strong>Two heading sizes.</strong> Section headings become Medium's large heading, subheadings the small one.</li>
+  <li><strong>No formulas, diagrams, footnotes, nested lists or collapsible sections.</strong> Data and method shows in full. A warning above the story says when an article has something that needs work by hand.</li>
+  <li><strong>Code blocks</strong> have no syntax highlighting, and a numbered list with code in it becomes numbered paragraphs.</li>
+  <li><strong>At most 5 tags</strong>, and the first image (the cover) becomes the story's preview image.</li>
+</ul>
+</details>
+
+{%- for a in site.data.medium_articles %}
+<section class="m7-article" data-id="{{ a.id }}"{% unless forloop.first %} hidden{% endunless %}>
+  <p class="m7-meta"><a href="{{ a.url }}">{{ a.url }}</a> · {{ a.date | date: "%B %-d, %Y" }}</p>
+  {%- for n in a.notes %}<p class="m7-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{ n }}</p>{% endfor %}
+  <div class="m7-fields">
+    <div class="m7-block"><div class="m7-block__head"><span>Title</span><span class="m7-count" data-max="100"></span><button type="button" class="m7-copy">Copy</button></div><pre class="m7-text">{{ a.title | escape }}</pre></div>
+    <div class="m7-block"><div class="m7-block__head"><span>Canonical link</span><button type="button" class="m7-copy">Copy</button></div><pre class="m7-text">{{ a.url }}</pre></div>
+    <div class="m7-block"><div class="m7-block__head"><span>Subtitle</span><span class="m7-count" data-max="140"></span><button type="button" class="m7-copy">Copy</button></div><pre class="m7-text">{{ a.subtitle | strip | escape }}</pre></div>
+    <div class="m7-block"><div class="m7-block__head"><span>Tags (max 5)</span><button type="button" class="m7-copy">Copy</button></div><pre class="m7-text">{{ a.tags | join: ", " }}</pre></div>
+  </div>
+  <div class="m7-block">
+    <div class="m7-block__head"><span>Story</span><button type="button" class="m7-copy m7-copy--main" data-rich><i class="fas fa-copy" aria-hidden="true"></i> Copy story</button></div>
+    <div class="m7-medium">{{ a.html }}</div>
+    <template class="m7-medium-src">{{ a.html }}</template>
+  </div>
+</section>
+{%- endfor %}
+
+</div>
+
+<style>
+.m7 [hidden] { display: none !important; }
+.m7-controls { margin: 8px 0 12px; }
+.m7-select { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.m7-select select { width: 100%; padding: 9px 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--card-bg); color: var(--text-primary); font: inherit; font-size: 0.95rem; text-transform: none; letter-spacing: 0; }
+.m7-help { margin: 0 0 16px; padding: 10px 16px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); font-size: 0.92rem; }
+.m7-help summary { cursor: pointer; font-weight: 600; color: var(--text-secondary); }
+.m7-help summary i { color: var(--accent-color); margin-right: 6px; }
+.m7-help li { margin: 0.3em 0; }
+.m7-meta { font-size: 0.85rem; color: var(--text-muted); }
+.m7-warn { font-size: 0.9rem; color: #f59e0b; margin: 0.3em 0; }
+.m7-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.m7-block { margin: 12px 0; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); overflow: hidden; }
+.m7-block__head { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-bottom: 1px solid var(--card-border); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.m7-count { margin-left: auto; text-transform: none; letter-spacing: 0; }
+.m7-count.is-over { color: #f43f5e; }
+.m7-copy { padding: 3px 10px; border: 1px solid var(--card-border); border-radius: 7px; background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.78rem; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.m7-block__head span:first-child + .m7-copy { margin-left: auto; }
+.m7-copy:hover { color: var(--accent-color); }
+.m7-copy--main { padding: 6px 14px; font-size: 0.85rem; font-weight: 600; color: var(--accent-color); border-color: var(--card-hover-border, #38bdf8); }
+.page__content .m7-text { margin: 0 !important; padding: 12px 14px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: var(--text-primary) !important; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 0.92rem; line-height: 1.6; }
+.m7-medium { padding: 4px 18px 12px; max-height: 720px; overflow: auto; font-size: 0.95rem; }
+.m7-medium img { max-width: 100%; height: auto; }
+.m7-medium figure { margin: 1em 0; }
+.m7-medium figcaption { font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+@media (max-width: 760px) { .m7-fields { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+(function () {
+  var select = document.getElementById('m7-article');
+  if (!select) return;
+  var articles = document.querySelectorAll('.m7-article');
+  function show() {
+    articles.forEach(function (a) { a.hidden = a.getAttribute('data-id') !== select.value; });
+    try { history.replaceState(null, '', '#' + select.value); } catch (e) {}
+  }
+  var hash = location.hash.slice(1);
+  if (hash && document.querySelector('.m7-article[data-id="' + hash + '"]')) select.value = hash;
+  select.addEventListener('change', show);
+  show();
+
+  document.querySelectorAll('.m7-count').forEach(function (c) {
+    var text = c.closest('.m7-block').querySelector('.m7-text');
+    var n = text ? text.textContent.length : 0, max = +c.getAttribute('data-max');
+    c.textContent = n.toLocaleString('en-US') + ' / ' + max.toLocaleString('en-US');
+    c.classList.toggle('is-over', n > max);
+  });
+
+  document.querySelectorAll('.m7-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var block = b.closest('.m7-block');
+      var rich = b.hasAttribute('data-rich');
+      var el, html = '';
+      if (rich) {
+        el = document.createElement('div');
+        el.appendChild(block.querySelector('.m7-medium-src').content.cloneNode(true));
+        html = el.innerHTML;
+      } else {
+        el = block.querySelector('.m7-text');
+      }
+      var label = b.innerHTML;
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.innerHTML = label; }, 1400); };
+      if (rich && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([el.textContent], { type: 'text/plain' })
+        })]).then(done);
+      } else if (!rich && navigator.clipboard) {
+        navigator.clipboard.writeText(el.textContent).then(done);
+      } else {
+        if (rich) { el.style.position = 'fixed'; el.style.left = '-9999px'; document.body.appendChild(el); }
+        var range = document.createRange(); range.selectNodeContents(el);
+        var sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        document.execCommand('copy'); sel.removeAllRanges();
+        if (rich) el.remove();
+        done();
+      }
+    });
+  });
+})();
+</script>

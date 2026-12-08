@@ -1,0 +1,134 @@
+// Renders the chart images of the Medium versions (_plugins/medium_versions.rb,
+// shown on /m7r4) from the built site: every chart listed in
+// _site/assets/images/medium/manifest.json becomes
+// _site/assets/images/medium/<chart id>.png in the light theme, one image per
+// tab for a chart with tabs (<id>-1.png, ...), and a dashboard of charts one
+// image (<first chart id>-grid.png). Runs in the deploy workflow after the
+// Jekyll build, like build-share-images.js; a failure only leaves images out.
+const fs = require("fs");
+const path = require("path");
+const http = require("http");
+const { chromium } = require("playwright");
+
+const site = path.resolve(__dirname, "..", "_site");
+const out = path.join(site, "assets/images/medium");
+const items = JSON.parse(fs.readFileSync(path.join(out, "manifest.json"), "utf8"));
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".woff": "font/woff" };
+
+// a small static server for _site: the charts fetch their data, which file:// blocks
+const server = http.createServer((req, res) => {
+  let file = path.join(site, decodeURIComponent(req.url.split("?")[0]));
+  if (!file.startsWith(site)) { res.writeHead(403); return res.end(); }
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
+  if (!fs.existsSync(file) && fs.existsSync(file + ".html")) file += ".html";
+  fs.readFile(file, (err, data) => {
+    if (err) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" });
+    res.end(data);
+  });
+});
+
+// the chart only: no buttons over it, no menu bar, no slider handles in focus
+const HIDE = ".ft-chart-actions, .masthead, .back-to-top, .progress-bar, .ft-chart-panel { display: none !important; }";
+
+async function settle(page) {
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(1200);
+}
+
+(async () => {
+  let saved = 0, failed = 0;
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  let browser, ctx, wide;
+  // (re)starts Chrome: on a small machine it can go down halfway, and the
+  // remaining charts then get a new one
+  async function start() {
+    if (browser && browser.isConnected()) return;
+    if (browser) await browser.close().catch(() => {});
+    browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+    ctx = await browser.newContext({ viewport: { width: 1100, height: 900 }, deviceScaleFactor: 1.5, colorScheme: "light" });
+    await ctx.addInitScript(() => { try { localStorage.setItem("theme", "light"); } catch (e) {} });
+    // dashboards at desktop width, every chart half width so they sit side by side
+    wide = await browser.newContext({ viewport: { width: 1440, height: 2400 }, deviceScaleFactor: 1.5, colorScheme: "light" });
+    await wide.addInitScript(() => { try { localStorage.setItem("theme", "light"); } catch (e) {} });
+  }
+  try {
+    // one job per chart or dashboard, each in a fresh tab and tried twice: a long
+    // article with many charts can crash a tab that draws them all
+    const jobs = [];
+    for (const item of items) {
+      for (const chart of item.charts) jobs.push({ page: item.page, chart });
+      for (const id of item.grids) jobs.push({ page: item.page, grid: id });
+    }
+    for (const job of jobs) {
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        let p;
+        try {
+          await start();
+          p = await (job.grid ? wide : ctx).newPage();
+          await p.goto(base + job.page, { waitUntil: "load" });
+          if (job.grid) {
+            await p.addStyleTag({ content: HIDE + " .mcp-show__grid .mcp-show__cell--wide { grid-column: auto !important; }" });
+            const grid = await p.$(`.mcp-show__grid:has(.ft-chart[data-chart="${job.grid}"])`);
+            if (!grid) throw new Error(`no dashboard with ${job.grid}`);
+            await grid.scrollIntoViewIfNeeded();
+            await p.waitForTimeout(2500);
+            await p.mouse.move(0, 0);
+            await grid.screenshot({ path: path.join(out, `${job.grid}-grid.png`) });
+            saved++;
+          } else {
+            const { id, tabs } = job.chart;
+            await p.addStyleTag({ content: HIDE });
+            const el = await p.$(`.ft-chart[data-chart="${id}"]`);
+            if (!el) throw new Error(`no chart ${id}`);
+            await el.scrollIntoViewIfNeeded();
+            await p.waitForFunction((e) => !!e.querySelector("canvas"), el, { timeout: 15000 }).catch(() => {});
+            await settle(p);
+            if (!tabs) {
+              await el.screenshot({ path: path.join(out, `${id}.png`) });
+              saved++;
+            } else {
+              const buttons = await el.$$(".ft-chart__tab");
+              for (let i = 0; i < tabs; i++) {
+                if (buttons[i]) { await buttons[i].click(); await settle(p); }
+                await el.screenshot({ path: path.join(out, `${id}-${i + 1}.png`) });
+                saved++;
+              }
+            }
+          }
+          break;
+        } catch (e) {
+          if (attempt === 2) {
+            failed++;
+            console.error(`Medium images: ${job.page} ${job.grid || job.chart.id}: ${e.message.split("\n")[0]}`);
+          }
+        } finally {
+          if (p) await p.close().catch(() => {});
+        }
+      }
+    }
+  } catch (e) {
+    console.error("Medium images: rendering failed:", e.message);
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+  }
+  // a chart without an image becomes a line that points to the original, so
+  // the story never shows a broken image
+  const pageFile = ["m7r4.html", "m7r4/index.html"].map((f) => path.join(site, f)).find((f) => fs.existsSync(f) && fs.statSync(f).size > 2000);
+  if (pageFile) {
+    let missing = 0;
+    const html = fs.readFileSync(pageFile, "utf8").replace(
+      /<figure><img src="[^"]*\/assets\/images\/medium\/([^"]+\.png)" alt="([^"]*)"[^>]*><\/figure>/g,
+      (m, file, alt) => {
+        if (fs.existsSync(path.join(out, file))) return m;
+        missing++;
+        return `<p><em>${alt}: see the interactive chart in the original article.</em></p>`;
+      });
+    fs.writeFileSync(pageFile, html);
+    if (missing) console.log(`Medium images: ${missing} chart(s) without an image point to the original`);
+  }
+  console.log(`Medium images: ${saved} rendered, ${failed} failed`);
+})();
