@@ -23,6 +23,7 @@ codekit-config.json
 
 # Jekyll generated files
 .jekyll-cache
+.deploy-cache
 .jekyll-metadata
 .sass-cache
 _asset_bundler_cache

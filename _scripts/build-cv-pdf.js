@@ -14,6 +14,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
+const { Cache, hash, fileText } = require("./deploy-cache");
 
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "_site");
@@ -47,6 +48,17 @@ function serve() {
     console.error("_site/resume/cv.html not found: run jekyll build first");
     process.exit(1);
   }
+  // printed again only when the CV page, its stylesheets or this script changed
+  const html = fileText(path.join(site, "resume", "cv.html"));
+  const styles = [...html.matchAll(/<link[^>]+href="(\/[^"?]+\.css)/g)].map((m) => fileText(path.join(site, m[1])));
+  const cache = new Cache("cv");
+  const key = hash(html, ...styles, fs.readFileSync(__filename));
+  const name = path.basename(output);
+  if (!process.argv.includes("--update-repo") && cache.get(key, path.dirname(output), [name])) {
+    cache.prune();
+    console.log(`CV unchanged: ${path.relative(root, output)} from the cache`);
+    return;
+  }
   const server = await serve();
   const { port } = server.address();
   const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
@@ -57,6 +69,8 @@ function serve() {
     fs.mkdirSync(path.dirname(output), { recursive: true });
     await page.pdf({ path: output, format: "A4", printBackground: true, preferCSSPageSize: true });
     console.log(`CV written to ${path.relative(root, output)}`);
+    cache.put(key, path.dirname(output), [name]);
+    cache.prune();
     if (process.argv.includes("--update-repo")) {
       fs.mkdirSync(path.dirname(repoCopy), { recursive: true });
       fs.copyFileSync(output, repoCopy);

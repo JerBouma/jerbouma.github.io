@@ -44,6 +44,19 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history: _plugins/last_modified.rb dates pages from git log
+      - name: Restore the deploy cache
+        # What the last deploy made: the Medium chart images, the share images,
+        # the CV PDF and the explorer data (.deploy-cache, each keyed on a hash
+        # of what it is made from), Jekyll's own cache and Playwright. Every
+        # step below redoes only what changed; without a cache it does it all.
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .deploy-cache
+            .jekyll-cache
+            _scripts/node_modules
+          key: deploy-cache-${{ github.run_id }}
+          restore-keys: deploy-cache-
       - name: Restore the YouTube shorts snapshot
         # Every short seen so far (_plugins/youtube_shorts.rb), kept on the
         # youtube-data branch because YouTube's feeds only list the 15 newest.
@@ -77,10 +90,39 @@ jobs:
         # rebuild keeps it current. If this fails, the page says the data
         # couldn't be loaded and the rest of the site deploys as usual.
         continue-on-error: true
+        # Rewritten only when the database's data (the compression folder of
+        # the FinanceDatabase repository), the package release or the script
+        # changed; otherwise the files of the last run are reused.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          OUT=_site/assets/data/financedatabase
+          KEY="$(python3 - <<'PY' || true
+          import hashlib, json, urllib.request
+          def get(url, auth=False):
+              req = urllib.request.Request(url, headers={"User-Agent": "jerbouma.github.io deploy"})
+              if auth:
+                  import os
+                  req.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
+              return json.load(urllib.request.urlopen(req, timeout=20))
+          data = get("https://api.github.com/repos/JerBouma/FinanceDatabase/commits?path=compression&per_page=1", True)[0]["sha"]
+          release = get("https://pypi.org/pypi/financedatabase/json")["info"]["version"]
+          script = hashlib.sha1(open("_scripts/build_fd_explorer.py", "rb").read()).hexdigest()
+          print(hashlib.sha1(f"{data} {release} {script}".encode()).hexdigest())
+          PY
+          )"
+          if [ -n "$KEY" ] && [ -f ".deploy-cache/fd/$KEY/index.json" ]; then
+            mkdir -p "$OUT" && cp -r ".deploy-cache/fd/$KEY/." "$OUT/"
+            echo "Explorer data unchanged: reused from the cache"
+            exit 0
+          fi
           python3 -m venv /tmp/fdenv
           /tmp/fdenv/bin/pip install --quiet financedatabase
-          /tmp/fdenv/bin/python _scripts/build_fd_explorer.py _site/assets/data/financedatabase
+          /tmp/fdenv/bin/python _scripts/build_fd_explorer.py "$OUT"
+          if [ -n "$KEY" ]; then
+            find .deploy-cache/fd -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true
+            mkdir -p ".deploy-cache/fd/$KEY" && cp -r "$OUT/." ".deploy-cache/fd/$KEY/"
+          fi
       - name: Save the YouTube shorts snapshot
         # Commits the updated list to the youtube-data branch (only that one
         # file, never main), so shorts that dropped out of the feeds stay on
@@ -114,7 +156,10 @@ jobs:
           # download took 30 seconds to 5+ minutes). Falls back to the download
           # only when Chrome is missing.
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock --prefix _scripts playwright@1.63.0
+          # Playwright comes from the deploy cache when it is the pinned version
+          if [ "$(node -p "require('./_scripts/node_modules/playwright/package.json').version" 2>/dev/null)" != "1.63.0" ]; then
+            PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save --no-package-lock --prefix _scripts playwright@1.63.0
+          fi
           if [ -z "$CHROME" ]; then npx --prefix _scripts playwright install --with-deps chromium; fi
           CHROME="$CHROME" NODE_PATH=_scripts/node_modules node _scripts/build-cv-pdf.js
       - name: Render the share images
@@ -134,12 +179,24 @@ jobs:
       - name: Render the Medium chart images
         # Every chart of the Medium versions on the unlisted /m7r4 page as a
         # static image (_plugins/medium_versions.rb writes the list,
-        # _scripts/build-medium-images.js draws them from the built site).
+        # _scripts/build-medium-images.js draws them from the built site, only
+        # the charts that changed since the last deploy).
         # Reuses the Playwright install from the CV step and never blocks a deploy.
         continue-on-error: true
         run: |
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || true)"
           CHROME="$CHROME" NODE_PATH=_scripts/node_modules node _scripts/build-medium-images.js
+      - name: Save the deploy cache
+        # for the next deploy (see "Restore the deploy cache"); the scripts
+        # have already dropped the entries this run didn't use
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .deploy-cache
+            .jekyll-cache
+            _scripts/node_modules
+          key: deploy-cache-${{ github.run_id }}
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5

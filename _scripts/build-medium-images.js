@@ -9,6 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const { chromium } = require("playwright");
+const { Cache, hash, fileText } = require("./deploy-cache");
 
 const site = path.resolve(__dirname, "..", "_site");
 const out = path.join(site, "assets/images/medium");
@@ -39,6 +40,7 @@ async function settle(page) {
 
 (async () => {
   let saved = 0, failed = 0;
+  const cache = new Cache("medium");
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${server.address().port}`;
   let browser, ctx, wide;
@@ -62,7 +64,29 @@ async function settle(page) {
       for (const chart of item.charts) jobs.push({ page: item.page, chart });
       for (const id of item.grids) jobs.push({ page: item.page, grid: id });
     }
+    // an image is drawn again only when its chart data, the chart renderer or
+    // this script changed: one chart is keyed on its own spec, a dashboard on
+    // the chart data of its whole page
+    const version = hash(fileText(path.join(site, "assets/js/ft-charts.js")), fs.readFileSync(__filename));
+    const specs = JSON.parse(fileText(path.join(site, "assets/data/article-charts.json")) || "{}").charts || {};
+    const pageData = (page) => {
+      const html = fileText(path.join(site, page));
+      const src = (html.match(/data-src="([^"]+\.json)/) || [])[1];
+      return src ? fileText(path.join(site, src)) : "";
+    };
     for (const job of jobs) {
+      if (job.grid) {
+        job.names = [`${job.grid}-grid.png`];
+        const data = pageData(job.page);
+        job.key = data && hash(version, "grid", job.grid, data);
+      } else {
+        const { id, tabs } = job.chart;
+        job.names = tabs ? Array.from({ length: tabs }, (_, i) => `${id}-${i + 1}.png`) : [`${id}.png`];
+        job.key = specs[id] && hash(version, "chart", id, tabs || 0, JSON.stringify(specs[id]));
+      }
+    }
+    for (const job of jobs) {
+      if (job.key && cache.get(job.key, out, job.names)) continue;
       for (let attempt = 1; attempt <= 2; attempt++) {
         let p;
         try {
@@ -98,6 +122,7 @@ async function settle(page) {
               }
             }
           }
+          if (job.key) cache.put(job.key, out, job.names);
           break;
         } catch (e) {
           if (attempt === 2) {
@@ -109,6 +134,7 @@ async function settle(page) {
         }
       }
     }
+    cache.prune();
   } catch (e) {
     console.error("Medium images: rendering failed:", e.message);
   } finally {
@@ -130,5 +156,5 @@ async function settle(page) {
     fs.writeFileSync(pageFile, html);
     if (missing) console.log(`Medium images: ${missing} chart(s) without an image point to the original`);
   }
-  console.log(`Medium images: ${saved} rendered, ${failed} failed`);
+  console.log(`Medium images: ${saved} rendered, ${cache.hits} from the cache, ${failed} failed`);
 })();
