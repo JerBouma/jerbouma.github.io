@@ -593,11 +593,13 @@ img[width="1512"] {
 .ft-start__way-title { font-weight: 700; color: var(--text-primary) !important; font-size: 1rem !important;
   i { color: var(--accent-color); margin-right: 6px; }
 }
-.ft-start__assistants { display: flex; flex-wrap: wrap; gap: 8px;
-  a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px;
+.ft-start__assistants { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 14px;
+  a { display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--text-secondary) !important;
+      font-size: 0.85rem; font-weight: 500; text-decoration: none; }
+  a > img { box-sizing: content-box; width: 26px; height: 26px; margin: 0; padding: 14px; border-radius: 14px;
       background: #fff; border: 1px solid var(--card-border); transition: transform 0.15s ease, border-color 0.15s ease; }
-  a:hover { transform: translateY(-2px); border-color: var(--card-hover-border, #38bdf8); }
-  img { width: 22px; height: 22px; margin: 0; }
+  a:hover { color: var(--accent-color) !important; }
+  a:hover > img { transform: translateY(-2px); border-color: var(--accent-color); }
 }
 .ft-start__links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; font-weight: 600; }
 
