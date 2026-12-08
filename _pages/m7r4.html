@@ -10,7 +10,7 @@ search: false
 share: false
 ---
 {%- comment -%}
-  Unlisted page: every live article converted for Medium by
+  Unlisted page: every live and scheduled article converted for Medium by
   _plugins/medium_versions.rb, ready to paste into a new story. Kept out of the
   sitemap, site search and llms.txt, marked noindex and disallowed in
   robots.txt, and nothing links to it.
@@ -20,9 +20,20 @@ share: false
 <div class="m7-controls">
   <label class="m7-select"><span>Article</span>
     <select id="m7-article">
-      {%- for a in site.data.medium_articles %}
-      <option value="{{ a.id }}">{{ a.title }}</option>
-      {%- endfor %}
+      {%- assign upcoming = site.data.medium_articles | where: "upcoming", true -%}
+      {%- assign live = site.data.medium_articles | where: "upcoming", false %}
+      {%- if upcoming.size > 0 %}
+      <optgroup label="Upcoming">
+        {%- for a in upcoming %}
+        <option value="{{ a.id }}">{{ a.date | date: "%-d %b %Y" }} · {{ a.title }}</option>
+        {%- endfor %}
+      </optgroup>
+      {%- endif %}
+      <optgroup label="Published">
+        {%- for a in live %}
+        <option value="{{ a.id }}">{{ a.title }}</option>
+        {%- endfor %}
+      </optgroup>
     </select>
   </label>
 </div>
@@ -39,7 +50,7 @@ share: false
   <li><strong>Charts are images.</strong> Each chart is redrawn as a picture at every deploy, in the light theme. A chart with tabs becomes one picture per tab, and a dashboard of charts one picture. Zooming, hovering and the Python, MCP, Data and Notes buttons stay on the site.</li>
   <li><strong>No tables.</strong> Tables become plain-text code blocks with the columns lined up.</li>
   <li><strong>Two heading sizes.</strong> Section headings become Medium's large heading, subheadings the small one.</li>
-  <li><strong>No formulas, diagrams, footnotes, nested lists or collapsible sections.</strong> Data and method shows in full. A warning above the story says when an article has something that needs work by hand.</li>
+  <li><strong>No formulas, diagrams, footnotes, nested lists or collapsible sections.</strong> Data and method shows in full, after a divider, without its "Reproduce it" item, which points to the chart buttons. A warning above the story says when an article has something that needs work by hand.</li>
   <li><strong>Code blocks</strong> have no syntax highlighting, and a numbered list with code in it becomes numbered paragraphs.</li>
   <li><strong>At most 5 tags</strong>, and the first image (the cover) becomes the story's preview image.</li>
 </ul>
@@ -47,7 +58,12 @@ share: false
 
 {%- for a in site.data.medium_articles %}
 <section class="m7-article" data-id="{{ a.id }}"{% unless forloop.first %} hidden{% endunless %}>
+  {%- if a.upcoming %}
+  <p class="m7-upcoming"><i class="fas fa-clock" aria-hidden="true"></i> Goes live on {{ a.date | date: "%A %-d %B %Y, %H:%M" }} (Amsterdam). The link and the canonical link work from then, so publish on Medium on or after that moment.</p>
+  <p class="m7-meta">{{ a.url }}</p>
+  {%- else %}
   <p class="m7-meta"><a href="{{ a.url }}">{{ a.url }}</a> · {{ a.date | date: "%B %-d, %Y" }}</p>
+  {%- endif %}
   {%- for n in a.notes %}<p class="m7-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{ n }}</p>{% endfor %}
   <div class="m7-fields">
     <div class="m7-block"><div class="m7-block__head"><span>Title</span><span class="m7-count" data-max="100"></span><button type="button" class="m7-copy">Copy</button></div><pre class="m7-text">{{ a.title | escape }}</pre></div>
@@ -75,6 +91,8 @@ share: false
 .m7-help summary i { color: var(--accent-color); margin-right: 6px; }
 .m7-help li { margin: 0.3em 0; }
 .m7-meta { font-size: 0.85rem; color: var(--text-muted); }
+.m7-upcoming { padding: 10px 14px; border: 1px dashed var(--card-hover-border, #38bdf8); border-radius: 10px; background: rgba(56, 189, 248, 0.08); font-size: 0.92rem; color: var(--text-secondary); }
+.m7-upcoming i { color: var(--accent-color); margin-right: 6px; }
 .m7-warn { font-size: 0.9rem; color: #f59e0b; margin: 0.3em 0; }
 .m7-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
 .m7-block { margin: 12px 0; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); overflow: hidden; }

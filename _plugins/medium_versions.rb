@@ -4,8 +4,8 @@ require "kramdown"
 # The Medium version of every live article, shown on the unlisted page
 # _pages/m7r4.html, ready to paste into a new Medium story. Converted on every
 # build from the article's own text, so it never drifts from the original.
-# Articles scheduled for later are left out until they are live
-# (_plugins/scheduled_articles.rb runs first).
+# Articles scheduled for later are listed as upcoming, with their date, so
+# they can be prepared on Medium ahead of time.
 #
 # Medium has no interactive charts, tables, formulas, diagrams, collapsible
 # sections or more than two heading levels, so:
@@ -20,7 +20,9 @@ require "kramdown"
 # - the code and MCP question behind each chart, the chart notes, scripts and
 #   Liquid tags stay on the site; relative links and images become absolute;
 # - the cover and its credit open the story, the key points follow it, and a
-#   closing line links the original, which is also the canonical URL.
+#   divider sets Data and method apart (without its "Reproduce it" item, which
+#   points to the chart buttons), and a closing line links the original, which
+#   is also the canonical URL.
 module MediumVersions
   module_function
 
@@ -194,9 +196,12 @@ module MediumVersions
     notes = []
     charts = []
     grids = []
-    script = defined?(ArticleScript) ? ArticleScript.script_for(page.content, page.data["title"], page.url) : nil
     # the code behind a chart (captured for its Python button) stays on the site
     text.gsub!(/\{%-?\s*capture\s+\w+\s*-?%\}.*?\{%-?\s*endcapture\s*-?%\}\n*/m, "")
+    # "Reproduce it" points to the chart buttons, which only exist on the site
+    text.gsub!(/^\*\*Reproduce it[:.]?\*\*[:.]?[^\n]*\n?/, "")
+    # a divider sets the closing note apart from the story
+    text.sub!(/^(\#{2,3} Data and method)/) { "---\n\n#{Regexp.last_match(1)}" }
     notes << "Formulas don't render on Medium: replace each with an image or plain text." if text.include?("$$") || text.include?("\\(")
     if text.include?("mermaid")
       notes << "The diagram doesn't come along: take a screenshot of it from the original and add it by hand."
@@ -243,11 +248,21 @@ module MediumVersions
     if page.data["key_points"].is_a?(Array) && page.data["key_points"].any?
       head << "**Key points**\n\n" + page.data["key_points"].map { |k| "- #{k}" }.join("\n")
     end
-    closing = "*Originally published on [jeroenbouma.com](#{original}), where the charts are interactive, " \
-              "with the Python code and the data behind each one.*"
-    closing += " *The full script: [#{url}#{ArticleScript.path_for(page)}](#{url}#{ArticleScript.path_for(page)}).*" if script
+    closing = "*Originally published on [jeroenbouma.com](#{original}), where the charts are interactive.*"
     body = [*head, text.gsub(/\n{3,}/, "\n\n").strip, "---", closing].join("\n\n")
     [body, notes, charts, grids]
+  end
+
+  # An unlisted page with only the charts of a scheduled article, so the deploy can draw
+  # their images before the article is live. Under /m7r4, so robots.txt keeps it out too.
+  def chart_page(site, slug, article)
+    page = Jekyll::PageWithoutAFile.new(site, site.source, "m7r4/charts", "#{slug}.html")
+    includes = article.content.scan(/\{%\s*include ft-chart\.html\s+id="([^"]+)"[^%]*?label="([^"]*)"[^%]*%\}/)
+                      .map { |id, label| %({% include ft-chart.html id="#{id}" src="/assets/data/article-charts.json" label="#{label}" %}) }
+    page.content = (includes + ["{% include ft-charts-script.html %}"]).join("\n\n")
+    page.data.merge!("permalink" => "/m7r4/charts/#{slug}", "title" => "Charts", "layout" => "single", "classes" => "wide-sidebar article-document",
+                     "author_profile" => false, "sitemap" => false, "noindex" => true, "search" => false, "share" => false)
+    page
   end
 
   class Generator < Jekyll::Generator
@@ -256,17 +271,28 @@ module MediumVersions
 
     def generate(site)
       url = site.config["url"].to_s.sub(%r{/\z}, "")
-      articles = site.pages.select { |p| p.data["collection"] == "article" }
-                     .sort_by { |p| p.data["date"].to_s }.reverse
+      live = site.pages.select { |p| p.data["collection"] == "article" }
+                 .sort_by { |p| p.data["date"].to_s }.reverse
+      # articles scheduled for later (_plugins/scheduled_articles.rb), soonest first
+      upcoming = (defined?(ScheduledArticles) ? ScheduledArticles.pages : []).sort_by { |p| p.data["date"].to_s }
       manifest = []
-      site.data["medium_articles"] = articles.map do |page|
+      site.data["medium_articles"] = (live + upcoming).map do |page|
+        is_upcoming = upcoming.include?(page)
         body, notes, charts, grids = MediumVersions.medium(page, site, url)
-        path = page.url.sub(%r{/\z}, "/index.html")
-        path += ".html" unless File.extname(path) == ".html"
+        slug = File.basename(page.url.sub(/\.html\z/, ""))
+        if is_upcoming
+          # the article itself isn't built yet: its charts are drawn from a page with only them
+          path = "/m7r4/charts/#{slug}.html"
+          site.pages << MediumVersions.chart_page(site, slug, page)
+        else
+          path = page.url.sub(%r{/\z}, "/index.html")
+          path += ".html" unless File.extname(path) == ".html"
+        end
         manifest << { "page" => path, "charts" => charts, "grids" => grids } if charts.any? || grids.any?
         tags = (page.data["tags"] || []).map { |t| t.split(/\s*&\s*/) }.flatten
         {
-          "id" => File.basename(page.url.sub(/\.html\z/, "")),
+          "id" => slug,
+          "upcoming" => is_upcoming,
           "title" => page.data["title"],
           "date" => page.data["date"],
           "url" => "#{url}#{page.url.sub(/\.html\z/, '')}",

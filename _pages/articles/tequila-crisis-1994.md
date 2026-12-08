@@ -30,7 +30,7 @@ cover:
 
 On 19 December 1994, a US dollar cost 3.4662 Mexican pesos. On 9 March 1995 it cost 7.60, which means the peso had lost 54% of its value in 80 days.
 
-How does a currency that a central bank keeps inside a band lose half its value in under three months? Mexico had been borrowing about 5% of its GDP abroad each year, the reserves that defended the band had fallen from $25.3 billion to $6.4 billion, and much of the government's short-term debt was linked to the dollar. When the band was widened by 15%, investors who had trusted it left at once. A fixed exchange rate is a promise backed by reserves, so how large those reserves are compared with the money that can leave says how long the promise can last. This fourth article of a weekly series on economic history follows Mexico from 1988 to 2000 with the Bank for International Settlements' daily exchange rates and consumer prices, the Global Macro Database, the World Bank's reserve data and the OECD's figures on output and unemployment.
+How does a currency that a central bank keeps inside a band lose half its value in under three months? Mexico had been borrowing about 5% of its GDP abroad each year, the reserves that defended the band had fallen from $25.3 billion to $6.4 billion, and much of the government's short-term debt was linked to the dollar. When the band was widened by 15%, investors who had trusted it left at once. A fixed exchange rate is a promise backed by reserves, so how large those reserves are compared with the money that can leave says how long the promise can last. I follow Mexico from 1988 to 2000 with the Bank for International Settlements' daily exchange rates and consumer prices, the Global Macro Database, the World Bank's reserve data and the OECD's figures on output and unemployment.
 
 ## The Peso Lost Half Its Value in 80 Days
 
@@ -171,7 +171,6 @@ The baht went from 24.52 per dollar on 1 July 1997 to 30.18 a day later and 56.1
 
 The series to watch for a fixed exchange rate under strain are the ones in the second chart: a current account deficit that keeps growing, a real exchange rate that rises behind the fixed rate, and reserves that are small next to the short-term debt in foreign currency. Mexico kept its floating peso afterwards. When the oil price fell from 2014, the dollar rose 39% against the peso in a year and a half, as described in [the oil price crash of 2014 to 2016](/articles/oil-price-crash-2014), and there was no band left to break.
 
-The next article in the series looks at why the Federal Reserve was created in 1913.
 
 ### Data and method
 

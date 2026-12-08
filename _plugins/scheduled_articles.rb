@@ -2,12 +2,20 @@
 # out of the build until that moment, so they don't appear on /insights, in the sitemap, feed or
 # search before then. The Pages workflow rebuilds on Sunday morning to publish them on time.
 # Set SHOW_SCHEDULED=1 to build them anyway (previewing a scheduled article locally).
+# The pages left out are kept in ScheduledArticles.pages, for the upcoming Medium versions on
+# the unlisted /m7r4 page (_plugins/medium_versions.rb).
 module ScheduledArticles
+  class << self
+    attr_accessor :pages
+  end
+  self.pages = []
+
   class Generator < Jekyll::Generator
     safe true
     priority :highest
 
     def generate(site)
+      ScheduledArticles.pages = []
       return if ENV["SHOW_SCHEDULED"] == "1"
 
       now = Time.now
@@ -18,6 +26,7 @@ module ScheduledArticles
         Jekyll.logger.info "Scheduled:", "#{page.url} (#{page.data['date']})"
         site.pages.delete(page)
       end
+      ScheduledArticles.pages = scheduled
     end
 
     private
