@@ -22,9 +22,6 @@
 <nav class="nav__list{% if docs_nav %} nav__list--docs{% endif %}">
   {% if page.sidebar.title %}<h3 class="nav__title" style="padding-left: 0;">{{ page.sidebar.title }}</h3>{% endif %}
   {% if page.sidebar.hint %}<p class="nav__hint"><i class="fas fa-list-ul" aria-hidden="true"></i> {{ page.sidebar.hint }}</p>{% endif %}
-  {%- comment -%} The Finance Toolkit docs: every function also runs in Claude or ChatGPT through the
-  MCP server. It sits under the hint, above the list. {%- endcomment -%}
-  {% if docs_nav and page.url contains "/projects/financetoolkit/docs" %}<p class="nav__assist"><span>Ask in plain English:</span> <a href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener">Claude</a> <a href="/projects/financetoolkit/mcp#remote-chatgpt">ChatGPT</a></p>{% endif %}
   <input id="ac-toc" name="accordion-toc" type="checkbox" />
   <label for="ac-toc">{{ page.sidebar.menu_label | default: "Sections" }}</label>
   <ul class="nav__items">

@@ -1713,6 +1713,37 @@ html.site-search-open { overflow: hidden; }
   }
 }
 
+// ── Docs "Ask in plain English" bar ─────────────────────────
+// one line under the breadcrumbs on the Finance Toolkit docs pages, in the
+// same box, so it lines up with the trail and the card below
+p.docs-assist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  max-width: var(--site-max-width);
+  width: calc(100% - var(--site-h-padding) * 2);
+  margin: 0 auto;
+  padding: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 9px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    text-decoration: none;
+
+    &:hover { color: var(--accent-color); border-color: rgba(56, 189, 248, 0.4); }
+  }
+
+  @media (max-width: 767px) { width: 100%; padding: 8px 16px 0; }
+}
+
 // ── Breadcrumbs ────────────────────────────────────────────
 // same box as the page content below it (#main), so the trail lines up with
 // the card's edge at every screen width
@@ -4662,7 +4693,7 @@ body.article-document {
     }
 
     // the breadcrumbs above already clear the masthead
-    nav.breadcrumbs + #main {
+    nav.breadcrumbs + #main, .docs-assist-bar + #main {
       margin-top: 0 !important;
     }
 
@@ -5891,31 +5922,6 @@ $content-img: 'img:not([src*="shields.io"]):not([src*="pepy.tech"]):not([src*="g
 
 // a quiet line under it: the same functions in Claude or ChatGPT, without code,
 // through the Finance Toolkit MCP server
-.nav__list .nav__assist {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  margin: -6px 0 16px;
-  padding: 0 2px;
-  color: var(--text-muted);
-  font-size: 12.5px;
-  line-height: 1.5;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 1px 8px;
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
-    color: var(--text-secondary);
-    text-decoration: none;
-
-    &:hover { color: var(--accent-color); border-color: rgba(56, 189, 248, 0.4); }
-  }
-}
-
 .page__content p.docs-browse-hint {
   margin: 0 0 1.4em;
   color: var(--text-secondary);
