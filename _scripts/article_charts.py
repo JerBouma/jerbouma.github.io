@@ -1,7 +1,10 @@
 """Builds the charts of articles whose numbers come from a script.
 
 Writes its charts into assets/data/article-charts.json and leaves every other
-chart in that file as it is. Rerun it to refresh them:
+chart in that file as it is. Newer articles keep their own script and data instead,
+_scripts/article_charts/<slug>.py and assets/data/article-charts/<slug>.json, which the
+build merges into article-charts.json (_plugins/article_chart_data.rb). Rerun it to
+refresh them:
 
     pip install financetoolkit -U
     FINANCIAL_MODELING_PREP_KEY=... python _scripts/article_charts.py
