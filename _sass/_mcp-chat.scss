@@ -264,8 +264,22 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     margin: 0 0 8px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     i { margin-right: 4px; color: var(--accent-color); }
   }
-  // the formulas of an answer, in the text
-  .mcpc-formulas .mcpc-formulas__body { display: grid; gap: 10px; animation: mcpc-fade 0.25s ease both; }
+  // the formulas of an answer, folded away at the end of an answer with several
+  .mcpc-formulas {
+    border: 1px solid var(--mcpc-line); border-radius: 12px;
+    summary {
+      display: flex; align-items: baseline; gap: 8px; cursor: pointer; padding: 9px 12px; list-style: none; color: var(--text-secondary); font-size: 0.86rem; font-weight: 600;
+      &::-webkit-details-marker { display: none; }
+      i { color: var(--accent-color); }
+      small { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 0.78rem; font-weight: 400; }
+      &::after { content: "\f078"; font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; font-weight: 900; font-size: 0.7rem; color: var(--text-muted); transition: transform 0.2s ease; }
+      &:hover { color: var(--text-primary); }
+    }
+    &[open] summary::after { transform: rotate(180deg); }
+    .mcpc-formulas__body { display: grid; gap: 10px; padding: 0 12px 12px; animation: mcpc-fade 0.25s ease both; }
+  }
+  // one measure: in the text, not folded
+  .mcpc-formulas--open { border: 0; .mcpc-formulas__body { padding: 0; } }
   .mcpc-formula {
     padding: 12px 16px; border-radius: 12px; background: var(--mcpc-hover); overflow-x: auto;
     .mcpc-formula__name { display: block; margin: 0 0 6px; color: var(--text-primary); font-size: 0.86rem; font-weight: 600; text-decoration: none; }

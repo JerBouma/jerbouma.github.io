@@ -651,6 +651,7 @@
   // first what is measured (the filters, each metric's definition and formula), then the
   // charts, then the conclusion
   function playFeatured(body, c, docs) {
+    var measures = (docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; });
     return runTools(body, c.tools).then(function () {
       if (!c.intro) return;
       var p = el('p', 'mcpc-answer');
@@ -659,7 +660,8 @@
     }).then(function () {
       if (c.filters && c.filters.length) return appear(body, filters(c.filters));
     }).then(function () {
-      var f = formulas((docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; }));
+      if (measures.length !== 1) return;
+      var f = formulas(measures, true);
       if (f) return appear(body, f).then(function () { typeset(f); });
     }).then(function () {
       var tpl = document.getElementById('mcpc-a-' + c.id);
@@ -685,6 +687,7 @@
         });
         body.appendChild(nums);
       }
+      if (measures.length > 1) { var f = formulas(measures); if (f) body.appendChild(f); }
       body.appendChild(actions(plain(c.question), null, 'Saved answer from ' + c.asof, c.server));
     });
   }
@@ -709,11 +712,20 @@
     var cut = text.match(/^[\s\S]+?[.!?](?=\s+[A-Z(]|$)/);
     return (cut ? cut[0] : text).replace(/․/g, '.');
   }
-  // the measures of an answer (definition and formula), in the text before the charts
-  function formulas(list) {
+  // the measures of an answer (definition and formula): one in the text before the charts,
+  // several folded away at its end and typeset when first opened
+  function formulas(list, open) {
     list = list.filter(function (x) { return x.tex.length || x.def; });
     if (!list.length) return null;
-    var box = el('div', 'mcpc-formulas', '<div class="mcpc-formulas__body"></div>');
+    var box;
+    if (open) box = el('div', 'mcpc-formulas mcpc-formulas--open', '<div class="mcpc-formulas__body"></div>');
+    else {
+      var defs = list.some(function (x) { return x.def; });
+      var n = list.reduce(function (a, x) { return a + x.tex.length; }, 0);
+      var label = defs ? (list.length === 1 ? 'Definition and formula' : 'Definitions and formulas') : n === 1 ? 'Formula' : 'Formulas';
+      box = el('details', 'mcpc-formulas', '<summary><i class="fas fa-square-root-variable" aria-hidden="true"></i> <span>' +
+        label + '</span><small>' + esc(list.map(function (x) { return x.title; }).join(', ')) + '</small></summary><div class="mcpc-formulas__body"></div>');
+    }
     var inner = box.querySelector('.mcpc-formulas__body');
     list.forEach(function (x) {
       var f = el('div', 'mcpc-formula');
@@ -735,6 +747,8 @@
       });
       inner.appendChild(f);
     });
+    var done = false;
+    if (!open) box.addEventListener('toggle', function () { if (box.open && !done) { done = true; typeset(inner); } });
     return box;
   }
   // one documented formula as it stands in the text: each variant, equation and note on its own line
@@ -931,6 +945,11 @@
         var step = body.querySelector('.mcpc-tools li');
         if (got && got.text && step) step.querySelector('span').appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + esc(got.text)));
         if (got && got.to) asof = 'Saved answer, data to ' + got.to;
+        var said = spec && takeaway(spec, doc.title || d.i);
+        if (!said) return;
+        var p = el('p', 'mcpc-answer');
+        body.appendChild(p);
+        return type(p, esc(said));
       }, function () {});
     }).then(function () {
       var link = el('a', 'mcpc-action', '<i class="fas fa-book" aria-hidden="true"></i><span>Documentation</span>');
@@ -967,6 +986,43 @@
   var COUNTRIES = /^(United States|United Kingdom|Euro Area|Germany|France|Netherlands|Japan|China|India|Canada|Australia|Italy|Spain|Switzerland|Sweden|Norway|Denmark|Belgium|Austria|Ireland|Portugal|Finland|Poland|Greece|Brazil|Mexico|South Korea|Korea|New Zealand|South Africa|Turkey|Israel|Chile|Colombia|Indonesia|Czechia|Czech Republic|Hungary|Iceland|Luxembourg|Slovakia|Slovenia|Estonia|Latvia|Lithuania|Argentina|Russia|Saudi Arabia|Singapore|Hong Kong|Taiwan|Thailand|Malaysia|Philippines|Vietnam|World|OECD)$/;
   function entities(series) {
     return series.every(function (s) { return s.name === 'Benchmark' || /^[A-Z0-9^][A-Z0-9.^=\-]{0,11}$/.test(s.name) || COUNTRIES.test(s.name); });
+  }
+
+  // a sentence that answers the question from the example's chart: who came out highest and
+  // lowest in the last period, or how a single series moved over the whole period
+  function takeaway(spec, title) {
+    if (spec.type === 'tabs') spec = spec.tabs[0];
+    if (!spec || !spec.series || !spec.x || !spec.x.length) return '';
+    var x = spec.x, time = x.every(function (v) { return TIME.test(v); });
+    var series = spec.series.filter(function (s) { return !s.reference && s.name !== 'Benchmark' && (s.data || []).some(num); });
+    if (!series.length || !time) return '';
+    var f = function (v) {
+      if (spec.format === 'percent') return (v * 100).toFixed(Math.abs(v) < 0.1 ? 2 : 1) + '%';
+      var a = Math.abs(v);
+      return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 10 ? v.toFixed(1) : a >= 0.1 ? v.toFixed(2) : v.toPrecision(2);
+    };
+    var name = String(title).replace(/^The /, '');
+    var lastAt = function (s) { for (var i = s.data.length - 1; i >= 0; i--) if (num(s.data[i])) return i; return -1; };
+    if (series.length > 1 && entities(series)) {
+      var i = Math.max.apply(null, series.map(lastAt));
+      var at = series.filter(function (s) { return num(s.data[i]); }).sort(function (a, b) { return b.data[i] - a.data[i]; });
+      if (at.length < 2) return '';
+      var top = at[0], low = at[at.length - 1];
+      var avg = function (s) { var v = s.data.filter(num); return v.reduce(function (a, b) { return a + b; }, 0) / v.length; };
+      var best = series.slice().sort(function (a, b) { return avg(b) - avg(a); })[0];
+      var out = cap(when(x[i])) + ', ' + top.name + ' had the highest ' + name + ' (' + f(top.data[i]) + ') and ' + low.name + ' the lowest (' + f(low.data[i]) + ').';
+      if (x.length > 2) out += best === top ? ' ' + best.name + ' also had the highest average over the whole period, ' + f(avg(best)) + '.'
+        : ' Over the whole period, ' + best.name + ' had the highest average, ' + f(avg(best)) + '.';
+      return out;
+    }
+    var s0 = series[0], j = lastAt(s0), k = s0.data.findIndex(num);
+    if (series.length === 1 && j > k) {
+      var hi = k;
+      for (var m = k; m <= j; m++) if (num(s0.data[m]) && s0.data[m] > s0.data[hi]) hi = m;
+      return cap(name) + ' was ' + f(s0.data[j]) + ' ' + when(x[j]) + ', against ' + f(s0.data[k]) + ' ' + when(x[k]) +
+        (hi !== j && hi !== k ? ', with a high of ' + f(s0.data[hi]) + ' ' + when(x[hi]) : '') + '.';
+    }
+    return '';
   }
 
   // what the tool call gave back: how many values, for what, over which period
