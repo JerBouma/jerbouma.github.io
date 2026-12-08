@@ -16,7 +16,8 @@ Articles covered:
   targets and 13F counts change over time, so they can't be fetched again);
   the Finance Toolkit dashboard is recalculated with prices up to that date.
 - The history series (/articles/black-death-economic-effects,
-  /articles/oil-price-crash-2014, /articles/china-wto-accession, ...): one
+  /articles/oil-price-crash-2014, /articles/china-wto-accession,
+  /articles/tequila-crisis-1994, ...): one
   event from economic history per article, from the Finance Toolkit's
   historical datasets. These need no key and end at a fixed date, so a rerun
   gives the same charts. Run only these with `python _scripts/article_charts.py history`.
@@ -621,6 +622,101 @@ def wto_charts() -> dict:
     return charts
 
 
+# --- History series, part 4: Mexico's Tequila crisis --------------------------
+
+BIS_CPI_SOURCE = "Bank for International Settlements, consumer prices"
+OECD_QNA_SOURCE = "OECD, Quarterly National Accounts"
+OECD_LFS_SOURCE = "OECD, monthly unemployment rates"
+
+
+def days_after(rates: pd.Series, start: str, days: int = 500) -> pd.Series:
+    """A daily exchange rate from a start day onwards, by trading day, as an index with that day = 100."""
+    after = rates.dropna().loc[start:].iloc[: days + 1]
+    return pd.Series((after / after.iloc[0] * 100).values, index=range(len(after)))
+
+
+def tequila_charts() -> dict:
+    """The charts of /articles/tequila-crisis-1994."""
+    economics = Economics(start_date="1988-01-01", end_date="2000-12-31")
+    fx = Economics(start_date="1994-01-01", end_date="1999-12-31").get_exchange_rates(period="daily")
+    fx.index = fx.index.astype(str)
+    charts = {}
+
+    peso = fx.loc["1994-01-01":"1996-12-31", ["Mexico"]].dropna()
+    charts["tq-peso"] = line(
+        "Mexican pesos per US dollar", peso, {"Mexico": "Pesos per US dollar"}, "number", 4,
+        subtitle="Daily, 3 January 1994 to 31 December 1996 (higher is a weaker peso)",
+        note=[
+            "The loss in the peso's value is measured as the fall in the number of dollars one peso buys: from 3.4662 to 7.60 pesos per dollar is a loss of 54.4%. Measured the other way round, the dollar became 119.3% more expensive in pesos.",
+            "Until 19 December 1994 the peso moved inside a band whose weak edge crept up by a small fixed amount each day, which is why the line rises slowly through 1994.",
+        ],
+        source=BIS_FX_SOURCE)
+
+    balance = by_year(economics.get_current_account_balance_to_gdp_ratio(countries=["Mexico"])).loc[1988:2000]
+    reer = by_year(economics.get_real_effective_exchange_rate(countries=["Mexico"])).loc[1988:2000]
+    reer = reer / reer.loc[1990] * 100
+    reserves = by_year(economics.get_foreign_exchange_reserves(countries=["Mexico"])).loc[1988:2000] * 1e6
+    charts["tq-setup"] = {
+        "type": "tabs",
+        "title": "Mexico's current account, real exchange rate and reserves",
+        "subtitle": "Current account balance as a percentage of GDP, real effective exchange rate (1990 = 100) and total reserves including gold at the end of each year in current US dollars, yearly, 1988 to 2000",
+        "note": [
+            "The current account deficit of 1994 is 5.4% of GDP in the Global Macro Database. The IMF's own estimate at the time was higher, at about 7% to 8% of GDP.",
+            "The real effective exchange rate is the peso against the currencies of Mexico's trading partners, adjusted for the difference in inflation. A higher value means Mexican goods became more expensive compared with foreign goods.",
+            "Reserves are measured once a year, on 31 December, so the 1994 value is the level after the devaluation.",
+        ],
+        "source": f"{GMDB_SOURCE}; {WDI_RESERVES_SOURCE}",
+        "tabs": [
+            tab("Current account", line("Current account balance of Mexico", balance, {"Mexico": "Mexico"}, "percent", 4, area=True)),
+            tab("Real exchange rate", line("Real effective exchange rate of Mexico", reer, {"Mexico": "Mexico"}, "number", 1)),
+            tab("Reserves", line("Total reserves of Mexico", reserves, {"Mexico": "Mexico"}, "usd", 0, area=True)),
+        ],
+    }
+
+    inflation = economics.get_inflation_rate(countries=["Mexico"])
+    inflation.index = inflation.index.astype(str)
+    inflation = inflation.loc["1993-01":"1998-12"]
+    charts["tq-inflation"] = line(
+        "Inflation in Mexico", inflation, {"Mexico": "Mexico"}, "percent", 4, area=True,
+        subtitle="Consumer prices, change on the same month a year earlier, monthly, January 1993 to December 1998",
+        source=BIS_CPI_SOURCE)
+
+    growth = economics.get_gross_domestic_product_growth(countries=["Mexico", "United States"])
+    growth.index = growth.index.astype(str)
+    level = (1 + growth.loc["1993Q1":"1997Q4"]).cumprod()
+    level = level / level.loc["1994Q4"] * 100
+    unemployment = economics.get_unemployment_rate(countries=["Mexico"])
+    unemployment.index = unemployment.index.astype(str)
+    unemployment = unemployment.loc["1993-01":"1998-12"]
+    exports = by_year(economics.get_exports_to_gdp_ratio(countries=["Mexico"])).loc[1988:2000]
+    charts["tq-gdp"] = {
+        "type": "tabs",
+        "title": "Mexico's output, unemployment and exports",
+        "subtitle": "Real GDP (fourth quarter of 1994 = 100), quarterly, 1993 to 1997; unemployment rate, monthly, 1993 to 1998; exports of goods and services as a percentage of GDP, yearly, 1988 to 2000",
+        "note": [
+            "The level of real GDP is built from the quarterly growth rates, which are adjusted for inflation and seasonal patterns, and set to 100 in the fourth quarter of 1994.",
+            "Mexico's unemployment rate counts people without any work who are looking for it. Many who lost a job in 1995 moved into informal work and are not counted, so the rate understates the loss of income.",
+            "Exports are sold in dollars and GDP is measured in pesos, so part of the jump in exports as a share of GDP in 1995 comes from the devaluation itself: the same dollar of exports was worth more than twice as many pesos.",
+        ],
+        "source": f"{OECD_QNA_SOURCE}; {OECD_LFS_SOURCE}; {GMDB_SOURCE}",
+        "tabs": [
+            tab("Real GDP", line("Real GDP of Mexico and the United States", level, {"Mexico": "Mexico", "United States": "United States"}, "number", 1)),
+            tab("Unemployment", line("Unemployment rate of Mexico", unemployment, {"Mexico": "Mexico"}, "percent", 4, area=True)),
+            tab("Exports", line("Exports of Mexico as a share of GDP", exports, {"Mexico": "Mexico"}, "percent", 4, area=True)),
+        ],
+    }
+
+    floats = pd.DataFrame({"peso": days_after(fx["Mexico"], "1994-12-19"), "baht": days_after(fx["Thailand"], "1997-07-01")})
+    charts["tq-then-now"] = line(
+        "The peso and the baht after their pegs broke", floats,
+        {"peso": "Mexican peso", "baht": "Thai baht"}, "number", 1,
+        subtitle="Units of each currency per US dollar, daily, 500 trading days from the last day before the peg broke (that day = 100, higher is a weaker currency)",
+        xname="Trading days after the last day of the peg",
+        note=["Both lines start on the last trading day before the change: 19 December 1994 for the peso, whose band was widened on 20 December and dropped on 22 December, and 1 July 1997 for the baht, which was floated on 2 July."],
+        source=BIS_FX_SOURCE)
+    return charts
+
+
 # --- Binomial trees: how the tree price converges ----------------------------
 
 def binomial_charts() -> dict:
@@ -658,7 +754,7 @@ def binomial_charts() -> dict:
     }}
 
 
-HISTORY = [black_death_charts, oil_crash_charts, wto_charts]
+HISTORY = [black_death_charts, oil_crash_charts, wto_charts, tequila_charts]
 NO_KEY = HISTORY + [binomial_charts]
 
 
