@@ -583,6 +583,15 @@ img[width="1512"] {
   &--one { grid-template-columns: minmax(0, 1fr); }
   @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); }
 }
+// an assistant's setup steps open across both cards; on phones right under the AI card
+.ft-start__howtos { grid-column: 1 / -1;
+  &:not(:has(.ft-howto:not([hidden]))) { display: none; }
+  .ft-howto { margin: 0; padding: 18px 22px; }
+  .ft-howto ol { columns: 2 320px; column-gap: 36px; }
+  .ft-howto li { break-inside: avoid; }
+  @media (max-width: 760px) { order: 1; }
+}
+@media (max-width: 760px) { .ft-start__way--ai { order: 0; } .ft-start__way:not(.ft-start__way--ai) { order: 2; } }
 .ft-start__way {
   padding: 16px 18px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card-bg);
   min-width: 0;
