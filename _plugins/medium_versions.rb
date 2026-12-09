@@ -14,7 +14,7 @@ require "kramdown"
 # - each chart becomes a static image, /assets/images/medium/<chart id>.png,
 #   rendered in the deploy by _scripts/build-medium-images.js from the list
 #   this plugin writes to /assets/images/medium/manifest.json. A chart with tabs
-#   becomes one image per tab (<chart id>-1.png, -2.png, ...), a dashboard of
+#   becomes the image of its first tab (<chart id>-1.png), a dashboard of
 #   charts (.mcp-show__grid) one image named after its first chart (-grid.png);
 # - tables become aligned plain-text code blocks;
 # - ## headings become Medium's large heading (h3), ### its small one (h4);
@@ -28,6 +28,22 @@ module MediumVersions
   module_function
 
   IMAGES = "/assets/images/medium".freeze
+
+  # Medium's preview subtitle takes at most 140 characters: the longest of a
+  # medium_subtitle, the standfirst and the excerpt that fits, else the longest
+  # first sentence of one of them that fits, else the shortest cut at a word.
+  SUBTITLE_MAX = 140
+
+  def subtitle(data)
+    texts = [data["medium_subtitle"], data["standfirst"], data["excerpt"]].compact.map { |t| t.to_s.strip }.reject(&:empty?)
+    return "" if texts.empty?
+    fits = texts.select { |t| t.length <= SUBTITLE_MAX }
+    return fits.max_by(&:length) if fits.any?
+    firsts = texts.map { |t| t[/\A.+?[.!?](?=\s+[A-Z"(]|\z)/m] || t }.select { |t| t.length <= SUBTITLE_MAX }
+    return firsts.max_by(&:length) if firsts.any?
+    cut = texts.min_by(&:length)[0, SUBTITLE_MAX - 1]
+    cut.sub(/\s+\S*\z/, "").sub(/[,;:]\z/, "") + "…"
+  end
 
   def absolute(text, url)
     text.gsub(/\]\(\//, "](#{url}/").gsub(/(src|href)="\//, "\\1=\"#{url}/")
@@ -220,15 +236,17 @@ module MediumVersions
       id, label = Regexp.last_match(1), Regexp.last_match(2)
       spec = chart_specs(site)[id] || {}
       if spec["type"] == "tabs" && spec["tabs"].is_a?(Array) && spec["tabs"].length > 1
-        charts << { "id" => id, "tabs" => spec["tabs"].length }
-        spec["tabs"].each_index.map { |i| figure("#{url}#{IMAGES}/#{id}-#{i + 1}.png", "#{label}: #{spec['tabs'][i]['label']}") }.join
+        # only the first tab, the view the site opens with: several tabs in a row
+        # would stack images back to back
+        charts << { "id" => id, "tabs" => 1 }
+        figure("#{url}#{IMAGES}/#{id}-1.png", "#{label}: #{spec['tabs'][0]['label']}")
       else
         charts << { "id" => id, "tabs" => 0 }
         figure("#{url}#{IMAGES}/#{id}.png", label)
       end
     end
     tabbed = charts.count { |c| c["tabs"].positive? }
-    notes << "#{tabbed} chart(s) with tabs: each tab is its own image here." if tabbed.positive?
+    notes << "#{tabbed} chart(s) with tabs: only the first tab is shown here." if tabbed.positive?
     tables = text.scan(/^\s*\|.*\|\s*$/).length.positive?
     notes << "The tables are plain-text code blocks, since Medium has no tables." if tables
     text = components_to_md(text)
@@ -297,7 +315,7 @@ module MediumVersions
           "title" => page.data["title"],
           "date" => page.data["date"],
           "url" => "#{url}#{page.url.sub(/\.html\z/, '')}",
-          "subtitle" => [page.data["standfirst"], page.data["excerpt"]].compact.min_by(&:length),
+          "subtitle" => MediumVersions.subtitle(page.data),
           "tags" => (tags + ["Economics", "Finance", "Data Analysis"]).uniq.first(5),
           "html" => MediumVersions.medium_html(body),
           "notes" => notes,
