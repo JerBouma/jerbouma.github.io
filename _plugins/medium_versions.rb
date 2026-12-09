@@ -14,7 +14,7 @@ require "kramdown"
 # - each chart becomes a static image, /assets/images/medium/<chart id>.png,
 #   rendered in the deploy by _scripts/build-medium-images.js from the list
 #   this plugin writes to /assets/images/medium/manifest.json. A chart with tabs
-#   becomes the image of its first tab (<chart id>-1.png), a dashboard of
+#   becomes one image with every tab, two to a row (<chart id>-tabs.png), a dashboard of
 #   charts (.mcp-show__grid) one image named after its first chart (-grid.png);
 # - tables become aligned plain-text code blocks;
 # - ## headings become Medium's large heading (h3), ### its small one (h4);
@@ -236,17 +236,16 @@ module MediumVersions
       id, label = Regexp.last_match(1), Regexp.last_match(2)
       spec = chart_specs(site)[id] || {}
       if spec["type"] == "tabs" && spec["tabs"].is_a?(Array) && spec["tabs"].length > 1
-        # only the first tab, the view the site opens with: several tabs in a row
-        # would stack images back to back
-        charts << { "id" => id, "tabs" => 1 }
-        figure("#{url}#{IMAGES}/#{id}-1.png", "#{label}: #{spec['tabs'][0]['label']}")
+        # every tab in one image, two to a row, instead of one image per tab back to back
+        charts << { "id" => id, "tabs" => spec["tabs"].length }
+        figure("#{url}#{IMAGES}/#{id}-tabs.png", "#{label}: #{spec['tabs'].map { |t| t['label'] }.join(', ')}")
       else
         charts << { "id" => id, "tabs" => 0 }
         figure("#{url}#{IMAGES}/#{id}.png", label)
       end
     end
     tabbed = charts.count { |c| c["tabs"].positive? }
-    notes << "#{tabbed} chart(s) with tabs: only the first tab is shown here." if tabbed.positive?
+    notes << "#{tabbed} chart(s) with tabs: every tab is in one image here, two to a row." if tabbed.positive?
     tables = text.scan(/^\s*\|.*\|\s*$/).length.positive?
     notes << "The tables are plain-text code blocks, since Medium has no tables." if tables
     text = components_to_md(text)

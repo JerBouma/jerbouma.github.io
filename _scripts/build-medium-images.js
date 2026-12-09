@@ -1,8 +1,8 @@
 // Renders the chart images of the Medium versions (_plugins/medium_versions.rb,
 // shown on /m7r4) from the built site: every chart listed in
 // _site/assets/images/medium/manifest.json becomes
-// _site/assets/images/medium/<chart id>.png in the light theme, one image per
-// tab for a chart with tabs (<id>-1.png, ...), and a dashboard of charts one
+// _site/assets/images/medium/<chart id>.png in the light theme, a chart with
+// tabs one image with every tab two to a row (<id>-tabs.png), and a dashboard of charts one
 // image (<first chart id>-grid.png). Runs in the deploy workflow after the
 // Jekyll build, like build-share-images.js; a failure only leaves images out.
 const fs = require("fs");
@@ -81,7 +81,7 @@ async function settle(page) {
         job.key = data && hash(version, "grid", job.grid, data);
       } else {
         const { id, tabs } = job.chart;
-        job.names = tabs ? Array.from({ length: tabs }, (_, i) => `${id}-${i + 1}.png`) : [`${id}.png`];
+        job.names = tabs ? [`${id}-tabs.png`] : [`${id}.png`];
         job.key = specs[id] && hash(version, "chart", id, tabs || 0, JSON.stringify(specs[id]));
       }
     }
@@ -114,12 +114,36 @@ async function settle(page) {
               await el.screenshot({ path: path.join(out, `${id}.png`) });
               saved++;
             } else {
+              // every tab in one image, as small multiples: each tab drawn at half
+              // width, then laid out two to a row under the chart's own title
+              await el.evaluate((e) => { e.style.width = "560px"; e.style.maxWidth = "560px"; });
+              await settle(p);
               const buttons = await el.$$(".ft-chart__tab");
+              const panels = [];
               for (let i = 0; i < tabs; i++) {
                 if (buttons[i]) { await buttons[i].click(); await settle(p); }
-                await el.screenshot({ path: path.join(out, `${id}-${i + 1}.png`) });
-                saved++;
+                const canvas = (await el.$(".ft-chart__canvas")) || el;
+                const label = buttons[i] ? (await buttons[i].innerText()).trim() : "";
+                panels.push({ label, src: "data:image/png;base64," + (await canvas.screenshot()).toString("base64") });
               }
+              const meta = await el.evaluate((e) => {
+                const t = (s) => (e.querySelector(s) || {}).innerText || "";
+                return { title: t(".ft-chart__title"), subtitle: t(".ft-chart__subtitle"), source: t(".ft-chart__source"),
+                  font: getComputedStyle(e).fontFamily };
+              });
+              const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+              const cells = panels.map((q, i) => `<figure class="${tabs % 2 && i === tabs - 1 ? "wide" : ""}"><figcaption>${esc(q.label)}</figcaption><img src="${q.src}"></figure>`).join("");
+              const sheet = await ctx.newPage();
+              await sheet.setContent(`<html><body style="margin:0;background:#fff"><div id="m" style="width:1140px;padding:24px 28px;box-sizing:border-box;font-family:${esc(meta.font)};color:#1f2937">
+                <style>#m .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}#m figure{margin:0}#m figure.wide{grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
+                #m figcaption{font-size:17px;font-weight:600;margin:0 0 6px}#m img{width:100%;display:block}</style>
+                <div style="font-size:24px;font-weight:700">${esc(meta.title)}</div>
+                ${meta.subtitle ? `<div style="font-size:16px;color:#6b7280;margin-top:4px">${esc(meta.subtitle)}</div>` : ""}
+                <div class="g" style="margin-top:18px">${cells}</div>
+                ${meta.source ? `<div style="font-size:14px;color:#6b7280;margin-top:14px">${esc(meta.source)}</div>` : ""}</div></body></html>`, { waitUntil: "load" });
+              await (await sheet.$("#m")).screenshot({ path: path.join(out, `${id}-tabs.png`) });
+              await sheet.close();
+              saved++;
             }
           }
           if (job.key) cache.put(job.key, out, job.names);
