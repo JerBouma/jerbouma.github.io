@@ -425,3 +425,7 @@ get_black_litterman_weights--bayesian:
     cards: false
     format: percent
     subtitle: Returns before and after blending in the views on the factors
+
+get_weight_limit_check:
+  chart: none
+  reason: A check per limit, with its value, bounds and result in words

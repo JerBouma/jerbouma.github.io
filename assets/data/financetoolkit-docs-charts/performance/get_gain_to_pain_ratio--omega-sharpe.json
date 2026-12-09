@@ -1,0 +1,1 @@
+{"charts":{"get_gain_to_pain_ratio--omega-sharpe":{"title":"Omega-Sharpe Ratio","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"GCUSD","data":[-0.9534,-0.917,-0.93,-0.9313,-0.8258]},{"name":"SIUSD","data":[-0.7951,-0.7188,-0.792,-0.7083,-0.5542]},{"name":"HGUSD","data":[-0.7703,-0.786,-0.8672,-0.8373,-0.7108]}],"format":"ratio"}}}

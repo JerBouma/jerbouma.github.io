@@ -1,0 +1,1 @@
+{"charts":{"get_marginal_value_at_risk--gaussian":{"title":"Gaussian Marginal Value at Risk","type":"hbar","x":["VTI","TLT","GLD"],"series":[{"name":"Marginal VaR","data":[-0.0157,-0.0083,-0.0047]}],"format":"percent"}}}

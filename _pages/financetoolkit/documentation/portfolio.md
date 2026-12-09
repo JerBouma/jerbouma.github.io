@@ -23,7 +23,7 @@ The Portfolio module calculates important portfolio metrics, allowing you to com
 {% include financetoolkit-getting-started/portfolio.md %}
 
 ## get_presets
-List the classic portfolios that ship with the Finance Toolkit, to use with Portfolio.from_preset.
+List the classic portfolios that ship with the Finance Toolkit, to use with `Portfolio.from_preset`.
 
 Classic portfolios are well-known asset allocations that investors and authors have proposed as a complete portfolio, often with few funds and fixed weights: the 60/40, Ray Dalio's All Weather, Harry Browne's Permanent Portfolio, the Golden Butterfly, the Bogleheads three-fund portfolio, Warren Buffett's 90/10, Nassim Taleb's barbell, a target-date glide path and more. Each is defined with real funds and the source of its allocation, so it can be backtested and analysed like any other portfolio.
 
@@ -89,7 +89,7 @@ Portfolio: The portfolio.
 
 **Notes:**
 
-- The identifiers, names and aliases are listed by Portfolio.get_presets.
+- The identifiers, names and aliases are listed by `Portfolio.get_presets`.
 
 **As an example:**
 
@@ -312,10 +312,10 @@ each portfolio transaction.
 - Dividends: the dividends of the benchmark over time.
 - Returns: the returns of the benchmark over time.
 - Cumulative Return: the growth of 1 invested in the benchmark at the start, the product of
-(1 + Return): 1.0 on the first date and 1.25 after a 25% gain.
+($$1 + \text{Return}$$): 1.0 on the first date and 1.25 after a 25% gain.
 - Volatility, Excess Return and Excess Volatility are not included here. These are
-available via the Risk module (e.g. toolkit.risk.get_volatility) and the Performance
-module (e.g. toolkit.performance.get_excess_return) instead.
+available via the Risk module (e.g. `toolkit.risk.get_volatility`) and the Performance
+module (e.g. `toolkit.performance.get_excess_return`) instead.
 
 **As an example:**
 
@@ -390,11 +390,11 @@ historical data currencies are found (e.g., for ISIN codes).
 - Volume: the volume of each asset over time.
 - Dividends: the dividends of each asset over time.
 - Returns: the returns of each asset over time.
-- Cumulative Return: the growth of 1 invested in each asset at the start, the product of (1 + Return):
+- Cumulative Return: the growth of 1 invested in each asset at the start, the product of ($$1 + \text{Return}$$):
 1.0 on the first date and 1.25 after a 25% gain.
 - Volatility, Excess Return and Excess Volatility are not included here. These are
-available via the Risk module (e.g. toolkit.risk.get_volatility) and the Performance
-module (e.g. toolkit.performance.get_excess_return) instead.
+available via the Risk module (e.g. `toolkit.risk.get_volatility`) and the Performance
+module (e.g. `toolkit.performance.get_excess_return`) instead.
 
 **As an example:**
 
@@ -408,7 +408,7 @@ portfolio.collect_historical_data()
 
 Which returns:
 
-|            |   ('Open', 'ASML') |   ('Open', 'SKY') |   ('Open', 'AMZN') |   ('Open', 'FIX') |   ('Open', 'MSFT') |   ('Open', 'AMD') |   ('Open', 'AAPL') |
+|            |   Open ASML        |   Open SKY        |   Open AMZN        |   Open FIX        |   Open MSFT        |   Open AMD        |   Open AAPL        |
 |:-----------|-------------------:|------------------:|-------------------:|------------------:|-------------------:|------------------:|-------------------:|
 | 2026-09-24 |            1708.85 |             85.38 |             246.02 |           1584    |             495.07 |            600.27 |             336.72 |
 | 2026-09-25 |            1741.25 |             85.91 |             248.56 |           1656.27 |             499.04 |            634.54 |             336.04 |
@@ -426,12 +426,27 @@ Which returns:
 ## get_positions_overview
 Calculate an overview of the portfolio's positions over time, including key statistics and performance metrics.
 
-The positions overview follows every position of the portfolio from day to day: the units held, the capital put in, the cash taken out through sales and dividends, the market value and the weight in the portfolio. It shows how each holding grew, what it returned on the capital deployed in it and how much of the portfolio it made up at any moment.
+The positions overview follows every position of the portfolio from day to day: the units held, the capital put in, the cash taken out through sales and dividends, the market value and the weight in the portfolio. It shows how each holding grew, what it returned on the capital deployed in it and how much of the portfolio it made up at any moment, the daily history that the portfolio overview and the portfolio performance summarize.
 
-Positions are marked at the traded closing price, the basis of the transaction prices, and the dividends are added as cash when they are paid, so the cumulative return is a total return and the current value is the market value quoted on that date.
+The formula for the positions overview is as follows:
+
+$$
+\text{Cumulative Return} = \frac{\text{Current Value} + \text{Realized Proceeds} + \text{Dividends} - \text{Invested Amount}}{\text{Invested Amount}}
+$$
+
+$$
+\text{Current Weight}_{i} = \frac{\text{Current Value}_{i}}{\sum_{j=1}^{N} \text{Current Value}_{j}}
+$$
+
+Where every amount is cumulative up to the date: the Volume is the net units held (purchases minus sales), the Invested Amount the value of every purchase plus the transaction costs (sale proceeds are not netted off), the Realized Proceeds the cash received from sales, the Dividends the cash dividends received on every ex-dividend date for the units held at the previous close, and the Current Value the units held times the closing price of the date. The Invested Weight is each position's share of the total capital deployed and the Current Weight its share of the portfolio's market value, over the N positions.
+
+Positions are marked at the traded closing price, the basis of the transaction prices, and the dividends are added as cash when they are paid, so the cumulative return is a total return and the current value is the market value quoted on that date. A transaction dated on a day its asset did not trade (a weekend or an exchange holiday) counts from the next trading day, and a missing closing price is carried forward from the day before, so a position keeps its value over a holiday.
+
+Read the Cumulative Return of a position over time to see when it made or lost its money, and the Current Weight to see how the portfolio drifted from the weights it was bought at: a position whose Current Weight is far above its Invested Weight has grown into a concentration. The Cumulative Return is a return on capital deployed, so a large late purchase lowers it without any loss, and it is not annualized; the money-weighted return gives the annual rate and the return contributions the return within each period. The Cumulative Return is empty before the first purchase, and the weights are unknown on days a held position has no price.
 
 **References:**
 
+- paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
 - source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
@@ -477,7 +492,7 @@ the absolute transaction costs. Sale proceeds are not netted off.
 units held at the previous close times the dividend per unit.
 - Current Value: the market value of the position still held, marked at the closing price of that day.
 - Cumulative Return: the total return on the capital deployed, i.e.
-(Current Value + Realized Proceeds + Dividends - Invested Amount) / Invested Amount: a return, 0.25
+$$\frac{\text{Current Value} + \text{Realized Proceeds} + \text{Dividends} - \text{Invested Amount}}{\text{Invested Amount}}$$: a return, 0.25
 after a 25% gain (unlike the Cumulative Return of the historical data, the growth of 1). It is NaN
 before the first purchase, when no capital has been deployed yet.
 - Invested Weight: the weight of the asset in the portfolio based on the invested amount over time.
@@ -497,7 +512,7 @@ portfolio.get_positions_overview()
 
 Which returns:
 
-|            |   ('Volume', 'ASML') |   ('Volume', 'SKY') |   ('Volume', 'AMZN') |   ('Volume', 'FIX') |   ('Volume', 'MSFT') |   ('Volume', 'AMD') |
+|            |   Volume ASML        |   Volume SKY        |   Volume AMZN        |   Volume FIX        |   Volume MSFT        |   Volume AMD        |
 |:-----------|---------------------:|--------------------:|---------------------:|--------------------:|---------------------:|--------------------:|
 | 2026-09-24 |                  129 |                 126 |                  116 |                 122 |                  105 |                  78 |
 | 2026-09-25 |                  129 |                 126 |                  116 |                 122 |                  105 |                  78 |
@@ -517,11 +532,34 @@ Calculate an overview of the portfolio's key statistics, including performance m
 
 The portfolio overview summarises every position and the portfolio as a whole on the latest date: what was invested, what it is worth, what it returned including dividends, how that compares with the same cash flows in the benchmark, and how volatile and how sensitive to the benchmark each position is. It is the one table that answers how the portfolio has done and where its risk lies.
 
-Positions are valued at the traded closing price, the basis of the transaction prices, and dividends are added as cash, for the asset and the benchmark alike, so Return and Benchmark Return are total returns on the same basis. The portfolio's volatility comes from the covariance of its assets (Markowitz, 1952) rather than a weighted average of their volatilities, so it reflects the diversification between imperfectly correlated assets.
+The formula for the portfolio overview is as follows:
+
+$$
+\text{Return Value} = \text{Latest Value} + \text{Proceeds} + \text{Dividends} - \text{Invested}
+$$
+
+$$
+\text{Return} = \frac{\text{Return Value}}{\text{Invested}}
+$$
+
+$$
+\text{Alpha} = \text{Return} - \text{Benchmark Return}
+$$
+
+$$
+\text{Weight}_{i} = \frac{\text{Latest Value}_{i}}{\sum_{j=1}^{N} \text{Latest Value}_{j}}
+$$
+
+Where Invested is the value of every purchase plus the absolute transaction costs, Proceeds the cash received from sales, Dividends the cash dividends received on the units held on every ex-dividend date and Latest Value the units still held at the latest closing price, over the N positions. The Benchmark Return is the return the identical cash flows would have made in the benchmark: every purchase and sale is repeated in benchmark units for the same amount on the same date, with the benchmark's dividends. The Volatility is the standard deviation of the last 252 daily returns of each asset, annualized by its returns per year (252 for a stock, 365 for a cryptocurrency that trades every day), and the Beta its covariance with the benchmark over its variance on the last 252 days both have a return. The Portfolio row divides its Return Value by the capital contributed from outside, the most money that was ever in the portfolio net of sales and dividends, rather than by the sum of all purchases, and its Beta is the weighted average of the Betas.
+
+Positions are valued at the traded closing price, the basis of the transaction prices, and dividends are added as cash, for the asset and the benchmark alike, so Return and Benchmark Return are total returns on the same basis. The portfolio's volatility comes from the covariance of its assets (Markowitz, 1952) rather than a weighted average of their volatilities, so it reflects the diversification between imperfectly correlated assets, and it is lower than the weighted average whenever the assets are not perfectly correlated.
+
+A positive Alpha means the position did better than the same money in the benchmark would have, a negative one that the benchmark would have done better. A Beta above 1 marks a position that moves more than the benchmark, and a large Weight with a high Volatility marks where the risk of the portfolio sits. The Return is a return on capital deployed over the whole life of the position, not annualized, so a ten year position and a one year position do not compare on it; the money-weighted return gives the annual rate. The Volatility and Beta cover only the last trading year, while the Return covers the whole history, so the risk columns describe today's risk rather than the risk taken to earn the return. Sold positions are left out by default.
 
 **References:**
 
 - paper | Markowitz, H. (1952). "Portfolio Selection." The Journal of Finance, 7(1), 77-91.
+- paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
 - source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
@@ -581,7 +619,7 @@ that invests 10,000 once has 10,000 of capital however often it is rebalanced, w
 less the part of a later buy that a dividend received before it paid for.
 - Return Value: The absolute profit or loss, i.e. Latest Value plus all sale proceeds plus
 Dividends minus Invested. This equals realized PnL plus unrealized PnL plus dividends minus the
-transaction costs, where the realized PnL is the figure reported by get_transactions_overview.
+transaction costs, where the realized PnL is the figure reported by `get_transactions_overview`.
 - Benchmark Return: The return the identical cash flows would have produced in the benchmark.
 Every transaction buys or sells benchmark units at the benchmark's closing price for the exact
 cash amount of that transaction on that date, so the comparison is matched in money rather than
@@ -591,8 +629,10 @@ row divides by the same capital as its Return, so its Alpha compares like with l
 trading days, so a cryptocurrency that trades every day does not shorten the year of a stock next to
 it. For the aggregated "Portfolio" row, this is derived from the full covariance matrix of the
 underlying asset returns over the portfolio's most recent 252 trading days, the dates on which a held
-asset traded ($$\operatorname{Var}_{p} = w^{T} \cdot \operatorname{Cov} \cdot w$$, Markowitz, 1952) rather than a weighted average of individual
-volatilities, since the latter ignores diversification from imperfectly correlated assets.
+asset traded ($$\text{Var}_{p} = w^{T} \cdot \text{Cov} \cdot w$$, Markowitz, 1952) rather than a weighted average of individual
+volatilities, since the latter ignores diversification from imperfectly correlated assets. Each is
+annualized by the returns per year of its dates: 365 for a cryptocurrency and for a portfolio that
+holds one, 252 otherwise.
 - Benchmark Volatility: The annualized volatility of the benchmark's daily returns over its most
 recent 252 trading days.
 - Alpha: The alpha is based on the difference between the asset's return and the benchmark return.
@@ -604,7 +644,7 @@ market value of the portfolio. With short positions the total is the net value, 
 be negative or above 1.
 - No inventory method (FIFO, LIFO or average cost) is applied here: "Return" measures the result of
 every unit of currency put into the position rather than the basis of the units that happen to
-remain. The inventory methods drive the realized PnL in get_transactions_overview instead.
+remain. The inventory methods drive the realized PnL in `get_transactions_overview` instead.
 - The "Portfolio" row sums or averages units of different assets for "Volume", "Price" and
 "Latest Price", so those three carry no economic meaning at the portfolio level.
 - Units held of an asset without a price, such as a ticker without data, are worth an unknown
@@ -644,10 +684,23 @@ Which returns:
 ## get_portfolio_performance
 Calculate portfolio performance metrics for a specified period: each position at the end of every period.
 
-Portfolio performance shows each position at the end of every period, from daily to yearly: its value, what was invested and what it returned. The Return is the total return on the capital deployed since the purchase, as of the end of the period, not the return within the period; the return contributions give that per period, for each position and the Portfolio.
+Portfolio performance shows each position at the end of every period, from daily to yearly: the units held, the capital put in and taken out, the dividends received, the market value, the weights and what the position returned. It answers how a position stood at each period end, so its path can be followed through the history of the portfolio rather than only at the latest date.
+
+The formula for the Return of a position at the end of a period is as follows:
+
+$$
+\text{Return} = \frac{\text{Current Value} + \text{Realized Proceeds} + \text{Dividends} - \text{Invested Amount}}{\text{Invested Amount}}
+$$
+
+Where every amount is cumulative up to the end of the period: the Invested Amount is the value of every purchase plus its transaction costs, the Realized Proceeds the cash received from sales, the Dividends the cash dividends received on the units held on every ex-dividend date, and the Current Value the units still held times the closing price at the end of the period. The Invested Weight is each position's share of the total capital deployed and the Current Weight its share of the portfolio's market value. Positions are marked at the traded closing price, the basis of the transaction prices, and the dividends are added as cash, so the Return is a total return. Periods in which a position was sold in full are left out by default.
+
+The Return is the total return on the capital deployed since the first purchase, as of the end of the period, not the return within the period: a Return of 0.25 at the end of 2024 means the position has earned 25% on everything put into it up to then. The return contributions give the return within each period, for each position and the Portfolio. Comparing the Current Weight with the Invested Weight shows which positions have grown into a larger share of the portfolio than the money put into them.
+
+A return on capital deployed is neither a time-weighted return, which removes the effect of when money was added, nor a money-weighted return, which weighs money by how long it was invested (Bacon, 2008). Every purchase adds to the denominator at its full amount however late it came, so a large purchase just before the end of a period dilutes the Return of a position that did well before it, and the figure is not annualized: a Return over ten years compares poorly with one over one year. The money-weighted return gives the annual rate, and the portfolio overview gives the same figures on the latest date only.
 
 **References:**
 
+- paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
 - source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
@@ -688,7 +741,7 @@ performance.
 - The method uses the `overview_model.create_portfolio_performance` function to compute performance metrics.
 - The resulting DataFrame will be rounded to the specified number of decimal places
 (or the default configuration).
-- Related measures: get_return_contributions.
+- Related measures: `get_return_contributions`.
 
 **As an example:**
 
@@ -720,10 +773,36 @@ Which returns:
 ## get_transactions_overview
 Calculate the transaction overview: the cost, value, return and profit and loss of every transaction.
 
-The transactions overview adds to every transaction what it has meant for the portfolio: its costs, the current value and dividends of the units bought, its return and, for a sale, the realized profit and loss (PnL). Which purchases a sale closes decides that profit and loss, and there are three common inventory methods: first in, first out (FIFO) sells the oldest units first, last in, first out (LIFO) the newest, and the average cost method sells at the average price paid.
+The transactions overview adds to every transaction what it has meant for the portfolio: its costs, the current value and dividends of the units bought, its return and, for a sale, the realized profit and loss (PnL). It answers which purchases worked out and what the sales locked in, transaction by transaction rather than per position.
+
+The formula for the transactions overview is as follows:
+
+$$
+\text{Invested Amount} = \text{Price} \cdot \text{Volume} + \left\lvert \text{Costs}\right\rvert
+$$
+
+$$
+\text{Return} = \text{Current Value} + \text{Dividends} - \text{Invested Amount}
+$$
+
+$$
+\text{Percentage Return} = \frac{\text{Return}}{\text{Invested Amount}}
+$$
+
+$$
+\text{PnL} = \sum_{k=1}^{K} \text{Units}_{k} \cdot (\text{Sale Price} - \text{Purchase Price}_{k})
+$$
+
+Where Price and Volume are those of the transaction, Current Value the units bought at the latest closing price, Dividends the cash dividends those units received since the transaction, and for a sale $$\text{Units}_{k}$$ and Purchase $$\text{Price}_{k}$$ the units and price of each of the K purchase lots the sale closes. The Cumulative PnL adds up the realized PnL per ticker. Units bought at no cost (a gift, a spin-off or a stock dividend) have no percentage return of their own.
+
+Which purchases a sale closes decides that profit and loss, and there are three common inventory methods: first in, first out (FIFO) sells the oldest units first, last in, first out (LIFO) the newest, and the average cost method sells at the average price paid. In a rising market FIFO matches a sale with the cheapest, oldest units and realizes the largest gain, LIFO the smallest, and the average cost method lands in between; over the full life of a position all three realize the same total, they only move the gains between years. Tax rules decide which method applies to an investor: in the United States, for example, the Internal Revenue Service takes the first shares bought as the ones sold unless the investor identifies the shares, and allows the average basis for mutual fund shares.
+
+The realized PnL leaves out transaction costs, which sit in the Invested Amount so that a cost counts once. Selling more units than were held realizes the PnL of the units that were held and ignores the rest, as short positions are not modelled. The purchases of a day come before its sales unless the dates include a time of day, which matters for a position bought and sold on the same day. The Return of a purchase is measured to the latest close however long ago it was bought, so it is not annualized and compares poorly across purchases of different age; the money-weighted return gives the annual rate. By default the sales themselves are left out, and with them the realized PnL, which the Return Value of the portfolio overview includes.
 
 **References:**
 
+- paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
+- paper | [Internal Revenue Service, Publication 550 Investment Income and Expenses](https://www.irs.gov/publications/p550){:target="_blank"}
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
 - source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
@@ -734,9 +813,11 @@ The transactions overview adds to every transaction what it has meant for the po
 - <u>rounding (int &#124; None):</u> The number of decimal places to round the output to.
 If None, it defaults to the rounding specified in the configuration.
 - <u>exclude_sold_positions (bool):</u> Whether to leave out the sell transactions. Profit & loss
-is realized when shares are sold, so it is booked on the sell transactions: with
-True, every remaining (buy) transaction shows a PnL of 0 and the realized total is
-in the Cumulative PnL column. Pass False to see the PnL of each sale. Defaults to True.
+is realized when shares are sold, so it is booked on the sell transactions, whose PnL
+and Cumulative PnL hold the realized result; every buy transaction shows a PnL of 0.
+With True only the buy transactions remain, so the realized result is not in the table
+(the Return Value of get_portfolio_overview includes it). Pass False to see the PnL of
+each sale. Defaults to True.
 - <u>pnl_method (str):</u> The method for calculating profit & loss. Options are: "FIFO" (first in, first out:
 the oldest lots close first), "LIFO" (last in, first out: the newest lots close first), "AVERAGE"
 (every sale at the average cost of the units held). Defaults to "FIFO". The purchases of a day come
@@ -769,7 +850,7 @@ restarts at zero for the next ticker rather than carrying across the portfolio.
 - Transaction costs are deliberately excluded from the PnL. They are carried by the
 invested amount instead, so a cost is never counted in two places. The identity
 Return Value = realized PnL + unrealized PnL + dividends - transaction costs therefore ties
-this output back to get_portfolio_overview exactly.
+this output back to `get_portfolio_overview` exactly.
 - "Invested Amount" is per transaction and is negative on a sell, since it is the cash
 movement of that one transaction rather than the capital deployed in the position.
 - "Current Value" values the units of a buy at the latest closing price and "Dividends" holds
@@ -808,12 +889,31 @@ Which returns:
 ## get_transactions_performance
 Calculate transaction performance metrics for a specified period.
 
-Transaction performance shows, per asset and period, how the units bought in that period performed up to the end of the period, next to the return the identical purchases would have made in the benchmark. It shows whether the purchases of each period were well timed and well chosen against simply buying the benchmark.
+Transaction performance shows, per asset and period, how the units bought in that period performed up to the end of the period, next to the return the identical purchases would have made in the benchmark. It shows whether the purchases of each period were well timed and well chosen against simply buying the benchmark with the same money on the same days.
 
-Sales are reported but left out of the return: the units sold in a period were usually bought in an earlier one, and their proceeds would credit this period's purchases with the gains of earlier ones. Units are valued at the traded closing price and receive their dividends as cash.
+The formula for the transaction performance is as follows:
+
+$$
+\text{Return} = \frac{\text{Current Value} + \text{Dividends} - \text{Invested Amount}}{\text{Invested Amount}}
+$$
+
+$$
+\text{Benchmark Units}_{k} = \frac{\text{Cash Flow}_{k}}{\text{Benchmark Price}_{k}}
+$$
+
+$$
+\text{Alpha} = \text{Return} - \text{Benchmark Return}
+$$
+
+Where the Invested Amount is the value of the units bought in the period plus the costs of those purchases, the Current Value is those units at the closing price at the end of the period and the Dividends are the cash dividends they received up to then. The Benchmark Return follows from buying $$\text{Benchmark Units}_{k}$$ with the Cash $$\text{Flow}_{k}$$ of every purchase k at the $$\text{Benchmark Price}_{k}$$ of its date, valued at the end of the period with the benchmark's dividends, so the benchmark gets exactly the money of the purchases on the same days (dollar matching rather than share matching).
+
+Sales are reported but left out of the return: the units sold in a period were usually bought in an earlier one, and their proceeds would credit this period's purchases with the gains of earlier ones. Units are valued at the traded closing price and receive their dividends as cash. A unit bought on an ex-dividend date does not receive that dividend. By default periods without purchases are left out, as they have no return to measure.
+
+A positive Alpha means the purchases of that period beat the benchmark until the end of the period, a negative one that buying the benchmark would have done better. As each row stops at the end of its own period, it measures the short-run outcome of the decision: a purchase in the last week of a year has had a week to work, one in January a whole year, so the rows of a period differ in horizon and are not annualized. Purchases late in a period say little until later periods, which the portfolio performance and the positions overview follow. The comparison rests on the benchmark chosen; against an index of another market or currency, the Alpha mixes timing with the difference between the markets. The money-weighted return measures the timing of all cash flows over the whole life of the portfolio instead.
 
 **References:**
 
+- paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, John Wiley & Sons.
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | FinancialModelingPrep, [Dividend Adjusted Price Chart](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-dividend-adjusted){:target="_blank"} (historical-price-eod/dividend-adjusted)
 - source | FinancialModelingPrep, [Dividends Company](https://site.financialmodelingprep.com/developer/docs/stable/dividends-company){:target="_blank"} (dividends)
@@ -864,7 +964,7 @@ the last date belongs to the period of the last date.
 - Realized Proceeds: the cash received from sales in the period.
 - Current Value: the units bought in the period at the closing price at the end of the period.
 - Dividends: the cash dividends those units received up to the end of the period.
-- Return: (Current Value + Dividends - Invested Amount) / Invested Amount, NaN in a period
+- Return: $$\frac{\text{Current Value} + \text{Dividends} - \text{Invested Amount}}{\text{Invested Amount}}$$, NaN in a period
 without purchases.
 - Benchmark Return: the same return for benchmark units bought with the same money on the
 same dates, dividends included.
@@ -902,13 +1002,24 @@ Calculate the money-weighted return of every position and of the whole portfolio
 
 The money-weighted return is the annual rate at which the money put in grew into the money taken out plus the value still held: the internal rate of return, or XIRR, of the transactions. Unlike the time-weighted return, it depends on when money was added: buying more just before a rally raises it and buying at a peak lowers it. It therefore measures the investor's own result, including the timing of every purchase and sale, rather than the result of the assets alone.
 
-The cash flows are every purchase (money in, including costs), every sale (money out, after costs), every cash dividend received (money out, on its ex-dividend date) and the latest value of the positions still held.
+The formula for the money-weighted return is as follows:
+
+$$
+\sum_{k=1}^{K} \frac{\text{CF}_{k}}{(1 + \text{MWR})^{\frac{\text{Days}_{k}}{365}}} = 0
+$$
+
+Where $$\text{CF}_{k}$$ are the K cash flows from the investor's point of view and $$\text{Days}_{k}$$ the calendar days from the first cash flow to cash flow k, so MWR is an annual rate. The cash flows are every purchase (money in, including costs, negative), every sale (money out, after costs, positive), every cash dividend received (money out, on its ex-dividend date) and the latest value of the positions still held, on the last date of the data. A transaction on a day its ticker did not trade flows on its next trading day. The Portfolio row takes the cash flows of all positions together.
+
+A money-weighted return above the time-weighted return of the same holdings means the investor added money before good periods and took it out before bad ones; below it, that the timing cost money. Bacon (2008) points out that the money-weighted return is the right measure of the investor's experience and the time-weighted return the right measure of a manager who does not control the cash flows, which is why the GIPS standards require time-weighted returns for most composites. As an annual rate it compares with an interest rate or the cost of a loan, and across positions held for different lengths of time.
+
+Cash flows that change sign more than once, such as a position bought, sold and bought again, or one that ends with a payment, can be settled by more than one rate (Descartes' rule of signs allows one per change of sign); none of these is the return of the investor, so the rate is left empty and the candidates are logged. A position held for a few weeks gives an annualized rate that can be extreme, as a small gain over a short time compounds to a large annual figure. The latest value is the market value on the last date, so the rate moves with the market until the position is closed. A position still held without a price has an unknown latest value, and so do its rate and the Portfolio's.
 
 **Also known as:** internal rate of return, IRR, XIRR, dollar-weighted return.
 
 **References:**
 
 - paper | Bacon, C.R. (2008). "Practical Portfolio Performance Measurement and Attribution." Wiley, 2nd edition, chapter 2.
+- paper | [CFA Institute, Global Investment Performance Standards (GIPS) for Firms](https://www.gipsstandards.org/standards/gips-standards-for-firms/){:target="_blank"}
 
 **Args:**
 
@@ -978,7 +1089,7 @@ Which returns:
 ## get_turnover
 Calculate the turnover of the portfolio, the value traded as a share of the value held: how much of the portfolio the transactions replace.
 
-Portfolio turnover measures how actively a portfolio is traded: the value bought and sold as a share of the value held. A turnover of 0.1 on a day means that a tenth of the portfolio's value was bought or sold. A high turnover means high trading costs and, for a fund, a strategy that changes its holdings often.
+Portfolio turnover measures how actively a portfolio is traded: the value bought and sold as a share of the value held. A turnover of 0.1 on a day means that a tenth of the portfolio's value was bought or sold. A high turnover means high trading costs and, for a fund, a strategy that changes its holdings often, so it answers how much of the result goes to trading and how long positions are held on average.
 
 The formula for the turnover is as follows:
 
@@ -994,13 +1105,18 @@ $$
 \text{Turnover}_{t} = \frac{\text{Traded Value}_{t}}{\frac{\text{Gross Value}_{t} + \text{Gross Value}_{t-1}}{2}}
 $$
 
-Where $$\text{Volume}_{k}$$ and $$\text{Price}_{k}$$ are the units and price of each of the K transactions of the day and $$\text{Value}_{i}$$ the value of each of the N positions.
+Where $$\text{Volume}_{k}$$ and $$\text{Price}_{k}$$ are the units and price of each of the K transactions of the day and $$\text{Value}_{i}$$ the value of each of the N positions. By default the denominator is the average gross value of the day and the day before, as pyfolio defines it; the net value of the positions that day can be used instead. A transaction on a day without prices counts on the next day that has one. Over weeks, months, quarters or years the traded values and the daily turnovers are added up.
 
-**Also known as:** portfolio turnover, turnover rate, trading activity.
+A yearly turnover of 1 means the portfolio traded its own value once in the year; as purchases and sales both count, a portfolio that sells every holding once and buys a replacement shows a turnover of about 2. The inverse of the yearly turnover of the sales alone is roughly the average holding period, so a fund that replaces its holdings every two years trades about half its value in sales a year. Compare the turnover of a portfolio with its own history and with that of funds of the same style: an index fund turns over little, a momentum or short-term strategy a lot.
+
+The definitions differ: US mutual funds report the lesser of the purchases and the sales over the average value of the portfolio, as the SEC's Form N-1A prescribes, which leaves out the money that only flows in or out, whereas this turnover adds purchases and sales, so it is about twice the fund figure for a portfolio that reinvests what it sells. The first purchase of the portfolio is a turnover of 2, as the average gross value of that day and the empty day before is half the value bought, so the first period of a new portfolio stands out. Deposits and withdrawals that are invested count as trades, so a growing portfolio shows turnover without any change of strategy. The gross leverage shows the exposure behind the trades, and the transaction costs are in the transactions overview.
+
+**Also known as:** portfolio turnover, turnover rate.
 
 **References:**
 
 - paper | Bacon, C. R. (2008). "Practical Portfolio Performance Measurement and Attribution." 2nd edition, Wiley.
+- paper | U.S. Securities and Exchange Commission, Form N-1A, Item 13 (Financial Highlights Information), portfolio turnover rate.
 - library | Shares similar logic as pyfolio's [get_turnover](https://github.com/stefan-jansen/pyfolio-reloaded/blob/0.9.9/src/pyfolio/txn.py#L148){:target="_blank"}
 
 **Args:**
@@ -1085,7 +1201,7 @@ Which returns:
 ## get_gross_leverage
 Calculate the gross leverage of the portfolio, the value of its long and short positions together as a multiple of its net value.
 
-Gross leverage measures how much exposure a portfolio takes per unit of its own value: the value of its long and short positions together as a multiple of its net value. Short positions add exposure without adding net value, so they raise it.
+Gross leverage measures how much exposure a portfolio takes per unit of its own value: the value of its long and short positions together as a multiple of its net value. Short positions add exposure without adding net value, so they raise it. It answers how much market exposure stands behind each unit of capital, the number risk limits and prime brokers look at for long-short portfolios.
 
 The formula for the gross leverage is as follows:
 
@@ -1093,12 +1209,17 @@ $$
 \text{Gross Leverage} = \frac{\sum_{i=1}^{N} \left\lvert \text{Value}_{i}\right\rvert}{\sum_{i=1}^{N} \text{Value}_{i}}
 $$
 
-Where $$\text{Value}_{i}$$ is the value of each of the N positions. A portfolio of long positions has a gross leverage of 1; short positions raise it, e.g. to 1.6 for a 130/30 portfolio. The measure is defined in pyfolio (Quantopian).
+Where $$\text{Value}_{i}$$ is the market value of each of the N positions on the date, positive for a long and negative for a short position, so the numerator is the Gross Value and the denominator the Net Value. A portfolio of long positions has a gross leverage of 1; short positions raise it, e.g. to 1.6 for a 130/30 portfolio, which holds 130% long and 30% short. The measure is defined in pyfolio (Quantopian), where the net value includes cash; here the positions hold no cash, so the net value is that of the positions alone. Over weeks, months, quarters or years the values at the end of each period are shown, and the leverage is empty when the net value is zero or negative.
+
+A gross leverage of 2 means every unit of capital carries two units of positions, so a move of 1% across all positions moves the portfolio by up to 2%. A 130/30 fund, the long-short structure Lo and Patel (2008) describe, stays near 1.6 by design; a market-neutral fund that is as long as it is short has a very small net value and so a very high gross leverage. Rising gross leverage without new trades means the shorts grew in value against the longs, which happens when the shorted assets rally.
+
+Gross leverage counts exposure, not risk: a long and a short position in two highly correlated stocks add to the gross value but largely offset each other's risk, while a single leveraged long position in a volatile stock has a gross leverage of 1 here because borrowing is not recorded. It ignores derivatives and the leverage inside funds, such as a leveraged ETF held as a long position. The net exposure (long minus short, as a share of capital) and the volatility of the portfolio say more about the risk taken; the turnover shows how actively the positions change.
 
 **Also known as:** gross exposure, leverage ratio.
 
 **References:**
 
+- paper | Lo, A.W. and Patel, P.N. (2008). "130/30: The New Long-Only." The Journal of Portfolio Management, 34(2), 12-38. [https://doi.org/10.3905/jpm.2008.701615](https://doi.org/10.3905/jpm.2008.701615){:target="_blank"}
 - library | Shares similar logic as pyfolio's [gross_lev](https://github.com/stefan-jansen/pyfolio-reloaded/blob/0.9.9/src/pyfolio/timeseries.py#L605){:target="_blank"}
 
 **Args:**
@@ -1659,19 +1780,11 @@ Trade statistics summarise the round trips of a portfolio: how many trades there
 The formula for the trade statistics is as follows:
 
 $$
-\text{Win Rate} = \frac{N_{\text{Win}}}{N}
-$$
-
-$$
 \text{Average Win} = \frac{\sum_{i=1}^{N} \max\left(\text{PnL}_{i}, 0\right)}{N_{\text{Win}}}
 $$
 
 $$
 \text{Average Loss} = \frac{\sum_{i=1}^{N} \min\left(\text{PnL}_{i}, 0\right)}{N_{\text{Loss}}}
-$$
-
-$$
-\text{Payoff Ratio} = \frac{\text{Average Win}}{\left\lvert \text{Average Loss}\right\rvert}
 $$
 
 $$
@@ -1683,10 +1796,6 @@ $$
 $$
 
 $$
-\text{Expectancy Ratio} = \frac{\text{Expectancy}}{\left\lvert \text{Average Loss}\right\rvert}
-$$
-
-$$
 \text{SQN} = \frac{\sqrt{N} \cdot \operatorname{mean}\left(\text{PnL}_{i}\right)}{\operatorname{std}\left(\text{PnL}_{i}\right)}
 $$
 
@@ -1694,19 +1803,11 @@ $$
 \text{Kelly Criterion} = \text{Win Rate} - \frac{1 - \text{Win Rate}}{\text{Payoff Ratio}}
 $$
 
-$$
-\text{Coverage} = \frac{N_{\text{Held}}}{N_{\text{Days}}}
-$$
+Where $$\text{PnL}_{i}$$ is the PnL of each of the N closed trades, of which $$N_{\text{Win}}$$ made a profit and $$N_{\text{Loss}}$$ a loss. The Win Rate is $$N_{\text{Win}}$$ as a share of N, the Payoff Ratio the Average Win over the absolute Average Loss and the Expectancy Ratio the Expectancy over the absolute Average Loss. The Expectancy equals the mean PnL per trade. Of the trading days since the first transaction, the Coverage is the share with at least one trade held and the Overlap Coverage the share of those with more than one.
 
-$$
-\text{Overlap Coverage} = \frac{N_{\text{Overlap}}}{N_{\text{Held}}}
-$$
+Tharp defines the expectancy and the System Quality Number on R-multiples, the PnL of every trade divided by the risk taken on it. A trade list has no stops, so the PnL in currency takes its place: the SQN is the same for any constant risk per trade, and with the average loss as the risk the Expectancy Ratio is the expectancy in R. Tharp's later scoring caps n at 100 (√min(n, 100)); here n is the number of trades.
 
-Where $$\text{PnL}_{i}$$ is the PnL of each of the N closed trades, of which $$N_{\text{Win}}$$ made a profit and $$N_{\text{Loss}}$$ a loss, and of the $$N_{\text{Days}}$$ trading days since the first transaction, $$N_{\text{Held}}$$ have at least one trade held and $$N_{\text{Overlap}}$$ more than one. The Expectancy equals the mean PnL per trade (in multiples of the average loss for the Expectancy Ratio).
-
-Tharp defines the expectancy and the System Quality Number on R-multiples, the PnL of every trade divided by the risk taken on it. A trade list has no stops, so the PnL in currency takes its place: the SQN is the same for any constant risk per trade, and with the average loss as the risk the Expectancy Ratio is the expectancy in R. Tharp's later scoring caps n at $$100 (\sqrt{\min (n , 100)})$$; here n is the number of trades.
-
-**Also known as:** trade analysis, trade statistics, win rate, hit ratio, profit factor, System Quality Number.
+**Also known as:** trade analysis.
 
 **References:**
 
@@ -1751,12 +1852,12 @@ Overlap Coverage.
 - A trade without a profit or loss counts as neither a win nor a loss and ends a streak.
 - A ratio without losing (or winning) trades to divide by is NaN.
 - Every statistic but the counts, the Open PnL and the coverage is calculated on the closed trades, in the
-order they closed, and the standard deviation takes ddof=1.
+order they closed, and the standard deviation divides by $$n - 1$$.
 - The n of the SQN is the number of trades, as in vectorbt and backtesting.py, while backtrader divides the
 standard deviation by n rather than n − 1. The Expectancy is vectorbt's, in currency; backtesting.py's
 "Expectancy [%]" is the mean trade return, the Average Trade here, and its profit factor uses the trade
 returns rather than the PnL.
-- Related measures: get_trades.
+- Related measures: `get_trades`.
 
 **As an example:**
 
@@ -1916,7 +2017,27 @@ Which returns:
 ## get_return_contributions
 Calculate how much each position added to the portfolio's return in every period.
 
-Return contribution splits the portfolio's return into the part each position added. Every day a position contributes its weight in the portfolio at the previous close times its return, $$c_{i , t} = w_{i , t - 1} \cdot r_{i , t}$$, and over a longer period the daily contributions are carried by the growth of the portfolio since the period began, $$C_{i} = \sum_{t} c_{i , t} \cdot \Pi_{s < t} (1 + R_{s})$$, so they add up to the compounded return of the portfolio (Bacon, 2008). It shows which holdings drove the result of a week, month, quarter or year.
+Return contribution splits the portfolio's return into the part each position added. It shows which holdings drove the result of a week, month, quarter or year, and whether a good year came from one position or from many, which the returns of the positions alone do not tell, as a strong return on a small position adds little.
+
+The formula for the return contributions is as follows:
+
+$$
+c_{i,t} = w_{i,t-1} \cdot r_{i,t}
+$$
+
+$$
+R_{t} = \sum_{i=1}^{N} c_{i,t}
+$$
+
+$$
+C_{i} = \sum_{t=1}^{T} c_{i,t} \cdot \prod_{s=1}^{t - 1} (1 + R_{s})
+$$
+
+Where $$w_{i,t-1}$$ is the weight of position i in the portfolio at the previous close (the Current Weight of the positions overview), $$r_{i,t}$$ its total return on day t (dividends reinvested), $$R_{t}$$ the portfolio's return on day t and T the number of days in the period. Every day a position contributes its weight times its return; over a longer period the daily contributions are carried by the growth of the portfolio since the period began, so the contribution $$C_{i}$$ is the gain of the position in money divided by the value of the portfolio at the start of the period, and the contributions add up to the compounded return of the portfolio, the Portfolio column (Bacon, 2008). A purchase or a sale changes the weights from the next day on and is no return itself.
+
+A large positive contribution marks a position that drove the period's return, through its size, its return or both; a negative one a position that held it back. Summing a position's contributions over the periods does not give its contribution over the whole range, as each period starts from the portfolio's value at that time; take a longer period instead. Compare the contributions with the weights: a position that makes up a fifth of the portfolio but half of its return carries the result.
+
+Contribution is not attribution: it tells what each position added, not whether holding it was a good decision against a benchmark, which the allocation and selection effects of a Brinson attribution do. The weights move with the prices, so a position that rallied gets a larger weight and contributes more on the following days, which is the actual history of the portfolio, not the result of a fixed allocation. While a holding has no price the weights are unknown, and so are the contributions of those periods. The portfolio module's return contributions with fixed weights do the same for a model allocation.
 
 **Also known as:** contribution to return, return attribution by position.
 
@@ -1948,7 +2069,7 @@ return.
 
 **Notes:**
 
-- The contributions equal toolkit.portfolio.get_return_contributions with the weights of the positions as
+- The contributions equal `toolkit.portfolio.get_return_contributions` with the weights of the positions as
 they moved from day to day.
 - The returns are the total returns of the assets (dividends reinvested) and the weights the Current Weight
 of the positions overview, so a purchase or a sale changes the weights from the next day on and is no

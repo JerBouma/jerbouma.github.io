@@ -65,7 +65,7 @@ def main(site: Path, everything: bool = False) -> None:
                 continue
             if len(result) > 10:
                 result = result.tail(10)
-            table = result.to_markdown()
+            table = result.to_markdown(missingval="")  # a missing value is an empty cell, not "nan"
             print(f"{module} {anchor}: {result.shape}")
             block = "    output: |\n" + "".join("      " + line + "\n" for line in table.splitlines())
             # replace an earlier output, else add one under the anchor's argument line

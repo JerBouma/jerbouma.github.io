@@ -66,6 +66,15 @@ get_factor_correlations:
   title: Factor Correlations
   subtitle: Correlation of the daily returns of the five Fama-French factors
 
+get_fama_and_french_model--q5:
+  rows:
+    - {MKT Slope: Market}
+    - {ME Slope: Size (ME)}
+    - {IA Slope: Investment (IA)}
+    - {ROE Slope: Profitability (ROE)}
+    - {EG Slope: Expected Growth (EG)}
+  title: q5 Factor Loadings
+
 get_fama_and_french_model:
   chart: bar
   transpose: true
@@ -719,3 +728,10 @@ get_market_timing_model--henriksson-merton:
       columns: [R Squared]
       format: percent
       subtitle: Share of the variance of the returns the model explains, per year
+
+get_currency_contribution:
+  chart: bar
+  columns: [Local Return, Currency Contribution]
+  format: percent
+  title: Local Return and Currency Contribution
+  subtitle: Apple's yearly return for a euro investor, split into the share's own return in dollars and the dollar's move against the euro

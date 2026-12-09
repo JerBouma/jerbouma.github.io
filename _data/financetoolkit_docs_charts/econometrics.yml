@@ -111,13 +111,13 @@ get_markov_regime_switching:
 
 get_structural_breaks:
   chart: bar
-  ticker: United States
+  ticker: XLE
   level: 0
   x: Start
   columns: [Mean]
-  format: percent
+  format: price
   title: Mean per Regime
-  subtitle: Average inflation rate between the breaks, by the year each regime starts
+  subtitle: XLE's average monthly adjusted close between the breaks, by the month each regime starts
 
 get_time_varying_beta:
   chart: line

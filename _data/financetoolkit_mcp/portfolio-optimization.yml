@@ -1297,3 +1297,13 @@ get_risk_contributions--ulcer-index--variant:
       JNJ: 0.2
       XOM: 0.1
     risk_measure: ulcer_index
+get_weight_limit_check:
+  question: Does a portfolio of 38% Apple, 32% Microsoft, 20% Johnson & Johnson and 10% ExxonMobil stay within 30% per stock, 60% in technology and 20% turnover from an equal-weighted portfolio, and by how much does it break each limit?
+  tool: portfolio
+  arguments:
+    tickers: "AAPL,MSFT,JNJ,XOM"
+    weights: {AAPL: 0.38, MSFT: 0.32, JNJ: 0.2, XOM: 0.1}
+    maximum_weight: 0.3
+    sector_bounds: {Technology: [0, 0.6]}
+    current_weights: {AAPL: 0.25, MSFT: 0.25, JNJ: 0.25, XOM: 0.25}
+    maximum_turnover: 0.2

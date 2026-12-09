@@ -20,7 +20,7 @@ import re
 FUNCTIONS = {
     "sum", "prod", "max", "min", "ln", "log", "exp", "sqrt", "abs", "sign",
     "floor", "ceil", "sin", "cos", "tan", "arctan", "mean", "var", "std",
-    "cov", "corr", "E", "P", "argmax", "argmin", "hat", "bar",
+    "cov", "corr", "E", "P", "argmax", "argmin", "hat", "bar", "tilde",
 }
 GREEK = {
     "alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota",
@@ -332,6 +332,16 @@ def _symbol(word: str) -> tuple[str, bool]:
     return r"\text{" + word + "}", False
 
 
+_SUPERSCRIPT_WORDS = {"star": "*", "plus": "+", "minus": "-"}
+
+
+def _finish(tex: str) -> str:
+    """S_star, x_plus and x_minus are written S*, x+ and x-: the word becomes a superscript."""
+    for word, mark in _SUPERSCRIPT_WORDS.items():
+        tex = tex.replace(r"_{\text{" + word + "}}", "^{" + mark + "}")
+    return tex
+
+
 def _sub_word(word: str) -> str:
     """A word inside a subscript: symbols stay math, longer words are text."""
     if word.isdigit() or re.fullmatch(r"\d+(\.\d+)?", word):
@@ -578,9 +588,10 @@ class _Renderer(_Parser):
             # in the docstrings P(...) is a price or discount factor far more often than a probability
             tex = "P" + sub_tex + _paren(joined)
             sub_tex = ""
-        elif name in ("hat", "bar") and len(args) == 1:
+        elif name in ("hat", "bar", "tilde") and len(args) == 1:
             arg = args[0]
-            narrow, wide = (r"\hat", r"\widehat") if name == "hat" else (r"\bar", r"\overline")
+            narrow, wide = {"hat": (r"\hat", r"\widehat"), "bar": (r"\bar", r"\overline"),
+                            "tilde": (r"\tilde", r"\widetilde")}[name]
             if arg.kind == "atom" and arg.base is not None:
                 accent = narrow if arg.single else wide
                 tex = accent + "{" + arg.base + "}" + arg.rest
@@ -609,6 +620,29 @@ class _Renderer(_Parser):
             raise _Fail("trailing tokens")
         return left.tex + " " + _REL_TEX[value] + " " + right.tex
 
+    def expression(self):
+        """A relation, or a bare expression such as hat(Omega) or sqrt(252)."""
+        left = self.expr()
+        kind, value, _, _ = self.peek()
+        if kind == "rel":
+            self.take()
+            right = self.expr()
+            if self.peek()[0] is not None:
+                raise _Fail("trailing tokens")
+            return left.tex + " " + _REL_TEX[value] + " " + right.tex
+        if kind is not None:
+            raise _Fail("trailing tokens")
+        return left.tex
+
+
+def expression_to_latex(text: str) -> str | None:
+    """The LaTeX of maths marked in prose ($$...$$): a relation or a bare expression,
+    or None when it doesn't parse."""
+    try:
+        return _finish(_Renderer(text.strip()).expression())
+    except (_Fail, IndexError, ValueError):
+        return None
+
 
 def to_latex(line: str) -> str | None:
     """The LaTeX body (without $$) of a formula line, or None when it breaks the grammar."""
@@ -629,4 +663,4 @@ def to_latex(line: str) -> str | None:
             latex += r" \quad \text{if } " + _Renderer(condition).relation()
     except _Fail:
         return None
-    return latex
+    return _finish(latex)
