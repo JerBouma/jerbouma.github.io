@@ -1,6 +1,6 @@
 ---
 title: "Big Bang 1986: What London's Deregulation Did for Shares"
-date: 2027-10-24 09:00:00 +0200
+date: 2027-10-26 15:00:00 +0200
 last_modified_at: 2027-10-24
 permalink: /articles/big-bang-1986-london
 excerpt: "On 27 October 1986, the day of London's Big Bang, the FTSE 100 rose 0.6%. Ten years later it was 155.1% higher, while the S&P 500 had risen 194.2% over the same days."
