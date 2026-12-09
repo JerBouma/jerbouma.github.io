@@ -1,7 +1,7 @@
 ---
 title: "The Bank Restriction Act of 1797: 24 Years of Paper Money"
 seo_title: "Bank Restriction Act 1797: Prices Rose 73%, Then Fell 37%"
-date: 2027-02-21 09:00:00 +0100
+date: 2027-02-23 15:00:00 +0100
 last_modified_at: 2027-02-21
 permalink: /articles/bank-restriction-act-1797
 excerpt: "The Bank of England stopped paying gold for its notes in 1797 and did not resume until 1821. Consumer prices rose 73% up to 1813 and then fell 37% on the way back to gold."
