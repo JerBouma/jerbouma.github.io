@@ -1,7 +1,7 @@
 ---
 title: "The 1979 Oil Crisis: Why the Oil Price Tripled"
 seo_title: "1979 Oil Crisis Explained: Why the Oil Price Tripled"
-date: 2027-01-10 09:00:00 +0100
+date: 2027-01-12 15:00:00 +0100
 last_modified_at: 2027-01-10
 permalink: /articles/oil-crisis-1979
 excerpt: "Crude oil went from $12.90 a barrel in October 1978 to $40.80 in November 1979, although Iran's revolution took about 7% of world production off the market at its worst. In real terms that peak stood until May 2008."
