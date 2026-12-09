@@ -1,7 +1,7 @@
 ---
 title: "The 2008 Food Price Crisis: Why Rice Nearly Tripled"
 seo_title: "2008 Food Price Crisis: Causes and Why Rice Nearly Tripled"
-date: 2027-04-11 09:00:00 +0200
+date: 2027-04-13 15:00:00 +0200
 last_modified_at: 2027-04-11
 permalink: /articles/food-price-crisis-2008
 excerpt: "Thai rice went from $329 a tonne in October 2007 to $907 in April 2008, 2.8 times as much, in a season with a record harvest. Wheat and maize had doubled before it, and fertilizer rose more than any grain."
