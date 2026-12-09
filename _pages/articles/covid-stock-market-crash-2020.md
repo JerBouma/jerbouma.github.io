@@ -1,6 +1,6 @@
 ---
 title: "Covid Stock Market Crash 2020: 34% Lost in 23 Trading Days"
-date: 2027-02-14 09:00:00 +0100
+date: 2027-02-16 15:00:00 +0100
 last_modified_at: 2027-02-14
 permalink: /articles/covid-stock-market-crash-2020
 excerpt: "Between 19 February and 23 March 2020 the S&P 500 lost 33.9% in 23 trading days, and on 18 August it was back at a record. In daily closes from 1928 to 2024 no fall of that size came as fast or was made good as fast."
