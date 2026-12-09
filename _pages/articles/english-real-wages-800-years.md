@@ -1,7 +1,7 @@
 ---
 title: "Real Wages in England: 600 Years Flat, Then 13 Times Higher"
 seo_title: "History of Real Wages in England, 1209 to 2016"
-date: 2027-04-25 09:00:00 +0200
+date: 2027-04-27 15:00:00 +0200
 last_modified_at: 2027-04-25
 permalink: /articles/english-real-wages-800-years
 excerpt: "In the seventeenth century a day of work in England bought what it had bought in the thirteenth. Between 1800 to 1809 and 2007 to 2016 the real wage then rose 13.2 times."
