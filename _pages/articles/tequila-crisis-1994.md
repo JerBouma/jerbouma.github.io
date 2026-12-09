@@ -1,7 +1,7 @@
 ---
 title: "Tequila Crisis 1994: How the Peso Lost Half Its Value"
 seo_title: "Tequila Crisis 1994: Mexico's Peso Devaluation Explained"
-date: 2026-12-13 09:00:00 +0100
+date: 2026-12-15 15:00:00 +0100
 last_modified_at: 2026-12-13
 permalink: /articles/tequila-crisis-1994
 excerpt: "On 20 December 1994, Mexico devalued the peso by 15%. Eighty days later it had lost 54% of its value. Inflation went to 52% within a year and output fell by a tenth."

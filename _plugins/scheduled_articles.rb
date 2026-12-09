@@ -1,6 +1,6 @@
 # Articles with a date in the future (front matter `date: 2026-11-29 09:00:00 +0100`) are left
 # out of the build until that moment, so they don't appear on /insights, in the sitemap, feed or
-# search before then. The Pages workflow rebuilds on Sunday morning to publish them on time.
+# search before then. The Pages workflow rebuilds on Tuesday afternoon to publish them on time.
 # Set SHOW_SCHEDULED=1 to build them anyway (previewing a scheduled article locally).
 # The pages left out are kept in ScheduledArticles.pages, for the upcoming Medium versions on
 # the unlisted /m7r4 page (_plugins/medium_versions.rb).
