@@ -1,7 +1,7 @@
 ---
 title: "How Many Times Has Greece Defaulted? Six Since 1826"
 seo_title: "How Many Times Has Greece Defaulted? Six Times Since 1826"
-date: 2027-04-04 09:00:00 +0200
+date: 2027-04-06 15:00:00 +0200
 last_modified_at: 2027-04-04
 permalink: /articles/greece-sovereign-defaults
 excerpt: "Greece defaulted on its foreign debt six times between 1826 and 2012, and spent 88 of the 184 years after its independence in default. Many countries defaulted more often, but few stayed in default as long."
