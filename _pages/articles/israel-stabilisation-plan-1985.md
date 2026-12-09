@@ -1,7 +1,7 @@
 ---
 title: "Israel's 1985 Stabilisation Plan: Inflation From 373% to 19%"
 seo_title: "Israel's Economic Stabilization Plan of 1985 in Data"
-date: 2027-06-27 09:00:00 +0200
+date: 2027-06-29 15:00:00 +0200
 last_modified_at: 2027-06-27
 permalink: /articles/israel-stabilisation-plan-1985
 excerpt: "Consumer prices in Israel rose 373% in 1984 and 19% in 1987. One package on 1 July 1985 cut the deficit, fixed the shekel and froze wages and prices, and the economy kept growing through it."
