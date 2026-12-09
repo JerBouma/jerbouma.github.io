@@ -1,7 +1,7 @@
 ---
 title: "Negative Interest Rates: Why Lenders Paid Germany to Borrow"
 seo_title: "Why Negative Interest Rates Happened: Bond Yields Below Zero"
-date: 2028-01-30 09:00:00 +0100
+date: 2028-02-01 15:00:00 +0100
 last_modified_at: 2028-01-30
 permalink: /articles/negative-bond-yields
 excerpt: "On 7 August 2019 every German government bond yield from 1 to 30 years was below zero, and it stayed that way on 254 trading days up to December 2021. A 10-year bond bought at the lowest yield had lost 23.2% by the end of 2022."
