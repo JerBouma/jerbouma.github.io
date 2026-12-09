@@ -1,7 +1,7 @@
 ---
 title: "The Great Debasement: How Henry VIII Doubled England's Coin"
 seo_title: "Great Debasement of Henry VIII: Coin, Prices and Wages"
-date: 2027-03-14 09:00:00 +0100
+date: 2027-03-16 15:00:00 +0100
 last_modified_at: 2027-03-14
 permalink: /articles/great-debasement-henry-viii
 excerpt: "Between 1543 and 1550 the face value of the coin in England went from £1.02 million to £2.03 million. Prices in the 1550s averaged 72% above their level before the debasement, and pay rose 40%."
