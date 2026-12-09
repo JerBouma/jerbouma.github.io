@@ -564,7 +564,9 @@ module DocsMetricPages
     own = examples.dig("functions", fn_name)
     return python_literal(own[name]) if own&.key?(name)
     return python_literal(examples["names"][name]) if examples["names"]&.key?(name)
-    description[/Defaults to ([^.]+(?:\.\d+)?)\.?\s*\z/, 1].to_s.strip.delete("`")
+    # only the value itself: "Defaults to None, the BIC ..." gives None
+    default = description[/Defaults to ([^.]+(?:\.\d+)?)\.?\s*\z/, 1].to_s.strip.delete("`")
+    default.include?("$$") || default.match?(/\A(?:None,|[\w."'-]+, [a-z])/) ? default[/\A[^,]+/].to_s.strip : default
   end
 
   def inline_markdown(text)

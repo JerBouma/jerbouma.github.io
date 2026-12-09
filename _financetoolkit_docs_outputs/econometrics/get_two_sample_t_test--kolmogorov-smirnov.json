@@ -1,1 +1,1 @@
-{"index":"","columns":["Kolmogorov-Smirnov Statistic","P-Value","Median A","Median B"],"rows":[["('MSFT', 'ORCL')",0.0463,0.1325,0.0008,0.0013],["('MSFT', 'SAP')",0.0351,0.4135,0.0008,0.0006],["('ORCL', 'SAP')",0.0383,0.3093,0.0013,0.0006]],"total":3}
+{"index":"","columns":["Kolmogorov-Smirnov Statistic","P-Value","Median A","Median B"],"rows":[["MSFT \u00b7 ORCL",0.0463,0.1325,0.0008,0.0013],["MSFT \u00b7 SAP",0.0351,0.4135,0.0008,0.0006],["ORCL \u00b7 SAP",0.0383,0.3093,0.0013,0.0006]],"total":3}
