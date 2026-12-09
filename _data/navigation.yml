@@ -897,6 +897,8 @@ financetoolkit-docs-models:
         url: /projects/financetoolkit/docs/models#get_economic_value_added--momentum
       - title: Intrinsic Valuation
         url:  /projects/financetoolkit/docs/models#get_intrinsic_valuation
+      - title: "Free Cash Flow to Equity Valuation"
+        url: /projects/financetoolkit/docs/models#get_intrinsic_valuation--fcfe
       - title: Gordon Growth Model (GGM)
         url:  /projects/financetoolkit/docs/models#get_gordon_growth_model
       - title: "Total Payout Model"
@@ -1118,6 +1120,10 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_option_chains
       - title: Black Scholes Model
         url: /projects/financetoolkit/docs/options#get_black_scholes_model
+      - title: "Escrowed Dividend Model"
+        url: /projects/financetoolkit/docs/options#get_black_scholes_model--escrowed
+      - title: "Haug-Haug-Lewis Model"
+        url: /projects/financetoolkit/docs/options#get_black_scholes_model--haug-haug-lewis
       - title: Implied Volatility
         url: /projects/financetoolkit/docs/options#get_implied_volatility
       - title: Binomial Model
@@ -1190,6 +1196,8 @@ financetoolkit-docs-options:
         url: /projects/financetoolkit/docs/options#get_lookback_option
       - title: "Touch Options"
         url: /projects/financetoolkit/docs/options#get_touch_option
+      - title: "Double Barrier Touch Option"
+        url: /projects/financetoolkit/docs/options#get_touch_option--double-barrier
       - title: "Chooser Options"
         url: /projects/financetoolkit/docs/options#get_chooser_option
       - title: "Forward-Start Options"
@@ -1839,10 +1847,14 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_conditional_value_at_risk--filtered-historic
       - title: "Entropic Value at Risk (eVaR)"
         url: /projects/financetoolkit/docs/risk#get_entropic_value_at_risk
+      - title: "Historic Entropic Value at Risk"
+        url: /projects/financetoolkit/docs/risk#get_entropic_value_at_risk--historic
       - title: "Conditional Drawdown at Risk (CDaR)"
         url: /projects/financetoolkit/docs/risk#get_conditional_drawdown_at_risk
       - title: "Marginal Value at Risk (mVaR)"
         url: /projects/financetoolkit/docs/risk#get_marginal_value_at_risk
+      - title: "Gaussian Marginal Value at Risk"
+        url: /projects/financetoolkit/docs/risk#get_marginal_value_at_risk--gaussian
       - title: "Component Value at Risk"
         url: /projects/financetoolkit/docs/risk#get_component_value_at_risk
       - title: "CoVaR"
@@ -1913,6 +1925,8 @@ financetoolkit-docs-risk:
         url: /projects/financetoolkit/docs/risk#get_excess_volatility
       - title: "Downside Deviation"
         url: /projects/financetoolkit/docs/risk#get_downside_deviation
+      - title: "Semi-Deviation"
+        url: /projects/financetoolkit/docs/risk#get_downside_deviation--semi-deviation
       - title: "EWMA Volatility"
         url: /projects/financetoolkit/docs/risk#get_ewma_volatility
       - title: "Parkinson Volatility"
@@ -2145,6 +2159,8 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_capital_asset_pricing_model
       - title: "Fama and French Model (FF)"
         url: /projects/financetoolkit/docs/performance#get_fama_and_french_model
+      - title: "q5 Model"
+        url: /projects/financetoolkit/docs/performance#get_fama_and_french_model--q5
       - title: "GRS Test (Gibbons-Ross-Shanken)"
         url: /projects/financetoolkit/docs/performance#get_grs_test
       - title: "Carhart Four-Factor Model"
@@ -2209,8 +2225,12 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_sortino_ratio--probabilistic-adjusted
       - title: "Treynor Ratio"
         url: /projects/financetoolkit/docs/performance#get_treynor_ratio
+      - title: "Modified Treynor Ratio"
+        url: /projects/financetoolkit/docs/performance#get_treynor_ratio--modified
       - title: "M2 Ratio"
         url: /projects/financetoolkit/docs/performance#get_m2_ratio
+      - title: "M2 for Sortino"
+        url: /projects/financetoolkit/docs/performance#get_m2_ratio--sortino
       - title: "Appraisal Ratio"
         url: /projects/financetoolkit/docs/performance#get_appraisal_ratio
       - title: "Modified Jensen Alpha"
@@ -2233,6 +2253,8 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_safety_first_ratio
       - title: Upside Potential Ratio
         url: /projects/financetoolkit/docs/performance#get_upside_potential_ratio
+      - title: "Farinelli-Tibiletti Ratio"
+        url: /projects/financetoolkit/docs/performance#get_upside_potential_ratio--farinelli-tibiletti
       - title: "Risk-Return Ratio"
         url: /projects/financetoolkit/docs/performance#get_risk_return_ratio
       - title: "d Ratio"
@@ -2291,10 +2313,14 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_sterling_ratio
       - title: "Burke Ratio"
         url: /projects/financetoolkit/docs/performance#get_burke_ratio
+      - title: "Modified Burke Ratio"
+        url: /projects/financetoolkit/docs/performance#get_burke_ratio--modified
       - title: "Ulcer Performance Index (UPI)"
         url: /projects/financetoolkit/docs/performance#get_ulcer_performance_index
       - title: "Gain-to-Pain Ratio"
         url: /projects/financetoolkit/docs/performance#get_gain_to_pain_ratio
+      - title: "Omega-Sharpe Ratio"
+        url: /projects/financetoolkit/docs/performance#get_gain_to_pain_ratio--omega-sharpe
       - title: Pain Ratio
         url: /projects/financetoolkit/docs/performance#get_pain_ratio
       - title: "Serenity Index"
@@ -2325,6 +2351,8 @@ financetoolkit-docs-performance:
         url: /projects/financetoolkit/docs/performance#get_returns
       - title: "Excess Return"
         url: /projects/financetoolkit/docs/performance#get_excess_return
+      - title: "Currency Contribution"
+        url: /projects/financetoolkit/docs/performance#get_currency_contribution
       - title: "Compound Growth Rate"
         url: /projects/financetoolkit/docs/performance#get_compound_growth_rate
       - title: "Correlation Matrix"
@@ -2392,6 +2420,8 @@ financetoolkit-docs-fixedincome:
     children:
     - title: General Statistics
       url: /projects/financetoolkit/docs/fixedincome#collect_bond_statistics
+    - title: Bond Analytics
+      url: /projects/financetoolkit/docs/fixedincome#get_bond_analytics
     - title: Present Value
       url: /projects/financetoolkit/docs/fixedincome#get_present_value
     - title: Duration Metrics
@@ -2402,6 +2432,8 @@ financetoolkit-docs-fixedincome:
       url: /projects/financetoolkit/docs/fixedincome#get_duration--effective
     - title: "Dollar Duration"
       url: /projects/financetoolkit/docs/fixedincome#get_duration--dollar
+    - title: Convexity
+      url: /projects/financetoolkit/docs/fixedincome#get_convexity
     - title: Yield to Maturity
       url: /projects/financetoolkit/docs/fixedincome#get_yield_to_maturity
     - title: Par Yield
@@ -3595,6 +3627,8 @@ financetoolkit-docs-portfolio-optimization:
         url: /projects/financetoolkit/docs/portfolio-optimization#get_efficient_frontier
       - title: "Critical Line Weights"
         url: /projects/financetoolkit/docs/portfolio-optimization#get_critical_line_weights
+      - title: "Weight Limit Check"
+        url: /projects/financetoolkit/docs/portfolio-optimization#get_weight_limit_check
   - title: Risk & Attribution
     children:
       - title: Risk Contributions

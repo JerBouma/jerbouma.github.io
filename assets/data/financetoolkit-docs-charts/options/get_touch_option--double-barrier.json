@@ -1,0 +1,1 @@
+{"charts":{"get_touch_option--double-barrier":{"title":"Double Barrier Touch Option","type":"line","x":["2026-01-07","2026-01-30","2026-03-01","2026-03-31"],"series":[{"name":"TSLA","data":[0.5041,0.9743,0.9929,0.9899]},{"name":"KO","data":[0.0001,0.0938,0.3164,0.4941]}],"format":"decimal"}}}

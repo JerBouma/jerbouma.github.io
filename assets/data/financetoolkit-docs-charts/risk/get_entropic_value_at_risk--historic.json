@@ -1,0 +1,1 @@
+{"charts":{"get_entropic_value_at_risk--historic":{"title":"Historic Entropic Value at Risk","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"CLUSD","data":[-0.0897,-0.0891,-0.0498,-0.0477,-0.0639]},{"name":"NGUSD","data":[-0.0968,-0.1842,-0.1152,-0.119,-0.0877]},{"name":"Benchmark","data":[-0.0209,-0.0368,-0.0171,-0.0236,-0.0426]}],"format":"percent"}}}

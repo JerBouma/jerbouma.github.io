@@ -869,3 +869,12 @@ get_sharpe_ratio_difference_test--ledoit-wolf--variant:
     start_date: '2021-01-01'
     end_date: '2025-12-31'
     method: ledoit_wolf
+get_currency_contribution:
+  question: For a euro investor in Apple, how much of each year's return from 2021 to 2025 came from the share itself and how much from the dollar against the euro?
+  tool: performance
+  arguments:
+    tickers: "AAPL,ASML.AS"
+    currency: EUR
+    start_date: "2021-01-01"
+    end_date: "2025-12-31"
+    show_columns: "AAPL"

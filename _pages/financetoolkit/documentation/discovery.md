@@ -29,7 +29,7 @@ The instrument search looks up the symbols Financial Modeling Prep covers by nam
 
 An ISIN or CUSIP search returns every listing of the security, most traded first, so the primary listing leads (e.g. AAPL before AAPL.MX). The market capitalization of each listing is in the listing's own currency.
 
-**Also known as:** find companies, lookup stocks, ticker search, instrument search.
+**Also known as:** ticker search, symbol lookup, instrument search.
 
 **Args:**
 
@@ -81,13 +81,14 @@ A stock screener narrows the whole market down to the companies that meet a set 
 
 The companies that pass can then be filtered further with the Finance Toolkit, by calculating the ratios that matter for the analysis. The largest companies come first, and market capitalizations are compared in US dollars, so listings in different currencies are screened and ranked on equal terms.
 
-**Also known as:** filter stocks, financial criteria screener.
+**Also known as:** stock screener, equity screener.
 
 **References:**
 
 - source | FinancialModelingPrep, [Stock Screener](https://site.financialmodelingprep.com/developer/docs/stable/search-company-screener){:target="_blank"} (company-screener)
 - source | FinancialModelingPrep, [Available Exchanges](https://site.financialmodelingprep.com/developer/docs/stable/available-exchanges){:target="_blank"} (available-exchanges)
 - source | FinancialModelingPrep, [Stock Batch Quote](https://site.financialmodelingprep.com/developer/docs/stable/batch-quote){:target="_blank"} (batch-quote)
+- source | FinancialModelingPrep, [Company Profile Data (profile), for the currency of the lines in London](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"}
 
 **Args:**
 
@@ -95,18 +96,21 @@ The companies that pass can then be filtered further with the Finance Toolkit, b
 (not in millions), e.g. 1_000_000_000 for $1 billion. Defaults to None, which applies no filter.
 - <u>market_cap_lower (int &#124; None):</u> The maximum market capitalization of the stock in US dollars.
 The screener returns the largest companies first, so this bound is only sent to it
-when the currency of the listings is known: with an exchange, or with a country and
-primary_only. Otherwise it is applied to the companies returned. Defaults to None,
+when the currency of the listings is known: with an exchange (other than London, whose
+lines trade in several currencies), or with a country and primary_only. Otherwise it is applied to the companies returned. Defaults to None,
 which applies no filter.
-- <u>price_higher (float &#124; None):</u> The minimum price of the stock. Defaults to None, which applies no filter.
-- <u>price_lower (float &#124; None):</u> The maximum price of the stock. Defaults to None, which applies no filter.
+- <u>price_higher (float &#124; None):</u> The minimum price of the stock, in the unit each listing is quoted in
+(its "Price Currency"): pence for most listings in London. Defaults to None, which applies no filter.
+- <u>price_lower (float &#124; None):</u> The maximum price of the stock, in the unit each listing is quoted in.
+Defaults to None, which applies no filter.
 - <u>beta_higher (float &#124; None):</u> The minimum beta of the stock. Defaults to None, which applies no filter.
 - <u>beta_lower (float &#124; None):</u> The maximum beta of the stock. Defaults to None, which applies no filter.
 - <u>volume_higher (int &#124; None):</u> The minimum volume of the stock, in shares traded. Defaults to None, which
 applies no filter.
 - <u>volume_lower (int &#124; None):</u> The maximum volume of the stock. Defaults to None, which applies no filter.
 - <u>dividend_higher (float &#124; None):</u> The minimum dividend of the stock, as an amount per share
-over the last annual period rather than as a yield. Defaults to None, which applies no filter.
+over the last annual period rather than as a yield, in the unit each listing is quoted in
+(pence for most listings in London). Defaults to None, which applies no filter.
 - <u>dividend_lower (float &#124; None):</u> The maximum dividend of the stock. Defaults to None, which applies no filter.
 - <u>sector (str &#124; None):</u> The sector to restrict the screen to. Options are: "Basic Materials", "Communication
 Services", "Consumer Cyclical", "Consumer Defensive", "Energy", "Financial Services", "Healthcare",
@@ -140,7 +144,11 @@ dataframe is returned when nothing matches.
 match, the log warns that the list was truncated; narrow the criteria or raise the limit to see the
 remainder.
 - Market caps are in each listing's own currency in "Market Cap" and in US dollars in "Market Cap (USD)",
-which the market cap bounds and the ranking use.
+which the market cap bounds and the ranking use. "Currency" is the currency of the market cap and
+"Price Currency" the unit of the price and the dividend, which differ for a listing quoted in a
+minor unit: a London share in pence (GBp) has its market cap in pounds (GBP). A line in London can
+trade in another currency than the pound (Toyota's TYT.L in yen), so its currency is that of its
+profile.
 
 **As an example:**
 
@@ -161,36 +169,39 @@ discovery.get_stock_screener(
     dividend_higher=1,
     dividend_lower=2,
     is_etf=False
-)
+)[["Name", "Market Cap", "Beta", "Price", "Dividend", "Price Currency"]]
 ```
 
 Which returns:
 
-| Symbol   | Name                                         |   Market Cap | Sector             | Industry                            |   Beta |   Price |   Dividend |   Volume |   Average Volume | Exchange                | Exchange Code   | Country   | Currency   |   Market Cap (USD) |
-|:---------|:---------------------------------------------|-------------:|:-------------------|:------------------------------------|-------:|--------:|-----------:|---------:|-----------------:|:------------------------|:----------------|:----------|:-----------|-------------------:|
-| WPM.TO   | Wheaton Precious Metals Corp.                |  8.23036e+10 | Basic Materials    | Gold                                | 1.253  |  181.21 |     1.0425 |   759819 |           786401 | Toronto Stock Exchange  | TSX             | CA        | CAD        |        5.75006e+10 |
-| EXPD     | Expeditors International of Washington, Inc. |  2.52205e+10 | Industrials        | Integrated Freight & Logistics      | 1.068  |  195.34 |     1.58   |  1136837 |          1101850 | New York Stock Exchange | NYSE            | US        | USD        |        2.52205e+10 |
-| TOL      | Toll Brothers, Inc.                          |  1.35668e+10 | Consumer Cyclical  | Residential Construction            | 1.3    |  147.23 |     1.03   |   863304 |          1067650 | New York Stock Exchange | NYSE            | US        | USD        |        1.35668e+10 |
-| RRX      | Regal Rexnord Corporation                    |  1.12529e+10 | Industrials        | Industrial - Machinery              | 1.094  |  168.97 |     1.4    |  1683816 |          1214826 | New York Stock Exchange | NYSE            | US        | USD        |        1.12529e+10 |
-| SSD      | Simpson Manufacturing Co., Inc.              |  8.05033e+09 | Basic Materials    | Construction Materials              | 1.36   |  198.57 |     1.18   |   265736 |           303957 | New York Stock Exchange | NYSE            | US        | USD        |        8.05033e+09 |
-| AGCO     | AGCO Corporation                             |  7.49909e+09 | Industrials        | Agricultural - Machinery            | 1.099  |  108.76 |     1.18   |   523043 |          1027114 | New York Stock Exchange | NYSE            | US        | USD        |        7.49909e+09 |
-| VCTR     | Victory Capital Holdings, Inc.               |  7.41585e+09 | Financial Services | Asset Management                    | 1.125  |  119.99 |     1.98   |   482632 |           665968 | NASDAQ Global Select    | NASDAQ          | US        | USD        |        7.41585e+09 |
-| AWI      | Armstrong World Industries, Inc.             |  7.30504e+09 | Basic Materials    | Construction Materials              | 1.14   |  174.62 |     1.39   |   352215 |           421006 | New York Stock Exchange | NYSE            | US        | USD        |        7.30504e+09 |
-| TKR      | The Timken Company                           |  7.29715e+09 | Industrials        | Manufacturing - Tools & Accessories | 1.178  |  106.31 |     1.42   |   615685 |           899823 | New York Stock Exchange | NYSE            | US        | USD        |        7.29715e+09 |
-| JCOM     | Ziff Davis, Inc.                             |  6.75066e+09 | Technology         | Software - Infrastructure           | 1.0328 |  142.84 |     1.76   |   355657 |           357547 | NASDAQ Global Select    | NASDAQ          | US        | USD        |        6.75066e+09 |
-| CAKE     | The Cheesecake Factory Incorporated          |  5.47063e+09 | Consumer Cyclical  | Restaurants                         | 1.126  |  109.73 |     1.2    |  1696691 |          1464132 | NASDAQ Global Select    | NASDAQ          | US        | USD        |        5.47063e+09 |
-| EXP      | Eagle Materials Inc.                         |  5.44106e+09 | Basic Materials    | Construction Materials              | 1.306  |  178.99 |     1      |   289980 |           429121 | New York Stock Exchange | NYSE            | US        | USD        |        5.44106e+09 |
-| ENS      | EnerSys                                      |  4.93517e+09 | Industrials        | Electrical Equipment & Parts        | 1.201  |  138.68 |     1.075  |   674504 |           575042 | New York Stock Exchange | NYSE            | US        | USD        |        4.93517e+09 |
-| SIG      | Signet Jewelers Limited                      |  4.18348e+09 | Consumer Cyclical  | Luxury Goods                        | 1.066  |  109.18 |     1.37   |   848533 |           872301 | New York Stock Exchange | NYSE            | BM        | USD        |        4.18348e+09 |
-| MCRI     | Monarch Casino & Resort, Inc.                |  1.95742e+09 | Consumer Cyclical  | Gambling, Resorts & Casinos         | 1.41   |  110.99 |     1.2    |   111435 |           166081 | NASDAQ Global Select    | NASDAQ          | US        | USD        |        1.95742e+09 |
-| ALG      | Alamo Group Inc.                             |  1.65553e+09 | Industrials        | Industrial - Machinery              | 1.068  |  136.09 |     1.36   |   167394 |           175404 | New York Stock Exchange | NYSE            | US        | USD        |        1.65553e+09 |
+| Symbol   | Name                                |   Market Cap |   Beta |   Price |   Dividend | Price Currency   |
+|:---------|:------------------------------------|-------------:|-------:|--------:|-----------:|:-----------------|
+| WPM.TO   | Wheaton Precious Metals Corp.       |  8.99385e+10 | 1.226  |  198.02 |     1.0896 | CAD              |
+| A        | Agilent Technologies, Inc.          |  5.19646e+10 | 1.211  |  184.37 |     1.02   | USD              |
+| ODFL     | Old Dominion Freight Line, Inc.     |  3.74828e+10 | 1.131  |  181.92 |     1.16   | USD              |
+| TPR      | Tapestry, Inc.                      |  2.52112e+10 | 1.408  |  128.29 |     1.725  | USD              |
+| PHM      | PulteGroup, Inc.                    |  2.35926e+10 | 1.155  |  128.16 |     1.04   | USD              |
+| TOL      | Toll Brothers, Inc.                 |  1.34129e+10 | 1.28   |  145.56 |     1.03   | USD              |
+| RRX      | Regal Rexnord Corporation           |  1.09592e+10 | 1.07   |  164.56 |     1.4    | USD              |
+| ALSN     | Allison Transmission Holdings, Inc. |  1.08524e+10 | 1.006  |  132.13 |     1.16   | USD              |
+| SSD      | Simpson Manufacturing Co., Inc.     |  8.04911e+09 | 1.339  |  198.54 |     1.18   | USD              |
+| VCTR     | Victory Capital Holdings, Inc.      |  7.72549e+09 | 1.085  |  125    |     1.98   | USD              |
+| AWI      | Armstrong World Industries, Inc.    |  7.71752e+09 | 1.095  |  184.48 |     1.39   | USD              |
+| TKR      | The Timken Company                  |  7.53122e+09 | 1.182  |  109.72 |     1.43   | USD              |
+| AGCO     | AGCO Corporation                    |  7.37636e+09 | 1.093  |  106.98 |     1.19   | USD              |
+| JCOM     | Ziff Davis, Inc.                    |  6.75066e+09 | 1.0328 |  142.84 |     1.76   | USD              |
+| EXP      | Eagle Materials Inc.                |  5.70644e+09 | 1.288  |  187.72 |     1      | USD              |
+| CAKE     | The Cheesecake Factory Incorporated |  5.41081e+09 | 1.122  |  108.53 |     1.2    | USD              |
+| ENS      | EnerSys                             |  4.88214e+09 | 1.248  |  137.19 |     1.075  | USD              |
+| SIG      | Signet Jewelers Limited             |  3.79736e+09 | 1.068  |  102.3  |     1.37   | USD              |
+| ALG      | Alamo Group Inc.                    |  1.84274e+09 | 1.066  |  151.48 |     1.36   | USD              |
 
 ---
 
 ## get_stock_list
 Get the complete list of stock symbols that can be used in the Finance Toolkit, with their name, price and exchange.
 
-The stock list holds every stock symbol Financial Modeling Prep covers, over 60,000 of them, each with the company name, the latest price and the exchange it trades on. Any of these symbols can be loaded into the Finance Toolkit.
+The stock list holds every stock symbol Financial Modeling Prep covers, over 60,000 of them, each with the company name, the latest price and the exchange it trades on. Any of these symbols can be loaded into the Finance Toolkit. Stocks outside the United States carry the suffix of their exchange, such as ASML.AS for Euronext Amsterdam, so the list is also the place to find the symbol of a company on a given exchange.
 
 **References:**
 
@@ -289,9 +300,9 @@ Which returns:
 ## get_sectors_performance
 Get the historical performance of every sector, one column per sector.
 
-Sector performance is the average daily price change of the companies in a sector, which shows which parts of the market lead and which lag over time. Financial Modeling Prep calculates it from the companies listed on an exchange (NASDAQ by default), as a decimal (0.0125 is +1.25%).
+The sectors performance is the history of every sector side by side, one column per sector: the average daily price change of the companies of each sector listed on one exchange (NASDAQ by default), as a decimal (0.0125 is +1.25%). Where the sector performance gives either one date's snapshot of every sector or the history of a single sector, this lines up the histories of all sectors, which shows which parts of the market lead and which lag over time.
 
-Without a date range, the last year up to today is retrieved, since the source otherwise hands back only the earliest days it holds.
+Without a date range, the result covers the last year up to today.
 
 **References:**
 
@@ -350,14 +361,19 @@ Which returns:
 ## get_biggest_gainers
 Get the stocks whose price rose the most today.
 
-The biggest gainers are the stocks whose price rose the most during today's session, as Financial Modeling Prep ranks them. Each comes with its symbol, name and price and the change in price, in currency and as a percentage.
+The biggest gainers are the stocks whose price rose the most during today's session, as Financial Modeling Prep ranks them. Each comes with its symbol, name and price and the change in price, in currency and as a percentage. The largest moves mostly follow news about the company itself, such as earnings, a takeover bid, a trial result or a change in guidance, and are most often found among small, thinly traded stocks, where a few orders move the price far. A gain on low volume says less than one on heavy trading, so the list is a starting point to look for the reason behind the move rather than a signal.
 
 **References:**
 
 - source | FinancialModelingPrep, [Biggest Stock Gainers](https://site.financialmodelingprep.com/developer/docs/stable/biggest-gainers){:target="_blank"} (biggest-gainers)
+- source | FinancialModelingPrep, [Stock Batch Quote (batch-quote), with an index](https://site.financialmodelingprep.com/developer/docs/stable/batch-quote){:target="_blank"}
+- source | FinancialModelingPrep, [S&P 500, Nasdaq and Dow Jones Index (sp500-constituent, nasdaq-constituent, dowjones-constituent), with an index](https://site.financialmodelingprep.com/developer/docs/stable/sp-500){:target="_blank"}
 
 **Args:**
 
+- <u>index (str &#124; None):</u> The index whose members are ranked instead of the whole market. Options are:
+"S&P 500" (the S&P 500), "NASDAQ 100" (the NASDAQ 100), "Dow Jones" (the Dow Jones Industrial
+Average). Defaults to None, which gives the market-wide list.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -370,6 +386,9 @@ pd.DataFrame: A dataframe with the biggest gainers for the day.
 **Notes:**
 
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
+- With an index, the members are ranked from their own quotes (Stock Batch Quote),
+sorted on the change percentage, the largest rise first.
+Members without a quote are left out with a warning that names them.
 
 **As an example:**
 
@@ -403,14 +422,19 @@ Which returns:
 ## get_biggest_losers
 Get the stocks whose price fell the most today.
 
-The biggest losers are the stocks whose price fell the most during today's session, as Financial Modeling Prep ranks them. Each comes with its symbol, name and price and the change in price, in currency and as a percentage.
+The biggest losers are the stocks whose price fell the most during today's session, as Financial Modeling Prep ranks them. Each comes with its symbol, name and price and the change in price, in currency and as a percentage. The largest falls mostly follow news about the company itself, such as disappointing earnings, a profit warning, a failed trial or an investigation, and are most often found among small, thinly traded stocks. The list is a starting point to look for the reason behind the fall: a fall on news that changes the company's prospects can last, while one driven by a market-wide sell-off or thin trading may reverse.
 
 **References:**
 
 - source | FinancialModelingPrep, [Biggest Stock Losers](https://site.financialmodelingprep.com/developer/docs/stable/biggest-losers){:target="_blank"} (biggest-losers)
+- source | FinancialModelingPrep, [Stock Batch Quote (batch-quote), with an index](https://site.financialmodelingprep.com/developer/docs/stable/batch-quote){:target="_blank"}
+- source | FinancialModelingPrep, [S&P 500, Nasdaq and Dow Jones Index (sp500-constituent, nasdaq-constituent, dowjones-constituent), with an index](https://site.financialmodelingprep.com/developer/docs/stable/sp-500){:target="_blank"}
 
 **Args:**
 
+- <u>index (str &#124; None):</u> The index whose members are ranked instead of the whole market. Options are:
+"S&P 500" (the S&P 500), "NASDAQ 100" (the NASDAQ 100), "Dow Jones" (the Dow Jones Industrial
+Average). Defaults to None, which gives the market-wide list.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -423,6 +447,9 @@ pd.DataFrame: A dataframe with the biggest losers for the day.
 **Notes:**
 
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
+- With an index, the members are ranked from their own quotes (Stock Batch Quote),
+sorted on the change percentage, the largest fall first.
+Members without a quote are left out with a warning that names them.
 
 **As an example:**
 
@@ -456,14 +483,19 @@ Which returns:
 ## get_most_active_stocks
 Get the stocks traded the most today.
 
-The most active stocks are the stocks traded the most during today's session, as Financial Modeling Prep ranks them. Each comes with its symbol, name and price and the change in price, in currency and as a percentage.
+The most active stocks are the stocks traded the most during today's session, as Financial Modeling Prep ranks them. Each comes with its symbol, name and price and the change in price, in currency and as a percentage. Heavy trading shows where the market's attention is: large companies trade the most shares on an ordinary day, while an unknown name on the list points to news or a large price move. Volume confirms a price move, so a stock that moves far on heavy trading tells more than one that moves on few shares.
 
 **References:**
 
 - source | FinancialModelingPrep, [Top Traded Stocks](https://site.financialmodelingprep.com/developer/docs/stable/most-active){:target="_blank"} (most-actives)
+- source | FinancialModelingPrep, [Stock Batch Quote (batch-quote), with an index](https://site.financialmodelingprep.com/developer/docs/stable/batch-quote){:target="_blank"}
+- source | FinancialModelingPrep, [S&P 500, Nasdaq and Dow Jones Index (sp500-constituent, nasdaq-constituent, dowjones-constituent), with an index](https://site.financialmodelingprep.com/developer/docs/stable/sp-500){:target="_blank"}
 
 **Args:**
 
+- <u>index (str &#124; None):</u> The index whose members are ranked instead of the whole market. Options are:
+"S&P 500" (the S&P 500), "NASDAQ 100" (the NASDAQ 100), "Dow Jones" (the Dow Jones Industrial
+Average). Defaults to None, which gives the market-wide list.
 - <u>show_columns (str &#124; list[str] &#124; None):</u> The columns to keep, a name or a list of names, matched
 on every column level, or the rows when no column has those names (such as the line
 items of a financial statement). Names that do not exist are logged, and when none
@@ -476,6 +508,9 @@ pd.DataFrame: A dataframe with the most active stocks for the day.
 **Notes:**
 
 - The change percentage ("Change %") is a decimal (0.0125 is +1.25%).
+- With an index, the members are ranked from their own quotes (Stock Batch Quote),
+sorted on the number of shares traded today, the most first.
+Members without a quote are left out with a warning that names them.
 
 **As an example:**
 
@@ -509,7 +544,7 @@ Which returns:
 ## get_delisted_stocks
 Get a page of the delisted stocks, including their IPO date and delisting date.
 
-Delisted stocks are companies whose shares no longer trade on an exchange. Financial Modeling Prep lists them with the date they went public and the date they were delisted, which helps to keep the companies that disappeared in an analysis of the past.
+Delisted stocks are companies whose shares no longer trade on an exchange. Financial Modeling Prep lists them with the date they went public and the date they were delisted, which helps to keep the companies that disappeared in an analysis of the past. Leaving them out gives survivorship bias: a backtest on today's listed companies only includes the ones that survived, and so overstates the returns a strategy would have earned. A delisting can follow a takeover, a move to another exchange or a bankruptcy, and the list does not say which.
 
 **References:**
 
@@ -565,7 +600,7 @@ Which returns:
 ## get_crypto_list
 Get the complete list of cryptocurrency symbols that can be used in the Finance Toolkit.
 
-The cryptocurrency list holds every cryptocurrency symbol Financial Modeling Prep covers, over 4,000 of them. Any of these symbols can be loaded into the Finance Toolkit.
+The cryptocurrency list holds every cryptocurrency symbol Financial Modeling Prep covers, over 4,000 of them. Any of these symbols can be loaded into the Finance Toolkit. Each symbol is the coin quoted in a currency, such as BTCUSD for Bitcoin in US dollars.
 
 **References:**
 
@@ -614,7 +649,7 @@ Which returns:
 ## get_forex_list
 Get the complete list of currency pair symbols that can be used in the Finance Toolkit.
 
-The forex list holds every currency pair Financial Modeling Prep covers, over 1,000 of them. Any of these symbols can be loaded into the Finance Toolkit.
+The forex list holds every currency pair Financial Modeling Prep covers, over 1,000 of them. Any of these symbols can be loaded into the Finance Toolkit. Each symbol is the base currency followed by the quote currency, so EURUSD is the price of one euro in US dollars and a rise means the euro strengthened.
 
 **References:**
 
@@ -663,7 +698,7 @@ Which returns:
 ## get_commodity_list
 Get the complete list of commodity symbols that can be used in the Finance Toolkit.
 
-The commodity list holds every commodity symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit.
+The commodity list holds every commodity symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit, such as GCUSD for gold in US dollars. Commodities pay no dividends or interest, so their price change is the whole return of holding them, and they are compared with inflation and with stocks and bonds as a diversifier.
 
 **References:**
 
@@ -712,7 +747,7 @@ Which returns:
 ## get_etf_list
 Get the complete list of ETF symbols that can be used in the Finance Toolkit.
 
-The ETF list holds every exchange traded fund symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit.
+The ETF list holds every exchange traded fund symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit, and the ETF module gives the holdings, sector and country weights and other details of each fund.
 
 **References:**
 
@@ -761,7 +796,7 @@ Which returns:
 ## get_index_list
 Get the complete list of index symbols that can be used in the Finance Toolkit.
 
-The index list holds every stock market index symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit.
+The index list holds every stock market index symbol Financial Modeling Prep covers. Any of these symbols can be loaded into the Finance Toolkit, mostly with a caret in front, such as ^GSPC for the S&P 500. An index is a measure rather than something to buy, so it is used as a benchmark; most indices track the prices alone, without the dividends, which a total return index or a fund that tracks the index includes.
 
 **References:**
 
@@ -812,9 +847,9 @@ Get the members of the S&P 500, the NASDAQ 100 or the Dow Jones Industrial Avera
 
 The constituents of an index are the companies it holds. Financial Modeling Prep publishes them for the S&P 500, the NASDAQ 100 and the Dow Jones Industrial Average, each member with its sector, sub-sector, headquarters, the date it was added, its CIK and its founding year. Loaded into a Toolkit, the symbols make up the whole index, for example to measure market breadth from every constituent or to rank them by relative strength.
 
-Today's members alone bias any history computed from them: the companies removed from the index since, often after falling behind, are left out (survivorship bias), the more so the further back it goes. The members on a past date avoid this. They are today's members with every later change undone, from the newest back, using the dated changes of get_index_constituent_changes: a company added since is taken out and a company removed since is put back, with the date it left the index, so a backtest can hold each company only while it was a member.
+Today's members alone bias any history computed from them: the companies removed from the index since, often after falling behind, are left out (survivorship bias), the more so the further back it goes. The members on a past date avoid this. They are today's members with every later change undone, from the newest back, using the dated index constituent changes: a company added since is taken out and a company removed since is put back, with the date it left the index, so a backtest can hold each company only while it was a member.
 
-**Also known as:** index members, index constituents, S&P 500 components, survivorship-free index membership, point-in-time index constituents.
+**Also known as:** index members, index components, point-in-time index constituents.
 
 **References:**
 
@@ -856,7 +891,7 @@ after the bankruptcy) or have been reused by another company since.
 - Small gaps in the log (a removal recorded without its addition, or the other way
 round) add up the further back the date is: the S&P 500 counts 503 to 505
 members from 2015 onwards, 500 in 2008 and 494 in 2000.
-- Market breadth from every constituent is toolkit.technicals.get_market_breadth on a Toolkit of the
+- Market breadth from every constituent is `toolkit.technicals.get_market_breadth` on a Toolkit of the
 symbols. The date a company left the index is in 'Date Removed'.
 
 **As an example:**
@@ -890,9 +925,9 @@ Get the dated additions to and removals from the S&P 500, the NASDAQ 100 or the 
 
 The members of an index change over time: a company is added, removed, or replaced by another, for reasons such as an acquisition or a change in market capitalization. Financial Modeling Prep records these dated changes for the S&P 500, the NASDAQ 100 and the Dow Jones Industrial Average, each with the company added, the company removed, the kind of change (an addition, a removal or a replacement of one by the other) and its reason.
 
-The changes show the turnover of an index and the companies that left it, which today's members leave out (survivorship bias). They are also what get_index_constituents undoes to reconstruct the members on a past date.
+The changes show the turnover of an index and the companies that left it, which today's members leave out (survivorship bias). They are also what the index constituents undo to reconstruct the members on a past date.
 
-**Also known as:** index additions and deletions, index rebalancing history, S&P 500 changes.
+**Also known as:** index additions and deletions, index rebalancing history.
 
 **References:**
 
@@ -963,7 +998,7 @@ Get the latest stock market news articles.
 
 Stock market news is the stream of articles financial publishers write about listed companies and the market. Financial Modeling Prep collects the latest articles, each with the ticker it concerns (when there is one), the publisher, the title, a short snippet and the link to the article.
 
-**Also known as:** stock news feed, market news headlines.
+**Also known as:** stock news feed.
 
 **References:**
 
@@ -1015,7 +1050,7 @@ Get the latest general news articles, spanning macroeconomic and broad market co
 
 General news is the stream of articles about the economy and the market as a whole rather than about a single company, as Financial Modeling Prep collects it.
 
-**Also known as:** general market news, macro news feed.
+**Also known as:** general market news.
 
 **References:**
 
@@ -1214,13 +1249,13 @@ Search stock market news articles by one or more ticker symbols.
 
 The stock news search finds the articles financial publishers wrote about specific companies, as Financial Modeling Prep collects them, where the latest stock news covers the market as a whole. Each article comes with the ticker it concerns, the publisher, the title, a short snippet and the link to the article, and the search can be narrowed to a date range.
 
-**Also known as:** ticker news search, company news lookup.
+**Also known as:** stock news search.
 
 **Args:**
 
 - <u>symbols (str &#124; list[str] &#124; None, optional):</u> One or more ticker symbols, e.g. "AAPL" or
 ["AAPL", "MSFT"]. Defaults to None, which returns the latest articles of every
-symbol, as `get_stock_news` does.
+symbol, as the Toolkit's stock news does.
 - <u>pages (int, optional):</u> The number of pages to collect, each page is a
 separate API call, e.g. pages=5 makes 5 calls. Defaults to 1.
 - <u>limit (int, optional):</u> The number of articles to return per page. Defaults to 100.
@@ -1265,13 +1300,13 @@ Search company press releases by one or more ticker symbols.
 
 A press release is an official statement a company issues itself, for example to announce its earnings, a merger or another corporate event. The press release search finds the releases of specific companies, as Financial Modeling Prep collects them, and can be narrowed to a date range.
 
-**Also known as:** press release search, corporate announcement lookup.
+**Also known as:** press release search.
 
 **Args:**
 
 - <u>symbols (str &#124; list[str] &#124; None, optional):</u> One or more ticker symbols, e.g. "AAPL" or
 ["AAPL", "MSFT"]. Defaults to None, which returns the latest press releases of
-every company, as `get_press_releases` does.
+every company, as the Toolkit's press releases do.
 - <u>pages (int, optional):</u> The number of pages to collect, each page is a
 separate API call, e.g. pages=5 makes 5 calls. Defaults to 1.
 - <u>limit (int, optional):</u> The number of articles to return per page. Defaults to 100.
@@ -1313,7 +1348,7 @@ Search cryptocurrency news articles by one or more coin/token symbols.
 
 The crypto news search finds the articles about specific coins and tokens, as Financial Modeling Prep collects them, where the latest crypto news covers the digital asset market as a whole. It can be narrowed to a date range.
 
-**Also known as:** crypto news search, coin news lookup.
+**Also known as:** crypto news search.
 
 **Args:**
 
@@ -1364,7 +1399,7 @@ Search forex news articles by one or more currency pair symbols.
 
 The forex news search finds the articles about specific currency pairs, as Financial Modeling Prep collects them, where the latest forex news covers the foreign exchange market as a whole. It can be narrowed to a date range.
 
-**Also known as:** forex news search, currency pair news lookup.
+**Also known as:** forex news search.
 
 **Args:**
 
@@ -1468,7 +1503,7 @@ Get the regulatory filings companies make ahead of an initial public offering (I
 
 Before an initial public offering (IPO), a company files disclosures with the SEC that register the offering. Financial Modeling Prep lists these filings with the filing date, the date they became effective and the company's CIK number, and links to the official SEC documents.
 
-**Also known as:** pre-IPO SEC filings, IPO regulatory disclosures.
+**Also known as:** pre-IPO SEC filings, IPO disclosures.
 
 **References:**
 
@@ -1517,7 +1552,7 @@ Get the prospectuses of initial public offerings (IPOs): the price of the offeri
 
 A prospectus is the document a company files with the SEC for its initial public offering (IPO), setting out the terms of the offering. Financial Modeling Prep takes from these filings the public offering price, the discounts and commissions, and the proceeds before expenses, with links to the official SEC prospectus documents.
 
-**Also known as:** IPO pricing details, S-1/424B4 filings.
+**Also known as:** IPO prospectus, S-1 and 424B4 filings.
 
 **References:**
 
@@ -1563,7 +1598,7 @@ Get the calendar of upcoming and recent stock splits across all companies, inclu
 
 A stock split divides each share into several, or in a reverse split combines several into one, which changes the number of shares but not the value of the company. The splits calendar of Financial Modeling Prep lists the upcoming and recent splits of all companies with their date and ratio, in the same way as the earnings and dividend calendars.
 
-**Also known as:** split schedule, upcoming stock splits.
+**Also known as:** split calendar, upcoming stock splits.
 
 **References:**
 
@@ -1614,11 +1649,11 @@ Which returns:
 ## get_sector_performance
 Get the average daily price change of the companies in each sector of an exchange, as a decimal (0.0125 means +1.25%).
 
-Sector performance is the average daily price change of the companies in a sector, which shows which parts of the market lead and which lag. Financial Modeling Prep calculates it per exchange, as a decimal (0.0125 means +1.25%).
+Sector performance is the average daily price change of the companies in a sector listed on one exchange, which shows which parts of the market lead and which lag, as a decimal (0.0125 means +1.25%).
 
 It comes as a snapshot of every sector on one date or as the history of one sector over time, not both at once. Without a date or a sector, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 
-**Also known as:** sector performance snapshot, sector performance history, sector trend.
+**Also known as:** sector returns.
 
 **References:**
 
@@ -1688,7 +1723,7 @@ Industry performance is the average daily price change of the companies in an in
 
 It comes as a snapshot of every industry on one date or as the history of one industry over time, not both at once. Without a date or an industry, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 
-**Also known as:** industry performance snapshot, industry performance history, industry trend.
+**Also known as:** industry returns.
 
 **References:**
 
@@ -1752,11 +1787,11 @@ Which returns:
 ## get_sector_pe
 Get the price-to-earnings (P/E) ratio of the companies in each sector of an exchange, how richly each sector is valued.
 
-The price-to-earnings (P/E) ratio of a sector sets the share prices of its companies against their earnings, and so shows how richly the market values that sector. Financial Modeling Prep calculates it per exchange.
+The price-to-earnings (P/E) ratio of a sector sets the share prices of its companies against their earnings, and so shows how richly the market values that sector. Financial Modeling Prep calculates it per exchange. Sectors differ in growth, risk and payout, so a technology sector trades on a higher P/E than utilities or energy in most years; a sector's P/E says most against its own history, where a P/E far above its usual level means the market expects higher earnings growth or accepts a lower return. Earnings fall in a recession before prices do, so a cyclical sector can show its highest P/E near the bottom of its earnings, and sectors whose companies lose money get a P/E that is very high or not meaningful.
 
 It comes as a snapshot of every sector on one date or as the history of one sector over time, not both at once. Without a date or a sector, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 
-**Also known as:** sector P/E snapshot, sector P/E history, sector valuation trend.
+**Also known as:** sector P/E, sector price-to-earnings ratio.
 
 **References:**
 
@@ -1822,11 +1857,11 @@ Which returns:
 ## get_industry_pe
 Get the price-to-earnings (P/E) ratio of the companies in each industry of an exchange, how richly each industry is valued.
 
-The price-to-earnings (P/E) ratio of an industry sets the share prices of its companies against their earnings, and so shows how richly the market values that industry. Financial Modeling Prep calculates it per exchange.
+The price-to-earnings (P/E) ratio of an industry sets the share prices of its companies against their earnings, and so shows how richly the market values that industry. Financial Modeling Prep calculates it per exchange. An industry's P/E is the benchmark for the P/E of the companies in it: a company on a P/E below its industry's is cheaper than its peers, unless it grows more slowly or carries more risk. The P/E says most against the industry's own history, as industries differ in growth and risk, and an industry whose companies lose money or whose earnings are near a cyclical low gets a P/E that is very high or not meaningful.
 
 It comes as a snapshot of every industry on one date or as the history of one industry over time, not both at once. Without a date or an industry, it is the snapshot of the latest business day that has one, looking back up to five business days (a market holiday has none).
 
-**Also known as:** industry P/E snapshot, industry P/E history, industry valuation trend.
+**Also known as:** industry P/E, industry price-to-earnings ratio.
 
 **References:**
 
@@ -1907,7 +1942,9 @@ The averages come in eight datasets:
 
 The regions are the United States, Europe, Japan, Australia, New Zealand and Canada, Emerging Markets, China, India and Global. Rates, margins and returns are decimals (0.08 is 8%), betas and multiples plain numbers.
 
-**Also known as:** Damodaran industry data, industry betas, unlevered beta by industry, bottom-up beta, industry cost of capital, industry WACC, industry margins, industry multiples, sector EV/EBITDA, industry PE.
+The column names are Damodaran's own. The Unlevered beta is the beta of the business without its debt, the Unlevered beta corrected for cash also takes out the cash, which has a beta of about zero, and Cash/Firm value is the share of the cash in the value of the firm. HiLo Risk measures risk from the spread between the highest and the lowest share price over the year, a check on the betas that needs no market index. The averages are aggregate or simple averages over the companies of an industry, so an industry with few companies or a few very large ones gives a noisy average.
+
+**Also known as:** Damodaran industry data, industry averages.
 
 **References:**
 
@@ -1984,7 +2021,7 @@ Get the most recent mergers and acquisitions deal announcements, including the a
 
 A merger or an acquisition is a deal in which one company takes over another, or two companies combine. Financial Modeling Prep lists the most recently announced deals with the acquirer, the target and a link to the underlying SEC filing.
 
-**Also known as:** M&A feed, deal announcements.
+**Also known as:** M&A announcements, deal announcements.
 
 **References:**
 
@@ -2030,13 +2067,13 @@ Which returns:
 ## get_earnings_calendar
 Get the earnings releases of all companies in a date range, reported and expected.
 
-The earnings calendar of Financial Modeling Prep holds the earnings releases of all companies in a date range: the reported and estimated earnings per share (EPS) and revenue, with the company name, the exchange of the listing and the company's market capitalisation in US dollars. Companies release their earnings every quarter, and analysts estimate the EPS and revenue beforehand. Upcoming releases only have the estimates, so the calendar also shows which companies report in the coming days. Toolkit.get_earnings_calendar is the counterpart for the tickers of a Toolkit instance, over their full history.
+The earnings calendar of Financial Modeling Prep holds the earnings releases of all companies in a date range: the reported and estimated earnings per share (EPS) and revenue, with the company name, the exchange of the listing and the company's market capitalisation in US dollars. Companies release their earnings every quarter, and analysts estimate the EPS and revenue beforehand. Upcoming releases only have the estimates, so the calendar also shows which companies report in the coming days. `Toolkit.get_earnings_calendar` is the counterpart for the tickers of a Toolkit instance, over their full history.
 
 A week holds thousands of releases, most of them of small companies, and every listing of a company appears (Cisco in New York, Frankfurt and Hong Kong). The largest reporters stand out once only the primary listing of each company (its most traded one) is kept and the releases are sorted by market cap, or once a minimum market cap is set.
 
 The EPS and revenue figures are in the currency the source reports them in for each listing, which is the reporting currency for some listings and the trading currency for others (Richemont's estimated revenue is in euros in Zurich and in US dollars for its depositary receipt), so they are not converted or used for ranking.
 
-**Also known as:** earnings season, earnings release dates, upcoming earnings.
+**Also known as:** earnings release dates, earnings dates.
 
 **References:**
 
@@ -2113,7 +2150,7 @@ Get the most recent 8-K filings with the SEC, the announcements of material comp
 
 An 8-K is the report a company files with the SEC to announce a material event between its periodic reports, such as results, an acquisition, a change of management or a new financing. That makes the stream of 8-K filings an early signal of company news. Financial Modeling Prep lists the most recent filings across all companies.
 
-**Also known as:** current reports, material event filings, SEC filings.
+**Also known as:** 8-K filings, current reports.
 
 **References:**
 
@@ -2165,7 +2202,7 @@ Get the most recent trades by company insiders, as reported in their Form 4 fili
 
 Company insiders (officers, directors and shareholders owning more than 10%) report their trades in the company's shares to the SEC on Form 4. Financial Modeling Prep lists the most recent of these trades across all companies: who traded, the type of transaction, the number of shares and the price. Purchases by insiders have been followed by higher returns (Lakonishok and Lee, 2001), so clusters of buying in particular can be worth a closer look.
 
-**Also known as:** insider trades, Form 4 filings, insider transactions.
+**Also known as:** insider trades, insider transactions, Form 4 filings.
 
 **References:**
 
@@ -2214,9 +2251,9 @@ Which returns:
 ## get_congressional_trades_latest
 Get the most recent trades members of the United States Congress disclosed, across every company.
 
-Congressional trades are the trades that members of the Senate and the House of Representatives, their spouses and dependent children disclose under the STOCK Act of 2012: every trade over $1,000, within 45 days. Financial Modeling Prep collects the latest disclosures of either chamber: who traded which security, when, which way and for how much. The amount is disclosed as a range, such as $1,001 - $15,000. The trades of specific companies over a date range come from the Toolkit's get_congressional_trades.
+Congressional trades are the trades that members of the Senate and the House of Representatives, their spouses and dependent children disclose under the STOCK Act of 2012: every trade over $1,000, within 45 days. Financial Modeling Prep collects the latest disclosures of either chamber: who traded which security, when, which way and for how much. The amount is disclosed as a range, such as $1,001 - $15,000. The trades of specific companies over a date range come from the Toolkit's congressional trades.
 
-**Also known as:** congress trades, senate trades, house trades, politician trades, STOCK Act disclosures.
+**Also known as:** recent congressional trading disclosures.
 
 **References:**
 
@@ -2277,9 +2314,9 @@ Which returns:
 ## get_exchange_market_hours
 Get the regular trading hours of the stock exchanges of the world and whether each is open right now.
 
-The market hours of a stock exchange are the set hours, in its own time zone, during which it trades. Financial Modeling Prep lists the regular opening and closing hours of the exchanges of the world and whether each is open right now. The hours are local times with their offset to UTC (such as 09:30 AM -05:00 for New York in winter), so the sessions of exchanges in different time zones can be compared, for example to see when Europe and the United States trade at the same time. The holidays and shortened days of an exchange come from get_exchange_holidays.
+The market hours of a stock exchange are the set hours, in its own time zone, during which it trades. Financial Modeling Prep lists the regular opening and closing hours of the exchanges of the world and whether each is open right now. The hours are local times with their offset to UTC (such as 09:30 AM -05:00 for New York in winter), so the sessions of exchanges in different time zones can be compared, for example to see when Europe and the United States trade at the same time. The exchange holidays give the holidays and shortened days of an exchange.
 
-**Also known as:** trading hours, market hours, is the market open, exchange sessions.
+**Also known as:** trading hours, market hours, exchange sessions.
 
 **References:**
 
@@ -2332,7 +2369,7 @@ Get the holidays of a stock exchange: the days it is closed and the days it open
 
 Exchanges close on some days and shorten others. A closed day has no trading at all, while a shortened day (such as the day after Thanksgiving on the New York exchanges, which close at 13:00) has an adjusted opening or closing time. Financial Modeling Prep lists both for each exchange. Knowing them matters for anything that counts trading days, such as settlement dates, option expiries and the number of days in a return series.
 
-**Also known as:** market holidays, trading holidays, early closes, half days, exchange calendar.
+**Also known as:** market holidays, trading holidays, exchange calendar.
 
 **References:**
 
@@ -2388,9 +2425,9 @@ Which returns:
 ## get_esg_benchmark
 Get the average Environmental, Social, Governance and ESG scores of each sector, the benchmark to compare a company's ESG scores with.
 
-ESG scores rate a company on environmental, social and governance matters, and they differ widely between sectors: the environmental and social risks of an oil producer are not those of a software company. Financial Modeling Prep therefore publishes the average Environmental, Social, Governance and ESG scores of each sector. A company's scores (the Toolkit's get_esg_scores) read best against the average of its own sector, as its ESG rating's industry rank (get_esg_ratings) does.
+ESG scores rate a company on environmental, social and governance matters, and they differ widely between sectors: the environmental and social risks of an oil producer are not those of a software company. Financial Modeling Prep therefore publishes the average Environmental, Social, Governance and ESG scores of each sector. A company's scores (the Toolkit's ESG scores) read best against the average of its own sector, as its ESG rating's industry rank does.
 
-**Also known as:** ESG sector averages, ESG industry benchmark, average ESG score.
+**Also known as:** ESG sector averages, ESG industry benchmark.
 
 **References:**
 
@@ -2426,13 +2463,13 @@ discovery.get_esg_benchmark(year=2024)[["Period", "ESG Score"]].head()
 
 Which returns:
 
-|                                | Period   |   ESG Score |
-|:-------------------------------|:---------|------------:|
-| (2024, 'ADVERTISING AGENCIES') | Q1       |       66.31 |
-| (2024, 'ADVERTISING AGENCIES') | Q3       |       67.02 |
-| (2024, 'ADVERTISING AGENCIES') | FY       |       63.89 |
-| (2024, 'ADVERTISING AGENCIES') | Q2       |       65.86 |
-| (2024, 'AEROSPACE & DEFENSE')  | Q3       |       65.74 |
+|      |                      | Period   |   ESG Score |
+|:-----|:---------------------|:---------|------------:|
+| 2024 | ADVERTISING AGENCIES | Q1       |       66.31 |
+| 2024 | ADVERTISING AGENCIES | Q3       |       67.02 |
+| 2024 | ADVERTISING AGENCIES | FY       |       63.89 |
+| 2024 | ADVERTISING AGENCIES | Q2       |       65.86 |
+| 2024 | AEROSPACE & DEFENSE  | Q3       |       65.74 |
 
 ---
 

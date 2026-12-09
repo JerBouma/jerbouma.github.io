@@ -1137,7 +1137,7 @@ module DocsMetricPages
   # formula for the <Name> is as follows:" with its formulas, then what its
   # symbols stand for and how to read it. Paragraphs before the first block are
   # the function's general introduction; "Also known as" and "See definition"
-  # close the text. Returns nil for a function with fewer than two blocks.
+  # close the text. Returns nil for a function without a named block.
   # A method block opens with its name ("The Parkinson Volatility of ..."), or, for an
   # optimization, with the optimization of that measure ("The Mean-MAD Optimization
   # weighs the expected return of a portfolio against its Mean Absolute Deviation")
@@ -1162,7 +1162,9 @@ module DocsMetricPages
                   .find { |cand| (0...i).any? { |j| block_opener?(paras[j], cand) } }
       [i, name] if name
     end
-    return nil if intros.size < 2
+    # one named block is enough when the default method is written as the introduction
+    # ("The formula for the multiple linear regression", then "The q5 Model ...")
+    return nil if intros.empty?
     starts = []
     intros.each do |i, name|
       floor = starts.empty? ? 0 : intros[starts.size - 1][0] + 1

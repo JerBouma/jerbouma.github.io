@@ -226,7 +226,7 @@ risk_neutral_pricing:
     $$
 
 
-    Where V is the value today, r the continuously compounded risk-free rate, T the time to expiration in years and $$E_{Q}$$ the expectation under the risk-neutral probabilities, under which the stock grows at the risk-free rate less its dividend yield.
+    Where V is the value today, r the continuously compounded risk-free rate, T the time to expiration in years and E_Q the expectation under the risk-neutral probabilities, under which the stock grows at the risk-free rate less its dividend yield.
 
 
     Risk-neutral probabilities are prices, not forecasts. They give more weight to bad outcomes than investors expect them to have, as insurance against those outcomes is dear, so the default probabilities implied by credit spreads and the crash probabilities implied by option prices lie above the real-world probabilities.
@@ -303,7 +303,7 @@ the_greeks:
     $$
 
 
-    Where V is the option value, S the price of the underlying asset, $$\sigma$$ its volatility, t the time to expiration and r the risk-free rate.
+    Where V is the option value, S the price of the underlying asset, σ its volatility, t the time to expiration and r the risk-free rate.
 
 
     Delta lies between 0 and 1 for a call and between -1 and 0 for a put, about 0.5 in absolute terms at the money. Gamma and vega are largest at the money, where the option is most uncertain to end in or out of the money. Theta is usually negative, as an option loses value as its expiration comes closer.
@@ -412,7 +412,7 @@ term_structure_of_interest_rates:
     $$
 
 
-    Where $$r_{1}$$ and $$r_{2}$$ are the annually compounded zero-coupon rates of the near and far maturity and $$t_{1}$$ and $$t_{2}$$ those maturities in years.
+    Where r_1 and r_2 are the annually compounded zero-coupon rates of the near and far maturity and t_1 and t_2 those maturities in years.
 
 
     The Finance Toolkit has the US Treasury par yield curve, government bond yield curves per country, zero-coupon curves bootstrapped from them, the Federal Reserve''s fitted zero-coupon curve of Gürkaynak, Sack and Wright, Nelson-Siegel-Svensson fits (Nelson and Siegel, 1987), forward rates, the yield curve slope and the term premium.'
@@ -918,7 +918,7 @@ diversification:
     $$
 
 
-    Where $$w_{i}$$ is the weight of asset i, $$\sigma_{i}$$ its volatility and $$\rho_{ij}$$ the correlation between assets i and j. With a correlation below 1, the volatility of the portfolio is below the weighted average of the volatilities.
+    Where w_i is the weight of asset i, sigma_i its volatility and rho_ij the correlation between assets i and j. With a correlation below 1, the volatility of the portfolio is below the weighted average of the volatilities.
 
 
     Diversification removes the risk that is specific to each company but not the risk all assets share. Evans and Archer (1968) found that most of the specific risk of a portfolio of US stocks is gone with about ten randomly chosen stocks, after which the risk levels off at that of the market. Correlations also rise in a crisis (Longin and Solnik, 2001), when diversification is needed most, so a portfolio that looks diversified in calm markets can be less so in a sell-off.
@@ -1020,7 +1020,7 @@ volatility_clustering:
     $$
 
 
-    Where $$\sigma_{t}^{2}$$ is the variance of the return on day t, epsilon(t-1) yesterday''s return shock, omega a constant, alpha the reaction to a new shock and beta the persistence of the variance. The closer alpha plus beta is to 1, the longer a volatile spell lasts.
+    Where sigma_t^2 is the variance of the return on day t, epsilon(t-1) yesterday''s return shock, omega a constant, alpha the reaction to a new shock and beta the persistence of the variance. The closer alpha plus beta is to 1, the longer a volatile spell lasts.
 
 
     A volatility measured over a long window averages over the calm and the turbulent spells, so it understates the risk right after a shock and overstates it after a long calm. The Finance Toolkit tests for clustering with Engle''s ARCH-LM test and models it with the GARCH family, whose parameters, fitted variance and forecasts show how strongly and for how long volatility persists. A rolling volatility shows the clusters directly.'
@@ -1070,7 +1070,7 @@ mean_reversion:
     $$
 
 
-    Where $$X_{t}$$ is the series, b its long-run mean, a the speed of reversion, sigma the volatility and $$W_{t}$$ a Brownian motion. The half-life is the time it takes to close half the gap to the mean, so a fast-reverting series has a short half-life.
+    Where X_t is the series, b its long-run mean, a the speed of reversion, sigma the volatility and W_t a Brownian motion. The half-life is the time it takes to close half the gap to the mean, so a fast-reverting series has a short half-life.
 
 
     For stock prices the evidence is weaker and depends on the horizon. Poterba and Summers (1988) and Fama and French (1988) found that returns over three to five years are negatively correlated, so part of a large rise or fall in prices is later reversed, while over days and months prices are close to a random walk. Mean reversion over a short sample is also hard to tell apart from a random walk, as the tests have little power against a series that reverts slowly.
@@ -1116,7 +1116,7 @@ random_walk:
     $$
 
 
-    Where $$P_{t}$$ is the price, or more often its logarithm, mu a drift and $$\epsilon_{t}$$ an independent shock with mean zero. A shock moves the level for good, so the series has a unit root and is not stationary, and its variance grows in proportion to time.
+    Where P_t is the price, or more often its logarithm, mu a drift and epsilon_t an independent shock with mean zero. A shock moves the level for good, so the series has a unit root and is not stationary, and its variance grows in proportion to time.
 
 
     That proportionality gives a test. If prices follow a random walk, the variance of a return over q periods is q times the variance of a one-period return. Lo and MacKinlay (1988) used this to test weekly US stock returns and rejected the random walk, as the returns of portfolios of small stocks were positively correlated. A variance ratio above 1 points to trending, persistent returns, one below 1 to mean reversion.
@@ -1228,7 +1228,7 @@ heteroskedasticity:
     $$
 
 
-    Where n is the number of observations and $$R^{2}$$ the R-squared of a regression of the squared residuals on the regressors. Under homoskedasticity it follows a chi-squared distribution with as many degrees of freedom as there are regressors, so a large statistic, with a p-value below the significance level, rejects a constant variance.
+    Where n is the number of observations and R^2 the R-squared of a regression of the squared residuals on the regressors. Under homoskedasticity it follows a chi-squared distribution with as many degrees of freedom as there are regressors, so a large statistic, with a p-value below the significance level, rejects a constant variance.
 
 
     When the variance changes over time and depends on its own past, it is conditional heteroskedasticity, which is what makes volatility cluster. Engle (1982) modelled it with the ARCH model. The Finance Toolkit tests a regression for heteroskedasticity with the Breusch-Pagan, White and Goldfeld-Quandt tests, tests returns for conditional heteroskedasticity with the ARCH-LM test and models it with the GARCH family.'

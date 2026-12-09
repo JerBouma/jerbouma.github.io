@@ -400,7 +400,7 @@ Macroeconomic data describes the economy of a country as a whole: its output, pr
 
 The module is also available on its own, with `from financetoolkit import Economics`, without the rest of the Toolkit.
 
-A Toolkit created with point_in_time=True gives an Economics module with point_in_time=True: the US series from FRED as first published, indexed by the day they were published, and the other methods left out (see the Economics class).
+A Toolkit created with `point_in_time`=True gives an Economics module with `point_in_time`=True: the US series from FRED as first published, indexed by the day they were published, and the other methods left out (see the Economics class).
 
 More information is in the [Economics documentation](https://www.jeroenbouma.com/projects/financetoolkit/docs/economics){:target="_blank"}.
 
@@ -432,7 +432,7 @@ Get the profile of every ticker: what the company is, where it is listed and how
 
 A company profile sums up what a company is, where it is listed and how large it is, as Financial Modeling Prep publishes it. It holds key figures such as the beta, market capitalization, currency, ISIN, industry and IPO date, which together give an overall understanding of the company.
 
-**Also known as:** company description, sector, industry, CEO, employee count.
+**Also known as:** company profile, company overview.
 
 **References:**
 
@@ -586,7 +586,7 @@ The analyst counts show how much an estimate rests on: far-out years are often c
 
 This data requires a Premium FMP subscription.
 
-**Also known as:** earnings estimates, revenue estimates, analyst consensus.
+**Also known as:** earnings estimates, revenue estimates, consensus estimates.
 
 **References:**
 
@@ -620,11 +620,11 @@ pandas.DataFrame: The analyst estimates for the specified tickers.
 - FinancialModelingPrep keeps the latest estimate for every fiscal year, so the fiscal
 years already reported show today's estimates and look ahead: they are not the estimates
 known before those years were reported.
-- With point_in_time, only the fiscal years after each ticker's last period filed by the
+- With `point_in_time`, only the fiscal years after each ticker's last period filed by the
 end date are kept, and only with an end date within the last 7 days; with an earlier end
 date the estimates are empty (see "Point in time" on the Toolkit).
 - The analyst counts are "Number of Analysts Revenue" and "Number of Analysts EPS". The forward ratios are
-functions such as get_forward_price_earnings_ratio.
+functions such as the forward price earnings ratio.
 
 **As an example:**
 
@@ -643,14 +643,14 @@ toolkit.get_analyst_estimates(show_columns=["Estimated EPS Average", "Number of 
 
 Which returns:
 
-|                                    |    2026 |    2027 |    2028 |   2029 |   2030 |
-|:-----------------------------------|--------:|--------:|--------:|-------:|-------:|
-| ('NVDA', 'Estimated EPS Average')  |  9.2906 | 15.8077 | 21.3755 | 25.6   | 33.19  |
-| ('NVDA', 'Number of Analysts EPS') | 33      | 32      | 20      |  9     | 10     |
-| ('AMD', 'Estimated EPS Average')   |  7.9762 | 17.4457 | 25.6269 | 34.46  | 44.395 |
-| ('AMD', 'Number of Analysts EPS')  | 28      | 31      | 22      | 10     | 10     |
-| ('AVGO', 'Estimated EPS Average')  | 11.6843 | 19.3182 | 30.6326 | 47.325 | 64.01  |
-| ('AVGO', 'Number of Analysts EPS') | 27      | 28      | 17      |  3     |  1     |
+|      |                        |    2026 |    2027 |    2028 |    2029 |   2030 |
+|:-----|:-----------------------|--------:|--------:|--------:|--------:|-------:|
+| NVDA | Estimated EPS Average  |  9.6308 | 16.5757 | 21.919  | 25.1343 | 27     |
+| NVDA | Number of Analysts EPS | 31      | 34      | 21      | 11      | 16     |
+| AMD  | Estimated EPS Average  |  8.0814 | 17.8075 | 26.117  | 33.9157 | 45.124 |
+| AMD  | Number of Analysts EPS | 30      | 32      | 22      | 10      | 10     |
+| AVGO | Estimated EPS Average  | 11.6809 | 19.2777 | 30.3502 | 40.4831 | 64.01  |
+| AVGO | Number of Analysts EPS | 28      | 29      | 17      |  2      |  1     |
 
 ---
 
@@ -659,7 +659,7 @@ Get the earnings releases of the tickers, the reported and expected earnings per
 
 The earnings calendar of Financial Modeling Prep holds every earnings release of the tickers with the reported and the estimated earnings per share (EPS) and revenue, either on the actual release dates or on the quarters they belong to. Companies release their earnings every quarter, and analysts estimate the EPS and revenue beforehand. The releases cover the Toolkit's start and end date; when the end date is today or later (the default), the scheduled releases after today are included too, with the estimates and without reported figures yet.
 
-The surprise is the reported EPS against the estimate, usually as a percentage of the estimate. The size of the surprise and the share price reaction to it come from get_earnings_surprise.
+The surprise is the reported EPS against the estimate, usually as a percentage of the estimate. The size of the surprise and the share price reaction to it come from the earnings surprise.
 
 This data requires a Premium FMP subscription.
 
@@ -728,10 +728,10 @@ $$
 
 - The Reaction compounds the share's (dividend-adjusted) returns over the trading days from window days before to window days after the announcement. Day 0 is the announcement date or, when that isn't a trading day, the next one.
 
-- The Benchmark Reaction is the benchmark's return between the same dates, and the Abnormal Reaction is the Reaction minus the Benchmark Reaction (a market-adjusted return). Both need the Toolkit's benchmark_ticker.
+- The Benchmark Reaction is the benchmark's return between the same dates, and the Abnormal Reaction is the Reaction minus the Benchmark Reaction (a market-adjusted return). Both need the Toolkit's `benchmark_ticker`.
 
 $$
-\text{The Analyst Optimism is} \;\frac{\frac{\text{estimate} - \text{reported}}{P \;\text{and the Forecast Error} \;\left|\text{estimate} - \text{reported}\right|}}{P},\;\; \text{with } P \text{ the share price at the close before day 0 (Frankel and Lee, 1998)}.\;\; \text{A positive optimism is a consensus that was too high};\;\; \text{scaled by the price, both compare across companies}
+\text{The Analyst Optimism is} \;\frac{\frac{\text{estimate} - \text{reported}}{P \;\text{and the Forecast Error} \;\left|\text{estimate} - \text{reported}\right|}}{P},\;\; \text{with } P \text{ the share price at the close before day 0 (Frankel and Lee, 1998)}.\;\; \text{A positive optimism is a consensus that was too high};\;\; \text{scaled by the price, both compare across companies}.\;\; P \text{ is the close as traded, as the EPS of that day is: the dividend-adjusted close falls with every later dividend}.\;\; \text{It is taken in the currency and unit of the EPS, which FinancialModelingPrep publishes in dollars for a listing in dollars and in the currency the company reports in for any other listing (pounds or dollars for a London share quoted in pence), so both measures are the same with any currency of the Toolkit}.\;\; \text{A company that changed the currency it reports in has each announcement taken in the currency of the period it reports on}
 $$
 
 - The Surprise Streak counts the announcements in a row that beat (+1, +2, ...) or missed (-1, -2, ...) the consensus, the earnings streak of Loh and Warachka (2012), who find that investors underreact to a streak of surprises of the same sign.
@@ -740,7 +740,7 @@ The source doesn't say whether a company reported before the open or after the c
 
 This data requires a Premium FMP subscription.
 
-**Also known as:** earnings surprise, earnings beat or miss, standardized unexpected earnings, SUE, earnings reaction, post-earnings announcement drift (PEAD), analyst optimism, forecast error, forecast accuracy, earnings streak, beat streak.
+**Also known as:** earnings beat or miss, standardized unexpected earnings, SUE, forecast error.
 
 **References:**
 
@@ -1044,7 +1044,7 @@ The benchmark ticker comes along with the results, SPY (the S&P 500) by default 
 
 With an API key in the Toolkit, the data comes from Financial Modeling Prep, a more stable source that uses the subscription. Yahoo Finance can be enforced as the source instead, and is used automatically when the collection from Financial Modeling Prep fails.
 
-Volatility, Excess Return and Excess Volatility are dedicated calculations in the Risk module (e.g. toolkit.risk.get_volatility, toolkit.risk.get_excess_volatility) and the Performance module (e.g. toolkit.performance.get_excess_return).
+Volatility, Excess Return and Excess Volatility are dedicated calculations in the Risk module (e.g. `toolkit.risk.get_volatility`, `toolkit.risk.get_excess_volatility`) and the Performance module (e.g. `toolkit.performance.get_excess_return`).
 
 **Also known as:** OHLCV, price history, open high low close volume.
 
@@ -1098,7 +1098,7 @@ pandas.DataFrame: The historical data for the specified tickers.
 
 - The columns are: Open (the opening price for the period), High (the highest price), Low (the lowest
 price), Close (the closing price), Adj Close (the adjusted closing price), Volume, Dividends, Return
-(the return for the period) and Cumulative Return (the product of (1 + Return)).
+(the return for the period) and Cumulative Return (the product of ($$1 + \text{Return}$$)).
 
 **As an example:**
 
@@ -1134,9 +1134,11 @@ Intraday data is the record of how a ticker traded within the day, in intervals 
 
 The data comes from Financial Modeling Prep only, so it requires an API key. It covers the start date to the end date of the Toolkit, both days included, but intraday data is available for a shorter period than daily data: the start date is ignored when the difference between the start and end date is bigger than the maximum period.
 
+The times are in UTC, each bar at the minute it starts, so the bars of tickers on different exchanges line up by the moment they traded: New York's first hourly bar of the day, from 09:30 local time, is at 14:30 (13:30 in summer) and Amsterdam's, from 09:00, at 08:00 (07:00 in summer). A cryptocurrency, currency pair or commodity trades around the clock, with hourly bars from the full hour. The start and end date are UTC days as well. A ticker without a bar at a time another ticker has one, as it is outside the trading hours of its exchange or its bars start at other minutes (New York's hourly bars at 30 minutes past the hour, those of Amsterdam or a cryptocurrency at the full hour), repeats its last close there with a Volume of 0 and no Return (see `fill_nan`).
+
 The benchmark ticker comes along with the results, SPY (the S&P 500) by default but any ticker can be chosen, as models such as CAPM, Alpha and Beta measure a ticker against it.
 
-Volatility is a dedicated calculation in the Risk module (e.g. toolkit.risk.get_volatility).
+Volatility is a dedicated calculation in the Risk module (e.g. `toolkit.risk.get_volatility`).
 
 **Also known as:** tick data, minute data, intraday price history.
 
@@ -1169,13 +1171,16 @@ exist the result is returned in full. Defaults to None, which keeps every column
 
 **Returns:**
 
-pandas.DataFrame: The intraday data for the specified tickers.
+pandas.DataFrame: The intraday data for the specified tickers, indexed by the minute each bar starts, in
+UTC.
 
 **Notes:**
 
+- The time zone of each ticker's exchange comes from Yahoo Finance's description of the listing; a ticker
+whose exchange time zone is not known keeps the exchange's own time, with a warning.
 - The columns are: Open (the opening price for the period), High (the highest price), Low (the lowest
 price), Close (the closing price), Volume, Return (the return for the period) and Cumulative Return (the
-product of (1 + Return)).
+product of ($$1 + \text{Return}$$)).
 - The data is retrieved once per period, return column and NaN filling, so calling again with other values
 retrieves it again.
 
@@ -1196,13 +1201,13 @@ toolkit.get_intraday_data(period="1hour", show_columns=["Close"]).tail()
 
 Which returns:
 
-| date             |   ('Close', 'NVDA') |   ('Close', 'Benchmark') |
-|:-----------------|--------------------:|-------------------------:|
-| 2025-12-31 11:00 |              188.92 |                   685    |
-| 2025-12-31 12:00 |              188.97 |                   685.35 |
-| 2025-12-31 13:00 |              188.05 |                   685.04 |
-| 2025-12-31 14:00 |              187.13 |                   682.69 |
-| 2025-12-31 15:00 |              186.53 |                   681.87 |
+| date             |   NVDA |   Benchmark |
+|:-----------------|-------:|------------:|
+| 2025-12-31 16:30 | 188.92 |      685    |
+| 2025-12-31 17:30 | 188.97 |      685.35 |
+| 2025-12-31 18:30 | 188.05 |      685.04 |
+| 2025-12-31 19:30 | 187.13 |      682.69 |
+| 2025-12-31 20:30 | 186.53 |      681.87 |
 
 ---
 
@@ -1292,7 +1297,7 @@ Environmental, Social and Governance (ESG) scores are a metric investors and org
 
 Together the scores give a holistic view of a company's sustainability and ethical practices. Investors use them to identify socially responsible investments and to guide capital towards companies that prioritize long-term sustainability and responsible business practices.
 
-**Also known as:** environmental social governance, sustainability, ESG rating.
+**Also known as:** environmental, social and governance scores, sustainability scores.
 
 **References:**
 
@@ -1334,20 +1339,20 @@ toolkit.get_esg_scores(show_columns=["ESG Score"])
 
 Which returns:
 
-| date   |   ('ESG Score', 'XOM') |   ('ESG Score', 'SHEL') |   ('ESG Score', 'BP') |
-|:-------|-----------------------:|------------------------:|----------------------:|
-| 2021   |                  66.43 |                  nan    |                 66.14 |
-| 2022   |                  68.75 |                   65.39 |                 67.54 |
-| 2023   |                  69.98 |                   60.49 |                 70.49 |
-| 2024   |                  68    |                   64.17 |                 62.26 |
-| 2025   |                  68.75 |                   61.74 |                 64.47 |
+| date   |   XOM |   SHEL |    BP |
+|:-------|------:|-------:|------:|
+| 2021   | 66.2  |        | 66.14 |
+| 2022   | 66.13 |  65.39 | 67.54 |
+| 2023   | 66.55 |  64.16 | 67.86 |
+| 2024   | 66.31 |  64.17 | 66.14 |
+| 2025   | 66.26 |  61.74 | 65.49 |
 
 ---
 
 ## get_esg_ratings
 Get the ESG risk rating of each company per fiscal year: a letter rating, the industry the company is rated in and its rank within that industry.
 
-An ESG risk rating places a company on a letter scale and ranks it against the companies of its own industry. Where get_esg_scores gives the Environmental, Social and Governance scores themselves, the rating compares the company within its industry, which is how ESG scores are best compared: what counts as a good environmental record differs between an oil producer and a software company. Financial Modeling Prep publishes the rating per fiscal year, and the ratings here cover the fiscal years of the Toolkit's start and end date.
+An ESG risk rating places a company on a letter scale and ranks it against the companies of its own industry. Where the ESG scores give the Environmental, Social and Governance scores themselves, the rating compares the company within its industry, which is how ESG scores are best compared: what counts as a good environmental record differs between an oil producer and a software company. Financial Modeling Prep publishes the rating per fiscal year, and the ratings here cover the fiscal years of the Toolkit's start and end date.
 
 **Also known as:** ESG rating, ESG risk rating, sustainability rating, ESG industry rank.
 
@@ -1374,8 +1379,8 @@ with the measure and the ticker as column levels (only the measure for a single 
 
 The ratings are Financial Modeling Prep's, so they can differ from other ESG rating providers' ratings,
 which often disagree (Berg, Kölbel and Rigobon, 2022, "Aggregate Confusion: The Divergence of ESG
-Ratings"). The average scores per sector come from Discovery's get_esg_benchmark. A company
-without a rating returns no data, which is logged; it is not removed from the Toolkit instance.
+Ratings"). The average scores per sector come from Discovery's ESG benchmark. A company
+without a rating returns no data and stays among the Toolkit's tickers.
 
 **As an example:**
 
@@ -1408,11 +1413,11 @@ Which returns:
 ## get_market_risk_premium
 Get the equity risk premium of every country, the extra return investors require there for holding equities.
 
-The equity risk premium is the extra return investors require for holding equities. For a country it is the equity risk premium of a mature market plus a country risk premium, the country's default spread scaled by the volatility of its equities relative to its bonds, following Aswath Damodaran (2012), and it gives country-specific costs of equity and discount rates in a multi-country setting. Financial Modeling Prep publishes the premium for every country.
+The equity risk premium is the extra return investors require for holding equities. For a country it is the equity risk premium of a mature market plus a country risk premium, the country's default spread scaled by the volatility of its equities relative to its bonds, following Aswath Damodaran (2012), and it gives country-specific costs of equity and discount rates in a multi-country setting. The table gives the country risk premium and the total equity risk premium, which already includes it, for every country.
 
 In a cost of equity the premium can be applied in one of two ways: beta times the total equity risk premium, or beta times the mature market premium with the country risk premium added on top. For a company that earns its revenue in several countries the premium can be weighted by where the revenue comes from rather than by where the company is listed.
 
-**Also known as:** country risk premium, Damodaran equity risk premium.
+**Also known as:** market risk premium, MRP.
 
 **References:**
 
@@ -1647,13 +1652,13 @@ toolkit.get_executive_compensation(show_columns=["Salary", "Incentive Plan Compe
 
 Which returns:
 
-|                                                               |   Salary |   Incentive Plan Compensation |
-|:--------------------------------------------------------------|---------:|------------------------------:|
-| (2025, 'Douglas Petno Co-CEO, Commercial & Investment Bank')  |  1000000 |                      26500000 |
-| (2025, 'James Dimon Chairman and CEO')                        |  1500000 |                      41500000 |
-| (2025, 'Jeremy Barnum CFO')                                   |  1000000 |                      18500000 |
-| (2025, 'Mary Callahan Erdoes CEO, Asset & Wealth Management') |  1000000 |                      30000000 |
-| (2025, 'Troy Rohrbaugh Co-CEO, Commercial & Investment Bank') |  1000000 |                      26500000 |
+|      |                                                     |   Salary |   Incentive Plan Compensation |
+|:-----|:----------------------------------------------------|---------:|------------------------------:|
+| 2025 | Douglas Petno Co-CEO, Commercial & Investment Bank  |  1000000 |                      26500000 |
+| 2025 | James Dimon Chairman and CEO                        |  1500000 |                      41500000 |
+| 2025 | Jeremy Barnum CFO                                   |  1000000 |                      18500000 |
+| 2025 | Mary Callahan Erdoes CEO, Asset & Wealth Management |  1000000 |                      30000000 |
+| 2025 | Troy Rohrbaugh Co-CEO, Commercial & Investment Bank |  1000000 |                      26500000 |
 
 ---
 
@@ -1915,15 +1920,15 @@ toolkit.get_stock_splits()[["Numerator", "Denominator"]]
 
 Which returns:
 
-|                         |   Numerator |   Denominator |
-|:------------------------|------------:|--------------:|
-| ('NVDA', '2021-07-20')  |           4 |             1 |
-| ('NVDA', '2024-06-10')  |          10 |             1 |
-| ('AAPL', '2020-08-31')  |           4 |             1 |
-| ('TSLA', '2020-08-31')  |           5 |             1 |
-| ('TSLA', '2022-08-25')  |           3 |             1 |
-| ('GOOGL', '2022-07-18') |          20 |             1 |
-| ('AMZN', '2022-06-06')  |          20 |             1 |
+|       | Date       |   Numerator |   Denominator |
+|:------|:-----------|------------:|--------------:|
+| NVDA  | 2021-07-20 |           4 |             1 |
+| NVDA  | 2024-06-10 |          10 |             1 |
+| AAPL  | 2020-08-31 |           4 |             1 |
+| TSLA  | 2020-08-31 |           5 |             1 |
+| TSLA  | 2022-08-25 |           3 |             1 |
+| GOOGL | 2022-07-18 |          20 |             1 |
+| AMZN  | 2022-06-06 |          20 |             1 |
 
 ---
 
@@ -1934,7 +1939,7 @@ Company insiders (officers, directors and large shareholders) report their trade
 
 Purchases by insiders have been followed by higher returns, while their sales say less about the future (Lakonishok and Lee, 2001). Many disposals are routine, such as sales to cover taxes on vested stock awards. The statistics cover the Toolkit's start and end date.
 
-**Also known as:** insider trading, insider transactions, Form 4 statistics.
+**Also known as:** insider trading statistics, Form 4 statistics.
 
 **References:**
 
@@ -2080,7 +2085,7 @@ Studies of these trades disagree on whether they beat the market: Ziobrowski, Ch
 
 The trades cover the Toolkit's start and end date, by the transaction date.
 
-**Also known as:** congress trades, senate trades, house trades, politician trades, STOCK Act disclosures.
+**Also known as:** congressional trading disclosures, STOCK Act disclosures, politician trades.
 
 **References:**
 
@@ -2110,8 +2115,8 @@ bound (NaN).
 
 **Notes:**
 
-A company no member traded in the date range returns no data, which is logged; it is not removed from
-the Toolkit instance.
+A company no member traded in the date range returns no data and stays
+among the Toolkit's tickers.
 
 Amount Low and Amount High give the disclosed range as numbers.
 
@@ -2191,8 +2196,8 @@ Dispositive Power (shares), the Accepted Date, the CUSIP and the URL of the fili
 **Notes:**
 
 A filing names one reporting person per row; a group that files together has a row per member. A
-company without filings in the date range returns no data, which is logged; it is not removed from the
-Toolkit instance.
+company without filings in the date range returns no data and stays among
+the Toolkit's tickers.
 
 **As an example:**
 
@@ -2222,7 +2227,7 @@ Which returns:
 ## get_mutual_fund_holders
 Get the mutual funds that hold each company: the shares each fund holds, how that changed since its previous disclosure and how much of the fund the company makes up.
 
-Registered funds disclose their portfolio holdings every quarter in Form N-PORT. Where get_institutional_ownership sums up the 13F filings of every investment manager, the mutual fund holders are the funds themselves, largest holding first, with the change in shares since each fund's previous report showing which funds are buying and which are selling.
+Registered funds disclose their portfolio holdings every quarter in Form N-PORT. Where the institutional ownership sums up the 13F filings of every investment manager, the mutual fund holders are the funds themselves, largest holding first, with the change in shares since each fund's previous report showing which funds are buying and which are selling.
 
 The holders are those of each fund's latest disclosure, whatever the Toolkit's dates, so the date of the positions differs between funds.
 
@@ -2250,8 +2255,8 @@ held, the Change in shares since the fund's previous disclosure, the Weight of t
 
 **Notes:**
 
-A company without fund holders returns no data, which is logged; it is not removed from the Toolkit
-instance. The ETFs that hold a company come from toolkit.etf.get_holders.
+A company without fund holders returns no data and stays among the Toolkit's
+tickers. The ETFs that hold a company come from the ETF holders.
 
 Date Reported is the date of each fund's positions.
 
@@ -2287,7 +2292,7 @@ Get the daily short sale volume of each company.
 
 Short sale volume is the number of shares sold short during a day. FINRA publishes it in its Reg SHO files, one per trading day from August 2018, for securities listed in the United States. Next to the shares sold short come the short exempt shares among them, the total number of shares reported to FINRA and the short volume ratio, the short volume divided by the total volume as a decimal. The z-score of that ratio, (ratio − mean) / sample standard deviation over the trading days of the window before each day, shows how unusual a day is without the day being part of its own comparison. A ratio well above its usual level means an unusually large share of the day's selling was short selling.
 
-Short sale volume is not short interest, the short positions still open, which FINRA publishes twice a month through api.finra.org (see get_short_interest). Market makers also sell short to fill buy orders, so short volume is part of ordinary trading. Heavy short selling predicts lower returns in the following weeks (Boehmer, Jones and Zhang, 2008; Diether, Lee and Werner, 2009).
+Short sale volume is not short interest, the short positions still open, which FINRA publishes twice a month through api.finra.org. Market makers also sell short to fill buy orders, so short volume is part of ordinary trading. Heavy short selling predicts lower returns in the following weeks (Boehmer, Jones and Zhang, 2008; Diether, Lee and Werner, 2009).
 
 **Also known as:** short sale volume, short volume ratio, daily short volume, Reg SHO short volume.
 
@@ -2372,7 +2377,7 @@ Short interest is the number of shares sold short and not yet bought back. FINRA
 
 Next to the short interest come the average daily volume over the reporting cycle up to the settlement date, the days to cover (how many days of that volume the short positions amount to) and the short interest to float (the part of the shares available for public trading that is sold short, as a decimal). A high and rising short interest shows that many investors bet on a fall; with many days to cover, buying back the shares takes long and can drive the price up sharply (a short squeeze).
 
-Short interest counts the positions still open at the settlement date, unlike the daily short sale volume of get_short_volume, which counts every short sale of the day, also those closed again soon after.
+Short interest counts the positions still open at the settlement date, unlike the daily short sale volume of the short volume, which counts every short sale of the day, also those closed again soon after.
 
 The formulas are as follows:
 
@@ -2417,7 +2422,7 @@ Toolkit's start and end date.
 - The average daily volume is FINRA's: the consolidated volume of the business days
 since the previous settlement date, without trades that are not reported to the
 tape, so the days to cover match FINRA's own figure.
-- The float is today's (get_shares_float holds no history), so on earlier settlement
+- The float is today's (the shares float holds no history), so on earlier settlement
 dates the share of the float uses the current number of float shares, which differs
 after share issues, buybacks and splits. Without an API key, or for a company the
 float is unknown for, the Short Interest to Float is NaN.
@@ -2493,34 +2498,34 @@ toolkit.get_stock_grades()
 
 Which returns:
 
-|                                         | Previous Grade   | New Grade      | Action   |
-|:----------------------------------------|:-----------------|:---------------|:---------|
-| ('2025-10-01', 'Barclays')              | Equal Weight     | Equal Weight   | Maintain |
-| ('2025-10-01', 'JP Morgan')             | Overweight       | Overweight     | Maintain |
-| ('2025-10-01', 'Morgan Stanley')        | Equal Weight     | Equal Weight   | Maintain |
-| ('2025-10-01', 'Needham')               | Buy              | Buy            | Maintain |
-| ('2025-10-01', 'Piper Sandler')         | Overweight       | Overweight     | Maintain |
-| ('2025-10-01', 'Stifel')                | Hold             | Hold           | Maintain |
-| ('2025-10-01', 'Telsey Advisory Group') | Market Perform   | Market Perform | Maintain |
-| ('2025-10-01', 'Truist Securities')     | Buy              | Buy            | Maintain |
-| ('2025-10-02', 'Keybanc')               | Sector Weight    | Overweight     | Upgrade  |
-| ('2025-11-13', 'Wells Fargo')           | Equal Weight     | Overweight     | Upgrade  |
-| ('2025-12-09', 'Citigroup')             | Neutral          | Neutral        | Maintain |
-| ('2025-12-10', 'Telsey Advisory Group') | Market Perform   | Market Perform | Maintain |
-| ('2025-12-12', 'BTIG')                  | Buy              | Buy            | Maintain |
-| ('2025-12-19', 'B of A Securities')     | Buy              | Buy            | Maintain |
-| ('2025-12-19', 'Barclays')              | Equal Weight     | Equal Weight   | Maintain |
-| ('2025-12-19', 'Bernstein')             | Outperform       | Outperform     | Maintain |
-| ('2025-12-19', 'Citigroup')             | Neutral          | Neutral        | Maintain |
-| ('2025-12-19', 'Goldman Sachs')         | Buy              | Buy            | Maintain |
-| ('2025-12-19', 'Guggenheim')            | Buy              | Buy            | Maintain |
-| ('2025-12-19', 'Needham')               | Buy              | Buy            | Maintain |
-| ('2025-12-19', 'Piper Sandler')         | Overweight       | Overweight     | Maintain |
-| ('2025-12-19', 'Stifel')                | Hold             | Hold           | Maintain |
-| ('2025-12-19', 'Telsey Advisory Group') | Market Perform   | Market Perform | Maintain |
-| ('2025-12-19', 'Truist Securities')     | Buy              | Buy            | Maintain |
-| ('2025-12-19', 'UBS')                   | Neutral          | Neutral        | Maintain |
-| ('2025-12-19', 'Wells Fargo')           | Overweight       | Overweight     | Maintain |
+|            |                       | Previous Grade   | New Grade      | Action   |
+|:-----------|:----------------------|:-----------------|:---------------|:---------|
+| 2025-10-01 | Barclays              | Equal Weight     | Equal Weight   | Maintain |
+| 2025-10-01 | JP Morgan             | Overweight       | Overweight     | Maintain |
+| 2025-10-01 | Morgan Stanley        | Equal Weight     | Equal Weight   | Maintain |
+| 2025-10-01 | Needham               | Buy              | Buy            | Maintain |
+| 2025-10-01 | Piper Sandler         | Overweight       | Overweight     | Maintain |
+| 2025-10-01 | Stifel                | Hold             | Hold           | Maintain |
+| 2025-10-01 | Telsey Advisory Group | Market Perform   | Market Perform | Maintain |
+| 2025-10-01 | Truist Securities     | Buy              | Buy            | Maintain |
+| 2025-10-02 | Keybanc               | Sector Weight    | Overweight     | Upgrade  |
+| 2025-11-13 | Wells Fargo           | Equal Weight     | Overweight     | Upgrade  |
+| 2025-12-09 | Citigroup             | Neutral          | Neutral        | Maintain |
+| 2025-12-10 | Telsey Advisory Group | Market Perform   | Market Perform | Maintain |
+| 2025-12-12 | BTIG                  | Buy              | Buy            | Maintain |
+| 2025-12-19 | B of A Securities     | Buy              | Buy            | Maintain |
+| 2025-12-19 | Barclays              | Equal Weight     | Equal Weight   | Maintain |
+| 2025-12-19 | Bernstein             | Outperform       | Outperform     | Maintain |
+| 2025-12-19 | Citigroup             | Neutral          | Neutral        | Maintain |
+| 2025-12-19 | Goldman Sachs         | Buy              | Buy            | Maintain |
+| 2025-12-19 | Guggenheim            | Buy              | Buy            | Maintain |
+| 2025-12-19 | Needham               | Buy              | Buy            | Maintain |
+| 2025-12-19 | Piper Sandler         | Overweight       | Overweight     | Maintain |
+| 2025-12-19 | Stifel                | Hold             | Hold           | Maintain |
+| 2025-12-19 | Telsey Advisory Group | Market Perform   | Market Perform | Maintain |
+| 2025-12-19 | Truist Securities     | Buy              | Buy            | Maintain |
+| 2025-12-19 | UBS                   | Neutral          | Neutral        | Maintain |
+| 2025-12-19 | Wells Fargo           | Overweight       | Overweight     | Maintain |
 
 ---
 
@@ -2539,7 +2544,7 @@ Financial Modeling Prep publishes the current targets, and the measures read fro
 - Latest Target Date and Days Since Latest Target: the date of the most recent target and the calendar days since. The consensus is made of every analyst's current target, so when no target was published for a while it can be months old; the Last Month and Last Quarter Count and Average are the recent consensus.
 - Last Month, Last Quarter, Last Year and All Time Count and Average: the number of targets published in each window and their average.
 
-The targets are today's, whatever the Toolkit's dates. The targets as they were published over time come from get_price_target_history.
+The targets are today's, whatever the Toolkit's dates. The targets as they were published over time come from the price target history.
 
 **Also known as:** analyst price target, consensus price target, target upside, stale price targets.
 
@@ -2592,24 +2597,24 @@ Which returns:
 
 |                          | AAPL       | NVDA       | MSFT       |
 |:-------------------------|:-----------|:-----------|:-----------|
-| Target Consensus         | 344.46     | 339.17     | 611.74     |
-| Target Median            | 355.0      | 325.0      | 625.0      |
-| Target High              | 400.0      | 515.0      | 750.0      |
-| Target Low               | 245.0      | 210.0      | 440.0      |
-| Price                    | 342.37     | 186.64     | 530.61     |
-| Upside                   | 0.0061     | 0.8172     | 0.1529     |
-| Dispersion               | 0.45       | 0.8993     | 0.5068     |
-| Revision Momentum        | 0.0557     | 0.0891     | 0.0824     |
-| Latest Target Date       | 2026-11-04 | 2026-10-05 | 2026-10-29 |
-| Days Since Latest Target | 3.0        | 33.0       | 9.0        |
-| Last Month Count         | 12.0       | 0.0        | 20.0       |
-| Last Month Average       | 349.42     | nan        | 643.95     |
-| Last Quarter Count       | 18.0       | 25.0       | 30.0       |
-| Last Quarter Average     | 348.65     | 332.32     | 629.23     |
-| Last Year Count          | 61.0       | 83.0       | 92.0       |
-| Last Year Average        | 330.27     | 305.12     | 581.32     |
-| All Time Count           | 275.0      | 343.0      | 299.0      |
-| All Time Average         | 239.2      | 152.9      | 466.96     |
+| Target Consensus         | 341.03     | 252.63     | 617.97     |
+| Target Median            | 352.5      | 230.0      | 630.0      |
+| Target High              | 400.0      | 465.0      | 750.0      |
+| Target Low               | 245.0      | 78.0       | 440.0      |
+| Price                    | 354.05     | 129.86     | 476.88     |
+| Upside                   | -0.0368    | 0.9454     | 0.2959     |
+| Dispersion               | 0.4545     | 1.5319     | 0.5016     |
+| Revision Momentum        | 0.0702     | -0.1827    | 0.0795     |
+| Latest Target Date       | 2026-11-04 | 2026-12-07 | 2026-12-08 |
+| Days Since Latest Target | 35.0       | 2.0        | 1.0        |
+| Last Month Count         | 0.0        | 28.0       | 4.0        |
+| Last Month Average       |            | 233.71     | 647.5      |
+| Last Quarter Count       | 17.0       | 32.0       | 39.0       |
+| Last Quarter Average     | 354.29     | 238.41     | 632.64     |
+| Last Year Count          | 59.0       | 97.0       | 101.0      |
+| Last Year Average        | 331.04     | 291.7      | 586.06     |
+| All Time Count           | 277.0      | 371.0      | 310.0      |
+| All Time Average         | 240.05     | 159.08     | 472.93     |
 
 ---
 
@@ -2679,21 +2684,21 @@ toolkit.get_price_target_history(
 
 Which returns:
 
-|                                        |   Price Target |   Implied Upside |   Previous Target |   Target Change |
-|:---------------------------------------|---------------:|-----------------:|------------------:|----------------:|
-| ('2025-11-03', 'Loop Capital Markets') |            350 |           0.7285 |               250 |          0.4    |
-| ('2025-11-14', 'Wells Fargo')          |            265 |           0.4208 |               nan |        nan      |
-| ('2025-11-20', 'Barclays')             |            275 |           0.4163 |               240 |          0.1458 |
-| ('2025-11-20', 'Bernstein')            |            275 |           0.4744 |               nan |        nan      |
-| ('2025-11-20', 'Deutsche Bank')        |            215 |           0.1527 |               140 |          0.5357 |
-| ('2025-11-20', 'Evercore ISI')         |            352 |           0.9067 |               261 |          0.3487 |
-| ('2025-11-20', 'Jefferies')            |            250 |           0.2814 |               220 |          0.1364 |
-| ('2025-11-20', 'KeyBanc')              |            275 |           0.4477 |               190 |          0.4474 |
-| ('2025-11-20', 'Mizuho Securities')    |            245 |           0.3271 |               235 |          0.0426 |
-| ('2025-11-20', 'Morgan Stanley')       |            235 |           0.2599 |               210 |          0.119  |
-| ('2025-11-20', 'Raymond James')        |            272 |           0.5058 |               150 |          0.8133 |
-| ('2025-11-20', 'Robert W. Baird')      |            275 |           0.4744 |               225 |          0.2222 |
-| ('2025-11-20', 'Susquehanna')          |            250 |           0.3403 |               nan |        nan      |
+| Date       | Analyst Company      |   Price Target |   Implied Upside |   Previous Target |   Target Change |
+|:-----------|:---------------------|---------------:|-----------------:|------------------:|----------------:|
+| 2025-11-03 | Loop Capital Markets |            350 |           0.7285 |               250 |          0.4    |
+| 2025-11-14 | Wells Fargo          |            265 |           0.4208 |                   |                 |
+| 2025-11-20 | Barclays             |            275 |           0.4163 |               240 |          0.1458 |
+| 2025-11-20 | Bernstein            |            275 |           0.4744 |                   |                 |
+| 2025-11-20 | Deutsche Bank        |            215 |           0.1527 |               140 |          0.5357 |
+| 2025-11-20 | Evercore ISI         |            352 |           0.9067 |               261 |          0.3487 |
+| 2025-11-20 | Jefferies            |            250 |           0.2814 |               220 |          0.1364 |
+| 2025-11-20 | KeyBanc              |            275 |           0.4477 |               190 |          0.4474 |
+| 2025-11-20 | Mizuho Securities    |            245 |           0.3271 |               235 |          0.0426 |
+| 2025-11-20 | Morgan Stanley       |            235 |           0.2599 |               210 |          0.119  |
+| 2025-11-20 | Raymond James        |            272 |           0.5058 |               150 |          0.8133 |
+| 2025-11-20 | Robert W. Baird      |            275 |           0.4744 |               225 |          0.2222 |
+| 2025-11-20 | Susquehanna          |            250 |           0.3403 |                   |                 |
 
 ---
 
@@ -2704,7 +2709,7 @@ Analyst recommendations rate the companies analysts follow as a strong buy, buy,
 
 The counts cover the Toolkit's start and end date.
 
-**Also known as:** analyst consensus, buy/hold/sell ratings, recommendation trends.
+**Also known as:** buy/hold/sell ratings, recommendation trends.
 
 **References:**
 
@@ -2732,7 +2737,7 @@ Share (a decimal) and the Mean Recommendation.
 
 The mean recommendation is (1 × Strong Buy + 2 × Buy + 3 × Hold + 4 × Sell +
 5 × Strong Sell) / Analysts. The individual grade changes behind the counts come
-from get_stock_grades.
+from the stock grades.
 
 **As an example:**
 
@@ -2751,20 +2756,20 @@ toolkit.get_analyst_recommendations()
 
 Which returns:
 
-|                        |   Strong Buy |   Buy |   Hold |   Sell |   Strong Sell |   Analysts |   Buy Share |   Mean Recommendation |
-|:-----------------------|-------------:|------:|-------:|-------:|--------------:|-----------:|------------:|----------------------:|
-| ('AAPL', '2025-07-01') |            6 |    23 |     18 |      2 |             1 |         50 |      0.58   |                2.38   |
-| ('AAPL', '2025-08-01') |            5 |    23 |     15 |      1 |             1 |         45 |      0.6222 |                2.3333 |
-| ('AAPL', '2025-09-01') |            5 |    23 |     15 |      1 |             3 |         47 |      0.5957 |                2.4468 |
-| ('AAPL', '2025-10-01') |            6 |    24 |     15 |      2 |             3 |         50 |      0.6    |                2.44   |
-| ('AAPL', '2025-11-01') |            5 |    24 |     15 |      1 |             3 |         48 |      0.6042 |                2.4375 |
-| ('AAPL', '2025-12-01') |            5 |    24 |     15 |      1 |             3 |         48 |      0.6042 |                2.4375 |
-| ('NVDA', '2025-07-01') |           12 |    49 |      7 |      1 |             0 |         69 |      0.8841 |                1.9565 |
-| ('NVDA', '2025-08-01') |           11 |    49 |      6 |      1 |             1 |         68 |      0.8824 |                2      |
-| ('NVDA', '2025-09-01') |           11 |    48 |      6 |      1 |             0 |         66 |      0.8939 |                1.9545 |
-| ('NVDA', '2025-10-01') |           11 |    49 |      5 |      1 |             0 |         66 |      0.9091 |                1.9394 |
-| ('NVDA', '2025-11-01') |           11 |    50 |      4 |      1 |             0 |         66 |      0.9242 |                1.9242 |
-| ('NVDA', '2025-12-01') |           11 |    49 |      3 |      1 |             0 |         64 |      0.9375 |                1.9062 |
+|      | Date       |   Strong Buy |   Buy |   Hold |   Sell |   Strong Sell |   Analysts |   Buy Share |   Mean Recommendation |
+|:-----|:-----------|-------------:|------:|-------:|-------:|--------------:|-----------:|------------:|----------------------:|
+| AAPL | 2025-07-01 |            6 |    23 |     18 |      2 |             1 |         50 |      0.58   |                2.38   |
+| AAPL | 2025-08-01 |            5 |    23 |     15 |      1 |             1 |         45 |      0.6222 |                2.3333 |
+| AAPL | 2025-09-01 |            5 |    23 |     15 |      1 |             3 |         47 |      0.5957 |                2.4468 |
+| AAPL | 2025-10-01 |            6 |    24 |     15 |      2 |             3 |         50 |      0.6    |                2.44   |
+| AAPL | 2025-11-01 |            5 |    24 |     15 |      1 |             3 |         48 |      0.6042 |                2.4375 |
+| AAPL | 2025-12-01 |            5 |    24 |     15 |      1 |             3 |         48 |      0.6042 |                2.4375 |
+| NVDA | 2025-07-01 |           12 |    49 |      7 |      1 |             0 |         69 |      0.8841 |                1.9565 |
+| NVDA | 2025-08-01 |           11 |    49 |      6 |      1 |             1 |         68 |      0.8824 |                2      |
+| NVDA | 2025-09-01 |           11 |    48 |      6 |      1 |             0 |         66 |      0.8939 |                1.9545 |
+| NVDA | 2025-10-01 |           11 |    49 |      5 |      1 |             0 |         66 |      0.9091 |                1.9394 |
+| NVDA | 2025-11-01 |           11 |    50 |      4 |      1 |             0 |         66 |      0.9242 |                1.9242 |
+| NVDA | 2025-12-01 |           11 |    49 |      3 |      1 |             0 |         64 |      0.9375 |                1.9062 |
 
 ---
 
@@ -2773,7 +2778,7 @@ Get how many analysts recommend each company as a strong buy, buy, hold, sell or
 
 The analyst consensus sums up the recommendations of the analysts who follow a company, each a strong buy, buy, hold, sell or strong sell. Next to today's counts come the number of analysts, the share of them recommending a (strong) buy, the mean recommendation on the conventional scale from 1 (strong buy) to 5 (strong sell), as used by I/B/E/S and Zacks, and the consensus Financial Modeling Prep draws from the counts (such as "Buy"). Analysts' recommendations, and the changes in them, predict returns (Womack, 1996; Barber, Lehavy, McNichols and Trueman, 2001).
 
-The consensus is today's, whatever the Toolkit's dates; get_analyst_recommendations gives the counts per month.
+The consensus is today's, whatever the Toolkit's dates; the analyst recommendations give the counts per month.
 
 The formula is as follows:
 
@@ -2789,7 +2794,7 @@ $$
 \text{Mean Recommendation} = \frac{1 \cdot \text{Strong Buy} + 2 \cdot \text{Buy} + 3 \cdot \text{Hold} + 4 \cdot \text{Sell} + 5 \cdot \text{Strong Sell}}{\text{Analysts}}
 $$
 
-**Also known as:** analyst ratings, consensus rating, buy/hold/sell counts, street consensus.
+**Also known as:** consensus rating, street consensus.
 
 **References:**
 
@@ -2815,8 +2820,8 @@ Share (a decimal), the Mean Recommendation and the Consensus (rows) per ticker (
 **Notes:**
 
 The counts are those of the analysts covered by Financial Modeling Prep, so they can differ from other
-data providers' counts. A company without analyst coverage returns no data, which is logged; it is
-not removed from the Toolkit instance.
+data providers' counts. A company without analyst coverage returns no data
+and stays among the Toolkit's tickers.
 
 **As an example:**
 
@@ -2922,7 +2927,7 @@ Historical statistics describe where and how a ticker trades: the currency it is
 
 **References:**
 
-- source | Yahoo Finance, [history metadata](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_history_metadata.html){:target="_blank"} (Ticker.get_history_metadata)
+- source | Yahoo Finance, [history metadata](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_history_metadata.html){:target="_blank"} (`Ticker.get_history_metadata`)
 - source | FinancialModelingPrep, [Company Profile Data](https://site.financialmodelingprep.com/developer/docs/stable/profile-symbol){:target="_blank"} (profile)
 
 **Args:**
@@ -2978,7 +2983,7 @@ US Treasury yields are the interest rates the United States government pays on i
 
 A week, month, quarter or year holds the first (Open), highest, lowest and last (Close) yield of the period. The risk free rate the Performance, Risk and Models modules use for such a period is instead the average of the daily yields within it, which approximates what a holder earned over the period rather than where the yield happened to close at its end.
 
-**Also known as:** US Treasury yields, yield curve, treasury rates.
+**Also known as:** US Treasury yields, Treasury rates.
 
 **References:**
 
@@ -3155,7 +3160,7 @@ With currency conversion, the statement is converted to the currency of the hist
 
 - paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
 - source | FinancialModelingPrep, [Balance Sheet Statement](https://site.financialmodelingprep.com/developer/docs/stable/balance-sheet-statement){:target="_blank"} (balance-sheet-statement)
-- source | Yahoo Finance, [balance sheet](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_balance_sheet.html){:target="_blank"} (Ticker.get_balance_sheet)
+- source | Yahoo Finance, [balance sheet](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_balance_sheet.html){:target="_blank"} (`Ticker.get_balance_sheet`)
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
@@ -3225,13 +3230,15 @@ As the income statement covers a period, trailing results are available for it: 
 
 With currency conversion, the statement is converted to the currency of the historical data at the average exchange rate of each period, as IAS 21.39-40 does for income and expenses. EPS and EPS Diluted are converted as well; share counts and ratios are not.
 
-**Also known as:** profit and loss, revenue, net income, earnings, P&L statement.
+From Yahoo Finance, the Operating Income is the operating income as the company reports it (Yahoo Finance's Total Operating Income as Reported, which matches FinancialModelingPrep's) wherever Yahoo Finance has it, and Yahoo Finance's own operating income, which leaves out items it considers unusual such as restructuring, for the periods without it.
+
+**Also known as:** profit and loss statement, P&L statement, statement of operations.
 
 **References:**
 
 - paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
 - source | FinancialModelingPrep, [Income Statement](https://site.financialmodelingprep.com/developer/docs/stable/income-statement){:target="_blank"} (income-statement)
-- source | Yahoo Finance, [income statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html){:target="_blank"} (Ticker.get_income_stmt)
+- source | Yahoo Finance, [income statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html){:target="_blank"} (`Ticker.get_income_stmt`)
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
@@ -3318,7 +3325,7 @@ With currency conversion, the cash flows are converted to the currency of the hi
 - paper | International Accounting Standards Board. IAS 7 "Statement of Cash Flows", paragraphs 25-28. IFRS Foundation.
 - paper | International Accounting Standards Board (2003). IAS 21 "The Effects of Changes in Foreign Exchange Rates", paragraphs 39-40. IFRS Foundation.
 - source | FinancialModelingPrep, [Cash Flow Statement](https://site.financialmodelingprep.com/developer/docs/stable/cashflow-statement){:target="_blank"} (cash-flow-statement)
-- source | Yahoo Finance, [cash flow statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_cashflow.html){:target="_blank"} (Ticker.get_cashflow)
+- source | Yahoo Finance, [cash flow statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_cashflow.html){:target="_blank"} (`Ticker.get_cashflow`)
 - source | FinancialModelingPrep, [Stock Price and Volume Data](https://site.financialmodelingprep.com/developer/docs/stable/historical-price-eod-full){:target="_blank"} (historical-price-eod/full)
 - source | Yahoo Finance, [historical prices](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.history.html){:target="_blank"} (Ticker.history)
 
@@ -3405,9 +3412,9 @@ The filing details of a financial statement say what was filed and when, as ever
 - source | FinancialModelingPrep, [Balance Sheet Statement](https://site.financialmodelingprep.com/developer/docs/stable/balance-sheet-statement){:target="_blank"} (balance-sheet-statement)
 - source | FinancialModelingPrep, [Income Statement](https://site.financialmodelingprep.com/developer/docs/stable/income-statement){:target="_blank"} (income-statement)
 - source | FinancialModelingPrep, [Cash Flow Statement](https://site.financialmodelingprep.com/developer/docs/stable/cashflow-statement){:target="_blank"} (cash-flow-statement)
-- source | Yahoo Finance, [balance sheet](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_balance_sheet.html){:target="_blank"} (Ticker.get_balance_sheet)
-- source | Yahoo Finance, [income statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html){:target="_blank"} (Ticker.get_income_stmt)
-- source | Yahoo Finance, [cash flow statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_cashflow.html){:target="_blank"} (Ticker.get_cashflow)
+- source | Yahoo Finance, [balance sheet](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_balance_sheet.html){:target="_blank"} (`Ticker.get_balance_sheet`)
+- source | Yahoo Finance, [income statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_income_stmt.html){:target="_blank"} (`Ticker.get_income_stmt`)
+- source | Yahoo Finance, [cash flow statement](https://ranaroussi.github.io/yfinance/reference/api/yfinance.Ticker.get_cashflow.html){:target="_blank"} (`Ticker.get_cashflow`)
 
 **Args:**
 
@@ -3493,7 +3500,7 @@ the chosen folder.
 ## get_cache_contents
 Show what the cache currently holds, grouped by source and dataset.
 
-The cache stores data per source, per dataset and per entity (a ticker, a country, a series identifier), which makes it possible to remove part of it rather than all of it. Its contents are the counterpart to clear_cache: they show what is there, so that removing something is an informed decision.
+The cache stores data per source, per dataset and per entity (a ticker, a country, a series identifier), which makes it possible to remove part of it rather than all of it. Its contents are the counterpart to `clear_cache`: they show what is there, so that removing something is an informed decision.
 
 The cache is inspected even when this Toolkit was created without cached data, so a cache filled by an earlier session can always be reviewed.
 

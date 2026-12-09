@@ -1,0 +1,1 @@
+{"charts":{"get_upside_potential_ratio--farinelli-tibiletti":{"title":"Farinelli-Tibiletti Ratio","type":"bar","x":["2021","2022","2023","2024","2025"],"series":[{"name":"NKE","data":[0.9617,0.6781,0.538,0.3221,0.6578]},{"name":"LULU","data":[0.8348,0.6859,0.9301,0.5624,0.4118]},{"name":"ADDYY","data":[0.7458,0.948,0.8113,0.7081,0.5619]}],"format":"ratio"}}}

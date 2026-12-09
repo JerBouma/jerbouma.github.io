@@ -13,7 +13,7 @@ import unicodedata
 import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from formula_latex import to_latex  # noqa: E402  (the strict formula grammar)
+from formula_latex import expression_to_latex, to_latex  # noqa: E402  (the strict formula grammar)
 
 # ── Compiled regexes (module-level, compiled once) ────────────────────────────
 _RE_URL = re.compile(r"https?://\S+")
@@ -1363,10 +1363,20 @@ def _inline_spans(text: str) -> list[tuple[int, int, str]]:
     return spans
 
 
+def _marked_math(match: re.Match) -> str:
+    """One $$...$$ span of prose: the grammar rendered as LaTeX, or the text as it is."""
+    body = match.group(1).replace("&#124;", "|")
+    latex = expression_to_latex(body)
+    _INLINE_LOG.append({**_INLINE_CONTEXT, "text": body, "latex": latex})
+    if latex is None:
+        return "$$" + match.group(1) + "$$"
+    return "$$" + latex.replace("|", r"\vert ") + "$$"
+
+
 def _inline_math(text: str) -> str:
-    """Wrap the formula spans of prose lines in $$...$$ (inline math). Lines in
-    display-math blocks and code blocks, table rows, headings and the "Also known
-    as" names are left alone; links, code and argument labels are skipped."""
+    """Render the maths the docstrings mark in prose ($$...$$, in the formula grammar) as
+    LaTeX. Unmarked text stays text. Lines in display-math blocks and code blocks, table
+    rows, headings and the "Also known as" names are left alone, and so is code."""
     out, in_math, in_code = [], False, False
     lines = text.split("\n")
     for index, line in enumerate(lines):
@@ -1379,23 +1389,12 @@ def _inline_math(text: str) -> str:
             out.append(line)
             continue
         pieces, last = [], 0
-        for protected in list(_RE_INLINE_PROTECTED.finditer(line)) + [None]:
-            stop = protected.start() if protected else len(line)
-            # a pipe is &#124; in the Markdown (_escape_pipes) and \vert in the math
-            free = line[last:stop].replace("&#124;", "|")
-            cursor = 0
-            for start, end, latex in _inline_spans(free):
-                # glued to code or a link ("int(`train_fraction`·n)"): part of that, not a formula
-                if (start == 0 and last > 0 and not line[last - 1].isspace()) \
-                        or (end == len(free) and protected):
-                    continue
-                pieces.append(free[cursor:start].replace("|", "&#124;") + "$$" + latex + "$$")
-                _INLINE_LOG.append({**_INLINE_CONTEXT, "text": free[start:end], "latex": latex})
-                cursor = end
-            pieces.append(free[cursor:].replace("|", "&#124;"))
-            if protected:
-                pieces.append(protected.group(0))
-                last = protected.end()
+        for code in list(re.finditer(r"`[^`\n]*`", line)) + [None]:
+            stop = code.start() if code else len(line)
+            pieces.append(re.sub(r"\$\$(.+?)\$\$", _marked_math, line[last:stop]))
+            if code:
+                pieces.append(code.group(0))
+                last = code.end()
         line = "".join(pieces)
         # a paragraph that is nothing but formulas ("λ = s / (1 - R), P(t_n) = ...")
         # is a display formula
@@ -1864,6 +1863,8 @@ def create_markdown_file(file_url: str, header: str, location: str) -> None:
 
         markdown_content += "\n---\n\n"
 
+    # the site never uses the acronym of the industry classification standard; the full name stays
+    markdown_content = re.sub(r" \(G[I]CS\)", "", markdown_content)
     with open(location, "w", encoding="utf-8") as f:
         f.write(markdown_content)
 

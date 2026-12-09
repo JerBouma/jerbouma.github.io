@@ -24,7 +24,7 @@ CASES = [
     ('Smart Sharpe Ratio = SR / sqrt(1 + 2 * sum(k=1..n-1, (n - k) / n * abs(rho)^k))',
      '\\text{Smart Sharpe Ratio} = \\frac{\\text{SR}}{\\sqrt{1 + 2 \\cdot \\sum_{k=1}^{n - 1} \\frac{n - k}{n} \\cdot \\left\\lvert \\rho\\right\\rvert^{k}}}'),
     ('PSR(SR_star) = Phi((hat(SR) - SR_star) * sqrt(n - 1) / sqrt(1 - gamma_3 * hat(SR) + (gamma_4 - 1) / 4 * hat(SR)^2))',
-     '\\text{PSR}(\\text{SR}_{\\text{star}}) = \\Phi\\left(\\frac{\\left(\\widehat{\\text{SR}} - \\text{SR}_{\\text{star}}\\right) \\cdot \\sqrt{n - 1}}{\\sqrt{1 - \\gamma_{3} \\cdot \\widehat{\\text{SR}} + \\frac{\\gamma_{4} - 1}{4} \\cdot \\widehat{\\text{SR}}^{2}}}\\right)'),
+     '\\text{PSR}(\\text{SR}^{*}) = \\Phi\\left(\\frac{\\left(\\widehat{\\text{SR}} - \\text{SR}^{*}\\right) \\cdot \\sqrt{n - 1}}{\\sqrt{1 - \\gamma_{3} \\cdot \\widehat{\\text{SR}} + \\frac{\\gamma_{4} - 1}{4} \\cdot \\widehat{\\text{SR}}^{2}}}\\right)'),
     ('Omega Ratio = sum(i=1..N, max(Return_i - MAR, 0)) / sum(i=1..N, max(MAR - Return_i, 0))',
      '\\text{Omega Ratio} = \\frac{\\sum_{i=1}^{N} \\max\\left(\\text{Return}_{i} - \\text{MAR}, 0\\right)}{\\sum_{i=1}^{N} \\max\\left(\\text{MAR} - \\text{Return}_{i}, 0\\right)}'),
     ('EMA = alpha * Close + (1 - alpha) * EMA(t-1)',

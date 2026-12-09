@@ -1,0 +1,1 @@
+{"charts":{"get_convexity":{"title":"Convexity","type":"bar","x":["2028-10-31","2029-10-31","2031-10-31","2033-10-31","2036-08-15","2046-11-15","2056-08-15"],"series":[{"name":"Convexity","data":[4.5145,9.2977,22.7527,40.7069,71.6857,241.459,333.204]}],"format":"number","subtitle":"Per Treasury security, by maturity","cards":false}}}

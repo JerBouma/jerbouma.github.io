@@ -624,3 +624,17 @@ get_nelson_siegel_svensson--nelson-siegel--variant:
     start_date: '2026-10-19'
     end_date: '2026-10-23'
     method: nelson_siegel
+get_convexity:
+  question: What was the convexity of the benchmark 2- to 30-year US Treasuries on 5 November 2026?
+  tool: fixed_income
+  arguments:
+    date: "2026-11-05"
+    show_columns: "Security Type,Coupon,Maturity,Price,Convexity"
+get_bond_analytics:
+  question: What are the price, durations, DV01 and convexity of four 10-year bonds paying 0%, 4%, 4% and 6% coupons at yields of 4.5%, 4%, 4.5% and 4.5%, and how much would each lose if yields rose by 1 percentage point?
+  tool: fixed_income
+  arguments:
+    coupon_rate: [0, 0.04, 0.04, 0.06]
+    years_to_maturity: 10
+    yield_to_maturity: [0.045, 0.04, 0.045, 0.045]
+    yield_change: 0.01
