@@ -564,7 +564,9 @@ module DocsMetricPages
     own = examples.dig("functions", fn_name)
     return python_literal(own[name]) if own&.key?(name)
     return python_literal(examples["names"][name]) if examples["names"]&.key?(name)
-    description[/Defaults to ([^.]+(?:\.\d+)?)\.?\s*\z/, 1].to_s.strip.delete("`")
+    # only the value itself: "Defaults to None, the BIC ..." gives None
+    default = description[/Defaults to ([^.]+(?:\.\d+)?)\.?\s*\z/, 1].to_s.strip.delete("`")
+    default.include?("$$") || default.match?(/\A(?:None,|[\w."'-]+, [a-z])/) ? default[/\A[^,]+/].to_s.strip : default
   end
 
   def inline_markdown(text)
@@ -594,7 +596,9 @@ module DocsMetricPages
     path = File.join(site.source, "_financetoolkit_docs_outputs", key, "#{fn_name}.json")
     return nil unless File.exist?(path)
     data = JSON.parse(File.read(path))
-    rows = data["rows"]
+    # at most 250 rows on the page: a wide result of 2,000 rows made a 6 MB page
+    rows = data["rows"].first(250)
+    data["total"] ||= data["rows"].size
     # each column with one number of decimals (at most four), as a table of results reads
     decimals = (1...(data["columns"].size + 1)).map do |i|
       rows.map { |r| r[i].is_a?(Float) ? (r[i].to_s[/\.(\d+)\z/, 1] || "").sub(/\A0\z/, "").size : 0 }.max.to_i.clamp(0, 4)

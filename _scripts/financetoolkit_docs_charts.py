@@ -136,6 +136,8 @@ def label(value) -> str:
         return value.end_time.strftime("%Y-%m-%d") if value.freqstr.startswith("W") else str(value)
     if isinstance(value, pd.Timestamp):
         return value.strftime("%Y-%m-%d %H:%M") if value.hour or value.minute else value.strftime("%Y-%m-%d")
+    if isinstance(value, tuple):  # a MultiIndex row: "2025-10-01 · Barclays"
+        return " · ".join(label(v) for v in value)
     return str(value)
 
 

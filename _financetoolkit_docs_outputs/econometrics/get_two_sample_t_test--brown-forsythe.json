@@ -1,1 +1,1 @@
-{"index":"","columns":["Brown-Forsythe Statistic","P-Value","Standard Deviation A","Standard Deviation B"],"rows":[["('MSFT', 'ORCL')",26.8581,0.0,0.0162,0.0244],["('MSFT', 'SAP')",1.4266,0.2324,0.0162,0.0166],["('ORCL', 'SAP')",18.7258,0.0,0.0244,0.0166]],"total":3}
+{"index":"","columns":["Brown-Forsythe Statistic","P-Value","Standard Deviation A","Standard Deviation B"],"rows":[["MSFT \u00b7 ORCL",26.8581,0.0,0.0162,0.0244],["MSFT \u00b7 SAP",1.4266,0.2324,0.0162,0.0166],["ORCL \u00b7 SAP",18.7258,0.0,0.0244,0.0166]],"total":3}

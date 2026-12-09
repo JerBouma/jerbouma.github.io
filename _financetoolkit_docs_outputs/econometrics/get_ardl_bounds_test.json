@@ -1,1 +1,1 @@
-{"index":"","columns":["F Statistic","F Upper Bound 5%","Bounds Decision (5%)","Long-Run Coefficient"],"rows":[["('KO', 'PEP')",0.1158,5.73,"Not Cointegrated",0.0175],["('PEP', 'KO')",1.5994,5.73,"Not Cointegrated",-0.5881]],"total":2}
+{"index":"","columns":["F Statistic","F Upper Bound 5%","Bounds Decision (5%)","Long-Run Coefficient"],"rows":[["KO \u00b7 PEP",0.1158,5.73,"Not Cointegrated",0.0175],["PEP \u00b7 KO",1.5994,5.73,"Not Cointegrated",-0.5881]],"total":2}

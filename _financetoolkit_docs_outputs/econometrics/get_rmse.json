@@ -1,1 +1,1 @@
-{"index":"","columns":["RMSE"],"rows":[["('IVV', 'VOO')",0.0004],["('IVV', 'Benchmark')",0.0009],["('VOO', 'Benchmark')",0.001]],"total":3}
+{"index":"","columns":["RMSE"],"rows":[["IVV \u00b7 VOO",0.0004],["IVV \u00b7 Benchmark",0.0009],["VOO \u00b7 Benchmark",0.001]],"total":3}

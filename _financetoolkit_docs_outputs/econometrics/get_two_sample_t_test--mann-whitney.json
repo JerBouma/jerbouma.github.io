@@ -1,1 +1,1 @@
-{"index":"","columns":["Mann-Whitney U Statistic","P-Value","Median A","Median B"],"rows":[["('MSFT', 'ORCL')",780085.0,0.7335,0.0008,0.0013],["('MSFT', 'SAP')",793689.0,0.682,0.0008,0.0006],["('ORCL', 'SAP')",798896.0,0.4858,0.0013,0.0006]],"total":3}
+{"index":"","columns":["Mann-Whitney U Statistic","P-Value","Median A","Median B"],"rows":[["MSFT \u00b7 ORCL",780085.0,0.7335,0.0008,0.0013],["MSFT \u00b7 SAP",793689.0,0.682,0.0008,0.0006],["ORCL \u00b7 SAP",798896.0,0.4858,0.0013,0.0006]],"total":3}
