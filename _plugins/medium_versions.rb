@@ -29,6 +29,22 @@ module MediumVersions
 
   IMAGES = "/assets/images/medium".freeze
 
+  # Medium's preview subtitle takes at most 140 characters: the longest of a
+  # medium_subtitle, the standfirst and the excerpt that fits, else the longest
+  # first sentence of one of them that fits, else the shortest cut at a word.
+  SUBTITLE_MAX = 140
+
+  def subtitle(data)
+    texts = [data["medium_subtitle"], data["standfirst"], data["excerpt"]].compact.map { |t| t.to_s.strip }.reject(&:empty?)
+    return "" if texts.empty?
+    fits = texts.select { |t| t.length <= SUBTITLE_MAX }
+    return fits.max_by(&:length) if fits.any?
+    firsts = texts.map { |t| t[/\A.+?[.!?](?=\s+[A-Z"(]|\z)/m] || t }.select { |t| t.length <= SUBTITLE_MAX }
+    return firsts.max_by(&:length) if firsts.any?
+    cut = texts.min_by(&:length)[0, SUBTITLE_MAX - 1]
+    cut.sub(/\s+\S*\z/, "").sub(/[,;:]\z/, "") + "…"
+  end
+
   def absolute(text, url)
     text.gsub(/\]\(\//, "](#{url}/").gsub(/(src|href)="\//, "\\1=\"#{url}/")
   end
@@ -297,7 +313,7 @@ module MediumVersions
           "title" => page.data["title"],
           "date" => page.data["date"],
           "url" => "#{url}#{page.url.sub(/\.html\z/, '')}",
-          "subtitle" => [page.data["standfirst"], page.data["excerpt"]].compact.min_by(&:length),
+          "subtitle" => MediumVersions.subtitle(page.data),
           "tags" => (tags + ["Economics", "Finance", "Data Analysis"]).uniq.first(5),
           "html" => MediumVersions.medium_html(body),
           "notes" => notes,
