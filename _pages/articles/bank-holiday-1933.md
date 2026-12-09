@@ -1,7 +1,7 @@
 ---
 title: "The 1933 Bank Holiday: How Closing Every Bank Ended the Runs"
 seo_title: "1933 Bank Holiday Explained: Shares Rose 80% in Four Months"
-date: 2027-02-28 09:00:00 +0100
+date: 2027-03-02 15:00:00 +0100
 last_modified_at: 2027-02-28
 permalink: /articles/bank-holiday-1933
 excerpt: "On 6 March 1933 every bank in the United States was closed. Four months later share prices were 80% higher, and consumer prices, which had fallen 27% since 1929, had stopped falling."
