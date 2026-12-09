@@ -1,7 +1,7 @@
 ---
 title: "1816, the Year Without a Summer: The Economic Effects"
 seo_title: "Year Without a Summer 1816: Economic Effects"
-date: 2027-05-16 09:00:00 +0200
+date: 2027-05-18 15:00:00 +0200
 last_modified_at: 2027-05-16
 permalink: /articles/year-without-a-summer-1816
 excerpt: "Consumer prices in England rose 9.5% in 1816, the year a volcanic eruption in Indonesia cooled the European summer. Real GDP fell 5.3%, and in the German states prices rose 172% in two years."
