@@ -1,7 +1,7 @@
 ---
 title: "Korea's 1997 IMF Crisis: The Won Lost Half Its Value"
 seo_title: "Korea IMF Crisis 1997: Why the Won Fell by Half"
-date: 2027-11-28 09:00:00 +0100
+date: 2027-11-30 15:00:00 +0100
 last_modified_at: 2027-11-28
 permalink: /articles/korea-imf-crisis-1997
 excerpt: "Between 31 October and 23 December 1997 the South Korean won lost 50.5% of its value against the dollar. The reserves covered 2.3 months of imports while about $100 billion of foreign debt fell due within a year."
