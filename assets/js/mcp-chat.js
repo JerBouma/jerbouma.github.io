@@ -651,6 +651,7 @@
   // first what is measured (the filters, each metric's definition and formula), then the
   // charts, then the conclusion
   function playFeatured(body, c, docs) {
+    var measures = (docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; });
     return runTools(body, c.tools).then(function () {
       if (!c.intro) return;
       var p = el('p', 'mcpc-answer');
@@ -658,6 +659,10 @@
       return type(p, c.intro);
     }).then(function () {
       if (c.filters && c.filters.length) return appear(body, filters(c.filters));
+    }).then(function () {
+      if (measures.length !== 1) return;
+      var f = formulas(measures, true);
+      if (f) return appear(body, f).then(function () { typeset(f); });
     }).then(function () {
       var tpl = document.getElementById('mcpc-a-' + c.id);
       if (tpl && tpl.content) {
@@ -682,8 +687,7 @@
         });
         body.appendChild(nums);
       }
-      var f = formulas((docs || []).filter(Boolean).map(function (d) { return { title: d.title, link: d.u, def: definition(d), tex: d.formulas.slice(0, 3) }; }));
-      if (f) body.appendChild(f);
+      if (measures.length > 1) { var f = formulas(measures); if (f) body.appendChild(f); }
       body.appendChild(actions(plain(c.question), null, 'Saved answer from ' + c.asof, c.server));
     });
   }
@@ -704,20 +708,24 @@
     var first = d.explain.filter(function (x) { return x.html && !x.list; })[0];
     if (!first) return '';
     // ("e.g." and "i.e." don't end a sentence)
-    var text = plain(asAnswer(el('div', null, first.html).firstChild.innerHTML)).replace(/\b(e\.g|i\.e|vs|etc)\./g, '$1․');
+    var text = plain(el('div', null, first.html).firstChild.innerHTML).replace(/\b(e\.g|i\.e|vs|etc)\./g, '$1․');
     var cut = text.match(/^[\s\S]+?[.!?](?=\s+[A-Z(]|$)/);
     return (cut ? cut[0] : text).replace(/․/g, '.');
   }
-  // the measures of an answer (definition and formula), folded away at its end;
-  // typeset when first opened
-  function formulas(list) {
+  // the measures of an answer (definition and formula): one in the text before the charts,
+  // several folded away at its end and typeset when first opened
+  function formulas(list, open) {
     list = list.filter(function (x) { return x.tex.length || x.def; });
     if (!list.length) return null;
-    var defs = list.some(function (x) { return x.def; });
-    var n = list.reduce(function (a, x) { return a + x.tex.length; }, 0);
-    var label = defs ? (list.length === 1 ? 'Definition and formula' : 'Definitions and formulas') : n === 1 ? 'Formula' : 'Formulas';
-    var box = el('details', 'mcpc-formulas', '<summary><i class="fas fa-square-root-variable" aria-hidden="true"></i> <span>' +
-      label + '</span><small>' + esc(list.map(function (x) { return x.title; }).join(', ')) + '</small></summary><div class="mcpc-formulas__body"></div>');
+    var box;
+    if (open) box = el('div', 'mcpc-formulas mcpc-formulas--open', '<div class="mcpc-formulas__body"></div>');
+    else {
+      var defs = list.some(function (x) { return x.def; });
+      var n = list.reduce(function (a, x) { return a + x.tex.length; }, 0);
+      var label = defs ? (list.length === 1 ? 'Definition and formula' : 'Definitions and formulas') : n === 1 ? 'Formula' : 'Formulas';
+      box = el('details', 'mcpc-formulas', '<summary><i class="fas fa-square-root-variable" aria-hidden="true"></i> <span>' +
+        label + '</span><small>' + esc(list.map(function (x) { return x.title; }).join(', ')) + '</small></summary><div class="mcpc-formulas__body"></div>');
+    }
     var inner = box.querySelector('.mcpc-formulas__body');
     list.forEach(function (x) {
       var f = el('div', 'mcpc-formula');
@@ -740,8 +748,20 @@
       inner.appendChild(f);
     });
     var done = false;
-    box.addEventListener('toggle', function () { if (box.open && !done) { done = true; typeset(inner); } });
+    if (!open) box.addEventListener('toggle', function () { if (box.open && !done) { done = true; typeset(inner); } });
     return box;
+  }
+  // one documented formula as it stands in the text: each variant, equation and note on its own line
+  function formulaBlock(t) {
+    var f = el('div', 'mcpc-formula mcpc-formula--inline');
+    splitTex(t).forEach(function (v) {
+      var box = el('div', 'mcpc-formula__var');
+      if (v.name) box.appendChild(el('p', 'mcpc-formula__varname')).textContent = v.name;
+      v.eqs.forEach(function (e) { box.appendChild(el('div', 'mcpc-formula__tex')).textContent = '\\[' + e + '\\]'; });
+      v.notes.forEach(function (n) { box.appendChild(el('p', 'mcpc-formula__note')).textContent = n; });
+      f.appendChild(box);
+    });
+    return f;
   }
   // A documented formula is often one long line: the variant's name, several equations joined
   // by ", and" and a closing "with ..." in words. On a phone that wraps into a block nobody can
@@ -820,22 +840,25 @@
       var page = new DOMParser().parseFromString(html, 'text/html');
       var content = page.querySelector('.page__content');
       if (!content) throw new Error('no content');
-      var explain = [], formulas = [];
+      var explain = [], formulas = [], flow = [];
       var nodes = Array.prototype.slice.call(content.childNodes);
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
         if (n.nodeType === 1 && (n.classList.contains('docs-example') || /^H[1-6]$/.test(n.tagName) || n.classList.contains('docs-next'))) break;
         if (n.nodeType === 3) {
           var t = n.textContent.trim();
-          if (/^\\\[/.test(t)) formulas.push(t);
+          if (/^\\\[/.test(t)) { formulas.push(t); flow.push({ tex: t }); }
           continue;
         }
         if (n.nodeType !== 1) continue;
         var txt = n.textContent.trim();
-        if (n.tagName === 'P' && /^\\\[/.test(txt)) { formulas.push(txt); continue; }
-        if (n.tagName === 'P' && /formula is as follows|formulas? (are|is):?$|^the formula/i.test(txt)) continue;
+        if (n.tagName === 'P' && /^\\\[/.test(txt)) { formulas.push(txt); flow.push({ tex: txt }); continue; }
         if (n.tagName === 'P' && /^Also known as:/.test(txt)) { explain.push({ aka: n.innerHTML }); continue; }
-        if (n.tagName === 'P' || n.tagName === 'UL' || n.tagName === 'OL') explain.push({ html: n.outerHTML, list: n.tagName !== 'P' });
+        if (n.tagName === 'P' && /formula is as follows|formulas? (are|is):?$|^the formula/i.test(txt)) { flow.push({ html: n.outerHTML }); continue; }
+        if (n.tagName === 'P' || n.tagName === 'UL' || n.tagName === 'OL') {
+          explain.push({ html: n.outerHTML, list: n.tagName !== 'P' });
+          flow.push({ html: n.outerHTML });
+        }
       }
       var ex = content.querySelector('.docs-example');
       var result = null, label = '';
@@ -859,7 +882,7 @@
         }
       }
       var h1 = page.querySelector('.page__title');
-      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, label: label, result: result };
+      return { u: d.u, title: h1 ? h1.textContent.trim() : '', explain: explain, formulas: formulas, flow: flow, label: label, result: result };
     });
   }
 
@@ -868,23 +891,22 @@
     var asof = 'Saved answer from the documentation';
     var args = d.a ? ', ' + esc(d.a) : '';
     return runTools(body, [{ tool: d.tool || 'search_metrics', detail: 'indicator=' + esc(d.i) + args }]).then(function () {
-      var paras = doc.explain.filter(function (x) { return x.html; });
-      var first = paras[0];
+      // the documentation's own text, in its order, each formula where the text introduces it
+      var flow = doc.flow || [];
+      var first = flow[0] && flow[0].html ? flow[0] : null;
       var chain = Promise.resolve();
       if (first) {
         var p = el('p', 'mcpc-answer');
         body.appendChild(p);
         var inner = el('div', null, first.html).firstChild;
-        chain = type(p, inner && !first.list ? asAnswer(inner.innerHTML) : first.html).then(function () { mathIn(p); });
+        chain = type(p, inner && inner.tagName === 'P' ? inner.innerHTML : first.html).then(function () { mathIn(p); });
       }
       return chain.then(function () {
-        // the rest of the explanation: the next paragraph and, if any, a list
-        var rest = paras.slice(1, 3);
         var steps = Promise.resolve();
-        rest.forEach(function (x) {
+        flow.slice(first ? 1 : 0).forEach(function (x) {
           steps = steps.then(function () {
-            var n = el('div', 'mcpc-prose', x.html);
-            return appear(body, n).then(function () { mathIn(n); });
+            var n = x.tex ? formulaBlock(x.tex) : el('div', 'mcpc-prose', x.html);
+            return appear(body, n).then(function () { if (x.tex) typeset(n); else mathIn(n); });
           });
         });
         return steps;
@@ -923,10 +945,13 @@
         var step = body.querySelector('.mcpc-tools li');
         if (got && got.text && step) step.querySelector('span').appendChild(el('small', 'mcpc-returned', '<i class="fas fa-arrow-turn-down" aria-hidden="true"></i> returned ' + esc(got.text)));
         if (got && got.to) asof = 'Saved answer, data to ' + got.to;
+        var said = spec && takeaway(spec, doc.title || d.i);
+        if (!said) return;
+        var p = el('p', 'mcpc-answer');
+        body.appendChild(p);
+        return type(p, esc(said));
       }, function () {});
     }).then(function () {
-      var f = formulas([{ title: doc.title || d.i, tex: doc.formulas.slice(0, 3) }]);
-      if (f) body.appendChild(f);
       var link = el('a', 'mcpc-action', '<i class="fas fa-book" aria-hidden="true"></i><span>Documentation</span>');
       link.href = d.u;
       body.appendChild(actions(d.q, link, asof, 'ft'));
@@ -963,6 +988,43 @@
     return series.every(function (s) { return s.name === 'Benchmark' || /^[A-Z0-9^][A-Z0-9.^=\-]{0,11}$/.test(s.name) || COUNTRIES.test(s.name); });
   }
 
+  // a sentence that answers the question from the example's chart: who came out highest and
+  // lowest in the last period, or how a single series moved over the whole period
+  function takeaway(spec, title) {
+    if (spec.type === 'tabs') spec = spec.tabs[0];
+    if (!spec || !spec.series || !spec.x || !spec.x.length) return '';
+    var x = spec.x, time = x.every(function (v) { return TIME.test(v); });
+    var series = spec.series.filter(function (s) { return !s.reference && s.name !== 'Benchmark' && (s.data || []).some(num); });
+    if (!series.length || !time) return '';
+    var f = function (v) {
+      if (spec.format === 'percent') return (v * 100).toFixed(Math.abs(v) < 0.1 ? 2 : 1) + '%';
+      var a = Math.abs(v);
+      return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 10 ? v.toFixed(1) : a >= 0.1 ? v.toFixed(2) : v.toPrecision(2);
+    };
+    var name = String(title).replace(/^The /, '');
+    var lastAt = function (s) { for (var i = s.data.length - 1; i >= 0; i--) if (num(s.data[i])) return i; return -1; };
+    if (series.length > 1 && entities(series)) {
+      var i = Math.max.apply(null, series.map(lastAt));
+      var at = series.filter(function (s) { return num(s.data[i]); }).sort(function (a, b) { return b.data[i] - a.data[i]; });
+      if (at.length < 2) return '';
+      var top = at[0], low = at[at.length - 1];
+      var avg = function (s) { var v = s.data.filter(num); return v.reduce(function (a, b) { return a + b; }, 0) / v.length; };
+      var best = series.slice().sort(function (a, b) { return avg(b) - avg(a); })[0];
+      var out = cap(when(x[i])) + ', ' + top.name + ' had the highest ' + name + ' (' + f(top.data[i]) + ') and ' + low.name + ' the lowest (' + f(low.data[i]) + ').';
+      if (x.length > 2) out += best === top ? ' ' + best.name + ' also had the highest average over the whole period, ' + f(avg(best)) + '.'
+        : ' Over the whole period, ' + best.name + ' had the highest average, ' + f(avg(best)) + '.';
+      return out;
+    }
+    var s0 = series[0], j = lastAt(s0), k = s0.data.findIndex(num);
+    if (series.length === 1 && j > k) {
+      var hi = k;
+      for (var m = k; m <= j; m++) if (num(s0.data[m]) && s0.data[m] > s0.data[hi]) hi = m;
+      return cap(name) + ' was ' + f(s0.data[j]) + ' ' + when(x[j]) + ', against ' + f(s0.data[k]) + ' ' + when(x[k]) +
+        (hi !== j && hi !== k ? ', with a high of ' + f(s0.data[hi]) + ' ' + when(x[hi]) : '') + '.';
+    }
+    return '';
+  }
+
   // what the tool call gave back: how many values, for what, over which period
   function returned(spec) {
     if (spec.type === 'tabs') spec = spec.tabs[0];
@@ -993,22 +1055,6 @@
     return { text: n.toLocaleString('en-US') + ' values' + (per ? ' (' + per + ')' : ''), to: to };
   }
 
-  // docstrings open with an instruction ("Calculate the current ratio, a liquidity ratio
-  // that ..."); an answer opens with what the metric is ("The current ratio is a liquidity
-  // ratio that ...")
-  function asAnswer(html) {
-    var m = html.match(/^(?:Calculate|Calculates|Compute|Computes)\s+(the\s+)?([^,]+?),\s+(an?\s+[\s\S]*)$/);
-    if (m) return (m[1] ? 'The ' : '') + m[2] + (/s$/.test(m[2]) && !/ratio|ss$/i.test(m[2]) ? ' are ' : ' is ') + m[3];
-    // "Calculate the maximum drawdown of ...: the largest decline ..."
-    m = html.match(/^(?:Calculate|Calculates|Compute|Computes)\s+the\s+([^:<]+?):\s+([\s\S]*)$/);
-    if (m) {
-      var head = m[1].split(/\s+(?:of|for|in|on|between)\s+/)[0].replace(/\s*\([^)]*\)/g, '').trim();
-      return 'The ' + m[1] + (/s$/.test(head) && !/(ss|ratio|is|us)$/i.test(head) ? ' are ' : ' is ') + m[2];
-    }
-    m = html.match(/^(?:Calculate|Calculates|Compute|Computes|Get|Gets|Retrieve|Retrieves|Obtain|Return|Returns)\s+([\s\S]*)$/);
-    if (m) return 'This returns ' + m[1];
-    return html;
-  }
 
   // inline formulas in the explanation, \( ... \), as the docs pages write them
   function hasTex(s) { return /\\\(|\\\[/.test(s); }

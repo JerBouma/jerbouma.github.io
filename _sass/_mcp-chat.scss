@@ -264,7 +264,7 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     margin: 0 0 8px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
     i { margin-right: 4px; color: var(--accent-color); }
   }
-  // the formulas of an answer, folded away at its end
+  // the formulas of an answer, folded away at the end of an answer with several
   .mcpc-formulas {
     border: 1px solid var(--mcpc-line); border-radius: 12px;
     summary {
@@ -278,6 +278,8 @@ $mcpc-gradient: linear-gradient(120deg, #38bdf8, #818cf8 60%, #c084fc);
     &[open] summary::after { transform: rotate(180deg); }
     .mcpc-formulas__body { display: grid; gap: 10px; padding: 0 12px 12px; animation: mcpc-fade 0.25s ease both; }
   }
+  // one measure: in the text, not folded
+  .mcpc-formulas--open { border: 0; .mcpc-formulas__body { padding: 0; } }
   .mcpc-formula {
     padding: 12px 16px; border-radius: 12px; background: var(--mcpc-hover); overflow-x: auto;
     .mcpc-formula__name { display: block; margin: 0 0 6px; color: var(--text-primary); font-size: 0.86rem; font-weight: 600; text-decoration: none; }
