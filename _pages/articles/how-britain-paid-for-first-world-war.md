@@ -1,7 +1,7 @@
 ---
 title: "How Britain Paid for the First World War"
 seo_title: "How Britain Paid for WW1: Taxes Covered 27% of the Cost"
-date: 2027-03-28 09:00:00 +0200
+date: 2027-03-30 15:00:00 +0200
 last_modified_at: 2027-03-28
 permalink: /articles/how-britain-paid-for-first-world-war
 excerpt: "The UK's public debt went from 28% of GDP in 1913 to 140% in 1919. Taxes covered 27% of the extra spending of the war years, the rest was borrowed, and prices doubled."
