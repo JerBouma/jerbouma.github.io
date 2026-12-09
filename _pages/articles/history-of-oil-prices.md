@@ -1,7 +1,7 @@
 ---
 title: "History of Oil Prices: In Real Terms 1864 Beat 2008"
 seo_title: "History of Oil Prices Since 1861, Adjusted for Inflation"
-date: 2028-01-23 09:00:00 +0100
+date: 2028-01-25 15:00:00 +0100
 last_modified_at: 2028-01-23
 permalink: /articles/history-of-oil-prices
 excerpt: "A barrel of crude oil cost $8.06 in 1864, which is $161 in dollars of 2024 and more than in any later year. For the 93 years from 1880 to 1972 it averaged $25, and from 1974 to 2024 three times that."
