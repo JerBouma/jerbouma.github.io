@@ -1,7 +1,7 @@
 ---
 title: "The Industrial Revolution in Numbers: 0.6% Growth a Year"
 seo_title: "Industrial Revolution Economic Growth Statistics, 1700 to 1900"
-date: 2027-06-06 09:00:00 +0200
+date: 2027-06-08 15:00:00 +0200
 last_modified_at: 2027-06-06
 permalink: /articles/industrial-revolution-economic-growth
 excerpt: "Between the 1760s and the 1860s output per head in the United Kingdom grew 0.6% a year. What made it a revolution is that the population tripled over the same century."
