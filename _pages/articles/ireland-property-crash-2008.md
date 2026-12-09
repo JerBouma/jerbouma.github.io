@@ -1,7 +1,7 @@
 ---
 title: "Irish Property Crash 2008: From Housing Boom to Bailout"
 seo_title: "Irish Property Crash 2008 Explained: Housing Boom to Bailout"
-date: 2027-10-31 09:00:00 +0100
+date: 2027-11-02 15:00:00 +0100
 last_modified_at: 2027-10-31
 permalink: /articles/ireland-property-crash-2008
 excerpt: "Irish house prices fell 54.3% between the second quarter of 2007 and the first quarter of 2013. Government debt went from 23.7% of GDP in 2006 to 118.9% in 2012, because the state had guaranteed what its banks owed."
