@@ -1,8 +1,8 @@
 ---
 title: "The Fed-Treasury Accord of 1951 Ended the 2.5% Yield Cap"
 seo_title: "Fed-Treasury Accord 1951: The End of the 2.5% Yield Cap"
-date: 2028-02-27 09:00:00 +0100
-last_modified_at: 2028-02-27
+date: 2028-02-29 15:00:00 +0100
+last_modified_at: 2028-02-29
 permalink: /articles/fed-treasury-accord-1951
 excerpt: "On 4 March 1951 the Federal Reserve stopped holding long Treasury yields at 2.5%. Under the cap consumer prices had risen 59.6% in 107 months, and a bondholder had lost 3.3 percentage points a year after inflation."
 description: "The Fed-Treasury Accord of 4 March 1951 ended nine years of a 2.5% cap on US bond yields. Prices rose 59.6% under the cap, and yields rose 28 basis points after it."
