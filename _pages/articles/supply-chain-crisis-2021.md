@@ -1,7 +1,7 @@
 ---
 title: "What Caused the 2021 Supply Chain Crisis"
 seo_title: "The 2021 Supply Chain Crisis Explained: Causes and Inflation"
-date: 2027-05-30 09:00:00 +0200
+date: 2027-06-01 15:00:00 +0200
 last_modified_at: 2027-05-30
 permalink: /articles/supply-chain-crisis-2021
 excerpt: "In December 2021 the Global Supply Chain Pressure Index reached 4.43 standard deviations above its average, where the record before 2020 was 1.55. American households were buying 12% more than before the pandemic, and goods prices rose 12.1% in a year."
