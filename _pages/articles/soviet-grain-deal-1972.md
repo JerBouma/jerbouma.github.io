@@ -1,7 +1,7 @@
 ---
 title: "The Great Grain Robbery of 1972: Why Wheat Tripled"
 seo_title: "The Great Grain Robbery: The 1972 Soviet Grain Deal in Data"
-date: 2027-07-04 09:00:00 +0200
+date: 2027-07-06 15:00:00 +0200
 last_modified_at: 2027-07-04
 permalink: /articles/soviet-grain-deal-1972
 excerpt: "A tonne of US wheat cost $60 in July 1972 and $193 in August 1973. The Soviet Union had bought about 12 million tonnes in five weeks at the old price, and US food inflation reached 20% before the oil shock."
