@@ -1863,8 +1863,6 @@ def create_markdown_file(file_url: str, header: str, location: str) -> None:
 
         markdown_content += "\n---\n\n"
 
-    # the site never uses the acronym of the industry classification standard; the full name stays
-    markdown_content = re.sub(r" \(G[I]CS\)", "", markdown_content)
     with open(location, "w", encoding="utf-8") as f:
         f.write(markdown_content)
 
