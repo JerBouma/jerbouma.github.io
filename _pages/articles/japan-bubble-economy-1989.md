@@ -1,6 +1,6 @@
 ---
 title: "Japan's Bubble of 1989: 34 Years to Regain the Nikkei Peak"
-date: 2027-12-26 09:00:00 +0100
+date: 2027-12-28 15:00:00 +0100
 last_modified_at: 2027-12-26
 permalink: /articles/japan-bubble-economy-1989
 excerpt: "The Nikkei 225 closed at 38,915.87 on 29 December 1989 and did not close higher until 22 February 2024, 34 years later. On the way it lost 81.9%, and house prices fell for 18 years."
