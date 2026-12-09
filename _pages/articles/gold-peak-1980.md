@@ -1,7 +1,7 @@
 ---
 title: "Why Did Gold Peak in 1980? A 19-Fold Rise, Then an 83% Fall"
 seo_title: "Why Did Gold Peak in 1980? The Rise and the 20-Year Fall"
-date: 2027-01-17 09:00:00 +0100
+date: 2027-01-19 15:00:00 +0100
 last_modified_at: 2027-01-17
 permalink: /articles/gold-peak-1980
 excerpt: "Gold averaged $675 an ounce in January 1980, 19 times the $35 of January 1970. In real terms it then lost 83% by April 2001, and the peak of 2011 stayed 10% below it."
