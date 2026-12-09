@@ -1,6 +1,6 @@
 ---
 title: "Dot-Com Bubble Explained: The Nasdaq's 78% Fall"
-date: 2027-03-07 09:00:00 +0100
+date: 2027-03-09 15:00:00 +0100
 last_modified_at: 2027-03-07
 permalink: /articles/dot-com-bubble-2000
 excerpt: "Between 10 March 1995 and 10 March 2000 the Nasdaq Composite rose 6.3 times. By 9 October 2002 it had lost 77.9%, and the next record came on 23 April 2015."
