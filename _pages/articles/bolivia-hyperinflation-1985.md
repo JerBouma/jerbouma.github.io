@@ -1,7 +1,7 @@
 ---
 title: "Bolivia's Hyperinflation of 1985: 11,700% and How It Ended"
 seo_title: "Bolivia's Hyperinflation of 1985 and Decree 21060 in Data"
-date: 2027-08-22 09:00:00 +0200
+date: 2027-08-24 15:00:00 +0200
 last_modified_at: 2027-08-22
 permalink: /articles/bolivia-hyperinflation-1985
 excerpt: "Consumer prices in Bolivia rose 11,703% in 1985 and 14.4% in 1987. One decree on 29 August 1985 stopped the central bank from paying for the budget, and the deficit went from 22.7% of GDP to 2.4% in two years."
