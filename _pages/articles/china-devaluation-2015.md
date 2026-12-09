@@ -1,7 +1,7 @@
 ---
 title: "China's 2015 Devaluation: A 2% Move That Shook Markets"
 seo_title: "China Devaluation 2015: The Yuan's 1.9% Fall Explained"
-date: 2027-08-08 09:00:00 +0200
+date: 2027-08-10 15:00:00 +0200
 last_modified_at: 2027-08-08
 permalink: /articles/china-devaluation-2015
 excerpt: "On 11 August 2015 the yuan lost 1.9% against the dollar, its largest one-day fall since 2005. Two weeks later the S&P 500 had dropped 11.2% in six trading days, and holding the rate after that cost China $802 billion of reserves."
