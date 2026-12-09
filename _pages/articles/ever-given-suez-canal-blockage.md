@@ -1,7 +1,7 @@
 ---
 title: "Ever Given: What Six Days in the Suez Canal Cost Trade"
 seo_title: "Ever Given and the Suez Canal: The Economic Impact"
-date: 2027-03-21 09:00:00 +0100
+date: 2027-03-23 15:00:00 +0100
 last_modified_at: 2027-03-21
 permalink: /articles/ever-given-suez-canal-blockage
 excerpt: "When the Ever Given blocked the Suez Canal in March 2021, daily transits fell from 55 ships to 2 and about 14.1 million tonnes of cargo was held up. Eleven days after the ship was freed, all of it had passed."
