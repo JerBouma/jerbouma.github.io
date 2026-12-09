@@ -1,7 +1,7 @@
 ---
 title: "UK House Prices: 115 Years Flat, Then Seven Times Higher"
 seo_title: "History of UK House Prices, 1845 to 2016"
-date: 2027-12-05 09:00:00 +0100
+date: 2027-12-07 15:00:00 +0100
 last_modified_at: 2027-12-05
 permalink: /articles/uk-house-prices-history
 excerpt: "After inflation a house in the United Kingdom cost the same in 1960 as in 1845. In the 56 years that followed, real house prices rose seven times."
