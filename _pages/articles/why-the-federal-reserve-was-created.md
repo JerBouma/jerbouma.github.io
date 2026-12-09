@@ -1,7 +1,7 @@
 ---
 title: "Why Was the Federal Reserve Created? Ten Crises in 94 Years"
 seo_title: "Why Was the Federal Reserve Created? The Panics Before 1913"
-date: 2026-12-20 09:00:00 +0100
+date: 2026-12-22 15:00:00 +0100
 last_modified_at: 2026-12-20
 permalink: /articles/why-the-federal-reserve-was-created
 excerpt: "Between 1814 and 1907 the United States had a banking crisis in ten separate years. In the last one, shares fell 38% and a private banker had to stop the run. Six years later the Federal Reserve Act was signed."
