@@ -1,7 +1,7 @@
 ---
 title: "Northern Rock: The Bank Run That Began in the Money Market"
 seo_title: "Northern Rock Bank Run Explained: Funding Before Deposits"
-date: 2027-08-29 09:00:00 +0200
+date: 2027-08-31 15:00:00 +0200
 last_modified_at: 2027-08-29
 permalink: /articles/northern-rock-bank-run-2007
 excerpt: "In September 2007 banks in London paid 0.90 percentage points over Bank Rate to borrow for three months, against 0.25 points before. Northern Rock got over 75% of its funding from markets, and savers only queued after the Bank of England had stepped in."
