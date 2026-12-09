@@ -4753,7 +4753,7 @@ Which returns:
 | JPM       | 0.0893 |  0.0725 |  0.7402 |  0.0979 |        0.2598 |
 | XOM       | 0.0314 |  0.0061 |  0.1124 |  0.8501 |        0.1499 |
 | To Others | 0.3898 |  0.3365 |  0.2539 |  0.1312 |        0.2778 |
-| Net       | 0.0283 | -0.0038 | -0.0058 | -0.0187 |      nan      |
+| Net       | 0.0283 | -0.0038 | -0.0058 | -0.0187 |               |
 
 ---
 
@@ -6869,11 +6869,11 @@ Which returns:
 |                     |   Coefficient |   Standard Error |   t-Statistic |   P-Value |
 |:--------------------|--------------:|-----------------:|--------------:|----------:|
 | Benchmark           |        0.5798 |           0.0183 |       31.6869 |         0 |
-| Entity Effect: BP   |        0.0004 |         nan      |      nan      |       nan |
-| Entity Effect: CVX  |        0.0004 |         nan      |      nan      |       nan |
-| Entity Effect: SHEL |        0.0005 |         nan      |      nan      |       nan |
-| Entity Effect: TTE  |        0.0004 |         nan      |      nan      |       nan |
-| Entity Effect: XOM  |        0.0008 |         nan      |      nan      |       nan |
+| Entity Effect: BP   |        0.0004 |                  |               |           |
+| Entity Effect: CVX  |        0.0004 |                  |               |           |
+| Entity Effect: SHEL |        0.0005 |                  |               |           |
+| Entity Effect: TTE  |        0.0004 |                  |               |           |
+| Entity Effect: XOM  |        0.0008 |                  |               |           |
 
 ---
 
@@ -7297,7 +7297,7 @@ Which returns:
 | Largest Drawdown     | -0.5355    | -0.4556    | -0.5176    |
 | Drawdown Peak Date   | 2007-10-31 | 2011-08-22 | 2020-08-04 |
 | Drawdown Trough Date | 2008-11-20 | 2015-12-17 | 2023-10-19 |
-| Recovery Date        | 2011-01-03 | 2020-07-29 | nan        |
+| Recovery Date        | 2011-01-03 | 2020-07-29 |            |
 
 ---
 
@@ -7403,7 +7403,7 @@ Which returns:
 
 |     |   Return |   Volatility Multiple |   VaR Multiple |   Percentile | Largest Since   |
 |:----|---------:|----------------------:|---------------:|-------------:|:----------------|
-| QQQ |   0.12   |                8.9602 |         4.6648 |       1      | nan             |
+| QQQ |   0.12   |                8.9602 |         4.6648 |       1      |                 |
 | IWM |   0.085  |                6.143  |         3.9147 |       0.9985 | 2020-03-24      |
 | XLE |   0.0774 |                5.4919 |         3.1663 |       0.9946 | 2020-11-09      |
 
