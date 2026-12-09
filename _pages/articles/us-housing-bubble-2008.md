@@ -1,7 +1,7 @@
 ---
 title: "What Caused the 2008 Housing Bubble? US Prices in Data"
 seo_title: "What Caused the Housing Bubble of 2008? US House Prices in Data"
-date: 2027-11-21 09:00:00 +0100
+date: 2027-11-23 15:00:00 +0100
 last_modified_at: 2027-11-21
 permalink: /articles/us-housing-bubble-2008
 excerpt: "US house prices rose 91.3% between early 1997 and early 2007 and then fell 21.3%, or 28.0% after inflation. Rents rose 36.7% in those ten years, and household debt went from 65.3% to 98.4% of GDP."
