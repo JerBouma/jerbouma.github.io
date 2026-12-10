@@ -2,7 +2,7 @@
 title: "Negative Interest Rates: Why Lenders Paid Germany to Borrow"
 seo_title: "Why Negative Interest Rates Happened: Bond Yields Below Zero"
 date: 2028-02-01 15:00:00 +0100
-last_modified_at: 2028-01-30
+last_modified_at: 2026-12-10
 permalink: /articles/negative-bond-yields
 excerpt: "On 7 August 2019 every German government bond yield from 1 to 30 years was below zero, and it stayed that way on 254 trading days up to December 2021. A 10-year bond bought at the lowest yield had lost 23.2% by the end of 2022."
 description: "Why negative interest rates happened: five central banks went below zero, Germany's whole yield curve followed in August 2019, and one bond lost 23.2%."
@@ -158,7 +158,9 @@ The one-year yield was below zero for the first time on 28 December 2011, in the
 
 **From that day the whole curve was below zero on 254 of the 603 trading days up to 21 December 2021.** The lowest point came in the first weeks of the pandemic. On 9 March 2020 the 10-year yield was -0.85% and the 30-year yield -0.44%, and the five-year yield, at -0.97%, was lower than both.
 
-The German government also borrowed at these yields. On 13 July 2016 it [sold](https://www.bundesbank.de/resource/blob/701512/062df17298e3e63a855fdf5e0f5d2c3e/mL/2016-07-13-auction-result-373328-download.pdf){:target="_blank"} a 10-year bond with a coupon of 0% at an average yield of -0.05%, and on 21 August 2019 a [30-year bond](https://www.bundesbank.de/resource/blob/804334/013ad78674dd4af354b82054bc8f6b56/472B63F073F071307366337C94F8C870/2019-08-21-tenderergebnis-download.pdf){:target="_blank"} with a coupon of 0% at -0.11%. A bond without a coupon and with a negative yield is simple to read. The buyers of the 30-year bond paid 103.61 on average and get 100 back in August 2050.
+The German government also borrowed at these yields. On 13 July 2016 it [sold](https://www.bundesbank.de/resource/blob/701512/062df17298e3e63a855fdf5e0f5d2c3e/mL/2016-07-13-auction-result-373328-download.pdf){:target="_blank"} a 10-year bond with a coupon of 0% at an average yield of -0.05%, and on 21 August 2019 a [30-year bond](https://www.bundesbank.de/resource/blob/804334/013ad78674dd4af354b82054bc8f6b56/472B63F073F071307366337C94F8C870/2019-08-21-tenderergebnis-download.pdf){:target="_blank"} with a coupon of 0% at -0.11%.
+
+A bond without a coupon and with a negative yield is simple to read. The buyers of the 30-year bond paid 103.61 on average and get 100 back in August 2050.
 
 ## The 10-Year Yield Beat the Deposit Rate on 585 of 802 Days
 
@@ -256,7 +258,9 @@ Between 2014 and 2019 inflation in the euro area averaged 0.9%. In December 2021
 
 The curve came back above zero in the reverse order, from the long end. The 30-year yield was last below zero on 21 December 2021, the 10-year yield on 7 March 2022 and the one-year yield on 31 May 2022. The central banks came after the market. The European Central Bank [took](https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html){:target="_blank"} its deposit rate to 0% on 27 July 2022, Denmark and Switzerland were above zero in September, and Sweden had gone back to 0% in January 2020. The Bank of Japan [ended](https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm){:target="_blank"} its negative rate in March 2024, the last of the five.
 
-What that did to a holder shows in the bond bought at the low. On 9 March 2020 a buyer paid 108.87 for a bond that repays 100 in March 2030. On 30 December 2022 the yield for its remaining life of just over seven years was 2.48%, and the bond was worth 76.83 for every 100 paid, a loss of 23.2%. Held to the end, the loss would have been the 8.1% that the buyer agreed to at the start. The 23.2% was the price of having to sell, or to report at market value, after rates had risen.
+What that did to a holder shows in the bond bought at the low. On 9 March 2020 a buyer paid 108.87 for a bond that repays 100 in March 2030. On 30 December 2022 the yield for its remaining life of just over seven years was 2.48%, and the bond was worth 76.83 for every 100 paid, a loss of 23.2%.
+
+Held to the end, the loss would have been the 8.1% that the buyer agreed to at the start. The 23.2% was the price of having to sell, or to report at market value, after rates had risen.
 
 ## Then and Now: Switzerland Was Back at 0% in June 2025
 
