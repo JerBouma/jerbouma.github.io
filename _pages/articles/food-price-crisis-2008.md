@@ -2,7 +2,7 @@
 title: "The 2008 Food Price Crisis: Why Rice Nearly Tripled"
 seo_title: "2008 Food Price Crisis: Causes and Why Rice Nearly Tripled"
 date: 2027-04-13 15:00:00 +0200
-last_modified_at: 2027-04-11
+last_modified_at: 2026-12-10
 permalink: /articles/food-price-crisis-2008
 excerpt: "Thai rice went from $329 a tonne in October 2007 to $907 in April 2008, 2.8 times as much, in a season with a record harvest. Wheat and maize had doubled before it, and fertilizer rose more than any grain."
 description: "The causes of the 2008 food price crisis: rice went from $329 to $907 a tonne in six months after exporters banned sales, while wheat and maize doubled."
@@ -82,7 +82,9 @@ oil = inputs.loc["2008-07", "Crude oil average"] / inputs.loc["2007-01", "Crude 
 {% endcapture %}
 {% include ft-chart.html id="fp-inputs" src="/assets/data/article-charts.json" label="Fertilizer and crude oil prices, 2005 to 2010" code=code_inputs mcp="What were the monthly prices of DAP, urea, potassium chloride and the average crude oil price in the World Bank commodity price data from January 2005 to December 2010, and how many times did each rise between January 2007 and its peak in 2008?" %}
 
-**The phosphate fertilizer DAP cost $1,076 a tonne in July 2008, 4.3 times its price of $249 in January 2007.** Urea, the nitrogen fertilizer made from natural gas, went to three times its price over the same period, and crude oil from $53.50 a barrel to $132.80. None of the three grains rose as much as DAP.
+**The phosphate fertilizer DAP cost $1,076 a tonne in July 2008, 4.3 times its price of $249 in January 2007.**
+
+Urea, the nitrogen fertilizer made from natural gas, went to 2.8 times its price over the same period, and crude oil from $53.50 a barrel to $132.80. None of the three grains rose as much as DAP.
 
 Oil reaches the price of food along two roads. It raises the cost of diesel, transport and fertilizer, and it makes it more attractive to turn maize into fuel. How much of the rise in food prices each road explains is disputed. Donald Mitchell of the World Bank [gave energy, fertilizer and the weak dollar 25% to 30% of it](https://documents1.worldbank.org/curated/en/229961468140943023/pdf/WP4682.pdf){:target="_blank"} and put most of the rest down to biofuels and what followed from them, while Derek Headey and Shenggen Fan gave more weight to oil and the dollar. The prices in this chart show that the inputs rose together with the grains and can't settle that argument. The inputs also fell together: urea was at $240 in December 2008 and oil at $41.30, and its next long fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
@@ -107,9 +109,13 @@ indexed = indexed.loc["2007-01":"2008-12"]
 {% endcapture %}
 {% include ft-chart.html id="fp-sequence" src="/assets/data/article-charts.json" label="Rice, wheat and maize prices against their average of 2006, 2007 to 2008" code=code_sequence mcp="Using the World Bank commodity price data, what were the monthly prices of Thai 5 percent rice, US hard red winter wheat and maize from January 2007 to December 2008 when the average price of each in 2006 is set to 100?" %}
 
-**In October 2007 wheat stood at 174 and rice at 108, with 2006 at 100; in April 2008 rice stood at 297 and wheat at 189.** The months in between are the months of the export bans, which Tom Slayton has [set out day by day](https://www.cgdev.org/sites/default/files/1421260_file_Slayton_Rice_Crisis_Forensics_FINAL.pdf){:target="_blank"}. India, which sold about a sixth of the rice traded in 2007, banned the export of ordinary rice on 9 October 2007 to keep its own prices down, replaced the ban with a minimum price three weeks later and banned exports again on 1 April 2008. Vietnam stopped new export sales in February 2008 and Egypt banned its exports on 27 March. Each ban left less rice for the importers. The Philippines, the largest buyer in the world, kept tendering and on 17 April paid more than $1,000 a tonne.
+**In October 2007 wheat stood at 174 and rice at 108, with 2006 at 100; in April 2008 rice stood at 297 and wheat at 189.**
 
-Each government protected its own consumers, and together they drove up the price for everyone else. Will Martin and Kym Anderson [estimate](https://documents1.worldbank.org/curated/en/583201468337175309/pdf/WPS5645.pdf){:target="_blank"} that governments shielding their home markets explain 45% of the rise in the world rice price between 2006 and 2008, and 30% of the rise in wheat. The spike ended with an announcement, as it had begun with one. On 2 June 2008 Japan's prime minister said that Japan would release more than 300,000 tonnes of its imported rice to the world market. According to Slayton that rice was never shipped, but Thai rice averaged $757 in June and $532 in December.
+The months in between are the months of the export bans, which Tom Slayton has [set out day by day](https://www.cgdev.org/sites/default/files/1421260_file_Slayton_Rice_Crisis_Forensics_FINAL.pdf){:target="_blank"}. India, which sold about a sixth of the rice traded in 2007, banned the export of ordinary rice on 9 October 2007 to keep its own prices down, replaced the ban with a minimum price three weeks later and banned exports again on 1 April 2008. Vietnam stopped new export sales in February 2008 and Egypt banned its exports on 27 March. Each ban left less rice for the importers. The Philippines, the largest buyer in the world, kept tendering and on 17 April paid more than $1,000 a tonne.
+
+Each government protected its own consumers, and together they drove up the price for everyone else. Will Martin and Kym Anderson [estimate](https://documents1.worldbank.org/curated/en/583201468337175309/pdf/WPS5645.pdf){:target="_blank"} that governments shielding their home markets explain 45% of the rise in the world rice price between 2006 and 2008, and 30% of the rise in wheat.
+
+The spike ended with an announcement, as it had begun with one. On 2 June 2008 Japan's prime minister said that Japan would release more than 300,000 tonnes of its imported rice to the world market. According to Slayton that rice was never shipped, but Thai rice averaged $757 in June and $532 in December.
 
 ## In Real Terms Rice Stayed Far Below Its 1974 Peak
 
@@ -142,7 +148,9 @@ average_2000_2006 = real.loc["2000-01":"2006-12", "Rice Thai 5%"].mean()
 {% endcapture %}
 {% include ft-chart.html id="fp-real" src="/assets/data/article-charts.json" label="Rice and wheat prices in dollars of the day and in dollars of December 2012, 1962 to 2012" code=code_real mcp="Using the World Bank commodity price data with an end date of 31 December 2012, what was the price of Thai 5 percent rice deflated with United States consumer prices in April 1974 and in April 2008, and in which month before 2008 was the real price last higher than in April 2008?" %}
 
-**In dollars of December 2012 the rice price of April 2008 was $969 a tonne, a third of the $2,887 of April 1974.** It was the highest real price since November 1981, a record of 26 years. Wheat tells the same story: $473 in March 2008 against $1,073 in February 1974.
+**In dollars of December 2012 the rice price of April 2008 was $969 a tonne, a third of the $2,887 of April 1974.** It was the highest real price since November 1981, a record of 26 years.
+
+Wheat tells the same story: $473 in March 2008 against $1,073 in February 1974.
 
 For the people buying it, 2008 was a large shock all the same. They compare the price of food with what they paid the year before, and rice had been cheap for a long time. Between 2000 and 2006 it averaged $280 in the same dollars, so the price of April 2008 was about three and a half times what buyers were used to.
 
@@ -164,7 +172,9 @@ inflation = inflation.loc["2003":"2012"]
 {% endcapture %}
 {% include ft-chart.html id="fp-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in Egypt, the Philippines and the United States, 2003 to 2012" code=code_inflation mcp="What was the yearly consumer price inflation rate of Egypt, the Philippines and the United States from 2003 to 2012 in the Global Macro Database, and how much did each rise between 2007 and 2008?" %}
 
-**Inflation in Egypt rose to 18.3% in 2008 from 9.5% in 2007, and in the Philippines to 8.2% from 3.0%.** In the United States it went to 3.8% from 2.9%. The difference is mostly a matter of what people spend their money on. A household that spends half its income on food feels a doubling of grain prices in a way that a household spending a tenth of it does not.
+**Inflation in Egypt rose to 18.3% in 2008 from 9.5% in 2007, and in the Philippines to 8.2% from 3.0%.**
+
+In the United States it went to 3.8% from 2.9%. The difference is mostly a matter of what people spend their money on. A household that spends half its income on food feels a doubling of grain prices in a way that a household spending a tenth of it does not.
 
 These are rates for everything a household buys, with fuel in them as well as food, so they overstate what the grains alone did. They also say nothing about who within a country paid. The United Nations [counted protests and riots over food prices](https://www.un.org/esa/socdev/rwss/docs/2011/chapter4.pdf){:target="_blank"} in countries as different as Egypt, Haiti, Indonesia and Senegal. A year later the rates were back down, to 11.9% in Egypt and 4.2% in the Philippines.
 
