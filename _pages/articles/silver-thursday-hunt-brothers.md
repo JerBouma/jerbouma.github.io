@@ -1,8 +1,8 @@
 ---
 title: "Silver Thursday: The Hunt Brothers and Silver's 67% Fall"
 seo_title: "Silver Thursday 1980: The Hunt Brothers and the Silver Market"
-date: 2029-06-19 15:00:00 +0200
-last_modified_at: 2029-06-19
+date: 2028-03-21 15:00:00 +0100
+last_modified_at: 2028-03-21
 permalink: /articles/silver-thursday-hunt-brothers
 excerpt: "Silver averaged $38.90 an ounce in January 1980, more than six times the $6.20 of a year earlier, and $12.70 in May. On 27 March 1980 the Hunt brothers could not pay their margin call."
 description: "Silver Thursday and the Hunt brothers: silver rose sixfold to $38.90 in a year, fell 67% in four months of 1980 and lost 95% in real terms by November 2001."

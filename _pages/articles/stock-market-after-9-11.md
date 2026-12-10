@@ -1,8 +1,8 @@
 ---
 title: "The Stock Market After 9/11: Down 11.6%, Back in 19 Sessions"
 seo_title: "Stock Market After 9/11: How Far It Fell and When It Recovered"
-date: 2030-05-07 15:00:00 +0200
-last_modified_at: 2030-05-07
+date: 2028-08-29 15:00:00 +0200
+last_modified_at: 2028-08-29
 permalink: /articles/stock-market-after-9-11
 excerpt: "When Wall Street reopened on 17 September 2001 the Dow lost 684.81 points, or 7.1%. The S&P 500 fell 11.6% in five sessions and was back above its level of 10 September after 19, in a bear market that was 18 months old."
 description: "The stock market after 9/11: the Dow fell 7.1% on 17 September 2001 and the S&P 500 11.6% in five sessions. It recovered in 19 sessions, while the Fed cut rates to 1.75%."

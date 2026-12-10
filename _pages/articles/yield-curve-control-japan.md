@@ -1,8 +1,8 @@
 ---
 title: "Japan's Yield Curve Control Held the 10-Year Yield Near Zero"
 seo_title: "Yield Curve Control in Japan Explained: 2016 to 2024"
-date: 2029-07-03 15:00:00 +0200
-last_modified_at: 2029-07-03
+date: 2028-03-28 15:00:00 +0200
+last_modified_at: 2028-03-28
 permalink: /articles/yield-curve-control-japan
 excerpt: "From 21 September 2016 to 19 December 2022 Japan's 10-year yield closed within 0.29 percentage points of zero on all 1,524 trading days, while the US yield moved between 0.52% and 4.25%. In 2022 the yen lost 23.3% against the dollar."
 description: "Yield curve control in Japan explained: the Bank of Japan held the 10-year yield within 0.29 points of zero for 1,524 trading days, and the yen fell 23.3%."

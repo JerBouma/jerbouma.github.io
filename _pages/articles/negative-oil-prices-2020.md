@@ -1,7 +1,7 @@
 ---
 title: "Why Did Oil Go Negative in 2020? A $55.90 Fall in a Day"
-date: 2029-08-14 15:00:00 +0200
-last_modified_at: 2029-08-14
+date: 2028-04-18 15:00:00 +0200
+last_modified_at: 2028-04-18
 permalink: /articles/negative-oil-prices-2020
 excerpt: "On 20 April 2020 the May contract for WTI crude oil settled at -$37.63 a barrel, $55.90 below the previous close. Brent never closed below $19.33, and WTI averaged $16.50 over the month of April."
 description: "Why oil went negative in 2020: the May WTI contract settled at -$37.63 on 20 April, a fall of $55.90 in a day, with storage at Cushing filling up. Brent stayed above $19."

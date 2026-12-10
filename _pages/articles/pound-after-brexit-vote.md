@@ -1,8 +1,8 @@
 ---
 title: "The Pound After the Brexit Vote: 7.8% in One Day"
 seo_title: "Pound After the Brexit Vote: Sterling's 2016 Fall Explained"
-date: 2029-12-04 15:00:00 +0100
-last_modified_at: 2029-12-04
+date: 2028-06-13 15:00:00 +0200
+last_modified_at: 2028-06-13
 permalink: /articles/pound-after-brexit-vote
 excerpt: "On 24 June 2016, the day after the United Kingdom voted to leave the European Union, the pound fell 7.8% against the dollar. It was the largest fall on one day since the pound was floated in 1972, and 13 times its daily volatility."
 description: "The pound after the Brexit vote of 2016: a fall of 7.8% in one day and 18.9% in seven months, a FTSE 100 that rose in pounds, and inflation that went from 0.4% to 3.2%."

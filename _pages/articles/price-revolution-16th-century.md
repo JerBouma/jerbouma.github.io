@@ -1,8 +1,8 @@
 ---
 title: "The Price Revolution: Why English Prices Rose Fivefold"
 seo_title: "Price Revolution of the 16th Century: Causes and Effects"
-date: 2027-03-02 15:00:00 +0100
-last_modified_at: 2027-03-02
+date: 2027-01-26 15:00:00 +0100
+last_modified_at: 2027-01-26
 permalink: /articles/price-revolution-16th-century
 excerpt: "By the 1640s consumer prices in England were 5.4 times as high as in the second half of the fifteenth century. That is 1.1% a year, and it was enough to halve the real wage."
 description: "The price revolution of the 16th century in England: prices rose 5.4 times between 1500 and 1650, the coin stock 14 times, and the real wage of a labourer halved."

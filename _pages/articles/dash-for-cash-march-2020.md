@@ -1,8 +1,8 @@
 ---
 title: "Dash for Cash 2020: Treasury Yields Up 0.64 Points"
 seo_title: "Dash for Cash March 2020 Explained: Treasuries Sold With Shares"
-date: 2031-02-25 15:00:00 +0100
-last_modified_at: 2031-02-25
+date: 2029-01-23 15:00:00 +0100
+last_modified_at: 2029-01-23
 permalink: /articles/dash-for-cash-march-2020
 excerpt: "Between 9 and 18 March 2020 the 10-year US Treasury yield rose 0.64 percentage points, to 1.18% from 0.54%, while the S&P 500 lost 12.7%. The bond that investors hold for a fall in shares fell with them."
 description: "The dash for cash of March 2020 explained: the 10-year Treasury yield rose 0.64 points while shares lost 12.7%, and the Fed added $586 billion in one week."

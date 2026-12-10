@@ -1,8 +1,8 @@
 ---
 title: "Bank of England Independence: What 1997 Did to Gilt Yields"
 seo_title: "Bank of England Independence 1997: Inflation and Gilt Yields"
-date: 2027-09-14 15:00:00 +0200
-last_modified_at: 2027-09-14
+date: 2027-05-04 15:00:00 +0200
+last_modified_at: 2027-05-04
 permalink: /articles/bank-of-england-independence-1997
 excerpt: "On 6 May 1997 the Bank of England was given the power to set interest rates. The inflation priced into 10-year gilts fell from 3.87% to 3.59% that day, the largest one-day fall between 1993 and 2007."
 description: "Bank of England independence 1997: the inflation priced into 10-year gilts fell 0.28 points in one day, while inflation itself had been low since 1993."

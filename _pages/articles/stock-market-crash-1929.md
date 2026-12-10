@@ -1,7 +1,7 @@
 ---
 title: "What Caused the 1929 Stock Market Crash and Its 86% Fall"
-date: 2028-08-15 15:00:00 +0200
-last_modified_at: 2028-08-15
+date: 2027-10-19 15:00:00 +0200
+last_modified_at: 2027-10-19
 permalink: /articles/stock-market-crash-1929
 excerpt: "On 28 and 29 October 1929 the S&P 500 lost 21.8% in two days. By 1 June 1932 it was 86.2% below its record of 16 September 1929, and the next record came on 22 September 1954."
 description: "What caused the 1929 stock market crash, in daily data: shares at 32.6 times ten-year earnings, a fall of 21.8% in two days and a loss of 86.2% by June 1932."

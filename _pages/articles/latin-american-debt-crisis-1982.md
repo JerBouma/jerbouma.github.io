@@ -1,8 +1,8 @@
 ---
 title: "The Latin American Debt Crisis of 1982: 15 of 18 Defaulted"
 seo_title: "Latin American Debt Crisis of 1982: Causes and the Lost Decade"
-date: 2030-03-26 15:00:00 +0100
-last_modified_at: 2030-03-26
+date: 2028-08-08 15:00:00 +0200
+last_modified_at: 2028-08-08
 permalink: /articles/latin-american-debt-crisis-1982
 excerpt: "After Mexico said on 12 August 1982 that it could not pay, 15 of 18 Latin American governments were in default by 1983. Income per person in the median country took until 1992 to pass its level of 1980."
 description: "The Latin American debt crisis of 1982 in data: 15 of 18 governments defaulted by 1983, debt tripled to 70.5% of GDP and incomes took 12 years to recover."

@@ -1,8 +1,8 @@
 ---
 title: "US Stock Market Returns Since 1871: $1 Became $35,812"
 seo_title: "US Stock Market Returns History: 1871 to 2024 After Inflation"
-date: 2029-01-16 15:00:00 +0100
-last_modified_at: 2029-01-16
+date: 2028-01-04 15:00:00 +0100
+last_modified_at: 2028-01-04
 permalink: /articles/us-stock-market-returns-since-1871
 excerpt: "One dollar in US shares in January 1871 had the buying power of $35,812 by December 2024, or 7.1% a year after inflation. Without dividends it was $53, and the longest wait for a new high took 153 months."
 description: "US stock market returns history from 1871 to 2024: 7.1% a year after inflation with dividends, 2.6% without, 20-year returns from -0.2% to 13.6% and waits of up to 153 months."

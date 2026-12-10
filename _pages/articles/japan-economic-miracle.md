@@ -1,7 +1,7 @@
 ---
 title: "Japan's Economic Miracle: 9% Growth a Year for 18 Years"
-date: 2030-12-03 15:00:00 +0100
-last_modified_at: 2030-12-03
+date: 2028-12-12 15:00:00 +0100
+last_modified_at: 2028-12-12
 permalink: /articles/japan-economic-miracle
 excerpt: "Japan's real GDP grew 9.0% a year from 1955 to 1973. A plan of 1960 to double national income in ten years was beaten with room to spare: output ended 2.6 times as large. After 1973 growth fell to 4.1% a year."
 description: "Japan's economic miracle in data: real GDP grew 9.0% a year from 1955 to 1973 on investment of 37.7% of GDP, and slowed to 4.1% a year after the oil shock of 1973."

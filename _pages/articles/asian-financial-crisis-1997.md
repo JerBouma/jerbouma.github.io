@@ -1,8 +1,8 @@
 ---
 title: "The Asian Financial Crisis of 1997: How the Baht's Fall Spread"
 seo_title: "Asian Financial Crisis 1997: Causes and How It Spread"
-date: 2030-01-01 15:00:00 +0100
-last_modified_at: 2030-01-01
+date: 2028-06-27 15:00:00 +0200
+last_modified_at: 2028-06-27
 permalink: /articles/asian-financial-crisis-1997
 excerpt: "Thailand let the baht float on 2 July 1997. By 31 December the baht, the Indonesian rupiah and the South Korean won had each lost between 47.3% and 47.6% of their dollar value, and in 1998 Indonesia's economy shrank 13.1%."
 description: "The Asian financial crisis of 1997 in data: its causes, how the baht's float reached Indonesia and Korea within six months, and why GDP fell up to 13.1% in 1998."

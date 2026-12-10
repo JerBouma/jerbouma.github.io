@@ -1,7 +1,7 @@
 ---
 title: "Why Did Oil Prices Spike in 2008? $147, Then $34"
-date: 2030-01-29 15:00:00 +0100
-last_modified_at: 2030-01-29
+date: 2028-07-11 15:00:00 +0200
+last_modified_at: 2028-07-11
 permalink: /articles/oil-price-spike-2008
 excerpt: "A barrel of WTI crude oil traded at $147.27 on 11 July 2008 and closed at $33.87 on 19 December, 76.7% below its highest close. The monthly average had gone from $11.30 to $133.90 in less than ten years."
 description: "Why oil prices spiked in 2008: WTI rose from $11.30 in 1998 to $147.27 on 11 July 2008, then fell 76.7% in 118 trading days. What that did to inflation."

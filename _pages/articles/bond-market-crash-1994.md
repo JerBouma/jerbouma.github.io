@@ -1,8 +1,8 @@
 ---
 title: "The 1994 Bond Market Crash Began With a Quarter-Point Hike"
 seo_title: "1994 Bond Market Crash: How a Quarter-Point Hike Cost 16%"
-date: 2027-03-16 15:00:00 +0100
-last_modified_at: 2027-03-16
+date: 2027-02-02 15:00:00 +0100
+last_modified_at: 2027-02-02
 permalink: /articles/bond-market-crash-1994
 excerpt: "On 4 February 1994 the Federal Reserve raised its rate by a quarter point. Nine months later the 10-year Treasury yield was 2.24 percentage points higher, at 8.05%, and a 30-year bond had lost 15.9% with its coupons included."
 description: "The 1994 bond market crash explained with daily Treasury yields: a quarter-point hike, a 10-year yield up 2.24 points to 8.05% and a 15.9% loss on 30-year bonds."

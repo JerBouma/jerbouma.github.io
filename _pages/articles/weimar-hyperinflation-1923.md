@@ -1,8 +1,8 @@
 ---
 title: "Weimar Germany's Hyperinflation: Prices Up a Billion Times"
 seo_title: "Weimar Germany's Hyperinflation of 1923 Explained"
-date: 2030-10-08 15:00:00 +0200
-last_modified_at: 2030-10-08
+date: 2028-11-14 15:00:00 +0100
+last_modified_at: 2028-11-14
 permalink: /articles/weimar-hyperinflation-1923
 excerpt: "Consumer prices in Germany were on average 1.06 billion times as high in 1923 as in 1922, and 1.3 trillion times as high in 1924 as in 1913. It ended within weeks, once the central bank stopped lending to the government."
 description: "Weimar Germany's hyperinflation explained with data: prices rose 1.06 billion times in 1923 and 1.3 trillion times from 1913 to 1924, until the Rentenmark ended it."

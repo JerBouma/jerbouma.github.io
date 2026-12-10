@@ -1,8 +1,8 @@
 ---
 title: "Wars Built Government Debt and Peace Took It Down"
 seo_title: "History of Government Debt: UK and US Debt to GDP Since 1700"
-date: 2029-06-05 15:00:00 +0200
-last_modified_at: 2029-06-05
+date: 2028-03-14 15:00:00 +0100
+last_modified_at: 2028-03-14
 permalink: /articles/history-of-government-debt
 excerpt: "The United Kingdom's public debt rose by 392 percentage points of GDP in 73 war years between 1700 and 1945 and fell by 324 points in the other 243 years. The United States shows the same steps, until both debts rose about 60 points between 2007 and 2024 without a large war."
 description: "A history of government debt: UK debt to GDP since 1700 and US debt since 1790. Seven wars added 392 points to Britain's ratio, growth and inflation took it down."

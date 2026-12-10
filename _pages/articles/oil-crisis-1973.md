@@ -1,8 +1,8 @@
 ---
 title: "The 1973 Oil Crisis: The Embargo and the End of the Boom"
 seo_title: "1973 Oil Crisis Explained: The Embargo and the End of the Boom"
-date: 2028-08-01 15:00:00 +0200
-last_modified_at: 2028-08-01
+date: 2027-10-12 15:00:00 +0200
+last_modified_at: 2027-10-12
 permalink: /articles/oil-crisis-1973
 excerpt: "Crude oil cost $2.70 a barrel in September 1973 and $13.00 in January 1974, almost five times as much. The embargo behind it lasted five months. The S&P 500 lost 53% in real terms and growth per head slowed in all seven of the largest economies."
 description: "The 1973 oil crisis explained: the oil price rose from $2.70 to $13.00 a barrel in four months, inflation passed 10% and the S&P 500 lost 53% in real terms."

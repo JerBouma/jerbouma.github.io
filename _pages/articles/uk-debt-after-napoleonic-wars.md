@@ -1,8 +1,8 @@
 ---
 title: "How Britain Outgrew Its Debt After the Napoleonic Wars"
 seo_title: "UK Debt After the Napoleonic Wars: 194% of GDP in 1822"
-date: 2027-03-30 15:00:00 +0200
-last_modified_at: 2027-03-30
+date: 2027-02-09 15:00:00 +0100
+last_modified_at: 2027-02-09
 permalink: /articles/uk-debt-after-napoleonic-wars
 excerpt: "The UK's public debt peaked at 194% of GDP in 1822 and was 28% in 1913, without a default. The debt itself fell by only a fifth in those 91 years, while the economy grew 5.5 times."
 description: "UK debt after the Napoleonic Wars peaked at 194% of GDP in 1822 and fell to 28% by 1913. Growth did most of it, on a budget that paid 6.5% of GDP in interest."

@@ -1,8 +1,8 @@
 ---
 title: "The History of Banking Crises Has a 31-Year Gap"
 seo_title: "History of Banking Crises: 277 Crises in 68 Countries Since 1800"
-date: 2029-07-17 15:00:00 +0200
-last_modified_at: 2029-07-17
+date: 2028-04-04 15:00:00 +0200
+last_modified_at: 2028-04-04
 permalink: /articles/history-of-banking-crises
 excerpt: "In 68 countries, 277 banking crises started between 1800 and 2024, with 17 of them in 2008 alone. Between 1940 and 1970 there was not one, while the same countries went through 130 currency crises."
 description: "A history of banking crises since 1800: 277 crises in 68 countries, a record 17 in 2008, none between 1940 and 1970, and how often currency crises and defaults came along."

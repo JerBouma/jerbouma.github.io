@@ -1,8 +1,8 @@
 ---
 title: "Why Did Silicon Valley Bank Fail? A $42 Billion Run in a Day"
 seo_title: "Why Did Silicon Valley Bank Fail? The 2023 Run Explained"
-date: 2029-05-22 15:00:00 +0200
-last_modified_at: 2029-05-22
+date: 2028-03-07 15:00:00 +0100
+last_modified_at: 2028-03-07
 permalink: /articles/silicon-valley-bank-collapse-2023
 excerpt: "On 9 March 2023 depositors took $42 billion out of Silicon Valley Bank in one day. The bank held bonds bought at yields of about 1%, the policy rate had risen 4.5 percentage points, and 94% of its deposits were not insured."
 description: "Silicon Valley Bank failed in March 2023: its bonds had lost 13% to 18% after rates rose 4.5 points, 94% of deposits were uninsured and $42 billion left in a day."

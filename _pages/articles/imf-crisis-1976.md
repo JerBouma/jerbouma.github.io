@@ -1,8 +1,8 @@
 ---
 title: "The 1976 IMF Crisis: Why Britain Asked for a Loan"
 seo_title: "1976 IMF Crisis: Why the UK Borrowed $3.9 Billion"
-date: 2028-07-04 15:00:00 +0200
-last_modified_at: 2028-07-04
+date: 2027-09-28 15:00:00 +0200
+last_modified_at: 2027-09-28
 permalink: /articles/imf-crisis-1976
 excerpt: "On 28 October 1976 a pound cost $1.5686, 22.5% less than ten months earlier. Prices had risen 24.2% in 1975, the public sector borrowed 6.3% of GDP and the reserves covered less than a month of imports. Britain asked the IMF for $3.9 billion."
 description: "The 1976 IMF crisis in the UK: inflation of 24.2% in 1975, a pound that fell 22.5% to $1.5686, a lending rate of 15% and a $3.9 billion loan from the IMF."

@@ -1,8 +1,8 @@
 ---
 title: "The Nixon Shock of 1971: How the Dollar Left Gold"
 seo_title: "Nixon Shock 1971 Explained: The End of Bretton Woods"
-date: 2030-04-09 15:00:00 +0200
-last_modified_at: 2030-04-09
+date: 2028-08-15 15:00:00 +0200
+last_modified_at: 2028-08-15
 permalink: /articles/nixon-shock-1971
 excerpt: "On 15 August 1971 Richard Nixon ended the exchange of dollars for gold at $35 an ounce. By the end of 1979 a dollar bought 52.3% fewer D-marks, and currencies moved 15 times as much on an ordinary day as before."
 description: "The Nixon shock of 1971 explained in data: the end of Bretton Woods, a dollar that lost 52.3% against the D-mark by 1979 and gold from $35 to $675."

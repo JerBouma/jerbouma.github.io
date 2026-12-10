@@ -1,8 +1,8 @@
 ---
 title: "India's 1991 Economic Crisis: A Fortnight of Reserves"
 seo_title: "1991 Indian Economic Crisis: Causes, Devaluation and Reforms"
-date: 2030-01-15 15:00:00 +0100
-last_modified_at: 2030-01-15
+date: 2028-07-04 15:00:00 +0200
+last_modified_at: 2028-07-04
 permalink: /articles/india-1991-economic-crisis
 excerpt: "In July 1991 India had foreign exchange for a fortnight of imports and devalued the rupee by 19.6% in two steps. Trade went from 16.4% of GDP in 1990 to 27.4% in 2000, while growth barely changed: 5.7% a year before, 5.9% after."
 description: "The 1991 Indian economic crisis in data: reserves for a fortnight of imports, a rupee devalued 19.6% in three days, and reforms that opened trade more than they raised growth."

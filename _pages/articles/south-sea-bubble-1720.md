@@ -1,8 +1,8 @@
 ---
 title: "South Sea Bubble: Shares Doubled in 1720 and Fell 58%"
 seo_title: "South Sea Bubble Explained: Share Prices in 1720 and After"
-date: 2027-12-21 15:00:00 +0100
-last_modified_at: 2027-12-21
+date: 2027-06-22 15:00:00 +0200
+last_modified_at: 2027-06-22
 permalink: /articles/south-sea-bubble-1720
 excerpt: "British share prices rose 103% in 1720 and fell 58% in 1721, the largest yearly fall in three centuries of data. The government behind the scheme borrowed at 3% two years later, against 4% before."
 description: "The South Sea Bubble explained with data: British share prices rose 103% in 1720 and fell 58% in 1721, public debt stood at £58 million and the state borrowed at 3% from 1722."
