@@ -2,7 +2,7 @@
 title: "The Plaza Accord: How the Dollar Lost Half Its Value"
 seo_title: "What Was the Plaza Accord? The Dollar's 50% Fall Explained"
 date: 2027-09-21 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2027-09-21
 permalink: /articles/plaza-accord-1985
 excerpt: "On 22 September 1985 five countries agreed to bring the dollar down. A dollar cost 242.05 yen before the meeting and 121.45 yen at the end of 1987, 49.8% less. Japan cut its interest rate in half to cope, and the Nikkei tripled."
 description: "What was the Plaza Accord? After 22 September 1985 the dollar fell 49.8% against the yen and 45.2% against the D-mark, and the Nikkei tripled before losing 63.2%."
