@@ -2,7 +2,7 @@
 title: "The 1933 Bank Holiday: How Closing Every Bank Ended the Runs"
 seo_title: "1933 Bank Holiday Explained: Shares Rose 80% in Four Months"
 date: 2027-03-02 15:00:00 +0100
-last_modified_at: 2027-02-28
+last_modified_at: 2026-12-10
 permalink: /articles/bank-holiday-1933
 excerpt: "On 6 March 1933 every bank in the United States was closed. Four months later share prices were 80% higher, and consumer prices, which had fallen 27% since 1929, had stopped falling."
 description: "The 1933 bank holiday explained with data: US broad money fell 33.5% in four years, shares rose 80% in the four months after and a 27% fall in prices ended."
@@ -69,7 +69,9 @@ change = change.loc["1925":"1937"]
 
 The last wave was the worst. Michigan closed its banks on 14 February 1933, other states followed, and by the inauguration on 4 March banks in 37 states were closed or limited what a depositor could take out, according to the Federal Reserve's [history of the bank holiday](https://www.federalreservehistory.org/essays/bank-holiday-of-1933){:target="_blank"}. Roosevelt's proclamation of 6 March closed the rest. Congress passed the Emergency Banking Act on 9 March, which let the government examine every bank and reopen only the ones it judged sound, and let the Federal Reserve supply them with as many notes as they needed. On Sunday 12 March Roosevelt explained on the radio that the banks which reopened would be safe. They reopened between 13 and 15 March.
 
-The public had taken $1.78 billion in notes out of the banks in the four weeks to 8 March, and by the end of the month about two thirds of that was [back](https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933){:target="_blank"}, so people believed what they had been told. The yearly data shows what followed: broad money grew 8.4% in 1934 and 15.1% in 1935. The repair was not complete, because in 1937 broad money was 2.7% below its level of 1929.
+The public had taken $1.78 billion in notes out of the banks in the four weeks to 8 March, and by the end of the month about two thirds of that was [back](https://www.federalreservehistory.org/essays/emergency-banking-act-of-1933){:target="_blank"}, so people believed what they had been told.
+
+The yearly data shows what followed: broad money grew 8.4% in 1934 and 15.1% in 1935. The repair was not complete, because in 1937 broad money was 2.7% below its level of 1929.
 
 ## Share Prices Rose 80% in the Four Months After
 
@@ -112,7 +114,9 @@ price = price.loc["1929-01":"1937-12"]
 
 **The index averaged 6.23 in March 1933 and 11.23 in July, a rise of 80.3%.** In the whole dataset no other four months come close to it. The next largest rise that does not overlap with these months is the 49.9% to September 1932.
 
-The size of the rise says most about where it started. Share prices had fallen 84.8% between September 1929 and June 1932, and in March 1933 they were 80.1% below the peak. After the rise of 80.3% they were 64.1% below it. A price that has lost four fifths can almost double and still have lost most of its value.
+The size of the rise says most about where it started. Share prices had fallen 84.8% between September 1929 and June 1932, and in March 1933 they were 80.1% below the peak.
+
+After the rise of 80.3% they were 64.1% below it. A price that has lost four fifths can almost double and still have lost most of its value.
 
 The recovery went on to February 1937, when the index stood 42.1% below September 1929, or 29.0% below it after consumer prices. It did not pass the level of September 1929 until September 1954.
 
@@ -201,11 +205,17 @@ unemployment = unemployment.loc["1925":"1941"]
 {% endcapture %}
 {% include ft-chart.html id="bh-economy" src="/assets/data/article-charts.json" label="Unemployment rate and GDP of the United States, 1925 to 1941" code=code_economy mcp="What was the unemployment rate of the United States in each year from 1925 to 1941 in the Global Macro Database, and how did nominal GDP and the GDP deflator change over those years?" %}
 
-**Unemployment was 3.2% in 1929 and 24.9% in 1933, and it did not come below 10% until 1941, when it was 9.9%.** It fell to 14.3% by 1937 and was back at 19.0% a year later.
+**Unemployment was 3.2% in 1929 and 24.9% in 1933, and it did not come below 10% until 1941, when it was 9.9%.**
 
-Output recovered faster than jobs. GDP in dollars was 45.3% lower in 1933 than in 1929, which splits into 26.3% less output and prices that were 25.8% lower. From 1933 output at constant prices grew 10.8% in the first year and 43.2% in four, and in 1936 it passed the level of 1929. In that year 16.9% of the labour force was without work, so a country that produced as much as before was far from repaired.
+It fell to 14.3% by 1937 and was back at 19.0% a year later.
 
-The banking system that came out of the holiday was also much smaller. About 4,000 banks suspended payments in 1933, most of them before 16 March, and at the end of the year the country had just over 14,000 commercial banks, against 23,769 at the end of 1930. The promise of March was made permanent in the Banking Act of 16 June 1933, which set up the Federal Deposit Insurance Corporation. From 1 January 1934 it insured deposits up to $2,500, and in the middle of that year the limit went to $5,000. In 1934 nine insured banks failed.
+Output recovered faster than jobs. GDP in dollars was 45.3% lower in 1933 than in 1929, which splits into 26.3% less output and prices that were 25.8% lower.
+
+From 1933 output at constant prices grew 10.8% in the first year and 43.2% in four, and in 1936 it passed the level of 1929. In that year 16.9% of the labour force was without work, so a country that produced as much as before was far from repaired.
+
+The banking system that came out of the holiday was also much smaller. About 4,000 banks suspended payments in 1933, most of them before 16 March, and at the end of the year the country had just over 14,000 commercial banks, against 23,769 at the end of 1930.
+
+The promise of March was made permanent in the Banking Act of 16 June 1933, which set up the Federal Deposit Insurance Corporation. From 1 January 1934 it insured deposits up to $2,500, and in the middle of that year the limit went to $5,000. In 1934 nine insured banks failed.
 
 ## Then and Now: In 2008 the Deposits Stayed
 
@@ -257,9 +267,15 @@ unemployment_after_2007 = unemployment.loc["2007":"2013"].reset_index(drop=True)
 {% endcapture %}
 {% include ft-chart.html id="bh-then-now" src="/assets/data/article-charts.json" label="US broad money, share prices and unemployment after 1929 and after 2007" code=code_then_now mcp="How did the M2 money supply of the United States change from 1929 to 1935 and from 2007 to 2013 in the Global Macro Database, each as an index with the first year at 100, and what was the unemployment rate in each of those years?" %}
 
-**Broad money grew in every year from 2007 to 2013, by 47.6% in total, where it had fallen 33.5% in the four years after 1929.** It grew 5.6% in 2008 and 10.3% in 2009, the two worst years of that crisis. Between 1934 and 2013 it fell in only two years, 0.1% in 1938 and 0.5% in 1949.
+**Broad money grew in every year from 2007 to 2013, by 47.6% in total, where it had fallen 33.5% in the four years after 1929.**
 
-The deposits stayed because they were insured. On 3 October 2008 the insured amount [went](https://www.fdic.gov/history/2000-2009){:target="_blank"} to $250,000 from $100,000, and nobody with a deposit below the limit had a reason to queue. The crisis was severe all the same. Share prices fell 50.8% between October 2007 and March 2009, and unemployment rose to 9.6% in 2010 from 4.6% in 2007. But share prices were back above their peak in March 2013, after 65 months, where the peak of 1929 took 25 years. Consumer prices were below their level of a year earlier in eight months of 2009, against 41 months in a row after 1930.
+It grew 5.6% in 2008 and 10.3% in 2009, the two worst years of that crisis. Between 1934 and 2013 it fell in only two years, 0.1% in 1938 and 0.5% in 1949.
+
+The deposits stayed because they were insured. On 3 October 2008 the insured amount [went](https://www.fdic.gov/history/2000-2009){:target="_blank"} to $250,000 from $100,000, and nobody with a deposit below the limit had a reason to queue.
+
+The crisis was severe all the same. Share prices fell 50.8% between October 2007 and March 2009, and unemployment rose to 9.6% in 2010 from 4.6% in 2007.
+
+But share prices were back above their peak in March 2013, after 65 months, where the peak of 1929 took 25 years. Consumer prices were below their level of a year earlier in eight months of 2009, against 41 months in a row after 1930.
 
 The run of 2008 happened where the insurance did not reach: in money market funds and in the short-term borrowing of investment banks. Money that is promised back at any moment and is not insured can leave, whatever it is called. It need not be a deposit at all, as the [holders of Mexico's short-term government paper showed in 1994](/articles/tequila-crisis-1994).
 
