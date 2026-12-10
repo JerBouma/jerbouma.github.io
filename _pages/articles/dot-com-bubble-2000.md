@@ -1,7 +1,7 @@
 ---
 title: "Dot-Com Bubble Explained: The Nasdaq's 78% Fall"
 date: 2027-03-09 15:00:00 +0100
-last_modified_at: 2027-03-07
+last_modified_at: 2026-12-10
 permalink: /articles/dot-com-bubble-2000
 excerpt: "Between 10 March 1995 and 10 March 2000 the Nasdaq Composite rose 6.3 times. By 9 October 2002 it had lost 77.9%, and the next record came on 23 April 2015."
 description: "The dot-com bubble explained with daily data: the Nasdaq rose 6.3 times in five years, lost 77.9% in 647 trading days and needed 15 years for a new record."
@@ -65,7 +65,9 @@ from_1998_low = nasdaq.loc["2000-03-10"] / nasdaq.loc["1998-10-08"] - 1
 {% endcapture %}
 {% include ft-chart.html id="dc-index" src="/assets/data/article-charts.json" label="Daily close of the Nasdaq Composite, 1995 to 2003, and the Nasdaq Composite next to the S&P 500" code=code_index mcp="What was the daily close of the Nasdaq Composite (^IXIC) and of the S&P 500 (^GSPC) on 10 March 1995, 10 March 2000 and 9 October 2002, and by how much did each index change between those dates?" %}
 
-**From 802.22 on 10 March 1995 to 5,048.62 on 10 March 2000 the Nasdaq Composite rose 6.3 times.** The S&P 500 rose 2.8 times over the same five years. In the Nasdaq series from 1971 to 2024 no other five years come close. Outside the years 1996 to 2003, the largest rise over five years was 3.4 times, in the five years to March 2014, and that one started at the low of the financial crisis.
+**From 802.22 on 10 March 1995 to 5,048.62 on 10 March 2000 the Nasdaq Composite rose 6.3 times.** The S&P 500 rose 2.8 times over the same five years.
+
+In the Nasdaq series from 1971 to 2024 no other five years come close. Outside the years 1996 to 2003, the largest rise over five years was 3.4 times, in the five years to March 2014, and that one started at the low of the financial crisis.
 
 Most of the rise came at the end. On 8 October 1998, after Russia's default and the rescue of the hedge fund LTCM, the index closed at 1,419.12. In the 358 trading days from that low to the record it rose 255.8%, and in the calendar year 1999 alone it gained 85.6%. The index is weighted by market value, so its largest companies set most of its course.
 
@@ -112,7 +114,9 @@ Bonds made the price of shares stand out even more. In December 1999 the long-te
 
 ## The Index Lost 77.9% in 647 Trading Days
 
-The turn came without a single event to pin it on. The Federal Reserve had been raising its target for the federal funds rate since 30 June 1999, to 6.5% from 4.75% in six steps, and the last step came on 16 May 2000. In the week of 10 to 14 April 2000 the Nasdaq lost 25.3%, and on the Friday of that week it fell 9.7%, its largest fall on one day since 19 October 1987. The distance of the index to its record from 2000 to 2002, with the number of large daily moves per year and the policy rate in the other tabs:
+The turn came without a single event to pin it on. The Federal Reserve had been raising its target for the federal funds rate since 30 June 1999, to 6.5% from 4.75% in six steps, and the last step came on 16 May 2000.
+
+In the week of 10 to 14 April 2000 the Nasdaq lost 25.3%, and on the Friday of that week it fell 9.7%, its largest fall on one day since 19 October 1987. The distance of the index to its record from 2000 to 2002, with the number of large daily moves per year and the policy rate in the other tabs:
 
 {% capture code_fall %}
 ```python
@@ -165,9 +169,13 @@ policy = policy.reindex(nasdaq.index).ffill().loc["1999-01-04":"2002-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="dc-fall" src="/assets/data/article-charts.json" label="Distance of the Nasdaq Composite to its record close, 2000 to 2002, days with a move of 3 percent or more per year, and the federal funds target" code=code_fall mcp="What was the largest drawdown of the Nasdaq Composite (^IXIC) between 10 March 2000 and 31 December 2002 and on which date was its low, and how unusual was its daily move on 14 April 2000 in units of its trailing one-year volatility?" %}
 
-**Between 10 March 2000 and 9 October 2002 the index fell to 1,114.11 from 5,048.62, a loss of 77.9% in 647 trading days.** The S&P 500 lost 49.1% between its own record of 24 March 2000 and the same low. A fall of 20% from a record is the usual threshold for a bear market, and the Nasdaq passed it on 12 April 2000, 23 trading days after its record.
+**Between 10 March 2000 and 9 October 2002 the index fell to 1,114.11 from 5,048.62, a loss of 77.9% in 647 trading days.**
 
-What made the fall hard to sit through is that it did not go in a straight line. On the way down the index rallied by 20% or more four times, and the largest of those rallies was a rise of 44.7% between 21 September 2001 and 4 January 2002. Each one peaked below the peak of the one before. The daily moves show the same unrest. In 1995 the index had moved 3% or more on one trading day. In 2000 it did so on 75 days, 43 of them down and 32 up, and in 2001 on 58.
+The S&P 500 lost 49.1% between its own record of 24 March 2000 and the same low. A fall of 20% from a record is the usual threshold for a bear market, and the Nasdaq passed it on 12 April 2000, 23 trading days after its record.
+
+What made the fall hard to sit through is that it did not go in a straight line. On the way down the index rallied by 20% or more four times, and the largest of those rallies was a rise of 44.7% between 21 September 2001 and 4 January 2002. Each one peaked below the peak of the one before.
+
+The daily moves show the same unrest. In 1995 the index had moved 3% or more on one trading day. In 2000 it did so on 75 days, and in 2001 on 58.
 
 Lower interest rates did not stop it. On 3 January 2001 the Fed [lowered its target by half a percentage point](https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/){:target="_blank"} between two meetings, and the Nasdaq rose 14.2% that day, the largest daily rise in the series from 1971 to 2024. Ten more cuts followed that year, to 1.75% on 11 December 2001. The index ended 2001 at 61.4% below its record and went on falling for another nine months.
 
@@ -224,7 +232,9 @@ falls = pd.DataFrame(falls)
 {% endcapture %}
 {% include ft-chart.html id="dc-recovery" src="/assets/data/article-charts.json" label="The Nasdaq Composite as a percentage above or below its close of 10 March 2000, in dollars and adjusted for consumer prices, 2000 to January 2018" code=code_recovery mcp="On which date did the Nasdaq Composite (^IXIC) first close above its record close of 10 March 2000, how many trading days was that after the record, and how far below that record did it close on 31 October 2007 and on 9 March 2009?" %}
 
-**The first close above the record of March 2000 came on 23 April 2015, at 5,056.06, which is 3,802 trading days and a little over 15 years later.** Between 1971 and 2024 the index fell 20% or more from a record 12 times. The second longest of those round trips, after the record of January 1973, took 1,428 trading days.
+**The first close above the record of March 2000 came on 23 April 2015, at 5,056.06, which is 3,802 trading days and a little over 15 years later.**
+
+Between 1971 and 2024 the index fell 20% or more from a record 12 times. The second longest of those round trips, after the record of January 1973, took 1,428 trading days.
 
 The first recovery did not get far. At its highest close before the financial crisis, on 31 October 2007, the index was 43.4% below the record of 2000. On 9 March 2009 it was 74.9% below it, almost back at the low of 2002. Consumer prices had risen in the meantime, so in purchasing power the low of 2009 was the deeper of the two, at 79.8% below the record.
 
@@ -279,11 +289,15 @@ long_rates = shiller["Long Interest Rate"].loc[["2000-03", "2021-11"]]
 {% endcapture %}
 {% include ft-chart.html id="dc-then-now" src="/assets/data/article-charts.json" label="The Nasdaq Composite after its record closes of 10 March 2000 and 19 November 2021, with the earnings and valuation of the S&P 500 after each" code=code_then_now mcp="How far did the Nasdaq Composite (^IXIC) fall from its record close of 19 November 2021 to its low of 28 December 2022, on which date did it first close above that record again, and how does that compare with its fall from 10 March 2000 to 9 October 2002?" %}
 
-**After the record of November 2021 the index was back at a record on 29 February 2024, 570 trading days later, against 3,802 trading days after the record of March 2000.** The fall was less than half as deep, 36.4% against 77.9%, and it was over after 277 trading days. On day 277 after the record of 2000 the index was 61.9% down and had 370 trading days of falling still to go.
+**After the record of November 2021 the index was back at a record on 29 February 2024, 570 trading days later, against 3,802 trading days after the record of March 2000.**
+
+The fall was less than half as deep, 36.4% against 77.9%, and it was over after 277 trading days. On day 277 after the record of 2000 the index was 61.9% down and had 370 trading days of falling still to go.
 
 The starting points were closer than the outcomes. Both records came after years of rising technology shares, both at a valuation of the broad market far above its long-run average, and both with a central bank that was about to raise rates or was already doing so. The run-up before 2021 was half the size, three times in five years against 6.3 times.
 
-What differed most was the earnings. Twenty-one months after the record of 2000 the twelve-month earnings of the S&P 500 were 51.5% below their level in the record month. After the record of 2021 they were never more than 9.3% below it, and after 36 months they were 8.7% above it. The valuation followed: the ten-year ratio fell to 21.2 after 2000 and to 27.1 after 2021, and three years after the record of 2021 it was back at 37.4.
+What differed most was the earnings. Twenty-one months after the record of 2000 the twelve-month earnings of the S&P 500 were 51.5% below their level in the record month. After the record of 2021 they were never more than 9.3% below it, and after 36 months they were 8.7% above it.
+
+The valuation followed. The ten-year ratio fell to 21.2 after 2000 and to 27.1 after 2021, and three years after the record of 2021 it was back at 37.4.
 
 So a high valuation says how far prices can fall, and it says little about when or whether they will. That is my reading of two episodes, and two is a small sample. What I would watch next to a high ratio is the earnings underneath it. In 2000 a large part of the price rested on profits that had yet to be made, and when the profits of the whole market halved, there were fifteen years between one record and the next. In 2021 the profits were there and kept growing, and the same kind of fall was made good in a little over two years. The ten-year ratio, the twelve-month earnings and the long-term interest rate show which of the two a market is in, though only the earnings of the years after can settle it.
 
