@@ -258,7 +258,7 @@ That changed in 2022. Japanese inflation was above 2% in every one of the 33 mon
 
 The way out was different. The Fed and the Treasury fought it out in public in about a month and ended the cap with one sentence, and the Bank of Japan let go in steps. It widened the range around zero to 0.5 percentage points on 20 December 2022, offered to buy at 1.0% from 28 July 2023, and ended the cap on 19 March 2024 together with its negative policy rate. The 10-year yield averaged 1.09% in December 2024, the highest of the period, with inflation at 3.6%.
 
-In both cases the cap held without trouble until inflation passed the capped yield by several points, and then it went within about two years. For a capped bond market the series to watch is therefore the yield minus inflation, next to the amount the central bank has to buy to hold the price. Japan's 75 quiet months say little about how long a cap can last, because inflation never tested it in those months. Once it did, in 1951 and in 2022, the central bank chose the price level over the bond price.
+In both cases the cap ended once inflation stayed well above the capped yield. For a capped bond market the series to watch is therefore the yield minus inflation, next to the amount the central bank has to buy to hold the price. Japan's 75 quiet months say little about how long a cap can last, because inflation never tested it in those months. Once it did, in 1951 and in 2022, the central bank chose the price level over the bond price.
 
 
 ### Data and method
