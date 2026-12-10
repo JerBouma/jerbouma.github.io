@@ -2,7 +2,7 @@
 title: "South Sea Bubble: Shares Doubled in 1720 and Fell 58%"
 seo_title: "South Sea Bubble Explained: Share Prices in 1720 and After"
 date: 2027-06-22 15:00:00 +0200
-last_modified_at: 2027-06-20
+last_modified_at: 2026-12-10
 permalink: /articles/south-sea-bubble-1720
 excerpt: "British share prices rose 103% in 1720 and fell 58% in 1721, the largest yearly fall in three centuries of data. The government behind the scheme borrowed at 3% two years later, against 4% before."
 description: "The South Sea Bubble explained with data: British share prices rose 103% in 1720 and fell 58% in 1721, public debt stood at £58 million and the state borrowed at 3% from 1722."
@@ -97,7 +97,7 @@ share_of_debt = 31 / debt["Public debt"].loc["1719"]
 {% endcapture %}
 {% include ft-chart.html id="ssb-debt" src="/assets/data/article-charts.json" label="Public sector debt of Britain in millions of pounds and as a share of GDP, per year, 1700 to 1730" code=code_debt mcp="What was the public sector debt of the United Kingdom in millions of pounds and as a share of GDP in each year from 1700 to 1730 according to the Bank of England's millennium of macroeconomic data, and how many times larger was it in 1719 than in 1700?" %}
 
-**Public debt went from £17.8 million in 1700 to £58.2 million in 1719, which is 3.3 times as much, and from 19.7% to 59.8% of GDP.** Much of it was in annuities that ran for decades at the high rates of the war years, and the government could not simply pay those off when rates came down.
+**Public debt went from £17.8 million in 1700 to £58.2 million in 1719, and from 19.7% to 59.8% of GDP.** Much of it was in annuities that ran for decades at the high rates of the war years, and the government could not simply pay those off when rates came down.
 
 In 1720 the company offered to take over about £31 million of that debt, more than half of the total, and to pay the government up to £7.5 million for the right to do so. The holders would swap their annuities for South Sea shares, and the government would pay the company a lower rate than it had paid them. Everything depended on the share price. The higher it stood, the fewer shares the company had to hand over for every £100 of debt, and the more shares it had left to sell for cash. So the company did what it could to push the price up. It sold new shares against a small first payment and lent buyers money with its own shares as security.
 
@@ -125,9 +125,9 @@ index = (prices / prices.loc["1717"] * 100).loc["1715":"1725"]
 {% endcapture %}
 {% include ft-chart.html id="ssb-prices" src="/assets/data/article-charts.json" label="Consumer price index of France, Britain and the Netherlands with 1717 at 100, and the yearly change in France and Britain, 1715 to 1725" code=code_prices mcp="What was the yearly consumer price index of France, the United Kingdom and the Netherlands in each year from 1715 to 1725 according to the Global Macro Database, and how much did prices in each country change in 1720 and between 1717 and 1720?" %}
 
-**French consumer prices rose 39.5% in 1720, and British prices 5.2%.** Between 1717 and 1720 prices in France went up 122.6%, so they more than doubled, against 7.4% in Britain and 6.0% in the Netherlands. The scheme collapsed in the course of 1720, and in 1721 French prices fell 23.1%.
+**French consumer prices rose 39.5% in 1720, and British prices 5.2%.** Between 1717 and 1720 prices in France more than doubled, against a rise of 7.4% in Britain and 6.0% in the Netherlands.
 
-The South Sea Company had no such bank behind it. The Bank of England was a rival that had bid for the same debt, and it did not print money to hold up South Sea shares. So in Britain the bubble stayed inside the share market, and in France it reached the price of bread. That is my reading of it. The yearly price data shows the timing, and a harvest can move these indices by 10% in a year, which is why the gap with the two neighbours says more than the French figure alone.
+The scheme collapsed in the course of 1720, and in 1721 French prices fell 23.1%. The South Sea Company had no such bank behind it. The Bank of England was a rival that had bid for the same debt, and it did not print money to hold up South Sea shares. So in Britain the bubble stayed inside the share market, and in France it reached the price of bread. That is my reading of it. The yearly price data shows the timing, and a harvest can move these indices by 10% in a year, which is why the gap with the two neighbours says more than the French figure alone.
 
 ## From 1722 the Government Borrowed at 3%
 
@@ -200,7 +200,9 @@ back = later[later > data["Share prices"].loc["1846"]].index[0]
 {% endcapture %}
 {% include ft-chart.html id="ssb-then-now" src="/assets/data/article-charts.json" label="Index of share prices in Britain by years since 1719 and since 1842, with the first year at 100, and the yield on long-term government debt in the same years" code=code_then_now mcp="What were the index of share prices and the yield on long-term government bonds in the Bank of England's millennium of macroeconomic data in each year from 1842 to 1852, how much did share prices rise between 1842 and 1846 and fall between 1846 and 1849, and how does that compare with 1719 to 1729?" %}
 
-**Share prices rose 62.2% between 1842 and 1846 and were 20.0% lower in 1849.** They passed the level of 1846 again in 1851, after five years where the level of 1720 took 120. The yield on government debt went from 3.04% in 1844 to 3.52% in 1848, a rise of 48 basis points, and was back at 3.03% in 1852.
+**Share prices rose 62.2% between 1842 and 1846 and were 20.0% lower in 1849.** They passed the level of 1846 again in 1851, after five years where the level of 1720 took 120.
+
+The yield on government debt went from 3.04% in 1844 to 3.52% in 1848 and was back at 3.03% in 1852. That rise was about half the one percentage point the government lost in 1721, and it was gone within four years.
 
 The two are not measured in the same way. The index of the 1840s covers several hundred companies and railways were only a part of it, so railway shares alone fell much further than 20%. But the difference in kind is real as well. The money raised in the 1840s was spent on track and stations that kept earning after their shareholders had lost. The South Sea Company had raised its money against government debt that existed already, and when the price fell there was nothing new underneath it.
 
