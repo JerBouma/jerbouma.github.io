@@ -2,7 +2,7 @@
 title: "What Caused the 2021 Supply Chain Crisis"
 seo_title: "The 2021 Supply Chain Crisis Explained: Causes and Inflation"
 date: 2027-06-01 15:00:00 +0200
-last_modified_at: 2027-05-30
+last_modified_at: 2026-12-10
 permalink: /articles/supply-chain-crisis-2021
 excerpt: "In December 2021 the Global Supply Chain Pressure Index reached 4.43 standard deviations above its average, where the record before 2020 was 1.55. American households were buying 12% more than before the pandemic, and goods prices rose 12.1% in a year."
 description: "The 2021 supply chain crisis explained: the pressure index hit a record 4.43 in December 2021, US retail sales ran 12% above 2020 and goods inflation reached 14.2%."
@@ -61,7 +61,7 @@ below_zero = pressure.loc["2022-01":][pressure.loc["2022-01":] < 0].index[0]
 
 **The index peaked at 4.43 in December 2021, nearly three times its highest value before 2020.** That earlier high, 1.55 in April 2011, followed an earthquake and tsunami that stopped car and electronics plants in Japan, and it was gone within two months.
 
-The pandemic years have two peaks, and they are not the same event. The first came in April 2020, at 3.38, when lockdowns closed factories in China and then in Europe and North America. By October 2020 the index was back at 0.08, an ordinary month. The second rise started from there and lasted much longer: the index stayed above 2 in every month from March 2021 to June 2022. In the autumn of that first year the queues became visible from orbit. A European Union satellite image of 10 October 2021 shows [more than 70 ships](https://eu-space.europa.eu/components/earth-observation-copernicus/image-of-the-day/ships-queuing-enter-terminals-los-angeles-and-long-beach){:target="_blank"} waiting outside the ports of Los Angeles and Long Beach, where one or two used to wait.
+The pandemic years have two peaks, and they are not the same event. The first came in April 2020, at 3.38, when lockdowns closed factories in China and then in Europe and North America. By October 2020 the index was back at 0.08, an ordinary month. The second rise started from there and lasted much longer: the index stayed above 2 in every month from March 2021 to June 2022. In the autumn of 2021 the queues became visible from orbit. A European Union satellite image of 10 October 2021 shows [more than 70 ships](https://eu-space.europa.eu/components/earth-observation-copernicus/image-of-the-day/ships-queuing-enter-terminals-los-angeles-and-long-beach){:target="_blank"} waiting outside the ports of Los Angeles and Long Beach, where one or two used to wait.
 
 The first peak fits the story of shut factories. The second came when most factories had reopened, so something else has to explain it.
 
@@ -99,7 +99,9 @@ usual = (sales.loc["2020-02"] / sales.loc["2015-02"]) ** (1 / 5) - 1
 
 **In March 2021 real retail sales were 14.3% above February 2020, and industrial production was 2.9% below it.** In the five years before the pandemic real sales had grown 1.8% a year, and the largest rise over any 13 months in the data, which starts in 1992, had been 8.3%.
 
-Sales did not fall back. They averaged 12.5% above February 2020 from March to December 2021 and the same in 2022. Industrial production averaged 1.6% below over those ten months of 2021 and was not back at its old level until March 2022. So for a year the country bought about an eighth more goods than before while making slightly fewer, and the difference had to come by ship, much of it from China, whose exports had [risen from 22% to 36% of GDP after it joined the WTO in 2001](/articles/china-wto-accession).
+Sales did not fall back. They averaged 12.5% above February 2020 from March to December 2021 and the same in 2022. Industrial production averaged 1.6% below over those ten months of 2021 and was not back at its old level until March 2022.
+
+So for a year the country bought about an eighth more goods than before while making slightly fewer, and the difference had to come by ship, much of it from China, whose exports had [risen from 22% to 36% of GDP after it joined the WTO in 2001](/articles/china-wto-accession).
 
 That is where the queues came from. A container port, a shipping line or a chip factory is planned for a few percent of growth a year and can't add an eighth to its capacity in months. Closures made it worse in places, such as the weeks in which Chinese ports worked at reduced capacity after local outbreaks in 2021. But a system with 12% more to carry would have been short of ships and berths without them.
 
@@ -130,9 +132,9 @@ end_2021 = index.loc["2021-12"]
 {% endcapture %}
 {% include ft-chart.html id="sc-inputs" src="/assets/data/article-charts.json" label="Prices of tin, aluminium and copper, average of 2019 = 100, 2019 to 2023" code=code_inputs mcp="Using the World Bank commodity prices, what were the monthly prices of tin, aluminum and copper from January 2019 to December 2023 as an index with the average of 2019 at 100, and how high was each in December 2021?" %}
 
-In April 2020, the month of the lockdowns, all three were between 16% and 20% below their 2019 average. **By December 2021 tin cost 2.1 times its 2019 average, copper 1.6 times and aluminium 1.5 times.** Tin went on to $43,983 a tonne in February 2022, the highest monthly price in the World Bank's data, which starts in 1960.
+In April 2020, the month of the lockdowns, all three were below their 2019 average. **By December 2021 tin cost 2.1 times its 2019 average, copper 1.6 times and aluminium 1.5 times.**
 
-Tin rose most, and of the three it is the metal most tied to electronics, which households bought a lot more of in those years. The timing points the same way. In the months of 2020 in which mines, smelters and factories were closed the prices fell, and they rose when the buying came back.
+Tin went on to $43,983 a tonne in February 2022, the highest monthly price in the World Bank's data, which starts in 1960. It rose most, and of the three it is the metal most tied to electronics, which households bought a lot more of in those years. The timing points the same way. In the months of 2020 in which mines, smelters and factories were closed the prices fell, and they rose when the buying came back.
 
 ## Goods Prices Rose 12.1% in a Year, Services 4.0%
 
@@ -170,15 +172,17 @@ correlation = {lag: pressure.loc["2019-01":"2024-12"].corr(inflation["Goods"].sh
 {% endcapture %}
 {% include ft-chart.html id="sc-inflation" src="/assets/data/article-charts.json" label="Goods and services inflation in the United States, 2019 to 2024 and since 1957" code=code_inflation mcp="What was US consumer price inflation for goods and for services in each month from January 2019 to December 2024, when did each peak, and in which months did goods prices rise faster than services prices?" %}
 
-**In December 2021, the month the pressure index peaked, goods prices were 12.1% higher than a year before and services prices 4.0%.** In the ten years to 2019 the averages had been 0.9% for goods and 2.3% for services. Goods prices normally rise less than services prices, because factories get more efficient faster than hairdressers and landlords do. Between 1990 and 2019 goods inflation was the higher of the two in about one month in five. From January 2021 to October 2022 it was higher in all 22 months.
+**In December 2021, the month the pressure index peaked, goods prices were 12.1% higher than a year before and services prices 4.0%.** In the ten years to 2019 the averages had been 0.9% for goods and 2.3% for services.
 
-Goods inflation peaked at 14.2% in March 2022, three months after the index. That is the highest value in the series, which starts in 1957, and above the 13.7% of March 1980. Some caution is due with that last step, because petrol is part of goods and the oil price rose after Russia invaded Ukraine on 24 February 2022.
+Goods prices normally rise less than services prices, because factories get more efficient faster than hairdressers and landlords do. Between 1990 and 2019 goods inflation was the higher of the two in about one month in five. From January 2021 to October 2022 it was higher in all 22 months.
+
+Goods inflation peaked at 14.2% in March 2022, three months after the index. That is the highest value in the series, which starts in 1957, and above the 13.7% of March 1980. Some caution is due with that record, because petrol is part of goods and the oil price rose after Russia invaded Ukraine on 24 February 2022.
 
 How much of the inflation was supply and how much demand can't be read from these two lines. Adam Shapiro of the Federal Reserve Bank of San Francisco sorted the categories of consumer spending by whether their prices and quantities moved together or apart, and found that [supply factors explain about half](https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/06/how-much-do-supply-and-demand-drive-inflation/){:target="_blank"} of the rise in inflation up to the spring of 2022. The pressure index itself is built with the demand part taken out, which is one reason it should not be read as the whole story of those prices.
 
 ## The Pressure Was Gone by February 2023, Services Inflation Was Not
 
-The shortage ended within about a year. The index fell from 4.43 in December 2021 to 1.34 a year later and was below zero in February 2023, at -0.24. In May 2023 it reached -1.56, the lowest value in the data. The metals were back near their 2019 prices before that: tin stood 4% above its 2019 average in October 2022.
+The shortage ended within about a year. The index fell from 4.43 in December 2021 to 1.34 a year later and was below zero in February 2023. In May 2023 it reached -1.56, the lowest value in the data. The metals were back near their 2019 prices before that: tin stood 4% above its 2019 average in October 2022.
 
 Goods prices followed. In June 2023 they were 1.2% lower than a year before. Retail sales had not fallen. In December 2022 they were 9.5% above February 2020 in real terms, but they had stopped growing in the spring of 2021. My reading is that this was enough. Once the amount to be carried no longer rose, two years of added ships and longer port hours caught up with it. The data shows the timing and can't prove that explanation.
 
@@ -220,7 +224,9 @@ sales_2024 = sales.loc["2024-01":"2024-12"].mean() / sales.loc["2023-01":"2023-1
 {% endcapture %}
 {% include ft-chart.html id="sc-then-now" src="/assets/data/article-charts.json" label="Ships per day through the Panama Canal and the Suez Canal, the Global Supply Chain Pressure Index and US goods inflation, 2023 and 2024" code=code_then_now mcp="Using the IMF PortWatch chokepoint transits, what was the average number of ships per day through the Panama Canal and the Suez Canal in each month of 2023 and 2024, and what were the New York Fed Global Supply Chain Pressure Index and US goods inflation in each month of 2024?" %}
 
-**In January 2024 the Panama Canal carried 19.5 ships a day, 40% fewer than a year earlier, and the Suez Canal 48.0, down 32%.** Over the whole of 2024 the Suez Canal averaged 39.6 ships a day against 73.7 in 2023. Two of the main routes of world trade were restricted in the same months, which did not happen in 2021.
+**In January 2024 the Panama Canal carried 19.5 ships a day, 40% fewer than a year earlier, and the Suez Canal 48.0, down 32%.**
+
+Over the whole of 2024 the Suez Canal averaged 39.6 ships a day against 73.7 in 2023. Two of the main routes of world trade were restricted in the same months, which did not happen in 2021.
 
 The pressure index stayed between -0.97 and 0.20 in every month of 2024, and goods inflation in the United States between -1.3% and 0.6%. Ships sailed around Africa, deliveries took longer, and consumer prices of goods did not react.
 
