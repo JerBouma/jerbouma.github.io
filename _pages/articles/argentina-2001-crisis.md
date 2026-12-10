@@ -2,7 +2,7 @@
 title: "Argentina's 2001 Crisis: Peg, Corralito and Default"
 seo_title: "Argentina 2001 Crisis Explained: Peg, Corralito, Default"
 date: 2027-12-21 15:00:00 +0100
-last_modified_at: 2026-12-10
+last_modified_at: 2027-12-21
 permalink: /articles/argentina-2001-crisis
 excerpt: "On 23 December 2001 Argentina stopped paying its debt, and two weeks later the peg of one peso to one dollar was gone. By 26 June 2002 a peso had lost 74.5% of its dollar value and output per person was 21.7% below 1998."
 description: "Argentina's 2001 crisis explained: the one-to-one peg, the corralito and the default. The peso lost 74.5% against the dollar and output per person fell 21.7%."
