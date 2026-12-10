@@ -2,7 +2,7 @@
 title: "The 1967 Pound Devaluation: From $2.80 to $2.40"
 seo_title: "1967 Pound Devaluation: Why Sterling Fell to $2.40"
 date: 2027-11-16 15:00:00 +0100
-last_modified_at: 2027-11-14
+last_modified_at: 2026-12-10
 permalink: /articles/pound-devaluation-1967
 excerpt: "On 18 November 1967 the British government cut the pound from $2.80 to $2.40, 14.3% less. Prices had risen twice as fast as in the United States since 1950, and the reserves were smaller than the credit needed to defend the rate."
 description: "The 1967 pound devaluation from $2.80 to $2.40: why a 14.3% cut followed 17 years of higher inflation, Bank Rate at 8%, and what happened to trade and prices."
@@ -210,7 +210,9 @@ inflation = index["United Kingdom"].pct_change(12).loc["1966-01":"1972-12"]
 
 **Import prices rose 11.1% in 1968, and consumer prices were 5.9% higher in December 1968 than a year earlier, against 1.9% in November 1967.** A country that imports much of its food and raw materials cannot devalue abroad only. Callaghan had been plainer in the House of Commons, where he said the country "must expect in the coming months a small but noticeable rise in prices".
 
-The trade figures moved in the order that textbooks call the J-curve. Imports cost more at once, while the volumes take time. So in 1968 exports grew 12.3% in volume and the current account was no better than the year before, a deficit of 0.7% of GDP in both years. The turn came in 1969, with a surplus of 0.8% of GDP, and by 1971 the surplus was 1.6%. In pounds the current account went from a deficit of £298 million in 1967 to a surplus of £411 million in 1969. Callaghan's aim on 20 November had been an improvement "of at least £500 million a year", and the change over those two years was £709 million.
+The trade figures moved in the order that textbooks call the J-curve. Imports cost more at once, while the volumes take time. So in 1968 exports grew 12.3% in volume and the current account was no better than the year before, a deficit of 0.7% of GDP in both years. The turn came in 1969, with a surplus of 0.8% of GDP, and by 1971 the surplus was 1.6%.
+
+In pounds the current account went from a deficit of £298 million in 1967 to a surplus of £411 million in 1969. Callaghan's aim on 20 November had been an improvement "of at least £500 million a year", and the change over those two years was £709 million.
 
 The gain did not last, and my reading is that prices are the reason again. Inflation was 7.9% in November 1970, three years after the devaluation, and the real rate was back at 135.3 in 1972, close to the 139.3 of 1966. On 23 June 1972 the pound was floated. The data shows that sequence and cannot prove the cause: wages, the budget and world prices all moved in those years as well.
 
@@ -288,9 +290,13 @@ import_prices_1993 = millennium.loc["1993", "Import prices"] / millennium.loc["1
 {% endcapture %}
 {% include ft-chart.html id="p67-then-now" src="/assets/data/article-charts.json" label="The pound, consumer price inflation and the Bank of England's rate around the devaluations of November 1967 and September 1992" code=code_then_now mcp="What was the daily BIS exchange rate of the United Kingdom and of Germany against the US dollar from 24 June 1992 to 16 December 1993, by how much did the pound change against the D-mark between 16 September 1992 and 24 February 1993, on which days did the central bank policy rate of the United Kingdom change in 1992 and 1993, and what was the change on a year earlier of the OECD monthly consumer price index of the United Kingdom from September 1991 to September 1995?" %}
 
-**A pound cost 2.7781 D-marks on 16 September 1992 and 2.3335 on 24 February 1993, 16.0% less, against the 14.3% of 1967.** In 1967 the fall happened in one step and stayed: 320 trading days later the pound stood at 86.1% of its old level. In 1992 the market set the new rate, and after the same number of days the pound was at 91.6%.
+**A pound cost 2.7781 D-marks on 16 September 1992 and 2.3335 on 24 February 1993, 16.0% less, against the 14.3% of 1967.**
 
-What came after differs more than the falls do. Consumer price inflation was 3.7% in September 1992, 2.7% a year later and 1.9% two years later, where it had gone from 1.9% to 5.2% and 5.4% after November 1967. Import prices did rise, by 8.5% in 1993 against 11.1% in 1968. The Bank of England's rate went the other way as well: it was 9.88% on the day the pound left and 5.88% on 26 January 1993, while in 1967 it had been raised to 8%.
+In 1967 the fall happened in one step and stayed: 320 trading days later the pound stood at 86.1% of its old level. In 1992 the market set the new rate, and after the same number of days the pound was at 91.6%.
+
+What came after differs more than the falls do. Consumer price inflation was 3.7% in September 1992, 2.7% a year later and 1.9% two years later, where it had gone from 1.9% to 5.2% and 5.4% after November 1967.
+
+Import prices did rise, by 8.5% in 1993 against 11.1% in 1968. The Bank of England's rate went the other way as well: it was 9.88% on the day the pound left and 5.88% on 26 January 1993, while in 1967 it had been raised to 8%.
 
 The yearly data points to one difference between the two. Unemployment was 3.4% in 1967 and 10.0% in 1992. In an economy with little spare labour, dearer imports end up in wages and then in all other prices, and the advantage of the lower rate is gone within a few years. With a tenth of the workforce out of work that did not happen. That is my reading of the two episodes, and two cases do not prove it. A peg held with borrowed reserves fails in the same way each time, as [Mexico's peso did in 1994](/articles/tequila-crisis-1994). For what a devaluation does afterwards I would therefore watch the real exchange rate next to the nominal one, which shows how much of the cut is left, and the import price index, which moves first. Next to that comes the unemployment rate, as a measure of how easily higher import prices pass into wages.
 
