@@ -2,7 +2,7 @@
 title: "Why Did Gold Peak in 1980? A 19-Fold Rise, Then an 83% Fall"
 seo_title: "Why Did Gold Peak in 1980? The Rise and the 20-Year Fall"
 date: 2027-01-19 15:00:00 +0100
-last_modified_at: 2027-01-17
+last_modified_at: 2026-12-10
 permalink: /articles/gold-peak-1980
 excerpt: "Gold averaged $675 an ounce in January 1980, 19 times the $35 of January 1970. In real terms it then lost 83% by April 2001, and the peak of 2011 stayed 10% below it."
 description: "Why did gold peak in 1980? The price rose 19-fold in ten years to $675 while cash paid less than inflation, then lost 83% in real terms by April 2001."
@@ -57,7 +57,7 @@ setback = gold.loc["1976-08"] / gold.loc["1974-12"] - 1
 {% endcapture %}
 {% include ft-chart.html id="g80-price" src="/assets/data/article-charts.json" label="Gold price, 1968 to 1980" code=code_price mcp="What was the monthly average gold price in the World Bank commodity price data from January 1968 to December 1980, and how many times did it rise between January 1970 and January 1980 and between January 1979 and January 1980?" %}
 
-The rise came in two waves. The first took the price from $43 in August 1971 to $184 in December 1974. Then it fell 40%, to $110 in August 1976, and it was not back at $184 until March 1978.
+The rise came in two waves. The first took the price from $43 in August 1971 to $184 in December 1974. Then it fell 40%, to $110 in August 1976, and it was not back at that level until March 1978.
 
 **Between January 1970 and January 1980 the monthly average price went from $35 to $675 an ounce, 19 times as much.** The day everyone remembers lies above that average: on 21 January 1980 the London afternoon fixing [was $850](https://www.csmonitor.com/1980/0122/012214.html){:target="_blank"}, 24 times the old official price.
 
@@ -127,7 +127,9 @@ months_above_600 = gold[gold > 600].loc[:"2005-12"].index.tolist()
 
 **Gold averaged $227 in January 1979 and $675 in January 1980, close to three times as much in twelve months.** The last two months did most of it: the price was $392 in November 1979, so it rose 72% between then and January. At the end of December 1979 the Soviet Union [sent its army into Afghanistan](https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan){:target="_blank"}, and that came on top of the revolution in Iran and an oil price that had tripled in the year before.
 
-Silver shows how much of the last leg was a scramble. It went from $6.20 an ounce in January 1979 to $38.90 in January 1980, more than six times as much, and was $12.70 in May 1980. The Hunt family had built a very large silver position in those months, which a [staff report of the Securities and Exchange Commission](https://www.sechistorical.org/collection/papers/1980/1982_1001_SECSilverCrisis_01.pdf){:target="_blank"} later described. Gold fell less far. It was $554 in March 1980 and back at $674 in September, and the eight months in which it averaged more than $600 were all in 1980. It didn't average more than $600 again until 2006.
+Silver shows how much of the last leg was a scramble. It went from $6.20 an ounce in January 1979 to $38.90 in January 1980, more than six times as much, and was $12.70 in May 1980. The Hunt family had built a very large silver position in those months, which a [staff report of the Securities and Exchange Commission](https://www.sechistorical.org/collection/papers/1980/1982_1001_SECSilverCrisis_01.pdf){:target="_blank"} later described.
+
+Gold fell less far. It was $554 in March 1980 and back at $674 in September, and the eight months in which it averaged more than $600 were all in 1980. It didn't average that much again until 2006.
 
 ## In Real Terms Gold Lost 83% by April 2001
 
@@ -163,7 +165,9 @@ drawdowns = drawdowns[["Largest Drawdown", "Drawdown Peak Date", "Drawdown Troug
 
 In dollars of the day the low came in July 1999, at $256, which is 62% below the $675 of January 1980. The price was back at $675 in May 2006, more than 26 years after the peak.
 
-**In dollars of December 2015 gold went from $2,052 in January 1980 to $348 in April 2001, a loss of 83%.** The two numbers differ because of inflation. In April 2001 the price in dollars of the day was $260, down 61%, and over those 21 years consumer prices had risen 127%. An ounce bought for $675 was worth $260 in dollars that each bought less than half of what they did in 1980.
+**In dollars of December 2015 gold went from $2,052 in January 1980 to $348 in April 2001, a loss of 83%.**
+
+In April 2001 the price in dollars of the day was $260, down 61%. The difference is inflation, as consumer prices had risen 127% over those 21 years. An ounce bought at the peak was worth $260 in dollars that each bought less than half of what they did in 1980.
 
 This is the part of the story that sits badly with gold as protection against inflation. Over the 1970s it did far more than keep up with prices, and over the twenty years after 1980 it lost value while prices more than doubled. An investor who bought in January 1980 had not been made whole in real terms by December 2015, the last month of this series.
 
@@ -198,9 +202,13 @@ gap = real.loc["2011-09"] / real.loc["1980-01"] - 1
 {% endcapture %}
 {% include ft-chart.html id="g80-then-now" src="/assets/data/article-charts.json" label="Real gold price around the peaks of January 1980 and September 2011, peak month at 100" code=code_then_now mcp="Using the World Bank commodity price data with an end date of 31 December 2015 and the gold price deflated with United States consumer prices, how did the real gold price of September 2011 compare with that of January 1980, and how far had the real price fallen 51 months after each of those two months?" %}
 
-**In dollars of December 2015 the September 2011 price was $1,847, which is 10% below the $2,052 of January 1980.** Only three months in the whole series were higher in real terms, and all three were in 1980. The setting was familiar. The federal funds rate was close to zero in 2011 and inflation averaged 3.2%, so cash again paid about 3 percentage points less than inflation.
+**In dollars of December 2015 the September 2011 price was $1,847, which is 10% below the $2,052 of January 1980.** Only three months in the whole series were higher in real terms, and all three were in 1980.
 
-What came after was milder. By December 2015, 51 months after the peak, gold was $1,076 and had lost 42% in real terms. The same number of months after January 1980 the loss was 57%. The 2011 run-up had also been the slower of the two: the real price rose 4.9 times in the ten years before September 2011, against 9.4 times before January 1980, and there was no final leg like the 72% of the two months to January 1980. Gold was not the only commodity that fell in those years, as [the oil price crash of 2014](/articles/oil-price-crash-2014) shows.
+The setting was familiar. The federal funds rate was close to zero in 2011 and inflation averaged 3.2%, so cash again paid about 3 percentage points less than inflation.
+
+What came after was milder. By December 2015, 51 months after the peak, gold was $1,076 and had lost 42% in real terms. The same number of months after January 1980 the loss was 57%.
+
+The 2011 run-up had also been the slower of the two: the real price rose 4.9 times in the ten years before September 2011, against 9.4 times before January 1980, and there was no final leg like the 72% of the two months to January 1980. Gold was not the only commodity that fell in those years, as [the oil price crash of 2014](/articles/oil-price-crash-2014) shows.
 
 The real rate turned in a different way as well. After 2011 the Federal Reserve did not raise its rate until December 2015. Inflation fell instead, to 0.1% on average in 2015, and that brought the real rate back to zero without any action from the Fed. So for gold I would watch the policy rate minus inflation and not the policy rate alone, the price in real terms instead of in dollars of the day, and how fast the last part of a rise goes. A price that triples in a year, as it did in 1979, has little to do with what cash earns.
 
