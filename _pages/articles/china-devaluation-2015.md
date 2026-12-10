@@ -2,7 +2,7 @@
 title: "China's 2015 Devaluation: A 2% Move That Shook Markets"
 seo_title: "China Devaluation 2015: The Yuan's 1.9% Fall Explained"
 date: 2027-08-10 15:00:00 +0200
-last_modified_at: 2027-08-08
+last_modified_at: 2026-12-10
 permalink: /articles/china-devaluation-2015
 excerpt: "On 11 August 2015 the yuan lost 1.9% against the dollar, its largest one-day fall since 2005. Two weeks later the S&P 500 had dropped 11.2% in six trading days, and holding the rate after that cost China $802 billion of reserves."
 description: "China's 2015 devaluation explained: the yuan fell 1.9% on 11 August 2015, the S&P 500 lost 11.2% in six trading days and China's reserves fell $802 billion."
@@ -34,7 +34,7 @@ Why did a move of 2% shake markets for weeks? Two weeks later the S&P 500 had fa
 
 ## The Yuan Fell 1.9% in a Day
 
-Until 20 July 2005 a dollar cost 8.2765 yuan, day after day. On 21 July 2005 China revalued by 2.0% to 8.11 and let the yuan rise slowly from there, with a pause between August 2008 and June 2010 in which it stayed between 6.78 and 6.89. Yuan per dollar since 2005, with the summer of 2015 in the second tab:
+Until 20 July 2005 a dollar cost 8.2765 yuan, day after day. On 21 July 2005 China revalued by 2.0% and let the yuan rise slowly from there, with a pause between August 2008 and June 2010 in which it stayed between 6.78 and 6.89. Yuan per dollar since 2005, with the summer of 2015 in the second tab:
 
 {% capture code_yuan %}
 ```python
@@ -67,7 +67,9 @@ By 14 January 2014 a dollar bought 6.0428 yuan, 27.0% fewer than before the reva
 
 On the morning of 11 August 2015 the People's Bank of China changed how it sets the daily fixing, the midpoint around which the yuan may trade 2% up or down. From then on, as John Clark of the Federal Reserve Bank of New York [describes it](https://www.newyorkfed.org/research/staff_reports/sr828){:target="_blank"}, the fixing would be set with reference to the previous day's closing level.
 
-**A dollar cost 6.3250 yuan on 11 August 2015, 1.9% more than the day before, and 6.3982 two days later, 3.0% more.** In principle the new rule allowed far more. Clark notes that the yuan could have fallen as much as 10% in a week, and that the authorities intervened heavily to prevent it. The rate ended August at 6.3824.
+**A dollar cost 6.3250 yuan on 11 August 2015, 1.9% more than the day before, and 6.3982 two days later, 3.0% more.**
+
+In principle the new rule allowed far more. Clark notes that the yuan could have fallen as much as 10% in a week, and that the authorities intervened heavily to prevent it. The rate ended August at 6.3824.
 
 ## The Dollar Had Carried the Yuan Up 13%
 
@@ -136,11 +138,11 @@ policy_rate = policy_rate.loc["2015-06-26":"2015-08-27"]
 {% endcapture %}
 {% include ft-chart.html id="cny-shanghai" src="/assets/data/article-charts.json" label="Shanghai Composite index from 2014 to 2016, and its distance below its highest close" code=code_shanghai mcp="What were the daily closes of the Shanghai Composite index (000001.SS) from 2 January 2014 to 30 December 2016, how far did it fall between its close of 12 June 2015 and its close of 10 August 2015, and how far between 17 August 2015 and 26 August 2015?" %}
 
-The index had risen two and a half times in a year, from 2,048.33 on 30 June 2014 to 5,166.35 on 12 June 2015. Then it turned. By 8 July it had lost 32.1%, and on 29 June the People's Bank of China had lowered its lending rate to 4.85% from 5.10%.
+The index had risen two and a half times in a year, to a high of 5,166.35 on 12 June 2015. Then it turned. By 8 July it had lost 32.1%, and on 29 June the People's Bank of China had lowered its lending rate to 4.85% from 5.10%.
 
 **On 10 August 2015, the day before the devaluation, the Shanghai Composite closed at 3,928.42, 24.0% below its high of two months earlier.** A country with a falling stock market and a central bank that was cutting rates then let its currency go. To investors that looked like an economy in need of help from its exchange rate. This is my reading of the mood, and Robert McCauley and Chang Shu of the Bank for International Settlements put it more briefly: the fixing reform "[shook global markets](https://www.bis.org/publ/work727.htm){:target="_blank"}".
 
-The second leg down came a week later. From 17 to 26 August the index fell 26.7% in seven trading days, to 2,927.29. The 8.5% it lost on 24 August was its largest one-day fall since February 2007. On 26 August the People's Bank of China lowered its lending rate to 4.60% from 4.85%. The low of the whole episode came on 28 January 2016 at 2,655.66, 48.6% below the high.
+The second leg down came a week later. From 17 to 26 August the index fell 26.7% in seven trading days. The 8.5% it lost on 24 August was its largest one-day fall since February 2007. On 26 August the People's Bank of China lowered its lending rate to 4.60% from 4.85%. The low of the whole episode came on 28 January 2016, 48.6% below the high.
 
 ## The S&P 500 Fell 11.2% in Six Trading Days
 
@@ -186,9 +188,11 @@ currencies = currencies / currencies.loc["2015-08-10"] * 100
 
 On the day of the devaluation the S&P 500 lost 1.0%. On 17 August it closed at 2,102.44, 0.1% below where it stood before the yuan moved. Up to that point American shares had more or less ignored the news.
 
-**From 17 to 25 August 2015 the S&P 500 fell 11.2% in six trading days, to 1,867.61, which made it a correction, a fall of 10% or more from the recent peak.** The 3.9% of 24 August was its largest one-day loss since August 2011. The VIX, the volatility that option prices imply for the next 30 days, closed at 40.74 that day against 13.02 a week earlier. It had not closed that high since October 2011.
+**From 17 to 25 August 2015 the S&P 500 fell 11.2% in six trading days, to 1,867.61, which made it a correction, a fall of 10% or more from the recent peak.**
 
-Those six days are the same days on which Shanghai fell 26.7%. The S&P 500 fell with the Chinese stock market and not with the yuan, and I think the devaluation mattered mostly because it changed how investors looked at China. The series give the dates and can't prove the cause.
+The 3.9% of 24 August was its largest one-day loss since August 2011. The VIX, the volatility that option prices imply for the next 30 days, closed at 40.74 that day against 13.02 a week earlier. It had not closed that high since October 2011.
+
+Shanghai fell 26.7% over nearly the same days, from 17 to 26 August. The S&P 500 fell with the Chinese stock market and not with the yuan, and I think the devaluation mattered mostly because it changed how investors looked at China. The series give the dates and can't prove the cause.
 
 Currencies of countries that sell to China or compete with it moved more than the yuan itself. By 24 August a dollar cost 8.4% more in Malaysian ringgit and 5.9% more in Turkish lira than on 10 August, against 3.1% more in yuan. On 17 September the Federal Reserve left its interest rate unchanged and wrote that "[recent global economic and financial developments](https://www.federalreserve.gov/newsevents/pressreleases/monetary20150917a.htm){:target="_blank"} may restrain economic activity somewhat". The S&P 500 closed above its level of 17 August again on 2 November 2015, 48 trading days after the low.
 
@@ -263,11 +267,11 @@ paths = pd.DataFrame({"Around 11 August 2015": around("2015-08-10"), "Around 5 A
 {% endcapture %}
 {% include ft-chart.html id="cny-then-now" src="/assets/data/article-charts.json" label="Chinese yuan per US dollar in 2019, and the S&P 500 around 11 August 2015 and 5 August 2019" code=code_then_now mcp="What was the daily BIS exchange rate of the Chinese yuan against the US dollar from 2 January 2019 to 31 December 2019, and how did the S&P 500 (^GSPC) move from 20 trading days before to 60 trading days after its closes of 10 August 2015 and 2 August 2019 when each of those closes is set to 100?" %}
 
-On 5 August 2019, in the middle of a tariff dispute with the United States, a dollar went from 6.9384 to 7.0385 yuan. It was the first close above 7 since May 2008, and at 1.4% the largest one-day fall of the yuan since 11 August 2015. The S&P 500 lost 3.0% that day, its worst day of 2019, and the US Treasury [named China a currency manipulator](https://home.treasury.gov/news/press-releases/sm751){:target="_blank"} the same evening.
+On 5 August 2019, in the middle of a tariff dispute with the United States, a dollar went to 7.0385 yuan. It was the first close above 7 since May 2008, and at 1.4% the largest one-day fall of the yuan since 11 August 2015. The S&P 500 lost 3.0% that day, its worst day of 2019, and the US Treasury [named China a currency manipulator](https://home.treasury.gov/news/press-releases/sm751){:target="_blank"} the same evening.
 
-**The S&P 500 closed above its level of before the fall again on 8 August 2019, four trading days later, where in 2015 that took 60 trading days.** Its lowest close of the following weeks was 3.1% below the starting point, against 11.2% in 2015. The yuan weakened further, to 7.1787 on 3 September, and ended 2019 at 6.9615.
+**The S&P 500 closed above its level of before the fall again on 8 August 2019, four trading days later, where in 2015 that took 60 trading days.** Its lowest close of the following weeks was 3.1% below the starting point, against 11.2% in 2015.
 
-The two moves were nearly the same size, so the size can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the fixing rule had been in use for four years and the cause, the tariffs, was public. For a managed currency I would therefore watch three things besides the rate itself. The first is the effective exchange rate, which shows the pressure that builds up while the rate against the dollar looks calm. The second is the level of reserves, which shows what the calm costs. The third is the state of the country's own stock market on the day the rate moves.
+The yuan weakened further, to 7.1787 on 3 September, and ended 2019 at 6.9615. The two one-day moves were nearly the same size, so the size can't explain the difference. In 2015 nobody outside the central bank knew what the new rule meant or how far the yuan would be allowed to go, and the Chinese stock market was falling at the same time. In 2019 the fixing rule had been in use for four years and the cause, the tariffs, was public. For a managed currency I would therefore watch three things besides the rate itself. The first is the effective exchange rate, which shows the pressure that builds up while the rate against the dollar looks calm. The second is the level of reserves, which shows what the calm costs. The third is the state of the country's own stock market on the day the rate moves.
 
 
 ### Data and method
