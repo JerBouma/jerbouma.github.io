@@ -1,9 +1,9 @@
 ---
 title: "Why Did Oil Go Negative in 2020? A $55.90 Fall in a Day"
 date: 2028-04-18 15:00:00 +0200
-last_modified_at: 2028-04-18
+last_modified_at: 2026-12-10
 permalink: /articles/negative-oil-prices-2020
-excerpt: "On 20 April 2020 the May contract for WTI crude oil settled at -$37.63 a barrel, $55.90 below the previous close. Brent never closed below $19.33, and the month of April averaged $16.50."
+excerpt: "On 20 April 2020 the May contract for WTI crude oil settled at -$37.63 a barrel, $55.90 below the previous close. Brent never closed below $19.33, and WTI averaged $16.50 over the month of April."
 description: "Why oil went negative in 2020: the May WTI contract settled at -$37.63 on 20 April, a fall of $55.90 in a day, with storage at Cushing filling up. Brent stayed above $19."
 layout: single
 classes: wide-sidebar article-document
@@ -91,7 +91,9 @@ fall_to_april = prices.loc["2020-04"] / prices.loc["2020-01"] - 1
 {% endcapture %}
 {% include ft-chart.html id="nop-monthly" src="/assets/data/article-charts.json" label="Monthly average price of Brent, Dubai and WTI crude oil, January 2019 to December 2020" code=code_monthly mcp="What were the World Bank's monthly average prices of WTI, Brent and Dubai crude oil in US dollars from January 2020 to June 2020, and by how much did each fall between January and April 2020?" %}
 
-**Between January and April 2020 the monthly average of Brent fell 63.4%, that of Dubai 63.5% and that of WTI 71.3%, to $16.50 a barrel.** So the glut was a worldwide one, and American oil came off slightly worse than the rest. The producers did respond. OPEC and its partners agreed on 12 April to cut output by 9.7 million barrels a day, but the cut only took effect on 1 May, ten days after the May contract had stopped trading.
+**Between January and April 2020 the monthly average of Brent fell 63.4%, that of Dubai 63.5% and that of WTI 71.3%, to $16.50 a barrel.** So the glut was a worldwide one, and American oil came off slightly worse than the rest.
+
+The producers did respond. OPEC and its partners agreed on 12 April to cut output by 9.7 million barrels a day, but the cut only took effect on 1 May, ten days after the May contract had stopped trading.
 
 Until then the oil that nobody burned had to be stored. In the week to 17 April American refineries processed 12.8 million barrels a day, which the Energy Information Administration put at 24% less than a year earlier. The tanks at Cushing held 60 million barrels that week, against a working capacity of 76 million. That doesn't sound full, but the agency noted that part of the empty space had already been leased or promised to others. A trader without a storage contract couldn't count on it.
 
@@ -162,9 +164,11 @@ roll_day = close.loc["2020-04-22"] / close.loc["2020-04-21"] - 1
 {% endcapture %}
 {% include ft-chart.html id="nop-fund" src="/assets/data/article-charts.json" label="The front-month WTI futures price and the United States Oil Fund in 2020, end of 2019 = 100" code=code_fund mcp="By how much did WTI crude oil futures (CLUSD) and the United States Oil Fund (USO) change between their closes of 31 December 2019 and 31 December 2020, and between 28 April 2020 and 31 December 2020?" %}
 
-**Over 2020 the price of the nearest contract fell 20.5%, to $48.52 from $61.06, and the fund fell 67.8%.** At the end of March the two were level, both about 67% below the end of 2019. The gap opened in April and never closed. From the fund's lowest close on 28 April to the end of the year, the nearest contract went up almost four times and the fund gained 93.7%.
+**Over 2020 the price of the nearest contract fell 20.5%, to $48.52 from $61.06, and the fund fell 67.8%.**
 
-The change of contract on 22 April shows how that happens. The series goes from the May contract at $10.01 to the June contract at $13.78, a step up of 37.7%, and the fund fell 10.7% that day. A later contract that costs more than the nearest one is called contango, and it was steep that month because storing oil until June was worth a lot. An investor who moves from the cheap contract to the dear one buys fewer barrels with the same money, and gets none of the rise that the chained series shows.
+At the end of March the two were level, both about 67% below the end of 2019. The gap opened in April and never closed. From the fund's lowest close on 28 April to the end of the year, the nearest contract went up almost four times and the fund gained 93.7%.
+
+The change of contract on 22 April shows how that happens. The series goes from the May contract at $10.01 to the June contract at $13.78, a step up of 37.7%, and the fund fell 10.7% that day. A market in which the later contract costs more than the nearest one is in contango, and the contango was steep that month because storing oil until June was worth a lot. An investor who moves from the cheap contract to the dear one buys fewer barrels with the same money, and gets none of the rise that the chained series shows.
 
 What I would keep from the episode is this split. The return on a futures position is the change in the price plus what the move from one contract to the next costs or earns. In 2020 the second part was the larger one. I can't split the fund's shortfall exactly, because the fund could also choose which contracts it held and the prices don't show those choices.
 
@@ -196,7 +200,9 @@ months = (gap.loc["2011-02":"2014-01"] < -10).sum()
 {% endcapture %}
 {% include ft-chart.html id="nop-then-now" src="/assets/data/article-charts.json" label="Difference between the monthly average prices of WTI and Brent crude oil, 2010 to 2024" code=code_then_now mcp="What were the World Bank's monthly average prices of WTI and Brent crude oil from January 2010 to December 2024, and in which month was WTI furthest below Brent?" %}
 
-**In September 2011 WTI averaged $25.30 a barrel less than Brent, after a year, 2010, in which the two had been $0.20 apart on average.** Over 2011 to 2013 the gap averaged $14.90, and in 29 of the 36 months from February 2011 to January 2014 it was wider than $10. Production in the middle of the continent had grown faster than the pipelines that could carry the oil on to the coast, and the Energy Information Administration put the diverging prices of those years down to [such bottlenecks](https://www.eia.gov/todayinenergy/detail.php?id=6790){:target="_blank"}.
+**In September 2011 WTI averaged $25.30 a barrel less than Brent, after a year, 2010, in which the two had been $0.20 apart on average.**
+
+Over 2011 to 2013 the gap averaged $14.90, and in 29 of the 36 months from February 2011 to January 2014 it was wider than $10. Production in the middle of the continent had grown faster than the pipelines that could carry the oil on to the coast, and the Energy Information Administration put the diverging prices of those years down to [such bottlenecks](https://www.eia.gov/todayinenergy/detail.php?id=6790){:target="_blank"}.
 
 Both episodes come from the same constraint, oil that can reach one inland hub more easily than it can leave. In 2011 the oil did find its way out, at a cost, and the market paid for it with a discount that lasted three years. In 2020 there was no way out before the contract ended, and the whole adjustment landed on one settlement price. After that the gap was small again. From 2021 to 2024 it averaged $4.40, and its widest month was July 2022, at $9.00.
 
