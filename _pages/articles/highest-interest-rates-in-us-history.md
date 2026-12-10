@@ -2,7 +2,7 @@
 title: "The Highest US Interest Rates in History: 15.3% in 1981"
 seo_title: "The Highest US Interest Rates in History: 15.3% in 1981"
 date: 2028-06-06 15:00:00 +0200
-last_modified_at: 2028-06-06
+last_modified_at: 2026-12-10
 permalink: /articles/highest-interest-rates-in-us-history
 excerpt: "In September 1981 the 10-year Treasury yield averaged 15.32%, the highest month in data from 1871 to 2024, and a 30-year mortgage cost 18.63%. By July 2020 the yield was 0.62%."
 description: "The highest interest rates in US history came in 1981: the 10-year Treasury yield averaged 15.32% and mortgages cost 18.63%. By July 2020 the yield was 0.62%."
@@ -77,7 +77,9 @@ payment = payment.loc[["1977-01-07", "1981-10-09"]]
 
 **In September 1981 the 10-year yield averaged 15.32%, and in October the mortgage rate averaged 18.45%, with 18.63% in the week of 9 October.** The mortgage rate was at 18% or more for 10 weeks, from 11 September to 13 November 1981.
 
-For a household the rate decides what a house costs per month. A 30-year loan of $100,000 at 18.63% comes to $1,559 a month, and of the first payment $1,552.50 is interest. At the 8.70% of the first week of 1977 the same loan cost $783 a month. Someone who could afford a given payment could borrow half as much as five years earlier.
+For a household the rate decides what a house costs per month. A 30-year loan of $100,000 at 18.63% comes to $1,559 a month, and of the first payment $1,552.50 is interest.
+
+At the 8.70% of the first week of 1977 the same loan cost $783 a month. Someone who could afford a given payment could borrow half as much as five years earlier.
 
 The mortgage rate also moved away from the Treasury yield. In October 1981 it was 3.3 percentage points above the 10-year yield, against 1.3 points on average between April 1971 and December 1978. A borrower may repay a mortgage early when rates fall, so the lender of 1981 could not count on receiving 18% for long, and wanted to be paid for that.
 
@@ -161,19 +163,20 @@ inflation_after = (prices.loc["1991-09"] / prices.loc["1981-09"]) ** (1 / 10) - 
 {% endcapture %}
 {% include ft-chart.html id="r81-parts" src="/assets/data/article-charts.json" label="10-year US Treasury yield split into the expected short rate and the term premium by the model of Adrian, Crump and Moench, monthly averages, June 1961 to December 2024" code=code_parts mcp="What were the daily Adrian, Crump and Moench term premium, expected short rate and fitted yield of the 10-year US Treasury in January 1977 and in September 1981, and what was the average of each over those two months?" %}
 
-**For September 1981 the model puts the expected short rate over the next ten years at 10.3% and the term premium at 4.1%.** Between January 1977 and September 1981 the fitted yield rose by 7.35 percentage points, of which about 5.4 points were expected short rates and 1.9 points the premium. In the 1960s the premium had averaged 0.4%, and between 1979 and 1985 it averaged 3.6%.
-
+**For September 1981 the model puts the expected short rate over the next ten years at 10.3% and the term premium at 4.1%.** Between January 1977 and September 1981 the fitted yield rose by 7.35 percentage points, of which about 5.4 points were expected short rates and 1.9 points the premium.
 Inflation was 11.0% in the year to September 1981, so an expected short rate of 10.3% meant that investors saw the Federal Reserve keeping rates about that high for years. It went differently. Over the ten years to September 1991 consumer prices rose 3.9% a year, and a bond bought at 15.32% paid 11.4 points more than that.
 
-The premium has a history behind it. A 10-year Treasury that was sold and replaced every month had lost 2.2% a year after inflation between January 1941 and September 1981, a stretch of 40 years. I read the 4.1% as what lenders asked after being wrong about inflation for that long. That is my reading; the model gives the size of the premium, not the reason for it.
+The premium has a history behind it. In the 1960s it had averaged 0.4%, and between 1979 and 1985 it averaged 3.6%. A 10-year Treasury that was sold and replaced every month had lost 2.2% a year after inflation between January 1941 and September 1981, a stretch of 40 years. I read the 4.1% as what lenders asked after being wrong about inflation for that long. That is my reading; the model gives the size of the premium, not the reason for it.
 
 ## Bonds Returned 5.6% a Year After Inflation for 39 Years
 
-From 15.32% the yield came down for four decades. It averaged 10.6% in the 1980s, 6.7% in the 1990s, 4.5% in the 2000s and 2.4% in the 2010s, and in July 2020 it averaged 0.62%. The way down had interruptions. The yearly average fell in 25 of the 39 years from 1982 to 2020 and rose in the other 14, among them 1994, when [higher dollar rates made it harder for Mexico to keep its foreign investors](/articles/tequila-crisis-1994).
+From 15.32% the yield came down for four decades. It averaged 10.6% in the 1980s, 6.7% in the 1990s, 4.5% in the 2000s and 2.4% in the 2010s, and in July 2020 it averaged 0.62%.
+
+The way down had interruptions. The yearly average fell in 25 of the 39 years from 1982 to 2020 and rose in the other 14, among them 1994, when [higher dollar rates made it harder for Mexico to keep its foreign investors](/articles/tequila-crisis-1994).
 
 A falling yield pays the holder of a bond twice, through the coupon fixed at the old rate and through a higher price for the bond itself. To measure both I take a 10-year Treasury bought at the yield of the month, sold a month later and replaced by a new one, with the coupons reinvested, and divide the result by the consumer price index. Shiller's real total return of the S&P Composite, with dividends reinvested, is the comparison.
 
-After inflation the bondholder of September 1981 kept up with shares for 27 years:
+After inflation the bondholder of September 1981 was level with shares again 27 years later:
 
 {% capture code_decline %}
 ```python
@@ -228,7 +231,7 @@ years_lower = (yearly.diff().loc["1982":"2020"] < 0).sum()
 
 **From September 1981 to July 2020 the bond position returned 5.6% a year after inflation, against 8.7% for shares.** Every $100 grew to $843 of purchasing power in bonds and to $2,561 in shares. Over the first ten years the bonds returned 15.1% a year before inflation, close to the yield at which they were bought.
 
-What I did not expect is how long the two stayed together. In March 2009, more than 27 years after the high in yields, the bonds stood at 646 and the shares at 586. Government bonds had kept up with shares over a quarter of a century, with far smaller swings along the way.
+What I did not expect is that the two ended up level. In March 2009, more than 27 years after the high in yields, the bonds stood at 646 and the shares at 586. Shares had been far ahead in between, almost three times the bonds in 2000, but over a quarter of a century government bonds did as well as shares with far smaller swings along the way.
 
 That return could only be earned once. It needed a start at 15.32% and a fall of almost 15 points, and at 0.62% there was no such fall left.
 
@@ -282,7 +285,9 @@ years_of_coupon = {level: -price_fall[level] / (level * 100) for level in price_
 {% endcapture %}
 {% include ft-chart.html id="r81-then-now" src="/assets/data/article-charts.json" label="10-year US Treasury yield, monthly, January 2019 to December 2024, and the loss on a 10-year Treasury from its earlier high with coupons reinvested, by months from June 1979 and from July 2020" code=code_then_now mcp="Using Robert Shiller's US stock market data, what was the long interest rate in each month from January 2019 to December 2024, in which months was it lowest and highest, and how does that rise compare with the rise from June 1979 to September 1981?" %}
 
-**Between July 2020 and October 2023 the yield rose 4.18 percentage points and a 10-year Treasury lost 25.1% with its coupons included, the largest loss of that position in the data from 1871.** The largest before it was 15.1%, in March 1980. In September 1981, with the yield at its high, the position was 14.5% below its earlier high, and by May 1982 it had made the loss good with the yield at 13.62%. In December 2024 the position of 2020 was 18.9% below its high.
+**Between July 2020 and October 2023 the yield rose 4.18 percentage points and a 10-year Treasury lost 25.1% with its coupons included, the largest loss of that position in the data from 1871.** The largest before it was 15.1%, in March 1980.
+
+In September 1981, with the yield at its high, the position was 14.5% below its earlier high, and by May 1982 it had made the loss good with the yield at 13.62%. In December 2024 the position of 2020 was 18.9% below its high.
 
 The difference comes from the level at which the rise started. A 10-year bond at 15.32% has a modified duration of 5.0 years, because so much of its value arrives early as coupons. At 0.62% the duration is 9.7 years. A rise of one percentage point takes 4.9% off the price of the first bond and 9.2% off the second.
 
