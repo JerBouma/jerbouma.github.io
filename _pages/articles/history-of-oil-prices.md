@@ -2,7 +2,7 @@
 title: "History of Oil Prices: In Real Terms 1864 Beat 2008"
 seo_title: "History of Oil Prices Since 1861, Adjusted for Inflation"
 date: 2028-01-25 15:00:00 +0100
-last_modified_at: 2028-01-23
+last_modified_at: 2026-12-10
 permalink: /articles/history-of-oil-prices
 excerpt: "A barrel of crude oil cost $8.06 in 1864, which is $161 in dollars of 2024 and more than in any later year. For the 93 years from 1880 to 1972 it averaged $25, and from 1974 to 2024 three times that."
 description: "The history of oil prices from 1861 to 2024, adjusted for inflation: $161 a barrel in 1864, $25 on average from 1880 to 1972 and $77 from 1974 to 2024."
@@ -169,7 +169,9 @@ size_per_period = {period: change.loc[period[0] : period[1]].abs().mean() for pe
 
 The calm was the exception, and it came from how the price was set. The posted price of those years was fixed by the oil companies and changed only when they chose to. Before it, from 1880 to 1947, the price moved by 18.6% in an average year. From 1986 to 2024, when oil was priced on the spot and futures markets, it moved by 24.0%. A traded oil price moves by about a fifth in an ordinary year, in the age of Standard Oil as much as in the age of futures.
 
-Large moves are common as well. From 1973 to 2024 the price changed by more than 25% in 20 of the 52 years, and in the first 18 years of the industry it did so in 11. The four largest rises were those of 1974 (252%), 1863 (200%), 1864 (156%) and 1979 (125%). The four largest falls were all close to a half: 50.8% in 1878, 49.7% in 1873, 47.6% in 1986 and 47.0% in 2015, the year at the centre of [the fall of Brent by 72% between June 2014 and January 2016](/articles/oil-price-crash-2014).
+Large moves are common as well. From 1973 to 2024 the price changed by more than 25% in 20 of the 52 years, and in the first 18 years of the industry it did so in 11.
+
+The four largest rises were those of 1974 (252%), 1863 (200%), 1864 (156%) and 1979 (125%). The four largest falls were all close to a half: 50.8% in 1878, 49.7% in 1873, 47.6% in 1986 and 47.0% in 2015, the year at the centre of [the fall of Brent by 72% between June 2014 and January 2016](/articles/oil-price-crash-2014).
 
 ## The High of November 1979 Stood for 28 Years
 
