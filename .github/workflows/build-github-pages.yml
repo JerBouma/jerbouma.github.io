@@ -39,6 +39,8 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.urls }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -197,6 +199,10 @@ jobs:
             .jekyll-cache
             _scripts/node_modules
           key: deploy-cache-${{ github.run_id }}
+      - name: List the new pages for IndexNow
+        # new URLs against the live sitemap (a scheduled article on its day), submitted after the deploy
+        id: indexnow
+        run: echo "urls=$(python3 _scripts/indexnow.py diff _site/sitemap.xml)" >> "$GITHUB_OUTPUT"
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5
@@ -212,3 +218,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Tells Bing and the other IndexNow search engines about new pages once they are live
+  indexnow:
+    runs-on: ubuntu-latest
+    needs: [build, deploy]
+    if: needs.build.outputs.indexnow != ''
+    steps:
+      - name: Checkout the script and the key
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /_scripts/indexnow.py
+            /*.txt
+          sparse-checkout-cone-mode: false
+      - name: Ping IndexNow
+        run: python3 _scripts/indexnow.py submit
+        env:
+          INDEXNOW_URLS: ${{ needs.build.outputs.indexnow }}
