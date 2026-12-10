@@ -2,7 +2,7 @@
 title: "Lehman Brothers: How a Funding Run Froze Global Credit"
 seo_title: "What Caused the 2008 Financial Crisis? Lehman and the Run"
 date: 2027-09-14 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2027-09-14
 permalink: /articles/lehman-brothers-2008-financial-crisis
 excerpt: "In October 2008, the month after Lehman Brothers failed, banks paid 1.65 percentage points over the Federal Reserve's rate for three-month money, against 0.07 points before. Banking crises started in 24 countries that year, the most in any year since 1800."
 description: "What caused the 2008 financial crisis: after Lehman Brothers failed, three-month money cost 1.65 points over the Fed's rate and 24 countries had a banking crisis."
