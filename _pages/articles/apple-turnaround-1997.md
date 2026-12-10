@@ -1,8 +1,8 @@
 ---
 title: "Apple's 1997 Turnaround: Profit Came Back Before Sales Did"
 seo_title: "Apple's 1997 Turnaround in Numbers: Losses, Cash and Shares"
-date: 2026-12-29 15:00:00 +0100
-last_modified_at: 2026-12-29
+date: 2027-01-14 15:00:00 +0100
+last_modified_at: 2027-01-14
 permalink: /articles/apple-turnaround-1997
 excerpt: "Apple lost $1,045 million in its fiscal year 1997 and made $309 million a year later, on revenue that was $1.1 billion lower. Revenue did not pass its 1995 level until 2005."
 description: "Apple's 1997 turnaround in numbers: a $1,045 million loss, Microsoft's $150 million, a profit of $309 million in 1998 on lower sales, and no growth until the iPod."
