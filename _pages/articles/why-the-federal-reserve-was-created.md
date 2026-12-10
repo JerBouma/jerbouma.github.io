@@ -2,7 +2,7 @@
 title: "Why Was the Federal Reserve Created? Ten Crises in 94 Years"
 seo_title: "Why Was the Federal Reserve Created? The Panics Before 1913"
 date: 2026-12-22 15:00:00 +0100
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-10
 permalink: /articles/why-the-federal-reserve-was-created
 excerpt: "Between 1814 and 1907 the United States had a banking crisis in ten separate years. In the last one, shares fell 38% and a private banker had to stop the run. Six years later the Federal Reserve Act was signed."
 description: "Why the Federal Reserve was created in 1913: ten US banking crises in 94 years, $5.75 of money on every dollar of cash, and the panic of 1907, when shares fell 38%."
@@ -111,7 +111,9 @@ swing_after = rates.diff().abs().loc["1916":"1929"].mean()
 {% endcapture %}
 {% include ft-chart.html id="fed-rates" src="/assets/data/article-charts.json" label="Short-term interest rates in the United States and the United Kingdom, yearly, 1870 to 1929" code=code_rates mcp="What was the yearly short-term interest rate of the United States and the United Kingdom from 1870 to 1929, and how large was its average change from one year to the next between 1870 and 1913?" %}
 
-From 1870 to 1913 the American rate averaged 4.9% and the British rate 3.4%. **The American rate moved by 1.1 percentage points from one year to the next on average, and the British rate by 0.6.** American borrowers paid more for short-term money and knew less about what it would cost a year later. The yearly average was 10.3% in 1873 and 1.8% in 1904.
+From 1870 to 1913 the American rate averaged 4.9% and the British rate 3.4%. **The American rate moved by 1.1 percentage points from one year to the next on average, and the British rate by 0.6.**
+
+American borrowers paid more for short-term money and knew less about what it would cost a year later. The yearly average was 10.3% in 1873 and 1.8% in 1904.
 
 These yearly figures do not show the Federal Reserve calming things down. From 1915 to 1929 the American rate moved by 1.2 points a year on average, with the First World War and a rate of 7.7% in 1920 in between. What changed was the pattern within the year. Jeffrey Miron [found](https://ideas.repec.org/a/aea/aecrev/v76y1986i1p125-40.html){:target="_blank"} that the seasonal movements in interest rates declined substantially after 1914, and so did the frequency of panics. That is his result from data within the year, and yearly averages can't reproduce it.
 
