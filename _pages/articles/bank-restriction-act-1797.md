@@ -2,7 +2,7 @@
 title: "The Bank Restriction Act of 1797: 24 Years of Paper Money"
 seo_title: "Bank Restriction Act 1797: Prices Rose 73%, Then Fell 37%"
 date: 2027-02-23 15:00:00 +0100
-last_modified_at: 2027-02-21
+last_modified_at: 2026-12-10
 permalink: /articles/bank-restriction-act-1797
 excerpt: "The Bank of England stopped paying gold for its notes in 1797 and did not resume until 1821. Consumer prices rose 73% up to 1813 and then fell 37% on the way back to gold."
 description: "After the Bank Restriction Act of 1797 the Bank of England paid no gold for 24 years. UK consumer prices rose 73% to 1813 and fell 37% by 1822, while consol yields stayed near 5%."
@@ -69,7 +69,9 @@ data = data.loc["1790":"1825"]
 {% endcapture %}
 {% include ft-chart.html id="br-bank" src="/assets/data/article-charts.json" label="Balance sheet of the Bank of England in millions of pounds and as a share of GDP, 1790 to 1825" code=code_bank mcp="How large was the balance sheet of the Bank of England as a share of nominal GDP in each year from 1790 to 1825 in the Bank of England's millennium of macroeconomic data, and what was the nominal GDP of the United Kingdom in those years?" %}
 
-**The balance sheet grew 85% between 1797 and 1813, from £28.0 million to £51.8 million, and nominal GDP grew 88%.** It peaked in 1817 at £56.3 million, twice the amount of 1797.
+**The balance sheet grew 85% between 1797 and 1813, from £28.0 million to £51.8 million, and nominal GDP grew 88%.**
+
+It peaked in 1817 at £56.3 million, twice the amount of 1797.
 
 Against the economy the Bank was therefore no larger than before. Its balance sheet was 10.8% of GDP in 1797 and averaged 11.1% over the 25 years to 1821, well below the 16.2% of 1790.
 
@@ -118,7 +120,9 @@ inflation = data["Inflation"].loc["1790":"1825"]
 {% endcapture %}
 {% include ft-chart.html id="br-prices" src="/assets/data/article-charts.json" label="Consumer price index, GDP deflator and earnings per head in the United Kingdom, 1790 to 1825" code=code_prices mcp="How did the consumer price index, the GDP deflator and earnings per head of the United Kingdom change from 1790 to 1825 in the Bank of England's millennium of macroeconomic data, each as an index with 1797 at 100, and what was consumer price inflation in each of those years?" %}
 
-The rise came in bursts. Prices went up 21% in 1799 and 30% in 1800, after two failed harvests, and fell 23% in 1802 when the harvests recovered and a short peace was signed. In 12 of the 25 years from 1797 to 1821 prices fell. The Bank's lending can't explain jumps and falls like these, so the path from year to year belongs to the harvests and the war. What they leave unexplained is that every fall ended higher than the one before: prices were 15% above 1797 in 1803 and 31% above it in 1807.
+The rise came in bursts. Prices went up 21% in 1799 and 30% in 1800, after two failed harvests, and fell 23% in 1802 when the harvests recovered and a short peace was signed.
+
+In 12 of the 25 years from 1797 to 1821 prices fell. The Bank's lending can't explain jumps and falls like these, so the path from year to year belongs to the harvests and the war. What they leave unexplained is that every fall ended higher than the one before: prices were 15% above 1797 in 1803 and 31% above it in 1807.
 
 **Earnings per head rose 40% between 1797 and 1813 while consumer prices rose 73%, so what a worker could buy fell 19%.** The inflation of the paper pound was paid for mostly by people who lived on wages. A farmer or a merchant sold at the new prices, and anyone with a debt repaid it in cheaper pounds.
 
@@ -240,7 +244,9 @@ later = data[["Dollars per pound", "Consol yield"]].loc["1914":"1931"]
 
 The second inflation was faster and larger. Prices were 2.6 times their 1914 level by 1920, after six years, where the first episode needed 16 years for 73%. The consol yield again stayed low, with a highest yearly average of 5.37% in 1920.
 
-**Prices fell 26% between 1920 and 1923, and in 1925 they were 90% above their level of 1914, where in 1822 they had come back to within 9.7% of 1797.** The old rate against gold could be restored because prices in the United States had risen as well, and the pound, which had bought $3.66 on average in 1920, bought $4.86 in 1926. The old price level did not come back with it.
+**Prices fell 26% between 1920 and 1923, and in 1925 they were 90% above their level of 1914, where in 1822 they had come back to within 9.7% of 1797.**
+
+The old rate against gold could be restored because prices in the United States had risen as well, and the pound, which had bought $3.66 on average in 1920, bought $4.86 in 1926. The old price level did not come back with it.
 
 The first return to gold held from 1821 until 1914, which is 93 years. The second ended in September 1931, after six. The price data can't say why the second one failed. It does show that the first return was made with prices almost back where they started, and the second with prices far above it.
 
