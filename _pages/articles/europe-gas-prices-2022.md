@@ -1,8 +1,8 @@
 ---
 title: "Europe's 2022 Gas Price Spike: 23 Times the 2019 Level"
 seo_title: "Why Did Gas Prices Rise in Europe in 2022? The Data"
-date: 2028-08-22 15:00:00 +0200
-last_modified_at: 2028-08-22
+date: 2030-04-23 15:00:00 +0200
+last_modified_at: 2030-04-23
 permalink: /articles/europe-gas-prices-2022
 excerpt: "On 26 August 2022 European gas settled at €339.20 per megawatt-hour, 23 times its 2019 average. Nine months later it was 93.2% lower, and the euro area had lost 0.3% of output over two quarters."
 description: "Why gas prices rose in Europe in 2022, in data: TTF at €339.20 on 26 August 2022, 23 times its 2019 average, inflation of 10.6% and a winter that cost 0.3% of output."

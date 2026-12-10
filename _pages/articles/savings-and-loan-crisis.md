@@ -1,8 +1,8 @@
 ---
 title: "The Savings and Loan Crisis Explained: 1,043 Failures"
 seo_title: "The Savings and Loan Crisis Explained: 1,043 Failures"
-date: 2028-05-30 15:00:00 +0200
-last_modified_at: 2028-05-30
+date: 2029-11-06 15:00:00 +0100
+last_modified_at: 2029-11-06
 permalink: /articles/savings-and-loan-crisis
 excerpt: "Between 1986 and 1995, 1,043 US savings and loans with $519 billion in assets failed, at a cost of $152.9 billion. The loss started years earlier: their old mortgages paid 8.6% and in 1981 short money cost 16.4%."
 description: "The savings and loan crisis explained with data: old mortgages paid 8.6% while short money cost 16.4% in 1981, and 1,043 thrifts failed at a cost of $153 billion."

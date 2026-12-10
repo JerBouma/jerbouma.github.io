@@ -1,8 +1,8 @@
 ---
 title: "LTCM Collapse 1998: How 25 to 1 Leverage Forced a Rescue"
 seo_title: "Long-Term Capital Management Collapse: What Happened in 1998"
-date: 2028-09-26 15:00:00 +0200
-last_modified_at: 2028-09-26
+date: 2030-07-02 15:00:00 +0200
+last_modified_at: 2030-07-02
 permalink: /articles/ltcm-collapse-1998
 excerpt: "Long-Term Capital Management started 1998 with $4.8 billion of capital and held more than $125 billion of assets. On 23 September, 14 firms put in $3.6 billion to keep it from failing, after six weeks in which the S&P 500 lost 19.3% and corporate bond spreads widened by more than a percentage point."
 description: "Long-Term Capital Management's collapse in 1998: leverage above 25 to 1, a $3.6 billion rescue by 14 firms, a 19.3% S&P 500 fall and three Fed rate cuts."

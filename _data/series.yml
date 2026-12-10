@@ -3,4 +3,8 @@
 history:
   name: Economic history
   url: /insights?tag=history
-  note: A weekly series on economic shocks, read from long historical data. A new part appears every week.
+  note: A series on economic shocks, read from long historical data. A new part appears every other Tuesday, alternating with the company history series.
+company:
+  name: Company history
+  url: /insights?tag=company-history
+  note: A series on turning points in the history of listed companies, read from their share prices and financial statements. A new part appears every other Tuesday, alternating with the economic history series.

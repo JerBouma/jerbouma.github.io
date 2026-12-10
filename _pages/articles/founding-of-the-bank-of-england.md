@@ -1,7 +1,7 @@
 ---
 title: "The Founding of the Bank of England: A War Loan at 8%"
-date: 2029-01-30 15:00:00 +0100
-last_modified_at: 2029-01-30
+date: 2031-03-11 15:00:00 +0100
+last_modified_at: 2031-03-11
 permalink: /articles/founding-of-the-bank-of-england
 excerpt: "The Bank of England started in 1694 as a loan of £1.2 million to a government at war, at 8%. By 1722 that government borrowed at 3%, and by 1798 it owed 146.1% of GDP at a yield below 6%."
 description: "The founding of the Bank of England in data: a war loan of £1.2 million at 8% in 1694, public debt up 6.6 times in six years and a borrowing cost of 3% by 1722."

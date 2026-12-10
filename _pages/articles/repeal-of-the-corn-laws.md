@@ -1,8 +1,8 @@
 ---
 title: "The Repeal of the Corn Laws: Effects on Prices and Wages"
 seo_title: "Repeal of the Corn Laws: Effects on Prices and Wages"
-date: 2027-08-03 15:00:00 +0200
-last_modified_at: 2027-08-03
+date: 2028-03-14 15:00:00 +0100
+last_modified_at: 2028-03-14
 permalink: /articles/repeal-of-the-corn-laws
 excerpt: "Twenty-five years after Britain repealed the Corn Laws in 1846, wheat cost 54s 8d a quarter, one penny less than before. Import volumes had tripled and the real wage was 13.6% higher."
 description: "The effects of the repeal of the Corn Laws in 1846: wheat cost one penny less 25 years later, consumer prices were 14.9% higher, import volumes tripled and real wages rose 13.6%."

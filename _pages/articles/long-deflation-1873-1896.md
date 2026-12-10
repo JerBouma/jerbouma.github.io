@@ -1,7 +1,7 @@
 ---
 title: "The Long Depression of 1873 to 1896: Deflation With Growth"
-date: 2029-01-16 15:00:00 +0100
-last_modified_at: 2029-01-16
+date: 2031-02-11 15:00:00 +0100
+last_modified_at: 2031-02-11
 permalink: /articles/long-deflation-1873-1896
 excerpt: "British consumer prices were 23.5% lower in 1896 than in 1873, and real GDP was 49.2% higher. Pay kept its level in pounds, so the fall in prices went to wage earners and came out of profits."
 description: "The Long Depression of 1873 to 1896 in data: British consumer prices fell 23.5% and wholesale prices 45.1%, while real GDP grew 49.2% and real wages 40.0%."

@@ -1,8 +1,8 @@
 ---
 title: "Black Wednesday 1992: Why the Pound Left the ERM"
 seo_title: "Black Wednesday 1992 Explained: The Pound Leaves the ERM"
-date: 2028-09-12 15:00:00 +0200
-last_modified_at: 2028-09-12
+date: 2030-06-04 15:00:00 +0200
+last_modified_at: 2030-06-04
 permalink: /articles/black-wednesday-1992
 excerpt: "On 16 September 1992 the Bank of England announced interest rates of 12% and then 15% on the same day, and the pound left the Exchange Rate Mechanism the same evening. Five months later it stood 16.0% lower against the D-mark."
 description: "Black Wednesday 1992 explained with data: two rate rises in one day, a pound that fell 16.0% against the D-mark after leaving the ERM, and why the peg could not hold."

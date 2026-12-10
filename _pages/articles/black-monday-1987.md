@@ -1,7 +1,7 @@
 ---
 title: "Black Monday 1987: What Happened When Stocks Fell 20.5%"
-date: 2028-10-17 15:00:00 +0200
-last_modified_at: 2028-10-17
+date: 2030-08-13 15:00:00 +0200
+last_modified_at: 2030-08-13
 permalink: /articles/black-monday-1987
 excerpt: "On 19 October 1987 the S&P 500 fell 20.5% in one day, 19.4 times the volatility of the year before. Company earnings rose 20.9% that year and the record was back on 26 July 1989."
 description: "What happened on Black Monday 1987, in daily data: the S&P 500 fell 20.5% on 19 October, 19.4 times a normal day, and set a record again within two years."

@@ -1,8 +1,8 @@
 ---
 title: "England's Population History: 1.7 Million to 55 Million"
 seo_title: "England's Population History, 1086 to 2016"
-date: 2028-11-21 15:00:00 +0100
-last_modified_at: 2028-11-21
+date: 2030-10-22 15:00:00 +0200
+last_modified_at: 2030-10-22
 permalink: /articles/england-population-history
 excerpt: "England had 4.81 million people in 1348 and did not have that many again until 1622, 274 years later. Between 1086 and 2016 the population grew 32 times, and most of that came after 1800."
 description: "England's population history in data: from 1.71 million in 1086 to 55.2 million in 2016, the 274 years it took to recover from 1348, and output per person."

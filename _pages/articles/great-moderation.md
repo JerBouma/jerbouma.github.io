@@ -1,8 +1,8 @@
 ---
 title: "The Great Moderation: US Growth Swings More Than Halved"
 seo_title: "The Great Moderation in Economics: 1984 to 2007 in Data"
-date: 2028-07-18 15:00:00 +0200
-last_modified_at: 2028-07-18
+date: 2030-02-12 15:00:00 +0100
+last_modified_at: 2030-02-12
 permalink: /articles/great-moderation
 excerpt: "From 1950 to 1983 US output moved by more than 1.5% in a quarter 50 times, and from 1984 to 2007 only 10 times. The standard deviation of quarterly growth fell from 1.2% to 0.5%, recessions went from 19% of the months to 6%, and household debt doubled to 98% of GDP."
 description: "The Great Moderation in economics: the standard deviation of US quarterly GDP growth fell from 1.2% to 0.5% after 1984, and recessions from 19% of months to 6%."
