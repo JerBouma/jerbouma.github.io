@@ -2,7 +2,7 @@
 title: "The Repeal of the Corn Laws: Effects on Prices and Wages"
 seo_title: "Repeal of the Corn Laws: Effects on Prices and Wages"
 date: 2027-08-03 15:00:00 +0200
-last_modified_at: 2027-08-01
+last_modified_at: 2026-12-10
 permalink: /articles/repeal-of-the-corn-laws
 excerpt: "Twenty-five years after Britain repealed the Corn Laws in 1846, wheat cost 54s 8d a quarter, one penny less than before. Import volumes had tripled and the real wage was 13.6% higher."
 description: "The effects of the repeal of the Corn Laws in 1846: wheat cost one penny less 25 years later, consumer prices were 14.9% higher, import volumes tripled and real wages rose 13.6%."
@@ -200,7 +200,9 @@ change = later.loc["1896"] / 100 - 1
 {% endcapture %}
 {% include ft-chart.html id="cl-then-now" src="/assets/data/article-charts.json" label="Import prices, consumer prices, real wages, earnings and import volumes of the United Kingdom, 1870 to 1896" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did import prices, the consumer price index, real consumption wages, earnings per head and import volumes of the United Kingdom change between 1873 and 1896, as an index with 1873 at 100?" %}
 
-**Import prices fell 40.0% between 1873 and 1896 and consumer prices 23.5%.** Wheat went from 58 shillings and 8 pence a quarter in 1873 to 22 shillings and 10 pence in 1894. The real wage rose 40.0% while earnings per head went up only 7.2%, so this time nearly all of the gain came from prices.
+**Import prices fell 40.0% between 1873 and 1896 and consumer prices 23.5%.** Wheat went from 58 shillings and 8 pence a quarter in 1873 to 22 shillings and 10 pence in 1894.
+
+The real wage rose 40.0% while earnings per head went up only 7.2%, so this time nearly all of the gain came from prices.
 
 Kevin O'Rourke, who studied this [grain invasion](https://doi.org/10.1017/S0022050700019537){:target="_blank"}, finds that falling transport costs closed much of the gap between American and British grain prices, and that the cheap grain raised real wages in Britain and lowered rents across Europe. Other countries protected their farmers. Britain kept the rule of 1846: wheat came in free of duty until 1932, apart from a little over a year in 1902 and 1903. The cost fell on the land. Curtler puts the loss of farmers' capital in these years at 30% to 50%, with rents and land values down by a similar share.
 
