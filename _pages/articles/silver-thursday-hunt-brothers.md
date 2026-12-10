@@ -2,7 +2,7 @@
 title: "Silver Thursday: The Hunt Brothers and Silver's 67% Fall"
 seo_title: "Silver Thursday 1980: The Hunt Brothers and the Silver Market"
 date: 2028-03-21 15:00:00 +0100
-last_modified_at: 2028-03-21
+last_modified_at: 2026-12-10
 permalink: /articles/silver-thursday-hunt-brothers
 excerpt: "Silver averaged $38.90 an ounce in January 1980, more than six times the $6.20 of a year earlier, and $12.70 in May. On 27 March 1980 the Hunt brothers could not pay their margin call."
 description: "Silver Thursday and the Hunt brothers: silver rose sixfold to $38.90 in a year, fell 67% in four months of 1980 and lost 95% in real terms by November 2001."
@@ -94,7 +94,7 @@ From 1970 to 1978 the ratio averaged 32. Between January 1979 and January 1980 g
 
 **The ratio fell from 37 in January 1979 to 17 in January 1980, the lowest of the 16 years in the chart.** Against gold, silver had become almost twice as expensive as it had been on average in the nine years before. That gap is the part of the rise that a general flight into precious metals does not explain. That it measures the Hunts' buying is my reading: the ratio shows that silver outran gold, and the cause comes from the reports cited here.
 
-The exchanges made the turn. On 7 January 1980 Comex in New York limited the number of contracts a speculator could hold, and on 21 January it allowed only trades that closed an existing position. The Chicago Board of Trade followed a day later. Nobody could open a new position to buy, so the buyers that a rising price needs were gone. By May 1980 the ratio was back at 40.
+The exchanges made the turn. On 7 January 1980 Comex in New York limited the number of contracts a speculator could hold, and on 21 January it allowed only trades that closed an existing position. The Chicago Board of Trade followed a day later. Nobody could open a new position to buy, so the buyers that a rising price needs were gone. By May 1980 the ratio was back above 40.
 
 ## On Silver Thursday the S&P 500 Closed 17% Below Its High
 
