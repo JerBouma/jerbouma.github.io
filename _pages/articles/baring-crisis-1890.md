@@ -2,7 +2,7 @@
 title: "Baring Crisis 1890: The Rescue That Kept London Calm"
 seo_title: "Baring Crisis 1890: How the Bank of England Rescued Barings"
 date: 2027-11-09 15:00:00 +0100
-last_modified_at: 2027-11-07
+last_modified_at: 2026-12-10
 permalink: /articles/baring-crisis-1890
 excerpt: "In November 1890 Baring Brothers could not pay £21 million of liabilities after lending too much to Argentina. A guarantee fund of £17 million carried the bank, and British share prices fell 2.9% the year after."
 description: "The Baring crisis of 1890: Barings owed £21 million after Argentina's boom ended, the Bank of England raised a £17 million guarantee, and UK share prices fell 2.9%."
@@ -135,9 +135,13 @@ liabilities_to_gdp = 21 / millennium["Nominal UK GDP at market prices (£mn)"].l
 {% endcapture %}
 {% include ft-chart.html id="bar-city" src="/assets/data/article-charts.json" label="Share prices, the yearly average of Bank Rate, the yields on consols and corporate bonds and the monetary base of the United Kingdom, 1880 to 1896" code=code_city mcp="What were the share prices, the calendar year average of Bank Rate, the consols yield, the corporate bond yield and the monetary base of the United Kingdom in each year from 1880 to 1896 according to the Bank of England's millennium of macroeconomic data?" %}
 
-**British share prices were 2.9% lower in 1891 than in 1890 and 8.6% lower in 1893, and passed the level of 1890 again in 1895.** No year in that stretch lost more than 3.4%. The consol yield rose from 2.69% to 2.70%, and the gap between corporate bonds and consols narrowed from 0.32 to 0.30 percentage points. Lenders did not ask a higher price for British risk.
+**British share prices were 2.9% lower in 1891 than in 1890 and 8.6% lower in 1893, and passed the level of 1890 again in 1895.** No year in that stretch lost more than 3.4%.
 
-The other tabs show where the crisis did leave a mark. Bank Rate averaged 4.52% over 1890, the highest yearly average since the 4.80% of 1873, and the monetary base grew 11.2% in that year, when the Bank took in gold and lent it on. The cost came later and more slowly. With foreign lending cut back, the current account surplus fell to 4.7% of GDP in 1891 and 3.8% in 1893, and the economy shrank 2.6% in 1892.
+The consol yield rose from 2.69% to 2.70%, and the gap between corporate bonds and consols narrowed from 0.32 to 0.30 percentage points. Lenders did not ask a higher price for British risk.
+
+The other tabs show where the crisis did leave a mark. Bank Rate averaged 4.52% over 1890, the highest yearly average since the 4.80% of 1873, and the monetary base grew 11.2% in that year, when the Bank took in gold and lent it on.
+
+The cost came later and more slowly. With foreign lending cut back, the current account surplus fell to 4.7% of GDP in 1891 and 3.8% in 1893, and the economy shrank 2.6% in 1892.
 
 The guarantors lost nothing. A new Baring Brothers and Company Limited with £1 million of capital took over the business within weeks, the old partnership was wound up over four years, and the partners made up the rest from their own wealth.
 
@@ -165,7 +169,7 @@ running_count = crises["Argentina"].cumsum()
 
 So the borrower that nearly broke Barings kept paying for the next half century. Argentina resumed the full interest payments on 12 July 1897, a year earlier than the Arreglo Romero required, and the debt ratio was back at 26% of GDP in 1905. A count like this one says how often a country stopped paying and leaves out how it settled. In 1890 it settled within a few years, and my reading is that this was because the creditors needed both Argentina and Barings to survive.
 
-## Then and Now: in 1995 Barings Failed and the FTSE 100 Fell 0.4%
+## Then and Now: In 1995 Barings Failed and the FTSE 100 Fell 0.4%
 
 Barings came back to the Bank of England 104 years later. In February 1995 it found that Nick Leeson, a trader in its Singapore office, had hidden losses on futures on the Nikkei 225 that were larger than the capital of the whole group. The Bank called the other banks together over the weekend, as Lidderdale had done. They were willing to put in new capital but not to carry the open futures positions, and on Sunday 26 February 1995 Barings was placed in administration. The FTSE 100 and the Nikkei 225 around that weekend:
 
