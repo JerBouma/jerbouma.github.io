@@ -2,7 +2,7 @@
 title: "The Plaza Accord: How the Dollar Lost Half Its Value"
 seo_title: "What Was the Plaza Accord? The Dollar's 50% Fall Explained"
 date: 2027-09-21 15:00:00 +0200
-last_modified_at: 2027-09-19
+last_modified_at: 2026-12-10
 permalink: /articles/plaza-accord-1985
 excerpt: "On 22 September 1985 five countries agreed to bring the dollar down. A dollar cost 242.05 yen before the meeting and 121.45 yen at the end of 1987, 49.8% less. Japan cut its interest rate in half to cope, and the Nikkei tripled."
 description: "What was the Plaza Accord? After 22 September 1985 the dollar fell 49.8% against the yen and 45.2% against the D-mark, and the Nikkei tripled before losing 63.2%."
@@ -67,7 +67,7 @@ Most of that rise was against Europe. A dollar bought 1.7155 D-marks on 2 Januar
 
 **For the United States a dollar that was 41.9% dearer against its trading partners meant a current account that went from a small surplus in 1980 to a deficit of 2.7% of GDP in 1985.** Japan had a surplus of 3.7% that year and Germany one of 2.7%. American manufacturers asked Congress for tariffs on Japanese goods, and a cheaper dollar was the alternative the Treasury under James Baker offered.
 
-The chart also shows that the dollar had turned before the ministers met. By 20 September 1985 it had lost 17.0% against the D-mark since its high of February and 8.0% against the yen. Jeffrey Frankel [reads the accord](https://ideas.repec.org/p/nbr/nberwo/21813.html){:target="_blank"} as shorthand for a change in American policy that began when Baker became Treasury Secretary in January of that year, with the meeting in September as its most visible moment.
+The chart also shows that the dollar had turned before the ministers met. By 20 September 1985 it had lost 17.0% against the D-mark since its high of February and 8.0% against the yen. Jeffrey Frankel [reads the accord](https://ideas.repec.org/p/nbr/nberwo/21813.html){:target="_blank"} as shorthand for a change in American policy that began when Baker became Treasury Secretary early that year, with the meeting in September as its most visible moment.
 
 ## The Dollar Fell by Half in 27 Months
 
@@ -135,7 +135,9 @@ exports = exports.loc["1980":"1991"]
 
 **The American current account deficit went from 2.7% of GDP in 1985 to 3.3% in 1987 and only then narrowed, to 1.3% in 1990.** Economists call this the J-curve. Import contracts are priced in foreign currency, so a weaker dollar first makes the same imports more expensive, and the volumes follow a year or two later.
 
-Japan's side of it is clearer in the second tab. Its exports were 13.6% of GDP in 1985 and 9.4% in 1988, because the same cars and televisions brought in far fewer yen. Its current account surplus peaked at 4.2% of GDP in 1986 and was 1.5% in 1990. The German surplus kept growing, to 4.6% in 1989, which shows that the exchange rate was only one of the things at work. The arguments of these years about a surplus country and its currency came back two decades later, when [China's exports rose from 20% to 36% of GDP](/articles/china-wto-accession).
+Japan's side of it is clearer in the second tab. Its exports were 13.6% of GDP in 1985 and 9.4% in 1988, because the same cars and televisions brought in far fewer yen.
+
+Its current account surplus peaked at 4.2% of GDP in 1986 and was 1.5% in 1990. The German surplus kept growing, to 4.6% in 1989, which shows that the exchange rate was only one of the things at work. The arguments of these years about a surplus country and its currency came back two decades later, when [China's exports rose from 20% to 36% of GDP](/articles/china-wto-accession).
 
 ## Japan Halved Its Interest Rate in 13 Months
 
@@ -202,7 +204,9 @@ largest_fall = below_high.min()
 {% endcapture %}
 {% include ft-chart.html id="plz-nikkei" src="/assets/data/article-charts.json" label="Nikkei 225 index from 1985 to 1992, and its distance below its highest close" code=code_nikkei mcp="What were the daily closes of the Nikkei 225 (^N225) from 4 January 1985 to 30 December 1992, how many times higher was its close of 29 December 1989 than its close of 20 September 1985, and how far did it fall between 29 December 1989 and 18 August 1992?" %}
 
-**The Nikkei 225 closed at 12,666.95 on 20 September 1985 and at 38,915.87 on 29 December 1989, 3.1 times as high.** It stood at 19,940.50 on the day of the last rate cut and at 34,266.75 on the day of the first increase. Most of the rise therefore came in the 27 months at 2.5%.
+**The Nikkei 225 closed at 12,666.95 on 20 September 1985 and at 38,915.87 on 29 December 1989, 3.1 times as high.**
+
+It stood at 19,940.50 on the day of the last rate cut and at 34,266.75 on the day of the first increase. Most of the rise therefore came in the 27 months at 2.5%.
 
 Then the Bank of Japan raised the discount rate five times, to 6% on 30 August 1990, and the index fell to 14,309.41 on 18 August 1992, 63.2% below its high. It had given back nearly all of the gain since the Plaza meeting in under three years.
 
@@ -250,9 +254,9 @@ euro = euro.loc["1999-01-04":"2002-12-31"]
 
 The euro had lost 27.7% against the dollar since its first trading day, from $1.1790 on 4 January 1999 to $0.8524 on 21 September 2000. On the day of the joint purchase it rose 4.3%, to $0.8890, nearly as much as the dollar had fallen on the Monday after the Plaza.
 
-**On 26 October 2000, five weeks later, a euro cost $0.8252, 3.2% less than before the intervention.** In 1985 the dollar was 16.4% lower after 60 trading days and 36.2% lower after 250. The euro did recover, to $1.0487 at the end of 2002, but it fell back to $0.8384 in July 2001 first and only passed one dollar again on 15 July 2002.
+**On 26 October 2000, five weeks later, a euro cost $0.8252, 3.2% less than before the intervention.** The euro did recover, to $1.0487 at the end of 2002, but it fell back to $0.8384 in July 2001 first and only passed one dollar again on 15 July 2002.
 
-The first-day moves were about the same size, so the selling and buying itself was not the difference. In 1985 the dollar had been falling for seven months, American policy had changed and the Bank of Japan and the Bundesbank let their currencies rise. In 2000 the central banks bought a currency that the market was selling, and nothing else changed that week. For an intervention I would therefore watch two things besides the first day. One is where the currency stood against its high or low of the months before, which shows whether the central banks are pushing with the market or against it. The other is the policy rate of the country whose currency has to rise, because that is where the cost of a successful intervention ends up.
+In 1985 the dollar was 16.4% lower after 60 trading days and 36.2% lower after 250. The first-day moves were about the same size, so the selling and buying itself was not the difference. In 1985 the dollar had been falling for seven months, American policy had changed and the Bank of Japan and the Bundesbank let their currencies rise. In 2000 the central banks bought a currency that the market was selling, and nothing else changed that week. For an intervention I would therefore watch two things besides the first day. One is where the currency stood against its high or low of the months before, which shows whether the central banks are pushing with the market or against it. The other is the policy rate of the country whose currency has to rise, because that is where the cost of a successful intervention ends up.
 
 
 ### Data and method
