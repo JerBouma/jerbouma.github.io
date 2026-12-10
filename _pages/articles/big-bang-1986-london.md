@@ -1,7 +1,7 @@
 ---
 title: "Big Bang 1986: What London's Deregulation Did for Shares"
 date: 2027-10-26 15:00:00 +0200
-last_modified_at: 2027-10-24
+last_modified_at: 2026-12-10
 permalink: /articles/big-bang-1986-london
 excerpt: "On 27 October 1986, the day of London's Big Bang, the FTSE 100 rose 0.6%. Ten years later it was 155.1% higher, while the S&P 500 had risen 194.2% over the same days."
 description: "Big Bang 1986 in London, in daily data: the FTSE 100 rose 0.6% on the day and 155.1% in ten years, against 194.2% for the S&P 500, and lost 21.7% in two days of 1987."
@@ -150,9 +150,9 @@ volatility = pd.Series({
 {% endcapture %}
 {% include ft-chart.html id="bb-decade" src="/assets/data/article-charts.json" label="The FTSE 100 and the S&P 500 from 24 October 1986 to 25 October 1996, with 24 October 1986 at 100, and their change per calendar year" code=code_decade mcp="What was the close of the FTSE 100 (^FTSE) and of the S&P 500 (^GSPC) on 24 October 1986 and on 25 October 1996, and how much did each index rise between those two dates?" %}
 
-**On 25 October 1996 the FTSE 100 closed at 4,022.4, which was 155.1% above the last close before Big Bang, and the S&P 500 had risen 194.2% over the same days.** That is 9.8% a year in London against 11.4% in New York. The FTSE 100 had the better calendar year in four of the ten, and the two indices moved about as much from day to day: the standard deviation of the daily changes comes to 14.7% a year for London and 15.4% for New York.
+**On 25 October 1996 the FTSE 100 closed at 4,022.4, which was 155.1% above the last close before Big Bang, and the S&P 500 had risen 194.2% over the same days.** That is 9.8% a year in London against 11.4% in New York.
 
-So the decade was a good one for British shares, and a slightly better one for American shares that had no Big Bang. Each index is in its own currency and neither counts dividends, so the gap says little about which investor ended up richer. What it does say is that the reform did not make British share prices rise faster than those of a market that left its rules alone.
+The FTSE 100 had the better calendar year in four of the ten, and the two indices moved about as much from day to day: the standard deviation of the daily changes comes to 14.7% a year for London and 15.4% for New York. So the decade was a good one for British shares, and a slightly better one for American shares that had no Big Bang. Each index is in its own currency and neither counts dividends, so the gap says little about which investor ended up richer. What it does say is that the reform did not make British share prices rise faster than those of a market that left its rules alone.
 
 ## After Consumer Prices the Decade Before Was Better
 
@@ -192,7 +192,9 @@ rates = millennium.loc["1975":"2000", ["Bank Rate", "Consols / long-term governm
 
 **After consumer prices, British shares were 2.54 times their level of 1976 in 1986, and 1.63 times their level of 1986 in 1996.** That is 9.8% a year in the ten years before Big Bang and 5.0% a year in the ten years after it.
 
-The years before had the wind behind them. Inflation fell to 3.3% in 1986 from 15.7% in 1976, and the yield on long-term government bonds fell to 9.5% from 14.2%, which raises what investors pay for a pound of profit. After 1986 that went into reverse for a while. Bank Rate stood at 14.88% at the end of 1989 against 10.88% at the end of 1986, inflation was back at 7.5% in 1991, and only after that did rates come down, to 5.94% at the end of 1996.
+The years before had the wind behind them. Inflation fell to 3.3% in 1986 from 15.7% in 1976, and the yield on long-term government bonds fell to 9.5% from 14.2%, which raises what investors pay for a pound of profit.
+
+After 1986 that went into reverse for a while. Bank Rate stood at 14.88% at the end of 1989 against 10.88% at the end of 1986, inflation was back at 7.5% in 1991, and only after that did rates come down, to 5.94% at the end of 1996.
 
 How much better the earlier decade looks depends on where it starts, and 1976 is a kind starting point. Shares had lost 76.7% of their purchasing power between 1972 and 1974, so a large part of the rise to 1986 was a recovery. Counted from 1972, shares were 9.4% lower in 1986 after consumer prices, and they passed the level of 1972 only in 1989. For that reason I read the chart more modestly. Whichever starting year is taken, the line does not bend upwards in 1986. The climb that Big Bang falls in began in the middle of the 1970s and ran on through it.
 
@@ -237,7 +239,9 @@ lowest = nikkei.loc["1996-11-08":"2006-11-08"].agg(["min", "idxmin"])
 {% endcapture %}
 {% include ft-chart.html id="bb-then-now" src="/assets/data/article-charts.json" label="The FTSE 100 in the ten years after 24 October 1986 next to the Nikkei 225 in the ten years after 8 November 1996, and the Nikkei 225, FTSE 100 and S&P 500 from November 1996 to November 2006" code=code_then_now mcp="What was the close of the Nikkei 225 (^N225) on 8 November 1996 and on 8 November 2006, and what was its lowest daily close between those two dates?" %}
 
-**On 8 November 2006 the Nikkei 225 closed at 16,215.74, which was 23.5% below its 21,201.04 of 8 November 1996, the last close before the plan was announced.** On the way it had been 64.1% lower, at 7,607.88 on 28 April 2003. Over the same ten years the FTSE 100 rose 59.5% and the S&P 500 rose 89.6%.
+**On 8 November 2006 the Nikkei 225 closed at 16,215.74, which was 23.5% below its 21,201.04 of 8 November 1996, the last close before the plan was announced.**
+
+On the way it had been 64.1% lower, at 7,607.88 on 28 April 2003. Over the same ten years the FTSE 100 rose 59.5% and the S&P 500 rose 89.6%.
 
 The two reforms were much alike and the share prices after them were not. London's came in the middle of a long rise in profits and a fall in inflation. Tokyo's came seven years after the Nikkei's record of 38,915.87 in December 1989, with the index at a little over half that level and no recovery in sight in the years that followed. The 23.5% is no more a verdict on Japan's reform than the 155.1% is on London's.
 
