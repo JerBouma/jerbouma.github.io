@@ -2,7 +2,7 @@
 title: "The Greek Debt Crisis Explained: A €110 Billion Loan in 2010"
 seo_title: "The Greek Debt Crisis Explained: The 2010 Bailout in Numbers"
 date: 2028-05-02 15:00:00 +0200
-last_modified_at: 2028-05-02
+last_modified_at: 2026-12-10
 permalink: /articles/greek-debt-crisis-2010
 excerpt: "On 2 May 2010 the euro area and the IMF agreed to lend Greece €110 billion. Spending was cut 29.4%, output fell 27.0%, and the debt went from 147.9% of GDP in 2010 to 180.4% in 2013."
 description: "The Greek debt crisis explained: a deficit of 15.4% of GDP, a €110 billion loan on 2 May 2010, output down 27.0% and debt up to 180.4% of GDP by 2013."
@@ -86,7 +86,9 @@ gap = gap.loc["2008-01":"2012-02"]
 {% endcapture %}
 {% include ft-chart.html id="hel-yields" src="/assets/data/article-charts.json" label="10-year government bond yields of Greece and Germany, monthly from January 2008 to February 2012, and the gap between them" code=code_yields mcp="What was the monthly long-term interest rate of Greece and Germany from January 2008 to February 2012, what was the gap between the two in April 2010 and in February 2012, and what was the average gap from 2003 to 2007?" %}
 
-**In April 2010 Greece's 10-year yield averaged 7.83% and Germany's 3.06%, a gap of 4.77 percentage points.** From 2003 to 2007 the gap had averaged 0.25 points. For five years investors had treated a loan to Athens as nearly the same thing as a loan to Berlin, and in January 2010 the gap was already 2.76 points. At close to 8%, on a debt larger than GDP, borrowing new money to repay old bonds no longer added up.
+**In April 2010 Greece's 10-year yield averaged 7.83% and Germany's 3.06%, a gap of 4.77 percentage points.** From 2003 to 2007 the gap had averaged 0.25 points.
+
+For five years investors had treated a loan to Athens as nearly the same thing as a loan to Berlin, and in January 2010 the gap was already 2.76 points. At close to 8%, on a debt larger than GDP, borrowing new money to repay old bonds no longer added up.
 
 The [agreement of 2 May 2010](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr10176){:target="_blank"} replaced the bond market with official loans for three years. It did not bring the market back. The gap was 9.10 points in December 2010 and 27.39 points in February 2012, the month before private holders exchanged their bonds for new ones worth less. The price of Greek bonds after the rescue therefore says that investors expected losses in spite of the loan. The IMF wrote in its [own evaluation](https://www.imf.org/external/pubs/ft/scr/2013/cr13156.pdf){:target="_blank"} of 2013 that "market confidence was not restored".
 
@@ -130,7 +132,9 @@ real_gdp = (real_gdp / real_gdp.loc["2008"] * 100).loc["2005":"2018"]
 {% endcapture %}
 {% include ft-chart.html id="hel-budget" src="/assets/data/article-charts.json" label="Government spending and revenue of Greece in billions of euros and as a share of GDP, the primary balance and real GDP, 2005 to 2018" code=code_budget mcp="What were the government expenditure and revenue to GDP ratios, the gross domestic product in euros, the real gross domestic product and the primary balance from the government debt dynamics of Greece in each year from 2005 to 2018, and by how much did real GDP change between 2008 and 2013?" %}
 
-**The government spent €128.4 billion in 2009 and €90.7 billion in 2014, which is 29.4% less, and real GDP fell 27.0% between 2008 and 2013.** The balance before interest went from a deficit of 10.3% of GDP in 2009 to a surplus of 0.2% in 2014, so the government did what it had signed for.
+**The government spent €128.4 billion in 2009 and €90.7 billion in 2014, which is 29.4% less, and real GDP fell 27.0% between 2008 and 2013.**
+
+The balance before interest went from a deficit of 10.3% of GDP in 2009 to a surplus of 0.2% in 2014, so the government did what it had signed for.
 
 Measured against GDP the cuts are hard to find. Spending was 54.8% of GDP in 2009 and 51.5% in 2014, because the economy shrank nearly as fast as the budget. Taxes went up, and revenue rose from 39.4% of GDP to 47.7%, while in euros it fell 9.0%.
 
@@ -183,7 +187,9 @@ needed_2010_to_2013 = dynamics["Greece"]["Debt-Stabilizing Primary Balance"].loc
 
 Had GDP stayed at the €234.3 billion of 2009, the debt of 2013 would have been 137.1% of it. Of the 51.9 percentage points by which the ratio rose, 8.6 came from more debt and the rest from a smaller economy.
 
-The third tab shows the arithmetic year by year. A debt ratio is stable without any surplus when the economy grows as fast as the interest rate on the debt. From 2001 to 2007 Greece paid 5.2% on its debt on average and its GDP in euros grew 7.6% a year, which is how a country with deficits of 6.5% kept its ratio near 105%. From 2010 to 2013 the average rate was 3.6% and GDP shrank 6.6% a year. Holding the ratio with that gap would have taken a primary surplus of more than 10% of GDP in each of those years.
+The third tab shows the arithmetic year by year. A debt ratio is stable without any surplus when the economy grows as fast as the interest rate on the debt. From 2001 to 2007 Greece paid 5.2% on its debt on average and its GDP in euros grew 7.6% a year, which is how a country with deficits of 6.5% kept its ratio near 105%.
+
+From 2010 to 2013 the average rate was 3.6% and GDP shrank 6.6% a year. Holding the ratio with that gap would have taken a primary surplus of more than 10% of GDP in each of those years.
 
 ## Unemployment Reached 28.3% in July 2013
 
