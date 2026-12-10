@@ -2,7 +2,7 @@
 title: "The Greek Debt Crisis Explained: A €110 Billion Loan in 2010"
 seo_title: "The Greek Debt Crisis Explained: The 2010 Bailout in Numbers"
 date: 2028-05-02 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2028-05-02
 permalink: /articles/greek-debt-crisis-2010
 excerpt: "On 2 May 2010 the euro area and the IMF agreed to lend Greece €110 billion. Spending was cut 29.4%, output fell 27.0%, and the debt went from 147.9% of GDP in 2010 to 180.4% in 2013."
 description: "The Greek debt crisis explained: a deficit of 15.4% of GDP, a €110 billion loan on 2 May 2010, output down 27.0% and debt up to 180.4% of GDP by 2013."
