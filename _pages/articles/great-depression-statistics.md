@@ -16,7 +16,7 @@ standfirst: "The depression of the 1930s is remembered for its unemployment. The
 key_points:
   - "The output per person of the United States fell 28.6% between 1929 and 1933 and passed its level of 1929 again in 1939. GDP in dollars fell 45.3%."
   - "Consumer prices fell 27.2% between September 1929 and March 1933 and the money supply fell 33.5%. Unemployment averaged 24.9% in 1933, against 3.2% in 1929."
-  - "British output per person, off gold from September 1931, never fell more than 6.6% below 1929. Dutch output per person, on gold until 1936, was 30.9% below it. After 2007 prices in the United States kept rising and output per person fell 4.2%."
+  - "British output per person, off gold from September 1931, never fell more than 6.6% below 1929. Dutch output per person, on gold until 1936, was 30.9% below it. After 2007 prices in the United States fell in one year only, by 0.3%, and output per person fell 4.2%."
 cover:
   image: /assets/images/articles/great-depression-statistics/cover.jpg
   alt: "Black-and-white photograph of a long line of men in coats, hats and caps on a New York pavement, the first of them holding out plates to two men handing out food from a doorway."
@@ -186,7 +186,7 @@ The prices tab shows the mechanism. British consumer prices stopped falling in 1
 
 Four countries do not prove this. Britain also came into the depression with unemployment at 7.2% in 1929, against 3.2% in the United States, so it had less of a boom behind it. The pattern is the finding of Barry Eichengreen and Jeffrey Sachs, who compared the European countries of the 1930s and found that those that devalued early recovered early. The figures here agree with it.
 
-## Then and Now: After 2007 Output Fell 4.2% and Prices Kept Rising
+## Then and Now: After 2007 Output Fell 4.2% and Prices Barely Fell
 
 The financial crisis that started in 2007 began much like 1929, with falling asset prices and failing banks, and it was called the worst since the Great Depression at the time. Both episodes over the ten years after their last good year, 1929 and 2007, to 1939 and 2017:
 
