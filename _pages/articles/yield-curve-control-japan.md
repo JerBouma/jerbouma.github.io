@@ -2,7 +2,7 @@
 title: "Japan's Yield Curve Control Held the 10-Year Yield Near Zero"
 seo_title: "Yield Curve Control in Japan Explained: 2016 to 2024"
 date: 2028-03-28 15:00:00 +0200
-last_modified_at: 2028-03-28
+last_modified_at: 2026-12-10
 permalink: /articles/yield-curve-control-japan
 excerpt: "From 21 September 2016 to 19 December 2022 Japan's 10-year yield closed within 0.29 percentage points of zero on all 1,524 trading days, while the US yield moved between 0.52% and 4.25%. In 2022 the yen lost 23.3% against the dollar."
 description: "Yield curve control in Japan explained: the Bank of Japan held the 10-year yield within 0.29 points of zero for 1,524 trading days, and the yen fell 23.3%."
@@ -76,7 +76,7 @@ us_low_and_high = united_states.loc["2016-09-21":"2022-12-19"].agg(["min", "idxm
 
 The Bank widened the room around zero along the way. At first it allowed about 0.1 percentage points on either side, and the yield stayed inside that on all but three of the first 456 trading days. From 31 July 2018 it was about double that, and from 19 March 2021 the Bank put the range in writing at 0.25 points.
 
-The target worked in both directions. The low of -0.29% came on 29 August 2019, when yields fell around the world, and the Bank let the yield sit below its own range for nine days. The high came on 21 September 2022. In that year the yield closed above 0.25% on 71 days, by 4 basis points at most, a basis point being 0.01 percentage points.
+The target worked in both directions. The low of -0.29% came on 29 August 2019, when yields fell around the world, and the Bank let the yield close below -0.2%, the lower end of its range at the time, on 34 days. The high came on 21 September 2022. In that year the yield closed above 0.25% on 71 days, by 4 basis points at most, a basis point being 0.01 percentage points.
 
 The 10-year government yield is the rate from which mortgages, corporate bonds and bank loans in a country are priced. By fixing it the Bank kept Japanese borrowing costs where they were while they rose by several points elsewhere.
 
@@ -272,7 +272,7 @@ rise_in_january_2023 = assets.loc["2023-01"] - assets.loc["2022-12"]
 
 The reason the Bank gave was that the bond market had stopped working properly, and the second tab shows what it meant. On 19 December 2022 a 9-year bond yielded 0.29%, a 10-year bond 0.28% and a 15-year bond 0.86%. The Bank was pricing the bonds around ten years and the market was pricing the rest. A 9-year yield above the 10-year yield occurred on 37 trading days in 2022 and on none from 2012 to 2021. A yield curve with a dent in it is of little use as the reference for corporate bonds and loans, which was the point of having a 10-year yield in the first place.
 
-The market went straight on to test the new limit. The yield closed at or above 0.5% on 39 days up to 9 March 2023, and the Bank's assets rose by ¥29.8 trillion in January 2023 alone, the largest rise in a single month since the series starts in April 1998.
+The market went straight on to test the new limit. The yield closed at or above 0.5% on 39 days up to 9 March 2023, and the Bank's assets rose by ¥29.9 trillion in January 2023 alone, the largest rise in a single month since the series starts in April 1998.
 
 On 28 July 2023 the Bank said it would buy at 1.0% and treat 0.5% as a reference. The yield reached 0.96% on 1 November 2023, the highest since April 2012, and never touched 1.0%.
 
