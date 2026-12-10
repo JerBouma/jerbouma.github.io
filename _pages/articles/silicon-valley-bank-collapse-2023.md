@@ -2,7 +2,7 @@
 title: "Why Did Silicon Valley Bank Fail? A $42 Billion Run in a Day"
 seo_title: "Why Did Silicon Valley Bank Fail? The 2023 Run Explained"
 date: 2028-03-07 15:00:00 +0100
-last_modified_at: 2028-03-07
+last_modified_at: 2026-12-10
 permalink: /articles/silicon-valley-bank-collapse-2023
 excerpt: "On 9 March 2023 depositors took $42 billion out of Silicon Valley Bank in one day. The bank held bonds bought at yields of about 1%, the policy rate had risen 4.5 percentage points, and 94% of its deposits were not insured."
 description: "Silicon Valley Bank failed in March 2023: its bonds had lost 13% to 18% after rates rose 4.5 points, 94% of deposits were uninsured and $42 billion left in a day."
@@ -73,7 +73,7 @@ average_yields_2020_2021 = treasury.loc["2020-01-01":"2021-12-31"].mean()
 {% endcapture %}
 {% include ft-chart.html id="svb-rates" src="/assets/data/article-charts.json" label="2-year and 10-year US Treasury yields and the policy rate of the Federal Reserve, daily, 4 January 2021 to 31 March 2023" code=code_rates mcp="What were the 2-year, 7-year and 10-year US Treasury yields on each day from 4 January 2021 to 31 March 2023, and on which day was the 2-year yield highest?" %}
 
-**Between March 2022 and February 2023 the Federal Reserve raised the target range for its policy rate in eight steps, to 4.50%-4.75% from 0%-0.25%, which is 4.5 percentage points in less than 11 months.** The 2-year Treasury yield, which moves with the policy rate the market expects, was 0.13% at the end of 2020 and 5.05% on 8 March 2023. It had not been that high since 15 June 2007.
+**Between March 2022 and February 2023 the Federal Reserve raised the target range for its policy rate in eight steps, to a range of 4.50% to 4.75% from 0% to 0.25%, which is 4.5 percentage points in less than 11 months.** The 2-year Treasury yield, which moves with the policy rate the market expects, was 0.13% at the end of 2020 and 5.05% on 8 March 2023. It had not been that high since 15 June 2007.
 
 What matters for a bank is the yield at which it bought. The 7-year Treasury yield averaged 0.96% over 2020 and 2021, the two years in which most of the new deposits came in, and on 8 March 2023 it was 4.19%. Whatever was bought in those two years with a fixed rate and a long maturity paid about 1% for years to come, while new money cost more than 4%.
 
@@ -193,7 +193,7 @@ growth_in_two_weeks = fed.loc["2023-03-22"] - fed.loc["2023-03-08"]
 
 **The 2-year Treasury yield fell to 4.03% on 13 March 2023 from 5.05% on 8 March, which is 102 basis points, or 1.02 percentage points, in three trading days.** In the Treasury's daily data from 1990 there is no larger fall over three days. The 57 basis points of 13 March alone are the largest fall in one day, ahead of the 54 basis points of 13 September 2001, the first day of trading after the attacks of 11 September.
 
-The bond market concluded within days that the Federal Reserve could not go on raising rates with banks failing. That is my reading of the move, and the Federal Reserve did not follow it. It raised the policy rate three more times, to a range of 5.25%-5.50% in July 2023, and it lent to the banks at the same time. Its balance sheet grew by $297 billion in the week to 15 March and by $392 billion in the two weeks to 22 March.
+The bond market concluded within days that the Federal Reserve could not go on raising rates with banks failing. That is my reading of the move, and the Federal Reserve did not follow it. It raised the policy rate three more times, to a range of 5.25% to 5.50% in July 2023, and it lent to the banks at the same time. Its balance sheet grew by $297 billion in the week to 15 March and by $392 billion in the two weeks to 22 March.
 
 The guarantee stopped the run on deposits, and the shares took longer. The fund of regional banks was 23.0% below its level of 8 March on 13 March and 36.9% below it on 4 May 2023, while the S&P 500 was never more than 3.4% lower. First Republic Bank, with $229.1 billion in assets and the same mix of large depositors and low fixed rates, lost 61.8% of its share price on 13 March and was sold to JPMorgan Chase on 1 May. At the end of 2023 the regional bank fund was 5.9% below its level of 8 March and the 2-year yield was 4.23%.
 
