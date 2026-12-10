@@ -2,7 +2,7 @@
 title: "Whatever It Takes: What Draghi's 2012 Speech Meant"
 seo_title: "Whatever It Takes: Meaning of Draghi's 2012 Euro Speech"
 date: 2027-07-20 15:00:00 +0200
-last_modified_at: 2027-07-18
+last_modified_at: 2026-12-10
 permalink: /articles/whatever-it-takes-draghi
 excerpt: "In July 2012 Spain paid 6.8% to borrow for ten years, 5.55 percentage points more than Germany. In December 2014 it paid 1.8%, and the central bank that promised to do 'whatever it takes' had not bought a bond under that promise."
 description: "What Draghi meant by 'whatever it takes' on 26 July 2012: Spain's ten-year yield fell from 6.8% to 1.8% by December 2014 while its debt rose 15 points of GDP."
@@ -179,9 +179,11 @@ debt = economics.get_government_debt_to_gdp_ratio(countries=["Italy", "Spain"])
 {% endcapture %}
 {% include ft-chart.html id="wit-then-now" src="/assets/data/article-charts.json" label="Ten-year yield gap of Italy and Spain with Germany, monthly, 2021 to 2023, and the policy rate of the European Central Bank" code=code_then_now mcp="What was the monthly ten-year government bond yield of Germany, Italy and Spain from January 2021 to December 2023, in which month was the Italian gap with the German yield the largest, and what was the ECB policy rate at the end of each of those months?" %}
 
-**Italy's gap with Germany was at its largest in October 2022, at 2.35 percentage points, less than half the 5.18 points of November 2011.** In December 2023 it was 1.72 points. Italy's government debt was 138.4% of GDP in 2022, against 125.9% in 2012.
+**Italy's gap with Germany was at its largest in October 2022, at 2.35 percentage points, less than half the 5.18 points of November 2011.** In December 2023 it was 1.72 points.
 
-The main policy rate went from 0% to 4.5% between July 2022 and September 2023, and Italy's ten-year yield from 1.4% in January 2022 to 4.9% in October 2023. Most of that rise was the German yield, which went from -0.1% to 2.8% over the same months.
+Italy's government debt was 138.4% of GDP in 2022, against 125.9% in 2012. The main policy rate went from 0% to 4.5% between July 2022 and September 2023.
+
+Italy's ten-year yield went from 1.4% in January 2022 to 4.9% in October 2023, and most of that rise was the German yield, which went from -0.1% to 2.8% over the same months.
 
 The ECB's [annual report](https://www.ecb.europa.eu/press/annual-reports-financial-statements/annual/html/ecb.ar2023~d033c21ac2.en.html){:target="_blank"} for 2023 describes the instrument as one that can counter disorderly moves 'if the necessary conditions are fulfilled', which is how the programme of 2012 was spoken of as well. That the gap stayed small because of it is my reading. The series show that it stayed small through the fastest rate rises since the bank started in 1999.
 
