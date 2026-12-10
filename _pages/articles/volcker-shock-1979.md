@@ -1,8 +1,8 @@
 ---
 title: "The Volcker Shock: 20% Interest Rates to Stop Inflation"
 seo_title: "Volcker Shock: Interest Rates Above 20% in 1980 and 1981"
-date: 2027-10-05 15:00:00 +0200
-last_modified_at: 2027-10-05
+date: 2028-07-18 15:00:00 +0200
+last_modified_at: 2028-07-18
 permalink: /articles/volcker-shock-1979
 excerpt: "On 22 July 1981 the federal funds rate was 22.36%. Consumer prices had risen 14.8% in the year to March 1980 and rose 2.5% in the year to July 1983. In between the United States had 22 months of recession and unemployment of 10.7%."
 description: "The Volcker shock in data: US inflation of 14.8% in March 1980, a federal funds rate of 22.36% in July 1981, real rates of 9.5% and unemployment of 10.7% in 1982."

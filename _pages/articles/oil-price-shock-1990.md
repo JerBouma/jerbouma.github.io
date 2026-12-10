@@ -1,8 +1,8 @@
 ---
 title: "The 1990 Oil Price Shock: Oil Doubled, Then Fell Back"
 seo_title: "1990 Oil Price Shock: Iraq's Invasion of Kuwait Explained"
-date: 2027-07-27 15:00:00 +0200
-last_modified_at: 2027-07-27
+date: 2028-02-29 15:00:00 +0100
+last_modified_at: 2028-02-29
 permalink: /articles/oil-price-shock-1990
 excerpt: "Crude oil went from $17.20 a barrel in July 1990 to $34.50 in October, after Iraq invaded Kuwait, and was back at $18.10 in February 1991. The S&P 500 lost 19.9% on the way up, and the US recession is dated from the month before the invasion."
 description: "The 1990 oil price shock explained: crude oil doubled from $17.20 to $34.50 in three months after Iraq invaded Kuwait, the S&P 500 fell 19.9% and the US was in recession."

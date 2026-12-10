@@ -1,8 +1,8 @@
 ---
 title: "The Panic of 1907 Explained: Output Fell 12.6% in One Year"
 seo_title: "The Panic of 1907 Explained: Causes, Trust Companies and Cost"
-date: 2028-10-10 15:00:00 +0200
-last_modified_at: 2028-10-10
+date: 2030-07-30 15:00:00 +0200
+last_modified_at: 2030-07-30
 permalink: /articles/panic-of-1907
 excerpt: "A failed corner in a copper share set off a run on New York's trust companies in October 1907. Output per person fell 12.6% the year after, although two thirds of the 37.7% fall in share prices had come before the run began."
 description: "The Panic of 1907 explained with data: a failed copper corner, a run on the trust companies, shares down 37.7% and US output per person 12.6% lower in 1908."

@@ -1,7 +1,7 @@
 ---
 title: "The 2022 LME Nickel Squeeze: $101,365 and Cancelled Trades"
-date: 2028-12-19 15:00:00 +0100
-last_modified_at: 2028-12-19
+date: 2030-12-17 15:00:00 +0100
+last_modified_at: 2030-12-17
 permalink: /articles/lme-nickel-squeeze-2022
 excerpt: "Nickel traded at $101,365 a tonne on the London Metal Exchange on 8 March 2022, 3.5 times its close of two trading days earlier. The exchange cancelled $13.4 billion of trades, and the average price of that month came to $33,924."
 description: "The LME nickel squeeze of 2022 in data: nickel reached $101,365 a tonne on 8 March 2022, the exchange cancelled $13.4 billion of trades, and March averaged $33,924."
