@@ -2,7 +2,7 @@
 title: "Bank Rate at 0.5%: The Lowest UK Interest Rate in 315 Years"
 seo_title: "Lowest Interest Rate in UK History: Bank Rate 1694 to 2024"
 date: 2028-02-22 15:00:00 +0100
-last_modified_at: 2028-02-20
+last_modified_at: 2026-12-10
 permalink: /articles/lowest-interest-rate-in-history-uk
 excerpt: "On 5 March 2009 the Bank of England cut Bank Rate to 0.5%. In the 315 years before 2009 the rate had never been below 2%, and it took 148 days to get from 5% to 0.5%."
 description: "The lowest interest rate in UK history: Bank Rate went to 0.5% on 5 March 2009 after 315 years at 2% or more, and to 0.1% in 2020. The full record, 1694 to 2024."
@@ -16,7 +16,7 @@ series: history
 standfirst: "The Bank of England had kept its rate at 2% or more through wars, depressions and the gold standard. In 2009 it went to a quarter of that level, and stayed below 2% for more than 13 years."
 key_points:
   - "Bank Rate was cut to 0.5% on 5 March 2009, after 315 year-ends from 1694 to 2008 without one below 2%."
-  - "Six cuts in 148 days, from 8 October 2008, took the rate down by 4.5 percentage points, which is 88.9% of its level."
+  - "Six cuts in 148 days, from 8 October 2008, took the rate down by 4.5 percentage points, which is 90% of its level."
   - "After inflation the record is an ordinary number: Bank Rate minus inflation was -1.5 percentage points in 2009, and 19 years between 1900 and 2008 had been lower."
 cover:
   image: /assets/images/articles/lowest-interest-rate-in-history-uk/cover.jpg
@@ -114,7 +114,7 @@ fall_as_share = (calendar / calendar.shift(148) - 1).loc[["1977-05-16", "2009-03
 
 **Between 8 October 2008 and 5 March 2009 the rate went from 5% to 0.5% in six cuts, a fall of 4.5 percentage points in 148 days.** The cut of 6 November 2008 was 1.5 percentage points on its own, the largest single step down since the 2 points of March 1981.
 
-In percentage points this was not the fastest fall in the daily series. In 1977 the rate came down by 6.75 points over the same number of days, but from a level of 14.75%. The difference is in what was left afterwards. The cuts of 1977 took away 45.8% of the rate, the most of any such period before 2008, and those of 2008 and 2009 took away 88.9%.
+In percentage points this was not the fastest fall in the daily series. In 1977 the rate came down by 6.75 points over the same number of days, but from a level of 14.75%. The difference is in what was left afterwards. The cuts of 1977 took away 45.8% of the rate, the most of any such period before 2008, and those of 2008 and 2009 took away 90%.
 
 Why did it stop at 0.5%? The minutes of the March 2009 meeting say that a further cut could squeeze the profits of banks and building societies, because the rates they paid on deposits could not go much lower while part of their lending followed Bank Rate down by contract. So the committee held the rate there, and at the same meeting it decided to buy £75 billion of assets with newly created central bank money. The rate then stayed at 0.5% for 2,709 days, until 4 August 2016.
 
@@ -150,7 +150,7 @@ fall_2007_to_2009 = rates.loc[2009] - rates.loc[2007]
 {% endcapture %}
 {% include ft-chart.html id="lir-yields" src="/assets/data/article-charts.json" label="Yearly average of Bank Rate and the long-term government bond yield in the United Kingdom, 1703 to 2016, and the gap between them" code=code_yields mcp="Using the Bank of England's millennium of macroeconomic data, what were the calendar year average of Bank Rate and the consols or long-term government bond yield in each year from 1703 to 2016, and in which years was the long-term yield furthest above Bank Rate?" %}
 
-**The long-term yield averaged 4.54% in 2009, twice its low of 2.26% in 1897, and in 210 of the 306 years before 2009 it had been lower.** Lenders to the government for decades did not price in that 0.5% would last.
+**The long-term yield averaged 4.54% in 2009, twice its low of 2.26% in 1897, and in 210 of the 306 years before 2009 it had been lower.** Those lending to the government for decades did not expect 0.5% to last.
 
 That made the gap between the two rates the unusual number. The long yield was 4.14 percentage points above Bank Rate in 2010, the widest gap since 1712. In an average year from 1703 to 2008 the long yield was 0.37 points below Bank Rate.
 
