@@ -1,7 +1,7 @@
 ---
 title: "Japan's Bubble of 1989: 34 Years to Regain the Nikkei Peak"
 date: 2027-12-28 15:00:00 +0100
-last_modified_at: 2027-12-26
+last_modified_at: 2026-12-10
 permalink: /articles/japan-bubble-economy-1989
 excerpt: "The Nikkei 225 closed at 38,915.87 on 29 December 1989 and did not close higher until 22 February 2024, 34 years later. On the way it lost 81.9%, and house prices fell for 18 years."
 description: "Japan's bubble of 1989 explained in data: the Nikkei 225 tripled in four years, lost 81.9% and took 34 years to regain its peak, while house prices fell 46.5% in 18 years."
@@ -283,7 +283,7 @@ nasdaq_back = nasdaq[(nasdaq.index > "2000-03-10") & (nasdaq > nasdaq_record)].i
 
 The two economies differ in almost everything else, and China's economy grew much faster after 2007 than Japan's did after 1989. A growing economy was not enough to bring the index back. What the two records share is how they were reached: the Shanghai index rose to six times its level in 27 months and the Tokyo index to three times its level in four years, which put both at prices that the profits of the following years did not support. That last part is my reading, since neither chart shows profits.
 
-For anyone who has to judge how long a loss can last, Japan's experience points at three series. The first is the credit-to-GDP gap, which was above the Basel maximum for almost five years before the fall. The second is the price of the collateral, because house prices went on falling for 18 years while shares had several rallies. The third is inflation, which decides whether the debts shrink by themselves. A fall without much credit or property behind it can be over sooner. The Nasdaq Composite lost 77.9% after its record of 10 March 2000 and closed above it again on 23 April 2015, after 15 years.
+For anyone who has to judge how long a loss can last, Japan's experience points at three series. The first is the credit-to-GDP gap, which was above the Basel maximum for almost five years, from 1987 to the end of 1991. The second is the price of the collateral, because house prices went on falling for 18 years while shares had several rallies. The third is inflation, which decides whether the debts shrink by themselves. A fall without much credit or property behind it can be over sooner. The Nasdaq Composite lost 77.9% after its record of 10 March 2000 and closed above it again on 23 April 2015, after 15 years.
 
 
 ### Data and method
