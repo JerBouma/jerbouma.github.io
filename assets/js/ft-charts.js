@@ -173,7 +173,11 @@
     return function (v) {
       if (v === null || v === undefined || isNaN(v)) return '–';
       switch (fmt) {
-        case 'percent': return (v * 100).toFixed(Math.abs(v) < 0.1 ? 2 : 1) + '%';
+        case 'percent': {
+          // a hyperinflation: a million percent or more reads as 5.5M%
+          if (Math.abs(v) >= 1e4) return formatter('compact')(v * 100).replace(/\.0(?=[TBMK]$)/, '') + '%';
+          return (v * 100).toFixed(Math.abs(v) < 0.1 ? 2 : 1) + '%';
+        }
         case 'billions': {
           var a = Math.abs(v);
           return (v < 0 ? '-$' : '$') + a.toFixed(a < 1 && a !== 0 ? 2 : a < 10 && a !== 0 ? 1 : 0) + 'B';
@@ -183,6 +187,7 @@
         // large counts such as volumes: 1.2B, 340M, 12K
         case 'compact': {
           var a = Math.abs(v), sign = v < 0 ? '-' : '';
+          if (a >= 1e12) return sign + (a / 1e12).toFixed(a >= 1e13 ? 0 : 1) + 'T';
           if (a >= 1e9) return sign + (a / 1e9).toFixed(a >= 1e10 ? 0 : 1) + 'B';
           if (a >= 1e6) return sign + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M';
           if (a >= 1e3) return sign + (a / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'K';
