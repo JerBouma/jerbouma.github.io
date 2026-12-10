@@ -2,7 +2,7 @@
 title: "Bank of England Independence: What 1997 Did to Gilt Yields"
 seo_title: "Bank of England Independence 1997: Inflation and Gilt Yields"
 date: 2027-05-04 15:00:00 +0200
-last_modified_at: 2027-05-02
+last_modified_at: 2026-12-10
 permalink: /articles/bank-of-england-independence-1997
 excerpt: "On 6 May 1997 the Bank of England was given the power to set interest rates. The inflation priced into 10-year gilts fell from 3.87% to 3.59% that day, the largest one-day fall between 1993 and 2007."
 description: "Bank of England independence 1997: the inflation priced into 10-year gilts fell 0.28 points in one day, while inflation itself had been low since 1993."
@@ -30,7 +30,7 @@ cover:
 
 On Tuesday 6 May 1997 the inflation that the gilt market priced in for the next ten years fell from 3.87% to 3.59%. A normal day moved that number by about 0.06 points, and no day between 1993 and 2007 saw a larger fall. That morning Gordon Brown, four days into his job as Chancellor of the Exchequer, had written to the Governor that the Bank of England would set interest rates from then on.
 
-What did independence change? It hardly changed inflation, which had averaged 2.4% in 1993 to 1996 and averaged 1.6% in 1997 to 2007. What changed is what lenders believed about the years ahead. Implied inflation over ten years averaged 4.44% between October 1992 and April 1997 and 2.75% between June 1998 and December 2007, and the gap between British and German 10-year yields went from 1.31 to 0.56 points. This matters because a government borrows at a rate that pays for the inflation lenders expect, whatever inflation turns out to be. I follow it with the Bank of England's yield curves from 1985, its "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" to 2016 and the OECD's 10-year yields.
+What did independence change? It hardly changed inflation, which had averaged 2.4% in 1993 to 1996 and averaged 1.6% in 1997 to 2007. What changed is what lenders believed about the years ahead. Implied inflation over ten years averaged 4.44% between October 1992 and April 1997 and 2.75% between June 1998 and December 2007. This matters because a government borrows at a rate that pays for the inflation lenders expect, whatever inflation turns out to be. I follow it with the Bank of England's yield curves from 1985, its "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" to 2016 and the OECD's 10-year yields.
 
 ## Expected Inflation Fell 0.28 Points in One Day
 
@@ -70,7 +70,9 @@ largest_falls = daily_change.sort_values().head(5)
 {% endcapture %}
 {% include ft-chart.html id="boe-day" src="/assets/data/article-charts.json" label="The 10-year gilt yield, the real yield and implied inflation in the United Kingdom from April to June 1997, and implied inflation per maturity on 2 and 6 May 1997" code=code_day mcp="What was the implied inflation of UK gilts with a maturity of 5, 10 and 20 years on each day from 28 April 1997 to 16 May 1997, according to the Bank of England's implied inflation curve, and what was the real yield of 10-year index-linked gilts on those days?" %}
 
-**The 10-year gilt yield fell from 7.41% to 7.12% on 6 May 1997, and 0.28 of those 0.29 points were implied inflation.** The real yield went from 3.48% to 3.45%. The market's view of the real cost of money was almost unchanged and its view of prices was a good deal lower. That happened on a day when the Bank raised its rate to 6.25%, which by itself pushes yields up.
+**The 10-year gilt yield fell from 7.41% to 7.12% on 6 May 1997, and 0.28 of those 0.29 points were implied inflation.**
+
+The real yield went from 3.48% to 3.45%. The market's view of the real cost of money was almost unchanged and its view of prices was a good deal lower. That happened on a day when the Bank raised its rate to 6.25%, which by itself pushes yields up.
 
 The second tab shows where the change was largest. Implied inflation over five years fell 0.18 points and over twenty years 0.40 points, from 3.91% to 3.51%. The further away the year, the more the market changed its mind. News about the next year or two moves the short maturities most, so this looks like a reaction to the change of rules.
 
@@ -111,7 +113,9 @@ outside = cpi_target[(cpi_target < 0.01) | (cpi_target > 0.03)]
 {% endcapture %}
 {% include ft-chart.html id="boe-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in the United Kingdom per year from 1970 to 2016 and per month from 1989 to 2007" code=code_inflation mcp="What was the consumer price inflation of the United Kingdom in each year from 1970 to 2016 according to the Bank of England's millennium of macroeconomic data, and what was the average of 1970 to 1992, of 1993 to 1996 and of 1997 to 2007?" %}
 
-Between 1970 and 1992 inflation averaged 8.9% a year, with 22.7% in 1975 as the highest. **In 1993 to 1996, the four years before independence, it averaged 2.4%, and in 1997 to 2007 it averaged 1.6%.** The step from the first period to the second is 6.5 points and the step that followed independence 0.8 points.
+Between 1970 and 1992 inflation averaged 8.9% a year, with 22.7% in 1975 as the highest.
+
+**In 1993 to 1996, the four years before independence, it averaged 2.4%, and in 1997 to 2007 it averaged 1.6%.** The step from the first period to the second is 6.5 points and the step that followed independence 0.8 points.
 
 Under the arrangement of 1992 the Chancellor went on deciding the rate, after a monthly meeting with the Governor. The 1997 arrangement left the target with the government, at 2.5% and from December 2003 at 2% on the Consumer Prices Index (CPI), and gave the decision to a committee of nine at the Bank. When inflation was more than a point away from the target the Governor had to explain why in an open letter. Between December 2003 and December 2007 that happened once, after the 3.1% of March 2007.
 
@@ -142,7 +146,9 @@ after = yields["Gap"].loc["1998-06":"2007-12"].mean()
 {% endcapture %}
 {% include ft-chart.html id="boe-spread" src="/assets/data/article-charts.json" label="10-year government bond yields of the United Kingdom and Germany from 1990 to 2007, and the gap between them" code=code_spread mcp="What were the monthly 10-year government bond yields of the United Kingdom and Germany from January 1990 to December 2007 according to the OECD, and how large was the gap between the two in April 1997, December 1998 and December 1999?" %}
 
-**In April 1997 the United Kingdom paid 7.64% for ten years and Germany 5.87%, a gap of 1.77 points, and in December 1999 the gap was 0.24 points.** The gap had averaged 1.31 points under the target of 1992. Between June 1998, when the Bank of England Act came into force, and December 2007 it averaged 0.56 points.
+**In April 1997 the United Kingdom paid 7.64% for ten years and Germany 5.87%, a gap of 1.77 points, and in December 1999 the gap was 0.24 points.**
+
+The gap had averaged 1.31 points under the target of 1992. Between June 1998, when the Bank of England Act came into force, and December 2007 it averaged 0.56 points.
 
 The German yield also shows how much of the fall was Britain's own. Between April 1997 and December 1998 the British yield came down 3.12 points to 4.52%. The German yield fell 2.01 points over the same months, so 1.11 points belonged to the United Kingdom alone. For a government that keeps refinancing its debt, a point on the long rate is worth far more than the quarter points the Bank moved its own rate by.
 
@@ -177,7 +183,11 @@ lowest_and_highest = implied.loc["1998-06":"2007-12"].agg(["min", "idxmin", "max
 
 Between January 1985 and September 1992 the gilt market priced in 6.07% a year on average. Under the target of 1992 that came down to 4.44%, while CPI inflation in those months averaged 2.4%. Lenders saw low inflation for almost five years and kept asking to be paid for two points more. A target that a Chancellor could drop or miss before an election was apparently not enough for a loan of ten years.
 
-**Between June 1998 and December 2007 implied inflation over ten years averaged 2.75%, and it stayed between 2.15% and 3.42%.** Index-linked gilts pay the Retail Prices Index, which ran above the CPI, so 2.75% sits close to a target of 2.5% and later 2%. CPI inflation averaged 1.6% in these months, which brings the difference between what was priced and what came in from 2.1 points to 1.2, and part of what is left is the difference between the two price indices.
+**Between June 1998 and December 2007 implied inflation over ten years averaged 2.75%, and it stayed between 2.15% and 3.42%.**
+
+Index-linked gilts pay the Retail Prices Index, which ran above the CPI, so 2.75% sits close to a target of 2.5% and later 2%.
+
+CPI inflation averaged 1.6% in these months, which brings the difference between what was priced and what came in from 2.1 points to 1.2, and part of what is left is the difference between the two price indices.
 
 ## Then and Now: Inflation Reached 11.1% and Ten-Year Pricing Rose One Point
 
@@ -216,9 +226,15 @@ gap_start_and_end = gap.loc[["2020-12", "2024-12"]]
 {% endcapture %}
 {% include ft-chart.html id="boe-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation, implied inflation over 10 years and the 10-year yield gap with Germany for the United Kingdom, 2019 to 2024" code=code_then_now mcp="What was the monthly consumer price inflation of the United Kingdom from January 2019 to December 2024, and what was the implied inflation of 10-year UK gilts at the end of each of those months according to the Bank of England's implied inflation curve?" %}
 
-**With inflation at 11.1%, implied inflation over ten years ended no month above 4.27%, about one point more than the 3.21% of December 2020.** In December 2024 it was 3.48%, with inflation back at 2.5%. In the previous spell of high inflation the market had behaved very differently. In April 1990 CPI inflation was 6.4% and the gilt market priced in 8.11% for the ten years ahead, more than inflation itself.
+**With inflation at 11.1%, implied inflation over ten years ended no month above 4.27%, about one point more than the 3.21% of December 2020.**
 
-The yield gap with Germany does not agree with that. It went from 0.94 points in December 2020 to 2.25 points in December 2024, wider than the 1.77 points of April 1997. This time the difference was in the real yield, which rose from -2.98% to 1.09% for ten years, and a real yield moves with Bank Rate, with the amount of debt on offer and with who is left to buy it.
+In December 2024 it was 3.48%, with inflation back at 2.5%.
+
+In the previous spell of high inflation the market had behaved very differently. In April 1990 CPI inflation was 6.4% and the gilt market priced in 8.11% for the ten years ahead, more than inflation itself.
+
+The yield gap with Germany does not agree with that. It went from 0.94 points in December 2020 to 2.25 points in December 2024, wider than the 1.77 points of April 1997.
+
+This time the difference was in the real yield, which rose from -2.98% to 1.09% for ten years, and a real yield moves with Bank Rate, with the amount of debt on offer and with who is left to buy it.
 
 The test of 2022 was passed on the measure that independence changed in 1997, while the yield gap went the other way. For anyone who wants to judge a central bank's credibility, the series to watch is implied inflation at long maturities, and the level of yields or the gap with another country is a poor stand-in for it. The pattern would be broken by a year like 1990, in which the ten-year number follows inflation up.
 
