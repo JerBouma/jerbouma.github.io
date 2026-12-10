@@ -2,7 +2,7 @@
 title: "Russia's 1998 Default: How the Rouble Lost 70%"
 seo_title: "Russia 1998 Financial Crisis: Default and a 70% Rouble Fall"
 date: 2027-08-17 15:00:00 +0200
-last_modified_at: 2027-08-15
+last_modified_at: 2026-12-10
 permalink: /articles/russia-1998-default
 excerpt: "On 17 August 1998 Russia stopped paying on its rouble treasury bills and gave up its exchange rate. By the end of the year a rouble had lost 69.5% of its dollar value and government debt had gone from 52% to 135% of GDP."
 description: "Russia's 1998 financial crisis explained: oil fell 49%, the government defaulted on 17 August 1998, the rouble lost 69.5% and debt rose to 135% of GDP."
@@ -64,7 +64,7 @@ since_1995 = rouble.loc["1995-01-03":"1999-12-30"]
 
 Until the middle of August the band did what it was meant to do. A dollar went from 5.96 roubles at the end of 1997 to 6.29 on 14 August, 5.5% more, and the rate never moved by more than 0.3% in a day.
 
-The statement of 17 August widened the band to between 6.0 and 9.5 roubles, and the rate went to 6.43 that day and 7.86 on 25 August. On 1 September the Bank of Russia stopped supporting the rate and, in the words of its [annual report](https://www.cbr.ru/Collection/Collection/File/8332/ar_1998_e.pdf){:target="_blank"}, "switched to a floating exchange rate regime". A week later, on 8 September, a dollar cost 20.83 roubles.
+The statement of 17 August widened the band to between 6.0 and 9.5 roubles, and the rate went to 6.43 that day. On 1 September the Bank of Russia stopped supporting the rate and, in the words of its [annual report](https://www.cbr.ru/Collection/Collection/File/8332/ar_1998_e.pdf){:target="_blank"}, "switched to a floating exchange rate regime". A week later, on 8 September, a dollar cost 20.83 roubles.
 
 **A rouble that bought 15.9 US cents on 14 August 1998 bought 4.8 cents on 31 December, 69.5% less.** For anyone who owed dollars and earned roubles, that is the same as the debt becoming 3.3 times as large.
 
@@ -92,9 +92,9 @@ exports = exports / exports.loc["1997-01"] * 100
 {% endcapture %}
 {% include ft-chart.html id="ru-oil" src="/assets/data/article-charts.json" label="Brent crude oil price from 1996 to 1999, and Brent, European natural gas and nickel from 1997 to 1999" code=code_oil mcp="What was the monthly average price of Brent crude oil in the World Bank commodity data from January 1996 to December 1999, and how did Brent, European natural gas and nickel move from January 1997 to December 1999 when January 1997 is set to 100?" %}
 
-**Brent averaged $23.50 a barrel in January 1997 and $11.90 in August 1998, 49.4% less.** Nickel was 42.3% cheaper over the same months and European natural gas 18.0%. Abbigail Chiodo and Michael Owyang of the Federal Reserve Bank of St. Louis [write](https://ideas.repec.org/a/fip/fedlrv/y2002inovp7-18nv.84no.6.html){:target="_blank"} that fuels were more than 45% of Russia's main export commodities in 1997, and that oil and non-ferrous metals brought in up to two-thirds of its hard-currency earnings.
+**Brent averaged $23.50 a barrel in January 1997 and $11.90 in August 1998, 49.4% less.** Nickel was 42.3% cheaper over the same months and European natural gas 18.0%.
 
-A country in that position has two ways to adjust. It can let its currency fall, so that every dollar of oil brings in more roubles, or it can keep the rate and pay the difference from its reserves. Russia had promised the second, and it had little to pay with. At the end of 1997 its reserves were $17.6 billion, enough for two months of imports.
+Abbigail Chiodo and Michael Owyang of the Federal Reserve Bank of St. Louis [write](https://ideas.repec.org/a/fip/fedlrv/y2002inovp7-18nv.84no.6.html){:target="_blank"} that fuels were more than 45% of Russia's main export commodities in 1997, and that oil and non-ferrous metals brought in up to two-thirds of its hard-currency earnings. A country in that position has two ways to adjust. It can let its currency fall, so that every dollar of oil brings in more roubles, or it can keep the rate and pay the difference from its reserves. Russia had promised the second, and it had little to pay with. At the end of 1997 its reserves were $17.6 billion, enough for two months of imports.
 
 ## A Refinancing Rate of 150% Did Not Hold the Band
 
@@ -255,7 +255,7 @@ crisis_years = [str(year) for year, flag in crisis.items() if flag == 1]
 
 Brent averaged $111.90 in June 2014 and $30.80 in January 2016, 72.5% less, against 49.4% in the run-up to August 1998.
 
-The rouble lost 55.5% of its dollar value over those months, which I describe in the article on [how the oil price fall of 2014 hit the currencies of oil exporters](/articles/oil-price-crash-2014), and the Bank of Russia raised its rate to 17% on 16 December 2014. The Global Macro Database marks one year as a sovereign debt crisis for Russia, and it is 1998.
+The rouble lost 55.5% of its dollar value over those months, and it was [not the only oil exporter's currency to fall](/articles/oil-price-crash-2014). The Bank of Russia raised its rate to 17% on 16 December 2014. The Global Macro Database marks one year as a sovereign debt crisis for Russia, and it is 1998.
 
 **At the end of 2013 Russia's reserves covered 10.3 months of imports and its government debt was about 12% of GDP, against 2.0 months and 51.5% at the end of 1997.**
 
