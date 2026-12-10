@@ -2,7 +2,7 @@
 title: "The 1979 Oil Crisis: Why the Oil Price Tripled"
 seo_title: "1979 Oil Crisis Explained: Why the Oil Price Tripled"
 date: 2027-01-12 15:00:00 +0100
-last_modified_at: 2027-01-10
+last_modified_at: 2026-12-10
 permalink: /articles/oil-crisis-1979
 excerpt: "Crude oil went from $12.90 a barrel in October 1978 to $40.80 in November 1979, although Iran's revolution took about 7% of world production off the market at its worst. In real terms that peak stood until May 2008."
 description: "The 1979 oil crisis explained: crude oil tripled from $12.90 to $40.80 a barrel after Iran's revolution, and in real terms that peak stood until May 2008."
@@ -54,9 +54,11 @@ first_shock = oil.loc["1974-01"] / oil.loc["1973-09"]
 {% endcapture %}
 {% include ft-chart.html id="o79-price" src="/assets/data/article-charts.json" label="Crude oil price, 1970 to 1986" code=code_price mcp="What was the monthly average crude oil price in the World Bank commodity price data from 1970 to 1986, and how many times did it rise between October 1978 and November 1979 and between September 1973 and January 1974?" %}
 
-For almost five years the price had hardly moved: from January 1974 to October 1978 it stayed between $10.00 and $13.00. Then it rose in steps, to $22.40 in April 1979 and $33.50 in May, and it reached $40.80 in November.
+For almost five years the price had hardly moved: from January 1974 to October 1978 it stayed between $10.00 and $13.00. Then it rose in steps, to $22.40 in April 1979 and $33.50 in May, and it peaked in November.
 
-**Between October 1978 and November 1979 the price went from $12.90 to $40.80 a barrel, more than three times as much.** The first oil shock had been steeper, from $2.70 in September 1973 to $13.00 in January 1974, but it started from a very low price. In dollars the second shock added $27.90 to a barrel, close to three times the $10.30 of the first.
+**Between October 1978 and November 1979 the price went from $12.90 to $40.80 a barrel, more than three times as much.**
+
+The first oil shock had been steeper, from $2.70 in September 1973 to $13.00 in January 1974, but it started from a very low price. In dollars the second shock added $27.90 to a barrel, close to three times the $10.30 of the first.
 
 A loss of 7% of world production, for some months, is hard to square with a price that triples. The Federal Reserve's own history of the episode points to hoarding: buyers expected further disruptions and built up stocks, and Lutz Kilian's estimates put much of the rise down to that precautionary demand. They were right to expect more. On 22 September 1980 Iraq invaded Iran, and the price, which had slipped to $32.80 that month, was back at $40.30 in November 1980.
 
@@ -152,11 +154,15 @@ real_rate = policy_by_year - inflation.loc["1977":"1984", "United States"]
 {% endcapture %}
 {% include ft-chart.html id="o79-rates" src="/assets/data/article-charts.json" label="Central bank policy rates and unemployment in the United States, the United Kingdom, Germany and Japan, 1977 to 1984" code=code_rates mcp="Using the BIS central bank policy rates, what was the monthly average policy rate of the United States, the United Kingdom, Germany and Japan from 1977 to 1984, when did each peak, and what was the yearly unemployment rate of the four countries over the same years?" %}
 
-The federal funds rate averaged 9.0% in October 1978 and 13.7% in October 1979. Its highest monthly average was 19.1%, in July 1981. Japan and Germany raised their rates too, to 9.0% and 9.5% in 1980, and both were cutting again by the autumn of that year, when the US rate had its peak yet to come.
+The federal funds rate averaged 9.0% in October 1978 and 13.7% in October 1979. Its highest monthly average was 19.1%, in July 1981.
+
+Japan and Germany raised their rates too, to 9.0% and 9.5% in 1980, and both were cutting again by the autumn of that year, when the US rate had its peak yet to come.
 
 For a borrower the rate after inflation is what counts. In 1979 the federal funds rate and US inflation both averaged 11.2%, so short-term money cost nothing in real terms. In 1981 the rate averaged 16.4% with inflation at 10.4%, a real rate of 6 percentage points.
 
-**Unemployment in the United States rose to 9.7% in 1982 from 5.9% in 1979, and in the United Kingdom to 11.8% in 1984 from 5.4%.** In Japan it stayed between 2.0% and 2.7%. US inflation was down to 3.2% in 1983. How much of the lost work was due to the oil price and how much to the interest rates that followed it, I can't tell from these series. The countries that entered 1979 with low inflation needed the smaller dose of both.
+**Unemployment in the United States rose to 9.7% in 1982 from 5.9% in 1979, and in the United Kingdom to 11.8% in 1984 from 5.4%.**
+
+In Japan unemployment stayed between 2.0% and 2.7%. US inflation was down to 3.2% in 1983. How much of the lost work was due to the oil price and how much to the interest rates that followed it, I can't tell from these series. The countries that entered 1979 with low inflation needed the smaller dose of both.
 
 ## The Bill Went to the Importers and Then Came Back
 
@@ -186,7 +192,9 @@ Japan and Germany both had a surplus in 1978, of 1.6% and 1.4% of GDP. Two years
 
 **Saudi Arabia's current account surplus reached 25.2% of GDP in 1980, and by 1984 it had turned into a deficit of 15.4%.** A price that high worked on both sides of the market. Importers learned to use less oil, and producers outside OPEC pumped more of it. Saudi Arabia held back its own output to defend the price and earned less on fewer barrels, until it stopped doing so. I described that turn, and the long slump that a later glut caused, in [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
-The price slid from $39.80 in January 1981 to $28.60 in November 1985 and then fell to $9.60 in July 1986. In dollars of December 2008 that was $18.43, less than half of the $40.42 of October 1978, before the shock began. By 1986 Japan and Germany each had a surplus of 4.2% of GDP.
+The price slid from $39.80 in January 1981 to $28.60 in November 1985 and then fell to $9.60 in July 1986.
+
+In dollars of December 2008 that was $18.43, less than half of the $40.42 of October 1978, before the shock began. By 1986 Japan and Germany each had a surplus of 4.2% of GDP.
 
 ## Then and Now: In 1990 the Price Doubled and Was Back in Seven Months
 
