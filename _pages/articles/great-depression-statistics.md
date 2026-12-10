@@ -1,7 +1,7 @@
 ---
 title: "Great Depression Statistics: Output, Prices and Jobs"
 date: 2028-05-23 15:00:00 +0200
-last_modified_at: 2028-05-23
+last_modified_at: 2026-12-10
 permalink: /articles/great-depression-statistics
 excerpt: "Between 1929 and 1933 the output per person of the United States fell 28.6%, consumer prices fell 27.2% and unemployment went to 24.9% from 3.2%. Output was back in 1939, jobs and prices in 1943."
 description: "Great Depression statistics for the United States: output per person down 28.6% from 1929 to 1933, prices down 27.2%, unemployment at 24.9%, and the recovery."
@@ -69,7 +69,9 @@ split = split / split.loc["1929"] * 100
 {% endcapture %}
 {% include ft-chart.html id="dep-output" src="/assets/data/article-charts.json" label="Real GDP per person of the United States, 1925 to 1945, and GDP in dollars, real GDP and the price level, 1929 to 1941, all with 1929 at 100" code=code_output mcp="According to the Global Macro Database, what was the real GDP per capita of the United States in each year from 1929 to 1939, and in which year was it first above its level of 1929 again?" %}
 
-**In 1933 the output per person of the United States was 28.6% below 1929, and it took until 1939 to pass that level again.** The recovery itself was quick. Between 1933 and 1937 output per person grew 8.7% a year, and in 1937 it stood at 99.7 with 1929 at 100. Then it fell 4.1% in 1938. The Federal Reserve's own history puts that [recession of 1937 to 1938](https://www.federalreservehistory.org/essays/recession-of-1937-38){:target="_blank"} down to policy: the central bank had doubled the reserves banks had to hold, the Treasury kept incoming gold out of the money supply and a new payroll tax started in 1937.
+**In 1933 the output per person of the United States was 28.6% below 1929, and it took until 1939 to pass that level again.** The recovery itself was quick. Between 1933 and 1937 output per person grew 8.7% a year, and in 1937 it stood at 99.7 with 1929 at 100.
+
+Then output per person fell 4.1% in 1938. The Federal Reserve's own history puts that [recession of 1937 to 1938](https://www.federalreservehistory.org/essays/recession-of-1937-38){:target="_blank"} down to policy: the central bank had doubled the reserves banks had to hold, the Treasury kept incoming gold out of the money supply and a new payroll tax started in 1937.
 
 Measured in dollars the depression was far deeper, because prices fell along with the volume. GDP in dollars was 45.3% lower in 1933 than in 1929, of which 26.3% was volume and 25.8% was the price level. That split also dates the recovery in three ways. Total real GDP was back in 1936 and output per person in 1939, since the population had grown in between. GDP in dollars took until 1941.
 
@@ -111,7 +113,9 @@ money = money / money.loc["1929"] * 100
 {% endcapture %}
 {% include ft-chart.html id="dep-prices" src="/assets/data/article-charts.json" label="Consumer prices of the United States, monthly, 1925 to 1941, with September 1929 at 100, and the money supply M2 and the monetary base M0 with 1929 at 100" code=code_prices mcp="According to Robert Shiller's US stock market data, what was the US consumer price index in September 1929 and in March 1933, and by how much did it fall between those two months?" %}
 
-**In March 1933 consumer prices were 27.2% below September 1929, so a debt fixed in dollars weighed 37.3% more in goods.** For the economy as a whole the weight grew faster than that, because income in dollars fell by more than prices. A debt that stayed the same against an income that followed GDP in dollars was 83% larger as a share of that income in 1933. Interest gave no relief either. The long-term interest rate in Shiller's data stayed between 3.3% and 3.7% through these years, and with prices falling 10% a year that is a real rate of about 14%.
+**In March 1933 consumer prices were 27.2% below September 1929, so a debt fixed in dollars weighed 37.3% more in goods.** For the economy as a whole the weight grew faster than that, because income in dollars fell by more than prices. A debt that stayed the same against an income that followed GDP in dollars was 83% larger as a share of that income in 1933.
+
+Interest gave no relief either. The long-term interest rate in Shiller's data stayed between 3.3% and 3.7% through these years, and with prices falling 10% a year that is a real rate of about 14%.
 
 The money tab shows where the fall in prices came from. The money supply M2, the currency and bank deposits held by the public, was 33.5% lower in 1933 than in 1929. The monetary base, which is the part the central bank creates, rose 20.1% over the same years. The banks account for the difference. Depositors took their money out as cash, banks that survived held on to reserves, and many banks failed, which the Federal Reserve's history describes in its [account of the depression](https://www.federalreservehistory.org/essays/great-depression){:target="_blank"}. So the central bank added money and the amount the public could spend shrank by a third all the same.
 
@@ -139,7 +143,9 @@ first_below_1929 = unemployment[(unemployment.index > "1929") & (unemployment < 
 {% endcapture %}
 {% include ft-chart.html id="dep-jobs" src="/assets/data/article-charts.json" label="Unemployment rate of the United States, yearly average, 1925 to 1945" code=code_jobs mcp="According to the Global Macro Database, what was the yearly unemployment rate of the United States in each year from 1929 to 1943, and in which year was it highest?" %}
 
-**The unemployment rate averaged 24.9% in 1933, which is 21.7 percentage points above the 3.2% of 1929.** It then came down far more slowly than output went up. From 1931 to 1940 the rate was above 14% in every year. Its lowest point in that decade was 14.3% in 1937, and the recession of 1938 took it back to 19.0%.
+**The unemployment rate averaged 24.9% in 1933, which is 21.7 percentage points above the 3.2% of 1929.**
+
+It then came down far more slowly than output went up. From 1931 to 1940 the rate was above 14% in every year. Its lowest point in that decade was 14.3% in 1937, and the recession of 1938 took it back to 19.0%.
 
 Setting that next to the output figures shows how incomplete the recovery of 1937 was. Output per person was within 0.3% of 1929 in that year, and the unemployment rate was more than four times as high as in 1929. The economy made the same amount per head of the population with a much smaller share of the people who wanted work. The labour force had grown and each worker produced more, so getting back to the old level of output was not enough to get back to the old level of employment.
 
@@ -221,9 +227,13 @@ after = pd.DataFrame(after)
 {% endcapture %}
 {% include ft-chart.html id="dep-then-now" src="/assets/data/article-charts.json" label="Real GDP per person, unemployment rate, consumer prices and money supply of the United States over the ten years after 1929 and after 2007" code=code_then_now mcp="According to the Global Macro Database, what was the real GDP per capita and the yearly unemployment rate of the United States in each year from 2007 to 2017, and how far did real GDP per capita fall below its level of 2007?" %}
 
-**After 2007 output per person fell 4.2% in two years and was back at its starting level in 2013, and after 1929 it fell 28.6% in four years and was back in 1939.** Unemployment went to 9.6% in 2010 from 4.6% in 2007. That is a rise of 5.0 percentage points, against 21.7 after 1929.
+**After 2007 output per person fell 4.2% in two years and was back at its starting level in 2013, and after 1929 it fell 28.6% in four years and was back in 1939.**
 
-The other two tabs show what was different. After 2007 consumer prices fell in one year, by 0.3% in 2009, and ten years on they were 18.2% higher. Ten years after 1929 they were 18.9% lower. The money supply M2 was 16.4% larger two years after 2007, and four years after 1929 it was 33.5% smaller. There was no gold parity to defend, deposits were insured and the central bank bought assets on a large scale, so the bank failures of 2008 did not turn into a shrinking money supply.
+Unemployment went to 9.6% in 2010 from 4.6% in 2007. That is a rise of 5.0 percentage points, against 21.7 after 1929.
+
+The other two tabs show what was different. After 2007 consumer prices fell in one year, by 0.3% in 2009, and ten years on they were 18.2% higher. Ten years after 1929 they were 18.9% lower.
+
+The money supply M2 was 16.4% larger two years after 2007, and four years after 1929 it was 33.5% smaller. There was no gold parity to defend, deposits were insured and the central bank bought assets on a large scale, so the bank failures of 2008 did not turn into a shrinking money supply.
 
 Jobs took about as long to come back in both episodes. The unemployment rate was below its level of 2007 again in 2017, ten years later, at 4.4%, which was four years after output.
 
