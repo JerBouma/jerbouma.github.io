@@ -2,7 +2,7 @@
 title: "The Euro's Introduction in 1999: Eleven Currencies, One Rate"
 seo_title: "Euro Introduction 1999: Economic Effects on Yields and Prices"
 date: 2026-12-29 15:00:00 +0100
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-10
 permalink: /articles/euro-introduction-1999
 excerpt: "In April 1995 Italy paid 6.32 percentage points more than Germany to borrow for ten years. In December 1998, the last month of the lira, it paid 0.13. The euro then lost 30% against the dollar in 22 months."
 description: "The euro's introduction in 1999 and its economic effects: Italy's yield gap with Germany fell from 6.32 points to 0.13 and the euro lost 30% against the dollar."
@@ -51,7 +51,9 @@ gap = yields.sub(yields["Germany"], axis=0)
 {% endcapture %}
 {% include ft-chart.html id="euro-yields" src="/assets/data/article-charts.json" label="Ten-year government bond yields of Italy, Spain and Germany, monthly, 1993 to 1999" code=code_yields mcp="What was the monthly ten-year government bond yield of Germany, Italy and Spain from January 1993 to December 1999, and how large was the gap between the Italian and the German yield in each month?" %}
 
-**Between April 1995 and December 1998 the Italian gap with Germany went from 6.32 percentage points to 0.13.** Spain's went from 5.00 points to 0.21 over the same months. The Italian yield itself fell by 9.41 points, and the German one by 3.22, so about two thirds of what Italy gained came from closing the gap and one third from yields falling everywhere.
+**Between April 1995 and December 1998 the Italian gap with Germany went from 6.32 percentage points to 0.13.** Spain's went from 5.00 points to 0.21 over the same months.
+
+The Italian yield itself fell by 9.41 points, and the German one by 3.22, so about two thirds of what Italy gained came from closing the gap and one third from yields falling everywhere.
 
 Most of it happened well before the launch. By December 1997 the Italian gap was 0.41 points, five months before the European Council chose the eleven members in May 1998. A yield gap between two currencies pays for three things: the chance of a devaluation, higher expected inflation, and the chance of a default. The lira had been pushed out of the European exchange rate mechanism in September 1992, and investors remembered it. A fixed date for a shared currency took away the first two, and the market priced what was left at almost nothing.
 
@@ -141,9 +143,9 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries=[
 {% endcapture %}
 {% include ft-chart.html id="euro-current-account" src="/assets/data/article-charts.json" label="Current account balance of Germany, Spain and Portugal as a percentage of GDP, 1995 to 2007" code=code_account mcp="Using the Global Macro Database, what was the current account balance as a share of GDP of Germany, Spain and Portugal in each year from 1995 to 2007?" %}
 
-**Spain's current account deficit went from 1.6% of GDP in 1998 to 9.4% in 2007, while Germany went from a deficit of 0.8% to a surplus of 6.6%.** Portugal had a deficit of between 6.6% and 10.8% of GDP in every year from 1999 to 2007.
+**Spain's current account deficit went from 1.6% of GDP in 1998 to 9.4% in 2007, while Germany went from a deficit of 0.8% to a surplus of 6.6%.**
 
-A deficit of that size has to be borrowed, and inside the euro it could be borrowed in the country's own currency at almost the German rate. With the yield gap close to zero there was no price that warned anybody, so the lending went on for longer than it would have with a currency of its own. Mexico had shown what happens to a deficit of this kind [when foreign lenders stop while the exchange rate is fixed](/articles/tequila-crisis-1994). The data shows the two balances opening in the same years and does not prove that one caused the other. German wage restraint and Spanish house building both played a part, and I can't separate them with these series.
+Portugal had a deficit of between 6.6% and 10.8% of GDP in every year from 1999 to 2007. A deficit of that size has to be borrowed, and inside the euro it could be borrowed in the country's own currency at almost the German rate. With the yield gap close to zero there was no price that warned anybody, so the lending went on for longer than it would have with a currency of its own. Mexico had shown what happens to a deficit of this kind [when foreign lenders stop while the exchange rate is fixed](/articles/tequila-crisis-1994). The data shows the two balances opening in the same years and does not prove that one caused the other. German wage restraint and Spanish house building both played a part, and I can't separate them with these series.
 
 ## Then and Now: The Gaps Came Back in 2011
 
