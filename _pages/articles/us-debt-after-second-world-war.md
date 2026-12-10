@@ -2,7 +2,7 @@
 title: "The US Never Paid Off Its Second World War Debt"
 seo_title: "How Did the US Pay Off Its WW2 Debt? 110.7% to 27.5% of GDP"
 date: 2027-04-20 15:00:00 +0200
-last_modified_at: 2027-04-18
+last_modified_at: 2026-12-10
 permalink: /articles/us-debt-after-second-world-war
 excerpt: "The federal debt of the United States fell from 110.7% of GDP in 1946 to 27.5% in 1974. In dollars it grew by 69% over those 28 years, while the economy became 6.8 times as large, almost half of that through higher prices."
 description: "How the US paid off its WW2 debt: it didn't. Federal debt fell from 110.7% of GDP in 1946 to 27.5% in 1974 while growing 69% in dollars. Growth and inflation did the work."
@@ -109,11 +109,17 @@ average_balance, surplus_years = after_war.mean(), (after_war > 0).sum()
 {% endcapture %}
 {% include ft-chart.html id="wd-growth" src="/assets/data/article-charts.json" label="Federal debt, nominal GDP, real GDP, the GDP deflator and the federal budget balance of the United States, 1946 to 1974" code=code_growth mcp="Using the Global Macro Database, how did the central government debt, nominal GDP, real GDP and the GDP deflator of the United States change from 1946 to 1974, each as an index with 1946 at 100, and what was the central government budget balance as a share of GDP in each of those years?" %}
 
-**Between 1946 and 1974 the debt grew 69% and nominal GDP became 6.8 times as large.** Output at constant prices grew 2.7 times, which is 3.7% a year, and the price level 2.5 times, or 3.3% a year. In logarithms, where the parts add up, output accounts for 73% of the fall in the ratio and prices for 65%, and the growth of the debt took 38% back.
+**Between 1946 and 1974 the debt grew 69% and nominal GDP became 6.8 times as large.**
 
-Inflation was therefore almost as large a part of the story as growth. With the same debt and no rise in prices after 1946, the ratio would have been 68% in 1974 and not 27.5%.
+Output at constant prices grew 2.7 times, which is 3.7% a year, and the price level 2.5 times, or 3.3% a year.
 
-None of this works if the debt grows as fast as the economy, and the budget is the reason it didn't. The deficits stopped when the war did. There were surpluses of 1.6% of GDP in 1947 and 4.3% in 1948, and from 1947 to 1974 the balance averaged a deficit of 0.4% of GDP, interest included, with a surplus in 8 of the 28 years. The debt grew 1.9% a year and the economy 7.1%.
+In logarithms, where the parts add up, output accounts for 73% of the fall in the ratio and prices for 65%, and the growth of the debt took 38% back.
+
+Inflation was therefore almost as large a part of the story as growth. With the debt as it was and no rise in prices after 1946, the ratio would have been 68% in 1974 and not 27.5%.
+
+None of this works if the debt grows as fast as the economy, and the budget is the reason it didn't. The deficits stopped when the war did. There were surpluses of 1.6% of GDP in 1947 and 4.3% in 1948, and from 1947 to 1974 the balance averaged a deficit of 0.4% of GDP, interest included, with a surplus in 8 of the 28 years.
+
+The debt grew 1.9% a year and the economy 7.1%.
 
 ## Bond Yields Stayed Near 2.5% While Prices Rose 19.7% in a Year
 
@@ -144,7 +150,9 @@ data = data.loc["1940-01":"1980-12"]
 {% endcapture %}
 {% include ft-chart.html id="wd-yields" src="/assets/data/article-charts.json" label="Long-term government bond yield and consumer price inflation in the United States, monthly, 1940 to 1980" code=code_yields mcp="What were the long interest rate and the year-over-year change in the consumer price index in Robert Shiller's US stock market data in each month from January 1946 to March 1951, and in which month was inflation highest?" %}
 
-**From January 1946 to March 1951 the bond yield stayed between 2.19% and 2.59%, and inflation reached 19.7% in March 1947.** Consumer prices rose 41.8% over those five years. Somebody who held a Treasury bond through them was paid about 2.4% a year on money that lost far more than that.
+**From January 1946 to March 1951 the bond yield stayed between 2.19% and 2.59%, and inflation reached 19.7% in March 1947.**
+
+Consumer prices rose 41.8% over those five years. Somebody who held a Treasury bond through them was paid about 2.3% a year on money that lost far more than that.
 
 For the Treasury it worked the other way. Between 1946 and 1951 the debt ratio fell 42.5 percentage points, and in logarithms prices account for 49% of that, output for 38% and repayment for 13%.
 
@@ -184,7 +192,9 @@ real_yield = data["Real yield"].loc["1940-01":"1980-12"]
 {% endcapture %}
 {% include ft-chart.html id="wd-real" src="/assets/data/article-charts.json" label="Long-term government bond yield minus inflation in the United States, monthly, 1940 to 1980, and the yield against nominal GDP growth, 1947 to 1974" code=code_real mcp="Using Robert Shiller's US stock market data, what was the long interest rate minus the year-over-year change in the consumer price index in each month from January 1946 to December 1974, and in how many of those months was it below zero?" %}
 
-**From January 1946 to December 1974 the real yield was below zero in 78 of the 348 months, and 41 of those fell before April 1951.** While the yield was capped the real yield averaged -4.0%. From April 1951 to the end of 1965 it averaged 1.8%, and the debt ratio fell another 27.9 percentage points in those years, to 40.3%.
+**From January 1946 to December 1974 the real yield was below zero in 78 of the 348 months, and 41 of those fell before April 1951.**
+
+While the yield was capped the real yield averaged -4.0%. From April 1951 to the end of 1965 it averaged 1.8%, and the debt ratio fell another 27.9 percentage points in those years, to 40.3%.
 
 What carried the ratio down after 1951 was the distance between the yield and growth. The bond yield averaged 4.2% over the 28 years and nominal GDP grew 7.1% a year. A debt that costs less than the economy grows shrinks against GDP even when the interest is borrowed, and the budget did better than that.
 
@@ -236,7 +246,9 @@ average_yield = shiller["Long Interest Rate"].loc["1993-01":"2001-12"].mean()
 {% endcapture %}
 {% include ft-chart.html id="wd-then-now" src="/assets/data/article-charts.json" label="Federal debt of the United States as a share of GDP after 1946 and after 1993, with debt, real GDP, the GDP deflator and the real bond yield from 1993 to 2001" code=code_then_now mcp="Using the Global Macro Database, how did the central government debt of the United States as a share of GDP change from 1993 to 2001 compared with 1946 to 1954, and how did the debt in dollars, real GDP and the GDP deflator change from 1993 to 2001?" %}
 
-**Between 1993 and 2001 the ratio fell 18.3 percentage points while the real yield averaged 3.4% and was never below 1.4%.** The debt in dollars grew 5.0% in those eight years. Real GDP grew 3.6% a year and prices 1.9%, so inflation did little, and the budget did what it had done in 1947 and 1948: it was in surplus in each of the five years from 1997 to 2001.
+**Between 1993 and 2001 the ratio fell 18.3 percentage points while the real yield averaged 3.4% and was never below 1.4%.**
+
+The debt in dollars grew 5.0% in those eight years. Real GDP grew 3.6% a year and prices 1.9%, so inflation did little, and the budget did what it had done in 1947 and 1948: it was in surplus in each of the five years from 1997 to 2001.
 
 Eight years after each peak, the ratio stood at 59% of its starting value in 1954 and at 68% in 2001. The first eight years after the war were faster because of inflation, and the bondholders of the 1990s were paid in full where those of the 1940s were not. This time the bond yield, at 6.0% on average, was above the 5.6% a year at which the economy grew, so growth alone would not have lowered the ratio, and the fall lasted only as long as the surpluses did.
 
