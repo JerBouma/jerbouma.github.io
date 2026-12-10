@@ -2,7 +2,7 @@
 title: "Smoot-Hawley: US Exports Fell 67% in Three Years"
 seo_title: "Smoot-Hawley Tariff Act Effects: US Trade Fell by Two Thirds"
 date: 2027-06-15 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2027-06-15
 permalink: /articles/smoot-hawley-tariff-act
 excerpt: "The United States exported $5.9 billion of goods and services in 1929 and $2.0 billion in 1932, a fall of 66.7%. The Smoot-Hawley tariff of June 1930 explains part of it, and falling incomes and falling prices explain more."
 description: "Smoot-Hawley Tariff Act effects in data: US exports fell 66.7% from 1929 to 1932 and from 5.7% to 3.3% of GDP. What the tariff, deflation and other countries did."
