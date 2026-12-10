@@ -4,7 +4,7 @@ seo_title: "Argentina's Hyperinflation of 1989 and 1990 in Data"
 date: 2028-01-18 15:00:00 +0100
 last_modified_at: 2028-01-18
 permalink: /articles/argentina-hyperinflation-1989
-excerpt: "Consumer prices in Argentina rose 3,079.5% in 1989, with 196.6% in the month of July alone. Two plans had stopped inflation before and lasted 25 months and seven months. The third, of April 1991, tied the peso to the dollar by law."
+excerpt: "Consumer prices in Argentina rose 3,079.5% in 1989, with 196.6% in the month of July alone. Two plans had stopped inflation before and lasted 24 months and six months. The third, of April 1991, tied the peso to the dollar by law."
 description: "Argentina's hyperinflation of 1989 in data: prices rose 3,079.5% in a year and 196.6% in July 1989, base money grew 5,169%, and the peg of April 1991 ended it."
 layout: single
 classes: wide-sidebar article-document
@@ -17,7 +17,7 @@ standfirst: "Argentina stopped its inflation three times in six years, each time
 key_points:
   - "Consumer prices in Argentina rose 3,079.5% in 1989 and 2,314.0% in 1990, and in six months of those two years they rose more than 50% in a month, with 196.6% in July 1989."
   - "Base money grew 5,169.2% in 1989. At the end of 1990 the base money people held bought 60.3% less than at the end of 1985."
-  - "The Austral plan of June 1985 kept monthly inflation below 10% for 25 months and the Primavera plan of August 1988 for seven. After the Convertibility plan of April 1991 no month was above 3.1%."
+  - "The Austral plan of June 1985 kept monthly inflation below 10% for 24 months and the Primavera plan of August 1988 for six. After the Convertibility plan of April 1991 no month was above 3.1%."
 cover:
   image: /assets/images/articles/argentina-hyperinflation-1989/cover.jpg
   alt: "The white stone top of an old bank building in Buenos Aires seen from the street, with a large clock under a pediment and a statue on each side."
@@ -30,7 +30,7 @@ cover:
 
 In July 1989 consumer prices in Argentina rose 196.6% in one month, which means the price level almost tripled between June and July. Over the whole of 1989 prices rose 3,079.5%, against 343.0% in 1988.
 
-How does a country that had stopped its inflation twice in the four years before end up there? Both earlier plans fixed the exchange rate and froze prices, and under both the central bank kept creating money for the government. The Austral plan of June 1985 kept monthly inflation below 10% for 25 months and the Primavera plan of August 1988 for seven. The plan that ended it, in April 1991, tied the peso to the dollar by law and took away the central bank's freedom to create money. It matters because a fixed exchange rate stops prices in almost any country with very high inflation, and the first months of a plan that will fail look the same as those of a plan that will hold. I follow prices and the dollar per month with data from the Bank for International Settlements, and yearly inflation, base money and output per person with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, from 1970 to 1998.
+How does a country that had stopped its inflation twice in the four years before end up there? Both earlier plans fixed the exchange rate and froze prices, and under both the central bank kept creating money for the government. The Austral plan of June 1985 kept monthly inflation below 10% for 24 months and the Primavera plan of August 1988 for six. The plan that ended it, in April 1991, tied the peso to the dollar by law and took away the central bank's freedom to create money. It matters because a fixed exchange rate stops prices in almost any country with very high inflation, and the first months of a plan that will fail look the same as those of a plan that will hold. I follow prices and the dollar per month with data from the Bank for International Settlements, and yearly inflation, base money and output per person with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, from 1970 to 1998.
 
 ## Prices More Than Doubled in 16 of 17 Years
 
@@ -98,7 +98,7 @@ The first burst came with a change of government. The Primavera plan broke down 
 
 That calm lasted four months. Prices rose 40.1% in December 1989, and on 28 December the government announced what became known as the Bonex plan. Time deposits above 1 million australes were turned into government bonds that would be repaid in 1999. Banks had been paying very high interest on deposits of a week or a month, and according to the literature on these years the central bank created much of the money for it. The forced exchange ended that, at the cost of the savers. After 95.5% in March 1990 came 11.4% in April. The hyperinflation was over, but prices rose another 287.3% in the twelve months to March 1991.
 
-## Two Plans Stopped Prices for 25 Months and Seven Months
+## Two Plans Stopped Prices for 24 Months and Six Months
 
 Argentina already knew how to stop prices by then. It had done so in June 1985 and again in August 1988. Monthly inflation from six months before each plan to 30 months after it, with the plan of April 1991 next to the two earlier ones:
 
