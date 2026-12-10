@@ -2,7 +2,7 @@
 title: "The 1990 Oil Price Shock: Oil Doubled, Then Fell Back"
 seo_title: "1990 Oil Price Shock: Iraq's Invasion of Kuwait Explained"
 date: 2027-07-27 15:00:00 +0200
-last_modified_at: 2027-07-25
+last_modified_at: 2026-12-10
 permalink: /articles/oil-price-shock-1990
 excerpt: "Crude oil went from $17.20 a barrel in July 1990 to $34.50 in October, after Iraq invaded Kuwait, and was back at $18.10 in February 1991. The S&P 500 lost 19.9% on the way up, and the US recession is dated from the month before the invasion."
 description: "The 1990 oil price shock explained: crude oil doubled from $17.20 to $34.50 in three months after Iraq invaded Kuwait, the S&P 500 fell 19.9% and the US was in recession."
@@ -62,7 +62,7 @@ real = real.loc["1970-01":"1991-12"]
 
 Before the invasion the price had been quiet. From January 1989 to July 1990 the monthly average stayed between $15.30 and $20.40. It was $26.40 in August, $32.70 in September and $34.50 in October, the highest monthly average since January 1982.
 
-**Between July and October 1990 the price went from $17.20 to $34.50 a barrel, and in February 1991 it was $18.10, 5% above where it started.** The monthly averages flatten the worst days. The [daily spot price of West Texas Intermediate](https://www.eia.gov/dnav/pet/hist/RWTCD.htm){:target="_blank"}, as the US Energy Information Administration records it, peaked at $41.07 on 11 October 1990.
+**Between July and October 1990 the price went from $17.20 to $34.50 a barrel, and in February 1991 it was back at $18.10.** The monthly averages flatten the worst days. The [daily spot price of West Texas Intermediate](https://www.eia.gov/dnav/pet/hist/RWTCD.htm){:target="_blank"}, as the US Energy Information Administration records it, peaked at $41.07 on 11 October 1990.
 
 Hamilton gives the reason it did not last. Saudi Arabia had kept a large amount of capacity idle through the 1980s, and it used that capacity to bring world production back to its level of before the conflict by November 1990. It is the opposite of what the country did in [the 2014 oil price crash](/articles/oil-price-crash-2014), when it declined to cut and the price halved. In real terms the shock was also smaller than those of the 1970s. In dollars of December 2003 the peak of October 1990 was $47.63, less than half of the $99.07 of November 1979 and below the $51.41 of January 1974.
 
@@ -97,7 +97,7 @@ sp500 = sp500.loc["1990-01-02":"1991-12-31"]
 
 The index closed at a record 368.95 on 16 July 1990. By 1 August, the day before the invasion, it had already slipped 3.6% to 355.52. On 11 October it closed at 295.46.
 
-**From 16 July to 11 October 1990 the S&P 500 fell 19.9% in 62 trading days, a fraction short of the 20% that defines a bear market.** The low came on the day the daily oil price peaked. The next record close, 369.02, followed on 13 February 1991, 86 trading days after the low, so the whole round trip took about seven months, the same as for oil.
+**From 16 July to 11 October 1990 the S&P 500 fell 19.9% in 62 trading days, a fraction short of the 20% that defines a bear market.** The low came on the day the daily oil price peaked. The next record close, 369.02, followed on 13 February 1991, so the whole round trip took about seven months, the same as for oil.
 
 The single best day of those two years was 17 January 1991. The air strikes on Iraq had begun the evening before, after the New York close, and the index rose 3.7%. On the same day the Energy Information Administration's daily price of West Texas Intermediate went from $32.25 to $21.48. I read both moves as the end of months of uncertainty about how much oil a war would cost. That is my reading of the timing, because the prices don't say why they moved.
 
@@ -137,7 +137,9 @@ fall = (1 + growth.loc["1990Q4"]) * (1 + growth.loc["1991Q1"]) - 1
 {% endcapture %}
 {% include ft-chart.html id="o90-economy" src="/assets/data/article-charts.json" label="US nonfarm payrolls, unemployment rate and GDP growth, 1989 to 1992" code=code_economy mcp="Which months between 1989 and 1992 does the NBER recession indicator mark as a US recession, what were US nonfarm payrolls and the US unemployment rate in each month from January 1989 to December 1992, and what was US real GDP growth on the previous quarter from the first quarter of 1989 to the fourth quarter of 1992?" %}
 
-**Payrolls peaked at 109.85 million in June 1990, two months before the invasion, and unemployment rose to 5.5% in July from 5.2% in June.** GDP growth had slowed as well, to 0.4% in the second quarter and 0.1% in the third. The economy that the oil price hit was already close to standing still.
+**Payrolls peaked at 109.85 million in June 1990, two months before the invasion, and unemployment rose to 5.5% in July from 5.2% in June.**
+
+GDP growth had slowed as well, to 0.4% in the second quarter and 0.1% in the third, so the economy that the oil price hit was already close to standing still.
 
 What the shock added shows in the two quarters after it. GDP fell 0.9% in the fourth quarter of 1990 and 0.5% in the first quarter of 1991, 1.4% together, and those are the only two quarters of contraction in these four years. How much of that fall belongs to oil I can't tell from these series. Hamilton counts it among the oil shocks that were followed by a recession, and he dates that recession, as the Bureau does, from July 1990.
 
@@ -175,7 +177,9 @@ ten_year.index = ten_year.index.astype(str)
 {% endcapture %}
 {% include ft-chart.html id="o90-inflation" src="/assets/data/article-charts.json" label="US consumer price inflation, energy inflation, the federal funds target and the 10-year Treasury yield, 1989 to 1991" code=code_inflation mcp="What was US consumer price inflation for all items, for core and for energy in each month from January 1989 to December 1991, and what were the daily US central bank policy rate and the 10-year US Treasury par yield from 2 January 1990 to 31 December 1991?" %}
 
-**Inflation rose to 6.3% in October 1990 from 4.8% in July, and was 4.9% again in March 1991.** Almost all of that rise came from energy, whose prices went from 0.4% above a year earlier in July to 19.0% in November. Inflation without food and energy moved from 5.0% to 5.3% over the same three months. The headline rate gained 1.5 percentage points and the core rate 0.2.
+**Inflation rose to 6.3% in October 1990 from 4.8% in July, and was 4.9% again in March 1991.**
+
+Almost all of that rise came from energy, whose prices went from 0.4% above a year earlier in July to 19.0% in November. Inflation without food and energy moved from 5.0% to 5.3% between July and October.
 
 The Federal Reserve was in an awkward place, with inflation going up and jobs going down at once. It had lowered its target for the federal funds rate to 8.00% from 8.25% on 13 July 1990, and it left the target there for the whole of the price rise. The next cut came on 29 October, and from there the rate went down in steps to 6.00% in March 1991 and 4.00% in December 1991. It treated the oil price as something that would pass, and the core rate bears that out.
 
@@ -218,7 +222,9 @@ paths = pd.DataFrame({"Around 16 January 1991": around("1991-01-16"), "Around 19
 
 The price rose from $24.50 in November 2002 to $32.90 in February 2003, a third more, helped by a strike in Venezuela's oil industry that Hamilton puts at 2.1 million barrels a day. The first air strikes came on the evening of 19 March 2003.
 
-**In April 2003 the price was $25.60, 22% below February, just as it had fallen 20% between January and February 1991.** Shares had turned even earlier. The S&P 500 made its low on 11 March 2003 and gained 9.2% in the six trading days up to the last close before the war. Sixty trading days after that close it stood 13.1% higher, against 20.3% over the same stretch in 1991. Hamilton calls the 2003 price rise modest and short-lived, and it is the one oil price episode on his list of twelve that was not followed by a US recession.
+**In April 2003 the price was $25.60, 22% below February, just as it had fallen 20% between January and February 1991.**
+
+Shares had turned even earlier. The S&P 500 made its low on 11 March 2003 and gained 9.2% in the six trading days up to the last close before the war. Sixty trading days after that close it stood 13.1% higher, against 20.3% over the same stretch in 1991. Hamilton calls the 2003 price rise modest and short-lived, and it is the one oil price episode on his list of twelve that was not followed by a US recession.
 
 In both wars the top of the oil price came before or at the first shot, and the expensive months were the ones in which nobody knew how much oil would be lost. For a shock of this kind I would watch four of the series used here. The first is how much idle capacity other producers have, which is what kept the high prices of 1990 to a few months. The others are the oil price in real terms, the gap between headline and core inflation, and whether jobs were already falling before the shock arrived.
 
