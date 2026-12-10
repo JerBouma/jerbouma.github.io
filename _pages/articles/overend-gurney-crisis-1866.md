@@ -1,7 +1,7 @@
 ---
 title: "Overend Gurney 1866 and the Lender of Last Resort"
 date: 2028-05-09 15:00:00 +0200
-last_modified_at: 2028-05-09
+last_modified_at: 2026-12-10
 permalink: /articles/overend-gurney-crisis-1866
 excerpt: "On 10 May 1866 London's largest discount house stopped payment. The Bank of England refused to save it, lent more than £4 million to the rest of the City in one day and kept Bank Rate at 10% for three months."
 description: "The Overend Gurney crisis of 1866: the Bank of England let the discount house fail, lent £4 million in a day and held Bank Rate at 10% for three months."
@@ -63,9 +63,13 @@ balance_sheet_to_gdp = 20 / millennium["Nominal UK GDP at market prices (£mn)"]
 {% endcapture %}
 {% include ft-chart.html id="og-boom" src="/assets/data/article-charts.json" label="Real investment and share prices in the United Kingdom, 1855 to 1875, with 1860 at 100" code=code_boom mcp="What were real investment and share prices in the United Kingdom in each year from 1855 to 1875 according to the Bank of England's millennium of macroeconomic data, both rebased to 100 in 1860?" %}
 
-**Real investment in Britain was 50% higher in 1865 than in 1860, and share prices were 31.6% higher.** Much of it went into railways and ships, and a good part was paid for by new finance companies, which could be set up with limited liability from 1862. Overend Gurney lent in the same boom with less care than most. The Bank of England's own [account of the failure](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"} lists £3.5 million of such loans that were valued at £0.7 million in 1865. It also says the house lost about £500,000 a year from late 1860, against a profit of £200,000 on its bills.
+**Real investment in Britain was 50% higher in 1865 than in 1860, and share prices were 31.6% higher.** Much of it went into railways and ships, and a good part was paid for by new finance companies, which could be set up with limited liability from 1862. Overend Gurney lent in the same boom with less care than most.
 
-In July 1865 the partners sold the business to a new limited company, with shares of £50 on which buyers paid £15. The prospectus did not mention the bad loans, and the firm was insolvent by £4 million to £5 million. Buyers did not know that, and the shares traded above £25 in October 1865. They stood at £12.25 just before the end.
+The Bank of England's own [account of the failure](https://www.bankofengland.co.uk/quarterly-bulletin/2016/q2/the-demise-of-overend-gurney){:target="_blank"} lists £3.5 million of such loans that were valued at £0.7 million in 1865. It also says the house lost about £500,000 a year from late 1860, against a profit of £200,000 on its bills.
+
+In July 1865 the partners sold the business to a new limited company, with shares of £50 on which buyers paid £15. The prospectus did not mention the bad loans, and the firm was insolvent by £4 million to £5 million.
+
+Buyers did not know that, and the shares traded above £25 in October 1865. They stood at £12.25 just before the end.
 
 ## Bank Rate Stood at 10% for Three Months
 
@@ -138,7 +142,9 @@ data = data.loc["1860":"1875"]
 
 **Broad money fell 11.4% between 1866 and 1868, from £532 million to £471 million, and passed the level of 1866 again in 1869.** A fall like that means deposits disappeared, either in banks that failed or because the others called in loans. The first chart has the same years for investment, which was 14.6% lower in 1868 than in 1865 and did not pass that level until 1871.
 
-Jobs went with it, and the unemployment rate rose from 3.0% in 1865 to 5.0% in 1868. Output held up better. Real GDP grew 1.3% in 1866 and 0.7% in 1867, against an average of 2.1% a year between 1855 and 1865, so the economy slowed without shrinking. Share prices were 6.6% lower in 1867 than in 1865 and above that level again in 1869.
+Jobs went with it, and the unemployment rate rose from 3.0% in 1865 to 5.0% in 1868.
+
+Output held up better. Real GDP grew 1.3% in 1866 and 0.7% in 1867, against an average of 2.1% a year between 1855 and 1865, so the economy slowed without shrinking. Share prices were 6.6% lower in 1867 than in 1865 and above that level again in 1869.
 
 The Bank of England's account calls the effects on the economy limited, and one reason it gives is that Overend Gurney had lent to few productive firms. Its shareholders did worse than the country. The liquidators called up a further £25 on every share, and the shareholders lost the court case in which they claimed that the prospectus was fraudulent.
 
@@ -207,7 +213,9 @@ growth_1866, growth_2009 = growth.loc["1866"], growth.loc["2009"]
 
 In 1866 it stayed between 6.1% and 6.7% of GDP from 1865 to 1867. The Bank lent out of the reserve it already had, so the panic changed what it held and hardly changed its size.
 
-The rate moved the other way. Bank Rate averaged 6.94% in 1866 and 0.64% in 2009, after the Bank had cut it from 5% to 0.5% between October 2008 and March 2009. My reading is that the gold standard explains the difference. In 1866 a banknote was a claim on gold, so the Bank needed a high rate to draw gold to London and to protect its reserve while it lent. In 2008 nothing limited the reserves it could create, and the economy was shrinking, with real GDP down 4.3% in 2009 where it grew 1.3% in 1866.
+The rate moved the other way. Bank Rate averaged 6.94% in 1866 and 0.64% in 2009, after the Bank had cut it from 5% to 0.5% between October 2008 and March 2009.
+
+My reading is that the gold standard explains the difference. In 1866 a banknote was a claim on gold, so the Bank needed a high rate to draw gold to London and to protect its reserve while it lent. In 2008 nothing limited the reserves it could create, and the economy was shrinking, with real GDP down 4.3% in 2009 where it grew 1.3% in 1866.
 
 What stayed from 1866 is the lending on good security and the refusal. A lender of last resort carries those who can repay when given time and leaves the insolvent to fail, and the same reasoning works between countries, as it did when [loans from the United States and the IMF kept Mexico paying in the Tequila crisis of 1994](/articles/tequila-crisis-1994). This is why I would look at two series when banks are in trouble: the size of the central bank's balance sheet, which says how much it lends, and its rate, which says at what price. In 1866 the help came at 10% and left the balance sheet where it was, and in 2008 it came at 0.5% and made the balance sheet more than four times as large. The rule has a weak spot that neither episode tests well. It assumes that sound and insolvent firms can be told apart within days, as the committee at Overend Gurney managed to do within a day.
 
