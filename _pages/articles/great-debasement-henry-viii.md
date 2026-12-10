@@ -2,7 +2,7 @@
 title: "The Great Debasement: How Henry VIII Doubled England's Coin"
 seo_title: "Great Debasement of Henry VIII: Coin, Prices and Wages"
 date: 2027-03-16 15:00:00 +0100
-last_modified_at: 2027-03-14
+last_modified_at: 2026-12-10
 permalink: /articles/great-debasement-henry-viii
 excerpt: "Between 1543 and 1550 the face value of the coin in England went from £1.02 million to £2.03 million. Prices in the 1550s averaged 72% above their level before the debasement, and pay rose 40%."
 description: "The Great Debasement of Henry VIII in numbers: the coin stock doubled between 1543 and 1550, prices rose 72% and a day of work bought 18% less in the 1550s."
@@ -99,7 +99,9 @@ inflation = data["Consumer price inflation"].loc["1530":"1570"]
 
 **In the 1550s the index averaged 172, which is 72% above the ten years before the debasement.** The peak of the debasement itself was 1551, at 182, the highest value the series had reached up to then.
 
-The path was far from smooth, because the basket is mostly food and food follows the harvest. Prices fell 26.0% in 1547, when the coin stock grew by a fifth, and the highest years of the whole period, 1556 and 1557, came after two failed harvests and not after new coin. I therefore read the chart in averages over several years, and those leave little doubt: prices averaged 134 in the eight years of the debasement, 172 in the 1550s and 181 in the 1560s.
+The path was far from smooth, because the basket is mostly food and food follows the harvest. Prices fell 26.0% in 1547, when the coin stock grew by a fifth, and the highest years of the whole period, 1556 and 1557, came after two failed harvests and not after new coin.
+
+I therefore read the chart in averages over several years, and those leave little doubt: prices averaged 134 in the eight years of the debasement, 172 in the 1550s and 181 in the 1560s.
 
 People at the time drew the same conclusion. "[A Discourse of the Common Weal of this Realm of England](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}", written in 1549 and attributed to Sir Thomas Smith, called the debasing of the coin the chief cause of the dearth. The government came round to that view. In July and August 1551 it cried the shilling down from twelve pence to nine and then to six, and prices fell 11.3% in 1552 and 9.6% in 1553.
 
@@ -142,11 +144,15 @@ share_of_output = 1.285 / data["Nominal GDP of England at market prices"].loc["1
 {% endcapture %}
 {% include ft-chart.html id="gd-quantity" src="/assets/data/article-charts.json" label="Coin in circulation, real GDP, the GDP deflator and the velocity of coin in England, 1530 to 1570" code=code_quantity mcp="Using the Bank of England's millennium of macroeconomic data, how did coin in circulation, real GDP of England and the GDP deflator change from 1530 to 1570, each compared with its average of 1534 to 1543, and what was nominal GDP of England divided by coin in circulation in each year?" %}
 
-**Between the average of 1534 to 1543 and the 1550s the coin in circulation grew 68%, real GDP 6% and the GDP deflator 64%.** Velocity ended where it started, 2% higher. Prices followed the number of coins people held, and the mint had less than doubled that number. Much of the good coin left the country or the circulation. The merchant Thomas Gresham wrote to Elizabeth I in 1558 that the debasement had halved the pound in Antwerp, from 26 shillings and 8 pence Flemish to 13 shillings and 4 pence, and that this "was the occasion that all your fine gold was conveyed out of this your realm" ([Burgon, 1839](https://archive.org/details/lifetimesofsirth01burguoft){:target="_blank"}, in modern spelling). Bad money driving out good has been called [Gresham's law](https://eh.net/encyclopedia/greshams-law/){:target="_blank"} since 1858.
+**Between the average of 1534 to 1543 and the 1550s the coin in circulation grew 68%, real GDP 6% and the GDP deflator 64%.** Velocity ended where it started, 2% higher. Prices followed the number of coins people held, and the mint had less than doubled that number.
+
+Much of the good coin left the country or the circulation. The merchant Thomas Gresham wrote to Elizabeth I in 1558 that the debasement had halved the pound in Antwerp, from 26 shillings and 8 pence Flemish to 13 shillings and 4 pence, and that this "was the occasion that all your fine gold was conveyed out of this your realm" ([Burgon, 1839](https://archive.org/details/lifetimesofsirth01burguoft){:target="_blank"}, in modern spelling). Bad money driving out good has been called [Gresham's law](https://eh.net/encyclopedia/greshams-law/){:target="_blank"} since 1858.
 
 The new coin did not reach prices at once. In the last five years of the debasement, 1547 to 1551, the coin stock averaged 63% above the base and the deflator 33%, with velocity 13% lower. Money that the Crown paid to soldiers and suppliers took a few years to be spent through the rest of the economy.
 
-Putting the silver back did not undo any of it. After a proclamation of 27 September 1560 Elizabeth I called in the base coin and had it struck again as sterling within about a year, and the coin stock went from £1.71 million in 1560 to £1.45 million in 1561, a fall of 15%. Prices did not follow. In the 1560s the deflator averaged 177 with the coin stock at 147, because the same coin was spent faster: velocity was 49% above its level before the debasement.
+Putting the silver back did not undo any of it. After a proclamation of 27 September 1560 Elizabeth I called in the base coin and had it struck again as sterling within about a year, and the coin stock went from £1.71 million in 1560 to £1.45 million in 1561, a fall of 15%.
+
+Prices did not follow. In the 1560s the deflator averaged 177 with the coin stock at 147, because the same coin was spent faster: velocity was 49% above its level before the debasement.
 
 ## Pay Rose 40% and Prices 72%
 
@@ -176,7 +182,9 @@ index = index.loc["1530":"1570"]
 {% endcapture %}
 {% include ft-chart.html id="gd-wages" src="/assets/data/article-charts.json" label="Real consumption wages, earnings per head and consumer prices in England, 1530 to 1570" code=code_wages mcp="Using the Bank of England's millennium of macroeconomic data, how did real consumption wages, earnings per head and the consumer price index of England change between 1530 and 1570 compared with their average of 1534 to 1543?" %}
 
-**In the 1550s earnings per head averaged 140 and prices 172, so the real wage averaged 82: a day of work bought 18% less than before the debasement.** Pay did rise, and it rose late. Earnings stood at 117 in 1549, when the coin stock was already at 165.
+**In the 1550s earnings per head averaged 140 and prices 172, so the real wage averaged 82: a day of work bought 18% less than before the debasement.**
+
+Pay did rise, and it rose late. Earnings stood at 117 in 1549, when the coin stock was already at 165.
 
 The worst year was 1556, with the real wage at 68. A day of work had not bought so little since 1370, in the decades in which [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). That year has two causes that the data cannot separate, a price level raised by the coin and a failed harvest on top of it.
 
@@ -214,7 +222,9 @@ index = index.loc["1690":"1705"]
 {% endcapture %}
 {% include ft-chart.html id="gd-then-now" src="/assets/data/article-charts.json" label="Coin in circulation, consumer prices and the velocity of coin in England, 1690 to 1705" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did coin in circulation and the consumer price index of England change from 1690 to 1705, as an index with 1695 at 100, and what was nominal GDP of England divided by coin in circulation in each year?" %}
 
-**The coin in circulation fell from £12.3 million in 1695 to £8.9 million in 1697, a fall of 28%, and consumer prices rose 5.3%.** Velocity went from 5.4 to 7.8, so the coin that was left did 45% more work.
+**The coin in circulation fell from £12.3 million in 1695 to £8.9 million in 1697, a fall of 28%, and consumer prices rose 5.3%.**
+
+Velocity went from 5.4 to 7.8, so the coin that was left did 45% more work.
 
 Doubling the coin raised prices by 72%, and taking a quarter of it away lowered them by nothing. My reading is that the two operations differ in who holds the money afterwards. Henry spent every new coin on soldiers, ships and supplies, so it arrived in the economy as extra spending. In 1696 people handed in coin and had to wait for the mint, and in the meantime they paid each other with credit and paper. The Bank of England had opened in 1694, and in 1696 the government [launched Exchequer bills as a paper currency](https://bankunderground.co.uk/2024/03/12/new-money-old-money/){:target="_blank"}. Neither is in the coin stock. The data shows the outcome in both periods, and the cause is my interpretation.
 
