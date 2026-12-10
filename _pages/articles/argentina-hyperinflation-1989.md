@@ -2,7 +2,7 @@
 title: "Argentina's Hyperinflation of 1989: 3,079% in One Year"
 seo_title: "Argentina's Hyperinflation of 1989 and 1990 in Data"
 date: 2028-01-18 15:00:00 +0100
-last_modified_at: 2028-01-16
+last_modified_at: 2026-12-10
 permalink: /articles/argentina-hyperinflation-1989
 excerpt: "Consumer prices in Argentina rose 3,079.5% in 1989, with 196.6% in the month of July alone. Two plans had stopped inflation before and lasted 25 months and seven months. The third, of April 1991, tied the peso to the dollar by law."
 description: "Argentina's hyperinflation of 1989 in data: prices rose 3,079.5% in a year and 196.6% in July 1989, base money grew 5,169%, and the peg of April 1991 ended it."
@@ -138,7 +138,9 @@ highest_after_the_peg = plans["Convertibility, April 1991"].loc[1:].max()
 {% endcapture %}
 {% include ft-chart.html id="arh-plans" src="/assets/data/article-charts.json" label="Consumer price inflation in Argentina per month from six months before to 30 months after the Austral plan of June 1985, the Primavera plan of August 1988 and the Convertibility plan of April 1991" code=code_plans mcp="How much did the monthly consumer price index of Argentina from the Bank for International Settlements rise in each month from June 1985 to July 1987, and in which month after June 1985 was the rise above 10 percent for the first time?" %}
 
-The Austral plan brought a new currency, a freeze of wages and prices, and a dollar fixed at 0.80 australes. Prices had risen 30.5% in June 1985 and rose 3.4% a month on average in the twelve months after. The freeze was loosened in 1986 and inflation crept up, and in July 1987, the 25th month, it was above 10% again. The Primavera plan of August 1988 was a weaker copy, with a price agreement and a managed exchange rate. Monthly inflation went from 27.6% in August to 5.7% in November, and it was 17.0% in March 1989, seven months after the start.
+The Austral plan brought a new currency, a freeze of wages and prices, and a dollar fixed at 0.80 australes. Prices had risen 30.5% in June 1985 and rose 3.4% a month on average in the twelve months after. The freeze was loosened in 1986 and inflation crept up, and in July 1987, the 25th month, it was above 10% again.
+
+The Primavera plan of August 1988 was a weaker copy, with a price agreement and a managed exchange rate. Monthly inflation went from 27.6% in August to 5.7% in November, and it was 17.0% in March 1989, seven months after the start.
 
 **After the Convertibility plan of April 1991 no month was above 3.1%.** Monthly inflation averaged 1.9% in the first twelve months and 0.4% in the third year. In its first year the line is hard to tell from that of the Austral plan, so the price index of the first year says little about whether a plan will hold. Anyone who has to judge a stabilisation while it is under way needs something else to go on.
 
