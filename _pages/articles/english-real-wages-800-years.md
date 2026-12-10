@@ -2,7 +2,7 @@
 title: "Real Wages in England: 600 Years Flat, Then 13 Times Higher"
 seo_title: "History of Real Wages in England, 1209 to 2016"
 date: 2027-04-27 15:00:00 +0200
-last_modified_at: 2027-04-25
+last_modified_at: 2026-12-10
 permalink: /articles/english-real-wages-800-years
 excerpt: "In the seventeenth century a day of work in England bought what it had bought in the thirteenth. Between 1800 to 1809 and 2007 to 2016 the real wage then rose 13.2 times."
 description: "The history of real wages in England from 1209 to 2016: no gain between the thirteenth and seventeenth century, then 13.2 times higher after 1800, at 1.25% a year."
@@ -166,7 +166,9 @@ pause = index.loc["1840":"1849"].mean() / index.loc["1790":"1799"].mean()
 {% endcapture %}
 {% include ft-chart.html id="ew-output" src="/assets/data/article-charts.json" label="Real GDP per head and real consumption wages in England, 1270 to 2016" code=code_output mcp="Using the Bank of England's millennium of macroeconomic data, how did the real GDP of England divided by the population of England and real consumption wages change from 1270 to 2016, each compared with its average of 1270 to 1299?" %}
 
-**Between 1450 to 1499 and 1800 to 1809 real GDP per head rose 2.1 times, from 145 to 305, while the real wage fell 26%.** The working week grew 2.2 times over the same years, about as much as output. People produced twice as much per head by working twice as many hours, and the pay for one of those days bought a quarter less.
+**Between 1450 to 1499 and 1800 to 1809 real GDP per head rose 2.1 times, from 145 to 305, while the real wage fell 26%.**
+
+The working week grew 2.2 times over the same years, about as much as output. People produced twice as much per head by working twice as many hours, and the pay for one of those days bought a quarter less.
 
 The first decades of industry did little to change that. Between the 1790s and the 1840s output per head rose 30% and the real wage 15%. The economic historian Robert Allen named this gap Engels' pause, after Friedrich Engels, who described the workers of Manchester in 1845. In Allen's account the gains of those decades went to profits, which paid for the factories.
 
