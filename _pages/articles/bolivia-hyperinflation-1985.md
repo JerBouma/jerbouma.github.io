@@ -2,7 +2,7 @@
 title: "Bolivia's Hyperinflation of 1985: 11,700% and How It Ended"
 seo_title: "Bolivia's Hyperinflation of 1985 and Decree 21060 in Data"
 date: 2027-08-24 15:00:00 +0200
-last_modified_at: 2027-08-22
+last_modified_at: 2026-12-10
 permalink: /articles/bolivia-hyperinflation-1985
 excerpt: "Consumer prices in Bolivia rose 11,703% in 1985 and 14.4% in 1987. One decree on 29 August 1985 stopped the central bank from paying for the budget, and the deficit went from 22.7% of GDP to 2.4% in two years."
 description: "Bolivia's hyperinflation of 1985 in data: prices rose 11,703% in a year, Decree 21060 cut the deficit from 22.7% to 2.4% of GDP and inflation was 14.4% by 1987."
@@ -61,7 +61,9 @@ first_below_10 = inflation.loc["1987":][inflation.loc["1987":] < 0.10].index[0]
 {% endcapture %}
 {% include ft-chart.html id="bol-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in Bolivia per year and the consumer price level with 1980 at 100, both on a log scale, 1975 to 1995" code=code_inflation mcp="What was the yearly inflation rate of Bolivia in each year from 1975 to 1995 according to the Global Macro Database, and in which year after 1987 was it below 10 percent for the first time?" %}
 
-**Prices rose 126.5% in 1982, 273.4% in 1983, 1,289.5% in 1984 and 11,702.8% in 1985.** The last figure is the same as a rise of 48.8% a month, twelve months in a row. Economists use the definition of Phillip Cagan, who called it a hyperinflation when prices rise more than 50% in a month, so the average month of 1985 sat just under that line and the worst months were far above it.
+**Prices rose 126.5% in 1982, 273.4% in 1983, 1,289.5% in 1984 and 11,702.8% in 1985.**
+
+The last figure is the same as a rise of 48.8% a month, twelve months in a row. Economists use the definition of Phillip Cagan, who called it a hyperinflation when prices rise more than 50% in a month, so the average month of 1985 sat just under that line and the worst months were far above it.
 
 The price level of 1986 was about 68,500 times that of 1980. Something that cost one peso in 1980 cost 68,500 pesos six years later, and wages, rents and taxes had to be set again every few weeks to keep up. On 1 January 1987 the peso was replaced by the boliviano, at one boliviano for 1,000,000 pesos.
 
@@ -212,9 +214,13 @@ peru_deficit = -economics.get_government_deficit_to_gdp_ratio()["Peru"].astype(f
 {% endcapture %}
 {% include ft-chart.html id="bol-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation in Bolivia by years since 1985 and in Peru by years since 1990, real GDP per person with the year of each programme at 100, and consumer price inflation in Peru per month from January 1990 to December 1992" code=code_then_now mcp="What was the yearly inflation rate of Peru in each year from 1988 to 1997 and of Bolivia in each year from 1983 to 1992 according to the Global Macro Database, and how much did the monthly consumer price index of Peru rise in August 1990 and per month on average from September 1990 to August 1991?" %}
 
-**Two years after its programme Bolivia had inflation of 14.4%, and Peru had 73.5%. Peru got to 11.1% in 1995, five years after the shock.** The month of the shock itself is in the monthly figures. Prices in Peru had risen 38.4% a month on average from January to July 1990 and rose 397.0% in August, when the subsidies went. In the twelve months after that the average was 10.6% a month, which is a long way from hyperinflation and still about 235% a year.
+**Two years after its programme Bolivia had inflation of 14.4% and Peru 73.5%, and Peru only got to 11.1% in 1995, five years after the shock.**
 
-The budget moved in the same direction in both countries. Peru's deficit went from 8.0% of GDP in 1990 to 2.0% in 1991. Why prices then took longer to settle than in Bolivia, the data doesn't say. My reading is that Bolivia had the dollar as an anchor that every shopkeeper already used, and Peru had to bring inflation down with tight money alone, month after month. In output the picture is the reverse. Peru had lost 29.5% of its real GDP per person between 1987 and 1990, and ten years after the shock it stood 21.4% above the level of 1990. Bolivia was 11.1% above its level of 1985 after ten years.
+The month of the shock itself is in the monthly figures. Prices in Peru had risen 38.4% a month on average from January to July 1990 and rose 397.0% in August, when the subsidies went. In the twelve months after that the average was 10.6% a month, which is a long way from hyperinflation and still about 235% a year.
+
+The budget moved in the same direction in both countries. Peru's deficit went from 8.0% of GDP in 1990 to 2.0% in 1991. Why prices then took longer to settle than in Bolivia, the data doesn't say. My reading is that Bolivia had the dollar as an anchor that every shopkeeper already used, and Peru had to bring inflation down with tight money alone, month after month.
+
+In output the picture is the reverse. Peru had lost 29.5% of its real GDP per person between 1987 and 1990, and ten years after the shock it stood 21.4% above the level of 1990. Bolivia was 11.1% above its level of 1985 after ten years.
 
 For anyone who looks at a country with very high inflation, the price index is the last place where a change shows. The series to watch are the deficit and who pays for it, the growth of base money, and tax revenue as a share of GDP, because that share falls on the way in and comes back first on the way out. An exchange rate that holds helps, and without the budget behind it a fixed rate only moves the problem a few years ahead, as it did in [Mexico in December 1994](/articles/tequila-crisis-1994). Bolivia's decree worked because the budget and the peso stopped at the same time, and it kept working because the government didn't go back to the central bank when tin fell.
 
