@@ -2,7 +2,7 @@
 title: "The Price Revolution: Why English Prices Rose Fivefold"
 seo_title: "Price Revolution of the 16th Century: Causes and Effects"
 date: 2027-01-26 15:00:00 +0100
-last_modified_at: 2027-01-24
+last_modified_at: 2026-12-10
 permalink: /articles/price-revolution-16th-century
 excerpt: "By the 1640s consumer prices in England were 5.4 times as high as in the second half of the fifteenth century. That is 1.1% a year, and it was enough to halve the real wage."
 description: "The price revolution of the 16th century in England: prices rose 5.4 times between 1500 and 1650, the coin stock 14 times, and the real wage of a labourer halved."
@@ -65,9 +65,11 @@ purchasing_power = economics.get_purchasing_power(countries="United Kingdom", pe
 {% endcapture %}
 {% include ft-chart.html id="pr-prices" src="/assets/data/article-charts.json" label="Consumer prices in England from 1450 to 1700, their rate of change per decade and the purchasing power of 100 pounds of 1500" code=code_prices mcp="How did the consumer price index of England change from 1450 to 1700 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1450 to 1499 at 100, and what did 100 pounds of 1500 buy in the United Kingdom in each year up to 1650?" %}
 
-**In the 1640s the index averaged 537, which is 5.4 times its level of 1450 to 1499 and a rise of 1.1% a year.** Nobody at the time experienced it as slow. A pound lost value in every generation, and £100 of 1500 bought what £14.93 had bought by 1650.
+**In the 1640s the index averaged 537, which is 5.4 times its level of 1450 to 1499 and a rise of 1.1% a year.** Nobody at the time experienced it as slow. A pound lost value in every generation, and by 1650 £100 bought what £14.93 had bought in 1500.
 
-The rise came in steps. Prices rose 1.6% a year in the 1520s, 4.3% a year in the 1550s and 2.5% a year in the 1590s, and in between there were decades in which they hardly moved. After the 1640s it stopped: between 1650 and 1699 the index averaged 528, slightly below the 537 of the 1640s.
+The rise came in steps. Prices rose 1.6% a year in the 1520s, 4.3% a year in the 1550s and 2.5% a year in the 1590s, and in between there were decades in which they hardly moved.
+
+After the 1640s the rise stopped. Between 1650 and 1699 the index averaged 528, slightly below the 537 of the 1640s.
 
 People noticed and looked for somebody to blame, such as landlords, grain hoarders and merchants who exported too much. In 1568 the French jurist [Jean Bodin](https://plato.stanford.edu/entries/bodin/){:target="_blank"} gave the answer that economists would repeat for centuries: the main cause of the high prices was the abundance of gold and silver.
 
@@ -145,9 +147,11 @@ index = index.loc["1450":"1700"]
 {% endcapture %}
 {% include ft-chart.html id="pr-money" src="/assets/data/article-charts.json" label="Coin in circulation, real GDP, the GDP deflator and the velocity of coin in England, 1450 to 1700" code=code_money mcp="Using the Bank of England's millennium of macroeconomic data, how did coin in circulation, real GDP of England, the GDP deflator and nominal GDP of England change from 1450 to 1700, each compared with its average of 1450 to 1499, and what was nominal GDP divided by coin in circulation in each year?" %}
 
-**Between the average of 1450 to 1499 and the 1640s the coin in circulation grew 13.9 times and real GDP 2.5 times.** With an unchanged velocity that gives a price level 5.5 times as high. The deflator rose 4.4 times, because velocity fell from 4.9 to 3.8. On these numbers there was more than enough new money to explain the whole rise in prices.
+**Between the average of 1450 to 1499 and the 1640s the coin in circulation grew 13.9 times and real GDP 2.5 times.** With an unchanged velocity that gives a price level 5.5 times as high.
 
-The result depends on the last decade, though. The coin stock in the data grows by two thirds between the 1630s and the 1640s, when the mint was very busy. Up to the 1630s coin had grown 8.2 times and output 2.4 times, which gives prices 3.5 times as high where the deflator shows 4.3 times, with velocity at 5.7. Coin explains most of the rise in either case, and how much is left for other causes depends on an estimate that is rough.
+The deflator rose 4.4 times, because velocity fell from 4.9 to 3.8. On these numbers there was more than enough new money to explain the whole rise in prices.
+
+The result depends on the last decade, though. The coin stock in the data grows by two thirds between the 1630s and the 1640s, when the mint was very busy. Up to the 1630s coin had grown 8.2 times and output 2.4 times, which gives prices 3.5 times as high where the deflator shows 4.3 times. Coin explains most of the rise in either case, and how much is left for other causes depends on an estimate that is rough.
 
 The silver itself came from a long way off. The Spanish started mining the silver mountain of Potosí, in what was then Peru, in 1545, and the silver that reached Seville was spent across Europe. England earned its share through trade, mostly by selling cloth abroad.
 
@@ -176,7 +180,9 @@ data = data.loc["1535":"1565"]
 
 Between 1544 and 1551 Henry VIII and the government of his son Edward VI paid for their wars by striking more coins out of the same silver. The silver content of the coinage was cut in steps from 92.5% to 25% in April 1551, and the Crown kept the difference. Historians call it the [Great Debasement](https://www.royalmint.com/collect/coin-history-and-tradition/debasement-and-tudor-coinage/){:target="_blank"}.
 
-**The face value of the coin in circulation went from 100 in 1543 to 198 in 1550, and consumer prices stood at 168 in 1551.** Output hardly grew in those years, so the new coins could only go into prices. Between the 1540s and the 1550s the coin stock grew 45% and the deflator 47%, with real GDP 1% higher. The author of "[A Discourse of the Common Weal of this Realm of England](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal)"{:target="_blank"}, written in 1549 and attributed to Sir Thomas Smith, already blamed the coin.
+**The face value of the coin in circulation went from 100 in 1543 to 198 in 1550, and consumer prices stood at 168 in 1551.**
+
+Output hardly grew in those years, so the new coins could only go into prices. Between the 1540s and the 1550s the coin stock grew 45% and the deflator 47%, with real GDP 1% higher. The author of "[A Discourse of the Common Weal of this Realm of England](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}", written in 1549 and attributed to Sir Thomas Smith, already blamed the coin.
 
 The earlier rise has a European cause as well. The silver mines of central Europe, in the Tyrol, Saxony and Bohemia, produced more than four times as much a year in the late 1530s as in the early 1470s, according to the economic historian John Munro, and the English coin stock of the 1510s was already 53% above its average of 1450 to 1499. American silver carried the rise after 1560, once Elizabeth I had called in the debased coins, from November of that year, and struck them again at the old standard.
 
