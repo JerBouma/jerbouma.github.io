@@ -2,7 +2,7 @@
 title: "Smoot-Hawley: US Exports Fell 67% in Three Years"
 seo_title: "Smoot-Hawley Tariff Act Effects: US Trade Fell by Two Thirds"
 date: 2027-06-15 15:00:00 +0200
-last_modified_at: 2027-06-13
+last_modified_at: 2026-12-10
 permalink: /articles/smoot-hawley-tariff-act
 excerpt: "The United States exported $5.9 billion of goods and services in 1929 and $2.0 billion in 1932, a fall of 66.7%. The Smoot-Hawley tariff of June 1930 explains part of it, and falling incomes and falling prices explain more."
 description: "Smoot-Hawley Tariff Act effects in data: US exports fell 66.7% from 1929 to 1932 and from 5.7% to 3.3% of GDP. What the tariff, deflation and other countries did."
@@ -30,7 +30,7 @@ cover:
 
 In 1932 the United States exported $2.0 billion of goods and services. In 1929 that had been $5.9 billion, so two thirds of the country's exports were gone within three years.
 
-What did the Smoot-Hawley tariff do to trade? President Hoover signed the Tariff Act of 1930 on 17 June 1930, and by 1932 exports were 66.7% lower than in 1929 and imports 65.2%. Most of that fall came from the depression and from falling prices, and the tariff added to it. It matters because a tariff rarely arrives alone: incomes, prices and the response of other countries all move at the same time, and the trade figures show the sum. I follow exports, imports, GDP and prices of the United States per year with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, from 1925 to 1940, and the exports of 65 countries in dollars from 1925 to 1938.
+What did the Smoot-Hawley tariff do to trade? President Hoover signed the Tariff Act of 1930 on 17 June 1930, and by 1932 exports were 66.7% lower than in 1929. By 1933 imports were 65.3% lower. Most of that fall came from the depression and from falling prices, and the tariff added to it. It matters because a tariff rarely arrives alone: incomes, prices and the response of other countries all move at the same time, and the trade figures show the sum. I follow exports, imports, GDP and prices of the United States per year with the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"}, from 1925 to 1940, and the exports of 65 countries in dollars from 1925 to 1938.
 
 ## Exports Fell 66.7% in Three Years and Imports 65.3%
 
@@ -68,7 +68,7 @@ index = (data / data.loc["1929"] * 100).loc["1925":"1940"]
 {% endcapture %}
 {% include ft-chart.html id="sh-trade" src="/assets/data/article-charts.json" label="Exports and imports of goods and services of the United States in billions of dollars, 1925 to 1940, and exports, imports and GDP with 1929 at 100" code=code_trade mcp="What were the exports, the imports and the gross domestic product of the United States in each year from 1925 to 1940 according to the Global Macro Database, and how much lower was each of them in 1932 and 1933 than in 1929?" %}
 
-**Exports fell 66.7% between 1929 and 1932, from $5.9 billion to $2.0 billion, and imports fell 65.3% between 1929 and 1933, from $5.6 billion to $1.9 billion.** A quarter of both was already gone in 1930, the year of the act: exports were 25.2% lower than in 1929 and imports 25.8%.
+**Exports fell 66.7% between 1929 and 1932, and imports fell 65.3% between 1929 and 1933.** Exports were already 25.2% lower in 1930, the year of the act, and imports 25.8%.
 
 A tariff is a tax on imports, so the act alone would explain a fall in imports, but exports fell just as much. Other countries bought less because their own incomes were falling, and several of them raised duties against American goods in return. The recovery took long as well. Exports in dollars were above their level of 1929 again in 1945 and imports in 1943, both in the middle of a war.
 
@@ -105,7 +105,9 @@ back = {column: list(later[later[column] >= share[column].loc["1929"]].index[:3]
 {% endcapture %}
 {% include ft-chart.html id="sh-share" src="/assets/data/article-charts.json" label="Exports and imports of goods and services as a share of GDP in the United States, 1925 to 1940 and 1900 to 1975" code=code_share mcp="What were exports and imports as a share of GDP in the United States in each year from 1925 to 1940 according to the Global Macro Database, and in which year after 1929 was each share back at its 1929 level?" %}
 
-**Exports went from 5.7% of GDP in 1929 to 3.3% in 1932, and imports from 5.3% to 3.2%.** Both were lower than in any year from 1900 to 1931. Had trade only followed the economy down, exports would have fallen 43.1% and the share would have stayed where it was. The other 23.6 percentage points of the fall come from trade shrinking faster than income.
+**Exports went from 5.7% of GDP in 1929 to 3.3% in 1932, and imports from 5.3% to 3.2%.** Both were lower than in any year from 1900 to 1931.
+
+Had trade only followed the economy down, exports would have fallen 43.1% and the share would have stayed where it was. The other 23.6 percentage points of the fall come from trade shrinking faster than income.
 
 That part did not come back with the economy. From 1933 to 1939 exports averaged 3.9% of GDP, against 5.8% from 1925 to 1929. On the second tab exports are above their share of 1929 in 1946 and 1947, the years of post-war aid to Europe, and after that not until 1973. Imports got there in 1971. The United States traded less with the rest of the world for about 40 years, and the tariff of 1930 stands at the start of that period.
 
@@ -147,9 +149,11 @@ index = (data / data.loc["1929"] * 100).loc["1925":"1940"]
 {% endcapture %}
 {% include ft-chart.html id="sh-prices" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States per year, 1925 to 1940, the consumer price index and the GDP deflator with 1929 at 100, and exports in dollars and after inflation" code=code_prices mcp="Using the Global Macro Database, what were the consumer price index and the GDP deflator of the United States in each year from 1929 to 1933, how much did each fall between 1929 and 1933, and how much did exports fall between 1929 and 1932 after dividing them by the GDP deflator?" %}
 
-**Consumer prices in the United States fell 24.6% between 1929 and 1933, with falls of 8.9% in 1931 and 10.3% in 1932.** With the price of everything the country produces taken out, exports fell 56.4% between 1929 and 1932 where the dollar figure says 66.7%. So roughly a tenth of the 1929 value disappeared through prices, and the rest was goods that were no longer shipped.
+**Consumer prices in the United States fell 24.6% between 1929 and 1933, with falls of 8.9% in 1931 and 10.3% in 1932.**
 
-The deflation is also why the effect of the act is hard to read from its text. Douglas Irwin estimated that the higher rates of 1930 by themselves cut imports by 4% to 8%, and that deflation working on the specific duties cut them by another 8% to 10%. The volume of American imports fell by about 40% in the two years after June 1930, and he puts nearly a quarter of that on the higher effective tariff, which leaves three quarters for the depression. These are estimates from a model, since the yearly data shows the fall and can't split it.
+With the price of everything the country produces taken out, exports fell 56.4% between 1929 and 1932 where the dollar figure says 66.7%. So roughly a tenth of the 1929 value disappeared through prices, and the rest was goods that were no longer shipped.
+
+The deflation is also why the effect of the act is hard to read from its text. Douglas Irwin estimated that the higher rates of 1930 by themselves cut imports by 4% to 8%, and that deflation working on the specific duties cut them by another 8% to 10%. The volume of American imports fell by about 40% in the two years after June 1930, and he puts nearly a quarter of that on the higher effective tariff. These are estimates from a model, since the yearly data shows the fall and can't split it.
 
 ## Exports More Than Halved in 48 of 65 Countries
 
@@ -186,9 +190,13 @@ index = exports[selection] / exports[selection].loc["1929"] * 100
 {% endcapture %}
 {% include ft-chart.html id="sh-world" src="/assets/data/article-charts.json" label="Exports of the United States, the United Kingdom, Germany, Canada, France and the Netherlands in US dollars with 1929 at 100, 1925 to 1938" code=code_world mcp="Using the Global Macro Database, what were the exports in US dollars of the United States, the United Kingdom, Germany, Canada, France and the Netherlands in each year from 1929 to 1933, as an index with 1929 at 100?" %}
 
-**Exports in dollars were lower in 1932 than in 1929 in all 65 countries with data, and in 48 of them they had more than halved.** The median country lost 56.9%. The United States, at 66.7%, had the eleventh largest fall of the 65, and among the countries above it were exporters of one or two raw materials, such as Chile with its copper and nitrate.
+**Exports in dollars were lower in 1932 than in 1929 in all 65 countries with data, and in 48 of them they had more than halved.**
 
-The six countries in the chart lost between 57.5% (Germany) and 66.7% in three years, which is close together for economies that were run so differently. That fits a cause they shared, which was falling income and falling prices everywhere, and a tariff war on top of it. Jakob Madsen estimated for 17 countries that the volume of world trade fell by about a third between 1929 and 1932: 14% because of lower incomes, 8% because of tariff increases that governments chose, 5% because deflation raised existing duties and 6% because of quotas and other barriers. By that count trade barriers did about as much damage as the depression itself, and the American act was one of many.
+The median country lost 56.9%. The United States, at 66.7%, had the eleventh largest fall of the 65, and among the countries above it were exporters of one or two raw materials, such as Chile with its copper and nitrate.
+
+The six countries in the chart lost between 57.5% (Germany) and 66.7% in three years, which is close together for economies that were run so differently. That fits a cause they shared, which was falling income and falling prices everywhere, and a tariff war on top of it.
+
+Jakob Madsen estimated for 17 countries that the volume of world trade fell by about a third between 1929 and 1932. Lower incomes explain 14 percentage points of that, and the tariff increases that governments chose, the deflation that raised existing duties, and quotas and other barriers together explain 19. By that count trade barriers did about as much damage as the depression itself, and the American act was one of many.
 
 ## Then and Now: In 2009 Exports Fell 13.8% and Were Back in a Year
 
@@ -231,9 +239,9 @@ share_of_gdp = data["Exports to GDP"].loc["2008":"2011"]
 {% endcapture %}
 {% include ft-chart.html id="sh-then-now" src="/assets/data/article-charts.json" label="Exports, imports and exports as a share of GDP of the United States by years since 1929 and since 2008, with the first year at 100" code=code_then_now mcp="Using the Global Macro Database, what were the exports, the imports and exports as a share of GDP of the United States in each year from 2008 to 2016, and how do they compare, as an index with the first year at 100, with the same series from 1929 to 1937?" %}
 
-**Exports of the United States fell 13.8% in 2009 and were 1.2% above their level of 2008 in 2010.** Imports fell 22.3% and were back in 2011. Eight years after the peak, exports in dollars were 21.8% higher in 2016 than in 2008, where they were 32.0% lower in 1937 than in 1929.
+**Exports of the United States fell 13.8% in 2009 and were back above their level of 2008 in 2010.** Imports fell 22.3% and were back in 2011. Eight years after the peak, exports in dollars were 21.8% higher in 2016 than in 2008, where they were 32.0% lower in 1937 than in 1929.
 
-Both episodes start alike, with trade falling much more than the economy. GDP in dollars fell 2.0% in 2009, and exports went from 12.4% to 10.9% of GDP in one year. The recovery was very different. In 2011 exports were 13.6% of GDP, above the share of 2008, where after 1929 that took until 1946. Prices did not help the tariff along either, because consumer prices fell 0.4% in 2009 and rose again the year after.
+Both episodes start alike, with trade falling much more than the economy. GDP in dollars fell 2.0% in 2009, and exports went from 12.4% to 10.9% of GDP in one year. The recovery was very different. In 2011 exports were above their share of GDP of 2008, where after 1929 that took until 1946. Prices did not raise existing duties either, because consumer prices fell only 0.4% in 2009 and rose again the year after.
 
 Two episodes prove little, and the first depression was far deeper than the second. But they point the same way as the estimates of Irwin and Madsen. A fall in income takes trade down quickly, and trade returns when income does. Barriers keep it down after that, and taking them away works the other way, as in [China's exports after it joined the WTO in 2001](/articles/china-wto-accession). For anyone who looks at a new tariff, the series to watch is trade as a share of GDP, because trade in dollars also moves with income and prices. Next to that it helps to follow the price level wherever duties are fixed amounts, and what the trading partners do to their own duties in the year after.
 
