@@ -2,7 +2,7 @@
 title: "Israel's 1985 Stabilisation Plan: Inflation From 373% to 19%"
 seo_title: "Israel's Economic Stabilization Plan of 1985 in Data"
 date: 2027-06-29 15:00:00 +0200
-last_modified_at: 2027-06-27
+last_modified_at: 2026-12-10
 permalink: /articles/israel-stabilisation-plan-1985
 excerpt: "Consumer prices in Israel rose 373% in 1984 and 19% in 1987. One package on 1 July 1985 cut the deficit, fixed the shekel and froze wages and prices, and the economy kept growing through it."
 description: "Israel's economic stabilization plan of 1985 in data: inflation fell from 373% in 1984 to 19% in 1987 and the deficit from 28% to 7% of GDP, without a recession."
@@ -17,7 +17,7 @@ standfirst: "Prices in Israel were rising by a seventh every month. The governme
 key_points:
   - "Consumer prices in Israel rose 373.2% in 1984 and 19.1% in 1987. Per month the rise went from 14.2% on average between January 1984 and June 1985 to 1.9% between August 1985 and December 1986."
   - "The government deficit fell from 28.2% of GDP in 1984 to 7.1% in 1986, and the dollar stayed between 1.4694 and 1.5063 new shekels from 1 July 1985 to 12 January 1987."
-  - "Real GDP per person grew 2.2%, 2.6% and 5.4% in 1985, 1986 and 1987. But inflation averaged 18.4% a year from 1987 to 1991 and came under 10% for the first time in 1995."
+  - "Real GDP per person grew 2.2%, 2.6% and 5.4% in 1985, 1986 and 1987. But inflation averaged 18.4% a year from 1987 to 1991 and only came under 10% again in 1995, for the first time since 1970."
 cover:
   image: /assets/images/articles/israel-stabilisation-plan-1985/cover.jpg
   alt: "A black-and-white photo of a dense crowd of mostly older men and women, many in hats, pressing towards the barred entrance of a bank building with a patterned concrete wall."
@@ -64,7 +64,7 @@ twelve_months = prices.pct_change(12).loc[["1985-07", "1986-12"]]
 {% endcapture %}
 {% include ft-chart.html id="isr-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in Israel per year from 1970 to 1995 and per month from January 1984 to December 1987" code=code_inflation mcp="What was the yearly inflation rate of Israel in each year from 1980 to 1990 according to the Global Macro Database, and how much did the monthly consumer price index of Israel rise per month on average from January 1984 to June 1985 and from August 1985 to December 1986?" %}
 
-**Prices rose 14.2% a month on average from January 1984 to June 1985, and 1.9% a month from August 1985 to December 1986.** In 16 of the 19 months up to July 1985 the index went up more than 10%. July 1985 has the largest rise of all, 27.5%, because the plan opened with a devaluation and with higher prices for subsidised goods. After that month, no month until the end of 1987 had a rise above 4.7%.
+**Prices rose 14.2% a month on average from January 1984 to June 1985, and 1.9% a month from August 1985 to December 1986.** Before the plan, almost every month brought a double-digit rise. July 1985 has the largest rise of all, 27.5%, because the plan opened with a devaluation and with higher prices for subsidised goods. After that month, no month until the end of 1987 had a rise above 4.7%.
 
 The yearly figures make the change look slower than it was. The figure for 1985 is 307.2%, because it compares the average of 1985 with the average of 1984 and half of 1985 was over when the plan started. Measured over twelve months, inflation was 445.2% in July 1985 and 19.6% in December 1986.
 
@@ -97,11 +97,11 @@ before_the_plan = budget.loc["1980":"1984"].mean()
 
 **The deficit was 28.2% of GDP in 1984, 13.7% in 1985 and 7.1% in 1986.** The change came from spending, which went from 88.6% of GDP in 1984 to 62.3% in 1986. Revenue fell as well, by 7.6 percentage points, so the smaller deficit came from lower spending alone.
 
-The deficit stayed between 7% and 9% of GDP until 1989, which is large by any other standard. The difference was in how it was paid for. A government that can't have its deficit covered by the central bank has to borrow the money from people who expect to get its value back, and that puts a limit on it. Debt went from 275.8% of GDP in 1984 to 136.4% in 1987 and to 95.1% in 1995.
+The deficit stayed above 7% of GDP until 1989, which is large by any other standard. The difference was in how it was paid for. A government that can't have its deficit covered by the central bank has to borrow the money from people who expect to get its value back, and that puts a limit on it. Debt went from 275.8% of GDP in 1984 to 136.4% in 1987 and to 95.1% in 1995.
 
 ## The Dollar Cost 1.5 Shekels for Eighteen Months
 
-A budget cut takes months to show, and the plan needed prices to stop at once. For that it used the exchange rate. Israel imports much of what it uses, so the price of a dollar sat behind many other prices, and everyone could see it every day. The rate was moved once and then held. The price of a dollar per day, in the new shekels that replaced 1,000 old ones on 4 September 1985, with 1977 to 1990 on the second tab:
+A budget cut takes months to show, and the plan needed prices to stop at once. For that it used the exchange rate. Israel imports much of what it uses, so the price of a dollar sat behind many other prices, and everyone could see it every day. In the eighteen months from January 1984 to the end of June 1985 the dollar had become 11.6 times as expensive. On 1 July the rate was moved once more and then held. The price of a dollar per day, in the new shekels that replaced 1,000 old ones on 4 September 1985, with 1977 to 1990 on the second tab:
 
 {% capture code_shekel %}
 ```python
@@ -137,11 +137,11 @@ month_end = shekel.resample("ME").last()
 {% endcapture %}
 {% include ft-chart.html id="isr-shekel" src="/assets/data/article-charts.json" label="New shekels per US dollar, per day from January 1984 to December 1988 and at the end of each month from 1977 to 1990" code=code_shekel mcp="What was the daily exchange rate of the Israeli shekel against the US dollar from the Bank for International Settlements on 28 June 1985, 1 July 1985, 12 January 1987 and 13 January 1987, and what were the lowest and highest rate between 1 July 1985 and 12 January 1987?" %}
 
-**On 1 July 1985 the dollar went from 1.2624 to 1.5000 shekels, a devaluation of 18.8%, and until 12 January 1987 it stayed between 1.4694 and 1.5063.** In the eighteen months before the plan, from January 1984 to the end of June 1985, the dollar had become 11.6 times as expensive.
+**On 1 July 1985 the dollar went up 18.8% to 1.5000 shekels, and until 12 January 1987 it stayed between 1.4694 and 1.5063.**
 
 The third part of the plan was the agreement with the Histadrut, the federation of trade unions, and with employers. Wages were cut loose from the price index for a while, and the prices of a broad range of goods and services were put under temporary controls. Economists call a plan with such an agreement 'heterodox', next to the orthodox recipe of a tight budget and tight money alone. The idea is that when everyone's price follows everyone else's, all of them have to stop on the same day, and a fixed dollar and a wage deal are ways to arrange that.
 
-What ended the fixed rate can be read from the first chart. Consumer prices rose 36.4% between July 1985 and December 1986, and the dollar cost 0.9% less at the end of that period. Israeli goods had become more than a third more expensive against foreign ones, which is hard on exporters. On 13 January 1987 the shekel was devalued by 9.7%, and in the last week of December 1988 it was devalued again.
+What ended the fixed rate can be read from the first chart. Consumer prices rose 36.4% between July 1985 and December 1986, and at the end of 1986 the dollar cost 0.9% less than on 1 July 1985. Israeli goods had become more than a third more expensive against foreign ones, which is hard on exporters. On 13 January 1987 the shekel was devalued by 9.7%, and in the last week of December 1988 it was devalued again.
 
 ## Output per Person Grew in Each Year of the Plan
 
@@ -168,9 +168,11 @@ growth_during = economy["Growth"].loc["1985":"1987"].mean()
 {% endcapture %}
 {% include ft-chart.html id="isr-economy" src="/assets/data/article-charts.json" label="Change in real GDP per person and current account balance as a share of GDP in Israel, per year, 1978 to 1992" code=code_economy mcp="What was the real GDP per capita of Israel in each year from 1979 to 1992 and how much did it grow per year, and what was the current account balance of Israel as a share of GDP in the same years according to the Global Macro Database?" %}
 
-**Real GDP per person grew 2.2% in 1985, 2.6% in 1986 and 5.4% in 1987, against 0.8% a year on average from 1980 to 1984.** Michael Bruno, who helped design the plan and became governor of the Bank of Israel in 1986, wrote with Sylvia Piterman after two years that inflation had come down "at no visible unemployment cost". The current account went from a deficit of 5.2% of GDP in 1984 to a surplus of 3.4% in 1985.
+**Real GDP per person grew 2.2% in 1985, 2.6% in 1986 and 5.4% in 1987, against 0.8% a year on average from 1980 to 1984.** Michael Bruno, who helped design the plan and became governor of the Bank of Israel in 1986, wrote with Sylvia Piterman after two years that inflation had come down "at no visible unemployment cost".
 
-My reading is that there was no recession because nobody had to be forced to stop raising prices one at a time. Very high inflation that runs on indexation is mostly everyone following everyone else, and once the budget, the dollar and wages stopped together there was little left to push prices up. The data shows the timing and can't prove that. A note of caution is also due on how far the plan got. Inflation averaged 18.4% a year from 1987 to 1991, growth per person was 1.2% in 1988 and negative in 1989, and the yearly rate came under 10% for the first time in 1995, at 9.9%. The plan took Israel from very high inflation to ordinary high inflation, and the rest took another ten years.
+The current account turned in the same year, from a deficit of 5.2% of GDP in 1984 to a surplus of 3.4% in 1985, so Israel stopped spending more abroad than it earned there.
+
+My reading is that there was no recession because nobody had to be forced to stop raising prices one at a time. Very high inflation that runs on indexation is mostly everyone following everyone else, and once the budget, the dollar and wages stopped together there was little left to push prices up. The data shows the timing and can't prove that. A note of caution is also due on how far the plan got. Inflation averaged 18.4% a year from 1987 to 1991, growth per person was 1.2% in 1988 and negative in 1989, and the yearly rate only came under 10% again in 1995, at 9.9%, for the first time since 1970. The plan took Israel from very high inflation to ordinary high inflation, and the rest took another ten years.
 
 ## Then and Now: Mexico's Pact Took Inflation From 132% to 7%
 
@@ -216,7 +218,9 @@ mexican_current_account = economics.get_current_account_balance_to_gdp_ratio()["
 {% endcapture %}
 {% include ft-chart.html id="isr-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation in Israel by years since 1984 and in Mexico by years since 1987, and the price of a US dollar in shekels and pesos by months since each plan" code=code_then_now mcp="What was the yearly inflation rate of Mexico in each year from 1987 to 1995 and of Israel in each year from 1984 to 1992 according to the Global Macro Database, and what was the exchange rate of the Mexican peso against the US dollar at the end of December 1987, November 1994 and December 1995?" %}
 
-**Mexican inflation went from 131.8% in 1987 to 20.0% in 1989 and 7.0% in 1994, where Israeli inflation went from 373.2% in 1984 to 19.1% in 1987.** Mexico got further down than Israel did in the same number of years. It also held the exchange rate tighter. In November 1994 a dollar cost 54.6% more pesos than in December 1987, and consumer prices had gone up about 2.5 times between 1988 and 1994.
+**Mexican inflation went from 131.8% in 1987 to 7.0% in 1994.** Israel was still at 19.1% after the same number of years, so Mexico got further down.
+
+Mexico also held the exchange rate tighter. In November 1994 a dollar cost 54.6% more pesos than in December 1987, and consumer prices had gone up about 2.5 times between 1988 and 1994.
 
 That gap ended the Mexican plan. The current account deficit was 5.4% of GDP in 1994, the peso was let go in December of that year in [the crisis that followed the devaluation of the peso](/articles/tequila-crisis-1994), and in 1995 inflation was 35.0%. Israel had the same gap after eighteen months and gave in to it, with one devaluation after another. By July 1993, 96 months after the plan, a dollar cost 94.6% more shekels than in July 1985. Inflation stayed higher than in Mexico for years, and there was no year in which it went back up the way it did in Mexico in 1995.
 
