@@ -2,7 +2,7 @@
 title: "1816, the Year Without a Summer: The Economic Effects"
 seo_title: "Year Without a Summer 1816: Economic Effects"
 date: 2027-05-18 15:00:00 +0200
-last_modified_at: 2027-05-16
+last_modified_at: 2026-12-10
 permalink: /articles/year-without-a-summer-1816
 excerpt: "Consumer prices in England rose 9.5% in 1816, the year a volcanic eruption in Indonesia cooled the European summer. Real GDP fell 5.3%, and in the German states prices rose 172% in two years."
 description: "The year without a summer of 1816 and its economic effects: English prices rose 9.5%, real wages fell 12.2% and real GDP 5.3%, while German prices rose 172% in two years."
@@ -64,9 +64,9 @@ higher = higher[higher > inflation.loc["1816"]]
 {% endcapture %}
 {% include ft-chart.html id="yws-prices" src="/assets/data/article-charts.json" label="Consumer price inflation and the consumer price index of England, 1810 to 1822" code=code_prices mcp="What was consumer price inflation in England in each year from 1810 to 1822 according to the Bank of England's millennium of macroeconomic data, and how did the consumer price index change between 1813 and 1817?" %}
 
-**The 9.5% of 1816 was an ordinary number for its time: five of the 26 years from 1790 to 1815 had a higher rate.** What made it stand out is the direction. Prices had fallen 23.1% between 1813 and 1815, and the wholesale price index of the same dataset, which leans on traded goods, fell another 8.7% in 1816 itself. Food went up in a year in which nearly everything else went down.
+**The 9.5% of 1816 was an ordinary number for its time: five years between 1790 and 1815 had a higher rate.** What made it stand out is the direction. Prices had fallen 23.1% between 1813 and 1815, and the wholesale price index of the same dataset, which leans on traded goods, fell another 8.7% in 1816 itself. Food went up in a year in which nearly everything else went down.
 
-The price of wheat shows how much. The yearly average recorded in the London Gazette, which W. H. R. Curtler reprints in his [history of English agriculture](https://www.gutenberg.org/files/16594/16594-h/16594-h.htm){:target="_blank"}, went to 96 shillings and 11 pence a quarter in 1817 from 65 shillings and 7 pence in 1815, a rise of 48%. Within those years the swing was wider, from 52 shillings and 6 pence in January 1816 to 117 shillings in June 1817.
+The price of wheat shows how much. The yearly average recorded in the London Gazette, which W. H. R. Curtler reprints in his [history of English agriculture](https://www.gutenberg.org/files/16594/16594-h/16594-h.htm){:target="_blank"}, went to 96 shillings and 11 pence a quarter in 1817 from 65 shillings and 7 pence in 1815. Within those years the swing was wider, from 52 shillings and 6 pence in January 1816 to 117 shillings in June 1817.
 
 The consumer price index as a whole rose 10.6% between 1815 and 1817, which left it 14.9% below its level of 1813. So the dearest bread in years came at a price level well under that of the war.
 
@@ -132,7 +132,7 @@ unemployment = data["Unemployment rate"].loc["1810":"1822"]
 {% endcapture %}
 {% include ft-chart.html id="yws-output" src="/assets/data/article-charts.json" label="Real GDP and the unemployment rate of England, 1810 to 1822" code=code_output mcp="How did real GDP of England at market prices and the unemployment rate change from 1810 to 1822 in the Bank of England's millennium of macroeconomic data, and which years between 1760 and 1860 had the largest fall in real GDP?" %}
 
-**Real GDP fell 5.3% in 1816, and between 1760 and 1860 only 1826 had a larger fall, at 5.4%.** The unemployment rate went to 7.8% from 5.1% and kept rising to 10.3% in 1819. Output passed its level of 1815 again in 1820.
+**Real GDP fell 5.3% in 1816, and between 1760 and 1860 only 1826 had a larger fall, at 5.4%.** The unemployment rate rose to 7.8% and kept rising to 10.3% in 1819. Output passed its level of 1815 again in 1820.
 
 How much of that is the weather cannot be read from these series. The harvest failed in the same year in which the army and navy were sent home, war spending stopped and export volumes fell 14.0%. My reading is that the cold summer turned a post-war slump into a deeper one, because it took spending power away from households at the moment the state stopped spending. The data shows the timing and the size, not the shares.
 
@@ -159,9 +159,9 @@ level = level / level.loc["1815"] * 100
 {% endcapture %}
 {% include ft-chart.html id="yws-europe" src="/assets/data/article-charts.json" label="Consumer prices in the United Kingdom, France and Germany, 1811 to 1822" code=code_europe mcp="What was yearly consumer price inflation in the United Kingdom, France and Germany from 1811 to 1822 according to the Global Macro Database, and how far did the price level of each rise between 1815 and 1817?" %}
 
-**Consumer prices in the German states rose 66.2% in 1816 and 63.6% in 1817, which is 172% in two years.** France had a rise of 20.6% in 1816. For the United Kingdom the same database gives 13.7% over the two years.
+**Consumer prices in the German states rose 66.2% in 1816 and 63.6% in 1817, which is 172% in two years.**
 
-The summer was as cold in London as in Munich, so the weather does not explain a gap of that size. Luterbacher and Pfister, following the historian John Post, point to transport: port cities such as London and Hamburg had modest price rises because grain could reach them by sea, and prices went up most inland, where it had to come by road. Post called these years "the last great subsistence crisis in the Western world", and he found more deaths than births in 1817 in Switzerland, Austria and parts of Germany.
+France had a rise of 20.6% in 1816, and for the United Kingdom the same database gives 13.7% over the two years. The summer was as cold in London as in Munich, so the weather does not explain a gap of that size. Luterbacher and Pfister, following the historian John Post, point to transport: port cities such as London and Hamburg had modest price rises because grain could reach them by sea, and prices went up most inland, where it had to come by road. Post called these years "the last great subsistence crisis in the Western world", and he found more deaths than births in 1817 in Switzerland, Austria and parts of Germany.
 
 The spike ended the way it began, with a harvest. German prices fell 55.2% in 1818, and by 1819 they were 29.7% below their level of 1815.
 
@@ -202,7 +202,9 @@ then_now = {
 
 The second price shock was the larger one. Prices rose 19.9% between 1845 and 1847, against 10.6% between 1815 and 1817, and the real wage fell 11.0%, against 12.2%.
 
-**Import volumes rose 19.4% between 1845 and 1847, where they had fallen 14.0% in 1816.** The economic historian Paul Sharp [counts](https://www.economics.ku.dk/research/publications/wp/2006/0614.pdf){:target="_blank"} 2.6 million quarters of foreign wheat and flour entering the market in 1847, against 0.2 million in 1816. Real GDP of England grew 4.6% over the two years, where it had fallen 3.7%, and in 1848 prices fell 14.4% and the real wage was back at its level of 1845.
+**Import volumes rose 19.4% between 1845 and 1847, where they had fallen 14.0% in 1816.** The economic historian Paul Sharp [counts](https://www.economics.ku.dk/research/publications/wp/2006/0614.pdf){:target="_blank"} 2.6 million quarters of foreign wheat and flour entering the market in 1847, against 0.2 million in 1816.
+
+Real GDP of England grew 4.6% over the two years, where it had fallen 3.7%, and in 1848 prices fell 14.4% and the real wage was back at its level of 1845.
 
 Two cautions belong with that. England in 1846 was in the middle of its railway boom, so the stronger output is not only the work of open ports. And the comparison is about England. Ireland, in the same kingdom and under the same law, lost about one million people in the famine of those years by the estimate of the economic historian [Cormac Ó Gráda](https://eh.net/encyclopedia/irelands-great-famine/){:target="_blank"}, because grain that comes in by ship only helps those who can pay for it.
 
