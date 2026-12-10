@@ -2,7 +2,7 @@
 title: "Bank Rate at 0.5%: The Lowest UK Interest Rate in 315 Years"
 seo_title: "Lowest Interest Rate in UK History: Bank Rate 1694 to 2024"
 date: 2028-02-22 15:00:00 +0100
-last_modified_at: 2026-12-10
+last_modified_at: 2028-02-22
 permalink: /articles/lowest-interest-rate-in-history-uk
 excerpt: "On 5 March 2009 the Bank of England cut Bank Rate to 0.5%. In the 315 years before 2009 the rate had never been below 2%, and it took 148 days to get from 5% to 0.5%."
 description: "The lowest interest rate in UK history: Bank Rate went to 0.5% on 5 March 2009 after 315 years at 2% or more, and to 0.1% in 2020. The full record, 1694 to 2024."
