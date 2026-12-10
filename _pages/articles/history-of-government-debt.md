@@ -4,7 +4,7 @@ seo_title: "History of Government Debt: UK and US Debt to GDP Since 1700"
 date: 2028-03-14 15:00:00 +0100
 last_modified_at: 2028-03-14
 permalink: /articles/history-of-government-debt
-excerpt: "The United Kingdom's public debt rose by 392 percentage points of GDP in 73 war years between 1700 and 1945 and fell by 324 points in the other 243 years. The United States shows the same steps, until both debts rose about 60 points between 2007 and 2024 without a war."
+excerpt: "The United Kingdom's public debt rose by 392 percentage points of GDP in 73 war years between 1700 and 1945 and fell by 324 points in the other 243 years. The United States shows the same steps, until both debts rose about 60 points between 2007 and 2024 without a large war."
 description: "A history of government debt: UK debt to GDP since 1700 and US debt since 1790. Seven wars added 392 points to Britain's ratio, growth and inflation took it down."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,11 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For three centuries the British and American governments borrowed in wartime and let the economy outgrow the debt in peacetime. After 2007 both debts rose as in a war, without one."
+standfirst: "For three centuries the British and American governments borrowed in wartime and let the economy outgrow the debt in peacetime. After 2007 both debts rose as in a large war, without one."
 key_points:
   - "The public debt of the United Kingdom rose by 392 percentage points of GDP in the 73 years of seven wars between 1700 and 1945, and fell by 324 points in the other 243 years up to 2016."
   - "Between 1822 and 1913 output grew 6.1 times while the debt fell by a fifth. Between 1946 and 1990 prices rose 20 times while the debt grew 6.0 times."
-  - "The pattern ended without a war: between 2007 and 2024 central government debt rose from 42.2% to 100.7% of GDP in the United Kingdom and from 41.8% to 102.7% in the United States."
+  - "The pattern ended without a large war: between 2007 and 2024 central government debt rose from 42.2% to 100.7% of GDP in the United Kingdom and from 41.8% to 102.7% in the United States."
 cover:
   image: /assets/images/articles/history-of-government-debt/cover.jpg
   alt: "A painting of a pale three-masted warship without sails being towed up a calm river by a small dark steam tug with a smoking funnel, under a wide sky with a red and yellow sunset on the right."
@@ -172,9 +172,9 @@ Between 1929 and 1939 the ratio went from 14.3% to 39.5%, a rise of 25 points wi
 
 The Second World War added 73 points between 1940 and 1946. After that the ratio fell for 28 years, to 27.5% in 1974, with a debt that kept growing in dollars. The rise that follows on the chart, to 57.4% in 1993, came in peacetime.
 
-## Then and Now: From 2007 to 2024 Both Debts Rose About 60 Points Without a War
+## Then and Now: From 2007 to 2024 Both Debts Rose About 60 Points Without a Large War
 
-At the end of both series the debt rises as in a war, and there is no war in those years. Central government debt in both countries as a share of GDP from 1990 to 2024, with the debt, output and prices of each country after 2007 on the other tabs:
+At the end of both series the debt rises as in a war, and none of the wars of those years was on the scale of the seven before. Central government debt in both countries as a share of GDP from 1990 to 2024, with the debt, output and prices of each country after 2007 on the other tabs:
 
 {% capture code_then_now %}
 ```python
