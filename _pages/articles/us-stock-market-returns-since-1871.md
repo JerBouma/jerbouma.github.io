@@ -2,7 +2,7 @@
 title: "US Stock Market Returns Since 1871: $1 Became $35,812"
 seo_title: "US Stock Market Returns History: 1871 to 2024 After Inflation"
 date: 2028-01-04 15:00:00 +0100
-last_modified_at: 2028-01-02
+last_modified_at: 2026-12-10
 permalink: /articles/us-stock-market-returns-since-1871
 excerpt: "One dollar in US shares in January 1871 had the buying power of $35,812 by December 2024, or 7.1% a year after inflation. Without dividends it was $53, and the longest wait for a new high took 153 months."
 description: "US stock market returns history from 1871 to 2024: 7.1% a year after inflation with dividends, 2.6% without, 20-year returns from -0.2% to 13.6% and waits of up to 153 months."
@@ -106,7 +106,9 @@ after_1950 = {column: per_year(column, "1949-12", "2024-12") for column in ["Rea
 {% endcapture %}
 {% include ft-chart.html id="ret-parts" src="/assets/data/article-charts.json" label="Dividend yield, real earnings and dividends, and the price-to-earnings ratio of the S&P Composite index, 1871 to 2024" code=code_parts mcp="Using Robert Shiller's US stock market data, what were the dividend, the price, the real earnings and the price-to-earnings ratio of the S&P Composite index in January 1871, December 1949 and December 2024, and what was the dividend yield in each of those months?" %}
 
-**Of the 7.1% a year, 4.3 percentage points came from dividends and 2.6 from the price.** The two compound, which is why they add up to a little less than the total. The price part splits further. Earnings per share grew 2.0% a year after inflation, and the price-to-earnings ratio rose to 28.6 from 11.1, which added 0.6% a year. Over 154 years the change in valuation was the smallest of the three parts, although it decided most of what happened within any 20 of them.
+**Of the 7.1% a year, 4.3 percentage points came from dividends and 2.6 from the price.** The two compound, which is why they add up to a little less than the total.
+
+The price part splits further. Earnings per share grew 2.0% a year after inflation, and the price-to-earnings ratio rose to 28.6 from 11.1, which added 0.6% a year. Over 154 years the change in valuation was the smallest of the three parts, although it decided most of what happened within any 20 of them.
 
 The split was not the same throughout. From January 1871 to December 1949 shares returned 6.4% a year after inflation, and the price supplied 0.9 percentage points of that. From December 1949 to December 2024 the return was 7.8% a year and the price supplied 4.5 percentage points.
 
