@@ -138,7 +138,7 @@ policy_rate = policy_rate.loc["2015-06-26":"2015-08-27"]
 {% endcapture %}
 {% include ft-chart.html id="cny-shanghai" src="/assets/data/article-charts.json" label="Shanghai Composite index from 2014 to 2016, and its distance below its highest close" code=code_shanghai mcp="What were the daily closes of the Shanghai Composite index (000001.SS) from 2 January 2014 to 30 December 2016, how far did it fall between its close of 12 June 2015 and its close of 10 August 2015, and how far between 17 August 2015 and 26 August 2015?" %}
 
-The index had risen two and a half times in a year, to a high of 5,166.35 on 12 June 2015. Then it turned. By 8 July it had lost 32.1%, and on 29 June the People's Bank of China had lowered its lending rate to 4.85% from 5.10%.
+The index had risen two and a half times in a year, to a high of 5,166.35 on 12 June 2015. Then it turned. By 8 July it had lost 32.1%, and on 27 June the People's Bank of China had lowered its lending rate to 4.85% from 5.10%.
 
 **On 10 August 2015, the day before the devaluation, the Shanghai Composite closed at 3,928.42, 24.0% below its high of two months earlier.** A country with a falling stock market and a central bank that was cutting rates then let its currency go. To investors that looked like an economy in need of help from its exchange rate. This is my reading of the mood, and Robert McCauley and Chang Shu of the Bank for International Settlements put it more briefly: the fixing reform "[shook global markets](https://www.bis.org/publ/work727.htm){:target="_blank"}".
 
