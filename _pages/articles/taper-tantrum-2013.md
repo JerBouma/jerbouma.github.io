@@ -2,7 +2,7 @@
 title: "Taper Tantrum 2013: 10-Year Yield Up 1.32 Points"
 seo_title: "Taper Tantrum 2013 Explained: Yields, Term Premium, Currencies"
 date: 2028-05-16 15:00:00 +0200
-last_modified_at: 2028-05-16
+last_modified_at: 2026-12-10
 permalink: /articles/taper-tantrum-2013
 excerpt: "Between 2 May and 5 September 2013 the 10-year US Treasury yield rose 1.32 percentage points, to 2.98% from 1.66%, while the Federal Reserve kept buying $85 billion of bonds a month. It had only said that it might buy less."
 description: "The taper tantrum of 2013 explained: the 10-year Treasury yield rose 1.32 points in 87 trading days, the term premium 1.30 points and the rupee lost 19.7%."
@@ -61,7 +61,9 @@ mortgage = economics.get_mortgage_rate_30_year()["United States"]
 {% endcapture %}
 {% include ft-chart.html id="tt-yields" src="/assets/data/article-charts.json" label="10-year, 5-year and 2-year US Treasury yields in 2013, and the 30-year fixed mortgage rate" code=code_yields mcp="What were the 2-year, 5-year and 10-year US Treasury par yields on each day from 2 January 2013 to 31 December 2013, how much did each of them rise between 2 May 2013 and 5 September 2013, and what was the weekly 30-year fixed mortgage rate in the United States over the same year?" %}
 
-**The 10-year yield went from 1.66% on 2 May to 2.98% on 5 September 2013, a rise of 1.32 percentage points in 87 trading days.** It had last been that high on 28 July 2011. On 21 May, the day before Bernanke spoke to Congress, the yield was already at 1.94%, so 0.28 points of the rise came before the testimony.
+**The 10-year yield went from 1.66% on 2 May to 2.98% on 5 September 2013, a rise of 1.32 percentage points in 87 trading days.** It had last been that high on 28 July 2011.
+
+On 21 May, the day before Bernanke spoke to Congress, the yield was already at 1.94%, so 0.28 points of the rise came before the testimony.
 
 The rise was not the same along the curve. The 2-year yield rose 0.32 points over those four months, the 5-year yield 1.20 points and the 30-year yield 1.06 points. A 2-year yield follows the policy rate expected over the next two years, and that expectation hardly moved. The move sat in the maturities the Federal Reserve was buying.
 
@@ -103,7 +105,9 @@ change_model = model.loc["2013-09-05"] - model.loc["2013-05-02"]
 {% endcapture %}
 {% include ft-chart.html id="tt-split" src="/assets/data/article-charts.json" label="The 10-year real yield and the inflation priced into Treasuries in 2013, and the 10-year term premium and expected short rate" code=code_split mcp="What were the 10-year real yield of US Treasury Inflation-Protected Securities and the 10-year US Treasury par yield on each day from 2 January 2013 to 31 December 2013, and how much did the 10-year term premium and the expected short rate of the Adrian, Crump and Moench model change between 2 May 2013 and 5 September 2013?" %}
 
-The real yield went from -0.62% on 2 May to 0.92% on 5 September, a rise of 1.54 points, which is more than the nominal yield rose. The inflation priced into the two bonds therefore fell, by 0.22 points to 2.06%. On 7 June the real yield was positive for the first time since January 2012. Expected inflation therefore doesn't explain the sell-off, and what investors asked for was a higher return after inflation.
+The real yield went from -0.62% on 2 May to 0.92% on 5 September, a rise of 1.54 points, which is more than the nominal yield rose.
+
+The inflation priced into the two bonds therefore fell, by 0.22 points to 2.06%. On 7 June the real yield was positive for the first time since January 2012. So expected inflation doesn't explain the sell-off. What investors asked for was a higher return after inflation.
 
 **In the model of Adrian, Crump and Moench the term premium rose from 0.27% to 1.57%, or 1.30 points, and the expected short rate over 10 years from 1.39% to 1.57%, or 0.18 points.** Two economists of the New York Fed, Tobias Adrian and Michael Fleming, [reached the same conclusion](https://libertystreeteconomics.newyorkfed.org/2013/08/the-recent-bond-market-selloff-in-historical-perspective/){:target="_blank"} while it was happening. Their estimates of August 2013 "suggest that nearly all of the recent increase in yields can be explained by a rising term premium".
 
@@ -177,7 +181,9 @@ policy = economics.get_central_bank_policy_rate(period="daily")[["Brazil", "Indo
 {% endcapture %}
 {% include ft-chart.html id="tt-currencies" src="/assets/data/article-charts.json" label="The Indian rupee, the Brazilian real and the Indonesian rupiah against the US dollar in 2013, the largest fall of 16 currencies between 21 May and 5 September 2013, and the policy rates of Brazil, Indonesia and India" code=code_currencies mcp="According to the BIS daily exchange rates, how much did the Indian rupee, the Brazilian real, the Indonesian rupiah, the Turkish lira and the South African rand lose against the US dollar between 21 May 2013 and their lowest day up to 5 September 2013, and how did the central bank policy rates of Brazil, Indonesia and India change during 2013?" %}
 
-**The Indian rupee went from 55.42 per dollar on 21 May to 68.98 on 28 August 2013, a loss of 19.7% of its value in dollars and its lowest rate up to that day.** The Brazilian real had lost 16.3% by 22 August and the Indonesian rupiah 15.9% by 5 September. Of the 16 currencies in the second tab, 12 fell by 5% or more at some point in those months, while the euro and the Chinese yuan lost less than half a percent.
+**The Indian rupee went from 55.42 per dollar on 21 May to 68.98 on 28 August 2013, a loss of 19.7% of its value in dollars and its lowest rate up to that day.**
+
+The Brazilian real had lost 16.3% by 22 August and the Indonesian rupiah 15.9% by 5 September. Of the 16 currencies in the second tab, 12 fell by 5% or more at some point in those months, while the euro and the Chinese yuan lost less than half a percent.
 
 Three of the central banks raised rates into a slowing economy to keep money in the country. Brazil's policy rate went from 7.5% in May to 10% at the end of November, Indonesia's from 5.75% to 7.5%, and India's from 7.25% to 7.75% after a cut as late as 3 May. It is the pattern [Mexico went through in 1994](/articles/tequila-crisis-1994), when higher rates in the United States met a country that needed foreign money, though no currency peg broke in 2013.
 
@@ -209,9 +215,13 @@ assets = assets * 1_000_000
 {% endcapture %}
 {% include ft-chart.html id="tt-taper" src="/assets/data/article-charts.json" label="The 10-year US Treasury yield in 2013 and 2014, and the total assets of the Federal Reserve" code=code_taper mcp="What was the 10-year US Treasury par yield on each day from 2 January 2013 to 31 December 2014, how much did it change between 31 December 2013 and 31 December 2014, and what were the weekly total assets of the Federal Reserve over those two years?" %}
 
-The cut came three months later. On 18 December 2013 the committee [announced](https://www.federalreserve.gov/newsevents/pressreleases/monetary20131218a.htm){:target="_blank"} that from January it would buy $40 billion of Treasuries and $35 billion of mortgage-backed securities a month, $10 billion less in total. The yield rose 0.04 points that day, to 2.89%. More cuts followed at the meetings of 2014, and on 29 October 2014 the committee "[decided to conclude its asset purchase program](https://www.federalreserve.gov/newsevents/pressreleases/monetary20141029a.htm){:target="_blank"}".
+The cut came three months later. On 18 December 2013 the committee [announced](https://www.federalreserve.gov/newsevents/pressreleases/monetary20131218a.htm){:target="_blank"} that from January it would buy $40 billion of Treasuries and $35 billion of mortgage-backed securities a month, $10 billion less in total.
 
-**The 10-year yield ended 2013 at 3.04%, its high of the year, and ended 2014 at 2.17%, so it fell 0.87 points in the year in which the purchases were cut to zero.** The estimated term premium fell from 1.86% to 0.03% over the same year. Meanwhile the balance sheet kept growing, from $3.32 trillion in the second week of May 2013 to $4.49 trillion at the end of October 2014.
+The yield rose 0.04 points that day, to 2.89%. More cuts followed at the meetings of 2014, and on 29 October 2014 the committee "[decided to conclude its asset purchase program](https://www.federalreserve.gov/newsevents/pressreleases/monetary20141029a.htm){:target="_blank"}".
+
+**The 10-year yield ended 2013 at 3.04%, its high of the year, and ended 2014 at 2.17%, so it fell 0.87 points in the year in which the purchases were cut to zero.**
+
+The estimated term premium fell from 1.86% to 0.03% over the same year. Meanwhile the balance sheet kept growing, from $3.32 trillion in the second week of May 2013 to $4.49 trillion at the end of October 2014.
 
 So the yield rose while the Federal Reserve bought at full pace and fell while it bought less every few weeks. That makes sense only if the price of a bond moves when the expected path of purchases changes. By January 2014 the whole path had been in the price for half a year, and each cut that came as announced changed nothing about it. Other things pulled yields down in 2014 too, such as lower inflation and falling yields in Europe, and these charts can't separate them from the purchases.
 
