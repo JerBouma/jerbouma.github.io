@@ -2,7 +2,7 @@
 title: "The History of Banking Crises Has a 31-Year Gap"
 seo_title: "History of Banking Crises: 277 Crises in 68 Countries Since 1800"
 date: 2028-04-04 15:00:00 +0200
-last_modified_at: 2028-04-04
+last_modified_at: 2026-12-10
 permalink: /articles/history-of-banking-crises
 excerpt: "In 68 countries, 277 banking crises started between 1800 and 2024, with 17 of them in 2008 alone. Between 1940 and 1970 there was not one, while the same countries went through 130 currency crises."
 description: "A history of banking crises since 1800: 277 crises in 68 countries, a record 17 in 2008, none between 1940 and 1970, and how often currency crises and defaults came along."
@@ -64,7 +64,7 @@ for first, last in [("1800", "1869"), ("1870", "1913"), ("1914", "1939"), ("1940
 
 **Between 1940 and 1970 no banking crisis started in any of the 68 countries, 31 years in a row.** Belgium had one in 1939 and the Philippines in 1971. The next longest gaps in the series are eight years, and both date from before 1860.
 
-Single years say little in a series of rare events, so I compare periods by the number of crises per 100 country-years. That number was 0.8 between 1800 and 1869 and 2.1 between 1870 and 1913, when banking spread and capital moved freely under the gold standard. Between the wars it was 3.5.
+Single years say little in a series of rare events, so I compare periods by the number of crises per 100 country-years. That number was 0.8 between 1800 and 1869 and 2.1 between 1870 and 1913, when banking spread and capital moved freely under the gold standard. From 1914 to 1939 it was 3.5.
 
 After the gap it went higher than ever. Between 1980 and 1999 the 68 countries had 75 crises, or 5.5 per 100 country-years, which is one per country every 18 years. The 1990s alone had 44, more than any other decade.
 
