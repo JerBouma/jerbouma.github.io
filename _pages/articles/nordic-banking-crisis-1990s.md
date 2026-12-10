@@ -2,7 +2,7 @@
 title: "The Swedish Banking Crisis: Why Rates Hit 500% in 1992"
 seo_title: "Swedish Banking Crisis of the 1990s: The Nordic Bank Bust"
 date: 2028-02-08 15:00:00 +0100
-last_modified_at: 2028-02-06
+last_modified_at: 2026-12-10
 permalink: /articles/nordic-banking-crisis-1990s
 excerpt: "On 17 and 18 September 1992 Swedish banks paid 500% a year to borrow overnight from the Riksbank. Two months later the krona floated and lost 11.8% against the D-mark in a day. Finland and Norway went through the same sequence."
 description: "The Swedish banking crisis of the 1990s in data: credit at 156% of GDP, a 500% interest rate in September 1992 and house prices down 47% in Finland."
@@ -140,7 +140,9 @@ short_rates = short_rates[["Sweden", "Finland", "Norway"]].loc["1990-01":"1994-1
 {% endcapture %}
 {% include ft-chart.html id="nbc-rate" src="/assets/data/article-charts.json" label="Marginal rate of Sveriges Riksbank on each day from July to December 1992, and the three-month money market rates of Sweden, Finland and Norway from 1990 to 1994" code=code_rate mcp="What was the central bank policy rate of Sweden on each day from 1 July 1992 to 31 December 1992 according to the BIS, and on which days did it change?" %}
 
-Finland gave up first and let the markka float on 8 September 1992. The selling moved to the krona. The Riksbank raised its marginal rate, the rate at which banks borrow from it overnight, to 24% from 16% that day and to 75% the next morning. The series shows each step a day after it was announced, so the 75% appears from 10 to 14 September and 20% on the two days after. On 16 September, the day the pound left the European exchange rate mechanism, the Riksbank [said](https://www.riksbank.se/globalassets/media/riksbanken-350-ar/tidslinjen/fran-kris-till-norm/397-461-from-crisis-to-targeting-inflation_eng.pdf){:target="_blank"} that 75% "was inadequate to halt the outflow of currency". **It set the rate at 500%, where it stood on 17 and 18 September.**
+Finland gave up first and let the markka float on 8 September 1992. The selling moved to the krona. The Riksbank raised its marginal rate, the rate at which banks borrow from it overnight, to 24% from 16% that day and to 75% the next morning. The series shows each step a day after it was announced, so the 75% appears from 10 to 14 September and 20% on the two days after.
+
+On 16 September, the day the pound left the European exchange rate mechanism, the Riksbank [said](https://www.riksbank.se/globalassets/media/riksbanken-350-ar/tidslinjen/fran-kris-till-norm/397-461-from-crisis-to-targeting-inflation_eng.pdf){:target="_blank"} that 75% "was inadequate to halt the outflow of currency". **It set the rate at 500%, where it stood on 17 and 18 September.**
 
 A rate of 500% a year is about 1.4% for one night. Somebody who borrows kronor to sell them, expecting a devaluation of 10% within days, still comes out ahead at that price, so the rate only works when it convinces people that the devaluation isn't coming. For a few weeks it did. The rate went to 50% on 21 September, the morning after the government presented an emergency package, and was back at 12% on 2 November.
 
