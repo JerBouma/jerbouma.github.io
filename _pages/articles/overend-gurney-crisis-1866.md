@@ -1,7 +1,7 @@
 ---
 title: "Overend Gurney 1866 and the Lender of Last Resort"
 date: 2028-05-09 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2028-05-09
 permalink: /articles/overend-gurney-crisis-1866
 excerpt: "On 10 May 1866 London's largest discount house stopped payment. The Bank of England refused to save it, lent more than £4 million to the rest of the City in one day and kept Bank Rate at 10% for three months."
 description: "The Overend Gurney crisis of 1866: the Bank of England let the discount house fail, lent £4 million in a day and held Bank Rate at 10% for three months."
