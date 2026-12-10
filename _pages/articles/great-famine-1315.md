@@ -2,7 +2,7 @@
 title: "The Great Famine of 1315 to 1317: What It Cost England"
 seo_title: "Great Famine of 1315: Causes and Economic Effects"
 date: 2027-01-05 15:00:00 +0100
-last_modified_at: 2027-01-03
+last_modified_at: 2026-12-10
 permalink: /articles/great-famine-1315
 excerpt: "Consumer prices in England rose 41.6% in 1316, after the rain of 1315 ruined two harvests in a row. Pay did not move, and the real wage fell to the lowest level in eight centuries of data."
 description: "The Great Famine of 1315 to 1317 in England: its causes and what it cost. Prices rose 41.6% in 1316, real wages fell by a third and output dropped 15.2% in two years."
@@ -61,9 +61,9 @@ highest = data["Consumer price inflation"].sort_values(ascending=False).head(5)
 
 Prices in this period moved by 6.8% in an average year, up or down, so a bad year was nothing new. Before 1315 the largest rise of the century was 15.8%, in 1309.
 
-**The 41.6% of 1316 came on top of a rise of 6.9% in 1315, which put prices 51.4% above their level of 1314.** They stayed there in 1317. Thorold Rogers, who collected the prices in the manorial accounts in the 1860s, found a quarter of wheat at about 5 shillings and 6 pence in 1313 and at about 15 shillings on average in the two famine years, with single sales at 26 shillings and 8 pence.
+**The 41.6% of 1316 came on top of a rise of 6.9% in 1315, which put prices 51.4% above their level of 1314.** They stayed there in 1317.
 
-The Crown tried to hold prices down. An ordinance of March 1315 set maximum prices for oxen, cows, sheep, poultry and eggs, and it was withdrawn at the parliament of Lincoln in February 1316, as it had not worked.
+Thorold Rogers, who collected the prices in the manorial accounts in the 1860s, found a quarter of wheat at about 5 shillings and 6 pence in 1313 and at about 15 shillings on average in the two famine years, with single sales at 26 shillings and 8 pence. The Crown tried to hold prices down. An ordinance of March 1315 set maximum prices for oxen, cows, sheep, poultry and eggs, and it was withdrawn at the parliament of Lincoln in February 1316, as it had not worked.
 
 ## Pay Stood Still, so the Real Wage Fell by a Third
 
@@ -147,7 +147,7 @@ population = population.loc["1290":"1348"] / 1000  # in millions
 
 The manorial records that survive point to the famine years themselves: on several manors of the bishop of Winchester, in Essex and in Halesowen the population fell by 10% to 15% between 1316 and 1318, and no estimate for the whole country exists.
 
-The recovery took a generation. By 1348 the population was back at 4.81 million, 17.0% more than in 1325, and in that year the plague arrived. For those who lived, the two disasters ended very differently. After the famine the real wage was back where it started within three years, while [the Black Death doubled English real wages](/articles/black-death-economic-effects) over the century that followed. A famine that takes one in eight people over several years and leaves the survivors short of oxen and seed does not make labour scarce in the way a plague does.
+The recovery took a generation. By 1348 the population was back at 4.81 million, about 17% more than in 1325, and in that year the plague arrived. For those who lived, the two disasters ended very differently. After the famine the real wage was back where it started within three years, while [the Black Death doubled English real wages](/articles/black-death-economic-effects) over the century that followed. A famine that takes one in eight people over several years and leaves the survivors short of oxen and seed does not make labour scarce in the way a plague does.
 
 ## Then and Now: The Same Price Shock in 1800, Without the Famine
 
