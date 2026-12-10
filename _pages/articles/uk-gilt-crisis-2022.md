@@ -2,7 +2,7 @@
 title: "UK Gilt Crisis 2022: The Largest Yield Moves Since 1985"
 seo_title: "UK Gilt Crisis 2022 Explained: Mini-Budget and Pension Funds"
 date: 2027-09-07 15:00:00 +0200
-last_modified_at: 2027-09-05
+last_modified_at: 2026-12-10
 permalink: /articles/uk-gilt-crisis-2022
 excerpt: "On 28 September 2022 the 20-year gilt yield fell 0.85 percentage points in a day, the largest daily move since 1985, after rising 1.17 points in four trading days. Tax cuts of £45 billion set it off, and pension funds that had borrowed to buy gilts made it that large."
 description: "The UK gilt crisis of 2022 explained: the 20-year yield rose 1.17 points in four days after the mini-budget and fell 0.85 points when the Bank of England stepped in."
@@ -94,9 +94,11 @@ largest_per_year = change.abs().groupby(change.index.str[:4]).max()
 {% endcapture %}
 {% include ft-chart.html id="gilt-moves" src="/assets/data/article-charts.json" label="Daily changes of the 20-year gilt yield in units of volatility in September and October 2022, and the largest daily change of each year from 1985 to 2024" code=code_moves mcp="How significant was each daily move of the 20-year spot yield on the Bank of England nominal gilt yield curve between 1 September 2022 and 31 October 2022, measured as the change in units of its trailing 252-day volatility, and what was the largest daily change of that yield in each year from 1985 to 2024?" %}
 
-The three days after the budget came to 3.1, 5.6 and 5.6 times an ordinary day. **The fall of 28 September was 11.2 times the usual daily move of the year before, and at 0.85 points it was the largest daily change since 1985.** Further out on the curve it was larger still, as the 30-year yield fell 1.13 points that day.
+The three days after the budget each came to between 3.1 and 5.6 times an ordinary day. **The fall of 28 September was 11.2 times the usual daily move of the year before, and at 0.85 points it was the largest daily change since 1985.**
 
-The largest fall before it was 0.49 points on 6 March 2009, the day after the Bank of England announced its first purchases of gilts, and the next largest multiple is 9.2, on 6 May 1997, when the government handed the setting of interest rates to the Bank. In 29 of the 40 years from 1985 to 2024 the largest daily change of the year stayed below 0.25 points. Anyone who had sized a position or a collateral buffer on that history was prepared for a different market than the one of September 2022.
+Further out on the curve it was larger still, as the 30-year yield fell 1.13 points that day. For the 20-year yield the largest fall before it was 0.49 points on 6 March 2009, the day after the Bank of England announced its first purchases of gilts, and the next largest multiple is 9.2, on 6 May 1997, when the government handed the setting of interest rates to the Bank.
+
+In 29 of the 40 years from 1985 to 2024 the largest daily change of the year stayed below 0.25 points. Anyone who had sized a position or a collateral buffer on that history was prepared for a different market than the one of September 2022.
 
 ## Index-Linked Yields Rose 1.70 Points, More Than Conventional Ones
 
@@ -131,9 +133,9 @@ change = yields.loc["2022-09-27"] - yields.loc["2022-09-21"]
 {% endcapture %}
 {% include ft-chart.html id="gilt-real" src="/assets/data/article-charts.json" label="20-year yields of conventional and index-linked gilts from August to November 2022, and the gap between them" code=code_real mcp="What were the 20-year spot yield on the Bank of England nominal gilt curve and the 20-year real yield of UK index-linked gilts on each day from 1 August 2022 to 30 November 2022, and how much did each of them change between 21 September 2022 and 27 September 2022?" %}
 
-**The 20-year yield of index-linked gilts rose from -0.14% on 21 September to 1.56% on 27 September, 1.70 percentage points, against 1.17 points for conventional gilts.** The gap between the two is the inflation at which both bonds pay the same, and it fell 0.53 points in four trading days.
+**The 20-year yield of index-linked gilts rose from -0.14% on 21 September to 1.56% on 27 September, 1.70 percentage points, against 1.17 points for conventional gilts.**
 
-A budget of tax cuts gives no reason to expect half a point less inflation for 20 years. My reading is that the gap fell because index-linked gilts were being sold by holders who had no choice, in a market where pension funds are the main owners and few others stand ready to buy. The yields show the timing of that and can't prove the cause, but the Bank's own account points the same way. In his [letter to Parliament's Treasury Committee](https://www.bankofengland.co.uk/-/media/boe/files/letter/2022/october/letter-from-jon-cunliffe-ldi-5-october-2022.pdf){:target="_blank"} of 5 October 2022, deputy governor Jon Cunliffe wrote that on the evening of 27 September several fund managers told the Bank that "multiple LDI funds were likely to fall into negative net asset value" and would have to start winding up the next morning.
+The gap between the two is the inflation at which both bonds pay the same, and it fell 0.53 points in four trading days. A budget of tax cuts gives no reason to expect half a point less inflation for 20 years. My reading is that the gap fell because index-linked gilts were being sold by holders who had no choice, in a market where pension funds are the main owners and few others stand ready to buy. The yields show the timing of that and can't prove the cause, but the Bank's own account points the same way. In his [letter to Parliament's Treasury Committee](https://www.bankofengland.co.uk/-/media/boe/files/letter/2022/october/letter-from-jon-cunliffe-ldi-5-october-2022.pdf){:target="_blank"} of 5 October 2022, deputy governor Jon Cunliffe wrote that on the evening of 27 September several fund managers told the Bank that "multiple LDI funds were likely to fall into negative net asset value" and would have to start winding up the next morning.
 
 The market could not have absorbed what the funds needed to sell. According to the letter, what the Bank heard from them on 26 September implied sales of "at least £50 billion" of long-term gilts in a short time, where the market in those maturities traded "just £12 billion per day". The funds had also prepared for less, because their stress tests "assumed a maximum of a 100 basis point move" over such a short period.
 
@@ -168,7 +170,7 @@ pound = pound / pound.loc["2022-09-21"] * 100
 {% endcapture %}
 {% include ft-chart.html id="gilt-pound" src="/assets/data/article-charts.json" label="US dollars per pound in 2022, and the pound in dollars and in euros in September and October 2022" code=code_pound mcp="What was the daily exchange rate of the British pound against the US dollar according to the BIS from 3 January 2022 to 30 December 2022, on which day in 2022 was the pound lowest, when had it last been that low before, and how did the pound move against the euro between 21 September 2022 and 28 September 2022?" %}
 
-**The pound went from $1.1343 on 21 September to $1.0597 on 28 September, a fall of 6.6% and its lowest daily rate since 6 March 1985.** Against the euro it lost 3.2% over the same days, so about half of the move was the dollar rising against everything, as it had done all year. Between 3 January and 21 September the pound had already lost 15.9% against the dollar.
+**The pound fell 6.6% between 21 and 28 September, to $1.0597, its lowest daily rate since 6 March 1985.** Against the euro it lost 3.2% over the same days, so about half of the move was the dollar rising against everything, as it had done all year. Between 3 January and 21 September the pound had already lost 15.9% against the dollar.
 
 The currency recovered first. By 5 October the pound was back at its level of 21 September against both the dollar and the euro, while the 20-year yield was at 4.30%, 0.60 points above where it had been before the budget. The gilt market had a problem of its own by then. Leveraged holders were still selling into October, and the currency market has no holders who are forced out in the same way.
 
@@ -201,7 +203,9 @@ rates = pd.DataFrame({"Two-year swap rate": swap, "Bank Rate": bank_rate}).dropn
 
 **The two-year swap rate rose from 4.39% on 21 September to 5.79% on 27 September, with Bank Rate at 2.25%.** The market expected the Bank to answer the tax cuts with much higher rates, which is the other half of the rise in gilt yields. Bank Rate peaked at 5.25% in August 2023, so the rates priced in on that day never came.
 
-The purchases stayed small. The Bank [bought £19.3 billion in total](https://www.bankofengland.co.uk/news/2023/january/boe-completes-unwind-of-recent-financial-stability-gilt-purchases){:target="_blank"}, where 13 auctions of £5 billion would have allowed £65 billion. The end date did weigh on the market, however. On Monday 10 October, four days before the last auction, the 20-year yield rose 0.33 points and the index-linked one 0.75 points, its largest daily rise since 1985. The Bank doubled the auction size that day and included index-linked gilts from 11 October, and it still stopped on 14 October as it had said it would.
+The purchases stayed small. The Bank [bought £19.3 billion in total](https://www.bankofengland.co.uk/news/2023/january/boe-completes-unwind-of-recent-financial-stability-gilt-purchases){:target="_blank"}, where 13 auctions of £5 billion would have allowed £65 billion.
+
+The end date did weigh on the market, however. On Monday 10 October, four days before the last auction, the 20-year yield rose 0.33 points and the index-linked one 0.75 points, its largest daily rise since 1985. The Bank doubled the auction size that day and included index-linked gilts from 11 October, and it still stopped on 14 October as it had said it would.
 
 The same day Kwarteng left office. On 17 October his successor Jeremy Hunt [withdrew measures](https://www.gov.uk/government/speeches/chancellor-statement-17-october){:target="_blank"} that would "raise around £32 billion every year", and the 20-year yield fell 0.37 points. Prime minister Liz Truss announced her resignation on 20 October. On 27 October the yield was back below its level of 22 September, and by 12 January 2023 the Bank had sold everything it had bought, at a profit of £3.8 billion.
 
@@ -237,7 +241,9 @@ The 2022 high of 5.04%, reached on 12 October, was passed on 3 October 2023. Bet
 
 **Between January 2023 and June 2025 the largest daily change was 0.22 points, and on none of those 629 trading days did the yield move 0.25 points, against 7 of the 27 trading days from 23 September to 31 October 2022.** The Bank's Financial Policy Committee [recorded in April 2025](https://www.bankofengland.co.uk/financial-policy-committee-record/2025/april-2025){:target="_blank"} that markets "had remained orderly" in January and that there was "no evidence of stress or amplification in non-bank financial institutions".
 
-The rise of the winter of 2024 was slower. It took 28 trading days for 0.71 points, where 2022 took four days for 1.17. Next to that, the funds held more collateral. In March 2023 the committee [had judged](https://www.bankofengland.co.uk/financial-policy-summary-and-record/2023/march-2023){:target="_blank"} that they "should be resilient to a yield shock of around 250 basis points, at a minimum", against the 100 basis points their tests had assumed before.
+The rise of the winter of 2024 was slower. It took 28 trading days for 0.71 points, where 2022 took four days for 1.17.
+
+Next to that, the funds held more collateral. In March 2023 the committee [had judged](https://www.bankofengland.co.uk/financial-policy-summary-and-record/2023/march-2023){:target="_blank"} that they "should be resilient to a yield shock of around 250 basis points, at a minimum", against the 100 basis points their tests had assumed before.
 
 Yields of 5% and more did little harm in 2025, and the damage in 2022 came from how fast they moved compared with the cash that leveraged holders could raise in a few days. For a bond market I would therefore watch the daily change of long yields in units of its own volatility, and the gap between conventional and index-linked yields, which fell by half a point when holders were forced to sell. The 250 basis points are sized on 2022. A move that is faster than that one, or one that starts with holders who are not covered by the rule, would test the market again.
 
