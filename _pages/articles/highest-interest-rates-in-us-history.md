@@ -2,7 +2,7 @@
 title: "The Highest US Interest Rates in History: 15.3% in 1981"
 seo_title: "The Highest US Interest Rates in History: 15.3% in 1981"
 date: 2028-06-06 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2028-06-06
 permalink: /articles/highest-interest-rates-in-us-history
 excerpt: "In September 1981 the 10-year Treasury yield averaged 15.32%, the highest month in data from 1871 to 2024, and a 30-year mortgage cost 18.63%. By July 2020 the yield was 0.62%."
 description: "The highest interest rates in US history came in 1981: the 10-year Treasury yield averaged 15.32% and mortgages cost 18.63%. By July 2020 the yield was 0.62%."
