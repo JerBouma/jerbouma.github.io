@@ -2,7 +2,7 @@
 title: "The Great Inflation: US Prices Tripled From 1965 to 1982"
 seo_title: "What Caused Inflation in the 1970s? The Great Inflation in Data"
 date: 2028-04-11 15:00:00 +0200
-last_modified_at: 2028-04-11
+last_modified_at: 2026-12-10
 permalink: /articles/great-inflation-1970s
 excerpt: "US inflation was 1.0% in January 1965 and 14.8% in March 1980, and it got there in three waves that each ended higher than the one before. By December 1982 consumer prices were 3.1 times their level of 1965, and from 1973 to 1979 central banks had kept their rates below inflation on average."
 description: "What caused inflation in the 1970s: US inflation rose from 1.0% in 1965 to 14.8% in 1980 in three waves, with policy rates below inflation in seven countries."
@@ -102,7 +102,7 @@ periods = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="gi-prices" src="/assets/data/article-charts.json" label="Consumer price index of the United Kingdom, the United States and Germany from January 1965 to December 1982, and the average yearly rise in consumer prices in the seven largest market economies over three periods" code=code_prices mcp="What was the OECD monthly consumer price index of the United States, the United Kingdom, Germany, Japan, France, Italy and Canada in January 1965, September 1973 and December 1982, and how many times higher were prices in December 1982 than in January 1965 in each country?" %}
 
-**Between 1965 and 1982 consumer prices rose 6.8% a year in the United States, against 1.6% a year in the ten years before.** The other six show the same jump, from Germany at 4.4% a year to the United Kingdom at 10.5% and Italy at 10.9%. In all seven the middle period is the fastest of the three, so this was more than one country's mistake.
+**Between 1965 and 1982 consumer prices rose 6.8% a year in the United States, against 1.6% a year in the ten years before.** The other six show the same jump, from Germany at 4.4% a year to Italy at 10.9%. In all seven the middle period is the fastest of the three, so this was more than one country's mistake.
 
 The price level also puts a number on the part oil can't explain. In September 1973, the month before the embargo, US prices were already 45% above their level of January 1965, and a third of the whole rise to 1982 was behind them when measured in compound terms. Inflation in that month ran between 6.3% in Germany and 14.3% in Japan. Robert Barsky and Lutz Kilian go furthest with this point: in their account the monetary expansion of the early 1970s explains the inflation, and the oil price was partly a result of it. The chart can't settle how much weight oil deserves. It does show that prices were rising fast in all seven countries before oil moved.
 
@@ -185,7 +185,9 @@ misery_index = misery_index.loc["1960":"1990"]
 {% endcapture %}
 {% include ft-chart.html id="gi-misery" src="/assets/data/article-charts.json" label="Unemployment rate and consumer price inflation of the United States per year from 1960 to 1990, and the misery index of the United States, the United Kingdom and Germany" code=code_misery mcp="What were the yearly unemployment rate and inflation rate of the United States from 1960 to 1990 and their averages over 1960 to 1969 and 1970 to 1982, and what was the misery index of the United States, the United Kingdom and Germany in each of those years?" %}
 
-**US unemployment averaged 4.8% from 1960 to 1969 and 6.7% from 1970 to 1982, while inflation averaged 2.3% and then 7.8%.** The trade worked for a few years. In 1969 unemployment was 3.5% with inflation at 5.4%. After that both went up together, to 8.5% and 9.1% in 1975, which the menu had no place for. Edmund Phelps and Milton Friedman had warned in the late 1960s that the trade-off would disappear once people came to expect the inflation, and the 1970s went the way they said.
+**US unemployment averaged 4.8% from 1960 to 1969 and 6.7% from 1970 to 1982, while inflation averaged 2.3% and then 7.8%.**
+
+The trade worked for a few years. In 1969 unemployment was 3.5% with inflation at 5.4%. After that both went up together, to 8.5% and 9.1% in 1975, which the menu had no place for. Edmund Phelps and Milton Friedman had warned in the late 1960s that the trade-off would disappear once people came to expect the inflation, and the 1970s went the way they said.
 
 The misery index adds the two up. In the United States it averaged 7.1% in the 1960s and reached 20.7% in 1980. The United Kingdom got to 28.7% in 1975 and Germany, with the lowest inflation of the seven, to 12.0% in 1982.
 
@@ -225,7 +227,9 @@ months_below_zero = (bonds["Difference"] < 0).sum()
 
 Company profits kept up with prices fairly well. Real earnings per share were 11.7% lower in July 1982 than in December 1968, a small part of a 62.6% fall. The rest came from the price paid for those earnings, which went from 18.5 times to 7.8 times.
 
-Bonds gave no shelter. A buyer of a 10-year government bond in January 1965 got a yield of 4.19%, and prices rose 5.26% a year over the ten years that followed. That stayed the case for nearly every month of purchase up to June 1974, with the worst in November 1971 at 2.8 points a year below inflation. The lenders of September 1981 had learned from that. They asked 15.32%, and inflation over the next ten years came to 3.9% a year.
+Bonds gave no shelter. A buyer of a 10-year government bond in January 1965 got a yield of 4.19%, and prices rose 5.26% a year over the ten years that followed. That stayed the case for nearly every month of purchase up to June 1974, with the worst in November 1971 at 2.8 points a year below inflation.
+
+The lenders of September 1981 had learned from that. They asked 15.32%, and inflation over the next ten years came to 3.9% a year.
 
 ## Then and Now: Turkey Cut Rates While Inflation Rose
 
@@ -262,9 +266,13 @@ turkey = turkey.loc["2019-01":"2024-12"]
 {% endcapture %}
 {% include ft-chart.html id="gi-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation and the central bank policy rate of Turkey, monthly from 2019 to 2024, the policy rate minus inflation, and Turkish lira per US dollar" code=code_then_now mcp="What were the change on a year earlier of the OECD monthly consumer price index of Turkey and the monthly average of its daily BIS central bank policy rate in each month from January 2019 to December 2024, in which month was inflation highest, and what was the BIS exchange rate of the Turkish lira per US dollar on 22 September 2021 and 31 December 2024?" %}
 
-**Between September 2021 and February 2023 Turkey's central bank lowered its rate from 19% to 8.5%, and inflation went from 19.3% in August 2021 to 85.5% in October 2022.** The real policy rate fell to -74.2% in November 2022 and was below zero for 37 months in a row. A dollar cost 8.6557 lira on 22 September 2021, the day before the first cut, and 35.3616 lira on 31 December 2024.
+**Between September 2021 and February 2023 Turkey's central bank lowered its rate from 19% to 8.5%, and inflation went from 19.3% in August 2021 to 85.5% in October 2022.**
 
-The way out was the one the seven countries took after 1979. From June 2023 to March 2024 the central bank raised its rate from 8.5% to 50%. Inflation had a second high of 75.4% in May 2024 and was 44.4% in December 2024, by which time the real rate had been above zero for four months. The seven had done the same on a smaller scale. From 1983 to 1989 their policy rates averaged between 2.5 and 6.1 points above inflation, and in those 84 months only Japan had a single month with its rate below inflation. Central banks that answered a later inflation with rates far apart are compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit).
+The real policy rate fell to -74.2% in November 2022 and was below zero for 37 months in a row. A dollar cost 8.6557 lira on 22 September 2021, the day before the first cut, and 35.3616 lira on 31 December 2024.
+
+The way out was the one the seven countries took after 1979. From June 2023 to March 2024 the central bank raised its rate to 50%. Inflation had a second high of 75.4% in May 2024 and was 44.4% in December 2024, by which time the real rate had been above zero for four months.
+
+The seven had done the same on a smaller scale. From 1983 to 1989 their policy rates averaged between 2.5 and 6.1 points above inflation, and in those 84 months only Japan had a single month with its rate below inflation. Central banks that answered a later inflation with rates far apart are compared in [one inflation shock and five policy responses](/articles/macroeconomic-indicators-finance-toolkit).
 
 The series I would watch in any inflation is therefore the real policy rate, more than the rate itself. A central bank that raises its rate by less than inflation has risen is making money cheaper, whatever the announcement says, and both the 1970s and Turkey show how long that can go on. The second thing to watch is the low between two waves. In the United States that floor went from 2.7% to 4.9%, and a floor that rises from one pause to the next says the inflation isn't over. One caution belongs with this: the real rate here looks back at past inflation, so a central bank that expects prices to slow can defend a low rate for some months, but hardly for seven years.
 
