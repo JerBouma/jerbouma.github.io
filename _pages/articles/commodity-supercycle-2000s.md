@@ -2,7 +2,7 @@
 title: "The 2000s Commodity Supercycle: Copper Rose Sixfold"
 seo_title: "Commodity Supercycle Explained: The 2000s Metals Boom"
 date: 2027-05-11 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2027-05-11
 permalink: /articles/commodity-supercycle-2000s
 excerpt: "Copper cost $1,560 a tonne on average in 2002 and $9,868 in February 2011, 6.3 times as much. China grew 10.7% a year in between, and iron ore lost 78% of its price once that growth slowed."
 description: "The commodity supercycle explained: copper rose from $1,560 a tonne in 2002 to $9,868 in February 2011 while China grew 10.7% a year, then iron ore fell 78%."
