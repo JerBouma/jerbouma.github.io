@@ -2,7 +2,7 @@
 title: "Ever Given: What Six Days in the Suez Canal Cost Trade"
 seo_title: "Ever Given and the Suez Canal: The Economic Impact"
 date: 2027-03-23 15:00:00 +0100
-last_modified_at: 2027-03-21
+last_modified_at: 2026-12-10
 permalink: /articles/ever-given-suez-canal-blockage
 excerpt: "When the Ever Given blocked the Suez Canal in March 2021, daily transits fell from 55 ships to 2 and about 14.1 million tonnes of cargo was held up. Eleven days after the ship was freed, all of it had passed."
 description: "The economic impact of the Ever Given: Suez Canal transits fell from 55 ships a day to 2 and 14.1 million tonnes of cargo waited. By 9 April 2021 it had all passed."
@@ -58,11 +58,15 @@ catching_up = transits.loc["2021-03-30":"2021-04-11", "Total"].mean()
 {% endcapture %}
 {% include ft-chart.html id="eg-transits" src="/assets/data/article-charts.json" label="Ships through the Suez Canal per day, March and April 2021" code=code_transits mcp="Using the IMF PortWatch chokepoint transits, how many ships passed the Suez Canal on each day from 1 March to 30 April 2021, in total and for container ships, tankers and dry bulk carriers, and what was the daily average from 1 January to 22 March 2021?" %}
 
-**From an average of 55 ships a day the count fell to 14 on 24 March and to 2 on 25 March, the lowest day in the six years of data.** In the five days from 24 to 28 March 44 ships passed, where an ordinary five days would have brought about 275.
+**From an average of 55 ships a day the count fell to 14 on 24 March and to 2 on 25 March, the lowest day in the six years of data.**
+
+In the five days from 24 to 28 March 44 ships passed, where an ordinary five days would have brought about 275.
 
 The ships that could not pass waited at both ends. The Suez Canal Authority put the queue at [422 ships](https://www.freightwaves.com/news/suez-canal-still-not-back-to-normal-but-its-getting-closer){:target="_blank"} when the Ever Given came free, and the shipping agent Leth Agencies counted 367 at anchor that day. The other option was the route around Africa, which adds ten days or more to the voyage, and the counts further down show that few ships took it.
 
-Then the canal ran above its usual pace. From 30 March to 11 April it handled 73 ships a day on average, with 88 on both 3 April and 9 April. The data has one busier day, 30 January 2020, with 89. The second tab shows the order in which the queue went through: 36 container ships on 30 March, against 17 on an ordinary day, and the tankers and bulk carriers in the days after.
+Then the canal ran above its usual pace. From 30 March to 11 April it handled 73 ships a day on average, with 88 on both 3 April and 9 April. The data has one busier day, 30 January 2020, with 89.
+
+The second tab shows the order in which the queue went through: 36 container ships on 30 March, against 17 on an ordinary day, and the tankers and bulk carriers in the days after.
 
 ## The Cargo That Waited Had Passed by 9 April
 
@@ -101,7 +105,9 @@ On an ordinary day about 2.5 million tonnes of cargo went through the canal. Fro
 
 **By 29 March the shortfall had grown to 14.1 million tonnes, close to six days of normal traffic, and on 9 April 2021 it was back at zero.** The largest day was 3 April, with 4.7 million tonnes. Eleven days after the ship was freed, as much cargo had passed the canal since 23 March as in any ordinary period of that length.
 
-In ships the picture is nearly the same. The shortfall was 270 ships on 29 March, of which 88 were tankers, 84 dry bulk carriers and 74 container ships, and it was down to 30 on 11 April. The tonnes caught up before the ships did, which means that the ships that went through in those days were larger or fuller than usual.
+In ships the picture is nearly the same. The shortfall was 270 ships on 29 March, of which 88 were tankers, 84 dry bulk carriers and 74 container ships.
+
+The shortfall in ships was down to 30 on 11 April, so the tonnes caught up before the ships did, which means that the ships that went through in those days were larger or fuller than usual.
 
 Lloyd's List, the shipping journal, valued the traffic through the canal at $5.1 billion a day westbound and $4.5 billion eastbound, and from that came the figure of [$9.6 billion a day](https://www.aljazeera.com/economy/2021/3/25/suez-blockage-seen-halting-9-6-billion-a-day-of-ship-traffic){:target="_blank"} that was widely quoted. The journal called its own numbers rough calculations. Whatever the exact value was, it was the value of goods that arrived late. The first of the waiting cargo went through on the day after the canal reopened and the last of it eleven days after.
 
@@ -159,7 +165,9 @@ peak = pressure.idxmax(), pressure.max()
 
 **In February 2021, the month before the Ever Given ran aground, the index stood at 1.94, above any month before 2020.** The highest reading until then had been 1.55, in April 2011, the month after the earthquake and tsunami in Japan.
 
-The index kept rising after the blockage, to 2.25 in March, 2.73 in April and 3.00 in May 2021, and it peaked at 4.43 in December 2021. Some share of that may be the Ever Given's, because a week of delayed ships reached European ports in the same few days. But the index had been rising since October 2020, when it was 0.08, and it kept rising for seven months after the queue at the canal was gone. The rise from March to May 2021 looks like the months before and after it. That is my reading; a monthly index of 27 series can't separate one week at one canal from everything else that went on in 2021.
+The index kept rising after the blockage, to 2.25 in March, 2.73 in April and 3.00 in May 2021, and it peaked at 4.43 in December 2021. Some share of that may be the Ever Given's, because a week of delayed ships reached European ports in the same few days.
+
+But the index had been rising since October 2020, when it was 0.08, and it kept rising for seven months after the queue at the canal was gone. The rise from March to May 2021 looks like the months before and after it. That is my reading; a monthly index of 27 series can't separate one week at one canal from everything else that went on in 2021.
 
 ## Then and Now: In 2024 the Canal Lost Half Its Ships for a Year
 
@@ -190,9 +198,13 @@ pressure = pressure.loc["2023-01":"2024-12"]
 {% endcapture %}
 {% include ft-chart.html id="eg-then-now" src="/assets/data/article-charts.json" label="Ships per day through the Suez Canal and around the Cape of Good Hope, and the Global Supply Chain Pressure Index, 2023 and 2024" code=code_then_now mcp="Using the IMF PortWatch chokepoint transits, what was the average number of ships per day through the Suez Canal and around the Cape of Good Hope in each month of 2023 and 2024 and on average in each of the two years, and what was the New York Fed Global Supply Chain Pressure Index in each month of 2024?" %}
 
-**The canal averaged 39.6 ships a day in 2024, against 73.7 in 2023, a fall of 46%.** The Cape route went from 49.1 ships a day to 87.0. There was no catching up, because nothing was waiting: the ships had taken the long way, and the canal ended December 2024 at 35.7 ships a day.
+**The canal averaged 39.6 ships a day in 2024, against 73.7 in 2023, a fall of 46%.**
 
-The Ever Given closed the canal completely for six days. The Red Sea attacks took away nearly half its traffic for the whole of 2024: about 12,400 fewer ships than in 2023, against a shortfall of 270 at the end of the six days in 2021. Yet the pressure index stayed between -0.97 and 0.20 in every month of 2024, around its long-run average, where in 2021 it had been above 2 from March onwards. My reading is that the state of the system counted for more than the size of the disruption. In 2021 demand for goods was high and ports and ships were full, so a week's delay had nowhere to go. In 2024 there were enough ships to sail the longer route. The data shows the two outcomes and can't prove that explanation.
+The Cape route went from 49.1 ships a day to 87.0. There was no catching up, because nothing was waiting: the ships had taken the long way, and the canal ended December 2024 at 35.7 ships a day.
+
+The Ever Given closed the canal completely for six days. The Red Sea attacks took away nearly half its traffic for the whole of 2024: about 12,400 fewer ships than in 2023, against a shortfall of 270 at the end of the six days in 2021.
+
+Yet the pressure index stayed between -0.97 and 0.20 in every month of 2024, around its long-run average, where in 2021 it had been above 2 from March onwards. My reading is that the state of the system counted for more than the size of the disruption. In 2021 demand for goods was high and ports and ships were full, so a week's delay had nowhere to go. In 2024 there were enough ships to sail the longer route. The data shows the two outcomes and can't prove that explanation.
 
 For a disruption at a chokepoint I would watch three of the series used here. The daily transits say within days whether ships are waiting or leaving, and the count on the alternative route says which. The running shortfall in tonnes says how much is owed and when it has been made up. And the pressure index, taken before the event, says how much slack there is to absorb it.
 
