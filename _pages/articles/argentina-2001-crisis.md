@@ -2,7 +2,7 @@
 title: "Argentina's 2001 Crisis: Peg, Corralito and Default"
 seo_title: "Argentina 2001 Crisis Explained: Peg, Corralito, Default"
 date: 2027-12-21 15:00:00 +0100
-last_modified_at: 2027-12-19
+last_modified_at: 2026-12-10
 permalink: /articles/argentina-2001-crisis
 excerpt: "On 23 December 2001 Argentina stopped paying its debt, and two weeks later the peg of one peso to one dollar was gone. By 26 June 2002 a peso had lost 74.5% of its dollar value and output per person was 21.7% below 1998."
 description: "Argentina's 2001 crisis explained: the one-to-one peg, the corralito and the default. The peso lost 74.5% against the dollar and output per person fell 21.7%."
@@ -151,9 +151,9 @@ Debt went to 48.0% of GDP in 2001 from 34.2% in 1998, and the deficit to 5.4% of
 
 The IMF lent more as the markets lent less. The arrangement of March 2000 was raised to about $14 billion in January 2001, as part of a [package of $39.7 billion](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr0103){:target="_blank"} from official and private lenders, and to [$21.57 billion](https://www.imf.org/en/News/Articles/2015/09/14/01/49/pr0137){:target="_blank"} in September. In June the government exchanged $30 billion of bonds for longer ones, the 'mega-swap', which lowered the payments of the first years and raised the ones after.
 
-Depositors did their own arithmetic. The currency board held dollars against the cash in circulation, and the deposits at banks were several times larger than that. At the end of 2000 the reserves came to 31 cents for every peso of broad money, which is cash plus deposits. During 2001 broad money fell 24.7% and the reserves 42.1%, to $14.6 billion from $25.2 billion. The Independent Evaluation Office of the IMF counts more than $3.6 billion of deposits lost in three days at the end of November, which brought the decline since January to $15 billion, a fifth of all deposits.
+Depositors did their own arithmetic. The currency board held dollars against the cash in circulation, and the deposits at banks were several times larger than that. At the end of 2000 the reserves came to 31 cents for every peso of broad money, which is cash plus deposits. During 2001 broad money fell 24.7% and the reserves 42.1%, to $14.6 billion from $25.2 billion.
 
-On 1 December 2001 the government limited withdrawals to $250 a week per account. Argentines called it the corralito, the little pen. Four days later the IMF announced that it could not complete its review, so the $1.3 billion due that month was not paid out.
+The Independent Evaluation Office of the IMF counts more than $3.6 billion of deposits lost in three days at the end of November, which brought the decline since January to $15 billion, a fifth of all deposits. On 1 December 2001 the government limited withdrawals to $250 a week per account. Argentines called it the corralito, the little pen. Four days later the IMF announced that it could not complete its review, so the $1.3 billion due that month was not paid out.
 
 ## A Peso Was Worth 25.5 US Cents by June 2002
 
@@ -189,7 +189,7 @@ at_new_rate = debt_ratio.loc["2001"] * (0.1 + 0.9 * peso.loc["2002-12-30"])
 {% endcapture %}
 {% include ft-chart.html id="arg-peso" src="/assets/data/article-charts.json" label="Argentine pesos per US dollar from January 2001 to December 2003, and consumer prices with December 2001 at 100" code=code_peso mcp="What was the daily exchange rate of the Argentine peso against the US dollar in the BIS data from 2 January 2001 to 30 December 2003, and how did the OECD consumer price index of Argentina move from January 2001 to December 2003?" %}
 
-The Convertibility Law ceased to be in effect on 6 January 2002. For five weeks there was an official rate of 1.40 pesos for trade and a free rate for everything else, and when the market reopened with one rate the daily series shows 2.02 pesos per dollar on 12 February. **On 26 June 2002 a dollar cost 3.92 pesos, so a peso bought 25.5 US cents where it had bought a dollar in December.** The year ended at 3.42.
+The Convertibility Law ceased to be in effect on 6 January 2002. For five weeks there was an official rate of 1.40 pesos for trade and a free rate for everything else, and when the market reopened with one rate the daily series shows 2.02 pesos per dollar on 12 February. **On 26 June 2002 a dollar cost 3.92 pesos, so a peso bought 25.5 US cents where it had bought a dollar in December.** On 30 December it stood at 3.42.
 
 Prices followed at a distance. In December 2002 consumer prices were 40.9% higher than a year before, and the worst month was April with 10.4%. A dollar had become 242% more expensive over the same twelve months. With a fifth of the labour force out of work there was little room to pass on the whole devaluation, and that gap is the real depreciation the peg had made impossible. The real effective exchange rate fell 56.9% in 2002.
 
@@ -232,7 +232,9 @@ ranking = complete.sum().sort_values(ascending=False)
 
 The current account went from a deficit of 4.5% of GDP in 1998 to a surplus of 8.2% in 2002, at first because imports collapsed. Output per person grew 8.0% in 2003 and by about as much in each of the next two years, and it passed its level of 1998 in 2006. Unemployment was back at 11.6% in 2005.
 
-The creditors waited longer. The government [announced the result of its exchange offer](https://www.argentina.gob.ar/sites/default/files/mfin_180305_anuncio_resultados.pdf){:target="_blank"} on 18 March 2005. Of $81.8 billion of eligible debt, 76.15% was tendered. **Eligible debt and unpaid interest of $102.6 billion became $35.3 billion of new bonds, 65.6% less.** The debt ratio fell to 80.3% of GDP in 2005 from 117.9% the year before. The holders of the other 23.85% kept their old bonds and their claims.
+The creditors waited longer. The government [announced the result of its exchange offer](https://www.argentina.gob.ar/sites/default/files/mfin_180305_anuncio_resultados.pdf){:target="_blank"} on 18 March 2005. Of $81.8 billion of eligible debt, 76.15% was tendered. **Eligible debt and unpaid interest of $102.6 billion became $35.3 billion of new bonds, 65.6% less.**
+
+The debt ratio fell to 80.3% of GDP in 2005 from 117.9% the year before. The holders of the other 23.85% kept their old bonds and their claims.
 
 Argentina had done this before. The database marks 11 years between 1816 and 2017 in which a default or restructuring began in Argentina: 1828, 1890, 1951, 1956, 1965, 1982, 1989, 1993, 2001, 2005 and 2014. Of the 62 countries it follows over the whole period none has more, with Ecuador and Mexico next at 10 each. The count depends on how the database dates a crisis, and the note behind the chart says how.
 
@@ -266,7 +268,9 @@ debt_ratio = debt_ratio.loc["2015":"2020"]
 
 A dollar cost 18.93 pesos on 29 December 2017 and 38.15 on 28 December 2018, so a peso lost 50.4% of its dollar value in a year. **Government debt went to 85.3% of GDP in 2018 from 57.0% in 2017.** The deficit of one year can't do that. The IMF's own look back at the period [describes](https://www.imf.org/en/News/Articles/2021/12/22/pr21401-argentina){:target="_blank"} an exchange rate that "continued to depreciate, increasing inflation and the peso value of public debt".
 
-On 20 June 2018 the IMF [approved](https://www.imf.org/en/News/Articles/2018/06/20/pr18245-argentina-imf-executive-board-approves-us50-billion-stand-by-arrangement){:target="_blank"} an arrangement of $50 billion, which it raised to $57 billion in October and later called "the largest stand-by arrangement in the Fund's history". Four of the twelve planned reviews were completed before the programme went off track in August 2019, the month in which a dollar went from 45.17 pesos on the 9th to 57.88 on the 30th. On 31 August 2020 the government [announced](https://www.argentina.gob.ar/noticias/la-republica-argentina-anuncia-los-resultados-del-canje-de-deuda-publica-externa-bajo-ley){:target="_blank"} that it had the consents to exchange or amend 99.01% of its bonds under foreign law. By 30 December 2020 a dollar cost 84.15 pesos, and debt stood at 103.8% of GDP after a year in which the pandemic had cut output as well.
+On 20 June 2018 the IMF [approved](https://www.imf.org/en/News/Articles/2018/06/20/pr18245-argentina-imf-executive-board-approves-us50-billion-stand-by-arrangement){:target="_blank"} an arrangement of $50 billion, which it raised to $57 billion in October and later called "the largest stand-by arrangement in the Fund's history". Four of the twelve planned reviews were completed before the programme went off track in August 2019, the month in which a dollar went from 45.17 pesos on the 9th to 57.88 on the 30th.
+
+On 31 August 2020 the government [announced](https://www.argentina.gob.ar/noticias/la-republica-argentina-anuncia-los-resultados-del-canje-de-deuda-publica-externa-bajo-ley){:target="_blank"} that it had the consents to exchange or amend 99.01% of its bonds under foreign law. By 30 December 2020 a dollar cost 84.15 pesos, and debt stood at 103.8% of GDP after a year in which the pandemic had cut output as well.
 
 There was no peg to defend in 2018 and no freeze on deposits, and the fall in the peso was spread over three years where the one of 2002 took six months. The debt ratio made most of its move in a single year all the same. My reading is that the currency of the debt mattered more in both episodes than the exchange rate regime, though two cases from one country can't settle that.
 
