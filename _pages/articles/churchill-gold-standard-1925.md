@@ -2,7 +2,7 @@
 title: "Churchill and the Gold Standard: The Pound at $4.86 in 1925"
 seo_title: "Churchill's Return to the Gold Standard in 1925 at $4.86"
 date: 2028-04-25 15:00:00 +0200
-last_modified_at: 2028-04-25
+last_modified_at: 2026-12-10
 permalink: /articles/churchill-gold-standard-1925
 excerpt: "On 28 April 1925 Winston Churchill put the pound back on gold at $4.86, the rate of 1913. British prices were 9.7% too high for it, pay did not fall, and unemployment stayed above 6.7% until the rate was given up in 1931."
 description: "Churchill's return to the gold standard in 1925 at $4.86: British prices stood 9.7% too high, unemployment averaged 7.5% and Bank Rate cost 5.8% after inflation."
@@ -58,7 +58,9 @@ basket_1924_to_1926 = basket.loc["1926"] / basket.loc["1924"] - 1
 {% endcapture %}
 {% include ft-chart.html id="g25-pound" src="/assets/data/article-charts.json" label="US dollars per pound and the pound against a basket of currencies, yearly from 1913 to 1938" code=code_pound mcp="In the Bank of England's millennium of macroeconomic data, what were the dollar exchange rate of the pound and the nominal effective exchange rate index in each year from 1913 to 1938, and by how much did both change between 1924 and 1926?" %}
 
-**The pound averaged $4.42 in 1924 and $4.86 in 1926, 10.0% more.** It had been as low as $3.66 in 1920, a quarter below the old rate, and much of the way back was covered before Churchill spoke, because traders expected the return. In [his budget speech](https://api.parliament.uk/historic-hansard/commons/1925/apr/28/return-to-gold-standard){:target="_blank"} he said that "a general licence will be given to the Bank of England for the export of gold bullion from to-day". The Bank would sell gold in bars of 400 ounces at the pre-war price, and no gold coins came back into circulation.
+**The pound averaged $4.42 in 1924 and $4.86 in 1926, 10.0% more.** It had been as low as $3.66 in 1920, a quarter below the old rate, and much of the way back was covered before Churchill spoke, because traders expected the return.
+
+In [his budget speech](https://api.parliament.uk/historic-hansard/commons/1925/apr/28/return-to-gold-standard){:target="_blank"} he said that "a general licence will be given to the Bank of England for the export of gold bullion from to-day". The Bank would sell gold in bars of 400 ounces at the pre-war price, and no gold coins came back into circulation.
 
 Against other currencies the rise was larger than against the dollar. The Bank of England's index of the pound against the currencies of its trading partners stood at 140.4 in 1926, with 1913 at 100, and 13.3% above 1924. France and Belgium had let their currencies fall far below the pre-war rates, so British exporters met competitors who had become cheaper while they became dearer.
 
@@ -197,7 +199,9 @@ growth_1932_to_1937 = real_gdp.loc["1937"] / real_gdp.loc["1932"] - 1
 {% endcapture %}
 {% include ft-chart.html id="g25-rate" src="/assets/data/article-charts.json" label="Bank Rate, consumer price inflation, Bank Rate minus inflation and public sector debt as a share of GDP in the United Kingdom, 1920 to 1938" code=code_rate mcp="In the Bank of England's millennium of macroeconomic data, what were the calendar year average of Bank Rate, consumer price inflation and public sector debt as a share of GDP in the United Kingdom in each year from 1920 to 1938, and what was the average of Bank Rate minus inflation from 1925 to 1930 and from 1933 to 1938?" %}
 
-**Bank Rate averaged 4.6% from 1925 to 1930 while prices fell more than 1% a year, which made 5.8% after inflation, against 2.7% from 1900 to 1913.** The government felt it too. Public debt was 173.3% of GDP in 1925 and 180.7% in 1931, in years without a war, because GDP in pounds did not grow: it was £4,272 million in 1924 and £4,224 million in 1931.
+**Bank Rate averaged 4.6% from 1925 to 1930 while prices fell more than 1% a year, which made 5.8% after inflation, against 2.7% from 1900 to 1913.**
+
+The government felt it too. Public debt was 173.3% of GDP in 1925 and 180.7% in 1931, in years without a war, because GDP in pounds did not grow: it was £4,272 million in 1924 and £4,224 million in 1931.
 
 After the banking failures in Austria and Germany in 1931 foreign holders withdrew their money from London, and on 21 September 1931 the Chancellor, Philip Snowden, [told the House of Commons](https://api.parliament.uk/historic-hansard/commons/1931/sep/21/gold-standard-amendment-bill){:target="_blank"} that "we had no alternative but to suspend the gold convertibility of the currency". The pound averaged $3.50 in 1932, and with no rate to defend Bank Rate averaged 2% in every year from 1933 to 1938.
 
