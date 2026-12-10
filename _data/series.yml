@@ -8,3 +8,7 @@ company:
   name: Company history
   url: /insights?tag=company-history
   note: A series on turning points in the history of listed companies, read from their share prices and financial statements. A new part appears every other Tuesday, alternating with the economic history series.
+ideas:
+  name: Tested on data
+  url: /insights?tag=tested-on-data
+  note: A series that checks one idea from finance theory or one well-known market pattern against long historical data. A new part appears every Thursday.

@@ -14,7 +14,7 @@ classes: custom-document projects-v2 articles-v2
 author_profile: false
 ---
 
-I write about the economy, financial markets and how financial theory is applied in practice: macroeconomics, fundamental analysis, risk and derivatives, and how AI assistants can work with financial data. Most articles come with code you can run yourself with the [Finance Toolkit](/projects/financetoolkit). A new article comes out every Tuesday, from the economic history and company history series in turn; to get every new article in a feed reader, use the [RSS feed](/feed.xml).
+I write about the economy, financial markets and how financial theory is applied in practice: macroeconomics, fundamental analysis, risk and derivatives, and how AI assistants can work with financial data. Most articles come with code you can run yourself with the [Finance Toolkit](/projects/financetoolkit). A new article comes out every Tuesday, from the economic history and company history series in turn, and every Thursday a finance idea or market pattern is tested on data; to get every new article in a feed reader, use the [RSS feed](/feed.xml).
 
 {%- assign articles = site.pages | where: "collection", "article" | sort: "date" | reverse %}
 {%- assign all_tags = "" | split: "" %}
