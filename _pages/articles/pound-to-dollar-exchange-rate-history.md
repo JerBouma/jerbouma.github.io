@@ -2,7 +2,7 @@
 title: "Pound to Dollar Exchange Rate History: $4.56 to $1.28"
 seo_title: "Pound to Dollar Exchange Rate History Since 1791"
 date: 2028-02-15 15:00:00 +0100
-last_modified_at: 2028-02-13
+last_modified_at: 2026-12-10
 permalink: /articles/pound-to-dollar-exchange-rate-history
 excerpt: "A pound bought $4.56 in 1791 and $1.28 in 2024, which is 72% less. After consumer prices in both countries the fall is 9.7%, and nearly all of it came after 1931."
 description: "The pound to dollar exchange rate history from 1791 to 2024: from $4.56 to $1.28, a fall of 72%, through the gold standard, three devaluations and the float."
@@ -70,7 +70,9 @@ last_year_above_2 = pound[pound > 2].index.max()
 
 The highest point of the series is a fall of the dollar. In 1864 a pound cost $9.97, twice the usual rate, and the reason is that the United States had stopped paying its notes in gold at the end of 1861 to pay for the Civil War. The rate of those years is in paper dollars, the greenbacks, and it came back to the old level when gold payments were resumed on 1 January 1879.
 
-The early years moved for a similar reason on the British side. The Bank of England did not pay its notes in gold between 1797 and 1821, and in that period the yearly rate went as low as $3.62 in 1812 and as high as $5.22 in 1816. After 1948 no year had a rate above $4, and after 2007 no year had one above $2. The lowest yearly average of the whole series is the $1.24 of 2022.
+The early years moved for a similar reason on the British side. The Bank of England did not pay its notes in gold between 1797 and 1821, and in that period the yearly rate went as low as $3.62 in 1812 and as high as $5.22 in 1816.
+
+After 1948 no year had a rate above $4, and after 2007 no year had one above $2. The lowest yearly average of the whole series is the $1.24 of 2022.
 
 ## Under Gold the Rate Stayed Within 0.8% of $4.87
 
@@ -233,7 +235,7 @@ half_life_in_years = np.log(0.5) / np.log(persistence)
 
 **Between 1791 and 2024 the pound lost 71.9% against the dollar and 9.7% after consumer prices.** The sum is easiest to follow from 1913, the last year of the gold standard, because consumer prices are measured better from then on.
 
-Between 1913 and 2024 British prices rose 107.7 times and American prices 31.7 times, which is 3.4 times as much. The pound fell 73.7% against the dollar over those years, and after prices about a tenth of that fall is left.
+Between 1913 and 2024 British prices rose 107.7 times and American prices 31.7 times, which is 3.4 times as much. The pound fell 73.7% against the dollar over those years, and after prices about a seventh of that fall is left.
 
 So the long fall of the pound is mostly a record of higher inflation in Britain than in the United States. This idea is known as purchasing power parity: over long periods an exchange rate moves to offset the difference in inflation between two countries. The chart supports it for two centuries, and it also shows how loose the link is within one.
 
