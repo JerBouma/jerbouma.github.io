@@ -34,7 +34,7 @@ What did a fivefold oil price do to the economies that bought the oil? Inflation
 
 ## The Oil Price Rose Almost Fivefold in Four Months
 
-On 6 October 1973 Egypt and Syria attacked Israel. On 19 October, after President Nixon asked Congress for military aid to Israel, the Arab oil producers [stopped their deliveries to the United States](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"} and cut their output. The embargo was [extended to the Netherlands, Portugal and South Africa](https://history.state.gov/milestones/1969-1976/oil-embargo){:target="_blank"}. In the same weeks the producers around the Persian Gulf raised the price they posted for their oil, twice. The World Bank's average price of the main crude oils, in US dollars per barrel:
+On 6 October 1973 Egypt and Syria attacked Israel. On 17 October the Arab oil producers agreed to cut their output, and from 19 October, after President Nixon asked Congress for military aid to Israel, they [stopped their deliveries to the United States](https://www.federalreservehistory.org/essays/oil-shock-of-1973-74){:target="_blank"}. The embargo was [extended to the Netherlands, Portugal and South Africa](https://history.state.gov/milestones/1969-1976/oil-embargo){:target="_blank"}. In the same weeks the producers around the Persian Gulf raised the price they posted for their oil, twice. The World Bank's average price of the main crude oils, in US dollars per barrel:
 
 {% capture code_price %}
 ```python
