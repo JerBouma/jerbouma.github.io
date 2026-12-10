@@ -2,7 +2,7 @@
 title: "How Britain Outgrew Its Debt After the Napoleonic Wars"
 seo_title: "UK Debt After the Napoleonic Wars: 194% of GDP in 1822"
 date: 2027-02-09 15:00:00 +0100
-last_modified_at: 2027-02-07
+last_modified_at: 2026-12-10
 permalink: /articles/uk-debt-after-napoleonic-wars
 excerpt: "The UK's public debt peaked at 194% of GDP in 1822 and was 28% in 1913, without a default. The debt itself fell by only a fifth in those 91 years, while the economy grew 5.5 times."
 description: "UK debt after the Napoleonic Wars peaked at 194% of GDP in 1822 and fell to 28% by 1913. Growth did most of it, on a budget that paid 6.5% of GDP in interest."
@@ -64,7 +64,9 @@ data = data.loc["1700":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-debt" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP and in millions of pounds, 1700 to 1913" code=code_debt mcp="How did the public sector debt of the United Kingdom change from 1700 to 1913 in the Bank of England's millennium of macroeconomic data, as a share of nominal GDP (measure 1) and in millions of pounds, and in which year was it highest against GDP?" %}
 
-The wars with revolutionary and Napoleonic France lasted from 1793 to 1815, with one short break, and they cost more than all the earlier ones together. The debt went from £267 million in 1792 to £889 million in 1815, which is 3.3 times as much. Prices and output rose as well during the wars, so against GDP the debt went from 110.5% to 165%.
+The wars with revolutionary and Napoleonic France lasted from 1793 to 1815, with one short break, and they cost more than all the earlier ones together. The debt went from £267 million in 1792 to £889 million in 1815, which is 3.3 times as much.
+
+Prices and output rose as well during the wars, so against GDP the debt went from 110.5% to 165%.
 
 **The borrowing stopped in 1815, and the debt kept rising against GDP until it reached 194% in 1822.** In pounds it was 1.1% lower in 1822 than in 1815. What moved was the other side of the ratio. Nominal GDP fell 16.1% in those seven years, because the GDP deflator, the price of everything produced, fell 22.0%.
 
@@ -106,7 +108,9 @@ data = data.loc["1790":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-budget" src="/assets/data/article-charts.json" label="Budget balance of the United Kingdom, the estimated interest on the debt and the balance before interest as a share of GDP, 1790 to 1913" code=code_budget mcp="Using the Bank of England's millennium of macroeconomic data, what was the public sector net lending or borrowing of the United Kingdom as a share of nominal GDP in each year from 1790 to 1913, and what were the consol yield and the market value of central government gross debt in those years?" %}
 
-During the wars the budget was in deficit in every one of the 23 years from 1793 to 1815, by 5.0% of GDP on average and by 12.8% in 1797. In 1816 the deficit was 0.4% of GDP and in 1818 there was a small surplus. From 1816 to 1898 the balance averaged 0.0% of GDP, with a surplus in 51 of the 83 years.
+During the wars the budget was in deficit in every one of the 23 years from 1793 to 1815, by 5.0% of GDP on average and by 12.8% in 1797.
+
+In 1816 the deficit was 0.4% of GDP and in 1818 there was a small surplus. From 1816 to 1898 the balance averaged 0.0% of GDP, with a surplus in 51 of the 83 years.
 
 **A balanced budget meant a great deal with this debt, because the interest came to about 6.5% of GDP in 1822.** That is my estimate, £29.4 million, from the market value of the debt and the yield on it. Before interest the budget therefore ran a surplus of about 7.2% of GDP in that year, and in none of the years from 1816 to 1898 was it in deficit before interest.
 
@@ -189,7 +193,9 @@ index = (index / index.loc["1822"] * 100).loc["1822":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-growth" src="/assets/data/article-charts.json" label="Public sector debt, nominal GDP, real GDP and the GDP deflator of the United Kingdom, 1822 to 1913" code=code_growth mcp="Using the Bank of England's millennium of macroeconomic data, how did the public sector debt, nominal GDP and the GDP deflator of the United Kingdom change from 1822 to 1913, each as an index with 1822 at 100?" %}
 
-**Between 1822 and 1913 the debt fell 19.5%, from £879 million to £707 million, and nominal GDP grew 5.5 times.** In logs, growth accounts for 89% of the fall in the ratio and repayment for 11%. Had not a pound been repaid, the debt would have been 35% of GDP in 1913, where it was 28%.
+**Between 1822 and 1913 the debt fell 19.5%, from £879 million to £707 million, and nominal GDP grew 5.5 times.**
+
+In logs, growth accounts for 89% of the fall in the ratio and repayment for 11%. Had not a pound been repaid, the debt would have been 35% of GDP in 1913, where it was 28%.
 
 All of that growth was real. Output at constant prices grew 6.1 times, which is 2.0% a year, while the deflator ended 10.1% lower than in 1822. These were the decades of the railways, steam and the cotton mills, and the tax base grew with them.
 
@@ -236,7 +242,9 @@ consol_yield = data["Consol yield"].loc["1946":"1990"]
 
 By 1990 the debt was 23% of GDP, the lowest value after 1946. The ratio had halved within 10 years, where it took 38 years after 1822, and 44 years after that first peak it was at 76%.
 
-**Between 1946 and 1990 the debt in pounds grew 6.0 times, and the price level rose 20 times.** Real GDP grew 3.4 times, or 2.8% a year, which is faster than in the nineteenth century but explains only a small part of a ratio that fell to a tenth. The budget was in surplus in only 10 of the 45 years.
+**Between 1946 and 1990 the debt in pounds grew 6.0 times, and the price level rose 20 times.**
+
+Real GDP grew 3.4 times, or 2.8% a year, which is faster than in the nineteenth century but explains only a small part of a ratio that fell to a tenth. The budget was in surplus in only 10 of the 45 years.
 
 This time the creditors paid. The consol yield went from 2.6% in 1946 to 15.2% in 1974, so the market price of a consol bought in 1946 fell 83%, and what was left was paid in pounds that bought less every year. After 1822 the holder of a consol kept both the capital and its purchasing power.
 
