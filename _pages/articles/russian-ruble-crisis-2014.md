@@ -2,7 +2,7 @@
 title: "Russia's 2014 Rouble Crisis: A 17% Rate Overnight"
 seo_title: "Russian Ruble Crisis 2014: Oil, Sanctions and a 17% Rate"
 date: 2027-12-14 15:00:00 +0100
-last_modified_at: 2027-12-12
+last_modified_at: 2026-12-10
 permalink: /articles/russian-ruble-crisis-2014
 excerpt: "On 16 December 2014 the Bank of Russia raised its key rate to 17% from 10.5%, and the dollar still went from 60 to 73 roubles that day. In less than a year a rouble had lost 55.0% of its dollar value."
 description: "The Russian ruble crisis of 2014 explained: oil fell 57%, sanctions closed foreign lending, the key rate went to 17% and the rouble lost 55% against the dollar."
@@ -66,7 +66,9 @@ On 30 June 2014 a dollar cost 33.96 roubles, 3.3% more than at the end of 2013. 
 
 The next day the dollar rose 21.3% against the rouble. Between January 2008 and the end of 2013 the largest rise on a single day had been 3.7%, in January 2009.
 
-**A rouble bought 3.04 US cents on 31 December 2013 and 1.37 cents on 16 December 2014, 55.0% less.** The peak itself lasted a day, and a dollar cost 54.78 roubles on 22 December. It did not stay there. The rate was back at 70.70 on 30 January 2015, the rouble's best day of 2015 was 18 May at 49.17, and the year ended at 74.10. The 33 roubles of early 2014 did not come back in any year up to 2022.
+**A rouble bought 3.04 US cents on 31 December 2013 and 1.37 cents on 16 December 2014, 55.0% less.** The peak itself lasted a day, and a dollar cost 54.78 roubles on 22 December.
+
+It did not stay there. The rate was back at 70.70 on 30 January 2015, the rouble's best day of 2015 was 18 May at 49.17, and the year ended at 74.10. The 33 roubles of early 2014 did not come back in any year up to 2022.
 
 ## In Roubles a Barrel of Oil Lost a Fifth, in Dollars 57%
 
@@ -136,7 +138,9 @@ import_cover = import_cover.loc["2008":"2018"]
 {% endcapture %}
 {% include ft-chart.html id="rbl-reserves" src="/assets/data/article-charts.json" label="Foreign exchange reserves of Russia in US dollars and in months of imports from 2008 to 2018" code=code_reserves mcp="What were the total foreign exchange reserves of Russia including gold at the end of each year from 2008 to 2018 according to the World Bank, and how many months of imports did they cover?" %}
 
-**Reserves were $509.7 billion at the end of 2013 and $386.2 billion at the end of 2014, $123 billion or 24.2% less.** The IMF puts the net outflow of private capital in 2014 at $154 billion, about 8% of GDP. By the end of March 2015 the foreign debt had come down to $560 billion.
+**Reserves were $509.7 billion at the end of 2013 and $386.2 billion at the end of 2014, $123 billion or 24.2% less.**
+
+The IMF puts the net outflow of private capital in 2014 at $154 billion, about 8% of GDP. By the end of March 2015 the foreign debt had come down to $560 billion.
 
 Until November the Bank of Russia sold foreign currency whenever the rouble reached the edge of a band around a basket of dollars and euros. On 10 November 2014 it [announced](https://www.cbr.ru/eng/press/pr/?file=10112014_122958eng_dkp2014-11-10T12_26_04.htm){:target="_blank"} that it had "abolished the exchange rate policy mechanism", meaning the band and the regular sales, and kept the option to step in when financial stability was at risk. From then on the price of the dollar was set by whoever needed dollars that day.
 
