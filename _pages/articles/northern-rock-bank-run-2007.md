@@ -2,7 +2,7 @@
 title: "Northern Rock: The Bank Run That Began in the Money Market"
 seo_title: "Northern Rock Bank Run Explained: Funding Before Deposits"
 date: 2027-08-31 15:00:00 +0200
-last_modified_at: 2027-08-29
+last_modified_at: 2026-12-10
 permalink: /articles/northern-rock-bank-run-2007
 excerpt: "In September 2007 banks in London paid 0.90 percentage points over Bank Rate to borrow for three months, against 0.25 points before. Northern Rock got over 75% of its funding from markets, and savers only queued after the Bank of England had stepped in."
 description: "The Northern Rock bank run explained: in September 2007 the interbank rate stood 0.90 points over Bank Rate and over 75% of the bank's funding came from markets."
@@ -236,7 +236,9 @@ Silicon Valley Bank lost over $40 billion of deposits on 9 March 2023 and expect
 
 This was a run by depositors and Northern Rock's a run by markets, but the two look alike. About 94% of Silicon Valley Bank's deposits were above the insured limit and belonged to technology companies and their investors, who behaved like the money market lenders of 2007. They were few and knew each other, and leaving cost them nothing.
 
-**A fund of US regional bank shares lost 23.0% between 8 and 13 March 2023 and stood 36.9% lower on 4 May, while the S&P 500 never fell more than 3.4%.** The authorities moved faster than in 2007. On Sunday 12 March all depositors of the failed bank were protected and the Federal Reserve [opened a lending programme](https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312a.htm){:target="_blank"} for other banks, and its balance sheet grew by $297 billion in a week. On 30 June 2023 the regional bank fund was 28.0% below its level of 8 March.
+**A fund of US regional bank shares lost 23.0% between 8 and 13 March 2023 and stood 36.9% lower on 4 May, while the S&P 500 never fell more than 3.4%.** On 30 June 2023 the regional bank fund was still 28.0% below its level of 8 March.
+
+The authorities moved faster than in 2007. On Sunday 12 March all depositors of the failed bank were protected and the Federal Reserve [opened a lending programme](https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312a.htm){:target="_blank"} for other banks, and its balance sheet grew by $297 billion in a week.
 
 Both banks had funding that could leave within days and was not covered by any guarantee, and both had grown much faster than the banks around them. [Mexico had the same weakness as a government in 1994](/articles/tequila-crisis-1994), with short-term paper that investors stopped renewing. For a bank I would therefore look first at the share of funding that falls due within three months and isn't insured, and at who holds it. For the system, the gap between the three-month interbank rate and the policy rate gave a warning in August 2007, five weeks before the first queue. Northern Rock's capital ratio gave no warning at all, because it was above the requirement on the day the queues formed.
 
