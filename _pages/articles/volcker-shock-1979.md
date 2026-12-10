@@ -2,7 +2,7 @@
 title: "The Volcker Shock: 20% Interest Rates to Stop Inflation"
 seo_title: "Volcker Shock: Interest Rates Above 20% in 1980 and 1981"
 date: 2027-10-05 15:00:00 +0200
-last_modified_at: 2027-10-03
+last_modified_at: 2026-12-10
 permalink: /articles/volcker-shock-1979
 excerpt: "On 22 July 1981 the federal funds rate was 22.36%. Consumer prices had risen 14.8% in the year to March 1980 and rose 2.5% in the year to July 1983. In between the United States had 22 months of recession and unemployment of 10.7%."
 description: "The Volcker shock in data: US inflation of 14.8% in March 1980, a federal funds rate of 22.36% in July 1981, real rates of 9.5% and unemployment of 10.7% in 1982."
@@ -223,9 +223,9 @@ parts = pd.DataFrame(
 {% endcapture %}
 {% include ft-chart.html id="vk-misery" src="/assets/data/article-charts.json" label="Misery index of the United States from 1970 to 1990 and its two parts, the unemployment rate and consumer price inflation" code=code_misery mcp="What were the misery index, the yearly unemployment rate and the yearly inflation rate of the United States in each year from 1970 to 1990, and in which year was the misery index highest?" %}
 
-**The misery index was 20.7% in 1980 and 8.9% in 1986, the lowest since 1972.** The first three years only swapped one kind of misery for the other. Between 1980 and 1983 the inflation part fell by 10.3 points and the unemployment part rose by 2.4, from 7.2% to 9.6%. The gain came afterwards, when unemployment fell and inflation did not come back: the monthly rate averaged 3.2% from 1983 to 1986, against 7.3% from 1975 to 1978.
+**The misery index was 20.7% in 1980 and 8.9% in 1986, the lowest since 1972.** The first three years only swapped one kind of misery for the other. Between 1980 and 1983 the inflation part fell by 10.3 points and the unemployment part rose by 2.4, from 7.2% to 9.6%.
 
-It did not come back with easy money. The real funds rate averaged 5.3% from 1983 to 1986, not far below the 6.1% of the two hardest years. So the shock lasted longer than the days above 20% suggest, because money stayed expensive for years after inflation was gone.
+The gain came afterwards, when unemployment fell and inflation did not come back: the monthly rate averaged 3.2% from 1983 to 1986, against 7.3% from 1975 to 1978. It did not come back with easy money. The real funds rate averaged 5.3% from 1983 to 1986, not far below the 6.1% of the two hardest years. So the shock lasted longer than the days above 20% suggest, because money stayed expensive for years after inflation was gone.
 
 ## Then and Now: In 2022 Inflation Fell Without a Recession
 
@@ -281,7 +281,9 @@ real_rate_paths = pd.DataFrame({"1980": around(series_1980["Real policy rate"], 
 {% endcapture %}
 {% include ft-chart.html id="vk-then-now" src="/assets/data/article-charts.json" label="Consumer price inflation, the Federal Reserve's policy rate and the unemployment rate of the United States from 2021 to 2024, and inflation and the real policy rate around the peaks of March 1980 and June 2022" code=code_then_now mcp="What were the change on a year earlier of the OECD monthly consumer price index of the United States, the monthly average of its daily BIS central bank policy rate and its monthly unemployment rate in each month from January 2021 to December 2024, in which month was inflation highest, and does the NBER recession indicator mark any of those months as a recession?" %}
 
-**Consumer prices rose 9.1% in the year to June 2022 and 2.9% in the year to December 2024, and the unemployment rate never went above 4.2%.** The National Bureau of Economic Research dates no recession in those years. Thirty months after its peak, inflation had fallen by 6.2 points, against 9.7 points over the same stretch after March 1980. Unemployment rose 0.8 points from its low of 3.4% in April 2023, where it had risen 5 points in Volcker's years.
+**Consumer prices rose 9.1% in the year to June 2022 and 2.9% in the year to December 2024, and the unemployment rate never went above 4.2%.** The National Bureau of Economic Research dates no recession in those years.
+
+Thirty months after its peak, inflation had fallen by 6.2 points, against 9.7 points over the same stretch after March 1980. Unemployment rose 0.8 points from its low of 3.4% in April 2023, where it had risen 5 points in Volcker's years.
 
 The third tab shows that money never got as expensive. The Federal Reserve raised its target range from 0% to 0.25% in early March 2022 to 5.25% to 5.5% in July 2023, and the real policy rate reached 2.8% in August 2024, against the 9.5% of June 1981. It only turned positive in May 2023, eleven months after the peak, when inflation was already down to 4.0%. So the first five points went away while money still cost less than nothing after inflation. My reading is that part of the rise came from supply chains and energy and went away with them, and that the second episode was cheap because the first was expensive: after 1982 people expected the Federal Reserve to bring inflation back down. The data fits that reading and cannot prove it.
 
