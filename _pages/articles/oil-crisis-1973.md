@@ -2,7 +2,7 @@
 title: "The 1973 Oil Crisis: The Embargo and the End of the Boom"
 seo_title: "1973 Oil Crisis Explained: The Embargo and the End of the Boom"
 date: 2027-10-12 15:00:00 +0200
-last_modified_at: 2027-10-10
+last_modified_at: 2026-12-10
 permalink: /articles/oil-crisis-1973
 excerpt: "Crude oil cost $2.70 a barrel in September 1973 and $13.00 in January 1974, almost five times as much. The embargo behind it lasted five months. The S&P 500 lost 53% in real terms and growth per head slowed in all seven of the largest economies."
 description: "The 1973 oil crisis explained: the oil price rose from $2.70 to $13.00 a barrel in four months, inflation passed 10% and the S&P 500 lost 53% in real terms."
@@ -90,7 +90,9 @@ before = inflation.loc["1965":"1972"].mean()
 {% endcapture %}
 {% include ft-chart.html id="o73-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation in the United States, Japan, Germany, the United Kingdom, France, Italy and Canada, 1965 to 1978" code=code_inflation mcp="What was the yearly consumer price inflation rate of the United States, Japan, Germany, the United Kingdom, France, Italy and Canada from 1965 to 1978, and in which year did each peak?" %}
 
-**In 1974 inflation was 11.0% in the United States, 23.2% in Japan and 16.0% in the United Kingdom, and only Germany, at 7.0%, stayed below 10%.** France had 13.7%, Italy 19.2% and Canada 11.0%. In the United Kingdom the worst came a year later, with 24.2% in 1975.
+**In 1974 inflation was 11.0% in the United States, 23.2% in Japan and 16.0% in the United Kingdom, and only Germany, at 7.0%, stayed below 10%.**
+
+France had 13.7%, Italy 19.2% and Canada 11.0%. In the United Kingdom the worst came a year later, with 24.2% in 1975.
 
 The chart also shows that the oil price landed on inflation that was already rising. The new price applied to less than three months of 1973, and that year's inflation was 6.3% in the United States, against 3.3% in 1972, and 11.6% in Japan, against 4.9%. Food and other commodities had become dearer before oil did, and money had been easy in most of these countries after the fixed exchange rates of Bretton Woods broke down. Robert Barsky and Lutz Kilian go furthest with that argument: in their reading the inflation of the 1970s can be explained by monetary policy, with the oil price as much a result as a cause. I can't settle that with a chart. What the data does show is the order of events, and inflation moved first.
 
