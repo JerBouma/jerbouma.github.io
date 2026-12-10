@@ -2,7 +2,7 @@
 title: "The 2000s Commodity Supercycle: Copper Rose Sixfold"
 seo_title: "Commodity Supercycle Explained: The 2000s Metals Boom"
 date: 2027-05-11 15:00:00 +0200
-last_modified_at: 2027-05-09
+last_modified_at: 2026-12-10
 permalink: /articles/commodity-supercycle-2000s
 excerpt: "Copper cost $1,560 a tonne on average in 2002 and $9,868 in February 2011, 6.3 times as much. China grew 10.7% a year in between, and iron ore lost 78% of its price once that growth slowed."
 description: "The commodity supercycle explained: copper rose from $1,560 a tonne in 2002 to $9,868 in February 2011 while China grew 10.7% a year, then iron ore fell 78%."
@@ -58,7 +58,7 @@ iron_ore_fall = prices.loc["2015-12", "Iron ore cfr spot"] / prices.loc["2011-02
 {% endcapture %}
 {% include ft-chart.html id="cs-prices" src="/assets/data/article-charts.json" label="Copper, iron ore and crude oil prices against their average of 2002, 2000 to 2016" code=code_prices mcp="Using the World Bank commodity price data, what were the monthly prices of copper, iron ore and the average crude oil price from January 2000 to December 2016 when the average price of each in 2002 is set to 100, and in which month did each peak?" %}
 
-**Copper stood at 633 in February 2011, with 2002 at 100.** Iron ore reached 673 in March 2008, when a tonne cost $197.10 against $29.30 in 2002, and crude oil 533 in July 2008, at $132.80 a barrel.
+**Copper stood at 633 in February 2011, with 2002 at 100.** Iron ore reached 673 in March 2008, and crude oil 533 in July 2008, at $132.80 a barrel.
 
 The rise came in two parts. In the second half of 2008, during the financial crisis, copper lost 63% of its price in five months, from $8,414 a tonne in July to $3,072 in December. Two years later it was above its old peak. A fall of that size that is undone so quickly says that the demand underneath had not gone away.
 
@@ -89,9 +89,13 @@ investment = investment.loc["1990":"2016"]
 {% endcapture %}
 {% include ft-chart.html id="cs-china" src="/assets/data/article-charts.json" label="Real GDP growth and investment as a share of GDP in China and the United States" code=code_china mcp="What was the year over year real GDP growth of China and the United States per quarter from 2002 to 2016, what was the average for each from 2002 to 2011 and from 2012 to 2016, and what was the investment to GDP ratio of both countries in 2000 and 2011 in the Global Macro Database?" %}
 
-**China's economy grew 10.7% a year on average from 2002 to 2011, against 1.8% for the United States.** Next to the speed, it matters what the growth consisted of. China invested 34.1% of its GDP in 2000 and 46.3% in 2011, while the United States invested 19.0% in that year. An economy that puts almost half of its output into buildings, infrastructure and machines uses far more metal per dollar than one that spends it on services.
+**China's economy grew 10.7% a year on average from 2002 to 2011, against 1.8% for the United States.** Next to the speed, it matters what the growth consisted of.
 
-The metal statistics show the same thing. According to UNCTAD, China's share of the world's copper use [rose from 10.5% in 1998 to 19.5% in 2003](https://unctad.org/node/13122){:target="_blank"}, and the US Geological Survey put it at [about 43% of world demand for refined copper in 2012](https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-201212-coppe.pdf){:target="_blank"}. When the crisis of 2008 cut China's growth to 6.4% in the first quarter of 2009, the government answered with a spending programme of [4 trillion yuan, announced in November 2008](https://treasury.gov.au/publication/chinese-macroeconomic-management-through-the-crisis-and-beyond/2011-01-chinese-macroeconomic-management-through-the-crisis-and-beyond/4-chinas-stimulus-package){:target="_blank"}, much of it for infrastructure. A year later growth was back at 12.2%. That the second half of the price rise followed from this programme is my reading. The data shows the timing and can't prove the cause.
+China invested 34.1% of its GDP in 2000 and 46.3% in 2011, while the United States invested 19.0% in that year. An economy that puts almost half of its output into buildings, infrastructure and machines uses far more metal per dollar than one that spends it on services.
+
+The metal statistics show the same thing. According to UNCTAD, China's share of the world's copper use [rose from 10.5% in 1998 to 19.5% in 2003](https://unctad.org/node/13122){:target="_blank"}, and the US Geological Survey put it at [about 43% of world demand for refined copper in 2012](https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-201212-coppe.pdf){:target="_blank"}.
+
+When the crisis of 2008 cut China's growth to 6.4% in the first quarter of 2009, the government answered with a spending programme of [4 trillion yuan, announced in November 2008](https://treasury.gov.au/publication/chinese-macroeconomic-management-through-the-crisis-and-beyond/2011-01-chinese-macroeconomic-management-through-the-crisis-and-beyond/4-chinas-stimulus-package){:target="_blank"}, much of it for infrastructure. A year later growth was back at 12.2%. That the second half of the price rise followed from this programme is my reading. The data shows the timing and can't prove the cause.
 
 ## The Average Base Metal Rose to Almost Five Times Its Price
 
@@ -121,7 +125,7 @@ peak_months = indexed.idxmax()
 
 **The average of the six metals stood at 483 in February 2011, with 2002 at 100.** It had already been at 462 in May 2007 and fell to 180 in December 2008 in between.
 
-The six did not rise by the same amount. Lead peaked at 822, tin at 797 and nickel at 771, all above copper's 633, while aluminium never came above 228. The metals that rose most are the ones for which a new mine takes many years to open. Aluminium is made from bauxite, of which there is plenty, in smelters that can be built in a few years where power is cheap. I think that explains most of the difference, but the prices alone can't confirm it.
+The six did not rise by the same amount. Lead peaked at 822, tin at 797 and nickel at 771, all above copper, while aluminium never came above 228. The metals that rose most are the ones for which a new mine takes many years to open. Aluminium is made from bauxite, of which there is plenty, in smelters that can be built in a few years where power is cheap. I think that explains most of the difference, but the prices alone can't confirm it.
 
 ## In Real Terms Copper Stayed Below 1974 and Oil Did Not
 
@@ -153,7 +157,7 @@ average_1975_2003 = real.loc["1975-01":"2003-12", "Copper"].mean()
 {% endcapture %}
 {% include ft-chart.html id="cs-real" src="/assets/data/article-charts.json" label="Copper and crude oil prices in dollars of the day and in dollars of December 2016, 1962 to 2016" code=code_real mcp="Using the World Bank commodity price data with an end date of 31 December 2016, what was the copper price deflated with United States consumer prices in April 1974 and in February 2011, what was the real crude oil price in November 1979 and July 2008, and in which month before 2011 was the real copper price last higher than in February 2011?" %}
 
-**In dollars of December 2016 the copper price of February 2011 was $10,765 a tonne, 71% of the $15,250 of April 1974.** It was the highest real price since June 1974, a stretch of almost 37 years, but copper had been more expensive before, in 1966 and in 1974.
+**In dollars of December 2016 the copper price of February 2011 was $10,765 a tonne, 71% of the $15,250 of April 1974.** It was the highest real price since June 1974, a stretch of almost 37 years, but copper had been more expensive in many months between 1964 and 1974.
 
 Oil did set a record. In the same dollars a barrel cost $145.76 in July 2008, above the $129.78 of November 1979, the highest price in the series before then. For copper, what made the 2000s unusual is how long the price stayed high. Between 1975 and 2003 the real price averaged $4,015. The earlier peaks were over within months, and this time the price stayed far above that average for years.
 
@@ -182,7 +186,9 @@ currencies = currencies.loc["2000-01":"2016-12"]
 
 **In July 2011 the Australian dollar bought 198% of the US dollars it had bought in 2002, and the Brazilian real 181%.** The Chilean peso had peaked earlier, at 155 in March 2008.
 
-From 2012 to 2016 China's economy grew 7.4% a year on average, which is fast by any other standard but more than 3 percentage points below the decade before. Iron ore fell 78%, from $187.20 a tonne in February 2011 to $40.50 in December 2015. Copper fell 55%, to $4,472 in January 2016. In that month the Australian dollar stood at 129 and the peso at 95, and the real, at 70, was worth less than in 2002. Oil held out until the middle of 2014, and its fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
+From 2012 to 2016 China's economy grew 7.4% a year on average, which is fast by any other standard but more than 3 percentage points below the decade before. Iron ore fell 78% from February 2011 to December 2015, and copper 55% to January 2016.
+
+In January 2016 the Australian dollar stood at 129 and the peso at 95, and the real, at 70, was worth less than in 2002. Oil held out until the middle of 2014, and its fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 ## Then and Now: From 2020 Copper Doubled in Two Years and Fell Back
 
