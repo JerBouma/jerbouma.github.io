@@ -2,7 +2,7 @@
 title: "Railway Mania: Investment Hit 7.3% of GDP in 1847"
 seo_title: "Railway Mania of the 1840s Explained: Shares, Bust and Network"
 date: 2027-07-13 15:00:00 +0200
-last_modified_at: 2027-07-11
+last_modified_at: 2026-12-10
 permalink: /articles/railway-mania-1840s
 excerpt: "British investment went from 3.2% of GDP in 1844 to 7.3% in 1847, a share it did not pass again until 1925. Share prices fell 15.7% in that year, and the railways that were paid for stayed."
 description: "The Railway Mania of the 1840s in data: British share prices rose 62% and fell 15.7% in 1847, investment went from 3.2% to 7.3% of GDP and Bank Rate hit 8%."
@@ -110,9 +110,9 @@ chart = share.loc["1830":"1870"]
 
 The 1830s had seen a railway boom too, and it shows on the chart as the rise to 5.7% in 1839 and 1840. The boom of the 1840s went well beyond it, and that is the measure of how much was built. Close to a quarter of a million men were at work on the new lines in 1847. But the companies were calling up money faster than their shareholders had it. Many subscribers had signed for more shares than they could pay for, because they had meant to sell at a profit before the calls came. When prices fell, selling no longer covered the call, and the choice was between paying up and losing the deposit.
 
-## Bank Rate Doubled to 5% and Food Prices Rose 20%
+## Bank Rate Doubled to 5% and Consumer Prices Rose 20%
 
-The calls came in a bad year. The potato crop failed in 1845 and 1846, the grain harvest of 1846 was poor, and Britain had to buy food abroad and pay for it in gold. Under the Bank Charter Act of 1844 the Bank of England could only issue notes beyond a fixed £14 million against gold in its vaults, so every shipment of gold to pay for grain left it with less room to lend. Bank Rate and the yield on government debt, with consumer prices and import volumes on the second tab:
+The calls came in a bad year. The potato crop failed in 1845 and 1846, the grain harvest of 1846 was poor, and Britain had to buy food abroad and pay for it in gold. Import volumes went up 23.1% in 1847 alone. Under the Bank Charter Act of 1844 the Bank of England could only issue notes beyond a fixed £14 million against gold in its vaults, so every shipment of gold to pay for grain left it with less room to lend. Bank Rate and the yield on government debt, with consumer prices and import volumes on the second tab:
 
 {% capture code_crisis %}
 ```python
@@ -153,11 +153,11 @@ index = (data[["Consumer prices", "Import volumes"]] / data[["Consumer prices", 
 {% endcapture %}
 {% include ft-chart.html id="rm-crisis" src="/assets/data/article-charts.json" label="Bank Rate at the end of each year and the yield on Consols, and consumer prices and import volumes in Britain with 1845 at 100, per year, 1840 to 1852" code=code_crisis mcp="What were Bank Rate, the yield on Consols, the consumer price index and import volumes of the United Kingdom in each year from 1840 to 1852 according to the Bank of England's millennium of macroeconomic data, and how much did consumer prices rise between 1845 and 1847?" %}
 
-**Bank Rate stood at 2.5% at the end of 1844 and at 5% at the end of 1847, and consumer prices rose 19.9% between 1845 and 1847.** Import volumes went up 23.1% in 1847 alone. Averaged over the year, Bank Rate was 5.2% in 1847, which is the highest of any year since the series starts in 1695.
+**Bank Rate stood at 2.5% at the end of 1844 and at 5% at the end of 1847, and consumer prices rose 19.9% between 1845 and 1847.** Averaged over the year, Bank Rate was 5.2% in 1847, which is the highest of any year since the series starts in 1695.
 
 The end of the year hides the worst weeks. Bank Rate stood at 3% at the start of 1847 and at 8% on 25 October, the day on which the government wrote to the Bank that it could issue notes beyond the legal limit if it charged at least 8% for them. The letter ended the panic within days, and the Bank never had to use the permission. Railways were not the only cause. Grain merchants who had bought at the high prices of the spring failed when prices fell in the summer, and they took banks with them. But the railway calls took money out of the market in the same months, and those could not be put off. A central bank that has to defend its reserve while its borrowers need money has few good options, which was also the position of [the Bank of Mexico in December 1994](/articles/tequila-crisis-1994).
 
-The government paid little for it. The yield on Consols went from 3.04% in 1844 to 3.52% in 1848, a rise of 48 basis points, so the money market was in trouble and the credit of the state was not. The economy did pay. GDP fell 1.4% in 1847, and investment was 30.5% lower in 1850 than in 1847.
+The government paid little for it. The yield on Consols went from 3.04% in 1844 to 3.52% in 1848, so the money market was in trouble and the credit of the state was not. The economy did pay. GDP fell 1.4% in 1847, and investment was 30.5% lower in 1850 than in 1847.
 
 ## Capital Grew 42% in the 1840s and GDP 20%
 
@@ -233,9 +233,11 @@ bank_rate = data["Bank Rate (%, calendar year average)"].loc[["1847", "1866"]]
 {% endcapture %}
 {% include ft-chart.html id="rm-then-now" src="/assets/data/article-charts.json" label="Index of share prices in Britain by years since 1842 and since 1861, with the first year at 100, and fixed investment as a share of GDP in the same years" code=code_then_now mcp="What were the index of share prices, real investment and real GDP of the United Kingdom in each year from 1861 to 1871 according to the Bank of England's millennium of macroeconomic data, how much did share prices rise between 1861 and 1865 and fall between 1865 and 1867, and what was investment as a share of GDP in each year?" %}
 
-**Investment peaked at 5.8% of GDP in 1864, against 7.3% in 1847.** Share prices rose 34.6% between 1861 and 1865, were 6.6% lower in 1867 and passed the level of 1865 again in 1869. Bank Rate averaged 6.9% over 1866, which is more than the 5.2% of 1847.
+**Investment peaked at 5.8% of GDP in 1864, against 7.3% in 1847.** Share prices rose 34.6% between 1861 and 1865, were 6.6% lower in 1867 and passed the level of 1865 again in 1869.
 
-So the second boom was the smaller one on every measure except the one for the panic. The investment share rose by 1.5 percentage points from its low of 1860, where the 1840s had added 4.1, and shares fell a third as far. The money market had the harder time in 1866, because the paper had ended up at one large firm in the City instead of with thousands of shareholders across the country. Investment came down slowly again, to 4.5% of GDP in 1869.
+So the second boom was the smaller one on every measure except the one for the panic. Bank Rate averaged 6.9% over 1866, against 5.2% in 1847. The investment share rose by 1.5 percentage points from 1860, where the 1840s had added 4.1, and shares fell a third as far.
+
+The money market had the harder time in 1866, because the paper had ended up at one large firm in the City instead of with thousands of shareholders across the country. Investment came down slowly again, to 4.5% of GDP in 1869.
 
 Two episodes prove little, and in both of them railways were only a part of the index and of the investment series. They do suggest where to look. A share boom on its own moves wealth between buyers and sellers. A boom that doubles the share of investment in GDP commits the economy to spending for years after the peak, and the fall in that spending is what the rest of the economy feels. For anyone who looks at a boom in a new kind of infrastructure, the series to watch next to the share price is fixed investment as a share of GDP, together with the payments that have been promised and not yet made. In the 1840s the share price turned in 1845 and the spending in 1847.
 
