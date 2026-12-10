@@ -2,7 +2,7 @@
 title: "Whatever It Takes: What Draghi's 2012 Speech Meant"
 seo_title: "Whatever It Takes: Meaning of Draghi's 2012 Euro Speech"
 date: 2027-07-20 15:00:00 +0200
-last_modified_at: 2026-12-10
+last_modified_at: 2027-07-20
 permalink: /articles/whatever-it-takes-draghi
 excerpt: "In July 2012 Spain paid 6.8% to borrow for ten years, 5.55 percentage points more than Germany. In December 2014 it paid 1.8%, and the central bank that promised to do 'whatever it takes' had not bought a bond under that promise."
 description: "What Draghi meant by 'whatever it takes' on 26 July 2012: Spain's ten-year yield fell from 6.8% to 1.8% by December 2014 while its debt rose 15 points of GDP."
