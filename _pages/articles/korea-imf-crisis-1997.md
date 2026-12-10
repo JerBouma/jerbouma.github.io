@@ -2,7 +2,7 @@
 title: "Korea's 1997 IMF Crisis: The Won Lost Half Its Value"
 seo_title: "Korea IMF Crisis 1997: Why the Won Fell by Half"
 date: 2027-11-30 15:00:00 +0100
-last_modified_at: 2027-11-28
+last_modified_at: 2026-12-10
 permalink: /articles/korea-imf-crisis-1997
 excerpt: "Between 31 October and 23 December 1997 the South Korean won lost 50.5% of its value against the dollar. The reserves covered 2.3 months of imports while about $100 billion of foreign debt fell due within a year."
 description: "The Korea IMF crisis of 1997 in data: the won lost 50.5% in 36 trading days, interest rates reached 23.1%, GDP fell 6.7% in a quarter and unemployment hit 8.2%."
@@ -219,7 +219,9 @@ reserves = reserves.loc["1993":"2001"]
 
 **Imports fell 33.0% in 1998, from $166.9 billion to $111.8 billion, and the current account went from a deficit of 1.7% of GDP to a surplus of 10.3%.** Exports did not do it: in dollars they fell 5.7% that year, because a cheaper won also meant lower dollar prices for the same goods. The surplus came from a country that stopped buying. Companies cut investment, households cut spending, and whatever was imported cost far more in won.
 
-That surplus is what rebuilt the reserves. They were $20.5 billion at the end of 1997, $52.1 billion a year later and $102.9 billion at the end of 2001. Output passed its level of the third quarter of 1997 in the second quarter of 1999, and the economy grew 11.6% that year. In August 2001 the IMF announced the [early repayment of the last instalment](https://www.imf.org/en/News/Articles/2015/09/29/18/03/nb0182){:target="_blank"} of what Korea had drawn. Two things did not come back. A dollar cost 1,132.1 won at the end of 1999, where it had cost 890.0 in June 1997, and unemployment was 4.3% in December 2000, almost twice the rate of before.
+That surplus is what rebuilt the reserves. They were $20.5 billion at the end of 1997, $52.1 billion a year later and $102.9 billion at the end of 2001.
+
+Output passed its level of the third quarter of 1997 in the second quarter of 1999, and the economy grew 11.6% that year. In August 2001 the IMF announced the [early repayment of the last instalment](https://www.imf.org/en/News/Articles/2015/09/29/18/03/nb0182){:target="_blank"} of what Korea had drawn. Two things did not come back. A dollar cost 1,132.1 won at the end of 1999, where it had cost 890.0 in June 1997, and unemployment was 4.3% in December 2000, almost twice the rate of before.
 
 ## Then and Now: In 2008 the Won Fell 29.7% Without a Programme
 
@@ -290,9 +292,13 @@ changes = policy_rate[policy_rate.diff() != 0]
 {% endcapture %}
 {% include ft-chart.html id="kr-then-now" src="/assets/data/article-charts.json" label="Dollar value of the won, unemployment rate and real GDP growth of South Korea after October 1997 and after September 2008" code=code_then_now mcp="What was the daily BIS exchange rate of South Korea against the US dollar from 20 June 2008 to 14 December 2009, on which day was it highest, what were the total foreign exchange reserves of South Korea at the end of 2007 and 2008, and what was its monthly unemployment rate from September 2007 to September 2010?" %}
 
-**A dollar cost 1,112.5 won on 12 September 2008 and 1,583.0 on 2 March 2009, so the won lost 29.7% of its dollar value, against 50.5% in 1997.** It also took 118 trading days to get there, where 1997 took 36, and 320 trading days after the start the won was back at 96.1% of its starting value. At the same point after October 1997 it stood at 82.5%.
+**A dollar cost 1,112.5 won on 12 September 2008 and 1,583.0 on 2 March 2009, so the won lost 29.7% of its dollar value, against 50.5% in 1997.**
 
-The reserves explain most of the difference. Korea had $262.5 billion at the end of 2007, or 6.9 months of imports, and it spent a good part of them: at the end of 2008 it had $201.5 billion. On 29 October 2008 the Federal Reserve [opened a swap line](https://www.federalreserve.gov/newsevents/pressreleases/monetary20081029b.htm){:target="_blank"} of up to $30 billion with the Bank of Korea, and the next day the dollar fell 9.7% against the won, the largest such move since December 1997. With dollars at hand the Bank of Korea could also do the opposite of 1997 with its interest rate, which it cut from 5.25% to 2% between October 2008 and February 2009.
+It also took 118 trading days to get there, where 1997 took 36, and 320 trading days after the start the won was back at 96.1% of its starting value. At the same point after October 1997 it stood at 82.5%.
+
+The reserves explain most of the difference. Korea had $262.5 billion at the end of 2007, or 6.9 months of imports, and it spent a good part of them: at the end of 2008 it had $201.5 billion.
+
+On 29 October 2008 the Federal Reserve [opened a swap line](https://www.federalreserve.gov/newsevents/pressreleases/monetary20081029b.htm){:target="_blank"} of up to $30 billion with the Bank of Korea, and the next day the dollar fell 9.7% against the won, the largest such move since December 1997. With dollars at hand the Bank of Korea could also do the opposite of 1997 with its interest rate, which it cut from 5.25% to 2% between October 2008 and February 2009.
 
 The economy shows what that was worth. GDP fell 3.4% in the fourth quarter of 2008 and grew again in every quarter after it. Unemployment was 3.2% in September 2008 and 3.6% a year later. The comparison is not clean, because in 2008 world trade collapsed and in 1997 Korea's export markets outside Asia were growing. But the weak point was the same in both years, and it is the one I would watch in any country whose banks borrow abroad: the foreign debt that falls due within a year, set against the reserves. A deficit says how much a country needs to borrow each year. That ratio says what happens when lenders want their money back, and in 1997 Korea's reserves of $34.2 billion were about a third of the $100 billion that fell due.
 
