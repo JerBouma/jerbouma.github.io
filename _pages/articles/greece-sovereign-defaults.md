@@ -2,7 +2,7 @@
 title: "How Many Times Has Greece Defaulted? Six Since 1826"
 seo_title: "How Many Times Has Greece Defaulted? Six Times Since 1826"
 date: 2027-04-06 15:00:00 +0200
-last_modified_at: 2027-04-04
+last_modified_at: 2026-12-10
 permalink: /articles/greece-sovereign-defaults
 excerpt: "Greece defaulted on its foreign debt six times between 1826 and 2012, and spent 88 of the 184 years after its independence in default. Many countries defaulted more often, but few stayed in default as long."
 description: "How many times has Greece defaulted? Six times between 1826 and 2012: in 1826, 1843, 1860, 1893, 1932 and 2012. It spent 88 of 184 years since independence in default."
@@ -66,7 +66,9 @@ crisis_years = crises.index[crises["Greece"] == 1]
 
 **From 1829 to 1964 Greece was in default in 87 of 136 years, which is 64%.** The flat parts of the line are the only years in which it could borrow abroad: from 1879 to 1893, and from 1898 to 1931.
 
-The first three defaults are really one long one. The loans of 1824 and 1825 were sold at less than 60% of their face value, so that Greece owed £2.8 million and received less than £1.3 million of it, after commissions and interest paid in advance. They stayed unpaid for more than 50 years. Britain, France and Russia then made Otto of Bavaria king of Greece and guaranteed a new loan of 60 million francs for him, which was arranged in 1833. Greece stopped paying on that one in 1843, and the three powers had to pay the bondholders themselves. Reinhart and Rogoff date one more default in 1860, and their data has Greece in default without a break from 1826 to 1878.
+The first three defaults are really one long one. The loans of 1824 and 1825 were sold at less than 60% of their face value, so that Greece owed £2.8 million and received less than £1.3 million of it, after commissions and interest paid in advance. They stayed unpaid for more than 50 years.
+
+Britain, France and Russia then made Otto of Bavaria king of Greece and guaranteed a new loan of 60 million francs for him, which was arranged in 1833. Greece stopped paying on that one in 1843, and the three powers had to pay the bondholders themselves. Reinhart and Rogoff date one more default in 1860, and their data has Greece in default without a break from 1826 to 1878.
 
 A default of this kind costs little while a government cannot borrow anyway. It became expensive once Greece wanted railways and a navy and needed foreign money for them. In 1878 the holders of the old London loans settled for £1.2 million and gave up more than £10 million of unpaid interest, and Greece sold bonds abroad again the year after.
 
@@ -108,7 +110,9 @@ budget = data[["Balance", "Revenue", "Spending"]].loc["1880":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="gr-debt" src="/assets/data/article-charts.json" label="Government debt of Greece as a share of GDP, 1848 to 1939, and the budget balance, revenue and spending of the government as a share of GDP, 1880 to 1913" code=code_debt mcp="What were the government debt to GDP ratio of Greece from 1848 to 1939 and the government deficit, revenue and expenditure of Greece as a share of GDP from 1880 to 1913, according to the Global Macro Database?" %}
 
-**The budget was in deficit in each of the 13 years from 1880 to 1892, by 8.2% of GDP on average.** The government spent 22.3% of GDP a year in that period and collected 14.0%, and foreign loans covered the gap. By 1893 the debt was 157% of GDP, and the new loans were needed to pay the interest on the old ones.
+**The budget was in deficit in each of the 13 years from 1880 to 1892, by 8.2% of GDP on average.**
+
+The government spent 22.3% of GDP a year in that period and collected 14.0%, and foreign loans covered the gap. By 1893 the debt was 157% of GDP, and the new loans were needed to pay the interest on the old ones.
 
 In December 1893 the government of Charilaos Trikoupis declared that the country could not pay, and cut the interest on its foreign bonds to 30% of what was due. The debt ratio went up after the default, to 211% of GDP in 1894. My reading is that this is the drachma: the bonds were owed in gold francs, and a currency that falls makes them larger against an economy measured in drachmas. The data shows the jump and not its cause.
 
@@ -143,7 +147,9 @@ shown = count[(count >= 6) | (count.index == "Greece")]
 {% endcapture %}
 {% include ft-chart.html id="gr-countries" src="/assets/data/article-charts.json" label="The number of sovereign debt crises that started between 1800 and 2012 in the countries with six or more, and in Greece" code=code_countries mcp="How many sovereign debt crises started between 1800 and 2012 in Greece, Argentina, Ecuador, Mexico, Turkey, Germany and Austria according to the Global Macro Database?" %}
 
-**The database counts four Greek debt crises between 1800 and 2012, and 21 of the 63 countries it follows over the whole period had more.** Argentina, Ecuador and Mexico had ten each. Germany and Austria, which were among the creditors in 2012, had six and seven. The database dates the Greek ones in 1826, 1894, 1932 and 2012. It does not count 1843 and 1860 separately, because they fall inside the default that began in 1826.
+**The database counts four Greek debt crises between 1800 and 2012, and 21 of the 63 countries it follows over the whole period had more.**
+
+Argentina, Ecuador and Mexico had ten each. Germany and Austria, which were among the creditors in 2012, had six and seven. The database dates the Greek ones in 1826, 1894, 1932 and 2012. It does not count 1843 and 1860 separately, because they fall inside the default that began in 1826.
 
 So the number of defaults says little about a borrower. Greece had four or six, depending on the count, and two of them shut the country out of foreign lending for more than a generation. For a lender the length matters more than the count, because the loss on a bond in default grows with every year in which nothing is paid. The count also depends on what one calls a default. A missed coupon counts, and so does a forced exchange such as that of 2012, while a loan from other governments that arrives before a payment is missed does not.
 
@@ -184,7 +190,9 @@ highest_yield = yields["Greece"].idxmax()
 {% endcapture %}
 {% include ft-chart.html id="gr-then-now" src="/assets/data/article-charts.json" label="Government debt of Greece as a share of GDP and in billions of euros next to GDP, 2000 to 2018, and the yield on 10-year Greek government bonds, 2008 to 2018" code=code_then_now mcp="What were the government debt to GDP ratio, the government debt and the gross domestic product of Greece in each year from 2000 to 2018, and the long-term interest rate of Greece in each month from 2008 to 2018?" %}
 
-**The debt fell from 175% of GDP in 2011 to 164% in 2012 and was 180% in 2013.** Private holders gave up about €107 billion in the exchange, but the debt itself fell by €51 billion in 2012, because the government borrowed from the euro area and the IMF to pay for the exchange and to recapitalise the Greek banks, which held many of the bonds. Between 2011 and 2013 the debt fell 9.8% and GDP fell 12.5%, so the ratio ended higher than where it started.
+**The debt fell from 175% of GDP in 2011 to 164% in 2012 and was 180% in 2013.**
+
+Private holders gave up about €107 billion in the exchange, but the debt itself fell by €51 billion in 2012, because the government borrowed from the euro area and the IMF to pay for the exchange and to recapitalise the Greek banks, which held many of the bonds. Between 2011 and 2013 the debt fell 9.8% and GDP fell 12.5%, so the ratio ended higher than where it started.
 
 The yield shows what the exchange did change. Bonds of ten years yielded 29.2% in February 2012, the month before the exchange, and 4.2% in August 2018, when the last of three loan programmes ended. By then most of the debt was owed to other governments, at low rates and over decades, and the debt ratio of 189% in 2018 said little about what Greece paid each year.
 
