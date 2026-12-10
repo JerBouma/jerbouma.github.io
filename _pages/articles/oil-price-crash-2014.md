@@ -2,7 +2,7 @@
 title: "The 2014 Oil Price Crash: Why Brent Fell 72%"
 seo_title: "Oil Price Crash 2014 Explained: Why Brent Fell 72%"
 date: 2026-11-29 09:00:00 +0100
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-10
 permalink: /articles/oil-price-crash-2014
 excerpt: "Brent crude fell 72% between June 2014 and January 2016, while copper and aluminium fell far less. Too much oil, not too little demand, and no producer willing to cut."
 description: "The 2014 oil price crash explained: Brent fell 72% from June 2014 to January 2016 as US shale grew and OPEC refused to cut, with World Bank and BIS data."
@@ -51,7 +51,7 @@ oil = prices.loc["2010-01":"2017-12", ["Crude oil Brent", "Crude oil WTI"]]
 
 From 2011 to mid-2014, Brent stayed mostly between $100 and $125 a barrel. The fall began in July 2014 and sped up after 27 November, when OPEC [kept its production ceiling at 30 million barrels a day](https://www.opec.org/pr-detail/84-27-nov-2014.html){:target="_blank"}. Brent averaged $78.40 that month, $62.30 in December and $48.10 in January 2015.
 
-**Brent fell 72% between June 2014 and January 2016, from $111.90 to $30.80 a barrel.** A partial rebound in spring 2015 faded by the summer. As a yearly average, Brent went from $108.90 in 2013 to $52.40 in 2015 and $44.10 in 2016, so for oil producers the income from each barrel roughly halved, for three years in a row.
+**Brent fell 72% between June 2014 and January 2016, from $111.90 to $30.80 a barrel.** A partial rebound in spring 2015 faded by the summer. As a yearly average, Brent went from $108.90 in 2013 to $52.40 in 2015 and $44.10 in 2016, so for oil producers the income from each barrel roughly halved and stayed there for three years.
 
 ## Oil Fell Far More Than Metals
 
