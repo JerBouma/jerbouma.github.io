@@ -2,7 +2,7 @@
 title: "The Pound After the Brexit Vote: 7.8% in One Day"
 seo_title: "Pound After the Brexit Vote: Sterling's 2016 Fall Explained"
 date: 2028-06-13 15:00:00 +0200
-last_modified_at: 2028-06-13
+last_modified_at: 2026-12-10
 permalink: /articles/pound-after-brexit-vote
 excerpt: "On 24 June 2016, the day after the United Kingdom voted to leave the European Union, the pound fell 7.8% against the dollar. It was the largest fall on one day since the pound was floated in 1972, and 13 times its daily volatility."
 description: "The pound after the Brexit vote of 2016: a fall of 7.8% in one day and 18.9% in seven months, a FTSE 100 that rose in pounds, and inflation that went from 0.4% to 3.2%."
@@ -30,7 +30,7 @@ cover:
 
 On 23 June 2016, the day the United Kingdom [voted](https://www.gov.uk/government/topical-events/eu-referendum){:target="_blank"} on its membership of the European Union, a pound cost $1.4870, its highest of that year. A day later it cost $1.3704. The fall of 7.8% was larger than on any other day since the pound was floated in 1972.
 
-What does a fall like that do to an economy that sets no exchange rate and defends none? The answer in the data is that the pound took the whole shock at once and kept it. It was 18.9% lower after seven months, share prices in pounds rose because the companies behind them earn dollars and euros, and consumer prices followed a year later, with inflation going from 0.4% to 3.2%. The trade balance, which a cheaper currency is supposed to improve, hardly changed. With a floating currency the price of the country changes in one night, and where that change ends up is worth knowing for anyone who holds assets in another currency than their own. I follow the pound from 2015 to 2022 with the daily exchange rates of the Bank for International Settlements, the FTSE 100 and FTSE 250, consumer prices of the Office for National Statistics, the Bank of England's gilt yields and the trade figures of the Global Macro Database.
+What does a fall like that do to an economy that sets no exchange rate and defends none? The answer in the data is that the pound took the whole shock at once and kept it. It was 18.9% lower after seven months, share prices in pounds rose because the companies behind them earn dollars and euros, and consumer prices followed a year later, with inflation going from 0.4% to 3.2%. The trade balance, which a cheaper currency is supposed to improve, hardly changed. With a floating currency the price of the country changes in one night, and where that change ends up is worth knowing for anyone who holds assets in a currency other than their own. I follow the pound from 2015 to 2022 with the daily exchange rates of the Bank for International Settlements, the FTSE 100 and FTSE 250, consumer prices of the Office for National Statistics, the Bank of England's gilt yields and the trade figures of the Global Macro Database.
 
 ## The Pound Lost 7.8% in a Day and 18.9% in Seven Months
 
@@ -118,7 +118,9 @@ daily_volatility = volatility.loc["2008-01-02":"2017-12-29"]
 {% endcapture %}
 {% include ft-chart.html id="bx-move" src="/assets/data/article-charts.json" label="Daily change of the pound against the US dollar from 2008 to 2017, and the volatility of the 252 daily changes before each day" code=code_move mcp="How unusual was the one-day move of the dollar value of the pound sterling on 24 June 2016, taking the reciprocal of the BIS daily rate of pounds per US dollar since 1953, measured in units of the volatility of the 252 daily changes before it, and when was the last fall on one day that was at least as large?" %}
 
-**The pound's fall of 24 June 2016 was 13.1 times its daily volatility of the year before.** That volatility was 0.60% a day, which is not low for the pound. The date of the referendum had been known since February, and on 24 of the 252 days before it the pound had already moved more than 1%. The largest fall among them was 1.6%.
+**The pound's fall of 24 June 2016 was 13.1 times its daily volatility of the year before.** That volatility was 0.60% a day, which is not low for the pound.
+
+The date of the referendum had been known since February, and on 24 of the 252 days before it the pound had already moved more than 1%. The largest fall among them was 1.6%.
 
 Compared with the whole series, which starts in August 1953, only one day was worse. On 20 November 1967 the pound fell 12.8%, and that was a devaluation decided by the government under the fixed rates of the time. Since the pound was [floated](https://api.parliament.uk/historic-hansard/lords/1972/jun/23/sterling-floating-pound-decision){:target="_blank"} on 23 June 1972, 44 years to the day before the referendum, no fall on one day came close. The next largest is 5.2% on 2 November 1978, and the day after the pound left the European Exchange Rate Mechanism in 1992 comes to 4.5%.
 
