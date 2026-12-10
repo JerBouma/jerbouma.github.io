@@ -69,9 +69,9 @@ prices = prices / prices.loc[peak_quarter] * 100
 
 **Prices rose 91.3% between the first quarter of 1997 and the first quarter of 2007, and fell 21.3% to the second quarter of 2011.** After inflation the rise was 57.4% to a peak a year earlier, in the first quarter of 2006, and the fall was 28.0%. That took real prices back to their level of the year 2000.
 
-The fall itself was the new thing. In every quarter from 1976 to 2006 the national index was higher than a year before. Lenders, rating agencies and buyers had thirty years of data in which a home, on average across the country, had never lost value over twelve months.
+The fall itself was the new thing. In no quarter from 1976 to 2006 was the national index lower than a year before. Lenders, rating agencies and buyers had thirty years of data in which a home, on average across the country, had never lost value over twelve months.
 
-Getting back took long. In money, prices passed the old peak in the second quarter of 2016, nine years later. After inflation they were still 0.3% below it at the end of 2019.
+Getting back took long. In money, prices passed the old peak in the second quarter of 2016, nine years later. After inflation they were still 0.2% below it at the end of 2019.
 
 ## Prices Rose 43.0% Faster Than Rents
 
@@ -234,7 +234,7 @@ In that month Ben Bernanke, Greenspan's successor, [told Congress](https://www.f
 
 It was not contained, because the losses sat in securities that banks around the world held with borrowed money. Unemployment reached 10.0% in October 2009 and was back at 5.0% only in September 2015. The economy was smaller than a year earlier for four quarters in a row, by 4.0% in the second quarter of 2009. When the commission reported in January 2011, about four million families had lost their homes to foreclosure.
 
-## Then and Now: Prices Rose 40.3% and Did Not Fall After 2022
+## Then and Now: Prices Rose 40.3% and Barely Fell After 2022
 
 In 2022 the price-to-rent ratio was higher than in 2006, and the mortgage rate then rose far more than it had during the bubble. House prices from 2015 to 2024, with mortgage rates and household debt in the other tabs:
 
