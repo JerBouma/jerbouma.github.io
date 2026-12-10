@@ -1,8 +1,8 @@
 ---
 title: "The Great Famine of 1315 to 1317: What It Cost England"
 seo_title: "Great Famine of 1315: Causes and Economic Effects"
-date: 2027-01-19 15:00:00 +0100
-last_modified_at: 2027-01-19
+date: 2027-01-05 15:00:00 +0100
+last_modified_at: 2027-01-05
 permalink: /articles/great-famine-1315
 excerpt: "Consumer prices in England rose 41.6% in 1316, after the rain of 1315 ruined two harvests in a row. Pay did not move, and the real wage fell to the lowest level in eight centuries of data."
 description: "The Great Famine of 1315 to 1317 in England: its causes and what it cost. Prices rose 41.6% in 1316, real wages fell by a third and output dropped 15.2% in two years."

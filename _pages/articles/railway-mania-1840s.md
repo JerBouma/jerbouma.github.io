@@ -1,8 +1,8 @@
 ---
 title: "Railway Mania: Investment Hit 7.3% of GDP in 1847"
 seo_title: "Railway Mania of the 1840s Explained: Shares, Bust and Network"
-date: 2028-02-01 15:00:00 +0100
-last_modified_at: 2028-02-01
+date: 2027-07-13 15:00:00 +0200
+last_modified_at: 2027-07-13
 permalink: /articles/railway-mania-1840s
 excerpt: "British investment went from 3.2% of GDP in 1844 to 7.3% in 1847, a share it did not pass again until 1925. Share prices fell 15.7% in that year, and the railways that were paid for stayed."
 description: "The Railway Mania of the 1840s in data: British share prices rose 62% and fell 15.7% in 1847, investment went from 3.2% to 7.3% of GDP and Bank Rate hit 8%."

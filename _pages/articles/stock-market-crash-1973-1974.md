@@ -1,7 +1,7 @@
 ---
 title: "1973-1974 Stock Market Crash: Profits Rose, Shares Fell 48%"
-date: 2030-09-24 15:00:00 +0200
-last_modified_at: 2030-09-24
+date: 2028-11-07 15:00:00 +0100
+last_modified_at: 2028-11-07
 permalink: /articles/stock-market-crash-1973-1974
 excerpt: "Between 11 January 1973 and 3 October 1974 the S&P 500 fell 48.2%, while the earnings of its companies rose 39.2%. After inflation the loss was 53.5%, and it grew to 59.6% by July 1982."
 description: "The 1973-1974 stock market crash in data: the S&P 500 fell 48.2% while earnings rose 39.2%, the Nifty Fifty lost half, and after inflation the loss lasted until 1987."

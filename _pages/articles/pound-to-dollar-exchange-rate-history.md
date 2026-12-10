@@ -1,8 +1,8 @@
 ---
 title: "Pound to Dollar Exchange Rate History: $4.56 to $1.28"
 seo_title: "Pound to Dollar Exchange Rate History Since 1791"
-date: 2029-04-10 15:00:00 +0200
-last_modified_at: 2029-04-10
+date: 2028-02-15 15:00:00 +0100
+last_modified_at: 2028-02-15
 permalink: /articles/pound-to-dollar-exchange-rate-history
 excerpt: "A pound bought $4.56 in 1791 and $1.28 in 2024, which is 72% less. After consumer prices in both countries the fall is 9.7%, and nearly all of it came after 1931."
 description: "The pound to dollar exchange rate history from 1791 to 2024: from $4.56 to $1.28, a fall of 72%, through the gold standard, three devaluations and the float."

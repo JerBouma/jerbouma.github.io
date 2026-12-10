@@ -1,8 +1,8 @@
 ---
 title: "Brazil's Plano Real: From 47% a Month to 2% in 1994"
 seo_title: "Plano Real: How Brazil Ended Its Inflation in 1994"
-date: 2029-12-18 15:00:00 +0100
-last_modified_at: 2029-12-18
+date: 2028-06-20 15:00:00 +0200
+last_modified_at: 2028-06-20
 permalink: /articles/plano-real-brazil-1994
 excerpt: "Consumer prices in Brazil rose 47.4% in June 1994 and 1.9% in August. Five plans with price freezes had failed before. The Plano Real froze nothing: it let the country move its wages and prices into a new unit of account four months before that unit became the currency."
 description: "Brazil's Plano Real of 1994 in data: monthly inflation fell from 47.4% in June to 1.9% in August, after 14 years above 100% a year and five failed plans."

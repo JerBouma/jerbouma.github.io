@@ -1,7 +1,7 @@
 ---
 title: "The Panic of 1819: A Depression Made of Falling Prices"
-date: 2030-11-19 15:00:00 +0100
-last_modified_at: 2030-11-19
+date: 2028-12-05 15:00:00 +0100
+last_modified_at: 2028-12-05
 permalink: /articles/panic-of-1819
 excerpt: "American GDP in dollars was 34.2% lower in 1820 than in 1814 and exports lost 36.5% of their value in three years. Output per person fell 1.1% in the year of the panic."
 description: "The Panic of 1819 in data: US GDP in dollars fell 34.2% between 1814 and 1820 and exports 36.5% in three years, while output per person fell 1.1% in 1819."

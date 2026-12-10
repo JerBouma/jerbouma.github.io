@@ -1,8 +1,8 @@
 ---
 title: "The Euro's Introduction in 1999: Eleven Currencies, One Rate"
 seo_title: "Euro Introduction 1999: Economic Effects on Yields and Prices"
-date: 2027-01-05 15:00:00 +0100
-last_modified_at: 2027-01-05
+date: 2026-12-29 15:00:00 +0100
+last_modified_at: 2026-12-29
 permalink: /articles/euro-introduction-1999
 excerpt: "In April 1995 Italy paid 6.32 percentage points more than Germany to borrow for ten years. In December 1998, the last month of the lira, it paid 0.13. The euro then lost 30% against the dollar in 22 months."
 description: "The euro's introduction in 1999 and its economic effects: Italy's yield gap with Germany fell from 6.32 points to 0.13 and the euro lost 30% against the dollar."

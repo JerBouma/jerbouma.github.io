@@ -1,7 +1,7 @@
 ---
 title: "The Panic of 1873 and the Long Depression"
-date: 2030-05-21 15:00:00 +0200
-last_modified_at: 2030-05-21
+date: 2028-09-05 15:00:00 +0200
+last_modified_at: 2028-09-05
 permalink: /articles/panic-of-1873
 excerpt: "The contraction that began with the panic of September 1873 is dated at 65 months, the longest in the American record. Share prices fell 45% and consumer prices by a third, and output per person was 12.4% higher in 1879 than in 1873."
 description: "The Panic of 1873 and the Long Depression in data: US share prices fell 45% in four years and consumer prices by a third, while output per person grew 12.4%."

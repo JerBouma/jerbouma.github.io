@@ -1,8 +1,8 @@
 ---
 title: "Baring Crisis 1890: The Rescue That Kept London Calm"
 seo_title: "Baring Crisis 1890: How the Bank of England Rescued Barings"
-date: 2028-09-26 15:00:00 +0200
-last_modified_at: 2028-09-26
+date: 2027-11-09 15:00:00 +0100
+last_modified_at: 2027-11-09
 permalink: /articles/baring-crisis-1890
 excerpt: "In November 1890 Baring Brothers could not pay £21 million of liabilities after lending too much to Argentina. A guarantee fund of £17 million carried the bank, and British share prices fell 2.9% the year after."
 description: "The Baring crisis of 1890: Barings owed £21 million after Argentina's boom ended, the Bank of England raised a £17 million guarantee, and UK share prices fell 2.9%."

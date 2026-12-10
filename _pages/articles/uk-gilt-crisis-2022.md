@@ -1,8 +1,8 @@
 ---
 title: "UK Gilt Crisis 2022: The Largest Yield Moves Since 1985"
 seo_title: "UK Gilt Crisis 2022 Explained: Mini-Budget and Pension Funds"
-date: 2028-05-23 15:00:00 +0200
-last_modified_at: 2028-05-23
+date: 2027-09-07 15:00:00 +0200
+last_modified_at: 2027-09-07
 permalink: /articles/uk-gilt-crisis-2022
 excerpt: "On 28 September 2022 the 20-year gilt yield fell 0.85 percentage points in a day, the largest daily move since 1985, after rising 1.17 points in four trading days. Tax cuts of £45 billion set it off, and pension funds that had borrowed to buy gilts made it that large."
 description: "The UK gilt crisis of 2022 explained: the 20-year yield rose 1.17 points in four days after the mini-budget and fell 0.85 points when the Bank of England stepped in."

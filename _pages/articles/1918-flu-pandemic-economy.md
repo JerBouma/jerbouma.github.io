@@ -1,8 +1,8 @@
 ---
 title: "The 1918 Flu and the Economy: 675,000 Dead, Output Up 9%"
 seo_title: "Economic Impact of the 1918 Flu Pandemic on Markets and Output"
-date: 2030-03-12 15:00:00 +0100
-last_modified_at: 2030-03-12
+date: 2028-08-01 15:00:00 +0200
+last_modified_at: 2028-08-01
 permalink: /articles/1918-flu-pandemic-economy
 excerpt: "The 1918 flu killed about 675,000 Americans, and in its deadliest months share prices rose 6.9% while the economy grew 9.0% over the year. In India, where far more died, output fell 10.5%."
 description: "The economic impact of the 1918 flu pandemic in data: US share prices rose 6.9% in the deadliest months and real GDP grew 9.0% in 1918, while India's output fell 10.5%."

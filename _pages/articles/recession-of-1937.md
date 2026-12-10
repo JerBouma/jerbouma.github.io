@@ -1,7 +1,7 @@
 ---
 title: "What Caused the Recession of 1937?"
-date: 2030-09-10 15:00:00 +0200
-last_modified_at: 2030-09-10
+date: 2028-10-31 15:00:00 +0100
+last_modified_at: 2028-10-31
 permalink: /articles/recession-of-1937
 excerpt: "Between May 1937 and May 1938 the industrial production of the United States fell 32.5%, more than in any twelve months of 1929 to 1933. Money growth had stopped and the federal deficit had gone to 0.1% of GDP from 5.1%, with unemployment at 14.3%."
 description: "The recession of 1937 and its cause: US industrial production fell 32.5% in a year and shares 54.5% after money growth stopped and the budget deficit was closed."
