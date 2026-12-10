@@ -2,7 +2,7 @@
 title: "The Swiss Franc's 2015 Unpegging: 16.8% in One Day"
 seo_title: "Swiss Franc 2015 Unpeg: Why the SNB Dropped the Euro Floor"
 date: 2028-01-11 15:00:00 +0100
-last_modified_at: 2028-01-09
+last_modified_at: 2026-12-10
 permalink: /articles/swiss-franc-unpeg-2015
 excerpt: "On 15 January 2015 the Swiss National Bank dropped its minimum rate of 1.20 francs per euro, and the franc gained 16.8% against the euro that day. The move was 158 times the franc's daily volatility of the year before."
 description: "The Swiss franc unpeg of 2015 explained: the SNB ended its floor of 1.20 per euro, the franc rose 16.8% in a day, and the policy rate went to -0.75% for seven years."
@@ -67,7 +67,9 @@ In October 2007 a euro had cost 1.68 francs. During the euro area's debt crisis 
 
 For the next 1,227 days the rate stayed between 1.2007 and 1.2599. A floor that keeps a currency weak is the mirror image of the peg that failed in [Mexico's peso crisis of 1994](/articles/tequila-crisis-1994). Mexico defended a strong peso with dollars it could run out of. Switzerland defended a weak franc with francs, which it creates itself.
 
-**On 15 January 2015 the franc went from 83.26 to 97.28 euro cents, a gain of 16.8% in one day.** It did not stop there. On 23 January a euro cost 0.9816 francs, less than one franc, and the franc was 22.3% above its level under the floor. At the end of 2015 the price was 1.0835 and the gain 10.8%. The rate did not return to 1.20 in any year up to 2022. The closest it came was 1.1986 on 25 April 2018.
+**On 15 January 2015 the franc went from 83.26 to 97.28 euro cents, a gain of 16.8% in one day.** It did not stop there. On 23 January a euro cost 0.9816 francs, less than one franc, and the franc was 22.3% above its level under the floor.
+
+At the end of 2015 the price was 1.0835 and the gain 10.8%. The rate did not return to 1.20 in any year up to 2022. The closest it came was 1.1986 on 25 April 2018.
 
 ## A Move of 158 Times the Franc's Daily Volatility
 
