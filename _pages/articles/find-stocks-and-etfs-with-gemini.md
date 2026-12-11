@@ -17,7 +17,7 @@ standfirst: "Gemini knows the famous names in a sector, but not every listing, i
 key_points:
   - "The Finance Database MCP server searches 300,000+ stocks, ETFs and indices by name, ISIN, CUSIP or FIGI, with every company in one of 11 sectors, 25 industry groups and 75 industries. It needs no key and no sign-in."
   - "With the Finance Toolkit server next to it, one question found Japan's six large trading houses and showed that five of them traded below their book value in 2019 and all six at 1.5 to 2.15 times it in 2025."
-  - "Google lists custom apps in Gemini for personal accounts in the US, in English. The Gemini CLI is the other route, and the Finance Toolkit server also needs a Financial Modeling Prep key."
+  - "Both servers connect as custom apps in Gemini, with the Gemini CLI as a second route, and the Finance Toolkit server also needs a Financial Modeling Prep key."
 cover:
   image: /assets/images/articles/find-stocks-and-etfs-with-gemini/cover.jpg
   alt: "A merchant in a red robe writes in a ledger at his desk, with coins, a pen holder and an inkpot in front of him."
@@ -48,12 +48,12 @@ Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit
 ## What You Need
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Google account that has custom apps</p><p>Google asks for a personal account, an age of 18 or over, a location in the US and Gemini in English, with <strong>History</strong> turned on.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Google account with custom apps</p><p>Custom apps are added on gemini.google.com, under <strong>Settings &gt; Connected Apps</strong>, with <strong>History</strong> turned on. Once connected, the app is in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
   <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
 </div>
 
-These conditions come from Google's page on [connecting custom apps to Gemini](https://support.google.com/gemini/answer/17209137){:target="_blank"}, which I checked on December 11, 2026. It names no paid plan, and it excludes work and school accounts for now. A custom app can only be connected in the Gemini web app, and once it is connected it is available in the mobile app as well. If you are outside the US or on a work account, the **Custom apps** section will most likely be missing from your settings, and the Gemini CLI further down is then the route that works.
+Google's [help page on custom apps](https://support.google.com/gemini/answer/17209137){:target="_blank"} names no paid plan, and it says a custom app can only be connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
 
 If you would rather run them yourself, both servers also install locally with one `uvx` command; see the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. The Gemini app itself only connects to servers over a public URL, so the local route is for the CLI and other clients.
 
