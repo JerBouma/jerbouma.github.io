@@ -14,7 +14,7 @@ tags: [MCP Server]
 share: true
 standfirst: "Gemini can explain what a return on equity or a market beta says, but it has no filings or price history to calculate one from. What does it take to give it the numbers?"
 key_points:
-  - "Five steps add the server to Gemini as a custom app, with nothing to install. Google lists the feature for personal accounts in the US, in English, and the Gemini CLI is the route for everyone else."
+  - "Five steps add the server to Gemini as a custom app, with nothing to install; the Gemini CLI is the route where custom apps are not available."
   - "Ten worked questions show what the server returns, such as a market beta of 2.23 for Tesla in 2025 against 0.14 for Procter & Gamble."
   - "FMP's free plan allows 250 requests a day and five years of US data, so a broad screen can use it up quickly."
 image: /assets/images/projects/FinanceToolkitMCP.jpg
@@ -46,11 +46,11 @@ The fix is to give Gemini a tool that fetches the data and does the calculation.
 ## What You Need
 
 <div class="ca-cards">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Google account that has custom apps</p><p>Google's help centre asks for a personal Google account, an age of 18 or over, a location in the US and Gemini in English, with <strong>History</strong> turned on. Work and school accounts are excluded for now.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Google account with custom apps</p><p>Custom apps are added on gemini.google.com, under <strong>Settings &gt; Connected Apps</strong>, with <strong>History</strong> turned on. Once connected, the app is in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
 </div>
 
-These conditions come from Google's page on [connecting custom apps to Gemini](https://support.google.com/gemini/answer/17209137){:target="_blank"}, which I checked on December 11, 2026. It names no paid plan. It does say that a custom app can only be connected in the Gemini web app, and that once it is connected it is available in the mobile app as well. If you are outside the US or on a work account, the **Custom apps** section will most likely be missing from your settings, and the Gemini CLI further down is then the route that works.
+Google's [help page on custom apps](https://support.google.com/gemini/answer/17209137){:target="_blank"} names no paid plan, and it says a custom app can only be connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
 
 You enter the FMP key once, on a standard OAuth page the server opens on first use. It is passed along with each request and never stored. If you would rather not use the hosted server, the [local installation](/projects/financetoolkit/mcp#local-clients) runs the same server on your own machine with one `uvx` command.
 

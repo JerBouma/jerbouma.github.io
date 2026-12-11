@@ -14,7 +14,7 @@ tags: [MCP Server]
 share: true
 standfirst: "ChatGPT can reason about a cost of capital, but it has no filings or price history to calculate one from. What does it take to give it the numbers?"
 key_points:
-  - "Five steps add the server to ChatGPT as a plugin, with nothing to install. OpenAI lists the feature for Business, Enterprise and Edu workspaces, on the web."
+  - "Five steps add the server to ChatGPT as a plugin, with nothing to install, and a free ChatGPT account is enough."
   - "Ten worked questions show what the server returns, such as a price-to-earnings ratio of 43.7 for Walmart in 2025 against 13.0 for Target."
   - "FMP's free plan allows 250 requests a day and five years of US data, so a broad screen can use it up quickly."
 image: /assets/images/projects/FinanceToolkitMCP.jpg
@@ -46,11 +46,11 @@ The fix is to give ChatGPT a tool that fetches the data and does the calculation
 ## What You Need
 
 <div class="ca-cards">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">ChatGPT on a plan with custom MCP servers</p><p>OpenAI's help centre lists them for ChatGPT Business, Enterprise and Edu, on the web. In the mobile app you can't add one.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough: I connected the server on a free account in the Netherlands. You add it on chatgpt.com, and it then shows up in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
 </div>
 
-OpenAI's page on [connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta){:target="_blank"}, which I checked on December 11, 2026, names Business, Enterprise and Edu and says nothing about the Free, Go, Plus and Pro plans. If **Add custom MCP server** is missing from your Plugins page, the plan is the likely reason. The Codex route further down is the alternative from OpenAI itself. The same page says that you don't need to turn on Developer Mode first and that there are no regional restrictions.
+You don't need to turn on Developer Mode first. OpenAI's [help page on custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta){:target="_blank"} lists only the Business, Enterprise and Edu plans, but the free plan works too. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
 You enter the FMP key once, on a standard OAuth page the server opens on first use. It is passed along with each request and never stored. If you would rather not use the hosted server, the [local installation](/projects/financetoolkit/mcp#local-clients) runs the same server on your own machine with one `uvx` command.
 
@@ -72,7 +72,7 @@ ChatGPT adds a custom MCP server as a plugin. In the web app:
 
 There is nothing to install and nothing to keep up to date: the hosted server always runs the latest Finance Toolkit release.
 
-In a Business workspace only admins and owners can create and publish a plugin for a custom MCP server. In Enterprise and Edu the admin gives that right to a role. If the **+** button offers no custom server, ask your workspace admin first. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-chatgpt) page keeps these steps current when ChatGPT's menus change.
+In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button offers none there, ask your admin. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-chatgpt) page keeps these steps current when ChatGPT's menus change.
 
 ## Connecting Codex
 

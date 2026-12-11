@@ -17,7 +17,7 @@ standfirst: "A list from memory misses most of what trades. Six questions show w
 key_points:
   - "The Finance Database MCP server searches 300,000+ stocks, ETFs and indices by name or ISIN, with every company in one of 11 sectors, 25 industry groups and 75 industries. It needs no key and no sign-in."
   - "With the Finance Toolkit server next to it, one question found 73 bitcoin funds on the US exchanges and showed that the 2x fund lost 71% over a period in which bitcoin itself ended 1% higher."
-  - "OpenAI lists custom MCP servers for ChatGPT Business, Enterprise and Edu, on the web. On other plans the Codex route is the alternative, and the Finance Toolkit server also needs a Financial Modeling Prep key."
+  - "Both servers connect on a free ChatGPT account, with Codex as a second route, and the Finance Toolkit server also needs a Financial Modeling Prep key."
 cover:
   image: /assets/images/articles/find-stocks-and-etfs-with-chatgpt/cover.jpg
   alt: "A man in a blue robe leans over a chart on a table, dividers in his hand, and looks up towards the window."
@@ -48,12 +48,12 @@ It pairs well with the [Finance Toolkit MCP server](/projects/financetoolkit/mcp
 ## What You Need
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">ChatGPT on a plan with custom MCP servers</p><p>OpenAI's help centre lists them for ChatGPT Business, Enterprise and Edu, on the web. In the mobile app you can't add one.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough: I connected the server on a free account in the Netherlands. You add it on chatgpt.com, and it then shows up in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
   <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
 </div>
 
-OpenAI's page on [connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta){:target="_blank"}, which I checked on December 11, 2026, names Business, Enterprise and Edu and says nothing about the Free, Go, Plus and Pro plans. If **Add custom MCP server** is missing from your Plugins page, the plan is the likely reason, and the Codex route further down is the alternative from OpenAI itself. The same page says that you don't need to turn on Developer Mode first, that there are no regional restrictions and that custom MCP servers can be used next to other plugins in the same conversation, subject to the policies of your workspace.
+You don't need to turn on Developer Mode first. OpenAI's [help page on custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta){:target="_blank"} lists only the Business, Enterprise and Edu plans, but the free plan works too. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
 If you would rather run them yourself, both servers also install locally with one `uvx` command; see the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
 
@@ -81,7 +81,7 @@ ChatGPT adds a custom MCP server as a plugin. You add two of them in the web app
 
 The Finance Database server follows the database itself, which is updated every week, so the lists stay current without anything to update on your side.
 
-In a Business workspace only admins and owners can create and publish a plugin for a custom MCP server. In Enterprise and Edu the admin can give selected members the right to create one, and publishing stays with admins and owners. If the **+** button offers no custom server, ask your workspace admin first. The [Finance Database](/projects/financedatabase/mcp#remote-chatgpt) and [Finance Toolkit](/projects/financetoolkit/mcp#remote-chatgpt) server pages keep these steps current when ChatGPT's menus change.
+In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button offers none there, ask your admin. The [Finance Database](/projects/financedatabase/mcp#remote-chatgpt) and [Finance Toolkit](/projects/financetoolkit/mcp#remote-chatgpt) server pages keep these steps current when ChatGPT's menus change.
 
 ## Connecting Codex
 
