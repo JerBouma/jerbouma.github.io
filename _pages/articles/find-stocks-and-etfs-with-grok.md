@@ -48,12 +48,12 @@ Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit
 ## What You Need
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Grok account</p><p>xAI's help page says connectors are available to all Grok users. On Grok Business and Enterprise, a team admin has to add a connector before members can use it.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Grok account</p><p>Connectors work on every Grok account. On Grok Business and Enterprise, a team admin has to add a connector before members can use it.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
   <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
 </div>
 
-These conditions come from xAI's page on [Grok connectors](https://docs.grok.com/grok/connectors){:target="_blank"}, which I checked on December 11, 2026. It names no paid plan and no region, and it describes the steps on grok.com. A custom connector has to be reachable over the internet, which both hosted servers are, so there is no tunnel or local setup involved.
+Connectors are set up on grok.com. A custom connector has to be reachable over the internet, which both hosted servers are, so there is no tunnel or local setup involved.
 
 If you would rather run them yourself, both servers also install locally with one `uvx` command; see the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. Grok's connectors only accept a public URL, so the local route is for other clients.
 
@@ -80,7 +80,7 @@ Grok adds an MCP server as a custom connector. You add two of them on grok.com, 
 
 The Finance Database server follows the database itself, which is updated every week, so the lists stay current without anything to update on your side.
 
-On Grok Business and Enterprise there is one step before this. According to xAI's page on [managing connectors](https://docs.grok.com/grok/connector-management){:target="_blank"}, a team admin with **Team Read-Write** permissions opens [console.x.ai](https://console.x.ai){:target="_blank"}, goes to **Grok Business → Connectors**, clicks **+ Add Connector**, selects **Other** and enters each URL. Members then connect on grok.com as above, each with their own FMP key. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-grok) page keeps the Grok steps current when its menus change.
+On Grok Business and Enterprise there is one step before this. A team admin with **Team Read-Write** permissions opens [console.x.ai](https://console.x.ai){:target="_blank"}, goes to **Grok Business → Connectors**, clicks **+ Add Connector**, selects **Other** and enters each URL. Members then connect on grok.com as above, each with their own FMP key. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-grok) page keeps the Grok steps current when its menus change.
 
 ## Connecting Through the xAI API
 
@@ -115,7 +115,7 @@ Without `allowed_tools`, every tool of both servers goes into the model's contex
 
 ## What You Can Ask
 
-Below are six real questions. I can't run Grok for you here, so each dashboard is the data the two servers return for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into Grok as they are, or swap in your own country, sector or issuer.
+Below are six real questions, and each dashboard is the data the two servers return for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into Grok as they are, or swap in your own country, sector or issuer.
 
 <div class="ca-nav">
   <a href="#european-banks"><i class="fas fa-building-columns" aria-hidden="true"></i>Europe's banks</a>

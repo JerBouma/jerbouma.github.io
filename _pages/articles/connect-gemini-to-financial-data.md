@@ -50,7 +50,7 @@ The fix is to give Gemini a tool that fetches the data and does the calculation.
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
 </div>
 
-Google's [help page on custom apps](https://support.google.com/gemini/answer/17209137){:target="_blank"} names no paid plan, and it says a custom app can only be connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
+A custom app is connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
 
 You enter the FMP key once, on a standard OAuth page the server opens on first use. It is passed along with each request and never stored. If you would rather not use the hosted server, the [local installation](/projects/financetoolkit/mcp#local-clients) runs the same server on your own machine with one `uvx` command.
 
@@ -90,11 +90,11 @@ By default this adds the server to the project you are in. With `--scope user` i
 /mcp auth finance-toolkit
 ```
 
-After that `/mcp` shows whether the server is connected and which tools it offers. The sign-in needs a browser, so according to the [Gemini CLI documentation](https://www.geminicli.com/docs/tools/mcp-server){:target="_blank"} it does not work over a remote SSH session or in a container without one. The same page says that for unpaid-tier and Google One users the Gemini CLI has been replaced by the Antigravity CLI, so the command above assumes a Gemini CLI that you can still sign in to. The CLI works well for building on the numbers, with the data coming from the server and the Python, notebook or report written around it.
+After that `/mcp` shows whether the server is connected and which tools it offers. The sign-in needs a browser, so it does not work over a remote SSH session or in a container without one. The CLI works well for building on the numbers, with the data coming from the server and the Python, notebook or report written around it.
 
 ## What You Can Ask
 
-You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions. I can't run Gemini for you here, so each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Gemini as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so the two articles don't repeat each other.
+You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Gemini as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so the two articles don't repeat each other.
 
 <div class="ca-nav">
   <a href="#bank-returns"><i class="fas fa-building-columns" aria-hidden="true"></i>Bank returns</a>

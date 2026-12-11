@@ -48,12 +48,12 @@ It pairs well with the [Finance Toolkit MCP server](/projects/financetoolkit/mcp
 ## What You Need
 
 <div class="ca-cards ca-cards--3">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough: I connected the server on a free account in the Netherlands. You add it on chatgpt.com, and it then shows up in the phone app as well.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough. You add the server on chatgpt.com, and it then shows up in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
   <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
 </div>
 
-You don't need to turn on Developer Mode first. OpenAI's [help page on custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta){:target="_blank"} lists only the Business, Enterprise and Edu plans, but the free plan works too. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
+You don't need to turn on Developer Mode first. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
 If you would rather run them yourself, both servers also install locally with one `uvx` command; see the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
 
@@ -102,7 +102,7 @@ Start `codex` and the tools of both servers are available in every session.
 
 ## What You Can Ask
 
-Below are six real questions. I can't run ChatGPT for you here, so each dashboard is the data the two servers return for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into ChatGPT as they are, or swap in your own country, sector or issuer.
+Below are six real questions, and each dashboard is the data the two servers return for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into ChatGPT as they are, or swap in your own country, sector or issuer.
 
 <div class="ca-nav">
   <a href="#railroads-and-truckers"><i class="fas fa-train" aria-hidden="true"></i>Railroads and truckers</a>

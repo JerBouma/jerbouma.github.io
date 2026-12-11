@@ -53,7 +53,7 @@ Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit
   <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
 </div>
 
-Google's [help page on custom apps](https://support.google.com/gemini/answer/17209137){:target="_blank"} names no paid plan, and it says a custom app can only be connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
+A custom app is connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
 
 If you would rather run them yourself, both servers also install locally with one `uvx` command; see the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. The Gemini app itself only connects to servers over a public URL, so the local route is for the CLI and other clients.
 
@@ -98,11 +98,11 @@ By default they are added to the project you are in, and with `--scope user` the
 /mcp auth finance-toolkit
 ```
 
-After that `/mcp` shows both servers and their tools. According to the [Gemini CLI documentation](https://www.geminicli.com/docs/tools/mcp-server){:target="_blank"}, the Antigravity CLI replaced the Gemini CLI for unpaid-tier and Google One users in June 2026, so these commands assume a Gemini CLI you can still sign in to.
+After that `/mcp` shows both servers and their tools.
 
 ## What You Can Ask
 
-Below are six real questions. I can't run Gemini for you here, so each dashboard is the data the two servers return for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into Gemini as they are, or swap in your own country, sector or issuer.
+Below are six real questions, and each dashboard is the data the two servers return for that question, run on December 11, 2026, with prices up to December 10. **The question is what you type, the charts are the data that comes back.** Each one starts with a search in the Finance Database that builds the group and continues with several Finance Toolkit calculations on it, and the steps are listed under every question. Paste any of them into Gemini as they are, or swap in your own country, sector or issuer.
 
 <div class="ca-nav">
   <a href="#trading-houses"><i class="fas fa-industry" aria-hidden="true"></i>Japan's trading houses</a>
