@@ -46,11 +46,11 @@ The fix is to give Grok a tool that fetches the data and does the calculation. T
 ## What You Need
 
 <div class="ca-cards">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Grok account</p><p>xAI's help page says connectors are available to all Grok users. On Grok Business and Enterprise, a team admin has to add the connector before members can use it.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Grok account</p><p>Connectors work on every Grok account. On Grok Business and Enterprise, a team admin has to add the connector before members can use it.</p></div>
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
 </div>
 
-These conditions come from xAI's page on [Grok connectors](https://docs.grok.com/grok/connectors){:target="_blank"}, which I checked on December 11, 2026. It names no paid plan and no region, and it describes the steps on grok.com. The server has to be reachable over the internet, which the hosted Finance Toolkit server is, so there is no tunnel or local setup involved.
+Connectors are set up on grok.com. The server has to be reachable over the internet, which the hosted Finance Toolkit server is, so there is no tunnel or local setup involved.
 
 You enter the FMP key once, on a standard OAuth page the server opens on first use. It is passed along with each request and never stored. If you would rather not use the hosted server, the [local installation](/projects/financetoolkit/mcp#local-clients) runs the same server on your own machine with one `uvx` command, but Grok's connectors only accept a public URL, so that route is for other clients.
 
@@ -71,7 +71,7 @@ Grok adds an MCP server as a custom connector. On grok.com:
 
 There is nothing to install and nothing to keep up to date: the hosted server always runs the latest Finance Toolkit release.
 
-On Grok Business and Enterprise there is one step before this. According to xAI's page on [managing connectors](https://docs.grok.com/grok/connector-management){:target="_blank"}, a team admin with **Team Read-Write** permissions opens [console.x.ai](https://console.x.ai){:target="_blank"}, goes to **Grok Business → Connectors**, clicks **+ Add Connector**, selects **Other** and enters the same URL. Each member then connects their own account on grok.com as above, with their own FMP key. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-grok) page keeps the steps current when Grok's menus change.
+On Grok Business and Enterprise there is one step before this. A team admin with **Team Read-Write** permissions opens [console.x.ai](https://console.x.ai){:target="_blank"}, goes to **Grok Business → Connectors**, clicks **+ Add Connector**, selects **Other** and enters the same URL. Each member then connects their own account on grok.com as above, with their own FMP key. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-grok) page keeps the steps current when Grok's menus change.
 
 ## Connecting Through the xAI API
 
@@ -97,7 +97,7 @@ The key then travels with each request through xAI to the server, so treat the s
 
 ## What You Can Ask
 
-You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions. I can't run Grok for you here, so each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Grok as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so the two articles don't repeat each other.
+You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Grok as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so the two articles don't repeat each other.
 
 <div class="ca-nav">
   <a href="#telecom-debt"><i class="fas fa-tower-cell" aria-hidden="true"></i>Telecom debt</a>

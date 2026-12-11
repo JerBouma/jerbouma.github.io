@@ -46,11 +46,11 @@ The fix is to give ChatGPT a tool that fetches the data and does the calculation
 ## What You Need
 
 <div class="ca-cards">
-  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough: I connected the server on a free account in the Netherlands. You add it on chatgpt.com, and it then shows up in the phone app as well.</p></div>
+  <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough. You add the server on chatgpt.com, and it then shows up in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-key" aria-hidden="true"></i><p class="ca-card-title">A Financial Modeling Prep key</p><p>Company data comes from <a href="/fmp" target="_blank">Financial Modeling Prep</a>. The free plan (250 requests a day, five years of US data) covers most of this article. Macro data needs no key.</p></div>
 </div>
 
-You don't need to turn on Developer Mode first. OpenAI's [help page on custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta){:target="_blank"} lists only the Business, Enterprise and Edu plans, but the free plan works too. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
+You don't need to turn on Developer Mode first. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
 You enter the FMP key once, on a standard OAuth page the server opens on first use. It is passed along with each request and never stored. If you would rather not use the hosted server, the [local installation](/projects/financetoolkit/mcp#local-clients) runs the same server on your own machine with one `uvx` command.
 
@@ -92,7 +92,7 @@ Start `codex` and the tools are available in every session. This route works wel
 
 ## What You Can Ask
 
-You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions. I can't run ChatGPT for you here, so each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into ChatGPT as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so together the two articles cover twenty.
+You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into ChatGPT as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so together the two articles cover twenty.
 
 <div class="ca-nav">
   <a href="#walmart-costco-target"><i class="fas fa-cart-shopping" aria-hidden="true"></i>Walmart, Costco or Target</a>
