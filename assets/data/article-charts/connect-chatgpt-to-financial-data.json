@@ -1,0 +1,1366 @@
+{
+ "charts": {
+  "gptft-valuation": {
+   "type": "tabs",
+   "title": "Valuation multiples of Walmart, Costco and Target",
+   "subtitle": "Price to earnings and enterprise value to EBITDA at each fiscal year end, 2020 to 2025",
+   "source": "Company filings and daily prices via FinancialModelingPrep, data to 10 December 2026",
+   "note": [
+    "Fiscal years are shown as the calendar year they mostly fall in, so fiscal 2026 of a retailer that closes its books in January counts as 2025."
+   ],
+   "tabs": [
+    {
+     "label": "Price to earnings",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "multiple",
+     "series": [
+      {
+       "name": "Walmart",
+       "data": [
+        29.61,
+        28.68,
+        33.68,
+        28.8,
+        40.81,
+        43.66
+       ]
+      },
+      {
+       "name": "Costco",
+       "data": [
+        38.64,
+        39.97,
+        40.47,
+        38.44,
+        53.87,
+        51.81
+       ]
+      },
+      {
+       "name": "Target",
+       "data": [
+        20.96,
+        15.44,
+        28.17,
+        16.27,
+        15.57,
+        12.97
+       ]
+      }
+     ]
+    },
+    {
+     "label": "EV to EBITDA",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "multiple",
+     "series": [
+      {
+       "name": "Walmart",
+       "data": [
+        13.41,
+        12.11,
+        14.37,
+        12.99,
+        20.11,
+        23.14
+       ]
+      },
+      {
+       "name": "Costco",
+       "data": [
+        21.59,
+        23.54,
+        24.39,
+        23.27,
+        34.34,
+        32.36
+       ]
+      },
+      {
+       "name": "Target",
+       "data": [
+        10.88,
+        10.17,
+        14.53,
+        9.78,
+        9.22,
+        7.62
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "gptft-cash-cycle": {
+   "type": "compare",
+   "title": "Cash conversion cycle of Home Depot and Lowe's",
+   "subtitle": "Days, fiscal years 2020 to 2025",
+   "source": "Company filings via FinancialModelingPrep, data to 10 December 2026",
+   "note": [
+    "The cash conversion cycle is the days of inventory plus the days of receivables, minus the days of payables.",
+    "Fiscal years are shown as the calendar year they mostly fall in, so fiscal 2026 of a retailer that closes its books in January counts as 2025."
+   ],
+   "x": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "number",
+   "names": {
+    "HD": "Home Depot",
+    "LOW": "Lowe's"
+   },
+   "metrics": [
+    {
+     "name": "Cash conversion cycle",
+     "series": [
+      {
+       "name": "HD",
+       "data": [
+        30.5,
+        31.4,
+        45.1,
+        50.4,
+        46.7,
+        53.9
+       ]
+      },
+      {
+       "name": "LOW",
+       "data": [
+        32.9,
+        32.9,
+        40.2,
+        51.4,
+        53.3,
+        52.1
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Days of inventory",
+     "series": [
+      {
+       "name": "HD",
+       "data": [
+        65.2,
+        70.4,
+        81.9,
+        82.3,
+        76.3,
+        81.9
+       ]
+      },
+      {
+       "name": "LOW",
+       "data": [
+        89.3,
+        96.1,
+        101.8,
+        112.4,
+        112.2,
+        110.4
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Days of payables",
+     "series": [
+      {
+       "name": "HD",
+       "data": [
+        40.6,
+        45.6,
+        43.4,
+        38.5,
+        37.8,
+        38.9
+       ]
+      },
+      {
+       "name": "LOW",
+       "data": [
+        56.4,
+        63.2,
+        61.6,
+        61.0,
+        58.9,
+        60.6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "gptft-airlines": {
+   "type": "tabs",
+   "title": "Debt burden of Delta, United and American Airlines",
+   "subtitle": "EBITDA divided by interest expense, and total debt as a share of total assets, 2018 to 2025",
+   "source": "Company filings via FinancialModelingPrep, data to 10 December 2026",
+   "tabs": [
+    {
+     "label": "EBITDA interest coverage",
+     "type": "bar",
+     "title": "",
+     "x": [
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "multiple",
+     "series": [
+      {
+       "name": "Delta",
+       "data": [
+        24.41,
+        30.56,
+        -10.93,
+        3.04,
+        5.61,
+        9.43,
+        11.39,
+        12.17
+       ]
+      },
+      {
+       "name": "United",
+       "data": [
+        8.92,
+        10.2,
+        -3.9,
+        0.93,
+        2.86,
+        3.88,
+        5.72,
+        6.27
+       ]
+      },
+      {
+       "name": "American",
+       "data": [
+        4.56,
+        4.92,
+        -6.56,
+        0.71,
+        1.99,
+        2.47,
+        2.51,
+        2.15
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Debt to assets",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Delta",
+       "data": [
+        0.2742,
+        0.2674,
+        0.4937,
+        0.4785,
+        0.4235,
+        0.3704,
+        0.3021,
+        0.2597
+       ]
+      },
+      {
+       "name": "United",
+       "data": [
+        0.4036,
+        0.3887,
+        0.55,
+        0.5774,
+        0.5409,
+        0.5167,
+        0.454,
+        0.406
+       ]
+      },
+      {
+       "name": "American",
+       "data": [
+        0.5617,
+        0.5574,
+        0.6615,
+        0.6947,
+        0.6751,
+        0.6449,
+        0.6077,
+        0.5823
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "gptft-wacc": {
+   "type": "tabs",
+   "title": "Cost of capital of ExxonMobil and Chevron",
+   "subtitle": "Weighted average cost of capital and its two components, 2020 to 2025",
+   "source": "Company filings and daily prices via FinancialModelingPrep, data to 10 December 2026",
+   "note": [
+    "The cost of equity is the risk-free rate plus beta times the market risk premium. The cost of debt is the interest expense divided by total debt, before tax. The weights are the market value of equity and total debt."
+   ],
+   "tabs": [
+    {
+     "label": "WACC",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "ExxonMobil",
+       "data": [
+        0.0478,
+        0.051,
+        0.0502,
+        0.0602,
+        0.0476,
+        0.0616
+       ]
+      },
+      {
+       "name": "Chevron",
+       "data": [
+        0.0591,
+        0.0507,
+        0.0519,
+        0.0624,
+        0.0567,
+        0.0649
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cost of equity",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "ExxonMobil",
+       "data": [
+        0.0597,
+        0.0576,
+        0.0534,
+        0.0649,
+        0.0503,
+        0.0659
+       ]
+      },
+      {
+       "name": "Chevron",
+       "data": [
+        0.0713,
+        0.0555,
+        0.0543,
+        0.0658,
+        0.0605,
+        0.0715
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cost of debt",
+     "type": "line",
+     "title": "",
+     "x": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "ExxonMobil",
+       "data": [
+        0.0171,
+        0.0198,
+        0.0194,
+        0.0204,
+        0.0239,
+        0.0138
+       ]
+      },
+      {
+       "name": "Chevron",
+       "data": [
+        0.0157,
+        0.0227,
+        0.0221,
+        0.0225,
+        0.0242,
+        0.0299
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "gptft-dividends": {
+   "type": "line",
+   "title": "Dividend yield of Johnson & Johnson, Procter & Gamble and McDonald's",
+   "subtitle": "Dividends per share over the year, divided by the share price at the fiscal year end, 2016 to 2025",
+   "source": "Dividends and daily prices via FinancialModelingPrep, data to 10 December 2026",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "J&J",
+     "data": [
+      0.0273,
+      0.0238,
+      0.0278,
+      0.0257,
+      0.0253,
+      0.0245,
+      0.0252,
+      0.03,
+      0.0338,
+      0.0248
+     ]
+    },
+    {
+     "name": "P&G",
+     "data": [
+      0.0314,
+      0.031,
+      0.0357,
+      0.0264,
+      0.0253,
+      0.024,
+      0.0245,
+      0.0243,
+      0.0232,
+      0.0256
+     ]
+    },
+    {
+     "name": "McDonald's",
+     "data": [
+      0.0297,
+      0.0222,
+      0.0236,
+      0.0239,
+      0.0235,
+      0.0196,
+      0.0215,
+      0.021,
+      0.0234,
+      0.0235
+     ]
+    }
+   ]
+  },
+  "gptft-bollinger": {
+   "type": "line",
+   "title": "Microsoft with its Bollinger Bands",
+   "subtitle": "Weekly close in US dollars with the 20-day moving average and bands of two standard deviations, 2026",
+   "source": "Daily prices via FinancialModelingPrep, data to 10 December 2026",
+   "note": [
+    "The bands are calculated on daily closes. The chart shows the last trading day of each week."
+   ],
+   "x": [
+    "Jan 2",
+    "Jan 9",
+    "Jan 16",
+    "Jan 23",
+    "Jan 30",
+    "Feb 6",
+    "Feb 13",
+    "Feb 20",
+    "Feb 27",
+    "Mar 6",
+    "Mar 13",
+    "Mar 20",
+    "Mar 27",
+    "Apr 2",
+    "Apr 10",
+    "Apr 17",
+    "Apr 24",
+    "May 1",
+    "May 8",
+    "May 15",
+    "May 22",
+    "May 29",
+    "Jun 5",
+    "Jun 12",
+    "Jun 18",
+    "Jun 26",
+    "Jul 2",
+    "Jul 10",
+    "Jul 17",
+    "Jul 24",
+    "Jul 31",
+    "Aug 7",
+    "Aug 14",
+    "Aug 21",
+    "Aug 28",
+    "Sep 4",
+    "Sep 11",
+    "Sep 18",
+    "Sep 25",
+    "Oct 2",
+    "Oct 9",
+    "Oct 16",
+    "Oct 23",
+    "Oct 30",
+    "Nov 6",
+    "Nov 13",
+    "Nov 20",
+    "Nov 27",
+    "Dec 4",
+    "Dec 10"
+   ],
+   "format": "price",
+   "cloud": [
+    "Lower band",
+    "Upper band"
+   ],
+   "series": [
+    {
+     "name": "Close",
+     "data": [
+      469.05,
+      475.34,
+      456.08,
+      462.12,
+      426.75,
+      397.84,
+      398.02,
+      394.86,
+      390.4,
+      406.52,
+      393.19,
+      379.6,
+      354.64,
+      371.24,
+      368.66,
+      420.27,
+      422.09,
+      411.97,
+      412.65,
+      419.41,
+      416.98,
+      448.53,
+      415.09,
+      389.25,
+      377.96,
+      371.55,
+      389.0,
+      383.64,
+      392.32,
+      380.25,
+      462.95,
+      498.09,
+      493.52,
+      482.31,
+      512.54,
+      498.74,
+      494.67,
+      492.83,
+      515.17,
+      516.53,
+      534.04,
+      528.03,
+      523.5,
+      520.9,
+      529.59,
+      522.87,
+      484.52,
+      492.85,
+      450.0,
+      441.6
+     ]
+    },
+    {
+     "name": "Upper band",
+     "data": [
+      489.71,
+      487.55,
+      493.59,
+      494.28,
+      492.0,
+      497.74,
+      484.67,
+      475.0,
+      421.78,
+      412.46,
+      410.81,
+      412.5,
+      421.25,
+      416.69,
+      398.91,
+      413.42,
+      439.79,
+      446.83,
+      435.86,
+      429.76,
+      427.0,
+      434.04,
+      448.17,
+      452.11,
+      454.65,
+      456.4,
+      422.36,
+      401.27,
+      402.78,
+      402.88,
+      437.73,
+      512.16,
+      548.46,
+      544.52,
+      510.12,
+      514.56,
+      512.63,
+      511.58,
+      513.05,
+      517.27,
+      534.87,
+      547.91,
+      545.89,
+      541.79,
+      549.76,
+      547.89,
+      553.38,
+      551.84,
+      547.44,
+      531.28
+     ]
+    },
+    {
+     "name": "Middle band",
+     "data": [
+      479.2,
+      477.55,
+      474.29,
+      468.05,
+      461.22,
+      444.25,
+      428.94,
+      418.24,
+      400.44,
+      398.42,
+      397.82,
+      396.39,
+      390.48,
+      383.2,
+      374.88,
+      377.66,
+      389.64,
+      403.16,
+      413.66,
+      414.92,
+      414.22,
+      415.38,
+      420.57,
+      417.97,
+      411.58,
+      398.59,
+      385.48,
+      379.07,
+      379.71,
+      385.42,
+      395.36,
+      422.22,
+      448.53,
+      471.38,
+      491.8,
+      494.38,
+      493.3,
+      496.55,
+      499.08,
+      500.7,
+      509.12,
+      519.22,
+      525.69,
+      529.96,
+      530.38,
+      528.37,
+      522.04,
+      514.56,
+      500.55,
+      486.0
+     ]
+    },
+    {
+     "name": "Lower band",
+     "data": [
+      468.69,
+      467.55,
+      455.0,
+      441.82,
+      430.44,
+      390.76,
+      373.21,
+      361.49,
+      379.1,
+      384.38,
+      384.83,
+      380.29,
+      359.71,
+      349.72,
+      350.85,
+      341.91,
+      339.48,
+      359.49,
+      391.47,
+      400.07,
+      401.45,
+      396.72,
+      392.98,
+      383.84,
+      368.51,
+      340.77,
+      348.61,
+      356.86,
+      356.63,
+      367.96,
+      352.99,
+      332.29,
+      348.59,
+      398.24,
+      473.48,
+      474.21,
+      473.96,
+      481.52,
+      485.1,
+      484.14,
+      483.36,
+      490.52,
+      505.49,
+      518.12,
+      511.01,
+      508.84,
+      490.7,
+      477.29,
+      453.65,
+      440.71
+     ]
+    }
+   ]
+  },
+  "gptft-factors": {
+   "type": "bar",
+   "title": "Factor exposures of ExxonMobil, JPMorgan Chase and Netflix",
+   "subtitle": "Slopes of the Fama and French five-factor model on daily excess returns, 2021 to 2025",
+   "source": "Daily prices via FinancialModelingPrep and the Kenneth French Data Library, data to 31 December 2025",
+   "note": [
+    "One regression per company over the five years. The share of the daily excess return the five factors explain (R squared) is 0.39 for ExxonMobil, 0.60 for JPMorgan Chase, 0.35 for Netflix."
+   ],
+   "x": [
+    "Market",
+    "Size",
+    "Value",
+    "Profitability",
+    "Investment"
+   ],
+   "format": "ratio",
+   "series": [
+    {
+     "name": "ExxonMobil",
+     "data": [
+      0.78,
+      -0.23,
+      1.02,
+      -0.46,
+      0.25
+     ]
+    },
+    {
+     "name": "JPMorgan Chase",
+     "data": [
+      1.04,
+      -0.23,
+      0.97,
+      -0.24,
+      -0.37
+     ]
+    },
+    {
+     "name": "Netflix",
+     "data": [
+      1.01,
+      -0.48,
+      -0.27,
+      -0.47,
+      -0.73
+     ]
+    }
+   ]
+  },
+  "gptft-overlap": {
+   "type": "heatmap",
+   "title": "Holdings overlap of four US equity ETFs",
+   "subtitle": "Share of each pair's portfolios invested in the same holdings at the same weight",
+   "source": "Fund holdings via FinancialModelingPrep, holdings as published on 10 December 2026",
+   "note": [
+    "For every pair, the overlap is the sum over the holdings they share of the smaller of the two weights. Two identical funds score 100%."
+   ],
+   "x": [
+    "SPY",
+    "QQQ",
+    "VTI",
+    "SCHD"
+   ],
+   "y": [
+    "SPY",
+    "QQQ",
+    "VTI",
+    "SCHD"
+   ],
+   "format": "percent",
+   "values": [
+    [
+     1.0,
+     0.5137,
+     0.872,
+     0.0876
+    ],
+    [
+     0.5137,
+     1.0,
+     0.4622,
+     0.0569
+    ],
+    [
+     0.872,
+     0.4622,
+     1.0,
+     0.0784
+    ],
+    [
+     0.0876,
+     0.0569,
+     0.0784,
+     1.0
+    ]
+   ]
+  },
+  "gptft-debt": {
+   "type": "line",
+   "title": "Government debt to GDP",
+   "subtitle": "Government debt as a share of gross domestic product, 2000 to 2024",
+   "source": "Global Macro Database",
+   "x": [
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "United States",
+     "data": [
+      0.5486,
+      0.5349,
+      0.5586,
+      0.5896,
+      0.6644,
+      0.6578,
+      0.6453,
+      0.6495,
+      0.7384,
+      0.8707,
+      0.9565,
+      1.0003,
+      1.0367,
+      1.0501,
+      1.0494,
+      1.0544,
+      1.0741,
+      1.064,
+      1.0765,
+      1.0878,
+      1.3255,
+      1.2505,
+      1.1915,
+      1.1996,
+      1.2227
+     ]
+    },
+    {
+     "name": "Japan",
+     "data": [
+      1.185,
+      1.2684,
+      1.3463,
+      1.4024,
+      1.4884,
+      1.5343,
+      1.521,
+      1.5045,
+      1.5362,
+      1.7286,
+      1.7858,
+      1.9056,
+      1.9714,
+      2.0117,
+      2.0365,
+      2.0014,
+      2.0215,
+      2.0311,
+      2.0372,
+      2.0633,
+      2.2877,
+      2.2268,
+      2.2783,
+      2.203,
+      2.1449
+     ]
+    },
+    {
+     "name": "Italy",
+     "data": [
+      1.0874,
+      1.0851,
+      1.0595,
+      1.0511,
+      1.0474,
+      1.0618,
+      1.0626,
+      1.0346,
+      1.058,
+      1.1614,
+      1.1876,
+      1.1913,
+      1.259,
+      1.3185,
+      1.348,
+      1.3479,
+      1.3424,
+      1.3374,
+      1.342,
+      1.339,
+      1.5438,
+      1.4582,
+      1.3836,
+      1.3394,
+      1.3474
+     ]
+    },
+    {
+     "name": "Germany",
+     "data": [
+      0.5924,
+      0.5806,
+      0.5982,
+      0.6334,
+      0.6496,
+      0.6712,
+      0.664,
+      0.6369,
+      0.6517,
+      0.7236,
+      0.8103,
+      0.7848,
+      0.7983,
+      0.7746,
+      0.7454,
+      0.7118,
+      0.683,
+      0.6399,
+      0.6076,
+      0.5868,
+      0.6804,
+      0.6794,
+      0.644,
+      0.6235,
+      0.6223
+     ]
+    }
+   ]
+  },
+  "gptft-houses": {
+   "type": "line",
+   "title": "Real house prices",
+   "subtitle": "House price index after inflation, quarterly, first quarter of 2010 to second quarter of 2026, 2015 = 100",
+   "source": "OECD, Analytical house price indicators, data to the second quarter of 2026",
+   "note": [
+    "The real index is the nominal house price index divided by each country's deflator of consumer spending, seasonally adjusted."
+   ],
+   "x": [
+    "2010 Q1",
+    "2010 Q2",
+    "2010 Q3",
+    "2010 Q4",
+    "2011 Q1",
+    "2011 Q2",
+    "2011 Q3",
+    "2011 Q4",
+    "2012 Q1",
+    "2012 Q2",
+    "2012 Q3",
+    "2012 Q4",
+    "2013 Q1",
+    "2013 Q2",
+    "2013 Q3",
+    "2013 Q4",
+    "2014 Q1",
+    "2014 Q2",
+    "2014 Q3",
+    "2014 Q4",
+    "2015 Q1",
+    "2015 Q2",
+    "2015 Q3",
+    "2015 Q4",
+    "2016 Q1",
+    "2016 Q2",
+    "2016 Q3",
+    "2016 Q4",
+    "2017 Q1",
+    "2017 Q2",
+    "2017 Q3",
+    "2017 Q4",
+    "2018 Q1",
+    "2018 Q2",
+    "2018 Q3",
+    "2018 Q4",
+    "2019 Q1",
+    "2019 Q2",
+    "2019 Q3",
+    "2019 Q4",
+    "2020 Q1",
+    "2020 Q2",
+    "2020 Q3",
+    "2020 Q4",
+    "2021 Q1",
+    "2021 Q2",
+    "2021 Q3",
+    "2021 Q4",
+    "2022 Q1",
+    "2022 Q2",
+    "2022 Q3",
+    "2022 Q4",
+    "2023 Q1",
+    "2023 Q2",
+    "2023 Q3",
+    "2023 Q4",
+    "2024 Q1",
+    "2024 Q2",
+    "2024 Q3",
+    "2024 Q4",
+    "2025 Q1",
+    "2025 Q2",
+    "2025 Q3",
+    "2025 Q4",
+    "2026 Q1",
+    "2026 Q2"
+   ],
+   "format": "number",
+   "series": [
+    {
+     "name": "United States",
+     "data": [
+      94.7,
+      94.0,
+      92.3,
+      90.8,
+      88.0,
+      86.4,
+      86.3,
+      86.2,
+      86.0,
+      87.1,
+      87.9,
+      88.7,
+      90.2,
+      92.0,
+      93.0,
+      93.6,
+      94.3,
+      94.7,
+      95.5,
+      96.8,
+      98.6,
+      99.3,
+      100.3,
+      101.8,
+      103.0,
+      103.8,
+      105.0,
+      106.1,
+      106.9,
+      108.5,
+      109.7,
+      110.7,
+      112.0,
+      112.7,
+      113.7,
+      114.5,
+      115.7,
+      116.4,
+      117.6,
+      119.1,
+      121.0,
+      122.2,
+      125.8,
+      130.8,
+      134.0,
+      138.0,
+      142.3,
+      145.2,
+      148.5,
+      150.5,
+      148.5,
+      147.3,
+      147.1,
+      148.8,
+      150.9,
+      151.8,
+      152.1,
+      153.0,
+      153.8,
+      154.8,
+      154.7,
+      153.9,
+      153.5,
+      153.8,
+      153.1,
+      151.8
+     ]
+    },
+    {
+     "name": "Germany",
+     "data": [
+      89.7,
+      89.7,
+      90.3,
+      88.8,
+      91.1,
+      90.9,
+      90.9,
+      91.0,
+      91.5,
+      91.8,
+      93.3,
+      93.9,
+      93.5,
+      94.4,
+      94.3,
+      94.1,
+      94.7,
+      96.0,
+      96.6,
+      96.5,
+      98.9,
+      99.3,
+      100.1,
+      101.7,
+      104.4,
+      105.9,
+      107.5,
+      108.8,
+      109.7,
+      110.5,
+      111.6,
+      113.7,
+      115.3,
+      116.0,
+      117.3,
+      118.4,
+      119.9,
+      120.9,
+      121.7,
+      124.4,
+      126.2,
+      127.3,
+      132.5,
+      135.2,
+      135.4,
+      139.0,
+      143.2,
+      145.4,
+      145.1,
+      143.8,
+      140.0,
+      130.8,
+      125.0,
+      121.3,
+      118.4,
+      116.1,
+      115.5,
+      115.4,
+      115.5,
+      116.0,
+      116.9,
+      116.5,
+      116.2,
+      116.1,
+      115.5,
+      114.1
+     ]
+    },
+    {
+     "name": "Netherlands",
+     "data": [
+      119.8,
+      120.1,
+      118.9,
+      117.9,
+      116.4,
+      114.5,
+      113.0,
+      110.7,
+      108.8,
+      107.1,
+      102.1,
+      101.6,
+      98.1,
+      96.4,
+      96.2,
+      96.2,
+      95.9,
+      96.8,
+      96.5,
+      97.5,
+      99.4,
+      99.5,
+      100.0,
+      101.0,
+      102.3,
+      103.6,
+      105.5,
+      106.8,
+      107.9,
+      109.6,
+      111.6,
+      114.1,
+      115.9,
+      117.5,
+      119.7,
+      121.5,
+      122.6,
+      123.7,
+      124.4,
+      126.8,
+      128.0,
+      130.7,
+      132.6,
+      135.1,
+      137.0,
+      140.6,
+      147.6,
+      152.1,
+      155.5,
+      156.1,
+      152.9,
+      144.6,
+      141.4,
+      138.4,
+      137.6,
+      140.8,
+      142.0,
+      144.6,
+      148.1,
+      152.2,
+      153.2,
+      155.3,
+      155.9,
+      156.6,
+      157.9,
+      157.2
+     ]
+    }
+   ]
+  }
+ }
+}
