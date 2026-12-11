@@ -1,8 +1,8 @@
 ---
 title: "The Equity Risk Premium Since 1871: 4.5% a Year"
 seo_title: "Equity Risk Premium History: US Stocks vs Bonds Since 1871"
-date: 2027-01-21 15:00:00 +0100
-last_modified_at: 2027-01-21
+date: 2026-12-31 15:00:00 +0100
+last_modified_at: 2026-12-31
 permalink: /articles/equity-risk-premium-history
 excerpt: "Between January 1871 and December 2024 US shares returned 4.5% a year more than ten-year government bonds. Bonds were ahead in 54 of the 153 calendar years, and once shares went 249 months without gaining on them."
 description: "Equity risk premium history from 1871 to 2024: US shares beat government bonds by 4.5% a year, 3.9% without higher valuations, and over 20 years by -1.9% to 14.3%."
