@@ -1,7 +1,7 @@
 ---
 title: "The Credit Crisis of 1772 and the Fall of the Ayr Bank"
-date: 2028-11-28 15:00:00 +0100
-last_modified_at: 2028-11-28
+date: 2030-11-05 15:00:00 +0100
+last_modified_at: 2030-11-05
 permalink: /articles/credit-crisis-of-1772
 excerpt: "On 10 June 1772 a London banker fled after losing on East India stock. Two weeks later the Ayr Bank stopped payment with a balance sheet of £1.24 million, 0.9% of British GDP, built in little more than two years."
 description: "The credit crisis of 1772: a London banker fled, the Ayr Bank stopped payment with a balance sheet of 0.9% of British GDP, and real GDP fell 2.6% that year."

@@ -1,7 +1,7 @@
 ---
 title: "The 1985 Tin Crisis: A Supported Price Falls 57%"
-date: 2029-01-09 15:00:00 +0100
-last_modified_at: 2029-01-09
+date: 2031-01-28 15:00:00 +0100
+last_modified_at: 2031-01-28
 permalink: /articles/tin-crisis-1985
 excerpt: "Tin averaged $12,391 a tonne in October 1985, the month the International Tin Council ran out of money, and $5,378 in June 1986. The tin crisis of 1985 took 56.6% off the price in eight months and closed the London tin market until June 1989."
 description: "The tin crisis of 1985 in data: the International Tin Council ran out of money on 24 October 1985, tin fell 56.6% in eight months and London stopped trading it until 1989."

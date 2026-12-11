@@ -1,8 +1,8 @@
 ---
 title: "Poland's Shock Therapy: Prices Rose 79% in One Month"
 seo_title: "Poland's Shock Therapy of 1990: The Balcerowicz Plan in Data"
-date: 2029-02-13 15:00:00 +0100
-last_modified_at: 2029-02-13
+date: 2031-04-08 15:00:00 +0200
+last_modified_at: 2031-04-08
 permalink: /articles/poland-shock-therapy-1990
 excerpt: "On 1 January 1990 Poland freed its prices and fixed the zloty at 9,500 per dollar. Consumer prices rose 79.4% that month and 4.0% in March, and output per person was back above its level of 1989 by 1994."
 description: "Poland's shock therapy of 1990 in data: prices rose 79.4% in January, the zloty held at 9,500 per dollar for 16 months and output per person recovered by 1994."

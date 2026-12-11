@@ -1,8 +1,8 @@
 ---
 title: "How Well the CAPE Ratio Predicted Ten-Year Returns"
 seo_title: "CAPE Ratio Predictive Power: Ten-Year Returns Since 1881"
-date: 2027-02-18 15:00:00 +0100
-last_modified_at: 2027-02-18
+date: 2027-01-28 15:00:00 +0100
+last_modified_at: 2027-01-28
 permalink: /articles/cape-ratio-predictive-power
 excerpt: "Between January 1881 and December 2014 the CAPE ratio explained 28% of the variation in the return of the next ten years. The cheapest fifth of months returned 10.9% a year after inflation and the dearest 3.3%."
 description: "CAPE ratio predictive power, 1881 to 2024: it explained 28% of ten-year real returns, with 10.9% a year after a low CAPE and 3.3% after a high one."

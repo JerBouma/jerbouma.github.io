@@ -1,8 +1,8 @@
 ---
 title: "The Value Premium and Its Long Drought"
 seo_title: "Value Premium Drawdown: Cheap Stocks vs Expensive Since 1926"
-date: 2027-03-04 15:00:00 +0100
-last_modified_at: 2027-03-04
+date: 2027-02-04 15:00:00 +0100
+last_modified_at: 2027-02-04
 permalink: /articles/value-premium-drawdown
 excerpt: "One dollar in the US value premium of June 1926 was worth $50.35 at the end of 2006 and $21.21 in September 2020, a fall of 57.9% in almost 14 years. Over the 98 years to the end of 2024 cheap shares beat expensive ones by 4.2% a year."
 description: "The value premium drawdown in numbers: cheap US shares beat expensive ones by 4.2% a year from 1926 to 2024, and lost 57.9% against them between 2006 and 2020."

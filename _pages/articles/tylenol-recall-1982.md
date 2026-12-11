@@ -1,8 +1,8 @@
 ---
 title: "The 1982 Tylenol Recall Cost J&J's Shares Six Weeks"
 seo_title: "Tylenol Recall 1982: Johnson & Johnson's Stock and the Cost"
-date: 2027-02-25 15:00:00 +0100
-last_modified_at: 2027-02-25
+date: 2027-02-09 15:00:00 +0100
+last_modified_at: 2027-02-09
 permalink: /articles/tylenol-recall-1982
 excerpt: "Johnson & Johnson's shares fell 15% in four trading days after the Tylenol poisonings of 1982 and were back within six weeks. Two years later they had halved against the S&P 500, for other reasons."
 description: "The 1982 Tylenol recall in numbers: Johnson & Johnson's shares fell 15% in four trading days, recovered in six weeks and the recall cost $50 million after tax."

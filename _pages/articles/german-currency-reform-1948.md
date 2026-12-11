@@ -1,8 +1,8 @@
 ---
 title: "Germany's 1948 Currency Reform Cut the Money Stock by 89%"
 seo_title: "German Currency Reform of 1948: The Deutsche Mark Explained"
-date: 2029-01-02 15:00:00 +0100
-last_modified_at: 2029-01-02
+date: 2031-01-14 15:00:00 +0100
+last_modified_at: 2031-01-14
 permalink: /articles/german-currency-reform-1948
 excerpt: "On 20 June 1948 the Deutsche Mark replaced the Reichsmark, and the money issued by the central bank came out 89.2% smaller than in 1945. Output per person in West Germany was 2.5 times as high in 1960 as in 1948."
 description: "The German currency reform of 1948 in data: the Deutsche Mark cut the money stock by 89.2%, prices were freed, and output per person grew 2.5 times by 1960."

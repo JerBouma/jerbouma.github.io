@@ -1,7 +1,7 @@
 ---
 title: "The Seven Years' War and British Debt: £67 Million at 4%"
-date: 2029-03-06 15:00:00 +0100
-last_modified_at: 2029-03-06
+date: 2031-05-20 15:00:00 +0200
+last_modified_at: 2031-05-20
 permalink: /articles/seven-years-war-british-debt
 excerpt: "Britain's public debt went from £77.2 million in 1755 to £144.2 million in 1763, and the yield on its consols never passed 4%. The tax that was meant to help pay for it in America would have brought in 0.5% of revenue."
 description: "The Seven Years' War and British debt in data: debt up from £77.2 million to £144.2 million between 1755 and 1763, a consol yield below 4% and the Stamp Act."

@@ -1,8 +1,8 @@
 ---
 title: "General Electric's Decline: The Bank Inside the Company"
 seo_title: "General Electric's Decline in Numbers: Debt, Losses, Breakup"
-date: 2027-02-11 15:00:00 +0100
-last_modified_at: 2027-02-11
+date: 2027-01-26 15:00:00 +0100
+last_modified_at: 2027-01-26
 permalink: /articles/general-electric-decline
 excerpt: "General Electric's shares ended 2024 at 42.0% below their record of August 2000, while the S&P 500 stood at 3.9 times its level. In between, debt reached $524 billion, five times the equity."
 description: "General Electric's decline in numbers: $524 billion of debt in 2008, a $22.8 billion loss in 2018, the split in three, and shares 42% below their 2000 record."

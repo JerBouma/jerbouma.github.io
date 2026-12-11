@@ -1,8 +1,8 @@
 ---
 title: "Do High-Beta Stocks Earn More? The CAPM Tested"
 seo_title: "CAPM Beta Test: Do High-Beta Stocks Earn Higher Returns?"
-date: 2027-01-21 15:00:00 +0100
-last_modified_at: 2027-01-21
+date: 2027-01-14 15:00:00 +0100
+last_modified_at: 2027-01-14
 permalink: /articles/capm-beta-test
 excerpt: "Between 1932 and 2024 the fifth of US industries with the highest beta returned 10.7% a year above Treasury bills and the fifth with the lowest 9.8%. The CAPM put them 5.3 percentage points apart."
 description: "A CAPM beta test on 93 years of US industries: high beta earned 10.7% a year above Treasury bills and low beta 9.8%, where the model puts them 5.3 points apart."

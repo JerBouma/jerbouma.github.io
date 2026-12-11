@@ -1,8 +1,8 @@
 ---
 title: "IBM's $8 Billion Loss in 1993 and Gerstner's Turnaround"
 seo_title: "IBM's 1993 Loss and Gerstner's Turnaround in Numbers"
-date: 2027-01-28 15:00:00 +0100
-last_modified_at: 2027-01-28
+date: 2027-01-12 15:00:00 +0100
+last_modified_at: 2027-01-12
 permalink: /articles/ibm-turnaround-1993
 excerpt: "IBM lost $8,101 million in 1993 on revenue that was only 9.1% below its 1990 peak. Three restructuring charges of $24.3 billion took more than half of the equity, and profit was back in 1994."
 description: "IBM's 1993 loss in numbers: $8.1 billion on revenue only 9.1% lower, $24.3 billion of restructuring charges, Gerstner's cost cuts and the move from mainframes to services."
