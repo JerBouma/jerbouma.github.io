@@ -1,7 +1,7 @@
 ---
 title: "Cocoa Price Spike 2024: Four Times the Price in Two Years"
-date: 2029-02-27 15:00:00 +0100
-last_modified_at: 2029-02-27
+date: 2031-05-06 15:00:00 +0200
+last_modified_at: 2031-05-06
 permalink: /articles/cocoa-price-spike-2024
 excerpt: "Cocoa averaged $2.51 a kilogram in December 2022 and $10.75 in January 2025, 4.3 times as much in 25 months, after the harvest of 2023/24 came in 13% smaller. By December 2025 the price was 46.2% below that high."
 description: "The cocoa price spike of 2024 in data: from $2.51 a kilogram in December 2022 to a record $10.75 in January 2025, what it cost chocolate makers and how it compares with 1977."

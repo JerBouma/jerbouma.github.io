@@ -1,8 +1,8 @@
 ---
 title: "Iceland Financial Crisis 2008: Three Banks Failed in a Week"
 seo_title: "Iceland Financial Crisis 2008: Banks, Krona and Recovery"
-date: 2028-10-03 15:00:00 +0200
-last_modified_at: 2028-10-03
+date: 2030-07-16 15:00:00 +0200
+last_modified_at: 2030-07-16
 permalink: /articles/iceland-financial-crisis-2008
 excerpt: "In the week of 6 October 2008 Iceland's three large banks, with assets of close to 870% of the country's GDP, were taken over by the state. The krona lost 55% against the euro, share prices fell 95.1% and inflation reached 18.6%."
 description: "Iceland's financial crisis of 2008: three banks with assets of almost nine times GDP failed in a week, the krona lost 55%, shares fell 95.1% and inflation hit 18.6%."

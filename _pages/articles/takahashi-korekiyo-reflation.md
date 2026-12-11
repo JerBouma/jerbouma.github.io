@@ -1,8 +1,8 @@
 ---
 title: "Takahashi Korekiyo's Reflation: How Japan Left the Depression"
 seo_title: "Takahashi Korekiyo's Reflation of 1932: Japan's Recovery in Data"
-date: 2029-02-20 15:00:00 +0100
-last_modified_at: 2029-02-20
+date: 2031-04-22 15:00:00 +0200
+last_modified_at: 2031-04-22
 permalink: /articles/takahashi-korekiyo-reflation
 excerpt: "Japan left gold on 13 December 1931, let the yen lose 42.1% against the dollar and borrowed from its own central bank. Output per person was above its level of 1929 by 1933, when the United States was 28.6% below it."
 description: "Takahashi Korekiyo's reflation in data: the yen lost 42.1% against the dollar in 1932, output per person passed its 1929 level in 1933 and debt grew 60.7% in five years."

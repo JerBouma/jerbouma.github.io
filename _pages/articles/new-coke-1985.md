@@ -1,8 +1,8 @@
 ---
 title: "New Coke 1985: Coca-Cola Shares Lagged 12%, Then Recovered"
 seo_title: "New Coke 1985: What It Did to Coca-Cola's Share Price"
-date: 2027-03-11 15:00:00 +0100
-last_modified_at: 2027-03-11
+date: 2027-02-23 15:00:00 +0100
+last_modified_at: 2027-02-23
 permalink: /articles/new-coke-1985
 excerpt: "Coca-Cola's shares stood 11.8% lower against the S&P 500 on 5 July 1985 than on the day before New Coke was announced. The old formula returned on 11 July, and the gap with the index was closed on 14 November 1985."
 description: "New Coke in 1985 in numbers: Coca-Cola's shares fell 2.0% on the announcement, lagged the S&P 500 by 11.8% after ten weeks and had closed the gap by November."

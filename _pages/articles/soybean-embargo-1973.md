@@ -1,7 +1,7 @@
 ---
 title: "The 1973 Soybean Embargo: An Export Ban at the Price Peak"
-date: 2029-02-06 15:00:00 +0100
-last_modified_at: 2029-02-06
+date: 2031-03-25 15:00:00 +0100
+last_modified_at: 2031-03-25
 permalink: /articles/soybean-embargo-1973
 excerpt: "Soybeans averaged $470 a tonne in June 1973, 3.4 times their price of a year earlier. On 27 June the United States stopped exporting them. The soybean embargo of 1973 lasted five days, and the price was 29.8% lower a month later."
 description: "The soybean embargo of 1973 in data: soybeans cost 3.4 times as much as a year earlier, the US banned exports on 27 June 1973, and food inflation reached 20.3%."

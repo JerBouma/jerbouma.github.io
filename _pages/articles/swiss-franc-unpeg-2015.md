@@ -1,8 +1,8 @@
 ---
 title: "The Swiss Franc's 2015 Unpegging: 16.8% in One Day"
 seo_title: "Swiss Franc 2015 Unpeg: Why the SNB Dropped the Euro Floor"
-date: 2028-01-11 15:00:00 +0100
-last_modified_at: 2028-01-11
+date: 2029-01-30 15:00:00 +0100
+last_modified_at: 2029-01-30
 permalink: /articles/swiss-franc-unpeg-2015
 excerpt: "On 15 January 2015 the Swiss National Bank dropped its minimum rate of 1.20 francs per euro, and the franc gained 16.8% against the euro that day. The move was 158 times the franc's daily volatility of the year before."
 description: "The Swiss franc unpeg of 2015 explained: the SNB ended its floor of 1.20 per euro, the franc rose 16.8% in a day, and the policy rate went to -0.75% for seven years."

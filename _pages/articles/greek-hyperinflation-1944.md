@@ -1,7 +1,7 @@
 ---
 title: "The Greek Hyperinflation of 1944: Prices Up 8 Trillion-Fold"
-date: 2028-10-24 15:00:00 +0200
-last_modified_at: 2028-10-24
+date: 2030-08-27 15:00:00 +0200
+last_modified_at: 2030-08-27
 permalink: /articles/greek-hyperinflation-1944
 excerpt: "Consumer prices in Greece rose 61,987% in 1944, and by 1946 the price level was 8.3 trillion times that of 1939. Three occupying armies were paid with new banknotes while output per person fell 73.3%."
 description: "The Greek hyperinflation of 1944 in data: prices rose 61,987% in a year and 8.3 trillion times between 1939 and 1946, while output per person fell 73.3%."

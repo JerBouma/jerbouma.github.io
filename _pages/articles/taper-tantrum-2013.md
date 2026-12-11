@@ -1,8 +1,8 @@
 ---
 title: "Taper Tantrum 2013: 10-Year Yield Up 1.32 Points"
 seo_title: "Taper Tantrum 2013 Explained: Yields, Term Premium, Currencies"
-date: 2028-05-16 15:00:00 +0200
-last_modified_at: 2028-05-16
+date: 2029-10-09 15:00:00 +0200
+last_modified_at: 2029-10-09
 permalink: /articles/taper-tantrum-2013
 excerpt: "Between 2 May and 5 September 2013 the 10-year US Treasury yield rose 1.32 percentage points, to 2.98% from 1.66%, while the Federal Reserve kept buying $85 billion of bonds a month. It had only said that it might buy less."
 description: "The taper tantrum of 2013 explained: the 10-year Treasury yield rose 1.32 points in 87 trading days, the term premium 1.30 points and the rupee lost 19.7%."

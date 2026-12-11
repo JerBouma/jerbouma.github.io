@@ -1,7 +1,7 @@
 ---
 title: "Consols History: 263 Years of Britain's Perpetual Bond"
-date: 2028-12-26 15:00:00 +0100
-last_modified_at: 2028-12-26
+date: 2030-12-31 15:00:00 +0100
+last_modified_at: 2030-12-31
 permalink: /articles/consols-history
 excerpt: "Britain's consols paid interest from 1752 to 2015 without a date of repayment. Their yield stayed between 2.26% and 5.93% for 246 years, reached 15.17% in 1974, and the buyer of 1946 had lost 78% after inflation by then, interest included."
 description: "The history of consols, Britain's perpetual bond, in data: a yield between 2.26% and 5.93% for 246 years, 15.17% in 1974, a real loss of 78% from 1946 to 1974 and repayment in 2015."

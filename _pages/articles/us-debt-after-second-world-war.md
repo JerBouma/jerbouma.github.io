@@ -1,8 +1,8 @@
 ---
 title: "The US Never Paid Off Its Second World War Debt"
 seo_title: "How Did the US Pay Off Its WW2 Debt? 110.7% to 27.5% of GDP"
-date: 2027-04-20 15:00:00 +0200
-last_modified_at: 2027-04-20
+date: 2027-08-17 15:00:00 +0200
+last_modified_at: 2027-08-17
 permalink: /articles/us-debt-after-second-world-war
 excerpt: "The federal debt of the United States fell from 110.7% of GDP in 1946 to 27.5% in 1974. In dollars it grew by 69% over those 28 years, while the economy became 6.8 times as large, almost half of that through higher prices."
 description: "How the US paid off its WW2 debt: it didn't. Federal debt fell from 110.7% of GDP in 1946 to 27.5% in 1974 while growing 69% in dollars. Growth and inflation did the work."

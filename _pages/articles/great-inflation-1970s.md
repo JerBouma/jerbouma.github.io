@@ -1,8 +1,8 @@
 ---
 title: "The Great Inflation: US Prices Tripled From 1965 to 1982"
 seo_title: "What Caused Inflation in the 1970s? The Great Inflation in Data"
-date: 2028-04-11 15:00:00 +0200
-last_modified_at: 2028-04-11
+date: 2029-07-31 15:00:00 +0200
+last_modified_at: 2029-07-31
 permalink: /articles/great-inflation-1970s
 excerpt: "US inflation was 1.0% in January 1965 and 14.8% in March 1980, and it got there in three waves that each ended higher than the one before. By December 1982 consumer prices were 3.1 times their level of 1965, and from 1973 to 1979 central banks had kept their rates below inflation on average."
 description: "What caused inflation in the 1970s: US inflation rose from 1.0% in 1965 to 14.8% in 1980 in three waves, with policy rates below inflation in seven countries."

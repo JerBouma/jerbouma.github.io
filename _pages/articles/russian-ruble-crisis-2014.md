@@ -1,8 +1,8 @@
 ---
 title: "Russia's 2014 Rouble Crisis: A 17% Rate Overnight"
 seo_title: "Russian Ruble Crisis 2014: Oil, Sanctions and a 17% Rate"
-date: 2027-12-14 15:00:00 +0100
-last_modified_at: 2027-12-14
+date: 2028-12-05 15:00:00 +0100
+last_modified_at: 2028-12-05
 permalink: /articles/russian-ruble-crisis-2014
 excerpt: "On 16 December 2014 the Bank of Russia raised its key rate to 17% from 10.5%, and the dollar still went from 60 to 73 roubles that day. In less than a year a rouble had lost 55.0% of its dollar value."
 description: "The Russian ruble crisis of 2014 explained: oil fell 57%, sanctions closed foreign lending, the key rate went to 17% and the rouble lost 55% against the dollar."

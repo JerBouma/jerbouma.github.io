@@ -1,7 +1,7 @@
 ---
 title: "Great Depression Statistics: Output, Prices and Jobs"
-date: 2028-05-23 15:00:00 +0200
-last_modified_at: 2028-05-23
+date: 2029-10-23 15:00:00 +0200
+last_modified_at: 2029-10-23
 permalink: /articles/great-depression-statistics
 excerpt: "Between 1929 and 1933 the output per person of the United States fell 28.6%, consumer prices fell 27.2% and unemployment went to 24.9% from 3.2%. Output was back in 1939, jobs and prices in 1943."
 description: "Great Depression statistics for the United States: output per person down 28.6% from 1929 to 1933, prices down 27.2%, unemployment at 24.9%, and the recovery."

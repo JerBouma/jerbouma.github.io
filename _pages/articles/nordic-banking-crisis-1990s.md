@@ -1,8 +1,8 @@
 ---
 title: "The Swedish Banking Crisis: Why Rates Hit 500% in 1992"
 seo_title: "Swedish Banking Crisis of the 1990s: The Nordic Bank Bust"
-date: 2028-02-08 15:00:00 +0100
-last_modified_at: 2028-02-08
+date: 2029-03-27 15:00:00 +0200
+last_modified_at: 2029-03-27
 permalink: /articles/nordic-banking-crisis-1990s
 excerpt: "On 17 and 18 September 1992 Swedish banks paid 500% a year to borrow overnight from the Riksbank. Two months later the krona floated and lost 11.8% against the D-mark in a day. Finland and Norway went through the same sequence."
 description: "The Swedish banking crisis of the 1990s in data: credit at 156% of GDP, a 500% interest rate in September 1992 and house prices down 47% in Finland."
