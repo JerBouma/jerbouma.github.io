@@ -754,7 +754,23 @@
   // one documented formula as it stands in the text: each variant, equation and note on its own line
   function formulaBlock(t) {
     var f = el('div', 'mcpc-formula mcpc-formula--inline');
-    splitTex(t).forEach(function (v) {
+    var vars = splitTex(t), split = mainAndParts(vars);
+    if (split) {
+      // the formula itself first; the parts it is built from folded away underneath
+      split.main.forEach(function (v) { f.appendChild(texLine(v.eqs[0])); });
+      var d = el('details', 'mcpc-formula__parts', '<summary><span>How the parts are defined</span> <small>' + split.parts.length + ' formulas</small></summary><div class="mcpc-formula__partsbody"></div>');
+      // typeset when opened: MathJax can't measure a formula that is hidden
+      d.addEventListener('toggle', function () {
+        if (!d.open || d.dataset.done) return;
+        d.dataset.done = '1';
+        var inner = d.querySelector('.mcpc-formula__partsbody');
+        split.parts.forEach(function (v) { inner.appendChild(texLine(v.eqs[0])); });
+        typeset(inner);
+      });
+      f.appendChild(d);
+      return f;
+    }
+    vars.forEach(function (v) {
       var box = el('div', 'mcpc-formula__var');
       if (v.name) box.appendChild(el('p', 'mcpc-formula__varname')).textContent = v.name;
       v.eqs.forEach(function (e) { box.appendChild(el('div', 'mcpc-formula__tex')).textContent = '\\[' + e + '\\]'; });
@@ -762,6 +778,43 @@
       f.appendChild(box);
     });
     return f;
+  }
+  function texLine(e) { var n = el('div', 'mcpc-formula__tex'); n.textContent = '\\[' + e + '\\]'; return n; }
+  // A block of single equations (a model and the definitions of its inputs) is split into the
+  // formula itself and its parts. The first equation is the formula; an equation that uses the
+  // result of the formula (Failure Probability from LPFD) belongs with it. An equation whose
+  // left side appears on the right of the formula, or of another part, is a part.
+  function mainAndParts(vars) {
+    if (vars.length < 3 || !vars.every(function (v) { return !v.name && !v.notes.length && v.eqs.length === 1; })) return null;
+    var eq = vars.map(function (v) {
+      var e = v.eqs[0], depth = 0, at = -1;
+      for (var i = 0; i < e.length; i++) {
+        var c = e.charAt(i);
+        if (c === '{' || c === '(') depth++; else if (c === '}' || c === ')') depth--;
+        else if (c === '=' && depth === 0) { at = i; break; }
+      }
+      return at < 0 ? null : { v: v, lhs: e.slice(0, at).trim(), rhs: e.slice(at + 1) };
+    });
+    if (eq.some(function (x) { return !x || !x.lhs; })) return null;
+    var uses = function (x, y) { return x.rhs.indexOf(y.lhs) !== -1; };
+    var main = [eq[0]];
+    eq.slice(1).forEach(function (x) {
+      if (main.some(function (m) { return uses(x, m); }) && !main.some(function (m) { return uses(m, x); })) main.push(x);
+    });
+    var parts = [], grew = true;
+    while (grew) {
+      grew = false;
+      eq.forEach(function (x) {
+        if (main.indexOf(x) !== -1 || parts.indexOf(x) !== -1) return;
+        if (main.concat(parts).some(function (m) { return uses(m, x); })) { parts.push(x); grew = true; }
+      });
+    }
+    var rest = eq.filter(function (x) { return main.indexOf(x) === -1 && parts.indexOf(x) === -1; });
+    var shown = eq.length - parts.length;
+    if (parts.length < 3 || parts.length < shown) return null; // fold only when most of the block is inputs
+    // keep the order of the documentation; anything unrelated stays with the formula
+    return { main: eq.filter(function (x) { return main.indexOf(x) !== -1 || rest.indexOf(x) !== -1; }).map(function (x) { return x.v; }),
+             parts: eq.filter(function (x) { return parts.indexOf(x) !== -1; }).map(function (x) { return x.v; }) };
   }
   // A documented formula is often one long line: the variant's name, several equations joined
   // by ", and" and a closing "with ..." in words. On a phone that wraps into a block nobody can
@@ -988,10 +1041,40 @@
     return series.every(function (s) { return s.name === 'Benchmark' || /^[A-Z0-9^][A-Z0-9.^=\-]{0,11}$/.test(s.name) || COUNTRIES.test(s.name); });
   }
 
+  // Tabs (one country or company per tab, often in its own currency) get one sentence that names
+  // every tab, so the line under the chart holds for each tab and not only for the first.
+  function tabsTakeaway(spec, title) {
+    var tabs = (spec.tabs || []).filter(function (t) { return t && t.series && t.x && t.x.length; });
+    if (!tabs.length) return '';
+    var name = String(title).replace(/^The /, '');
+    var rows = tabs.map(function (t) {
+      var s = t.series.filter(function (x) { return !x.reference && x.name !== 'Benchmark' && (x.data || []).some(num); });
+      if (s.length !== 1 || !t.x.every(function (v) { return TIME.test(v); })) return null;
+      var d = s[0].data, j = -1, k = d.findIndex(num);
+      for (var i = d.length - 1; i >= 0; i--) if (num(d[i])) { j = i; break; }
+      return j > k ? { label: t.label, last: d[j], first: d[k], xj: t.x[j], xk: t.x[k], spec: t } : null;
+    });
+    if (tabs.length > 1 && rows.every(Boolean)) {
+      var same = rows.every(function (r) { return r.xj === rows[0].xj && r.xk === rows[0].xk; });
+      var and = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]; };
+      if (same) return cap(when(rows[0].xj)) + ', ' + name + ' was ' + and(rows.map(function (r) { return fmtFor(r.spec)(r.last) + ' for ' + r.label; })) +
+        ', against ' + and(rows.map(function (r) { return fmtFor(r.spec)(r.first); })) + ' ' + when(rows[0].xk) + '.';
+      return cap(name) + ' was ' + and(rows.map(function (r) { return fmtFor(r.spec)(r.last) + ' for ' + r.label + ' ' + when(r.xj); })) + '.';
+    }
+    var one = takeaway(tabs[0], title);
+    return one && tabs.length > 1 ? 'For ' + tabs[0].label + ': ' + one : one;
+  }
+  function fmtFor(spec) {
+    return function (v) {
+      if (spec.format === 'percent') return (v * 100).toFixed(Math.abs(v) < 0.1 ? 2 : 1) + '%';
+      var a = Math.abs(v);
+      return a >= 1000 ? Math.round(v).toLocaleString('en-US') : a >= 10 ? v.toFixed(1) : a >= 0.1 ? v.toFixed(2) : v.toPrecision(2);
+    };
+  }
   // a sentence that answers the question from the example's chart: who came out highest and
   // lowest in the last period, or how a single series moved over the whole period
   function takeaway(spec, title) {
-    if (spec.type === 'tabs') spec = spec.tabs[0];
+    if (spec.type === 'tabs') return tabsTakeaway(spec, title);
     if (!spec || !spec.series || !spec.x || !spec.x.length) return '';
     var x = spec.x, time = x.every(function (v) { return TIME.test(v); });
     var series = spec.series.filter(function (s) { return !s.reference && s.name !== 'Benchmark' && (s.data || []).some(num); });

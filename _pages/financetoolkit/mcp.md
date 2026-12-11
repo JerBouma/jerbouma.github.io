@@ -19,11 +19,11 @@ sidebar:
   connect:
     title: Add it to your assistant
     items:
-      - { name: ChatGPT, logo: openai, url: "#remote-server" }
+      - { name: ChatGPT, logo: openai, url: "#installation" }
       - { name: Claude, logo: claude, url: "https://claude.ai/directory/financetoolkit" }
-      - { name: Gemini, logo: gemini, url: "#remote-server" }
-      - { name: Grok, logo: grok, url: "#remote-server" }
-      - { name: Copilot, logo: copilot, url: "#remote-server" }
+      - { name: Gemini, logo: gemini, url: "#installation" }
+      - { name: Grok, logo: grok, url: "#installation" }
+      - { name: Copilot, logo: copilot, url: "#installation" }
   cta:
     - label: See It in Action
       note: Example chats
