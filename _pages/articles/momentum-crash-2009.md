@@ -1,8 +1,8 @@
 ---
 title: "Momentum and Its Crashes"
 seo_title: "Momentum Crash of 2009: Winners Minus Losers Since 1927"
-date: 2027-02-11 15:00:00 +0100
-last_modified_at: 2027-02-11
+date: 2027-01-21 15:00:00 +0100
+last_modified_at: 2027-01-21
 permalink: /articles/momentum-crash-2009
 excerpt: "One dollar in US momentum at the end of 1926 was worth $88.62 in February 2009 and $44.02 three months later, a fall of 50.3% while the market rose 26.3%. Over the 98 years to the end of 2024 past winners beat past losers by 5.6% a year."
 description: "The momentum crash of 2009 in numbers: past winners beat past losers by 5.6% a year from 1927 to 2024, and lost 50.3% against them in three months of 2009."
