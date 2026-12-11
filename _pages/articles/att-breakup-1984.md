@@ -1,8 +1,8 @@
 ---
 title: "AT&T Breakup 1984: Two Baby Bells Tripled in Six Years"
 seo_title: "AT&T Breakup 1984: What the Baby Bells Did for Shareholders"
-date: 2027-03-25 15:00:00 +0100
-last_modified_at: 2027-03-25
+date: 2027-03-09 15:00:00 +0100
+last_modified_at: 2027-03-09
 permalink: /articles/att-breakup-1984
 excerpt: "Six years after the AT&T breakup of 1 January 1984, the shares of Southwestern Bell had risen 225% and those of Bell Atlantic 241%, against 114% for the S&P 500. Earnings per share hardly grew. The price-to-earnings ratio went from 8.5 to 17.5."
 description: "The AT&T breakup of 1984 in numbers: two Baby Bells rose 225% and 241% in six years against 114% for the S&P 500, as the P/E went from 8.5 to 17.5."
