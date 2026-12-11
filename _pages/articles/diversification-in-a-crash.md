@@ -1,8 +1,8 @@
 ---
 title: "Does Diversification Work in a Crash?"
 seo_title: "Diversification in a Crash: Stock Market Correlations Tested"
-date: 2027-01-07 15:00:00 +0100
-last_modified_at: 2027-01-07
+date: 2026-12-17 15:00:00 +0100
+last_modified_at: 2026-12-17
 permalink: /articles/diversification-in-a-crash
 excerpt: "In the S&P 500's worst fifth of months between 1991 and 2024 it lost 5.5% on average and five other stock markets lost 5.2%. Government bonds held their value in 15 of the 24 worst years for US shares since 1872."
 description: "Diversification in a crash, tested: five stock markets fell 5.2% when the S&P 500 fell 5.5%, while bonds held up in 15 of the 24 worst years for US shares."
