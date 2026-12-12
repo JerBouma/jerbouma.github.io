@@ -2,9 +2,9 @@
 title: "The 2014 Oil Price Crash: Why Brent Fell 72%"
 seo_title: "Oil Price Crash 2014 Explained: Why Brent Fell 72%"
 date: 2026-11-29 09:00:00 +0100
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-12
 permalink: /articles/oil-price-crash-2014
-excerpt: "Brent crude fell 72% between June 2014 and January 2016, while copper and aluminium fell far less. Too much oil, not too little demand, and no producer willing to cut."
+excerpt: "Brent crude fell 72% between June 2014 and January 2016, while copper and aluminium fell far less. There was too much oil, and no large producer was willing to cut."
 description: "The 2014 oil price crash explained: Brent fell 72% from June 2014 to January 2016 as US shale grew and OPEC refused to cut, with World Bank and BIS data."
 layout: single
 classes: wide-sidebar article-document
@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In November 2014 OPEC chose not to cut output while US shale oil kept coming. The World Bank's commodity prices show how far oil fell, why it fell alone and why it stayed down for so long."
+standfirst: "In November 2014 OPEC chose not to cut output while US shale oil kept coming. The World Bank's commodity prices show how far oil fell and why it stayed down for so long."
 key_points:
   - "Brent fell from $111.90 a barrel in June 2014 to $30.80 in January 2016, a fall of 72%."
   - "Copper fell 34% and aluminium 20% over the same months, against 64% and 52% in the 2008 crash, so this was mostly an oil story."
@@ -34,24 +34,29 @@ Why did the oil price collapse without a recession to cause it? Mostly because t
 
 ## Brent Lost 72% in Nineteen Months
 
-Brent is the North Sea crude that serves as the benchmark for most of the world's oil, and WTI (West Texas Intermediate) is its US counterpart. Both in US dollars per barrel, as a monthly average:
+Brent is the North Sea crude that serves as the benchmark for most of the world's oil, and WTI (West Texas Intermediate) is its US counterpart. Both in US dollars per barrel, as a monthly average, and in the second tab the same series up to December 2025:
 
 {% capture code_brent %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="2010-01-01")
+economics = Economics(start_date="2010-01-01", end_date="2025-12-31")
 
 prices = economics.get_commodity_prices()
-oil = prices.loc["2010-01":"2017-12", ["Crude oil Brent", "Crude oil WTI"]]
+oil = prices.loc["2010-01":"2025-12", ["Crude oil Brent", "Crude oil WTI"]]
+
+# the first tab: the crash and the years around it
+crash_years = oil.loc["2010-01":"2017-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="oc-brent" src="/assets/data/article-charts.json" label="Brent and WTI crude oil prices, 2010 to 2017" code=code_brent mcp="What were the monthly prices of Brent and WTI crude oil from 2010 to 2017 in the World Bank commodity price data, and how far did Brent fall between June 2014 and January 2016?" %}
+{% include ft-chart.html id="oc-brent" src="/assets/data/article-charts.json" label="Brent and WTI crude oil prices, monthly, 2010 to 2017 and 2010 to 2025" code=code_brent mcp="What were the monthly prices of Brent and WTI crude oil from January 2010 to December 2025 in the World Bank commodity price data, how far did Brent fall between June 2014 and January 2016, and in which month was it first back above its price of June 2014?" %}
 
 From 2011 to mid-2014, Brent stayed mostly between $100 and $125 a barrel. The fall began in July 2014 and sped up after 27 November, when OPEC [kept its production ceiling at 30 million barrels a day](https://www.opec.org/pr-detail/84-27-nov-2014.html){:target="_blank"}. Brent averaged $78.40 that month, $62.30 in December and $48.10 in January 2015.
 
 **Brent fell 72% between June 2014 and January 2016, from $111.90 to $30.80 a barrel.** A partial rebound in spring 2015 faded by the summer. As a yearly average, Brent went from $108.90 in 2013 to $52.40 in 2015 and $44.10 in 2016, so for oil producers the income from each barrel roughly halved and stayed there for three years.
+
+It took until March 2022, the month after Russia invaded Ukraine, for Brent to get back above its price of June 2014, with an average of $115.60. It reached $120.10 that June and then gave up most of the gain over the next three years. In December 2025 it was $62.70 a barrel, 44% below its level of June 2014.
 
 ## Oil Fell Far More Than Metals
 
@@ -82,7 +87,7 @@ fall_2008 = (prices.loc["2008-12"] / prices.loc["2008-07"] - 1) * 100
 
 In the 2008 crash everything fell together. Between July and December 2008, Brent fell 69%, copper 64% and aluminium 52%, because the financial crisis hit demand for all of them at once.
 
-**In 2014 to 2016, copper fell 34% and aluminium 20% while Brent fell 72%.** The world economy did slow, above all in China, and metals fell too, but oil fell more than twice as far as copper. That gap points to something in the oil market itself. Lutz Kilian made this distinction formal in 2009: oil price shocks from supply have different causes and different effects from shocks to global demand, and treating them as one hides both. That the gap comes from supply is my reading; the chart shows the size of the moves, not their cause.
+**In 2014 to 2016, copper fell 34% and aluminium 20% while Brent fell 72%.** The world economy did slow, above all in China, and metals fell too, but oil fell more than twice as far as copper. That gap points to something in the oil market itself. Lutz Kilian made this distinction formal in 2009: oil price shocks from supply have different causes and different effects from shocks to global demand, and treating them as one mixes the two up. That the gap comes from supply is my reading, as the chart only shows the size of the moves.
 
 ## The US Discount Disappeared
 
@@ -136,7 +141,7 @@ The rouble fell furthest. On 16 December 2014, the Bank of Russia raised its pol
 
 ## It Lasted Because No One Cut
 
-Oil had crashed before, and in this one the low price lasted much longer. Brent as a percentage of its price in the peak month, for the 48 months after the peaks of November 1985, July 2008 and June 2014:
+Oil had crashed before, but this time the low price lasted much longer. Brent as a percentage of its price in the peak month, for the 48 months after the peaks of November 1985, July 2008 and June 2014:
 
 {% capture code_crashes %}
 ```python
@@ -166,7 +171,7 @@ All three fell to about a third of their peak. In 1986, Saudi Arabia stopped hol
 
 ## Then and Now: 2020 Showed What a Cut Can Do
 
-The same mechanism played out in 2020, faster. In March, talks between OPEC and Russia on deeper cuts failed and Saudi Arabia raised its output, just as lockdowns emptied the roads. Brent and WTI in 2019 to 2021 and, in the second tab, the rouble and the krone per dollar, with January 2020 at 100:
+The same thing happened in 2020, only faster. In March, talks between OPEC and Russia on deeper cuts failed and Saudi Arabia raised its output, just as lockdowns emptied the roads. Brent and WTI in 2019 to 2021 and, in the second tab, the rouble and the krone per dollar, with January 2020 at 100:
 
 {% capture code_then_now %}
 ```python
@@ -190,18 +195,18 @@ fx = fx / fx.loc["2020-01-01":"2020-01-31"].mean() * 100
 
 Brent fell from $63.60 in January 2020 to $23.30 in April, and within weeks the dollar rose by close to 30% against both the rouble and the krone. This time the producers cut quickly: on 12 April 2020 OPEC and its partners agreed to a record cut of 9.7 million barrels a day.
 
-**Brent was back at its January 2020 level by March 2021, and spent only two months at half its starting price or less.** Demand came back as well, so the cut is not the whole story. Next to it, though, 2014 shows how long a glut lasts when no large producer will make room. The series to watch for it are the ones in this article: the oil price against industrial metals, to tell supply from demand, the Brent-WTI spread for where the extra oil comes from, and the currencies of the exporters for who pays for it.
+**Brent was back at its January 2020 level by March 2021, and spent only two months at half its starting price or less.** Demand came back as well, so the cut explains only part of the recovery. The years after 2014 show how long a glut lasts when no large producer will make room. The series to watch for it are the ones in this article. The oil price against industrial metals helps to tell supply from demand, the Brent-WTI spread shows where the extra oil comes from, and the currencies of the exporters show who pays for it.
 
 
 ### Data and method
 
-**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2021, and the Bank for International Settlements' daily US dollar exchange rates and central bank policy rates, 2014 to 2021.
+**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2025, and the Bank for International Settlements' daily US dollar exchange rates and central bank policy rates, 2014 to 2021.
 
 **How the series is built:** the World Bank prices are monthly averages in US dollars: Brent and WTI per barrel, copper and aluminium per metric ton on the London Metal Exchange. The BIS exchange rates are units of each currency per US dollar, as reported by the central banks.
 
 **What I did to it:** I indexed prices to the month of the oil price peak and the exchange rates to the average of June 2014 (or January 2020), and filled the exchange rates forward over weekends and holidays. The spread is Brent minus WTI. For the crash comparison, each line is the monthly Brent price divided by its price in the peak month, and I counted the months at 50% or less.
 
-**Limits:** all prices are in dollars of the time, not adjusted for inflation, which matters little within a few years. Monthly averages hide the daily extremes, such as the negative WTI price of 20 April 2020. The data shows the timing and the size of the moves; the role of shale and OPEC comes from the decisions described in the sources, not from the prices themselves.
+**Limits:** all prices are in dollars of the time, not adjusted for inflation, which matters little within a few years but more when December 2025 is compared with June 2014. Monthly averages hide the daily extremes, such as the negative WTI price of 20 April 2020. The prices only show the timing and the size of the moves, and the role of shale and OPEC comes from the decisions described in the sources.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads both datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
