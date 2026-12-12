@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Mexico meant to devalue the peso by 15% in December 1994 and ended up with a currency worth less than half. The data shows what ran out before the band broke and what the next year cost."
+standfirst: "Mexico meant to devalue the peso by 15% in December 1994 and ended up with a currency worth less than half. The country's reserves had run low, and output fell by a tenth within two quarters."
 key_points:
   - "The peso went from 3.4662 per US dollar on 19 December 1994 to 7.60 on 9 March 1995, a loss of 54.4% of its value in 80 days."
   - "Mexico's reserves fell from $25.3 billion at the end of 1993 to $6.4 billion at the end of 1994, while it ran a current account deficit of 5.4% of GDP."
@@ -30,7 +30,7 @@ cover:
 
 On 19 December 1994, a US dollar cost 3.4662 Mexican pesos. On 9 March 1995 it cost 7.60, which means the peso had lost 54% of its value in 80 days.
 
-How does a currency that a central bank keeps inside a band lose half its value in under three months? Mexico had been borrowing about 5% of its GDP abroad each year, the reserves that defended the band had fallen from $25.3 billion to $6.4 billion, and much of the government's short-term debt was linked to the dollar. When the band was widened by 15%, investors who had trusted it left at once. A fixed exchange rate is a promise backed by reserves, so how large those reserves are compared with the money that can leave says how long the promise can last. I follow Mexico from 1988 to 2000 with the Bank for International Settlements' daily exchange rates and consumer prices, the Global Macro Database, the World Bank's reserve data and the OECD's figures on output and unemployment.
+How does a currency that a central bank keeps inside a band lose half its value in under three months? Mexico had been borrowing about 5% of its GDP abroad each year, the reserves that defended the band had fallen from $25.3 billion to $6.4 billion, and much of the government's short-term debt was linked to the dollar. When the band was widened by 15%, investors who had trusted it left at once. How long a central bank can hold a fixed exchange rate depends on how large its reserves are compared with the money that can leave. I follow Mexico from 1988 to 2000 with the Bank for International Settlements' daily exchange rates and consumer prices, the Global Macro Database, the World Bank's reserve data and the OECD's figures on output and unemployment.
 
 ## The Peso Lost Half Its Value in 80 Days
 
@@ -52,13 +52,13 @@ value_lost = 1 - peso.loc["1994-12-19"] / peso
 {% endcapture %}
 {% include ft-chart.html id="tq-peso" src="/assets/data/article-charts.json" label="Mexican pesos per US dollar, daily, 1994 to 1996" code=code_peso mcp="Using the BIS daily exchange rates, how many Mexican pesos did a US dollar cost on each day from 1 December 1994 to 31 March 1995, and on which day was the peso at its weakest?" %}
 
-On 20 December the government moved the weak edge of the band by 15%, to 4.0016 pesos per dollar, and the peso closed at 3.95. It was meant as a one-off devaluation. Instead, the central bank kept losing dollars for two more days, and on 22 December the government let the peso float. It closed at 4.85 that day and at 5.75 on 27 December.
+On 20 December the government moved the weak edge of the band by 15%, to 4.0016 pesos per dollar, and the peso closed at 3.95. It was meant as a one-off devaluation, but the central bank kept losing dollars for two more days and on 22 December the government let the peso float. It closed at 4.85 that day and at 5.75 on 27 December.
 
 **From 19 December 1994 to 9 March 1995, the peso went from 3.4662 to 7.60 per dollar, a loss of 54.4% of its value in 80 days.** A devaluation of 15% had turned into one more than three times as large, and the peso did not come back. It was at its weakest on 9 November 1995, at 8.05 per dollar, and ended 1996 at 7.8765. The fall in other Latin American markets that followed became known as the 'tequila effect', which is where the crisis got its name.
 
 ## Reserves Fell From $25 Billion to $6 Billion in a Year
 
-A band like Mexico's holds for as long as the central bank has dollars to sell at its edge. Three yearly series show how the dollars ran out, the current account balance, the real exchange rate and the reserves:
+The Bank of Mexico could only hold the band for as long as it had dollars to sell. Mexico's current account balance, real exchange rate and reserves, all yearly, show how it ran out of them:
 
 {% capture code_setup %}
 ```python
@@ -82,11 +82,11 @@ policy_rate = policy_rate.loc["1994-01-01":"1994-12-31"].dropna()
 {% endcapture %}
 {% include ft-chart.html id="tq-setup" src="/assets/data/article-charts.json" label="Mexico's current account balance, real effective exchange rate and total reserves, 1988 to 2000" code=code_setup mcp="Using the Global Macro Database and the World Bank, what were the current account balance as a share of GDP, the real effective exchange rate and the total reserves of Mexico in each year from 1988 to 2000?" %}
 
-The current account adds up a country's trade and income with the rest of the world, and a deficit has to be borrowed abroad. Mexico's deficit grew from 1.0% of GDP in 1988 to 5.4% in 1994. Over the same years Mexican prices rose faster than those of its trading partners while the peso barely moved, so by 1993 the real exchange rate was 27.5% above its level of 1990. Mexican goods had become expensive, and imports cheap.
+The current account adds up a country's trade and income with the rest of the world, and a deficit has to be borrowed abroad. Mexico's deficit grew from 1.0% of GDP in 1988 to 5.4% in 1994. Over the same years Mexican prices rose faster than those of its trading partners while the peso barely moved, so by 1993 the real exchange rate was 27.5% above its level of 1990, which made Mexican goods expensive and imports cheap.
 
 Foreign investors paid for the gap by buying short-term government paper, and in 1994 they became harder to keep. The Federal Reserve raised its policy rate from 3% to 5.5% between February and November, so dollar assets paid more. On 23 March the presidential candidate Luis Donaldo Colosio was assassinated. To keep investors in, the government replaced peso bills with tesobonos, bills whose value was tied to the dollar, and according to the IMF's [history of the crisis](https://www.imf.org/external/pubs/ft/history/2012/pdf/c10.pdf){:target="_blank"} their share of the outstanding debt went from 6% to 50% between February and November.
 
-**Mexico's reserves fell from $25.3 billion at the end of 1993 to $6.4 billion at the end of 1994.** By then the government owed far more dollars at short notice than the central bank held, and a 15% devaluation showed everyone that the band could be moved after all. Jeffrey Sachs, Aaron Tornell and Andrés Velasco [argue](https://www.nber.org/papers/w5563){:target="_blank"} that the panic that followed fed on itself, and that it could only do so once the reserves were low and the short-term dollar debt was high. The yearly data only shows the levels, so the panic is their reading and mine.
+**Mexico's reserves fell from $25.3 billion at the end of 1993 to $6.4 billion at the end of 1994.** By then the government owed far more dollars at short notice than the central bank held, and a 15% devaluation showed everyone that the band could be moved after all. Jeffrey Sachs, Aaron Tornell and Andrés Velasco [argue](https://www.nber.org/papers/w5563){:target="_blank"} that the panic that followed fed on itself, and that it could only do so once the reserves were low and the short-term dollar debt was high. The yearly data only shows the levels, so that panic is their reading, and mine too.
 
 ## Inflation Went From 7% to 52% in a Year
 
@@ -115,7 +115,7 @@ The price rises also undid part of the devaluation. Against the dollar the peso 
 
 ## Output Fell 10% in Two Quarters, Then Recovered on Exports
 
-The real economy took the hit in the first half of 1995. Real GDP of Mexico and the United States and, in the other tabs, Mexico's unemployment rate and its exports as a share of GDP:
+Output fell in the first half of 1995. Real GDP of Mexico and the United States and, in the other tabs, Mexico's unemployment rate and its exports as a share of GDP:
 
 {% capture code_gdp %}
 ```python
@@ -142,7 +142,7 @@ Mexico's real GDP fell 4.6% in the first quarter of 1995 and 6.1% in the second,
 
 On 31 January 1995 the United States and the IMF announced a support package that was put at $50 billion. The US Treasury lent $20 billion of it from its Exchange Stabilization Fund, and the IMF [approved](https://www.imf.org/external/np/sec/pr/1995/pr9510.htm){:target="_blank"} a credit of $17.8 billion a day later. The money let Mexico pay off the tesobonos as they fell due, and Mexico repaid the United States by January 1997, ahead of schedule.
 
-**Mexico's real GDP fell 10.4% between the fourth quarter of 1994 and the second quarter of 1995, and was back at its old level in the fourth quarter of 1996.** The recovery came from abroad. Exports went from 12.8% of GDP in 1994 to 22.9% in 1995, and the current account deficit shrank from 5.4% of GDP to 0.4%. The cheaper peso, the North American Free Trade Agreement, in force since January 1994, and a growing US economy all pointed the same way. Which of the three did most is not something these series can tell.
+**Mexico's real GDP fell 10.4% between the fourth quarter of 1994 and the second quarter of 1995, and was back at its old level in the fourth quarter of 1996.** The recovery came from exports, which went from 12.8% of GDP in 1994 to 22.9% in 1995, while the current account deficit shrank from 5.4% of GDP to 0.4%. The cheaper peso, the North American Free Trade Agreement, in force since January 1994, and a growing US economy all worked in the same direction, and these series can't tell which of the three did most.
 
 ## Then and Now: Thailand Repeated It in 1997
 
@@ -174,7 +174,7 @@ The baht went from 24.52 per dollar on 1 July 1997 to 30.18 a day later and 56.1
 
 **After 500 trading days, a dollar cost 127% more pesos than before the peg broke, but only 50% more baht.** The baht won back a good part of its fall and the peso none of it, and the difference is in the prices. Thai inflation peaked at 8.0% in 1998, against 35.0% in Mexico in 1995, so Mexico needed a weaker peso just to stay where it was.
 
-The series to watch for a fixed exchange rate under strain are the ones in the second chart: a current account deficit that keeps growing, a real exchange rate that rises behind the fixed rate, and reserves that are small next to the short-term debt in foreign currency. Mexico kept its floating peso afterwards. When the oil price fell from 2014, the dollar rose 39% against the peso in a year and a half, as described in [the oil price crash of 2014 to 2016](/articles/oil-price-crash-2014), and there was no band left to break.
+The series to watch for a fixed exchange rate under strain are the ones in the second chart: a current account deficit that keeps growing, a real exchange rate that rises behind the fixed rate, and reserves that are small next to the short-term debt in foreign currency. Mexico kept its floating peso afterwards, so there was no band to defend when the oil price fell from 2014 and the dollar rose 39% against the peso in a year and a half, as described in [the oil price crash of 2014 to 2016](/articles/oil-price-crash-2014).
 
 
 ### Data and method
