@@ -1,0 +1,12 @@
+{%- comment -%}
+  The kicker of an article as its own page shows it: "Economic history · Part 4" for a series
+  article (the part counted as in article__series.html), otherwise its first tag.
+{%- endcomment -%}
+{%- assign _a = include.art -%}
+{%- if _a.series and site.data.series[_a.series] -%}
+{%- assign _sp = site.pages | where: "collection", "article" | where: "series", _a.series | sort: "date" -%}
+{%- for p in _sp %}{% if p.url == _a.url %}{% assign _part = forloop.index %}{% endif %}{% endfor -%}
+<b>{{ site.data.series[_a.series].name }}</b> · Part {{ _part }}
+{%- else -%}
+<b>{{ _a.tags | first }}</b>
+{%- endif -%}

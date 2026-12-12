@@ -1,0 +1,61 @@
+// The link-in-bio page (/links, _pages/links.md): one narrow column, phone first, that the
+// YouTube and Instagram shorts point to. The cards look like the article and chart cards the
+// shorts show: rounded panels with a thin border, the series kicker in the accent colour.
+.layout--links { min-height: 100vh; }
+.lk-app .page__content.lk {
+  max-width: 600px; margin: 0 auto; padding: 32px 16px 64px; float: none; width: auto; background: transparent !important;
+  a { text-decoration: none; }
+}
+.lk {
+  h2 { border: 0 !important; padding: 0 !important; }
+  .lk-head { text-align: center; margin-bottom: 28px; }
+  .lk-head__avatar { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--card-border); object-fit: cover; }
+  .lk-head__name { margin: 8px 0 4px; font-family: 'Mr Dafoe', cursive; font-weight: 400; font-size: 2.6rem; letter-spacing: 0; color: var(--text-primary); }
+  .lk-head__line { margin: 0 auto 12px; max-width: 30em; color: var(--text-secondary); font-size: 0.98rem; line-height: 1.5; }
+  .lk-head__social { display: flex; justify-content: center; gap: 18px; font-size: 1.3rem;
+    a { color: var(--text-muted); transition: color 0.2s ease; &:hover { color: var(--accent-color); } } }
+
+  .lk-section { margin-top: 32px; }
+  .lk-label { margin: 0 0 10px; color: var(--text-muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .lk-count { margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--card-border); letter-spacing: 0; }
+  .lk-kicker { display: block; margin: 0 0 4px; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    b { color: var(--accent-color); font-weight: 600; } }
+  .lk-meta { display: block; color: var(--text-muted); font-size: 0.8rem; }
+
+  .lk-feature { display: block; overflow: hidden; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card-bg); transition: border-color 0.2s ease, transform 0.2s ease;
+    &:hover { border-color: var(--card-hover-border); transform: translateY(-1px); }
+    h2 { margin: 2px 0 6px; color: var(--text-primary); font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.3px; }
+  }
+  .lk-feature__img { aspect-ratio: 16 / 9; overflow: hidden; picture { display: block; height: 100%; } img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  .lk-feature__body { padding: 14px 18px 16px; }
+
+  .lk-tool { overflow: hidden; margin-bottom: 10px; padding: 14px 16px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card-bg);
+    h2 { margin: 0 0 6px; color: var(--text-primary); font-size: 1.2rem; letter-spacing: -0.3px; }
+    p { margin: 0 0 12px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; text-align: center; }
+  }
+  .lk-connect { margin: 0 0 12px; padding: 0; border: 0; background: none; }
+  .lk-connect .sidebar-connect__icon { width: 40px; height: 40px; img { width: 22px; height: 22px; } }
+  .lk-connect a.sidebar-connect__btn { font-size: 0.72rem; }
+  .lk-tool__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .lk-btn { flex: 1 1 0; min-width: 0; display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; white-space: nowrap;
+    border: 1px solid var(--card-border); color: var(--text-primary) !important; font-size: 0.84rem; font-weight: 600; transition: border-color 0.2s ease;
+    &:hover { border-color: var(--accent-color); } }
+  .lk-btn--primary { border: 0; background: var(--btn-gradient); color: #fff !important; &:hover { background: var(--btn-gradient-hover); } }
+  .lk-search { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--input-bg); color: var(--text-muted);
+    input { flex: 1; min-width: 0; margin: 0; padding: 11px 0; border: 0; background: none; box-shadow: none; color: var(--text-primary); font-size: 16px; outline: none; }
+    &:focus-within { border-color: var(--accent-color); } }
+  .lk-list { list-style: none; margin: 0 !important; padding: 0 !important;
+    li { margin: 0 0 8px; }
+    a { display: flex; gap: 12px; align-items: center; padding: 8px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card-bg); transition: border-color 0.2s ease;
+      &:hover { border-color: var(--card-hover-border); } }
+  }
+  .lk-list__img { flex: 0 0 88px; height: 60px; overflow: hidden; border-radius: 8px; background: var(--card-border);
+    position: relative;
+    picture { position: absolute; inset: 0; }
+    &, .page__content & { img, img:not([src*="shields.io"]):not([src*="pepy.tech"]) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover; display: block; } } }
+  .lk-list__text { min-width: 0; }
+  .lk-list__title { display: block; margin: 0 0 2px; color: var(--text-primary); font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+  .lk-py { margin: 0; text-align: center; color: var(--text-muted); font-size: 0.86rem; a { color: var(--text-secondary); &:hover { color: var(--accent-color); } } }
+  .lk-empty { color: var(--text-muted); text-align: center; }
+  .lk-foot { margin: 40px 0 0; text-align: center; font-size: 0.85rem; a { color: var(--text-muted); &:hover { color: var(--accent-color); } } }
+}
