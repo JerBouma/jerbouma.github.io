@@ -90,21 +90,26 @@ Foreign investors paid for the gap by buying short-term government paper, and in
 
 ## Inflation Went From 7% to 52% in a Year
 
-A peso worth half as much makes every import twice as expensive in pesos, and that reached consumer prices within months. Inflation in Mexico, as the change in consumer prices on the same month a year earlier:
+A peso worth half as much makes every import twice as expensive in pesos, and that reached consumer prices within months. Inflation in Mexico, as the change in consumer prices on the same month a year earlier, and in the second tab the same series up to December 2025:
 
 {% capture code_inflation %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1993-01-01", end_date="1998-12-31")
+economics = Economics(start_date="1993-01-01", end_date="2025-12-31")
 
 inflation = economics.get_inflation_rate(countries=["Mexico"])
+
+# the first tab: the crisis years
+crisis = inflation.loc["1993":"1998"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="tq-inflation" src="/assets/data/article-charts.json" label="Inflation in Mexico, monthly, 1993 to 1998" code=code_inflation mcp="What was the inflation rate of Mexico, as the change in consumer prices on a year earlier, in each month from January 1993 to December 1998?" %}
+{% include ft-chart.html id="tq-inflation" src="/assets/data/article-charts.json" label="Inflation in Mexico, monthly, 1993 to 1998 and 1993 to 2025" code=code_inflation mcp="What was the inflation rate of Mexico, as the change in consumer prices on a year earlier, in each month from January 1993 to December 2025, and what was its average from 2002 to 2025?" %}
 
 **Consumer price inflation rose from 7.1% in December 1994 to 52.0% in December 1995.** Inflation had come down from 11.3% in January 1993 while the band held, and that was lost in twelve months. Inflation did not fall below 20% again until July 1997.
+
+After that it kept falling. It dropped below 5% in December 2001, and from 2002 to 2025 it averaged 4.5%, with a high of 8.7% in August 2022. In December 2025 it was 3.7%.
 
 The price rises also undid part of the devaluation. Against the dollar the peso was worth 55% less at the end of 1995 than before the band broke, but the real exchange rate, which corrects for the difference in inflation, was 33% lower in 1995 than in 1994. In 1997 it was 13% lower, and in 2000 it was back above its level of 1994. A devaluation makes a country cheaper for as long as its own prices don't catch up, and in Mexico they caught up within five years.
 
