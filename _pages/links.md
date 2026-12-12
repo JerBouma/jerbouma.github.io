@@ -4,11 +4,11 @@ redirect_from:
   - /bio
   - /link
 title: Links
-seo_title: "Jeroen Bouma: Articles, the Finance Toolkit and its MCP Server"
+seo_title: "Jeroen Bouma: Articles, Finance Toolkit and Finance Database"
 seo_title_suffix: false
-description: "Every article on economic history, company history and finance tested on data, plus the Finance Toolkit and its MCP server for Claude, ChatGPT, Gemini, Grok and Copilot."
-excerpt: "Every article, plus the Finance Toolkit and its MCP server."
-layout: default
+description: "Every article on economic history, company history and finance tested on data, plus the Finance Toolkit and Finance Database and their MCP servers for AI assistants."
+excerpt: "Every article, plus the Finance Toolkit, the Finance Database and their MCP servers."
+layout: links
 classes: lk-app
 author_profile: false
 image: /assets/images/projects/FinanceToolkitMCP.jpg
@@ -50,15 +50,10 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
 
 <section class="lk-section">
   <p class="lk-label">Try it yourself</p>
-  <div class="lk-tool lk-tool--mcp">
-    <div class="lk-tool__head">
-      <img src="/assets/images/projects/FinanceToolkitMCP.webp" alt="" width="1280" height="720" loading="lazy">
-    </div>
-    <div class="lk-tool__body">
-      <h2>Finance Toolkit MCP server</h2>
-      <p>Ask your AI assistant the questions from the videos and it calculates the answer with real data. The server is free; you only need an FMP API key, and the free plan is enough to try it.</p>
-      <div class="sidebar-connect lk-connect">
-        <strong class="sidebar-connect__title">Add it to your assistant</strong>
+  <div class="lk-tool">
+    <h2>Ask your AI assistant</h2>
+    <p>Two free MCP servers give your assistant real financial data: the Finance Toolkit for 1400+ metrics and economic data, the Finance Database for 300,000+ stocks, ETFs and indices.</p>
+    <div class="sidebar-connect lk-connect">
         <div class="sidebar-connect__row">
           <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="ChatGPT"><span class="sidebar-connect__icon"><img src="/assets/images/logos/openai.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">ChatGPT</span></a>
           <a class="sidebar-connect__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener" title="Claude"><span class="sidebar-connect__icon"><img src="/assets/images/logos/claude.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Claude</span></a>
@@ -66,26 +61,20 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
           <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Grok"><span class="sidebar-connect__icon"><img src="/assets/images/logos/grok.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Grok</span></a>
           <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Copilot"><span class="sidebar-connect__icon"><img src="/assets/images/logos/copilot.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Copilot</span></a>
         </div>
-      </div>
-      <div class="lk-tool__actions">
-        <a class="lk-btn lk-btn--primary" href="/projects/financetoolkit/mcp#installation">Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-        <a class="lk-btn" href="/projects/mcp-chat?server=ft">See example chats</a>
-      </div>
     </div>
+    <div class="lk-tool__actions">
+      <a class="lk-btn" href="/projects/financetoolkit/mcp#installation">Finance Toolkit MCP <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="lk-btn" href="/projects/financedatabase/mcp#installation">Finance Database MCP <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <a class="lk-more" href="/projects/mcp-chat">See example chats</a>
   </div>
   <div class="lk-tool">
-    <div class="lk-tool__head">
-      <img src="/assets/images/projects/FinanceToolkit.webp" alt="" width="1280" height="463" loading="lazy">
-    </div>
-    <div class="lk-tool__body">
-      <h2>Finance Toolkit</h2>
-      <p>The open-source Python library behind every chart: 1400+ financial metrics, from ratios and risk to economic data by country. Each chart in an article has a Python button with the code that made it.</p>
-      <button type="button" class="lk-pip" data-copy="pip install financetoolkit" title="Copy"><code>pip install financetoolkit</code><i class="fas fa-copy" aria-hidden="true"></i></button>
-      <div class="lk-tool__actions">
-        <a class="lk-btn lk-btn--primary" href="/projects/financetoolkit">Explore the Toolkit <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-        <a class="lk-btn" href="https://github.com/JerBouma/FinanceToolkit" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-      </div>
-    </div>
+    <h2>Use it in Python</h2>
+    <p>Both are open-source Python libraries. Each chart in an article has a Python button with the code that made it.</p>
+    <a class="lk-lib" href="/projects/financetoolkit"><span><b>Finance Toolkit</b> ratios, risk, valuation and economic data</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <button type="button" class="lk-pip" data-copy="pip install financetoolkit" title="Copy"><code>pip install financetoolkit</code><i class="fas fa-copy" aria-hidden="true"></i></button>
+    <a class="lk-lib" href="/projects/financedatabase"><span><b>Finance Database</b> stocks, ETFs and indices by sector, industry and country</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <button type="button" class="lk-pip" data-copy="pip install financedatabase" title="Copy"><code>pip install financedatabase</code><i class="fas fa-copy" aria-hidden="true"></i></button>
   </div>
 </section>
 
@@ -104,6 +93,8 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
   <p class="lk-empty" id="lk-empty" hidden>No article matches that search.</p>
 </section>
 
+<p class="lk-foot"><a href="/">jeroenbouma.com</a></p>
+
 </div>
 
 <script>
@@ -118,11 +109,12 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
     });
     empty.hidden = n > 0;
   });
-  var pip = document.querySelector('.lk-pip');
-  pip.addEventListener('click', function () {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(pip.getAttribute('data-copy')).then(function () {
-      pip.classList.add('is-copied'); setTimeout(function () { pip.classList.remove('is-copied'); }, 1500);
+  document.querySelectorAll('.lk-pip').forEach(function (pip) {
+    pip.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(pip.getAttribute('data-copy')).then(function () {
+        pip.classList.add('is-copied'); setTimeout(function () { pip.classList.remove('is-copied'); }, 1500);
+      });
     });
   });
 })();

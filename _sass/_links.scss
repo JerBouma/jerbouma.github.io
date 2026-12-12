@@ -1,6 +1,7 @@
 // The link-in-bio page (/links, _pages/links.md): one narrow column, phone first, that the
 // YouTube and Instagram shorts point to. The cards look like the article and chart cards the
 // shorts show: rounded panels with a thin border, the series kicker in the accent colour.
+.layout--links { min-height: 100vh; }
 .lk-app .page__content.lk {
   max-width: 600px; margin: 0 auto; padding: 32px 16px 64px; float: none; width: auto; background: transparent !important;
   a { text-decoration: none; }
@@ -28,13 +29,12 @@
   .lk-feature__img { aspect-ratio: 16 / 9; overflow: hidden; picture { display: block; height: 100%; } img { width: 100%; height: 100%; object-fit: cover; display: block; } }
   .lk-feature__body { padding: 14px 18px 16px; }
 
-  .lk-tool { overflow: hidden; margin-bottom: 14px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card-bg);
+  .lk-tool { overflow: hidden; margin-bottom: 14px; padding: 18px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card-bg);
     h2 { margin: 0 0 6px; color: var(--text-primary); font-size: 1.2rem; letter-spacing: -0.3px; }
     p { margin: 0 0 12px; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.55; }
+    .lk-pip:last-child { margin-bottom: 0; }
   }
-  .lk-tool__head img { display: block; width: 100%; height: auto; }
-  .lk-tool__body { padding: 16px 18px 18px; }
-  .lk-connect { margin: 0 0 14px; }
+  .lk-connect { margin: 4px 0 16px; padding: 0; border: 0; background: none; }
   .lk-connect .sidebar-connect__icon { width: 44px; height: 44px; img { width: 24px; height: 24px; } }
   .lk-connect a.sidebar-connect__btn { font-size: 0.72rem; }
   .lk-tool__actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -42,6 +42,11 @@
     border: 1px solid var(--card-border); color: var(--text-primary) !important; font-size: 0.9rem; font-weight: 600; transition: border-color 0.2s ease;
     &:hover { border-color: var(--accent-color); } }
   .lk-btn--primary { border: 0; background: var(--btn-gradient); color: #fff !important; &:hover { background: var(--btn-gradient-hover); } }
+  .lk-more { display: block; margin-top: 12px; text-align: center; color: var(--text-muted) !important; font-size: 0.86rem; &:hover { color: var(--accent-color) !important; } }
+  .lk-lib { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0 6px; color: var(--text-secondary) !important; font-size: 0.9rem; line-height: 1.4;
+    b { display: block; color: var(--text-primary); font-size: 1rem; }
+    i { color: var(--accent-color); }
+    &:hover b { color: var(--accent-color); } }
   .lk-pip { display: flex; width: 100%; justify-content: space-between; align-items: center; margin: 0 0 12px; padding: 9px 12px; border: 1px solid var(--card-border); border-radius: 10px;
     background: var(--input-bg); color: var(--text-muted); cursor: pointer; font: inherit;
     code { background: none !important; border: 0 !important; padding: 0; color: var(--text-primary); font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.86rem; }
@@ -62,4 +67,5 @@
   .lk-list__text { min-width: 0; }
   .lk-list__title { display: block; margin: 0 0 2px; color: var(--text-primary); font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
   .lk-empty { color: var(--text-muted); text-align: center; }
+  .lk-foot { margin: 40px 0 0; text-align: center; font-size: 0.85rem; a { color: var(--text-muted); &:hover { color: var(--accent-color); } } }
 }

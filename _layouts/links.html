@@ -1,0 +1,16 @@
+---
+---
+{%- comment -%}
+  The link-in-bio page (/links): a page of its own for viewers of the shorts, without the
+  site's menu bar, search or footer. Same head (theme, fonts, analytics) as every other page.
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 | default: "en" }}" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+  <body class="layout--links{% if page.classes %} {{ page.classes }}{% endif %}">
+    {{ content }}
+  </body>
+</html>
