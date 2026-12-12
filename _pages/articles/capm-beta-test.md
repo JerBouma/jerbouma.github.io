@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "William Sharpe's capital asset pricing model says that a share earns more only when it moves more with the market. Costs of equity and the alpha of fund managers are built on that one line."
+standfirst: "William Sharpe's capital asset pricing model says that a share earns more only when it moves more with the market. It is used to set the cost of equity of companies and to measure the alpha of fund managers."
 key_points:
   - "Between 1932 and 2024 the fifth of US industries with the highest beta returned 10.7% a year above Treasury bills and the fifth with the lowest 9.8%, a difference of 1.0 percentage point where the CAPM gives 5.3."
-  - "Beta did measure risk: in the 436 months in which the market fell the highest-beta group lost 5.3% on average and the lowest 2.6%, and one dollar from the end of 1931 grew to $51,325 in the lowest group against $19,034 in the highest."
-  - "The result depends on the period: beta earned 6.9 percentage points a year per unit between 1932 and 1964, and between July 1963 and December 2024 the highest group returned 7.7% a year against 7.9% for the lowest."
+  - "Beta did measure risk, with an average loss of 5.3% for the highest-beta group and 2.6% for the lowest in the 436 months in which the market fell, and one dollar from the end of 1931 grew to $51,325 in the lowest group against $19,034 in the highest."
+  - "The result depends on the period, because beta earned 6.9 percentage points a year per unit between 1932 and 1964, while between July 1963 and December 2024 the highest group returned 7.7% a year against 7.9% for the lowest."
 cover:
   image: /assets/images/articles/capm-beta-test/cover.jpg
   alt: "Black-and-white photograph of the floor of the New York Stock Exchange in 1963, with a broker in a dark suit holding a slip of paper in the air in front of a trading post, surrounded by other brokers."
@@ -30,7 +30,9 @@ cover:
 
 Between January 1932 and December 2024 the fifth of US industries with the highest beta returned 10.7% a year above Treasury bills. The fifth with the lowest beta returned 9.8%, with a beta of 0.78 against 1.36 for the highest.
 
-Do high-beta stocks earn more? A little, and far less than the capital asset pricing model (CAPM) says. The market returned 9.1% a year above Treasury bills in those 93 years, which in the model puts the two groups 5.3 percentage points apart, and in the data they were 1.0 point apart. This matters because the CAPM is behind most estimates of a company's cost of equity and most measurements of a fund manager's alpha, and both are off in a known direction when the reward for beta is smaller than the model assumes. I use the daily returns of Kenneth French's 49 US industry portfolios and of his market factor from July 1926 to December 2024, and his five factors from July 1963.
+Do high-beta stocks earn more? They do, but the difference is far smaller than the capital asset pricing model (CAPM) says. The market returned 9.1% a year above Treasury bills in those 93 years, which in the model puts the two groups 5.3 percentage points apart, and in the data they were 1.0 point apart. Most estimates of a company's cost of equity and most measurements of a fund manager's alpha use the CAPM, and both are off in a known direction when the reward for beta is smaller than the model assumes.
+
+I use the daily returns of Kenneth French's 49 US industry portfolios and of his market factor from July 1926 to December 2024, and his five factors from July 1963.
 
 ## The Model Put the Groups 5.3 Points Apart and the Data 1.0
 
@@ -162,7 +164,7 @@ lowest_minus_highest = capm(groups["Lowest beta"] - groups["Highest beta"], mark
 
 **The lowest-beta group earned 2.7 percentage points a year more than the CAPM gives for its beta, and the highest-beta group 1.6 points less.** Only the first of those differs from zero with some certainty, with an interval from 1.2 to 4.2 points. A portfolio that holds the lowest group and sells the highest had an alpha of 4.3 points a year.
 
-For anyone who measures performance this is the practical part. A manager who did nothing but hold the low-beta industries would have shown an alpha of 2.7 points a year against the CAPM for 93 years, without picking a single share.
+In terms of measuring performance, this means that a manager who only held the low-beta industries would have shown an alpha of 2.7 points a year against the CAPM for 93 years, without picking a single share.
 
 ## In Falling Months the Highest-Beta Group Lost Twice as Much
 
@@ -223,7 +225,7 @@ months.loc["Market"] = [market[fell].mean(), market[rose].mean(), market[worst_t
 
 **In the 436 months in which the market fell, the highest-beta group lost 5.3% on average and the lowest 2.6%.** In the 680 months in which it rose they gained 4.8% and 3.0%. A beta from the five years before told quite well how a group would move with the market in the year after.
 
-The second tab shows the same for the worst tenth of months, with a loss of 11.7% for the highest group against 6.2% for the lowest. Beta measured the risk well. What is missing from the data is most of the reward for carrying it.
+The second tab shows the same for the worst tenth of months, with a loss of 11.7% for the highest group against 6.2% for the lowest. Beta therefore measured the risk quite well, but investors received only a small part of the reward that the model promises for carrying it.
 
 ## One Dollar Became $51,325 in the Lowest Group and $19,034 in the Highest
 
@@ -283,11 +285,11 @@ sharpe_ratio = groups.mean() * 12 / (groups.std() * np.sqrt(12))
 
 **One dollar grew to $51,325 in the lowest-beta group and to $19,034 in the highest.** Compounded, that is 12.4% a year against 11.2%, so the group with the higher average return ended with less money. Its volatility was 25.8% a year against 15.5%, and its deepest fall from an earlier high was 76.9% against 43.2%.
 
-Fischer Black gave an explanation in [Capital Market Equilibrium with Restricted Borrowing](https://doi.org/10.1086/295472){:target="_blank"} (1972). The model assumes that everyone can borrow at the risk-free rate, and an investor who cannot do that and wants more than the market's return has to buy high-beta shares, which pushes up their price and lowers their return. Andrea Frazzini and Lasse Pedersen built on that idea in [Betting Against Beta](https://doi.org/10.1016/j.jfineco.2013.10.005){:target="_blank"} (2014). That is the reading from the literature. The data here shows the flat line and it can't show the cause.
+Fischer Black gave an explanation in [Capital Market Equilibrium with Restricted Borrowing](https://doi.org/10.1086/295472){:target="_blank"} (1972). The model assumes that everyone can borrow at the risk-free rate, and an investor who cannot do that and wants more than the market's return has to buy high-beta shares, which pushes up their price and lowers their return. Andrea Frazzini and Lasse Pedersen built on that idea in [Betting Against Beta](https://doi.org/10.1016/j.jfineco.2013.10.005){:target="_blank"} (2014). This explanation comes from the literature, because the data here shows that the line is flat but can't show why.
 
 ## Before 1965 Beta Was Rewarded, and for 28 Years After It Was Not
 
-The first trap is the period, and it is the sensitivity check of this article. I split the 93 years into the years before Sharpe's and Lintner's articles were out, the 28 years after and the rest. The return for one unit of beta in each period next to the return of the market, and in the second tab the alpha of four other portfolios:
+The result depends on the period, so as a sensitivity check I split the 93 years into the years before Sharpe's and Lintner's articles were out, the 28 years after and the rest. The return for one unit of beta in each period next to the return of the market, and in the second tab the alpha of four other portfolios:
 
 {% capture code_periods %}
 ```python
@@ -365,15 +367,15 @@ other_portfolios = pd.DataFrame(other_portfolios).T
 
 The full-period difference of 1.0 point therefore leans on the years before 1965. From July 1963, where French's five factors start, the highest-beta group returned 7.7% a year above Treasury bills and the lowest 7.9%. In none of the three periods was the line as steep as the model says.
 
-The second trap is that these are industries. An industry is already a diversified portfolio, so the betas run from 0.78 to 1.36, which is a narrower range than single shares would give. Fama and French showed in [Industry Costs of Equity](https://doi.org/10.1016/S0304-405X(96)00896-3){:target="_blank"} (1997) that industry betas are estimated with a wide margin and move over time. A wider range of betas would test the model harder, and for that the returns of every listed and delisted share are needed.
+Next to that, I use industries instead of single shares. An industry is already a diversified portfolio, so the betas run from 0.78 to 1.36, which is a narrower range than single shares would give. Fama and French showed in [Industry Costs of Equity](https://doi.org/10.1016/S0304-405X(96)00896-3){:target="_blank"} (1997) that industry betas are estimated with a wide margin and move over time. A wider range of betas would test the model harder, and for that the returns of every listed and delisted share are needed.
 
-The third trap is to think that beta is the only place where the CAPM misses. The second tab has four portfolios that buy one kind of share and sell the opposite kind. Between July 1963 and December 2024 cheap shares, profitable companies and companies that invest little each had a beta below zero, between -0.17 and -0.10, and an alpha of more than 4 points a year, with 4.6 for cheap shares. In the model a portfolio with a negative beta earns less than Treasury bills. Small companies had an alpha of 0.4 points, which can't be told apart from zero.
+Beta is also one of several places where the CAPM misses. The second tab has four portfolios that buy one kind of share and sell the opposite kind. Between July 1963 and December 2024 cheap shares, profitable companies and companies that invest little each had a beta below zero, between -0.17 and -0.10, and an alpha of more than 4 points a year, with 4.6 for cheap shares. In the model a portfolio with a negative beta earns less than Treasury bills. Small companies had an alpha of 0.4 points, which can't be told apart from zero.
 
 ## What This Means for a Cost of Equity
 
 A cost of equity from the CAPM asks 5.3 percentage points a year more from a business with a beta of 1.36 than from one with a beta of 0.78. Over 93 years investors received 1.0 point more. A hurdle rate or a valuation that takes the model at its word sets the bar too high for high-beta businesses and too low for low-beta ones, and [the long-run return of US shares](/articles/us-stock-market-returns-since-1871) is a better anchor for the level than for the differences between them.
 
-For performance measurement the same line works the other way. An alpha against the CAPM rewards a low beta, 2.7 points a year in this data, so a low-beta mandate should be compared with a low-beta benchmark before any of it is called skill. As a measure of risk beta did what it promised. The highest-beta group lost twice as much in falling months and had a deepest fall of 76.9%, and that is useful to know even when it comes without the return the model attaches to it.
+When it comes to performance measurement, an alpha against the CAPM rewards a low beta, by 2.7 points a year in this data, so a low-beta mandate should be compared with a low-beta benchmark before any of it is called skill. Beta is still useful as a measure of risk, because the highest-beta group lost twice as much in falling months and had a deepest fall of 76.9%.
 
 The series to watch is the return for one unit of beta next to the return of the market, per period. It was about half of the market's return between 1932 and 1964 and below zero in the 28 years after. A period in which it comes close to the market's return would be the first one in this data in which the model fits. The test covers one country, 49 industries and 93 years, and it can't say whether the line stays flat.
 
