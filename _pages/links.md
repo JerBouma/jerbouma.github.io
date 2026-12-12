@@ -4,10 +4,10 @@ redirect_from:
   - /bio
   - /link
 title: Links
-seo_title: "Jeroen Bouma: Articles, Finance Toolkit and Finance Database"
+seo_title: "Jeroen Bouma: Articles and the Finance Toolkit"
 seo_title_suffix: false
-description: "Every article on economic history, company history and finance tested on data, plus the Finance Toolkit and Finance Database and their MCP servers for AI assistants."
-excerpt: "Every article, plus the Finance Toolkit, the Finance Database and their MCP servers."
+description: "Every article on economic history, company history and finance tested on data, plus the Finance Toolkit and its MCP server for Claude, ChatGPT, Gemini, Grok and Copilot."
+excerpt: "Every article, plus the Finance Toolkit and its MCP server."
 layout: links
 classes: lk-app
 author_profile: false
@@ -38,7 +38,7 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
 <section class="lk-section">
   <p class="lk-label">Try it yourself</p>
   <div class="lk-tool">
-    <p>Ask your AI assistant for the same data, through the free Finance Toolkit and Finance Database MCP servers.</p>
+    <p>Ask your AI assistant for the same data, through the free Finance Toolkit MCP server.</p>
     <div class="sidebar-connect lk-connect">
         <div class="sidebar-connect__row">
           <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="ChatGPT"><span class="sidebar-connect__icon"><img src="/assets/images/logos/openai.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">ChatGPT</span></a>
@@ -49,11 +49,10 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
         </div>
     </div>
     <div class="lk-tool__actions">
-      <a class="lk-btn" href="/projects/financetoolkit/mcp#installation">Finance Toolkit <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-      <a class="lk-btn" href="/projects/financedatabase/mcp#installation">Finance Database <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="lk-btn" href="/projects/financetoolkit/mcp#installation">Set it up <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
-  <p class="lk-py">Prefer Python? <a href="/projects/financetoolkit">Finance Toolkit</a> · <a href="/projects/financedatabase">Finance Database</a></p>
+  <p class="lk-py">Prefer Python? <a href="/projects/financetoolkit">See here</a></p>
 </section>
 
 {%- capture kicker %}{% include links-kicker.html art=latest %}{% endcapture %}
