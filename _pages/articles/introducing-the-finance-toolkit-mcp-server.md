@@ -1,9 +1,9 @@
 ---
 title: Introducing the Finance Toolkit MCP Server
 date: 2026-06-12
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-12
 permalink: /articles/introducing-the-finance-toolkit-mcp-server
-excerpt: "The Finance Toolkit MCP server gives Claude, ChatGPT and other AI assistants 1400+ documented financial calculations at one hosted URL. Four worked questions show what comes back: semiconductor valuations, European sectors through the 2020 crash, Fama-French factors in South America and Asia's investment cycle."
+excerpt: "The Finance Toolkit MCP server gives Claude, ChatGPT and other AI assistants 1400+ documented financial calculations at one hosted URL. Four worked questions cover semiconductor valuations, European sectors through the 2020 crash, Fama-French factors in South America and Asia's investment cycle."
 description: "The free, hosted Finance Toolkit MCP server gives Claude, ChatGPT and other AI assistants 1400+ auditable methods: ratios, risk, factor models and macro data."
 layout: single
 classes: wide-sidebar article-document
@@ -11,7 +11,7 @@ author_profile: false
 collection: article
 tags: [MCP Server]
 share: true
-standfirst: "Five data providers gave five different P/E ratios for Microsoft on the same day. What changes when an AI assistant calculates the number from documented code instead of recalling one?"
+standfirst: "Five data providers gave five different P/E ratios for Microsoft on the same day. With the Finance Toolkit MCP server, an AI assistant calculates the number from documented code that you can check yourself."
 key_points:
   - "The hosted server puts 1400+ Finance Toolkit methods behind 33 tools plus three search tools, at one URL with nothing to install."
   - "Four worked questions cover nine chipmakers, seven European sector ETFs, 48 Fama-French regressions and six Asian economies, with every tool call listed."
@@ -24,9 +24,9 @@ cover:
   creator: "Negative Space"
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
-On May 6, 2023, Microsoft's Price-to-Earnings ratio was reported as 28.93 by Stockopedia, 32.05 by Morningstar, 32.66 by Macrotrends, 33.67 by the Wall Street Journal, and 34.4 by Companies Market Cap. Every one of those numbers is "correct." They just use different definitions of earnings, different share counts and different rounding. None of the providers publish the formula, so there is no way to know which one matches the calculation you actually want. Ask an AI assistant for the same number and it inherits the problem: it picks one of those figures from a web search, or recalls one from its training data, and when it finds nothing it may produce a plausible-looking number of its own.
+On May 6, 2023, Microsoft's Price-to-Earnings ratio was reported as 28.93 by Stockopedia, 32.05 by Morningstar, 32.66 by Macrotrends, 33.67 by the Wall Street Journal, and 34.4 by Companies Market Cap. Every one of those numbers is "correct", since each provider uses its own definition of earnings, its own share count and its own rounding. None of the providers publish the formula, so there is no way to know which one matches the calculation you actually want. An AI assistant has the same problem when you ask it for this number. It takes one of those figures from a web search or recalls one from its training data, and when it finds nothing it may make up a number that looks plausible.
 
-That inconsistency is why I built the Finance Toolkit, an open-source Python library where every ratio, indicator and model is plain, readable code you can audit. The Finance Toolkit MCP server puts the same 1400+ methods behind the [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"}, so Claude, ChatGPT, Copilot, Cursor and other assistants calculate the number instead of recalling it. It is hosted at one URL, so there is nothing to install. This article shows how to connect it and works through four questions, from semiconductor valuations to Asia's investment cycle, with every tool call and result.
+That inconsistency is why I built the Finance Toolkit, an open-source Python library where every ratio, indicator and model is plain, readable code you can audit. The Finance Toolkit MCP server puts the same 1400+ methods behind the [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"}, so Claude, ChatGPT, Copilot, Cursor and other assistants can calculate the number with that same code. It is hosted at one URL, so there is nothing to install. This article shows how to connect it and works through four questions, from semiconductor valuations to Asia's investment cycle, with every tool call and result.
 
 **The source code for every calculation is on [GitHub](https://github.com/JerBouma/FinanceToolkit){:target="_blank"}. Installation steps for every client are on the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) page.**
 
@@ -45,7 +45,7 @@ The hosted server lives at this URL:
 https://financetoolkit.jeroenbouma.com/mcp
 ```
 
-Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"} (FMP), so the server needs an FMP API key. You don't paste it into a config file: the first time your assistant calls the server, it opens an OAuth page that asks for the key, and you enter it once. The free plan covers five years of history and 250 requests a day; a paid plan adds the full 30+ years and quarterly data, at a 15% discount through that (affiliate) link. Macroeconomic data needs no key.
+Company data comes from [Financial Modeling Prep](/fmp){:target="_blank"} (FMP), so the server needs an FMP API key. You enter it once, on an OAuth page that opens the first time your assistant calls the server, so you don't have to paste it into a config file. The free plan covers five years of history and 250 requests a day; a paid plan adds the full 30+ years and quarterly data, at a 15% discount through that (affiliate) link. Macroeconomic data needs no key.
 
 In Claude Desktop or claude.ai the steps are the same:
 
@@ -76,7 +76,7 @@ For Claude Desktop there is also a one-click MCPB bundle on the [latest GitHub r
 
 ## One Engine, Two Front Doors
 
-The Python library and the MCP server run the same calculations. The server groups the 1400+ methods into 33 categorical tools, such as `profitability`, `valuation`, `models`, `performance`, `risk`, `momentum` and `macroeconomics`. Each takes an `indicator` that selects the exact metric, for example `valuation` with `indicator='get_price_to_earnings_ratio'`. Three search tools (`search_metric_categories`, `search_by_category` and `search_metrics`) help the assistant find the right one. You never name a tool yourself: you ask in plain English, and the assistant picks the tool, the indicator and the period.
+The Python library and the MCP server run the same calculations. The server groups the 1400+ methods into 33 categorical tools, such as `profitability`, `valuation`, `models`, `performance`, `risk`, `momentum` and `macroeconomics`. Each takes an `indicator` that selects the exact metric, for example `valuation` with `indicator='get_price_to_earnings_ratio'`. Three search tools (`search_metric_categories`, `search_by_category` and `search_metrics`) help the assistant find the right one. You ask your question in plain English and the assistant picks the tool, the indicator and the period, so you never have to name a tool yourself.
 
 Every tool call maps to one line of Python, so you can reproduce any answer below. Install the library with `pip install financetoolkit -U`, then:
 
@@ -92,7 +92,7 @@ companies = Toolkit(
 pe = companies.ratios.get_price_to_earnings_ratio()
 ```
 
-The server returns the same numbers to every model. A larger model mostly adds depth: more follow-up calculations and better caveats. Smaller models pick the right tools and report the same figures. You can also [use your own data instead](/projects/financetoolkit/external-datasets) in the Python library.
+The server returns the same numbers to every model. Smaller models pick the right tools and report the same figures, while a larger model mostly adds more follow-up calculations and better caveats. You can also [use your own data instead](/projects/financetoolkit/external-datasets) in the Python library.
 
 ## What You Can Ask
 
@@ -120,7 +120,7 @@ Semiconductors are a good test for equity ratios, because growth rates differ wi
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-chips-multiples" src="/assets/data/article-charts.json" label="P/E and EV/EBITDA of nine chipmakers, fiscal 2025" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-chips-margin" src="/assets/data/article-charts.json" label="Operating margin of six chipmakers, fiscal 2021 to 2025" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The dispersion inside one industry is extreme. A dollar in Nvidia at the end of 2015 grew to $286, in AMD to $211, while Intel grew to $3.78, the only one of the nine behind the S&amp;P 500 ($4.54). On fiscal 2025 numbers, Nvidia is not the expensive one: 34.2 times EBITDA and 38.0 times earnings, for 66.7% EPS growth and a 60.4% operating margin. AMD (52.1x) and Broadcom (50.2x) cost more, and their EPS growth of 164% and 286% is partly a rebound from depressed years (Broadcom's EPS fell 62.6% in 2024). TSMC pairs a 50.8% operating margin with 56.7% EPS growth at 17.9 times EBITDA, the second-lowest multiple in the group after Qualcomm, whose EPS fell 44.1%. Intel's P/E of −671 says only that it barely lost money: its loss per share shrank by 98.75% from 2024, on a −4.2% operating margin.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The differences within this one industry are very large. A dollar in Nvidia at the end of 2015 grew to $286, in AMD to $211, while Intel grew to $3.78, the only one of the nine behind the S&amp;P 500 ($4.54). On fiscal 2025 numbers, Nvidia trades at 34.2 times EBITDA and 38.0 times earnings, for 66.7% EPS growth and a 60.4% operating margin. AMD (52.1x) and Broadcom (50.2x) are more expensive in terms of EV/EBITDA, and their EPS growth of 164% and 286% is partly a rebound from depressed years (Broadcom's EPS fell 62.6% in 2024). TSMC has a 50.8% operating margin and 56.7% EPS growth at 17.9 times EBITDA, the second-lowest multiple in the group after Qualcomm, whose EPS fell 44.1%. Intel's P/E of −671 only says that it barely lost money, as its loss per share shrank by 98.75% from 2024, on a −4.2% operating margin.</p></div>
 <div class="ca-nums"><span><b>$286 vs $3.78</b>$1 since 2015, Nvidia vs Intel</span><span><b>34.2x</b>Nvidia EV/EBITDA, below AMD and Broadcom</span><span><b>50.8%</b>TSMC operating margin at 17.9x EBITDA</span></div>
 </div>
 
@@ -144,7 +144,7 @@ operating_margin = chips.ratios.get_operating_margin()
 
 ### How did Europe's sectors move through the 2020 crash? {#europe-2020}
 
-A market shock is the clearest test of a momentum indicator, so this question looks at seven iShares STOXX Europe 600 sector ETFs listed in Germany: EXV9.DE (Travel & Leisure), EXV1.DE (Banks), EXV4.DE (Health Care), EXI5.DE (Real Estate), EXV3.DE (Technology), EXH9.DE (Utilities) and EXH1.DE (Oil & Gas). The Relative Strength Index (RSI) compares the size of recent gains with recent losses on a scale of 0 to 100: below 30 is conventionally oversold, above 70 overbought. It works off price data only, so it applies to ETFs as well as stocks.
+A momentum indicator is easiest to judge during a market shock, which is why this question looks at seven iShares STOXX Europe 600 sector ETFs listed in Germany: EXV9.DE (Travel & Leisure), EXV1.DE (Banks), EXV4.DE (Health Care), EXI5.DE (Real Estate), EXV3.DE (Technology), EXH9.DE (Utilities) and EXH1.DE (Oil & Gas). The Relative Strength Index (RSI) compares the size of recent gains with recent losses on a scale of 0 to 100: below 30 is conventionally oversold, above 70 overbought. It only needs price data, so it works for ETFs as well as stocks.
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>How did European sectors move through the 2020 crash and the recovery? Use the weekly RSI of the iShares STOXX Europe 600 sector ETFs, and add their drawdowns and annual returns for 2020 and 2021.</p></div>
@@ -156,11 +156,11 @@ A market shock is the clearest test of a momentum indicator, so this question lo
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-eu-drawdown" src="/assets/data/article-charts.json" label="Maximum drawdown of seven European sector ETFs, 2020 to 2021" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-eu-returns" src="/assets/data/article-charts.json" label="Returns of seven European sector ETFs in 2020 and 2021" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>Every sector fell in the same weeks; the recovery split them in two. In the week to March 22, 2020, the RSI of Oil &amp; Gas dropped to 15.4 and Travel &amp; Leisure to 16.1, far below the oversold line of 30. Health Care bottomed at 29.9 a week earlier and was back above 50 by mid-April. Banks stayed below 50 until the week of November 9, 2020, when the first vaccine trial results came out, and Oil &amp; Gas spent all but one week of that stretch below 50 too. They ended 2020 down 26.6% and 22.5% while Technology and Utilities gained about 12%. In 2021 the order reversed: Banks returned 39.4%, the best of the seven. Travel &amp; Leisure, with the deepest drawdown (−55.3%), gained only 0.8% in 2021, and its RSI fell back to 27.3 in early December, after the Omicron variant appeared.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>Every sector fell in the same weeks, but the recovery split them into two groups. In the week to March 22, 2020, the RSI of Oil &amp; Gas dropped to 15.4 and Travel &amp; Leisure to 16.1, far below the oversold line of 30. Health Care bottomed at 29.9 a week earlier and was back above 50 by mid-April. Banks stayed below 50 until the week of November 9, 2020, when the first vaccine trial results came out, and Oil &amp; Gas spent all but one week of that stretch below 50 too. They ended 2020 down 26.6% and 22.5% while Technology and Utilities gained about 12%. In 2021 the order reversed and Banks returned 39.4%, the best of the seven. Travel &amp; Leisure, with the deepest drawdown (−55.3%), gained only 0.8% in 2021, and its RSI fell back to 27.3 in early December, after the Omicron variant appeared.</p></div>
 <div class="ca-nums"><span><b>15.4</b>Oil &amp; Gas RSI, March 2020</span><span><b>−55.3%</b>Travel &amp; Leisure maximum drawdown</span><span><b>−26.6% → +39.4%</b>Banks, 2020 to 2021</span></div>
 </div>
 
-A single RSI reading would miss all of this, because the regime change only shows up in the full series. The returns are in euros, the currency the ETFs trade in. In Python:
+You need the full series to see this, since a single RSI reading would miss it. The returns are in euros, the currency the ETFs trade in. In Python:
 
 ```python
 from financetoolkit import Toolkit
@@ -198,11 +198,11 @@ Beta and alpha treat the market as the only systematic risk. The Fama-French fiv
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-ff-loadings" src="/assets/data/article-charts.json" label="Fama-French factor loadings of eight South American stocks in 2025" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="mcpi-ff-trend" src="/assets/data/article-charts.json" label="Market and value loadings of Petrobras, YPF, Southern Copper and MercadoLibre over time" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>For most of these stocks, the US factors explain little. In 2025 the R-squared ranged from 0.16 for Itaú to 0.41 for Southern Copper, so more than half of every stock's daily return variance came from something else: currencies, local rates, commodity prices and politics. MercadoLibre was the exception early on, at 0.69 in 2022, when it traded like a US growth stock, before dropping to 0.12 in 2024. Its profitability (RMW) loading was negative in every year from 2021 to 2025 (−1.11 in 2025): its returns moved like those of less profitable, growth-style companies. Petrobras carried a value (HML) tilt in every year, between 0.13 and 1.14. In 2026 so far, the two oil companies decoupled from the US market: market loadings of −0.30 for Petrobras and −0.11 for YPF, with an R-squared of 0.06 and 0.11, while Southern Copper's rose to 2.15.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>For most of these stocks, the US factors explain little. In 2025 the R-squared ranged from 0.16 for Itaú to 0.41 for Southern Copper, so more than half of every stock's daily return variance came from something else: currencies, local rates, commodity prices and politics. MercadoLibre was the exception early on, at 0.69 in 2022, when it traded like a US growth stock, before dropping to 0.12 in 2024. Its profitability (RMW) loading was negative in every year from 2021 to 2025 (−1.11 in 2025), which means its returns moved like those of less profitable, growth-style companies. Petrobras carried a value (HML) tilt in every year, between 0.13 and 1.14. In 2026 so far, the two oil companies decoupled from the US market, with market loadings of −0.30 for Petrobras and −0.11 for YPF and an R-squared of 0.06 and 0.11. Southern Copper's market loading rose to 2.15.</p></div>
 <div class="ca-nums"><span><b>0.16 to 0.41</b>R-squared range in 2025</span><span><b>0.69 → 0.12</b>MercadoLibre, 2022 to 2024</span><span><b>−0.30</b>Petrobras market loading, 2026</span></div>
 </div>
 
-None of that shows up in a beta on its own, which is the case for running the full model. The 2026 regressions cover the year so far, as far as the French data library has been updated. In Python:
+A beta on its own shows none of this, which is why it makes sense to run the full model. The 2026 regressions cover the year so far, as far as the French data library has been updated. In Python:
 
 ```python
 from financetoolkit import Toolkit
@@ -218,7 +218,7 @@ fama_french = south_america.performance.get_fama_and_french_model(period="yearly
 
 ### Is Asia's investment boom fading? {#asia-investment}
 
-Investment as a share of GDP shows how much an economy is still building: a high ratio funds factories, housing and infrastructure, and a falling one usually means an economy is maturing or slowing its build-out. The macroeconomic data comes from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} and the [OECD](https://www.oecd.org/en/data/indicators.html){:target="_blank"}, covers 60+ countries and goes back over a century.
+Investment as a share of GDP shows how much an economy is still building. A high ratio funds factories, housing and infrastructure, while a falling one usually means an economy is maturing or slowing its build-out. The macroeconomic data comes from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} and the [OECD](https://www.oecd.org/en/data/indicators.html){:target="_blank"}, covers 60+ countries and goes back over a century.
 
 <div class="mcp-show">
 <div class="ca-q"><span class="ca-q__avatar"><i class="fas fa-user" aria-hidden="true"></i></span><p>Compare investment as a share of GDP in India, Vietnam, Indonesia, China, South Korea and Bangladesh since 2000. How fast are they growing now, and how much of that is inflation?</p></div>
@@ -230,7 +230,7 @@ Investment as a share of GDP shows how much an economy is still building: a high
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="mcpi-asia-growth" src="/assets/data/article-charts.json" label="Nominal GDP growth in six Asian economies, 2015 to 2025" %}</div>
 <div class="mcp-show__cell mcp-show__cell--wide">{% include ft-chart.html id="mcpi-asia-prices" src="/assets/data/article-charts.json" label="Nominal GDP growth against inflation in 2025" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>China still invests the largest share, but less than it did: 39.1% of GDP in 2025, down from a peak of 46.3% in 2011 and the lowest since 2002. India peaked earlier, at 41.1% in 2010, fell to 29.0% in 2020 and recovered to 34.4%; Indonesia (34.9%) now invests a slightly larger share. South Korea's 29.2% is its lowest in the 26 years of data. Growth needs inflation next to it: Bangladesh grew 10.2% in nominal terms in 2025, but with 10.0% inflation, while India grew 8.8% with 2.1% inflation. Vietnam combined the fastest nominal growth (11.6%) with 3.3% inflation. China's nominal growth of 4.0% came with flat consumer prices (−0.1%).</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>China still invests the largest share with 39.1% of GDP in 2025, although this is down from a peak of 46.3% in 2011 and the lowest since 2002. India peaked earlier, at 41.1% in 2010, fell to 29.0% in 2020 and recovered to 34.4%, which is slightly below Indonesia (34.9%). South Korea's 29.2% is its lowest in the 26 years of data. The growth numbers only make sense with inflation next to them. For example, Bangladesh grew 10.2% in nominal terms in 2025, but with 10.0% inflation, while India grew 8.8% with 2.1% inflation. Vietnam combined the fastest nominal growth (11.6%) with 3.3% inflation. China's nominal growth of 4.0% came with flat consumer prices (−0.1%).</p></div>
 <div class="ca-nums"><span><b>46.3% → 39.1%</b>China's investment share, 2011 to 2025</span><span><b>10.2% vs 10.0%</b>Bangladesh nominal growth vs inflation</span><span><b>11.6%</b>Vietnam nominal growth, 2025</span></div>
 </div>
 
@@ -248,9 +248,9 @@ inflation = economics.get_inflation_rate()
 
 ## What This Means for Analysts
 
-Each of the four answers combines several calculations, and each would be hard to get right from a model's memory: a P/E for the right fiscal year, a weekly RSI through a crash, 48 factor regressions, and a ratio from a macro database. With the server, the assistant decides what to calculate and explains the result, but the numbers come from documented code. If you doubt a figure, the [documentation](/projects/financetoolkit/docs) gives the formula, and the Python lines above reproduce it.
+Each of the four answers combines several calculations, which a model would have a hard time getting right from memory, whether it is a P/E for the right fiscal year, a weekly RSI through a crash, 48 factor regressions or a ratio from a macro database. With the server, the assistant decides what to calculate and explains the result, but the numbers come from documented code. If you doubt a figure, the [documentation](/projects/financetoolkit/docs) gives the formula, and the Python lines above reproduce it.
 
-The limits are the usual ones. The data is only as good as the filings and the provider, and fiscal years, currencies and share classes need the care the server's notes point out. The 2015 start of the chip comparison needs a paid FMP plan, since the free plan covers five years. RSI readings, factor loadings and investment ratios describe what happened, and they don't forecast it. None of this is investment advice.
+The data is only as good as the filings and the provider, and fiscal years, currencies and share classes need the care the server's notes point out. The 2015 start of the chip comparison needs a paid FMP plan, since the free plan covers five years. RSI readings, factor loadings and investment ratios describe what happened and don't forecast what comes next. None of this is investment advice.
 
 The [Playground](/projects/mcp-chat?server=ft) has more worked conversations, and [How to Connect Claude to Live Financial Data](/articles/connect-claude-to-financial-data) has ten shorter questions to try. Problems or ideas for a new tool are welcome as an issue on [GitHub](https://github.com/JerBouma/FinanceToolkit/issues){:target="_blank"}.
 
