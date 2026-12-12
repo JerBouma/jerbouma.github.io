@@ -415,13 +415,21 @@ def black_death_charts() -> dict:
         ],
     }
 
-    long_run = data.loc[1250:1700]
-    charts["bd-long-run"] = line(
-        "Population and real wages in England",
-        pd.DataFrame({"population": index_to(long_run["population"], *base), "wages": index_to(long_run["wages"], *base)}),
-        {"population": "Population", "wages": "Real consumption wage"}, "number",
-        subtitle="England, 1250 to 1700, average of 1340 to 1347 = 100",
-        source=BOE_SOURCE)
+    long_run = pd.DataFrame({
+        "population": index_to(data["population"], *base),
+        "wages": index_to(data["wages"], *base),
+    }).loc[1250:2016]
+    names = {"population": "Population", "wages": "Real consumption wage"}
+    charts["bd-long-run"] = {
+        "type": "tabs",
+        "title": "Population and real wages in England",
+        "subtitle": "England, 1250 to 1700 and, in the second tab, to 2016 on a logarithmic scale, average of 1340 to 1347 = 100",
+        "source": BOE_SOURCE,
+        "tabs": [
+            tab("1250 to 1700", line("Population and real wages in England, 1250 to 1700", long_run.loc[:1700], names, "number")),
+            tab("1250 to 2016", line("Population and real wages in England, 1250 to 2016", long_run, names, "number", log=True)),
+        ],
+    }
 
     war = data.loc[1905:1925]
     charts["bd-then-now"] = {
