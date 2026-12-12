@@ -2,7 +2,7 @@
 title: "The Black Death's Economic Effects on English Wages"
 seo_title: "The Black Death's Economic Effects on Wages"
 date: 2026-11-17
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-12
 permalink: /articles/black-death-economic-effects
 excerpt: "England lost 46% of its population between 1348 and 1351. Real wages roughly doubled over the next century and stayed high until the population came back."
 description: "Economic effects of the Black Death in England: population fell 46% in three years and real wages doubled, from the Bank of England's data since 1086."
@@ -29,7 +29,7 @@ cover:
 
 In 1348, England had 4.81 million people. Three years later, after the Black Death had passed through, it had 2.60 million. That is a fall of 46%, the largest three-year drop in population in the Bank of England's record of the English economy, which starts in 1086.
 
-What happens to wages, prices and output when nearly half of the workforce disappears while the land, the buildings and the tools are all still there? In England, the real wage of an ordinary worker roughly doubled within a century, mostly because pay rose while prices did not, and it stayed high for as long as the population stayed low. That makes it one of the clearest natural experiments on what scarce labour does to its price. I follow England from 1250 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}".
+What happens to wages, prices and output when nearly half of the workforce disappears while the land and the tools are all still there? In England, the real wage of an ordinary worker roughly doubled within a century, mostly because pay rose while prices did not, and it stayed high for as long as the population stayed low. That makes it one of the clearest natural experiments on what scarce labour does to its price. I follow England from 1250 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}".
 
 ## Almost Half of England Gone in Three Years
 
@@ -50,7 +50,7 @@ population = population.loc["1300":"1500"] / 1000  # in millions
 
 The Great Famine of 1315 to 1317 shows up as a fall from 4.69 million in 1315 to 4.12 million in 1325, after which it grew again to its peak of 4.81 million in 1348.
 
-**England lost 46% of its people in three years and kept losing them: by 1450 it had 1.90 million, 60% fewer than in 1348.** Plague returned every decade or two, and the population did not pass its 1348 level again until 1622. For an economist, that is a lasting fall in labour compared to land.
+**England lost 46% of its people in three years and kept losing them: by 1450 it had 1.90 million, 60% fewer than in 1348.** Plague returned every decade or two, and the population did not pass its 1348 level again until 1622, so for more than two and a half centuries there were fewer people to work the same land.
 
 ## Real Wages Roughly Doubled
 
@@ -92,7 +92,7 @@ Wages jumped from one year to the next with the harvest, by around 11% on averag
 
 After 1348 to 1349, plague returned across England in 1361 to 1362, 1369 and 1375. Comparing the average real wage of the ten years after each first plague year with the ten years before, it rose by 28.3% around the Black Death, 2.9% around 1361 to 1362, 9.5% around 1369 and 22.5% around 1375, or 15.8% on average. The same comparison for every year from 1260 to 1690 comes to 0.8%, so in an ordinary decade the real wage barely moved.
 
-The second wave of 1361 to 1362 left the smallest mark, even though the historian Philip Slavin argues it did more lasting demographic damage than the Black Death itself. That each wave pushed wages up by thinning the workforce again is my reading. The population series is interpolated between benchmark years and doesn't show the later waves, so the data shows the timing, not the cause.
+The second wave of 1361 to 1362 left the smallest mark, even though the historian Philip Slavin argues it did more lasting demographic damage than the Black Death itself. That each wave pushed wages up by thinning the workforce again is my reading. The population series is interpolated between benchmark years and doesn't show the later waves, so all the data can confirm is the timing.
 
 ## Pay Rose While Prices Did Not
 
@@ -153,7 +153,7 @@ Hours had already fallen a long way since the famine years, from 52 a week in 13
 
 ## Less Output, More of It per Person
 
-For living standards, the question is output per person. Real GDP, real GDP per head and export volumes, again with 1340 to 1347 at 100:
+Living standards depend on output per person. Real GDP, real GDP per head and export volumes, again with 1340 to 1347 at 100:
 
 {% capture code_output %}
 ```python
@@ -209,7 +209,7 @@ Coin per person rose from about £0.14 in 1348 to £0.63 in 1380. Part of that i
 
 ## The Gains Lasted Until the Population Came Back
 
-The real wage fell back as the population came back. Both from 1250 to 1700, with 1340 to 1347 at 100:
+The real wage fell back as the population came back. Both from 1250 to 1700, with 1340 to 1347 at 100, and in the second tab the same series up to 2016 on a logarithmic scale:
 
 {% capture code_long_run %}
 ```python
@@ -224,14 +224,19 @@ data = economics.get_millennium_of_macroeconomic_data(
 
 # as an index with the average of 1340 to 1347 at 100
 data = data / data.loc["1340":"1347"].mean() * 100
-data = data.loc["1250":"1700"]
+data = data.loc["1250":"2016"]
+
+# the first tab: until the population had come back
+until_1700 = data.loc["1250":"1700"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="bd-long-run" src="/assets/data/article-charts.json" label="Population and real wages in England, 1250 to 1700" code=code_long_run mcp="Compare the population of England and the real consumption wage from 1250 to 1700 in the Bank of England's millennium of macroeconomic data. When were both back at their levels from before the Black Death?" %}
+{% include ft-chart.html id="bd-long-run" src="/assets/data/article-charts.json" label="Population and real wages in England, 1250 to 1700 and 1250 to 2016" code=code_long_run mcp="Compare the population of England and the real consumption wage from 1250 to 2016 in the Bank of England's millennium of macroeconomic data, both as an index with the average of 1340 to 1347 at 100. When were both back at their levels from before the Black Death, and where did they stand in 2016?" %}
 
-Once the population grew again, nearly doubling between 1500 and 1600, the real wage slid back, and between 1600 and 1649 it averaged 102, about where it was before the plague. This time prices did the work, as consumer prices rose more than fourfold between the second half of the 15th century and the first half of the 17th, while earnings per head little more than doubled. Hours rose as well, from 31 in 1500 to 48 in 1600, so the extra time off was lost too.
+Once the population grew again, nearly doubling between 1500 and 1600, the real wage slid back, and between 1600 and 1649 it averaged 102, about where it was before the plague. This time it came from prices, as consumer prices rose more than fourfold between the second half of the 15th century and the first half of the 17th, while earnings per head little more than doubled. Hours rose as well, from 31 in 1500 to 48 in 1600, so the extra time off was lost too.
 
-**Apart from a few years around 1510, the real wage did not reach its late 15th-century average again until 1865.** This is the pattern Thomas Malthus described in 1798, where wages rise when people are scarce and fall when the population catches up. Real GDP per head stayed roughly level through the 1500s and early 1600s, so the fall in wages did not come from lower output per person. Where the difference went, the data does not say, although landowners collecting higher rents as land became scarce again are a likely part of it.
+**Apart from a few years around 1510, the real wage did not reach its late 15th-century average again until 1865.** This is the pattern Thomas Malthus described in 1798, where wages rise when people are scarce and fall when the population catches up. Real GDP per head stayed roughly level through the 1500s and early 1600s, so the fall in wages did not come from lower output per person. The data does not say where the difference went, although landowners collecting higher rents as land became scarce again are a likely part of it.
+
+After that the wage rose along with the population, which nearly tripled between 1865 and 2016. The real wage reached its highest value, 2,040, in 2007. In 2016, the last year in the dataset, it was 1,955, almost twenty times its level before the plague, in a country with almost twelve times as many people.
 
 ## Then and Now: War Made Labour Scarce Again
 
@@ -254,18 +259,18 @@ data = data.loc["1905":"1925"]
 
 **Labour's share of income rose from 66.6% in 1913 to 74.3% in 1920.** After the war, workers again took part of the gain as time off, and weekly hours fell from 55.6 in 1918 to 48.3 in 1920.
 
-The scarcity ended in the slump of 1921, when unemployment jumped to 11%, yet hours stayed at about 46 a week through 1925 and the labour share stayed above 73%. Modern labour shocks are far smaller, and modern economies replace workers with machines more easily than a 14th-century farm. The mechanism is the same, though, and so are the series to watch for it: the working-age population, the unemployment rate, average hours and the labour share of income. The same series show [how unemployment held up in five large economies while their central banks raised rates after 2022](/articles/macroeconomic-indicators-finance-toolkit).
+The scarcity ended in the slump of 1921, when unemployment jumped to 11%, yet hours stayed at about 46 a week through 1925 and the labour share stayed above 73%. Modern labour shocks are far smaller, and modern economies replace workers with machines more easily than a 14th-century farm. The mechanism is the same, though, and the series to watch for it are the working-age population, the unemployment rate, average hours and the labour share of income. The same series show [how unemployment held up in five large economies while their central banks raised rates after 2022](/articles/macroeconomic-indicators-finance-toolkit).
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1250 to 1700 for England and 1905 to 1925 for the UK.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1250 to 2016 for England and 1905 to 1925 for the UK.
 
-**How the series is built:** population is estimated for benchmark years and interpolated between them. Earnings and the real wage are based on daily wage rates of English labourers, and hours before 1770 on Humphries and Weisdorf (2016). Exports are mostly wool and woollen cloth, in 2013 prices, and coin is an end-of-year estimate in pounds of the time.
+**How the series is built:** population is estimated for benchmark years and interpolated between them. Earnings and the real wage are based on daily wage rates of English labourers for the early centuries and on earnings in the UK for the modern period, and hours before 1770 on Humphries and Weisdorf (2016). Exports are mostly wool and woollen cloth, in 2013 prices, and coin is an end-of-year estimate in pounds of the time.
 
 **What I did to it:** I indexed most series to the average of 1340 to 1347 and averaged the noisy ones over periods. Real pay per hour is earnings per head divided by weekly hours and by the consumer price index. Real GDP and exports are divided by population, and for coin per person I converted coin from millions of pounds and population from thousands before dividing. For the plague waves I compared the average real wage of the ten years after the first plague year with the ten years before, and the baseline does this for every year from 1260 to 1690. The windows overlap: the ten years after 1361 include the wave of 1369.
 
-**Limits:** the figures are reconstructions, and the hours series is tentative. The real wage tracks particular groups of workers and one basket of goods. The data covers England only, while the plague hit all of Europe. The plague-wave comparison rests on four waves, and with five-year windows instead of ten the 1369 wave shows a fall of 3.1%.
+**Limits:** the figures are reconstructions, and the hours series is tentative. The real wage tracks particular groups of workers and one basket of goods. The plague figures cover England only, while the plague hit all of Europe. The plague-wave comparison rests on four waves, and with five-year windows instead of ten the 1369 wave shows a fall of 3.1%. The dataset is no longer updated and ends in 2016.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads this dataset directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
