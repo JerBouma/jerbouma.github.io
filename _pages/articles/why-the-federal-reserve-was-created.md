@@ -34,31 +34,37 @@ Why was the Federal Reserve created? By 1907 American banks had $5.75 of money o
 
 ## Ten Banking Crises in 94 Years
 
-A banking crisis is counted here as a year that the Global Macro Database, which brings together the crisis dates of earlier researchers, marks as one with runs on banks or bank failures across the system. The running total of such years shows how the United States compares with the United Kingdom and Canada:
+A banking crisis is counted here as a year that the Global Macro Database, which brings together the crisis dates of earlier researchers, marks as one with runs on banks or bank failures across the system. The running total of such years shows how the United States compares with the United Kingdom and Canada, up to 1940 and, in the second tab, up to 2025:
 
 {% capture code_crises %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1800-01-01", end_date="1940-12-31")
+economics = Economics(start_date="1800-01-01", end_date="2025-12-31")
 
 crises = economics.get_banking_crisis(countries=["United States", "United Kingdom", "Canada"])
 
 # the running total of crisis years since 1800
 crisis_count = crises.cumsum()
+crisis_count.index = crisis_count.index.astype(str)
+
+# the first tab: up to 1940
+crisis_count_to_1940 = crisis_count.loc["1800":"1940"]
 
 # the years themselves
 crisis_years = {country: [str(year) for year in crises.index[crises[country] == 1]] for country in crises.columns}
 ```
 {% endcapture %}
-{% include ft-chart.html id="fed-crises" src="/assets/data/article-charts.json" label="Banking crises in the United States, the United Kingdom and Canada, running total, 1800 to 1940" code=code_crises mcp="Using the Global Macro Database, in which years between 1800 and 1940 did the United States, the United Kingdom and Canada have a banking crisis?" %}
+{% include ft-chart.html id="fed-crises" src="/assets/data/article-charts.json" label="Banking crises in the United States, the United Kingdom and Canada, running total, 1800 to 1940 and 1800 to 2025" code=code_crises mcp="Using the Global Macro Database, in which years between 1800 and 2025 did the United States, the United Kingdom and Canada have a banking crisis?" %}
 
 **In the 94 years from 1814 to 1907, the United States had a banking crisis in ten of them.** The United Kingdom had eight such years up to 1913 and Canada three. The British total looks close to the American one, but six of the eight came before 1867.
 
-That year matters because of what the Bank of England did afterwards. After the crisis of 1866 it came to accept that it should lend freely to sound banks in a panic, which is the rule Walter Bagehot wrote down in Lombard Street in 1873. From 1867 to 1913 the United Kingdom had two crisis years and the United States four. The data only gives the count and says nothing about the cause, but American reformers read it the same way: the commission that Congress set up after 1907 went to study the central banks of Europe.
+The last of those six was in 1866, and after it the Bank of England came to accept that it should lend freely to sound banks in a panic, which is the rule Walter Bagehot wrote down in Lombard Street in 1873. From 1867 to 1913 the United Kingdom had two crisis years and the United States four. The data only gives the count and says nothing about the cause, but American reformers read it the same way: the commission that Congress set up after 1907 went to study the central banks of Europe.
 
 The American count is on the low side. The Federal Reserve's own history [counts](https://www.federalreservehistory.org/essays/banking-panics-of-the-gilded-age){:target="_blank"} eight panics in New York between 1863 and 1913, and says that those of 1873, 1893 and 1907 spread through the whole country.
+
+After the Federal Reserve Act the American count went up more slowly. From 1914 to 2025 the database marks four crisis years in the United States, which are 1930, 1984, 1990 and 2007, and four in the United Kingdom as well. In 2025 the American total since 1800 was 14 and the British total 12.
 
 ## Deposits Grew Almost Twice as Fast as the Cash Behind Them
 
@@ -85,13 +91,13 @@ index = money[["M0", "M2"]] / money[["M0", "M2"]].iloc[0] * 100
 
 In 1880 there was $3.01 of broad money for every dollar of cash, and in 1907 there was $5.75. **Between 1880 and 1907 broad money grew to 5.7 times its size, and cash to 3.0 times.** The economy ran more and more on deposits, and each deposit was a promise to pay cash that the banks did not have for everybody at once.
 
-Two features of the system made that worse. National banks could only issue notes against government bonds they held, so the amount of notes did not grow when the demand for them did. And banks in the countryside kept part of their reserves as deposits with banks in the cities, which in turn kept theirs in New York. When country banks needed cash, they drew it from New York, and the same dollar turned out to be the reserve of several banks.
+The rules for banks made that worse. National banks could only issue notes against government bonds they held, so the amount of notes did not grow when the demand for them did. And banks in the countryside kept part of their reserves as deposits with banks in the cities, which in turn kept theirs in New York. When country banks needed cash, they drew it from New York, and the same dollar turned out to be the reserve of several banks.
 
 A bank deposit works like a fixed exchange rate in this respect. Both are promises to pay on demand, and both hold for as long as the reserves last, which is what Mexico found out [when the reserves behind the peso ran out in 1994](/articles/tequila-crisis-1994).
 
 ## Short-Term Rates Swung Twice as Much as in Britain
 
-When nobody can make more cash, its price moves instead. Every autumn farmers needed currency to bring their crops to market, the banks in New York lost reserves to the countryside, and short-term loans became expensive. The short-term interest rate of the United States next to that of the United Kingdom, where the Bank of England could lend:
+If the amount of cash is fixed, a shortage shows up in what it costs to borrow. Every autumn farmers needed currency to bring their crops to market, the banks in New York lost reserves to the countryside, and short-term loans became expensive. The short-term interest rate of the United States next to that of the United Kingdom, where the Bank of England could lend:
 
 {% capture code_rates %}
 ```python
@@ -115,11 +121,11 @@ From 1870 to 1913 the American rate averaged 4.9% and the British rate 3.4%. **T
 
 American borrowers paid more for short-term money and knew less about what it would cost a year later. The yearly average was 10.3% in 1873 and 1.8% in 1904.
 
-These yearly figures do not show the Federal Reserve calming things down. From 1915 to 1929 the American rate moved by 1.2 points a year on average, with the First World War and a rate of 7.7% in 1920 in between. What changed was the pattern within the year. Jeffrey Miron [found](https://ideas.repec.org/a/aea/aecrev/v76y1986i1p125-40.html){:target="_blank"} that the seasonal movements in interest rates declined substantially after 1914, and so did the frequency of panics. That is his result from data within the year, and yearly averages can't reproduce it.
+These yearly figures do not show the Federal Reserve calming things down. From 1915 to 1929 the American rate moved by 1.2 points a year on average, with the First World War and a rate of 7.7% in 1920 in between. The pattern within the year did change. Jeffrey Miron [found](https://ideas.repec.org/a/aea/aecrev/v76y1986i1p125-40.html){:target="_blank"} that the seasonal movements in interest rates declined substantially after 1914, and so did the frequency of panics. That is his result from data within the year, and yearly averages can't reproduce it.
 
 ## In 1907 Shares Fell 38% and a Private Banker Stopped the Run
 
-The crisis that settled the matter began on 16 October 1907, when two speculators, F. Augustus Heinze and Charles Morse, failed in an attempt to corner the stock of United Copper. The president of the Knickerbocker Trust Company turned out to be an associate of Morse, and depositors started to take their money out. On 22 October, after they had withdrawn nearly $8 million, the trust suspended payments. Share prices by month and, in the second tab, the unemployment rate by year:
+The crisis that led to the Federal Reserve began on 16 October 1907, when two speculators, F. Augustus Heinze and Charles Morse, failed in an attempt to corner the stock of United Copper. The president of the Knickerbocker Trust Company turned out to be an associate of Morse, and depositors started to take their money out. On 22 October, after they had withdrawn nearly $8 million, the trust suspended payments. Share prices by month and, in the second tab, the unemployment rate by year:
 
 {% capture code_panic %}
 ```python
@@ -145,7 +151,7 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 
 **The S&P Composite fell 37.7% between its monthly average of September 1906 and that of November 1907.** Most of that came before the run. In September 1907 the index was already 25.7% below its high, so the panic hit a market that had been falling for a year. The cost showed up in jobs a year later, when unemployment went from 2.8% in 1907 to 8.0% in 1908.
 
-What happened in between is told by Jon Moen and Ellis Tallman in the Federal Reserve's [history of the panic](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}. The rate on overnight loans to stockbrokers jumped from 9.5% to 70% on the day the Knickerbocker closed and reached 100% two days later. There was no public institution to turn to, so J.P. Morgan collected cash from large banks and companies and decided who would get it. On 26 October the banks of the New York Clearing House restricted the payment of deposits in cash.
+Jon Moen and Ellis Tallman describe what happened in between in the Federal Reserve's [history of the panic](https://www.federalreservehistory.org/essays/panic-of-1907){:target="_blank"}. The rate on overnight loans to stockbrokers jumped from 9.5% to 70% on the day the Knickerbocker closed and reached 100% two days later. There was no public institution to turn to, so J.P. Morgan collected cash from large banks and companies and decided who would get it. On 26 October the banks of the New York Clearing House restricted the payment of deposits in cash.
 
 Congress acted within months. The Aldrich-Vreeland Act of 30 May 1908 set up the National Monetary Commission. In November 1910 Senator Nelson Aldrich and five others drafted a plan for a central bank at Jekyll Island. On 23 December 1913 President Woodrow Wilson signed the Federal Reserve Act, which says in [its title](https://www.federalreserve.gov/aboutthefed/officialtitle-preamble.htm){:target="_blank"} what it is for: 'to furnish an elastic currency, to afford means of rediscounting commercial paper'. The twelve Reserve Banks opened on 16 November 1914.
 
@@ -185,9 +191,9 @@ unemployment = economics.get_unemployment_rate(countries=["United States"], peri
 
 In 1908 broad money was 1.1% below its level of 1907, and a year later it was 9.7% above it. **Between 1929 and 1933, broad money fell 33.5%.**
 
-Cash did not fall at all and was 20.1% higher in 1933 than in 1929. The money that disappeared was deposits. Banks failed, people held notes instead, and broad money per dollar of cash went from $8.99 to $4.98, which undid thirty years of the rise in the second chart.
+Cash was 20.1% higher in 1933 than in 1929, so the money that disappeared was deposits. Banks failed, people held notes instead, and broad money per dollar of cash went from $8.99 to $4.98, which undid thirty years of the rise in the second chart.
 
-The rest of the economy followed. Share prices fell 84.8% between September 1929 and June 1932, and unemployment reached 24.9% in 1933, three times its level of 1908.
+Share prices fell 84.8% between September 1929 and June 1932, and unemployment reached 24.9% in 1933, three times its level of 1908.
 
 The Act had given the country a bank that could make cash in a panic, and left it to the people running it whether to do so. In 1930 over 8,000 commercial banks were members of the Federal Reserve System and nearly 16,000 were not, and the Reserve Banks disagreed about whom to help. Gary Richardson [describes](https://www.federalreservehistory.org/essays/banking-panics-1930-31){:target="_blank"} how the Atlanta bank lent widely while the St. Louis bank refused to lend for the benefit of banks outside the system. The Federal Reserve's own history calls its failure to stem the decline in the supply of money its 'most serious sin of omission'.
 
@@ -196,7 +202,7 @@ For a banking system under strain, the series to watch is the one in the second 
 
 ### Data and method
 
-**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the banking crisis years of the United States, the United Kingdom and Canada, 1800 to 1940, the M0 and M2 money supply of the United States, 1880 to 1935, the short-term interest rates of the United States and the United Kingdom, 1870 to 1929, and the US unemployment rate, 1900 to 1933; Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"} for the S&P Composite by month, 1905 to 1933.
+**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the banking crisis years of the United States and the United Kingdom, 1800 to 2025, and of Canada, 1800 to 2020, the M0 and M2 money supply of the United States, 1880 to 1935, the short-term interest rates of the United States and the United Kingdom, 1870 to 1929, and the US unemployment rate, 1900 to 1933; Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"} for the S&P Composite by month, 1905 to 1933.
 
 **How the series is built:** the database marks a year as a banking crisis from the datings of earlier research and joins historical sources for money and interest rates into one series per country. Interest rates are the average of each year. Shiller's share prices are monthly averages of daily closing prices.
 

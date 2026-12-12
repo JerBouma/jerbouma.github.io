@@ -67,18 +67,26 @@ def charts() -> dict:
     countries = ["United States", "United Kingdom", "Canada"]
     out = {}
 
-    crises = by_year(economics.get_banking_crisis(countries=countries)).loc[1800:1940]
+    # its own period: the second tab runs to 2025
+    crises = by_year(Economics(start_date="1800-01-01", end_date="2025-12-31").get_banking_crisis(countries=countries))
     count = crises.cumsum()
-    out["fed-crises"] = line(
-        "Banking crises in the United States, the United Kingdom and Canada", count,
-        {country: country for country in countries}, "plain", 0,
-        subtitle="Number of years with a banking crisis since 1800, running total, yearly, 1800 to 1940",
-        note=[
-            "A year counts when the Global Macro Database marks it as a banking crisis. For the United States those years are 1814, 1825, 1837, 1841, 1857, 1861, 1873, 1884, 1890, 1907 and 1930.",
+    names = {country: country for country in countries}
+    title = "Banking crises in the United States, the United Kingdom and Canada"
+    out["fed-crises"] = {
+        "type": "tabs",
+        "title": title,
+        "subtitle": "Number of years with a banking crisis since 1800, running total, yearly, 1800 to 1940 and, in the second tab, to 2025",
+        "note": [
+            "A year counts when the Global Macro Database marks it as a banking crisis. For the United States those years are 1814, 1825, 1837, 1841, 1857, 1861, 1873, 1884, 1890, 1907, 1930, 1984, 1990 and 2007.",
             "The panic of 1893 is not marked, although most histories count it among the three panics that spread across the whole country, with 1873 and 1907. Counting it makes eleven years up to 1907 instead of ten.",
-            "A crisis that lasted several years, such as the one that began in 1930, is marked in its first year only.",
+            "A crisis that lasted several years, such as the one that began in 1930, is marked in its first year only. The series for Canada ends in 2020.",
         ],
-        source=GMDB_SOURCE)
+        "source": GMDB_SOURCE,
+        "tabs": [
+            tab("1800 to 1940", line(f"{title}, 1800 to 1940", count.loc[1800:1940], names, "plain", 0)),
+            tab("1800 to 2025", line(f"{title}, 1800 to 2025", count.loc[1800:2025], names, "plain", 0)),
+        ],
+    }
 
     money = by_year(economics.get_money_supply(countries=["United States"]))
     money.columns = [column[0] for column in money.columns]
