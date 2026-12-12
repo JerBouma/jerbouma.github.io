@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Harry Markowitz showed in 1952 that spreading money over assets lowers risk without lowering the expected return. The question is how much of that is left in the months in which the risk shows up."
+standfirst: "Harry Markowitz showed in 1952 that spreading money over assets lowers risk without lowering the expected return. I looked at how much of that is left in the months in which markets fall."
 key_points:
   - "Between 1991 and 2024 a portfolio of six stock markets had a volatility of 14.9% a year against 18.3% for the average single market, which is 19% less risk."
   - "In the fifth of months with the lowest return on the S&P 500 it lost 5.5% on average and the other five markets lost 5.2%, and the correlation between the six rose from 0.39 in the five years to December 1995 to 0.82 in the five years to May 2009."
@@ -30,7 +30,9 @@ cover:
 
 In October 2008 the S&P 500 lost 16.9%. The FTSE 100, the DAX, the CAC 40, the Nikkei 225 and the Hang Seng lost between 10.7% and 23.8% in the same month. Over all months from 1991 to 2024 the average correlation between the six indices was 0.61.
 
-Does diversification work in a crash? Across stock markets it mostly did not: in the fifth of months with the lowest return on the S&P 500, that index lost 5.5% on average and the other five lost 5.2%. Government bonds did better, with a gain in 15 of the 24 worst calendar years for US shares, and over periods of five years a spread over many countries did what it promised. This matters because risk models and strategic allocations are built on one correlation per pair of assets, measured over all months, while the losses come in a small number of them. I use the month-end closes of six stock indices from 1991 to 2024, Robert Shiller's US stock market data from 1871 to 2024 and the yearly returns of sixteen countries in the Jordà-Schularick-Taylor Macrohistory Database from 1870 to 2020.
+Does diversification work in a crash? Across stock markets it mostly did not. In the fifth of months with the lowest return on the S&P 500, that index lost 5.5% on average and the other five lost 5.2%. Government bonds did better, with a gain in 15 of the 24 worst calendar years for US shares, and over periods of five years a spread over many countries did lower the loss.
+
+This matters because risk models and strategic allocations are built on one correlation per pair of assets, measured over all months, while the losses come in a small number of them. I use the month-end closes of six stock indices from 1991 to 2024, Robert Shiller's US stock market data from 1871 to 2024 and the yearly returns of sixteen countries in the Jordà-Schularick-Taylor Macrohistory Database from 1870 to 2020.
 
 ## Six Markets Together Carried 19% Less Risk Than One
 
@@ -76,11 +78,11 @@ deepest_fall_together = (level_together / level_together.cummax() - 1).min()
 
 **The six markets together had a volatility of 14.9% a year, against 18.3% for the average single market, which is 19% less risk.** Only the United Kingdom, at 13.5%, and the United States, at 14.7%, were calmer alone than the six were together.
 
-The second tab shows less of a gain. The average market stood 60.0% below an earlier high at its lowest month-end, and the portfolio 54.2%, in March 2003. Spreading the money took a fifth off the ordinary ups and downs and a tenth off the worst fall, so the benefit was smaller in the months that hurt most.
+The second tab shows less of a gain. The average market stood 60.0% below an earlier high at its lowest month-end, and the portfolio 54.2%, in March 2003. Spreading the money took a fifth off the ordinary ups and downs and a tenth off the worst fall.
 
 ## The Correlation Between Markets Rose From 0.39 to 0.82
 
-How much risk disappears depends on one number, the correlation between the holdings, and that number did not stay where it was. The average correlation over the fifteen pairs of markets in the 60 months to each month, and in the second tab the S&P 500 against Europe, Japan and Hong Kong:
+How much risk disappears depends on the correlation between the holdings, which changed quite a lot over these years. The average correlation over the fifteen pairs of markets in the 60 months to each month, and in the second tab the S&P 500 against Europe, Japan and Hong Kong:
 
 {% capture code_correlation %}
 ```python
@@ -177,11 +179,11 @@ alone, spread = us[worst_tenth].mean(), returns[worst_tenth].mean(axis=1).mean()
 {% endcapture %}
 {% include ft-chart.html id="dv-months" src="/assets/data/article-charts.json" label="Average monthly return of the S&P 500 and of five other stock markets, by fifth of the S&P 500's months, 1991 to 2024" code=code_months mcp="What were the month-end closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng indices (^GSPC, ^FTSE, ^GDAXI, ^FCHI, ^N225, ^HSI) in September and October 2008, and how much did each index lose in October 2008?" %}
 
-**In the worst fifth of months the S&P 500 lost 5.5% on average and the other five markets lost 5.2%.** In the best fifth it gained 6.2% and the others 4.7%. The other markets followed the S&P 500 almost one for one on the way down and kept a distance on the way up.
+**In the worst fifth of months the S&P 500 lost 5.5% on average and the other five markets lost 5.2%.** In the best fifth it gained 6.2% and the others 4.7%.
 
-A straight line through the months gives the same picture in one number each. In the 144 months in which the S&P 500 fell, the other five moved 0.94% for every 1% of the S&P 500. In the 264 months in which it rose, they moved 0.66%.
+I also fitted a straight line through the falling months and another one through the rising months. In the 144 months in which the S&P 500 fell, the other five moved 0.94% for every 1% of the S&P 500, which is almost one for one. In the 264 months in which it rose, they moved 0.66%.
 
-The second tab counts instead of averaging. In the worst fifth, 87% of the monthly returns of the other five markets were negative, and in 50 of those 82 months all five fell together. For an investor in the United States the result in the worst tenth of months was a loss of 7.7% with the S&P 500 alone and 7.4% with the six markets together.
+The second tab shows how often the other markets fell. In the worst fifth, 87% of the monthly returns of the other five markets were negative, and in 50 of those 82 months all five fell together. For an investor in the United States the result in the worst tenth of months was a loss of 7.7% with the S&P 500 alone and 7.4% with the six markets together.
 
 ## Bonds Had a Gain in 15 of the 24 Worst Years for Shares
 
@@ -229,13 +231,13 @@ gains_before_inflation = (worst_years_before_inflation["Bonds before inflation"]
 
 **Shares lost more than 10% after inflation in 24 of the 153 calendar years, and in 15 of them the bond had a gain.** On average shares lost 20.3% in those years and the bond returned 0.0%. In 2008 shares lost 39.3% and the bond gained 19.3%.
 
-The exceptions have something in common. In five of the 24 years both lost more than 10%: 1917, 1941, 1946, 1969 and 2022, the last with a loss of 20.1% on shares and 20.2% on the bond. Consumer prices rose between 6.2% and 18.1% in each of those years. A bond protects against a fall in shares that comes with falling interest rates, and it does nothing against one that comes with inflation. That is my reading of the five years; the data shows the inflation, and it can't show the cause.
+In five of the 24 years both lost more than 10%: 1917, 1941, 1946, 1969 and 2022, the last with a loss of 20.1% on shares and 20.2% on the bond. Consumer prices rose between 6.2% and 18.1% in each of those years. My reading is that a bond protects against a fall in shares that comes with falling interest rates, and does nothing against one that comes with inflation. The data shows the inflation in those five years, but it can't show the cause.
 
 ## Thirty Years of Monthly Returns Overstate the Failure
 
 The first trap is the sorting itself. A group of months picked by its outcome has a different correlation from the whole sample for purely statistical reasons, which Kristin Forbes and Roberto Rigobon worked out in [No Contagion, Only Interdependence](https://doi.org/10.1111/0022-1082.00494){:target="_blank"} (2002). The six markets show it: over all 408 months the average correlation is 0.61, and within the worst tenth of months for the S&P 500 it is 0.52. A fair comparison is one tail against the other, as François Longin and Bruno Solnik did in [Extreme Correlation of International Equity Markets](https://doi.org/10.1111/0022-1082.00340){:target="_blank"} (2001). Within the best tenth of months the correlation is 0.29, so the markets moved together more closely in falls than in rallies, which is what their paper found as well.
 
-The second trap is the period, and it is the sensitivity check of this article. The six indices start in 1991, so I ran the same question on yearly returns after inflation for sixteen countries from 1870. The share of the fifteen other markets with a loss in the years in which US shares lost more than 10%, next to all other years, and in the second tab the worst five years in a row of every market:
+The second trap is the period. The six indices start in 1991, so as a sensitivity check I ran the same question on yearly returns after inflation for sixteen countries from 1870. The share of the fifteen other markets with a loss in the years in which US shares lost more than 10%, next to all other years, and in the second tab the worst five years in a row of every market:
 
 {% capture code_long %}
 ```python
@@ -276,15 +278,15 @@ worst_five_years_together = (np.exp(np.log1p(together).rolling(5).sum()) - 1).mi
 {% endcapture %}
 {% include ft-chart.html id="dv-long" src="/assets/data/article-charts.json" label="Share of fifteen stock markets with a loss in the years of a US fall, per period, and the worst five years of sixteen markets and of the sixteen together, 1870 to 2020" code=code_long mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity of each of the sixteen countries in 2001, 2002 and 2008, and how many countries had a loss in each of those years?" %}
 
-**Between 1870 and 1913, 23% of the other markets had a loss in a year in which US shares lost more than 10%, against 21% in any other year.** Between 1990 and 2020 it was 98% against 27%. Markets that fall together are a feature of the last decades of the data, and the last period has only three such years (2001, 2002 and 2008), so the 98% rests on very little.
+**Between 1870 and 1913, 23% of the other markets had a loss in a year in which US shares lost more than 10%, against 21% in any other year.** Between 1990 and 2020 it was 98% against 27%. Markets falling together is mostly something of the last decades of the data. However, the last period has only three such years (2001, 2002 and 2008), so the 98% rests on very little.
 
 The third trap is the horizon. A month or a year measures a panic, and a pension or an endowment lives with the result after five years or more. Clifford Asness, Roni Israelov and John Liew made this point in [International Diversification Works (Eventually)](https://www.aqr.com/Insights/Research/Journal-Article/International-Diversification-Works-Eventually){:target="_blank"} (2011), and the sixteen countries bear it out. The worst five years in a row cost the average country 72.5% after inflation and the United States 48.4%. The sixteen together lost 41.8% in their worst five years, to 1921, which is less than any single one of them.
 
 ## What This Means for a Risk Model
 
-Markowitz's result holds in this data. Six markets together carried 19% less risk than one, and over five years a spread over sixteen countries had a better worst case than any of them alone. The habit of feeding the theory one correlation per pair of assets did worse. Between stock markets that number more than doubled from one five-year period to another, and the other five markets moved 0.94% for every 1% the S&P 500 fell against 0.66% for every 1% it rose.
+Markowitz's result holds in this data. Six markets together carried 19% less risk than one, and over five years a spread over sixteen countries had a better worst case than any of them alone. Using one correlation per pair of assets is harder to defend. Between stock markets that correlation more than doubled from one five-year period to another, and the other five markets moved 0.94% for every 1% the S&P 500 fell against 0.66% for every 1% it rose.
 
-For a risk model this means that the diversification between stock markets should be measured where the losses are. A value at risk or a stress test built on a full-sample correlation counts on a benefit that was largely absent in the worst months, and [the worst days were already worse than volatility implied](/articles/risk-exposure-major-indices) for each index alone. The series to watch is the correlation in falling months next to the one in rising months, and for bonds the rate of inflation in the years in which shares fall, because that separated the 15 years in which the bond helped from the five in which it lost more than 10% as well.
+For a risk model this means that the diversification between stock markets should be measured where the losses are. A value at risk or a stress test built on a full-sample correlation counts on a benefit that was largely absent in the worst months, and [the worst days were already worse than volatility implied](/articles/risk-exposure-major-indices) for each index alone. The series to watch is the correlation in falling months next to the one in rising months. For bonds it is the rate of inflation in the years in which shares fall, because that separated the 15 years in which the bond helped from the five in which it lost more than 10% as well.
 
 The monthly test covers 34 years and six large markets in their own currencies, and the long test has one observation a year. A period in which stock markets fall separately again, as they did before 1914, would bring the benefit back in the short run too, and one history cannot say whether that will happen.
 
@@ -296,7 +298,7 @@ The monthly test covers 34 years and six large markets in their own currencies, 
 
 **What I did to it:** I took the last close of each month and calculated monthly returns from January 1991, 408 in total. The portfolio of six holds one sixth in each market and is rebalanced every month. Correlations are plain correlations of monthly returns, averaged over the fifteen pairs. The fifths and tenths are groups of equal size by the return of the S&P 500. The bond return is calculated from Shiller's interest rate as a ten-year bond bought at par, held for a month and sold at the new rate, and a calendar year runs from December to December. For the sixteen countries the return of all together is the average of the countries with data in that year, and five years in a row are compounded.
 
-**Limits:** returns in a market's own currency are what a fully hedged investor would get, apart from the cost of hedging; an unhedged investor also carries the exchange rate. Dividends are missing from five of the six indices, which matters little for correlations and more for the deepest fall. The bond return is an approximation of a bond index. The average over sixteen countries assumes that exchange rates followed inflation, and six countries have no equity returns for part of the years before 1900. No costs or taxes are taken off.
+**Limits:** returns in a market's own currency are what a fully hedged investor would get, apart from the cost of hedging. An unhedged investor also carries the exchange rate. Dividends are missing from five of the six indices, which matters little for correlations and more for the deepest fall. The bond return is an approximation of a bond index. The average over sixteen countries assumes that exchange rates followed inflation, and six countries have no equity returns for part of the years before 1900. No costs or taxes are taken off.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
