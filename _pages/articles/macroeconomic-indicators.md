@@ -2,7 +2,7 @@
 title: One Inflation Shock, Five Different Policy Responses
 seo_title: "Real Interest Rates in Five Economies Since 2019"
 date: 2026-07-14
-last_modified_at: 2026-11-18
+last_modified_at: 2026-12-12
 permalink: /articles/macroeconomic-indicators-finance-toolkit
 excerpt: "At the end of 2022 Brazil's policy rate was 13.75%, above its 9.3% inflation, while the US, UK, Germany and Japan kept theirs below inflation. From 2021 to 2025 Brazil's real policy rate averaged 6.1%, and the other four averaged below zero."
 description: "Inflation, central bank policy rates, real interest rates, unemployment and government debt in the US, UK, Germany, Japan and Brazil from 2019 to 2025."
@@ -28,7 +28,7 @@ cover:
 
 At the end of 2022 the Bank of England's policy rate was 3.5%, while consumer prices in the United Kingdom had risen 9.1% over the year. In Brazil the central bank's rate stood at 13.75%, comfortably above the country's own inflation of 9.3%.
 
-How differently did large economies come through the same inflation shock? The real policy rate, the central bank's rate minus inflation, shows it best: Brazil kept it positive in every year from 2021 and averaged 6.1% up to 2025, while the United States, the United Kingdom, Germany and Japan all averaged below zero. The real rate is what decides whether monetary policy restrains spending, and whether savers and lenders are paid for waiting or lose to inflation. I follow these five economies from 2019 to 2025 through inflation, policy rates, real rates, unemployment and government debt, with yearly figures from the Global Macro Database.
+How differently did large economies come through the same inflation shock? The real policy rate, which is the central bank's rate minus inflation, shows it best. Brazil kept it positive in every year from 2021 and averaged 6.1% up to 2025, while the United States, the United Kingdom, Germany and Japan all averaged below zero. The real rate decides whether monetary policy restrains spending, and whether savers and lenders are paid for waiting or lose to inflation. I follow these five economies from 2019 to 2025 through inflation, policy rates, real rates, unemployment and government debt, with yearly figures from the Global Macro Database.
 
 ## Brazil's Inflation Came First and Rose Furthest
 
@@ -51,7 +51,7 @@ price_increase = (1 + inflation.loc["2020":"2025"]).prod() - 1
 {% endcapture %}
 {% include ft-chart.html id="macro-inflation" src="/assets/data/article-charts.json" label="Consumer price inflation by country" code=code_inflation mcp="What was the yearly inflation rate of the United States, United Kingdom, Germany, Japan and Brazil from 2019 to 2025, which country's inflation rose first, and how much did prices rise in total in each country between 2019 and 2025?" %}
 
-By then Brazil was at 8.3%, while Japan still had slightly falling prices. The developed economies caught up in 2022, with the UK peaking at 9.1%. Brazil was also the first to come down: its inflation halved to 4.6% in 2023, when the UK's was still above 7%.
+By then Brazil was at 8.3%, while Japan still had slightly falling prices. The developed economies caught up in 2022, with the UK peaking at 9.1%. Brazil was also the first to come down, with its inflation halving to 4.6% in 2023, when the UK's was still above 7%.
 
 Compounded from 2019 to 2025, those yearly rates leave Brazil's price level far ahead of the rest:
 
@@ -67,7 +67,7 @@ Compounded from 2019 to 2025, those yearly rates leave Brazil's price level far 
 
 Japan's prices rose by less than half as much as those three. By 2025, though, Japan's 3.2% was higher than the US and German rates.
 
-The different timing carried straight through to interest rates, because each central bank moves on its own country's data. The policy rate is the rate a central bank sets for overnight lending to banks, its main lever against inflation.
+Interest rates followed the same timing, because each central bank moves on its own country's data. The policy rate is the rate a central bank sets for overnight lending to banks, and it is its main tool against inflation.
 
 Brazil started hiking a year before the Federal Reserve and the Bank of England:
 
@@ -85,11 +85,11 @@ policy_rate = economics.get_central_bank_policy_rate(countries=["United States",
 
 Brazil's rate went from 2.0% at the end of 2020 to 13.75% two years later. It then cut to 11.75% in 2023 while the Fed and the Bank of England were still raising, and turned around again when inflation came back, so by 2025 its policy rate was 15%, higher than at the 2022 peak. The European Central Bank, whose rate stands in for Germany here, was the slowest of the four to start hiking.
 
-Japan barely took part. The Bank of Japan held its rate at -0.1% through the whole inflation shock and only reached 0.75% in 2025. After more than a decade of fighting deflation, it looked through 3% inflation and left its rate where it was.
+Japan barely took part. After more than a decade of fighting deflation, the Bank of Japan looked through 3% inflation and held its rate at -0.1% through the whole inflation shock. It only reached 0.75% in 2025.
 
 ## Only Brazil Kept Its Real Policy Rate Above Zero
 
-Which of these hikes actually tightened policy? Only the ones that took the rate above inflation, and a nominal rate says little about that on its own: 4% is tight with 1% inflation and loose with 9%. I calculate the real policy rate as the policy rate minus inflation in the same year, so a negative figure means money lent at the central bank's rate lost purchasing power over the year.
+A hike only tightens policy when it takes the rate above inflation, and a nominal rate says little about that on its own, since 4% is tight with 1% inflation and loose with 9%. I calculate the real policy rate as the policy rate minus inflation in the same year, so a negative figure means money lent at the central bank's rate lost purchasing power over the year.
 
 Germany, the UK and the US spent 2021 and 2022 well below zero, while Brazil stayed above it:
 
@@ -140,9 +140,9 @@ unemployment = economics.get_unemployment_rate(countries=["United States", "Unit
 {% endcapture %}
 {% include ft-chart.html id="macro-unemployment" src="/assets/data/article-charts.json" label="Unemployment rates" code=code_unemployment mcp="What was the yearly unemployment rate of the United States, United Kingdom, Germany, Japan and Brazil from 2019 to 2025, and did it rise when central banks raised rates?" %}
 
-The one large jump in the chart is the pandemic: US unemployment went to 8.1% in 2020 and was back at its 2019 level by 2022, the year the Fed started hiking. It stayed there in 2023 and only crept up to 4.3% by 2025, when the Fed was already cutting. **The Fed raised its rate by more than five percentage points and unemployment rose by less than one.** The real rate likely explains part of this: it only turned positive in 2023, and then only by a little, close to most estimates of the neutral real rate, so policy was at most mildly restrictive. That is my reading: the yearly data shows the timing but cannot prove the cause.
+The one large jump in the chart comes from the pandemic, when US unemployment went to 8.1% in 2020. It was back at its 2019 level by 2022, the year the Fed started hiking, stayed there in 2023 and only crept up to 4.3% by 2025, when the Fed was already cutting. **The Fed raised its rate by more than five percentage points and unemployment rose by less than one.** The real rate likely explains part of this, because it only turned positive in 2023, and then only by a little. That is close to most estimates of the neutral real rate, so policy was at most mildly restrictive. This is my own reading, since the yearly data shows the timing but cannot prove the cause.
 
-Germany's unemployment rose by about as much as the US's, and the UK's rose the most of the five, about one percentage point from 2022 to 2025. Brazil went the other way: with the highest policy rate of the five in every year, its unemployment still fell from 13.8% in 2020 to 6.0% in 2025. Japan's rate barely moved, and neither did its unemployment. When workers are scarce, the price of work goes up, and history has an extreme case of it: [after the Black Death killed almost half of England, real wages doubled](/articles/black-death-economic-effects).
+Germany's unemployment rose by about as much as the US's, and the UK's rose the most of the five, about one percentage point from 2022 to 2025. Brazil had the highest policy rate of the five in every year, and its unemployment still fell from 13.8% in 2020 to 6.0% in 2025. Japan's rate barely moved, and neither did its unemployment. When workers are scarce, the price of work goes up, and history has an extreme case of it: [after the Black Death killed almost half of England, real wages doubled](/articles/black-death-economic-effects).
 
 ## US and UK Debt Stayed Well Above Pre-Pandemic Levels
 
@@ -162,7 +162,7 @@ debt_to_gdp = economics.get_government_debt_to_gdp_ratio(countries=["United Stat
 {% endcapture %}
 {% include ft-chart.html id="macro-debt" src="/assets/data/article-charts.json" label="Government debt to GDP" code=code_debt mcp="Compare government debt to GDP for the United States, United Kingdom, Germany, Japan and Brazil from 2019 to 2024. Which countries reduced their debt burden after the 2020 spike, and which kept climbing?" %}
 
-All five ratios are below their 2020 peak, but they differ a lot in how far they came back. The US reached 122% of GDP in 2024 and the UK 100%, and both were higher than in 2022. **The US and UK ended 2024 about 13.5 and 15 percentage points above their 2019 debt ratios.** Germany is only a few points above its 2019 level and Brazil is back where it started.
+All five ratios are below their 2020 peak, but the US was still at 122% of GDP in 2024 and the UK at 100%, both higher than in 2022. **The US and UK ended 2024 about 13.5 and 15 percentage points above their 2019 debt ratios.** Germany is only a few points above its 2019 level and Brazil is back where it started.
 
 Japan's ratio is far above the rest, at 214% of GDP in 2024, but it has come down from 229% in 2020. With inflation above the policy rate every year since 2022, prices lifted nominal GDP while borrowing stayed cheap, which shrinks the ratio without any repayment. Brazil had high inflation too, but with a real rate of 7% to 10% from 2023 its debt was far more expensive to carry, and its ratio rose again after 2022.
 
@@ -193,7 +193,7 @@ brazil_2021 = real_policy_rate.loc["2021", "Brazil"], monthly_real_policy_rate.l
 {% endcapture %}
 {% include ft-chart.html id="macro-real-rates-check" src="/assets/data/article-charts.json" label="Average real policy rates measured three ways" code=code_real_rates_check mcp="What was the average real central bank policy rate of the United States, United Kingdom, Germany, Japan and Brazil from 2021 to 2025 with yearly data, with yearly data leaving out 2022, and with monthly data using the euro area in place of Germany? And what was Brazil's monthly real policy rate in each month of 2021?" %}
 
-Brazil is the clearest case. Its yearly real rate for 2021 is 0.9%, because the 9.25% it ended the year at is set against the inflation of the whole year. Month by month, its rate was below inflation throughout 2021, by 3.5 percentage points on average, and only stayed above it from May 2022.
+The difference is clearest for Brazil. Its yearly real rate for 2021 is 0.9%, because the 9.25% it ended the year at is set against the inflation of the whole year. Month by month, its rate was below inflation throughout 2021, by 3.5 percentage points on average, and only stayed above it from May 2022.
 
 **Measured monthly, Brazil's average real rate from 2021 to 2025 falls from 6.1% to 4.9%, and it is still the only one of the five above zero.** The monthly figures also use the ECB's own rate against euro area inflation, in place of the yearly database's rate for Germany. On that basis the euro area averaged -2.0% against Germany's -2.7%, which lifts it from last place to fourth, just above Japan.
 
@@ -201,11 +201,11 @@ The yearly averages lean heavily on 2022, the year inflation peaked. Leaving it 
 
 ## What This Means for the Next Cycle
 
-For a professional, the real policy rate is the measure to watch. A positive one restrains spending and is costly for a heavily indebted government. A negative one erodes the real value of debt and of savings alike.
+For a professional, the real policy rate is the measure to watch, because a positive one restrains spending and is costly for a heavily indebted government, while a negative one erodes the real value of debt and of savings alike.
 
-Five countries in mostly yearly figures show the direction and the order of events well, but not whether the same pattern holds elsewhere. Within them, Brazil shows the first case, with a real rate of 10% in 2025 and a labour market that had not turned by then. Japan shows the second, and its debt ratio is the series to follow as the Bank of Japan moves its rate closer to inflation.
+Five countries in mostly yearly figures show the direction and the order of events well, but they can't show whether the same pattern holds elsewhere. Brazil is the example of a positive real rate, at 10% in 2025 and with a labour market that had not turned by then. Japan is the example of a negative one, and its debt ratio is the series to follow as the Bank of Japan moves its rate closer to inflation.
 
-The US and UK sit in between. Their real rates were back just above zero by 2025, while their debt ratios were still well above 2019, so every percentage point of real rate costs their budgets more than it did before the pandemic.
+The US and UK sit in between, with real rates back just above zero by 2025 and debt ratios still well above 2019, so every percentage point of real rate costs their budgets more than it did before the pandemic.
 
 ### Data and method
 
