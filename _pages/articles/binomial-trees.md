@@ -2,9 +2,9 @@
 title: Binomial Trees in the Finance Toolkit
 seo_title: "Binomial Option Pricing in Python"
 date: 2024-02-09
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-12
 permalink: /articles/binomial-trees
-excerpt: "Binomial trees are a popular method for pricing options and other derivatives. The Finance Toolkit includes a function for binomial trees, which can price European and American options. This article provides an overview of the binomial tree module and demonstrates its use in option pricing."
+excerpt: "I built a binomial tree function into the Finance Toolkit that prices both European and American options. This article explains how the tree is built, how much early exercise adds and how the model prices for Apple compare with the market."
 description: "How binomial trees price European and American options, step by step, with worked examples and Python code from the Finance Toolkit."
 layout: single
 classes: wide-sidebar article-document
@@ -49,7 +49,7 @@ Where:
 - $$ \sigma $$ is the volatility of the underlying asset.
 - $$ \Delta t $$ is the length of a single time step.
 
-The tree is constructed by applying these up and down factors sequentially from the current price of the underlying asset. For instance, if $$ u = 1.1 $$ and $$ d = 0.9 $$, a tree with 3 time steps starting from a price of $100 would look like this:
+The tree starts at the current price of the underlying asset and applies these two factors at every step. For example, if $$ u = 1.1 $$ and $$ d = 0.9 $$, a tree with 3 time steps starting from a price of $100 would look like this:
 
 {% raw %}
 <div class="mermaid" style="text-align:center">
@@ -94,7 +94,7 @@ Where:
 - $$ S $$ is the price of the underlying asset at expiration.
 - $$ K $$ is the strike price.
 
-To determine the option price at earlier nodes, the tree is evaluated backward from expiration using the risk-neutral pricing probabilities:
+The option price at the earlier nodes follows by working backward from expiration with the risk-neutral probabilities:
 
 <div style="display: flex; justify-content: space-between;margin-bottom:10px" markdown="1">
 
@@ -193,11 +193,11 @@ Step5["$14.60"] -- D --> Step9["$25.14"]:::boxfont
 </div>
 </div>
 
-To interpret these results, the option price at the root node (time 0) represents the fair value of the option today. The prices at the final nodes (expiration) represent the intrinsic value (payoff) of the option. Prices at intermediate nodes represent the expected discounted value of the option at those points in time.
+The price at the root node (time 0) is the fair value of the option today, and the final nodes show what it pays at expiration, which is its intrinsic value. Everything in between is the expected discounted value of the option at that point in time.
 
 ## American Options
 
-The main difference between European and American options is that European options can only be exercised at expiration, whereas American options can be exercised at any time up to and including expiration. The binomial tree for American options is constructed similarly to the European one, but the calculation at each node incorporates the possibility of early exercise. The value at each node is the maximum of the option's intrinsic value (if exercised immediately) and its expected discounted value (if held).
+An American option can be exercised at any time up to and including expiration. The tree is built in the same way as the European one, but at each node the holder can now choose between exercising and holding. The value at each node is therefore the maximum of the option's intrinsic value (if exercised immediately) and its expected discounted value (if held).
 
 This leads to the following formulas for the option price at each node for an American Call Option:
 
@@ -279,7 +279,7 @@ Step5["$15.07"] -- D --> Step9["$25.14"]:::boxfont
 </div>
 </div>
 
-Because the American option can be exercised early, its fair value can be higher than that of an equivalent European option, especially when the option is deep in the money. The holder can take the intrinsic value straight away instead of waiting for expiration. The nodes highlighted in <span style="color:#d67f05; font-weight:bold;">orange</span> in the binomial trees show where the American option's value (due to potential early exercise) exceeds the calculated European value at that node.
+The holder of an American option can take the intrinsic value straight away instead of waiting for expiration, which can make it worth more than the equivalent European option, especially when it is deep in the money. The nodes highlighted in <span style="color:#d67f05; font-weight:bold;">orange</span> are the ones where the American option is worth more than the European one.
 
 In this example that only happens for the put. After two down moves the stock is at $74.93, and exercising the put there pays $15.07 straight away, more than the $14.60 that holding it is worth. That early-exercise value carries back through the tree, so the American put is worth $4.88 today against $4.75 for the European put. The American call is worth exactly the same as the European call, $16.03: with a dividend yield of only 0.5%, no node in this tree is high enough for exercising the call early to beat holding it.
 
@@ -309,7 +309,7 @@ black_scholes = black_scholes_model.get_black_scholes(100, 90, 0.02, 0.25, 1, 0.
 {% endcapture %}
 {% include ft-chart.html id="binom-convergence" src="/assets/data/article-charts.json" label="Binomial tree price of the European call and the value of early exercise of the put, by number of steps from 1 to 200" code=code_convergence %}
 
-The price doesn't close in on Black-Scholes in a straight line. It zigzags from one number of steps to the next, because the strike sits at a different place between the final nodes each time. The three-step tree lands within a tenth of a cent of Black-Scholes by luck: with ten steps the tree is 16 cents off. The error only stays within 5 cents from 30 steps on, and within a cent from about 160 steps.
+The price zigzags from one number of steps to the next on its way to Black-Scholes, because the strike sits at a different place between the final nodes each time. That the three-step tree lands within a tenth of a cent of Black-Scholes is luck, since with ten steps the tree is 16 cents off. The error only stays within 5 cents from 30 steps on, and within a cent from about 160 steps.
 
 **The early-exercise value is about half what the small tree suggests.** In the three-step tree the right to exercise the put early is worth $0.13. With more steps it settles at about $0.06, so the American put is worth around $4.80 rather than $4.88. For a put this far out of the money, a three-step tree overstates what early exercise adds.
 
@@ -379,7 +379,7 @@ option_pay_off_ap = binomial_trees_model.get_option_payoffs(
 )
 ```
 
-This code generates DataFrames representing the binomial trees for European Call, European Put, American Call, and American Put options, respectively. The values in these DataFrames correspond to the nodes in the binomial trees shown earlier:
+Each function call returns a DataFrame with one of the four trees, and the values are the same as in the nodes shown earlier:
 
 **European Call Option (Strike $90)**
 
@@ -435,7 +435,7 @@ binomial_results = companies.options.get_binomial_model(
 )
 ```
 
-Setting `show_input_info=True` prints the parameters used for the calculation, which is helpful for understanding the model's inputs. The output might look similar to this (based on data up to February 7, 2024):
+Setting `show_input_info=True` prints the parameters that went into the calculation. With data up to February 7, 2024, the output looks like this:
 
 ```plaintext
 Based on the period 2013-02-11 to 2024-02-07 the following parameters were used:
@@ -485,9 +485,9 @@ For Apple, the $190 call last traded at $2.67, below the model's value (rows aro
 |            195 | AAPL240223C00195000 | USD        |         0.95 |    -0.08 |            -7.77 |            7124 |  0.94 |  0.96 | 2024-02-23   | 2024-02-07        |               0.2217 | False          |     4149 |
 |            200 | AAPL240223C00200000 | USD        |         0.34 |    -0.03 |            -8.11 |           17056 |  0.33 |  0.34 | 2024-02-23   | 2024-02-07        |               0.2129 | False          |     2927 |
 
-*Note: Bid/Ask and other market data added for context if available from the source*
+*Note: the bid, ask and other market data are shown for context, where the source has them*
 
-The model's $4.32 is well above the $2.67 the market paid, with the bid and ask close to that last price. On the model's terms the call looks cheap. But the model takes Apple's [historical volatility](/articles/risk-exposure-major-indices-finance-toolkit) from prices between 2013 and 2024 (28.26%), while the option chain shows an implied volatility of 0.2383 for this strike. The market prices in less movement over the next 16 days than Apple's last 11 years would suggest.
+The model's $4.32 is well above the $2.67 the market paid, with the bid and ask close to that last price. On the model's terms the call looks cheap, but the model takes Apple's [historical volatility](/articles/risk-exposure-major-indices-finance-toolkit) from prices between 2013 and 2024 (28.26%), while the option chain shows an implied volatility of 0.2383 for this strike. The market prices in less movement over the next 16 days than Apple's last 11 years would suggest.
 
 The Black-Scholes formula is a second check, through the `get_black_scholes_model` method, here for options expiring within the next 20 days:
 
@@ -509,10 +509,10 @@ For Apple's call options expiring on February 23, 2024, Black-Scholes lands with
 |            195 |         1.96 |         2.10 |         2.24 |         2.37 |         2.50 |         2.63 |         2.76 |
 |            200 |         0.87 |         0.97 |         1.07 |         1.17 |         1.27 |         1.37 |         1.47 |
 
-The binomial tree ($4.32) and Black-Scholes ($4.33) give almost the same fair value for the $190 call expiring on February 23, 2024. That agreement is expected: both use the same 28.26% historical volatility, and the remaining cent is the step error of a 10-step tree described in the previous section. It doesn't confirm that the market's $2.67 is too low. My reading is that part of the gap comes from that one volatility input, which is why I would compare it with the implied volatility in the option chain before calling any contract mispriced.
+The binomial tree ($4.32) and Black-Scholes ($4.33) give almost the same fair value for the $190 call expiring on February 23, 2024. That is to be expected, since both use the same 28.26% historical volatility, and the remaining cent is the step error of a 10-step tree described in the previous section. It doesn't confirm that the market's $2.67 is too low. My reading is that part of the gap comes from that one volatility input, which is why I would compare it with the implied volatility in the option chain before calling any contract mispriced.
 
 {: .notice--info}
 **Statistical Option Arbitrage**<br>
-Comparing theoretical option prices (from models like Binomial Trees or Black-Scholes) with actual market prices to identify and trade on discrepancies is a strategy used in finance, sometimes referred to as "Statistical Option Arbitrage." While pure risk-free arbitrage is rare, statistical arbitrage aims to exploit persistent deviations based on historical patterns and model assumptions. For academic context, see Ahmet Göncü, "*Statistical Arbitrage in the Black-Scholes Framework*" (Quantitative Finance, 2015) ([researchgate.net](https://www.researchgate.net/publication/263352435_Statistical_Arbitrage_in_the_Black-Scholes_Framework){:target="_blank"}), which explores theoretical possibilities for such strategies.
+Some traders compare the option prices from a model such as Binomial Trees or Black-Scholes with the prices in the market and trade on the difference, which is sometimes referred to as "Statistical Option Arbitrage." Pure risk-free arbitrage is rare, so this relies on deviations that persist, judged by historical patterns and the assumptions of the model. For the theory behind such strategies, see Ahmet Göncü, "*Statistical Arbitrage in the Black-Scholes Framework*" (Quantitative Finance, 2015) ([researchgate.net](https://www.researchgate.net/publication/263352435_Statistical_Arbitrage_in_the_Black-Scholes_Framework){:target="_blank"}).
 
 {% include ft-charts-script.html %}
