@@ -52,7 +52,7 @@
   .lk-list__img { flex: 0 0 88px; height: 60px; overflow: hidden; border-radius: 8px; background: var(--card-border);
     position: relative;
     picture { position: absolute; inset: 0; }
-    img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover; display: block; } }
+    &, .page__content & { img, img:not([src*="shields.io"]):not([src*="pepy.tech"]) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover; display: block; } } }
   .lk-list__text { min-width: 0; }
   .lk-list__title { display: block; margin: 0 0 2px; color: var(--text-primary); font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
   .lk-py { margin: 0; text-align: center; color: var(--text-muted); font-size: 0.86rem; a { color: var(--text-secondary); &:hover { color: var(--accent-color); } } }
