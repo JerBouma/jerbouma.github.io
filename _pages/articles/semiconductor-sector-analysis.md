@@ -2,7 +2,7 @@
 title: "Semiconductor Sector Analysis: How NVIDIA Overtook Intel"
 seo_title: "Semiconductor Sector Analysis: NVIDIA, Intel and AMD"
 date: 2026-07-07
-last_modified_at: 2026-11-18
+last_modified_at: 2026-12-12
 permalink: /articles/semiconductor-sector-analysis-finance-toolkit
 excerpt: "In 2010 Intel earned 54% of the combined revenue of six large US chipmakers and NVIDIA 4%. By 2025 NVIDIA earned half, and gross margins and return on capital show how it happened."
 description: "Semiconductor sector analysis from 2010 to 2025: revenue, gross margins, ROIC and valuation multiples of Intel, AMD, NVIDIA, Qualcomm, Broadcom and TI."
@@ -12,7 +12,7 @@ author_profile: false
 collection: article
 tags: [Fundamental Analysis]
 share: true
-standfirst: "In 2010 Intel made its own chips and earned more than half of the revenue of six large US chipmakers. Fifteen years of filings show how it lost that lead, and what moved before revenue did."
+standfirst: "In 2010 Intel made its own chips and earned more than half of the revenue of six large US chipmakers. Fifteen years of filings show how it lost that lead, with its gross margin falling before its revenue did."
 key_points:
   - "NVIDIA went from 4% of six large US chipmakers' combined revenue in 2010 to half of it in 2025, while Intel went from 54% to 12%."
   - "Intel's gross margin fell from 66% in 2010 to 35% in 2025, while NVIDIA earned 86% on its invested capital in 2025 against 6% for AMD."
@@ -69,7 +69,7 @@ broadcom_growth = revenue.loc["AVGO", "2025"] / (revenue.loc["AVGO", "2010"] + a
 {% endcapture %}
 {% include ft-chart.html id="semis-revenue" src="/assets/data/article-charts.json" label="Semiconductor revenue" code=code_revenue mcp="What was the annual revenue of Intel, AMD, NVIDIA, Qualcomm, Broadcom and Texas Instruments since 2010, and what share of their combined revenue did each company have in 2010 and in 2025?" %}
 
-Intel's revenue peaked around 2020 and had shrunk by about a third by 2025. By 2025 NVIDIA alone earned about 2.7 times what all six companies earned together in 2010. Broadcom's jump between 2014 and 2018 came mostly from acquisitions: Avago Technologies bought LSI, Broadcom Corporation, whose name it took, and Brocade.
+Intel's revenue peaked around 2020 and was about a third lower by 2025, a year in which NVIDIA alone earned about 2.7 times what all six companies earned together in 2010. Broadcom's jump between 2014 and 2018 came mostly from acquisitions: Avago Technologies bought LSI, Broadcom Corporation, whose name it took, and Brocade.
 
 Each company's share of the group's combined revenue, where Intel and NVIDIA almost swap places:
 
@@ -87,7 +87,7 @@ Each company's share of the group's combined revenue, where Intel and NVIDIA alm
 
 ## Intel's Gross Margin Fell From 66% to 35%
 
-Intel's gross margin fell further than any other in the group, and making its own chips is a large part of why. Gross margin is the share of revenue left after the direct cost of making the chips, so it shows both pricing power and how cheaply a company can produce. On production the sector splits in two: integrated device manufacturers such as Intel and Texas Instruments design and make their own chips, while fabless companies such as NVIDIA, AMD and Qualcomm design them and pay a foundry like TSMC to make them.
+Intel's gross margin fell further than any other in the group, and making its own chips is a large part of why. Gross margin is the share of revenue left after the direct cost of making the chips, so it shows both pricing power and how cheaply a company can produce. Integrated device manufacturers such as Intel and Texas Instruments design and make their own chips, while fabless companies such as NVIDIA, AMD and Qualcomm design them and pay a foundry like TSMC to make them.
 
 The gross margin of each company over the same years, with Intel and NVIDIA crossing in opposite directions:
 
@@ -108,11 +108,11 @@ last_five = gross_margin.loc[:, "2021":"2025"].mean(axis=1)
 {% endcapture %}
 {% include ft-chart.html id="semis-margins" src="/assets/data/article-charts.json" label="Semiconductor gross margins" code=code_margins mcp="Show the gross margins of Intel, AMD, NVIDIA, Qualcomm, Broadcom and Texas Instruments since 2010, and the average of each over 2010 to 2014 and over 2021 to 2025." %}
 
-**Intel's gross margin fell from 66% in 2010 to 35% in 2025, the largest move in the chart.** The fall matches the years in which Intel's own processes fell behind TSMC's, first by one process generation and then by two: its chips cost more to make, while competitors that use TSMC got better processes at a lower cost.
+**Intel's gross margin fell from 66% in 2010 to 35% in 2025, the largest move in the chart.** The fall matches the years in which Intel's own processes fell behind TSMC's, first by one process generation and then by two. Its chips cost more to make, while competitors that use TSMC got better processes at a lower cost.
 
 NVIDIA went the other way, from 40% in 2010 to 71% in 2025, after a peak of 75% in 2024. With almost no competition in AI training hardware, it could charge what customers would pay.
 
-Single years are noisy, since write-downs and product cycles move a margin by several percentage points, so the table compares the averages of the first and the last five years, where only Intel and Qualcomm lost ground:
+Single years are noisy, since write-downs and product cycles move a margin by several percentage points. That is why the table compares the averages of the first and the last five years, where only Intel and Qualcomm lost ground:
 
 | Company | Makes its own chips | 2010 to 2014 | 2021 to 2025 |
 |---|---|---|---|
@@ -123,11 +123,11 @@ Single years are noisy, since write-downs and product cycles move a margin by se
 | AMD | No | 36.8% | 47.6% |
 | Qualcomm | No | 63.7% | 56.5% |
 
-Texas Instruments makes its own chips too, and its average margin rose by more than 10 percentage points, because analog chips don't need the most advanced processes. Next to that, Qualcomm, which is fabless, saw its average margin fall. Intel's problem was being behind at the leading edge, where each new process costs the most, and owning the factories meant it carried that cost itself.
+Texas Instruments makes its own chips too, and its average margin rose by more than 10 percentage points, because analog chips don't need the most advanced processes. Qualcomm, however, is fabless and saw its average margin fall. Intel was behind at the leading edge, where each new process costs the most, and because it owns its factories it carried that cost itself.
 
 ## AMD Caught Intel, but NVIDIA Earned 86% on Its Capital
 
-Not every company here competes with every other: Texas Instruments, Qualcomm and Broadcom mostly sell analog, phone and networking chips. The real contests are Intel against AMD in x86 processors, which run most PCs and servers, and AMD against NVIDIA in graphics chips, a market AMD entered when it bought ATI Technologies in 2006.
+Texas Instruments, Qualcomm and Broadcom mostly sell analog, phone and networking chips, so not every company here competes with every other. Intel and AMD compete in x86 processors, which run most PCs and servers, and AMD and NVIDIA in graphics chips, a market AMD entered when it bought ATI Technologies in 2006.
 
 Return on invested capital (ROIC) is after-tax operating profit divided by the equity and debt invested in the business, so it shows how much a company earns on the money tied up in it. Because debt is part of that capital, ROIC doesn't rise when a company borrows more, which is how [Microsoft's return on equity pulled away from its ROIC](/articles/microsoft-financial-history-finance-toolkit) after 2014.
 
@@ -150,7 +150,7 @@ roic = toolkit.ratios.get_return_on_invested_capital()[years]
 {% endcapture %}
 {% include ft-chart.html id="semis-intc-amd" src="/assets/data/article-charts.json" label="Intel versus AMD" code=code_intc_amd mcp="Compare Intel and AMD's revenue, gross margin and return on invested capital since 2010. When did AMD first surpass Intel on gross margin?" %}
 
-From 2010 to 2017 Intel led on every measure. AMD lost money in most of those years, and its gross margin fell from 46% in 2010 to 33% in 2014. The turn came in 2017, when AMD launched its Zen architecture under Lisa Su, with Ryzen processors for PCs and EPYC for servers. AMD's margin recovered first and its revenue followed from 2020.
+From 2010 to 2017 Intel led on every measure. AMD lost money in most of those years, and its gross margin fell from 46% in 2010 to 33% in 2014. That changed in 2017, when AMD launched its Zen architecture under Lisa Su, with Ryzen processors for PCs and EPYC for servers. AMD's margin recovered first and its revenue followed from 2020.
 
 Intel's gross margin was already sliding, from 62% in 2018 to 56% in 2020, while its revenue was still growing. In 2022 AMD's gross margin passed it, 44.9% against 42.6%, and stayed ahead in every year after that. By 2025 the money Intel spent on building its own foundry business had not brought its margins back, and its ROIC was about zero.
 
@@ -177,7 +177,7 @@ roic = toolkit.ratios.get_return_on_invested_capital()[years]
 
 Until 2022 the two moved roughly in parallel. NVIDIA overtook AMD on revenue between 2014 and 2018, and in 2020 AMD even had the higher ROIC, 27.6% against 22.6%, because its capital base was still small before the Xilinx deal. The split came from 2023, when NVIDIA's H100 and later Blackwell GPUs became the default hardware for training large language models. Most of that software is written for CUDA, NVIDIA's programming platform since 2007, and AMD's own platform, ROCm, had not caught up by 2025.
 
-**NVIDIA earned 86% on its invested capital in 2025, after 98% in 2024, against 6% for AMD.** Both companies sell GPUs, so I would put most of that gap down to the software and the customers built around NVIDIA's chips. That is my reading: the statements show how large the gap is and when it opened, but not what caused it.
+**NVIDIA earned 86% on its invested capital in 2025, after 98% in 2024, against 6% for AMD.** Both companies sell GPUs, so I would put most of that gap down to the software and the customers built around NVIDIA's chips. This is my own reading, since the statements show how large the gap is and when it opened but not what caused it.
 
 ## AMD Traded at Twice NVIDIA's P/E in 2025
 
@@ -207,17 +207,17 @@ Qualcomm had the lowest EV/EBITDA of the group at 13.8x, which fits a business w
 
 ## NVIDIA's Late Fiscal Year and Takeovers Shift the Shares
 
-The first trap is the calendar. NVIDIA's 2025 runs to 25 January 2026, a month past the years of Intel, AMD and Texas Instruments. Its quarterly revenue rose from $39.3 billion to $68.1 billion over that year, so moving the window by a quarter changes the total.
+NVIDIA's 2025 runs to 25 January 2026, which is a month past the years of Intel, AMD and Texas Instruments. Its quarterly revenue rose from $39.3 billion to $68.1 billion over that year, so moving the window by a quarter changes the total.
 
 **Counting NVIDIA's four quarters to October 2025 instead lowers its 2025 share from 50.3% to 46.7%, still close to three times Broadcom's.** The order of the six doesn't change, but 'half' depends on which twelve months count as NVIDIA's 2025.
 
-The second trap is the 2010 base. I picked the six because they are large today, and their 2010 figures leave out companies they bought later. Broadcom Corporation, which Avago bought in 2016, earned $6.8 billion in 2010 and Xilinx $2.4 billion. Both are inside Broadcom's and AMD's 2025 revenue but not in their 2010 figures. With Broadcom Corporation counted in 2010, Broadcom's revenue grew about 7 times by 2025 rather than 30 times.
+The 2010 base changes the shares as well. I picked the six because they are large today, and their 2010 figures leave out companies they bought later. Broadcom Corporation, which Avago bought in 2016, earned $6.8 billion in 2010 and Xilinx $2.4 billion. Both are inside Broadcom's and AMD's 2025 revenue but not in their 2010 figures. With Broadcom Corporation counted in 2010, Broadcom's revenue grew about 7 times by 2025 rather than 30 times.
 
 Adding the two to the 2010 total lowers Intel's share that year from 54.0% to 48.5%. AMD, with Xilinx counted at both ends, went from 9.9% of the group to 8.1%, a small loss where the table shows a flat share.
 
 ## What This Means for Sector Analysis
 
-The six companies share a label, but only two pairs compete head to head, so comparing each company with its real rival says more than comparing it with the sector. For Intel and AMD the gross margin and ROIC showed the direction before revenue did; NVIDIA and AMD split on all three measures at once, from 2023. The multiples only show what the market priced in at the end of 2025, and nothing in the statements says whether that will prove right.
+Only two pairs of these six companies compete head to head, so comparing a company with its direct rival says more than comparing it with the sector. For Intel and AMD the gross margin and ROIC showed the direction before revenue did, while NVIDIA and AMD split on all three measures at once, from 2023. The multiples only show what the market priced in at the end of 2025, and nothing in the statements says whether that will prove right.
 
 When I look at this group again, I would start with Intel's gross margin next to AMD's, which shows whether Intel's foundry spending is closing the cost gap. Next to that, NVIDIA's gross margin and ROIC are where pressure from competitors, or from customers designing their own AI chips, would show up first. For AMD, ROIC is the number to follow as the Xilinx amortisation runs off.
 
