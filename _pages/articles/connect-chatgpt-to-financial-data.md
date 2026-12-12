@@ -4,7 +4,7 @@ seo_title: "Connect ChatGPT to Live Financial Data"
 date: 2026-12-16 15:00:00 +0100
 last_modified_at: 2026-12-16
 permalink: /articles/connect-chatgpt-to-financial-data
-excerpt: "A language model is no data source: a cost of capital or a cash conversion cycle has to be calculated from the statements. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to ChatGPT as a plugin in five steps, with nothing to install."
+excerpt: "A language model has no financial statements to calculate a cost of capital or a cash conversion cycle from. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to ChatGPT as a plugin in five steps, with nothing to install."
 description: "Connect ChatGPT to live financial data with the free Finance Toolkit MCP server: five steps, then valuation, solvency, factor exposures and macro data."
 layout: single
 classes: wide-sidebar article-document
@@ -12,7 +12,7 @@ author_profile: false
 collection: article
 tags: [MCP Server]
 share: true
-standfirst: "ChatGPT can reason about a cost of capital, but it has no filings or price history to calculate one from. What does it take to give it the numbers?"
+standfirst: "ChatGPT can reason about a cost of capital, but it has no filings or price history to calculate one from. Connected to a server that has both, it can give you the actual number."
 key_points:
   - "Five steps add the server to ChatGPT as a plugin, with nothing to install, and a free ChatGPT account is enough."
   - "Ten worked questions show what the server returns, such as a price-to-earnings ratio of 43.7 for Walmart in 2025 against 13.0 for Target."
@@ -26,9 +26,9 @@ cover:
   creator: "Edgar Degas"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-A language model has no price feed and no database of filings. Ask it for Walmart's price-to-earnings ratio and the number has to come from somewhere: from training data that may be a year or more old, or from a web page that used its own definition. A ratio that has to be calculated, such as a cost of capital or a cash conversion cycle, is harder still, and from memory a model tends to produce plausible-sounding mistakes.
+A language model has no price feed and no database of filings. When you ask it for Walmart's price-to-earnings ratio, the number comes from training data that may be a year or more old, or from a web page that used its own definition. It gets harder with a ratio that has to be calculated, such as a cost of capital or a cash conversion cycle, where a model that works from memory tends to produce plausible-sounding mistakes.
 
-The fix is to give ChatGPT a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, and ChatGPT supports it. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) is a free, hosted server that connects ChatGPT to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the number in the chat is the number you would get by running the code yourself.
+This can be solved by giving ChatGPT a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, which ChatGPT supports, and I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it, a free, hosted server that connects ChatGPT to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the chat shows the same number you would get by running the code yourself.
 
 <div class="ca-strip">
   <div><strong>5 steps</strong><span>to add the server to ChatGPT as a plugin</span></div>
@@ -70,7 +70,7 @@ ChatGPT adds a custom MCP server as a plugin. In the web app:
 5. Start a new chat, type `@` and select *Finance Toolkit*. On the first tool call a browser window asks for your FMP key; enter it once and you are done.
 {: .ca-steps}
 
-There is nothing to install and nothing to keep up to date: the hosted server always runs the latest Finance Toolkit release.
+You don't have to install or update anything, since the hosted server always runs the latest Finance Toolkit release.
 
 In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button offers none there, ask your admin. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-chatgpt) page keeps these steps current when ChatGPT's menus change.
 
@@ -88,11 +88,11 @@ The second opens the browser for the same one-time key step:
 codex mcp login finance-toolkit
 ```
 
-Start `codex` and the tools are available in every session. This route works well for building on the numbers, with the data coming from the server and the Python, notebook or report written around it.
+Start `codex` and the tools are available in every session. This works well when you want to build on the numbers, because Codex pulls the data through the server and then writes the Python, notebook or report around it.
 
 ## What You Can Ask
 
-You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into ChatGPT as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so together the two articles cover twenty.
+You don't have to name a tool or an indicator, as ChatGPT picks the right one when you ask in plain English. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into ChatGPT as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so together the two articles cover twenty.
 
 <div class="ca-nav">
   <a href="#walmart-costco-target"><i class="fas fa-cart-shopping" aria-hidden="true"></i>Walmart, Costco or Target</a>
@@ -119,7 +119,7 @@ Costco has the highest multiple in every year, and the two lines below it moved 
 
 Walmart's price-to-earnings ratio went from 28.8 in 2023 to 43.7 in 2025, while Target's fell from 16.3 to 13.0. The second tab shows the same on EV/EBITDA, which also counts the debt: Walmart rose from 13.0 to 23.1 in two years.
 
-<div class="ca-take"><p>Costco is the most expensive on both multiples, but Walmart is the one whose valuation changed: its EV/EBITDA nearly doubled in two years.</p></div>
+<div class="ca-take"><p>Costco is the most expensive on both multiples, but Walmart's valuation changed the most, with an EV/EBITDA that nearly doubled in two years.</p></div>
 
 ### Who ties up cash the longest, Home Depot or Lowe's? {#home-depot-versus-lowes}
 
@@ -131,7 +131,7 @@ The cash conversion cycle counts the days between paying a supplier and being pa
 
 In 2025 the cycle was 53.9 days at Home Depot and 52.1 at Lowe's, both up from just over 30 days in 2020. The parts differ far more than the total. Lowe's holds its stock for 110.4 days against 81.9 at Home Depot, and pays its suppliers after 60.6 days against 38.9.
 
-<div class="ca-take"><p>Almost the same cycle, built differently: Lowe's keeps stock four weeks longer and pays its suppliers three weeks later.</p></div>
+<div class="ca-take"><p>Lowe's keeps its stock four weeks longer than Home Depot but also pays its suppliers three weeks later, and the two cycles end up almost the same.</p></div>
 
 ### How well can the big US airlines carry their debt? {#airline-debt}
 
@@ -157,7 +157,7 @@ The WACC weighs the return shareholders require and the interest lenders receive
 
 {% include ft-chart.html id="gptft-wacc" src="/assets/data/article-charts.json" label="Weighted average cost of capital, cost of equity and cost of debt of ExxonMobil and Chevron" %}
 
-The first two tabs look alike, which comes from how little debt there is. Debt was 8% of ExxonMobil's capital at market value in 2025 and 13% of Chevron's, so the WACC of both is close to the cost of equity. The answer also lists each input, from the market value of equity to the tax rate, which is where you check a number like this.
+The first two tabs look alike because there is so little debt. Debt was 8% of ExxonMobil's capital at market value in 2025 and 13% of Chevron's, so the WACC of both is close to the cost of equity. The answer also lists each input, from the market value of equity to the tax rate, which is where you check a number like this.
 
 <div class="ca-take"><p>With so little debt, the cost of capital of an oil major is essentially its cost of equity, and that moves with beta and the risk-free rate.</p></div>
 
@@ -171,9 +171,9 @@ All three stayed between 2.0% and 3.6% for ten years, with one clear jump:
 
 {% include ft-chart.html id="gptft-dividends" src="/assets/data/article-charts.json" label="Dividend yield of Johnson & Johnson, Procter & Gamble and McDonald's" %}
 
-Johnson & Johnson's yield rose to 3.4% in 2024 and was back at 2.5% a year later. A yield is the dividend divided by the share price, so a move like that can come from either side. Asking for the dividend per share next to it shows which of the two changed.
+Johnson & Johnson's yield rose to 3.4% in 2024 and was back at 2.5% a year later. A yield is the dividend divided by the share price, so a move like that can come from either side.
 
-<div class="ca-take"><p>A yield alone doesn't say whether the dividend or the price moved. Ask for both before reading anything into it.</p></div>
+<div class="ca-take"><p>A yield alone doesn't say whether the dividend or the price moved, so ask for the dividend per share next to it.</p></div>
 
 ### Is Microsoft trading outside its Bollinger Bands? {#microsoft-bollinger-bands}
 
@@ -181,13 +181,13 @@ Johnson & Johnson's yield rose to 3.4% in 2024 and was back at 2.5% a year later
 
 <div class="ca-nums"><span><b>$441.60</b>close on December 10</span><span><b>$440.71</b>lower band</span><span><b>$486.00</b>20-day average</span></div>
 
-Bollinger Bands sit two standard deviations above and below the 20-day moving average, so they widen when the price gets restless. The right-hand side of the chart is where to look:
+Bollinger Bands sit two standard deviations above and below the 20-day moving average, so they widen when the price starts to move more. The right-hand side of the chart is where to look:
 
 {% include ft-chart.html id="gptft-bollinger" src="/assets/data/article-charts.json" label="Microsoft's weekly close with its Bollinger Bands in 2026" %}
 
 On December 10 Microsoft closed at $441.60, less than a dollar above its lower band. Of the 50 weekly closes in the chart, five were below the lower band: one in January, two in March and two in the last four weeks. The second one in March, at $354.64, is the lowest weekly close of the year.
 
-<div class="ca-take"><p>Closes below the lower band come in clusters during a fall. They say the move is large against the last 20 days, and nothing about whether it is over.</p></div>
+<div class="ca-take"><p>Closes below the lower band come in clusters during a fall. They tell you that the move is large compared to the last 20 days, but you can't tell from them whether it is over.</p></div>
 
 ### Which factor tilts do ExxonMobil, JPMorgan and Netflix have? {#factor-exposures}
 
@@ -201,7 +201,7 @@ The model explains a share's daily return with five factors: the market, size, v
 
 ExxonMobil and JPMorgan Chase move with value stocks, with slopes of 1.02 and 0.97, and Netflix moves against them at −0.27. All three have a negative size slope, which is what you expect of large companies. ExxonMobil's market slope of 0.78 is the lowest of the three.
 
-<div class="ca-take"><p>An oil major and a bank share a value tilt of about 1; Netflix is the growth stock of the three. The chart's Notes give the fit of each regression.</p></div>
+<div class="ca-take"><p>An oil major and a bank share a value tilt of about 1, while Netflix is the growth stock of the three. The chart's Notes give the fit of each regression.</p></div>
 
 ### How much do four popular ETFs overlap? {#etf-overlap}
 
@@ -215,7 +215,7 @@ The overlap of two funds is the part of their portfolios that sits in the same h
 
 SPY and VTI share 87% of their portfolios, and QQQ shares about half with each of them. SCHD, a dividend fund, has less than 9% in common with any of the other three.
 
-<div class="ca-take"><p>Holding SPY next to VTI adds little: 87% of the two is the same. Of these four, SCHD is the one that brings something else.</p></div>
+<div class="ca-take"><p>Holding SPY next to VTI adds little, since 87% of the two is the same. Of these four, SCHD is the only one with mostly different holdings.</p></div>
 
 ### How has government debt developed since 2000? {#government-debt}
 
@@ -249,7 +249,7 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
-  <p>These ten examples use a fraction of what the server can do. Add it to ChatGPT and ask about any company, index, sector or economy: the answers are calculated, not recalled from memory.</p>
+  <p>These ten examples use a fraction of what the server can do. Add it to ChatGPT and ask about any company, index, sector or economy, and the server calculates the answer for you.</p>
   <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-chatgpt" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
@@ -257,11 +257,11 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-at" aria-hidden="true"></i><p class="ca-card-title">Select the plugin</p><p>Type <code>@</code> and pick <em>Finance Toolkit</em> at the start of a chat, so the question goes to the server.</p></div>
-  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2020" leaves no range to guess. Company data follows fiscal years: January for Walmart and Home Depot, August for Costco.</p></div>
-  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>P/E and WACC have several definitions. Ask "which formula was used?"; every one is documented.</p></div>
+  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2020" avoids ChatGPT picking a range for you. Company data follows fiscal years: January for Walmart and Home Depot, August for Costco.</p></div>
+  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>P/E and WACC have several definitions. Ask "which formula was used?" and look it up, as every one is documented.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Check the source</p><p>Each answer from the server names its source: the Finance Toolkit for what it calculates, otherwise the publisher of the data. Ask to have it shown.</p></div>
   <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day and five years of history, so the ten-year questions here need a paid plan.</p></div>
-  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>In Codex, ask for the notebook or script around the answer; the numbers stay the server's.</p></div>
+  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>In Codex, ask for the notebook or script around the answer. The numbers still come from the server.</p></div>
 </div>
 
 ## Not a ChatGPT User?
