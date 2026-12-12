@@ -2,7 +2,7 @@
 title: "China's WTO Entry: How Exports Rose to 36% of GDP"
 seo_title: "China WTO Accession Economic Impact: Exports to 36% of GDP"
 date: 2026-12-09 07:00:00 +0100
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-12
 permalink: /articles/china-wto-accession
 excerpt: "China joined the WTO on 11 December 2001. Within five years its exports rose from 22% to 36% of GDP, and by 2013 it exported more than any other country."
 description: "China's WTO accession and its economic impact: exports rose from 22% to 36% of GDP in five years, the surplus reached 10% of GDP and reserves $3.9 trillion."
@@ -30,29 +30,36 @@ cover:
 
 On 11 December 2001, China became the 143rd member of the World Trade Organization, after almost fifteen years of negotiations. That year, its exports of goods and services were worth 22.1% of its GDP. Five years later they were worth 36.0%.
 
-What did joining the WTO change for China's trade, and for everyone else's? China cut its own tariffs as part of the deal. For its exporters, the bigger change was that access to the US market stopped depending on a yearly vote in Congress. Its exports more than tripled in dollars in five years, and the money they earned piled up as a current account surplus and as central bank reserves. A trade agreement matters for investment as much as for tariffs, because a factory built for export needs years of open markets to pay off. I follow China's trade from 1990 to 2020 with the Global Macro Database, the World Bank's reserve data and the Bank for International Settlements' daily exchange rates.
+What did joining the WTO change for China's trade, and for everyone else's? China cut its own tariffs as part of the deal. For its exporters, the bigger change was that access to the US market stopped depending on a yearly vote in Congress. Its exports more than tripled in dollars in five years, and the money they earned piled up as a current account surplus and as central bank reserves. A trade agreement matters for investment as much as for tariffs, because a factory built for export needs years of open markets to pay off. I follow China's trade from 1990 to 2020, and its exports as a share of GDP up to 2025, with the Global Macro Database, the World Bank's reserve data and the Bank for International Settlements' daily exchange rates.
 
 ## Exports Rose From 22% to 36% of GDP
 
-Exports as a share of GDP measure how much of what a country produces is sold abroad. For China, Germany and the United States, yearly:
+Exports as a share of GDP measure how much of what a country produces is sold abroad. For China, Germany and the United States, yearly, and in the second tab the same series up to 2025:
 
 {% capture code_exports_gdp %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1990-01-01", end_date="2020-12-31")
+economics = Economics(start_date="1990-01-01", end_date="2025-12-31")
 
 exports_to_gdp = economics.get_exports_to_gdp_ratio(countries=["China", "Germany", "United States"])
+
+# the first tab: up to 2020
+up_to_2020 = exports_to_gdp.loc["1990":"2020"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="wto-exports-gdp" src="/assets/data/article-charts.json" label="Exports as a share of GDP of China, Germany and the United States, 1990 to 2020" code=code_exports_gdp mcp="Using the Global Macro Database, what were the exports of China, Germany and the United States as a share of their GDP in each year from 1990 to 2020?" %}
+{% include ft-chart.html id="wto-exports-gdp" src="/assets/data/article-charts.json" label="Exports as a share of GDP of China, Germany and the United States, 1990 to 2020 and 1990 to 2025" code=code_exports_gdp mcp="Using the Global Macro Database, what were the exports of China, Germany and the United States as a share of their GDP in each year from 1990 to 2025?" %}
 
 China's ratio had jumped once before. On 1 January 1994, China unified its official and market exchange rates, and the official rate went from 5.81 to 8.72 yuan per dollar overnight. Exports went from 13.2% of GDP in 1993 to 20.0% in 1994, and then stayed around 20% until 2001.
 
 **After accession, China's exports rose every year, from 22.1% of GDP in 2001 to 36.0% in 2006, close to Germany's 39.0%.** The United States stayed near 10%.
 
-From 2008 the ratio fell back, to 26.1% in 2009 and 18.5% in 2019, while exports kept growing in dollars, because the rest of China's economy grew even faster. The data shows when the rise happened. That WTO membership caused it, rather than the other reforms of the same years, is my reading, which the research below supports for exports to the United States.
+From 2008 the ratio fell back, to 26.1% in 2009 and 18.5% in 2019, while exports kept growing in dollars, because the rest of China's economy grew even faster.
+
+After 2019 the ratio recovered a little. In 2025 China's exports were worth 21.2% of its GDP, slightly less than in the year it joined the WTO, and Germany's were worth 40.4%.
+
+The data only shows when the rise and the fall happened. China carried out other reforms in the same years, so that WTO membership caused the rise is my reading, which the research below supports for exports to the United States.
 
 ## China Passed Germany, Then the United States
 
@@ -95,9 +102,9 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries=[
 {% endcapture %}
 {% include ft-chart.html id="wto-current-account" src="/assets/data/article-charts.json" label="Current account balance of China and the United States as a share of GDP, 1990 to 2020" code=code_current_account mcp="Using the Global Macro Database, what was the current account balance of China and the United States as a share of GDP in each year from 1990 to 2020?" %}
 
-Until 2004, China's surplus was small, and in 2001 it was 1.3% of GDP. Then exports outgrew imports. The US deficit was at its widest in 2006, at 5.9% of GDP.
+China's surplus was small until 2004, after which exports outgrew imports. The US deficit was at its widest in 2006, at 5.9% of GDP.
 
-**China's current account surplus rose from 1.3% of GDP in 2001 to 9.8% in 2007.** In 2005, Ben Bernanke, then a Federal Reserve governor, described the pattern as a "[global saving glut](https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/){:target="_blank"}": countries such as China saved more than they invested and lent the difference to the United States, which helped keep US long-term interest rates low. The surplus fell back as fast as it had risen, to 4.7% of GDP in 2009, when world trade collapsed, and 1.8% in 2011.
+**China's current account surplus rose from 1.3% of GDP in 2001 to 9.8% in 2007.** In 2005, Ben Bernanke, then a Federal Reserve governor, described the pattern as a "[global saving glut](https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/){:target="_blank"}": countries such as China saved more than they invested and lent the difference to the United States, which helped keep US long-term interest rates low. The surplus fell back faster than it had risen, to 4.7% of GDP in 2009, when world trade collapsed, and 1.8% in 2011.
 
 ## Reserves Rose to $3.9 Trillion
 
@@ -141,14 +148,14 @@ exports_to_gdp = economics.get_exports_to_gdp_ratio(countries=["Vietnam", "China
 {% endcapture %}
 {% include ft-chart.html id="wto-then-now" src="/assets/data/article-charts.json" label="Exports as a share of GDP of Vietnam and China, 1995 to 2020" code=code_then_now mcp="Using the Global Macro Database, what were the exports of Vietnam and China as a share of their GDP in each year from 1995 to 2020?" %}
 
-Vietnam's exports were already 63.0% of its GDP in 2006, because much of what it sells abroad is assembled from imported parts. After a fall to 49.6% in 2009, when world trade collapsed, they rose to 85.2% in 2019, while China's went the other way.
+Vietnam's exports were already 63.0% of its GDP in 2006, because much of what it sells abroad is assembled from imported parts. After a fall to 49.6% in 2009, when world trade collapsed, they rose every year until 2019, while China's went the other way.
 
-**Twelve years after joining the WTO, Vietnam's exports were worth 85.2% of its GDP, against 63.0% the year before it joined.** Part of that growth came from factories that moved out of China as Chinese wages rose. The series to watch for a shift like this are the ones in this article: exports to GDP for how far an economy opens up, the current account for whether it spends or lends what it earns, and the reserves and the exchange rate for how hard its central bank leans against a rising currency.
+**Twelve years after joining the WTO, Vietnam's exports were worth 85.2% of its GDP, against 63.0% the year before it joined.** Part of that growth came from factories that moved out of China as Chinese wages rose. To follow a shift like this in another country, I would watch exports to GDP for how far the economy opens up and the current account for whether it spends or lends what it earns. The reserves and the exchange rate then show how hard its central bank leans against a rising currency.
 
 
 ### Data and method
 
-**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for exports, exports to GDP and the current account, 1990 to 2020; the World Bank's World Development Indicators for total reserves, from the IMF's International Financial Statistics, 1995 to 2020; and the Bank for International Settlements' daily US dollar exchange rates, 1993 to 2015.
+**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for exports and the current account, 1990 to 2020, and exports to GDP, 1990 to 2025; the World Bank's World Development Indicators for total reserves, from the IMF's International Financial Statistics, 1995 to 2020; and the Bank for International Settlements' daily US dollar exchange rates, 1993 to 2015.
 
 **How the series is built:** exports are goods and services sold abroad, in national currency or converted to current US dollars by the Global Macro Database, and divided by GDP for the ratio. The current account balance is a percentage of GDP. Reserves are the stock at the end of each year in current dollars, gold included. The exchange rate is yuan per US dollar, as reported by the People's Bank of China.
 
