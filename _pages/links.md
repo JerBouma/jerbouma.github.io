@@ -35,6 +35,27 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
   </div>
 </header>
 
+<section class="lk-section">
+  <p class="lk-label">Try it yourself</p>
+  <div class="lk-tool">
+    <p>Ask your AI assistant for the same data, through the free Finance Toolkit and Finance Database MCP servers.</p>
+    <div class="sidebar-connect lk-connect">
+        <div class="sidebar-connect__row">
+          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="ChatGPT"><span class="sidebar-connect__icon"><img src="/assets/images/logos/openai.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">ChatGPT</span></a>
+          <a class="sidebar-connect__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener" title="Claude"><span class="sidebar-connect__icon"><img src="/assets/images/logos/claude.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Claude</span></a>
+          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Gemini"><span class="sidebar-connect__icon"><img src="/assets/images/logos/gemini.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Gemini</span></a>
+          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Grok"><span class="sidebar-connect__icon"><img src="/assets/images/logos/grok.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Grok</span></a>
+          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Copilot"><span class="sidebar-connect__icon"><img src="/assets/images/logos/copilot.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Copilot</span></a>
+        </div>
+    </div>
+    <div class="lk-tool__actions">
+      <a class="lk-btn" href="/projects/financetoolkit/mcp#installation">Finance Toolkit <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="lk-btn" href="/projects/financedatabase/mcp#installation">Finance Database <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <p class="lk-py">Prefer Python? <a href="/projects/financetoolkit">Finance Toolkit</a> · <a href="/projects/financedatabase">Finance Database</a></p>
+</section>
+
 {%- capture kicker %}{% include links-kicker.html art=latest %}{% endcapture %}
 <section class="lk-section">
   <p class="lk-label">Latest article</p>
@@ -48,35 +69,6 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
   </a>
 </section>
 
-<section class="lk-section">
-  <p class="lk-label">Try it yourself</p>
-  <div class="lk-tool">
-    <h2>Ask your AI assistant</h2>
-    <p>Two free MCP servers give your assistant real financial data: the Finance Toolkit for 1400+ metrics and economic data, the Finance Database for 300,000+ stocks, ETFs and indices.</p>
-    <div class="sidebar-connect lk-connect">
-        <div class="sidebar-connect__row">
-          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="ChatGPT"><span class="sidebar-connect__icon"><img src="/assets/images/logos/openai.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">ChatGPT</span></a>
-          <a class="sidebar-connect__btn" href="https://claude.ai/directory/financetoolkit" target="_blank" rel="noopener" title="Claude"><span class="sidebar-connect__icon"><img src="/assets/images/logos/claude.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Claude</span></a>
-          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Gemini"><span class="sidebar-connect__icon"><img src="/assets/images/logos/gemini.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Gemini</span></a>
-          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Grok"><span class="sidebar-connect__icon"><img src="/assets/images/logos/grok.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Grok</span></a>
-          <a class="sidebar-connect__btn" href="/projects/financetoolkit/mcp#installation" title="Copilot"><span class="sidebar-connect__icon"><img src="/assets/images/logos/copilot.svg" alt="" width="24" height="24"></span><span class="sidebar-connect__name">Copilot</span></a>
-        </div>
-    </div>
-    <div class="lk-tool__actions">
-      <a class="lk-btn" href="/projects/financetoolkit/mcp#installation">Finance Toolkit MCP <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-      <a class="lk-btn" href="/projects/financedatabase/mcp#installation">Finance Database MCP <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-    </div>
-    <a class="lk-more" href="/projects/mcp-chat">See example chats</a>
-  </div>
-  <div class="lk-tool">
-    <h2>Use it in Python</h2>
-    <p>Both are open-source Python libraries. Each chart in an article has a Python button with the code that made it.</p>
-    <a class="lk-lib" href="/projects/financetoolkit"><span><b>Finance Toolkit</b> ratios, risk, valuation and economic data</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-    <button type="button" class="lk-pip" data-copy="pip install financetoolkit" title="Copy"><code>pip install financetoolkit</code><i class="fas fa-copy" aria-hidden="true"></i></button>
-    <a class="lk-lib" href="/projects/financedatabase"><span><b>Finance Database</b> stocks, ETFs and indices by sector, industry and country</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-    <button type="button" class="lk-pip" data-copy="pip install financedatabase" title="Copy"><code>pip install financedatabase</code><i class="fas fa-copy" aria-hidden="true"></i></button>
-  </div>
-</section>
 
 <section class="lk-section">
   <p class="lk-label">All articles <span class="lk-count">{{ articles | size }}</span></p>
@@ -108,14 +100,6 @@ image: /assets/images/projects/FinanceToolkitMCP.jpg
       li.hidden = !show; if (show) n++;
     });
     empty.hidden = n > 0;
-  });
-  document.querySelectorAll('.lk-pip').forEach(function (pip) {
-    pip.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(pip.getAttribute('data-copy')).then(function () {
-        pip.classList.add('is-copied'); setTimeout(function () { pip.classList.remove('is-copied'); }, 1500);
-      });
-    });
   });
 })();
 </script>
