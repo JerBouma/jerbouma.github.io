@@ -5,7 +5,7 @@ date: 2027-01-14 15:00:00 +0100
 last_modified_at: 2027-01-14
 permalink: /articles/value-premium-drawdown
 excerpt: "One dollar in the US value premium of June 1926 was worth $50.35 at the end of 2006 and $21.21 in September 2020, a fall of 57.9% in almost 14 years. Over the 98 years to the end of 2024 cheap shares beat expensive ones by 4.2% a year."
-description: "The value premium drawdown in numbers: cheap US shares beat expensive ones by 4.2% a year from 1926 to 2024, and lost 57.9% against them between 2006 and 2020."
+description: "Cheap US shares beat expensive ones by 4.2% a year from 1926 to 2024. The drawdown of the value premium between 2006 and 2020 was 57.9%."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -13,11 +13,11 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Shares that are cheap against their book value beat expensive ones for 80 years, and a whole style of investing was built on it. Then they trailed for almost 14 years in a row."
+standfirst: "Shares that are cheap against their book value beat expensive ones for 80 years, which a whole style of investing was built on, and then trailed them for almost 14 years."
 key_points:
   - "Between July 1926 and December 2024 US shares with a high book value for the price returned 4.2% a year more than shares with a low one, with a t-value of 3.4."
   - "From its high of December 2006 to September 2020 that premium lost 57.9%, deeper and longer than any earlier fall, and at the end of 2024 it was 40.8% below the high. Cheap shares returned 3.6% a year in those 165 months and expensive ones 10.7%."
-  - "The limit is the noise: in the 34 years after the sample of Fama and French the premium was 2.0% a year with a t-value of 1.0, which can't be told apart from zero or from the 5.1% in their sample."
+  - "In the 34 years after the sample of Fama and French the premium was 2.0% a year with a t-value of 1.0, and with returns this noisy that can't be told apart from zero or from the 5.1% in their sample."
 cover:
   image: /assets/images/articles/value-premium-drawdown/cover.jpg
   alt: "Black-and-white photograph of six women in kimonos bending over a low table covered with folded cloth at a rummage sale in Tokyo, with patterned kimonos hanging on a line behind them."
@@ -30,11 +30,11 @@ cover:
 
 One dollar put into the US value premium at the end of June 1926 was worth $50.35 at the end of December 2006. In September 2020 it was worth $21.21, a fall of 57.9% in almost 14 years.
 
-Did the value premium disappear after 2006? The data to the end of 2024 can't settle that. Shares with a high book value for their price returned 4.2% a year more than shares with a low one between July 1926 and December 2024, but in the 34 years after the sample of the article that made the premium famous it was 2.0% a year, and with returns this volatile that number can't be told apart from zero or from the old average. This matters because value is a building block of factor funds and style benchmarks, and both assume a premium that took 80 years to earn and was under water for the 18 years after. I use the daily returns of Kenneth French's six portfolios formed on size and book-to-market from July 1926 to December 2024, and his value factor for the developed markets outside the United States from July 1990.
+Did the value premium disappear after 2006? The data to the end of 2024 can't settle that. Shares with a high book value for their price returned 4.2% a year more than shares with a low one between July 1926 and December 2024, but in the 34 years after the sample of the article that made the premium famous it was 2.0% a year, and with returns this volatile that number can't be told apart from zero or from the old average. Value is a building block of factor funds and style benchmarks, and both assume a premium that took 80 years to earn and was under water for the 18 years after. I use the daily returns of Kenneth French's six portfolios formed on size and book-to-market from July 1926 to December 2024, and his value factor for the developed markets outside the United States from July 1990.
 
 ## Cheap Shares Beat Expensive Ones by 4.2% a Year
 
-The idea is older than the data. Benjamin Graham and David Dodd argued in Security Analysis (1934) for buying shares below what the business is worth, and [Sanjoy Basu](https://doi.org/10.1111/j.1540-6261.1977.tb01979.x){:target="_blank"} showed in 1977 that shares with a low price for their earnings returned more than the capital asset pricing model allows. The measure used here comes from Eugene Fama and Kenneth French. In [The Cross-Section of Expected Stock Returns](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"} (1992) they found that the book value of a company divided by its market value explained the returns of US shares between July 1963 and December 1990 where beta did not, and in [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"} (1993) they turned it into a factor called HML, for high minus low.
+Benjamin Graham and David Dodd already argued in Security Analysis (1934) for buying shares below what the business is worth, and [Sanjoy Basu](https://doi.org/10.1111/j.1540-6261.1977.tb01979.x){:target="_blank"} showed in 1977 that shares with a low price for their earnings returned more than the capital asset pricing model allows. The measure used here comes from Eugene Fama and Kenneth French. In [The Cross-Section of Expected Stock Returns](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"} (1992) they found that the book value of a company divided by its market value explained the returns of US shares between July 1963 and December 1990 where beta did not, and in [Common Risk Factors in the Returns on Stocks and Bonds](https://doi.org/10.1016/0304-405X(93)90023-5){:target="_blank"} (1993) they turned it into a factor called HML, for high minus low.
 
 The factor is a paper portfolio. Every June all US shares are sorted on book-to-market, and the portfolio buys the 30% with the highest ratio, the cheap or value shares, and sells the 30% with the lowest, the expensive or growth shares. It does that for small and for large companies and takes the average. The value of one dollar in that portfolio, and in the second tab its average return per decade:
 
@@ -116,11 +116,11 @@ periods_below_zero = (ten_year_return < 0).sum()
 
 **From December 2006 to September 2020 the premium lost 57.9%, and at the end of December 2024 it was 40.8% below its high.** The deepest fall before that was 43.7%, between August 1933 and March 1935, and the premium was back at its high two years later. The best-known one is the 39.9% between May 1998 and February 2000, during [the dot-com bubble](/articles/dot-com-bubble-2000), which was made up within a year.
 
-A fall of about 40% had happened twice before, so what sets 2006 apart is mostly its length. The five deepest earlier falls took between 4 and 55 months to reach their low, and this one took 165. The second tab puts that in the terms of a mandate: the ten-year return of the premium was below zero in 136 of the 1,063 ten-year periods in the data, and all but four of those end in April 2012 or later.
+A fall of about 40% had happened twice before, so what sets 2006 apart is mostly its length. The five deepest earlier falls took between 4 and 55 months to reach their low, and this one took 165. In terms of a mandate, the ten-year return of the premium in the second tab was below zero in 136 of the 1,063 ten-year periods in the data, and all but four of those end in April 2012 or later.
 
 ## Cheap Shares Returned 3.6% a Year and Expensive Ones 10.7%
 
-A fall of 57.9% suggests that value shares lost money, and they did not. The premium is a difference, so it helps to look at both sides of it. The return of the four portfolios behind the premium and of the market, during the fall and in the 80 years before it:
+Value shares still made money during that fall of 57.9%. The premium is a difference, so it also falls when cheap shares rise by less than expensive ones. The return of the four portfolios behind the premium and of the market, during the fall and in the 80 years before it:
 
 {% capture code_sides %}
 ```python
@@ -165,7 +165,7 @@ sides = pd.DataFrame({
 
 **Between January 2007 and September 2020 the cheap portfolios returned 3.6% a year and the expensive ones 10.7%.** The market returned 9.2% a year in those months. Before 2007 the order was the other way around, with 14.7% a year for cheap shares against 9.5% for expensive ones.
 
-Two things happened at once. Cheap shares returned about 11 percentage points a year less than they had before 2007, and expensive shares a little more than before, led by large expensive companies with 12.2% a year. [Robert Arnott, Campbell Harvey, Vitali Kalesnik and Juhani Linnainmaa](https://doi.org/10.1080/0015198X.2020.1842704){:target="_blank"} (2021) put most of the fall down to expensive shares getting more expensive against cheap ones, and they add that book value misses the intangible assets many of those companies are built on. That is their reading. The returns here show which side moved and can't show why.
+Cheap shares returned about 11 percentage points a year less than they had before 2007, and expensive shares a little more than before, led by large expensive companies with 12.2% a year. [Robert Arnott, Campbell Harvey, Vitali Kalesnik and Juhani Linnainmaa](https://doi.org/10.1080/0015198X.2020.1842704){:target="_blank"} (2021) put most of the fall down to expensive shares getting more expensive against cheap ones, and they add that book value misses the intangible assets many of those companies are built on. That is their reading, and the returns here can't confirm it because they only show which side moved.
 
 ## After the 1992 Article the Premium Held for 16 More Years
 
@@ -222,15 +222,15 @@ interval = (after_per_year - half_width, after_per_year + half_width)
 {% endcapture %}
 {% include ft-chart.html id="vp-periods" src="/assets/data/article-charts.json" label="Average return per year of the US value premium in four periods between July 1926 and December 2024, and the same for small and for large companies" code=code_periods mcp="What loading on the value factor HML does the Fama and French model give for the Russell 1000 Value fund IWD and the Russell 1000 Growth fund IWF, with 2001 to 2024 taken as one period?" %}
 
-**In the 16 years after the sample of Fama and French ended, the premium was 6.8% a year, higher than the 5.1% in the sample.** It was 5.5% a year in the 37 years before their sample begins, which they had not looked at. The premium did not fade after it was written up. It held from January 1991 to December 2006 and then turned to 2.2% a year below zero between 2007 and 2024.
+**In the 16 years after the sample of Fama and French ended, the premium was 6.8% a year, higher than the 5.1% in the sample.** It was 5.5% a year in the 37 years before their sample begins, which they had not looked at. The article did not end the premium, which held from January 1991 to December 2006 and then turned to 2.2% a year below zero between 2007 and 2024.
 
-Taken together, the 34 years after the sample come to 2.0% a year with a t-value of 1.0. The 95% interval around that runs from 1.8% below zero to 5.8% above it, so it holds zero and it holds the 5.1% of the sample. Fama and French came to the same place in [The Value Premium](https://doi.org/10.1093/rapstu/raaa021){:target="_blank"} (2021): the average was much lower in the second half of their data, and the volatility of the monthly returns kept them from rejecting that the expected premium had stayed the same.
+Taken together, the 34 years after the sample come to 2.0% a year with a t-value of 1.0. The 95% interval around that runs from 1.8% below zero to 5.8% above it, which includes both zero and the 5.1% of the sample. Fama and French came to the same conclusion in [The Value Premium](https://doi.org/10.1093/rapstu/raaa021){:target="_blank"} (2021): the average was much lower in the second half of their data, and the volatility of the monthly returns kept them from rejecting that the expected premium had stayed the same.
 
-The other two bars show where the premium sat. It was larger among small companies in every period, 9.5% a year against about 4% among large ones between 1991 and 2006. Over the 34 years after the sample the premium among large companies was 0.1% a year, and that is where most of the money in a value fund is.
+The other two bars show that the premium was larger among small companies in every period, for example 9.5% a year against about 4% among large ones between 1991 and 2006. Over the 34 years after the sample the premium among large companies was 0.1% a year, and that is where most of the money in a value fund is.
 
 ## The Average Leans on Where the Series Stops
 
-The first trap is the market, and it is the sensitivity check of this article. If the fall after 2006 were a law of markets it should show up elsewhere. The premium in the United States next to the developed markets outside it from July 1990, and in the second tab four markets before and after December 2006:
+The result also depends on the market it is measured in, which is the sensitivity check of this article. If the fall after 2006 were something markets do in general, it should show up outside the United States too. The premium in the United States next to the developed markets outside it from July 1990, and in the second tab four markets before and after December 2006:
 
 {% capture code_regions %}
 ```python
@@ -284,13 +284,13 @@ to_2006_t_value = to_2006.mean() / (to_2006.std() / np.sqrt(len(to_2006)))
 
 **Between July 1990 and December 2024 the premium was 4.6% a year in the developed markets outside the United States, with a t-value of 3.3, against 1.9% in the United States.** Fama and French had found the premium in 12 of 13 markets in [Value versus Growth: The International Evidence](https://doi.org/10.1111/0022-1082.00080){:target="_blank"} (1998), and outside the United States it carried on. It was weaker there after 2006 as well, at 2.0% a year against 7.3% before, and Europe was slightly below zero. The deepest fall outside the United States was 34.5%, between April 2014 and September 2020. So the drought was widest in the United States, and the other markets had a milder version of it that reached its low in the same autumn.
 
-The second trap is the end date. With the series stopped at the high of December 2006 the US premium is 5.6% a year with a t-value of 4.0, and with 18 more years it is 4.2% with a t-value of 3.4. One fall took a quarter off an average built over 80 years. Any backtest of a factor that happens to end near a high overstates what the factor paid, and nobody knows at the time that it is a high.
+The end date matters too. With the series stopped at the high of December 2006 the US premium is 5.6% a year with a t-value of 4.0, and with 18 more years it is 4.2% with a t-value of 3.4, so one fall took a quarter off an average built over 80 years. Any backtest of a factor that happens to end near a high overstates what the factor paid, and nobody knows at the time that it is a high.
 
-The third trap is that nobody could hold this portfolio as it is drawn. It sells expensive shares short, changes once a year and pays no costs, and it gives small companies the same weight as large ones. A long-only value fund keeps the market's return and only the cheap half of the premium, which between 2007 and September 2020 meant 3.6% a year against 9.2% for the market.
+Next to that, nobody could hold this portfolio as it is drawn. It sells expensive shares short, changes once a year and pays no costs, and it gives small companies the same weight as large ones. A long-only value fund keeps the market's return and only the cheap half of the premium, which between 2007 and September 2020 meant 3.6% a year against 9.2% for the market.
 
 ## What This Means for a Factor Allocation
 
-The value premium is one of the best-documented patterns in finance, with 4.2% a year over 98 years, a t-value above 3 and the same result outside the country it was found in. It also lost 57.9% over 165 months. Both are true of the same series, and a factor allocation has to be sized for the second number as much as for the first. A mandate that is reviewed on ten-year returns would have seen a negative number for value in every month from 2015 to 2024.
+The value premium is one of the best-documented patterns in finance, with 4.2% a year over 98 years, a t-value above 3 and the same result outside the country it was found in. It also lost 57.9% over 165 months, and a factor allocation has to be sized for that loss as much as for the average. A mandate that is reviewed on ten-year returns would have seen a negative number for value in every month from 2015 to 2024.
 
 For anyone who sets an expected return on value, the 34 years after the sample are the uncomfortable part. A premium of 2.0% a year with an interval from 1.8% below zero to 5.8% above it supports almost any view, and another 34 years of data would not settle it either if the volatility stays at about 12% a year. The assumption has to come from an argument about why cheap shares should pay more, as a reward for risk or as a mistake of other investors, because the returns alone can't carry it.
 
