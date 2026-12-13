@@ -30,7 +30,7 @@ cover:
 
 In October 2008 the S&P 500 lost 16.9%. The FTSE 100, the DAX, the CAC 40, the Nikkei 225 and the Hang Seng lost between 10.7% and 23.8% in the same month. Over all months from 1991 to 2024 the average correlation between the six indices was 0.61.
 
-Does diversification work in a crash? Across stock markets it mostly did not. In the fifth of months with the lowest return on the S&P 500, that index lost 5.5% on average and the other five lost 5.2%. Government bonds did better, with a gain in 15 of the 24 worst calendar years for US shares, and over periods of five years a spread over many countries did lower the loss.
+Does diversification work in a crash? That depends on what you spread the money over. Across regions, by owning several stock markets, it mostly did not. In the fifth of months with the lowest return on the S&P 500, that index lost 5.5% on average and the other five lost 5.2%. Across asset classes, by owning bonds next to shares, it did better: government bonds had a gain in 15 of the 24 worst calendar years for US shares. Over periods of five years a spread over many countries did lower the loss as well.
 
 This matters because risk models and strategic allocations are built on one correlation per pair of assets, measured over all months, while the losses come in a small number of them. I use the month-end closes of six stock indices from 1991 to 2024, Robert Shiller's US stock market data from 1871 to 2024 and the yearly returns of sixteen countries in the Jordà-Schularick-Taylor Macrohistory Database from 1870 to 2020.
 
@@ -187,7 +187,7 @@ The second tab shows how often the other markets fell. In the worst fifth, 87% o
 
 ## Bonds Had a Gain in 15 of the 24 Worst Years for Shares
 
-Markowitz's argument was about holdings that do not move in step, and by 2009 another stock market hardly qualified. A government bond is a better candidate, and for the United States it can be followed for a century and a half. The return after inflation of US shares and of a ten-year government bond, in every calendar year from 1872 to 2024 in which shares lost more than 10%:
+Markowitz's argument was about holdings that do not move in step, and by 2009 another stock market hardly qualified. A different asset class is a better candidate. A government bond is the obvious one, and for the United States it can be followed for a century and a half. The return after inflation of US shares and of a ten-year government bond, in every calendar year from 1872 to 2024 in which shares lost more than 10%:
 
 {% capture code_bonds %}
 ```python
@@ -229,7 +229,7 @@ gains_before_inflation = (worst_years_before_inflation["Bonds before inflation"]
 {% endcapture %}
 {% include ft-chart.html id="dv-bonds" src="/assets/data/article-charts.json" label="Return after inflation of US shares and of a ten-year US government bond in the 24 calendar years between 1872 and 2024 in which shares lost more than a tenth" code=code_bonds mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite index, the long interest rate and the consumer price index in December 2007, December 2008, December 2021 and December 2022, and how much did shares lose after inflation in 2008 and in 2022?" %}
 
-**Shares lost more than 10% after inflation in 24 of the 153 calendar years, and in 15 of them the bond had a gain.** On average shares lost 20.3% in those years and the bond returned 0.0%. In 2008 shares lost 39.3% and the bond gained 19.3%.
+**Shares lost more than 10% after inflation in 24 of the 153 calendar years, and in 15 of them the bond had a gain.** On average shares lost 20.3% in those years and the bond returned 0.0%. In 2008 shares lost 39.3% and the bond gained 19.3%. That is the difference between the two kinds of diversification: another stock market is another share price that mostly fell with the others, while a bond was a different asset that often did not.
 
 In five of the 24 years both lost more than 10%: 1917, 1941, 1946, 1969 and 2022, the last with a loss of 20.1% on shares and 20.2% on the bond. Consumer prices rose between 6.2% and 18.1% in each of those years. My reading is that a bond protects against a fall in shares that comes with falling interest rates, and does nothing against one that comes with inflation. The data shows the inflation in those five years, but it can't show the cause.
 
@@ -286,7 +286,7 @@ The third trap is the horizon. A month or a year measures a panic, and a pension
 
 Markowitz's result holds in this data. Six markets together carried 19% less risk than one, and over five years a spread over sixteen countries had a better worst case than any of them alone. Using one correlation per pair of assets is harder to defend. Between stock markets that correlation more than doubled from one five-year period to another, and the other five markets moved 0.94% for every 1% the S&P 500 fell against 0.66% for every 1% it rose.
 
-For a risk model this means that the diversification between stock markets should be measured where the losses are. A value at risk or a stress test built on a full-sample correlation counts on a benefit that was largely absent in the worst months, and [the worst days were already worse than volatility implied](/articles/risk-exposure-major-indices) for each index alone. The series to watch is the correlation in falling months next to the one in rising months. For bonds it is the rate of inflation in the years in which shares fall, because that separated the 15 years in which the bond helped from the five in which it lost more than 10% as well.
+For a risk model this means that diversification between stock markets, the regional kind, should be measured where the losses are. A value at risk or a stress test built on a full-sample correlation counts on a benefit that was largely absent in the worst months, and [the worst days were already worse than volatility implied](/articles/risk-exposure-major-indices) for each index alone. The series to watch is the correlation in falling months next to the one in rising months. For bonds it is the rate of inflation in the years in which shares fall, because that separated the 15 years in which the bond helped from the five in which it lost more than 10% as well.
 
 The monthly test covers 34 years and six large markets in their own currencies, and the long test has one observation a year. A period in which stock markets fall separately again, as they did before 1914, would bring the benefit back in the short run too, and one history cannot say whether that will happen.
 
