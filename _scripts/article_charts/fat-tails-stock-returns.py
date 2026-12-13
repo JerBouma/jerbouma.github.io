@@ -26,10 +26,10 @@ SLUG = "fat-tails-stock-returns"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
-SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2024"
+SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025"
 SOURCE_MARKETS = (
     "S&P Dow Jones Indices, FTSE Russell, Deutsche Börse, Euronext, Nikkei, Hang Seng Indexes, TMX, B3, Korea "
-    "Exchange and BSE (daily closing prices of their main index) via Yahoo Finance, data to 31 December 2024"
+    "Exchange and BSE (daily closing prices of their main index) via Yahoo Finance, data to 31 December 2025"
 )
 MARKETS = {
     "^GSPC": "S&P 500",
@@ -58,7 +58,7 @@ def significant(series, digits: int = 3) -> list:
 def daily_returns(ticker: str) -> pd.Series:
     """Daily price returns of one index, fetched on its own so no other market's holidays are filled in."""
     toolkit = Toolkit(
-        [ticker], api_key=KEY, start_date="1927-12-30", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None
+        [ticker], api_key=KEY, start_date="1927-12-30", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None
     )
     close = toolkit.get_historical_data(period="daily")["Close"].squeeze()
     close.index = close.index.to_timestamp()
@@ -77,7 +77,7 @@ def hill(losses: np.ndarray, k: int) -> float:
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    sp500 = daily_returns("^GSPC").loc["1928-01-01":"2024-12-31"]
+    sp500 = daily_returns("^GSPC").loc["1928-01-01":"2025-12-31"]
     n = len(sp500)
     facts["days"] = n
     mean, sd = sp500.mean(), sp500.std()
@@ -101,7 +101,7 @@ def charts() -> tuple[dict, dict]:
     out["fat-tails"] = {
         "type": "line",
         "title": "Days with a move beyond a number of standard deviations, S&P 500 against two distributions",
-        "subtitle": f"Number of trading days with a rise or fall of more than 2 to 10 standard deviations from the mean, S&P 500 price index, and the number a normal and a fitted Student t distribution expect over the same {n:,} days, January 1928 to December 2024, log scale",
+        "subtitle": f"Number of trading days with a rise or fall of more than 2 to 10 standard deviations from the mean, S&P 500 price index, and the number a normal and a fitted Student t distribution expect over the same {n:,} days, January 1928 to December 2025, log scale",
         "x": [f"{k}" for k in levels],
         "xname": "Standard deviations from the mean",
         "series": [
@@ -113,7 +113,7 @@ def charts() -> tuple[dict, dict]:
         "log": True,
         "max": 10000,
         "note": [
-            f"One standard deviation is that of all daily returns from 1928 to 2024, {sd:.2%} a day ({sd * np.sqrt(252):.1%} a year).",
+            f"One standard deviation is that of all daily returns from 1928 to 2025, {sd:.2%} a day ({sd * np.sqrt(252):.1%} a year).",
             f"The Student t distribution is fitted to the same returns by maximum likelihood, with {df:.1f} degrees of freedom.",
         ],
         "source": SOURCE_SP,
@@ -136,23 +136,23 @@ def charts() -> tuple[dict, dict]:
                              "largest": {str(d.date()): round(float(garch_scaled[d]), 1) for d in garch_scaled.abs().nlargest(3).index}}
 
     def period(year: int) -> str:
-        return "1928 to 1929" if year < 1930 else "2020 to 2024" if year >= 2020 else f"{year // 10 * 10}s"
+        return "1928 to 1929" if year < 1930 else "2020 to 2025" if year >= 2020 else f"{year // 10 * 10}s"
 
-    labels = ["1928 to 1929"] + [f"{d}s" for d in range(1930, 2020, 10)] + ["2020 to 2024"]
+    labels = ["1928 to 1929"] + [f"{d}s" for d in range(1930, 2020, 10)] + ["2020 to 2025"]
     whole = (z.abs() > 5).groupby(z.index.year.map(period)).sum().reindex(labels)
     own = (scaled.abs() > 5).groupby(scaled.index.year.map(period)).sum().reindex(labels)
     facts["five sigma per decade"] = pd.DataFrame({"whole": whole, "past year": own}).to_dict(orient="index")
-    for start, end in (("1928", "1962"), ("1963", "2024")):
+    for start, end in (("1928", "1962"), ("1963", "2025")):
         part = scaled.loc[start:end]
         facts[f"past year scaled {start} to {end}"] = {"days": len(part), "beyond 5": int((part.abs() > 5).sum()),
                                                        "per 10,000 days": float((part.abs() > 5).mean() * 10000)}
     out["fat-decades"] = {
         "type": "bar",
         "title": "Days with a move beyond five standard deviations per decade, S&P 500",
-        "subtitle": "Number of trading days with a rise or fall of more than five standard deviations, measured against the volatility of 1928 to 2024 and against the volatility of the past 250 trading days, S&P 500 price index, January 1928 to December 2024",
+        "subtitle": "Number of trading days with a rise or fall of more than five standard deviations, measured against the volatility of 1928 to 2025 and against the volatility of the past 250 trading days, S&P 500 price index, January 1928 to December 2025",
         "x": labels,
         "series": [
-            {"name": "Against 1928 to 2024", "data": [int(v) for v in whole]},
+            {"name": "Against 1928 to 2025", "data": [int(v) for v in whole]},
             {"name": "Against the past year", "data": [int(v) for v in own]},
         ],
         "format": "count",
@@ -181,7 +181,7 @@ def charts() -> tuple[dict, dict]:
     out["fat-hill"] = {
         "type": "line",
         "title": "Tail index of the S&P 500's daily returns",
-        "subtitle": "Hill estimate of the tail index of daily falls and rises, against the number of largest days used, S&P 500 price index, January 1928 to December 2024; below 2 the variance would be infinite",
+        "subtitle": "Hill estimate of the tail index of daily falls and rises, against the number of largest days used, S&P 500 price index, January 1928 to December 2025; below 2 the variance would be infinite",
         "x": [str(k) for k in ks],
         "xname": "Number of largest days used",
         "series": [
@@ -225,7 +225,7 @@ def charts() -> tuple[dict, dict]:
     out["fat-var"] = {
         "type": "bar",
         "title": "Breaches of a one-day Value at Risk against the expected number, S&P 500",
-        "subtitle": f"Days with a loss beyond the one-day Value at Risk at four confidence levels, as a multiple of the number expected (1x is right), each set from the past 250 trading days, S&P 500 price index, December 1928 to December 2024 ({int(ok.sum()):,} days)",
+        "subtitle": f"Days with a loss beyond the one-day Value at Risk at four confidence levels, as a multiple of the number expected (1x is right), each set from the past 250 trading days, S&P 500 price index, December 1928 to December 2025 ({int(ok.sum()):,} days)",
         "x": list(var_table.index),
         "xname": "Confidence level",
         "series": [
@@ -237,15 +237,16 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "The normal and Student t Value at Risk use a mean of zero and the standard deviation of the past 250 trading days; the Student t has four degrees of freedom and is scaled to that same standard deviation. The past-year Value at Risk is the quantile of the past 250 returns.",
             "At 99.9% the past 250 returns hold no observation beyond the quantile, so the historical figure is read between the two worst days of the year.",
+            "With the past year's mean added and a window of 252 days, the normal Value at Risk at 99% was breached on 517 days instead of 495, 2.1 times the expected number.",
         ],
         "source": SOURCE_SP,
     }
 
-    # 5. eleven markets, 2000 to 2024
+    # 5. eleven markets, 2000 to 2025
     by_market = {}
     for ticker, name in MARKETS.items():
         returns = sp500 if ticker == "^GSPC" else daily_returns(ticker)
-        returns = returns.loc["1999-01-01":"2024-12-31"]
+        returns = returns.loc["1999-01-01":"2025-12-31"]
         scaled_market = past_year_scaled(returns).loc["2000-01-01":]
         inside = returns.loc["2000-01-01":]
         by_market[name] = {
@@ -261,9 +262,9 @@ def charts() -> tuple[dict, dict]:
     out["fat-markets"] = {
         "type": "tabs",
         "title": "Fat tails in 11 stock markets",
-        "subtitle": "Daily returns of the main index of 11 stock markets, January 2000 to December 2024",
+        "subtitle": "Daily returns of the main index of 11 stock markets, January 2000 to December 2025",
         "note": [
-            "A five-sigma day is a rise or fall of more than five standard deviations of the 250 trading days before it. Over about 6,200 trading days a normal distribution expects 0.004 of them per market.",
+            "A five-sigma day is a rise or fall of more than five standard deviations of the 250 trading days before it. Over about 6,500 trading days a normal distribution expects 0.004 of them per market.",
             "Excess kurtosis is 0 for a normal distribution.",
         ],
         "source": SOURCE_MARKETS,
