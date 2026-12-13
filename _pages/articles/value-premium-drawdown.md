@@ -291,7 +291,7 @@ to_2006_per_year = to_2006.mean() * 12
 to_2006_t_value = to_2006.mean() / (to_2006.std() / np.sqrt(len(to_2006)))
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-regions" src="/assets/data/article-charts.json" label="Value of one dollar in the value premium of the United States and of the developed markets outside it, June 1990 to December 2025, and the premium in four markets before and after December 2006" code=code_regions mcp="Using Kenneth French's daily value factor HML compounded into months, what was the average return per year (the monthly mean times 12) in the developed markets outside the United States, in Europe and in Japan from July 1990 to December 2025?" %}
+{% include ft-chart.html id="vp-regions" src="/assets/data/article-charts.json" label="Value of one dollar in the value premium of the United States and of the developed markets outside it, June 1990 to December 2025, and the premium in four markets before and after December 2006" code=code_regions mcp="Using Kenneth French's monthly value factor HML, what was the average return per year (the monthly mean times 12) in the developed markets outside the United States, in Europe and in Japan from July 1990 to December 2025?" %}
 
 **Between July 1990 and December 2025 the premium was 5.0% a year in the developed markets outside the United States, against 2.1% in the United States.** The first is too large to be chance, while the second could simply be chance. Fama and French had found the premium in 12 of 13 markets in [Value versus Growth: The International Evidence](https://doi.org/10.1111/0022-1082.00080){:target="_blank"} (1998), and outside the United States it carried on.
 

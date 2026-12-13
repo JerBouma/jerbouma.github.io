@@ -366,7 +366,7 @@ for column in ["SMB", "HML", "RMW", "CMA"]:
 other_portfolios = pd.DataFrame(other_portfolios).T
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-periods" src="/assets/data/article-charts.json" label="Return per year for one unit of beta across five groups of US industries in three periods, and the CAPM alpha of four Fama/French factor portfolios, 1963 to 2025" code=code_periods mcp="Using Kenneth French's daily US factor returns compounded into months, what were the average return per year, the beta against the market and the CAPM alpha per year of the size factor SMB, the value factor HML, the profitability factor RMW and the investment factor CMA between July 1963 and December 2025?" %}
+{% include ft-chart.html id="cb-periods" src="/assets/data/article-charts.json" label="Return per year for one unit of beta across five groups of US industries in three periods, and the CAPM alpha of four Fama/French factor portfolios, 1963 to 2025" code=code_periods mcp="Using Kenneth French's monthly US factor returns, what were the average return per year, the beta against the market and the CAPM alpha per year of the size factor SMB, the value factor HML, the profitability factor RMW and the investment factor CMA between July 1963 and December 2025?" %}
 
 **Between 1932 and 1964 one unit of beta earned 6.9 percentage points a year, about half of the market's 13.1.** Between 1965 and 1992 it cost 7.1 points a year, in a period in which the market returned 4.6. Fama and French looked at roughly those years in [The Cross-Section of Expected Stock Returns](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"} (1992) and found no relation between beta and return. Between 1993 and 2025 beta earned 4.0 points against 9.1 for the market.
 
