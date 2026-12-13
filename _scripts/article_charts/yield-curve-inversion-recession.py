@@ -28,10 +28,10 @@ logging.disable(logging.CRITICAL)
 SLUG = "yield-curve-inversion-recession"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE_US = "Federal Reserve Board, H.15 (10-year Treasury yield, 3-month Treasury bill), via FRED; NBER US Business Cycle Expansions and Contractions; data to December 2024"
-SOURCE_PROB = "Federal Reserve Bank of New York, The Yield Curve as a Leading Indicator (probit coefficients); Federal Reserve Board, H.15; NBER; data to December 2024"
-SOURCE_OECD = "OECD, Main Economic Indicators (long-term and short-term interest rates) and Quarterly National Accounts (real GDP); data to December 2024"
-SOURCE_STOCKS = "Robert Shiller, U.S. Stock Markets 1871-Present (monthly); Federal Reserve Board, H.15; NBER; data to December 2024"
+SOURCE_US = "Federal Reserve Board, H.15 (10-year Treasury yield, 3-month Treasury bill), via FRED; NBER US Business Cycle Expansions and Contractions; data to December 2025"
+SOURCE_PROB = "Federal Reserve Bank of New York, The Yield Curve as a Leading Indicator (probit coefficients); Federal Reserve Board, H.15; NBER; data to December 2025"
+SOURCE_OECD = "OECD, Main Economic Indicators (long-term and short-term interest rates) and Quarterly National Accounts (real GDP); data to December 2025"
+SOURCE_STOCKS = "Robert Shiller, U.S. Stock Markets 1871-Present (monthly); Federal Reserve Board, H.15; NBER; data to December 2025"
 COUNTRIES = {"Canada": "Canada", "United Kingdom": "United Kingdom", "Germany": "Germany", "France": "France"}
 WINDOW = 24  # months from the first inverted month to the start of a recession
 GAP = 12  # inverted months closer than this form one episode
@@ -114,15 +114,17 @@ def bands(periods):
 
 def charts():
     out, numbers = {}, {}
-    economics = Economics(start_date="1953-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1953-01-01", end_date="2025-12-31")
 
-    # 1. the US term spread and the NBER recessions, 1962 to 2024
+    # 1. the US term spread and the NBER recessions, 1962 to 2025
     probability = economics.get_yield_curve_recession_probability()
     probability.index = pd.PeriodIndex(probability.index, freq="M")
-    spread = probability["Term Spread"].loc["1962-01":"2024-12"]
+    spread = probability["Term Spread"].loc["1962-01":"2025-12"]
+    if str(spread.index[0]) != "1962-01" or str(spread.index[-1]) != "2025-12":
+        raise SystemExit(f"Incomplete Treasury yields ({spread.index[0]} to {spread.index[-1]}): FRED was not reachable, run again later")
     recession = economics.get_recession_indicator()["United States"]
     recession.index = pd.PeriodIndex(recession.index.to_timestamp() if hasattr(recession.index, "to_timestamp") else recession.index, freq="M")
-    recession = recession.loc["1962-01":"2024-12"]
+    recession = recession.loc["1962-01":"2025-12"]
     us_recessions = starts_and_ends(recession)
     recession_starts = [a for a, _ in us_recessions]
     found = episodes(spread)
@@ -139,11 +141,11 @@ def charts():
     out["yci-spread"] = chart(
         "line", "US term spread", [str(m) for m in spread.index],
         [{"name": "10-year minus 3-month", "data": values(spread)}], "percent",
-        "10-year Treasury yield minus the 3-month Treasury bill yield, monthly averages, percentage points, January 1962 to December 2024; NBER recessions shaded",
+        "10-year Treasury yield minus the 3-month Treasury bill yield, monthly averages, percentage points, January 1962 to December 2025; NBER recessions shaded",
         SOURCE_US, bands=bands(us_recessions),
         note=[
             "The bill yield is converted from its discount basis to a bond-equivalent yield, as the New York Fed does, so it compares with the 10-year yield.",
-            f"The spread was below zero in {numbers['us']['inverted_share']:.0%} of the 756 months. The deepest inversion was {abs(spread.min()) * 100:.1f} percentage points in {spread.idxmin().strftime('%B %Y')}.",
+            f"The spread was below zero in {numbers['us']['inverted_share']:.0%} of the {len(spread)} months. The deepest inversion was {abs(spread.min()) * 100:.1f} percentage points in {spread.idxmin().strftime('%B %Y')}.",
             "The shaded months follow the NBER's dates from the month after a peak to the trough, as FRED's recession indicator does.",
         ],
     )
@@ -153,16 +155,16 @@ def charts():
     out["yci-lead"] = chart(
         "bar", "Months from the first inversion to the recession", labels,
         [{"name": "Months", "data": [h[2] for h in us["hits"]]}], "months",
-        "Months from the first month with an inverted US curve (10-year minus 3-month) to the first month of the next NBER recession, inversions from 1962 to 2024",
+        "Months from the first month with an inverted US curve (10-year minus 3-month) to the first month of the next NBER recession, inversions from 1962 to 2025",
         SOURCE_US,
         note=[
             "An episode is a run of inverted months less than 12 months apart, dated by its first month. The 1978 episode ran until 1981 and covers the recessions of 1980 and 1981.",
-            f"Two episodes had no recession within 24 months: the one starting in {us['false_alarms'][0][:4]} (the next recession began 48 months later) and the one starting in November 2022, with no recession to December 2024.",
+            f"Two episodes had no recession within 24 months: the one starting in {us['false_alarms'][0][:4]} (the next recession began 48 months later) and the one starting in November 2022, with no recession to December 2025.",
         ],
     )
 
     # 3. the New York Fed's probability, by the month it is calculated
-    prob = probability["Recession Probability"].loc["1962-01":"2024-12"]
+    prob = probability["Recession Probability"].loc["1962-01":"2025-12"]
     after = prob.loc["1996-07":]
     numbers["prob"] = {
         "max_24m_before": {str(r): round(float(prob.loc[r - 24:r - 1].max()), 3) for r in recession_starts},
@@ -170,13 +172,13 @@ def charts():
         "max_after_1996": (str(after.idxmax()), float(after.max())),
         "max_1966_1967": float(prob.loc["1966":"1967"].max()),
         "months_above_30_after_1996": int((after > 0.3).sum()),
-        "months_above_30_2022_2024": int((prob.loc["2022":"2024"] > 0.3).sum()),
-        "max_2022_2024_rank_since": str(prob[prob >= prob.loc["2022":"2024"].max()].index[0]),
+        "months_above_30_2022_2025": int((prob.loc["2022":"2025"] > 0.3).sum()),
+        "max_2022_2025_rank_since": str(prob[prob >= prob.loc["2022":"2025"].max()].index[0]),
     }
     out["yci-prob"] = chart(
         "line", "Probability of a US recession twelve months ahead", [str(m) for m in prob.index],
         [{"name": "Recession probability", "data": values(prob, 4)}], "percent",
-        "Probability of a recession twelve months later implied by the 10-year minus 3-month spread, New York Fed probit, by the month it is calculated, January 1962 to December 2024; NBER recessions shaded",
+        "Probability of a recession twelve months later implied by the 10-year minus 3-month spread, New York Fed probit, by the month it is calculated, January 1962 to December 2025; NBER recessions shaded",
         SOURCE_PROB, bands=bands(us_recessions),
         note=[
             "Probability = N(-0.5333 - 0.6330 x spread in percentage points), with N the standard normal distribution: the coefficients that reproduce the New York Fed's published file. An inverted curve gives a probability above 30%.",
@@ -187,14 +189,14 @@ def charts():
     # 4. other markets: the OECD slope and GDP recessions
     slope = economics.get_yield_curve_slope(countries=list(COUNTRIES), period="monthly")
     slope.index = pd.PeriodIndex(slope.index, freq="M")
-    growth = Economics(start_date="1953-01-01", end_date="2024-12-31", quarterly=True).get_gross_domestic_product_growth(countries=list(COUNTRIES))
+    growth = Economics(start_date="1953-01-01", end_date="2025-12-31", quarterly=True).get_gross_domestic_product_growth(countries=list(COUNTRIES))
     tabs, numbers["markets"] = [], {}
     total_hits = total_episodes = total_warned = total_recessions = 0
     for country, label in COUNTRIES.items():
         runs = gdp_recessions(growth[country])
         series = slope[country].dropna()
         first = max(series.index[0], growth[country].dropna().index[0].asfreq("M", how="start"))
-        series = series.loc[first:"2024-12"]
+        series = series.loc[first:"2025-12"]
         runs = [(a, b) for a, b in runs if b >= first]
         found_c = episodes(series)
         result = score(found_c, [a for a, _ in runs], series.index[0], series.index[-1])
@@ -206,7 +208,7 @@ def charts():
         tabs.append(chart(
             "line", f"{label}: yield curve slope", [str(m) for m in series.index],
             [{"name": "10-year minus 3-month", "data": values(series)}], "percent",
-            f"{label}, 10-year government bond yield minus the 3-month interbank rate, monthly averages, percentage points, {series.index[0].strftime('%B %Y')} to December 2024; two or more quarters of falling real GDP shaded",
+            f"{label}, 10-year government bond yield minus the 3-month interbank rate, monthly averages, percentage points, {series.index[0].strftime('%B %Y')} to December 2025; two or more quarters of falling real GDP shaded",
             SOURCE_OECD, bands=bands([(max(a, first), b) for a, b in runs]), label=label,
         ))
     numbers["markets_total"] = {"hits": total_hits, "episodes": total_episodes, "warned": total_warned, "recessions": total_recessions}
@@ -230,7 +232,7 @@ def charts():
         twelve.append(float(total.loc[a + 12] / total.loc[a] - 1))
         nxt = [r for r in recession_starts if r >= a]
         to_recession.append(float(total.loc[nxt[0]] / total.loc[a] - 1) if nxt and (nxt[0] - a).n <= WINDOW else None)
-    every_month = (total.shift(-12) / total - 1).loc["1962-01":"2023-12"]
+    every_month = (total.shift(-12) / total - 1).loc["1962-01":"2024-12"]
     numbers["stocks"] = {
         "twelve": dict(zip(labels, [round(v, 4) for v in twelve])),
         "to_recession": dict(zip(labels, [None if v is None else round(v, 4) for v in to_recession])),
@@ -239,6 +241,8 @@ def charts():
         "every_month_mean": float(every_month.mean()), "every_month_up": float((every_month > 0).mean()),
         "to_recession_up": int(sum(1 for v in to_recession if v is not None and v > 0)),
     }
+    gap = pd.Series(twelve) - numbers["stocks"]["every_month_mean"]
+    numbers["stocks"]["gap_t"] = t_value = float(gap.mean() / (gap.std() / len(gap) ** 0.5))
     out["yci-stocks"] = chart(
         "bar", "US stocks after the curve inverted", labels,
         [{"name": "Next 12 months", "data": values(twelve, 4)},
@@ -247,7 +251,7 @@ def charts():
         "Total return of the S&P Composite index with dividends, from the first month of each inversion episode, 1966 to 2022, monthly averages",
         SOURCE_STOCKS,
         note=[
-            f"Over every 12-month window from January 1962 to December 2024 the index returned {numbers['stocks']['every_month_mean']:.1%} on average.",
+            f"Over every 12-month window from January 1962 to December 2025 the index returned {numbers['stocks']['every_month_mean']:.1%} on average. The gap with the average after the nine inversions has a t-value of {t_value:.1f}, short of the 2.3 that nine cases need to be statistically significant at the 5% level.",
             "Shiller's prices are monthly averages of daily closes, so the returns run from one monthly average to another. The 1966 and 2022 episodes had no recession within 24 months and have no second bar.",
         ],
     )
