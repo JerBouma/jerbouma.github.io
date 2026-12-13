@@ -30,7 +30,7 @@ cover:
 
 On 26 February 1797 the Privy Council ordered the Bank of England to stop paying out gold for its notes. Sixteen years later, in 1813, consumer prices in the United Kingdom were 73% higher than in 1797.
 
-What happens to prices when a central bank no longer has to redeem its money? Here they rose 3.5% a year for 16 years and then fell 37% in nine, because Parliament took the pound back to gold at the old rate. The yield on government debt hardly moved through all of it, which says that lenders expected that return from the start. A suspension that everyone takes to be temporary behaves very differently from a currency without an anchor. I follow the Bank's balance sheet, prices, wages and yields from 1790 to 1825 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set the episode next to the suspension of 1914.
+What happens to prices when a central bank no longer has to redeem its money? Here they rose 3.5% a year for 16 years and then fell 37% in nine, because Parliament took the pound back to gold at the old rate. The yield on government debt hardly moved through all of it, which suggests that lenders expected that return from the start. A suspension that everyone takes to be temporary behaves very differently from a currency without an anchor. I follow the Bank's balance sheet, prices, wages and yields from 1790 to 1825 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set the episode next to the suspension of 1914.
 
 ## The Bank's Balance Sheet Grew 85%, in Step With the Economy
 
@@ -165,11 +165,12 @@ The yield peaked at the suspension itself. It was 3.33% in 1792, the last year o
 
 ## The Return to Gold Took Prices Down 37%
 
-The promise was kept, and that had a price too. In 1810 the Bullion Report had asked for a return to gold within two years, and Parliament did not follow it while the war lasted. After the war it passed Peel's Act in 1819, and on 1 May 1821 the Bank paid gold coin for its notes again, at the rate of before 1797. Prices, earnings and output with 1813 at 100, and on the second tab the coin in circulation:
+Parliament kept that promise, although the way back had costs of its own. In 1810 the Bullion Report had asked for a return to gold within two years, and Parliament did not follow it while the war lasted. After the war it passed Peel's Act in 1819, and on 1 May 1821 the Bank paid gold coin for its notes again, at the rate of before 1797. Prices, earnings and output with 1813 at 100, on the second tab the coin in circulation and on the third consumer prices up to 2025:
 
 {% capture code_return %}
 ```python
 # pip install financetoolkit
+import pandas as pd
 from financetoolkit import Economics
 
 economics = Economics(start_date="1086-01-01")
@@ -199,15 +200,24 @@ next_higher_year = prices.loc["1814":][prices.loc["1814":] > prices.loc["1813"]]
 index = data[["Consumer prices", "Earnings", "Real GDP"]]
 index = (index / index.loc["1813"] * 100).loc["1813":"1825"]
 coin = data["Coin"].loc["1790":"1830"]
+
+# the millennium data ends in 2016, so continue prices with the Global Macro Database
+recent = Economics(start_date="2015-01-01", end_date="2025-12-31")
+recent = recent.get_consumer_price_index(countries=["United Kingdom"], period="yearly")["United Kingdom"]
+recent.index = recent.index.astype(str)
+prices_to_2025 = pd.concat([prices.loc["1790":"2016"], recent.loc["2017":] / recent.loc["2016"] * prices.loc["2016"]])
+prices_to_2025 = prices_to_2025 / prices.loc["1797"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="br-return" src="/assets/data/article-charts.json" label="Consumer price index, earnings per head and real GDP of the United Kingdom from 1813 to 1825, and coin in circulation from 1790 to 1830" code=code_return mcp="Using the Bank of England's millennium of macroeconomic data, how did the consumer price index, earnings per head and real GDP of the United Kingdom change from 1813 to 1825, each as an index with 1813 at 100, and how much coin was in circulation outside the Bank of England in each year from 1790 to 1830?" %}
+{% include ft-chart.html id="br-return" src="/assets/data/article-charts.json" label="Consumer price index, earnings per head and real GDP of the United Kingdom from 1813 to 1825, coin in circulation from 1790 to 1830 and consumer prices from 1790 to 2025" code=code_return mcp="Using the Bank of England's millennium of macroeconomic data, how did the consumer price index, earnings per head and real GDP of the United Kingdom change from 1813 to 1825, each as an index with 1813 at 100, and how much coin was in circulation outside the Bank of England in each year from 1790 to 1830? And how did the consumer price index continue from 1790 to 2016 and the consumer price index of the United Kingdom from 2016 to 2025 in the Global Macro Database, as an index with 1797 at 100?" %}
 
 **Consumer prices fell 37% between 1813 and 1822, which left them 9.7% above their level of 1797.** Most of it came before the Bank paid a single coin: by 1820 prices were already 26% below 1813. The price level of 1813 was not passed again until 1917.
 
 The fall did not stop the economy. Real GDP was 15% higher in 1822 than in 1813, and earnings fell 19%, far less than prices, so the worker who had lost a fifth of his buying power got it back with something on top. The losers were the ones who had gained before. Nominal GDP was 18% lower in 1822 than in 1813, and anyone who had rented land or borrowed at war prices, the government included, owed the same number of pounds out of a smaller income.
 
 Gold came back into daily use slowly. The coin in circulation outside the Bank went from £42.4 million in 1797 to £17.9 million in 1817, replaced by paper, and was back at £41.2 million in 1825.
+
+Prices stayed near where the return had left them for most of a century, with the index between 99 and 133 from 1822 to 1913 (1797 = 100). From 1914 they rose 4.3% a year, and in 2025 they were 131 times as high as in 1797.
 
 ## Then and Now: In 1925 the Same Road Back Held for Six Years
 
@@ -248,16 +258,16 @@ The second inflation was faster and larger. Prices were 2.6 times their 1914 lev
 
 The old rate against gold could be restored because prices in the United States had risen as well, and the pound, which had bought $3.66 on average in 1920, bought $4.86 in 1926. The old price level did not come back with it.
 
-The first return to gold held from 1821 until 1914, which is 93 years. The second ended in September 1931, after six. The price data can't say why the second one failed. It does show that the first return was made with prices almost back where they started, and the second with prices far above it.
+The first return to gold held from 1821 until 1914, which is 93 years, while the second ended in September 1931 after six. The price data can't say why the second one failed. It does show that the first return was made with prices almost back where they started, and the second with prices far above it.
 
-For anyone who looks at a currency whose anchor has been set aside, a fixed rate or an inflation target as much as gold, the long yield is the series that says whether the market reads it as temporary. Between 1799 and 1821 it averaged 4.65% with prices rising 3.5% a year. The second thing to check is how far prices have moved from the old anchor, because that distance is the deflation a return asks for. After 1813 that was 37%, in an economy that kept growing while it happened.
+The same two series are useful for any currency whose anchor has been set aside, whether that is gold, a fixed rate or an inflation target. The long yield says whether the market reads the break as temporary, and between 1799 and 1821 it averaged 4.65% with prices rising 3.5% a year. Next to that, I would check how far prices have moved from the old anchor, because that distance is the deflation a return asks for. After 1813 that was 37%, in an economy that kept growing while it happened.
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1790 to 1830 and 1914 to 1931: the Bank of England's balance sheet as a share of GDP, nominal and real GDP, the GDP deflator, the consumer price index, earnings per head, the consol yield, Bank Rate, coin in circulation and the dollar exchange rate.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1790 to 1830 and 1914 to 1931: the Bank of England's balance sheet as a share of GDP, nominal and real GDP, the GDP deflator, the consumer price index, earnings per head, the consol yield, Bank Rate, coin in circulation and the dollar exchange rate. For consumer prices up to 2025 I use the same index to 2016 and the Global Macro Database after it.
 
-**How the series is built:** the balance sheet is the consolidated one, at the end of February, as a share of the nominal GDP of Great Britain and Northern Ireland. Consumer prices and earnings are the dataset's spliced long-run series, and GDP before 1870 is reconstructed from output per sector. The consol yield is the coupon of the 3% consol divided by its yearly average price.
+**How the series is built:** the balance sheet is the consolidated one, at the end of February, as a share of the nominal GDP of Great Britain and Northern Ireland. Consumer prices and earnings are the dataset's spliced long-run series, and GDP before 1870 is reconstructed from output per sector. After 2016 consumer prices follow the yearly changes in the Global Macro Database. The consol yield is the coupon of the 3% consol divided by its yearly average price.
 
 **What I did to it:** I multiplied the balance sheet share by the same nominal GDP series to get it back in millions of pounds. Prices, the deflator and earnings are rebased to 1797 = 100, the year of the suspension, and to 1813 = 100, the year consumer prices peaked. Real earnings are earnings per head divided by the consumer price index. The yearly rate of 3.5% is the compound rate between 1797 and 1813. For the comparison with 1914 both price series start at 100 in the year of the suspension.
 

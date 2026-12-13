@@ -80,6 +80,15 @@ def since(series: pd.Series, start: str, end: str, length: int) -> list:
     return part + [np.nan] * (length - len(part))
 
 
+def to_2025(prices: pd.Series) -> pd.Series:
+    """The millennium consumer price index, which ends in 2016, continued with the yearly
+    changes of the United Kingdom's consumer prices in the Global Macro Database."""
+    economics = Economics(start_date="2015-01-01", end_date="2025-12-31")
+    recent = economics.get_consumer_price_index(countries=["United Kingdom"], period="yearly")["United Kingdom"]
+    recent.index = recent.index.astype(str)
+    return pd.concat([prices.loc[:"2016"], recent.loc["2017":] / recent.loc["2016"] * prices.loc["2016"]])
+
+
 def charts() -> dict:
     data = millennium()
     out = {}
@@ -133,18 +142,22 @@ def charts() -> dict:
 
     after = data[["Consumer prices", "Earnings", "Real GDP"]]
     after = (after / after.loc["1813"] * 100).loc["1813":"1825"]
+    long_run = to_2025(data["Consumer prices"])
+    long_run = (long_run / long_run.loc["1797"] * 100).loc["1790":"2025"].to_frame("Consumer prices")
     out["br-return"] = {
         "type": "tabs",
         "title": "The return to gold in the United Kingdom",
-        "subtitle": "Consumer price index, earnings per head and real GDP as an index with 1813 = 100, 1813 to 1825, and coin in circulation outside the Bank of England in millions of pounds at year end, 1790 to 1830",
+        "subtitle": "Consumer price index, earnings per head and real GDP as an index with 1813 = 100, 1813 to 1825, and coin in circulation outside the Bank of England in millions of pounds at year end, 1790 to 1830; consumer prices with 1797 = 100, on a log scale, 1790 to 2025",
         "note": [
             "1813 is the year with the highest consumer prices of the period.",
             "Coin in circulation is an estimate. The gold coinage was renewed from 1817, the year the sovereign was introduced.",
+            "The millennium dataset ends in 2016. From 2017 the consumer price index follows the yearly changes of the United Kingdom's consumer prices in the Global Macro Database.",
         ],
-        "source": SOURCE,
+        "source": SOURCE + "; Global Macro Database",
         "tabs": [
             tab("Prices, earnings and output", line("Consumer price index, earnings per head and real GDP", after, {"Real GDP": "Real GDP", "Earnings": "Earnings per head", "Consumer prices": "Consumer prices"}, "number", 1)),
             tab("Coin in circulation", line("Coin in circulation outside the Bank of England", data.loc["1790":"1830"], {"Coin": "Coin (£ million)"}, "number", 1, area=True)),
+            tab("1790 to 2025", line("Consumer price index, 1797 = 100", long_run, {"Consumer prices": "Consumer prices"}, "number", 1, log=True)),
         ],
     }
 
