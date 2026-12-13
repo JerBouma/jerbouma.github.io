@@ -260,7 +260,7 @@ For anyone who looks at a highly indebted government, the debt ratio therefore s
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1700 to 1913 and 1946 to 1990, with the debt ratio up to 2016: public sector debt, nominal GDP, the GDP deflator, the consumer price index, public sector net lending, the consol yield and the market value of central government debt. For 2016 to 2025, the government debt to GDP ratio of the [Global Macro Database](https://www.globalmacrodata.com){:target="_blank"}, yearly.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1700 to 1913 and 1946 to 1990 (the debt ratio up to 2016): public sector debt, nominal GDP, the GDP deflator, the consumer price index, public sector net lending, the consol yield and the market value of central government debt. For 2016 to 2025, the government debt to GDP ratio of the [Global Macro Database](https://www.globalmacrodata.com){:target="_blank"}, yearly.
 
 **How the series is built:** the debt is counted at face value and the ratio is the dataset's first measure, on the nominal GDP of the United Kingdom within its borders of the time. GDP before 1870 is reconstructed from output per sector. The consol yield is the coupon divided by the yearly average market price, of the 3% consol until 1888 and of its lower-coupon successors after that.
 
