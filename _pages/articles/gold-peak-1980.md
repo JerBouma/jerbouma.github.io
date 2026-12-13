@@ -17,7 +17,7 @@ standfirst: "For most of the 1970s a dollar in the bank lost value and gold did 
 key_points:
   - "The monthly average gold price rose from $35 an ounce in January 1970 to $675 in January 1980, 19 times as much, and nearly tripled in the last twelve of those months."
   - "From January 1974 to October 1980 the federal funds rate was below inflation in 54 of 82 months; from November 1980 to December 1985 it averaged 5.7 percentage points above it."
-  - "It ended in a long fall: in dollars of December 2015 gold went from $2,052 in January 1980 to $348 in April 2001, a loss of 83%."
+  - "The rise was followed by a long fall: in dollars of December 2015 gold went from $2,052 in January 1980 to $348 in April 2001, a loss of 83%."
 cover:
   image: /assets/images/articles/gold-peak-1980/cover.jpg
   alt: "A black-and-white photo of a vault with gold bars stacked against the walls from the floor to above head height, around 1935."
@@ -30,7 +30,7 @@ cover:
 
 In January 1980 an ounce of gold cost $675 on average, 19 times the $35 it cost in January 1970. By July 1999 it cost $256.
 
-Why did gold peak in 1980? For most of the 1970s short-term interest rates in the United States were below inflation, so cash lost value and gold, which pays no interest, cost nothing to hold. From late 1980 the Federal Reserve kept its rate far above inflation, and gold lost 83% of its real value in the two decades that followed. The price of gold therefore says as much about what cash earns after inflation as about inflation itself. I follow the rise and the fall from 1968 to 2015, with the World Bank's monthly commodity prices, the US consumer prices of the Global Macro Database and the policy rates of the Bank for International Settlements.
+Why did gold peak in 1980? For most of the 1970s short-term interest rates in the United States were below inflation, so cash lost value and gold, which pays no interest, cost nothing to hold. From late 1980 the Federal Reserve kept its rate far above inflation, and gold lost 83% of its real value in the two decades that followed. The price of gold therefore says as much about what cash earns after inflation as about inflation itself. I follow the rise and the fall from 1968 to 2015, and the price in real terms up to December 2025, with the World Bank's monthly commodity prices, the US consumer prices and the policy rates of the Bank for International Settlements.
 
 ## Gold Rose 19-Fold in Ten Years
 
@@ -59,9 +59,9 @@ setback = gold.loc["1976-08"] / gold.loc["1974-12"] - 1
 
 The rise came in two waves. The first took the price from $43 in August 1971 to $184 in December 1974. Then it fell 40%, to $110 in August 1976, and it was not back at that level until March 1978.
 
-**Between January 1970 and January 1980 the monthly average price went from $35 to $675 an ounce, 19 times as much.** The day everyone remembers lies above that average: on 21 January 1980 the London afternoon fixing [was $850](https://www.csmonitor.com/1980/0122/012214.html){:target="_blank"}, 24 times the old official price.
+**Between January 1970 and January 1980 the monthly average price went from $35 to $675 an ounce, 19 times as much.** The highest daily price lies above that average: on 21 January 1980 the London afternoon fixing [was $850](https://www.csmonitor.com/1980/0122/012214.html){:target="_blank"}, 24 times the old official price.
 
-Consumer prices in the United States about doubled in those ten years, so inflation explains only a small part of a 19-fold rise. In dollars of December 2015 gold went from $219 to $2,052, which is more than nine times as much. The rest of the explanation is in what the alternative to gold paid.
+Consumer prices in the United States about doubled in those ten years, so inflation explains only a small part of a 19-fold rise. In dollars of December 2015 gold went from $219 to $2,052, which is more than nine times as much. The rest has to do with what cash paid in those years.
 
 ## Cash Paid Less Than Inflation for Most of the Decade
 
@@ -127,13 +127,13 @@ months_above_600 = gold[gold > 600].loc[:"2005-12"].index.tolist()
 
 **Gold averaged $227 in January 1979 and $675 in January 1980, close to three times as much in twelve months.** The last two months did most of it: the price was $392 in November 1979, so it rose 72% between then and January. At the end of December 1979 the Soviet Union [sent its army into Afghanistan](https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan){:target="_blank"}, and that came on top of the revolution in Iran and an oil price that had tripled in the year before.
 
-Silver shows how much of the last leg was a scramble. It went from $6.20 an ounce in January 1979 to $38.90 in January 1980, more than six times as much, and was $12.70 in May 1980. The Hunt family had built a very large silver position in those months, which a [staff report of the Securities and Exchange Commission](https://www.sechistorical.org/collection/papers/1980/1982_1001_SECSilverCrisis_01.pdf){:target="_blank"} later described.
+Silver rose even faster. It went from $6.20 an ounce in January 1979 to $38.90 in January 1980, more than six times as much, and was $12.70 in May 1980. The Hunt family had built a very large silver position in those months, which a [staff report of the Securities and Exchange Commission](https://www.sechistorical.org/collection/papers/1980/1982_1001_SECSilverCrisis_01.pdf){:target="_blank"} later described.
 
 Gold fell less far. It was $554 in March 1980 and back at $674 in September, and the eight months in which it averaged more than $600 were all in 1980. It didn't average that much again until 2006.
 
 ## In Real Terms Gold Lost 83% by April 2001
 
-The fall took much longer than the last part of the rise. To follow a price over decades it has to be restated in the dollars of one fixed month, here December 2015, with US consumer prices. The drawdown, how far a price is below its earlier peak, then measures the loss to someone who bought at the top. The price in dollars of the day and of December 2015, with the drawdown of both in the second tab:
+The fall took much longer than the last part of the rise. To follow a price over decades it has to be restated in the dollars of one fixed month, here December 2015, with US consumer prices. The drawdown, how far a price is below its earlier peak, then measures the loss to someone who bought at the top. The price in dollars of the day and of December 2015, with the drawdown of both in the second tab and the price up to December 2025, in dollars of that month, in the third:
 
 {% capture code_real %}
 ```python
@@ -159,9 +159,24 @@ econometrics = Econometrics(data=prices)
 
 drawdowns = econometrics.get_level_significance()
 drawdowns = drawdowns[["Largest Drawdown", "Drawdown Peak Date", "Drawdown Trough Date", "Recovery Date"]]
+
+# the third tab: the same prices to the end of 2025, in dollars of December 2025
+economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
+
+long_nominal = economics.get_commodity_prices(commodity="Gold")["Gold"]
+long_real = economics.get_commodity_prices(commodity="Gold", deflate_with="United States", rounding=2)["Gold"]
+
+long_prices = pd.DataFrame({"In dollars of December 2025": long_real, "In dollars of the day": long_nominal})
+long_prices = long_prices.loc["1970-01":"2025-12"]
+
+# the first month above January 1980 in real terms, and the gain up to December 2025, in total and per year
+real_2025 = long_prices["In dollars of December 2025"]
+first_month_above = real_2025[real_2025 > real_2025.loc["1980-01"]].index[0]
+gain = real_2025.loc["2025-12"] / real_2025.loc["1980-01"] - 1
+gain_per_year = (1 + gain) ** (12 / 551) - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="g80-real" src="/assets/data/article-charts.json" label="Gold price in dollars of the day and in dollars of December 2015, 1970 to 2015, and its distance below the earlier peak" code=code_real mcp="Using the World Bank commodity price data with an end date of 31 December 2015, what was the gold price deflated with United States consumer prices in January 1980, what was its largest drawdown between 1970 and 2015 with the peak and trough months, and when did the price in dollars of the day first return to its January 1980 level?" %}
+{% include ft-chart.html id="g80-real" src="/assets/data/article-charts.json" label="Gold price in dollars of the day and in dollars of December 2015, 1970 to 2015, its distance below the earlier peak, and the price to 2025 in dollars of December 2025" code=code_real mcp="Using the World Bank commodity price data from January 1970 to December 2025, what was the monthly gold price deflated with United States consumer prices, in dollars of December 2025, what was its largest drawdown after January 1980 and in which month, when did it first pass its January 1980 level, and how far above that level was it in December 2025?" %}
 
 In dollars of the day the low came in July 1999, at $256, which is 62% below the $675 of January 1980. The price was back at $675 in May 2006, more than 26 years after the peak.
 
@@ -169,7 +184,9 @@ In dollars of the day the low came in July 1999, at $256, which is 62% below the
 
 In April 2001 the price in dollars of the day was $260, down 61%. The difference is inflation, as consumer prices had risen 127% over those 21 years. An ounce bought at the peak was worth $260 in dollars that each bought less than half of what they did in 1980.
 
-This is the part of the story that sits badly with gold as protection against inflation. Over the 1970s it did far more than keep up with prices, and over the twenty years after 1980 it lost value while prices more than doubled. An investor who bought in January 1980 had not been made whole in real terms by December 2015, the last month of this series.
+This is hard to square with the idea of gold as protection against inflation. Over the 1970s it did far more than keep up with prices, and over the twenty years after 1980 it lost value while prices more than doubled. An investor who bought in January 1980 had not been made whole in real terms by December 2015.
+
+That took until February 2025, 45 years after the peak, when the monthly average was above that of January 1980 after inflation for the first time. In December 2025 gold averaged $4,309 an ounce, which is 53% more than in January 1980 in real terms. Spread over almost 46 years that is a gain of 0.9% a year, before the costs of storing it.
 
 ## Then and Now: The 2011 Peak Stayed 10% Below 1980
 
@@ -202,26 +219,25 @@ gap = real.loc["2011-09"] / real.loc["1980-01"] - 1
 {% endcapture %}
 {% include ft-chart.html id="g80-then-now" src="/assets/data/article-charts.json" label="Real gold price around the peaks of January 1980 and September 2011, peak month at 100" code=code_then_now mcp="Using the World Bank commodity price data with an end date of 31 December 2015 and the gold price deflated with United States consumer prices, how did the real gold price of September 2011 compare with that of January 1980, and how far had the real price fallen 51 months after each of those two months?" %}
 
-**In dollars of December 2015 the September 2011 price was $1,847, which is 10% below the $2,052 of January 1980.** Only three months in the whole series were higher in real terms, and all three were in 1980.
+**In dollars of December 2015 the September 2011 price was $1,847, which is 10% below the $2,052 of January 1980.** Up to December 2015 only three months were higher in real terms, and all three were in 1980.
 
-The setting was familiar. The federal funds rate was close to zero in 2011 and inflation averaged 3.2%, so cash again paid about 3 percentage points less than inflation.
+The federal funds rate was close to zero in 2011 and inflation averaged 3.2%, so cash paid less than inflation, as in much of the 1970s, this time by about 3 percentage points.
 
-What came after was milder. By December 2015, 51 months after the peak, gold was $1,076 and had lost 42% in real terms. The same number of months after January 1980 the loss was 57%.
+The fall that followed was smaller. By December 2015, 51 months after the peak, gold was $1,076 and had lost 42% in real terms. The same number of months after January 1980 the loss was 57%.
 
 The 2011 run-up had also been the slower of the two: the real price rose 4.9 times in the ten years before September 2011, against 9.4 times before January 1980, and there was no final leg like the 72% of the two months to January 1980. Gold was not the only commodity that fell in those years, as [the oil price crash of 2014](/articles/oil-price-crash-2014) shows.
 
-The real rate turned in a different way as well. After 2011 the Federal Reserve did not raise its rate until December 2015. Inflation fell instead, to 0.1% on average in 2015, and that brought the real rate back to zero without any action from the Fed. So for gold I would watch the policy rate minus inflation and not the policy rate alone, the price in real terms instead of in dollars of the day, and how fast the last part of a rise goes. A price that triples in a year, as it did in 1979, has little to do with what cash earns.
-
+The real rate turned in a different way as well. After 2011 the Federal Reserve did not raise its rate until December 2015. Inflation fell instead, to 0.1% on average in 2015, and that brought the real rate back to zero without any action from the Fed. So for gold I would watch the policy rate minus inflation, and follow the price in real terms. Next to that, I would look at how fast the last part of a rise goes, because a price that triples in a year, as it did in 1979, has little to do with what cash earns.
 
 ### Data and method
 
-**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), gold and silver, 1968 to 2015; US consumer prices and inflation from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1970 to 2015; and the daily central bank policy rates of the Bank for International Settlements, 1970 to 2015.
+**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), gold from 1968 to 2025 and silver from 1979 to 1980; and from the Bank for International Settlements the US consumer prices ([Consumer prices](https://data.bis.org/topics/CPI){:target="_blank"}, the CPI-U of the Bureau of Labor Statistics), 1970 to 2025, and the daily central bank policy rates, 1970 to 2015.
 
 **How the series is built:** the gold price is the monthly average of the London afternoon fixing in US dollars per troy ounce, which the source rounds to whole dollars, and silver to ten cents. Inflation is the change in US consumer prices on the same month a year earlier. The policy rate is the federal funds rate as the BIS records it.
 
-**What I did to it:** I restated the gold price in dollars of December 2015 with the US consumer price index, averaged the daily federal funds rate per month and subtracted the 12-month inflation rate from it for the real rate. The drawdown is each month's price divided by the highest price up to that month, minus one. For the two peaks, each line is the real price divided by the real price of the peak month.
+**What I did to it:** I restated the gold price in dollars of December 2015 with the US consumer price index, and in dollars of December 2025 for the series that runs to that month. I averaged the daily federal funds rate per month and subtracted the 12-month inflation rate from it for the real rate. The drawdown is each month's price divided by the highest price up to that month, minus one. For the two peaks, each line is the real price divided by the real price of the peak month.
 
-**Limits:** monthly averages hide the daily extremes, so the $675 of January 1980 sits well below the $850 fixing of 21 January. The real rate subtracts the inflation of the past 12 months and not the inflation investors expected, which can't be observed in these series. The data shows that gold and the real rate turned together. That one caused the other, and the part played by Afghanistan, Iran and the silver market in the last months, comes from the sources named in the text.
+**Limits:** US consumer prices were not published for October 2025, so the real price has no value for that month. Monthly averages hide the daily extremes, so the $675 of January 1980 sits well below the $850 fixing of 21 January. The real rate subtracts the inflation of the past 12 months and not the inflation investors expected, which can't be observed in these series. The data shows that gold and the real rate turned together. That one caused the other, and the part played by Afghanistan, Iran and the silver market in the last months, comes from the sources named in the text.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all three datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
