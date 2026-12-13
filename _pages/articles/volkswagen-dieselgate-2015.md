@@ -133,12 +133,13 @@ weekly_to_2025 = rebased.resample("W-FRI").last()
 
 back_above_100 = rebased["VOW3.DE"].loc["2015-10-02":][rebased["VOW3.DE"].loc["2015-10-02":] >= 100].index[0]
 end_of_each_year = rebased.groupby(rebased.index.year).last() - 100
+last_above_100 = rebased["VOW3.DE"][rebased["VOW3.DE"] >= 100].index[-1]
 
 income = toolkit.get_income_statement().loc["VOW3.DE"]
 in_2025 = income.loc[["Revenue", "Operating Income"], "2025"] / 1e9
 ```
 {% endcapture %}
-{% include ft-chart.html id="vw-years" src="/assets/data/article-charts.json" label="Share price of Volkswagen, BMW and the DAX, weekly closing prices with 18 September 2015 set to 100, January 2014 to December 2019 and January 2014 to December 2025" code=code_years mcp="What were the weekly closing prices of Volkswagen preference shares (VOW3.DE), BMW (BMW.DE) and the DAX (^GDAXI) from January 2014 to 30 December 2025, how far were they above or below their close of 18 September 2015 at the end of each year from 2015 to 2025, and what were the revenue and operating income of Volkswagen in 2025?" %}
+{% include ft-chart.html id="vw-years" src="/assets/data/article-charts.json" label="Share price of Volkswagen, BMW and the DAX, weekly closing prices with 18 September 2015 set to 100, January 2014 to December 2019 and January 2014 to December 2025" code=code_years mcp="What were the weekly closing prices of Volkswagen preference shares (VOW3.DE), BMW (BMW.DE) and the DAX (^GDAXI) from January 2014 to 30 December 2025, how far were they above or below their close of 18 September 2015 at the end of each year from 2015 to 2025, on which day did Volkswagen last close at or above its close of 18 September 2015, and what were the revenue and operating income of Volkswagen in 2025?" %}
 
 **Volkswagen's shares closed above their level of 18 September 2015 again on 1 November 2017, and ended 2019 8.5% higher, while BMW was 14.7% lower and the DAX 33.6% higher.** The recovery did not go in a straight line: at the end of 2018 Volkswagen was 14.5% below its level of 18 September 2015 again, about where BMW was, at 17.5% below.
 
