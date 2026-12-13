@@ -108,12 +108,13 @@ def charts() -> tuple[dict, dict]:
     ether = ether["ETHUSD"] if isinstance(ether, pd.DataFrame) else ether
     ether.index = ether.index.astype(str)
     both = pd.DataFrame({"NVDA": shares["NVDA"], "ETH": ether.reindex(shares.index)}).loc[START:"2018-12-31"]
-    from_start = weekly(both / both.loc[START] * 100)
+    from_start = both / both.loc[START] * 100
+    from_start = pd.concat([from_start.iloc[:1], weekly(from_start.iloc[1:])])
     from_top = (shares / shares.loc[TOP] * 100).loc[TOP:]
     out["n18-ether"] = {
         "type": "line",
         "title": "Price of ether and Nvidia's share price",
-        "subtitle": "Weekly closing prices in dollars, 2 January 2018 = 100, to 31 December 2018",
+        "subtitle": "Weekly closing prices, 2 January 2018 = 100, to 31 December 2018",
         "note": ["Ether is the coin of the Ethereum network. Its price says something about what mining paid, but not all of it, as that also depended on how many others were mining and on the price of electricity."],
         "source": "Daily prices via FinancialModelingPrep, data to 31 December 2018",
         **{k: v for k, v in chart("line", "", from_start, {"ETH": "Ether", "NVDA": "Nvidia"}, "number", 1).items() if k != "title"},
@@ -149,7 +150,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Weekly closing prices, 1 October 2018 = 100, to 28 February 2020 and to 31 December 2025 (log scale); price-to-earnings ratio at the end of each quarter to January 2020",
         "note": [
             "Prices are adjusted for share splits and leave out dividends. The first point is the close of 1 October 2018, after that each point is the last close of the week. The second tab has a point per month.",
-            "The price-to-earnings ratio is the market value at the end of Nvidia's quarter, with diluted shares, divided by the net income of the last four quarters.",
+            "The price-to-earnings ratio is the market value at the end of Nvidia's quarter, with diluted shares, divided by the net income of the last four quarters. The ratios of 42 and 17 in the text are those on 1 October and 24 December 2018, with the last quarter that had ended by then, so they are further apart than the quarters in the chart.",
         ],
         "source": "Daily prices and company filings via FinancialModelingPrep, data to 31 December 2025",
         "tabs": [

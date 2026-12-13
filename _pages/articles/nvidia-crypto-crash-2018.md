@@ -12,11 +12,11 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Crypto miners bought graphics cards that were made for gamers, and Nvidia couldn't say how many. When they stopped, the company had to wait until the shops had sold what was left."
+standfirst: "Crypto miners bought graphics cards that were made for gamers, and Nvidia didn't tell investors how many. When they stopped, the company had to wait until the shops had sold what was left."
 key_points:
   - "Nvidia's shares fell 56% from 1 October to 24 December 2018, against 20% for the S&P 500, and were back at their old level on 14 February 2020."
   - "Revenue went from $3.18 billion to $2.21 billion in one quarter. Gaming revenue fell 46%, as Nvidia stopped shipping cards that shops still had plenty of."
-  - "Ether had already lost 79% by the middle of August 2018. At Enphase in 2023 distributors also had too much in stock, but there revenue in the last quarter of 2025 was less than half of its peak."
+  - "Nvidia put its normal gaming revenue at about $1.4 billion per quarter, after two quarters near $1.8 billion. That is its own estimate, and nobody outside the company can check how many cards went to miners."
 cover:
   image: /assets/images/articles/nvidia-crypto-crash-2018/cover.jpg
   alt: "Two bare graphics chips next to each other on a black background, with their circuits visible in blue, green, orange and purple."
@@ -53,11 +53,13 @@ change = revenue.loc["2018Q4"] / revenue.loc["2018Q3"] - 1
 {% endcapture %}
 {% include ft-chart.html id="n18-revenue" src="/assets/data/article-charts.json" label="Nvidia's revenue, net income and gross margin per quarter, April 2017 to January 2020" code=code_revenue mcp="What were the revenue, gross profit and net income of Nvidia (NVDA) in each quarter from 2017 to January 2020?" %}
 
-**Revenue went from $3.18 billion to $2.21 billion, a fall of 31% in three months.** More than 80% of it came from gaming, which went down 46% to $954 million. Net income fell by more than half, and the gross margin went from 60% to 55%, partly because Nvidia wrote off about $128 million of its own inventory.
+**Revenue went from $3.18 billion to $2.21 billion, a fall of 31% in three months.** Net income fell by more than half. The gross margin went down as well, partly because Nvidia wrote off about $128 million of its own inventory.
 
-The company had given investors a number for crypto, but a small one. It sold special cards for miners, and these brought in $289 million in the quarter to April 2018 and only $18 million in the quarter after that. Nvidia then left crypto out of its forecasts completely. If that had been all of it, the problem would have been over by the summer.
+More than 80% of the fall in revenue came from gaming, which went down 46% to $954 million.
 
-Miners had also bought normal gaming cards in shops, though, and those sales were counted as gaming. In August 2018 an analyst asked how much that was. Jensen Huang, the chief executive, answered that it was hard to say whether somebody had bought a card for gaming or for mining. The American regulator SEC came back to this in 2022. It found that Nvidia should have told investors in two quarterly reports of 2017 that mining was a significant part of the growth in gaming. Nvidia paid $5.5 million without admitting or denying it.
+Nvidia had given investors a number for crypto, but a small one. It sold special cards for miners, and these brought in $289 million in the quarter to April 2018 and only $18 million in the quarter after that. Nvidia then left crypto out of its forecasts completely. If that had been all of it, the problem would have been over by the summer.
+
+Miners had also bought normal gaming cards in shops, though, and those sales were counted as gaming. In August 2018 an analyst asked how much that was. Jensen Huang, the chief executive, answered that it was hard to say whether somebody had bought a card for gaming or for mining. The Securities and Exchange Commission, the American regulator, came back to this in 2022. It found that Nvidia should have told investors in two quarterly reports of 2017 that mining was a significant part of the growth in gaming. Nvidia paid $5.5 million without admitting or denying it.
 
 ## Ether Fell Long Before the Shares Did
 
@@ -102,7 +104,11 @@ from financetoolkit import Toolkit
 toolkit = Toolkit(["NVDA"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2016-01-01", end_date="2026-01-31", quarterly=True, enforce_source="FinancialModelingPrep")
 
 # billions of dollars at the end of each quarter
-inventory = toolkit.get_balance_sheet_statement().T["Inventory"] / 1e9
+balance = toolkit.get_balance_sheet_statement().T
+inventory = balance["Inventory"] / 1e9
+
+# the change of inventory and unpaid invoices in the quarter to July 2018
+early_sign = balance[["Inventory", "Accounts Receivable"]].loc["2018Q2"] / balance[["Inventory", "Accounts Receivable"]].loc["2018Q1"] - 1
 
 # average inventory divided by the cost of sales, in days
 days = toolkit.ratios.get_days_of_inventory_outstanding().T
@@ -115,7 +121,7 @@ whole_period = days.loc["2017Q1":"2025Q4"]
 
 **In April 2018 Nvidia had enough inventory for 64 days of sales, and a year later for 148 days.** The amount doubled in nine months, from $0.80 billion to $1.58 billion. A good part of this was planned, as Nvidia was building up its new Turing chips. The cards at the shops aren't in these figures at all, so the balance sheet only shows a part of the problem.
 
-In February 2019 Nvidia explained how large the rest was. It put normal gaming revenue at about $1.4 billion per quarter, the average of the four quarters to April 2019. In the first two of those it had sold $1.81 billion and $1.76 billion, which together is almost $0.8 billion too much. In the next two it sold that same amount too little. In effect, a part of the sales of one half year had been booked in the half year before it.
+In February 2019 Nvidia explained how large the rest was. It put normal gaming revenue at about $1.4 billion per quarter, the average of the four quarters to April 2019. In the first two of those it had sold $1.80 billion and $1.76 billion, which together is almost $0.8 billion too much. In the next two it sold that same amount too little. In effect, a part of the sales of one half year had been booked in the half year before it.
 
 It took until the quarter to January 2020 before the days were back at 85. The third tab goes on to January 2026, when Nvidia had 110 days of inventory, worth $21.4 billion. The highest point of the whole period is January 2023 with 198 days, after another boom in graphics cards had ended.
 
@@ -190,7 +196,7 @@ Both companies pointed to unsold products at their customers, and in both cases 
 
 ### Data and method
 
-**Source:** the statements and the prices of the shares, the S&P 500 and ether are from FinancialModelingPrep. The forecast and the reason for it are in Nvidia's [results of 15 November 2018](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2019){:target="_blank"}, and the estimate of analysts in [CNBC's report](https://www.cnbc.com/2018/11/15/nvidia-earnings-q3-2019.html){:target="_blank"}. The second warning is in the [update of 28 January 2019](https://nvidianews.nvidia.com/news/nvidia-updates-financial-guidance-for-fourth-quarter-of-fiscal-year-2019){:target="_blank"}. Crypto and gaming revenue, the write-offs and the answers of Jensen Huang are from the earnings calls of [May](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-May-10-NVDA.txt){:target="_blank"}, [August](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Aug-16-NVDA.txt){:target="_blank"} and [November 2018](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Nov-15-NVDA.txt){:target="_blank"} and [February 2019](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2019-Feb-14-NVDA.txt){:target="_blank"}. The fine is in the [announcement of the SEC](https://www.sec.gov/news/press-release/2022-79){:target="_blank"}, and the figures on Enphase's customers are in its [call of February 2024](https://finance.yahoo.com/news/enphase-energy-inc-nasdaq-enph-155052227.html){:target="_blank"}.
+**Source:** the statements and the prices of the shares, the S&P 500 and ether are from FinancialModelingPrep. The forecast and the reason for it are in Nvidia's [results of 15 November 2018](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2019){:target="_blank"}, and the estimate of analysts in [CNBC's report](https://www.cnbc.com/2018/11/15/nvidia-earnings-q3-2019.html){:target="_blank"}. The second warning is in the [update of 28 January 2019](https://nvidianews.nvidia.com/news/nvidia-updates-financial-guidance-for-fourth-quarter-of-fiscal-year-2019){:target="_blank"}. Gaming revenue, the $18 million of crypto products and the write-offs are in the comments of the chief financial officer on the quarters to [July 2018](https://www.sec.gov/Archives/edgar/data/1045810/000104581018000113/q2fy19cfocommentary.htm){:target="_blank"}, [October 2018](https://www.sec.gov/Archives/edgar/data/1045810/000104581018000148/q3fy19cfocommentary.htm){:target="_blank"} and [January 2019](https://www.sec.gov/Archives/edgar/data/1045810/000104581019000007/q4fy19cfocommentary.htm){:target="_blank"}. The $289 million, the normal level of gaming revenue and the answers of Jensen Huang are from the earnings calls of [May](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-May-10-NVDA.txt){:target="_blank"}, [August](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Aug-16-NVDA.txt){:target="_blank"} and [November 2018](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2018-Nov-15-NVDA.txt){:target="_blank"} and [February 2019](https://huggingface.co/spaces/awinml/2-qa-earnings-sentencewise/raw/main/Transcripts/NVDA/2019-Feb-14-NVDA.txt){:target="_blank"}. The fine is in the [announcement of the regulator](https://www.sec.gov/news/press-release/2022-79){:target="_blank"}, and the figures on Enphase's customers are in its [call of February 2024](https://finance.yahoo.com/news/enphase-energy-inc-nasdaq-enph-155052227.html){:target="_blank"}.
 
 **How the series is built:** Nvidia's fiscal year ends on the last Sunday of January, and its quarters end in April, July, October and January. Share prices are adjusted for splits and leave out dividends.
 
@@ -200,6 +206,6 @@ Both companies pointed to unsold products at their customers, and in both cases 
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([financial statements docs](/projects/financetoolkit/docs/toolkit), [days of inventory docs](/projects/financetoolkit/docs/ratios/days-of-inventory-outstanding-dio)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data.
 
-**Further reading:** Hau Lee, V. Padmanabhan and Seungjin Whang, "[Information Distortion in a Supply Chain: The Bullwhip Effect](https://www.gsb.stanford.edu/faculty-research/publications/information-distortion-supply-chain-bullwhip-effect){:target="_blank"}" (Management Science, 1997), on why orders swing more than the sales to the end customer. Linus Wilson, "[GPU Prices and Cryptocurrency Returns](https://ojs.aut.ac.nz/applied-finance-letters/article/view/503){:target="_blank"}" (Applied Finance Letters, 2022), finds that the prices of the cards that were best at mining moved with the price of ether.
+**Further reading:** Hau Lee, V. Padmanabhan and Seungjin Whang, "[Information Distortion in a Supply Chain: The Bullwhip Effect](https://www.gsb.stanford.edu/faculty-research/publications/information-distortion-supply-chain-bullwhip-effect){:target="_blank"}" (Management Science, 1997), on why orders swing more than the sales to the end customer. The law firm Goodwin, "[SEC Enforcement Broadens Its Crypto Focus](https://www.goodwinlaw.com/en/insights/publications/2022/05/05_10-sec-enforcement-broadens){:target="_blank"}" (May 2022), on what Nvidia knew about the share of miners and what it should have told investors.
 
 {% include ft-charts-script.html %}
