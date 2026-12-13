@@ -17,7 +17,7 @@ standfirst: "Buying the shares that rose and selling the ones that fell is among
 key_points:
   - "Between January 1927 and December 2024 the US shares with the highest return over the past year returned 5.6% a year more than those with the lowest, with a t-value of 3.4."
   - "Between the end of February and the end of May 2009 that portfolio lost 50.3% while the market rose 26.3%, because past losers returned 94.2% and past winners 15.9%. In July and August 1932 it lost 69.8% in the same way."
-  - "The limit is how much hangs on a few months: without two months of 1932 and three of 2009 the compound return is 6.2% a year where it is 4.1% with them, and from January 2009 to December 2024 US momentum was 1.3% a year below zero."
+  - "A lot hangs on a few months, as the compound return is 6.2% a year without two months of 1932 and three of 2009 and 4.1% with them. From January 2009 to December 2024 US momentum was 1.3% a year below zero."
 cover:
   image: /assets/images/articles/momentum-crash-2009/cover.jpg
   alt: "Oil painting of four racehorses at full gallop on a green course under a dark, stormy sky, their jockeys in coloured silks leaning forward with raised whips."
@@ -30,7 +30,9 @@ cover:
 
 One dollar put into US momentum at the end of December 1926 was worth $88.62 at the end of February 2009. Three months later it was worth $44.02, a fall of 50.3% in months in which the US stock market rose 26.3%.
 
-Does it pay to buy the shares that went up and sell the ones that went down? Over the 98 years to the end of 2024 it did, by 5.6% a year, and twice the portfolio lost more than half of its value within three months, both times right after the market turned up from a long fall. This matters because momentum sits in factor funds and risk models with an average return and a volatility, and neither of the two shows that the losses come together and at one kind of moment. I use the daily returns of Kenneth French's six portfolios formed on size and past return from January 1927 to December 2024, and his momentum factors for the developed markets outside the United States from November 1990.
+Does it pay to buy the shares that went up and sell the ones that went down? Over the 98 years to the end of 2024 it did, by 5.6% a year. However, twice the portfolio lost more than half of its value within three months, both times right after the market turned up from a long fall. Momentum sits in factor funds and risk models with an average return and a volatility, and neither of the two shows that the losses come together and at one kind of moment.
+
+I use the daily returns of Kenneth French's six portfolios formed on size and past return from January 1927 to December 2024, and his momentum factors for the developed markets outside the United States from November 1990.
 
 ## Winners Beat Losers by 5.6% a Year
 
@@ -74,7 +76,7 @@ per_decade = momentum.groupby(momentum.index.year // 10 * 10).mean() * 12
 
 **Over the 1,176 months past winners returned 5.6% a year more than past losers.** The t-value of that average is 3.4, where 2 is the usual bar, and it is more than the 4.2% a year of [the value premium over almost the same years](/articles/value-premium-drawdown). The compound return is lower, at 4.1% a year, because of a volatility of 16.5% and a few very large losses.
 
-The second tab shows where those losses sit. Momentum returned 31.4% a year from 1927 to 1929 and then lost 11.0% a year in the 1930s. It was back at 12.9% a year in the 1990s and stayed below 4% a year in each decade from 2000.
+The losses weigh on some decades far more than on others, as the second tab shows. Momentum returned 31.4% a year from 1927 to 1929 and then lost 11.0% a year in the 1930s. It was back at 12.9% a year in the 1990s and stayed below 4% a year in each decade from 2000.
 
 ## In Three Months of 2009 Momentum Lost 50.3%
 
@@ -130,11 +132,11 @@ worst = pd.DataFrame({"Momentum": momentum, "Market": market}).sort_values("Mome
 
 The fall of the 1930s was deeper. Momentum lost 69.8% in July and August 1932 alone, and from its high of May 1932 to its low of October 1942 it lost 88.5%. It took until December 1969 to reach the old high again, more than 37 years later.
 
-The second tab shows what the worst months have in common. The market rose in all ten of them, by between 3.9% and 37.1%, and nine of the ten came after two years in which the market had fallen. Momentum made money during the long falls that followed the [crash of 1929](/articles/stock-market-crash-1929) and that surrounded [the failure of Lehman Brothers](/articles/lehman-brothers-2008-financial-crisis). It lost when the recovery started.
+The ten worst months in the second tab have a lot in common. The market rose in all of them, by between 3.9% and 37.1%, and nine of the ten came after two years in which the market had fallen. Momentum made money during the long falls that followed the [crash of 1929](/articles/stock-market-crash-1929) and that surrounded [the failure of Lehman Brothers](/articles/lehman-brothers-2008-financial-crisis), and it lost when the recovery started.
 
 ## The Losers Rose 94.2% and the Winners 15.9%
 
-A loss of half suggests that the winners collapsed, and they did not. The portfolio is a difference, so it helps to look at both sides of it. The return of past winners, past losers and the market while the market fell and in the months after its low, for 2008 to 2009 and in the second tab for 1929 to 1932:
+With a loss of half you would expect the winners to have collapsed, but they went up as well. The portfolio is the difference between two groups of shares, so it helps to look at both of them. The return of past winners, past losers and the market while the market fell and in the months after its low, for 2008 to 2009 and in the second tab for 1929 to 1932:
 
 {% capture code_sides %}
 ```python
@@ -256,7 +258,7 @@ volatility_before_march_2009, median_volatility = realised["2009-03"], realised.
 {% endcapture %}
 {% include ft-chart.html id="mom-states" src="/assets/data/article-charts.json" label="Average return per year of US momentum after a two-year fall in the market and in all other months, and the market beta of past winners and past losers in both states, January 1929 to December 2024" code=code_states mcp="What were the bull and bear betas of the momentum fund MTUM and of SPY between 2014 and 2024, taken as one period?" %}
 
-**In the 191 months that came after a two-year fall in the market, momentum lost 14.8% a year, against a gain of 9.1% a year in the other 961 months.** The second tab shows the reason. After a fall the losers had a beta of 1.62 and the winners of 1.01, which gives the portfolio a beta of -0.61. In the other months the two sides were close, at 1.19 and 1.15.
+**In the 191 months that came after a two-year fall in the market, momentum lost 14.8% a year, against a gain of 9.1% a year in the other 961 months.** This comes from the beta of both sides, which is in the second tab. After a fall the losers had a beta of 1.62 and the winners of 1.01, which gives the portfolio a beta of -0.61. In the other months the two sides were close, at 1.19 and 1.15.
 
 After a long fall momentum is mostly a position against the market. In the 87 of those months in which the market fell again it gained 29.6% a year, and in the 104 in which the market rose it lost 52.0% a year. Daniel and Moskowitz describe the crashes the same way, as coming after market declines, when volatility is high, and together with market rebounds.
 
@@ -323,13 +325,13 @@ large_after, small_after = large.loc["1990-01":].mean() * 12, small.loc["1990-01
 
 Taken together, the 35 years after the sample come to 5.5% a year with a t-value of 1.9. The 95% interval around that runs from about zero to 11.0%, so the data can't tell a premium that is gone from one that is as large as before. The 38 years before the sample, which hold the fall of 1932, come to 3.7% a year with a t-value of 1.2.
 
-The other two bars show where it sat. Among large companies momentum was 5.7% a year in the sample and 3.1% over the 35 years after it, and that is where most of the money in a momentum fund is.
+The other two bars split momentum by company size. Among large companies momentum was 5.7% a year in the sample and 3.1% over the 35 years after it, and that is where most of the money in a momentum fund is.
 
 ## Five Months Take a Third Off the Compound Return
 
-The first trap is how much hangs on a few months, and it is the sensitivity check of this article. Without July and August 1932 and March to May 2009 the compound return over the 98 years is 6.2% a year. With them it is 4.1%. Five months out of 1,176 take a third off, and a backtest that holds no market turn of that size says little about them. With the series stopped at the high of February 2009 the average is 7.0% a year with a t-value of 3.9.
+As a sensitivity check I left out July and August 1932 and March to May 2009. The compound return over the 98 years is then 6.2% a year, while with them it is 4.1%. Five months out of 1,176 take a third off, and a backtest that holds no market turn of that size says little about them. With the series stopped at the high of February 2009 the average is 7.0% a year with a t-value of 3.9.
 
-The second trap is the market. If the crash were an accident of US shares it should be missing elsewhere. Momentum in the United States next to the developed markets outside it from November 1990, and in the second tab four markets before and after December 2008:
+If the crash were an accident of US shares, it should be missing in other markets. Momentum in the United States next to the developed markets outside it from November 1990, and in the second tab four markets before and after December 2008:
 
 {% capture code_regions %}
 ```python
@@ -393,17 +395,19 @@ table = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="mom-regions" src="/assets/data/article-charts.json" label="Value of one dollar in momentum in the United States and in the developed markets outside it, October 1990 to December 2024, and momentum in four markets before and after December 2008" code=code_regions mcp="What loading on the momentum factor does the Carhart four-factor model of the Developed ex US region give for the international momentum fund IMTM, with 2016 to 2024 taken as one period?" %}
 
-**Between November 1990 and December 2024 momentum was 7.5% a year in the developed markets outside the United States, with a t-value of 3.6, against 4.7% in the United States.** The crash was there as well, with a loss of 33.4% between March and May 2009, and after 2008 momentum went on to pay 4.9% a year there. Japan is the exception with 0.2% a year over the whole period, which is what Eugene Fama and Kenneth French reported in [Size, Value, and Momentum in International Stock Returns](https://doi.org/10.1016/j.jfineco.2012.05.011){:target="_blank"} (2012): momentum everywhere except Japan.
+**Between November 1990 and December 2024 momentum was 7.5% a year in the developed markets outside the United States, with a t-value of 3.6, against 4.7% in the United States.** The crash was there as well, with a loss of 33.4% between March and May 2009, and after 2008 momentum went on to pay 4.9% a year there. Japan is the exception with 0.2% a year over the whole period, which is what Eugene Fama and Kenneth French reported in [Size, Value, and Momentum in International Stock Returns](https://doi.org/10.1016/j.jfineco.2012.05.011){:target="_blank"} (2012), where they found momentum everywhere except Japan.
 
-The third trap is that nobody could hold this portfolio as it is drawn. It is formed again every month, pays no costs and sells short the shares that fell most. A long-only momentum fund keeps the market's return and the winners' half, which in the three months of 2009 meant 15.9% against 26.3% for the market.
+Next to that, nobody could hold this portfolio as it is drawn, since it is formed again every month, pays no costs and sells short the shares that fell most. A long-only momentum fund keeps the market's return and the winners' half, which in the three months of 2009 meant 15.9% against 26.3% for the market.
 
 ## What This Means for a Risk Budget
 
-Momentum has a record few patterns can match, with 5.6% a year over 98 years, a t-value above 3 and the same result outside the country it was found in. Its risk is harder to put in one number. A volatility of 16.5% describes the ordinary months and says nothing about a loss of 69.8% in two months or 50.3% in three. A risk budget for momentum has to be set on those episodes.
+Few patterns can match the record of momentum, which paid 5.6% a year over 98 years with a t-value above 3 and gave the same result outside the country it was found in. Its risk is harder to put in one number. A volatility of 16.5% describes the ordinary months and says nothing about a loss of 69.8% in two months or 50.3% in three, so a risk budget for momentum has to be set on those episodes.
 
 The exposure also changes with the market. In most months the portfolio has a beta close to zero and can be treated as market neutral. After a two-year fall it has a beta of -0.61, and a book that holds momentum next to other positions is then short the recovery whether it was meant to be or not.
 
-The two series to watch are the return of the market over the past two years and the volatility of the momentum portfolio itself, and both gave a warning before 1932 and before 2009. Neither says when the market turns. In 87 of the 191 months after a fall the market fell again and momentum did well, so stepping aside has its own price. The test covers one definition of momentum, French's portfolios before costs, and US data that holds two market turns of this size in 98 years. It can't say whether the 16 years after 2008 were the end of the premium or the long way back from a crash, which took 37 years the first time.
+The two series to watch are the return of the market over the past two years and the volatility of the momentum portfolio itself, and both gave a warning before 1932 and before 2009. However, neither says when the market turns. In 87 of the 191 months after a fall the market fell again and momentum did well, so stepping aside has its own price.
+
+The test covers one definition of momentum, French's portfolios before costs, and US data that holds two market turns of this size in 98 years. It can't say whether the 16 years after 2008 were the end of the premium or the long way back from a crash, which took 37 years the first time.
 
 ### Data and method
 
