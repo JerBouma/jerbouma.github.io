@@ -202,7 +202,7 @@ def charts():
     out["phc-countries"] = {
         "type": "tabs", "title": "Unemployment and inflation in twenty countries", "subtitle": "Yearly unemployment rate and consumer price inflation; below zero means the two move in opposite directions",
         "source": "Global Macro Database",
-        "note": ["A correlation of -1 means that the two always move in opposite directions, 0 that they have nothing to do with each other and 1 that they always move together. With ten to thirty years per country a correlation between about -0.4 and 0.4 can simply be chance.",
+        "note": ["A correlation of -1 means that the two always move in opposite directions, 0 that they have nothing to do with each other and 1 that they always move together. Between about -0.6 and 0.6 a correlation over ten years can simply be chance, and between about -0.4 and 0.4 one over thirty years.",
                  f"With the change in inflation instead of its level, {change['below zero']} of the twenty are below zero from 1961 to 1983."],
         "tabs": tabs,
     }
