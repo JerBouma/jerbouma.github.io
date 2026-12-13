@@ -125,7 +125,7 @@ def charts() -> dict:
         "title": "The S&P 500 per day of the week",
         "subtitle": "Average daily price return of the S&P 500 per day of the week, from the previous trading day's close, 1953 to 1979 and 1980 to 2024",
         "note": [
-            f"From 1953 to 1979 the {before['mondays']:,} Mondays averaged {before['monday']:.2%} and the other four days {before['other']:.2%}; the test that all five weekdays share one average gives an F-statistic of {before['equal_means_f']:.1f}. From 1980 to 2024 the {after['mondays']:,} Mondays averaged {after['monday']:.2%} and the other days {after['other']:.2%}, an F-statistic of {after['equal_means_f']:.1f} (p-value {after['equal_means_p']:.2f}).",
+            f"From 1953 to 1979 the {before['mondays']:,} Mondays averaged {before['monday']:.2%} and the other four days {before['other']:.2%}. The test that all five weekdays share one average gives an F-statistic of {before['equal_means_f']:.1f}. From 1980 to 2024 the {after['mondays']:,} Mondays averaged {after['monday']:.2%} and the other days {after['other']:.2%}, an F-statistic of {after['equal_means_f']:.1f} (p-value {after['equal_means_p']:.2f}).",
             "The averages come from a regression of the daily returns on a dummy per weekday, with Newey-West standard errors that allow for volatility clustering.",
             "A Monday's return runs from Friday's close to Monday's close, so it covers the weekend. When a Monday is a holiday, the Tuesday carries the weekend instead. Returns are price changes without dividends.",
         ],
@@ -184,7 +184,7 @@ def charts() -> dict:
         subtitle=f"Average daily price return of twelve stock indices on Mondays and on Tuesday to Friday, {start} to {end}, each in its own currency",
         note=[
             f"Monday averaged less than the other days in {int((table['monday'] < table['other']).sum())} of the 12 indices and was below zero in {int((table['monday'] < 0).sum())}. The t-value of the difference is beyond -2 in {int((table['t'] < -2).sum())} of them, the KOSPI.",
-            "Days on which an index didn't move from the previous close, mostly local holidays, are left out. The DAX is a performance index with dividends reinvested; the other eleven are price indices.",
+            "Days on which an index didn't move from the previous close, mostly local holidays, are left out. The DAX is a performance index with dividends reinvested, while the other eleven are price indices.",
         ],
         source=SOURCE_MARKETS,
     )
@@ -228,7 +228,7 @@ def charts() -> dict:
         log=True,
         subtitle=f"Value of one dollar in the US stock market held every trading day, or sold at each Friday's close and bought back at Monday's close with Treasury bills in between, with dividends and interest reinvested, January 1953 to December 2024",
         note=[
-            f"From 1953 to 1979 the rule returned {b['skip']:.1%} a year before costs against {b['hold']:.1%} for holding; from 1980 to 2024 {a['skip']:.1%} against {a['hold']:.1%}. It trades twice a week, about {2 * b['mondays_per_year']:.0f} times a year.",
+            f"From 1953 to 1979 the rule returned {b['skip']:.1%} a year before costs against {b['hold']:.1%} for holding, and from 1980 to 2024 {a['skip']:.1%} against {a['hold']:.1%}. It trades twice a week, about {2 * b['mondays_per_year']:.0f} times a year.",
             f"The third line takes {COST:.2%} off each sale and each purchase, an assumption rather than a measured cost. Before 1980 the rule broke even at a cost of {b['break_even_cost_per_trade']:.3%} per trade.",
         ],
         source=SOURCE_FRENCH,
