@@ -4,7 +4,7 @@ seo_title: "Connect Gemini to Live Financial Data"
 date: 2027-01-13 15:00:00 +0100
 last_modified_at: 2027-01-13
 permalink: /articles/connect-gemini-to-financial-data
-excerpt: "Gemini can explain a return on equity or a yield curve, but the figure itself has to be calculated from filings and prices. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to Gemini as a custom app in five steps, with nothing to install."
+excerpt: "Gemini has no filings or price history to calculate a return on equity or a market beta from. With the free, hosted Finance Toolkit MCP server you add live financial data and 1400+ analysis methods to Gemini as a custom app in five steps, with nothing to install."
 description: "Connect Gemini to live financial data with the free Finance Toolkit MCP server: five steps, then bank returns, liquidity, beta, the yield curve and macro data."
 layout: single
 classes: wide-sidebar article-document
@@ -12,7 +12,7 @@ author_profile: false
 collection: article
 tags: [MCP Server]
 share: true
-standfirst: "Gemini can explain what a return on equity or a market beta says, but it has no filings or price history to calculate one from. What does it take to give it the numbers?"
+standfirst: "Gemini can explain what a return on equity or a market beta says, but it has no filings or price history to calculate one from. Connected to a server that has both, it can give you the actual number."
 key_points:
   - "Five steps add the server to Gemini as a custom app, with nothing to install; the Gemini CLI is the route where custom apps are not available."
   - "Ten worked questions show what the server returns, such as a market beta of 2.23 for Tesla in 2025 against 0.14 for Procter & Gamble."
@@ -26,9 +26,9 @@ cover:
   creator: "Johannes Vermeer"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-Ask Gemini for the return on equity of JPMorgan Chase and the number has to come from somewhere. It is either training data that may be a year or more old, or a web page that used its own definition and its own fiscal year. A figure that has to be calculated from daily prices, such as a market beta or a correlation between funds, is harder still, and from memory a model tends to produce plausible-sounding mistakes.
+When you ask Gemini for the return on equity of JPMorgan Chase, the number comes from training data that may be a year or more old, or from a web page that used its own definition and its own fiscal year. It gets harder with a figure that has to be calculated from daily prices, such as a market beta or a correlation between funds, where a model that works from memory tends to produce plausible-sounding mistakes.
 
-The fix is to give Gemini a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, and Gemini supports it. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) is a free, hosted server that connects Gemini to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the number in the chat is the number you would get by running the code yourself.
+This can be solved by giving Gemini a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, which Gemini supports, and I built the [Finance Toolkit MCP server](/projects/financetoolkit/mcp) on top of it, a free, hosted server that connects Gemini to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the chat shows the same number you would get by running the code yourself.
 
 <div class="ca-strip">
   <div><strong>5 steps</strong><span>to add the server to Gemini as a custom app</span></div>
@@ -70,7 +70,7 @@ Gemini adds an MCP server as a custom app. In the web app:
 5. Start a new chat, type `@` and select the Finance Toolkit, so Gemini uses it for that prompt.
 {: .ca-steps}
 
-There is nothing to install and nothing to keep up to date: the hosted server always runs the latest Finance Toolkit release.
+You don't have to install or update anything, since the hosted server always runs the latest Finance Toolkit release.
 
 Google adds two warnings that are worth reading before you connect any custom app. It does not control or secure third-party MCP servers, and a custom app may request more data than your question strictly needs. The Finance Toolkit server only reads data: it has no tools that write, send or buy anything, and its code is [open source](https://github.com/JerBouma/FinanceToolkit){:target="_blank"}.
 
@@ -90,11 +90,11 @@ By default this adds the server to the project you are in. With `--scope user` i
 /mcp auth finance-toolkit
 ```
 
-After that `/mcp` shows whether the server is connected and which tools it offers. The sign-in needs a browser, so it does not work over a remote SSH session or in a container without one. The CLI works well for building on the numbers, with the data coming from the server and the Python, notebook or report written around it.
+After that `/mcp` shows whether the server is connected and which tools it offers. The sign-in needs a browser, so it does not work over a remote SSH session or in a container without one. The CLI works well when you want to build on the numbers, because it pulls the data through the server and then writes the Python, notebook or report around it.
 
 ## What You Can Ask
 
-You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Gemini as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so the two articles don't repeat each other.
+You don't have to name a tool or an indicator, as Gemini picks the right one when you ask in plain English. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Gemini as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so the two articles don't repeat each other.
 
 <div class="ca-nav">
   <a href="#bank-returns"><i class="fas fa-building-columns" aria-hidden="true"></i>Bank returns</a>
@@ -149,7 +149,7 @@ The server takes the revenue line of the income statement and returns its change
 
 Nvidia's revenue more than doubled in 2023 and again in 2024, after a 2022 in which it grew 0.2%. Intel's revenue fell 20.2% in 2022 and has not grown in a year since, although the decline shrank to 0.5% in 2025. AMD sits between the two, with one year of falling revenue in 2023.
 
-<div class="ca-take"><p>Three chipmakers in the same market, with growth of 65.5%, 34.3% and −0.5% in the same year. Nvidia's fiscal year ends in January, which the chart's Notes explain.</p></div>
+<div class="ca-take"><p>Three chipmakers in the same market grew by 65.5%, 34.3% and −0.5% in the same year. Nvidia's fiscal year ends in January, which the chart's Notes explain.</p></div>
 
 ### What do Pfizer, Merck and AbbVie generate in cash for their price? {#free-cash-flow-yield}
 
@@ -161,9 +161,9 @@ The free cash flow yield is the cash left after investments, divided by the mark
 
 {% include ft-chart.html id="gemft-fcf-yield" src="/assets/data/article-charts.json" label="Free cash flow yield of Pfizer, Merck and AbbVie" %}
 
-AbbVie's yield fell in every year, from 9.4% in 2020 to 4.4% in 2025. Pfizer dropped to 2.9% in 2023 and was back at 6.4% two years later, the highest of the three. A yield like this falls when the cash flow shrinks or when the share price rises, so asking for the free cash flow itself next to it shows which of the two it was.
+AbbVie's yield fell in every year, from 9.4% in 2020 to 4.4% in 2025. Pfizer dropped to 2.9% in 2023 and was back at 6.4% two years later, the highest of the three. A yield like this falls when the cash flow shrinks or when the share price rises.
 
-<div class="ca-take"><p>AbbVie went from the highest cash flow yield of the three to the lowest in five years. The yield alone doesn't say whether the cash or the price moved.</p></div>
+<div class="ca-take"><p>AbbVie went from the highest cash flow yield of the three to the lowest in five years. The yield alone doesn't say whether the cash or the price moved, so ask for the free cash flow itself next to it.</p></div>
 
 ### What does the MACD say about Apple? {#apple-macd}
 
@@ -177,7 +177,7 @@ The MACD line is the 12-day average of the price minus the 26-day average, and t
 
 On December 10 the MACD line stood at 0.69, below its signal line of 1.81 and far from the 10.44 of late May. Both are still above zero, which means the short average of the price is above the long one. The low of the year was −6.22 on January 23.
 
-<div class="ca-take"><p>The trend in Apple is still up, with fading momentum: the MACD is positive and below its signal line. The MACD describes the last few weeks, so it says little about the next ones.</p></div>
+<div class="ca-take"><p>The trend in Apple is still up but the momentum is fading, since the MACD is positive and below its signal line. It describes the last few weeks, so it says little about the next ones.</p></div>
 
 ### Do bonds, gold and oil move with US shares? {#asset-correlations}
 
@@ -205,7 +205,7 @@ A beta of 1 means a share moves one for one with the market, and a beta of 2 tha
 
 Tesla's beta was 1.28 in 2020 and has been above 2 since 2023. Procter & Gamble went the other way, from 0.72 in 2020 to 0.00 in 2024, a year in which its daily returns had nothing to do with those of the S&P 500. Caterpillar stayed close to the market, between 0.78 and 1.43.
 
-<div class="ca-take"><p>A beta changes over time: Tesla's went from 1.28 to 2.23 in five years and Procter & Gamble's fell to zero in 2024, which a single figure over the whole period would hide.</p></div>
+<div class="ca-take"><p>Tesla's beta went from 1.28 to 2.23 in five years and Procter & Gamble's fell to zero in 2024. A single figure over the whole period would hide both.</p></div>
 
 ### Is the US yield curve still inverted? {#yield-curve}
 
@@ -219,7 +219,7 @@ The curve is inverted when a short maturity yields more than a long one, which s
 
 The 10-year yield was below the 2-year yield for 25 months in a row, from July 2022 to July 2024, with a low of −1.06 percentage points in June 2023. Against the 3-month yield the inversion went deeper, to −1.88 points in May 2023, and it came back for a few months in 2025. On December 10, 2026 the spreads stood at 0.15 and 0.57 points.
 
-<div class="ca-take"><p>The curve is no longer inverted, but with 0.15 points between the 2-year and the 10-year yield it is close to flat.</p></div>
+<div class="ca-take"><p>The curve has a positive slope again, although with 0.15 points between the 2-year and the 10-year yield it is close to flat.</p></div>
 
 ### How fast are the large economies growing? {#gdp-growth}
 
@@ -245,7 +245,7 @@ The OECD puts each country's household survey on one scale, with 100 as the long
 
 {% include ft-chart.html id="gemft-confidence" src="/assets/data/article-charts.json" label="Consumer confidence in the United States, Germany and the United Kingdom since 2019" %}
 
-UK confidence fell to 92.3 in September 2022, the month in which Germany's also reached its low of 96.5. Both have recovered since and still sit below 100. The United States went the other way: its lowest reading in the chart is 96.1 in May 2026, below anything it showed in 2020 or 2022, and November was hardly higher at 96.3.
+UK confidence fell to 92.3 in September 2022, the month in which Germany's also reached its low of 96.5. Both have recovered since and still sit below 100. The United States went the other way, with its lowest reading in the chart, 96.1, in May 2026. That is below anything it showed in 2020 or 2022, and November was hardly higher at 96.3.
 
 <div class="ca-take"><p>American households are the least confident of the three, while the GDP chart above has their economy growing the fastest.</p></div>
 
@@ -253,7 +253,7 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
-  <p>These ten examples use a fraction of what the server can do. Add it to Gemini and ask about any company, index, sector or economy: the answers are calculated, not recalled from memory.</p>
+  <p>These ten examples use a fraction of what the server can do. Add it to Gemini and ask about any company, index, sector or economy, and the server calculates the answer for you.</p>
   <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-gemini-app" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
@@ -261,11 +261,11 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-at" aria-hidden="true"></i><p class="ca-card-title">Select the app</p><p>Type <code>@</code> and pick the Finance Toolkit at the start of a prompt, so the question goes to the server.</p></div>
-  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2020" leaves no range to guess. Company data follows fiscal years: May for Nike, January for Nvidia and Lululemon.</p></div>
-  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>Beta and free cash flow have several definitions. Ask "which formula was used?"; every one is documented.</p></div>
+  <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2020" avoids Gemini picking a range for you. Company data follows fiscal years: May for Nike, January for Nvidia and Lululemon.</p></div>
+  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>Beta and free cash flow have several definitions. Ask "which formula was used?" and look it up, as every one is documented.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Check the source</p><p>Each answer from the server names its source: the Finance Toolkit for what it calculates, otherwise the publisher of the data. Ask to have it shown.</p></div>
   <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day and five years of history, so the questions here that go back further need a paid plan.</p></div>
-  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>In the Gemini CLI, ask for the notebook or script around the answer; the numbers stay the server's.</p></div>
+  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>In the Gemini CLI, ask for the notebook or script around the answer. The numbers still come from the server.</p></div>
 </div>
 
 ## Not a Gemini User?
