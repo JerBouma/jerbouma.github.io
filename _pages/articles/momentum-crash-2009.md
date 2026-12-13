@@ -46,16 +46,17 @@ The portfolio used here is Kenneth French's version of it. Every month all US sh
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and prior return (the value-weighted returns come first in the file)
-six_daily = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_ME_Prior_12_2_Daily_CSV.zip")
-six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2025-12-31"]
+# Kenneth French's six portfolios on size and prior return
+six_daily = toolkit.performance.get_fama_and_french_portfolios("size_momentum_6").loc[:"2025-12-31"]
 six = monthly(six_daily.loc["1927-01-01":])
 
 # momentum: the two portfolios of past winners minus the two of past losers, as in French's momentum factor
@@ -88,16 +89,17 @@ With a volatility of 16.5% a year, a three-month loss of half the portfolio is a
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and prior return (the value-weighted returns come first in the file)
-six_daily = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_ME_Prior_12_2_Daily_CSV.zip")
-six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2025-12-31"]
+# Kenneth French's six portfolios on size and prior return
+six_daily = toolkit.performance.get_fama_and_french_portfolios("size_momentum_6").loc[:"2025-12-31"]
 six = monthly(six_daily.loc["1927-01-01":])
 
 # momentum: the two portfolios of past winners minus the two of past losers, as in French's momentum factor
@@ -106,7 +108,7 @@ losers = (six["SMALL LoPRIOR"] + six["BIG LoPRIOR"]) / 2
 momentum = winners - losers
 
 # the market and the one-month Treasury bill, from the Fama/French factors
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc["1927-01-01":"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc["1927-01-01":"2025-12-31"]
 market = monthly(factors["Mkt-RF"] + factors["RF"])
 bill = monthly(factors["RF"])
 
@@ -144,16 +146,17 @@ With a loss of half you would expect the winners to have collapsed, but they wen
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and prior return (the value-weighted returns come first in the file)
-six_daily = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_ME_Prior_12_2_Daily_CSV.zip")
-six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2025-12-31"]
+# Kenneth French's six portfolios on size and prior return
+six_daily = toolkit.performance.get_fama_and_french_portfolios("size_momentum_6").loc[:"2025-12-31"]
 six = monthly(six_daily.loc["1927-01-01":])
 
 # momentum: the two portfolios of past winners minus the two of past losers, as in French's momentum factor
@@ -162,7 +165,7 @@ losers = (six["SMALL LoPRIOR"] + six["BIG LoPRIOR"]) / 2
 momentum = winners - losers
 
 # the market and the one-month Treasury bill, from the Fama/French factors
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc["1927-01-01":"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc["1927-01-01":"2025-12-31"]
 market = monthly(factors["Mkt-RF"] + factors["RF"])
 bill = monthly(factors["RF"])
 
@@ -198,16 +201,17 @@ After a long fall the past losers are the shares that fell most with the market,
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and prior return (the value-weighted returns come first in the file)
-six_daily = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_ME_Prior_12_2_Daily_CSV.zip")
-six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2025-12-31"]
+# Kenneth French's six portfolios on size and prior return
+six_daily = toolkit.performance.get_fama_and_french_portfolios("size_momentum_6").loc[:"2025-12-31"]
 six = monthly(six_daily.loc["1927-01-01":])
 
 # momentum: the two portfolios of past winners minus the two of past losers, as in French's momentum factor
@@ -216,7 +220,7 @@ losers = (six["SMALL LoPRIOR"] + six["BIG LoPRIOR"]) / 2
 momentum = winners - losers
 
 # the market and the one-month Treasury bill, from the Fama/French factors
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc["1927-01-01":"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc["1927-01-01":"2025-12-31"]
 market = monthly(factors["Mkt-RF"] + factors["RF"])
 bill = monthly(factors["RF"])
 
@@ -274,16 +278,17 @@ David McLean and Jeffrey Pontiff found in [Does Academic Research Destroy Stock 
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and prior return (the value-weighted returns come first in the file)
-six_daily = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_ME_Prior_12_2_Daily_CSV.zip")
-six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2025-12-31"]
+# Kenneth French's six portfolios on size and prior return
+six_daily = toolkit.performance.get_fama_and_french_portfolios("size_momentum_6").loc[:"2025-12-31"]
 six = monthly(six_daily.loc["1927-01-01":])
 
 # momentum: the two portfolios of past winners minus the two of past losers, as in French's momentum factor
@@ -339,16 +344,17 @@ If the crash were an accident of US shares, it should be missing in other market
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and prior return (the value-weighted returns come first in the file)
-six_daily = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_ME_Prior_12_2_Daily_CSV.zip")
-six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2025-12-31"]
+# Kenneth French's six portfolios on size and prior return
+six_daily = toolkit.performance.get_fama_and_french_portfolios("size_momentum_6").loc[:"2025-12-31"]
 six = monthly(six_daily.loc["1927-01-01":])
 
 # momentum: the two portfolios of past winners minus the two of past losers, as in French's momentum factor
@@ -372,15 +378,10 @@ to_2009 = momentum.loc[:"2009-02"]
 to_2009_per_year = to_2009.mean() * 12
 to_2009_t_value = to_2009.mean() / (to_2009.std() / np.sqrt(len(to_2009)))
 
-# the second check: French's momentum factor (WML) of three regions outside the United States, in US dollars
-files = {
-    "Developed ex US": "Developed_ex_US_Mom_Factor_Daily_CSV.zip",
-    "Europe": "Europe_Mom_Factor_Daily_CSV.zip",
-    "Japan": "Japan_Mom_Factor_Daily_CSV.zip",
-}
+# the second check: French's momentum factor of three regions outside the United States, in US dollars
 regions = pd.DataFrame({"United States": momentum.loc["1990-11":]})
-for name, file in files.items():
-    regions[name] = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + file).loc[:"2025-12-31"]["WML"])
+for name in ["Developed ex US", "Europe", "Japan"]:
+    regions[name] = monthly(toolkit.performance.get_factor_returns("MOM", region=name).loc[:"2025-12-31"]["MOM"])
 
 value_of_one_dollar = (1 + regions).cumprod()
 
