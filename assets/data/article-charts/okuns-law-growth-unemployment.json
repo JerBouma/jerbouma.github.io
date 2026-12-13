@@ -1,0 +1,1197 @@
+{
+ "charts": {
+  "okl-us": {
+   "type": "tabs",
+   "title": "Growth and the change in unemployment in the United States",
+   "subtitle": "Per year, with the line of Okun's equation of 1962; changes in unemployment in percentage points",
+   "source": "Global Macro Database; line from Okun (1962), data to 31 December 2025",
+   "note": [
+    "The line is the equation Okun printed for a quarter, change in unemployment = 0.30 - 0.30 times growth, added up over four quarters: 1.2 - 0.30 times growth in a year. He fitted it to 1947 to 1960, so no year in the chart was used for it.",
+    "The best straight line through the years themselves is 1.5 - 0.37 times growth from 1961 to 1983 (standard error of the slope 0.04) and 1.4 - 0.55 times growth from 1984 to 2025 (0.10), or 0.43 (0.09) without 2020 and 2021. The errors allow for years that resemble each other (Newey-West, two lags)."
+   ],
+   "tabs": [
+    {
+     "type": "scatter",
+     "label": "1961 to 1983",
+     "title": "Growth and the change in unemployment, 1961 to 1983",
+     "xname": "Growth of real GDP",
+     "yname": "Change in unemployment",
+     "xformat": "percent",
+     "yformat": "percent",
+     "points": [
+      {
+       "name": "1961",
+       "x": 0.0257,
+       "y": 0.0112
+      },
+      {
+       "name": "1962",
+       "x": 0.0613,
+       "y": -0.0113,
+       "label": false
+      },
+      {
+       "name": "1963",
+       "x": 0.0436,
+       "y": 0.001,
+       "label": false
+      },
+      {
+       "name": "1964",
+       "x": 0.0576,
+       "y": -0.0048,
+       "label": false
+      },
+      {
+       "name": "1965",
+       "x": 0.065,
+       "y": -0.0066,
+       "label": false
+      },
+      {
+       "name": "1966",
+       "x": 0.066,
+       "y": -0.0072
+      },
+      {
+       "name": "1967",
+       "x": 0.0274,
+       "y": 0.0006,
+       "label": false
+      },
+      {
+       "name": "1968",
+       "x": 0.0491,
+       "y": -0.0029,
+       "label": false
+      },
+      {
+       "name": "1969",
+       "x": 0.0312,
+       "y": -0.0005,
+       "label": false
+      },
+      {
+       "name": "1970",
+       "x": 0.0018,
+       "y": 0.0148,
+       "label": false
+      },
+      {
+       "name": "1971",
+       "x": 0.0329,
+       "y": 0.0097
+      },
+      {
+       "name": "1972",
+       "x": 0.0526,
+       "y": -0.0035,
+       "label": false
+      },
+      {
+       "name": "1973",
+       "x": 0.0565,
+       "y": -0.0073,
+       "label": false
+      },
+      {
+       "name": "1974",
+       "x": -0.0054,
+       "y": 0.0075
+      },
+      {
+       "name": "1975",
+       "x": -0.0021,
+       "y": 0.0284
+      },
+      {
+       "name": "1976",
+       "x": 0.0539,
+       "y": -0.0077,
+       "label": false
+      },
+      {
+       "name": "1977",
+       "x": 0.0462,
+       "y": -0.0066,
+       "label": false
+      },
+      {
+       "name": "1978",
+       "x": 0.0554,
+       "y": -0.0099,
+       "label": false
+      },
+      {
+       "name": "1979",
+       "x": 0.0317,
+       "y": -0.0021,
+       "label": false
+      },
+      {
+       "name": "1980",
+       "x": -0.0026,
+       "y": 0.0133
+      },
+      {
+       "name": "1981",
+       "x": 0.0254,
+       "y": 0.0044,
+       "label": false
+      },
+      {
+       "name": "1982",
+       "x": -0.018,
+       "y": 0.0209
+      },
+      {
+       "name": "1983",
+       "x": 0.0458,
+       "y": -0.0011
+      }
+     ],
+     "curve": [
+      [
+       -0.018,
+       0.0174
+      ],
+      [
+       0.066,
+       -0.0078
+      ]
+     ]
+    },
+    {
+     "type": "scatter",
+     "label": "1984 to 2025",
+     "title": "Growth and the change in unemployment, 1984 to 2025",
+     "xname": "Growth of real GDP",
+     "yname": "Change in unemployment",
+     "xformat": "percent",
+     "yformat": "percent",
+     "points": [
+      {
+       "name": "1984",
+       "x": 0.0724,
+       "y": -0.0209
+      },
+      {
+       "name": "1985",
+       "x": 0.0417,
+       "y": -0.0032,
+       "label": false
+      },
+      {
+       "name": "1986",
+       "x": 0.0346,
+       "y": -0.0019,
+       "label": false
+      },
+      {
+       "name": "1987",
+       "x": 0.0345,
+       "y": -0.0083,
+       "label": false
+      },
+      {
+       "name": "1988",
+       "x": 0.0418,
+       "y": -0.0068,
+       "label": false
+      },
+      {
+       "name": "1989",
+       "x": 0.0367,
+       "y": -0.0023,
+       "label": false
+      },
+      {
+       "name": "1990",
+       "x": 0.0189,
+       "y": 0.0036,
+       "label": false
+      },
+      {
+       "name": "1991",
+       "x": -0.0011,
+       "y": 0.0123,
+       "label": false
+      },
+      {
+       "name": "1992",
+       "x": 0.0352,
+       "y": 0.0064,
+       "label": false
+      },
+      {
+       "name": "1993",
+       "x": 0.0275,
+       "y": -0.0058,
+       "label": false
+      },
+      {
+       "name": "1994",
+       "x": 0.0403,
+       "y": -0.0081,
+       "label": false
+      },
+      {
+       "name": "1995",
+       "x": 0.0268,
+       "y": -0.0051,
+       "label": false
+      },
+      {
+       "name": "1996",
+       "x": 0.0377,
+       "y": -0.0018,
+       "label": false
+      },
+      {
+       "name": "1997",
+       "x": 0.0445,
+       "y": -0.0047,
+       "label": false
+      },
+      {
+       "name": "1998",
+       "x": 0.0448,
+       "y": -0.0044,
+       "label": false
+      },
+      {
+       "name": "1999",
+       "x": 0.0479,
+       "y": -0.0028
+      },
+      {
+       "name": "2000",
+       "x": 0.0408,
+       "y": -0.0025,
+       "label": false
+      },
+      {
+       "name": "2001",
+       "x": 0.0096,
+       "y": 0.0078,
+       "label": false
+      },
+      {
+       "name": "2002",
+       "x": 0.017,
+       "y": 0.0104,
+       "label": false
+      },
+      {
+       "name": "2003",
+       "x": 0.028,
+       "y": 0.0021,
+       "label": false
+      },
+      {
+       "name": "2004",
+       "x": 0.0385,
+       "y": -0.0045,
+       "label": false
+      },
+      {
+       "name": "2005",
+       "x": 0.0348,
+       "y": -0.0046,
+       "label": false
+      },
+      {
+       "name": "2006",
+       "x": 0.0278,
+       "y": -0.0048,
+       "label": false
+      },
+      {
+       "name": "2007",
+       "x": 0.02,
+       "y": 0.0001,
+       "label": false
+      },
+      {
+       "name": "2008",
+       "x": 0.0011,
+       "y": 0.0118
+      },
+      {
+       "name": "2009",
+       "x": -0.0258,
+       "y": 0.0348
+      },
+      {
+       "name": "2010",
+       "x": 0.027,
+       "y": 0.0032,
+       "label": false
+      },
+      {
+       "name": "2011",
+       "x": 0.0156,
+       "y": -0.0067,
+       "label": false
+      },
+      {
+       "name": "2012",
+       "x": 0.0229,
+       "y": -0.0086,
+       "label": false
+      },
+      {
+       "name": "2013",
+       "x": 0.0212,
+       "y": -0.0072,
+       "label": false
+      },
+      {
+       "name": "2014",
+       "x": 0.0252,
+       "y": -0.012
+      },
+      {
+       "name": "2015",
+       "x": 0.0295,
+       "y": -0.0088,
+       "label": false
+      },
+      {
+       "name": "2016",
+       "x": 0.0182,
+       "y": -0.004,
+       "label": false
+      },
+      {
+       "name": "2017",
+       "x": 0.0246,
+       "y": -0.0052,
+       "label": false
+      },
+      {
+       "name": "2018",
+       "x": 0.0297,
+       "y": -0.0047,
+       "label": false
+      },
+      {
+       "name": "2019",
+       "x": 0.0258,
+       "y": -0.0022,
+       "label": false
+      },
+      {
+       "name": "2020",
+       "x": -0.0208,
+       "y": 0.0443
+      },
+      {
+       "name": "2021",
+       "x": 0.0615,
+       "y": -0.0275
+      },
+      {
+       "name": "2022",
+       "x": 0.0252,
+       "y": -0.017
+      },
+      {
+       "name": "2023",
+       "x": 0.0293,
+       "y": -0.0003,
+       "label": false
+      },
+      {
+       "name": "2024",
+       "x": 0.0279,
+       "y": 0.004,
+       "label": false
+      },
+      {
+       "name": "2025",
+       "x": 0.0211,
+       "y": 0.0025,
+       "pos": "top"
+      }
+     ],
+     "curve": [
+      [
+       -0.0258,
+       0.0197
+      ],
+      [
+       0.0724,
+       -0.0097
+      ]
+     ]
+    }
+   ]
+  },
+  "okl-steady": {
+   "type": "tabs",
+   "title": "Growth that keeps US unemployment unchanged",
+   "subtitle": "United States, over the twenty years up to each year",
+   "source": "Global Macro Database; Bureau of Labor Statistics via FRED for the number of jobs, data to 31 December 2025",
+   "note": [
+    "A straight line of the change in unemployment on growth is fitted to every window of twenty years. The first tab is the growth at which that line gives no change. The third tab is the slope of the line.",
+    "2020 and 2021 are in every window from 2020 and make the slope steeper. Without them the twenty years to 2025 give a growth rate of 1.8% and a slope of -0.69. The growth rate from 1961 to 1983 (4.0%) and that from 1984 to 2025 without 2020 and 2021 (2.4%) differ by more than chance: in 4,000 random redraws of the years the gap lies between 0.9 and 2.9 points in 95% of the cases. The two slopes don't differ clearly.",
+    "Output per job is the growth of GDP minus the growth of the number of jobs outside farming."
+   ],
+   "tabs": [
+    {
+     "type": "line",
+     "label": "Growth needed",
+     "title": "Growth at which unemployment stays the same",
+     "x": [
+      "1980",
+      "1981",
+      "1982",
+      "1983",
+      "1984",
+      "1985",
+      "1986",
+      "1987",
+      "1988",
+      "1989",
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Growth needed",
+       "data": [
+        0.0395,
+        0.0386,
+        0.0391,
+        0.0389,
+        0.0372,
+        0.0364,
+        0.0354,
+        0.0347,
+        0.0338,
+        0.0338,
+        0.0334,
+        0.032,
+        0.0323,
+        0.031,
+        0.0314,
+        0.0289,
+        0.0288,
+        0.0289,
+        0.0291,
+        0.0297,
+        0.0299,
+        0.0295,
+        0.0299,
+        0.0296,
+        0.0296,
+        0.0291,
+        0.0284,
+        0.0287,
+        0.0293,
+        0.0299,
+        0.0303,
+        0.0292,
+        0.027,
+        0.0265,
+        0.0253,
+        0.0251,
+        0.0239,
+        0.0228,
+        0.0221,
+        0.0211,
+        0.0212,
+        0.0215,
+        0.0201,
+        0.02,
+        0.0201,
+        0.0198
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "label": "Jobs and output per job",
+     "title": "Average yearly growth of jobs and of output per job",
+     "x": [
+      "1980",
+      "1981",
+      "1982",
+      "1983",
+      "1984",
+      "1985",
+      "1986",
+      "1987",
+      "1988",
+      "1989",
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "percent",
+     "series": [
+      {
+       "name": "Jobs",
+       "data": [
+        0.026,
+        0.0266,
+        0.0243,
+        0.0237,
+        0.0246,
+        0.024,
+        0.0225,
+        0.0223,
+        0.0223,
+        0.0217,
+        0.0221,
+        0.0214,
+        0.0198,
+        0.0187,
+        0.0193,
+        0.0214,
+        0.0209,
+        0.0202,
+        0.019,
+        0.0184,
+        0.0191,
+        0.0187,
+        0.0191,
+        0.0186,
+        0.0168,
+        0.0161,
+        0.016,
+        0.0152,
+        0.0134,
+        0.0099,
+        0.0089,
+        0.01,
+        0.0107,
+        0.0105,
+        0.0099,
+        0.0096,
+        0.0095,
+        0.009,
+        0.0085,
+        0.0079,
+        0.0039,
+        0.0054,
+        0.008,
+        0.0093,
+        0.0093,
+        0.0087
+       ]
+      },
+      {
+       "name": "Output per job",
+       "data": [
+        0.0113,
+        0.0107,
+        0.0091,
+        0.0099,
+        0.0097,
+        0.0091,
+        0.0091,
+        0.0096,
+        0.0092,
+        0.01,
+        0.0106,
+        0.0096,
+        0.0103,
+        0.01,
+        0.0117,
+        0.0109,
+        0.0107,
+        0.0112,
+        0.012,
+        0.0133,
+        0.0148,
+        0.0144,
+        0.0158,
+        0.0154,
+        0.0155,
+        0.0158,
+        0.0156,
+        0.0156,
+        0.0155,
+        0.0158,
+        0.0172,
+        0.017,
+        0.0157,
+        0.0155,
+        0.0154,
+        0.0158,
+        0.0149,
+        0.0145,
+        0.0142,
+        0.0137,
+        0.0146,
+        0.0157,
+        0.0135,
+        0.0123,
+        0.0118,
+        0.0117
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "label": "Slope",
+     "title": "Points of unemployment per point of growth",
+     "x": [
+      "1980",
+      "1981",
+      "1982",
+      "1983",
+      "1984",
+      "1985",
+      "1986",
+      "1987",
+      "1988",
+      "1989",
+      "1990",
+      "1991",
+      "1992",
+      "1993",
+      "1994",
+      "1995",
+      "1996",
+      "1997",
+      "1998",
+      "1999",
+      "2000",
+      "2001",
+      "2002",
+      "2003",
+      "2004",
+      "2005",
+      "2006",
+      "2007",
+      "2008",
+      "2009",
+      "2010",
+      "2011",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+     ],
+     "format": "ratio",
+     "series": [
+      {
+       "name": "Slope",
+       "data": [
+        -0.378,
+        -0.371,
+        -0.364,
+        -0.365,
+        -0.392,
+        -0.404,
+        -0.419,
+        -0.422,
+        -0.43,
+        -0.43,
+        -0.424,
+        -0.419,
+        -0.426,
+        -0.433,
+        -0.469,
+        -0.412,
+        -0.417,
+        -0.416,
+        -0.415,
+        -0.405,
+        -0.402,
+        -0.397,
+        -0.395,
+        -0.411,
+        -0.369,
+        -0.376,
+        -0.369,
+        -0.352,
+        -0.36,
+        -0.479,
+        -0.481,
+        -0.467,
+        -0.474,
+        -0.465,
+        -0.46,
+        -0.464,
+        -0.466,
+        -0.487,
+        -0.519,
+        -0.589,
+        -0.775,
+        -0.755,
+        -0.758,
+        -0.758,
+        -0.772,
+        -0.787
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "okl-forecast": {
+   "type": "line",
+   "title": "Change in US unemployment and two versions of the rule",
+   "subtitle": "United States, per year, percentage points, 1981 to 2025",
+   "source": "Global Macro Database; Okun (1962), data to 31 December 2025",
+   "note": [
+    "Both versions are given the growth that actually happened, so this tests the rule and not a growth forecast. The updated version is refitted every year on the twenty years before it.",
+    "The average miss from 1981 to 2025 is 0.70 points for Okun's equation and 0.53 for the updated one. Assuming no change at all misses by 0.81."
+   ],
+   "x": [
+    "1981",
+    "1982",
+    "1983",
+    "1984",
+    "1985",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1991",
+    "1992",
+    "1993",
+    "1994",
+    "1995",
+    "1996",
+    "1997",
+    "1998",
+    "1999",
+    "2000",
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Actual",
+     "data": [
+      0.0044,
+      0.0209,
+      -0.0011,
+      -0.0209,
+      -0.0032,
+      -0.0019,
+      -0.0083,
+      -0.0068,
+      -0.0023,
+      0.0036,
+      0.0123,
+      0.0064,
+      -0.0058,
+      -0.0081,
+      -0.0051,
+      -0.0018,
+      -0.0047,
+      -0.0044,
+      -0.0028,
+      -0.0025,
+      0.0077,
+      0.0104,
+      0.0021,
+      -0.0045,
+      -0.0046,
+      -0.0048,
+      0.0001,
+      0.0118,
+      0.0348,
+      0.0032,
+      -0.0067,
+      -0.0086,
+      -0.0072,
+      -0.012,
+      -0.0088,
+      -0.004,
+      -0.0052,
+      -0.0047,
+      -0.0022,
+      0.0443,
+      -0.0275,
+      -0.017,
+      -0.0003,
+      0.004,
+      0.0025
+     ]
+    },
+    {
+     "name": "Okun in 1962",
+     "data": [
+      0.0044,
+      0.0174,
+      -0.0018,
+      -0.0097,
+      -0.0005,
+      0.0016,
+      0.0016,
+      -0.0005,
+      0.001,
+      0.0063,
+      0.0123,
+      0.0014,
+      0.0037,
+      -0.0001,
+      0.0039,
+      0.0007,
+      -0.0013,
+      -0.0014,
+      -0.0024,
+      -0.0002,
+      0.0091,
+      0.0069,
+      0.0036,
+      0.0005,
+      0.0015,
+      0.0036,
+      0.006,
+      0.0117,
+      0.0197,
+      0.0039,
+      0.0073,
+      0.0051,
+      0.0056,
+      0.0044,
+      0.0032,
+      0.0065,
+      0.0046,
+      0.0031,
+      0.0042,
+      0.0182,
+      -0.0065,
+      0.0044,
+      0.0032,
+      0.0036,
+      0.0057
+     ]
+    },
+    {
+     "name": "Updated",
+     "data": [
+      0.0054,
+      0.021,
+      -0.0024,
+      -0.0122,
+      -0.0017,
+      0.0007,
+      0.0003,
+      -0.003,
+      -0.0013,
+      0.0064,
+      0.0146,
+      -0.0013,
+      0.002,
+      -0.004,
+      0.0021,
+      -0.0036,
+      -0.0065,
+      -0.0066,
+      -0.0078,
+      -0.0045,
+      0.0082,
+      0.005,
+      0.0008,
+      -0.0037,
+      -0.0019,
+      0.0005,
+      0.0031,
+      0.0097,
+      0.0198,
+      0.0014,
+      0.007,
+      0.0029,
+      0.0027,
+      0.0006,
+      -0.0019,
+      0.0032,
+      -0.0003,
+      -0.0033,
+      -0.0019,
+      0.0247,
+      -0.0313,
+      -0.0028,
+      -0.007,
+      -0.006,
+      -0.0008
+     ]
+    }
+   ]
+  },
+  "okl-countries": {
+   "type": "tabs",
+   "title": "Fall in unemployment for a point of extra growth",
+   "subtitle": "Twenty countries, percentage points of unemployment, yearly data from 1980",
+   "source": "Global Macro Database, data to 31 December 2025",
+   "note": [
+    "The slope of the change in unemployment on growth, with the sign turned around. In Italy the slope to 2019 is the least certain, 0.14 with a standard error of 0.09, which could simply be chance. The other 19 are at least twice their standard error (Newey-West, two lags).",
+    "Ball, Leigh and Loungani compare the two in levels, unemployment and output against their trends, which gives 0.85 for Spain, 0.15 for Japan and 0.14 for Austria from 1980 to 2011."
+   ],
+   "tabs": [
+    {
+     "type": "hbar",
+     "label": "1980 to 2019",
+     "title": "Fall in unemployment per point of growth, 1980 to 2019",
+     "x": [
+      "Spain",
+      "Australia",
+      "United States",
+      "Sweden",
+      "Canada",
+      "United Kingdom",
+      "Finland",
+      "Portugal",
+      "Netherlands",
+      "Denmark",
+      "Belgium",
+      "Switzerland",
+      "New Zealand",
+      "France",
+      "Ireland",
+      "Germany",
+      "Norway",
+      "Austria",
+      "Italy",
+      "Japan"
+     ],
+     "format": "ratio",
+     "series": [
+      {
+       "name": "Points of unemployment",
+       "data": [
+        0.8645,
+        0.4482,
+        0.4339,
+        0.4083,
+        0.4062,
+        0.3585,
+        0.3471,
+        0.3408,
+        0.3309,
+        0.3207,
+        0.2423,
+        0.242,
+        0.2402,
+        0.2391,
+        0.2195,
+        0.2054,
+        0.1862,
+        0.1755,
+        0.1419,
+        0.0653
+       ]
+      }
+     ]
+    },
+    {
+     "type": "hbar",
+     "label": "1980 to 2025",
+     "title": "Fall in unemployment per point of growth, 1980 to 2025",
+     "x": [
+      "United States",
+      "Spain",
+      "Canada",
+      "Australia",
+      "Sweden",
+      "Finland",
+      "Denmark",
+      "Netherlands",
+      "Portugal",
+      "New Zealand",
+      "Switzerland",
+      "Norway",
+      "United Kingdom",
+      "Germany",
+      "Ireland",
+      "Belgium",
+      "Austria",
+      "France",
+      "Japan",
+      "Italy"
+     ],
+     "format": "ratio",
+     "series": [
+      {
+       "name": "Points of unemployment",
+       "data": [
+        0.5277,
+        0.4712,
+        0.4695,
+        0.4088,
+        0.3658,
+        0.335,
+        0.285,
+        0.2501,
+        0.2408,
+        0.2387,
+        0.2148,
+        0.2,
+        0.1908,
+        0.1752,
+        0.1689,
+        0.1309,
+        0.1282,
+        0.0762,
+        0.0629,
+        0.0517
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "okl-2020": {
+   "type": "bar",
+   "title": "Change in unemployment in 2020 and what the rule gives",
+   "subtitle": "Percentage points against 2019, rule fitted per country to 1980 to 2019",
+   "source": "Global Macro Database, data to 31 December 2020",
+   "note": [
+    "The rule is each country's own line from 1980 to 2019, given the growth of 2020. Real GDP changed by -2.1% in the United States, -5.0% in Canada, -10.9% in Spain, -10.0% in the United Kingdom, -8.2% in Portugal, -7.6% in France, -8.9% in Italy, -4.5% in Germany."
+   ],
+   "x": [
+    "United States",
+    "Canada",
+    "Spain",
+    "United Kingdom",
+    "Portugal",
+    "France",
+    "Italy",
+    "Germany"
+   ],
+   "format": "percent",
+   "series": [
+    {
+     "name": "Rule",
+     "data": [
+      0.0201,
+      0.0297,
+      0.1158,
+      0.0432,
+      0.0341,
+      0.0234,
+      0.0154,
+      0.0127
+     ]
+    },
+    {
+     "name": "Actual",
+     "data": [
+      0.0443,
+      0.0406,
+      0.0143,
+      0.008,
+      0.0046,
+      -0.0041,
+      -0.0056,
+      0.0067
+     ]
+    }
+   ]
+  }
+ }
+}
