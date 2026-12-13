@@ -22,12 +22,12 @@ logging.disable(logging.CRITICAL)
 SLUG = "capm-beta-test"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Kenneth French Data Library, 49 industry portfolios and Fama/French factors (daily), data to 31 December 2024"
-BOTH_SOURCES = "Kenneth French Data Library, 49 industry portfolios, Fama/French factors and five factors (daily), data to 31 December 2024"
+SOURCE = "Kenneth French Data Library, 49 industry portfolios and Fama/French factors (daily), data to 31 December 2025"
+BOTH_SOURCES = "Kenneth French Data Library, 49 industry portfolios, Fama/French factors and five factors (daily), data to 31 December 2025"
 GROUPS = ["Lowest beta", "Second", "Middle", "Fourth", "Highest beta"]
-PERIODS = [("1932", "1964"), ("1965", "1992"), ("1993", "2024")]
+PERIODS = [("1932", "1964"), ("1965", "1992"), ("1993", "2025")]
 SORTING = (
-    "At the end of every year from 1931 to 2023 the industries are sorted on their beta against the market over the "
+    "At the end of every year from 1931 to 2024 the industries are sorted on their beta against the market over the "
     "60 months before, and put into five groups of equal size. Each group holds its industries in equal parts through "
     "the next calendar year."
 )
@@ -61,18 +61,23 @@ def monthly(daily: pd.DataFrame | pd.Series):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
+def t_value(returns: pd.Series) -> float:
+    """The t-value of an average monthly return against zero."""
+    return returns.mean() / (returns.std() / np.sqrt(len(returns)))
+
+
 def capm(returns: pd.Series, market: pd.Series) -> dict:
     """The regression of a monthly excess return on the market's: beta, and alpha per year with its interval."""
     fit = stats.linregress(market.to_numpy(), returns.to_numpy())
     width = stats.t.ppf(0.975, len(returns) - 2) * fit.intercept_stderr
-    t_value = fit.intercept / fit.intercept_stderr
+    t = fit.intercept / fit.intercept_stderr
     return {
         "beta": fit.slope,
         "alpha": fit.intercept * 12,
         "low": (fit.intercept - width) * 12,
         "high": (fit.intercept + width) * 12,
-        "t": t_value,
-        "p": 2 * stats.t.sf(abs(t_value), len(returns) - 2),
+        "t": t,
+        "p": 2 * stats.t.sf(abs(t), len(returns) - 2),
     }
 
 
@@ -94,20 +99,20 @@ def coefficients(title, table, **extra) -> dict:
 def charts() -> dict:
     out = {}
 
-    # --- the data: daily returns to 31 December 2024, compounded into months ---
+    # --- the data: daily returns to 31 December 2025, compounded into months ---
     industries = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "49_Industry_Portfolios_daily_CSV.zip")
     # the file holds the value-weighted returns first and the equal-weighted ones after them
-    industries = industries[~industries.index.duplicated(keep="first")].loc[:"2024-12-31"]
-    factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2024-12-31"]
+    industries = industries[~industries.index.duplicated(keep="first")].loc[:"2025-12-31"]
+    factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2025-12-31"]
 
     bills = monthly(factors["RF"])
     market = monthly(factors["Mkt-RF"] + factors["RF"]) - bills
     excess = monthly(industries).sub(bills, axis=0)
 
     # --- five groups of industries by their beta over the 60 months before ---
-    groups = pd.DataFrame(index=excess.loc["1932":"2024"].index, columns=GROUPS, dtype=float)
+    groups = pd.DataFrame(index=excess.loc["1932":"2025"].index, columns=GROUPS, dtype=float)
     beta_before, counts = {}, {}
-    for year in range(1932, 2025):
+    for year in range(1932, 2026):
         window = slice(f"{year - 5}-01", f"{year - 1}-12")
         past, past_market, held = excess.loc[window], market.loc[window], excess.loc[str(year)]
         betas = past.apply(lambda column: column.cov(past_market)) / past_market.var()
@@ -120,7 +125,7 @@ def charts() -> dict:
             groups.loc[str(year), name] = held[members].mean(axis=1).to_numpy()
             beta_before[(year, name)] = betas[members].mean()
     beta_before = pd.Series(beta_before).unstack()[GROUPS]
-    market_held = market.loc["1932":"2024"]
+    market_held = market.loc["1932":"2025"]
     premium = market_held.mean() * 12
 
     table = pd.DataFrame({name: capm(groups[name], market_held) for name in GROUPS}).T
@@ -130,15 +135,18 @@ def charts() -> dict:
     table["volatility"] = groups.std() * np.sqrt(12)
     table["sharpe"] = table["return"] / table["volatility"]
     line = np.polyfit(table["beta"], table["return"], 1)
+    r_squared = pd.Series({name: groups[name].corr(market_held) ** 2 for name in GROUPS})
+    low_minus_high = capm(groups["Lowest beta"] - groups["Highest beta"], market_held)
+    gap_t = t_value(groups["Highest beta"] - groups["Lowest beta"])
 
     out["cb-line"] = {
         "type": "tabs",
         "title": "Return of five groups of industries by beta",
-        "subtitle": "US industries sorted on their beta over the 60 months before, in five groups: average return per year above one-month Treasury bills next to the return the CAPM gives for the group's beta, and the beta before and after the sorting, January 1932 to December 2024",
+        "subtitle": "US industries sorted on their beta over the 60 months before, in five groups: average return per year above one-month Treasury bills next to the return the CAPM gives for the group's beta, and the beta before and after the sorting, January 1932 to December 2025",
         "note": [
             SORTING + " " + INDUSTRIES + f" Between {min(counts.values())} and {max(counts.values())} of them have the 60 months of returns in a given year.",
             f"The return is the average monthly return above Treasury bills times twelve. The CAPM return is the group's beta after the sorting times the market's return above Treasury bills, which was {premium:.1%} a year.",
-            f"A least-squares line through the five groups rises {line[0] * 100:.1f} percentage points for one unit of beta and stands at {line[1]:.1%} for a beta of zero.",
+            f"A least-squares line through the five groups rises {line[0] * 100:.1f} percentage points for one unit of beta and stands at {line[1]:.1%} for a beta of zero. The difference in average return between the highest and the lowest group has a t-value of {gap_t:.1f}.",
         ],
         "source": SOURCE,
         "tabs": [
@@ -150,10 +158,11 @@ def charts() -> dict:
     out["cb-alpha"] = coefficients(
         "CAPM alpha of five groups of industries by beta",
         table,
-        subtitle="Return per year that the CAPM does not explain, in percentage points, with its 95% interval: the intercept of a regression of each group's monthly return above Treasury bills on the market's, January 1932 to December 2024",
+        subtitle="Return per year that the CAPM does not explain, in percentage points, with its 95% interval: the intercept of a regression of each group's monthly return above Treasury bills on the market's, January 1932 to December 2025",
         note=[
-            "A coloured bar differs from zero at the 5% level. The regressions use 1,116 monthly returns and plain least-squares standard errors.",
-            f"The betas of the five groups in these regressions are {', '.join(f'{b:.2f}' for b in table['beta'][:-1])} and {table['beta'].iloc[-1]:.2f}, with an R-squared between 0.79 and 0.90.",
+            "A coloured bar differs from zero at the 5% level. The regressions use 1,128 monthly returns and plain least-squares standard errors.",
+            f"The betas of the five groups in these regressions are {', '.join(f'{b:.2f}' for b in table['beta'][:-1])} and {table['beta'].iloc[-1]:.2f}, with an R-squared between {r_squared.min():.2f} and {r_squared.max():.2f}.",
+            f"The alpha of the lowest group has a t-value of {table['t'].iloc[0]:.1f} and that of the highest {table['t'].iloc[-1]:.1f}. The lowest group minus the highest has an alpha of {low_minus_high['alpha'] * 100:.1f} points a year with a t-value of {low_minus_high['t']:.1f}.",
             SORTING,
         ],
         source=SOURCE,
@@ -167,9 +176,9 @@ def charts() -> dict:
     out["cb-months"] = {
         "type": "tabs",
         "title": "Five groups of industries by beta in falling and rising months",
-        "subtitle": "Average monthly return above Treasury bills of five groups of US industries sorted on beta and of the market, in the months in which the market fell, in the months in which it rose and in the tenth of months with its lowest return, January 1932 to December 2024",
+        "subtitle": "Average monthly return above Treasury bills of five groups of US industries sorted on beta and of the market, in the months in which the market fell, in the months in which it rose and in the tenth of months with its lowest return, January 1932 to December 2025",
         "note": [
-            f"The market had a return below that of Treasury bills in {int(fell.sum())} of the 1,116 months and above it in {int(rose.sum())}. The worst tenth holds {int(worst.sum())} months.",
+            f"The market had a return below that of Treasury bills in {int(fell.sum())} of the 1,128 months and above it in {int(rose.sum())}. The worst tenth holds {int(worst.sum())} months.",
             SORTING,
         ],
         "source": SOURCE,
@@ -180,8 +189,8 @@ def charts() -> dict:
     }
 
     # --- what the risk did to the growth of a dollar ---
-    total = groups.add(bills.loc["1932":"2024"], axis=0)
-    total["Market"] = market_held + bills.loc["1932":"2024"]
+    total = groups.add(bills.loc["1932":"2025"], axis=0)
+    total["Market"] = market_held + bills.loc["1932":"2025"]
     level = (1 + total).cumprod()
     year_end = level[level.index.month == 12]
     year_end.index = year_end.index.year.astype(str)
@@ -192,9 +201,9 @@ def charts() -> dict:
     out["cb-growth"] = {
         "type": "tabs",
         "title": "Growth and risk of the lowest and highest beta group",
-        "subtitle": "Value of one dollar put at the end of 1931 into the fifth of US industries with the lowest beta and into the fifth with the highest, with all returns reinvested (log scale, year-end values to 2024), and the volatility per year of the five groups",
+        "subtitle": "Value of one dollar put at the end of 1931 into the fifth of US industries with the lowest beta and into the fifth with the highest, with all returns reinvested (log scale, year-end values to 2025), and the volatility per year of the five groups",
         "note": [
-            f"Compounded over the 93 years the lowest group returned {growth['Lowest beta']:.1%} a year and the highest {growth['Highest beta']:.1%}, before costs and taxes. The deepest fall from an earlier month-end high was {-deepest['Lowest beta']:.1%} for the lowest group and {-deepest['Highest beta']:.1%} for the highest.",
+            f"Compounded over the 94 years the lowest group returned {growth['Lowest beta']:.1%} a year and the highest {growth['Highest beta']:.1%}, before costs and taxes. The deepest fall from an earlier month-end high was {-deepest['Lowest beta']:.1%} for the lowest group and {-deepest['Highest beta']:.1%} for the highest.",
             "Volatility is the standard deviation of the monthly returns times the square root of twelve.",
             SORTING,
         ],
@@ -211,10 +220,13 @@ def charts() -> dict:
         part, part_market = groups.loc[start:end], market_held.loc[start:end]
         part_betas = pd.Series({name: capm(part[name], part_market)["beta"] for name in GROUPS})
         slope = np.polyfit(part_betas, part.mean() * 12, 1)[0]
-        periods[f"{start} to {end}"] = {"slope": slope, "premium": part_market.mean() * 12, "low": part["Lowest beta"].mean() * 12, "high": part["Highest beta"].mean() * 12}
+        # the same slope month by month, for its t-value against zero and against the market's return
+        centred = part_betas - part_betas.mean()
+        reward = part @ (centred / (centred**2).sum())
+        periods[f"{start} to {end}"] = {"slope": slope, "premium": part_market.mean() * 12, "low": part["Lowest beta"].mean() * 12, "high": part["Highest beta"].mean() * 12, "t_zero": t_value(reward), "t_market": t_value(reward - part_market)}
     periods = pd.DataFrame(periods).T
 
-    five = obtain_fama_and_french_dataset().loc["1963-07-01":"2024-12-31"]
+    five = obtain_fama_and_french_dataset().loc["1963-07-01":"2025-12-31"]
     five = pd.DataFrame({column: monthly(five[column]) for column in five.columns})
     names = {"SMB": "Small companies", "HML": "Cheap shares", "RMW": "Profitable companies", "CMA": "Low investment"}
     factor_table = pd.DataFrame({label: capm(five[column], five["Mkt-RF"]) for column, label in names.items()}).T
@@ -223,9 +235,10 @@ def charts() -> dict:
     out["cb-periods"] = {
         "type": "tabs",
         "title": "The reward for beta per period and in four other portfolios",
-        "subtitle": "Return per year for one unit of beta across five groups of US industries sorted on beta, next to the market's return above Treasury bills, in three periods between 1932 and 2024, and the CAPM alpha in percentage points per year of four Fama/French factor portfolios, July 1963 to December 2024",
+        "subtitle": "Return per year for one unit of beta across five groups of US industries sorted on beta, next to the market's return above Treasury bills, in three periods between 1932 and 2025, and the CAPM alpha in percentage points per year of four Fama/French factor portfolios, July 1963 to December 2025",
         "note": [
-            "The return for one unit of beta is the slope of a least-squares line through the average return and the beta of the five groups in that period. In the CAPM it equals the market's return above Treasury bills.",
+            "The return for one unit of beta is the slope of a least-squares line through the average return and the beta of the five groups in that period. In the CAPM it equals the market's return above Treasury bills. "
+            f"In the three periods its t-value is {', '.join(f'{t:.1f}' for t in periods['t_zero'][:-1])} and {periods['t_zero'].iloc[-1]:.1f} against zero, and {', '.join(f'{t:.1f}' for t in periods['t_market'][:-1])} and {periods['t_market'].iloc[-1]:.1f} against the market's return.",
             "The four portfolios buy one kind of share and sell the opposite kind: small companies against large ones, a high book value for the price against a low one, a high operating profit against a low one, and low investment against high. Their betas are "
             + ", ".join(f"{b:.2f}" for b in factor_table["beta"][:-1])
             + f" and {factor_table['beta'].iloc[-1]:.2f}. A coloured bar differs from zero at the 5% level.",
@@ -239,7 +252,6 @@ def charts() -> dict:
 
     # the numbers the text uses
     since_1963 = groups.loc["1963-07":]
-    low_minus_high = capm(groups["Lowest beta"] - groups["Highest beta"], market_held)
     print("industries per year:", min(counts.values()), max(counts.values()), "months:", len(groups))
     print("market premium:", round(premium, 4), "volatility:", round(market_held.std() * np.sqrt(12), 4))
     print(table.astype(float).round(4).T.to_string())
