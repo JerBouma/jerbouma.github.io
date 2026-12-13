@@ -13,7 +13,7 @@ collection: article
 tags: [MCP Server]
 share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
-standfirst: "Gemini knows the famous names in a sector, but not every listing, identifier or index variant that trades today. Six questions show what comes back when it searches a database of 300,000+ instruments first and calculates on the result second."
+standfirst: "Six questions in which Gemini first searches a database of 300,000+ instruments and then calculates on what it finds, from Japan's trading houses to the company behind a CUSIP on a broker statement."
 key_points:
   - "The Finance Database MCP server searches 300,000+ stocks, ETFs and indices by name, ISIN, CUSIP or FIGI, with every company in one of 11 sectors, 25 industry groups and 75 industries. It needs no key and no sign-in."
   - "With the Finance Toolkit server next to it, one question found Japan's six large trading houses and showed that five of them traded below their book value in 2019 and all six at 1.5 to 2.15 times it in 2025."
@@ -26,11 +26,11 @@ cover:
   creator: "Jan Gossaert"
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
-Between 2022 and 2025, Novo Nordisk's revenue grew 87%, and from the end of 2022 to December 2026 its shares lost a third of their value. Stories like that change faster than a language model is retrained. From memory, an assistant knows the famous names in a sector and roughly what they were worth when it was trained. It doesn't know which listings still trade, which identifier belongs to which share or how a price to earnings ratio of 39 became 15.
+Between 2022 and 2025, Novo Nordisk's revenue grew 87% while its price to earnings ratio fell from 39 to 15, and from the end of 2022 to December 2026 its shares lost a third of their value. An assistant that answers from memory knows the famous names in a sector and roughly what they were worth when it was trained. However, it doesn't know what happened since, which listings still trade or which identifier belongs to which share.
 
-The [Finance Database MCP server](/projects/financedatabase/mcp) gives Gemini that knowledge from a database instead. It searches the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN, CUSIP or FIGI. It is free and hosted, and it needs no API key and no sign-in. Every company sits in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, so 'Japan's large trading houses' becomes one filter.
+The [Finance Database MCP server](/projects/financedatabase/mcp) lets Gemini look this up in a database. It searches the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN, CUSIP or FIGI. It is free and hosted, and it needs no API key and no sign-in. Every company sits in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, which means that 'Japan's large trading houses' becomes one filter.
 
-Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The Finance Database finds the group and the Finance Toolkit calculates on it: margins, returns on equity, valuations, drawdowns and correlations. This article adds both servers to Gemini and works through six questions that use them in that order, first the search and then the analysis. It is the Gemini edition of [the Claude version of this guide](/articles/find-stocks-and-etfs-with-claude), with six new questions.
+Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit/mcp), which takes the companies or funds that come out of the search and calculates their margins, returns on equity, valuations, drawdowns and correlations. This article adds both servers to Gemini and works through six questions that use them in that order. It is the Gemini edition of [the Claude version of this guide](/articles/find-stocks-and-etfs-with-claude), with six new questions.
 
 <div class="ca-strip">
   <div><strong>2 custom apps</strong><span>one to find, one to analyze, in the same chat</span></div>
@@ -50,12 +50,12 @@ Next to that, there is the [Finance Toolkit MCP server](/projects/financetoolkit
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A Google account with custom apps</p><p>Custom apps are added on gemini.google.com, under <strong>Settings &gt; Connected Apps</strong>, with <strong>History</strong> turned on. Once connected, the app is in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
-  <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
+  <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key, and the free plan is enough to start.</p></div>
 </div>
 
 A custom app is connected in the Gemini web app. If the **Custom apps** section is missing from your settings, for example on a work or school account, the Gemini CLI further down connects the same server.
 
-If you would rather run them yourself, both servers also install locally with one `uvx` command; see the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. The Gemini app itself only connects to servers over a public URL, so the local route is for the CLI and other clients.
+If you would rather run them yourself, both servers also install locally with one `uvx` command, which is described on the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. The Gemini app itself only connects to servers over a public URL, so the local route is for the CLI and other clients.
 
 ## Connecting Gemini
 
@@ -158,7 +158,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gemfd-income-split" src="/assets/data/article-charts.json" label="Price return and total return of six income ETFs and SPY" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gemfd-income-years" src="/assets/data/article-charts.json" label="Calendar-year returns of four income ETFs and SPY" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The covered call funds paid out a large part of their own price. Since the end of 2021 the price of QYLD fell 25.6%, XYLD 23.6% and JEPI 12.8%, and with every payout reinvested they still ended 32% to 35% higher. That is less than the S&amp;P 500 earned on its price alone, 48.1%, and well short of the 57.8% of SPY with dividends. Selling options didn't protect them much in the bad year either: in 2022 QYLD lost 19.1% when SPY lost 18.2%. The dividend funds kept their price and did better than the covered call funds. HDV gained 49.0% on its price and 76.8% in total, the best of the seven, and VYM returned 60.0% and SCHD 52.4%. So a high payout tells you how much of the return arrives in cash, which says little about how large the return is.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The covered call funds paid out a large part of their own price. Since the end of 2021 the price of QYLD fell 25.6%, XYLD 23.6% and JEPI 12.8%, and with every payout reinvested they still ended 32% to 35% higher. That is less than the S&amp;P 500 earned on its price alone, 48.1%, and well short of the 57.8% of SPY with dividends. Selling options didn't protect them much in 2022 either, when QYLD lost 19.1% and SPY 18.2%. The dividend funds kept their price and did better than the covered call funds. HDV gained 49.0% on its price and 76.8% in total, the best of the seven, and VYM returned 60.0% and SCHD 52.4%. A high payout says how much of the return arrives in cash and very little about how large that return is.</p></div>
 <div class="ca-nums"><span><b>−25.6%</b>QYLD price since the end of 2021</span><span><b>+35.2% vs +57.8%</b>QYLD vs SPY with payouts</span><span><b>+76.8%</b>HDV, the best of the seven</span></div>
 </div>
 
@@ -174,7 +174,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gemfd-novo-business" src="/assets/data/article-charts.json" label="Revenue and operating margin of Novo Nordisk and Eli Lilly" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gemfd-novo-pe" src="/assets/data/article-charts.json" label="Price to earnings of Novo Nordisk and Eli Lilly" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The CUSIP belongs to Novo Nordisk's American depositary receipt, NVO in New York, which also trades in Frankfurt, Berlin, Düsseldorf, Munich, Stuttgart and Mexico City. The B share in Copenhagen has its own identifiers, so it takes a second search by name. Since the end of 2022, NVO lost 33.8% in dollars and the Copenhagen share 32.7% in kroner, while Eli Lilly returned 286%. At their worst both Novo lines were about three quarters below their peak of mid-2024. The business did not shrink. Novo's revenue grew from $25.0 billion in 2022 to $46.7 billion in 2025, and its operating margin stayed between 41% and 44%. What fell was the price per unit of earnings, from 39.2 times in 2022 to 14.6 times in 2025. Lilly grew faster, from $28.5 billion to $65.2 billion, and its margin rose from 25.0% to 45.6%, past Novo's.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The CUSIP belongs to Novo Nordisk's American depositary receipt, NVO in New York, which also trades in Frankfurt, Berlin, Düsseldorf, Munich, Stuttgart and Mexico City. The B share in Copenhagen has its own identifiers, so it takes a second search by name. Since the end of 2022, NVO lost 33.8% in dollars and the Copenhagen share 32.7% in kroner, while Eli Lilly returned 286%. At their worst both Novo lines were about three quarters below their peak of mid-2024. In the meantime Novo's revenue grew from $25.0 billion in 2022 to $46.7 billion in 2025, with an operating margin that stayed between 41% and 44%. Investors pay far less for those earnings though, 14.6 times in 2025 against 39.2 times in 2022. Lilly grew faster, from $28.5 billion to $65.2 billion, and its margin rose from 25.0% to 45.6%, past Novo's.</p></div>
 <div class="ca-nums"><span><b>+87%</b>Novo Nordisk revenue, 2022 to 2025</span><span><b>39.2x → 14.6x</b>its price to earnings</span><span><b>−33.8% vs +286%</b>NVO vs Eli Lilly since 2022</span></div>
 </div>
 
@@ -205,7 +205,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gemfd-small-growth" src="/assets/data/article-charts.json" label="The Russell 2000, the S&P SmallCap 600, their funds and the S&P 500 since 2015" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gemfd-small-years" src="/assets/data/article-charts.json" label="Calendar-year returns of the two small-cap indices and the S&P 500" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>Over eleven years the two small-cap indices ended almost level: 100 at the end of 2015 became 240 in the S&amp;P SmallCap 600 and 234 in the Russell 2000, without dividends. With dividends, IJR reached 283 and IWM 269. Year by year the gap was far larger. In 2021 the S&amp;P 600 returned 25.3% and the Russell 2000 13.7%, in 2020 it was 9.6% against 18.4%, and in 2025 4.2% against 11.3%. The S&amp;P 600 only admits companies with positive earnings, which the Russell 2000 doesn't ask for, and that is one reason the two can split this far in a single year. Both are far behind the S&amp;P 500, which reached 345 on its price alone.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>Over eleven years the two small-cap indices ended almost level, with 100 at the end of 2015 growing to 240 in the S&amp;P SmallCap 600 and 234 in the Russell 2000, without dividends. With dividends, IJR reached 283 and IWM 269. Year by year the gap was far larger. In 2021 the S&amp;P 600 returned 25.3% and the Russell 2000 13.7%, in 2020 it was 9.6% against 18.4%, and in 2025 4.2% against 11.3%. The S&amp;P 600 only admits companies with positive earnings, which the Russell 2000 doesn't ask for, and that is one reason the two can split this far in a single year. Both are far behind the S&amp;P 500, which reached 345 on its price alone.</p></div>
 <div class="ca-nums"><span><b>240 vs 234</b>S&amp;P 600 vs Russell 2000 since 2015</span><span><b>11.6 points</b>the gap in 2021</span><span><b>345</b>the S&amp;P 500</span></div>
 </div>
 
@@ -230,7 +230,7 @@ Every list comes from the open [Finance Database](/projects/financedatabase) and
 
 ## Not a Gemini User?
 
-Both servers work with any MCP-compatible client. The links below go to the steps for the Finance Database; the [Finance Toolkit MCP server](/projects/financetoolkit/mcp#installation) page has the same steps for the Finance Toolkit, including where to enter your FMP key:
+Both servers work with any MCP-compatible client. The links below go to the steps for the Finance Database, and the [Finance Toolkit MCP server](/projects/financetoolkit/mcp#installation) page has the same steps for the Finance Toolkit, including where to enter your FMP key:
 
 <div class="ca-clients">
   <a href="/articles/find-stocks-and-etfs-with-claude"><i class="fas fa-comments" aria-hidden="true"></i>Claude<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
