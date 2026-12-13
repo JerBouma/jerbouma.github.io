@@ -66,7 +66,7 @@ def charts() -> dict:
     key = os.environ["FINANCIAL_MODELING_PREP_KEY"]
 
     # BP in London against the FTSE 100, in pence and index points
-    london = Toolkit(["BP.L"], api_key=key, start_date="2008-01-01", end_date="2015-12-31", benchmark_ticker="^FTSE", convert_currency=False, enforce_source="FinancialModelingPrep")
+    london = Toolkit(["BP.L"], api_key=key, start_date="2008-01-01", end_date="2025-12-31", benchmark_ticker="^FTSE", convert_currency=False, enforce_source="FinancialModelingPrep")
     history = london.get_historical_data()
     prices = history["Close"].astype(float)
     prices.index = prices.index.astype(str)
@@ -76,6 +76,15 @@ def charts() -> dict:
     base = "2010-04-20"
     rebased = prices / prices.loc[base] * 100
     rebased["relative"] = rebased["bp"] / rebased["index"] * 100
+
+    # the third tab of the long chart runs to December 2025, the rest of the article stops at 2015
+    to_2025 = rebased.loc["2010-01-04":"2025-12-31"]
+    to_2025 = to_2025.groupby(pd.to_datetime(to_2025.index).to_period("W-FRI")).tail(1)
+    end_of_2025 = (prices.loc["2025-12-31", "bp"], rebased.loc["2025-12-31"].round(1).to_dict())
+    after_2015 = rebased["bp"].loc["2016-01-01":"2025-12-31"]
+    after_2015 = (round(after_2015.max(), 1), after_2015.idxmax(), round(after_2015.min(), 1), after_2015.idxmin())
+    prices = prices.loc[:"2015-12-31"]
+    rebased = rebased.loc[:"2015-12-31"]
 
     # 1. the share price in 2010, and 2. in the five years after
     year = rebased.loc["2010-04-01":"2010-12-31"]
@@ -101,7 +110,7 @@ def charts() -> dict:
     out["bp-years"] = {
         "type": "tabs",
         "title": "Share price of BP and the FTSE 100 in the years after the blowout",
-        "subtitle": "Weekly closing prices in London without dividends, 20 April 2010 = 100, January 2010 to 31 December 2015, and the share price of BP divided by the index",
+        "subtitle": "Weekly closing prices in London without dividends, 20 April 2010 = 100, January 2010 to 31 December 2015 and, in the third tab, to 31 December 2025, and the share price of BP divided by the index",
         "note": [
             "Each point is the last close of a week. Both lines are set to 100 on 20 April 2010, the last close before the blowout.",
             "Neither line includes dividends. BP paid none between the ex-dividend dates of 17 February 2010 and 9 February 2011, and a lower dividend than before the spill in every quarter after that.",
@@ -109,8 +118,9 @@ def charts() -> dict:
         ],
         "source": PRICES,
         "tabs": [
-            tab("Share price", chart("line", "BP and the FTSE 100", later, {"bp": "BP", "index": "FTSE 100"}, "number", 1)),
+            tab("2010 to 2015", chart("line", "BP and the FTSE 100", later, {"bp": "BP", "index": "FTSE 100"}, "number", 1)),
             tab("Against the index", chart("line", "BP divided by the FTSE 100", later, {"relative": "BP relative to the FTSE 100"}, "number", 1)),
+            tab("2010 to 2025", chart("line", "BP and the FTSE 100", to_2025, {"bp": "BP", "index": "FTSE 100"}, "number", 1)),
         ],
     }
 
@@ -213,6 +223,8 @@ def charts() -> dict:
     shares = income["Weighted Average Shares"]
     p_close = p_prices["pcg"]
     summary = {
+        "end of 2025": end_of_2025,
+        "2016-2025 high, low": after_2015,
         "sizes": {name: len(json.dumps(spec)) for name, spec in out.items()},
         "closes 19-23 Apr": close.loc["2010-04-19":"2010-04-23"].to_dict(),
         "21 Apr: bp, index": (move(close, base, "2010-04-21"), move(index, base, "2010-04-21")),
