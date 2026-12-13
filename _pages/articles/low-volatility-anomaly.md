@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Shares have paid far more than Treasury bills for their risk. Between shares it worked differently: over 62 years the calmest ones kept up with the US market and the wildest fell far behind. I tested where that gap comes from."
+standfirst: "US shares earned far more than Treasury bills over 62 years, but the calmest ones kept up with the market and the wildest fell far behind. I tested where that gap comes from."
 key_points:
   - "From July 1963 to December 2025 the fifth of US shares with the lowest volatility returned 11.2% a year with a volatility of 12.1%. The market returned 10.8% with 15.3%, and the most volatile fifth 5.6% with 28.0%."
   - "Against the CAPM the calmest fifth minus the most volatile one earned 8.3 percentage points a year. With Fama and French's profitability and investment factors added that falls to 1.0 point, which could simply be chance."
@@ -79,6 +79,7 @@ alpha = pd.Series({name: fit["const"] * 12 for name, fit in capm.items()})
 
 # the same groups with equal weights
 equal = toolkit.performance.get_fama_and_french_portfolios("variance_5", period="monthly", weighting="equal").loc["1963-07":"2025-12"]
+equal.columns = names
 equal_return_per_year = (1 + equal).prod() ** (12 / len(equal)) - 1
 ```
 {% endcapture %}
@@ -312,7 +313,7 @@ The third trap is the weighting. French's groups use breakpoints from NYSE share
 
 ## What This Means for a Low-Volatility Mandate
 
-Over 62 years of US shares, the calmest fifth matched the market with about four-fifths of its volatility, and the most volatile fifth trailed the calmest by 5.6 percentage points a year. This doesn't mean that risk goes unpaid, because shares as a whole earned far more than Treasury bills. It means that picking the wildest shares was a poor way to earn more. The five-factor model leaves 1.0 point of alpha, so most of the pattern is a tilt towards profitable companies that invest with caution, and the US funds that package it returned 3.4 and 4.9 points a year less than SPY from 2012 to 2025.
+Over 62 years of US shares, the calmest fifth matched the market with about four-fifths of its volatility, and the most volatile fifth trailed the calmest by 5.6 percentage points a year. Shares as a whole still earned far more than Treasury bills, so risk was paid, but picking the wildest shares was a poor way to collect it. The five-factor model leaves 1.0 point of alpha, so most of the pattern is a tilt towards profitable companies that invest with caution, and the US funds that package it returned 3.4 and 4.9 points a year less than SPY from 2012 to 2025.
 
 As a risk tool, low volatility worked: it lost less in each of the six large falls since 1963. Next to that, a lower volatility at the same long-run return lets a fund hold more equities for the same risk budget. As a source of alpha it is weaker than a CAPM regression says. A low-volatility mandate should be measured against a benchmark with the same beta and the same exposure to profitability and investment, and a portfolio that already holds a quality tilt partly holds this one twice. Malcolm Baker, Brendan Bradley and Jeffrey Wurgler argue that benchmarked managers have little reason to buy calm shares, which is one reason the gap could last.
 
