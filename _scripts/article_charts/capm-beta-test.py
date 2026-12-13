@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from financetoolkit import Toolkit
 from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
 from scipy import stats
 
@@ -23,7 +24,7 @@ SLUG = "capm-beta-test"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 SOURCE = "Kenneth French Data Library, 49 industry portfolios and Fama/French factors (daily), data to 31 December 2025"
-BOTH_SOURCES = "Kenneth French Data Library, 49 industry portfolios, Fama/French factors and five factors (daily), data to 31 December 2025"
+BOTH_SOURCES = "Kenneth French Data Library, 49 industry portfolios, Fama/French factors (daily) and five factors (monthly), data to 31 December 2025"
 GROUPS = ["Lowest beta", "Second", "Middle", "Fourth", "Highest beta"]
 PERIODS = [("1932", "1964"), ("1965", "1992"), ("1993", "2025")]
 SORTING = (
@@ -226,8 +227,8 @@ def charts() -> dict:
         periods[f"{start} to {end}"] = {"slope": slope, "premium": part_market.mean() * 12, "low": part["Lowest beta"].mean() * 12, "high": part["Highest beta"].mean() * 12, "t_zero": t_value(reward), "t_market": t_value(reward - part_market)}
     periods = pd.DataFrame(periods).T
 
-    five = obtain_fama_and_french_dataset().loc["1963-07-01":"2025-12-31"]
-    five = pd.DataFrame({column: monthly(five[column]) for column in five.columns})
+    toolkit = Toolkit(["SPY"], benchmark_ticker=None)
+    five = toolkit.performance.get_factor_returns(period="monthly").loc["1963-07":"2025-12"]
     names = {"SMB": "Small companies", "HML": "Cheap shares", "RMW": "Profitable companies", "CMA": "Low investment"}
     factor_table = pd.DataFrame({label: capm(five[column], five["Mkt-RF"]) for column, label in names.items()}).T
     factor_table["return"] = [five[column].mean() * 12 for column in names]

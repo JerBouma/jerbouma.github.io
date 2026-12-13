@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from financetoolkit import Toolkit
 from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
 
 warnings.filterwarnings("ignore")
@@ -23,7 +24,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 
 SOURCE = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return (daily), data to 31 December 2025"
 SOURCE_MARKET = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return and Fama/French factors (daily), data to 31 December 2025"
-SOURCE_REGIONS = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return and momentum factors of Developed ex US, Europe and Japan (daily), data to 31 December 2025"
+SOURCE_REGIONS = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return and momentum factors of Developed ex US, Europe and Japan (regions: monthly files), data to 31 December 2025"
 PERIODS = [("1927-01", "1964-12"), ("1965-01", "1989-12"), ("1990-01", "2008-12"), ("2009-01", "2025-12")]
 PERIOD_LABELS = ["Jan 1927 to Dec 1964", "Jan 1965 to Dec 1989", "Jan 1990 to Dec 2008", "Jan 2009 to Dec 2025"]
 BUILD = (
@@ -280,10 +281,11 @@ def charts() -> dict:
     )
 
     # --- the sensitivity check: the same portfolio outside the United States ---
-    files = {"Developed ex US": "Developed_ex_US_Mom_Factor_Daily_CSV.zip", "Europe": "Europe_Mom_Factor_Daily_CSV.zip", "Japan": "Japan_Mom_Factor_Daily_CSV.zip"}
+    toolkit = Toolkit(["SPY"], benchmark_ticker=None)
     regions = pd.DataFrame({"United States": momentum.loc["1990-11":]})
-    for name, file in files.items():
-        regions[name] = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + file).loc[:"2025-12-31"]["WML"])
+    for name in ["Developed ex US", "Europe", "Japan"]:
+        monthly_mom = toolkit.performance.get_factor_returns(factors_to_calculate="MOM", region=name, period="monthly")["MOM"]
+        regions[name] = monthly_mom.loc["1990-11":"2025-12"]
     region_level = pd.concat([pd.DataFrame(1.0, index=[regions.index[0] - 1], columns=regions.columns), (1 + regions).cumprod()])
     region_spans = {"Nov 1990 to Dec 2008": ("1990-11", "2008-12"), "Jan 2009 to Dec 2025": ("2009-01", "2025-12")}
     region_table = pd.DataFrame({label: regions.loc[start:end].mean() * 12 for label, (start, end) in region_spans.items()})
@@ -297,7 +299,7 @@ def charts() -> dict:
         "title": "Momentum in other markets",
         "subtitle": "Value of one dollar in momentum in the United States and in the developed markets outside it (log scale, month-end values, October 1990 to December 2025), and the average return per year of momentum in four markets before and after December 2008",
         "note": [
-            "Outside the United States momentum is French's WML factor of the region in US dollars, winners minus losers, compounded from daily returns into months. Europe and Japan are parts of Developed ex US.",
+            "Outside the United States momentum is French's WML factor of the region in US dollars, winners minus losers, from French's monthly files. Europe and Japan are parts of Developed ex US.",
             f"Over November 1990 to December 2025 momentum was {region_table.loc['Developed ex US', 'all']:.1%} a year in the developed markets outside the United States (t-value {region_table.loc['Developed ex US', 't']:.1f}), {region_table.loc['Europe', 'all']:.1%} in Europe (t-value {region_table.loc['Europe', 't']:.1f}), {region_table.loc['Japan', 'all']:.1%} in Japan (t-value {region_table.loc['Japan', 't']:.1f}) and {region_table.loc['United States', 'all']:.1%} in the United States (t-value {region_table.loc['United States', 't']:.1f}).",
             f"Between March and May 2009 momentum lost {-region_table.loc['Developed ex US', 'Mar to May 2009']:.1%} outside the United States, {-region_table.loc['Europe', 'Mar to May 2009']:.1%} in Europe and {-region_table.loc['Japan', 'Mar to May 2009']:.1%} in Japan.",
             f"Without July and August 1932 and March to May 2009 US momentum compounds at {compound(momentum.drop(five)):.1%} a year from January 1927 to December 2025, against {compound(momentum):.1%} with them. Stopped at the high of February 2009 the average is {per_year(momentum.loc[:'2009-02']):.1%} a year (t-value {t_value(momentum.loc[:'2009-02']):.1f}).",

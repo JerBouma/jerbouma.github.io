@@ -349,8 +349,7 @@ periods = pd.DataFrame(periods).T
 since_july_1963 = groups.loc["1963-07":].mean() * 12
 
 # four other portfolios: the Fama/French factors next to the market, July 1963 to December 2025
-five_factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RMW", "CMA"]).loc["1963-07-01":"2025-12-31"]
-five_factors = pd.DataFrame({column: monthly(five_factors[column]) for column in five_factors.columns})
+five_factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RMW", "CMA"], period="monthly").loc["1963-07":"2025-12"]
 
 other_portfolios = {}
 for column in ["SMB", "HML", "RMW", "CMA"]:
@@ -374,7 +373,7 @@ The full-period difference of 1.0 point therefore leans on the years before 1965
 
 Next to that, I use industries instead of single shares. An industry is already a diversified portfolio, so the betas run from 0.77 to 1.36, which is a narrower range than single shares would give. Fama and French showed in [Industry Costs of Equity](https://doi.org/10.1016/S0304-405X(96)00896-3){:target="_blank"} (1997) that industry betas are estimated with a wide margin and move over time. A wider range of betas would test the model harder, and for that the returns of every listed and delisted share are needed.
 
-Beta is also one of several places where the CAPM misses. The second tab has four portfolios that buy one kind of share and sell the opposite kind. Between July 1963 and December 2025 cheap shares, profitable companies and companies that invest little each had a beta below zero and an alpha of 4.0 to 4.7 points a year, all three too large to be chance. In the model a portfolio with a negative beta earns less than Treasury bills. Small companies had an alpha of 0.2 points, which could simply be chance.
+Beta is also one of several places where the CAPM misses. The second tab has four portfolios that buy one kind of share and sell the opposite kind. Between July 1963 and December 2025 cheap shares, profitable companies and companies that invest little each had a beta below zero and an alpha of 3.8 to 4.4 points a year, all three too large to be chance. In the model a portfolio with a negative beta earns less than Treasury bills. Small companies had an alpha of 0.8 points, which could simply be chance.
 
 ## What This Means for a Cost of Equity
 
@@ -386,7 +385,7 @@ The series to watch is the return for one unit of beta next to the return of the
 
 ### Data and method
 
-**Source:** the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}: the daily returns of the [49 industry portfolios](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_49_ind_port.html){:target="_blank"} and of the Fama/French factors (market and one-month Treasury bill) from July 1926 to December 2025, and of the five factors from July 1963 to December 2025.
+**Source:** the [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html){:target="_blank"}: the daily returns of the [49 industry portfolios](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_49_ind_port.html){:target="_blank"} and of the Fama/French factors (market and one-month Treasury bill) from July 1926 to December 2025, and the monthly returns of the five factors from July 1963 to December 2025.
 
 **How the series is built:** French assigns every share on the NYSE, AMEX and NASDAQ to an industry at the end of each June by its SIC code, and the return of an industry is the value-weighted return of its shares, with dividends. Shares that were later delisted are included. The market is the value-weighted return of all those shares. The factor portfolios buy one group of shares and sell the opposite group.
 
