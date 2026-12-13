@@ -36,7 +36,7 @@ This trade-off is the reason why a central bank expects higher interest rates to
 
 ## Phillips Drew His Curve Through British Wages
 
-Bill Phillips, an economist at the London School of Economics, published his paper in [1958](https://ideas.repec.org/a/bla/econom/v25y1958i100p283-299.html){:target="_blank"}. He compared wages with unemployment and fitted one curve to the years 1861 to 1913. When few people are looking for work, employers have to pay more to find them. His curve, with wages from a different source than the one he had:
+Bill Phillips, an economist at the London School of Economics, published his paper in [1958](https://ideas.repec.org/a/bla/econom/v25y1958i100p283-299.html){:target="_blank"}. He compared wages with unemployment and fitted one curve to the years 1861 to 1913. When few people are looking for work, employers have to pay more to find them. His curve:
 
 {% capture code_uk %}
 ```python
