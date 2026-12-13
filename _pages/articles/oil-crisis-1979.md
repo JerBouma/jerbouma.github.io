@@ -71,31 +71,41 @@ The dollar price says little about what oil cost, because the dollar itself lost
 # pip install financetoolkit
 from financetoolkit import Economics
 
-economics = Economics(start_date="1960-01-01", end_date="2008-12-31")
+economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
 
-nominal = economics.get_commodity_prices(commodity="Crude oil average")
+nominal = economics.get_commodity_prices(commodity="Crude oil average")["Crude oil average"]
 nominal.index = nominal.index.astype(str)
 
-# in dollars of December 2008, the last month of the period
-real = economics.get_commodity_prices(commodity="Crude oil average", deflate_with="United States", rounding=2)
+# in dollars of December 2025, the last month of the period
+real = economics.get_commodity_prices(commodity="Crude oil average", deflate_with="United States", rounding=6)
+real = real["Crude oil average"]
 real.index = real.index.astype(str)
 
-# the first month in which the real price was above that of November 1979
-real = real["Crude oil average"]
-first_month_above = real[real > real.loc["1979-11"]].index[0]
+# restated in dollars of December 2008
+real = real / real.loc["2008-12"] * nominal.loc["2008-12"]
+
+# the first tab: to the end of 2008
+nominal_to_2008 = nominal.loc[:"2008-12"]
+real_to_2008 = real.loc[:"2008-12"]
+
+# the months in which the real price was above that of November 1979, and where it stood at the end of 2025
+months_above = real[real > real.loc["1979-11"]].index
+end_of_2025 = nominal.loc["2025-12"], real.loc["2025-12"]
 
 # the change in the yearly average between 1974 and 1978, in dollars of the day and in real terms
-nominal_by_year = nominal["Crude oil average"].groupby(nominal.index.str[:4]).mean()
+nominal_by_year = nominal.groupby(nominal.index.str[:4]).mean()
 real_by_year = real.groupby(real.index.str[:4]).mean()
 nominal_change = nominal_by_year.loc["1978"] / nominal_by_year.loc["1974"] - 1
 real_change = real_by_year.loc["1978"] / real_by_year.loc["1974"] - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="o79-real" src="/assets/data/article-charts.json" label="Crude oil price in dollars of the day and in dollars of December 2008, 1960 to 2008" code=code_real mcp="Using the World Bank commodity price data with an end date of 31 December 2008, what was the average crude oil price deflated with United States consumer prices in November 1979, and in which month after that was the real price higher for the first time?" %}
+{% include ft-chart.html id="o79-real" src="/assets/data/article-charts.json" label="Crude oil price in dollars of the day and in dollars of December 2008, 1960 to 2008 and 1960 to 2025" code=code_real mcp="Using the World Bank commodity price data from January 1960 to December 2025, what was the monthly average crude oil price deflated with United States consumer prices and restated in dollars of December 2008, when a barrel cost $41.30, in November 1979 and in December 2025, and in which months was it above its level of November 1979?" %}
 
 **In dollars of December 2008 the price of November 1979 was $113.01, and the real price did not pass that level again until May 2008, more than 28 years later.** The peak of the first shock, in January 1974, was $58.65 in the same dollars. In real terms the second shock therefore took oil to almost twice the height of the first.
 
-The dollars of the day tell a shorter story. That price was above $40.80 again in August 2004, almost four years before the real one caught up. Anyone who compares oil prices across decades without deflating them will date the end of the 1979 record too early and will underrate how expensive oil was at that time.
+In dollars of the day the record fell earlier. That price was above $40.80 again in August 2004, almost four years before the real one caught up. Anyone who compares oil prices across decades without deflating them will date the end of the 1979 record too early and will underrate how expensive oil was at that time.
+
+The real price was above its level of November 1979 for three months, from May to July 2008, and in no other month up to the end of 2025. In December 2025 a barrel cost $60.90, which is $39.51 in dollars of December 2008. That is slightly less than the $40.42 of October 1978, before the second shock began.
 
 ## Japan and Germany Kept Inflation in Single Digits
 
@@ -121,7 +131,7 @@ Japan is the clearest case. Its inflation reached 23.2% in 1974, after the first
 
 **In 1980 inflation was 13.5% in the United States and 18.0% in the United Kingdom, against 7.8% in Japan and 5.4% in Germany.** The United States was the only one of the four where the second peak was higher than the first, which had been 11.0% in 1974.
 
-Much of the difference was there before the oil price moved. In 1978 inflation was already 7.6% in the United States and 8.3% in the United Kingdom, against 4.2% in Japan and 2.7% in Germany. The oil came on top of the inflation a country already had. Why Japan and Germany started so much lower is usually put down to tighter money and more moderate wage deals after 1974. That is the common reading, and this chart can't confirm it.
+Much of the difference was there before the oil price moved. In 1978 inflation was already 7.6% in the United States and 8.3% in the United Kingdom, against 4.2% in Japan and 2.7% in Germany, and the oil price came on top of that. Why Japan and Germany started so much lower is usually put down to tighter money and more moderate wage deals after 1974. That is the common reading, and this chart can't confirm it.
 
 ## The Federal Funds Rate Averaged 19.1% in July 1981
 
@@ -162,7 +172,7 @@ For a borrower the rate after inflation is what counts. In 1979 the federal fund
 
 **Unemployment in the United States rose to 9.7% in 1982 from 5.9% in 1979, and in the United Kingdom to 11.8% in 1984 from 5.4%.**
 
-In Japan unemployment stayed between 2.0% and 2.7%. US inflation was down to 3.2% in 1983. How much of the lost work was due to the oil price and how much to the interest rates that followed it, I can't tell from these series. The countries that entered 1979 with low inflation needed the smaller dose of both.
+In Japan unemployment stayed between 2.0% and 2.7%. US inflation was down to 3.2% in 1983. How much of the lost work was due to the oil price and how much to the interest rates that followed it, I can't tell from these series. Japan and Germany, which entered 1979 with low inflation, did raise their policy rates by less than the other two.
 
 ## The Bill Went to the Importers and Then Came Back
 
@@ -188,13 +198,13 @@ low_1986 = oil.loc["1986-07"], real.loc["1986-07"], real.loc["1978-10"]
 {% endcapture %}
 {% include ft-chart.html id="o79-accounts" src="/assets/data/article-charts.json" label="Current account balance of Japan, Germany and Saudi Arabia as a percentage of GDP, 1977 to 1986" code=code_accounts mcp="What was the current account balance as a percentage of GDP of Japan, Germany and Saudi Arabia in each year from 1977 to 1986?" %}
 
-Japan and Germany both had a surplus in 1978, of 1.6% and 1.4% of GDP. Two years later both had a deficit: 0.9% of GDP for Japan and 1.9% for Germany. The money went to the exporters.
+Japan and Germany both had a surplus in 1978, of 1.6% and 1.4% of GDP. Two years later both had a deficit: 0.9% of GDP for Japan and 1.9% for Germany, and the money went to the exporters.
 
 **Saudi Arabia's current account surplus reached 25.2% of GDP in 1980, and by 1984 it had turned into a deficit of 15.4%.** A price that high worked on both sides of the market. Importers learned to use less oil, and producers outside OPEC pumped more of it. Saudi Arabia held back its own output to defend the price and earned less on fewer barrels, until it stopped doing so. I described that turn, and the long slump that a later glut caused, in [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 The price slid from $39.80 in January 1981 to $28.60 in November 1985 and then fell to $9.60 in July 1986.
 
-In dollars of December 2008 that was $18.43, less than half of the $40.42 of October 1978, before the shock began. By 1986 Japan and Germany each had a surplus of 4.2% of GDP.
+In dollars of December 2008 that was $18.43, less than half of the $40.42 of October 1978. By 1986 Japan and Germany each had a surplus of 4.2% of GDP.
 
 ## Then and Now: In 1990 the Price Doubled and Was Back in Seven Months
 
@@ -226,14 +236,14 @@ paths = pd.DataFrame({"From October 1978": path("1978-10"), "From July 1990": pa
 
 The price doubled in three months, from $17.20 in July 1990 to $34.50 in October. In February 1991 it was $18.10.
 
-**Seven months after July 1990 the price was 5% above where it started, while seven months after October 1978 it was at 260% of its starting level and had further to go.** In 1990 other producers, Saudi Arabia first among them, raised their output to replace the lost oil, and in January 1991 the members of the International Energy Agency [released emergency stocks together for the first time](https://www.iea.org/about/history){:target="_blank"}. Buyers had less reason to hoard. That is my reading; the price shows the outcome and not its cause.
+**Seven months after July 1990 the price was 5% above where it started, while seven months after October 1978 it was at 260% of its starting level and had further to go.** In 1990 other producers, Saudi Arabia first among them, raised their output to replace the lost oil, and in January 1991 the members of the International Energy Agency [released emergency stocks together for the first time](https://www.iea.org/about/history){:target="_blank"}. Buyers therefore had less reason to hoard. That is my reading, because the price itself only shows the outcome.
 
-The two episodes say that the size of a supply loss is a poor guide to what happens to the price. What counts is whether someone can replace the oil and whether buyers believe it. For a shock of this kind I would watch four of the series used here: the oil price in real terms instead of in dollars of the day, the inflation a country has before the shock arrives, the policy rate minus inflation, and the current accounts of the importers, which show who pays for it.
+The two episodes show that the size of a supply loss is a poor guide to what happens to the price, which also depends on whether someone can replace the oil and whether buyers believe it. For a shock of this kind I would watch four of the series used here: the oil price in real terms instead of in dollars of the day, the inflation a country has before the shock arrives, the policy rate minus inflation, and the current accounts of the importers, which show who pays for it.
 
 
 ### Data and method
 
-**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2008; consumer prices, inflation and current accounts from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1970 to 2008; the daily central bank policy rates of the Bank for International Settlements, 1977 to 1984; and the OECD's yearly unemployment rates, 1977 to 1984.
+**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1960 to 2025; the monthly US consumer price index of the Bureau of Labor Statistics via the Bank for International Settlements (BIS), 1960 to 2025; yearly inflation and current accounts from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1970 to 1986; the daily central bank policy rates of the BIS, 1977 to 1984; and the OECD's yearly unemployment rates, 1977 to 1984.
 
 **How the series is built:** the oil price is the World Bank's average of Brent, Dubai and West Texas Intermediate crude, a monthly average in US dollars per barrel. Until 1978 it follows the prices the producers posted, and from 1979 the spot market. Inflation is the change in the yearly average of consumer prices. The policy rates are the ones the BIS records for each central bank, for the United States the federal funds rate.
 
@@ -241,7 +251,7 @@ The two episodes say that the size of a supply loss is a poor guide to what happ
 
 **Limits:** the posted prices of the years before 1979 changed a few times a year, and spot prices ran above the official prices of the OPEC members in 1979 and 1980, so the rise in this series is larger than the rise in what most oil was sold for under contract. Monthly averages hide the daily extremes. The data shows the timing and the size of the moves. The part played by hoarding, by monetary policy and by Saudi output comes from the sources named in the text and not from the series themselves.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all four datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
 **Further reading:** James D. Hamilton, "[Historical Oil Shocks](https://www.nber.org/papers/w16790){:target="_blank"}" (NBER Working Paper 16790, 2011), which sets the Iranian revolution next to the other supply disruptions since 1859. Christiane Baumeister and Lutz Kilian, "[Forty Years of Oil Price Fluctuations: Why the Price of Oil May Still Surprise Us](https://www.aeaweb.org/articles?id=10.1257/jep.30.1.139){:target="_blank"}" (Journal of Economic Perspectives, 2016), on the causes of each large move between 1973 and 2014. Lutz Kilian, "[Not All Oil Price Shocks Are Alike: Disentangling Demand and Supply Shocks in the Crude Oil Market](https://econpapers.repec.org/RePEc:aea:aecrev:v:99:y:2009:i:3:p:1053-69){:target="_blank"}" (American Economic Review, 2009), the source of the precautionary demand estimates.
 

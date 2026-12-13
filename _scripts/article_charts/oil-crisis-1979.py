@@ -21,6 +21,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "oil-crisis-1979"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
+CPI_SOURCE = "Bank for International Settlements, consumer prices (US Bureau of Labor Statistics)"
 WB_SOURCE = "World Bank, Commodity Price Data (The Pink Sheet)"
 GMDB_SOURCE = "Global Macro Database (Müller, Xu, Lehbib and Chen, 2025)"
 BIS_RATE_SOURCE = "Bank for International Settlements, central bank policy rates"
@@ -70,6 +71,14 @@ def charts() -> dict:
     real = economics.get_commodity_prices(commodity=OIL, deflate_with="United States", rounding=2)[OIL]
     real.index = real.index.astype(str)
 
+    # the same two series up to December 2025, with the real price in the same dollars of December 2008
+    recent = Economics(start_date="1960-01-01", end_date="2025-12-31")
+    recent_nominal = recent.get_commodity_prices(commodity=OIL)[OIL]
+    recent_nominal.index = recent_nominal.index.astype(str)
+    recent_real = recent.get_commodity_prices(commodity=OIL, deflate_with="United States", rounding=6)[OIL]
+    recent_real.index = recent_real.index.astype(str)
+    recent_real = recent_real / recent_real.loc["2008-12"] * recent_nominal.loc["2008-12"]
+
     out["o79-price"] = line(
         "Crude oil price", nominal.loc["1970-01":"1986-12"].to_frame("oil"), {"oil": "Crude oil"}, "price", 2,
         subtitle="US dollars per barrel, monthly average, January 1970 to December 1986",
@@ -80,15 +89,23 @@ def charts() -> dict:
         source=WB_SOURCE)
 
     both = pd.DataFrame({"real": real, "nominal": nominal}).loc["1960-01":"2008-12"]
-    out["o79-real"] = line(
-        "Crude oil price in real terms", both, {"real": "In dollars of December 2008", "nominal": "In dollars of the day"}, "price", 2,
-        subtitle="US dollars per barrel, monthly average, January 1960 to December 2008, deflated with US consumer prices",
-        note=[
+    both_recent = pd.DataFrame({"real": recent_real, "nominal": recent_nominal}).loc["1960-01":"2025-12"]
+    names = {"real": "In dollars of December 2008", "nominal": "In dollars of the day"}
+    out["o79-real"] = {
+        "type": "tabs",
+        "title": "Crude oil price in real terms",
+        "subtitle": "US dollars per barrel, monthly average, deflated with US consumer prices, January 1960 to December 2008 and, in the second tab, to December 2025",
+        "note": [
             "The real price is each month's price multiplied by the US consumer price index of December 2008 and divided by the index of that month. Both lines therefore meet in December 2008.",
             "The real price of November 1979, $113.01, was first passed in May 2008, at $118.98.",
+            "The real price has a gap in October 2025, for which no US consumer price index was published.",
         ],
-        directLabels=False,
-        source=f"{WB_SOURCE}; US consumer prices via the {GMDB_SOURCE}")
+        "source": f"{WB_SOURCE}; {CPI_SOURCE}",
+        "tabs": [
+            tab("1960 to 2008", line("Crude oil price in real terms, 1960 to 2008", both, names, "price", 2, directLabels=False)),
+            tab("1960 to 2025", line("Crude oil price in real terms, 1960 to 2025", both_recent, names, "price", 2, directLabels=False)),
+        ],
+    }
 
     inflation = by_year(economics.get_inflation_rate(countries=COUNTRIES, period="yearly")).loc[1970:1986]
     out["o79-inflation"] = line(
