@@ -89,6 +89,17 @@ def purchasing_power() -> pd.Series:
     return power["United Kingdom"]
 
 
+def prices_to_2025(prices: pd.Series) -> pd.Series:
+    """The Bank of England's index, which ends in 2016, continued with the yearly changes of the
+    United Kingdom's consumer price index in the Global Macro Database."""
+    economics = Economics(start_date="2015-01-01", end_date="2025-12-31")
+    recent = economics.get_consumer_price_index(countries=["United Kingdom"], period="yearly")["United Kingdom"]
+    recent.index = recent.index.astype(str)
+    prices = prices.dropna()
+    last = prices.index[-1]
+    return pd.concat([prices, recent.loc[str(int(last) + 1) :] / recent.loc[last] * prices.loc[last]])
+
+
 def charts() -> dict:
     data = millennium()
     index = rebase(data)
@@ -96,18 +107,21 @@ def charts() -> dict:
 
     decades = per_decade(data["Consumer price index"]).loc["1450s":"1690s"].to_frame("rate")
     power = purchasing_power().to_frame("power")
+    long_run = rebase(prices_to_2025(data["Consumer price index"])).loc["1450":"2025"].to_frame("prices")
     out["pr-prices"] = {
         "type": "tabs",
         "title": "Consumer prices in England",
-        "subtitle": f"The price level as an index ({BASE_TEXT}), 1450 to 1700, its yearly rate of change per decade, and what £100 of 1500 bought in each year to 1650",
+        "subtitle": f"The price level as an index ({BASE_TEXT}), 1450 to 1700 and, in the second tab, to 2025 on a logarithmic scale, its yearly rate of change per decade, and what £100 of 1500 bought in each year to 1650",
         "note": [
             "The index follows a basket of what a household bought, most of it food, so single years move with the harvest. That is why the text compares averages of ten or fifty years.",
             "The rate per decade is the yearly rate at which the average price level of a decade changed on the average of the decade before it.",
             "The value of £100 starts from the single year 1500 and ends in 1650, a year of high prices. Between the averages of 1500 to 1509 and 1640 to 1649 the loss is 81.0%.",
+            "The Bank of England's index ends in 2016. From 2017 it follows the yearly changes of the United Kingdom's consumer price index in the Global Macro Database. That database has lower price rises between 1770 and 1870, and on its own series the index of 2025 is 713 times the average of 1450 to 1499 instead of 942 times.",
         ],
-        "source": f"{SOURCE}; Global Macro Database for the value of £100",
+        "source": f"{SOURCE}; Global Macro Database for 2017 to 2025 and the value of £100",
         "tabs": [
-            tab("Price level", line("Consumer price index of England", index.loc["1450":"1700"], {"Consumer price index": "Consumer prices"}, "number", 1)),
+            tab("1450 to 1700", line("Consumer price index of England", index.loc["1450":"1700"], {"Consumer price index": "Consumer prices"}, "number", 1)),
+            tab("1450 to 2025", line("Consumer price index of England and, later, the United Kingdom", long_run, {"prices": "Consumer prices"}, "number", 1, log=True, min=50)),
             tab("Per decade", line("Change of consumer prices in England per decade, at a yearly rate", decades, {"rate": "Yearly rate of change"}, "percent", 4, kind="bar")),
             tab("Value of £100", line("What £100 of 1500 bought in England", power, {"power": "Purchasing power of £100 of 1500"}, "number", 1, area=True)),
         ],
