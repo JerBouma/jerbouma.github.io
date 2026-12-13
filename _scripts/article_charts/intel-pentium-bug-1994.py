@@ -95,8 +95,8 @@ def charts() -> tuple[dict, dict]:
         "title": "Intel and the S&P 500",
         "subtitle": "Closing prices, 21 November 1994 = 100; daily from 28 October 1994 to 28 February 1995, and weekly from the end of 1993 to the end of 1996",
         "note": [
-            "21 November 1994 is the last close before CNN reported the flaw, and Intel's highest close of that quarter. Dividends are left out.",
-            "The prices in the database are adjusted for later share splits. In the prices of the time, Intel closed at $66.13 on 21 November 1994 and at $57.81 on 19 December 1994 (annual report for 1994).",
+            "21 November 1994 is the last close before CNN reported the flaw. Dividends are left out.",
+            "The prices in the database are adjusted for later share splits. The annual report for 1994 gives $66.13 and $57.81 as the highest and lowest close of the fourth quarter in the prices of the time, which fall on 21 November and 19 December.",
         ],
         "source": "Daily prices via FinancialModelingPrep",
         "tabs": [
