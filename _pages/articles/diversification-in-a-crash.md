@@ -17,7 +17,7 @@ standfirst: "Harry Markowitz showed in 1952 that spreading money over assets low
 key_points:
   - "Between 1991 and 2024 a portfolio of six stock markets had a volatility of 14.9% a year against 18.3% for the average single market, which is 19% less risk."
   - "In the fifth of months with the lowest return on the S&P 500 it lost 5.5% on average and the other five markets lost 5.2%, and the correlation between the six rose from 0.39 in the five years to December 1995 to 0.82 in the five years to May 2009."
-  - "US government bonds had a gain after inflation in 15 of the 24 calendar years since 1872 in which US shares lost more than 10%, but in five of those years, 2022 among them, both lost more than 10%."
+  - "US government bonds had a gain after inflation in 15 of the 24 calendar years since 1872 in which US shares lost more than 10%, but across sixteen countries bonds had a gain in 41% of such years, 82% since 1990 and 31% in 1950 to 1989, against 68% for housing."
 cover:
   image: /assets/images/articles/diversification-in-a-crash/cover.jpg
   alt: "Oil painting from the 1560s of a young woman in a red dress holding a large wicker basket piled high with white eggs, with a hen looking on from the right against a dark background."
@@ -30,13 +30,13 @@ cover:
 
 In October 2008 the S&P 500 lost 16.9%. The FTSE 100, the DAX, the CAC 40, the Nikkei 225 and the Hang Seng lost between 10.7% and 23.8% in the same month. Over all months from 1991 to 2024 the average correlation between the six indices was 0.61.
 
-Does diversification work in a crash? That depends on what you spread the money over. Across regions, by owning several stock markets, it mostly did not. In the fifth of months with the lowest return on the S&P 500, that index lost 5.5% on average and the other five lost 5.2%. Across asset classes, by owning bonds next to shares, it did better: government bonds had a gain in 15 of the 24 worst calendar years for US shares. Over periods of five years a spread over many countries did lower the loss as well.
+Does diversification work in a crash? That depends on what you spread the money over. Across regions, by owning several stock markets, it mostly did not, although theory expects it to. In the fifth of months with the lowest return on the S&P 500, that index lost 5.5% on average and the other five lost 5.2%. Across asset classes, by owning bonds next to shares, it did better in the United States: government bonds had a gain in 15 of the 24 worst calendar years for US shares. In sixteen countries since 1870 the answer depended on the period, with bonds protecting only since 1990 and housing holding up best. Over periods of five years a spread over many countries did lower the loss as well.
 
 This matters because risk models and strategic allocations are built on one correlation per pair of assets, measured over all months, while the losses come in a small number of them. I use the month-end closes of six stock indices from 1991 to 2024, Robert Shiller's US stock market data from 1871 to 2024 and the yearly returns of sixteen countries in the Jordà-Schularick-Taylor Macrohistory Database from 1870 to 2020.
 
 ## Six Markets Together Carried 19% Less Risk Than One
 
-The idea comes from Harry Markowitz, whose article [Portfolio Selection](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"} appeared in the Journal of Finance in March 1952. The risk of a portfolio, measured as the variance of its return, depends on the variance of each holding and on how the holdings move together. As long as they do not move in step, the portfolio is less risky than the average of its parts, and nothing has to be given up in expected return for it. The volatility of each of the six markets and of a portfolio with one sixth in each, and in the second tab the deepest fall from an earlier high:
+The idea comes from Harry Markowitz, whose article [Portfolio Selection](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x){:target="_blank"} appeared in the Journal of Finance in March 1952. The risk of a portfolio, measured as the variance of its return, depends on the variance of each holding and on how the holdings move together. As long as they do not move in step, the portfolio is less risky than the average of its parts, and nothing has to be given up in expected return for it. The argument says nothing about what the holdings are, so theory expects a spread over stock markets in several regions to lower risk, just as it expects a spread over asset classes such as shares and bonds. The question here is how much of either is left in the months in which markets fall. The volatility of each of the six markets and of a portfolio with one sixth in each, and in the second tab the deepest fall from an earlier high:
 
 {% capture code_risk %}
 ```python
@@ -229,9 +229,70 @@ gains_before_inflation = (worst_years_before_inflation["Bonds before inflation"]
 {% endcapture %}
 {% include ft-chart.html id="dv-bonds" src="/assets/data/article-charts.json" label="Return after inflation of US shares and of a ten-year US government bond in the 24 calendar years between 1872 and 2024 in which shares lost more than a tenth" code=code_bonds mcp="Using Robert Shiller's US stock market data, what were the real total return price of the S&P Composite index, the long interest rate and the consumer price index in December 2007, December 2008, December 2021 and December 2022, and how much did shares lose after inflation in 2008 and in 2022?" %}
 
-**Shares lost more than 10% after inflation in 24 of the 153 calendar years, and in 15 of them the bond had a gain.** On average shares lost 20.3% in those years and the bond returned 0.0%. In 2008 shares lost 39.3% and the bond gained 19.3%. That is the difference between the two kinds of diversification: another stock market is another share price that mostly fell with the others, while a bond was a different asset that often did not.
+**Shares lost more than 10% after inflation in 24 of the 153 calendar years, and in 15 of them the bond had a gain.** On average shares lost 20.3% in those years and the bond returned 0.0%. In 2008 shares lost 39.3% and the bond gained 19.3%. That is the difference between the two kinds of diversification: another stock market is another share price that mostly fell with the others, while a bond was a different asset that, in the United States, often did not.
 
 In five of the 24 years both lost more than 10%: 1917, 1941, 1946, 1969 and 2022, the last with a loss of 20.1% on shares and 20.2% on the bond. Consumer prices rose between 6.2% and 18.1% in each of those years. My reading is that a bond protects against a fall in shares that comes with falling interest rates, and does nothing against one that comes with inflation. The data shows the inflation in those five years, but it can't show the cause.
+
+## Bonds Protected Against Falls in Shares Only Since 1990
+
+The US result is one country and one bond series. The Jordà-Schularick-Taylor database has the yearly return after inflation of shares, long-term government bonds, short-term bills and housing for sixteen countries from 1870 to 2020, which allows the same question across asset classes and in several countries. The share of the years in which a country's shares lost more than 10% in which another stock market, its bonds, its bills and its housing had a gain, per period, and in the second tab the average correlation of each with the country's shares:
+
+{% capture code_classes %}
+```python
+# pip install financetoolkit
+import numpy as np
+import pandas as pd
+
+from financetoolkit import Economics
+
+economics = Economics(start_date="1870-01-01", end_date="2020-12-31")
+
+# yearly returns after inflation of four asset classes in sixteen countries (CC BY-NC-SA 4.0, non-commercial use)
+returns = {}
+for asset in ["equity", "bonds", "bills", "housing"]:
+    frame = economics.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True).astype(float)
+    frame.index = frame.index.astype(str)
+    returns[asset] = frame
+
+equity = returns["equity"]
+fell = equity < -0.10
+
+eras = [("1870", "1913"), ("1914", "1949"), ("1950", "1989"), ("1990", "2020"), ("1870", "2020")]
+gain, correlation = {}, {}
+for start, end in eras:
+    block = fell.loc[start:end]
+    row, corr_row = {}, {}
+
+    # another stock market: the share of the other markets without a loss in the years a country's shares fell
+    shares = []
+    for country in equity.columns:
+        for year in equity.loc[start:end].index[block[country]]:
+            others = equity.loc[year].drop(country).dropna()
+            shares.append((others >= 0).mean())
+    row["Another stock market"] = np.mean(shares)
+    pairs = equity.loc[start:end].corr(min_periods=15).values[np.triu_indices(equity.shape[1], 1)]
+    corr_row["Another stock market"] = np.nanmean(pairs)
+
+    # bonds, bills and housing of the country whose shares fell
+    for name, asset in [("Bonds", "bonds"), ("Bills", "bills"), ("Housing", "housing")]:
+        other = returns[asset].loc[start:end]
+        seen = block & other.notna()
+        row[name] = ((other > 0) & seen).sum().sum() / seen.sum().sum()
+        corr_row[name] = np.nanmean([equity.loc[start:end, c].corr(other[c]) for c in equity.columns])
+
+    gain[f"{start} to {end}"], correlation[f"{start} to {end}"] = row, corr_row
+
+gain = pd.DataFrame(gain).T
+correlation = pd.DataFrame(correlation).T
+```
+{% endcapture %}
+{% include ft-chart.html id="dv-classes" src="/assets/data/article-charts.json" label="Share of the years in which a country's shares lost more than 10% in which another stock market, bonds, bills and housing had a gain, and their correlation with shares, in sixteen countries, per period from 1870 to 2020" code=code_classes mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity, bonds, bills and housing of the United States, the United Kingdom and Germany in 1974 and 2008, and which of them had a gain in each year?" %}
+
+**Across the sixteen countries bonds had a gain in 41% of the 400 country-years in which shares lost more than 10%, bills in 45% and housing in 68%.** Another stock market had a gain in 39% of them. Over the whole period a bond was therefore hardly a better partner for shares than a second stock market, and a house was a much better one.
+
+The averages hide a change of period. Between 1914 and 1949 bonds had a gain in 24% of the falls in shares, and between 1950 and 1989 in 31%, against 82% between 1990 and 2020. Before 1914 another stock market had a gain in 67% of the falls, against 25% for bonds, and since 1990 it has had one in only 17%. The correlation of bonds with a country's shares was 0.39 between 1950 and 1989 and 0.04 since 1990, while that between stock markets rose from 0.31 to 0.71. Housing had a gain in 80% of the falls between 1950 and 1989, but its returns are built from house price indices and rents, which move more slowly than a traded price, so its falls are probably understated.
+
+The US count in the first chart also depends on the series used. In the Shiller data bonds had a gain in 15 of the 24 years, and in the database's returns in 11 of 25. In the 21 years that both count it is 13 of 21 on Shiller's series and 9 of 21 on the database's, with 1907, 1920 and 1981 among the years that differ. The two series build the bond return differently, and the data can't say which one is closer to what an investor earned. The result for one country is better read as a range.
 
 ## Thirty Years of Monthly Returns Overstate the Failure
 
@@ -284,7 +345,7 @@ The third trap is the horizon. A month or a year measures a panic, and a pension
 
 ## What This Means for a Risk Model
 
-Markowitz's result holds in this data. Six markets together carried 19% less risk than one, and over five years a spread over sixteen countries had a better worst case than any of them alone. Using one correlation per pair of assets is harder to defend. Between stock markets that correlation more than doubled from one five-year period to another, and the other five markets moved 0.94% for every 1% the S&P 500 fell against 0.66% for every 1% it rose.
+Markowitz's result holds in this data. Six markets together carried 19% less risk than one, and over five years a spread over sixteen countries had a better worst case than any of them alone. Across asset classes the benefit was real but not constant: bonds protected against falls in shares in the years since 1990 and not in the 120 years before it, and housing did so in most periods. Using one correlation per pair of assets is harder to defend. Between stock markets that correlation more than doubled from one five-year period to another, and the other five markets moved 0.94% for every 1% the S&P 500 fell against 0.66% for every 1% it rose.
 
 For a risk model this means that diversification between stock markets, the regional kind, should be measured where the losses are. A value at risk or a stress test built on a full-sample correlation counts on a benefit that was largely absent in the worst months, and [the worst days were already worse than volatility implied](/articles/risk-exposure-major-indices) for each index alone. The series to watch is the correlation in falling months next to the one in rising months. For bonds it is the rate of inflation in the years in which shares fall, because that separated the 15 years in which the bond helped from the five in which it lost more than 10% as well.
 
@@ -294,11 +355,11 @@ The monthly test covers 34 years and six large markets in their own currencies, 
 
 **Source:** month-end closes of the S&P 500, FTSE 100, DAX, CAC 40, Nikkei 225 and Hang Seng from December 1990 to December 2024, from the index providers via FinancialModelingPrep and Yahoo Finance. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, January 1871 to December 2024. The [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/){:target="_blank"} (release 6), yearly total returns on equity after inflation for sixteen countries, 1870 to 2020, used under its non-commercial licence (CC BY-NC-SA 4.0).
 
-**How the series is built:** the indices are price indices in their own currency, except for the DAX, which reinvests dividends. Shiller's prices are the average of the daily closes in each month, and his long-term interest rate is the yield on ten-year US government bonds, a yearly series before 1953. The Macrohistory returns include dividends and are deflated with each country's consumer prices.
+**How the series is built:** the indices are price indices in their own currency, except for the DAX, which reinvests dividends. Shiller's prices are the average of the daily closes in each month, and his long-term interest rate is the yield on ten-year US government bonds, a yearly series before 1953. The Macrohistory returns include dividends (shares), coupons (bonds) and rents (housing) and are deflated with each country's consumer prices.
 
-**What I did to it:** I took the last close of each month and calculated monthly returns from January 1991, 408 in total. The portfolio of six holds one sixth in each market and is rebalanced every month. Correlations are plain correlations of monthly returns, averaged over the fifteen pairs. The fifths and tenths are groups of equal size by the return of the S&P 500. The bond return is calculated from Shiller's interest rate as a ten-year bond bought at par, held for a month and sold at the new rate, and a calendar year runs from December to December. For the sixteen countries the return of all together is the average of the countries with data in that year, and five years in a row are compounded.
+**What I did to it:** I took the last close of each month and calculated monthly returns from January 1991, 408 in total. The portfolio of six holds one sixth in each market and is rebalanced every month. Correlations are plain correlations of monthly returns, averaged over the fifteen pairs. The fifths and tenths are groups of equal size by the return of the S&P 500. The bond return is calculated from Shiller's interest rate as a ten-year bond bought at par, held for a month and sold at the new rate, and a calendar year runs from December to December. For the sixteen countries the return of all together is the average of the countries with data in that year, and five years in a row are compounded. A fall in shares is a country-year with a return after inflation below -10%, and the asset classes are compared in the same country and year.
 
-**Limits:** returns in a market's own currency are what a fully hedged investor would get, apart from the cost of hedging. An unhedged investor also carries the exchange rate. Dividends are missing from five of the six indices, which matters little for correlations and more for the deepest fall. The bond return is an approximation of a bond index. The average over sixteen countries assumes that exchange rates followed inflation, and six countries have no equity returns for part of the years before 1900. No costs or taxes are taken off.
+**Limits:** returns in a market's own currency are what a fully hedged investor would get, apart from the cost of hedging. An unhedged investor also carries the exchange rate. Dividends are missing from five of the six indices, which matters little for correlations and more for the deepest fall. The bond return is an approximation of a bond index. The average over sixteen countries assumes that exchange rates followed inflation, and six countries have no equity returns for part of the years before 1900. Housing returns are built from price indices and rents and move more slowly than traded assets, and the bond series of Shiller and of the database give a different count for the United States. No costs or taxes are taken off.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
