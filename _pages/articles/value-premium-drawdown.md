@@ -46,16 +46,17 @@ The factor is a paper portfolio. Every June all US shares are sorted on book-to-
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and book-to-market (the value-weighted returns come first in the file)
-six = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_2x3_daily_CSV.zip")
-six = monthly(six[~six.index.duplicated(keep="first")].loc[:"2025-12-31"])
+# Kenneth French's six portfolios on size and book-to-market
+six = monthly(toolkit.performance.get_fama_and_french_portfolios("size_book_to_market_6").loc[:"2025-12-31"])
 
 # the value premium: the two cheap portfolios minus the two expensive ones, as in Fama and French's HML
 cheap = (six["SMALL HiBM"] + six["BIG HiBM"]) / 2
@@ -69,7 +70,7 @@ t_value = premium.mean() / (premium.std() / np.sqrt(len(premium)))
 per_decade = premium.groupby(premium.index.year // 10 * 10).mean() * 12
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the US value premium, June 1926 to December 2025, and the average return per year of the premium per decade" code=code_growth mcp="What was the compound growth rate per year of the Russell 1000 Value fund IWD and of the Russell 1000 Growth fund IWF between January 2001 and December 2025?" %}
+{% include ft-chart.html id="vp-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the US value premium, June 1926 to December 2025, and the average return per year of the premium per decade" code=code_growth mcp="Using Kenneth French's six US portfolios on size and book-to-market, what was the average return per year of cheap shares minus expensive shares in each decade from July 1926 to December 2025, and what was one dollar in it worth at the end?" %}
 
 **Over the 1,194 months cheap shares returned 4.2% a year more than expensive ones.** Over the full 99 years that difference is too large to be chance. It also came without much help from the market, because the portfolio buys as much as it sells.
 
@@ -85,16 +86,17 @@ A premium of 4.2% a year with a volatility of 12.3% has to fall from time to tim
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and book-to-market (the value-weighted returns come first in the file)
-six = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_2x3_daily_CSV.zip")
-six = monthly(six[~six.index.duplicated(keep="first")].loc[:"2025-12-31"])
+# Kenneth French's six portfolios on size and book-to-market
+six = monthly(toolkit.performance.get_fama_and_french_portfolios("size_book_to_market_6").loc[:"2025-12-31"])
 
 # the value premium: the two cheap portfolios minus the two expensive ones, as in Fama and French's HML
 cheap = (six["SMALL HiBM"] + six["BIG HiBM"]) / 2
@@ -114,7 +116,7 @@ ten_year_return = ((value_of_one_dollar / value_of_one_dollar.shift(120)) ** (1 
 periods_below_zero = (ten_year_return < 0).sum()
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-falls" src="/assets/data/article-charts.json" label="Fall of the US value premium below its earlier high, June 1926 to December 2025, and its return per year over the ten years before each month" code=code_falls mcp="What were the returns per calendar year of the Russell 1000 Value fund IWD and of the Russell 1000 Growth fund IWF from 2007 to 2025?" %}
+{% include ft-chart.html id="vp-falls" src="/assets/data/article-charts.json" label="Fall of the US value premium below its earlier high, June 1926 to December 2025, and its return per year over the ten years before each month" code=code_falls mcp="Using Kenneth French's six US portfolios on size and book-to-market, how far did cheap shares minus expensive shares fall below their earlier high, and what were its ten worst months between July 1926 and December 2025?" %}
 
 **From December 2006 to September 2020 the premium lost 57.9%, and at the end of December 2025 it was still 36.3% below its high.** The deepest fall before that was 43.7%, between August 1933 and March 1935, and the premium was back at its high two years later. The best-known one is the 39.9% between May 1998 and February 2000, during [the dot-com bubble](/articles/dot-com-bubble-2000), which was made up within a year.
 
@@ -130,16 +132,17 @@ Value shares still made money during that fall of 57.9%. The premium is a differ
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and book-to-market (the value-weighted returns come first in the file)
-six = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_2x3_daily_CSV.zip")
-six = monthly(six[~six.index.duplicated(keep="first")].loc[:"2025-12-31"])
+# Kenneth French's six portfolios on size and book-to-market
+six = monthly(toolkit.performance.get_fama_and_french_portfolios("size_book_to_market_6").loc[:"2025-12-31"])
 
 # the value premium: the two cheap portfolios minus the two expensive ones, as in Fama and French's HML
 cheap = (six["SMALL HiBM"] + six["BIG HiBM"]) / 2
@@ -147,7 +150,7 @@ expensive = (six["SMALL LoBM"] + six["BIG LoBM"]) / 2
 premium = cheap - expensive
 
 # the market, from the Fama/French factors
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"]
 market = monthly(factors["Mkt-RF"] + factors["RF"])
 
 
@@ -166,7 +169,7 @@ sides = pd.DataFrame({
 since_the_low = portfolios.loc["2020-10":].apply(compound)
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-sides" src="/assets/data/article-charts.json" label="Compound return per year of cheap and expensive US shares, small and large, and of the market, from January 2007 to September 2020 and from July 1926 to December 2006" code=code_sides mcp="What was the compound growth rate per year of the Russell 1000 Value fund IWD, the Russell 1000 Growth fund IWF and SPY between January 2007 and September 2020?" %}
+{% include ft-chart.html id="vp-sides" src="/assets/data/article-charts.json" label="Compound return per year of cheap and expensive US shares, small and large, and of the market, from January 2007 to September 2020 and from July 1926 to December 2006" code=code_sides mcp="Using Kenneth French's six US portfolios on size and book-to-market, what was the compound growth rate per year of cheap and expensive shares, small and large, between January 2007 and September 2020?" %}
 
 **Between January 2007 and September 2020 the cheap portfolios returned 3.6% a year and the expensive ones 10.7%.** The market returned 9.2% a year in those months. Before 2007 the order was the other way around, with 14.7% a year for cheap shares against 9.5% for expensive ones.
 
@@ -184,16 +187,17 @@ A common explanation for a faded anomaly is that it was published. David McLean 
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and book-to-market (the value-weighted returns come first in the file)
-six = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_2x3_daily_CSV.zip")
-six = monthly(six[~six.index.duplicated(keep="first")].loc[:"2025-12-31"])
+# Kenneth French's six portfolios on size and book-to-market
+six = monthly(toolkit.performance.get_fama_and_french_portfolios("size_book_to_market_6").loc[:"2025-12-31"])
 
 # the value premium: the two cheap portfolios minus the two expensive ones, as in Fama and French's HML
 cheap = (six["SMALL HiBM"] + six["BIG HiBM"]) / 2
@@ -229,7 +233,7 @@ sample = premium.loc["1963-07":"1990-12"]
 t_value_of_difference = (sample.mean() - after.mean()) / np.sqrt(sample.var() / len(sample) + after.var() / len(after))
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-periods" src="/assets/data/article-charts.json" label="Average return per year of the US value premium in four periods between July 1926 and December 2025, and the same for small and for large companies" code=code_periods mcp="What loading on the value factor HML does the Fama and French model give for the Russell 1000 Value fund IWD and the Russell 1000 Growth fund IWF, with 2001 to 2025 taken as one period?" %}
+{% include ft-chart.html id="vp-periods" src="/assets/data/article-charts.json" label="Average return per year of the US value premium in four periods between July 1926 and December 2025, and the same for small and for large companies" code=code_periods mcp="Using Kenneth French's six US portfolios on size and book-to-market, what was the average return per year of cheap shares minus expensive shares in 1926 to 1963, 1963 to 1990, 1991 to 2006 and 2007 to 2025?" %}
 
 **In the 16 years after the sample of Fama and French ended, the premium was 6.8% a year, higher than the 5.1% in the sample.** It was 5.5% a year in the 37 years before their sample begins, which they had not looked at. The article did not end the premium, which held from January 1991 to December 2006 and then turned to 1.7% a year below zero between 2007 and 2025.
 
@@ -247,16 +251,17 @@ The result also depends on the market it is measured in, which is the sensitivit
 import numpy as np
 import pandas as pd
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
+
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
 
 
 def monthly(daily):
     return (1 + daily).groupby(daily.index.asfreq("M")).prod(min_count=1) - 1
 
 
-# Kenneth French's six portfolios on size and book-to-market (the value-weighted returns come first in the file)
-six = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_2x3_daily_CSV.zip")
-six = monthly(six[~six.index.duplicated(keep="first")].loc[:"2025-12-31"])
+# Kenneth French's six portfolios on size and book-to-market
+six = monthly(toolkit.performance.get_fama_and_french_portfolios("size_book_to_market_6").loc[:"2025-12-31"])
 
 # the value premium: the two cheap portfolios minus the two expensive ones, as in Fama and French's HML
 cheap = (six["SMALL HiBM"] + six["BIG HiBM"]) / 2
@@ -264,14 +269,9 @@ expensive = (six["SMALL LoBM"] + six["BIG LoBM"]) / 2
 premium = cheap - expensive
 
 # the sensitivity check: French's HML factor of three regions outside the United States, in US dollars
-files = {
-    "Developed ex US": "Developed_ex_US_3_Factors_Daily_CSV.zip",
-    "Europe": "Europe_3_Factors_Daily_CSV.zip",
-    "Japan": "Japan_3_Factors_Daily_CSV.zip",
-}
 regions = pd.DataFrame({"United States": premium.loc["1990-07":]})
-for name, file in files.items():
-    regions[name] = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + file).loc[:"2025-12-31"]["HML"])
+for name in ["Developed ex US", "Europe", "Japan"]:
+    regions[name] = monthly(toolkit.performance.get_factor_returns("HML", region=name).loc[:"2025-12-31"]["HML"])
 
 value_of_one_dollar = (1 + regions).cumprod()
 fall_from_high = value_of_one_dollar / value_of_one_dollar.cummax() - 1
@@ -291,7 +291,7 @@ to_2006_per_year = to_2006.mean() * 12
 to_2006_t_value = to_2006.mean() / (to_2006.std() / np.sqrt(len(to_2006)))
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-regions" src="/assets/data/article-charts.json" label="Value of one dollar in the value premium of the United States and of the developed markets outside it, June 1990 to December 2025, and the premium in four markets before and after December 2006" code=code_regions mcp="What loading on the value factor HML does the Fama and French model of the Developed ex US region give for the EAFE value fund EFV and the EAFE growth fund EFG, with 2006 to 2025 taken as one period?" %}
+{% include ft-chart.html id="vp-regions" src="/assets/data/article-charts.json" label="Value of one dollar in the value premium of the United States and of the developed markets outside it, June 1990 to December 2025, and the premium in four markets before and after December 2006" code=code_regions mcp="What was the average return per year of Kenneth French's value factor HML in the United States, the developed markets outside the United States, Europe and Japan from July 1990 to December 2025?" %}
 
 **Between July 1990 and December 2025 the premium was 5.0% a year in the developed markets outside the United States, against 2.1% in the United States.** The first is too large to be chance, while the second could simply be chance. Fama and French had found the premium in 12 of 13 markets in [Value versus Growth: The International Evidence](https://doi.org/10.1111/0022-1082.00080){:target="_blank"} (1998), and outside the United States it carried on.
 
@@ -319,7 +319,7 @@ The series to watch is the ten-year return of the premium next to the gap in val
 
 **Limits:** the premium is a paper portfolio that sells shares short and pays no costs, taxes or borrowing fees. Compounding daily returns gives monthly figures that differ slightly from French's own monthly files. The t-values and intervals use plain standard errors of the monthly returns. French updates the library with new versions of the underlying database, which can move earlier figures slightly.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads French's files directly ([performance docs](/projects/financetoolkit/docs/performance)). The Python button on each chart shows the code and the MCP button a question that applies the same comparison to value and growth funds, because the portfolios themselves are not available through the MCP server.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads French's files directly ([performance docs](/projects/financetoolkit/docs/performance)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
 **Further reading:** Eugene Fama and Kenneth French, [The Cross-Section of Expected Stock Returns](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"} (Journal of Finance, 1992). Eugene Fama and Kenneth French, [The Value Premium](https://doi.org/10.1093/rapstu/raaa021){:target="_blank"} (Review of Asset Pricing Studies, 2021), on what the weaker second half can and can't prove. Josef Lakonishok, Andrei Shleifer and Robert Vishny, [Contrarian Investment, Extrapolation, and Risk](https://doi.org/10.1111/j.1540-6261.1994.tb04772.x){:target="_blank"} (Journal of Finance, 1994), for the view that the premium comes from mistakes of investors.
 

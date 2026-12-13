@@ -47,12 +47,13 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
 
-# Kenneth French's 49 industry portfolios (the value-weighted returns come first in the file) and factors, daily
-industries = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "49_Industry_Portfolios_daily_CSV.zip")
-industries = industries[~industries.index.duplicated(keep="first")].loc[:"2025-12-31"]
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2025-12-31"]
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
+
+# Kenneth French's 49 industry portfolios and factors, daily
+industries = toolkit.performance.get_fama_and_french_portfolios("industries_49").loc[:"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"]
 
 
 def monthly(daily):
@@ -93,7 +94,7 @@ table["CAPM"] = table["Beta after"] * premium
 reward_for_beta, return_at_zero = np.polyfit(table["Beta after"], table["Return"], 1)
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-line" src="/assets/data/article-charts.json" label="Return per year above Treasury bills of five groups of US industries sorted on beta, next to the return the CAPM gives, 1932 to 2025" code=code_line mcp="What was the beta against the S&P 500 fund SPY of the US sector funds XLU, XLP, XLV, XLK and XLF over 1999 to 2025 as one period, and what was the compound growth rate per year of each?" %}
+{% include ft-chart.html id="cb-line" src="/assets/data/article-charts.json" label="Return per year above Treasury bills of five groups of US industries sorted on beta, next to the return the CAPM gives, 1932 to 2025" code=code_line mcp="Using Kenneth French's 49 US industry portfolios, what was the compound growth rate per year of the industries Utils, Food, Hlth, Chips and Banks between 1932 and 2025, and what was the return of the US market above Treasury bills in the same period?" %}
 
 **The CAPM put the highest-beta group 5.4 percentage points a year above the lowest, and in the data the difference was 1.0 point.** A straight line through the five groups rises 2.5 points for one unit of beta, where the model says 9.1, the return of the market. At a beta of zero that line stands at 7.8% a year above Treasury bills, where the model says zero.
 
@@ -110,12 +111,13 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
 
-# Kenneth French's 49 industry portfolios (the value-weighted returns come first in the file) and factors, daily
-industries = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "49_Industry_Portfolios_daily_CSV.zip")
-industries = industries[~industries.index.duplicated(keep="first")].loc[:"2025-12-31"]
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2025-12-31"]
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
+
+# Kenneth French's 49 industry portfolios and factors, daily
+industries = toolkit.performance.get_fama_and_french_portfolios("industries_49").loc[:"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"]
 
 
 def monthly(daily):
@@ -160,7 +162,7 @@ alphas = pd.DataFrame({name: capm(groups[name], market) for name in names}).T
 lowest_minus_highest = capm(groups["Lowest beta"] - groups["Highest beta"], market)
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-alpha" src="/assets/data/article-charts.json" label="CAPM alpha per year of five groups of US industries sorted on beta, with its 95 percent interval, 1932 to 2025" code=code_alpha mcp="What expected return does the capital asset pricing model give for the US sector funds XLU, XLP, XLV, XLK and XLF over 1999 to 2025 as one period, with SPY as the benchmark, and what was the beta of each?" %}
+{% include ft-chart.html id="cb-alpha" src="/assets/data/article-charts.json" label="CAPM alpha per year of five groups of US industries sorted on beta, with its 95 percent interval, 1932 to 2025" code=code_alpha mcp="Using Kenneth French's 49 US industry portfolios and his market factor, what was the beta of the industries Utils, Food, Hlth, Chips and Banks between 1932 and 2025 as one period?" %}
 
 **The lowest-beta group earned 2.7 percentage points a year more than the CAPM gives for its beta, and the highest-beta group 1.7 points less.** The first of those is too large to be chance, while the second could simply be chance. A portfolio that holds the lowest group and sells the highest had an alpha of 4.4 points a year, which is too large to be chance as well.
 
@@ -177,12 +179,13 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
 
-# Kenneth French's 49 industry portfolios (the value-weighted returns come first in the file) and factors, daily
-industries = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "49_Industry_Portfolios_daily_CSV.zip")
-industries = industries[~industries.index.duplicated(keep="first")].loc[:"2025-12-31"]
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2025-12-31"]
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
+
+# Kenneth French's 49 industry portfolios and factors, daily
+industries = toolkit.performance.get_fama_and_french_portfolios("industries_49").loc[:"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"]
 
 
 def monthly(daily):
@@ -221,7 +224,7 @@ months = pd.DataFrame({
 months.loc["Market"] = [market[fell].mean(), market[rose].mean(), market[worst_tenth].mean()]
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-months" src="/assets/data/article-charts.json" label="Average monthly return of five groups of US industries sorted on beta in the months in which the market fell and rose, 1932 to 2025" code=code_months mcp="What were the bull and bear betas of the US sector funds XLU, XLP, XLV, XLK and XLF against SPY over 1999 to 2025 as one period?" %}
+{% include ft-chart.html id="cb-months" src="/assets/data/article-charts.json" label="Average monthly return of five groups of US industries sorted on beta in the months in which the market fell and rose, 1932 to 2025" code=code_months mcp="Using Kenneth French's 49 US industry portfolios and his market factor, what were the betas of the industries Utils, Food, Hlth, Chips and Banks in the months in which the market beat Treasury bills and in the months in which it did not, between 1932 and 2025?" %}
 
 **In the 441 months in which the market fell, the highest-beta group lost 5.2% on average and the lowest 2.5%.** In the 687 months in which it rose they gained 4.8% and 3.0%. A beta from the five years before told quite well how a group would move with the market in the year after.
 
@@ -238,12 +241,13 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
 
-# Kenneth French's 49 industry portfolios (the value-weighted returns come first in the file) and factors, daily
-industries = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "49_Industry_Portfolios_daily_CSV.zip")
-industries = industries[~industries.index.duplicated(keep="first")].loc[:"2025-12-31"]
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2025-12-31"]
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
+
+# Kenneth French's 49 industry portfolios and factors, daily
+industries = toolkit.performance.get_fama_and_french_portfolios("industries_49").loc[:"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"]
 
 
 def monthly(daily):
@@ -281,7 +285,7 @@ deepest_fall = (value_of_one_dollar / value_of_one_dollar.cummax() - 1).min()
 sharpe_ratio = groups.mean() * 12 / (groups.std() * np.sqrt(12))
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the fifth of US industries with the lowest beta and in the fifth with the highest, 1931 to 2025, and the volatility of the five groups" code=code_growth mcp="What were the volatility per year and the maximum drawdown of the US sector funds XLU and XLK over 1999 to 2025 as one period, and what was the compound growth rate per year of each?" %}
+{% include ft-chart.html id="cb-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the fifth of US industries with the lowest beta and in the fifth with the highest, 1931 to 2025, and the volatility of the five groups" code=code_growth mcp="Using Kenneth French's 49 US industry portfolios, what were the volatility per year and the maximum drawdown of the industries Utils and Chips between 1932 and 2025 as one period, and what was the compound growth rate per year of each?" %}
 
 **One dollar grew to $61,433 in the lowest-beta group and to $22,800 in the highest.** Compounded, that is 12.4% a year against 11.3%, so the group with the higher average return ended with less money. Its volatility was 25.7% a year against 15.5%, and its deepest fall from an earlier high was 76.9% against 43.2%. Both groups hold only shares, so this compares riskier with less risky shares and says nothing about shares against a savings account.
 
@@ -298,12 +302,13 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
+from financetoolkit import Toolkit
 
-# Kenneth French's 49 industry portfolios (the value-weighted returns come first in the file) and factors, daily
-industries = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "49_Industry_Portfolios_daily_CSV.zip")
-industries = industries[~industries.index.duplicated(keep="first")].loc[:"2025-12-31"]
-factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc[:"2025-12-31"]
+toolkit = Toolkit(["SPY"], api_key="FINANCIAL_MODELING_PREP_KEY", benchmark_ticker=None)
+
+# Kenneth French's 49 industry portfolios and factors, daily
+industries = toolkit.performance.get_fama_and_french_portfolios("industries_49").loc[:"2025-12-31"]
+factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RF"]).loc[:"2025-12-31"]
 
 
 def monthly(daily):
@@ -344,7 +349,7 @@ periods = pd.DataFrame(periods).T
 since_july_1963 = groups.loc["1963-07":].mean() * 12
 
 # four other portfolios: the Fama/French factors next to the market, July 1963 to December 2025
-five_factors = obtain_fama_and_french_dataset().loc["1963-07-01":"2025-12-31"]
+five_factors = toolkit.performance.get_factor_returns(["Mkt-RF", "SMB", "HML", "RMW", "CMA"]).loc["1963-07-01":"2025-12-31"]
 five_factors = pd.DataFrame({column: monthly(five_factors[column]) for column in five_factors.columns})
 
 other_portfolios = {}
@@ -389,7 +394,7 @@ The series to watch is the return for one unit of beta next to the return of the
 
 **Limits:** the groups hold between eight and ten industries each, and an industry's beta is itself an estimate. "Too large to be chance" in the text means a t-value above 2, with plain least-squares standard errors. The 1.0-point difference between the highest and the lowest group has a t-value of 0.6. No costs or taxes are taken off, although a portfolio of industries that changes once a year trades little. French updates the library with new versions of the underlying database, which can move earlier figures slightly.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads French's files directly ([performance docs](/projects/financetoolkit/docs/performance)). The Python button on each chart shows the code and the MCP button a question that applies the same measures to US sector funds, or to the five factors, because the industry portfolios are not available through the MCP server.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads French's files directly ([performance docs](/projects/financetoolkit/docs/performance)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
 **Further reading:** William Sharpe, [Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk](https://doi.org/10.1111/j.1540-6261.1964.tb02865.x){:target="_blank"} (Journal of Finance, 1964). Eugene Fama and Kenneth French, [The Capital Asset Pricing Model: Theory and Evidence](https://doi.org/10.1257/0895330042162430){:target="_blank"} (Journal of Economic Perspectives, 2004), for the history of the tests. Andrea Frazzini and Lasse Pedersen, [Betting Against Beta](https://doi.org/10.1016/j.jfineco.2013.10.005){:target="_blank"} (Journal of Financial Economics, 2014), on why the line is flat.
 
