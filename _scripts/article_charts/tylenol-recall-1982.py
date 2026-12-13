@@ -25,6 +25,7 @@ SLUG = "tylenol-recall-1982"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 PRICES = "Daily closing prices via FinancialModelingPrep"
+LONG_PRICES = "Daily closing prices via FinancialModelingPrep, and via Yahoo Finance in the third tab"
 FILINGS = "Johnson & Johnson annual reports via FinancialModelingPrep"
 BRIDGESTONE = "Daily closing prices and Bridgestone annual reports via FinancialModelingPrep"
 
@@ -96,19 +97,29 @@ def charts() -> dict:
     # 2. the two years after, and the decade against the index
     after = rebased.loc[base:"1984-12-31"]
     decade = rebased.loc["1980-01-02":"1990-12-31"]
+    # the same ratio to the end of 2025, at the last close of each month. FinancialModelingPrep returns about 19 years
+    # per request, so this one comes from Yahoo Finance
+    recent = Toolkit(["JNJ"], api_key=key, start_date="1980-01-01", end_date="2025-12-31", benchmark_ticker="^GSPC", enforce_source="YahooFinance")
+    long_prices = recent.get_historical_data()["Close"].astype(float)
+    long_prices.index = long_prices.index.astype(str)
+    long_prices = long_prices.rename(columns={"JNJ": "jnj", "Benchmark": "index"}).dropna()
+    long_rebased = long_prices / long_prices.loc[base] * 100
+    long_rebased["relative"] = long_rebased["jnj"] / long_rebased["index"] * 100
+    month_ends = long_rebased.groupby(long_rebased.index.str[:7]).tail(1)
     out["tyl-after"] = {
         "type": "tabs",
         "title": "Share price of Johnson & Johnson and the S&P 500 after the recall",
-        "subtitle": "Daily closing prices without dividends, 29 September 1982 = 100: both to the end of 1984, and the share price divided by the index from 1980 to 1990",
+        "subtitle": "Daily closing prices without dividends, 29 September 1982 = 100: both to the end of 1984, and the share price divided by the index from 1980 to 1990 and, at the end of each month, to 2025",
         "note": [
-            "The second tab divides the rebased share price by the rebased index. A falling line means the shares did worse than the S&P 500, whatever the direction of the market, and 100 is the ratio of 29 September 1982.",
+            "The second and third tabs divide the rebased share price by the rebased index. A falling line means the shares did worse than the S&P 500, whatever the direction of the market, and 100 is the ratio of 29 September 1982.",
             SPLIT_NOTE,
-            "Dividends are left out on both sides. Johnson & Johnson paid about 2% of its share price a year in these years.",
+            "Dividends are left out on both sides. Johnson & Johnson paid about 2% of its share price a year in the 1980s.",
         ],
-        "source": PRICES,
+        "source": LONG_PRICES,
         "tabs": [
             tab("1982 to 1984", chart("line", "Johnson & Johnson and the S&P 500", after, {"jnj": "Johnson & Johnson", "index": "S&P 500"}, "number", 1)),
             tab("Against the index, 1980 to 1990", chart("line", "Johnson & Johnson divided by the S&P 500", decade, {"relative": "Johnson & Johnson relative to the S&P 500"}, "number", 1)),
+            tab("Against the index, 1980 to 2025", chart("line", "Johnson & Johnson divided by the S&P 500", month_ends, {"relative": "Johnson & Johnson relative to the S&P 500"}, "number", 1)),
         ],
     }
 
@@ -212,6 +223,11 @@ def charts() -> dict:
         "jnj last close below 100 (before 1990)": rebased["jnj"].loc[base:"1990-12-31"][rebased["jnj"].loc[base:"1990-12-31"] < 100].index[-1],
         "relative 2 Jan 1980, 31 Dec 1981": (round(rebased.loc["1980-01-02", "relative"], 1), round(rebased.loc["1981-12-31", "relative"], 1)),
         "2 Jan 1980 to 29 Sep 1982: jnj, index": (move(close, "1980-01-02", base), move(index, "1980-01-02", base)),
+        "month ends to 2025": len(month_ends),
+        "relative at the end of 2023, 2024, 2025": [month_ends["relative"].loc[d].round(1) for d in ["2023-12-29", "2024-12-31", "2025-12-31"]],
+        "end of 2025 rebased": month_ends.loc["2025-12-31"].round(1).to_dict(),
+        "relative month-end high": (round(month_ends["relative"].max(), 1), month_ends["relative"].idxmax()),
+        "last month end below 100": month_ends["relative"][month_ends["relative"] < 100].index[-1],
         "1986 closes": close.loc["1986-02-06":"1986-02-19"].to_dict(),
         "7 Feb to 14 Feb 1986: jnj, index": (move(close, base_1986, "1986-02-14"), move(index, base_1986, "1986-02-14")),
         "14 Feb 1986 one day": round(change.loc["1986-02-14"], 4),
