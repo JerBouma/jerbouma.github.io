@@ -138,22 +138,35 @@ def charts() -> dict:
         ],
     }
 
-    # 4. the whole period under the decree, against the index
-    out["att-decree"] = chart(
-        "line",
-        "Southwestern Bell and Bell Atlantic against the S&P 500",
-        relative,
-        pair,
-        "number",
-        1,
-        subtitle="Daily closing price without dividends divided by the S&P 500, 21 November 1983 to 8 February 1996, 30 December 1983 = 100",
-        directLabels=False,
-        note=[
-            "A line above 100 means the share has done better than the S&P 500 since 30 December 1983, and a rising line that it is doing better than the index at that moment. The chart ends on 8 February 1996, the day the Telecommunications Act of 1996 replaced the decree.",
+    # 4. the whole period under the decree, against the index, and the same series to December 2025
+    later = Toolkit(["T", "VZ"], api_key=key, start_date="1983-11-01", end_date="2025-12-31", benchmark_ticker="^GSPC")
+    later_history = later.get_historical_data()
+    later_history.index = later_history.index.astype(str)
+    later_prices = later_history["Close"].astype(float).rename(columns=columns).loc["1983-11-21":"2025-12-31"].dropna()
+    later_relative = pd.DataFrame({name: later_prices[name] / later_prices["index"] for name in pair})
+    later_relative = later_relative / later_relative.loc[base] * 100
+    month_ends = later_relative.groupby(later_relative.index.str[:7]).last()
+    out["att-decree"] = {
+        "type": "tabs",
+        "title": "Southwestern Bell and Bell Atlantic against the S&P 500",
+        "note": [
+            "A line above 100 means the share has done better than the S&P 500 since 30 December 1983, and a rising line that it is doing better than the index at that moment. The first tab ends on 8 February 1996, the day the Telecommunications Act of 1996 replaced the decree.",
             DIVIDEND_NOTE,
+            "Dividends count for far more over the 42 years of the second tab than over the years of the first, so without them its lines miss much more of what a shareholder earned. In the second tab Southwestern Bell is the company called AT&T from 2005 and Bell Atlantic is Verizon.",
         ],
-        source=PRICES,
-    )
+        "source": PRICES,
+        "tabs": [
+            tab("1983 to 1996", chart("line", "Southwestern Bell and Bell Atlantic against the S&P 500", relative, pair, "number", 1,
+                subtitle="Daily closing price without dividends divided by the S&P 500, 21 November 1983 to 8 February 1996, 30 December 1983 = 100",
+                directLabels=False)),
+            tab("1983 to 2025", chart("line", "Southwestern Bell and Bell Atlantic against the S&P 500", month_ends, pair, "number", 1,
+                subtitle="Month-end closing price without dividends divided by the S&P 500, November 1983 to December 2025, 30 December 1983 = 100",
+                directLabels=False)),
+        ],
+    }
+    print("to December 2025, times 30 Dec 1983:", (later_prices.loc["2025-12-31"] / later_prices.loc[base]).round(2).to_dict())
+    print("to December 2025, against the index:", later_relative.loc["2025-12-31"].round(1).to_dict())
+    print("last day at or above the index:", {name: later_relative[name][later_relative[name] >= 100].index[-1] for name in pair})
 
     # 5. then and now: eBay and PayPal
     pair_2015 = Toolkit(["EBAY", "PYPL"], api_key=key, start_date="2015-01-01", end_date="2022-12-31", benchmark_ticker="^GSPC")

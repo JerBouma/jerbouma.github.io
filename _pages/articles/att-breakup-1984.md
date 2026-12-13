@@ -138,38 +138,47 @@ net_margin = net_income / revenue
 
 The profit on that revenue was high and steady. Southwestern Bell kept 12.6% of its revenue as net income in 1985 and 13.0% in 1992, and its net income rose from $996 million to $1,302 million. Bell Atlantic's net margin went from 12.0% to 10.6%.
 
-This is the picture of a utility. A company that grows 3% to 5% a year and earns the same margin every year does not triple in value in six years because of its results. For a shareholder of the old AT&T, the gain on these shares came from how the market valued the parts once they were separate.
+These are the figures of a utility, and a company that grows 3% to 5% a year on a steady margin does not triple in value in six years because of its results. For a shareholder of the old AT&T, the gain on these shares came from how the market valued the parts once they were separate.
 
 ## After 1989 the Lead Stopped Growing
 
-The multiple could double only once. Both shares against the index over the whole period in which the decree applied:
+Both shares against the index over the whole period in which the decree applied, and in the second tab up to December 2025:
 
 {% capture code_decree %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["T", "VZ"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1983-11-01", end_date="1996-12-31", benchmark_ticker="^GSPC")
+toolkit = Toolkit(["T", "VZ"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1983-11-01", end_date="2025-12-31", benchmark_ticker="^GSPC")
 
 history = toolkit.get_historical_data()
 history.index = history.index.astype(str)
-prices = history["Close"].loc["1983-11-21":"1996-02-08"].dropna()
+all_prices = history["Close"].loc["1983-11-21":"2025-12-31"].dropna()
 
 # each share divided by the index: above 100 is better than the S&P 500 since 30 December 1983
-relative = prices[["T", "VZ"]].div(prices["Benchmark"], axis=0)
-relative = relative / relative.loc["1983-12-30"] * 100
+all_relative = all_prices[["T", "VZ"]].div(all_prices["Benchmark"], axis=0)
+all_relative = all_relative / all_relative.loc["1983-12-30"] * 100
+month_ends = all_relative.groupby(all_relative.index.str[:7]).last()
+times_1983 = all_prices.loc["2025-12-31"] / all_prices.loc["1983-12-30"]
+last_month_ahead = month_ends.apply(lambda share: share[share >= 100].index[-1])
+
+# the first tab ends on the day the decree was replaced
+prices = all_prices.loc[:"1996-02-08"]
+relative = all_relative.loc[:"1996-02-08"]
 
 first_six_years = prices.loc["1989-12-29"] / prices.loc["1983-12-30"] - 1
 after_1989 = prices.loc["1996-02-08"] / prices.loc["1989-12-29"] - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="att-decree" src="/assets/data/article-charts.json" label="Daily closing prices of Southwestern Bell and Bell Atlantic divided by the S&P 500 from 21 November 1983 to 8 February 1996, with 30 December 1983 set to 100" code=code_decree mcp="How did the share prices of AT&T (T, the former Southwestern Bell) and Verizon (VZ, the former Bell Atlantic) do against the S&P 500 from 30 December 1983 to 8 February 1996, and how much of the difference was made before the end of 1989?" %}
+{% include ft-chart.html id="att-decree" src="/assets/data/article-charts.json" label="Closing prices of Southwestern Bell and Bell Atlantic divided by the S&P 500, 1983 to 1996 and 1983 to 2025, with 30 December 1983 set to 100" code=code_decree mcp="How did the share prices of AT&T (T, the former Southwestern Bell) and Verizon (VZ, the former Bell Atlantic) do against the S&P 500 from 30 December 1983 to 31 December 2025, where did they stand on 8 February 1996, and how much of the difference was made before the end of 1989?" %}
 
 **From 29 December 1989 to 8 February 1996 Southwestern Bell rose 85.1%, the S&P 500 85.7% and Bell Atlantic 29.2%.** Southwestern Bell kept the lead it had built, at 51.5% ahead of the index on the last day, and Bell Atlantic gave most of it back and ended 10.8% ahead.
 
 The multiples had stopped rising. Southwestern Bell's price-to-earnings ratio was 17.5 at the end of 1989 and 17.0 at the end of 1992, and Bell Atlantic's went from 18.4 to 14.7. From then on the shares could rise only as fast as the earnings, and at these companies that was not fast.
 
-The chart ends on 8 February 1996 because the rules changed that day. The Telecommunications Act of 1996 replaced the restrictions of the decree with its own, and it gave the regional companies a way into long distance. In the years that followed the pieces were put back together. Bell Atlantic became Verizon Communications on 30 June 2000. Southwestern Bell, by then called SBC Communications, bought AT&T itself on 18 November 2005 and took its name. From that day the share with the AT&T name was that of the regional company that had received 9.49% of the value in 1984.
+The first tab ends on 8 February 1996 because the rules changed that day. The Telecommunications Act of 1996 replaced the restrictions of the decree with its own, and it gave the regional companies a way into long distance. In the years that followed the pieces were put back together. Bell Atlantic became Verizon Communications on 30 June 2000. Southwestern Bell, by then called SBC Communications, bought AT&T itself on 18 November 2005 and took its name. From that day the share with the AT&T name was that of the regional company that had received 9.49% of the value in 1984.
+
+Counted from 30 December 1983, the former Bell Atlantic was last ahead of the S&P 500 at a month end in September 2001 and the former Southwestern Bell in March 2009. In December 2025 Southwestern Bell, by then called AT&T, stood at 6.7 times its starting price and Bell Atlantic, by then Verizon, at 5.6 times, against 41.5 times for the S&P 500, all without dividends.
 
 ## Then and Now: PayPal's Multiple Went Up and Came Back
 
@@ -210,13 +219,13 @@ For the shares that come out of a breakup I would therefore split every gain int
 
 ### Data and method
 
-**Source:** the daily closing prices of Southwestern Bell (ticker T), Bell Atlantic (ticker VZ) and the S&P 500 from 21 November 1983 to 8 February 1996, and of PayPal, eBay and the S&P 500 from 6 July 2015 to 30 December 2022, the annual income statements of the two telephone companies for 1985 to 1992 and of PayPal for 2015 to 2022, and the 10-year Treasury yield, all from FinancialModelingPrep. The size of the Bell System, the dates of the settlement and the division of the business come from the opinion of the District Court for the District of Columbia of 11 August 1982. The distribution of the shares, the division of the cost and the dates of the later mergers come from the investor pages of AT&T and Verizon, and the end of the decree from the Telecommunications Act of 1996. The terms of the PayPal distribution come from eBay's press release of 26 June 2015. All are listed under Further reading.
+**Source:** the daily closing prices of Southwestern Bell (ticker T), Bell Atlantic (ticker VZ) and the S&P 500 from 21 November 1983 to 31 December 2025, and of PayPal, eBay and the S&P 500 from 6 July 2015 to 30 December 2022, the annual income statements of the two telephone companies for 1985 to 1992 and of PayPal for 2015 to 2022, and the 10-year Treasury yield, all from FinancialModelingPrep. The size of the Bell System, the dates of the settlement and the division of the business come from the opinion of the District Court for the District of Columbia of 11 August 1982. The distribution of the shares, the division of the cost and the dates of the later mergers come from the investor pages of AT&T and Verizon, and the end of the decree from the Telecommunications Act of 1996. The terms of the PayPal distribution come from eBay's press release of 26 June 2015. All are listed under Further reading.
 
 **How the series is built:** the share prices are adjusted for later share splits and spin-offs and leave out dividends, and the S&P 500 is the price index. The prices of the regional shares start on 21 November 1983, six weeks before the breakup took effect. The statements in this dataset start in 1985. The ticker T belongs to the former Southwestern Bell and VZ to the former Bell Atlantic. The AT&T that was broken up and the five other regional companies (Ameritech, BellSouth, NYNEX, Pacific Telesis and US West) were later taken over and have no prices in the dataset.
 
-**What I did to it:** the share prices of 1983 to 1996 are set to 100 on 30 December 1983, the last close before the breakup, and those of PayPal and eBay on 17 July 2015. A share against the index is its price divided by the S&P 500, also set to 100 on that day. The price-to-earnings ratio is the closing price at the end of the year divided by the diluted earnings per share of that year, and the earnings yield is its inverse. Growth per year is the compound rate between the first and the last year. The net margin is net income divided by revenue.
+**What I did to it:** the share prices of 1983 to 2025 are set to 100 on 30 December 1983, the last close before the breakup, and those of PayPal and eBay on 17 July 2015. A share against the index is its price divided by the S&P 500, also set to 100 on that day. The chart that runs to December 2025 takes the last close of each month. The price-to-earnings ratio is the closing price at the end of the year divided by the diluted earnings per share of that year, and the earnings yield is its inverse. Growth per year is the compound rate between the first and the last year. The net margin is net income divided by revenue.
 
-**Limits:** two of the seven regional companies are not the whole breakup, and the parent is missing, so I cannot say what a shareholder who kept all eight shares earned. Without dividends the lead of the regional shares over the index is understated, because they paid more dividend than the average share in the index. The division of 28.5% and 71.5% is a tax figure of AT&T, which I read as the division of the market value at the time. The multiple of 1984 cannot be calculated because the statements start in 1985, and for Southwestern Bell the revenue of 1988 in the dataset is lower than that of the years around it, which I could not check against a filing. That the higher multiple came from a changed view of the regional companies is my reading and cannot be tested with these numbers.
+**Limits:** two of the seven regional companies are not the whole breakup, and the parent is missing, so I cannot say what a shareholder who kept all eight shares earned. Without dividends the lead of the regional shares over the index is understated, because they paid more dividend than the average share in the index. For the same reason the two shares are not as far behind the index in December 2025 as the second tab shows. The division of 28.5% and 71.5% is a tax figure of AT&T, which I read as the division of the market value at the time. The multiple of 1984 cannot be calculated because the statements start in 1985, and for Southwestern Bell the revenue of 1988 in the dataset is lower than that of the years around it, which I could not check against a filing. That the higher multiple came from a changed view of the regional companies is my reading and cannot be tested with these numbers.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([historical data and statements docs](/projects/financetoolkit/docs/toolkit)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
