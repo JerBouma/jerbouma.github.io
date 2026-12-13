@@ -41,7 +41,7 @@ Nadella took over a company whose earnings had grown for years while its share p
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["MSFT"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2014-01-01", end_date="2024-06-30", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
+toolkit = Toolkit(["MSFT"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2014-01-01", end_date="2025-12-31", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
 
 prices = toolkit.get_historical_data()["Close"].dropna()
 prices.index = prices.index.astype(str)
@@ -50,12 +50,18 @@ prices.index = prices.index.astype(str)
 rebased = prices / prices.loc["2014-02-03"] * 100
 end_of_fiscal_2024 = rebased.loc["2024-06-28"]
 
-market_value = toolkit.ratios.get_market_cap()
+# the first tab stops at the end of the fiscal year to June 2024, the third runs to the end of 2025
+to_june_2024 = rebased.loc[:"2024-06-30"]
+end_of_2025 = rebased.loc["2025-12-31"]
+
+market_value = toolkit.ratios.get_market_cap().loc[:, :"2024"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="msn-price" src="/assets/data/article-charts.json" label="Share price of Microsoft and the S&P 500, weekly closing prices with 3 February 2014 set to 100, January 2014 to June 2024, and Microsoft's market value per fiscal year to June, 2010 to 2024" code=code_price mcp="What were the daily closing prices of Microsoft (MSFT) and the S&P 500 (^GSPC) from 1 January 2014 to 30 June 2024, how much did each rise between 3 February 2014 and 28 June 2024, and what was Microsoft's market capitalisation at the end of each fiscal year from 2010 to 2024?" %}
+{% include ft-chart.html id="msn-price" src="/assets/data/article-charts.json" label="Share price of Microsoft and the S&P 500, weekly closing prices with 3 February 2014 set to 100, January 2014 to June 2024 and to December 2025, and Microsoft's market value per fiscal year to June, 2010 to 2024" code=code_price mcp="What were the daily closing prices of Microsoft (MSFT) and the S&P 500 (^GSPC) from 1 January 2014 to 31 December 2025, how much did each rise between 3 February 2014 and 28 June 2024, where did both stand at the end of 2025 compared with 3 February 2014, and what was Microsoft's market capitalisation at the end of each fiscal year from 2010 to 2024?" %}
 
 **Between 3 February 2014 and 28 June 2024 Microsoft's shares rose 12.3 times, while the S&P 500 rose 3.1 times.** That is 27% a year against 12%, both without dividends. Until the middle of 2015 Microsoft stayed within a few points of the index, and most of the gap opened in the years after that.
+
+From June 2024 to the end of 2025 the shares rose less than the index. They reached a closing high of $542.07 on 28 October 2025, and in December 2025 they ended the year at $483.62, 13.3 times their close of 3 February 2014, while the S&P 500 stood at 3.9 times its level of that day, both without dividends.
 
 Microsoft's market value went from $350 billion at the end of the fiscal year to June 2014 to $3.3 trillion at the end of the year to June 2024. That is a little less than the rise in the share price, because Microsoft bought back shares over these years and the number of shares fell by about 11%.
 
@@ -79,9 +85,9 @@ share_of_revenue = products.div(revenue, axis=1).loc[:, "2017":"2024"]
 {% endcapture %}
 {% include ft-chart.html id="msn-mix" src="/assets/data/article-charts.json" label="Microsoft's revenue by product line per fiscal year to June, 2017 to 2024, in billions of dollars and as a share of revenue" code=code_mix mcp="What was Microsoft's (MSFT) revenue per product segment in each fiscal year from 2017 to 2024, and what share of total revenue did server products and cloud services, Office and Windows have in 2017 and in 2024?" %}
 
-**Server products and cloud services grew from $21.6 billion in the fiscal year to June 2017 to $97.7 billion in the year to June 2024, from 22% of revenue to 40%.** Over the same years Office went from $25.6 billion to $54.9 billion, and grew by a quarter, to $23.2 billion, while its share of revenue halved from 19% to 9.5%.
+**Server products and cloud services grew from $21.6 billion in the fiscal year to June 2017 to $97.7 billion in the year to June 2024, from 22% of revenue to 40%.** Over the same years Office went from $25.6 billion to $54.9 billion, while Windows grew by only a quarter, to $23.2 billion, and its share of revenue halved from 19% to 9.5%.
 
-Next to that, Microsoft bought revenue. LinkedIn joined on 8 December 2016 for $27.0 billion and Activision Blizzard in October 2023, which explains most of the jump in everything else in the last year. Total revenue grew from $86.8 billion in the year to June 2014 to $245.1 billion in the year to June 2024, 2.8 times as much.
+Next to that, Microsoft bought revenue. LinkedIn joined on 8 December 2016 for $27.0 billion, and Activision Blizzard followed in October 2023, which explains most of the jump in everything else in the last year. Total revenue grew from $86.8 billion in the year to June 2014 to $245.1 billion in the year to June 2024, 2.8 times as much.
 
 ## The Operating Margin Rose From 32% to 45%
 
@@ -104,7 +110,7 @@ capital_spending = -cash_flow.loc["Capital Expenditure", "2010":"2024"] / income
 {% endcapture %}
 {% include ft-chart.html id="msn-margins" src="/assets/data/article-charts.json" label="Microsoft's gross and operating margin and its capital spending as a share of revenue per fiscal year to June, 2010 to 2024" code=code_margins mcp="What were Microsoft's (MSFT) gross margin and operating margin in each fiscal year from 2010 to 2024, and how much did it spend on capital expenditure as a share of revenue in each of those years?" %}
 
-**The operating margin was 32.0% in the fiscal year to June 2014 and 44.6% in the year to June 2024, while the gross margin fell from 80.2% in 2010 to a low of 64.0% in 2016.** The deepest dip came from a purchase agreed before Nadella started. Microsoft completed the purchase of Nokia's phone business on 25 April 2014, and in the fiscal year to June 2015 it wrote off $7.5 billion of it and set out a plan to cut up to 7,800 jobs. With integration and restructuring costs, that took $10.0 billion off operating income and the margin down to 19.4%.
+**The operating margin was 32.0% in the fiscal year to June 2014 and 44.6% in the year to June 2024, while the gross margin fell from 80.2% in 2010 to a low of 64.0% in 2016.** The deepest dip in the operating margin came from a purchase agreed before Nadella started. Microsoft completed the purchase of Nokia's phone business on 25 April 2014, and in the fiscal year to June 2015 it wrote off $7.5 billion of it and set out a plan to cut up to 7,800 jobs. With integration and restructuring costs, that took $10.0 billion off operating income and the margin down to 19.4%.
 
 After 2016 the gross margin came back to 69.8%, and the operating margin rose further, because research, sales and administration grew much more slowly than revenue. What the cloud cost in investment is in the second tab: capital spending, most of it on data centres, went from $5.5 billion, or 6.3% of revenue, in the year to June 2014 to $44.5 billion, or 18.1%, in the year to June 2024.
 
@@ -176,7 +182,7 @@ The two cases share the order of events. The move to the cloud first cost margin
 
 **How the series is built:** the share prices are in dollars and euros, adjusted for splits and without dividends. The S&P 500 is a price index and the DAX a total return index, which includes dividends. Microsoft's fiscal year ends on 30 June and SAP's on 31 December. Earnings per share are diluted. Revenue by product line follows the lines Microsoft reports in its notes, which in the source start in the fiscal year to June 2017.
 
-**What I did to it:** the share prices are set to 100 on 3 February 2014 for Microsoft and on 23 October 2020 for SAP, and the charts show the last close of each week. The yearly growth rates compound the change from 3 February 2014 to 28 June 2024. The price-to-earnings ratio divides the share price on the last trading day of the fiscal year by the diluted earnings per share of that year. In the split of the share price, price, earnings per share and ratio are each set to 100 in the fiscal year to June 2014, and the shares of 63% and 37% are the logarithms of the growth in earnings per share and in the ratio, each divided by the logarithm of the growth in the price. Everything else in the revenue chart is total revenue minus the three named product lines.
+**What I did to it:** the share prices are set to 100 on 3 February 2014 for Microsoft and on 23 October 2020 for SAP, and the charts show the last close of each week. The third tab of the first chart runs Microsoft and the S&P 500 on to 31 December 2025. The yearly growth rates compound the change from 3 February 2014 to 28 June 2024. The price-to-earnings ratio divides the share price on the last trading day of the fiscal year by the diluted earnings per share of that year. In the split of the share price, price, earnings per share and ratio are each set to 100 in the fiscal year to June 2014, and the shares of 63% and 37% are the logarithms of the growth in earnings per share and in the ratio, each divided by the logarithm of the growth in the price. Everything else in the revenue chart is total revenue minus the three named product lines.
 
 **Limits:** the price-to-earnings ratio uses the earnings of the year just ended, so one-off charges lift it for a year. Revenue by product line before 2017 is reported in other groupings, so the chart can't show the mix at the start of Nadella's tenure. Capital spending leaves out data centres that Microsoft leases. The reasons I give for the rise in the ratio are readings that these numbers can't test.
 

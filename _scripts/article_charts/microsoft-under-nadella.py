@@ -100,18 +100,25 @@ def charts() -> tuple[dict, dict]:
     weeks = weekly(rebased.loc["2014-01-01":str(FISCAL_END.date())])
     market_cap = ratio_row(toolkit.ratios.get_market_cap(), "MSFT") / 1e9
     value = pd.DataFrame({"cap": market_cap}).loc["2010":"2024"]
+    # the same share prices to the end of 2025, for the third tab
+    later = Toolkit(["MSFT"], api_key=key, start_date="2014-01-01", end_date="2025-12-31", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
+    long_prices = closes(later, {"MSFT": "msft", "Benchmark": "index"})
+    long_rebased = long_prices / long_prices.loc[BEFORE] * 100
+    long_weeks = weekly(long_rebased.loc["2014-01-01":"2025-12-31"])
     out["msn-price"] = {
         "type": "tabs",
         "title": "Share price of Microsoft and the S&P 500, and Microsoft's market value",
-        "subtitle": "Weekly closing prices, 3 February 2014 = 100, January 2014 to June 2024; market value in billions of dollars at the end of each fiscal year to June, 2010 to 2024",
+        "subtitle": "Weekly closing prices, 3 February 2014 = 100, January 2014 to June 2024 and, in the third tab, to December 2025; market value in billions of dollars at the end of each fiscal year to June, 2010 to 2024",
         "note": [
             "Each point is the last close of a week, without dividends, and the S&P 500 is a price index. Both lines are set to 100 on 3 February 2014, the last close before Microsoft named Satya Nadella chief executive.",
             "The market value is the share price at the end of the fiscal year times the number of shares.",
+            "The third tab runs the lines of the first tab on to 31 December 2025, again without dividends.",
         ],
         "source": NASDAQ,
         "tabs": [
             tab("Share price", chart("line", "Microsoft and the S&P 500", weeks, {"msft": "Microsoft", "index": "S&P 500"}, "number", 1)),
             tab("Market value", chart("bar", "Market value", value, {"cap": "Market value"}, "number", 1)),
+            tab("2014 to 2025", chart("line", "Microsoft and the S&P 500", long_weeks, {"msft": "Microsoft", "index": "S&P 500"}, "number", 1)),
         ],
     }
 
@@ -226,6 +233,9 @@ def charts() -> tuple[dict, dict]:
         }
     ).loc["2013":"2024"]
     summary = {
+        "end_2025": [str(long_prices.index[-1].date()), long_prices.iloc[-1].round(2).to_dict(), long_rebased.iloc[-1].round(1).to_dict()],
+        "cagr_2025": [round((long_rebased.iloc[-1][c] / 100) ** (1 / ((long_prices.index[-1] - BEFORE).days / 365.25)) - 1, 4) for c in ["msft", "index"]],
+        "high_to_2025": [str(long_prices["msft"].idxmax().date()), round(float(long_prices["msft"].max()), 2)],
         "sizes": {name: len(json.dumps(spec)) for name, spec in out.items()},
         "before": [str(BEFORE.date()), p.loc[BEFORE].round(2).to_dict()],
         "appointment_day": round(p.loc["2014-02-04", "msft"] / p.loc[BEFORE, "msft"] - 1, 4),
