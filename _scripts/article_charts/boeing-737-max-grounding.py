@@ -109,19 +109,25 @@ def charts() -> tuple[dict, dict]:
             "margin": income["Operating Income"] / income["Revenue"],
         }
     ).loc["2015":"2023"]
+    # the third tab runs to 2025, the rest of the article stops at 2023
+    later = Toolkit(["BA"], api_key=key, start_date="2015-01-01", end_date="2025-12-31", enforce_source="FinancialModelingPrep")
+    l_income = statement(later.get_income_statement(), "2015", "2025")
+    l_accounts = pd.DataFrame({"revenue": l_income["Revenue"] / 1e9, "operating": l_income["Operating Income"] / 1e9})
     out["max-income"] = {
         "type": "tabs",
         "title": "Boeing's revenue and operating income",
-        "subtitle": "Per year, 2015 to 2023, in billions of US dollars, and operating income as a share of revenue",
+        "subtitle": "Per year, 2015 to 2023, in billions of US dollars, and operating income as a share of revenue; in the third tab revenue and operating income from 2015 to 2025",
         "note": [
             "Boeing's financial year is the calendar year. Operating income is the loss or earnings from operations in Boeing's own accounts, before interest and tax.",
             "Boeing booked most of the compensation it agreed with airlines for the grounding as a reduction of revenue, so part of the fall in revenue in 2019 is a charge and not lost sales.",
             "The losses of 2020 and later also include the fall in air travel during the Covid-19 pandemic and charges on the 777X and 787 programmes.",
+            "Operating income of 2025 includes a gain of $9.6 billion on the sale of Boeing's Digital Aviation Solutions business.",
         ],
         "source": FILINGS,
         "tabs": [
-            tab("Revenue and operating income", chart("bar", "Revenue and operating income", accounts, {"revenue": "Revenue", "operating": "Operating income"}, "number", 2)),
+            tab("2015 to 2023", chart("bar", "Revenue and operating income", accounts, {"revenue": "Revenue", "operating": "Operating income"}, "number", 2)),
             tab("Operating margin", chart("bar", "Operating income as a share of revenue", accounts, {"margin": "Operating margin"}, "percent", 4)),
+            tab("2015 to 2025", chart("bar", "Revenue and operating income, 2015 to 2025", l_accounts, {"revenue": "Revenue", "operating": "Operating income"}, "number", 2)),
         ],
     }
 
@@ -223,6 +229,7 @@ def charts() -> tuple[dict, dict]:
         "end_2023": r.loc["2023-12-29"].round(1).to_dict(),
         "close": {d: round(s.loc[d], 2) for d in ["2019-03-08", "2019-03-01", "2020-11-18", "2023-12-29"]},
         "accounts": accounts.round(3).to_dict(),
+        "accounts_to_2025": l_accounts.round(3).to_dict(),
         "sheet": sheet.round(2).to_dict(),
         "flows": flows.round(2).to_dict(),
         "buybacks_2013_2019": round(-cash.loc["2013":"2019", "Common Stock Purchased"].sum() / 1e9, 2),
