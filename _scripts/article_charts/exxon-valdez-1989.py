@@ -160,7 +160,7 @@ def charts() -> dict:
             "Exxon's line is its share price with each dividend reinvested on the day the shares went ex-dividend. The S&P 500 line is the total return index, which reinvests the dividends of the companies in the index. The data of that index starts on 4 January 1988.",
             "The second tab divides the first line by the second. A falling line means Exxon did worse than the index, whatever the direction of the market, and 100 is the ratio of 23 March 1989.",
             "Exxon paid out about 5% of its share price a year in dividends in these years, against about 3.5% for the index, so a comparison of share prices alone would put Exxon well behind.",
-            "The third tab runs the ratio of the second to December 2025, at month ends, on prices from Yahoo Finance. The adjusted prices of FinancialModelingPrep for Exxon break on 2 January 2008, which would halve the return from that day on.",
+            "The third tab runs the ratio of the second to December 2025, at month ends, on prices from Yahoo Finance. The adjusted prices of FinancialModelingPrep for Exxon break on 2 January 2008, with a false fall of about half on that day.",
         ],
         "source": "Daily prices and dividends via FinancialModelingPrep (third tab: Yahoo Finance), S&P 500 Total Return index",
         "tabs": [

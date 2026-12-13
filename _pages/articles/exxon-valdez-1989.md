@@ -30,7 +30,7 @@ cover:
 
 Exxon's shares closed at the same price on 27 March 1989 as on 23 March. In between, just after midnight on Good Friday, 24 March, the tanker Exxon Valdez had run onto Bligh Reef in Prince William Sound, Alaska, and spilled about 11 million gallons of crude oil into the sound.
 
-What did the spill cost Exxon's shareholders? Less than the accounts suggest, as the shares were never more than 6.2% below their level of 23 March and were back there after 20 trading days. In the same year the spill took $1.68 billion after tax off the profit, which is a third of it, and the legal side ran until 2008. After an environmental disaster, investors have to put a price on a bill that nobody can add up yet, and Exxon shows how they did that in 1989. I follow the company through its daily share price against the S&P 500 from 1988 to 1994, its annual statements for 1985 to 1994, and the press reports, filings and court rulings of those years.
+What did the spill cost Exxon's shareholders? Less than the accounts suggest. The shares were never more than 6.2% below their level of 23 March and were back there after 20 trading days. In the same year the spill took $1.68 billion after tax off the profit, which is a third of it, and the legal side ran until 2008. After an environmental disaster, investors have to put a price on a bill that nobody can add up yet, and Exxon shows how they did that in 1989. I follow the company through its daily share price against the S&P 500 from 1988 to 1994, its annual statements for 1985 to 1994, and the press reports, filings and court rulings of those years.
 
 ## The Shares Did Not Move on the First Day
 
@@ -63,7 +63,7 @@ value_lost = (prices.loc["1989-03-23", "XOM"] - prices.loc["1989-04-11", "XOM"])
 {% endcapture %}
 {% include ft-chart.html id="xv-spill" src="/assets/data/article-charts.json" label="Share price of Exxon and the S&P 500, daily closing prices with 23 March 1989 set to 100, and shares of Exxon traded per day, 1 March to 30 June 1989" code=code_spill mcp="What were the daily closing prices and the daily volume of Exxon (XOM) and the S&P 500 (^GSPC) from 1 March to 30 June 1989, and how far below its close of 23 March 1989 did Exxon close at its lowest?" %}
 
-**The lowest close came on 11 April 1989, 6.2% below 23 March, while the S&P 500 was 3.3% higher.** At about 1.28 billion shares and $44.52 a share, that fall took roughly $3.5 billion off a market value of $57 billion. Trading barely changed, as the busiest day of the first two weeks saw 1.7 times the volume of a median day between January and the spill. The shares slid slowly over 12 trading days, without a rush to sell.
+**The lowest close came on 11 April 1989, 6.2% below 23 March, while the S&P 500 was 3.3% higher.** At about 1.28 billion shares and $44.52 a share, that fall took roughly $3.5 billion off a market value of $57 billion. Trading barely changed, and the busiest day of the first two weeks saw 1.7 times the volume of a median day between January and the spill. The shares slid slowly over 12 trading days, without a rush to sell.
 
 The shares closed above their level of 23 March again on 21 April, after 20 trading days. Compared with the index it looks worse, because the S&P 500 kept rising and by 8 June the shares were 13.1% behind it.
 
@@ -93,7 +93,7 @@ net_income_without_provision = income.loc["Net Income", "1989"] + 1.68
 
 Next to that, the company kept paying shareholders more. In the third quarter of 1989 Exxon raised the dividend by 5 cents to 60 cents a share, and in 1990 net income was back at $4.94 billion. The market had valued the shares on what the oil business earned year after year, and the accounts showed that this had not changed.
 
-Compared with the low of 11 April, the provision was about half of the $3.5 billion the shares had lost. A provision is a best guess though, and this one left out the claims in court, which were the hardest part to count.
+Compared with the low of 11 April, the provision was about half of the $3.5 billion the shares had lost. A provision is a best guess, though, and this one left out the claims in court, which were the hardest part to count.
 
 ## The Legal Bill Ran for Nineteen Years
 
@@ -139,7 +139,7 @@ month_ends = long_relative.groupby(long_relative.index.str[:7]).last()
 
 From 1988 to 1994 the spill is hard to find in the second tab. With dividends reinvested, Exxon was furthest behind the index on 1 September 1989, at 18.4% below the ratio of 23 March, and furthest ahead on 24 September 1990, 10.2% above it, after Iraq's invasion of Kuwait on 2 August had driven up the oil price. At the end of 1994 Exxon had returned 79.7% since the day before the spill and the index 90.6%, which leaves Exxon 5.7% behind. The oil price moved Exxon's shares far more than the spill did in these years.
 
-In the third tab the same ratio runs on. At the end of 2008, the year in which the index crashed, Exxon, which has been ExxonMobil since 1999, was 178.5% ahead of it. That lead did not last. In December 2025 Exxon was 25.2% behind, having returned 3,671% since 23 March 1989 with dividends reinvested, against 4,938% for the S&P 500.
+In the third tab the same ratio runs on. Exxon has been ExxonMobil since 1999, and at the end of 2008, when the index had a very bad year, it was 178.5% ahead of the S&P 500. That lead did not last. By December 2025, with dividends reinvested, Exxon had grown 37.7 times since 23 March 1989 and the index 50.4 times, which left Exxon 25.2% behind.
 
 ## Then and Now: Vale Lost a Quarter in a Day
 
