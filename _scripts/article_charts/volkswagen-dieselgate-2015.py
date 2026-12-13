@@ -144,25 +144,34 @@ def charts() -> tuple[dict, dict]:
         "format": "number",
     }
 
-    # 4. the shares from 2014 to the end of 2019, weekly
-    weekly = rebased.loc["2014-01-02":"2019-12-31"]
-    weekly = weekly.groupby(weekly.index.to_period("W-FRI")).tail(1)
+    # 4. the shares from 2014, weekly: to the end of 2019, and in the second tab to the end of 2025
+    long_toolkit = Toolkit(["VOW3.DE", "BMW.DE"], api_key=key, start_date="2014-01-01", end_date="2025-12-31", benchmark_ticker="^GDAXI", convert_currency=False, enforce_source="FinancialModelingPrep")
+    long_history = long_toolkit.get_historical_data()
+    long_prices = long_history["Close"].astype(float).rename(columns={"VOW3.DE": "vw", "BMW.DE": "bmw", "Benchmark": "index"})
+    long_prices.index = pd.to_datetime(long_prices.index.astype(str))
+    long_prices = long_prices.dropna()
+    long_rebased = long_prices / long_prices.loc[base] * 100
+
+    def weekly_chart(frame, period):
+        weekly = frame.groupby(frame.index.to_period("W-FRI")).tail(1)
+        weekly.index = [str(d.date()) for d in weekly.index]
+        names = {"vw": "Volkswagen", "bmw": "BMW", "index": "DAX"}
+        return tab(period, chart("line", f"Volkswagen, BMW and the DAX, {period}", weekly, names, "number", 1))
+
     out["vw-years"] = {
-        "type": "line",
+        "type": "tabs",
         "title": "Share price of Volkswagen, BMW and the DAX",
-        "subtitle": "Weekly closing prices in euros without dividends, 18 September 2015 = 100, January 2014 to 30 December 2019",
+        "subtitle": "Weekly closing prices in euros without dividends, 18 September 2015 = 100, January 2014 to 30 December 2019 and, in the second tab, to 30 December 2025",
         "note": [
             "Each point is the last close of a week. All three lines are set to 100 on 18 September 2015, the last close before the news of the EPA notice reached the market.",
             "The DAX is a total return index: it adds the dividends of its members back in, while the two company lines leave them out.",
+            "The dividends left out of the Volkswagen line include €19.06 per preference share paid in December 2022, on top of the €7.56 paid in May of that year.",
         ],
         "source": XETRA,
-        "x": [str(d.date()) for d in weekly.index],
-        "series": [
-            {"name": "Volkswagen", "data": values(weekly["vw"], 1)},
-            {"name": "BMW", "data": values(weekly["bmw"], 1)},
-            {"name": "DAX", "data": values(weekly["index"], 1)},
+        "tabs": [
+            weekly_chart(rebased.loc["2014-01-02":"2019-12-31"], "2014 to 2019"),
+            weekly_chart(long_rebased.loc["2014-01-02":"2025-12-31"], "2014 to 2025"),
         ],
-        "format": "number",
     }
 
     # 5. then and now: Mitsubishi Motors after its fuel economy admission of 20 April 2016
@@ -219,6 +228,9 @@ def charts() -> tuple[dict, dict]:
         "m_nissan_day": round(m_prices["mmc"].loc["2016-05-12"] / m_prices["mmc"].loc["2016-05-11"] - 1, 4),
         "m_end_mar_2017": m_rebased.loc["2017-03-31"].round(1).to_dict(),
         "m_accounts": m_accounts.round(1).to_dict(),
+        "end_2025": long_rebased.loc["2025-12-30"].round(1).to_dict(),
+        "last_above_100": str(long_rebased.index[long_rebased["vw"] >= 100][-1].date()),
+        "income_2025": (long_toolkit.get_income_statement().loc["VOW3.DE"].loc[["Revenue", "Operating Income"], "2025"].astype(float) / 1e9).round(3).to_dict(),
     }
     return out, summary
 
