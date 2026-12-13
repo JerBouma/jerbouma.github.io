@@ -182,7 +182,7 @@ def charts():
     out["csd-timing"] = {
         "type": "line", "title": "Credit spread in December and defaults in the next year",
         "subtitle": "Baa spread over the 10-year Treasury in the December before, and the default rate of B companies in the year itself, 2000 to 2025",
-        "x": [str(y) for y in pairs.index], "format": "percent",
+        "x": [str(y) for y in pairs.index], "format": "percent", "directLabels": False,
         "series": [{"name": "B default rate", "data": values(pairs["B"], 5)}, {"name": "Spread the December before", "data": values(pairs["spread"])}],
         "note": [
             f"The correlation between the two lines is {pairs['spread'].corr(pairs['B']):.2f} over the {len(pairs)} years, and {rest['spread'].corr(rest['B']):.2f} without 2001, 2002 and 2009. With {len(rest)} years a correlation that low can't be told apart from zero.",

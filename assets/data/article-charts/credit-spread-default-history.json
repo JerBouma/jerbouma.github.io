@@ -7269,6 +7269,7 @@
     "2025"
    ],
    "format": "percent",
+   "directLabels": false,
    "series": [
     {
      "name": "B default rate",
