@@ -26,10 +26,10 @@ SLUG = "variance-risk-premium"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
-SOURCE_SP = "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+SOURCE_SP = "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
 SOURCE_MARKETS = (
     "Cboe, VIX, VXN, VXD, Gold ETF and Crude Oil ETF volatility indices; S&P Dow Jones Indices; Nasdaq; "
-    "SPDR Gold Shares and United States Oil Fund (daily closes) via Yahoo Finance, data to 31 December 2024"
+    "SPDR Gold Shares and United States Oil Fund (daily closes) via Yahoo Finance, data to 31 December 2025"
 )
 
 MARKETS = {
@@ -43,14 +43,14 @@ MARKETS = {
 
 def close(ticker: str) -> pd.Series:
     toolkit = Toolkit(
-        [ticker], api_key=KEY, start_date="1989-11-01", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None
+        [ticker], api_key=KEY, start_date="1989-11-01", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None
     )
     series = toolkit.get_historical_data(period="daily")["Close"].squeeze()
     series.index = series.index.to_timestamp()
-    return series.loc[:"2024-12-31"].dropna()
+    return series.loc[:"2025-12-31"].dropna()
 
 
-def forward_volatility(price: pd.Series, implied: pd.Series, start: str, end: str = "2024-11-29") -> pd.DataFrame:
+def forward_volatility(price: pd.Series, implied: pd.Series, start: str, end: str = "2025-11-28") -> pd.DataFrame:
     """Each day's implied volatility next to the realised volatility of the next 21 trading days (annualised)."""
     squared = np.log(price).diff() ** 2
     ahead = squared[::-1].rolling(21).sum()[::-1].shift(-1) * 252 / 21
@@ -71,13 +71,15 @@ def charts() -> tuple[dict, dict]:
     daily = forward_volatility(sp500, vix, "1990-01-01")
     facts["days"] = len(daily)
     facts["share vix above"] = (daily["implied"] > daily["realised"]).mean()
+    by_year = (daily["implied"] > daily["realised"]).groupby(daily.index.year).mean()
+    facts["lowest share in a calendar year"] = (by_year.idxmin(), round(by_year.min(), 3))
     facts["mean vix"] = daily["implied"].mean()
     facts["mean realised"] = daily["realised"].mean()
     facts["median gap"] = (daily["implied"] - daily["realised"]).median()
     facts["variance premium (points)"] = ((daily["implied"] ** 2) - (daily["realised"] ** 2)).mean()
     facts["mean realised/implied variance"] = (daily["realised"] ** 2 / daily["implied"] ** 2).mean()
     facts["median realised/implied variance"] = (daily["realised"] ** 2 / daily["implied"] ** 2).median()
-    decades = {"1990 to 1999": ("1990", "1999"), "2000 to 2009": ("2000", "2009"), "2010 to 2019": ("2010", "2019"), "2020 to 2024": ("2020", "2024")}
+    decades = {"1990 to 1999": ("1990", "1999"), "2000 to 2009": ("2000", "2009"), "2010 to 2019": ("2010", "2019"), "2020 to 2025": ("2020", "2025")}
     facts["by decade"] = {
         name: (
             round(part["implied"].mean(), 1),
@@ -94,7 +96,7 @@ def charts() -> tuple[dict, dict]:
     month_var = squared.resample("ME").sum() / squared.resample("ME").count() * 252
     months = pd.DataFrame(
         {"vix": month_vix, "realised": np.sqrt(month_var.shift(-1)) * 100, "past": np.sqrt(month_var) * 100}
-    ).loc["1990-01":"2024-11"].dropna()
+    ).loc["1990-01":"2025-11"].dropna()
     label = [(d + pd.offsets.MonthBegin(1)).strftime("%Y-%m") for d in months.index]
     facts["months"] = len(months)
     facts["months vix above"] = int((months["vix"] > months["realised"]).sum())
@@ -102,7 +104,7 @@ def charts() -> tuple[dict, dict]:
     out["vrp-gap"] = {
         "type": "line",
         "title": "VIX against the S&P 500 volatility that followed",
-        "subtitle": "VIX at the last close before each month, and the annualised volatility of the S&P 500's daily log returns during that month, January 1990 to December 2024, in percent",
+        "subtitle": "VIX at the last close before each month, and the annualised volatility of the S&P 500's daily log returns during that month, January 1990 to December 2025, in percent",
         "x": label,
         "series": [
             {"name": "VIX", "data": values(months["vix"], 2)},
@@ -112,7 +114,7 @@ def charts() -> tuple[dict, dict]:
         "format": "number",
         "note": [
             "The VIX is the 30-day volatility implied by S&P 500 option prices, annualised. Realised volatility is the square root of the average squared daily log return in the calendar month, times 252, with no mean taken off, as in a variance swap.",
-            f"On a daily basis, with the 21 trading days after each close, the VIX was above the volatility that followed on {facts['share vix above']:.0%} of the {len(daily):,} trading days from January 1990 to November 2024.",
+            f"On a daily basis, with the 21 trading days after each close, the VIX was above the volatility that followed on {facts['share vix above']:.0%} of the {len(daily):,} trading days from January 1990 to November 2025.",
         ],
         "source": SOURCE_SP,
     }
@@ -136,7 +138,7 @@ def charts() -> tuple[dict, dict]:
     out["vrp-seller"] = {
         "type": "line",
         "title": "Cumulative payoff of selling S&P 500 variance one month at a time",
-        "subtitle": "Sum of the monthly VIX squared minus the realised variance of the S&P 500 in the month that follows, in variance points (a VIX of 20 is 400), January 1990 to December 2024",
+        "subtitle": "Sum of the monthly VIX squared minus the realised variance of the S&P 500 in the month that follows, in variance points (a VIX of 20 is 400), January 1990 to December 2025",
         "x": label,
         "series": [{"name": "Cumulative payoff", "data": values(cumulative, 0), "area": True}],
         "format": "number",
@@ -158,7 +160,7 @@ def charts() -> tuple[dict, dict]:
     months["fifth"] = pd.qcut(months["vix"], 5, labels=False)
     fifths = months.groupby("fifth").agg(
         low=("vix", "min"), high=("vix", "max"), vix=("vix", "mean"), realised=("realised", "mean"),
-        above=("payoff", lambda p: (p > 0).mean()), payoff=("payoff", "mean"),
+        above=("payoff", lambda p: (p > 0).mean()), payoff=("payoff", "mean"), months=("vix", "size"),
     )
     facts["vix fifths"] = fifths.round(3).to_dict("index")
     labels = ["Lowest", "Second", "Middle", "Fourth", "Highest"]
@@ -166,7 +168,7 @@ def charts() -> tuple[dict, dict]:
     out["vrp-fifths"] = {
         "type": "bar",
         "title": "VIX and the S&P 500 volatility that followed, by level of the VIX",
-        "subtitle": "Average VIX at the start of the month and average realised volatility of the S&P 500 in the month, months sorted into fifths by the VIX, January 1990 to December 2024, in percent",
+        "subtitle": "Average VIX at the start of the month and average realised volatility of the S&P 500 in the month, months sorted into fifths by the VIX, January 1990 to December 2025, in percent",
         "x": labels,
         "xname": "Fifth of months by VIX at the start",
         "series": [
@@ -175,7 +177,7 @@ def charts() -> tuple[dict, dict]:
         ],
         "format": "number",
         "note": [
-            f"VIX in each fifth: {ranges}. Each fifth holds 83 or 84 months.",
+            f"VIX in each fifth: {ranges}. Each fifth holds {fifths['months'].min()} to {fifths['months'].max()} months.",
             f"A regression of the month's realised volatility on the VIX gives a slope of {fits['vix']['params']['vix']:.2f} and an R² of {fits['vix']['r2']:.0%}; on the past month's realised volatility, {fits['past']['params']['past']:.2f} and {fits['past']['r2']:.0%}. Monthly, {len(months)} months.",
         ],
         "source": SOURCE_SP,
@@ -186,16 +188,17 @@ def charts() -> tuple[dict, dict]:
     month_sum = squared.resample("ME").sum() * 1e4  # the past month's variance, monthly, in percent squared
     frame = pd.DataFrame({"premium": month_vix**2 / 12 - month_sum})
     frame["ahead"] = (np.log(price).shift(-3) - np.log(price)) * 400  # annualised log return over the next three months, %
-    frame = frame.loc["1990-01":"2024-09"].dropna()
+    frame = frame.loc["1990-01":"2025-09"].dropna()
     regressions = {}
-    for name, (a, b) in {"1990 to 2024": ("1990", "2024"), "1990 to 2007": ("1990", "2007"), "2008 to 2024": ("2008", "2024")}.items():
+    for name, (a, b) in {"1990 to 2025": ("1990", "2025"), "1990 to 2007": ("1990", "2007"), "2008 to 2025": ("2008", "2025")}.items():
         part = frame.loc[a:b]
         fit = sm.OLS(part["ahead"], sm.add_constant(part["premium"])).fit(cov_type="HAC", cov_kwds={"maxlags": 3})
         regressions[name] = (round(fit.params["premium"], 3), round(fit.tvalues["premium"], 2), round(fit.rsquared, 3), len(part))
     after = frame.loc["2008":]
     for name, part in {
-        "2008 to 2024 without March 2020": after.drop(pd.Timestamp("2020-03-31")),
-        "2008 to 2024 without 2008 and 2020": after[~after.index.year.isin([2008, 2020])],
+        "2008 to 2025 without March 2020": after.drop(pd.Timestamp("2020-03-31")),
+        "2008 to 2025 without March 2020 and April 2025": after.drop(pd.to_datetime(["2020-03-31", "2025-04-30"])),
+        "2008 to 2025 without 2008 and 2020": after[~after.index.year.isin([2008, 2020])],
     }.items():
         fit = sm.OLS(part["ahead"], sm.add_constant(part["premium"])).fit(cov_type="HAC", cov_kwds={"maxlags": 3})
         regressions[name] = (round(fit.params["premium"], 3), round(fit.tvalues["premium"], 2), round(fit.rsquared, 3), len(part))
@@ -203,7 +206,7 @@ def charts() -> tuple[dict, dict]:
     facts["lowest premium"] = (round(frame["premium"].min()), frame["premium"].idxmin().strftime("%Y-%m"))
     facts["negative premium months"] = int((frame["premium"] < 0).sum())
     by_period = {}
-    for name, (a, b) in {"1990 to 2007": ("1990", "2007"), "2008 to 2024": ("2008", "2024")}.items():
+    for name, (a, b) in {"1990 to 2007": ("1990", "2007"), "2008 to 2025": ("2008", "2025")}.items():
         part = frame.loc[a:b].copy()
         part["fifth"] = pd.qcut(part["premium"], 5, labels=False)
         by_period[name] = part.groupby("fifth")["ahead"].mean()
@@ -217,18 +220,18 @@ def charts() -> tuple[dict, dict]:
         "xname": "Fifth of months by variance premium",
         "series": [
             {"name": "1990 to 2007", "data": values(by_period["1990 to 2007"] / 100)},
-            {"name": "2008 to 2024", "data": values(by_period["2008 to 2024"] / 100)},
+            {"name": "2008 to 2025", "data": values(by_period["2008 to 2025"] / 100)},
         ],
         "format": "percent",
         "note": [
             "The premium follows Bollerslev, Tauchen and Zhou: the VIX squared, scaled to a month, minus the sum of the past month's squared daily log returns. They used intraday data for the realised part; this uses daily closes.",
-            f"Regressions of the three-month return on the premium, with standard errors corrected for the overlap: t-statistic {regressions['1990 to 2007'][1]:.1f} and R² {regressions['1990 to 2007'][2]:.1%} from 1990 to 2007, {regressions['2008 to 2024'][1]:.1f} and {regressions['2008 to 2024'][2]:.1%} from 2008 to 2024.",
-            "The windows overlap by two months and the S&P 500 is a price index without dividends; the last window starts at the end of September 2024.",
+            f"Regressions of the three-month return on the premium, with standard errors corrected for the overlap: t-statistic {regressions['1990 to 2007'][1]:.1f} and R² {regressions['1990 to 2007'][2]:.1%} from 1990 to 2007, {regressions['2008 to 2025'][1]:.1f} and {regressions['2008 to 2025'][2]:.1%} from 2008 to 2025. From 2008 the t-statistic is {regressions['2008 to 2025 without March 2020'][1]:.1f} without March 2020, {regressions['2008 to 2025 without March 2020 and April 2025'][1]:.1f} without March 2020 and April 2025, and {regressions['2008 to 2025 without 2008 and 2020'][1]:.1f} without the years 2008 and 2020.",
+            "The windows overlap by two months and the S&P 500 is a price index without dividends; the last window starts at the end of September 2025.",
         ],
         "source": SOURCE_SP,
     }
 
-    # another market: the same gap for four other implied volatility indices, June 2008 to November 2024
+    # another market: the same gap for four other implied volatility indices, June 2008 to November 2025
     rows = {}
     for name, (implied_ticker, price_ticker) in MARKETS.items():
         part = forward_volatility(close(price_ticker), close(implied_ticker), "2008-06-03")
@@ -242,7 +245,7 @@ def charts() -> tuple[dict, dict]:
     out["vrp-markets"] = {
         "type": "bar",
         "title": "Implied against realised volatility in five markets",
-        "subtitle": "Average implied volatility index and average annualised volatility over the next 21 trading days, June 2008 to December 2024, in percent",
+        "subtitle": "Average implied volatility index and average annualised volatility over the next 21 trading days, June 2008 to December 2025, in percent",
         "x": list(rows),
         "series": [
             {"name": "Implied volatility", "data": values([r["implied"] for r in rows.values()], 2)},

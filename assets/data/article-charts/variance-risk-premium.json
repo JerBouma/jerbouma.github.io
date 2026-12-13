@@ -3,7 +3,7 @@
   "vrp-gap": {
    "type": "line",
    "title": "VIX against the S&P 500 volatility that followed",
-   "subtitle": "VIX at the last close before each month, and the annualised volatility of the S&P 500's daily log returns during that month, January 1990 to December 2024, in percent",
+   "subtitle": "VIX at the last close before each month, and the annualised volatility of the S&P 500's daily log returns during that month, January 1990 to December 2025, in percent",
    "x": [
     "1990-02",
     "1990-03",
@@ -423,7 +423,19 @@
     "2024-09",
     "2024-10",
     "2024-11",
-    "2024-12"
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
    ],
    "series": [
     {
@@ -847,7 +859,19 @@
       15.0,
       16.73,
       23.16,
-      13.51
+      13.51,
+      17.35,
+      16.43,
+      19.63,
+      22.28,
+      24.7,
+      18.57,
+      16.73,
+      16.72,
+      15.36,
+      16.28,
+      17.44,
+      16.35
      ]
     },
     {
@@ -1271,7 +1295,19 @@
       13.62,
       10.82,
       12.54,
-      14.15
+      14.15,
+      13.85,
+      12.96,
+      20.67,
+      47.66,
+      16.74,
+      10.4,
+      6.51,
+      11.69,
+      7.41,
+      13.48,
+      15.03,
+      8.63
      ]
     }
    ],
@@ -1279,14 +1315,14 @@
    "format": "number",
    "note": [
     "The VIX is the 30-day volatility implied by S&P 500 option prices, annualised. Realised volatility is the square root of the average squared daily log return in the calendar month, times 252, with no mean taken off, as in a variance swap.",
-    "On a daily basis, with the 21 trading days after each close, the VIX was above the volatility that followed on 86% of the 8,796 trading days from January 1990 to November 2024."
+    "On a daily basis, with the 21 trading days after each close, the VIX was above the volatility that followed on 86% of the 9,045 trading days from January 1990 to November 2025."
    ],
-   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },
   "vrp-seller": {
    "type": "line",
    "title": "Cumulative payoff of selling S&P 500 variance one month at a time",
-   "subtitle": "Sum of the monthly VIX squared minus the realised variance of the S&P 500 in the month that follows, in variance points (a VIX of 20 is 400), January 1990 to December 2024",
+   "subtitle": "Sum of the monthly VIX squared minus the realised variance of the S&P 500 in the month that follows, in variance points (a VIX of 20 is 400), January 1990 to December 2025",
    "x": [
     "1990-02",
     "1990-03",
@@ -1706,7 +1742,19 @@
     "2024-09",
     "2024-10",
     "2024-11",
-    "2024-12"
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
    ],
    "series": [
     {
@@ -2130,7 +2178,19 @@
       46913.0,
       47076.0,
       47455.0,
-      47437.0
+      47437.0,
+      47546.0,
+      47648.0,
+      47606.0,
+      45832.0,
+      46162.0,
+      46398.0,
+      46636.0,
+      46779.0,
+      46959.0,
+      47043.0,
+      47121.0,
+      47314.0
      ],
      "area": true
     }
@@ -2138,14 +2198,14 @@
    "format": "number",
    "note": [
     "A one-month variance swap sold at the VIX squared pays the seller the VIX squared minus the realised variance. The VIX is close to, but not the same as, the price of such a swap; there are no trading costs, margin or interest here.",
-    "The payoff was negative in 66 of 419 months. The five worst months together cost 16,954 variance points."
+    "The payoff was negative in 68 of 431 months. The five worst months together cost 17,485 variance points."
    ],
-   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },
   "vrp-fifths": {
    "type": "bar",
    "title": "VIX and the S&P 500 volatility that followed, by level of the VIX",
-   "subtitle": "Average VIX at the start of the month and average realised volatility of the S&P 500 in the month, months sorted into fifths by the VIX, January 1990 to December 2024, in percent",
+   "subtitle": "Average VIX at the start of the month and average realised volatility of the S&P 500 in the month, months sorted into fifths by the VIX, January 1990 to December 2025, in percent",
    "x": [
     "Lowest",
     "Second",
@@ -2158,30 +2218,30 @@
     {
      "name": "VIX",
      "data": [
-      12.14,
-      14.64,
+      12.17,
+      14.75,
       17.75,
-      22.08,
-      31.11
+      22.06,
+      31.04
      ]
     },
     {
      "name": "Realised volatility",
      "data": [
-      9.42,
-      10.83,
-      13.2,
-      17.16,
-      26.22
+      9.39,
+      11.02,
+      12.99,
+      17.55,
+      26.11
      ]
     }
    ],
    "format": "number",
    "note": [
-    "VIX in each fifth: lowest 9.5 to 13.3, second 13.3 to 16.1, middle 16.1 to 19.5, fourth 19.5 to 24.6, highest 24.8 to 59.9. Each fifth holds 83 or 84 months.",
-    "A regression of the month's realised volatility on the VIX gives a slope of 0.92 and an R² of 53%; on the past month's realised volatility, 0.68 and 46%. Monthly, 419 months."
+    "VIX in each fifth: lowest 9.5 to 13.4, second 13.4 to 16.2, middle 16.2 to 19.5, fourth 19.5 to 24.6, highest 24.7 to 59.9. Each fifth holds 85 to 87 months.",
+    "A regression of the month's realised volatility on the VIX gives a slope of 0.92 and an R² of 52%; on the past month's realised volatility, 0.66 and 44%. Monthly, 431 months."
    ],
-   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },
   "vrp-returns": {
    "type": "bar",
@@ -2207,28 +2267,28 @@
      ]
     },
     {
-     "name": "2008 to 2024",
+     "name": "2008 to 2025",
      "data": [
-      -0.0316,
-      0.1148,
-      0.0403,
-      0.0876,
-      0.2321
+      -0.0138,
+      0.1103,
+      0.0422,
+      0.1041,
+      0.2165
      ]
     }
    ],
    "format": "percent",
    "note": [
     "The premium follows Bollerslev, Tauchen and Zhou: the VIX squared, scaled to a month, minus the sum of the past month's squared daily log returns. They used intraday data for the realised part; this uses daily closes.",
-    "Regressions of the three-month return on the premium, with standard errors corrected for the overlap: t-statistic 3.7 and R² 5.4% from 1990 to 2007, 0.6 and 1.5% from 2008 to 2024.",
-    "The windows overlap by two months and the S&P 500 is a price index without dividends; the last window starts at the end of September 2024."
+    "Regressions of the three-month return on the premium, with standard errors corrected for the overlap: t-statistic 3.7 and R² 5.4% from 1990 to 2007, 0.5 and 1.0% from 2008 to 2025. From 2008 the t-statistic is 3.1 without March 2020, 5.6 without March 2020 and April 2025, and 1.0 without the years 2008 and 2020.",
+    "The windows overlap by two months and the S&P 500 is a price index without dividends; the last window starts at the end of September 2025."
    ],
-   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },
   "vrp-markets": {
    "type": "bar",
    "title": "Implied against realised volatility in five markets",
-   "subtitle": "Average implied volatility index and average annualised volatility over the next 21 trading days, June 2008 to December 2024, in percent",
+   "subtitle": "Average implied volatility index and average annualised volatility over the next 21 trading days, June 2008 to December 2025, in percent",
    "x": [
     "S&P 500",
     "Nasdaq-100",
@@ -2240,30 +2300,30 @@
     {
      "name": "Implied volatility",
      "data": [
-      19.93,
-      22.64,
-      18.61,
-      18.55,
-      38.85
+      19.87,
+      22.61,
+      18.53,
+      18.58,
+      38.69
      ]
     },
     {
      "name": "Realised volatility",
      "data": [
-      16.37,
-      19.67,
-      15.37,
-      15.61,
-      33.16
+      16.34,
+      19.73,
+      15.33,
+      15.77,
+      32.94
      ]
     }
    ],
    "format": "number",
    "note": [
     "Implied volatility indices: VIX (S&P 500), VXN (Nasdaq-100), VXD (Dow Jones Industrial Average), GVZ (options on the SPDR Gold Shares fund) and OVX (options on the United States Oil Fund). Realised volatility is measured on the same underlying. June 2008 is the first month all five indices exist.",
-    "Share of days with implied volatility above the realised volatility that followed: S&P 500 84%, Nasdaq-100 79%, Dow 83%, Gold 81%, Oil 78%."
+    "Share of days with implied volatility above the realised volatility that followed: S&P 500 83%, Nasdaq-100 78%, Dow 83%, Gold 80%, Oil 79%."
    ],
-   "source": "Cboe, VIX, VXN, VXD, Gold ETF and Crude Oil ETF volatility indices; S&P Dow Jones Indices; Nasdaq; SPDR Gold Shares and United States Oil Fund (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, VIX, VXN, VXD, Gold ETF and Crude Oil ETF volatility indices; S&P Dow Jones Indices; Nasdaq; SPDR Gold Shares and United States Oil Fund (daily closes) via Yahoo Finance, data to 31 December 2025"
   }
  }
 }
