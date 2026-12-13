@@ -70,6 +70,12 @@ def charts() -> dict:
     yields.index = yields.index.astype(str)
     gap = yields.sub(yields["Germany"], axis=0)
 
+    # the same gaps up to December 2025, for the second tab of the last chart
+    recent = Economics(start_date="1993-01-01", end_date="2025-12-31").get_long_term_interest_rate(
+        countries=["Germany", "Italy", "Spain", "Portugal"], period="monthly", rounding=6)
+    recent.index = recent.index.astype(str)
+    long_gap = recent.sub(recent["Germany"], axis=0)
+
     before = slice("1993-01", "1999-12")
     out["euro-yields"] = {
         "type": "tabs",
@@ -135,14 +141,15 @@ def charts() -> dict:
     out["euro-then-now"] = {
         "type": "tabs",
         "title": "Yield gaps and current accounts in the euro area debt crisis",
-        "subtitle": "Ten-year yield gap with Germany in percentage points, monthly averages, January 2007 to December 2012; current account balance as a percentage of GDP, yearly, 2007 to 2012",
+        "subtitle": "Ten-year yield gap with Germany in percentage points, monthly averages, January 2007 to December 2012 and, in the second tab, January 1993 to December 2025; current account balance as a percentage of GDP, yearly, 2007 to 2012",
         "note": [
             "The gap is a country's ten-year yield minus the German yield of the same month. From 1999 the bonds were all in euros, so the gap no longer paid for a devaluation of the lira, the peseta or the escudo.",
             "Greece is left out of the chart because its gap, 27.4 percentage points in February 2012, would flatten the other lines.",
         ],
         "source": f"{OECD_SOURCE}; {GMDB_SOURCE}",
         "tabs": [
-            tab("Gap with Germany", line("Ten-year yield gap with Germany", gap.loc[after], same("Portugal", "Spain", "Italy"), "percent")),
+            tab("Gap, 2007 to 2012", line("Ten-year yield gap with Germany, 2007 to 2012", gap.loc[after], same("Portugal", "Spain", "Italy"), "percent")),
+            tab("Gap, 1993 to 2025", line("Ten-year yield gap with Germany, 1993 to 2025", long_gap, same("Portugal", "Spain", "Italy"), "percent", directLabels=False)),
             tab("Current account", line("Current account balance", account.loc[2007:2012], same("Germany", "Spain", "Portugal"), "percent")),
         ],
     }
