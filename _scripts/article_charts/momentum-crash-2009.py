@@ -21,11 +21,11 @@ logging.disable(logging.CRITICAL)
 SLUG = "momentum-crash-2009"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return (daily), data to 31 December 2024"
-SOURCE_MARKET = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return and Fama/French factors (daily), data to 31 December 2024"
-SOURCE_REGIONS = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return and momentum factors of Developed ex US, Europe and Japan (daily), data to 31 December 2024"
-PERIODS = [("1927-01", "1964-12"), ("1965-01", "1989-12"), ("1990-01", "2008-12"), ("2009-01", "2024-12")]
-PERIOD_LABELS = ["Jan 1927 to Dec 1964", "Jan 1965 to Dec 1989", "Jan 1990 to Dec 2008", "Jan 2009 to Dec 2024"]
+SOURCE = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return (daily), data to 31 December 2025"
+SOURCE_MARKET = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return and Fama/French factors (daily), data to 31 December 2025"
+SOURCE_REGIONS = "Kenneth French Data Library, 6 portfolios formed on size and prior (2-12) return and momentum factors of Developed ex US, Europe and Japan (daily), data to 31 December 2025"
+PERIODS = [("1927-01", "1964-12"), ("1965-01", "1989-12"), ("1990-01", "2008-12"), ("2009-01", "2025-12")]
+PERIOD_LABELS = ["Jan 1927 to Dec 1964", "Jan 1965 to Dec 1989", "Jan 1990 to Dec 2008", "Jan 2009 to Dec 2025"]
 BUILD = (
     "Momentum is the average return of the small and the large portfolio of past winners minus the average return of "
     "the small and the large portfolio of past losers. This is how Kenneth French builds his momentum factor. It is a "
@@ -39,7 +39,7 @@ SORT = (
 )
 STATE = (
     "A two-year fall means that the total return of the US market over the 24 months before the month was below zero, "
-    "the definition of Daniel and Moskowitz (2016). That holds for 191 of the 1,152 months from January 1929 to December 2024."
+    "the definition of Daniel and Moskowitz (2016). That holds for 191 of the 1,164 months from January 1929 to December 2025."
 )
 
 
@@ -112,12 +112,12 @@ def falls(level: pd.Series) -> pd.DataFrame:
 def charts() -> dict:
     out = {}
 
-    # --- the data: daily returns from January 1927 to 31 December 2024, compounded into months ---
+    # --- the data: daily returns from January 1927 to 31 December 2025, compounded into months ---
     six_daily = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "6_Portfolios_ME_Prior_12_2_Daily_CSV.zip")
     # the file holds the value-weighted returns first and the equal-weighted ones after them
-    six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2024-12-31"]
+    six_daily = six_daily[~six_daily.index.duplicated(keep="first")].loc[:"2025-12-31"]
     six = monthly(six_daily.loc["1927-01-01":])
-    factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc["1927-01-01":"2024-12-31"]
+    factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").loc["1927-01-01":"2025-12-31"]
     market = monthly(factors["Mkt-RF"] + factors["RF"])
     bill = monthly(factors["RF"])
     market_excess = market - bill
@@ -131,11 +131,11 @@ def charts() -> dict:
     # --- the value of one dollar in momentum, and the average per decade ---
     level = with_start((1 + momentum).cumprod())
     decade = momentum.groupby(momentum.index.year // 10 * 10).mean() * 12
-    decade.index = ["1927 to 1929"] + [f"{year}s" for year in decade.index[1:-1]] + ["2020 to 2024"]
+    decade.index = ["1927 to 1929"] + [f"{year}s" for year in decade.index[1:-1]] + ["2020 to 2025"]
     out["mom-growth"] = {
         "type": "tabs",
         "title": "Momentum in US shares",
-        "subtitle": "Value of one dollar in a portfolio that buys the US shares with the highest return over the past year and sells those with the lowest (log scale, month-end values, December 1926 to December 2024), and the average return per year of that portfolio per decade",
+        "subtitle": "Value of one dollar in a portfolio that buys the US shares with the highest return over the past year and sells those with the lowest (log scale, month-end values, December 1926 to December 2025), and the average return per year of that portfolio per decade",
         "note": [
             BUILD,
             SORT,
@@ -156,9 +156,9 @@ def charts() -> dict:
     out["mom-falls"] = {
         "type": "tabs",
         "title": "Falls of momentum",
-        "subtitle": "Fall of the value of one dollar in US momentum below its earlier month-end high, December 1926 to December 2024, and the return of momentum and of the US market in the ten worst months of momentum",
+        "subtitle": "Fall of the value of one dollar in US momentum below its earlier month-end high, December 1926 to December 2025, and the return of momentum and of the US market in the ten worst months of momentum",
         "note": [
-            f"The high of February 2009 stands at ${level['2009-02']:.2f} for one dollar of December 1926, the end of May 2009 at ${level['2009-05']:.2f}, the low of January 2010 at ${level['2010-01']:.2f} and the end of December 2024 at ${level['2024-12']:.2f}.",
+            f"The high of February 2009 stands at ${level['2009-02']:.2f} for one dollar of December 1926, the end of May 2009 at ${level['2009-05']:.2f}, the low of January 2010 at ${level['2010-01']:.2f} and the end of December 2025 at ${level['2025-12']:.2f}.",
             f"The high of May 1932 stands at ${level['1932-05']:.2f}, the low of October 1942 at ${level['1942-10']:.2f}. The portfolio was back at its high in December 1969.",
             BUILD,
         ],
@@ -223,7 +223,7 @@ def charts() -> dict:
     out["mom-states"] = {
         "type": "tabs",
         "title": "Momentum and the state of the market",
-        "subtitle": "Average return per year of US momentum in months after a two-year fall in the market, split by whether the market rose or fell in the month itself, and in all other months, and the market beta of past winners and past losers in both states, January 1929 to December 2024",
+        "subtitle": "Average return per year of US momentum in months after a two-year fall in the market, split by whether the market rose or fell in the month itself, and in all other months, and the market beta of past winners and past losers in both states, January 1929 to December 2025",
         "note": [
             STATE + f" The market rose in {len(groups['After a two-year fall, market up'])} of those months and fell in {len(groups['After a two-year fall, market down'])}.",
             f"Over all months after a two-year fall momentum averaged {per_year(halves['After a two-year fall']['momentum']):.1%} a year, against {per_year(halves['All other months']['momentum']):.1%} in all other months. The beta of momentum itself was {betas.loc['Momentum', 'After a two-year fall']:.2f} after a fall and {betas.loc['Momentum', 'All other months']:.2f} otherwise.",
@@ -253,6 +253,13 @@ def charts() -> dict:
         for label, (start, end) in zip(PERIOD_LABELS, PERIODS)
     }).T
     after = momentum.loc["1990-01":]
+    sample, until_2008, since_2009 = (momentum.loc[start:end] for start, end in PERIODS[1:])
+    width = 1.96 * after.std() / np.sqrt(len(after)) * 12
+
+    def difference(one: pd.Series, other: pd.Series) -> float:
+        """The t-value of the difference between two averages."""
+        return (one.mean() - other.mean()) / np.sqrt(one.var() / len(one) + other.var() / len(other))
+
     out["mom-periods"] = chart(
         "bar",
         "Momentum per period",
@@ -264,7 +271,8 @@ def charts() -> dict:
         ],
         subtitle="Average return per year of US momentum before, during and after the sample of Jegadeesh and Titman's article of 1993 (1965 to 1989), with the years after it split at the end of 2008, and momentum among small and among large companies",
         note=[
-            f"Over the whole period after the sample, January 1990 to December 2024, momentum was {per_year(after):.1%} a year with a t-value of {t_value(after):.1f}, against {periods['momentum'].iloc[1]:.1%} with a t-value of {periods['t'].iloc[1]:.1f} in the sample.",
+            f"Over the whole period after the sample, January 1990 to December 2025, momentum was {per_year(after):.1%} a year with a t-value of {t_value(after):.1f}, against {periods['momentum'].iloc[1]:.1%} with a t-value of {periods['t'].iloc[1]:.1f} in the sample. The 95% interval around that {per_year(after):.1%} runs from {per_year(after) - width:.1%} to {per_year(after) + width:.1%}, and the difference between the two averages has a t-value of {difference(sample, after):.1f}.",
+            f"The t-value is {periods['t'].iloc[0]:.1f} for January 1927 to December 1964, {periods['t'].iloc[2]:.1f} for January 1990 to December 2008 and {periods['t'].iloc[3]:.1f} for January 2009 to December 2025. The difference between the last two has a t-value of {difference(until_2008, since_2009):.1f}. Among large companies it is {t_value(large.loc['1990-01':]):.1f} for January 1990 to December 2025.",
             "Momentum among small companies is the small portfolio of past winners minus the small portfolio of past losers, and the same for large companies. Momentum is the average of the two.",
             "Jegadeesh and Titman sorted shares on their return over the past six months and held them for six months. French's portfolios sort on the past year without its last month and are formed again every month, so the figures here are not theirs. Averages are the average monthly return times twelve.",
         ],
@@ -275,22 +283,24 @@ def charts() -> dict:
     files = {"Developed ex US": "Developed_ex_US_Mom_Factor_Daily_CSV.zip", "Europe": "Europe_Mom_Factor_Daily_CSV.zip", "Japan": "Japan_Mom_Factor_Daily_CSV.zip"}
     regions = pd.DataFrame({"United States": momentum.loc["1990-11":]})
     for name, file in files.items():
-        regions[name] = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + file).loc[:"2024-12-31"]["WML"])
+        regions[name] = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + file).loc[:"2025-12-31"]["WML"])
     region_level = pd.concat([pd.DataFrame(1.0, index=[regions.index[0] - 1], columns=regions.columns), (1 + regions).cumprod()])
-    region_spans = {"Nov 1990 to Dec 2008": ("1990-11", "2008-12"), "Jan 2009 to Dec 2024": ("2009-01", "2024-12")}
+    region_spans = {"Nov 1990 to Dec 2008": ("1990-11", "2008-12"), "Jan 2009 to Dec 2025": ("2009-01", "2025-12")}
     region_table = pd.DataFrame({label: regions.loc[start:end].mean() * 12 for label, (start, end) in region_spans.items()})
     region_table["all"] = regions.mean() * 12
     region_table["t"] = [t_value(regions[name]) for name in regions.columns]
     region_table["Mar to May 2009"] = [total(regions[name].loc["2009-03":"2009-05"]) for name in regions.columns]
+    five = list(momentum.loc["1932-07":"1932-08"].index) + list(momentum.loc["2009-03":"2009-05"].index)
     region_falls = {name: falls(region_level[name]).iloc[0] for name in regions.columns}
     out["mom-regions"] = {
         "type": "tabs",
         "title": "Momentum in other markets",
-        "subtitle": "Value of one dollar in momentum in the United States and in the developed markets outside it (log scale, month-end values, October 1990 to December 2024), and the average return per year of momentum in four markets before and after December 2008",
+        "subtitle": "Value of one dollar in momentum in the United States and in the developed markets outside it (log scale, month-end values, October 1990 to December 2025), and the average return per year of momentum in four markets before and after December 2008",
         "note": [
             "Outside the United States momentum is French's WML factor of the region in US dollars, winners minus losers, compounded from daily returns into months. Europe and Japan are parts of Developed ex US.",
-            f"Over November 1990 to December 2024 momentum was {region_table.loc['Developed ex US', 'all']:.1%} a year in the developed markets outside the United States (t-value {region_table.loc['Developed ex US', 't']:.1f}), {region_table.loc['Europe', 'all']:.1%} in Europe (t-value {region_table.loc['Europe', 't']:.1f}), {region_table.loc['Japan', 'all']:.1%} in Japan (t-value {region_table.loc['Japan', 't']:.1f}) and {region_table.loc['United States', 'all']:.1%} in the United States (t-value {region_table.loc['United States', 't']:.1f}).",
+            f"Over November 1990 to December 2025 momentum was {region_table.loc['Developed ex US', 'all']:.1%} a year in the developed markets outside the United States (t-value {region_table.loc['Developed ex US', 't']:.1f}), {region_table.loc['Europe', 'all']:.1%} in Europe (t-value {region_table.loc['Europe', 't']:.1f}), {region_table.loc['Japan', 'all']:.1%} in Japan (t-value {region_table.loc['Japan', 't']:.1f}) and {region_table.loc['United States', 'all']:.1%} in the United States (t-value {region_table.loc['United States', 't']:.1f}).",
             f"Between March and May 2009 momentum lost {-region_table.loc['Developed ex US', 'Mar to May 2009']:.1%} outside the United States, {-region_table.loc['Europe', 'Mar to May 2009']:.1%} in Europe and {-region_table.loc['Japan', 'Mar to May 2009']:.1%} in Japan.",
+            f"Without July and August 1932 and March to May 2009 US momentum compounds at {compound(momentum.drop(five)):.1%} a year from January 1927 to December 2025, against {compound(momentum):.1%} with them. Stopped at the high of February 2009 the average is {per_year(momentum.loc[:'2009-02']):.1%} a year (t-value {t_value(momentum.loc[:'2009-02']):.1f}).",
         ],
         "source": SOURCE_REGIONS,
         "tabs": [
@@ -306,11 +316,11 @@ def charts() -> dict:
 
     # the numbers the text uses
     pd.set_option("display.width", 250)
-    french = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Momentum_Factor_daily_CSV.zip").loc["1927-01-01":"2024-12-31"]["Mom"])
+    french = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Momentum_Factor_daily_CSV.zip").loc["1927-01-01":"2025-12-31"]["Mom"])
     print("months:", len(momentum), momentum.index[0], momentum.index[-1], "correlation with French's daily Mom compounded:", round(momentum.corr(french), 4), round(per_year(french), 4))
     print("all:", round(per_year(momentum), 4), "t", round(t_value(momentum), 2), "compound", round(compound(momentum), 4), "volatility", round(momentum.std() * np.sqrt(12), 4), "skew", round(momentum.skew(), 2), "share above zero", round((momentum > 0).mean(), 3))
     print("market excess:", round(per_year(market_excess), 4), "skew", round(market_excess.skew(), 2), "vol", round(market_excess.std() * np.sqrt(12), 4))
-    print("levels:", {k: round(level[k], 2) for k in ["1932-05", "1942-10", "2009-02", "2009-05", "2010-01", "2024-12"]}, "fall at end 2024:", round(fall["2024-12"], 4))
+    print("levels:", {k: round(level[k], 2) for k in ["1932-05", "1942-10", "2009-02", "2009-05", "2010-01", "2025-12"]}, "fall at end 2025:", round(fall["2025-12"], 4))
     print(episodes.head(6).to_string())
     print("months high to low / back:", [((row.low - row.high).n, (row.back - row.high).n if not pd.isna(row.back) else None) for row in episodes.head(6).itertuples()])
     print(pd.DataFrame({"momentum": worst, "winners": winners[worst.index], "losers": losers[worst.index], "market": market[worst.index], "after fall": after_fall.reindex(worst.index)}).round(4).to_string())
@@ -321,11 +331,9 @@ def charts() -> dict:
     print(betas.round(3).to_string())
     print("two-year market return before Mar 2009:", round(two_years["2009-02"], 4), "before Jul 1932:", round(two_years["1932-06"], 4))
     print(periods.astype(float).round(4).to_string())
-    print("after sample 1990-2024:", round(per_year(after), 4), "t", round(t_value(after), 2), "large", round(per_year(large.loc["1990-01":]), 4), "t", round(t_value(large.loc["1990-01":]), 2), "small", round(per_year(small.loc["1990-01":]), 4))
-    width = 1.96 * after.std() / np.sqrt(len(after)) * 12
+    print("after sample 1990-2025:", round(per_year(after), 4), "t", round(t_value(after), 2), "large", round(per_year(large.loc["1990-01":]), 4), "t", round(t_value(large.loc["1990-01":]), 2), "small", round(per_year(small.loc["1990-01":]), 4))
     print("95% interval after sample:", round(per_year(after) - width, 4), round(per_year(after) + width, 4))
     print("small / large all:", round(per_year(small), 4), round(per_year(large), 4), "decades:", decade.round(4).to_dict())
-    five = list(momentum.loc["1932-07":"1932-08"].index) + list(momentum.loc["2009-03":"2009-05"].index)
     print("without five months: average", round(per_year(momentum.drop(five)), 4), "compound", round(compound(momentum.drop(five)), 4), "level end", round(total(momentum.drop(five)) + 1, 2))
     print("to Feb 2009: average", round(per_year(momentum.loc[:"2009-02"]), 4), "t", round(t_value(momentum.loc[:"2009-02"]), 2), "compound", round(compound(momentum.loc[:"2009-02"]), 4))
     print(region_table.round(4).to_string())
