@@ -30,7 +30,7 @@ cover:
 
 On 6 March 1933, two days after he took office, President Franklin Roosevelt ordered every bank in the United States to close. In July, four months later, share prices were 80% higher than in March, the largest rise over four months in Robert Shiller's monthly data from 1871 to 2025.
 
-What does it take to stop a run on a whole banking system? In 1933 it took a week in which no bank could pay out at all, followed by a promise that the ones that reopened were sound. Broad money had fallen by a third in four years and grew again from 1934, and a fall in consumer prices of 27% ended in the month of the holiday. Unemployment came down far more slowly. A run feeds on itself, because every depositor who expects the others to leave has a reason to leave first, and that makes the way it ended worth knowing. I follow money, share prices, consumer prices, unemployment and output from 1925 to 1941 in the Global Macro Database and in Shiller's stock market data, and set the episode next to the banking crisis that began in 2007.
+What does it take to stop a run on a whole banking system? In 1933 it took a week in which no bank could pay out at all, followed by a promise that the ones that reopened were sound. Broad money had fallen by a third in four years and grew again from 1934, and a fall in consumer prices of 27% ended in the month of the holiday. Unemployment came down far more slowly. A run feeds on itself, because every depositor who expects the others to leave has a reason to leave first, which is why I think it is worth knowing how this one ended. I follow money, share prices, consumer prices, unemployment and output from 1925 to 1941 in the Global Macro Database and in Shiller's stock market data, and set the episode next to the banking crisis that began in 2007.
 
 ## Broad Money Fell 33.5% in Four Years and Then Grew 46.2%
 
@@ -75,7 +75,7 @@ The yearly data shows what followed: broad money grew 8.4% in 1934 and 15.1% in 
 
 ## Share Prices Rose 80% in the Four Months After
 
-The stock market was the first place where the change could be read. The New York Stock Exchange had closed together with the banks, and on 15 March, its first day open, the Dow Jones Industrial Average rose 15.34%. The S&P Composite by month, and on the second tab against its peak of September 1929, before and after consumer prices:
+The change showed up first in the stock market. The New York Stock Exchange had closed together with the banks, and on 15 March, its first day open, the Dow Jones Industrial Average rose 15.34%. The S&P Composite by month, and on the second tab against its peak of September 1929, before and after consumer prices:
 
 {% capture code_shares %}
 ```python
@@ -107,18 +107,25 @@ back_above_peak = price.loc[low:][price.loc[low:] > price.loc[peak]].index[0]
 # as an index with September 1929 at 100
 index = (price / price.loc[peak] * 100).loc["1929-01":"1937-12"]
 real_index = (real_price / real_price.loc[peak] * 100).loc["1929-01":"1937-12"]
+
+# the same two indices to December 2025
+long_index = (price / price.loc[peak] * 100).loc["1929-01":"2025-12"]
+long_real_index = (real_price / real_price.loc[peak] * 100).loc["1929-01":"2025-12"]
+latest = price.loc["2025-12"]
+times_the_peak = latest / price.loc[peak]
+times_the_peak_real = real_price.loc["2025-12"] / real_price.loc[peak]
 price = price.loc["1929-01":"1937-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="bh-shares" src="/assets/data/article-charts.json" label="S&P Composite by month, January 1929 to December 1937" code=code_shares mcp="What was the S&P Composite price in each month from January 1929 to December 1937 in Robert Shiller's US stock market data, and how much did it rise between March 1933 and July 1933?" %}
+{% include ft-chart.html id="bh-shares" src="/assets/data/article-charts.json" label="S&P Composite by month, January 1929 to December 1937 and to December 2025" code=code_shares mcp="What was the S&P Composite price in each month from January 1929 to December 2025 in Robert Shiller's US stock market data, and how much did it rise between March 1933 and July 1933?" %}
 
 **The index averaged 6.23 in March 1933 and 11.23 in July, a rise of 80.3%.** In the whole dataset no other four months come close to it. The next largest rise that does not overlap with these months is the 49.9% to September 1932.
 
-The size of the rise says most about where it started. Share prices had fallen 84.8% between September 1929 and June 1932, and in March 1933 they were 80.1% below the peak.
-
-After the rise of 80.3% they were 64.1% below it. A price that has lost four fifths can almost double and still have lost most of its value.
+Much of the size of that rise comes from how low it started. Share prices had fallen 84.8% between September 1929 and June 1932, and in March 1933 they were 80.1% below the peak. After the rise of 80.3% they were 64.1% below it, because a price that has lost four fifths can almost double and still have lost most of its value.
 
 The recovery went on to February 1937, when the index stood 42.1% below September 1929, or 29.0% below it after consumer prices. It did not pass the level of September 1929 until September 1954.
+
+In December 2025 the index averaged 6,853, which is about 219 times its level of September 1929, or 11.7 times after consumer prices. Dividends are not included.
 
 ## A 27% Fall in Consumer Prices Stopped in the Same Month
 
@@ -164,7 +171,7 @@ Prices did not go back to where they had been. In October 1937, their highest mo
 
 ## Unemployment Peaked at 24.9% and Took Eight Years to Fall Below 10%
 
-Money, shares and prices turned within months, and work took years. The unemployment rate by year, and on the second tab output in dollars and at constant prices:
+Money, shares and prices turned within months, while jobs took years. The unemployment rate by year, and on the second tab output in dollars and at constant prices:
 
 {% capture code_economy %}
 ```python
@@ -205,13 +212,11 @@ unemployment = unemployment.loc["1925":"1941"]
 {% endcapture %}
 {% include ft-chart.html id="bh-economy" src="/assets/data/article-charts.json" label="Unemployment rate and GDP of the United States, 1925 to 1941" code=code_economy mcp="What was the unemployment rate of the United States in each year from 1925 to 1941 in the Global Macro Database, and how did nominal GDP and the GDP deflator change over those years?" %}
 
-**Unemployment was 3.2% in 1929 and 24.9% in 1933, and it did not come below 10% until 1941, when it was 9.9%.**
-
-It fell to 14.3% by 1937 and was back at 19.0% a year later.
+**Unemployment was 3.2% in 1929 and 24.9% in 1933, and it did not come below 10% until 1941, when it was 9.9%.** It fell to 14.3% by 1937 and was back at 19.0% a year later.
 
 Output recovered faster than jobs. GDP in dollars was 45.3% lower in 1933 than in 1929, which splits into 26.3% less output and prices that were 25.8% lower.
 
-From 1933 output at constant prices grew 10.8% in the first year and 43.2% in four, and in 1936 it passed the level of 1929. In that year 16.9% of the labour force was without work, so a country that produced as much as before was far from repaired.
+From 1933 output at constant prices grew 10.8% in the first year and 43.2% in four, and in 1936 it passed the level of 1929. In that year 16.9% of the labour force was without work, so producing as much as before did not mean the damage had been repaired.
 
 The banking system that came out of the holiday was also much smaller. About 4,000 banks suspended payments in 1933, most of them before 16 March, and at the end of the year the country had just over 14,000 commercial banks, against 23,769 at the end of 1930.
 
@@ -277,14 +282,14 @@ The crisis was severe all the same. Share prices fell 50.8% between October 2007
 
 But share prices were back above their peak in March 2013, after 65 months, where the peak of 1929 took 25 years. Consumer prices were below their level of a year earlier in eight months of 2009, against 41 months in a row after 1930.
 
-The run of 2008 happened where the insurance did not reach: in money market funds and in the short-term borrowing of investment banks. Money that is promised back at any moment and is not insured can leave, whatever it is called. It need not be a deposit at all, as the [holders of Mexico's short-term government paper showed in 1994](/articles/tequila-crisis-1994).
+The run of 2008 happened where the insurance did not reach: in money market funds and in the short-term borrowing of investment banks. Any money that is promised back at any moment and is not insured can leave in the same way, and it does not have to be a bank deposit, as the [holders of Mexico's short-term government paper showed in 1994](/articles/tequila-crisis-1994).
 
-For anyone who follows a banking system under strain, broad money is the series that separates the two episodes. As long as it grows, losses at banks stay losses at banks. When it falls for more than a year, as it did from 1930 to 1933, depositors are leaving and prices and output follow. The second thing to look at is how much of the money that can be asked back on demand is covered by a guarantee people believe, because in 1933 it took a week without banks to make one.
+If I had to follow a banking system under strain, I would watch broad money, because it is where these two episodes differ. As long as it grows, the losses stay with the banks. When it falls for more than a year, as it did from 1930 to 1933, depositors are leaving and prices and output follow. Next to that, I would look at how much of the money that can be asked back on demand is covered by a guarantee people believe in. In 1933 it took a week with every bank closed to create that belief.
 
 
 ### Data and method
 
-**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the M0 and M2 money supply, the unemployment rate, GDP, the GDP deflator and the banking crisis years of the United States, yearly, 1925 to 1941 and 2007 to 2013; Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"} for the S&P Composite and the consumer price index by month, 1929 to 1937 and 2007 to 2013, with the whole series from 1871 to December 2025 for the ranking of four-month changes.
+**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the M0 and M2 money supply, the unemployment rate, GDP, the GDP deflator and the banking crisis years of the United States, yearly, 1925 to 1941 and 2007 to 2013; Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"} for the S&P Composite and the consumer price index by month, 1929 to 1937 and 2007 to 2013, and for the S&P Composite to December 2025, with the whole series from 1871 to December 2025 for the ranking of four-month changes.
 
 **How the series is built:** the database joins historical sources for money, output and unemployment into one yearly series per country and takes its banking crisis years from the datings of earlier research. Shiller's share prices are monthly averages of daily closing prices, and his consumer price index is the one of the Bureau of Labor Statistics, rounded to one decimal.
 
