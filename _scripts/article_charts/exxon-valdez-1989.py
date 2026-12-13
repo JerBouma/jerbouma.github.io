@@ -143,19 +143,30 @@ def charts() -> dict:
     t_rebased = total / total.loc[base] * 100
     t_rebased["relative"] = t_rebased["xom"] / t_rebased["index"] * 100
     years = t_rebased.loc["1988-01-04":"1994-12-30"]
+    # the same ratio to the end of 2025, at month ends, on Yahoo Finance: the adjusted close of
+    # FinancialModelingPrep for Exxon breaks on 2 January 2008
+    longer = Toolkit(["XOM"], start_date="1988-01-01", end_date="2025-12-31", benchmark_ticker="^SP500TR", enforce_source="YahooFinance")
+    long_total = longer.get_historical_data()["Adj Close"][["XOM", "Benchmark"]].astype(float).dropna()
+    long_total.index = long_total.index.astype(str)
+    long_rebased = long_total / long_total.loc[base] * 100
+    long_relative = long_rebased["XOM"] / long_rebased["Benchmark"] * 100
+    month_ends = pd.DataFrame({"relative": long_relative.groupby(long_relative.index.str[:7]).last()})
+    print("to 2025: total return rebased", long_rebased.iloc[-1].round(2).to_dict(), "relative", round(long_relative.iloc[-1], 1), "end 2008", round(month_ends.loc["2008-12", "relative"], 1))
     out["xv-years"] = {
         "type": "tabs",
         "title": "Total return of Exxon and the S&P 500 after the spill",
-        "subtitle": "Daily, dividends reinvested, 23 March 1989 = 100, 4 January 1988 to 30 December 1994, and the return of Exxon divided by that of the index",
+        "subtitle": "Daily, dividends reinvested, 23 March 1989 = 100, 4 January 1988 to 30 December 1994, and the return of Exxon divided by that of the index; in the third tab at month ends to December 2025",
         "note": [
             "Exxon's line is its share price with each dividend reinvested on the day the shares went ex-dividend. The S&P 500 line is the total return index, which reinvests the dividends of the companies in the index. The data of that index starts on 4 January 1988.",
             "The second tab divides the first line by the second. A falling line means Exxon did worse than the index, whatever the direction of the market, and 100 is the ratio of 23 March 1989.",
             "Exxon paid out about 5% of its share price a year in dividends in these years, against about 3.5% for the index, so a comparison of share prices alone would put Exxon well behind.",
+            "The third tab runs the ratio of the second to December 2025, at month ends, on prices from Yahoo Finance. The adjusted prices of FinancialModelingPrep for Exxon break on 2 January 2008, with a false fall of about half on that day.",
         ],
-        "source": "Daily prices and dividends via FinancialModelingPrep, S&P 500 Total Return index",
+        "source": "Daily prices and dividends via FinancialModelingPrep (third tab: Yahoo Finance), S&P 500 Total Return index",
         "tabs": [
             tab("Total return", chart("line", "Exxon and the S&P 500, dividends reinvested", years, {"xom": "Exxon", "index": "S&P 500 total return"}, "number", 1)),
             tab("Against the index", chart("line", "Exxon divided by the S&P 500, dividends reinvested", years, {"relative": "Exxon relative to the S&P 500"}, "number", 1)),
+            tab("Against the index, to 2025", chart("line", "Exxon divided by the S&P 500, 1988 to 2025", month_ends, {"relative": "Exxon relative to the S&P 500"}, "number", 1)),
         ],
     }
 
