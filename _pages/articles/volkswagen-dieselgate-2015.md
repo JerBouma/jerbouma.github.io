@@ -30,7 +30,7 @@ cover:
 
 Volkswagen's preference shares closed at €162.40 on Friday 18 September 2015. By the close on Tuesday 22 September they were at €106.00, a fall of 34.7% in two trading days, while the DAX lost 3.5%.
 
-What did the diesel scandal do to Volkswagen? On 18 September the US Environmental Protection Agency (EPA) said Volkswagen had fitted its 2.0-litre diesel cars with software that recognised an emissions test and cleaned up the exhaust only while the test ran. The charges that followed came to €29.0 billion from 2015 to 2018 and turned 2015 into a loss, but Volkswagen kept selling more cars and was back above its old operating profit within two years. So Dieselgate is the case of a very large bill paid by a business that kept earning. I follow Volkswagen through the daily prices of its preference shares against the DAX and BMW from 2014 to 2019, its annual statements for 2010 to 2019, and its own annual reports and the US authorities' releases of those years.
+What did the diesel scandal do to Volkswagen? On 18 September the US Environmental Protection Agency (EPA) said Volkswagen had fitted its 2.0-litre diesel cars with software that recognised an emissions test and cleaned up the exhaust only while the test ran. The charges that followed came to €29.0 billion from 2015 to 2018 and turned 2015 into a loss, but Volkswagen kept selling more cars and was back above its old operating profit within two years. Dieselgate was a very large bill, paid by a business that kept earning. I follow Volkswagen through the daily prices of its preference shares against the DAX and BMW from 2014 to 2019, its annual statements for 2010 to 2019, and its own annual reports and the US authorities' releases of those years.
 
 ## Two Days Took a Third Off the Shares
 
@@ -89,11 +89,11 @@ Most of that money went to the US, which had less than a twentieth of the cars. 
 
 ## Customers Kept Buying
 
-The share price fell on what the scandal would cost, and the cost depended on whether buyers would turn away from the brand. They did not. Volkswagen delivered 9.93 million vehicles in 2015, 2.0% fewer than in 2014, and a record 10.3 million in 2016. Revenue rose in every year of the decade, from €202.5 billion in 2014 to €252.6 billion in 2019.
+The share price fell on what the scandal would cost, and the cost depended on whether buyers would turn away from the brand, which they did not. Volkswagen delivered 9.93 million vehicles in 2015, 2.0% fewer than in 2014, and a record 10.3 million in 2016. Revenue rose in every year of the decade, from €202.5 billion in 2014 to €252.6 billion in 2019.
 
 So the operating margin, operating income as a share of revenue, fell only for as long as the charges were large. It went from 6.3% in 2014 to minus 1.9% in 2015 and was back at 6.0% in 2017.
 
-What Volkswagen cut was the payout to its shareholders, to keep the cash for the bill. The dividend per preference share, by the year in which it was paid:
+Volkswagen did cut the payout to its shareholders, to keep the cash for the bill. The dividend per preference share, by the year in which it was paid:
 
 {% capture code_dividend %}
 ```python
@@ -114,33 +114,39 @@ per_year = dividends[dividends > 0].groupby(dividends[dividends > 0].index.year)
 
 ## The Shares Came Back Before the Bill Was Settled
 
-The last charges of €3.2 billion were still to come in 2018 when the shares had already recovered. Volkswagen, BMW and the DAX from 2014 to the end of 2019, all set to 100 on 18 September 2015:
+The last charges of €3.2 billion were still to come in 2018 when the shares had already recovered. Volkswagen, BMW and the DAX from 2014 to the end of 2019, all set to 100 on 18 September 2015, with the years up to 2025 in the second tab:
 
 {% capture code_years %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["VOW3.DE", "BMW.DE"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2014-01-01", end_date="2019-12-31", benchmark_ticker="^GDAXI", convert_currency=False, enforce_source="FinancialModelingPrep")
+toolkit = Toolkit(["VOW3.DE", "BMW.DE"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2014-01-01", end_date="2025-12-31", benchmark_ticker="^GDAXI", convert_currency=False, enforce_source="FinancialModelingPrep")
 
 prices = toolkit.get_historical_data()["Close"].dropna()
 prices.index = prices.index.to_timestamp()
 
 # all set to 100 on 18 September 2015, then the last close of each week
 rebased = prices / prices.loc["2015-09-18"] * 100
-weekly = rebased.resample("W-FRI").last()
+weekly = rebased.loc[:"2019-12-31"].resample("W-FRI").last()
+weekly_to_2025 = rebased.resample("W-FRI").last()
 
 back_above_100 = rebased["VOW3.DE"].loc["2015-10-02":][rebased["VOW3.DE"].loc["2015-10-02":] >= 100].index[0]
 end_of_each_year = rebased.groupby(rebased.index.year).last() - 100
+
+income = toolkit.get_income_statement().loc["VOW3.DE"]
+in_2025 = income.loc[["Revenue", "Operating Income"], "2025"] / 1e9
 ```
 {% endcapture %}
-{% include ft-chart.html id="vw-years" src="/assets/data/article-charts.json" label="Share price of Volkswagen, BMW and the DAX, weekly closing prices with 18 September 2015 set to 100, January 2014 to December 2019" code=code_years mcp="What were the weekly closing prices of Volkswagen preference shares (VOW3.DE), BMW (BMW.DE) and the DAX (^GDAXI) from January 2014 to 30 December 2019, and how far were they above or below their close of 18 September 2015 at the end of each year from 2015 to 2019?" %}
+{% include ft-chart.html id="vw-years" src="/assets/data/article-charts.json" label="Share price of Volkswagen, BMW and the DAX, weekly closing prices with 18 September 2015 set to 100, January 2014 to December 2019 and January 2014 to December 2025" code=code_years mcp="What were the weekly closing prices of Volkswagen preference shares (VOW3.DE), BMW (BMW.DE) and the DAX (^GDAXI) from January 2014 to 30 December 2025, how far were they above or below their close of 18 September 2015 at the end of each year from 2015 to 2025, and what were the revenue and operating income of Volkswagen in 2025?" %}
 
 **Volkswagen's shares closed above their level of 18 September 2015 again on 1 November 2017, and ended 2019 8.5% higher, while BMW was 14.7% lower and the DAX 33.6% higher.** The recovery did not go in a straight line: at the end of 2018 Volkswagen was 14.5% below its level of 18 September 2015 again, about where BMW was, at 17.5% below.
 
 The DAX includes reinvested dividends and the two share prices don't, which flatters the index, so BMW is the fairer comparison. Both companies went through the same years for German car makers: the court ruling of February 2018 that let German cities ban older diesel cars, the new European emissions test that applied to all new cars from September 2018, and the trade dispute between the US and China. On that comparison Volkswagen ended the four years ahead.
 
-My reading is that the market priced the scandal in the first two weeks as a bill with no upper limit, and that the shares came back as Volkswagen put numbers on it and the sales held up. The prices show the timing, not the reasons.
+My reading is that the market priced the scandal in the first two weeks as a bill with no upper limit, and that the shares came back as Volkswagen put numbers on it and the sales held up, although prices alone can't prove those reasons.
+
+The recovery did not last. The shares last closed above their level of 18 September 2015 on 1 March 2022, and at the end of December 2025 they were 36.2% below it, while BMW was 8.7% above. Volkswagen's revenue for 2025 was €321.9 billion and its operating income €8.9 billion.
 
 ## Then and Now: Mitsubishi Motors Sold a Third of Itself to Nissan
 
@@ -171,13 +177,13 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"]] / 1e9
 
 For the year to March 2017 Mitsubishi Motors made an operating income of ¥5.1 billion, against ¥138.4 billion a year earlier, and a net loss of ¥198.5 billion. On 31 March 2017 the shares were still 22.6% below 19 April 2016, while the Nikkei 225 was 12.1% higher.
 
-The two cases share the mechanism and differ in what was left after the bill. Volkswagen's largest charge, €16.2 billion in 2015, was about one and a quarter years of its operating income before the scandal, the rest came in smaller amounts over three more years, and its sales kept growing, so it paid from its own cash and cut the dividend. Mitsubishi Motors' net loss of one year was 2.7 times its profit of the year before, and it raised the money by selling a third of the company at a price set while its shares were near their low. From these two cases I would read three things after a cheating scandal at a carmaker: how many years of profit the charges add up to, whether deliveries fall in the months after, and whether the balance sheet lets the company pay without a new owner. None of the three says what the shares are worth.
+Both companies cheated a test and had to pay for it, and they differ in what was left after the bill. Volkswagen's largest charge, €16.2 billion in 2015, was about one and a quarter years of its operating income before the scandal, the rest came in smaller amounts over three more years, and its sales kept growing, so it paid from its own cash and cut the dividend. Mitsubishi Motors' net loss of one year was 2.7 times its profit of the year before, and it raised the money by selling a third of the company at a price set while its shares were near their low. After a cheating scandal at a carmaker, I would look at how many years of profit the charges add up to, whether deliveries fall in the months after, and whether the balance sheet lets the company pay without a new owner. These don't tell you what the shares are worth.
 
 I wrote about another company that had to pay a bill of unknown size from a weakened position in [how the 737 MAX grounding left Boeing five years without a profit](/articles/boeing-737-max-grounding).
 
 ### Data and method
 
-**Source:** the daily closing prices of Volkswagen's preference shares, BMW and the DAX on Xetra and of Mitsubishi Motors and the Nikkei 225 in Tokyo, Volkswagen's dividends per share, and the annual statements of Volkswagen for 2010 to 2019 and of Mitsubishi Motors for its financial years to March 2014 to March 2017, all from FinancialModelingPrep. The notice of violation is from the [EPA's release of 18 September 2015](https://www.epa.gov/archive/epa/newsreleases/epa-california-notify-volkswagen-clean-air-act-violations-carmaker-allegedly-used.html){:target="_blank"}. Volkswagen's own figures come from its annual reports: the [key events](https://annualreport2016.volkswagenag.com/notes/basis-of-presentation/key-events.html){:target="_blank"} (the 11 million vehicles), the [results of operations for 2016](https://annualreport2016.volkswagenag.com/group-management-report/results-of-operations.html){:target="_blank"} (the diesel charges of 2015 and 2016 and the operating result before special items), the diesel charges of [2017](https://annualreport2017.volkswagenag.com/group-management-report/diesel-issue/operating-result.html){:target="_blank"} and [2018](https://annualreport2018.volkswagenag.com/group-management-report/diesel-issue.html){:target="_blank"}, and the [deliveries of 2016](https://annualreport2016.volkswagenag.com/group-management-report/business-development/deliveries.html){:target="_blank"}. The change of chief executive is from [Porsche's release of 25 September 2015](https://newsroom.porsche.com/en/company/matthias-mueller-porsche-volkswagen-ceo-11435.html){:target="_blank"}. The US settlements are from the EPA releases of [28 June 2016](https://19january2017snapshot.epa.gov/enforcement/reference-news-release-volkswagen-spend-147-billion-settle-allegations-cheating_.html){:target="_blank"} and [11 January 2017](https://www.epa.gov/archive/epa/newsreleases/volkswagen-agrees-plead-guilty-pay-43-billion-criminal-and-civil-penalties.html){:target="_blank"}. Mitsubishi Motors' admission is from [Fortune's report of 20 April 2016](https://fortune.com/2016/04/20/mitsubishi-fuel-economy-tests/){:target="_blank"}, the terms of Nissan's purchase from [Nissan's release of 12 May 2016](https://global.nissannews.com/en/releases/160512-02-e){:target="_blank"} and its completion from [Fortune's report of 20 October 2016](https://fortune.com/2016/10/20/nissan-mitsubishi-takeover/){:target="_blank"}.
+**Source:** the daily closing prices of Volkswagen's preference shares, BMW and the DAX on Xetra and of Mitsubishi Motors and the Nikkei 225 in Tokyo, Volkswagen's dividends per share, and the annual statements of Volkswagen for 2010 to 2019 and of Mitsubishi Motors for its financial years to March 2014 to March 2017, all from FinancialModelingPrep. For where things stood in December 2025, the prices of Volkswagen, BMW and the DAX run to 30 December 2025, with Volkswagen's revenue and operating income of 2025 from the same source. The notice of violation is from the [EPA's release of 18 September 2015](https://www.epa.gov/archive/epa/newsreleases/epa-california-notify-volkswagen-clean-air-act-violations-carmaker-allegedly-used.html){:target="_blank"}. Volkswagen's own figures come from its annual reports: the [key events](https://annualreport2016.volkswagenag.com/notes/basis-of-presentation/key-events.html){:target="_blank"} (the 11 million vehicles), the [results of operations for 2016](https://annualreport2016.volkswagenag.com/group-management-report/results-of-operations.html){:target="_blank"} (the diesel charges of 2015 and 2016 and the operating result before special items), the diesel charges of [2017](https://annualreport2017.volkswagenag.com/group-management-report/diesel-issue/operating-result.html){:target="_blank"} and [2018](https://annualreport2018.volkswagenag.com/group-management-report/diesel-issue.html){:target="_blank"}, and the [deliveries of 2016](https://annualreport2016.volkswagenag.com/group-management-report/business-development/deliveries.html){:target="_blank"}. The change of chief executive is from [Porsche's release of 25 September 2015](https://newsroom.porsche.com/en/company/matthias-mueller-porsche-volkswagen-ceo-11435.html){:target="_blank"}. The US settlements are from the EPA releases of [28 June 2016](https://19january2017snapshot.epa.gov/enforcement/reference-news-release-volkswagen-spend-147-billion-settle-allegations-cheating_.html){:target="_blank"} and [11 January 2017](https://www.epa.gov/archive/epa/newsreleases/volkswagen-agrees-plead-guilty-pay-43-billion-criminal-and-civil-penalties.html){:target="_blank"}. Mitsubishi Motors' admission is from [Fortune's report of 20 April 2016](https://fortune.com/2016/04/20/mitsubishi-fuel-economy-tests/){:target="_blank"}, the terms of Nissan's purchase from [Nissan's release of 12 May 2016](https://global.nissannews.com/en/releases/160512-02-e){:target="_blank"} and its completion from [Fortune's report of 20 October 2016](https://fortune.com/2016/10/20/nissan-mitsubishi-takeover/){:target="_blank"}.
 
 **How the series is built:** the share prices are in euros and yen, adjusted for splits and without dividends. The DAX is a total return index, which adds the dividends of its members back in; the Nikkei 225 is a price index. Volkswagen reports per calendar year and Mitsubishi Motors per financial year to 31 March.
 
