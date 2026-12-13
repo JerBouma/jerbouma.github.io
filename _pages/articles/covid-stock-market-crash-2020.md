@@ -29,7 +29,7 @@ cover:
 
 On 19 February 2020 the S&P 500 closed at a record of 3,386.15. On 23 March, 23 trading days later, it closed at 2,237.40, which is 33.9% lower.
 
-Was the Covid stock market crash of 2020 the fastest on record, and why was it over so soon? In the daily closes from 1928 to 2024 no other fall of 30% from a record came as quickly, and no fall of 20% or more was made good as quickly: the index set a new record on 18 August 2020, 126 trading days after the old one. The speed came from both sides, as the pandemic closed large parts of the economy within weeks and the central bank and the government answered within those same weeks, so that investors could look past a year of lost earnings. I follow the episode with the daily closes of the S&P 500, the OECD's monthly unemployment rate and Robert Shiller's earnings data for the index.
+Was the Covid stock market crash of 2020 the fastest on record, and why was it over so soon? In the daily closes from 1928 to 2024 no other fall of 30% from a record came as quickly, and no fall of 20% or more was made good as quickly: the index set a new record on 18 August 2020, 126 trading days after the old one. The speed came from both sides. The pandemic closed large parts of the economy within weeks, and the central bank and the government answered within those same weeks, so that investors could look past a year of lost earnings. I follow the episode with the daily closes of the S&P 500, the OECD's monthly unemployment rate and Robert Shiller's earnings data for the index.
 
 ## The S&P 500 Lost 33.9% in 23 Trading Days
 
@@ -69,7 +69,7 @@ The index went on to rise well beyond that. In December 2025 it closed the year 
 
 ## No Fall of 30% From a Record Came Faster
 
-To see how fast 23 trading days is, I went through the daily closes of earlier falls. Between 1928 and 2024 the index fell 20% or more from a record close 12 times, and seven of those falls went on to 30%. For each of them I counted the trading days from the record to the first close 30% below it. The three fastest, over the 60 trading days after their record:
+How fast is 23 trading days? Between 1928 and 2024 the index fell 20% or more from a record close 12 times, and seven of those falls went on to 30%. For each of them I counted the trading days from the record to the first close 30% below it. The three fastest, over the 60 trading days after their record:
 
 {% capture code_speed %}
 ```python
