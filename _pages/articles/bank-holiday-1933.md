@@ -75,7 +75,7 @@ The yearly data shows what followed: broad money grew 8.4% in 1934 and 15.1% in 
 
 ## Share Prices Rose 80% in the Four Months After
 
-The change showed up first in the stock market. The New York Stock Exchange had closed together with the banks, and on 15 March, its first day open, the Dow Jones Industrial Average rose 15.34%. The S&P Composite by month, and on the second tab against its peak of September 1929, before and after consumer prices:
+The change showed up first in the stock market. The New York Stock Exchange had closed together with the banks, and on 15 March, its first day open, the Dow Jones Industrial Average rose 15.34%. The S&P Composite by month, and on the second tab against its peak of September 1929, before and after consumer prices, with a third tab that runs this to December 2025:
 
 {% capture code_shares %}
 ```python
@@ -121,11 +121,13 @@ price = price.loc["1929-01":"1937-12"]
 
 **The index averaged 6.23 in March 1933 and 11.23 in July, a rise of 80.3%.** In the whole dataset no other four months come close to it. The next largest rise that does not overlap with these months is the 49.9% to September 1932.
 
-Much of the size of that rise comes from how low it started. Share prices had fallen 84.8% between September 1929 and June 1932, and in March 1933 they were 80.1% below the peak. After the rise of 80.3% they were 64.1% below it, because a price that has lost four fifths can almost double and still have lost most of its value.
+Much of the size of that rise comes from how low it started. Share prices had fallen 84.8% between September 1929 and June 1932, and in March 1933 they were 80.1% below the peak.
+
+After the rise of 80.3% they were 64.1% below it. A price that has lost four fifths can almost double and still have lost most of its value.
 
 The recovery went on to February 1937, when the index stood 42.1% below September 1929, or 29.0% below it after consumer prices. It did not pass the level of September 1929 until September 1954.
 
-In December 2025 the index averaged 6,853, which is about 219 times its level of September 1929, or 11.7 times after consumer prices. Dividends are not included.
+In December 2025 the index averaged 6,853, which is about 219 times its level of September 1929, or 11.7 times after consumer prices.
 
 ## A 27% Fall in Consumer Prices Stopped in the Same Month
 
@@ -289,7 +291,7 @@ If I had to follow a banking system under strain, I would watch broad money, bec
 
 ### Data and method
 
-**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the M0 and M2 money supply, the unemployment rate, GDP, the GDP deflator and the banking crisis years of the United States, yearly, 1925 to 1941 and 2007 to 2013; Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"} for the S&P Composite and the consumer price index by month, 1929 to 1937 and 2007 to 2013, and for the S&P Composite to December 2025, with the whole series from 1871 to December 2025 for the ranking of four-month changes.
+**Source:** the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025) for the M0 and M2 money supply, the unemployment rate, GDP, the GDP deflator and the banking crisis years of the United States, yearly, 1925 to 1941 and 2007 to 2013; Robert Shiller's [US stock market data](https://shillerdata.com/){:target="_blank"} for the S&P Composite and the consumer price index by month, 1929 to 1937 and 2007 to 2013, and for both to December 2025 in the longer share price chart, with the whole series from 1871 to December 2025 for the ranking of four-month changes.
 
 **How the series is built:** the database joins historical sources for money, output and unemployment into one yearly series per country and takes its banking crisis years from the datings of earlier research. Shiller's share prices are monthly averages of daily closing prices, and his consumer price index is the one of the Bureau of Labor Statistics, rounded to one decimal.
 
