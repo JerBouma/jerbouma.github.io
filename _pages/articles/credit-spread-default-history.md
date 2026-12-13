@@ -4,7 +4,7 @@ seo_title: "Credit Spread and Default History: What Corporate Bonds Paid"
 date: 2027-09-16 15:00:00 +0200
 last_modified_at: 2027-09-16
 permalink: /articles/credit-spread-default-history
-excerpt: "Baa bonds paid 2.5 percentage points a year more than US Treasuries between 2000 and 2025, and defaults took about 0.2 points. Part of the rest is pay for bad years: high yield bonds once fell 43% behind Treasuries."
+excerpt: "Baa bonds paid 2.5 percentage points a year more than US Treasuries between 2000 and 2025, and defaults took about 0.2 points. Part of the rest is pay for bad years, such as those up to 2008, when high yield bonds fell 43% behind Treasuries."
 description: "Credit spread and default history: Baa bonds paid 2.5 points a year over Treasuries from 2000 to 2025, and defaults cost about 0.2. What the rest pays for."
 layout: single
 classes: wide-sidebar article-document
@@ -168,7 +168,7 @@ The recovery hardly changes this. If bondholders had lost everything in every de
 
 Other researchers got the same kind of result. In 2001 Edwin Elton, Martin Gruber and two co-authors called the part of expected default ["surprisingly small"](https://ideas.repec.org/a/bla/jfinan/v56y2001i1p247-277.html){:target="_blank"}. Jeffery Amato and Eli Remolona of the Bank for International Settlements came to a spread of [about four times](https://www.bis.org/publ/work190.htm){:target="_blank"} the expected loss for Baa bonds.
 
-The longest study gives the lowest multiple. Kay Giesecke and three co-authors went back to 1866 and found spreads of [roughly twice the default losses](https://econpapers.repec.org/RePEc:eee:jfinec:v:102:y:2011:i:2:p:233-250){:target="_blank"}, over the whole corporate bond market. Their data includes the years 1873 to 1875, when a railroad crisis brought 36% of the value of all corporate bonds into default. The 26 years in my test have nothing like it, so the loss of 0.2 points is probably on the low side for a longer future.
+The longest study gives the lowest multiple. Kay Giesecke and three co-authors went back to 1866 and found spreads of [roughly twice the default losses](https://econpapers.repec.org/RePEc:eee:jfinec:v:102:y:2011:i:2:p:233-250){:target="_blank"}. Their data includes the years 1873 to 1875, when a railroad crisis brought 36% of the value of all corporate bonds into default. The 26 years in my test have nothing like it, so the loss of 0.2 points is probably on the low side for a longer future.
 
 ## Part of the Rest Pays for Bad Years
 
@@ -263,11 +263,13 @@ The 150-year study reports the same about its own data: spreads were not among t
 
 ## Where the Comparison Misleads
 
-The first trap is to call the whole difference profit. The test says that 0.2 of the 2.5 points went to defaults, and it can't say how the other 2.3 are divided between tax, the right of companies to repay early, the cost of trading and pay for risk. An index of Baa bonds also has to sell the ones that are downgraded, after the price has fallen. A fund with good-quality long corporate bonds earned 5.6% a year from 1999 to 2025, against 4.6% for a fund with long Treasuries. That is a lead of 1.1 points, less than half of the Baa spread. The fund owns somewhat safer bonds than Baa and has costs, so the two aren't fully comparable, but it gives an idea of what arrives.
+The first trap is to call the whole difference profit. The test says that 0.2 of the 2.5 points went to defaults, and it can't say how the other 2.3 are divided between tax, the right of companies to repay early, the cost of trading and pay for risk. An index of Baa bonds also has to sell the ones that are downgraded, after the price has fallen.
+
+A fund with good-quality long corporate bonds earned 5.6% a year from 1999 to 2025, against 4.6% for a fund with long Treasuries. That is a lead of about one point, less than half of the Baa spread. The fund owns somewhat safer bonds than Baa and has costs, so the two aren't fully comparable, but it gives an idea of what arrives.
 
 The second is the period. The years from 2000 to 2025 had two waves of defaults and fast help from central banks in 2008 and 2020. The study from 1866 arrives at twice the losses, where I find more than ten times.
 
-The third is the average itself. A loss of 0.2 points a year sounds like a small fee, while in reality nothing happens for years and then a few bonds lose most of their value.
+The third is the average itself. A loss of 0.2 points a year sounds like a small fee. Usually nothing happens for years and then a few bonds lose most of their value.
 
 ## What This Means for a Credit Portfolio
 
@@ -279,7 +281,7 @@ In December 2025 the spread was 1.8 points, which leaves room for a default rate
 
 ### Data and method
 
-**Source:** Moody's Aaa and Baa yields and the [10-year Treasury yield](https://fred.stlouisfed.org/series/BAA10Y){:target="_blank"} from FRED, monthly averages, 1919 and 1953 to 2025. The [credit spread of Gilchrist and Zakrajšek](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html){:target="_blank"} from the Federal Reserve Board, 1973 to 2025. Default rates and rating changes of S&P corporate ratings from CEREP, the register of the European supervisor ESMA, 2000 to 2025. Fund prices from Yahoo Finance.
+**Source:** Moody's Aaa and Baa yields and the 10-year Treasury yield from FRED, which also publishes [the spread between them](https://fred.stlouisfed.org/series/BAA10Y){:target="_blank"}, monthly averages, 1919 and 1953 to 2025. The [credit spread of Gilchrist and Zakrajšek](https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html){:target="_blank"} from the Federal Reserve Board, 1973 to 2025. Default rates and rating changes of S&P corporate ratings from CEREP, the register of the European supervisor ESMA, 2000 to 2025. Fund prices from Yahoo Finance.
 
 **How the series is built:** a default rate is the share of the ratings at the start of a year that defaulted within it. The ratings in the register are a part of S&P's worldwide ratings, so the figures differ from those in S&P's own yearly study.
 
