@@ -90,20 +90,24 @@ def charts() -> dict:
     price = shiller["Price"]
     cpi = shiller["Consumer Price Index"]
     real = price / cpi
-    shares = pd.DataFrame({"Price": price, "Real": real / real.loc["1929-09"] * 100, "Nominal": price / price.loc["1929-09"] * 100}).loc["1929-01":"1937-12"]
+    shares = pd.DataFrame({"Price": price, "Real": real / real.loc["1929-09"] * 100, "Nominal": price / price.loc["1929-09"] * 100})
+    long_shares = shares.loc["1929-01":"2025-12"]
+    shares = shares.loc["1929-01":"1937-12"]
     out["bh-shares"] = {
         "type": "tabs",
         "title": "US share prices",
-        "subtitle": "S&P Composite, monthly average of daily closes, January 1929 to December 1937; in index points, and as an index with September 1929 = 100 before and after consumer prices",
+        "subtitle": "S&P Composite, monthly average of daily closes, January 1929 to December 1937; in index points, and as an index with September 1929 = 100 before and after consumer prices, and in the third tab the same index to December 2025 on a log scale",
         "note": [
             "Each point is the average of the daily closing prices of a month. The New York Stock Exchange was closed from 4 to 14 March 1933, so the figure for March 1933 mixes the three days before the holiday with the days from 15 March.",
             "The rise of 80.3% between March and July 1933 is the largest over four months in this dataset, which starts in 1871 and is read here to December 2025.",
             "After consumer prices: the share price divided by the consumer price index of the same month.",
+            "The index is a price index, so dividends are not in it.",
         ],
         "source": SHILLER_SOURCE,
         "tabs": [
             tab("Index points", line("S&P Composite", shares, {"Price": "S&P Composite"}, "ratio", 2, area=True)),
             tab("Against September 1929", line("S&P Composite against its peak of September 1929", shares, {"Nominal": "Share prices", "Real": "After consumer prices"}, "number", 1)),
+            tab("1929 to 2025", line("S&P Composite against September 1929, 1929 to 2025", long_shares, {"Nominal": "Share prices", "Real": "After consumer prices"}, "number", 1, log=True)),
         ],
     }
 
