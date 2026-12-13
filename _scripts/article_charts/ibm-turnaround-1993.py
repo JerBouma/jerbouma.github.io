@@ -78,22 +78,39 @@ def charts() -> dict:
     for year, reported in REPORTED_REVENUE.items():
         revenue[year] = reported
 
+    # the same revenue up to the latest complete year, for the paragraph on where it stands;
+    # from 2019 the data leaves out Kyndryl, which IBM split off in November 2021
+    recent = Toolkit(["IBM"], api_key=key, start_date="1985-01-01", end_date="2025-12-31", benchmark_ticker=None)
+    recent = recent.get_income_statement().T.astype(float)
+    recent.index = recent.index.astype(str)
+    recent = recent.loc["1985":"2025", ["Revenue", "Income Before Tax"]]
+    for year, reported in REPORTED_REVENUE.items():
+        recent.loc[year, "Revenue"] = reported
+    to_date = pd.DataFrame(
+        {
+            "with": recent["Revenue"].where(recent.index < "2019"),
+            "without": recent["Revenue"].where(recent.index >= "2019"),
+        }
+    )
+
     # 1. revenue, income before tax and net income
     profit = pd.DataFrame({"revenue": revenue, "pretax": income["Income Before Tax"], "net": income["Net Income"]})
     out["ibm-profit"] = {
         "type": "tabs",
         "title": "Revenue and profit of IBM",
-        "subtitle": "International Business Machines, 1985 to 2002, in US dollars",
+        "subtitle": "International Business Machines, 1985 to 2002 and, in the fourth tab, revenue to 2025, in US dollars",
         "note": [
             "Income before tax includes the restructuring charges of 1991, 1992 and 1993.",
             "The net income of 1991 in the data leaves out a charge for a change in the accounting for retiree health benefits. With it IBM reported a loss of $2,861 million for that year. The reported losses of 1992 and 1993 were $4,965 million and $8,101 million; the data for 1993 is after $47 million of preferred dividends.",
             REVENUE_NOTE,
+            "In the fourth tab the revenue from 2019 leaves out Kyndryl, the services business IBM split off in November 2021, so the step between 2018 and 2019 is not a fall in sales. With Kyndryl IBM reported $77,147 million for 2019.",
         ],
         "source": FILINGS,
         "tabs": [
             tab("Revenue", chart("bar", "Revenue", profit, {"revenue": "Revenue"}, "usd", 0)),
             tab("Income before tax", chart("bar", "Income before tax", profit, {"pretax": "Income before tax"}, "usd", 0)),
             tab("Net income", chart("bar", "Net income", profit, {"net": "Net income"}, "usd", 0)),
+            tab("Revenue, 1985 to 2025", chart("bar", "Revenue, 1985 to 2025", to_date, {"with": "Revenue", "without": "Revenue without Kyndryl"}, "usd", 0, stack=True)),
         ],
     }
 
@@ -240,6 +257,9 @@ def charts() -> dict:
         return round(series.loc[end] / series.loc[start] - 1, 4)
 
     summary = {
+        "revenue and pretax 2025 (m), margin": (recent.loc["2025", "Revenue"] / 1e6, recent.loc["2025", "Income Before Tax"] / 1e6, round(recent.loc["2025", "Income Before Tax"] / recent.loc["2025", "Revenue"], 4)),
+        "highest revenue (m), year": (recent["Revenue"].max() / 1e6, recent["Revenue"].idxmax()),
+        "years with lower revenue after 2011": [y for y in recent.index if y > "2011" and recent.loc[y, "Revenue"] < recent.loc[str(int(y) - 1), "Revenue"]],
         "sizes": {name: len(json.dumps(spec)) for name, spec in out.items()},
         "revenue (m)": (revenue / 1e6).round(0).to_dict(),
         "pretax (m)": (profit["pretax"] / 1e6).round(0).to_dict(),
