@@ -5,11 +5,13 @@ The index closes need a FinancialModelingPrep key in the environment; Shiller's 
 Jordà-Schularick-Taylor returns come through the Finance Toolkit without one.
 
     FINANCIAL_MODELING_PREP_KEY=... /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/diversification-in-a-crash.py
+    /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/diversification-in-a-crash.py --classes   # only the asset-class chart
 """
 
 import json
 import logging
 import os
+import sys
 import warnings
 from itertools import combinations
 from pathlib import Path
@@ -82,6 +84,80 @@ def average_pair(frame: pd.DataFrame) -> float:
     """The average correlation over every pair of columns."""
     matrix = frame.corr()
     return float(np.mean([matrix.loc[a, b] for a, b in combinations(frame.columns, 2)]))
+
+
+def asset_classes(economics) -> tuple:
+    """The chart of shares against bonds, bills and housing in sixteen countries, and the numbers the text uses."""
+    returns = {}
+    for asset in ("equity", "bonds", "bills", "housing"):
+        frame = economics.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True).astype(float)
+        frame.index = frame.index.astype(str)
+        returns[asset] = frame
+    equity = returns["equity"]
+    fell = equity < -0.10
+    periods = ERAS + [("1870", "2020")]
+    labels = [f"{start} to {end}" for start, end in periods]
+
+    gain, count = {name: [] for name in ("Another stock market", "Bonds", "Bills", "Housing")}, {}
+    for start, end in periods:
+        block = fell.loc[start:end]
+        # another stock market: the share of the other markets without a loss, in the years a country's shares fell
+        shares = []
+        for country in equity.columns:
+            for year in equity.loc[start:end].index[block[country]]:
+                others = equity.loc[year].drop(country).dropna()
+                if len(others):
+                    shares.append((others >= 0).mean())
+        gain["Another stock market"].append(float(np.mean(shares)))
+        for name, asset in (("Bonds", "bonds"), ("Bills", "bills"), ("Housing", "housing")):
+            other = returns[asset].loc[start:end]
+            seen = block & other.notna()
+            gain[name].append(float(((other > 0) & seen).sum().sum() / seen.sum().sum()))
+            count[(name, start)] = int(seen.sum().sum())
+    gain = pd.DataFrame(gain, index=labels)
+
+    correlation = {name: [] for name in ("Another stock market", "Bonds", "Bills", "Housing")}
+    for start, end in periods:
+        pairs = equity.loc[start:end].corr(min_periods=15).values[np.triu_indices(equity.shape[1], 1)]
+        correlation["Another stock market"].append(float(np.nanmean(pairs)))
+        for name, asset in (("Bonds", "bonds"), ("Bills", "bills"), ("Housing", "housing")):
+            per_country = [equity.loc[start:end, c].corr(returns[asset].loc[start:end, c]) for c in equity.columns]
+            correlation[name].append(float(np.nanmean(per_country)))
+    correlation = pd.DataFrame(correlation, index=labels)
+
+    spec = {
+        "type": "tabs",
+        "title": "Shares against other asset classes in sixteen countries",
+        "subtitle": "Share of the years in which a country's shares lost more than 10% after inflation in which another stock market, its government bonds, its bills and its housing had a gain, and the average correlation of each with the country's shares, per period, 1870 to 2020",
+        "note": [
+            "Another stock market is the share of the fifteen other markets with a return of zero or more in the same year, averaged over the country-years of a fall. Bonds, bills and housing are those of the country whose shares fell.",
+            "The number of country-years of a fall differs per class and period: for bonds " + ", ".join(f"{count[('Bonds', start)]} between {start} and {end}" for start, end in ERAS) + ". The first period is small.",
+            "The housing return is built from house price indices and rents, which move more slowly than prices on an exchange, so its falls are probably smaller than those of a traded asset.",
+            "The correlation is between the yearly returns after inflation of a country's shares and of its other asset, averaged over the sixteen countries; for another stock market it is the average of all 120 pairs of markets.",
+        ],
+        "source": "Jordà-Schularick-Taylor Macrohistory Database (R6), yearly real total returns, 1870 to 2020",
+        "tabs": [
+            tab("After a fall in shares", chart("bar", "Share of the years of a fall in shares with a gain", gain, {c: c for c in gain.columns}, "percent", 4)),
+            tab("Correlation with shares", chart("bar", "Average correlation with the country's shares", correlation, {c: c for c in correlation.columns}, "ratio", 3)),
+        ],
+    }
+
+    # the numbers the text uses
+    pooled = {}
+    for name, asset in (("Bonds", "bonds"), ("Bills", "bills"), ("Housing", "housing")):
+        seen = fell & returns[asset].notna()
+        pooled[name] = (int(seen.sum().sum()), int(((returns[asset] > 0) & seen).sum().sum()), int(((returns[asset] < -0.10) & seen).sum().sum()))
+    us_fell = equity["United States"][equity["United States"] < -0.10].index
+    us_bond_gain = [y for y in us_fell if returns["bonds"].loc[y, "United States"] > 0]
+    summary = {
+        "country-years of a fall": int(fell.sum().sum()),
+        "pooled (n, gain, both lost a tenth)": pooled,
+        "gain share": gain.round(3).to_dict("index"),
+        "correlation": correlation.round(3).to_dict("index"),
+        "counts": count,
+        "us fall years, bond gains": (len(us_fell), len(us_bond_gain), us_bond_gain),
+    }
+    return spec, summary
 
 
 def charts() -> dict:
@@ -249,6 +325,8 @@ def charts() -> dict:
         ],
     }
 
+    out["dv-classes"], classes_summary = asset_classes(economics)
+
     # the numbers the text uses
     worst_tenth, best_tenth = us <= us.quantile(0.1), us >= us.quantile(0.9)
     summary = {
@@ -280,6 +358,7 @@ def charts() -> dict:
         "jst 2008": (round(jst_us.loc["2008"], 4), round(jst_others.loc["2008"].mean(), 4), int((jst_others.loc["2008"] < 0).sum())),
         "jst pair correlation": {f"{a}-{b}": round(float(np.nanmean(equity.loc[a:b].corr(min_periods=15).values[np.triu_indices(16, 1)])), 3) for a, b in ERAS},
     }
+    summary["asset classes"] = classes_summary
     for name, value in summary.items():
         print(name, ":", value)
     print(by_fifth.round(4))
@@ -290,6 +369,15 @@ def charts() -> dict:
 
 def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    if "--classes" in sys.argv:
+        # only the asset-class chart, added to the charts already written (no index data needed)
+        spec, summary = asset_classes(Economics(start_date="1870-01-01", end_date="2020-12-31"))
+        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        data["charts"]["dv-classes"] = spec
+        OUTPUT.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+        for name, value in summary.items():
+            print(name, ":", value)
+        return
     OUTPUT.write_text(json.dumps({"charts": charts()}, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUTPUT}")
 
