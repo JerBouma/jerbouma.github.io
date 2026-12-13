@@ -24,7 +24,7 @@ SLUG = "general-electric-decline"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 FILINGS = "General Electric annual reports (Form 10-K) via FinancialModelingPrep"
-PRICES = "Daily closing prices via FinancialModelingPrep"
+SHARE_PRICES = "Daily closing prices: General Electric via Yahoo Finance, S&P 500 via FinancialModelingPrep"
 SIEMENS = "Siemens annual reports via FinancialModelingPrep"
 
 CAPITAL_NOTE = "The figures are those of the whole group, with GE Capital included. Almost all of the debt was GE Capital's."
@@ -124,23 +124,29 @@ def charts() -> dict:
     )
 
     # 4. the share price against the S&P 500
-    history = ge.get_historical_data()["Close"].astype(float)
+    # requested from 2000, GE's prices and dividends come from Yahoo Finance and are complete; a request from 1990 misses the dividends before 2007
+    recent = Toolkit(["GE"], api_key=key, start_date="2000-01-01", end_date="2025-12-31", benchmark_ticker="^GSPC")
+    history = recent.get_historical_data()["Close"].astype(float)
     history.index = history.index.astype(str)
-    prices = history.rename(columns={"GE": "ge", "Benchmark": "index"}).loc["2000-01-03":"2024-12-31"].dropna()
+    history = history.rename(columns={"GE": "ge", "Benchmark": "index"}).loc["2000-01-03":"2025-12-31"].dropna()
+    prices = history.loc[:"2024-12-31"]
     rebased = prices.loc["2000-08-28":] / prices.loc["2000-08-28"] * 100
+    # the same series to the end of 2025, for the paragraph on where it stands
+    to_date = history.loc["2000-08-28":] / history.loc["2000-08-28"] * 100
     out["ge-shares"] = {
         "type": "tabs",
         "title": "Share price of General Electric and the S&P 500",
-        "subtitle": "Daily closing prices without dividends, 28 August 2000 = 100: to the end of 2009, and to the end of 2024 on a logarithmic axis",
+        "subtitle": "Daily closing prices without dividends, 28 August 2000 = 100: to the end of 2009, and to the end of 2024 and of 2025 on a logarithmic axis",
         "note": [
             "Both lines are set to 100 on 28 August 2000, the highest close of General Electric in this series. Dividends are left out of both.",
             "The GE price is adjusted for the 1-for-8 reverse split of 2021 and for the spin-offs of GE HealthCare in January 2023 and GE Vernova in April 2024, so the line does not drop on the days the new shares were handed out.",
-            "The second tab has a logarithmic axis, on which equal distances are equal percentage changes.",
+            "The second and third tabs have a logarithmic axis, on which equal distances are equal percentage changes.",
         ],
-        "source": PRICES,
+        "source": SHARE_PRICES,
         "tabs": [
             tab("2000 to 2009", chart("line", "General Electric and the S&P 500", rebased.loc[:"2009-12-31"], {"ge": "General Electric", "index": "S&P 500"}, "number", 1)),
             tab("2000 to 2024", chart("line", "General Electric and the S&P 500", rebased, {"ge": "General Electric", "index": "S&P 500"}, "number", 1, log=True)),
+            tab("2000 to 2025", chart("line", "General Electric and the S&P 500", to_date, {"ge": "General Electric", "index": "S&P 500"}, "number", 1, log=True)),
         ],
     }
 
@@ -173,7 +179,7 @@ def charts() -> dict:
     }
 
     # the numbers the text uses
-    adjusted = ge.get_historical_data()["Adj Close"]["GE"].astype(float)
+    adjusted = recent.get_historical_data()["Adj Close"]["GE"].astype(float)
     adjusted.index = adjusted.index.astype(str)
     close = prices["ge"]
     index = prices["index"]
@@ -218,6 +224,9 @@ def charts() -> dict:
         "high 2003-2008": (close.loc["2003-01-01":"2008-12-31"].max(), close.loc["2003-01-01":"2008-12-31"].idxmax()),
         "index high 2007": (index.loc["2007-01-01":"2007-12-31"].max(), index.loc["2007-01-01":"2007-12-31"].idxmax()),
         "rebased": {d: (round(rebased.loc[d, "ge"], 1), round(rebased.loc[d, "index"], 1)) for d in dates},
+        "end of 2025 rebased": to_date.loc["2025-12-31"].round(1).to_dict(),
+        "first close above the record": to_date["ge"].iloc[1:][to_date["ge"].iloc[1:] > 100].index[0],
+        "change in 2025": move(history["ge"], "2024-12-31", "2025-12-31"),
         "largest one-day rises and falls 2000-2024": (change.sort_values().tail(4).round(4).to_dict(), change.sort_values().head(4).round(4).to_dict()),
         "high 2016 to low 2018": move(close, "2016-07-20", "2018-12-11"),
         "index 2016-07-20 to 2018-12-11": move(index, "2016-07-20", "2018-12-11"),
