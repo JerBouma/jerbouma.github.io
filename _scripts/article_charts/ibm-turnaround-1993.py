@@ -110,7 +110,7 @@ def charts() -> dict:
             tab("Revenue", chart("bar", "Revenue", profit, {"revenue": "Revenue"}, "usd", 0)),
             tab("Income before tax", chart("bar", "Income before tax", profit, {"pretax": "Income before tax"}, "usd", 0)),
             tab("Net income", chart("bar", "Net income", profit, {"net": "Net income"}, "usd", 0)),
-            tab("Revenue, 1985 to 2025", chart("bar", "Revenue, 1985 to 2025", to_date, {"with": "Revenue", "without": "Revenue without Kyndryl"}, "usd", 0, stack=True)),
+            tab("Revenue, 1985 to 2025", chart("line", "Revenue, 1985 to 2025", to_date, {"with": "Revenue", "without": "Revenue without Kyndryl"}, "usd", 0, area=True, legend=True)),
         ],
     }
 
