@@ -12,7 +12,7 @@ author_profile: false
 collection: article
 tags: [MCP Server]
 share: true
-standfirst: "Grok can tell you what people are saying about a stock today. Can it also tell you how much debt the company carries, or whether a central bank is behind the curve?"
+standfirst: "Grok can tell you what people are saying about a stock today. With a free server connected, it can also tell you how much debt the company carries, or whether a central bank is behind the curve."
 key_points:
   - "Three steps add the server to Grok as a custom connector, with nothing to install. xAI lists connectors for all Grok users; on Grok Business and Enterprise a team admin adds it first."
   - "Ten worked questions show what the server returns, such as a price-to-sales ratio of 101.9 for Palantir in 2025 against 4.9 for Salesforce."
@@ -26,9 +26,9 @@ cover:
   creator: "Harris & Ewing"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-Ask Grok what AT&T's net debt to EBITDA was in 2022 and the number has to come from somewhere. Grok searches the web and X quickly, so you get a figure from a post or an article, with someone else's definition of EBITDA and someone else's fiscal year. A figure that has to be calculated, such as a Beneish M-Score or the rate a Taylor rule calls for, is rarely written down anywhere, and from memory a model tends to produce plausible-sounding mistakes.
+Ask Grok what AT&T's net debt to EBITDA was in 2022 and it searches the web and X, which it does quickly. The figure you get then comes from a post or an article, with someone else's definition of EBITDA and fiscal year. A figure that has to be calculated, such as a Beneish M-Score or the rate a Taylor rule calls for, is rarely written down anywhere, and from memory a model tends to produce plausible-sounding mistakes.
 
-The fix is to give Grok a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for this, and Grok supports it through custom connectors. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) is a free, hosted server that connects Grok to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the number in the chat is the number you would get by running the code yourself.
+You can solve this by giving Grok a tool that fetches the data and does the calculation. The [Model Context Protocol](https://modelcontextprotocol.io){:target="_blank"} (MCP) is the open standard for such tools, and Grok supports it through custom connectors. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp) is a free, hosted server that connects Grok to financial statements, 80+ ratios, valuation models, risk and performance metrics, technical indicators and macro data for 60+ countries. Every calculation runs through the open-source [Finance Toolkit](/projects/financetoolkit), so the number in the chat is the number you would get by running the code yourself.
 
 <div class="ca-strip">
   <div><strong>3 steps</strong><span>to add the server to Grok as a custom connector</span></div>
@@ -69,7 +69,7 @@ Grok adds an MCP server as a custom connector. On grok.com:
 4. Start a new chat and ask a financial question. Grok finds the server's tools and uses them when your question needs them.
 {: .ca-steps}
 
-There is nothing to install and nothing to keep up to date: the hosted server always runs the latest Finance Toolkit release.
+You don't have to install or update anything, as the hosted server always runs the latest Finance Toolkit release.
 
 On Grok Business and Enterprise there is one step before this. A team admin with **Team Read-Write** permissions opens [console.x.ai](https://console.x.ai){:target="_blank"}, goes to **Grok Business → Connectors**, clicks **+ Add Connector**, selects **Other** and enters the same URL. Each member then connects their own account on grok.com as above, with their own FMP key. The [Finance Toolkit MCP server](/projects/financetoolkit/mcp#remote-grok) page keeps the steps current when Grok's menus change.
 
@@ -93,11 +93,11 @@ curl https://api.x.ai/v1/responses \
   }'
 ```
 
-The key then travels with each request through xAI to the server, so treat the script like any other place where you keep a key. Next to that, without `allowed_tools`, all 36 of the server's tools go into the model's context. Naming the few you need, such as `solvency` and `valuation`, keeps the request smaller. This route works well for building on the numbers, with the data coming from the server and the notebook or report written around it.
+The key then travels with each request through xAI to the server, so treat the script like any other place where you keep a key. Next to that, without `allowed_tools`, all 36 of the server's tools go into the model's context. Naming the few you need, such as `solvency` and `valuation`, keeps the request smaller. This route works well when you want to build on the numbers, for example to have Grok write a notebook or report around the data from the server.
 
 ## What You Can Ask
 
-You never have to name a tool or an indicator: you ask in plain English and the assistant chooses from your question. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Grok as they are, or swap in your own tickers. The questions differ from the ten in [the Claude version of this guide](/articles/connect-claude-to-financial-data), so the two articles don't repeat each other.
+You can ask in plain English without naming a tool or an indicator, because the assistant chooses those from your question. Below are ten real questions, and each chart is the data the server's tools return for that question, with data up to December 10, 2026. **The question is what you type, the chart is the data that comes back.** Paste any of them into Grok as they are, or swap in your own tickers. You can find ten other questions in [the Claude version of this guide](/articles/connect-claude-to-financial-data).
 
 <div class="ca-nav">
   <a href="#telecom-debt"><i class="fas fa-tower-cell" aria-hidden="true"></i>Telecom debt</a>
@@ -118,11 +118,11 @@ You never have to name a tool or an indicator: you ask in plain English and the 
 
 <div class="ca-nums"><span><b>3.67</b>T-Mobile 2025</span><span><b>3.46</b>AT&amp;T</span><span><b>3.42</b>Verizon</span><span><b>11.24</b>AT&amp;T 2022</span></div>
 
-Net debt to EBITDA is the debt minus the cash, divided by a year of earnings before interest, taxes, depreciation and amortization: roughly the number of years it would take to pay the debt off. The three lines end up close together:
+Net debt to EBITDA is the debt minus the cash, divided by a year of earnings before interest, taxes, depreciation and amortization, which is roughly the number of years it would take to pay the debt off. The three lines end up close together:
 
 {% include ft-chart.html id="grokft-telecoms" src="/assets/data/article-charts.json" label="Net debt to EBITDA of Verizon, AT&T and T-Mobile" %}
 
-T-Mobile had the highest ratio in 2020 and 2021, the first years after its merger with Sprint, and reached 5.31 in 2022. AT&T's spike to 11.24 in that same year is an accounting effect: it wrote down goodwill, which lowered the EBITDA the ratio is calculated on, and a year later it was back at 3.40. Verizon's ratio rose from 2.74 in 2019 to 4.27 in 2023 and has come down since.
+T-Mobile had the highest ratio in 2020 and 2021, the first years after its merger with Sprint, and reached 5.31 in 2022. AT&T's spike to 11.24 in that same year is an accounting effect, because it wrote down goodwill, which lowered the EBITDA the ratio is calculated on. A year later it was back at 3.40. Verizon's ratio rose from 2.74 in 2019 to 4.27 in 2023 and has come down since.
 
 <div class="ca-take"><p>All three ended 2025 between 3.4 and 3.7 times EBITDA. One year can look alarming because of a write-down, so ask for several years before drawing a conclusion.</p></div>
 
@@ -164,7 +164,7 @@ The buyback yield is the money spent on buying back shares, minus new shares iss
 
 {% include ft-chart.html id="grokft-payouts" src="/assets/data/article-charts.json" label="Buyback yield and dividend yield of Apple, Alphabet, Meta and JPMorgan Chase" %}
 
-Meta's buybacks peaked at 8.6% of its market value in 2022, a year in which its share price fell sharply, so the same dollars bought a larger part of the company. Alphabet's fell from 5.1% in 2022 to 1.2% in 2025. Alphabet and Meta only started paying a dividend in 2024. JPMorgan Chase combines the two: a buyback yield of 3.5% and a dividend yield of 1.7% in 2025.
+Meta's buybacks peaked at 8.6% of its market value in 2022, a year in which its share price fell sharply, so the same dollars bought a larger part of the company. Alphabet's fell from 5.1% in 2022 to 1.2% in 2025. Alphabet and Meta only started paying a dividend in 2024. JPMorgan Chase does both, with a buyback yield of 3.5% and a dividend yield of 1.7% in 2025.
 
 <div class="ca-take"><p>The bank returned the most cash for its price in 2025. Looking at the dividend yield alone would rank Alphabet and Meta far lower than they are.</p></div>
 
@@ -234,7 +234,7 @@ The savings rate is the share of their disposable income that households don't s
 
 {% include ft-chart.html id="grokft-savings" src="/assets/data/article-charts.json" label="Household savings rate in the United States, Germany, the United Kingdom and France" %}
 
-What happened after it differs. In the second quarter of 2022, while prices rose quickly, the rate fell to 3.5% in the United Kingdom and to 9.1% in the United States. German and French households kept saving more than before: Germany saved 19.0% of its income in the second quarter of 2026 and France 16.9%, both above their rates of 2019.
+After that the countries went different ways. In the second quarter of 2022, while prices rose quickly, the rate fell to 3.5% in the United Kingdom and to 9.1% in the United States. German and French households kept saving more than before: Germany saved 19.0% of its income in the second quarter of 2026 and France 16.9%, both above their rates of 2019.
 
 <div class="ca-take"><p>Of the four, only American households save a smaller share of their income than in 2019: 10.5%, against 12.5% to 13.9% then.</p></div>
 
@@ -256,7 +256,7 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
-  <p>These ten examples use a fraction of what the server can do. Add it to Grok and ask about any company, index, sector or economy: the answers are calculated, not recalled from memory.</p>
+  <p>These ten examples use a fraction of what the server can do. Add it to Grok and ask about any company, index, sector or economy, and the server calculates the answer from the data.</p>
   <p class="article-cta__actions"><a href="/projects/financetoolkit/mcp#remote-grok" class="hp-btn hp-btn--primary">Connect the server <i class="fas fa-arrow-right" aria-hidden="true"></i></a><a href="/projects/mcp-chat?server=ft" class="hp-btn hp-btn--ghost">More examples</a></p>
 </div>
 
@@ -265,10 +265,10 @@ Every answer maps to a documented Finance Toolkit method, so you can look up exa
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-database" aria-hidden="true"></i><p class="ca-card-title">Ask for the data</p><p>Grok can also search the web and X. Asking it to calculate the figure, or to use the Finance Toolkit, keeps the number from the server.</p></div>
   <div><i class="ca-icon fas fa-calendar-days" aria-hidden="true"></i><p class="ca-card-title">Name the period</p><p>"Since 2019" leaves no range to guess. Company data follows fiscal years: June for Super Micro Computer, May for Nike, January for Salesforce.</p></div>
-  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>EBITDA and volatility have several definitions. Ask "which formula was used?"; every one is documented.</p></div>
+  <div><i class="ca-icon fas fa-book" aria-hidden="true"></i><p class="ca-card-title">Ask for the definition</p><p>EBITDA and volatility have several definitions. Ask "which formula was used?", as every one is documented.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">Check the source</p><p>Each answer from the server names its source: the Finance Toolkit for what it calculates, otherwise the publisher of the data. Ask to have it shown.</p></div>
   <div><i class="ca-icon fas fa-gauge" aria-hidden="true"></i><p class="ca-card-title">Mind the free plan</p><p>FMP's free plan allows 250 requests a day and five years of history, so the questions here that go back further need a paid plan.</p></div>
-  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>Through the xAI API, ask for the notebook or script around the answer; the numbers stay the server's.</p></div>
+  <div><i class="ca-icon fas fa-code" aria-hidden="true"></i><p class="ca-card-title">Build on it</p><p>Through the xAI API, ask for the notebook or script around the answer. The numbers still come from the server.</p></div>
 </div>
 
 ## Not a Grok User?
