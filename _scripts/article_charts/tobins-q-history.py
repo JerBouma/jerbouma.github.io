@@ -51,8 +51,8 @@ def values(series, digits: int = 4) -> list:
     return [None if pd.isna(v) else round(float(v), digits) for v in series]
 
 
-def chart(kind, label, title, frame, fmt="percent", digits=4, **extra) -> dict:
-    return {"type": kind, "label": label, "title": title, "x": [str(i) for i in frame.index], "format": fmt, "series": [{"name": c, "data": values(frame[c], digits)} for c in frame], **extra}
+def chart(kind, label, title, frame, fmt="percent", digits=4, area=False) -> dict:
+    return {"type": kind, "label": label, "title": title, "x": [str(i) for i in frame.index], "format": fmt, "series": [{"name": c, "data": values(frame[c], digits), **({"area": True} if area else {})} for c in frame]}
 
 
 def charts() -> tuple[dict, dict]:
