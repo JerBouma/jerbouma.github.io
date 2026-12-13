@@ -145,7 +145,7 @@ def charts():
         ],
         "source": YIELDS,
         "tabs": [
-            {"type": "line", "label": "Yield and bills", "title": "Yield at purchase and the bills over the next ten years", "x": months, "format": "percent",
+            {"type": "line", "label": "Yield and bills", "directLabels": False, "title": "Yield at purchase and the bills over the next ten years", "x": months, "format": "percent",
              "series": [{"name": "Yield at purchase", "data": values(held["yield"])}, {"name": "Bills, next ten years", "data": values(held["bills"])}]},
             {"type": "line", "label": "Difference", "title": "Yield at purchase minus the bills over the next ten years", "x": months, "format": "percent",
              "series": [{"name": "Bond minus bills", "data": values(d), "area": True}]},
@@ -200,9 +200,9 @@ def charts():
         ],
         "source": MODELS,
         "tabs": [
-            {"type": "line", "label": "Two models", "title": "Estimated 10-year term premium", "x": list(acm.index), "format": "percent",
+            {"type": "line", "label": "Two models", "directLabels": False, "title": "Estimated 10-year term premium", "x": list(acm.index), "format": "percent",
              "series": [{"name": "New York Fed", "data": values(acm)}, {"name": "Federal Reserve Board", "data": values(kim.reindex(acm.index))}]},
-            {"type": "line", "label": "Estimate and outcome", "title": "Estimate and what the bond later earned over bills", "x": list(early.index), "format": "percent",
+            {"type": "line", "label": "Estimate and outcome", "directLabels": False, "title": "Estimate and what the bond later earned over bills", "x": list(early.index), "format": "percent",
              "series": [{"name": "New York Fed", "data": values(early["acm"])}, {"name": "Earned over ten years", "data": values(early["held"])}]},
         ],
     }

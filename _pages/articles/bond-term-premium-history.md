@@ -316,7 +316,7 @@ gap = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="tp-countries" src="/assets/data/article-charts.json" label="Return of long government bonds minus bills in sixteen countries, 1870 to 2020" code=code_countries mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly returns on government bonds and on bills in the United States, Germany and the United Kingdom from 1960 to 2020?" %}
 
-**Long government bonds returned more than bills in all sixteen, by 1.4 points a year in the middle one.** The United States is near the bottom with 0.4 points, and Finland is at the top with 2.3. These countries shared the same wars and the same inflation, so they don't count as sixteen separate tests. Still, luck in one country can't explain a premium that all of them had.
+**Long government bonds returned more than bills in all sixteen, by 1.4 points a year in the middle one.** The United States is near the bottom with 0.45 points, and Finland is at the top with 2.3. These countries shared the same wars and the same inflation, so they don't count as sixteen separate tests. Still, luck in one country can't explain a premium that all of them had.
 
 The second tab has 1960 to 1981. Only Finland, Switzerland and Germany had a positive result in those years, and two of the three are known for their low inflation. In the third tab, from 1982 to 2020, all sixteen are positive, with 4.0 points in the middle.
 

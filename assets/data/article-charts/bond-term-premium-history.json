@@ -4067,6 +4067,7 @@
     {
      "type": "line",
      "label": "Yield and bills",
+     "directLabels": false,
      "title": "Yield at purchase and the bills over the next ten years",
      "x": [
       "1959-12",
@@ -7565,6 +7566,7 @@
     {
      "type": "line",
      "label": "Two models",
+     "directLabels": false,
      "title": "Estimated 10-year term premium",
      "x": [
       "1961-06",
@@ -9910,6 +9912,7 @@
     {
      "type": "line",
      "label": "Estimate and outcome",
+     "directLabels": false,
      "title": "Estimate and what the bond later earned over bills",
      "x": [
       "1961-06",
