@@ -13,11 +13,11 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "IBM kept most of its sales in the early 1990s and lost the price of its mainframes. The accounts show how little revenue has to fall to wipe out a profit, and what the repair cost shareholders and staff."
+standfirst: "IBM kept most of its sales in the early 1990s, but the price of its mainframes fell. The accounts show how little revenue has to fall to wipe out a profit, and what the repair cost shareholders and staff."
 key_points:
   - "IBM's revenue fell 9.1% between 1990 and 1993, to $62,716 million from $69,018 million, while income before tax went to a loss of $8,797 million from a profit of $10,203 million."
   - "Three restructuring charges added up to $24,325 million, shareholders' equity fell 53.9% in three years to $19,738 million, and the workforce went to 219,839 at the end of 1994 from 344,396 three years earlier."
-  - "Running costs fell by $5,769 million in two years, which brought the profit back in 1994. The equity was not rebuilt: from 1995 to 2000 IBM paid out 105.2% of its net income in buybacks and dividends, and debt rose to $28,576 million."
+  - "Running costs fell by $5,769 million in two years, which brought the profit back in 1994. The equity was not rebuilt, because from 1995 to 2000 IBM paid out 105.2% of its net income in buybacks and dividends, and debt rose to $28,576 million."
 cover:
   image: /assets/images/articles/ibm-turnaround-1993/cover.jpg
   alt: "Black-and-white photo of a mainframe computer room in 1969: an operator types at a console in the foreground, with rows of tape drives and two men standing behind him."
@@ -34,31 +34,40 @@ How does a company lose $8 billion when its revenue is only 9.1% lower? The pric
 
 ## Revenue Fell 9% and Profit Fell by $19 Billion
 
-IBM rented and sold mainframes, the large central computers of banks, insurers, airlines and governments, together with the software and the maintenance that came with them. In 1985 it kept 23.2% of its revenue as income before tax. By the early 1990s customers could do part of the same work on personal computers and on smaller machines from other makers, with chips from Intel and software from Microsoft ([how Microsoft has changed since its listing](/articles/microsoft-financial-history-finance-toolkit)). Revenue, income before tax and net income per year:
+IBM rented and sold mainframes, the large central computers of banks, insurers, airlines and governments, together with the software and the maintenance that came with them. In 1985 it kept 23.2% of its revenue as income before tax. By the early 1990s customers could do part of the same work on personal computers and on smaller machines from other makers, with chips from Intel and software from Microsoft ([how Microsoft has changed since its listing](/articles/microsoft-financial-history-finance-toolkit)). Revenue, income before tax and net income per year, and in the fourth tab revenue up to 2025:
 
 {% capture code_profit %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["IBM"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1985-01-01", end_date="2002-12-31")
+toolkit = Toolkit(["IBM"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1985-01-01", end_date="2025-12-31")
 
 income = toolkit.get_income_statement()
-income = income.loc[["Revenue", "Income Before Tax", "Net Income"], "1985":"2002"]
+income = income.loc[["Revenue", "Income Before Tax", "Net Income"], "1985":"2025"]
 
 # the data has $62,668 million for 1994 and $73,424 million for 1996; these are IBM's annual reports
 income.loc["Revenue", "1994"] = 64_052e6
 income.loc["Revenue", "1996"] = 75_947e6
 
+# the first three tabs: the years around the turnaround
+turnaround = income.loc[:, "1985":"2002"]
+
 revenue_1990_to_1993 = income.loc["Revenue", "1993"] / income.loc["Revenue", "1990"] - 1
 swing_before_tax = income.loc["Income Before Tax", "1993"] - income.loc["Income Before Tax", "1990"]
+
+# from 2019 the revenue leaves out Kyndryl, which IBM split off in 2021
+highest_revenue = income.loc["Revenue"].agg(["max", "idxmax"])
+pre_tax_margin_2025 = income.loc["Income Before Tax", "2025"] / income.loc["Revenue", "2025"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ibm-profit" src="/assets/data/article-charts.json" label="Revenue, income before tax and net income of IBM per year, 1985 to 2002" code=code_profit mcp="What were the revenue, the income before tax and the net income of IBM in each year from 1985 to 2002, and how much did revenue fall between 1990 and 1993?" %}
+{% include ft-chart.html id="ibm-profit" src="/assets/data/article-charts.json" label="Revenue, income before tax and net income of IBM per year, 1985 to 2002, and revenue from 1985 to 2025" code=code_profit mcp="What were the revenue, the income before tax and the net income of IBM in each year from 1985 to 2025, and how much did revenue fall between 1990 and 1993?" %}
 
 **Revenue fell 9.1% between 1990 and 1993, and income before tax fell by $19,000 million, to a loss of $8,797 million from a profit of $10,203 million.** The fall in profit was three times the fall in revenue of $6,302 million. A company with costs that move with its sales would have lost roughly a tenth of its profit.
 
-The annual report of 1993 shows where the difference went. Revenue from processors, which are mostly mainframes, fell 27.6% in that year alone, which the report puts down to price pressure. The gross margin on all hardware, revenue less the cost of making it as a share of revenue, was 49.9% in 1991 and 32.3% in 1993. Revenue from personal systems rose 23.3% in 1993, at a much lower margin. So IBM replaced part of the revenue it lost and none of the profit.
+The annual report of 1993 shows where the difference went. Revenue from processors, which are mostly mainframes, fell 27.6% in that year alone, which the report puts down to price pressure. The gross margin on all hardware, revenue less the cost of making it as a share of revenue, was 49.9% in 1991 and 32.3% in 1993. Revenue from personal systems rose 23.3% in 1993, at a much lower margin, so IBM replaced part of the revenue it lost and none of the profit.
+
+Revenue reached its highest level in 2011, at $106,916 million, and then fell for six years in a row. In November 2021 IBM split off Kyndryl, the part of its services business that manages the computer systems of other companies, and the revenue from 2019 onwards leaves it out. Without Kyndryl revenue rose every year after 2020. In 2025 it was $67,536 million, and income before tax was $10,328 million, or 15.3% of revenue.
 
 ## Three Charges of $24.3 Billion Halved the Equity
 
@@ -93,7 +102,7 @@ Shareholders saw their equity fall 53.9%, to $19,738 million at the end of 1993 
 
 For employees the cuts went further. The number at IBM and its wholly owned subsidiaries fell to 219,839 at the end of 1994, which is 36.2% lower than three years earlier. The 1993 report puts the count at the end of that year more than 150,000 below the peak of 1986.
 
-The management changed halfway. In January 1993 the chief executive, John Akers, announced that he would leave, and in April 1993 Louis Gerstner took over. He came from RJR Nabisco, a food and tobacco company, and was the first chief executive of IBM from outside the company. The largest part of the cuts was decided before he came. The charge of 1993, which was taken in the second quarter, was his.
+The management changed halfway. In January 1993 the chief executive, John Akers, announced that he would leave, and in April 1993 Louis Gerstner took over. He came from RJR Nabisco, a food and tobacco company, and was the first chief executive of IBM from outside the company. The largest part of the cuts was decided before he came, and the charge of 1993, which was taken in the second quarter, was his.
 
 ## Costs Fell by $5.8 Billion in Two Years
 
@@ -165,9 +174,9 @@ per_share_growth = (net_income["2000"] / shares["2000"]) / (net_income["1995"] /
 
 **From 1995 to 2000 IBM earned $37,671 million and paid out $39,629 million, of which $34,907 million in buybacks and $4,722 million in dividends, which is 105.2% of its net income.** The buybacks are net of the shares issued to employees. Equity was $20,624 million at the end of 2000, lower than at the end of 1994, and debt had risen to $28,576 million from $22,118 million.
 
-The buybacks split the growth per share into two parts. Net income rose 96.1% between 1995 and 2000. The average number of shares fell 22.6%, so net income per share rose 153.4%. More than a third of the growth per share came from the lower share count.
+The growth per share has two parts. Net income rose 96.1% between 1995 and 2000. The average number of shares fell 22.6%, so net income per share rose 153.4%. More than a third of the growth per share came from the lower share count.
 
-Whether that was the best use of the money cannot be read from the accounts. It does say something about the business that came out of the restructuring. A company that pays out more than it earns for six years and keeps growing needs little new capital, and services and software need less of it than factories for mainframes and disk drives do. On 31 December 2002 IBM sold its disk drive business to Hitachi.
+The accounts do not show whether that was the best use of the money, but they do say something about the business that came out of the restructuring. A company that pays out more than it earns for six years and keeps growing needs little new capital, and services and software need less of it than factories for mainframes and disk drives do. On 31 December 2002 IBM sold its disk drive business to Hitachi.
 
 ## The Shares Fell 77% and Then Rose Sixfold
 
@@ -229,19 +238,19 @@ losses_in_four_years = net_income["2006":"2009"].sum()
 
 **Hitachi's operating income rose to ¥755 billion in the year to 31 March 2019 from ¥127 billion ten years earlier, on revenue that was 5.2% lower.** The operating margin went to 8.0% from 1.3%. The four years of losses to March 2010 added up to ¥985 billion, and equity halved in the year to March 2009 alone, to ¥1,050 billion.
 
-The repair looked like IBM's. Takashi Kawamura became chairman, president and chief executive in April 2009. In the year that followed Hitachi spent ¥255.6 billion on buying out the outside shareholders of five listed subsidiaries, closed its factories for plasma display panels, and in March 2011 agreed to sell its disk drive business to Western Digital, according to its annual reports to the SEC. That was the business it had bought from IBM. What it built out was what the reports call its Social Innovation Business, which is infrastructure together with the information technology that runs it.
+The repair looked like IBM's. Takashi Kawamura became chairman, president and chief executive in April 2009. In the year that followed Hitachi spent ¥255.6 billion on buying out the outside shareholders of five listed subsidiaries, closed its factories for plasma display panels, and in March 2011 agreed to sell its disk drive business to Western Digital, according to its annual reports to the SEC. That was the business it had bought from IBM. It expanded what the reports call its Social Innovation Business, which is infrastructure together with the information technology that runs it.
 
-In both companies the revenue line said little. IBM's revenue fell 9.1% on the way down and Hitachi's fell 5.2% on the way up, and in both cases profit moved by billions. For a company in this position I would read three lines next to revenue: the gross margin of the product that carries the profit, running costs as a share of revenue, and the restructuring charges against equity. At IBM the first fell to 32.3% from 49.9% in two years, and the third reached 56.8% of the equity before the second started to fall. Those lines show when the repair has been paid for. They do not show whether the customers will want what the company sells afterwards. At IBM that depended on the choice for services, and at Hitachi on the choice for infrastructure.
+In both companies the revenue line said little. IBM's revenue fell 9.1% on the way down and Hitachi's fell 5.2% on the way up, and in both cases profit moved by billions. For a company in this position I would read three lines next to revenue: the gross margin of the product that carries the profit, running costs as a share of revenue, and the restructuring charges against equity. At IBM the first fell to 32.3% from 49.9% in two years, and the third reached 56.8% of the equity before the second started to fall. Those lines show when the repair has been paid for, but I can't read from them whether customers will want what the company sells afterwards. At IBM that depended on the choice for services, and at Hitachi on the choice for infrastructure.
 
 ### Data and method
 
-**Source:** the annual income statements, balance sheets and cash flow statements of IBM for 1985 to 2002 and of Hitachi for the fiscal years to March 2006 to March 2019, and the daily closing prices of IBM and the S&P 500 from 1986 to 2002, all from FinancialModelingPrep. The restructuring charges, the reported net losses, the number of employees, the revenue and gross margin per category, the dividend per share and the dated events come from IBM's annual reports on Form 10-K, listed under Further reading. Gerstner's term as chief executive, April 1993 to March 2002, is from IBM's own [history page on Louis Gerstner](https://www.ibm.com/history/louis-gerstner){:target="_blank"}. The steps Hitachi took come from its annual reports on Form 20-F for the years to [March 2009](https://www.sec.gov/Archives/edgar/data/47710/0001193125-09-155317.txt){:target="_blank"} and [March 2011](https://www.sec.gov/Archives/edgar/data/47710/0001193125-11-172867.txt){:target="_blank"}.
+**Source:** the annual income statements, balance sheets and cash flow statements of IBM for 1985 to 2002, with its income statements up to 2025, and of Hitachi for the fiscal years to March 2006 to March 2019, and the daily closing prices of IBM and the S&P 500 from 1986 to 2002, all from FinancialModelingPrep. The restructuring charges, the reported net losses, the number of employees, the revenue and gross margin per category, the dividend per share and the dated events come from IBM's annual reports on Form 10-K, listed under Further reading. Gerstner's term as chief executive, April 1993 to March 2002, is from IBM's own [history page on Louis Gerstner](https://www.ibm.com/history/louis-gerstner){:target="_blank"}, and the date of the split from Kyndryl from its [Form 10-Q for the third quarter of 2021](https://www.sec.gov/Archives/edgar/data/51143/000155837021014734/ibm-20210930x10q.htm){:target="_blank"}. The steps Hitachi took come from its annual reports on Form 20-F for the years to [March 2009](https://www.sec.gov/Archives/edgar/data/47710/0001193125-09-155317.txt){:target="_blank"} and [March 2011](https://www.sec.gov/Archives/edgar/data/47710/0001193125-11-172867.txt){:target="_blank"}.
 
-**How the series is built:** IBM's fiscal year is the calendar year, and Hitachi's ends on 31 March. The statements are as reported at the time, except that 2001 leaves out the disk drive business that was sold in 2002. The share prices are adjusted for the share splits of 1997 and 1999 and not for dividends.
+**How the series is built:** IBM's fiscal year is the calendar year, and Hitachi's ends on 31 March. The statements are as reported at the time, except that 2001 leaves out the disk drive business that was sold in 2002, 2012 and 2013 are as restated in the 2014 report, and 2019 and 2020 leave out Kyndryl. The share prices are adjusted for the share splits of 1997 and 1999 and not for dividends.
 
 **What I did to it:** the pre-tax margin is income before tax divided by revenue. Running costs are selling, general and administrative expenses plus research and development. Debt is short-term plus long-term debt, because the total in the data for 1993 includes other payables. Buybacks are the shares bought back less the shares issued. For 1994 and 1996 the revenue in the data is 2.2% and 3.3% below IBM's annual reports, so I replaced those two values with the reported $64,052 million and $75,947 million. The share price lines are set to 100 on 20 August 1987 and on 31 March 1993, and the second one is drawn from every fifth trading day. Hitachi's figures are converted to billions of yen, and its fiscal years are named after the year in which they end.
 
-**Limits:** the net income in the data differs from the reported net loss in two years. For 1991 it leaves out an accounting charge for retiree health benefits, and for 1993 it is after preferred dividends, so the chart shows a loss of $8,148 million where IBM reported $8,101 million. The data splits running costs from restructuring charges only from 1992, so the cost comparison starts there. The services of 1993 and the Global Services segment of 2002 are not defined in exactly the same way. Share prices without dividends understate the return on IBM before 1993, when its dividend was high.
+**Limits:** the revenue of 2018 and that of 2019 can't be compared, because the second is without Kyndryl. IBM reported $77,147 million for 2019 before the split and $57,714 million after it. The net income in the data differs from the reported net loss in two years. For 1991 it leaves out an accounting charge for retiree health benefits, and for 1993 it is after preferred dividends, so the chart shows a loss of $8,148 million where IBM reported $8,101 million. The data splits running costs from restructuring charges only from 1992, so the cost comparison starts there. The services of 1993 and the Global Services segment of 2002 are not defined in exactly the same way. Share prices without dividends understate the return on IBM before 1993, when its dividend was high.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([financial statements docs](/projects/financetoolkit/docs/toolkit)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
