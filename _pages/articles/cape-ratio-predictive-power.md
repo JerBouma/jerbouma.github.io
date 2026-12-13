@@ -34,7 +34,7 @@ How well did this ratio predict the return of the next ten years? Between Januar
 
 ## CAPE Explained 28% of the Next Ten Years
 
-The idea is older than the name. In Security Analysis (1934) Benjamin Graham and David Dodd advised to value a share on its average earnings of "not less than five years, preferably seven or ten years", because the earnings of one year move with the business cycle. A low price-to-earnings ratio on one year of earnings can be a company at the top of its cycle, which is one of the ways [a screen for undervalued stocks ends up with value traps](/articles/undervalued-stocks).
+The idea goes back to Security Analysis (1934), in which Benjamin Graham and David Dodd advised to value a share on its average earnings of "not less than five years, preferably seven or ten years", because the earnings of one year move with the business cycle. A low price-to-earnings ratio on one year of earnings can be a company at the top of its cycle, which is one of the ways [a screen for undervalued stocks ends up with value traps](/articles/undervalued-stocks).
 
 John Campbell and Robert Shiller applied that advice to the whole market. In [Stock Prices, Earnings, and Expected Dividends](https://doi.org/10.1111/j.1540-6261.1988.tb04598.x){:target="_blank"} (Journal of Finance, 1988) they showed that a long average of real earnings helps to forecast what shareholders receive, and in [Valuation Ratios and the Long-Run Stock Market Outlook](http://www.econ.yale.edu/~shiller/online/jpmalt.pdf){:target="_blank"} (Journal of Portfolio Management, 1998) they divided the price by the average of ten years of real earnings. That ratio explained 37% of the growth of share prices over the next ten years in their yearly data.
 
@@ -84,9 +84,9 @@ explained = {years: fit(log_cape, ahead(total_return, years).reindex(cape.index)
 
 **Between January 1881 and December 2014 CAPE explained 28% of the variation in the return of the next ten years.** Every doubling of the ratio went with a return that was 4.8 percentage points a year lower. On the line a CAPE of 10 gave 9.6% a year and a CAPE of 30 gave 2.1%.
 
-The other 72% is what the ratio didn't see. In December 2014 CAPE was 26.8 and the line gave 2.8% a year, and the ten years that followed returned 10.0%. The second tab shows more decades like that one, in both directions.
+The other 72% came from things the ratio doesn't capture. For example, in December 2014 CAPE was 26.8 and the line gave 2.8% a year, while the ten years that followed returned 10.0%. The second tab shows more decades like that one, both above and below the line.
 
-The horizon matters as much as the level. Over one year CAPE explained 4% of the variation in the return, over five years 15% and over 20 years 41%. So the ratio had something to say about the next decade or two, and close to nothing about the next year.
+The ratio did better over longer horizons. Over one year CAPE explained 4% of the variation in the return, which is close to nothing, over five years 15% and over 20 years 41%.
 
 ## The Cheapest Fifth Returned 10.9% a Year, the Dearest 3.3%
 
@@ -131,7 +131,7 @@ fifths = pd.DataFrame({
 
 **The cheapest fifth of months, with a CAPE of up to 11.1, returned 10.9% a year over the next ten years, and the dearest fifth, above 21.2, returned 3.3%.** The three groups in between returned 7.2%, 6.5% and 5.5%, so the order holds from one end to the other.
 
-The second tab is the caution. From a CAPE in the cheapest fifth shares never lost money over ten years, and the lowest return was 1.2% a year, from November 1913. From the dearest fifth they lost in 93 of 322 months. But the best decade in that dearest group, from January 2012, returned 13.1% a year, which is more than the average of the cheapest. So a high CAPE made a poor decade more likely, and good decades still followed from it.
+The second tab shows how far the decades within each group were apart. Starting from the cheapest fifth, shares never lost money over ten years, and the lowest return was 1.2% a year, from November 1913. Starting from the dearest fifth, they lost in 93 of 322 months. However, the best decade in that dearest group, from January 2012, returned 13.1% a year, which is more than the average of the cheapest, so a high CAPE made a poor decade more likely without ruling out a good one.
 
 ## The Ratio Falling Back Took 5.2 Points a Year
 
@@ -190,13 +190,13 @@ per_doubling, explained = pd.DataFrame(per_doubling), pd.DataFrame(explained)
 
 **A CAPE twice as high was followed by a ratio that fell 5.2 percentage points a year faster, and by a return that was 4.8 points lower.** Dividends took another 1.5 points, because a high price means a low dividend yield. The earnings in the ratio grew 2.1 points a year faster, which gave part of it back.
 
-In this monthly data the earnings did respond, more than in Campbell and Shiller's yearly data to 1997. After a high CAPE the ten-year earnings grew faster, in both halves of the history, which is what an efficient market would expect, but not by enough. The fall in the ratio was more than twice as large as the extra growth of earnings, 6.9 points against 2.1 before 1950 and 5.6 against 1.8 after it.
+In this monthly data the earnings did respond, more than in Campbell and Shiller's yearly data to 1997. After a high CAPE the ten-year earnings grew faster, in both halves of the history, which is what you would expect in an efficient market. However, it wasn't enough to make up for the fall in the ratio, which was more than twice as large as the extra growth of earnings, 6.9 points against 2.1 before 1950 and 5.6 against 1.8 after it.
 
-So most of what CAPE predicted was its own way back. That is also the weak spot of the measure, because the forecast depends on a level that the ratio returns to, and the next section shows that this level moved.
+Most of what CAPE predicted was therefore the change in CAPE itself. This is also the weak spot of the measure, because the forecast depends on a level that the ratio returns to, and the next section shows that this level moved.
 
 ## From 1988 the Plain Average Forecast Better Than CAPE
 
-The first trap is the fit over the whole history, and this is the sensitivity check. The line in the first chart uses every decade from 1881 to 2014, which nobody had at the time. I split the history at 1988, the year of Campbell and Shiller's first article, and made the forecast again for every month with only the decades that had already ended. Next to it stands the simplest forecast there is, the average return of those same decades. Both forecasts against what followed, with the average miss and CAPE against its own average in the other tabs:
+The line in the first chart uses every decade from 1881 to 2014, which nobody had at the time. To see how much that matters, I split the history at 1988, the year of Campbell and Shiller's first article, and made the forecast again for every month with only the decades that had already ended. I compare it with the simplest forecast there is, the average return of those same decades. Both forecasts against what followed, with the average miss and CAPE against its own average in the other tabs:
 
 {% capture code_check %}
 ```python
@@ -266,17 +266,17 @@ return_with_dividends = total_return["2007-01"] / total_return["1997-01"] - 1
 
 Campbell and Shiller's own article is the best-known case. In January 1997 the ratio was 28, a record in their yearly data, and they wrote that it predicted a real value of the market 40% lower ten years on. In January 2007 the index stood 46.1% higher after inflation, and 70.5% with dividends. The ratio did come down later, to a low of 13.3 in March 2009, which was 12 years after the forecast and after the ten years it covered.
 
-The second trap is that average. CAPE averaged 14.6 from 1881 to 1989 and 26.8 from 1990 to 2024. From January 1990 it was above its own average since 1881 in 413 of 420 months, every month except November 2008 to May 2009. A rule that calls shares expensive above the long-run average said expensive for 35 years, and the data can't tell whether the level moved for good or the way back had yet to come in December 2024.
+The average that the ratio is supposed to return to is a problem as well. CAPE averaged 14.6 from 1881 to 1989 and 26.8 from 1990 to 2024. From January 1990 it was above its own average since 1881 in 413 of 420 months, every month except November 2008 to May 2009. A rule that calls shares expensive above the long-run average would have done so for nearly all of those 35 years, and the data can't tell whether the level moved for good or the way back had yet to come in December 2024.
 
-The third trap is the number of observations. The 1,608 months overlap, and the history holds 14 decades that don't, starting every tenth January from 1881 to 2011. On those 14 the ratio also explained 28% of the variation, but a line through 14 points says far less than one through 1,608.
+Other than that, there are far fewer observations than it seems. The 1,608 months overlap, and the history holds 14 decades that don't, starting every tenth January from 1881 to 2011. On those 14 the ratio also explained 28% of the variation, but a line through 14 points says far less than one through 1,608.
 
 ## What This Means for a Valuation Signal
 
-CAPE sorted the decades of this history. A low ratio was followed by 10.9% a year on average and no losing decade, a high one by 3.3% a year and a loss in 93 of 322 months. For a return assumption over ten years or more that is information, and for a view on the next year it explained 4% and can be left out.
+CAPE did separate the good decades from the poor ones. A low ratio was followed by 10.9% a year on average and no losing decade, a high one by 3.3% a year and a loss in 93 of 322 months. That is useful for a return assumption over ten years or more. For a view on the next year CAPE can be left out, since it explained only 4% of the variation in that return.
 
-What it didn't give is a forecast in numbers that held. The line has to be estimated, and the estimate made with the data of each month was further off than the average of earlier decades from 1988, by 5.3 points a year against 4.2. Someone who uses CAPE in a return assumption is also assuming a level that the ratio returns to, and that level was 14.6 for the first century and 26.8 after 1990.
+How high the return will be is harder to say. The line has to be estimated, and from 1988 the estimate made with the data of each month was further off than the average of earlier decades, with a miss of 5.3 points a year against 4.2. Someone who uses CAPE in a return assumption also assumes a level that the ratio returns to, and that level was 14.6 for the first century and 26.8 after 1990.
 
-The decomposition shows what to watch. Most of the effect came from the ratio falling back, 5.2 points a year for every doubling, and about a third from a lower dividend yield, which needs no return to any average. In December 2024, where this data ends, CAPE was 37.7 and the line over the whole history gave 0.5% a year for the ten years after. The same line gave 2.8% in December 2014, and the return was 10.0%. All of this is one country over 14 separate decades, without costs or taxes.
+Most of the effect came from the ratio falling back, 5.2 points a year for every doubling, and about a third from a lower dividend yield, which doesn't depend on a return to any average. In December 2024, where this data ends, CAPE was 37.7 and the line over the whole history gave 0.5% a year for the ten years after. The same line gave 2.8% in December 2014, and the return was 10.0%. All of this is one country over 14 separate decades, without costs or taxes.
 
 ### Data and method
 
