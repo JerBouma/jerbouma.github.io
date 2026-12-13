@@ -67,20 +67,28 @@ def charts() -> dict:
     income = income.loc["1990":"2007"]
     balance = balance.loc["1990":"2007"]
 
+    # the same revenue up to the latest complete fiscal year, for the paragraph on where it stands
+    recent = Toolkit(["AAPL"], api_key=key, start_date="1990-01-01", end_date="2026-12-31", benchmark_ticker=None)
+    recent = recent.get_income_statement().T.astype(float)
+    recent.index = recent.index.astype(str)
+    recent = recent.loc["1990":"2026", ["Revenue", "Net Income"]]
+
     # 1. revenue and net income
     sales = pd.DataFrame({"revenue": income["Revenue"], "net": income["Net Income"]})
     out["aap-sales"] = {
         "type": "tabs",
         "title": "Revenue and net income of Apple",
-        "subtitle": "Apple Computer, fiscal years 1990 to 2007, in US dollars",
+        "subtitle": "Fiscal years 1990 to 2007 and, in the third tab, revenue to fiscal 2026 on a logarithmic axis, in US dollars",
         "note": [
             FISCAL_NOTE,
             "Net income is after tax and includes restructuring charges and other one-off items.",
+            "The third tab has a logarithmic axis, on which equal distances are equal percentage changes.",
         ],
         "source": FILINGS,
         "tabs": [
             tab("Revenue", chart("bar", "Revenue", sales, {"revenue": "Revenue"}, "usd", 0)),
             tab("Net income", chart("bar", "Net income", sales, {"net": "Net income"}, "usd", 0)),
+            tab("Revenue, 1990 to 2026", chart("line", "Revenue, 1990 to 2026", recent, {"Revenue": "Revenue"}, "usd", 0, log=True)),
         ],
     }
 
@@ -187,7 +195,11 @@ def charts() -> dict:
     def move(series, start, end):
         return round(series.loc[end] / series.loc[start] - 1, 4)
 
+    to_date = recent["Revenue"]
     summary = {
+        "revenue and net income 2026": (to_date["2026"] / 1e6, recent.loc["2026", "Net Income"] / 1e6),
+        "revenue 2026 as a multiple of 1995": round(to_date["2026"] / to_date["1995"], 1),
+        "years with lower revenue after 2005": [y for y in to_date.index if y > "2005" and to_date[y] < to_date[str(int(y) - 1)]],
         "sizes": {name: len(json.dumps(spec)) for name, spec in out.items()},
         "revenue": (r / 1e6).round(0).to_dict(),
         "net income": (n / 1e6).round(0).to_dict(),

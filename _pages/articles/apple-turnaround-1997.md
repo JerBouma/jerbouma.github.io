@@ -34,35 +34,41 @@ How did Apple get from that loss to a profit within a year? The profit of $309 m
 
 ## Revenue Fell 46% in Three Years
 
-Apple sold its own computers with its own operating system, and in the first half of the 1990s that was a growing business. Revenue doubled between 1990 and 1995. What it kept of each dollar went the other way. Gross margin, revenue less the cost of the products sold as a share of revenue, was 56.8% in 1990 and 25.8% in 1995, because Apple had to follow the prices of the personal computers that ran Microsoft's Windows. Revenue and net income per fiscal year:
+Apple sold its own computers with its own operating system, and in the first half of the 1990s that was a growing business. Revenue doubled between 1990 and 1995. However, it kept less and less of each dollar. Gross margin, revenue less the cost of the products sold as a share of revenue, was 56.8% in 1990 and 25.8% in 1995, because Apple had to follow the prices of the personal computers that ran Microsoft's Windows. Revenue and net income per fiscal year, and in the third tab revenue up to fiscal 2026:
 
 {% capture code_sales %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["AAPL"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1990-01-01", end_date="2007-12-31")
+toolkit = Toolkit(["AAPL"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1990-01-01", end_date="2026-12-31")
 
 income = toolkit.get_income_statement()
-income = income.loc[["Revenue", "Net Income"], "1990":"2007"]
+income = income.loc[["Revenue", "Net Income"], "1990":"2026"]
+
+# the first two tabs: the years around the turnaround
+turnaround = income.loc[:, "1990":"2007"]
 
 change_1995_to_1998 = income.loc["Revenue", "1998"] / income.loc["Revenue", "1995"] - 1
 losses_1996_and_1997 = income.loc["Net Income", "1996":"1997"].sum()
+multiple_of_1995 = income.loc["Revenue", "2026"] / income.loc["Revenue", "1995"]
 
 # what the losses took from the equity of the end of 1995
 balance = toolkit.get_balance_sheet_statement()
 equity = balance.loc["Total Shareholder Equity", "1995":"1997"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="aap-sales" src="/assets/data/article-charts.json" label="Revenue and net income of Apple Computer per fiscal year, 1990 to 2007" code=code_sales mcp="What were the revenue and net income of Apple (AAPL) in each fiscal year from 1990 to 2007, and how much did revenue fall between 1995 and 1998?" %}
+{% include ft-chart.html id="aap-sales" src="/assets/data/article-charts.json" label="Revenue and net income of Apple per fiscal year, 1990 to 2007, and revenue from 1990 to 2026" code=code_sales mcp="What were the revenue and net income of Apple (AAPL) in each fiscal year from 1990 to 2026, and how much did revenue fall between 1995 and 1998?" %}
 
 **Revenue fell to $5,941 million in fiscal 1998 from $11,062 million in 1995, which is 46.3% in three years.** The losses of 1996 and 1997 added up to $1,861 million. Shareholders' equity had been $2,901 million at the end of fiscal 1995 and was $1,200 million two years later.
+
+It took until fiscal 2005 for revenue to get back above its level of 1995. After that it fell in only three years, 2016, 2019 and 2023. In the fiscal year that ended on 26 September 2026 it was $478,834 million, which is 43 times the revenue of 1995, and net income was $132,175 million.
 
 The management changed along the way. In February 1997 Apple bought NeXT, the software company of its co-founder Steve Jobs, for $427 million, to get the operating system it had not managed to build itself. On 9 July 1997 the chief executive, Gilbert Amelio, resigned. Jobs joined the board in August 1997 and led the company from then on, at first as interim chief executive.
 
 ## Profit Returned on $1.1 Billion Less Revenue
 
-The first profit arrived while sales were falling. In fiscal 1998 revenue fell another 16.1%, and Apple made $309 million. Two lines of the income statement explain it: the gross margin, and the costs between gross profit and operating profit, which are research, selling, administration and restructuring charges. The margins, and the inventory at the end of each year:
+The first profit arrived while sales were falling. In fiscal 1998 revenue fell another 16.1%, and Apple made $309 million. The explanation is in two lines of the income statement, the gross margin and the costs between gross profit and operating profit, which are research, selling, administration and restructuring charges. The margins, and the inventory at the end of each year:
 
 {% capture code_margins %}
 ```python
@@ -88,13 +94,13 @@ days_of_inventory = balance.loc["Inventory"] / income.loc["Cost of Goods Sold"] 
 
 **The costs below gross profit halved, to $1,218 million in fiscal 1998 from $2,438 million in 1997, while revenue fell by $1,140 million.** Gross margin rose to 24.9% from 19.3% in the same year. Together that turned an operating loss of $1,070 million into an operating profit of $261 million.
 
-Behind the numbers was a smaller company. Apple had 10,896 employees in September 1996 and 6,658 two years later, according to its annual reports. It stopped licensing its operating system to other computer makers, and it cut the product range, in the words of the 1998 report, to the products "perceived as critical to the Company's future success". In November 1997 it began selling directly to customers in the United States.
+Apple had also become a smaller company. It had 10,896 employees in September 1996 and 6,658 two years later, according to its annual reports. It stopped licensing its operating system to other computer makers, and it cut the product range, in the words of the 1998 report, to the products "perceived as critical to the Company's future success". In November 1997 it began selling directly to customers in the United States.
 
-The inventory tab shows the part that is easy to overlook. At the end of fiscal 1995 Apple held $1,775 million of inventory, or 79 days of its cost of sales. At the end of 1998 it held $78 million, which is six days, and a year later $20 million.
+Next to that, Apple emptied its warehouses, which is shown in the inventory tab. At the end of fiscal 1995 Apple held $1,775 million of inventory, or 79 days of its cost of sales. At the end of 1998 it held $78 million, which is six days, and a year later $20 million.
 
 A computer in a warehouse loses value every week, because the parts in it get cheaper and the next model is on its way. Less inventory means fewer write-downs, which helps the gross margin, and it means cash. Between 1995 and 1998 the fall in inventory alone released about $1.7 billion.
 
-The iMac was introduced in August 1998, a few weeks before the fiscal year closed. It can explain little of the profit of that year. Its contribution shows in 1999 and 2000, when revenue rose to $7,983 million.
+The iMac was introduced in August 1998, a few weeks before the fiscal year closed, so it can explain little of the profit of that year. Its contribution shows in 1999 and 2000, when revenue rose to $7,983 million.
 
 ## The $150 Million Was a Tenth of Apple's Cash
 
@@ -125,9 +131,9 @@ cash_from_operations_1998 = cash_flow.loc["Cash Flow from Operations", "1998"]
 
 **Apple ended fiscal 1997 with $1,459 million in cash and short-term investments, so Microsoft's $150 million was 10.3% of it.** Against that cash stood $976 million of debt. The cash was worth about two and a half months of revenue. That is thin for a company that had just lost more than $1 billion in a year, and a cheque of a tenth of it could not have decided the matter by itself.
 
-The agreement also gave customers a reason to keep buying. A company or a school that is thinking of buying a computer wants to know that the most used office software will run on it in five years. That is my reading of why the software commitment mattered more than the money. The accounts can only show the money.
+The agreement also gave customers a reason to keep buying. A company or a school that is thinking of buying a computer wants to know that the most used office software will run on it in five years. That is my reading of why the software commitment mattered more than the money, and the accounts can't confirm it because they only show the money.
 
-They do show where the cash came from afterwards. In fiscal 1998 Apple's operations brought in $775 million, five times Microsoft's investment, and cash rose to $2,300 million. By the end of 2000 it was $4,027 million, and debt had come down to $300 million. In September 2000 about half of the preferred shares were converted into 9 million ordinary Apple shares, according to that year's annual report.
+They also show where the cash came from afterwards. In fiscal 1998 Apple's operations brought in $775 million, five times Microsoft's investment, and cash rose to $2,300 million. By the end of 2000 it was $4,027 million, and debt had come down to $300 million. In September 2000 about half of the preferred shares were converted into 9 million ordinary Apple shares, according to that year's annual report.
 
 ## Revenue Passed Its 1995 Level Only in 2005
 
@@ -158,15 +164,15 @@ lowest_close = prices["AAPL"].agg(["min", "idxmin"])
 
 **On 17 April 2003 Apple's shares closed 32.9% above their level of 5 August 1997, the day before the Microsoft agreement, and 81.8% below their high of 22 March 2000.** The S&P 500 was 6.2% lower than in August 1997 on that day, so Apple had done better than the index over almost six years, with two falls of more than half on the way.
 
-The shares rose 33.2% on 6 August 1997, their largest rise in one day between 1995 and 2007. The gain did not last. By 23 December 1997 they had lost 50.8% from that close and stood 34.5% below the level of before the agreement, which was their lowest close of the whole period. Investors who bought on the news of the rescue had lost half their money within five months.
+The shares rose 33.2% on 6 August 1997, their largest rise in one day between 1995 and 2007. However, by 23 December 1997 they had lost 50.8% from that close and stood 34.5% below the level of before the agreement, which was their lowest close of the whole period.
 
 From there the shares rose to 11 times that low by 22 March 2000, helped by the iMac and by [the rise of every technology share in those years](/articles/dot-com-bubble-2000). On 29 September 2000 they fell 51.9% in a day, the largest fall of the period, and the fiscal year that started that week ended in a loss.
 
-Growth came from a music player. Apple introduced the iPod music player in October 2001 and opened its online music store in April 2003. Sales of the iPod were $345 million in fiscal 2003, $1,306 million in 2004 and $8,305 million in 2007, according to the annual reports.
+Growth came from the iPod, a music player that Apple introduced in October 2001. Its online music store followed in April 2003. Sales of the iPod were $345 million in fiscal 2003, $1,306 million in 2004 and $8,305 million in 2007, according to the annual reports.
 
 Total revenue passed the 1995 level in 2005 and reached $24,006 million in 2007, almost four times that of 2003. At the end of 2007 the shares stood at 40 times their level of 5 August 1997, and the S&P 500 at 1.5 times.
 
-Between the rescue and the growth lay the balance sheet. From 2001 to 2003 Apple earned next to nothing and held between $4,336 million and $4,566 million in cash, about nine months of revenue. It spent those years on the iPod and on its own shops, which opened from May 2001. The cuts of 1997 and 1998 paid for the years in which the next product was made.
+The cash on the balance sheet carried Apple through the years in between. From 2001 to 2003 Apple earned next to nothing and held between $4,336 million and $4,566 million in cash, about nine months of revenue. It spent those years on the iPod and on its own shops, which opened from May 2001, and the cuts of 1997 and 1998 paid for that time.
 
 ## Then and Now: Nintendo Had 23 Months of Sales in Cash
 
@@ -202,7 +208,7 @@ Apple in 1997 had two and a half months of revenue in cash and almost $1 billion
 
 ### Data and method
 
-**Source:** the annual income statements, balance sheets and cash flow statements of Apple for the fiscal years 1990 to 2007 and of Nintendo for the fiscal years to March 2006 to March 2019, and the daily closing prices of Apple and the S&P 500 from 1995 to 2007, all from FinancialModelingPrep. The dated events, the number of employees, the terms of the agreement with Microsoft and the sales of the iPod come from Apple's annual reports on Form 10-K, listed under Further reading. The number of Wii U consoles comes from Nintendo's [dedicated video game sales units](https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html){:target="_blank"}.
+**Source:** the annual income statements, balance sheets and cash flow statements of Apple for the fiscal years 1990 to 2007, with its income statements up to fiscal 2026, and of Nintendo for the fiscal years to March 2006 to March 2019, and the daily closing prices of Apple and the S&P 500 from 1995 to 2007, all from FinancialModelingPrep. The dated events, the number of employees, the terms of the agreement with Microsoft and the sales of the iPod come from Apple's annual reports on Form 10-K, listed under Further reading. The number of Wii U consoles comes from Nintendo's [dedicated video game sales units](https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html){:target="_blank"}.
 
 **How the series is built:** Apple's fiscal year ends on the last Saturday of September, and Nintendo's on 31 March. The statements are as reported at the time. The share prices are adjusted for the later share splits and not for dividends. Apple paid none between 1996 and 2007.
 
