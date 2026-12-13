@@ -82,14 +82,15 @@ def charts() -> dict:
     out["gf-prices"] = {
         "type": "tabs",
         "title": "Consumer prices in England",
-        "subtitle": f"Change on a year earlier, and the price level as an index ({BASE_TEXT}), yearly, 1300 to 1330",
+        "subtitle": f"Change on a year earlier, 1300 to 1330 and 1300 to 2016, and the price level as an index ({BASE_TEXT}), yearly",
         "note": [
             "The index follows a basket of what a household bought, most of it food and above all grain, so it moves with the harvest far more than a modern consumer price index does.",
             "The inflation series starts in 1210. Only 1225, with 49.7%, has a higher yearly rate than the 41.6% of 1316.",
         ],
         "source": SOURCE,
         "tabs": [
-            tab("Inflation", line("Consumer price inflation in England", data.loc["1300":"1330"], {"Consumer price inflation": "Consumer price inflation"}, "percent", 4, kind="bar")),
+            tab("Inflation, 1300 to 1330", line("Consumer price inflation in England", data.loc["1300":"1330"], {"Consumer price inflation": "Consumer price inflation"}, "percent", 4, kind="bar")),
+            tab("Inflation, 1300 to 2016", line("Consumer price inflation in England", data.loc["1300":"2016"], {"Consumer price inflation": "Consumer price inflation"}, "percent", 4)),
             tab("Price level", line("Consumer price index of England", index.loc["1300":"1330"], {"Consumer price index": "Consumer prices"}, "number", 1)),
         ],
     }

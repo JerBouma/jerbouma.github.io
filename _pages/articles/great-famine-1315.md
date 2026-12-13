@@ -4,7 +4,7 @@ seo_title: "Great Famine of 1315: Causes and Economic Effects"
 date: 2027-01-19 15:00:00 +0100
 last_modified_at: 2027-01-19
 permalink: /articles/great-famine-1315
-excerpt: "Consumer prices in England rose 41.6% in 1316, after the rain of 1315 ruined two harvests in a row. Pay did not move, and the real wage fell to the lowest level in eight centuries of data."
+excerpt: "Consumer prices in England rose 41.6% in 1316, after the rain of 1315 ruined two harvests in a row. Pay barely moved, and the real wage fell to the lowest level in eight centuries of data."
 description: "The Great Famine of 1315 to 1317 in England: its causes and what it cost. Prices rose 41.6% in 1316, real wages fell by a third and output dropped 15.2% in two years."
 layout: single
 classes: wide-sidebar article-document
@@ -34,7 +34,7 @@ What does a failed harvest cost an economy that lives off its own grain? In Engl
 
 ## Prices Rose 41.6% in One Year
 
-The rain started around Pentecost of 1315, in May, and according to the chroniclers it hardly stopped until the autumn. The grain did not ripen, and the harvest of 1316 was worse. The historian William Chester Jordan describes the same weather across northern Europe. Consumer price inflation is the change of the price of a household's basket on a year earlier, and in England that basket was mostly grain. The second tab has the price level, with the average of 1300 to 1314 at 100:
+The rain started around Pentecost of 1315, in May, and according to the chroniclers it hardly stopped until the autumn. The grain did not ripen, and the harvest of 1316 was worse. The historian William Chester Jordan describes the same weather across northern Europe. Consumer price inflation is the change of the price of a household's basket on a year earlier, and in England that basket was mostly grain. The second tab has the same series up to 2016, and the third the price level, with the average of 1300 to 1314 at 100:
 
 {% capture code_prices %}
 ```python
@@ -46,7 +46,10 @@ economics = Economics(start_date="1086-01-01")
 data = economics.get_millennium_of_macroeconomic_data(
     series=["Consumer price inflation", "Consumer price index"]
 )
-inflation = data["Consumer price inflation"].loc["1300":"1330"]
+inflation = data["Consumer price inflation"].loc["1300":"2016"]
+
+# the first tab: the famine years
+famine = inflation.loc["1300":"1330"]
 
 # the price level as an index with the average of 1300 to 1314 at 100
 prices = data["Consumer price index"]
@@ -57,13 +60,15 @@ prices = prices.loc["1300":"1330"]
 highest = data["Consumer price inflation"].sort_values(ascending=False).head(5)
 ```
 {% endcapture %}
-{% include ft-chart.html id="gf-prices" src="/assets/data/article-charts.json" label="Consumer price inflation and the consumer price index of England, 1300 to 1330" code=code_prices mcp="What was consumer price inflation in England in each year from 1300 to 1330 according to the Bank of England's millennium of macroeconomic data, and which years of the whole series had the highest inflation?" %}
+{% include ft-chart.html id="gf-prices" src="/assets/data/article-charts.json" label="Consumer price inflation in England, 1300 to 1330 and 1300 to 2016, and the consumer price index, 1300 to 1330" code=code_prices mcp="What was consumer price inflation in England in each year from 1300 to 2016 according to the Bank of England's millennium of macroeconomic data, which years had the highest inflation, and what was its average from 1946 to 2016?" %}
 
-Prices in this period moved by 6.8% in an average year, up or down, so a bad year was nothing new. Before 1315 the largest rise of the century was 15.8%, in 1309.
+Between 1300 and 1314 prices moved by 6.8% in an average year, up or down, so a bad year was nothing new. Before 1315 the largest rise of the century was 15.8%, in 1309.
 
 **The 41.6% of 1316 came on top of a rise of 6.9% in 1315, which put prices 51.4% above their level of 1314.** They stayed there in 1317.
 
 Thorold Rogers, who collected the prices in the manorial accounts in the 1860s, found a quarter of wheat at about 5 shillings and 6 pence in 1313 and at about 15 shillings on average in the two famine years, with single sales at 26 shillings and 8 pence. The Crown tried to hold prices down. An ordinance of March 1315 set maximum prices for oxen, cows, sheep, poultry and eggs, and it was withdrawn at the parliament of Lincoln in February 1316, as it had not worked.
+
+No later year in the dataset has a higher rate than 1316, though 1528 comes close at 40.3%. A rise was often followed by a fall for centuries afterwards, and between 1331 and 1900 prices fell in almost half of the years. The last year in which they fell is 1933. From 1946 to 2016 they rose every year, by 5.0% on average, and in 2016, the last year in the dataset, inflation was 0.7%.
 
 ## Pay Stood Still, so the Real Wage Fell by a Third
 
@@ -94,7 +99,7 @@ Between 1314 and 1316, earnings per head rose 2.5% and prices rose 51.4%. Almost
 
 **The real wage fell 32.2% in two years, to 65.2 in 1316, the lowest value of the whole series from 1209 to 2016.** The year after, at 69.9, is the second lowest. For a labourer who already spent most of his pay on bread and ale, a third less food per day of work left very little, and that is for those who found work at all.
 
-It also ended quickly. The harvest of 1318 was a good one, prices fell 44.2% between 1317 and 1319, and in 1319 the real wage stood at 118.0, well above where it had been before the rain.
+The fall did not last long. The harvest of 1318 was a good one, prices fell 44.2% between 1317 and 1319, and in 1319 the real wage stood at 118.0, well above where it had been before the rain.
 
 ## Output Fell 15.2% in Two Years
 
@@ -122,9 +127,9 @@ data = data.loc["1300":"1330"]
 
 **Real GDP fell 10.2% in 1315 and another 5.6% in 1316, which is 15.2% in two years.** With the good harvest of 1318 it was back at 101.4, so the loss of output itself was made up within three years.
 
-The second blow did more lasting damage. A cattle disease reached England in 1319, and the historian Philip Slavin estimates that it killed around 62% of the cattle and oxen of England and Wales within two years. Oxen pulled the ploughs, so this took away the means to work the land. In 1321 the harvest failed once more, and real GDP fell 15.4% in that one year, more than in either famine year.
+A cattle disease that reached England in 1319 did more lasting damage. The historian Philip Slavin estimates that it killed around 62% of the cattle and oxen of England and Wales within two years. Oxen pulled the ploughs, so this took away the means to work the land. In 1321 the harvest failed once more, and real GDP fell 15.4% in that one year, more than in either famine year.
 
-After that, total output and output per person went separate ways. Between 1325 and 1334 real GDP averaged 88.7 and real GDP per head 98.4, so the economy was about a tenth smaller while the people in it produced about as much each as before. The difference is the people who were no longer there.
+After that, total output and output per person went separate ways. Between 1325 and 1334 real GDP averaged 88.7 and real GDP per head 98.4, so the economy was about a tenth smaller while the people in it produced about as much each as before.
 
 ## One in Eight People Gone by 1325
 
@@ -181,13 +186,13 @@ then_now = {
 {% endcapture %}
 {% include ft-chart.html id="gf-then-now" src="/assets/data/article-charts.json" label="Consumer prices, real wages and real GDP of England around 1315 to 1316 and 1799 to 1800" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, compare the consumer price index, real consumption wages and real GDP of England from 1312 to 1319 with 1796 to 1803, each as an index with 1314 and 1798 at 100." %}
 
-The price shock was the same size. Prices rose 57.3% between 1798 and 1800, against 51.4% between 1314 and 1316, and the real wage fell 29.5%, against 32.2%.
+The price shock was about the same size. Prices rose 57.3% between 1798 and 1800, against 51.4% between 1314 and 1316, and the real wage fell 29.5%, against 32.2%.
 
 **Real GDP grew 7.6% between 1798 and 1800, where it had fallen 15.2% between 1314 and 1316.** The population grew as well, by 2.2% in those two years. According to the economic historian Bruce Campbell, who compares both episodes, death rates rose by no more than 8% to 9% in 1800 and 1801.
 
-Three things were different, and how much each one counted is my reading, as the data shows the outcome and not the cause. Farming was a smaller part of the economy by 1800, so a bad harvest took less out of total output. Grain could be bought abroad: Tooke gives 1.26 million quarters of wheat and flour imported in the year to September 1800 and 1.42 million in 1801, with Parliament guaranteeing importers a minimum price. And the parishes paid poor relief, which the economic historian George Boyer [puts at](https://eh.net/encyclopedia/english-poor-laws/){:target="_blank"} 1.04 million people in 1802 to 1803, or 11.4% of the population of England and Wales.
+Three things were different, and how much each one counted is my reading, as the data only shows the outcome. Farming was a smaller part of the economy by 1800, so a bad harvest took less out of total output. Grain could be bought abroad: Tooke gives 1.26 million quarters of wheat and flour imported in the year to September 1800 and 1.42 million in 1801, with Parliament guaranteeing importers a minimum price. And the parishes paid poor relief, which the economic historian George Boyer [puts at](https://eh.net/encyclopedia/english-poor-laws/){:target="_blank"} 1.04 million people in 1802 to 1803, or 11.4% of the population of England and Wales.
 
-That makes the famine of 1315 a measure of what those three things are worth. For a harvest failure or any other shock to the supply of food, the price tells you how large the shock is, but not how it ends. The series to watch next to it are the real wage of the poorest workers, the volume of imports and what the state spends on relief, because in 1316 and in 1800 the price said the same and the outcomes were far apart.
+Prices rose by about as much from 1798 to 1800 as from 1314 to 1316, and the outcomes were far apart. For a harvest failure, or any other shock to the supply of food, the price therefore only tells you how large the shock is. The series to watch next to it are the real wage of the poorest workers, the volume of imports and what the state spends on relief, as they show how it ends.
 
 
 ### Data and method
