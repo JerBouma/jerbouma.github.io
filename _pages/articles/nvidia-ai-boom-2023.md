@@ -12,15 +12,15 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "One forecast in May 2023 changed how investors looked at Nvidia. The accounts show where the profit came from, and how much of it depends on the investments of a few customers."
+standfirst: "One forecast in May 2023 changed how investors looked at Nvidia. The accounts show where the profit came from, and how much of it depended on the investments of a few customers."
 key_points:
-  - "Nvidia's data centre revenue went from $15.0 billion in the fiscal year to January 2023 to $115.2 billion two years later, while its operating expenses rose by 47%."
+  - "Nvidia's data centre revenue went from $15.0 billion in the fiscal year to January 2023 to $115.2 billion two years later, while its operating expenses went from $11.1 billion to $16.4 billion."
   - "From the end of April 2023 to January 2026 the share price went up 6.8 times and earnings per share about 25 times, so the price-to-earnings ratio fell from 144 to 38."
-  - "The capital expenditure of Amazon, Microsoft, Alphabet and Meta went from $147 billion in 2023 to $376 billion in 2025, and large cloud companies make up about half of Nvidia's data centre revenue."
+  - "The capital expenditure of Amazon, Microsoft, Alphabet and Meta went from $147 billion in 2023 to $376 billion in 2025, and large cloud companies were slightly over half of Nvidia's data centre revenue in the quarter to January 2026."
 cover:
   image: /assets/images/articles/nvidia-ai-boom-2023/cover.jpg
   alt: "A long corridor between two rows of black server cabinets with blue lines on their doors, under a lit ceiling."
-  credit: "The Sierra supercomputer of Lawrence Livermore National Laboratory, which runs on Nvidia V100 chips, cropped from a photo by the U.S. Department of Energy, July 2018, public domain (Wikimedia Commons)"
+  credit: "The Sierra supercomputer of Lawrence Livermore National Laboratory, which was built with Nvidia V100 chips, cropped from a photo by the U.S. Department of Energy, July 2018, public domain (Wikimedia Commons)"
   link: "https://commons.wikimedia.org/wiki/File:Sierra_Supercomputer_(48002385338).jpg"
   position: "50% 40%"
   creator: "U.S. Department of Energy"
@@ -33,7 +33,7 @@ Was that only enthusiasm about AI? The share price kept rising afterwards, but t
 
 ## Data Centre Revenue More Than Doubled in One Quarter
 
-Nvidia designs graphics chips. These were made for video games, but they are also very good at the calculations that train and run AI models. The company sells them to gamers and, with the networking equipment around them, to the owners of data centres.
+Nvidia designs graphics chips. These were made for video games, but they turned out to be very good at the calculations that train and run AI models. The company sells them to gamers and, with the networking equipment around them, to the owners of data centres.
 
 In 2022 that was not going well. After the pandemic fewer people bought a new graphics card, and in August Nvidia reported a quarter with $6.7 billion of revenue where it had expected $8.1 billion, together with about $1.3 billion of charges, mostly for chips it no longer expected to sell. ChatGPT came out on 30 November of that year. It took until the summer of 2023 before the demand showed in the accounts:
 
@@ -63,7 +63,7 @@ share = data_centre / segments.sum(axis=1)
 {% endcapture %}
 {% include ft-chart.html id="nai-segments" src="/assets/data/article-charts.json" label="Nvidia's revenue from data centres, gaming and other segments in billions of dollars per quarter, April 2022 to January 2026" code=code_segments mcp="What was the revenue of Nvidia (NVDA) from Data Center and Gaming in each quarter from 2022 to January 2026?" %}
 
-In the quarter to July 2023, the one of that forecast, data centre revenue went to $10.3 billion from $4.3 billion. **Over the fiscal year to January 2023 it was $15.0 billion, and two years later it was $115.2 billion.** Gaming grew by about a quarter in the same time, so nearly all the growth came from one segment. In the last quarter of those years it was about 90% of total revenue.
+In the quarter to July 2023, for which Nvidia had given that forecast, data centre revenue went to $10.3 billion from $4.3 billion. **Over the fiscal year to January 2023 it was $15.0 billion, and two years later it was $115.2 billion.** Gaming grew by about a quarter in the same time, so nearly all the growth came from one segment. In the quarter to January 2025 data centres were about 90% of total revenue.
 
 The second tab goes on to January 2026. In that fiscal year Nvidia had $215.9 billion of revenue in total, eight times as much as three years earlier.
 
@@ -92,7 +92,7 @@ without_arm = (yearly.loc[2022, "Operating Expenses"] - 1.353e9) / yearly.loc[20
 {% endcapture %}
 {% include ft-chart.html id="nai-margin" src="/assets/data/article-charts.json" label="Nvidia's gross margin, operating margin and operating expenses as a share of revenue per quarter, April 2022 to January 2026" code=code_margin mcp="What were the revenue, gross profit, operating expenses and operating income of Nvidia (NVDA) in each quarter from 2022 to January 2026?" %}
 
-Over the two fiscal years to January 2025 the operating margin went from 16% to 62%. The gross margin explains 18 percentage points of that. The other 29 points come from operating expenses, which is mostly research. They went from $11.1 billion to $16.4 billion, while revenue went up almost five times. **More than half of the gain in margin therefore comes from spreading the same kind of costs over far more sales.** That is still the case without the $1.35 billion that Nvidia wrote off in 2022, when it had to give up on buying the chip designer Arm.
+Over the two fiscal years to January 2025 the operating margin went from 16% to 62%. The gross margin explains 18 percentage points of that. The other 29 points come from operating expenses, which are mostly for research. These went from $11.1 billion to $16.4 billion, while revenue went up almost five times. **More than half of the gain in margin therefore comes from spreading the same kind of costs over far more sales.** That is still the case without the $1.35 billion that Nvidia wrote off in 2022, when it had to give up on buying the chip designer Arm.
 
 This also works because Nvidia doesn't make its own chips. TSMC in Taiwan does, so the factories are on somebody else's balance sheet. [Intel went through the opposite](/articles/intel-manufacturing-decline) in almost the same years, with lower sales and factories that cost just as much as before.
 
@@ -100,7 +100,7 @@ The margin has its weak spots too. Orders at suppliers are placed long before th
 
 ## Earnings Per Share Outran the Price
 
-With profit growing at that speed, a higher share price says very little by itself. Price and earnings per share with the end of April 2023 at 100, the last quarter before the forecast, and the ratio between the two in the second tab:
+With profit growing at that speed, a higher share price says very little by itself. Both are set to 100 at the end of April 2023, the last quarter before the forecast, and the second tab has the ratio between the two:
 
 {% capture code_price %}
 ```python
@@ -163,9 +163,9 @@ data_centre = segments["Data Center"].loc["2022Q1":"2025Q4"]
 
 You would expect both to go up together, but in the first year they didn't. The four companies together invested $147 billion in 2023, which is 3% less than in 2022, while Nvidia's data centre revenue more than tripled. **My reading is that the boom started with money that was moved from other equipment to Nvidia's chips, and that the larger budgets only came later.** It fits with figures of the research firm Dell'Oro, which counted 8% fewer servers shipped in 2023. It gives another reason for that, namely that customers had ordered too many in 2022, so the two can't be separated. Next to that, Nvidia sells to many other companies.
 
-From 2024 the budgets did go up, to $228 billion in that year and $376 billion in 2025. This makes a difference for the risk. Moving a budget around has a limit, and from that year Nvidia's growth depended much more on customers that were willing to invest more than the year before. They have to earn that back from their own users.
+From 2024 the budgets did go up, to $228 billion in that year and $376 billion in 2025. This makes a difference for the risk. Moving a budget around has a limit, and from that year Nvidia's growth depended much more on customers that were willing to invest more than the year before. They had to earn that back from their own users.
 
-## Then and Now: Super Micro Sold More and Earned Less on It
+## Then and Now: Super Micro Sold More at a Thinner Margin
 
 Super Micro, an American maker of servers, shows what the same demand does for a company that others can replace more easily. It builds Nvidia's chips into complete machines. On the day after Nvidia's forecast its shares rose 23%, nearly as much as those of Nvidia. Its fiscal years run to the end of June:
 
@@ -194,7 +194,7 @@ daily_change = prices.pct_change().loc[["2023-05-25", "2024-08-07", "2024-10-30"
 
 From fiscal 2023 to 2025 its revenue tripled, from $7.1 billion to $22.0 billion. **The gross margin went the other way, from 18% to 11%, so net income rose by only 65%.** Super Micro explains this mainly with lower prices to win market share. Other companies build servers with the same Nvidia chips, so a customer has a choice.
 
-The share price followed that margin for a large part. By 13 March 2024 the shares were seven times as high as on the day of Nvidia's forecast, and by the end of that year they had lost 74% of that peak. They fell 20% on 7 August 2024, the day after the company reported a gross margin of 11.2% for its last quarter, and 33% on 30 October, when its auditor resigned and said it could no longer rely on what management told it. A committee of the board reported on 2 December that it had found no evidence of fraud.
+The share price followed that margin for a large part. By 13 March 2024 the shares were seven times as high as on the day of Nvidia's forecast, and by the end of that year they had lost 74% of that peak. They fell 20% on 7 August 2024, the day after the company reported a gross margin of 11.2% for its last quarter, and 33% on 30 October, when it disclosed that its auditor had resigned. The auditor wrote that it could no longer rely on what management and the audit committee told it. A committee of the board reported on 2 December that it had found no evidence of fraud.
 
 Both companies sold into the same boom, so fast growth of revenue doesn't tell you who keeps the money. For that I would look at the gross margin while sales are growing: at Nvidia it went up with every quarter of 2023, and at Super Micro it was already falling in the year that revenue doubled. Next to that I would follow the capital expenditure of the customers, as that is reported every quarter and says a lot about how long such growth can last. These are only two companies though, and I picked them knowing how it went.
 
