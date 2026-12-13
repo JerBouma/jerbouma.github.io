@@ -119,7 +119,7 @@ def charts():
         "x": list(parts.index), "format": "percent", "cards": False, "stack": True,
         "series": [{"name": "Yield above the bill rate", "data": values(parts["income"])}, {"name": "Change in price", "data": values(parts["price"])}],
         "note": [
-            "Both parts are averages of logs, so that they add up. The change in price is what is left of the return after the yield at which the bond was bought.",
+            "Both parts are averages of logs, so that they add up. The change in price is what is left of the return after the yield at which the bond was bought. From October 1981 to July 2020 they add up to 4.3 points, against 4.6 when the returns are compounded.",
             f"The yield was {long[START]:.2%} in December 1959, {long['1981-09']:.2%} in September 1981, {long['2020-07']:.2%} in July 2020 and {long[LAST]:.2%} in December 2025. I chose the two turning points afterwards because they are the highest and the lowest month, so the three eras show what happened and can't serve as a test.",
         ],
         "source": YIELDS,
@@ -195,7 +195,7 @@ def charts():
         "type": "tabs", "title": "Model estimates of the 10-year term premium",
         "subtitle": "Part of the 10-year Treasury yield that pays for the risk of holding it, month ends from June 1961 to December 2025, and the difference that buyers until December 2015 later earned over bills",
         "note": [
-            "Neither estimate is observed. Both models split the yield into the short rate that is expected over ten years and a remainder, which is the premium. The New York Fed's model uses only yields, and the model of the Federal Reserve Board also uses surveys of forecasters.",
+            f"The estimates are furthest apart in October 2008, with {both.loc['2008-10', 'acm']:.1%} in the New York Fed's model and {both.loc['2008-10', 'kim']:.1%} in the Board's. In December 2025 they were {both.loc[LAST, 'acm']:.1%} and {both.loc[LAST, 'kim']:.1%}.",
             f"The New York Fed's estimate goes with {facts['models']['r2']:.0%} of the differences in what buyers earned from 1961, and {facts['models']['r2 since 1990'][0]:.0%} from 1990, where the Board's estimate has {facts['models']['r2 since 1990'][1]:.0%}. The estimates are made with the data of the whole period, which buyers at the time didn't have.",
         ],
         "source": MODELS,

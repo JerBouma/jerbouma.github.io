@@ -130,9 +130,9 @@ parts = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="tp-eras" src="/assets/data/article-charts.json" label="Extra return of 10-year Treasuries over bills split into yield and change in price, 1960 to 2025" code=code_eras mcp="What were the US 10-year Treasury yield, the 3-month bill yield and the spread between them in December 1959, September 1981, July 2020 and December 2025?" %}
 
-**Over the whole period the change in price adds up to about zero, and the yield above the bill rate gives the full 1.3 points.** In the shorter eras it is the other way around. Between 1960 and September 1981 the yield rose to 15.3%, and falling prices took away 3.1 points a year, far more than the 0.7 that the bonds paid extra. When the yield then went down to 0.6% in July 2020, prices added 2.6 points a year on top of the income.
+**Over the whole period the change in price adds up to about zero, and the yield above the bill rate gives the full 1.3 points.** In the shorter eras it is the other way around. Between 1960 and September 1981 yields rose and falling prices took away 3.1 points a year, far more than the 0.7 that the bonds paid extra. When yields then went down until July 2020, prices added 2.5 points a year on top of the income.
 
-I picked September 1981 and July 2020 because they are the highest and the lowest month, which nobody knew at the time. The split is still useful for a return assumption. The income part can be read from the yield curve on the day you buy. The price part is a bet on where yields go, and over 66 years that bet paid nothing.
+The eras run from one turning point in yields to the next, and nobody knew those dates at the time. The split is useful for a return assumption all the same. The income part can be read from the yield curve on the day you buy. The price part is a bet on where yields go, and over 66 years that bet paid nothing.
 
 ## Most Buyers Before 1979 Were Better Off in Bills
 
@@ -181,7 +181,7 @@ I don't think that buyers in the 1960s and 1970s accepted a negative premium on 
 
 ## A Steep Yield Curve Went With Higher Returns
 
-Could an investor see a good decade coming? If the difference between long and short rates were only a forecast of higher short rates, it would say nothing about the extra return on bonds. John Campbell and Robert Shiller [tested this in a paper from 1991](https://www.nber.org/papers/w3153){:target="_blank"} and found the opposite of what that forecast needs: when the difference was large, long yields tended to fall afterwards. The return of bonds over bills in the 12 months after a flat and a steep curve:
+Could an investor see a good decade coming? If the difference between long and short rates were only a forecast of higher short rates, it would say nothing about the extra return on bonds. John Campbell and Robert Shiller [tested this in a paper from 1991](https://ideas.repec.org/a/oup/restud/v58y1991i3p495-514..html){:target="_blank"} and found the opposite of what that forecast needs: when the difference was large, long yields tended to fall afterwards. The return of bonds over bills in the 12 months after a flat and a steep curve:
 
 {% capture code_curve %}
 ```python
@@ -277,7 +277,7 @@ averages, r_squared = outcome.mean(), outcome.corr().iloc[0, 1] ** 2
 {% endcapture %}
 {% include ft-chart.html id="tp-models" src="/assets/data/article-charts.json" label="Two model estimates of the 10-year term premium, June 1961 to December 2025" code=code_models mcp="What was the 10-year US Treasury term premium in December of every year from 1961 to 2025 in the Adrian-Crump-Moench model, and from 1990 in the Kim-Wright model?" %}
 
-**The New York Fed's estimate went from 5.2% in May 1984 to -1.4% in July 2020, and was 0.7% in December 2025.** A negative premium means that investors accepted less than they expected from bills, for example because bonds had been gaining value whenever shares fell. The Board's estimate was 0.6% in that last month. On average the two are 0.6 points apart, and in October 2008 one said 3.4% and the other 1.2%. Economists at the Board traced most of the difference to [the surveys of forecasters that only their model uses](https://www.federalreserve.gov/econres/notes/feds-notes/robustness-of-long-maturity-term-premium-estimates-20170403.html){:target="_blank"}.
+**The New York Fed's estimate went from 5.2% in May 1984 to -1.4% in July 2020, and was 0.7% in December 2025.** A negative premium means that investors accepted less than they expected from bills, for example because bonds had been gaining value whenever shares fell. On average the two are 0.6 points apart. Economists at the Board traced most of the difference to [the surveys of forecasters that only their model uses](https://www.federalreserve.gov/econres/notes/feds-notes/robustness-of-long-maturity-term-premium-estimates-20170403.html){:target="_blank"}.
 
 The second tab has the estimate next to what buyers later earned. The averages are close, with 1.8% against 1.6% a year for purchases from 1961 to 2015. For a single date the estimate was of less help. In December 1976 it was 2.2%, and the bond went on to earn 2.5 points a year less than bills.
 
@@ -316,7 +316,7 @@ gap = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="tp-countries" src="/assets/data/article-charts.json" label="Return of long government bonds minus bills in sixteen countries, 1870 to 2020" code=code_countries mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what were the yearly returns on government bonds and on bills in the United States, Germany and the United Kingdom from 1960 to 2020?" %}
 
-**Long government bonds returned more than bills in all sixteen, by 1.4 points a year in the middle one.** The United States is near the bottom with 0.45 points, and Finland is at the top with 2.3. These countries shared the same wars and the same inflation, so they don't count as sixteen separate tests. Still, luck in one country can't explain a premium that all of them had.
+**Long government bonds returned more than bills in all sixteen, by 1.4 points a year in the middle one.** The United States is near the bottom with 0.4 points, and Finland is at the top with 2.3. These countries shared the same wars and the same inflation, so they don't count as sixteen separate tests. Still, luck in one country can't explain a premium that all of them had.
 
 The second tab has 1960 to 1981. Only Finland, Switzerland and Germany had a positive result in those years, and two of the three are known for their low inflation. In the third tab, from 1982 to 2020, all sixteen are positive, with 4.0 points in the middle.
 
@@ -330,7 +330,7 @@ The third is to call bills the safe choice for everybody. They are for money tha
 
 ## What This Means for a Return Assumption
 
-I would start from the yield and leave the price out. The history supports a premium of 1 to 1.5 points a year for 10-year Treasuries over bills, and that is close to what the yield curve paid on average over the same years. The 4 points of the years after 1981 needed a yield that fell from 15.3% to 0.6%, and that can't be an assumption for a period that starts at 4.1%.
+I would start from the yield and leave the price out. The history supports a premium of 1 to 1.5 points a year for 10-year Treasuries over bills, and that is close to what the yield curve paid on average over the same years. The far larger premium of the years after 1981 needed a yield that fell from 15.3% to 0.6%, and a period that starts at the 4.1% of December 2025 doesn't have that room.
 
 The size of the risk belongs next to it. The extra return has a volatility of 6.6% a year, five times the premium, and it was negative in 32 of the 66 calendar years. A plan that only works when bonds beat bills within ten years would have failed for nearly everyone who bought in the 1960s and 1970s.
 
@@ -342,9 +342,9 @@ The series to watch are the slope of the curve and inflation. A slope of more th
 
 **How the series is built:** the bond is a 10-year Treasury bought at par at the yield of the month, held for one month and sold at the next month's yield with 119 months left. The bill rate is converted from its discount basis to a bond-equivalent yield and compounds every month. The two models are fitted to the prices of Treasuries, and the Board's also uses surveys of forecasters.
 
-**What I did to it:** returns per year are compounded. The split into yield and price uses logs, so that the parts add up, and its total can differ by a tenth from the compounded return. The comparison over ten years takes the yield at purchase as the return on the bond. The slope is the 10-year yield minus the bill rate, and the 12 months after it are compounded for both. For the countries I used only the years with a return for both, between 115 and 151 per country.
+**What I did to it:** returns per year are compounded. The split into yield and price uses logs, so that the parts add up, and its total can differ by up to 0.3 points from the compounded return. The comparison over ten years takes the yield at purchase as the return on the bond. The slope is the 10-year yield minus the bill rate, and the 12 months after it are compounded for both. For the countries I used only the years with a return for both, between 115 and 151 per country.
 
-**Limits:** the bond return is an approximation of an index of real bonds, without costs or taxes. It leaves out the small gain from a bond that moves down a rising curve, which makes the premium slightly too low. Monthly averages make the swings smaller than month-end prices would. The average monthly difference since 1960 is 1.8 standard errors above zero, just under the 2 that is usually asked for. For the slope of the curve I allowed for overlapping periods, and the t-value is 4.2 for the whole period and 2.4 from 1992.
+**Limits:** the bond return is an approximation of an index of real bonds, without costs or taxes. It leaves out the small gain from a bond that moves down a rising curve, which makes the premium slightly too low. Monthly averages make the swings smaller than month-end prices would.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads all of these datasets directly, including both [term premium estimates](/projects/financetoolkit/docs/fixedincome). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 

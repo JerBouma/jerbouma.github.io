@@ -4049,7 +4049,7 @@
     }
    ],
    "note": [
-    "Both parts are averages of logs, so that they add up. The change in price is what is left of the return after the yield at which the bond was bought.",
+    "Both parts are averages of logs, so that they add up. The change in price is what is left of the return after the yield at which the bond was bought. From October 1981 to July 2020 they add up to 4.3 points, against 4.6 when the returns are compounded.",
     "The yield was 4.69% in December 1959, 15.32% in September 1981, 0.62% in July 2020 and 4.14% in December 2025. I chose the two turning points afterwards because they are the highest and the lowest month, so the three eras show what happened and can't serve as a test."
    ],
    "source": "Federal Reserve Board, 10-year Treasury yield and 3-month Treasury bill rate (monthly averages), data to 31 December 2025"
@@ -7558,7 +7558,7 @@
    "title": "Model estimates of the 10-year term premium",
    "subtitle": "Part of the 10-year Treasury yield that pays for the risk of holding it, month ends from June 1961 to December 2025, and the difference that buyers until December 2015 later earned over bills",
    "note": [
-    "Neither estimate is observed. Both models split the yield into the short rate that is expected over ten years and a remainder, which is the premium. The New York Fed's model uses only yields, and the model of the Federal Reserve Board also uses surveys of forecasters.",
+    "The estimates are furthest apart in October 2008, with 3.4% in the New York Fed's model and 1.2% in the Board's. In December 2025 they were 0.7% and 0.6%.",
     "The New York Fed's estimate goes with 33% of the differences in what buyers earned from 1961, and 8% from 1990, where the Board's estimate has 24%. The estimates are made with the data of the whole period, which buyers at the time didn't have."
    ],
    "source": "Federal Reserve Bank of New York (Adrian-Crump-Moench) and Federal Reserve Board (Kim-Wright), data to 31 December 2025",
