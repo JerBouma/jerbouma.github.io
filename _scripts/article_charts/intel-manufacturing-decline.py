@@ -88,8 +88,8 @@ def charts() -> tuple[dict, dict]:
     after_2020 = weekly((close / close.loc["2020-07-23"] * 100).loc["2020-07-23":])
     out["ims-price"] = {
         "type": "tabs",
-        "title": "Share prices of Intel, AMD and TSMC",
-        "subtitle": "Weekly closing prices in dollars; 15 July 2015 = 100 in the first tab, 23 July 2020 = 100 in the second, both to 31 December 2025",
+        "title": "Share prices of Intel, the S&P 500, AMD and TSMC",
+        "subtitle": "Weekly closing prices; 15 July 2015 = 100 in the first tab, 23 July 2020 = 100 in the second, both to 31 December 2025",
         "note": [
             "15 July 2015 is the last close before the market could react to the first delay of 10 nanometer, and 23 July 2020 the last one before the delay of 7 nanometer. Intel publishes its results after the market closes.",
             "Prices are adjusted for share splits and leave out dividends. TSMC is its New York listing, in dollars.",

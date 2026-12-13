@@ -3,7 +3,7 @@ title: "Intel's Manufacturing Decline: Record Profits Came First"
 date: 2027-09-21 15:00:00 +0200
 last_modified_at: 2027-09-21
 permalink: /articles/intel-manufacturing-decline
-excerpt: "Intel first admitted a delay in its factories in 2015 and earned a record operating income of $23.7 billion in 2020. Four years later it lost $11.7 billion, because sales fell by a third and the costs stayed."
+excerpt: "Intel first admitted a delay in its factories in 2015 and earned a record operating income of $23.7 billion in 2020. By 2024 sales were a third lower at the same cost, and the gross margin had fallen from 55% to 33%."
 description: "Intel's decline in manufacturing began with a delay in 2015, yet operating income peaked at $23.7 billion in 2020. By 2024 gross margin had fallen to 33%."
 layout: single
 classes: wide-sidebar article-document
@@ -81,7 +81,7 @@ change_to_2025 = prices.loc["2025-12-31"] / prices.loc["2020-07-23"] - 1
 {% endcapture %}
 {% include ft-chart.html id="ims-price" src="/assets/data/article-charts.json" label="Weekly closing prices of Intel and the S&P 500 with 15 July 2015 set to 100, and of Intel, AMD and TSMC with 23 July 2020 set to 100, to 31 December 2025" code=code_price mcp="What were the closing prices of Intel (INTC), AMD (AMD) and TSMC (TSM) on 23 July 2020, 24 July 2020, 31 December 2024 and 31 December 2025?" %}
 
-On 24 July 2020 Intel fell 16%, while AMD rose 17% and TSMC 10%. Up to that day Intel's shares had doubled since the first delay, which was better than the S&P 500. **It took investors five years and a third delay to decide that the problem was not a temporary one.** The accounts gave them little reason to worry earlier, with operating income higher every time.
+On 24 July 2020 Intel fell 16%, while AMD rose 17% and TSMC 10%. Up to that day Intel's shares had doubled since the first delay, which was better than the S&P 500. **My reading is that investors took the first two delays for a temporary problem, and needed a third one, five years later, to change their minds.** The accounts gave them little reason to worry earlier, with operating income higher every time.
 
 At the end of 2024 the shares were 67% below their price of 23 July 2020. On the last day of 2025 they closed at $36.90, after a year in which the American government took a stake of 9.9% in Intel. That was 84% higher than a year earlier but 39% below the price before the third delay, while the S&P 500 had more than doubled since then.
 
@@ -116,9 +116,9 @@ without_charges = gross_margin.loc["2024", "INTC"] + 3.3 / revenue["2024"]
 
 There was an early sign. From 2018 to 2021 the cost of sales rose by 30% and revenue by 12%, so the margin went from 62% to 55% while the profit was still close to its record.
 
-After that it went much faster. Revenue went from $79.0 billion in 2021 to $53.1 billion in 2024. The cost of sales was $35.2 billion in the first year and $35.8 billion in the last. **Nearly the whole fall of the margin, 22 of the 23 percentage points, comes from selling less at the same total cost.** Most of the costs of a chip factory are for the building and the machines, and these don't get lower when fewer chips are sold. Intel also names the higher cost per chip of its newest generations.
+After that it went much faster. Revenue went from $79.0 billion in 2021 to $53.1 billion in 2024, while the cost of sales stayed at about $35 billion. **Nearly the whole fall of the margin, 22 percentage points of it, comes from selling less at the same total cost.** Most of the costs of a chip factory are for the building and the machines, and these don't get lower when fewer chips are sold. Intel also names the higher cost per chip of its newest generations.
 
-Two entries in the accounts make the years hard to compare. From 2023 Intel spread the cost of certain machines over eight years instead of five, which by its own estimate added $2.5 billion to the gross profit of that year. Without it the margin would have been 35% instead of 40%. In 2024 it booked $3.3 billion of charges on factories and machines, mostly for the last version of its 10 nanometer, which it calls Intel 7. Without those the margin would have been 39%. So the reported margins show a steady fall, while most of the damage was already there in 2023.
+Two entries in the accounts make the years hard to compare. From 2023 Intel spread the cost of certain machines over eight years instead of five, which made the gross profit of that year higher. Without it the margin would have been about 35% instead of 40%. In 2024 it booked large charges on factories and machines, mostly for the last version of its 10 nanometer, which it calls Intel 7. Without those the margin would have been 39% instead of 33%. So the reported margins show a steady fall, while most of the damage was already there in 2023.
 
 Not all of the lost revenue has to do with the delays. After the pandemic fewer people needed a new computer, and Intel's own reports mention that first. It also sold its memory business. But TSMC had to deal with the same weak market, and its margin was higher in 2022 to 2024 than in any of the ten years before 2020.
 
@@ -198,6 +198,6 @@ In both cases the costs of a factory were fixed long before the sales were known
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([financial statements docs](/projects/financetoolkit/docs/toolkit), [gross margin docs](/projects/financetoolkit/docs/ratios/gross-margin)). The Python button on each chart shows the code, and the MCP button has a question that returns the same prices and statements.
 
-**Further reading:** Intel, "[Form 10-K for 2024](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-25-000009/intc-20241228.htm){:target="_blank"}", which gives the results of its factories as a separate business. Pinelopi Goldberg, Réka Juhász, Nathan Lane, Giulia Lo Forte and Jeff Thurk, "[Industrial Policy in the Global Semiconductor Sector](https://www.nber.org/papers/w32651){:target="_blank"}" (NBER, 2024), on government support for chip factories and how much their costs fall with experience.
+**Further reading:** Intel, "[Form 10-K for 2024](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-25-000009/intc-20241228.htm){:target="_blank"}", which gives the results of its factories as a separate business. Pinelopi Goldberg, Réka Juhász, Nathan Lane, Giulia Lo Forte and Jeff Thurk, "[Industrial Policy in the Global Semiconductor Sector](https://www.nber.org/papers/w32651){:target="_blank"}" (NBER, 2024), which measures how much governments have supported chip factories in different countries.
 
 {% include ft-charts-script.html %}
