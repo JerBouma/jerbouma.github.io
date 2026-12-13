@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 from financetoolkit import Toolkit
 from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
 from financetoolkit.technicals.seasonality import seasonality_model
@@ -30,9 +31,9 @@ SLUG = "pre-fomc-announcement-drift"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ["FINANCIAL_MODELING_PREP_API_KEY"]
 
-SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance; Federal Reserve, FOMC meeting calendars; data to 31 December 2024"
-SOURCE_FRENCH = "Kenneth French Data Library, Fama/French research factors (daily); Federal Reserve, FOMC meeting calendars; data to 31 December 2024"
-SOURCE_MARKETS = "Index publishers (S&P Dow Jones Indices, TMX, FTSE Russell, Deutsche Börse, Euronext, BME, SIX, Nikkei) via Yahoo Finance, daily closing prices; Federal Reserve, FOMC meeting calendars; data to 31 December 2024"
+SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance; Federal Reserve, FOMC meeting calendars; data to 31 December 2025"
+SOURCE_FRENCH = "Kenneth French Data Library, Fama/French research factors (daily); Federal Reserve, FOMC meeting calendars; data to 31 December 2025"
+SOURCE_MARKETS = "Index publishers (S&P Dow Jones Indices, TMX, FTSE Russell, Deutsche Börse, Euronext, BME, SIX, Nikkei) via Yahoo Finance, daily closing prices; Federal Reserve, FOMC meeting calendars; data to 31 December 2025"
 MARKETS = {
     "^GSPC": "S&P 500", "^GSPTSE": "S&P/TSX", "^FTSE": "FTSE 100", "^GDAXI": "DAX",
     "^FCHI": "CAC 40", "^IBEX": "IBEX 35", "^SSMI": "SMI", "^N225": "Nikkei 225",
@@ -85,9 +86,11 @@ FOMC = {
     2022: "0126 0316 0504 0615 0727 0921 1102 1214",
     2023: "0201 0322 0503 0614 0726 0920 1101 1213",
     2024: "0131 0320 0501 0612 0731 0918 1107 1218",
+    2025: "0129 0319 0507 0618 0730 0917 1029 1210",
 }
 FOMC_DATES = pd.to_datetime([f"{year}-{day[:2]}-{day[2:]}" for year, days in FOMC.items() for day in days.split()])
-PERIODS = {"1980 to 1993": ("1980", "1993"), "1994 to 2011": ("1994", "2011"), "2012 to 2024": ("2012", "2024")}
+EUROPE = ["FTSE 100", "DAX", "CAC 40", "IBEX 35", "SMI"]
+PERIODS = {"1980 to 1993": ("1980", "1993"), "1994 to 2011": ("1994", "2011"), "2012 to 2025": ("2012", "2025")}
 
 
 def values(series, digits=6):
@@ -107,8 +110,17 @@ def per_year(returns):
     return float((1 + returns).prod() ** (1 / years) - 1)
 
 
+def pooled_gap(daily):
+    """The average gap between FOMC days and other days over several indices, with errors that cluster by date."""
+    data = pd.concat([pd.DataFrame({"r": r, "fomc": r.index.isin(FOMC_DATES).astype(float), "index": name}) for name, r in daily.items()])
+    regressors = pd.get_dummies(data["index"], dtype=float).assign(fomc=data["fomc"])
+    fit = sm.OLS(data["r"], regressors).fit(cov_type="cluster", cov_kwds={"groups": data.index.factorize()[0]})
+    return {"fomc": float(data.loc[data["fomc"] == 1, "r"].mean()), "other": float(data.loc[data["fomc"] == 0, "r"].mean()),
+            "gap": float(fit.params["fomc"]), "t": float(fit.tvalues["fomc"])}
+
+
 def sp500():
-    toolkit = Toolkit(["^GSPC"], api_key=KEY, start_date="1979-12-01", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None)
+    toolkit = Toolkit(["^GSPC"], api_key=KEY, start_date="1979-12-01", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None)
     historical = toolkit.get_historical_data(period="daily")
     close, volume = historical["Close"], historical["Volume"]
     if isinstance(close, pd.DataFrame):
@@ -116,7 +128,7 @@ def sp500():
     close.index = close.index.to_timestamp()
     volume.index = close.index
     close = close[~((close.diff() == 0) & (volume == 0))]
-    return close.pct_change().dropna().loc["1980":"2024"]
+    return close.pct_change().dropna().loc["1980":"2025"]
 
 
 def charts():
@@ -144,16 +156,22 @@ def charts():
         }
     early = returns.loc["1994":"2011"]
     numbers["periods"]["1994 to 2011"]["fomc_without_2008"] = float(early[(fomc.loc["1994":"2011"] == 1) & (early.index.year != 2008)].mean())
+    later = returns.loc["1994":"2025"]
+    both = pd.DataFrame({"const": 1.0, "fomc": fomc.loc["1994":"2025"], "late": (later.index.year >= 2012).astype(float)}, index=later.index)
+    both["change"] = both["fomc"] * both["late"]
+    fit = sm.OLS(later, both).fit(cov_type="HAC", cov_kwds={"maxlags": 11})
+    numbers["change"] = {"change": float(fit.params["change"]), "t": float(fit.tvalues["change"])}
     p = numbers["periods"]
     out["pfd-periods"] = chart(
         "bar", "The S&P 500 on FOMC days and on other days", list(PERIODS),
         [{"name": "FOMC day", "data": values([p[k]["fomc"] for k in PERIODS])},
          {"name": "Other days", "data": values([p[k]["other"] for k in PERIODS])}],
         "percent",
-        subtitle="Average daily price return of the S&P 500 on the last day of each scheduled FOMC meeting and on all other trading days, 1980 to 1993, 1994 to 2011 and 2012 to 2024",
+        subtitle="Average daily price return of the S&P 500 on the last day of each scheduled FOMC meeting and on all other trading days, 1980 to 1993, 1994 to 2011 and 2012 to 2025",
         note=[
-            f"From 1980 to 1993 the {p['1980 to 1993']['n']} meeting days averaged {p['1980 to 1993']['fomc']:.2%} (t-statistic of the difference {p['1980 to 1993']['t']:.1f}); the Fed did not announce its decisions then. From 1994 to 2011 the {p['1994 to 2011']['n']} announcement days averaged {p['1994 to 2011']['fomc']:.2%} (t {p['1994 to 2011']['t']:.1f}) and from 2012 to 2024 the {p['2012 to 2024']['n']} days {p['2012 to 2024']['fomc']:.2%} (t {p['2012 to 2024']['t']:.1f}).",
+            f"From 1980 to 1993 the {p['1980 to 1993']['n']} meeting days averaged {p['1980 to 1993']['fomc']:.2%} (t-statistic of the difference {p['1980 to 1993']['t']:.1f}); the Fed did not announce its decisions then. From 1994 to 2011 the {p['1994 to 2011']['n']} announcement days averaged {p['1994 to 2011']['fomc']:.2%} (t {p['1994 to 2011']['t']:.1f}) and from 2012 to 2025 the {p['2012 to 2025']['n']} days {p['2012 to 2025']['fomc']:.2%} (t {p['2012 to 2025']['t']:.1f}).",
             "The returns run from close to close, so from 1994 the FOMC day includes the market's reaction to the announcement in the afternoon as well as the hours before it. The t-statistics use Newey-West standard errors.",
+            f"The gap itself fell by {-numbers['change']['change'] * 100:.2f} percentage points between the last two periods, with a t-statistic of {-numbers['change']['t']:.1f}.",
             "Returns are price changes without dividends.",
         ],
         source=SOURCE_SP,
@@ -173,22 +191,24 @@ def charts():
     out["pfd-window"] = chart(
         "bar", "The S&P 500 in the days around an FOMC announcement", labels,
         [{"name": name, "data": values(window[name])} for name in window.columns], "percent",
-        subtitle="Average daily price return of the S&P 500 on the five trading days before a scheduled FOMC announcement, the day itself and the five days after, 1994 to 2011 and 2012 to 2024",
+        subtitle="Average daily price return of the S&P 500 on the five trading days before a scheduled FOMC announcement, the day itself and the five days after, 1994 to 2011 and 2012 to 2025",
         note=[
-            "FOMC is the day of the announcement, -1 the trading day before it and +1 the day after. When two meetings are less than eleven trading days apart, a day counts for the nearest meeting before it is counted again.",
-            f"From 2012 to 2024 the day before the announcement averaged {window.loc[-1, '2012 to 2024']:.2%} and the day after {window.loc[1, '2012 to 2024']:.2%}.",
+            "FOMC is the day of the announcement, -1 the trading day before it and +1 the day after. When two meetings are less than eleven trading days apart, a day between them counts once, for the earlier meeting.",
+            f"From 2012 to 2025 the day before the announcement averaged {window.loc[-1, '2012 to 2025']:.2%} and the day after {window.loc[1, '2012 to 2025']:.2%}.",
         ],
         source=SOURCE_SP,
     )
 
     # 3. eight stock markets
-    toolkit = Toolkit(list(MARKETS), api_key=KEY, start_date="1993-11-01", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None)
+    toolkit = Toolkit(list(MARKETS), api_key=KEY, start_date="1993-11-01", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None)
     close = toolkit.get_historical_data(period="daily")["Close"][list(MARKETS)]
     close.index = close.index.to_timestamp()
-    table = {}
+    assert close.dropna(how="all").index[-1] >= pd.Timestamp("2025-12-30"), "the index prices stop before the end of 2025"
+    table, daily = {}, {}
     for ticker in MARKETS:
         prices = close[ticker].dropna()
         r = prices[prices.diff() != 0].pct_change().dropna()
+        daily[MARKETS[ticker]] = r
         m = pd.Series(r.index.isin(FOMC_DATES).astype(float), index=r.index)
         row = {}
         for name, (s, e) in list(PERIODS.items())[1:]:
@@ -196,28 +216,32 @@ def charts():
             row[name] = {"fomc": effect.loc["FOMC", "Average Return"], "other": effect.loc["Other Days", "Average Return"], "t": effect.loc["Difference", "Test Statistic"]}
         table[MARKETS[ticker]] = row
     numbers["markets"] = table
+    europe = {f"{s} to {e}": pooled_gap({k: daily[k].loc[s:e] for k in EUROPE}) for s, e in (("1994", "2011"), ("2012", "2025"), ("2012", "2018"), ("2019", "2025"))}
+    numbers["europe"] = europe
     out["pfd-markets"] = chart(
         "bar", "Eight stock markets on FOMC days", list(table),
         [{"name": name, "data": values([table[k][name]["fomc"] for k in table])} for name in list(PERIODS)[1:]],
         "percent",
-        subtitle="Average daily price return of eight stock indices on the day of a scheduled FOMC announcement, 1994 to 2011 and 2012 to 2024, each in its own currency",
+        subtitle="Average daily price return of eight stock indices on the day of a scheduled FOMC announcement, 1994 to 2011 and 2012 to 2025, each in its own currency",
         note=[
             "European markets close before the Fed announces, at 2 pm or 2:15 pm in New York, and Tokyo closes before New York opens, so their returns on the FOMC day are all from before the decision. The S&P 500 and the S&P/TSX close after it.",
             "On the other days every index averaged between -0.01% and 0.05% in both periods. "
-            + "t-statistics of the difference from 2012 to 2024: " + ", ".join(f"{k} {table[k]['2012 to 2024']['t']:.1f}" for k in table) + ".",
+            + "t-statistics of the difference from 2012 to 2025: " + ", ".join(f"{k} {table[k]['2012 to 2025']['t']:.1f}" for k in table) + ".",
+            f"Over the five European indices together the FOMC day beat the other days by {europe['1994 to 2011']['gap'] * 100:.2f} percentage points from 1994 to 2011 (t-statistic {europe['1994 to 2011']['t']:.1f}) and by {europe['2012 to 2025']['gap'] * 100:.2f} from 2012 to 2025 (t-statistic {europe['2012 to 2025']['t']:.1f}), with errors that cluster by date because the markets move together. From 2012 to 2018 alone the t-statistic is {europe['2012 to 2018']['t']:.1f}.",
         ],
         source=SOURCE_MARKETS,
     )
 
     # 4. holding the market only on FOMC days
     factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").astype(float)
-    factors = factors.loc["1994-01-01":"2024-12-31"]
+    factors = factors.loc["1994-01-01":"2025-12-31"]
     factors.index = factors.index.to_timestamp()
+    assert factors.index[-1] == pd.Timestamp("2025-12-31"), "French's factors stop before the end of 2025"
     market, bills = factors["Mkt-RF"] + factors["RF"], factors["RF"]
     on_fomc = market.index.isin(FOMC_DATES)
     rule = pd.Series(np.where(on_fomc, market, bills), index=market.index)
     numbers["rule"] = {}
-    for name, (s, e) in {"1994 to 2024": ("1994", "2024"), **dict(list(PERIODS.items())[1:])}.items():
+    for name, (s, e) in {"1994 to 2025": ("1994", "2025"), **dict(list(PERIODS.items())[1:])}.items():
         held, ruled, bill = per_year(market.loc[s:e]), per_year(rule.loc[s:e]), per_year(bills.loc[s:e])
         wealth_m, wealth_r = (1 + market.loc[s:e]).cumprod(), (1 + rule.loc[s:e]).cumprod()
         numbers["rule"][name] = {
@@ -231,14 +255,14 @@ def charts():
         "FOMC days only": (1 + rule).cumprod(),
         "Bills": (1 + bills).cumprod(),
     }).resample("ME").last()
-    a, b = numbers["rule"]["1994 to 2011"], numbers["rule"]["2012 to 2024"]
+    a, b = numbers["rule"]["1994 to 2011"], numbers["rule"]["2012 to 2025"]
     out["pfd-rule"] = chart(
         "line", "FOMC days against holding the US market", growth.index.strftime("%Y-%m-%d"),
         [{"name": name, "data": values(growth[name], 3)} for name in growth.columns], "price",
-        subtitle="Value of one dollar in the US stock market held every trading day, or held only on the day of each scheduled FOMC announcement with Treasury bills on all other days, and in Treasury bills, with dividends and interest reinvested, January 1994 to December 2024",
+        subtitle="Value of one dollar in the US stock market held every trading day, or held only on the day of each scheduled FOMC announcement with Treasury bills on all other days, and in Treasury bills, with dividends and interest reinvested, January 1994 to December 2025",
         note=[
-            f"From 1994 to 2011 holding returned {a['held']:.1%} a year and the FOMC-day rule {a['rule']:.1%}, with a yearly volatility of {a['vol_held']:.1%} against {a['vol_rule']:.1%}; from 2012 to 2024 holding returned {b['held']:.1%} and the rule {b['rule']:.1%}. All before costs.",
-            f"The rule buys and sells eight times a year. Against bills it broke even at a cost of {a['break_even_vs_bills']:.2%} per trade from 1994 to 2011 and {b['break_even_vs_bills']:.2%} from 2012 to 2024.",
+            f"From 1994 to 2011 holding returned {a['held']:.1%} a year and the FOMC-day rule {a['rule']:.1%}, with a yearly volatility of {a['vol_held']:.1%} against {a['vol_rule']:.1%}; from 2012 to 2025 holding returned {b['held']:.1%} and the rule {b['rule']:.1%}. All before costs.",
+            f"The rule buys and sells eight times a year. Against bills it broke even at a cost of {a['break_even_vs_bills']:.2%} per trade from 1994 to 2011 and {b['break_even_vs_bills']:.2%} from 2012 to 2025.",
         ],
         source=SOURCE_FRENCH, log=True,
     )
