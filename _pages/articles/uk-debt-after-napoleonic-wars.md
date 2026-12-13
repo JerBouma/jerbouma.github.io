@@ -68,7 +68,7 @@ The wars with revolutionary and Napoleonic France lasted from 1793 to 1815, with
 
 Prices and output rose as well during the wars, so against GDP the debt went from 110.5% to 165%.
 
-**The borrowing stopped in 1815, and the debt kept rising against GDP until it reached 194% in 1822.** In pounds it was 1.1% lower in 1822 than in 1815. What moved was the other side of the ratio. Nominal GDP fell 16.1% in those seven years, because the GDP deflator, the price of everything produced, fell 22.0%.
+**The borrowing stopped in 1815, and the debt kept rising against GDP until it reached 194% in 1822.** In pounds it was 1.1% lower in 1822 than in 1815, so the rise came from the other side of the ratio. Nominal GDP fell 16.1% in those seven years, because the GDP deflator, the price of everything produced, fell 22.0%.
 
 That fall in prices was partly a choice. The Bank of England had stopped paying out gold for its notes in 1797, and prices rose during the war. Parliament decided in 1819 to go back to gold at the old rate, and the Bank paid in gold again from 1 May 1821. A debt that had been borrowed in cheap wartime pounds was then owed in pounds that bought more.
 
@@ -116,7 +116,7 @@ In 1816 the deficit was 0.4% of GDP and in 1818 there was a small surplus. From 
 
 Parliament made this harder for itself. It voted the wartime income tax away in 1816, and the tax did not come back until 1842, so for a generation the interest was paid from duties on things like tea, sugar, beer and tobacco. The economist David Ricardo, who sat in Parliament from 1819, proposed to pay off the debt in one go with a levy on property, and found no support for it.
 
-The exceptions are easy to name. The deficit of 2.8% of GDP in 1835 is the loan that paid the compensation to slave owners under the Slavery Abolition Act of 1833. The one of 2.4% in 1855 is the Crimean War, and the largest, 4.2% in 1901, is the Boer War.
+The larger deficits have clear causes. The deficit of 2.8% of GDP in 1835 is the loan that paid the compensation to slave owners under the Slavery Abolition Act of 1833. The one of 2.4% in 1855 is the Crimean War, and the largest, 4.2% in 1901, is the Boer War.
 
 ## Creditors Were Paid in Money That Kept Its Value
 
@@ -146,7 +146,7 @@ data = data.loc["1790":"1913"]
 {% endcapture %}
 {% include ft-chart.html id="nd-yields" src="/assets/data/article-charts.json" label="Yield on consols and the consumer price index of the United Kingdom, 1790 to 1913" code=code_yields mcp="What was the yield on consols in each year from 1790 to 1913 in the Bank of England's millennium of macroeconomic data, and how did the consumer price index of the United Kingdom change over those years, as an index with 1815 at 100?" %}
 
-The yield was 5.0% in 1815 and 3.8% in 1822, and after that year it did not rise above 4% again up to 1913. Its lowest point was 2.3% in 1897. Investors who lend for ever at less than 4% to a state that owes almost twice its GDP expect to be paid, and to be paid in money that is worth something.
+The yield was 5.0% in 1815 and 3.8% in 1822, and after that year it did not rise above 4% again up to 1913. Its lowest point was 2.3% in 1897. Investors who lend for ever at less than 4% to a state that owes almost twice its GDP expect their interest to be paid, in money that keeps its value.
 
 **From 1822 to 1913 the consol yield averaged 3.1%, and consumer prices rose 0.1% a year.** In 1913 prices were 11.8% lower than in 1815. Almost the whole yield was a real return, so the bondholders were paid in full, by taxpayers who mostly owned no bonds.
 
@@ -199,11 +199,11 @@ In logs, growth accounts for 89% of the fall in the ratio and repayment for 11%.
 
 All of that growth was real. Output at constant prices grew 6.1 times, which is 2.0% a year, while the deflator ended 10.1% lower than in 1822. These were the decades of the railways, steam and the cotton mills, and the tax base grew with them.
 
-Growth could only do this because the debt stood still, and the debt stood still because the interest was paid. Nominal GDP grew 1.9% a year and the consol yield averaged 3.1%. A government that had borrowed its interest would have seen the debt grow faster than the economy and the ratio rise year after year. So the 89% for growth understates what the budget did: it kept a debt that cost 3.1% from compounding, and that took 91 years of taxes.
+Growth could only do this because the interest was paid, which kept the debt from growing. Nominal GDP grew 1.9% a year and the consol yield averaged 3.1%. A government that had borrowed its interest would have seen the debt grow faster than the economy and the ratio rise year after year. So the 89% for growth understates the part played by the budget, which used 91 years of taxes to keep a debt that cost 3.1% from compounding.
 
 ## Then and Now: After 1946, Inflation Did in 44 Years What Growth Did in 91
 
-The dataset has one higher peak. In 1946, after the Second World War, the debt of the United Kingdom was 259% of GDP. The two declines by years since the peak, with the debt, output and prices after 1946 on the second tab and the consol yield on the third:
+The dataset has one higher peak. In 1946, after the Second World War, the debt of the United Kingdom was 259% of GDP. The two declines by years since the peak, with the debt, output and prices after 1946 on the second tab, the consol yield on the third and the debt ratio up to 2025 on the fourth:
 
 {% capture code_then_now %}
 ```python
@@ -236,9 +236,14 @@ change = data.loc["1990"] / data.loc["1946"]
 index = data[["Debt", "Real GDP", "Deflator"]]
 index = (index / index.loc["1946"] * 100).loc["1946":"1990"]
 consol_yield = data["Consol yield"].loc["1946":"1990"]
+
+# the debt ratio up to 2025: the millennium data ends in 2016, the Global Macro Database carries on
+millennium_ratio = data["Debt to GDP"].loc["1946":"2016"]
+recent = Economics(start_date="2016-01-01", end_date="2025-12-31")
+recent_ratio = recent.get_government_debt_to_gdp_ratio(countries="United Kingdom")
 ```
 {% endcapture %}
-{% include ft-chart.html id="nd-then-now" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP after 1822 and after 1946, with debt, real GDP, the GDP deflator and the consol yield from 1946 to 1990" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did the public sector debt of the United Kingdom as a share of nominal GDP (measure 1) change from 1946 to 1990 compared with 1822 to 1913, and how did the debt in pounds, the GDP deflator and the consol yield change from 1946 to 1990?" %}
+{% include ft-chart.html id="nd-then-now" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP after 1822 and after 1946, with debt, real GDP, the GDP deflator and the consol yield from 1946 to 1990, and the debt ratio from 1946 to 2025" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did the public sector debt of the United Kingdom as a share of nominal GDP (measure 1) change from 1946 to 1990 compared with 1822 to 1913, and how did the debt in pounds, the GDP deflator and the consol yield change from 1946 to 1990? And what was the government debt to GDP ratio of the United Kingdom in each year from 2016 to 2025 in the Global Macro Database?" %}
 
 By 1990 the debt was 23% of GDP, the lowest value after 1946. The ratio had halved within 10 years, where it took 38 years after 1822, and 44 years after that first peak it was at 76%.
 
@@ -246,14 +251,16 @@ By 1990 the debt was 23% of GDP, the lowest value after 1946. The ratio had halv
 
 Real GDP grew 3.4 times, or 2.8% a year, which is faster than in the nineteenth century but explains only a small part of a ratio that fell to a tenth. The budget was in surplus in only 10 of the 45 years.
 
-This time the creditors paid. The consol yield went from 2.6% in 1946 to 15.2% in 1974, so the market price of a consol bought in 1946 fell 83%, and what was left was paid in pounds that bought less every year. After 1822 the holder of a consol kept both the capital and its purchasing power.
+This time it was the creditors who paid. The consol yield went from 2.6% in 1946 to 15.2% in 1974, so the market price of a consol bought in 1946 fell 83%, and what was left was paid in pounds that bought less every year. After 1822 the holder of a consol kept both the capital and its purchasing power.
+
+After 1990 the ratio rose again. It was 37% of GDP in 2007, before the financial crisis, and 88% in 2016, where the Bank of England's data ends. The Global Macro Database has 105% for 2020, the year of the pandemic, and in 2025 the debt was 102% of GDP.
 
 For anyone who looks at a highly indebted government, the debt ratio therefore says little about who will carry it. The series to put next to it are the yield on the debt against the growth of nominal GDP, the budget balance before interest, and the price level. After 1822 taxpayers carried the debt for three generations through surpluses before interest, with yields above growth and stable prices. After 1946 the bondholders carried it, through inflation. The first route needs an economy that keeps growing and a Parliament that keeps taxing for as long as it takes. It also needs peace, I think, because the surpluses of 83 years are small next to the deficits of one war like the one that ended in 1815.
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1700 to 1913 and 1946 to 1990: public sector debt, nominal GDP, the GDP deflator, the consumer price index, public sector net lending, the consol yield and the market value of central government debt.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1700 to 1913 and 1946 to 1990 (the debt ratio up to 2016): public sector debt, nominal GDP, the GDP deflator, the consumer price index, public sector net lending, the consol yield and the market value of central government debt. For 2016 to 2025, the government debt to GDP ratio of the [Global Macro Database](https://www.globalmacrodata.com){:target="_blank"}, yearly.
 
 **How the series is built:** the debt is counted at face value and the ratio is the dataset's first measure, on the nominal GDP of the United Kingdom within its borders of the time. GDP before 1870 is reconstructed from output per sector. The consol yield is the coupon divided by the yearly average market price, of the 3% consol until 1888 and of its lower-coupon successors after that.
 
@@ -261,7 +268,7 @@ For anyone who looks at a highly indebted government, the debt ratio therefore s
 
 **Limits:** the interest charge is an estimate and not a figure from the public accounts. It treats all debt as consols and combines a yearly average yield with a market value at the end of the financial year. The dataset's second debt measure differs before 1817 and puts 1816 at 214% of GDP, above the 194% of 1822. With 1815 as the starting year, the debt fell 20.4% up to 1913 and nominal GDP grew 4.6 times. The dates of the conversions, the return to gold and the income tax are from the historical literature and are not in the dataset.
 
-**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads this dataset directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
+**Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads both datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
 **Further reading:** Robert Barro, "[Government spending, interest rates, prices, and budget deficits in the United Kingdom, 1701-1918](https://ideas.repec.org/a/eee/moneco/v20y1987i2p221-247.html){:target="_blank"}" (Journal of Monetary Economics, 1987), which ties the deficits of two centuries to military spending. Martin Ellison and Andrew Scott, "[Managing the UK National Debt 1694-2018](https://www.aeaweb.org/articles?id=10.1257/mac.20180263){:target="_blank"}" (American Economic Journal: Macroeconomics, 2020), built on a dataset of every bond the government issued.
 

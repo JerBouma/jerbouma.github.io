@@ -22,6 +22,7 @@ SLUG = "uk-debt-after-napoleonic-wars"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 SOURCE = "Bank of England, A millennium of macroeconomic data (v3.1)"
+GMDB = "Global Macro Database"
 
 NAMES = {
     "UK Public sector debt": "Debt",
@@ -71,6 +72,14 @@ def millennium() -> pd.DataFrame:
     data["Interest"] = data["Market value"] * data["Consol yield"] / data["Nominal GDP"]
     data["Before interest"] = data["Balance"] + data["Interest"]
     return data
+
+
+def recent() -> pd.Series:
+    """Government debt as a share of GDP in the Global Macro Database, from the last year of the millennium data."""
+    economics = Economics(start_date="2016-01-01", end_date="2025-12-31")
+    ratio = economics.get_government_debt_to_gdp_ratio(countries="United Kingdom")["United Kingdom"]
+    ratio.index = ratio.index.astype(str)
+    return ratio
 
 
 def since_peak(series: pd.Series, peak: str, end: str, length: int) -> list:
@@ -161,19 +170,24 @@ def charts() -> dict:
     )
     later = data[["Debt", "Real GDP", "Deflator"]]
     later = (later / later.loc["1946"] * 100).loc["1946":"1990"]
+    whole = pd.DataFrame(index=[str(year) for year in range(1946, 2026)])
+    whole["Millennium"] = data["Debt to GDP"].loc["1946":"2016"]
+    whole["Recent"] = recent()
     out["nd-then-now"] = {
         "type": "tabs",
         "title": "Public debt of the United Kingdom after two peaks",
-        "subtitle": "Public sector debt as a share of GDP by years since the peak (1822 to 1913 and 1946 to 1990); debt, real GDP and the GDP deflator as an index with 1946 = 100 on a logarithmic scale; and the consol yield, yearly, 1946 to 1990",
+        "subtitle": "Public sector debt as a share of GDP by years since the peak (1822 to 1913 and 1946 to 1990); debt, real GDP and the GDP deflator as an index with 1946 = 100 on a logarithmic scale; and the consol yield, yearly, 1946 to 1990; and the debt as a share of GDP by year, 1946 to 2025",
         "note": [
             "Year 0 is 1822 for the first line and 1946 for the second. The second line stops at year 44, which is 1990, the lowest value after 1946.",
             "Real GDP is nominal GDP divided by the GDP deflator.",
+            "The tab for 1946 to 2025 has two series. The Bank of England's measure of public sector debt ends in 2016, and the Global Macro Database's government debt, gross debt on another definition, runs from 2016 to 2025. They are 0.5 percentage points apart in 2016 and further apart in some earlier years.",
         ],
-        "source": SOURCE,
+        "source": f"{SOURCE}; {GMDB}",
         "tabs": [
             tab("Years since the peak", line("Public sector debt as a share of GDP, by years since the peak", years, {"After 1822": "After 1822", "After 1946": "After 1946"}, "percent", 4)),
             tab("Debt, output and prices", line("Public sector debt, real GDP and the GDP deflator of the United Kingdom", later, {"Deflator": "GDP deflator", "Debt": "Debt", "Real GDP": "Real GDP"}, "number", 1, log=True, min=50, max=5000)),
             tab("Consol yield", line("Yield on consols", data.loc["1946":"1990"], {"Consol yield": "Consol yield"}, "percent", 4)),
+            tab("1946 to 2025", line("Debt of the United Kingdom as a share of GDP, 1946 to 2025", whole, {"Millennium": "Public sector debt (Bank of England)", "Recent": "Government debt (Global Macro Database)"}, "percent", 4)),
         ],
     }
     return out
