@@ -21,7 +21,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "equity-risk-premium-history"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SHILLER_SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2024"
+SHILLER_SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2025"
 JST_SOURCE = "Jordà-Schularick-Taylor Macrohistory Database (R6), yearly real total returns, 1871 to 2020"
 BOND = (
     "The bond is a government bond of ten years that is bought at par at the yield of the month, pays that yield for "
@@ -32,8 +32,8 @@ MEASURE = (
     "The premium is the growth per year of a dollar in shares measured in a dollar in bonds, both with all income "
     "reinvested. Inflation drops out of it, because it lowers both by the same factor."
 )
-PERIODS = [("1871-01", "2024-12"), ("1871-01", "1949-12"), ("1949-12", "2024-12"), ("1984-12", "2024-12")]
-LABELS = ["1871-2024", "1871-1949", "1950-2024", "1985-2024"]
+PERIODS = [("1871-01", "2025-12"), ("1871-01", "1949-12"), ("1949-12", "2025-12"), ("1984-12", "2025-12")]
+LABELS = ["1871-2025", "1871-1949", "1950-2025", "1985-2025"]
 
 
 def values(series, digits: int = 5) -> list:
@@ -93,7 +93,7 @@ def charts() -> dict:
     out = {}
 
     # --- Shiller's monthly data: shares with dividends reinvested, and a ten-year government bond ---
-    economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
     shiller = economics.get_shiller_stock_market_data().astype(float)
     shiller.index = shiller.index.astype(str)
     prices = shiller["Consumer Price Index"] / shiller["Consumer Price Index"].iloc[0]
@@ -121,7 +121,7 @@ def charts() -> dict:
     out["erp-growth"] = {
         "type": "tabs",
         "title": "US shares and government bonds after inflation",
-        "subtitle": "Value of one dollar of January 1871 in the S&P Composite index and in ten-year US government bonds, with all income reinvested and after consumer prices (log scale, December values to 2024), and the return on shares minus the return on bonds per calendar year, 1872 to 2024",
+        "subtitle": "Value of one dollar of January 1871 in the S&P Composite index and in ten-year US government bonds, with all income reinvested and after consumer prices (log scale, December values to 2025), and the return on shares minus the return on bonds per calendar year, 1872 to 2025",
         "note": [
             f"One dollar in shares grew to ${shares.iloc[-1]:,.0f} and one dollar in bonds to ${bonds.iloc[-1]:,.2f}, both in dollars of January 1871. Shiller's prices are monthly averages of daily closes.",
             BOND,
@@ -139,7 +139,7 @@ def charts() -> dict:
     out["erp-rolling"] = {
         "type": "tabs",
         "title": "Equity risk premium over 10, 20 and 30 years",
-        "subtitle": "Return per year of US shares above ten-year government bonds over the 20, 10 and 30 years to each month, with all income reinvested, to December 2024",
+        "subtitle": "Return per year of US shares above ten-year government bonds over the 20, 10 and 30 years to each month, with all income reinvested, to December 2025",
         "note": [
             MEASURE,
             f"There are {len(rolling[20]):,} periods of 20 years, one ending in every month from January 1891. Bonds were ahead in {int((rolling[20] < 0).sum())} of them, in {int((rolling[10] < 0).sum())} of the {len(rolling[10]):,} periods of 10 years and in {int((rolling[30] < 0).sum())} of the {len(rolling[30]):,} periods of 30 years.",
@@ -169,7 +169,7 @@ def charts() -> dict:
         behind.to_frame("behind"),
         {"behind": "Distance to the highest earlier level"},
         area="down",
-        subtitle="Value of US shares divided by the value of ten-year government bonds, both with all income reinvested, as a distance to the highest earlier level of that ratio, January 1871 to December 2024",
+        subtitle="Value of US shares divided by the value of ten-year government bonds, both with all income reinvested, as a distance to the highest earlier level of that ratio, January 1871 to December 2025",
         note=[
             "At zero shares were further ahead of bonds than ever before. Below zero an investor who moved from bonds to shares at the earlier high had less than one who stayed in bonds.",
             f"The longest stretch below zero ran from {waits[0][0]} to {waits[0][1]} ({waits[0][2]} months) and the second from {waits[1][0]} to {waits[1][1]} ({waits[1][2]} months).",
@@ -202,10 +202,10 @@ def charts() -> dict:
     out["erp-parts"] = {
         "type": "tabs",
         "title": "Parts of the return on US shares and the premium without the change in valuation",
-        "subtitle": "Return per year after consumer prices of the S&P Composite index split into dividends, growth of earnings per share and the change in the price-to-earnings ratio, and the return above ten-year government bonds with and without that change, in four periods between January 1871 and December 2024",
+        "subtitle": "Return per year after consumer prices of the S&P Composite index split into dividends, growth of earnings per share and the change in the price-to-earnings ratio, and the return above ten-year government bonds with and without that change, in four periods between January 1871 and December 2025",
         "note": [
             "The three parts compound into the total return, so their sum is slightly below it. The price-to-earnings ratio uses the earnings of the past twelve months.",
-            f"The ratio was {parts['pe_start'].iloc[0]:.1f} in January 1871, {parts['pe_end'].iloc[1]:.1f} in December 1949, {parts['pe_start'].iloc[3]:.1f} in December 1984 and {parts['pe_end'].iloc[0]:.1f} in December 2024. The periods from 1950 and from 1985 start in the December before.",
+            f"The ratio was {parts['pe_start'].iloc[0]:.1f} in January 1871, {parts['pe_end'].iloc[1]:.1f} in December 1949, {parts['pe_start'].iloc[3]:.1f} in December 1984 and {parts['pe_end'].iloc[0]:.1f} in December 2025. The periods from 1950 and from 1985 start in the December before.",
             "The premium without the change in valuation divides the return on shares by the change per year in the price-to-earnings ratio before it is set against bonds.",
         ],
         "source": SHILLER_SOURCE,
@@ -219,10 +219,14 @@ def charts() -> dict:
     check = pd.DataFrame(
         {
             "1871 to 1984": {"compound": per_year(in_bonds, "1871-01", "1984-12"), "average": difference.loc["1872":"1984"].mean()},
-            "1985 to 2024": {"compound": per_year(in_bonds, "1984-12", "2024-12"), "average": difference.loc["1985":"2024"].mean()},
-            "1871 to 2024": {"compound": premium, "average": difference.mean()},
+            "1985 to 2025": {"compound": per_year(in_bonds, "1984-12", "2025-12"), "average": difference.loc["1985":"2025"].mean()},
+            "1871 to 2025": {"compound": premium, "average": difference.mean()},
         }
     ).T
+
+    error = difference.std() / np.sqrt(len(difference))
+    before, after = difference.loc["1872":"1984"], difference.loc["1985":"2025"]
+    t_split = (after.mean() - before.mean()) / np.sqrt(before.var() / len(before) + after.var() / len(after))
 
     history = Economics(start_date="1870-01-01", end_date="2020-12-31")
     real = {asset: history.get_long_run_asset_returns(asset_class=asset, real=True, accept_licence=True) for asset in ("equity", "bonds", "bills")}
@@ -251,11 +255,12 @@ def charts() -> dict:
         "title": "The equity risk premium by period and by country",
         "subtitle": "Return per year of US shares above ten-year government bonds before and after 1985, compounded and as the average calendar year, and the compound return per year of shares above government bonds and above bills in 16 countries, 1871 to 2020",
         "note": [
-            "The compound premium is the growth per year of shares measured in bonds, from January 1871 to December 1984 and from December 1984 to December 2024. The average year is the mean of the return on shares minus the return on bonds per calendar year.",
-            f"The countries use every year for which the database has a return on shares, bonds and bills, which is between {int(countries['years'].min())} and {int(countries['years'].max())} years. Years in which a market was closed or a series is missing are left out, among them the German hyperinflation of 1922 and 1923.",
+            "The compound premium is the growth per year of shares measured in bonds, from January 1871 to December 1984 and from December 1984 to December 2025. The average year is the mean of the return on shares minus the return on bonds per calendar year.",
+            f"Over all {len(difference)} calendar years the average has a standard error of {100 * error:.1f} percentage points, which puts its 95% interval at {100 * (difference.mean() - 1.96 * error):.1f} to {100 * (difference.mean() + 1.96 * error):.1f} points. The difference between the averages before and after 1985 has a t-value of {t_split:.1f}.",
+            f"The countries use every year for which the database has a return on shares, bonds and bills, which is between {int(countries['years'].min())} and {int(countries['years'].max())} years. Years in which a market was closed or a series is missing are left out, among them the German hyperinflation of 1922 and 1923. "
             "Returns are in each country's own currency and after its own consumer prices.",
         ],
-        "source": SHILLER_SOURCE.replace(", data to December 2024", "") + " to December 2024, and " + JST_SOURCE,
+        "source": SHILLER_SOURCE.replace(", data to December 2025", "") + " to December 2025, and " + JST_SOURCE,
         "tabs": [
             tab("Before and after 1985", chart("bar", "Return per year of US shares above bonds", check, {"compound": "Compounded", "average": "Average year"})),
             tab("Above bonds", ranking("Return per year of shares above government bonds", countries["above_bonds"], "Shares above bonds", "United States")),
