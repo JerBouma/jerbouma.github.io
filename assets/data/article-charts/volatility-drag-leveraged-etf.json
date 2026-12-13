@@ -3,13 +3,13 @@
   "vd-paths": {
    "type": "tabs",
    "title": "The S&P 500 at one, two and three times its daily change",
-   "subtitle": "Value of $100 invested in January 1928 and fall from the previous peak, S&P 500 price index and funds earning 2 or 3 times its daily price change, month ends, January 1928 to December 2024",
+   "subtitle": "Value of $100 invested in January 1928 and fall from the previous peak, S&P 500 price index and funds earning 2 or 3 times its daily price change, month ends, January 1928 to December 2025",
    "note": [
     "A fund at 2 or 3 times is simulated as earning 2 or 3 times the daily price change of the S&P 500 every day, which is what a daily leveraged fund aims for. No fees, financing costs or dividends are included.",
-    "The index is a price index, so the 6.2% a year of the S&P 500 leaves out dividends; the check further down adds them, with the cost of borrowing.",
+    "The index is a price index, so the 6.3% a year of the S&P 500 leaves out dividends; the check further down adds them, with the cost of borrowing.",
     "The value of $1 is on a log scale, so equal distances are equal percentage changes."
    ],
-   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2024",
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -1178,7 +1178,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "series": [
       {
@@ -2347,7 +2359,19 @@
         32630.125,
         32307.193,
         34158.437,
-        33304.813
+        33304.813,
+        34204.586,
+        33717.441,
+        31777.181,
+        31534.882,
+        33475.028,
+        35135.618,
+        35896.886,
+        36581.313,
+        37873.499,
+        38732.73,
+        38783.068,
+        38762.741
        ]
       },
       {
@@ -3516,7 +3540,19 @@
         318659.091,
         312046.982,
         348403.368,
-        330646.283
+        330646.283,
+        348223.644,
+        337945.633,
+        299094.555,
+        289104.675,
+        325025.274,
+        357765.886,
+        373299.08,
+        387229.699,
+        414880.133,
+        433192.235,
+        433578.279,
+        432841.633
        ]
       },
       {
@@ -4685,7 +4721,19 @@
         82562.267,
         79875.72,
         94062.887,
-        86738.117
+        86738.117,
+        93532.648,
+        89251.018,
+        73907.185,
+        68311.496,
+        81156.288,
+        93603.08,
+        99709.695,
+        105164.239,
+        116547.436,
+        124032.204,
+        123879.381,
+        123442.62
        ]
       }
      ],
@@ -5860,7 +5908,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "series": [
       {
@@ -7029,7 +7089,19 @@
         -0.0457,
         -0.0271,
         -0.0259,
-        -0.0366
+        -0.0366,
+        -0.0432,
+        -0.046,
+        -0.1013,
+        -0.189,
+        -0.0879,
+        -0.0339,
+        -0.0086,
+        -0.0238,
+        -0.0133,
+        -0.0298,
+        -0.0511,
+        -0.026
        ]
       },
       {
@@ -8198,7 +8270,19 @@
         -0.0941,
         -0.054,
         -0.0516,
-        -0.073
+        -0.073,
+        -0.0866,
+        -0.0904,
+        -0.1947,
+        -0.3498,
+        -0.1871,
+        -0.0901,
+        -0.0171,
+        -0.0472,
+        -0.0265,
+        -0.0594,
+        -0.1008,
+        -0.0516
        ]
       },
       {
@@ -9367,7 +9451,19 @@
         -0.1449,
         -0.0806,
         -0.0771,
-        -0.1089
+        -0.1089,
+        -0.13,
+        -0.1334,
+        -0.2805,
+        -0.4851,
+        -0.292,
+        -0.1643,
+        -0.0511,
+        -0.0704,
+        -0.0396,
+        -0.0889,
+        -0.149,
+        -0.0781
        ]
       }
      ],
@@ -9379,13 +9475,13 @@
   "vd-drag": {
    "type": "tabs",
    "title": "What a leveraged fund lost to volatility each year",
-   "subtitle": "Each calendar year: log return of a fund earning 2 or 3 times the daily price change of the S&P 500 less 2 or 3 times the log return of the index, against the index's volatility that year, with the formula's line, 1928 to 2024",
+   "subtitle": "Each calendar year: log return of a fund earning 2 or 3 times the daily price change of the S&P 500 less 2 or 3 times the log return of the index, against the index's volatility that year, with the formula's line, 1928 to 2025",
    "note": [
     "A fund at 2 or 3 times is simulated as earning 2 or 3 times the daily price change of the S&P 500 every day, which is what a daily leveraged fund aims for. No fees, financing costs or dividends are included.",
     "The line is the drag the formula gives: half of the leverage squared less the leverage, times the variance of the index that year. For 2x that is the variance itself, for 3x three times the variance.",
-    "The fitted slope against the variance was -1.00 for 2x (the formula says -1) and -3.05 for 3x (the formula says -3)."
+    "The fitted slope against the variance was -1.00 for 2x (the formula says -1) and -3.05 for 3x (the formula says -3). The variance explained 99.6% and 98.9% of the gap (R squared)."
    ],
-   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2024",
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025",
    "tabs": [
     {
      "type": "scatter",
@@ -9973,6 +10069,12 @@
        "name": "2024",
        "x": 0.1265,
        "y": -0.0162,
+       "label": false
+      },
+      {
+       "name": "2025",
+       "x": 0.1868,
+       "y": -0.0342,
        "label": false
       }
      ],
@@ -10686,6 +10788,12 @@
        "x": 0.1265,
        "y": -0.0487,
        "label": false
+      },
+      {
+       "name": "2025",
+       "x": 0.1868,
+       "y": -0.1024,
+       "label": false
       }
      ],
      "curve": [
@@ -10826,7 +10934,7 @@
     "1990s",
     "2000s",
     "2010s",
-    "2020 to 2024"
+    "2020 to 2025"
    ],
    "series": [
     {
@@ -10841,7 +10949,7 @@
       0.1531,
       -0.0272,
       0.1122,
-      0.1273
+      0.1333
      ]
     },
     {
@@ -10856,7 +10964,7 @@
       0.3033,
       -0.0994,
       0.2102,
-      0.2131
+      0.2286
      ]
     },
     {
@@ -10871,17 +10979,17 @@
       0.4435,
       -0.2071,
       0.2878,
-      0.2438
+      0.2721
      ]
     }
    ],
    "format": "percent",
-   "subtitle": "Growth per year of the S&P 500 price index and of funds earning 2 or 3 times its daily price change, per decade, January 1928 to December 2024",
+   "subtitle": "Growth per year of the S&P 500 price index and of funds earning 2 or 3 times its daily price change, per decade, January 1928 to December 2025",
    "note": [
     "A fund at 2 or 3 times is simulated as earning 2 or 3 times the daily price change of the S&P 500 every day, which is what a daily leveraged fund aims for. No fees, financing costs or dividends are included.",
     "Volatility per decade ran from 10.1% in the 1960s to 33.9% in 1928 to 1939."
    ],
-   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2024"
+   "source": "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025"
   },
   "vd-funds": {
    "type": "line",
@@ -10904,7 +11012,8 @@
     "2021",
     "2022",
     "2023",
-    "2024"
+    "2024",
+    "2025"
    ],
    "series": [
     {
@@ -10927,7 +11036,8 @@
       0.0147,
       -0.0032,
       -0.0334,
-      -0.0409
+      -0.0409,
+      -0.0361
      ]
     },
     {
@@ -10950,7 +11060,8 @@
       0.0242,
       -0.0157,
       -0.0749,
-      -0.0841
+      -0.0841,
+      -0.0734
      ]
     },
     {
@@ -10973,28 +11084,30 @@
       0.0003,
       0.02,
       0.0505,
-      0.0495
+      0.0495,
+      0.0405
      ]
     }
    ],
    "format": "percent",
-   "subtitle": "Return per calendar year of ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), dividends reinvested, relative to 2 or 3 times the daily price change of the S&P 500 compounded, and the average 13-week Treasury bill yield, 2007 to 2024",
+   "subtitle": "Return per calendar year of ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), dividends reinvested, relative to 2 or 3 times the daily price change of the S&P 500 compounded, and the average 13-week Treasury bill yield, 2007 to 2025",
    "note": [
     "A fund's yearly return is divided by that of its target, 2 or 3 times the daily price change of the S&P 500 compounded over the year, less one. Above zero the fund did better than its target.",
     "The fund holds shares and swaps or futures worth 2 or 3 times its capital: it earns the dividends on that exposure and pays financing on the borrowed part, at a rate that moves with Treasury bills, plus its fees.",
-    "SSO's first prices are from 2006-06-22 and UPRO's from 2009-06-26; the chart starts with each fund's first full year."
+    "SSO's first prices are from 2006-06-22 and UPRO's from 2009-06-26; the chart starts with each fund's first full year.",
+    "The correlation of the yearly gap with the average bill yield was -0.98 for UPRO and -0.97 for SSO."
    ],
-   "source": "ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), adjusted daily closes, and S&P 500 daily closes via Yahoo Finance; 13-week Treasury bill yield (^IRX) via Yahoo Finance; data to 31 December 2024"
+   "source": "ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), adjusted daily closes, and S&P 500 daily closes via Yahoo Finance; 13-week Treasury bill yield (^IRX) via Yahoo Finance; data to 31 December 2025"
   },
   "vd-check": {
    "type": "bar",
    "title": "Growth per year at one, two and three times the daily change in other samples",
    "x": [
-    "1928-2024",
+    "1928-2025",
     "1928-1949",
-    "1950-2024",
-    "2000-2024",
-    "Jul 2009-2024",
+    "1950-2025",
+    "2000-2025",
+    "Jul 2009-2025",
     "Nasdaq-100",
     "With dividends",
     "Less 0.9% fee"
@@ -11003,51 +11116,51 @@
     {
      "name": "S&P 500",
      "data": [
-      0.0617,
+      0.0627,
       -0.0023,
-      0.0812,
-      0.0571,
-      0.1272,
-      0.1426,
-      0.0989,
-      0.0989
+      0.0823,
+      0.061,
+      0.1294,
+      0.1441,
+      0.0997,
+      0.0997
      ]
     },
     {
      "name": "2x daily",
      "data": [
-      0.0871,
+      0.0892,
       -0.0753,
-      0.14,
-      0.0758,
-      0.2329,
-      0.2199,
-      0.1345,
-      0.1243
+      0.1421,
+      0.084,
+      0.2374,
+      0.2234,
+      0.136,
+      0.1258
      ]
     },
     {
      "name": "3x daily",
      "data": [
-      0.0722,
+      0.0753,
       -0.2053,
-      0.1707,
-      0.0534,
-      0.3074,
-      0.2153,
-      0.1344,
-      0.1242
+      0.1737,
+      0.0656,
+      0.3142,
+      0.2212,
+      0.1364,
+      0.1263
      ]
     }
    ],
    "format": "percent",
-   "subtitle": "Growth per year of the index and of funds earning 2 or 3 times its daily change: the S&P 500 price index over five periods, the Nasdaq-100 from October 1985 to December 2024, and the US market with dividends, borrowing at the bill rate, with and without a 0.9% fee, 1928 to 2024",
+   "subtitle": "Growth per year of the index and of funds earning 2 or 3 times its daily change: the S&P 500 price index over five periods, the Nasdaq-100 from October 1985 to December 2025, and the US market with dividends, borrowing at the bill rate, with and without a 0.9% fee, 1928 to 2025",
    "note": [
     "The S&P 500 and Nasdaq-100 bars use price indices, without dividends, fees or financing costs.",
     "The last two groups use Kenneth French's value-weighted return of all US shares, dividends included: a fund at 2 or 3 times earns the bill rate plus 2 or 3 times the market's return above bills each day. The fee is taken off the leveraged funds only.",
-    "At 3 times, the Nasdaq-100 fell -99.96% from March 2000 to March 2009."
+    "At 3 times, the Nasdaq-100 fell 99.96% from March 2000 to March 2009."
    ],
-   "source": "S&P Dow Jones Indices, S&P 500, and Nasdaq, Nasdaq-100 (daily closing prices) via Yahoo Finance; Kenneth French Data Library, Fama/French research factors (daily); data to 31 December 2024"
+   "source": "S&P Dow Jones Indices, S&P 500, and Nasdaq, Nasdaq-100 (daily closing prices) via Yahoo Finance; Kenneth French Data Library, Fama/French research factors (daily); data to 31 December 2025"
   }
  }
 }

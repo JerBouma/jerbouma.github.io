@@ -26,14 +26,14 @@ SLUG = "volatility-drag-leveraged-etf"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
-SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2024"
+SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025"
 SOURCE_FUNDS = (
     "ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), adjusted daily closes, and S&P 500 daily closes via "
-    "Yahoo Finance; 13-week Treasury bill yield (^IRX) via Yahoo Finance; data to 31 December 2024"
+    "Yahoo Finance; 13-week Treasury bill yield (^IRX) via Yahoo Finance; data to 31 December 2025"
 )
 SOURCE_CHECK = (
     "S&P Dow Jones Indices, S&P 500, and Nasdaq, Nasdaq-100 (daily closing prices) via Yahoo Finance; Kenneth French "
-    "Data Library, Fama/French research factors (daily); data to 31 December 2024"
+    "Data Library, Fama/French research factors (daily); data to 31 December 2025"
 )
 FUND = (
     "A fund at 2 or 3 times is simulated as earning 2 or 3 times the daily price change of the S&P 500 every day, "
@@ -86,15 +86,15 @@ def charts() -> tuple[dict, dict]:
         ["^GSPC", "^NDX", "SSO", "UPRO", "^IRX"],
         api_key=KEY,
         start_date="1927-12-30",
-        end_date="2024-12-31",
+        end_date="2025-12-31",
         enforce_source="YahooFinance",
         benchmark_ticker=None,
     )
     prices = toolkit.get_historical_data(period="daily")
     close, adjusted = close_prices(prices), close_prices(prices, "Adj Close")
 
-    sp500 = close["^GSPC"].dropna().pct_change().loc["1928-01-01":"2024-12-31"].dropna()
-    years = 97
+    sp500 = close["^GSPC"].dropna().pct_change().loc["1928-01-01":"2025-12-31"].dropna()
+    years = 98
     facts["days"] = len(sp500)
     facts["volatility"] = float(sp500.std() * np.sqrt(len(sp500) / years))
     facts["average return per year"] = float(sp500.mean() * len(sp500) / years)
@@ -118,7 +118,7 @@ def charts() -> tuple[dict, dict]:
     out["vd-paths"] = {
         "type": "tabs",
         "title": "The S&P 500 at one, two and three times its daily change",
-        "subtitle": "Value of $100 invested in January 1928 and fall from the previous peak, S&P 500 price index and funds earning 2 or 3 times its daily price change, month ends, January 1928 to December 2024",
+        "subtitle": "Value of $100 invested in January 1928 and fall from the previous peak, S&P 500 price index and funds earning 2 or 3 times its daily price change, month ends, January 1928 to December 2025",
         "note": [
             FUND,
             f"The index is a price index, so the {facts['1x']['growth']:.1%} a year of the S&P 500 leaves out dividends; the check further down adds them, with the cost of borrowing.",
@@ -160,15 +160,15 @@ def charts() -> tuple[dict, dict]:
             "points": points,
             "curve": [[round(float(x), 4), round(float(-(lev**2 - lev) / 2 * x**2), 4)] for x in grid],
         })
-    facts["years"] = {year: {"index": float(simple.loc[year, 1]), "2x": float(simple.loc[year, 2]), "3x": float(simple.loc[year, 3]), "volatility": float(volatility[year])} for year in (1931, 1932, 1933, 1954, 1958, 1987, 2008, 2011, 2015, 2020)}
+    facts["years"] = {year: {"index": float(simple.loc[year, 1]), "2x": float(simple.loc[year, 2]), "3x": float(simple.loc[year, 3]), "volatility": float(volatility[year])} for year in (1931, 1932, 1933, 1954, 1958, 1987, 2008, 2011, 2015, 2020, 2022, 2024, 2025)}
     out["vd-drag"] = {
         "type": "tabs",
         "title": "What a leveraged fund lost to volatility each year",
-        "subtitle": "Each calendar year: log return of a fund earning 2 or 3 times the daily price change of the S&P 500 less 2 or 3 times the log return of the index, against the index's volatility that year, with the formula's line, 1928 to 2024",
+        "subtitle": "Each calendar year: log return of a fund earning 2 or 3 times the daily price change of the S&P 500 less 2 or 3 times the log return of the index, against the index's volatility that year, with the formula's line, 1928 to 2025",
         "note": [
             FUND,
             "The line is the drag the formula gives: half of the leverage squared less the leverage, times the variance of the index that year. For 2x that is the variance itself, for 3x three times the variance.",
-            f"The fitted slope against the variance was {facts['2x drag fit']['slope']:.2f} for 2x (the formula says -1) and {facts['3x drag fit']['slope']:.2f} for 3x (the formula says -3).",
+            f"The fitted slope against the variance was {facts['2x drag fit']['slope']:.2f} for 2x (the formula says -1) and {facts['3x drag fit']['slope']:.2f} for 3x (the formula says -3). The variance explained {facts['2x drag fit']['r2']:.1%} and {facts['3x drag fit']['r2']:.1%} of the gap (R squared).",
         ],
         "source": SOURCE_SP,
         "tabs": tabs,
@@ -177,7 +177,7 @@ def charts() -> tuple[dict, dict]:
     # 3. growth per year per decade
     periods = {"1928 to 1939": ("1928", "1939")}
     periods.update({f"{decade}s": (str(decade), str(decade + 9)) for decade in range(1940, 2020, 10)})
-    periods["2020 to 2024"] = ("2020", "2024")
+    periods["2020 to 2025"] = ("2020", "2025")
     decades = pd.DataFrame({
         label: {lev: growth(lev * sp500.loc[start:end], int(end) - int(start) + 1) for lev in LEVERAGES}
         for label, (start, end) in periods.items()
@@ -190,7 +190,7 @@ def charts() -> tuple[dict, dict]:
         "Growth per year of the S&P 500 at one, two and three times its daily change by decade",
         decades,
         LEVERAGES,
-        subtitle="Growth per year of the S&P 500 price index and of funds earning 2 or 3 times its daily price change, per decade, January 1928 to December 2024",
+        subtitle="Growth per year of the S&P 500 price index and of funds earning 2 or 3 times its daily price change, per decade, January 1928 to December 2025",
         note=[
             FUND,
             f"Volatility per decade ran from {vol_decades.min():.1%} in the {vol_decades.idxmin()} to {vol_decades.max():.1%} in {vol_decades.idxmax()}.",
@@ -201,14 +201,14 @@ def charts() -> tuple[dict, dict]:
     # 4. the real funds against their target, and the bill rate
     factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").astype(float)
     factors.index = factors.index.to_timestamp()
-    factors = factors.loc["1928-01-01":"2024-12-31"]
+    factors = factors.loc["1928-01-01":"2025-12-31"]
     # the 13-week Treasury bill yield, averaged per year (the daily French bill return is rounded to 0.01%)
     bill_yield = close["^IRX"].dropna() / 100
     bills_per_year = bill_yield.groupby(bill_yield.index.year).mean()
 
     gaps = {}
     for fund, lev, first in (("SSO", 2, 2007), ("UPRO", 3, 2010)):
-        fund_returns = adjusted[fund].dropna().pct_change().loc[:"2024-12-31"].dropna()
+        fund_returns = adjusted[fund].dropna().pct_change().loc[:"2025-12-31"].dropna()
         target = lev * close["^GSPC"].pct_change().loc[fund_returns.index]
         fund_year = (1 + fund_returns).groupby(fund_returns.index.year).prod()
         target_year = (1 + target).groupby(target.index.year).prod()
@@ -222,8 +222,8 @@ def charts() -> tuple[dict, dict]:
             "deepest fall": float(((1 + fund_returns).cumprod() / (1 + fund_returns).cumprod().cummax() - 1).min()),
             "gap per year": gaps[fund].round(4).to_dict(),
         }
-    frame = pd.DataFrame(gaps).reindex(range(2007, 2025))
-    frame["bills"] = bills_per_year.loc[2007:2024]
+    frame = pd.DataFrame(gaps).reindex(range(2007, 2026))
+    frame["bills"] = bills_per_year.loc[2007:2025]
     facts["bills"] = frame["bills"].round(4).to_dict()
     facts["gap correlation with bills"] = {fund: float(frame[[fund, "bills"]].dropna().corr().iloc[0, 1]) for fund in gaps}
     out["vd-funds"] = chart(
@@ -231,21 +231,22 @@ def charts() -> tuple[dict, dict]:
         "Return of leveraged S&P 500 funds against their daily target",
         frame,
         {"SSO": "SSO (2x)", "UPRO": "UPRO (3x)", "bills": "Treasury bill yield"},
-        subtitle="Return per calendar year of ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), dividends reinvested, relative to 2 or 3 times the daily price change of the S&P 500 compounded, and the average 13-week Treasury bill yield, 2007 to 2024",
+        subtitle="Return per calendar year of ProShares Ultra S&P500 (SSO) and UltraPro S&P500 (UPRO), dividends reinvested, relative to 2 or 3 times the daily price change of the S&P 500 compounded, and the average 13-week Treasury bill yield, 2007 to 2025",
         note=[
             "A fund's yearly return is divided by that of its target, 2 or 3 times the daily price change of the S&P 500 compounded over the year, less one. Above zero the fund did better than its target.",
             "The fund holds shares and swaps or futures worth 2 or 3 times its capital: it earns the dividends on that exposure and pays financing on the borrowed part, at a rate that moves with Treasury bills, plus its fees.",
             f"SSO's first prices are from {facts['SSO']['first day']} and UPRO's from {facts['UPRO']['first day']}; the chart starts with each fund's first full year.",
+            f"The correlation of the yearly gap with the average bill yield was {facts['gap correlation with bills']['UPRO']:.2f} for UPRO and {facts['gap correlation with bills']['SSO']:.2f} for SSO.",
         ],
         source=SOURCE_FUNDS,
     )
 
     # 5. sensitivity: other periods, another market, and with dividends and borrowing costs
     checks = {}
-    for label, (start, end) in {"1928-2024": ("1928", "2024"), "1928-1949": ("1928", "1949"), "1950-2024": ("1950", "2024"), "2000-2024": ("2000", "2024"), "Jul 2009-2024": ("2009-07-01", "2024")}.items():
+    for label, (start, end) in {"1928-2025": ("1928", "2025"), "1928-1949": ("1928", "1949"), "1950-2025": ("1950", "2025"), "2000-2025": ("2000", "2025"), "Jul 2009-2025": ("2009-07-01", "2025")}.items():
         sample = sp500.loc[start:end]
         checks[label] = {lev: growth(lev * sample, years_between(sample) if "Jul" in label else int(end) - int(start[:4]) + 1) for lev in LEVERAGES}
-    nasdaq = close["^NDX"].dropna().pct_change().loc["1985-10-02":"2024-12-31"].dropna()
+    nasdaq = close["^NDX"].dropna().pct_change().loc["1985-10-02":"2025-12-31"].dropna()
     checks["Nasdaq-100"] = {lev: growth(lev * nasdaq, years_between(nasdaq)) for lev in LEVERAGES}
     for lev in (2, 3):
         path = (1 + lev * nasdaq).cumprod()
@@ -265,11 +266,11 @@ def charts() -> tuple[dict, dict]:
         "Growth per year at one, two and three times the daily change in other samples",
         check,
         LEVERAGES,
-        subtitle="Growth per year of the index and of funds earning 2 or 3 times its daily change: the S&P 500 price index over five periods, the Nasdaq-100 from October 1985 to December 2024, and the US market with dividends, borrowing at the bill rate, with and without a 0.9% fee, 1928 to 2024",
+        subtitle="Growth per year of the index and of funds earning 2 or 3 times its daily change: the S&P 500 price index over five periods, the Nasdaq-100 from October 1985 to December 2025, and the US market with dividends, borrowing at the bill rate, with and without a 0.9% fee, 1928 to 2025",
         note=[
             "The S&P 500 and Nasdaq-100 bars use price indices, without dividends, fees or financing costs.",
             "The last two groups use Kenneth French's value-weighted return of all US shares, dividends included: a fund at 2 or 3 times earns the bill rate plus 2 or 3 times the market's return above bills each day. The fee is taken off the leveraged funds only.",
-            f"At 3 times, the Nasdaq-100 fell {facts['nasdaq 3x']['deepest fall']:.2%} from March 2000 to March 2009.",
+            f"At 3 times, the Nasdaq-100 fell {abs(facts['nasdaq 3x']['deepest fall']):.2%} from March 2000 to March 2009.",
         ],
         source=SOURCE_CHECK,
     )
