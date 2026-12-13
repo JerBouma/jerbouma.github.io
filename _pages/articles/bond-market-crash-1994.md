@@ -149,7 +149,7 @@ beyond_two = {year: (multiple.loc[f"{year}-01-01":f"{year}-12-31"].abs() > 2).su
 
 On 4 February the 10-year yield rose 13 basis points, to 5.94%. That was 2.5 times the volatility of the year before and the largest rise in three months, since 1 November 1993. It was a bad day for bondholders, of a kind that came around every few months.
 
-**The damage came from repetition, as the 10-year yield rose 10 basis points or more on 23 days in 1994, against 8 days in 1993.**
+**The damage came from repetition: the 10-year yield rose 10 basis points or more on 23 days in 1994, against 8 days in 1993.**
 
 It moved more than twice its trailing volatility on 22 days, up or down, against 9 the year before. The largest move is the one recorded on 4 April.
 
@@ -279,7 +279,7 @@ In 2022 the Fed did much more and the 10-year yield did less. The target rose 42
 
 The 10-year yield rose 173 basis points, to 3.88% from 2.15%, against 222. In 1994 the long yield moved almost one for one with the policy rate. In 2022 it moved less than half as much.
 
-**The 10-year bond of 2022 lost more all the same, 11.7% over the 199 days with coupons included, against 9.5% for the bond of 1994.** The price losses were close, 13.4% in 2022 and 14.1% in 1994.
+**The 10-year bond of 2022 lost more all the same: 11.7% over the 199 days with coupons included, against 9.5% for the bond of 1994.** The price losses were close, 13.4% in 2022 and 14.1% in 1994.
 
 The difference is in the income. A coupon of 5.81% paid 4.6 points over the period and a coupon of 2.15% paid 1.7.
 
