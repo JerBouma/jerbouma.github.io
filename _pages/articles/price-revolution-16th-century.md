@@ -34,11 +34,12 @@ Why did prices rise several-fold in a country that had known stable prices for a
 
 ## Prices Rose 5.4 Times, at 1.1% a Year
 
-Between 1450 and 1509 the price level hardly moved. The consumer price index is the price of a household's basket, most of it food, and with the average of 1450 to 1499 at 100 every decade up to the 1500s averaged between 97 and 106. The second tab has the yearly rate at which each decade's average changed on the decade before it, and the third what £100 of 1500 still bought:
+Between 1450 and 1509 the price level hardly moved. The consumer price index is the price of a household's basket, most of it food, and with the average of 1450 to 1499 at 100 every decade up to the 1500s averaged between 97 and 106. The second tab runs the same index to 2025, the third has the yearly rate at which each decade's average changed on the decade before it, and the fourth what £100 of 1500 bought:
 
 {% capture code_prices %}
 ```python
 # pip install financetoolkit
+import pandas as pd
 from financetoolkit import Economics
 
 economics = Economics(start_date="1086-01-01")
@@ -55,6 +56,15 @@ per_decade = ((decades / decades.shift(1)) ** (1 / 10) - 1).loc["1450s":"1690s"]
 prices = prices / prices.loc["1450":"1499"].mean() * 100
 multiple = prices.loc["1640":"1649"].mean() / 100
 yearly_rate = multiple ** (1 / 150) - 1
+
+# the index ends in 2016, so continue it with the yearly changes of the United Kingdom's consumer prices
+economics = Economics(start_date="2015-01-01", end_date="2025-12-31")
+
+recent = economics.get_consumer_price_index(countries=["United Kingdom"], period="yearly")["United Kingdom"]
+recent.index = recent.index.astype(str)
+to_2025 = pd.concat([prices.loc["1450":"2016"], recent.loc["2017":] / recent.loc["2016"] * prices.loc["2016"]])
+
+# the first tab: the price revolution
 prices = prices.loc["1450":"1700"]
 
 # what 100 pounds of 1500 bought in each later year
@@ -63,19 +73,21 @@ economics = Economics(start_date="1500-01-01", end_date="1650-12-31")
 purchasing_power = economics.get_purchasing_power(countries="United Kingdom", period="yearly")
 ```
 {% endcapture %}
-{% include ft-chart.html id="pr-prices" src="/assets/data/article-charts.json" label="Consumer prices in England from 1450 to 1700, their rate of change per decade and the purchasing power of 100 pounds of 1500" code=code_prices mcp="How did the consumer price index of England change from 1450 to 1700 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1450 to 1499 at 100, and what did 100 pounds of 1500 buy in the United Kingdom in each year up to 1650?" %}
+{% include ft-chart.html id="pr-prices" src="/assets/data/article-charts.json" label="Consumer prices in England from 1450 to 1700 and to 2025, their rate of change per decade and the purchasing power of 100 pounds of 1500" code=code_prices mcp="How did the consumer price index of England change from 1450 to 1700 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1450 to 1499 at 100, how did it continue to 2016 and the consumer price index of the United Kingdom from 2016 to 2025, and what did 100 pounds of 1500 buy in the United Kingdom in each year up to 1650?" %}
 
-**In the 1640s the index averaged 537, which is 5.4 times its level of 1450 to 1499 and a rise of 1.1% a year.** Nobody at the time experienced it as slow. A pound lost value in every generation, and by 1650 £100 bought what £14.93 had bought in 1500.
+**In the 1640s the index averaged 537, which is 5.4 times its level of 1450 to 1499 and a rise of 1.1% a year.** That sounds slow, but a pound lost value in every generation, and by 1650 £100 bought what £14.93 had bought in 1500.
 
 The rise came in steps. Prices rose 1.6% a year in the 1520s, 4.3% a year in the 1550s and 2.5% a year in the 1590s, and in between there were decades in which they hardly moved.
 
 After the 1640s the rise stopped. Between 1650 and 1699 the index averaged 528, slightly below the 537 of the 1640s.
 
-People noticed and looked for somebody to blame, such as landlords, grain hoarders and merchants who exported too much. In 1568 the French jurist [Jean Bodin](https://plato.stanford.edu/entries/bodin/){:target="_blank"} gave the answer that economists would repeat for centuries: the main cause of the high prices was the abundance of gold and silver.
+Prices also rose little in the two centuries that followed. In 1914 the index stood at 868, which is a rise of 0.2% a year since the 1640s. Most of the increase came later, at 4.3% a year from 1914, and in 2025 consumer prices were 942 times as high as in the second half of the fifteenth century.
+
+In the sixteenth century people noticed the rise and looked for somebody to blame, such as landlords, grain hoarders and merchants who exported too much. In 1568 the French jurist [Jean Bodin](https://plato.stanford.edu/entries/bodin/){:target="_blank"} gave the answer that economists would repeat for centuries, which is that the main cause of the high prices was the abundance of gold and silver.
 
 ## Pay Rose 2.7 Times, so the Real Wage Halved
 
-Prices are one half of what happened to a household, and pay is the other. The real consumption wage is the day wage of a labourer divided by the price of the basket, so it says what a day of work bought. The second tab splits it into earnings per head and consumer prices, and the third has the population:
+What the higher prices did to a household depends on its pay. The real consumption wage is the day wage of a labourer divided by the price of the basket, so it says what a day of work bought. The second tab splits it into earnings per head and consumer prices, and the third has the population:
 
 {% capture code_wages %}
 ```python
@@ -153,7 +165,7 @@ The deflator rose 4.4 times, because velocity fell from 4.9 to 3.8. On these num
 
 The result depends on the last decade, though. The coin stock in the data grows by two thirds between the 1630s and the 1640s, when the mint was very busy. Up to the 1630s coin had grown 8.2 times and output 2.4 times, which gives prices 3.5 times as high where the deflator shows 4.3 times. Coin explains most of the rise in either case, and how much is left for other causes depends on an estimate that is rough.
 
-The silver itself came from a long way off. The Spanish started mining the silver mountain of Potosí, in what was then Peru, in 1545, and the silver that reached Seville was spent across Europe. England earned its share through trade, mostly by selling cloth abroad.
+Much of the new silver came from the Americas. The Spanish started mining the silver mountain of Potosí, in what was then Peru, in 1545, and the silver that reached Seville was spent across Europe. England earned its share through trade, mostly by selling cloth abroad.
 
 ## The Fastest Decade Came From the English Mint
 
@@ -223,18 +235,18 @@ Consumer prices in 1982 were 5.4 times those of 1963. That is 9.3% a year for 19
 
 **Earnings per head rose 9.6 times in those 19 years, so the real wage ended 78% higher, where it had halved in the price revolution.** The much faster inflation did far less harm to people who lived off their pay.
 
-The difference lies in what happened to output per person. Between 1963 and 1982 real GDP per head of the United Kingdom grew 48% and the population 5%, so there was more to share out and wage earners, many of them organised in unions, could claim it. Between 1500 and 1650 the population more than doubled and output per head stood still. That is my reading of the two periods, as the data shows the outcome and not the cause.
+The difference lies in what happened to output per person. Between 1963 and 1982 real GDP per head of the United Kingdom grew 48% and the population 5%, so there was more to share out and wage earners, many of them organised in unions, could claim it. Between 1500 and 1650 the population more than doubled and output per head stood still. That is my reading of the two periods, as the data only shows the outcome.
 
-For anyone who looks at a period of inflation, the rate therefore says little about who pays for it. A rate as low as 1.1% a year halved the real wage because it lasted for five generations and pay rose half as much. The series to put next to the price index are earnings per head, the growth of the labour force and output per person. Had English pay kept up with prices, the price revolution would have been a change in the unit of account and little more.
+For anyone who looks at a period of inflation, the rate therefore says little about who pays for it. A rate as low as 1.1% a year halved the real wage because it lasted for five generations and pay rose half as much. The series to put next to the price index are earnings per head, the growth of the labour force and output per person. Had English pay kept up with prices, labourers would have lost little from the price revolution.
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1450 to 1700 for England and 1963 to 1982 for the United Kingdom, with the full real wage series (1209 to 2016) for the lowest values and the year of recovery. The purchasing power of £100 uses the same consumer price index through the Global Macro Database.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1450 to 1700 for England and 1963 to 1982 for the United Kingdom, with the full real wage series (1209 to 2016) for the lowest values and the year of recovery. The long price index uses the same dataset up to 2016 and the United Kingdom's consumer prices in the Global Macro Database from 2017 to 2025. The purchasing power of £100 uses the same consumer price index through the Global Macro Database.
 
 **How the series is built:** the consumer price index follows a basket of food, fuel and clothing, and the real consumption wage divides the day wage of labourers by it. Real GDP is rebuilt per sector from manorial, tithe, trade and probate records. Coin in circulation is the estimate of Nuno Palma, the face value of the gold and silver coin in the country, built from mint output and benchmark counts. Population is interpolated between benchmark years before 1541.
 
-**What I did to it:** I indexed every series to its average of 1450 to 1499, the half century before prices started to rise, and compared it with averages of ten years, because single years move with the harvest. The yearly rate of 1.1% spreads the rise to the 1640s over 150 years. Velocity is nominal GDP divided by the coin in circulation. For the debasement I set 1543 to 100 and for the later comparison 1963, the year from which prices rose 5.4 times up to 1982. The silver content of the coinage and the mining output are quoted from Munro's papers and are not in the dataset.
+**What I did to it:** I indexed every series to its average of 1450 to 1499, the half century before prices started to rise, and compared it with averages of ten years, because single years move with the harvest. The yearly rate of 1.1% spreads the rise to the 1640s over 150 years. Velocity is nominal GDP divided by the coin in circulation. To bring the price index to 2025, I continued the value of 2016 with the yearly changes of the Global Macro Database. For the debasement I set 1543 to 100 and for the later comparison 1963, the year from which prices rose 5.4 times up to 1982. The silver content of the coinage and the mining output are quoted from Munro's papers and are not in the dataset.
 
 **Limits:** all figures before 1700 are reconstructions, and the coin stock is the weakest of them. It leaves out credit, such as bills and sales on account, which grew in this period and would show up here as higher velocity. The real wage is that of a labourer paid by the day and assumes the same number of working days in every year. The data covers England, while prices rose all over Europe. With the 1630s as the end point, prices are 5.2 times their level of 1450 to 1499 and the real wage is 52% lower.
 
