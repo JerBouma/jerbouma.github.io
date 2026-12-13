@@ -30,10 +30,10 @@ SLUG = "kelly-criterion-stocks"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
-SOURCE = "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2024"
+SOURCE = "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025"
 SOURCE_BOTH = (
     "Kenneth French Data Library, Fama/French research factors (daily); S&P Dow Jones Indices, S&P 500 (daily "
-    "closing prices) via Yahoo Finance; data to 31 December 2024"
+    "closing prices) via Yahoo Finance; data to 31 December 2025"
 )
 MARKET = (
     "The market is the value-weighted return of all US shares on the NYSE, AMEX and NASDAQ in the CRSP database, "
@@ -100,10 +100,10 @@ def charts() -> tuple[dict, dict]:
 
     factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").astype(float)
     factors.index = factors.index.to_timestamp()
-    history = factors.loc[:"2024-12-31"]
+    history = factors.loc[:"2025-12-31"]
     data = history.loc["1928-01-01":]
     excess, bills = data["Mkt-RF"], data["RF"]
-    years = 97
+    years = 98
     facts["days"] = len(data)
     days_per_year = len(data) / years
 
@@ -132,7 +132,7 @@ def charts() -> tuple[dict, dict]:
         frame,
         {"bills": "Bill rate", "spread": "Bill rate plus 1 point"},
         xname="Leverage, times the capital",
-        subtitle="Growth per year, dividends reinvested, of a portfolio held at a fixed multiple of its capital in the US stock market and rebalanced daily, January 1928 to December 2024",
+        subtitle="Growth per year, dividends reinvested, of a portfolio held at a fixed multiple of its capital in the US stock market and rebalanced daily, January 1928 to December 2025",
         note=[
             MARKET,
             LEVERED + " A portfolio below -100% on a day is wiped out; at 5.8 times the capital that happened on 19 October 1987.",
@@ -158,7 +158,7 @@ def charts() -> tuple[dict, dict]:
         }
     facts["half kelly share of the extra growth"] = (facts["path half"]["growth"] - facts["bills per year"]) / (facts["path full"]["growth"] - facts["bills per year"])
     # ten- and thirty-year stretches, starting every month
-    for span, last in ((10, "2015-01-01"), (30, "1995-01-01")):
+    for span, last in ((10, "2016-01-01"), (30, "1996-01-01")):
         rows = []
         for start in pd.date_range("1928-01-01", last, freq="MS"):
             end = start + pd.DateOffset(years=span) - pd.Timedelta(days=1)
@@ -179,7 +179,7 @@ def charts() -> tuple[dict, dict]:
     out["kc-paths"] = {
         "type": "tabs",
         "title": "The US stock market at full Kelly, half Kelly and without leverage",
-        "subtitle": f"Value of $1 invested in January 1928 and fall from the previous peak, US stock market held at 1, {kelly / 2:.2f} and {kelly:.2f} times the capital and rebalanced daily, month ends, January 1928 to December 2024",
+        "subtitle": f"Value of $1 invested in January 1928 and fall from the previous peak, US stock market held at 1, {kelly / 2:.2f} and {kelly:.2f} times the capital and rebalanced daily, month ends, January 1928 to December 2025",
         "note": [
             f"Full Kelly is the multiple of the capital that maximised growth over the whole period: the average daily return above bills divided by its variance, {kelly:.2f}. Half Kelly is half of it. Both use the full history, so nobody knew them in 1928.",
             MARKET,
@@ -195,7 +195,7 @@ def charts() -> tuple[dict, dict]:
     # 3. the Kelly fraction per decade
     periods = {"1928 to 1939": ("1928", "1939")}
     periods.update({f"{decade}s": (str(decade), str(decade + 9)) for decade in range(1940, 2020, 10)})
-    periods["2020 to 2024"] = ("2020", "2024")
+    periods["2020 to 2025"] = ("2020", "2025")
     decades = pd.Series({label: get_kelly_criterion(excess.loc[a:b], method="continuous") for label, (a, b) in periods.items()})
     facts["kelly per decade"] = decades.round(2).to_dict()
     yearly = excess.groupby(excess.index.year).apply(lambda part: get_kelly_criterion(part, method="continuous"))
@@ -208,10 +208,10 @@ def charts() -> tuple[dict, dict]:
         {"kelly": "Kelly fraction"},
         fmt="multiple",
         digits=3,
-        subtitle="Average daily return of the US stock market above Treasury bills divided by its variance, times the capital, per decade, January 1928 to December 2024",
+        subtitle="Average daily return of the US stock market above Treasury bills divided by its variance, times the capital, per decade, January 1928 to December 2025",
         note=[
             "The Kelly fraction is the multiple of the capital that maximises the expected logarithmic growth of wealth when returns are close to normally distributed: the average return above the bill rate divided by the variance of that return.",
-            f"Over the whole period it was {kelly:.2f}. With a volatility of {facts['volatility']:.1%} a year, 97 years of data still leave a 95% interval from {facts['kelly 95% interval'][0]:.1f} to {facts['kelly 95% interval'][1]:.1f}.",
+            f"Over the whole period it was {kelly:.2f}. With a volatility of {facts['volatility']:.1%} a year, 98 years of data still leave a 95% interval from {facts['kelly 95% interval'][0]:.1f} to {facts['kelly 95% interval'][1]:.1f}.",
             MARKET,
         ],
         source=SOURCE,
@@ -220,14 +220,14 @@ def charts() -> tuple[dict, dict]:
     # 4. the Kelly fraction with the data of the time
     full_excess = history["Mkt-RF"]
     estimates = {}
-    for year in range(1937, 2025):
+    for year in range(1937, 2026):
         estimates[year] = {
             "all": get_kelly_criterion(full_excess.loc[: str(year - 1)], method="continuous"),
             "ten": get_kelly_criterion(full_excess.loc[str(year - 10) : str(year - 1)], method="continuous"),
         }
     estimates = pd.DataFrame(estimates).T
     later = history.loc["1937-01-01":]
-    later_years = 88
+    later_years = 89
 
     def as_of_time(column: str, fraction: float) -> pd.Series:
         lev = pd.Series(later.index.year.map(estimates[column]).to_numpy() * fraction, index=later.index)
@@ -259,7 +259,7 @@ def charts() -> tuple[dict, dict]:
     out["kc-time"] = {
         "type": "tabs",
         "title": "The Kelly fraction with the data of the time",
-        "subtitle": "Kelly fraction of the US stock market estimated at the end of each year from all daily returns since July 1926 or from the past ten years, 1937 to 2024; and the value of $1 invested in January 1937 at that fraction, rebalanced daily, month ends to December 2024",
+        "subtitle": "Kelly fraction of the US stock market estimated at the end of each year from all daily returns since July 1926 or from the past ten years, 1937 to 2025; and the value of $1 invested in January 1937 at that fraction, rebalanced daily, month ends to December 2025",
         "note": [
             "Each year uses the fraction estimated from the daily returns up to the end of the year before, so the portfolio only knows what was known then. A negative fraction is a short position.",
             f"At the ten-year estimate the portfolio held {facts['estimates']['ten, 1962']:.1f} times its capital in 1962, and the market's fall of {abs(facts['estimates']['28 May 1962']):.1%} on 28 May 1962 wiped it out, which is where its line ends.",
@@ -286,7 +286,7 @@ def charts() -> tuple[dict, dict]:
 
     # 5. sensitivity: the leverage with the highest growth under other assumptions
     checks = {}
-    checks["Daily, bill rate, 1928 to 2024"] = facts["best, spread 0.0"][0]
+    checks["Daily, bill rate, 1928 to 2025"] = facts["best, spread 0.0"][0]
     checks["Borrowing at bills plus 1 point"] = facts["best, spread 0.01"][0]
     checks["Borrowing at bills plus 2 points"] = facts["best, spread 0.02"][0]
     monthly_total = (1 + excess + bills).groupby(excess.index.to_period("M")).prod() - 1
@@ -294,13 +294,13 @@ def charts() -> tuple[dict, dict]:
     monthly_excess = monthly_total - monthly_bills
     checks["Rebalanced monthly"] = best_leverage(monthly_excess, monthly_bills, years, days=12)[0]
     facts["monthly"] = {"kelly": get_kelly_criterion(monthly_excess, method="continuous"), "best": best_leverage(monthly_excess, monthly_bills, years, days=12)[:2], "worst month": (str(monthly_total.idxmin()), float(monthly_total.min()))}
-    for label, (a, b) in {"1928 to 1956": ("1928", "1956"), "1957 to 2024": ("1957", "2024"), "1933 to 2024": ("1933", "2024")}.items():
+    for label, (a, b) in {"1928 to 1956": ("1928", "1956"), "1957 to 2025": ("1957", "2025"), "1933 to 2025": ("1933", "2025")}.items():
         span = int(b) - int(a) + 1
         lev, rate, _ = best_leverage(excess.loc[a:b], bills.loc[a:b], span)
         checks[label] = lev
         facts[f"period {label}"] = {"best": lev, "growth": rate, "kelly": get_kelly_criterion(excess.loc[a:b], method="continuous"), "market": growth(levered(excess.loc[a:b], bills.loc[a:b], 1), span)}
 
-    toolkit = Toolkit(["^GSPC"], api_key=KEY, start_date="1927-12-30", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None, rounding=6)
+    toolkit = Toolkit(["^GSPC"], api_key=KEY, start_date="1927-12-30", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None, rounding=6)
     prices = toolkit.get_historical_data(period="daily")
     close = prices["Close"] if "Close" in prices else prices.xs("Close", axis=1, level=0)
     close = close.squeeze()
@@ -316,7 +316,7 @@ def charts() -> tuple[dict, dict]:
     out["kc-check"] = {
         "type": "hbar",
         "title": "Leverage with the highest growth under other assumptions",
-        "subtitle": "Fixed multiple of the capital in the US stock market with the highest growth per year in hindsight, in steps of 0.05, daily rebalancing unless stated, January 1928 to December 2024 unless stated",
+        "subtitle": "Fixed multiple of the capital in the US stock market with the highest growth per year in hindsight, in steps of 0.05, daily rebalancing unless stated, January 1928 to December 2025 unless stated",
         "x": order,
         "series": [{"name": "Leverage", "data": [round(checks[name], 2) for name in order]}],
         "format": "multiple",
