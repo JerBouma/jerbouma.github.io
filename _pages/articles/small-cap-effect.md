@@ -30,7 +30,7 @@ cover:
 
 Between July 1926 and February 1981, a portfolio that bought small US companies and sold large ones returned 3.5% a year. In March 1981 Rolf Banz published the pattern in the Journal of Financial Economics, and in the 44 years that followed the same portfolio returned 0.4% a year.
 
-Did the size effect disappear after it was discovered? In the United States it did, as far as 98 years of data can tell. Before publication the premium had a t-value of 2.2 and after it 0.3, and most of the early record came from two places: the five years just before the article and the month of January. This matters because size is one of the standard factors in risk models, cost-of-equity estimates and fund benchmarks, and each of them carries the assumption that small companies pay more. I use the daily returns of Kenneth French's portfolios of US shares sorted on size from July 1926 to December 2024, and his size factors for the developed markets outside the United States from July 1990.
+Did the size effect disappear after it was discovered? In the United States it did, as far as 98 years of data can tell. Before publication the premium had a t-value of 2.2 and after it 0.3, and most of the early record came from the five years just before the article and from the month of January. Size is one of the standard factors in risk models, cost-of-equity estimates and fund benchmarks, which all carry the assumption that small companies pay more. I use the daily returns of Kenneth French's portfolios of US shares sorted on size from July 1926 to December 2024, and his size factors for the developed markets outside the United States from July 1990.
 
 ## Small Shares Beat Large Ones by 2.1% a Year Over 98 Years
 
@@ -70,9 +70,9 @@ per_decade = premium.groupby(premium.index.year // 10 * 10).mean() * 12
 {% endcapture %}
 {% include ft-chart.html id="sz-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the US size premium, June 1926 to December 2024, its fall below the earlier high and its average return per year per decade" code=code_growth mcp="What was the compound growth rate per year of the Russell 2000 fund IWM and of SPY between January 2001 and December 2024?" %}
 
-**Over the 1,182 months small companies returned 2.1% a year more than large ones, with a t-value of 1.9.** That is just short of the usual bar of 2, and compounded it comes to 1.5% a year. For a pattern that helped start factor investing, that is a thin record.
+**Over the 1,182 months small companies returned 2.1% a year more than large ones, with a t-value of 1.9.** That is just short of the usual bar of 2, and compounded it comes to 1.5% a year, which is quite thin for a pattern that helped start factor investing.
 
-The second tab shows where it went. One dollar of June 1926 was worth $6.23 in July 1983, and the premium then fell 54.8% to March 1999. It was back at that high in February 2021, 451 months later, and at the end of 2024 it stood 27.4% below it again. The decades tell the same story: 10.2% a year in the 1930s, and close to zero or below it in four of the five decades from the 1980s.
+One dollar of June 1926 was worth $6.23 in July 1983, after which the premium fell 54.8% to March 1999 (the second tab). It was back at that high in February 2021, 451 months later, and at the end of 2024 it stood 27.4% below it again. Per decade, the premium was 10.2% a year in the 1930s and close to zero or below it in four of the five decades from the 1980s.
 
 ## The Smallest Tenth Led Before 1981 and Trailed After It
 
@@ -110,7 +110,7 @@ by_decile = pd.DataFrame({
 
 **Before March 1981 the smallest tenth returned 14.1% a year and the largest 8.5%, and after it the smallest returned 9.6% and the largest 11.8%.** Before publication the bars fall almost step by step from small to large, which is the pattern Banz described. After it the slope turns the other way, and the smallest tenth has the lowest return of all ten.
 
-That is a sharper result than the median split shows. The gap between the smallest and the largest tenth was 10.3% a year before 1981, with a t-value of 2.5, and 0.9% a year below zero after it. Small companies did fine in absolute terms after 1981, at close to 10% a year, but large ones did better.
+The gap between the smallest and the largest tenth was 10.3% a year before 1981, with a t-value of 2.5, and 0.9% a year below zero after it, which is a larger swing than the median split shows. Small companies still returned close to 10% a year after 1981, but large ones did better.
 
 ## After the Article the Premium Was 0.4% a Year
 
@@ -168,13 +168,13 @@ for start, end in [("1926-07", "1981-02"), ("1981-03", "2024-12")]:
 
 **From March 1981 to December 2024 the premium was 0.4% a year with a t-value of 0.3, against 3.5% with a t-value of 2.2 before.** The 95% interval around the later figure runs from 2.6% below zero to 3.5% above it, so the old average sits right at its edge.
 
-The bars show that the record before publication leaned on a short stretch. From July 1926 to December 1975 the premium was 2.3% a year with a t-value of 1.4. Then, from January 1976 to February 1981, small companies returned 31.7% a year and large ones 15.7%, a premium of 14.4% a year in 62 months. The dollar of 1926 doubled in those five years. Anyone who tested the idea at the end of the 1970s saw it at its very best. From March 1981 to December 1999 the premium was 1.2% a year below zero.
+The bars show that the record before publication leaned on a short stretch. From July 1926 to December 1975 the premium was 2.3% a year with a t-value of 1.4. Then, from January 1976 to February 1981, small companies returned 31.7% a year and large ones 15.7%, a premium of 14.4% a year in 62 months, which doubled the dollar of 1926. Anyone who tested the idea at the end of the 1970s therefore saw it at its very best. From March 1981 to December 1999 the premium was 1.2% a year below zero.
 
 Small companies also move more with the market, and Banz's claim was that this higher beta did not explain their extra return. Adjusted for a beta of about 0.2, the premium was 1.8% a year before 1981 and 0.9% a year below zero after it.
 
 ## Small Shares Trailed in Other Markets Too
 
-The sensitivity check is another market. If small companies earned more for a reason that holds everywhere, it should show up outside the United States, where French's data begins in July 1990. The value of one dollar in the size premium of the United States and of the developed markets outside it, and the average premium in five markets:
+If small companies earned more for a reason that holds everywhere, it should show up outside the United States as well, where French's data begins in July 1990. The value of one dollar in the size premium of the United States and of the developed markets outside it, and the average premium in five markets:
 
 {% capture code_regions %}
 ```python
@@ -216,11 +216,11 @@ table = pd.DataFrame({
 
 **From July 1990 to December 2024 the size premium was 0.9% a year below zero in the developed markets outside the United States, against 0.8% above zero in the United States.** It was below zero in Europe and in Japan as well, at 1.3% a year in both, and 4.3% a year below zero in Asia Pacific outside Japan, the only figure here with a t-value beyond 2. One dollar in the premium of the developed markets outside the United States was worth $0.67 at the end of 2024.
 
-Outside the United States, in 34 years of data from after Banz's article, small companies did not beat large ones. That fits the US record after 1981 and gives little support to the idea that small size by itself is a risk that pays.
+All 34 years of this data come from after Banz's article, so the result fits the US record after 1981. It also gives little support to the idea that small size by itself is a risk that pays.
 
 ## Nine Tenths of the Early Premium Came in January
 
-The first trap is the calendar. [Donald Keim](https://doi.org/10.1016/0304-405X(83)90025-9){:target="_blank"} showed in 1983 that much of the size effect came in January. The average premium in January, and the sum of the average returns of the other eleven months, before and after March 1981:
+The first trap is the calendar, because [Donald Keim](https://doi.org/10.1016/0304-405X(83)90025-9){:target="_blank"} showed in 1983 that much of the size effect came in January. The average premium in January, and the sum of the average returns of the other eleven months, before and after March 1981:
 
 {% capture code_january %}
 ```python
@@ -266,17 +266,17 @@ smallest_tenth = {"Value-weighted": compound(value_weighted), "Equal-weighted": 
 
 **Before March 1981, 91% of the size premium came in January.** Small companies returned 3.1% more than large ones in the average January, with a t-value of 7.2, and 0.3% more over the other eleven months together. After 1981 the January gap shrank to 0.5% and the rest of the year to zero.
 
-The second trap is how the return is measured. The smallest tenth returned 14.1% a year before 1981 with value weights. With equal weights, compounded from daily returns, the same tenth shows 76.1% a year. The difference comes from tiny shares that trade between the bid and the ask price, which [Marshall Blume and Robert Stambaugh](https://doi.org/10.1016/0304-405X(83)90056-9){:target="_blank"} showed in 1983 inflates computed returns of small companies. Any backtest of small caps built on daily equal-weighted returns carries this bias.
+The second trap is how the return is measured. The smallest tenth returned 14.1% a year before 1981 with value weights, while with equal weights, compounded from daily returns, the same tenth shows 76.1% a year. The difference comes from tiny shares that trade between the bid and the ask price, which [Marshall Blume and Robert Stambaugh](https://doi.org/10.1016/0304-405X(83)90056-9){:target="_blank"} showed in 1983 inflates computed returns of small companies, and any backtest of small caps built on daily equal-weighted returns carries this bias.
 
-The third trap is that the portfolio can't be held as drawn. It sells large companies short, trades once a year and pays no costs, and costs are highest in the smallest shares where the effect was strongest. A small-cap fund holds only the long side, so it takes the market's swings and adds what small companies earn over large ones, which after 1981 was 0.4% a year before costs.
+Next to that, the portfolio can't be held as drawn. It sells large companies short, trades once a year and pays no costs, and costs are highest in the smallest shares where the effect was strongest. A small-cap fund holds only the long side, so it takes the market's swings and adds what small companies earn over large ones, which after 1981 was 0.4% a year before costs.
 
 ## What This Means for a Size Allocation
 
-The size effect was at its strongest in the years just before it was published. Over 98 years small US companies beat large ones by 2.1% a year with a t-value under 2, and almost all of that came before March 1981, from January, and from the five years before the article. In the 44 years after it the premium was 0.4% a year in the United States, and in 34 years outside it the premium was below zero.
+Over 98 years small US companies beat large ones by 2.1% a year with a t-value under 2, and almost all of that came before March 1981, much of it in January and in the five years before the article. In the 44 years after it the premium was 0.4% a year in the United States, and in 34 years outside it the premium was below zero.
 
-For a cost-of-equity estimate, that argues against adding a size premium by default. A premium for small companies taken from the full US history is mostly the 1930s and the late 1970s, and the data after 1981 can't tell it apart from zero. For a factor model, SMB does useful work as a measure of exposure, because small companies move together, even though it comes without a reliable return.
+For a cost-of-equity estimate, that argues against adding a size premium by default. A premium for small companies taken from the full US history is mostly the 1930s and the late 1970s, and the data after 1981 can't tell it apart from zero. In a factor model SMB is still useful as a measure of exposure, because small companies move together, but it comes without a reliable return.
 
-The series to watch is the premium among profitable small companies against the rest. [Clifford Asness and co-authors](https://doi.org/10.1016/j.jfineco.2018.05.006){:target="_blank"} (2018) found that size pays again once the weakest, least profitable small companies are taken out, and that is a different claim from the one tested here. The test covers one way of measuring size, market value, and Kenneth French's portfolios before costs. It can't say whether size works inside other factors, or whether a premium that is hard to see in the data will come back.
+The series to watch is the premium among profitable small companies against the rest. [Clifford Asness and co-authors](https://doi.org/10.1016/j.jfineco.2018.05.006){:target="_blank"} (2018) found that size pays again once the weakest, least profitable small companies are taken out, which is a different claim from the one tested here. The test covers one way of measuring size, market value, and Kenneth French's portfolios before costs. It can't say whether size works inside other factors, or whether a premium that is hard to see in the data will come back.
 
 ### Data and method
 
