@@ -52,6 +52,7 @@ rebased = prices / prices.loc["1994-11-21"] * 100
 four_months = rebased.loc["1994-10-28":"1995-02-28"]
 
 fall = prices.loc["1994-12-19"] / prices.loc["1994-11-21"] - 1
+fall_from_october = prices.loc["1994-12-19"] / prices.loc["1994-10-28"] - 1
 daily_change = prices["INTC"].pct_change().loc[["1994-12-12", "1994-12-20"]]
 change_in_1995 = prices.loc["1995-12-29"] / prices.loc["1994-12-30"] - 1
 
@@ -63,7 +64,7 @@ lost_value = (66.13 - 57.81) * 413 / 1000
 
 The two companies disagreed on how often an ordinary user would notice. Intel said once in 27,000 years, and IBM said it could be once every 24 days for someone who works with spreadsheets. Most analysts thought IBM's number was far too high, according to The Wall Street Journal, but by then the numbers no longer mattered much. On 20 December Intel offered a new chip to every owner who wanted one, and apologised for a policy that to some people had seemed "arrogant and uncaring". The shares rose 6% that day.
 
-**The fall of 13% was worth about $3.4 billion, roughly eleven times what the bug cost Intel after tax.** My reading is that investors worried about more than the price of some replacement chips, such as the name Intel had built with its Intel Inside advertisements. Three weeks later that worry was gone from the share price. In 1995 the shares rose 78% and the S&P 500 34%.
+**The fall of 13% was worth about $3.4 billion, roughly eleven times what the bug cost Intel after tax.** My reading is that investors worried about more than the price of some replacement chips, such as the name Intel had built with its Intel Inside advertisements. I measure from 21 November, Intel's highest close of that quarter. From 28 October, before Nicely's message, the fall was only 7%. Three weeks after the low the shares had made up all of it. In 1995 the shares rose 78% and the S&P 500 34%.
 
 ## One Charge Cost Intel One Quarter
 

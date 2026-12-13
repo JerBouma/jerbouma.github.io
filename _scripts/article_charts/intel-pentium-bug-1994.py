@@ -146,7 +146,7 @@ def charts() -> tuple[dict, dict]:
         ],
         "source": "Intel annual report (Form 10-K) for 1994; company statements via FinancialModelingPrep from 1994",
         "tabs": [
-            tab("1993 to 1996", chart("line", "Gross margin per quarter", spaced(margin), {"without": "Without the charge", "reported": "As reported"}, "percent")),
+            tab("1993 to 1996", chart("line", "Gross margin per quarter", spaced(margin), {"without": "Without the charge", "reported": "As reported"}, "percent", directLabels=False)),
             tab("1993 to 2025", chart("line", "Gross margin per year", by_year, {"margin": "Gross margin"}, "percent")),
         ],
     }
@@ -177,6 +177,7 @@ def charts() -> tuple[dict, dict]:
     group = statement(Toolkit(["005930.KS"], start_date="2016-01-01", end_date="2017-12-31", quarterly=True, convert_currency=False, **common).get_income_statement())["Operating Income"] / 1e12
     summary = {
         "fall_intel_index": (drop.iloc[-1] / drop.iloc[0] - 1).to_dict(),
+        "fall_from_october": price.loc["1994-12-19", "company"] / price.loc["1994-10-28", "company"] - 1,
         "low_between": [drop["company"].idxmin(), price.loc["1994-10-01":"1994-12-31", "company"].idxmax()],
         "moves": {d: change["company"].loc[d] for d in ["1994-11-22", "1994-12-12", "1994-12-20", "1995-01-17", "1995-01-18"]},
         "first_back": price.loc["1994-12-20":].query("company >= 4.13").index[0],
