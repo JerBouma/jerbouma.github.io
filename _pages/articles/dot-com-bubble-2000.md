@@ -29,7 +29,7 @@ cover:
 
 On 10 March 2000 the Nasdaq Composite closed at a record of 5,048.62. Five years earlier, on 10 March 1995, it had closed at 802.22, so the index had risen 6.3 times.
 
-What was the dot-com bubble, and how long did it take investors to get their money back? The record of March 2000 was followed by a fall of 77.9% in two and a half years, and the index did not close above 5,048.62 again until 23 April 2015. The rise had come from valuation far more than from profits: investors paid a higher price for each dollar of earnings every year, on the expectation that the internet would deliver the earnings later. When that expectation gave way, there was little underneath the price to hold it. I follow the episode with the daily closes of the Nasdaq Composite from 1971 to 2024, Robert Shiller's monthly data on the earnings and valuation of the S&P 500, and the policy rate of the Federal Reserve.
+What was the dot-com bubble, and how long did it take investors to get their money back? The record of March 2000 was followed by a fall of 77.9% in two and a half years, and the index did not close above 5,048.62 again until 23 April 2015. The rise had come from valuation far more than from profits, as investors paid a higher price for each dollar of earnings every year, on the expectation that the internet would deliver the earnings later. When that expectation gave way, there was little underneath the price to hold it. I follow the episode with the daily closes of the Nasdaq Composite from 1971 to 2025, Robert Shiller's monthly data on the earnings and valuation of the S&P 500, and the policy rate of the Federal Reserve.
 
 ## The Nasdaq Rose 6.3 Times in Five Years
 
@@ -108,7 +108,7 @@ long_rate = shiller["Long Interest Rate"].loc["1999-12"]
 
 The split between earnings and valuation is easiest to see on the earnings of one year. Between December 1994 and December 1999 the price of the index rose 213.9% and its earnings per share over the previous twelve months rose 57.4%. The rest was the ratio between the two, which doubled to 29.7 from 14.9. Earnings growth of 57% in five years is good, but it is far short of a price that tripled.
 
-Next to that, the ratio gave no signal about timing. On 5 December 1996 Alan Greenspan, the chairman of the Federal Reserve, asked in a speech how a central bank could know when "[irrational exuberance](https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm){:target="_blank"}" had pushed up asset prices. The ratio was 27.7 that month. It passed the record of 1929 in July 1997, and from the end of that month the Nasdaq went on to rise another 3.2 times. An investor who sold on valuation was right in the end and wrong for almost three years.
+Next to that, the ratio gave no signal about timing. On 5 December 1996 Alan Greenspan, the chairman of the Federal Reserve, asked in a speech how a central bank could know when "[irrational exuberance](https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm){:target="_blank"}" had pushed up asset prices. The ratio was 27.7 that month. It passed the record of 1929 in July 1997, and from the end of that month the Nasdaq went on to rise another 3.2 times. An investor who sold on valuation then was right in the end, but looked wrong for almost three years.
 
 Bonds made the price of shares stand out even more. In December 1999 the long-term government bond yield in Shiller's data was 6.3%, while a ratio of 44.2 comes down to an earnings yield of 2.3%. Shares only made sense at that price with far higher earnings in the years ahead.
 
@@ -173,13 +173,13 @@ policy = policy.reindex(nasdaq.index).ffill().loc["1999-01-04":"2002-12-31"]
 
 The S&P 500 lost 49.1% between its own record of 24 March 2000 and the same low. A fall of 20% from a record is the usual threshold for a bear market, and the Nasdaq passed it on 12 April 2000, 23 trading days after its record.
 
-What made the fall hard to sit through is that it did not go in a straight line. On the way down the index rallied by 20% or more four times, and the largest of those rallies was a rise of 44.7% between 21 September 2001 and 4 January 2002. Each one peaked below the peak of the one before.
+The fall was also hard to sit through because it did not go in a straight line. On the way down the index rallied by 20% or more four times, and the largest of those rallies was a rise of 44.7% between 21 September 2001 and 4 January 2002. Each one peaked below the peak of the one before.
 
 The daily moves show the same unrest. In 1995 the index had moved 3% or more on one trading day. In 2000 it did so on 75 days, and in 2001 on 58.
 
 Lower interest rates did not stop it. On 3 January 2001 the Fed [lowered its target by half a percentage point](https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/){:target="_blank"} between two meetings, and the Nasdaq rose 14.2% that day, the largest daily rise in the series from 1971 to 2024. Ten more cuts followed that year, to 1.75% on 11 December 2001. The index ended 2001 at 61.4% below its record and went on falling for another nine months.
 
-By then the earnings had gone as well. The twelve-month earnings per share of the S&P 500 fell 54.0% between September 2000 and December 2001. So the fall in share prices started as a fall in valuation and was then confirmed by profits. At its lowest, in February 2003, the ten-year ratio of the S&P 500 was 21.2, which is less than half its peak and still well above the 14.8 it had averaged before 1995.
+By then the earnings had fallen as well. The twelve-month earnings per share of the S&P 500 fell 54.0% between September 2000 and December 2001. So the fall in share prices started as a fall in valuation and was then confirmed by profits. At its lowest, in February 2003, the ten-year ratio of the S&P 500 was 21.2, which is less than half its peak and still well above the 14.8 it had averaged before 1995.
 
 ## The Next Record Came 15 Years Later
 
@@ -191,13 +191,13 @@ A fall of 77.9% needs a rise of 353% to undo it. A drawdown, the distance of a p
 import pandas as pd
 from financetoolkit import Economics, Toolkit
 
-toolkit = Toolkit(["^IXIC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1971-02-05", end_date="2024-12-31", benchmark_ticker=None)
+toolkit = Toolkit(["^IXIC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1971-02-05", end_date="2025-12-31", benchmark_ticker=None)
 
 nasdaq = toolkit.get_historical_data()["Close"].dropna().astype(float)
 nasdaq.index = nasdaq.index.astype(str)
 days = list(nasdaq.index)
 
-economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
+economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
 
 consumer_prices = economics.get_shiller_stock_market_data()["Consumer Price Index"].astype(float)
 consumer_prices.index = consumer_prices.index.astype(str)
@@ -206,31 +206,36 @@ consumer_prices.index = consumer_prices.index.astype(str)
 deflator = pd.Series(nasdaq.index.str[:7].map(consumer_prices).to_numpy(), index=nasdaq.index) / consumer_prices.loc["2000-03"]
 record = nasdaq.loc["2000-03-10"]
 since_record = pd.DataFrame({"In dollars": nasdaq / record - 1, "After consumer prices": nasdaq / deflator / record - 1})
-since_record = since_record.loc["2000-03-10":"2018-01-31"]
+since_to_2025 = since_record.loc["2000-03-10":"2025-12-31"]
+since_record = since_to_2025.loc[:"2018-01-31"]
 
 # the first close above the record, in dollars and after consumer prices
 first_above = since_record[since_record > 0].apply(lambda column: column.first_valid_index())
 days_to_record = days.index(first_above["In dollars"]) - days.index("2000-03-10")
 lowest = since_record.agg(["min", "idxmin"])
 
-# every fall of 20% or more from a record close, with the trading days to the next record
-highest = nasdaq.cummax()
+# where the index closed 2025, as a multiple of the record, in dollars and after consumer prices
+end_of_2025 = since_to_2025.iloc[-1] + 1
+
+# every fall of 20% or more from a record close up to 2024, with the trading days to the next record
+history = nasdaq.loc[:"2024-12-31"]
+highest = history.cummax()
 falls = []
 start, below = 0, False
-for position, level in enumerate(nasdaq.to_numpy()):
+for position, level in enumerate(history.to_numpy()):
     if level >= highest.iloc[position]:
         if below:
-            low = int(nasdaq.iloc[start : position + 1].to_numpy().argmin()) + start
-            if nasdaq.iloc[low] / nasdaq.iloc[start] - 1 <= -0.20:
+            low = int(history.iloc[start : position + 1].to_numpy().argmin()) + start
+            if history.iloc[low] / history.iloc[start] - 1 <= -0.20:
                 falls.append({"Record": days[start], "Low": days[low], "Next record": days[position],
-                              "Fall": nasdaq.iloc[low] / nasdaq.iloc[start] - 1, "Days from record to record": position - start})
+                              "Fall": history.iloc[low] / history.iloc[start] - 1, "Days from record to record": position - start})
         start, below = position, False
     else:
         below = True
 falls = pd.DataFrame(falls)
 ```
 {% endcapture %}
-{% include ft-chart.html id="dc-recovery" src="/assets/data/article-charts.json" label="The Nasdaq Composite as a percentage above or below its close of 10 March 2000, in dollars and adjusted for consumer prices, 2000 to January 2018" code=code_recovery mcp="On which date did the Nasdaq Composite (^IXIC) first close above its record close of 10 March 2000, how many trading days was that after the record, and how far below that record did it close on 31 October 2007 and on 9 March 2009?" %}
+{% include ft-chart.html id="dc-recovery" src="/assets/data/article-charts.json" label="The Nasdaq Composite as a percentage above or below its close of 10 March 2000, in dollars and adjusted for consumer prices, 2000 to January 2018 and 2000 to 2025" code=code_recovery mcp="On which date did the Nasdaq Composite (^IXIC) first close above its record close of 10 March 2000, how many trading days was that after the record, how far below that record did it close on 31 October 2007 and on 9 March 2009, and how many times that record was its close on 31 December 2025, in dollars and adjusted for consumer prices with Robert Shiller's data?" %}
 
 **The first close above the record of March 2000 came on 23 April 2015, at 5,056.06, which is 3,802 trading days and a little over 15 years later.**
 
@@ -239,6 +244,8 @@ Between 1971 and 2024 the index fell 20% or more from a record 12 times. The sec
 The first recovery did not get far. At its highest close before the financial crisis, on 31 October 2007, the index was 43.4% below the record of 2000. On 9 March 2009 it was 74.9% below it, almost back at the low of 2002. Consumer prices had risen in the meantime, so in purchasing power the low of 2009 was the deeper of the two, at 79.8% below the record.
 
 Inflation also moves the date of the recovery. Consumer prices rose 38.2% between March 2000 and April 2015, so the record of 2015 was a record in dollars only. Adjusted for consumer prices the index first closed above its level of March 2000 on 19 January 2018, almost 18 years after the peak. Dividends work the other way, and the index does not include them.
+
+The index went much further in the years after. In December 2025 it closed at 23,241.99, which is 4.6 times its record of March 2000, or 2.4 times after consumer prices.
 
 ## Then and Now: After 2021 the Record Was Back in 570 Days
 
@@ -293,24 +300,24 @@ long_rates = shiller["Long Interest Rate"].loc[["2000-03", "2021-11"]]
 
 The fall was less than half as deep, 36.4% against 77.9%, and it was over after 277 trading days. On day 277 after the record of 2000 the index was 61.9% down and had 370 trading days of falling still to go.
 
-The starting points were closer than the outcomes. Both records came after years of rising technology shares, both at a valuation of the broad market far above its long-run average, and both with a central bank that was about to raise rates or was already doing so. The run-up before 2021 was half the size, three times in five years against 6.3 times.
+The starting points were closer than the outcomes. Both records came after years of rising technology shares, at a valuation of the broad market far above its long-run average, and with a central bank that was about to raise rates or was already doing so. The run-up before 2021 was half the size, three times in five years against 6.3 times.
 
-What differed most was the earnings. Twenty-one months after the record of 2000 the twelve-month earnings of the S&P 500 were 51.5% below their level in the record month. After the record of 2021 they were never more than 9.3% below it, and after 36 months they were 8.7% above it.
+The largest difference was in the earnings. Twenty-one months after the record of 2000 the twelve-month earnings of the S&P 500 were 51.5% below their level in the record month. After the record of 2021 they were never more than 9.3% below it, and after 36 months they were 8.7% above it.
 
 The valuation followed. The ten-year ratio fell to 21.2 after 2000 and to 27.1 after 2021, and three years after the record of 2021 it was back at 37.4.
 
-So a high valuation says how far prices can fall, and it says little about when or whether they will. That is my reading of two episodes, and two is a small sample. What I would watch next to a high ratio is the earnings underneath it. In 2000 a large part of the price rested on profits that had yet to be made, and when the profits of the whole market halved, there were fifteen years between one record and the next. In 2021 the profits were there and kept growing, and the same kind of fall was made good in a little over two years. The ten-year ratio, the twelve-month earnings and the long-term interest rate show which of the two a market is in, though only the earnings of the years after can settle it.
+My reading of these two episodes is that a high valuation says how far prices can fall, and little about when or whether they will, although two is a small sample. What I would watch next to a high ratio is the earnings underneath it. In 2000 a large part of the price rested on profits that had yet to be made, and when the profits of the whole market halved, there were fifteen years between one record and the next. In 2021 the profits were there and kept growing, and the same kind of fall was made good in a little over two years. The ten-year ratio, the twelve-month earnings and the long-term interest rate show which of the two a market is in, though only the earnings of the years after can settle it.
 
 
 ### Data and method
 
-**Source:** the daily closes of the Nasdaq Composite from 5 February 1971 to 31 December 2024 and of the S&P 500 over the same period, from Nasdaq and S&P Dow Jones Indices via FinancialModelingPrep. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, 1881 to 2024: price, earnings, consumer prices, the long-term interest rate and the cyclically adjusted price-to-earnings ratio of the S&P 500. The daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements, 1999 to 2002.
+**Source:** the daily closes of the Nasdaq Composite from 5 February 1971 to 31 December 2025 and of the S&P 500 from that day to 31 December 2024, from Nasdaq and S&P Dow Jones Indices via FinancialModelingPrep. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, 1881 to 2025: price, earnings, consumer prices, the long-term interest rate and the cyclically adjusted price-to-earnings ratio of the S&P 500. The daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements, 1999 to 2002.
 
 **How the series is built:** both indices are price indices without dividends. The Nasdaq Composite holds every share listed on the Nasdaq exchange, weighted by market value, and started at 100 on 5 February 1971. Shiller's price is the average of the daily closes in a month, his earnings are the reported earnings per share of the previous twelve months, interpolated between quarters, and his ten-year ratio divides the real price by the average real earnings of the previous ten years. The policy rate is the federal funds target on the day a change took effect.
 
 **What I did to it:** a fall is counted from a record close to the lowest close before the next record, and days are trading days, with the record as day 0. A five-year multiple is the close divided by the close 1,260 trading days earlier. Daily moves are percentage changes of the close, and the volatility a move is compared with is the standard deviation of the 252 changes before it. For the series after consumer prices I divided each close by the consumer price index of its month, with March 2000 at 1. In the last chart the earnings of the S&P 500 are set at 100 in the month of each Nasdaq record.
 
-**Limits:** the valuation and the earnings are those of the S&P 500, because there is no long earnings series for the Nasdaq Composite, where valuations were higher and many companies had no earnings at all. The index of 2015 was not the index of 2000: companies that failed dropped out and new ones came in, so the recovery of the index is not the recovery of a portfolio bought at the peak. Monthly consumer prices are applied to daily closes. What the Fed did comes from the sources named in the text, and its effect can't be measured from the prices.
+**Limits:** the valuation and the earnings are those of the S&P 500, because there is no long earnings series for the Nasdaq Composite, where valuations were higher and many companies had no earnings at all. The index of 2015 was not the index of 2000, as companies that failed dropped out and new ones came in, so the recovery of the index is not the recovery of a portfolio bought at the peak. Monthly consumer prices are applied to daily closes. What the Fed did comes from the sources named in the text, and its effect can't be measured from the prices.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads these datasets directly ([Econometrics docs](/projects/financetoolkit/docs/econometrics), [Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
