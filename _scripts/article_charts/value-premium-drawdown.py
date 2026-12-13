@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from financetoolkit import Toolkit
 from financetoolkit.performance.performance_model import KEN_FRENCH_URL, obtain_fama_and_french_dataset
 
 warnings.filterwarnings("ignore")
@@ -23,7 +24,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 
 SOURCE = "Kenneth French Data Library, 6 portfolios formed on size and book-to-market (daily), data to 31 December 2025"
 SOURCE_MARKET = "Kenneth French Data Library, 6 portfolios formed on size and book-to-market and Fama/French factors (daily), data to 31 December 2025"
-SOURCE_REGIONS = "Kenneth French Data Library, 6 portfolios formed on size and book-to-market and Fama/French 3 factors of Developed ex US, Europe and Japan (daily), data to 31 December 2025"
+SOURCE_REGIONS = "Kenneth French Data Library, 6 portfolios formed on size and book-to-market and Fama/French 3 factors of Developed ex US, Europe and Japan (regions: monthly files), data to 31 December 2025"
 PERIODS = [("1926-07", "1963-06"), ("1963-07", "1990-12"), ("1991-01", "2006-12"), ("2007-01", "2025-12")]
 PERIOD_LABELS = ["Jul 1926 to Jun 1963", "Jul 1963 to Dec 1990", "Jan 1991 to Dec 2006", "Jan 2007 to Dec 2025"]
 BUILD = (
@@ -214,10 +215,11 @@ def charts() -> dict:
     )
 
     # --- the sensitivity check: the same premium outside the United States ---
-    files = {"Developed ex US": "Developed_ex_US_3_Factors_Daily_CSV.zip", "Europe": "Europe_3_Factors_Daily_CSV.zip", "Japan": "Japan_3_Factors_Daily_CSV.zip"}
+    toolkit = Toolkit(["SPY"], benchmark_ticker=None)
     regions = pd.DataFrame({"United States": premium.loc["1990-07":]})
-    for name, file in files.items():
-        regions[name] = monthly(obtain_fama_and_french_dataset(KEN_FRENCH_URL + file).loc[:"2025-12-31"]["HML"])
+    for name in ["Developed ex US", "Europe", "Japan"]:
+        monthly_hml = toolkit.performance.get_factor_returns(factors_to_calculate="HML", region=name, period="monthly")["HML"]
+        regions[name] = monthly_hml.loc["1990-07":"2025-12"]
     region_level = pd.concat([pd.DataFrame(1.0, index=[regions.index[0] - 1], columns=regions.columns), (1 + regions).cumprod()])
     region_spans = {"Jul 1990 to Dec 2006": ("1990-07", "2006-12"), "Jan 2007 to Dec 2025": ("2007-01", "2025-12")}
     region_table = pd.DataFrame({label: regions.loc[start:end].mean() * 12 for label, (start, end) in region_spans.items()})
@@ -229,7 +231,7 @@ def charts() -> dict:
         "title": "The value premium in other markets",
         "subtitle": "Value of one dollar in the value premium of the United States and of the developed markets outside it (log scale, month-end values, June 1990 to December 2025), and the average return per year of the premium in four markets before and after December 2006",
         "note": [
-            "Outside the United States the premium is French's HML factor of the region in US dollars, compounded from daily returns into months. Developed ex US holds 22 developed markets without the United States, and Europe and Japan are parts of it.",
+            "Outside the United States the premium is French's HML factor of the region in US dollars, from French's monthly files. Developed ex US holds 22 developed markets without the United States, and Europe and Japan are parts of it.",
             f"Over July 1990 to December 2025 the premium was {region_table.loc['Developed ex US', 'all']:.1%} a year in the developed markets outside the United States (t-value {region_table.loc['Developed ex US', 't']:.1f}) and {region_table.loc['United States', 'all']:.1%} in the United States (t-value {region_table.loc['United States', 't']:.1f}). With the series from July 1926 stopped at December 2006 the US premium is {per_year(premium.loc[:'2006-12']):.1%} a year (t-value {t_value(premium.loc[:'2006-12']):.1f}), and to December 2025 it is {per_year(premium):.1%} (t-value {t_value(premium):.1f}).",
             f"The deepest fall outside the United States was {-region_falls['Developed ex US']['depth']:.1%}, from {region_falls['Developed ex US']['high'].strftime('%B %Y')} to {region_falls['Developed ex US']['low'].strftime('%B %Y')}, and that of Europe alone {-region_falls['Europe']['depth']:.1%}, from {region_falls['Europe']['high'].strftime('%B %Y')} to {region_falls['Europe']['low'].strftime('%B %Y')}.",
         ],

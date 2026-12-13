@@ -271,7 +271,7 @@ premium = cheap - expensive
 # the sensitivity check: French's HML factor of three regions outside the United States, in US dollars
 regions = pd.DataFrame({"United States": premium.loc["1990-07":]})
 for name in ["Developed ex US", "Europe", "Japan"]:
-    regions[name] = monthly(toolkit.performance.get_factor_returns("HML", region=name).loc[:"2025-12-31"]["HML"])
+    regions[name] = toolkit.performance.get_factor_returns("HML", region=name, period="monthly")["HML"].loc["1990-07":"2025-12"]
 
 value_of_one_dollar = (1 + regions).cumprod()
 fall_from_high = value_of_one_dollar / value_of_one_dollar.cummax() - 1
@@ -293,9 +293,9 @@ to_2006_t_value = to_2006.mean() / (to_2006.std() / np.sqrt(len(to_2006)))
 {% endcapture %}
 {% include ft-chart.html id="vp-regions" src="/assets/data/article-charts.json" label="Value of one dollar in the value premium of the United States and of the developed markets outside it, June 1990 to December 2025, and the premium in four markets before and after December 2006" code=code_regions mcp="What was the average return per year of Kenneth French's value factor HML in the United States, the developed markets outside the United States, Europe and Japan from July 1990 to December 2025?" %}
 
-**Between July 1990 and December 2025 the premium was 5.0% a year in the developed markets outside the United States, against 2.1% in the United States.** The first is too large to be chance, while the second could simply be chance. Fama and French had found the premium in 12 of 13 markets in [Value versus Growth: The International Evidence](https://doi.org/10.1111/0022-1082.00080){:target="_blank"} (1998), and outside the United States it carried on.
+**Between July 1990 and December 2025 the premium was 4.8% a year in the developed markets outside the United States, against 2.1% in the United States.** The first is too large to be chance, while the second could simply be chance. Fama and French had found the premium in 12 of 13 markets in [Value versus Growth: The International Evidence](https://doi.org/10.1111/0022-1082.00080){:target="_blank"} (1998), and outside the United States it carried on.
 
-It was weaker there after 2006 as well, at 3.0% a year against 7.3% before, and in Europe it was only 0.7%. The developed markets outside the United States had their own fall, of 34.5% between April 2014 and September 2020, with the low in the same month as in the United States. Together they were back at their earlier high in August 2023. Europe on its own lost 50.5% and needed until December 2025 to get back. So the drought was not only an American one, but at the end of 2025 the United States was the only one of the four markets still below its high.
+It was weaker there after 2006 as well, at 2.8% a year against 7.1% before, and in Europe it was only 0.7%. The developed markets outside the United States had their own fall, of 35.2% between April 2014 and September 2020, with the low in the same month as in the United States. Together they were back at their earlier high in September 2023. Europe on its own lost 50.9% and needed until December 2025 to get back. So the drought was not only an American one, but at the end of 2025 the United States was the only one of the four markets still below its high.
 
 The end date matters too. With the series stopped at the high of December 2006 the US premium is 5.6% a year, and with 19 more years it is 4.2%, so one fall took a quarter off an average built over 80 years. Any backtest of a factor that happens to end near a high overstates what the factor paid, and nobody knows at the time that it is a high.
 
@@ -315,7 +315,7 @@ The series to watch is the ten-year return of the premium next to the gap in val
 
 **How the series is built:** at the end of each June French sorts all shares on the NYSE, AMEX and NASDAQ on book-to-market, the book value of the last fiscal year divided by the market value of the December before. High is the top 30% and low the bottom 30%, with the breakpoints taken from NYSE shares, and small and large are split at the median market value of the NYSE. The portfolios are value-weighted and include shares that were later delisted. The regional factors are built the same way per region, in US dollars.
 
-**What I did to it:** I compounded the daily returns into months. The value premium is the average of the small and the large high book-to-market portfolio minus the average of the small and the large low one, which is how HML is defined. Returns per year are the average monthly return times twelve, and the growth of one dollar compounds the monthly premium from the end of June 1926. A fall is measured from the highest earlier month-end value. For the regions outside the United States I used French's HML factor itself, compounded from days into months.
+**What I did to it:** I compounded the daily returns into months. The value premium is the average of the small and the large high book-to-market portfolio minus the average of the small and the large low one, which is how HML is defined. Returns per year are the average monthly return times twelve, and the growth of one dollar compounds the monthly premium from the end of June 1926. A fall is measured from the highest earlier month-end value. For the regions outside the United States I used French's HML factor itself, from his monthly files.
 
 **Limits:** the premium is a paper portfolio that sells shares short and pays no costs, taxes or borrowing fees. Compounding daily returns gives monthly figures that differ slightly from French's own monthly files. The t-values and intervals use plain standard errors of the monthly returns. French updates the library with new versions of the underlying database, which can move earlier figures slightly.
 
