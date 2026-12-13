@@ -3,7 +3,7 @@
   "vsm-skew": {
    "type": "line",
    "title": "Cboe SKEW index",
-   "subtitle": "Monthly average of the daily close, January 1990 to December 2024; 100 is a normal distribution of 30-day S&P 500 returns, the Black-Scholes case",
+   "subtitle": "Monthly average of the daily close, January 1990 to December 2025; 100 is a normal distribution of 30-day S&P 500 returns, the Black-Scholes case",
    "x": [
     "1990-01",
     "1990-02",
@@ -424,7 +424,19 @@
     "2024-09",
     "2024-10",
     "2024-11",
-    "2024-12"
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
    ],
    "series": [
     {
@@ -849,12 +861,36 @@
       155.8,
       154.6,
       152.9,
-      168.8
+      168.8,
+      163.6,
+      164.1,
+      140.2,
+      133.4,
+      136.4,
+      145.9,
+      147.5,
+      151.0,
+      147.9,
+      145.9,
+      143.6,
+      152.3
      ]
     },
     {
      "name": "Normal distribution (Black-Scholes)",
      "data": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
       100,
       100,
       100,
@@ -1282,14 +1318,14 @@
    "format": "number",
    "note": [
     "SKEW is 100 minus 10 times the risk-neutral skewness of the S&P 500's 30-day log return, read by Cboe from the prices of out-of-the-money S&P 500 options. The more negative the skewness, the higher SKEW.",
-    "The daily close ran from 101.2 on 19 March 1991 to 180.1 on 24 December 2024 and averaged 122.0."
+    "The daily close ran from 101.2 on 19 March 1991 to 183.1 on 18 February 2025 and averaged 122.7."
    ],
-   "source": "Cboe, SKEW Index (daily close) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, SKEW Index (daily close) via Yahoo Finance, data to 31 December 2025"
   },
   "vsm-odds": {
    "type": "bar",
    "title": "Chance of a 30-day S&P 500 fall of two and three standard deviations",
-   "subtitle": "Share of trading days followed by a 30-day log return that many standard deviations below the mean: a normal distribution, the average priced in by SKEW, and how often it happened, with the standard deviation implied by the VIX, January 1990 to December 2024",
+   "subtitle": "Share of trading days followed by a 30-day log return that many standard deviations below the mean: a normal distribution, the average priced in by SKEW, and how often it happened, with the standard deviation implied by the VIX, January 1990 to December 2025",
    "x": [
     "Two standard deviations",
     "Three standard deviations"
@@ -1305,30 +1341,30 @@
     {
      "name": "Priced in options (SKEW)",
      "data": [
-      0.0819,
-      0.0143
+      0.0839,
+      0.0147
      ]
     },
     {
      "name": "Happened",
      "data": [
       0.0162,
-      0.0038
+      0.0037
      ]
     }
    ],
    "format": "percent",
    "note": [
     "The priced-in chance is Cboe's own translation of SKEW: a normal distribution with the risk-neutral skewness added in a Gram-Charlier expansion, the method behind Table 2 of Cboe's SKEW white paper. It is averaged over all days.",
-    "A day counts when the S&P 500's log return over the next 30 calendar days fell short of its 1990 to 2024 average (0.7%) by more than two or three times the VIX scaled to 30 days. The last window starts on 29 November 2024.",
-    "The 141 days with a two-sigma fall fall in 36 of the 419 months, so they count far fewer separate episodes."
+    "A day counts when the S&P 500's log return over the next 30 calendar days fell short of its 1990 to 2025 average (0.7%) by more than two or three times the VIX scaled to 30 days. The last window starts on 1 December 2025.",
+    "The 145 days with a two-sigma fall are in 38 of the 432 months, so they count far fewer separate episodes."
    ],
-   "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },
   "vsm-skewness": {
    "type": "bar",
    "title": "Skewness of the S&P 500's monthly return, priced in and realised",
-   "subtitle": "Risk-neutral skewness of the 30-day log return read from SKEW (average of daily values) and the skewness of monthly log returns, S&P 500, five-year periods, January 1990 to December 2024; 0 is a symmetric distribution",
+   "subtitle": "Risk-neutral skewness of the 30-day log return read from SKEW (average of daily values) and the skewness of monthly log returns, S&P 500, periods of five years (the last one six), January 1990 to December 2025; 0 is a symmetric distribution",
    "x": [
     "1990 to 1994",
     "1995 to 1999",
@@ -1336,7 +1372,7 @@
     "2005 to 2009",
     "2010 to 2014",
     "2015 to 2019",
-    "2020 to 2024"
+    "2020 to 2025"
    ],
    "series": [
     {
@@ -1348,7 +1384,7 @@
       -1.87,
       -2.33,
       -2.9,
-      -3.72
+      -3.9
      ]
     },
     {
@@ -1360,20 +1396,21 @@
       -1.29,
       -0.38,
       -0.62,
-      -0.51
+      -0.55
      ]
     }
    ],
    "format": "decimal",
    "note": [
-    "The priced-in skewness is (100 - SKEW) / 10, Cboe's definition turned around. The realised skewness uses the 60 month-end to month-end log returns of each period, so one month such as October 2008 moves it a lot."
+    "The priced-in skewness is (100 - SKEW) / 10, Cboe's definition turned around. The realised skewness uses the 60 month-end to month-end log returns of each period (72 in 2020 to 2025), so one month such as October 2008 moves it a lot.",
+    "With simple instead of log returns, the realised skewness over the whole period is about -0.55 instead of -0.73."
    ],
-   "source": "S&P Dow Jones Indices, S&P 500 (month-end closes) and Cboe, SKEW Index via Yahoo Finance, data to 31 December 2024"
+   "source": "S&P Dow Jones Indices, S&P 500 (month-end closes) and Cboe, SKEW Index via Yahoo Finance, data to 31 December 2025"
   },
   "vsm-fifths": {
    "type": "bar",
    "title": "30-day S&P 500 falls after low and high SKEW",
-   "subtitle": "Share of trading days followed by a 30-day log return more than two and three standard deviations (from the VIX) below the mean, days sorted into fifths by the SKEW close, January 1990 to November 2024",
+   "subtitle": "Share of trading days followed by a 30-day log return more than two and three standard deviations (from the VIX) below the mean, days sorted into fifths by the SKEW close, January 1990 to December 2025",
    "x": [
     "Lowest",
     "Second",
@@ -1386,47 +1423,47 @@
     {
      "name": "Two standard deviations",
      "data": [
-      0.0177,
-      0.0109,
-      0.0109,
       0.0172,
-      0.0241
+      0.0112,
+      0.0123,
+      0.0173,
+      0.0228
      ]
     },
     {
      "name": "Three standard deviations",
      "data": [
-      0.0057,
+      0.0056,
       0.0017,
-      0.0006,
-      0.0034,
-      0.0074
+      0.0017,
+      0.0028,
+      0.0067
      ]
     }
    ],
    "format": "percent",
    "note": [
-    "SKEW in each fifth: lowest 101.2 to 113.6, second 113.6 to 117.4, middle 117.4 to 121.6, fourth 121.6 to 128.9, highest 128.9 to 171.7.",
-    "Each fifth holds about 1,744 trading days. The VIX averaged 21.0 in the lowest fifth and 17.1 in the highest, so a two-sigma fall was a smaller move in percent when SKEW was high."
+    "SKEW in each fifth: lowest 101.2 to 113.8, second 113.8 to 117.6, middle 117.7 to 122.0, fourth 122.0 to 130.4, highest 130.4 to 183.1.",
+    "Each fifth holds about 1,794 trading days. The VIX averaged 21.0 in the lowest fifth and 17.2 in the highest, so a two-sigma fall was a smaller move in percent when SKEW was high."
    ],
-   "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   },
   "vsm-periods": {
    "type": "bar",
    "title": "Chance of a 30-day S&P 500 fall of two standard deviations, by yardstick and period",
-   "subtitle": "Share of trading days followed by a 30-day log return more than two standard deviations below the mean: priced in by SKEW, and how often it happened with the standard deviation from the VIX and from the past 21 trading days, January 1990 to December 2024",
+   "subtitle": "Share of trading days followed by a 30-day log return more than two standard deviations below the mean: priced in by SKEW, and how often it happened with the standard deviation from the VIX and from the past 21 trading days, January 1990 to December 2025",
    "x": [
-    "1990 to 2024",
+    "1990 to 2025",
     "1990 to 2007",
-    "2008 to 2024"
+    "2008 to 2025"
    ],
    "series": [
     {
      "name": "Priced in options (SKEW)",
      "data": [
-      0.0819,
+      0.0839,
       0.0668,
-      0.0981
+      0.1013
      ]
     },
     {
@@ -1434,15 +1471,15 @@
      "data": [
       0.0162,
       0.0091,
-      0.0238
+      0.0234
      ]
     },
     {
      "name": "Happened, past-month yardstick",
      "data": [
-      0.043,
+      0.0435,
       0.0334,
-      0.0534
+      0.0538
      ]
     }
    ],
@@ -1450,7 +1487,7 @@
    "note": [
     "The past-month yardstick is the standard deviation of the S&P 500's daily log returns over the 21 trading days before each day, scaled to 21 days. It is lower than the VIX on most days, so the same fall counts as more standard deviations."
    ],
-   "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2024"
+   "source": "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, data to 31 December 2025"
   }
  }
 }

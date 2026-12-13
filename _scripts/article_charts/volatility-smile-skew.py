@@ -25,21 +25,21 @@ SLUG = "volatility-smile-skew"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
-SOURCE_SKEW = "Cboe, SKEW Index (daily close) via Yahoo Finance, data to 31 December 2024"
+SOURCE_SKEW = "Cboe, SKEW Index (daily close) via Yahoo Finance, data to 31 December 2025"
 SOURCE_ALL = (
     "Cboe, SKEW Index and VIX Index, and S&P Dow Jones Indices, S&P 500 (daily closes) via Yahoo Finance, "
-    "data to 31 December 2024"
+    "data to 31 December 2025"
 )
-SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (month-end closes) and Cboe, SKEW Index via Yahoo Finance, data to 31 December 2024"
+SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (month-end closes) and Cboe, SKEW Index via Yahoo Finance, data to 31 December 2025"
 
 
 def close(ticker: str) -> pd.Series:
     toolkit = Toolkit(
-        [ticker], api_key=KEY, start_date="1989-11-01", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None
+        [ticker], api_key=KEY, start_date="1989-11-01", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None
     )
     series = toolkit.get_historical_data(period="daily")["Close"].squeeze()
     series.index = series.index.to_timestamp()
-    return series.loc[:"2024-12-31"]
+    return series.loc[:"2025-12-31"]
 
 
 def implied_probability(skew: pd.Series, k: float) -> pd.Series:
@@ -65,14 +65,14 @@ def charts() -> tuple[dict, dict]:
     facts["skew max"] = (skew.max(), str(skew.idxmax().date()))
     facts["days"] = len(skew)
     facts["skew 1990-2007"] = skew.loc[:"2007"].mean()
-    facts["skew 2008-2024"] = skew.loc["2008":].mean()
+    facts["skew 2008-2025"] = skew.loc["2008":].mean()
     facts["skew 1990-1999"] = skew.loc[:"1999"].mean()
-    facts["skew 2020-2024"] = skew.loc["2020":].mean()
+    facts["skew 2020-2025"] = skew.loc["2020":].mean()
     facts["skew yearly"] = skew.groupby(skew.index.year).mean().round(1).to_dict()
     out["vsm-skew"] = {
         "type": "line",
         "title": "Cboe SKEW index",
-        "subtitle": "Monthly average of the daily close, January 1990 to December 2024; 100 is a normal distribution of 30-day S&P 500 returns, the Black-Scholes case",
+        "subtitle": "Monthly average of the daily close, January 1990 to December 2025; 100 is a normal distribution of 30-day S&P 500 returns, the Black-Scholes case",
         "x": [d.strftime("%Y-%m") for d in monthly.index],
         "series": [
             {"name": "SKEW index", "data": values(monthly, 1)},
@@ -81,14 +81,14 @@ def charts() -> tuple[dict, dict]:
         "format": "number",
         "note": [
             "SKEW is 100 minus 10 times the risk-neutral skewness of the S&P 500's 30-day log return, read by Cboe from the prices of out-of-the-money S&P 500 options. The more negative the skewness, the higher SKEW.",
-            f"The daily close ran from {skew.min():.1f} on 19 March 1991 to {skew.max():.1f} on 24 December 2024 and averaged {skew.mean():.1f}.",
+            f"The daily close ran from {skew.min():.1f} on 19 March 1991 to {skew.max():.1f} on {skew.idxmax().day} {skew.idxmax():%B %Y} and averaged {skew.mean():.1f}.",
         ],
         "source": SOURCE_SKEW,
     }
 
     # 2. How often a 30-day fall of two or three standard deviations was priced, and how often it came
     frame = pd.DataFrame({"skew": skew, "vix": vix}).dropna()
-    frame = frame.loc[:"2024-11-29"]  # the last 30-day window ends on 30 December 2024
+    frame = frame.loc[:"2025-12-01"]  # the last 30-day window ends on 31 December 2025
     dates = sp500.index
     ahead = []
     for day in frame.index:
@@ -130,7 +130,7 @@ def charts() -> tuple[dict, dict]:
     out["vsm-odds"] = {
         "type": "bar",
         "title": "Chance of a 30-day S&P 500 fall of two and three standard deviations",
-        "subtitle": "Share of trading days followed by a 30-day log return that many standard deviations below the mean: a normal distribution, the average priced in by SKEW, and how often it happened, with the standard deviation implied by the VIX, January 1990 to December 2024",
+        "subtitle": "Share of trading days followed by a 30-day log return that many standard deviations below the mean: a normal distribution, the average priced in by SKEW, and how often it happened, with the standard deviation implied by the VIX, January 1990 to December 2025",
         "x": ["Two standard deviations", "Three standard deviations"],
         "series": [
             {"name": "Normal distribution (Black-Scholes)", "data": values([full["normal 2"], full["normal 3"]])},
@@ -140,17 +140,17 @@ def charts() -> tuple[dict, dict]:
         "format": "percent",
         "note": [
             "The priced-in chance is Cboe's own translation of SKEW: a normal distribution with the risk-neutral skewness added in a Gram-Charlier expansion, the method behind Table 2 of Cboe's SKEW white paper. It is averaged over all days.",
-            f"A day counts when the S&P 500's log return over the next 30 calendar days fell short of its 1990 to 2024 average ({mean:.1%}) by more than two or three times the VIX scaled to 30 days. The last window starts on 29 November 2024.",
-            f"The {len(falls)} days with a two-sigma fall fall in {falls.index.to_period('M').nunique()} of the {frame.index.to_period('M').nunique()} months, so they count far fewer separate episodes.",
+            f"A day counts when the S&P 500's log return over the next 30 calendar days fell short of its 1990 to 2025 average ({mean:.1%}) by more than two or three times the VIX scaled to 30 days. The last window starts on 1 December 2025.",
+            f"The {len(falls)} days with a two-sigma fall are in {falls.index.to_period('M').nunique()} of the {frame.index.to_period('M').nunique()} months, so they count far fewer separate episodes.",
         ],
         "source": SOURCE_ALL,
     }
 
     # 3. Skewness priced in against the skewness of monthly returns, five-year periods
-    month_end = np.log(sp500.resample("ME").last()).diff().loc["1990-01":"2024-12"]
+    month_end = np.log(sp500.resample("ME").last()).diff().loc["1990-01":"2025-12"]
     blocks, implied_skewness, realised_skewness = [], [], []
     for start in range(1990, 2025, 5):
-        end = start + 4
+        end = 2025 if start == 2020 else start + 4  # the last period takes in 2025 and has six years
         blocks.append(f"{start} to {end}")
         implied_skewness.append(((100 - skew.loc[str(start):str(end)]) / 10).mean())
         realised_skewness.append(stats.skew(month_end.loc[str(start):str(end)]))
@@ -158,11 +158,11 @@ def charts() -> tuple[dict, dict]:
     facts["realised skewness"] = stats.skew(month_end)
     facts["blocks"] = dict(zip(blocks, zip(np.round(implied_skewness, 2), np.round(realised_skewness, 2))))
     facts["realised skewness 1990-2007"] = stats.skew(month_end.loc[:"2007"])
-    facts["realised skewness 2008-2024"] = stats.skew(month_end.loc["2008":])
+    facts["realised skewness 2008-2025"] = stats.skew(month_end.loc["2008":])
     out["vsm-skewness"] = {
         "type": "bar",
         "title": "Skewness of the S&P 500's monthly return, priced in and realised",
-        "subtitle": "Risk-neutral skewness of the 30-day log return read from SKEW (average of daily values) and the skewness of monthly log returns, S&P 500, five-year periods, January 1990 to December 2024; 0 is a symmetric distribution",
+        "subtitle": "Risk-neutral skewness of the 30-day log return read from SKEW (average of daily values) and the skewness of monthly log returns, S&P 500, periods of five years (the last one six), January 1990 to December 2025; 0 is a symmetric distribution",
         "x": blocks,
         "series": [
             {"name": "Priced in options", "data": values(implied_skewness, 2)},
@@ -170,7 +170,8 @@ def charts() -> tuple[dict, dict]:
         ],
         "format": "decimal",
         "note": [
-            "The priced-in skewness is (100 - SKEW) / 10, Cboe's definition turned around. The realised skewness uses the 60 month-end to month-end log returns of each period, so one month such as October 2008 moves it a lot.",
+            "The priced-in skewness is (100 - SKEW) / 10, Cboe's definition turned around. The realised skewness uses the 60 month-end to month-end log returns of each period (72 in 2020 to 2025), so one month such as October 2008 moves it a lot.",
+            "With simple instead of log returns, the realised skewness over the whole period is about -0.55 instead of -0.73.",
         ],
         "source": SOURCE_SP,
     }
@@ -192,7 +193,7 @@ def charts() -> tuple[dict, dict]:
     out["vsm-fifths"] = {
         "type": "bar",
         "title": "30-day S&P 500 falls after low and high SKEW",
-        "subtitle": "Share of trading days followed by a 30-day log return more than two and three standard deviations (from the VIX) below the mean, days sorted into fifths by the SKEW close, January 1990 to November 2024",
+        "subtitle": "Share of trading days followed by a 30-day log return more than two and three standard deviations (from the VIX) below the mean, days sorted into fifths by the SKEW close, January 1990 to December 2025",
         "x": labels,
         "xname": "Fifth of days by SKEW on the day",
         "series": [
@@ -208,13 +209,13 @@ def charts() -> tuple[dict, dict]:
     }
 
     # 5. The same count with another yardstick and in two halves
-    periods = {"1990 to 2024": frame, "1990 to 2007": frame.loc[:"2007"], "2008 to 2024": frame.loc["2008":]}
+    periods = {"1990 to 2025": frame, "1990 to 2007": frame.loc[:"2007"], "2008 to 2025": frame.loc["2008":]}
     split = {name: summary(part) for name, part in periods.items()}
     facts["split"] = split
     out["vsm-periods"] = {
         "type": "bar",
         "title": "Chance of a 30-day S&P 500 fall of two standard deviations, by yardstick and period",
-        "subtitle": "Share of trading days followed by a 30-day log return more than two standard deviations below the mean: priced in by SKEW, and how often it happened with the standard deviation from the VIX and from the past 21 trading days, January 1990 to December 2024",
+        "subtitle": "Share of trading days followed by a 30-day log return more than two standard deviations below the mean: priced in by SKEW, and how often it happened with the standard deviation from the VIX and from the past 21 trading days, January 1990 to December 2025",
         "x": list(periods),
         "series": [
             {"name": "Priced in options (SKEW)", "data": values([s["implied 2"] for s in split.values()])},
@@ -227,10 +228,29 @@ def charts() -> tuple[dict, dict]:
         ],
         "source": SOURCE_ALL,
     }
+    by_fifth = frame[frame["z vix"] < -2].groupby("fifth")
+    facts["months with a fall, by fifth"] = by_fifth.apply(lambda f: f.index.to_period("M").nunique()).to_dict()
+    facts["share of days VIX above the next 30 days' volatility"] = (
+        frame["vix"] / 100 > (daily.rolling(21).std().shift(-21) * np.sqrt(252)).reindex(frame.index)
+    ).mean()
+    facts["two-sigma months by year"] = (
+        pd.Series(falls.index.to_period("M").unique()).dt.year.value_counts().sort_index().to_dict()
+    )
+    facts["two-sigma days by year"] = falls.index.year.value_counts().sort_index().to_dict()
+    by_year = frame.groupby(frame.index.year)
+    yearly = pd.DataFrame({"priced": by_year["implied 2"].mean(), "vix": by_year["z vix"].apply(lambda z: (z < -2).mean())})
+    facts["lowest yearly priced odds"] = yearly["priced"].min()
+    facts["years with more falls than priced"] = yearly[yearly["vix"] > yearly["priced"]].round(4).to_dict("index")
+    by_block = frame.groupby(((frame.index.year - 1990) // 5).where(frame.index.year < 2025, 6))
+    facts["by five-year period"] = {
+        int(b): [round(float(x), 4) for x in (g["implied 2"].mean(), (g["z vix"] < -2).mean(), (g["z realised"] < -2).mean())]
+        for b, g in by_block
+    }
+    facts["rises of two sigma, days"] = int((frame["z vix"] > 2).sum())
     corr = frame[["skew", "vix"]].corr().iloc[0, 1]
     facts["corr skew vix"] = corr
     facts["worst windows"] = (
-        frame.sort_values("return").groupby(frame.sort_values("return").index.to_period("M")).head(1).head(6)[["return", "skew", "vix"]]
+        frame.sort_values("return").groupby(frame.sort_values("return").index.to_period("M")).head(1).head(8)[["return", "skew", "vix"]]
         .assign(pct=lambda x: [float((frame["skew"] < v).mean()) for v in x["skew"]]).round(3).to_string()
     )
     return out, facts
