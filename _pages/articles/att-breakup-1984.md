@@ -160,6 +160,7 @@ all_relative = all_prices[["T", "VZ"]].div(all_prices["Benchmark"], axis=0)
 all_relative = all_relative / all_relative.loc["1983-12-30"] * 100
 month_ends = all_relative.groupby(all_relative.index.str[:7]).last()
 times_1983 = all_prices.loc["2025-12-31"] / all_prices.loc["1983-12-30"]
+last_month_ahead = month_ends.apply(lambda share: share[share >= 100].index[-1])
 
 # the first tab ends on the day the decree was replaced
 prices = all_prices.loc[:"1996-02-08"]
@@ -177,7 +178,7 @@ The multiples had stopped rising. Southwestern Bell's price-to-earnings ratio wa
 
 The first tab ends on 8 February 1996 because the rules changed that day. The Telecommunications Act of 1996 replaced the restrictions of the decree with its own, and it gave the regional companies a way into long distance. In the years that followed the pieces were put back together. Bell Atlantic became Verizon Communications on 30 June 2000. Southwestern Bell, by then called SBC Communications, bought AT&T itself on 18 November 2005 and took its name. From that day the share with the AT&T name was that of the regional company that had received 9.49% of the value in 1984.
 
-Counted from 30 December 1983, the former Bell Atlantic was last ahead of the S&P 500 in October 2001 and the former Southwestern Bell in April 2009. In December 2025 Southwestern Bell, by then called AT&T, stood at 6.7 times its starting price and Bell Atlantic, by then Verizon, at 5.6 times, against 41.5 times for the S&P 500, all without dividends.
+Counted from 30 December 1983, the former Bell Atlantic was last ahead of the S&P 500 at a month end in September 2001 and the former Southwestern Bell in March 2009. In December 2025 Southwestern Bell, by then called AT&T, stood at 6.7 times its starting price and Bell Atlantic, by then Verizon, at 5.6 times, against 41.5 times for the S&P 500, all without dividends.
 
 ## Then and Now: PayPal's Multiple Went Up and Came Back
 
