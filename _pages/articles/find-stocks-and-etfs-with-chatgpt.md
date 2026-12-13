@@ -13,7 +13,7 @@ collection: article
 tags: [MCP Server]
 share: true
 image: /assets/images/projects/FinanceDatabaseMCP.jpg
-standfirst: "A list from memory misses most of what trades. Six questions show what comes back when ChatGPT can search a database of 300,000+ instruments first and calculate on the result second."
+standfirst: "A list from memory misses most of what trades. Six questions show what comes back when ChatGPT can search a database of 300,000+ instruments and then calculate on what it finds."
 key_points:
   - "The Finance Database MCP server searches 300,000+ stocks, ETFs and indices by name or ISIN, with every company in one of 11 sectors, 25 industry groups and 75 industries. It needs no key and no sign-in."
   - "With the Finance Toolkit server next to it, one question found 73 bitcoin funds on the US exchanges and showed that the 2x fund lost 71% over a period in which bitcoin itself ended 1% higher."
@@ -26,11 +26,11 @@ cover:
   creator: "Johannes Vermeer"
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
-On the US exchanges, 73 funds carry bitcoin in their name. Most investors could name three or four of them, and a language model that answers from memory is in the same position: it knows the large ones and has no way of telling which funds were launched or closed after it was trained. Of those 73, 29 sit in the Trading category, which holds the leveraged, short and option-income funds, and those behave very differently from the coin. From January 2024 to December 2026 bitcoin ended 1% higher, and the fund that promises twice its daily move lost 71%.
+On the US exchanges, 73 funds carry bitcoin in their name. Most investors could name three or four of them, and a language model that answers from memory doesn't do much better, since it knows the large ones but can't tell which funds were launched or closed after it was trained. Of those 73, 29 sit in the Trading category, which holds the leveraged, short and option-income funds, and those behave very differently from the coin. From January 2024 to December 2026 bitcoin ended 1% higher, and the fund that promises twice its daily move lost 71%.
 
-That count comes from a database, which is the part ChatGPT lacks on its own. The [Finance Database MCP server](/projects/financedatabase/mcp) lets ChatGPT search the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN. It is free and hosted, and it needs no API key and no sign-in. Every company sits in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, so 'the large railroads of North America' becomes one filter.
+That count comes from a database, which ChatGPT doesn't have on its own. The [Finance Database MCP server](/projects/financedatabase/mcp) lets ChatGPT search the [Finance Database](/projects/financedatabase), 300,000+ stocks, ETFs, indices and (crypto)currencies, by name or by ISIN. It is free and hosted, and it needs no API key and no sign-in. Every company sits in one of 11 sectors, 25 industry groups and 75 industries, and every ETF has a category and an issuer, so 'the large railroads of North America' becomes one filter.
 
-It pairs well with the [Finance Toolkit MCP server](/projects/financetoolkit/mcp). The Finance Database finds the group and the Finance Toolkit calculates on it: margins, returns on capital, valuations, betas, drawdowns and holdings overlap. This article adds both servers to ChatGPT and works through six questions that use them in that order, first the search and then the analysis. It is the ChatGPT edition of [the Claude version of this guide](/articles/find-stocks-and-etfs-with-claude), with six new questions.
+It works well together with the [Finance Toolkit MCP server](/projects/financetoolkit/mcp), which takes the group the Finance Database finds and calculates margins, returns on capital, valuations, betas, drawdowns and holdings overlap for it. This article adds both servers to ChatGPT and works through six questions that start with the search and continue with the analysis. It is the ChatGPT edition of [the Claude version of this guide](/articles/find-stocks-and-etfs-with-claude), with six new questions.
 
 <div class="ca-strip">
   <div><strong>2 plugins</strong><span>one to find, one to analyze, in the same chat</span></div>
@@ -50,12 +50,12 @@ It pairs well with the [Finance Toolkit MCP server](/projects/financetoolkit/mcp
 <div class="ca-cards ca-cards--3">
   <div><i class="ca-icon fas fa-comments" aria-hidden="true"></i><p class="ca-card-title">A ChatGPT account</p><p>The free plan is enough. You add the server on chatgpt.com, and it then shows up in the phone app as well.</p></div>
   <div><i class="ca-icon fas fa-magnifying-glass" aria-hidden="true"></i><p class="ca-card-title">The Finance Database server</p><p>For the search. It is free and open source, so it needs no API key, no account and no sign-in.</p></div>
-  <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key; the free plan is enough to start.</p></div>
+  <div><i class="ca-icon fas fa-calculator" aria-hidden="true"></i><p class="ca-card-title">The Finance Toolkit server</p><p>For the analysis. It needs a <a href="/fmp" target="_blank">Financial Modeling Prep</a> key, for which the free plan is enough to start.</p></div>
 </div>
 
 You don't need to turn on Developer Mode first. If **Add custom MCP server** is missing from your Plugins page, the Codex route further down connects the same server.
 
-If you would rather run them yourself, both servers also install locally with one `uvx` command; see the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
+If you would rather run them yourself, both servers also install locally with one `uvx` command, which you can find on the [Finance Database](/projects/financedatabase/mcp#local-clients) and [Finance Toolkit](/projects/financetoolkit/mcp#local-clients) server pages. ChatGPT itself only connects to servers over a public URL, so the local route is for other clients.
 
 ## Connecting ChatGPT
 
@@ -68,7 +68,7 @@ ChatGPT adds a custom MCP server as a plugin. You add two of them in the web app
     https://financedatabase.jeroenbouma.com/mcp
     ```
 
-3. Choose **No authentication**. ChatGPT then warns about custom servers; tick **I understand and want to continue**.
+3. Choose **No authentication**. ChatGPT then warns about custom servers, so tick **I understand and want to continue**.
 4. Select **Create as a plugin** and install it.
 5. Repeat steps 1 to 4 with the name *Finance Toolkit*, the URL below and **OAuth** as the authentication.
 
@@ -76,10 +76,10 @@ ChatGPT adds a custom MCP server as a plugin. You add two of them in the web app
     https://financetoolkit.jeroenbouma.com/mcp
     ```
 
-6. Start a new chat, type `@` and select *Finance Database*, then `@` again for *Finance Toolkit*. On the first Finance Toolkit call a browser window asks for your [FMP API key](/fmp){:target="_blank"}; enter it once and you are done.
+6. Start a new chat, type `@` and select *Finance Database*, then `@` again for *Finance Toolkit*. On the first Finance Toolkit call a browser window asks for your [FMP API key](/fmp){:target="_blank"}, which you only have to enter once.
 {: .ca-steps}
 
-The Finance Database server follows the database itself, which is updated every week, so the lists stay current without anything to update on your side.
+The Finance Database server follows the database itself, which is updated every week, so the lists stay current and you don't have to update anything yourself.
 
 In a Business, Enterprise or Edu workspace the admin decides who may add a custom server, so if the **+** button offers none there, ask your admin. The [Finance Database](/projects/financedatabase/mcp#remote-chatgpt) and [Finance Toolkit](/projects/financetoolkit/mcp#remote-chatgpt) server pages keep these steps current when ChatGPT's menus change.
 
@@ -126,7 +126,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-rail-value" src="/assets/data/article-charts.json" label="EV/EBITDA against return on invested capital" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-rail-market" src="/assets/data/article-charts.json" label="Total return and maximum drawdown since the end of 2020" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The search returns five railroads and three truckers under one industry. The railroads keep 32% to 40% of their revenue as operating income, Union Pacific the most at 40.1%, and no trucker comes close to that. On the capital it takes to earn it, the order turns around. Old Dominion, a trucker with a 24.8% margin, earns 23.4% on its invested capital, against 15.4% at Union Pacific and 6.0% at Canadian Pacific. Old Dominion is also the most expensive of the eight at 19.0 times EBITDA, against 12.5 to 15.3 times for the railroads. The best share of the eight is another trucker. XPO returned 360% since the end of 2020 on a margin of 8.9%, while the other seven returned 42% to 78%.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The search returns five railroads and three truckers under one industry. The railroads keep 32% to 40% of their revenue as operating income, Union Pacific the most at 40.1%, and no trucker comes close to that. The order turns around for the return on invested capital, where Old Dominion, a trucker with a 24.8% margin, earns 23.4%, against 15.4% at Union Pacific and 6.0% at Canadian Pacific. Old Dominion is also the most expensive of the eight at 19.0 times EBITDA, against 12.5 to 15.3 times for the railroads. In terms of share price, XPO, another trucker, did best with a return of 360% since the end of 2020 on a margin of 8.9%, while the other seven returned 42% to 78%.</p></div>
 <div class="ca-nums"><span><b>40.1%</b>Union Pacific operating margin</span><span><b>23.4% vs 15.4%</b>return on capital, Old Dominion vs Union Pacific</span><span><b>+360%</b>XPO since the end of 2020</span></div>
 </div>
 
@@ -143,7 +143,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-defence-margin" src="/assets/data/article-charts.json" label="EV/EBITDA against operating margin" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-defence-fall" src="/assets/data/article-charts.json" label="Maximum drawdown since January 2022" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>Six of the twelve returned more than 680% since the end of 2021, with Saab at the top at 1,201% and Rheinmetall at 941%. Airbus and MTU Aero Engines, which earn most of their money in civil aviation, roughly doubled. A large part of the rally is a higher price for the same earnings. Rheinmetall went from 4.1 to 33.2 times EBITDA between 2021 and 2025 and Saab from 6.0 to 27.4, while Rheinmetall's operating margin rose from 11% to 17%. Safran's multiple was 22.1 in 2021 and 22.0 in 2025. The share with the highest multiple also fell the hardest on the way: Rheinmetall's largest fall from a peak is 64.8%, against 20.7% for Thales.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>Six of the twelve returned more than 680% since the end of 2021, with Saab at the top at 1,201% and Rheinmetall at 941%. Airbus and MTU Aero Engines, which earn most of their money in civil aviation, roughly doubled. A large part of the rally is a higher price for the same earnings. Rheinmetall went from 4.1 to 33.2 times EBITDA between 2021 and 2025 and Saab from 6.0 to 27.4, while Rheinmetall's operating margin rose from 11% to 17%. Safran's multiple was 22.1 in 2021 and 22.0 in 2025. Rheinmetall, which has the highest multiple, also fell the hardest along the way, with a largest fall from a peak of 64.8% against 20.7% for Thales.</p></div>
 <div class="ca-nums"><span><b>+1,201%</b>Saab since the end of 2021</span><span><b>4.1x → 33.2x</b>Rheinmetall EV/EBITDA, 2021 to 2025</span><span><b>−64.8%</b>Rheinmetall, largest fall from a peak</span></div>
 </div>
 
@@ -160,7 +160,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-gold-years" src="/assets/data/article-charts.json" label="Calendar-year returns of gold, Newmont and Gold Fields" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-gold-margins" src="/assets/data/article-charts.json" label="Operating margins of six gold miners" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>Day to day, yes. Every one of the six moves more than gold, with betas from 1.44 for Newmont to 1.90 for AngloGold Ashanti and Gold Fields. Over the whole period it depends on the miner. Gold returned 90% since the end of 2020, Newmont 112% and Barrick 80%, less than the metal it digs up, while Gold Fields returned 399%. For Newmont the whole gain came in one year. In 2025 gold rose 63.7% and Newmont 172.8%, after three years in a row in which the share fell and gold did not lose more than 1%. Newmont's operating margin went from 5.5% in 2023 to 48.6% in 2025, because the costs of a mine move far less than the gold price.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>On a daily basis they are, as every one of the six moves more than gold, with betas from 1.44 for Newmont to 1.90 for AngloGold Ashanti and Gold Fields. Over the whole period it depends on the miner. Gold returned 90% since the end of 2020, Newmont 112% and Barrick 80%, less than the metal it digs up, while Gold Fields returned 399%. Newmont made its whole gain in 2025, when gold rose 63.7% and the share 172.8%, after three years in a row in which the share fell and gold did not lose more than 1%. Newmont's operating margin went from 5.5% in 2023 to 48.6% in 2025, because the costs of a mine move far less than the gold price.</p></div>
 <div class="ca-nums"><span><b>1.44 to 1.90</b>beta of the six miners to gold</span><span><b>+172.8% vs +63.7%</b>Newmont vs gold in 2025</span><span><b>+80% vs +90%</b>Barrick vs gold since the end of 2020</span></div>
 </div>
 
@@ -176,7 +176,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-bitcoin-return" src="/assets/data/article-charts.json" label="Total return of bitcoin and six bitcoin funds since 11 January 2024" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-bitcoin-years" src="/assets/data/article-charts.json" label="Calendar-year returns of bitcoin and three funds" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The funds that hold bitcoin did what they say. From 11 January 2024 to 10 December 2026 bitcoin ended 1.2% higher, and IBIT and FBTC ended 0.5% and 0.6% higher. The futures fund BITO lost 12.9% over the same period and the older Grayscale trust GBTC 10.4%. The two funds that reset every day lost money in a market that went nowhere: the 2x fund BITX lost 71.0% and the short fund BITI 35.3%. Year by year it looks as follows. In 2024 bitcoin doubled (+101.4%) and BITX returned 124.9%, well short of twice that. In 2026 bitcoin fell 46.4% and BITX 78.9%. At its worst BITX was 90.7% below its peak, against 65.5% for bitcoin.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The funds that hold bitcoin did what they say. From 11 January 2024 to 10 December 2026 bitcoin ended 1.2% higher, and IBIT and FBTC ended 0.5% and 0.6% higher. The futures fund BITO lost 12.9% over the same period and the older Grayscale trust GBTC 10.4%. The two funds that reset every day both lost money while bitcoin ended close to where it started, 71.0% for the 2x fund BITX and 35.3% for the short fund BITI. In 2024 bitcoin doubled (+101.4%) and BITX returned 124.9%, well short of twice that. In 2026 bitcoin fell 46.4% and BITX 78.9%. At its worst BITX was 90.7% below its peak, against 65.5% for bitcoin.</p></div>
 <div class="ca-nums"><span><b>+1.2%</b>bitcoin, January 2024 to December 2026</span><span><b>−71.0%</b>the 2x fund BITX</span><span><b>−35.3%</b>the short fund BITI</span></div>
 </div>
 
@@ -192,7 +192,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-isin-overlap" src="/assets/data/article-charts.json" label="Holdings overlap of the three funds" %}</div>
 <div class="mcp-show__cell">{% include ft-chart.html id="gptfd-isin-years" src="/assets/data/article-charts.json" label="Calendar-year returns of the three funds in euros" %}</div>
 </div>
-<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The three ISINs are the iShares Core MSCI World, the iShares Core S&amp;P 500 and the Vanguard FTSE All-World, with 32 listings between them in five currencies. As a portfolio they are close to one position. The MSCI World and the All-World fund have 84% of their holdings in common, and the S&amp;P 500 fund shares 71% with the first and 61% with the second. Their weekly returns have a correlation of 0.97 to 0.995, and at their worst all three stood a third below their peak: 33.6%, 33.7% and 33.3%. What differs is the share of the United States. In euros, 100 at the end of 2019 became 251 in the S&amp;P 500 fund, 226 in MSCI World and 216 in the All-World fund, and 2025 was the one full year in which the order turned around, at 4.0%, 7.1% and 8.4%.</p></div>
+<div class="mcp-show__verdict"><p class="mcp-show__label"><i class="fas fa-lightbulb" aria-hidden="true"></i> What the data shows</p><p>The three ISINs are the iShares Core MSCI World, the iShares Core S&amp;P 500 and the Vanguard FTSE All-World, with 32 listings between them in five currencies. As a portfolio they are close to one position. The MSCI World and the All-World fund have 84% of their holdings in common, and the S&amp;P 500 fund shares 71% with the first and 61% with the second. Their weekly returns have a correlation of 0.97 to 0.995, and at their worst all three stood a third below their peak: 33.6%, 33.7% and 33.3%. The main difference is how much each fund has in the United States. In euros, 100 at the end of 2019 became 251 in the S&amp;P 500 fund, 226 in MSCI World and 216 in the All-World fund, and 2025 was the one full year in which the order turned around, at 4.0%, 7.1% and 8.4%.</p></div>
 <div class="ca-nums"><span><b>84%</b>overlap, MSCI World and FTSE All-World</span><span><b>0.97 to 0.995</b>correlation of weekly returns</span><span><b>251 vs 216</b>100 since 2019, S&amp;P 500 vs All-World</span></div>
 </div>
 
@@ -211,7 +211,7 @@ Below are six real questions, and each dashboard is the data the two servers ret
 <div class="ca-nums"><span><b>238 vs 173</b>DAX with and without dividends</span><span><b>177 and 174</b>CAC 40 and FTSE 100</span><span><b>2.3 to 4.0 points</b>the dividend gap per year</span></div>
 </div>
 
-Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. The Finance Toolkit server answers many more questions on its own, from a cost of capital to macro data, in [How to Connect ChatGPT to Live Financial Data for Stock Analysis](/articles/connect-chatgpt-to-financial-data). The [Playground](/projects/mcp-chat?server=fd) has the answers the Finance Database server gave to many more searches.
+Every list comes from the open [Finance Database](/projects/financedatabase) and every number from a documented [Finance Toolkit](/projects/financetoolkit/docs) method, so you can check both. For questions that only need the Finance Toolkit server, from a cost of capital to macro data, see [How to Connect ChatGPT to Live Financial Data for Stock Analysis](/articles/connect-chatgpt-to-financial-data). The [Playground](/projects/mcp-chat?server=fd) has the answers the Finance Database server gave to many more searches.
 
 <div class="article-cta">
   <p class="article-cta__title">Ask your own questions</p>
@@ -232,7 +232,7 @@ Every list comes from the open [Finance Database](/projects/financedatabase) and
 
 ## Not a ChatGPT User?
 
-Both servers work with any MCP-compatible client. The links below go to the steps for the Finance Database; the [Finance Toolkit MCP server](/projects/financetoolkit/mcp#installation) page has the same steps for the Finance Toolkit, including where to enter your FMP key:
+Both servers work with any MCP-compatible client. The links below go to the steps for the Finance Database, and the [Finance Toolkit MCP server](/projects/financetoolkit/mcp#installation) page has the same steps for the Finance Toolkit, including where to enter your FMP key:
 
 <div class="ca-clients">
   <a href="/articles/find-stocks-and-etfs-with-claude"><i class="fas fa-comments" aria-hidden="true"></i>Claude<i class="fas fa-arrow-right ca-clients__go" aria-hidden="true"></i></a>
