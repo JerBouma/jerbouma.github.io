@@ -60,7 +60,7 @@ def charts() -> dict:
         raise SystemExit("Set FINANCIAL_MODELING_PREP_KEY first.")
     out = {}
 
-    toolkit = Toolkit(["^IXIC", "^GSPC"], api_key=API_KEY, start_date="1971-02-05", end_date="2024-12-31", benchmark_ticker=None, progress_bar=False)
+    toolkit = Toolkit(["^IXIC", "^GSPC"], api_key=API_KEY, start_date="1971-02-05", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
     closes = toolkit.get_historical_data()["Close"].astype(float)
     closes.index = closes.index.astype(str)
     nasdaq = closes["^IXIC"].dropna()
@@ -86,7 +86,7 @@ def charts() -> dict:
     }
 
     # 2. the valuation of the S&P 500: ten-year earnings, and price against twelve-month earnings
-    economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
     shiller = economics.get_shiller_stock_market_data()
     shiller.index = shiller.index.astype(str)
     shiller = shiller[["Price", "Earnings", "P/E", "CAPE"]].astype(float)
@@ -144,21 +144,33 @@ def charts() -> dict:
     cpi.index = cpi.index.astype(str)
     deflator = pd.Series(nasdaq.index.str[:7].map(cpi).to_numpy(), index=nasdaq.index) / cpi.loc["2000-03"]
     record = nasdaq.loc["2000-03-10"]
-    since = pd.DataFrame({"nominal": nasdaq / record - 1, "real": nasdaq / deflator / record - 1}).loc["2000-03-10":"2018-01-31"]
-    weekly = since.copy()
-    weekly.index = pd.to_datetime(weekly.index)
-    weekly = weekly.groupby(weekly.index.to_period("W-FRI")).tail(1)
-    weekly.index = weekly.index.strftime("%Y-%m-%d")
-    out["dc-recovery"] = chart(
-        "line", "The Nasdaq Composite against its record of March 2000", weekly,
-        {"nominal": "In dollars", "real": "After consumer prices"}, "percent",
-        subtitle="Nasdaq Composite as a percentage above or below its close of 10 March 2000, in dollars and adjusted for US consumer prices, last close of each week, 10 March 2000 to 31 January 2018",
-        note=[
+    since = pd.DataFrame({"nominal": nasdaq / record - 1, "real": nasdaq / deflator / record - 1}).loc["2000-03-10":"2025-12-31"]
+
+    def weekly(frame):
+        """The last close of each week."""
+        out_frame = frame.copy()
+        out_frame.index = pd.to_datetime(out_frame.index)
+        out_frame = out_frame.groupby(out_frame.index.to_period("W-FRI")).tail(1)
+        out_frame.index = out_frame.index.strftime("%Y-%m-%d")
+        return out_frame
+
+    names = {"nominal": "In dollars", "real": "After consumer prices"}
+    title = "The Nasdaq Composite against its record of March 2000"
+    out["dc-recovery"] = {
+        "type": "tabs",
+        "title": title,
+        "subtitle": "Nasdaq Composite as a percentage above or below its close of 10 March 2000, in dollars and adjusted for US consumer prices, last close of each week, 10 March 2000 to 31 January 2018 and to 31 December 2025",
+        "note": [
             "The index first closed above its record of 10 March 2000 on 23 April 2015, 3,802 trading days later. Adjusted for consumer prices, which rose 38.2% between March 2000 and April 2015, the first close above it came on 19 January 2018.",
             "The adjusted line divides each close by the consumer price index of its month, with March 2000 at 1. The chart shows the last close of each week, so the daily low of 9 October 2002 (77.9% below the record) falls between two points.",
             "The index is a price index without dividends, and its members changed over these years: companies that failed left it and new listings entered.",
         ],
-        source=f"{NASDAQ_SOURCE}; consumer prices from {SHILLER_SOURCE}")
+        "source": f"{NASDAQ_SOURCE}; consumer prices from {SHILLER_SOURCE}",
+        "tabs": [
+            tab("2000 to 2018", chart("line", title, weekly(since.loc[:"2018-01-31"]), names, "percent")),
+            tab("2000 to 2025", chart("line", title, weekly(since), names, "percent")),
+        ],
+    }
 
     # 5. the falls from the records of 2000 and 2021, with the earnings and valuation of the S&P 500
     paths = {}
