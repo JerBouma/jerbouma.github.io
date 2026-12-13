@@ -80,14 +80,32 @@ def charts() -> dict:
     policy = policy.reindex(yields.index).ffill()
 
     window = yields.loc["1993-01-01":"1995-12-31"]
-    out["b94-yields"] = chart(
-        "line", "US Treasury yields", window, {"30 Year": "30-year", "10 Year": "10-year", "2 Year": "2-year"}, "percent",
-        subtitle="Par yields on US Treasury securities with 2, 10 and 30 years to maturity, daily, January 1993 to December 1995",
-        note=[
+    # the same yields to December 2025, the last reading of each month
+    later = FixedIncome(start_date="1990-01-01", end_date="2025-12-31").get_treasury_rates()
+    later.index = later.index.astype(str)
+    later = later.loc["1993-01-01":"2025-12-31", ["2 Year", "10 Year", "30 Year"]]
+    month_ends = later.groupby(later.index.str[:7]).last()
+    names = {"30 Year": "30-year", "10 Year": "10-year", "2 Year": "2-year"}
+    out["b94-yields"] = {
+        "type": "tabs",
+        "title": "US Treasury yields",
+        "subtitle": "Par yields on US Treasury securities with 2, 10 and 30 years to maturity, daily, January 1993 to December 1995, and in the second tab at each month end to December 2025",
+        "note": [
             "These are the Treasury's constant maturity rates: each day it fits a curve through the yields of the most recently issued securities and reads off the yield at fixed maturities. No single bond is followed.",
-            "The 10-year yield was lowest on 15 October 1993, at 5.19%, and highest on 7 November 1994, at 8.05%.",
+            "From 1993 to 1995 the 10-year yield was lowest on 15 October 1993, at 5.19%, and highest on 7 November 1994, at 8.05%.",
+            "The second tab has one reading per month, so it misses highs and lows within a month. The 30-year line has a gap from 2002 to 2006, when the Treasury did not publish that maturity.",
         ],
-        source=TREASURY_SOURCE)
+        "source": TREASURY_SOURCE,
+        "tabs": [
+            tab("1993 to 1995", chart("line", "US Treasury yields, 1993 to 1995", window, names, "percent")),
+            tab("1993 to 2025", chart("line", "US Treasury yields, 1993 to 2025", month_ends, names, "percent")),
+        ],
+    }
+
+    ten = later["10 Year"].dropna()
+    print("December 2025:", ten.iloc[-1], "lowest:", ten.min(), ten.idxmin(), "highest after 7 November 1994:", ten.loc["1994-11-08":].max())
+    thirty = later["30 Year"]
+    print("30-year missing:", thirty[thirty.isna()].index[[0, -1]].tolist())
 
     rates = pd.DataFrame({"policy": policy, "two": yields["2 Year"]}).loc["1993-01-01":"1995-12-31"]
     rates["gap"] = rates["two"] - rates["policy"]

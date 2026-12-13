@@ -34,18 +34,25 @@ How did a quarter of a point start what Fortune magazine called [the great bond 
 
 ## The 10-Year Yield Rose 2.24 Points in Nine Months
 
-The federal funds target had been at 3.00% since September 1992, the end of a long series of cuts. The statement of 4 February 1994 said that the Federal Open Market Committee had decided to "[increase slightly the degree of pressure on reserve positions](https://www.federalreserve.gov/fomc/19940204default.htm){:target="_blank"}", and it was [the first time the committee announced a change after its meeting](https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html){:target="_blank"}. Six more increases followed, the last on 1 February 1995, and they took the target to 6.00%. Treasury yields with 2, 10 and 30 years to maturity over those years:
+The federal funds target had been at 3.00% since September 1992, the end of a long series of cuts. The statement of 4 February 1994 said that the Federal Open Market Committee had decided to "[increase slightly the degree of pressure on reserve positions](https://www.federalreserve.gov/fomc/19940204default.htm){:target="_blank"}", and it was [the first time the committee announced a change after its meeting](https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html){:target="_blank"}. Six more increases followed, the last on 1 February 1995, and they took the target to 6.00%. Treasury yields with 2, 10 and 30 years to maturity over those years, and in the second tab up to December 2025:
 
 {% capture code_yields %}
 ```python
 # pip install financetoolkit
 from financetoolkit import FixedIncome
 
-fixedincome = FixedIncome(start_date="1990-01-01", end_date="2022-12-31")
+fixedincome = FixedIncome(start_date="1990-01-01", end_date="2025-12-31")
 
-yields = fixedincome.get_treasury_rates()
-yields.index = yields.index.astype(str)
-yields = yields.loc["1993-01-01":"1995-12-31", ["2 Year", "10 Year", "30 Year"]]
+all_yields = fixedincome.get_treasury_rates()
+all_yields.index = all_yields.index.astype(str)
+all_yields = all_yields.loc["1993-01-01":"2025-12-31", ["2 Year", "10 Year", "30 Year"]]
+
+# the last reading of each month, for the chart to December 2025
+month_ends = all_yields.groupby(all_yields.index.str[:7]).last()
+latest = all_yields.loc["2025-12-31"]
+
+# the first chart, 1993 to 1995
+yields = all_yields.loc[:"1995-12-31"]
 
 # the rise from the day before the first increase to each yield's highest level
 before = yields.loc["1994-02-03"]
@@ -56,7 +63,7 @@ rise = highest - before
 slope = yields["10 Year"] - yields["2 Year"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="b94-yields" src="/assets/data/article-charts.json" label="US Treasury yields with 2, 10 and 30 years to maturity, 1993 to 1995" code=code_yields mcp="What were the daily US Treasury par yields for the 2-year, 10-year and 30-year maturities from January 1993 to December 1995, and by how much did each rise between 3 February 1994 and its highest level in 1994?" %}
+{% include ft-chart.html id="b94-yields" src="/assets/data/article-charts.json" label="US Treasury yields with 2, 10 and 30 years to maturity, 1993 to 1995 and 1993 to 2025" code=code_yields mcp="What were the daily US Treasury par yields for the 2-year, 10-year and 30-year maturities from January 1993 to December 2025, by how much did each rise between 3 February 1994 and its highest level in 1994, and where did each stand at the end of December 2025?" %}
 
 **The 10-year yield went from 5.81% on 3 February 1994 to 8.05% on 7 November, a rise of 2.24 percentage points, or 224 basis points, in nine months.**
 
@@ -64,7 +71,9 @@ The yield had turned before the Fed did. Its low was 5.19% on 15 October 1993, s
 
 The short end moved most. The 2-year yield rose from 4.28% to 7.74% on 23 December 1994, which is 346 basis points, and the 30-year yield rose 185 basis points.
 
-The curve therefore flattened. The 10-year yield was 153 basis points above the 2-year yield on 3 February and 15 basis points above it on 30 December. That pattern points at the cause. A sell-off led by short maturities is about the expected path of the policy rate, and less about inflation in the distant future.
+The curve therefore flattened. The 10-year yield was 153 basis points above the 2-year yield on 3 February and 15 basis points above it on 30 December. That pattern points at the cause, as a sell-off led by short maturities has more to do with the expected path of the policy rate than with inflation in the distant future.
+
+Up to the end of 2025 the 10-year yield did not get back to the 8.05% of November 1994, and on 4 August 2020 it was down to 0.52%. In December 2025 it closed the month at 4.18%.
 
 ## Investors Priced In More Than the Fed Delivered
 
@@ -148,7 +157,7 @@ On Friday 1 April the employment report showed [456,000 new payroll jobs in Marc
 
 Between 4 February and 7 November the yield rose on 98 of 190 trading days and fell on 76, so there were plenty of days on which prices recovered.
 
-The ten largest daily rises add up to 190 basis points, against a net rise of 224 over the whole period. An investor who waited for calm before judging the new level of yields got few chances to do so. The Bank for International Settlements gave forced selling a part in this in [its annual report on that year](https://www.bis.org/publications/annual-report-1995){:target="_blank"}: investors who had borrowed to hold bonds had to sell into falling prices to meet margin calls, and holders of mortgage securities sold Treasuries to hedge. The daily yields are in line with that account and can't confirm it.
+The ten largest daily rises add up to 190 basis points, against a net rise of 224 over the whole period. An investor who waited for calm before judging the new level of yields got few chances to do so. The Bank for International Settlements gave forced selling a part in this in [its annual report on that year](https://www.bis.org/publications/annual-report-1995){:target="_blank"}: investors who had borrowed to hold bonds had to sell into falling prices to meet margin calls, and holders of mortgage securities sold Treasuries to hedge. The daily yields are in line with that account, but they can't confirm it.
 
 ## A 30-Year Bond Lost 15.9% With Coupons Included
 
@@ -274,18 +283,18 @@ The 10-year yield rose 173 basis points, to 3.88% from 2.15%, against 222. In 19
 
 The difference is in the income. A coupon of 5.81% paid 4.6 points over the period and a coupon of 2.15% paid 1.7.
 
-A low coupon also makes a bond more sensitive to its yield: the modified duration, the percentage the price loses for a rise of one percentage point in yield, was 9.0 for the 10-year bond of March 2022 and 7.5 for the one of February 1994. That is how a smaller rise in yield produced nearly the same price loss.
+A low coupon also makes a bond more sensitive to its yield: the modified duration, the percentage the price loses for a rise of one percentage point in yield, was 9.0 for the 10-year bond of March 2022 and 7.5 for the one of February 1994, which is how a smaller rise in yield produced nearly the same price loss.
 
 So for a round of rate increases I would look at three things before the size of the first step. The first is the gap between the 2-year yield and the policy rate, which shows how much is priced in and whether that changes. The second is the level of yields at the start, which sets both the income that cushions a loss and the duration that makes it larger. The third is how much of the market is held with borrowed money. The first two can be read from the yield curve on any day, and the third could not be read from any public series in 1994.
 
 
 ### Data and method
 
-**Source:** the daily "[par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"}" of the US Department of the Treasury, 1990 to 2022, and the daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements, 1990 to 2022.
+**Source:** the daily "[par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"}" of the US Department of the Treasury, 1990 to 2025, and the daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements, 1990 to 2022.
 
 **How the series is built:** the Treasury derives its rates each day from the closing bid prices of the most recently auctioned securities and reads the par yield at fixed maturities off the fitted curve, so they are constant maturity rates and not the yield of one bond. The policy rate is the federal funds target, and from December 2008 the midpoint of the target range.
 
-**What I did to it:** daily changes are first differences in percentage points. The volatility multiple is a day's change divided by the standard deviation of the 252 changes before it. For the bond returns I took a bond bought at par with a coupon equal to that day's yield and two coupons a year, priced it each day at the yield for its remaining life, interpolated in a straight line between the two nearest maturities, and added accrued interest and the coupons paid, without reinvesting them.
+**What I did to it:** daily changes are first differences in percentage points. The volatility multiple is a day's change divided by the standard deviation of the 252 changes before it. For the bond returns I took a bond bought at par with a coupon equal to that day's yield and two coupons a year, priced it each day at the yield for its remaining life, interpolated in a straight line between the two nearest maturities, and added accrued interest and the coupons paid, without reinvesting them. The yield chart that runs to December 2025 takes the last reading of each month.
 
 **Limits:** a real Treasury bond trades at its own yield, which differs a little from the fitted curve, and an index of many bonds has a shorter duration than a newly issued one, so the returns here are those of three hypothetical bonds and not of the market. The 2-year yield holds a risk premium next to the expected policy rate. The role of leverage and mortgage hedging comes from the sources named in the text and can't be seen in the yields.
 
