@@ -16,7 +16,7 @@ standfirst: "A pandemic closed large parts of the economy within weeks, and shar
 key_points:
   - "The S&P 500 fell 33.9% between 19 February and 23 March 2020. It was 30% below its record after 22 trading days, against 31 in 1929 and 38 in 1987."
   - "On 18 August 2020 the index closed at a new record, 126 trading days after the old one. The next shortest round trip after a fall of 20% or more took 310 trading days."
-  - "The recovery was paid for with valuation: between December 2019 and December 2020 earnings per share fell 32.5% and the price rose 16.3%. In 2022, with interest rates rising, a fall of 25.4% took 513 trading days to make good."
+  - "The recovery came from a higher valuation. Between December 2019 and December 2020 earnings per share fell 32.5% and the price rose 16.3%. In 2022, with interest rates rising, a fall of 25.4% took 513 trading days to make good."
 cover:
   image: /assets/images/articles/covid-stock-market-crash-2020/cover.jpg
   alt: "A man with a face mask walks a small dog past the fenced-off front of the New York Stock Exchange, which is hung with American flags, on an otherwise empty street in April 2020."
@@ -33,14 +33,14 @@ Was the Covid stock market crash of 2020 the fastest on record, and why was it o
 
 ## The S&P 500 Lost 33.9% in 23 Trading Days
 
-At its record of 19 February the index was 4.8% above its level at the end of 2019. The fall started the next day. On 27 February, six trading days after the record, the index was more than 10% below it, the usual threshold for a correction, and on 12 March it passed 20%, the threshold for a bear market. The index over the first eight months of 2020, with its distance to the record in the second tab:
+At its record of 19 February the index was 4.8% above its level at the end of 2019. The fall started the next day. On 27 February, six trading days after the record, the index was more than 10% below it, the usual threshold for a correction, and on 12 March it passed 20%, the threshold for a bear market. The index over the first eight months of 2020, with its distance to the record in the second tab and the daily closes up to the end of 2025 in the third:
 
 {% capture code_index %}
 ```python
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1927-12-30", end_date="2024-12-31", benchmark_ticker=None)
+toolkit = Toolkit(["^GSPC"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="1927-12-30", end_date="2025-12-31", benchmark_ticker=None)
 
 close = toolkit.get_historical_data()["Close"].dropna().astype(float)
 close.index = close.index.astype(str)
@@ -49,6 +49,7 @@ close.index = close.index.astype(str)
 from_record = close / close.cummax() - 1
 
 index = close.loc["2020-01-02":"2020-08-31"]
+since_2020 = close.loc["2020-01-02":"2025-12-31"]
 from_record = from_record.loc["2020-01-02":"2020-08-31"]
 
 # the fall from the record to the low, and the rise from the low to the next record
@@ -56,13 +57,15 @@ fall = close.loc["2020-03-23"] / close.loc["2020-02-19"] - 1
 rise = close.loc["2020-08-18"] / close.loc["2020-03-23"] - 1
 ```
 {% endcapture %}
-{% include ft-chart.html id="cv-index" src="/assets/data/article-charts.json" label="Daily close of the S&P 500 and its distance to the record, January to August 2020" code=code_index mcp="What was the daily close of the S&P 500 (^GSPC) on 19 February 2020, 23 March 2020 and 18 August 2020, and what was its largest drawdown between 1 January and 31 August 2020?" %}
+{% include ft-chart.html id="cv-index" src="/assets/data/article-charts.json" label="Daily close of the S&P 500 and its distance to the record, January to August 2020, and the daily close from 2020 to 2025" code=code_index mcp="What was the daily close of the S&P 500 (^GSPC) on 19 February 2020, 23 March 2020 and 18 August 2020, and what was its largest drawdown between 1 January and 31 August 2020, and at what level did it close on 31 December 2025?" %}
 
 **From 3,386.15 on 19 February to 2,237.40 on 23 March the index lost 33.9% in 23 trading days, which is 33 days on the calendar.**
 
 The way back started just as abruptly. Three trading days after the low the index was 17.6% higher, and on 14 April, after 15 trading days, it had regained half of the points it had lost.
 
 The second half took much longer. The first close above the February record came on 18 August, which is 103 trading days after the low. A loss of 33.9% needs a gain of 51.5% to undo it, so in percentages the rise from the low was larger than the fall, and it took more than four times as long.
+
+The index went on to rise well beyond that. In December 2025 it closed the year at 6,845.50, which is 102% above the record of February 2020 and just over three times the low of March 2020.
 
 ## No Fall of 30% From a Record Came Faster
 
@@ -119,9 +122,9 @@ largest_16_days = (close / close.shift(16) - 1).nsmallest(5)
 
 The other four falls of that size, which ended in 1970, 1974, 2002 and 2009, needed between 250 and 373 trading days to get there. The order is the same at 20%, which took 16 trading days in 2020 and 30 in 1929. In 1987 the index crossed both thresholds on one day, 19 October.
 
-The record is one of speed from a peak, and 1929 keeps a different one. That autumn the index drifted lower for a month after its record and then lost 38.8% in the 16 trading days to 13 November 1929. No stretch of 16 days in 2020 comes close to that. What was new in 2020 is that a market at its highest level ever went straight into a fall of this size, without the weeks of weakness that came first in 1929 and 1987.
+So 2020 holds the record for speed from a peak, but 1929 holds another one. That autumn the index drifted lower for a month after its record and then lost 38.8% in the 16 trading days to 13 November 1929. No stretch of 16 days in 2020 comes close to that. What was new in 2020 is that a market at its highest level ever went straight into a fall of this size, without the weeks of weakness that came first in 1929 and 1987.
 
-The round trip is where 2020 stands furthest apart from the rest. From record to record took 126 trading days, and the next shortest of the 12 was 310 days, from February 1966 to May 1967. After 1987 it took 485 trading days, and after 1929 it took until 22 September 1954.
+In terms of the round trip, 2020 stands even further apart from the rest. From record to record took 126 trading days, and the next shortest of the 12 was 310 days, from February 1966 to May 1967. After 1987 it took 485 trading days, and after 1929 it took until 22 September 1954.
 
 Counted from the low alone, 2020 does not come first. After the low of 12 August 1982 the index needed 58 trading days for a new record, against 103 in 2020, but that fall had been 27.1% and had taken 430 trading days.
 
@@ -197,7 +200,7 @@ highest_before = unemployment.loc[:"2020-02"].agg(["max", "idxmax"])
 
 The highest reading before that was 10.4%, in January 1983, and after the financial crisis of 2008 the peak was 10.0%, in October 2009. The Bureau of Labor Statistics reported in its first estimate that [payrolls had fallen by 20.5 million in April](https://www.bls.gov/news.release/archives/empsit_05082020.htm){:target="_blank"}.
 
-What stands out next to the share prices is the order of events. The low in the index came on 23 March, before one month of this was in the statistics. When the April report came out on 8 May, the index was 30.9% above its low. Unemployment came down quickly as well, but not quickly enough to explain the market. In August 2020, the month of the new record, the rate was 8.4%. In the 37 years of the series before the pandemic it had been that high in 45 months, all of them in or just after the recessions of the early 1980s and of 2008.
+When you put this next to the share prices, the order of events stands out. The low in the index came on 23 March, before one month of this was in the statistics. When the April report came out on 8 May, the index was 30.9% above its low. Unemployment came down quickly as well, but not quickly enough to explain the market. In August 2020, the month of the new record, the rate was 8.4%. In the 37 years of the series before the pandemic it had been that high in 45 months, all of them in or just after the recessions of the early 1980s and of 2008.
 
 ## Earnings Fell 32.5% and the Index Rose 16.3%
 
@@ -292,7 +295,7 @@ So when share prices fall, I would look at what interest rates do alongside them
 
 ### Data and method
 
-**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, from S&P Dow Jones Indices via FinancialModelingPrep. The monthly [unemployment rate](https://data-explorer.oecd.org/){:target="_blank"} of the OECD, 1983 to 2021. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, December 2019 to December 2021. The daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements and the daily "[par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"}" of the US Treasury, 2019 to 2024.
+**Source:** the daily closes of the S&P 500 from 30 December 1927 to 31 December 2024, and up to 31 December 2025 for the third tab of the first chart, from S&P Dow Jones Indices via FinancialModelingPrep. The monthly [unemployment rate](https://data-explorer.oecd.org/){:target="_blank"} of the OECD, 1983 to 2021. Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, December 2019 to December 2021. The daily [central bank policy rates](https://data.bis.org/topics/CBPOL){:target="_blank"} of the Bank for International Settlements and the daily "[par yield curve rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve){:target="_blank"}" of the US Treasury, 2019 to 2024.
 
 **How the series is built:** the S&P 500 is a price index without dividends, and before 1957 its history is that of the S&P Composite of 90 shares. Shiller's price is the average of the daily closes in a month, and his earnings are the reported earnings per share of the previous twelve months, interpolated between quarters. The policy rate is the midpoint of the federal funds target range on the day a change took effect.
 
