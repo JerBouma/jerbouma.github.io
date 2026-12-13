@@ -229,7 +229,7 @@ checks = pd.DataFrame(checks).T
 
 The second trap is the market. The Nasdaq-100 grew 14.4% a year from 1985 to 2025, faster than the S&P 500, and 3x of it grew 22.1% a year, which looks fine as an average. On the way it lost 99.96% from March 2000 to March 2009, and by December 2025 it had not passed its peak of March 2000. A 2x fund on the same index grew slightly faster than the 3x fund, but it fell 98.6% and needed until July 2020 to recover, so the long average hides a path that very few investors would have held.
 
-The third is the return series. The S&P 500 price index leaves out dividends, and a real fund earns them on its whole exposure while it pays for the borrowed part. On Kenneth French's US market returns with dividends, borrowing at the bill rate, 2x and 3x both grew 13.6% a year from 1928 to 2025, against 10.0% for the market, and a fee of 0.9% took both to 12.6%. Dividends raise the average return, which moves the leverage with the highest growth up from about 2.2 to about 2.5, but the 3x fund still added nothing over 2x, for a much deeper fall on the way.
+The third is the return series. The S&P 500 price index leaves out dividends, and a real fund earns them on its whole exposure while it pays for the borrowed part. On Kenneth French's US market returns with dividends, borrowing at the bill rate, 2x and 3x both grew 13.6% a year from 1928 to 2025, against 10.0% for the market, and a fee of 0.9% took both to 12.6%. Dividends raise the average return, which moves the leverage with the highest growth up from about 2.2 to about 2.5, but the 3x fund still added nothing over 2x, with a deeper fall on the way (99.9% against 98.4%).
 
 ## What This Means for a Leveraged Position
 
