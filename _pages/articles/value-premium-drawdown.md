@@ -70,7 +70,7 @@ t_value = premium.mean() / (premium.std() / np.sqrt(len(premium)))
 per_decade = premium.groupby(premium.index.year // 10 * 10).mean() * 12
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the US value premium, June 1926 to December 2025, and the average return per year of the premium per decade" code=code_growth mcp="Using Kenneth French's six US portfolios on size and book-to-market, what was the average return per year of cheap shares minus expensive shares in each decade from July 1926 to December 2025, and what was one dollar in it worth at the end?" %}
+{% include ft-chart.html id="vp-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the US value premium, June 1926 to December 2025, and the average return per year of the premium per decade" code=code_growth mcp="Using Kenneth French's six US portfolios on size and book-to-market with the long-short columns, what was the average return per year of the value premium HML in each decade from July 1926 to December 2025, and what was one dollar in it worth at the end?" %}
 
 **Over the 1,194 months cheap shares returned 4.2% a year more than expensive ones.** Over the full 99 years that difference is too large to be chance. It also came without much help from the market, because the portfolio buys as much as it sells.
 
@@ -116,7 +116,7 @@ ten_year_return = ((value_of_one_dollar / value_of_one_dollar.shift(120)) ** (1 
 periods_below_zero = (ten_year_return < 0).sum()
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-falls" src="/assets/data/article-charts.json" label="Fall of the US value premium below its earlier high, June 1926 to December 2025, and its return per year over the ten years before each month" code=code_falls mcp="Using Kenneth French's six US portfolios on size and book-to-market, how far did cheap shares minus expensive shares fall below their earlier high, and what were its ten worst months between July 1926 and December 2025?" %}
+{% include ft-chart.html id="vp-falls" src="/assets/data/article-charts.json" label="Fall of the US value premium below its earlier high, June 1926 to December 2025, and its return per year over the ten years before each month" code=code_falls mcp="Using Kenneth French's six US portfolios on size and book-to-market with the long-short columns, how far did the value premium HML fall below its earlier high, and what were its ten worst months between July 1926 and December 2025?" %}
 
 **From December 2006 to September 2020 the premium lost 57.9%, and at the end of December 2025 it was still 36.3% below its high.** The deepest fall before that was 43.7%, between August 1933 and March 1935, and the premium was back at its high two years later. The best-known one is the 39.9% between May 1998 and February 2000, during [the dot-com bubble](/articles/dot-com-bubble-2000), which was made up within a year.
 
@@ -233,7 +233,7 @@ sample = premium.loc["1963-07":"1990-12"]
 t_value_of_difference = (sample.mean() - after.mean()) / np.sqrt(sample.var() / len(sample) + after.var() / len(after))
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-periods" src="/assets/data/article-charts.json" label="Average return per year of the US value premium in four periods between July 1926 and December 2025, and the same for small and for large companies" code=code_periods mcp="Using Kenneth French's six US portfolios on size and book-to-market, what was the average return per year of cheap shares minus expensive shares in 1926 to 1963, 1963 to 1990, 1991 to 2006 and 2007 to 2025?" %}
+{% include ft-chart.html id="vp-periods" src="/assets/data/article-charts.json" label="Average return per year of the US value premium in four periods between July 1926 and December 2025, and the same for small and for large companies" code=code_periods mcp="Using Kenneth French's six US portfolios on size and book-to-market with the long-short columns, what was the average return per year (the monthly mean times 12) of the value premium HML in 1926 to 1963, 1963 to 1990, 1991 to 2006 and 2007 to 2025?" %}
 
 **In the 16 years after the sample of Fama and French ended, the premium was 6.8% a year, higher than the 5.1% in the sample.** It was 5.5% a year in the 37 years before their sample begins, which they had not looked at. The article did not end the premium, which held from January 1991 to December 2006 and then turned to 1.7% a year below zero between 2007 and 2025.
 
@@ -291,7 +291,7 @@ to_2006_per_year = to_2006.mean() * 12
 to_2006_t_value = to_2006.mean() / (to_2006.std() / np.sqrt(len(to_2006)))
 ```
 {% endcapture %}
-{% include ft-chart.html id="vp-regions" src="/assets/data/article-charts.json" label="Value of one dollar in the value premium of the United States and of the developed markets outside it, June 1990 to December 2025, and the premium in four markets before and after December 2006" code=code_regions mcp="What was the average return per year of Kenneth French's value factor HML in the United States, the developed markets outside the United States, Europe and Japan from July 1990 to December 2025?" %}
+{% include ft-chart.html id="vp-regions" src="/assets/data/article-charts.json" label="Value of one dollar in the value premium of the United States and of the developed markets outside it, June 1990 to December 2025, and the premium in four markets before and after December 2006" code=code_regions mcp="Using Kenneth French's daily value factor HML compounded into months, what was the average return per year (the monthly mean times 12) in the developed markets outside the United States, in Europe and in Japan from July 1990 to December 2025?" %}
 
 **Between July 1990 and December 2025 the premium was 5.0% a year in the developed markets outside the United States, against 2.1% in the United States.** The first is too large to be chance, while the second could simply be chance. Fama and French had found the premium in 12 of 13 markets in [Value versus Growth: The International Evidence](https://doi.org/10.1111/0022-1082.00080){:target="_blank"} (1998), and outside the United States it carried on.
 

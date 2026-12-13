@@ -94,7 +94,7 @@ table["CAPM"] = table["Beta after"] * premium
 reward_for_beta, return_at_zero = np.polyfit(table["Beta after"], table["Return"], 1)
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-line" src="/assets/data/article-charts.json" label="Return per year above Treasury bills of five groups of US industries sorted on beta, next to the return the CAPM gives, 1932 to 2025" code=code_line mcp="Using Kenneth French's 49 US industry portfolios, what was the compound growth rate per year of the industries Util, Food, Hlth, Chips and Banks between 1932 and 2025, and what was the return of the US market above Treasury bills in the same period?" %}
+{% include ft-chart.html id="cb-line" src="/assets/data/article-charts.json" label="Return per year above Treasury bills of five groups of US industries sorted on beta, next to the return the CAPM gives, 1932 to 2025" code=code_line mcp="Using Kenneth French's 49 industry portfolios (value-weighted), what were the beta against the market and the compound growth rate per year of the industries Util, Food, Chips and Banks between 1932 and 2025, and what was the return of the market above Treasury bills in the same period?" %}
 
 **The CAPM put the highest-beta group 5.4 percentage points a year above the lowest, and in the data the difference was 1.0 point.** A straight line through the five groups rises 2.5 points for one unit of beta, where the model says 9.1, the return of the market. At a beta of zero that line stands at 7.8% a year above Treasury bills, where the model says zero.
 
@@ -162,7 +162,7 @@ alphas = pd.DataFrame({name: capm(groups[name], market) for name in names}).T
 lowest_minus_highest = capm(groups["Lowest beta"] - groups["Highest beta"], market)
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-alpha" src="/assets/data/article-charts.json" label="CAPM alpha per year of five groups of US industries sorted on beta, with its 95 percent interval, 1932 to 2025" code=code_alpha mcp="Using Kenneth French's 49 US industry portfolios and his market factor, what was the beta of the industries Util, Food, Hlth, Chips and Banks between 1932 and 2025 as one period?" %}
+{% include ft-chart.html id="cb-alpha" src="/assets/data/article-charts.json" label="CAPM alpha per year of five groups of US industries sorted on beta, with its 95 percent interval, 1932 to 2025" code=code_alpha mcp="Using Kenneth French's 49 industry portfolios and his market factor, what was the CAPM alpha per year and the beta of the industries Util, Food, Chips and Banks between 1932 and 2025 as one period?" %}
 
 **The lowest-beta group earned 2.7 percentage points a year more than the CAPM gives for its beta, and the highest-beta group 1.7 points less.** The first of those is too large to be chance, while the second could simply be chance. A portfolio that holds the lowest group and sells the highest had an alpha of 4.4 points a year, which is too large to be chance as well.
 
@@ -224,7 +224,7 @@ months = pd.DataFrame({
 months.loc["Market"] = [market[fell].mean(), market[rose].mean(), market[worst_tenth].mean()]
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-months" src="/assets/data/article-charts.json" label="Average monthly return of five groups of US industries sorted on beta in the months in which the market fell and rose, 1932 to 2025" code=code_months mcp="Using Kenneth French's 49 US industry portfolios and his market factor, what were the betas of the industries Util, Food, Hlth, Chips and Banks in the months in which the market beat Treasury bills and in the months in which it did not, between 1932 and 2025?" %}
+{% include ft-chart.html id="cb-months" src="/assets/data/article-charts.json" label="Average monthly return of five groups of US industries sorted on beta in the months in which the market fell and rose, 1932 to 2025" code=code_months mcp="Using Kenneth French's 49 industry portfolios and his market factor, what was the average monthly return of the industries Util and Chips in the months in which the market beat Treasury bills and in the months in which it did not, between 1932 and 2025?" %}
 
 **In the 441 months in which the market fell, the highest-beta group lost 5.2% on average and the lowest 2.5%.** In the 687 months in which it rose they gained 4.8% and 3.0%. A beta from the five years before told quite well how a group would move with the market in the year after.
 
@@ -285,7 +285,7 @@ deepest_fall = (value_of_one_dollar / value_of_one_dollar.cummax() - 1).min()
 sharpe_ratio = groups.mean() * 12 / (groups.std() * np.sqrt(12))
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the fifth of US industries with the lowest beta and in the fifth with the highest, 1931 to 2025, and the volatility of the five groups" code=code_growth mcp="Using Kenneth French's 49 US industry portfolios, what were the volatility per year and the maximum drawdown of the industries Util and Chips between 1932 and 2025 as one period, and what was the compound growth rate per year of each?" %}
+{% include ft-chart.html id="cb-growth" src="/assets/data/article-charts.json" label="Value of one dollar in the fifth of US industries with the lowest beta and in the fifth with the highest, 1931 to 2025, and the volatility of the five groups" code=code_growth mcp="Using Kenneth French's 49 industry portfolios (value-weighted), what were the volatility per year, the maximum drawdown and the compound growth rate per year of the industries Util and Chips between 1932 and 2025?" %}
 
 **One dollar grew to $61,433 in the lowest-beta group and to $22,800 in the highest.** Compounded, that is 12.4% a year against 11.3%, so the group with the higher average return ended with less money. Its volatility was 25.7% a year against 15.5%, and its deepest fall from an earlier high was 76.9% against 43.2%. Both groups hold only shares, so this compares riskier with less risky shares and says nothing about shares against a savings account.
 
@@ -366,7 +366,7 @@ for column in ["SMB", "HML", "RMW", "CMA"]:
 other_portfolios = pd.DataFrame(other_portfolios).T
 ```
 {% endcapture %}
-{% include ft-chart.html id="cb-periods" src="/assets/data/article-charts.json" label="Return per year for one unit of beta across five groups of US industries in three periods, and the CAPM alpha of four Fama/French factor portfolios, 1963 to 2025" code=code_periods mcp="How did the five Fama and French factors of the United States (market, size, value, profitability and investment) correlate with each other between September 1981 and December 2025, taken as one period?" %}
+{% include ft-chart.html id="cb-periods" src="/assets/data/article-charts.json" label="Return per year for one unit of beta across five groups of US industries in three periods, and the CAPM alpha of four Fama/French factor portfolios, 1963 to 2025" code=code_periods mcp="Using Kenneth French's daily US factor returns compounded into months, what were the average return per year, the beta against the market and the CAPM alpha per year of the size factor SMB, the value factor HML, the profitability factor RMW and the investment factor CMA between July 1963 and December 2025?" %}
 
 **Between 1932 and 1964 one unit of beta earned 6.9 percentage points a year, about half of the market's 13.1.** Between 1965 and 1992 it cost 7.1 points a year, in a period in which the market returned 4.6. Fama and French looked at roughly those years in [The Cross-Section of Expected Stock Returns](https://doi.org/10.1111/j.1540-6261.1992.tb04398.x){:target="_blank"} (1992) and found no relation between beta and return. Between 1993 and 2025 beta earned 4.0 points against 9.1 for the market.
 
