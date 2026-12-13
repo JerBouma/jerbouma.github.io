@@ -27,11 +27,11 @@ SLUG = "volatility-clustering-garch"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
-SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2024"
-SOURCE_FRENCH = "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2024"
+SOURCE_SP = "S&P Dow Jones Indices, S&P 500 (daily closing prices) via Yahoo Finance, data to 31 December 2025"
+SOURCE_FRENCH = "Kenneth French Data Library, Fama/French research factors (daily), data to 31 December 2025"
 SOURCE_CHECK = (
     "S&P Dow Jones Indices, FTSE Russell, Deutsche Börse, Euronext, Nikkei, Hang Seng Indexes, TMX, B3, Korea "
-    "Exchange and BSE (daily closing prices of their main index) via Yahoo Finance, data to 31 December 2024"
+    "Exchange and BSE (daily closing prices of their main index) via Yahoo Finance, data to 31 December 2025"
 )
 MARKETS = {
     "^GSPC": "S&P 500",
@@ -55,7 +55,7 @@ def values(series, digits: int = 4) -> list:
 def daily_returns(ticker: str) -> pd.Series:
     """Daily price returns of one index, fetched on its own so no other market's holidays are filled in."""
     toolkit = Toolkit(
-        [ticker], api_key=KEY, start_date="1927-12-30", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None
+        [ticker], api_key=KEY, start_date="1927-12-30", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None
     )
     close = toolkit.get_historical_data(period="daily")["Close"].squeeze()
     close.index = close.index.to_timestamp()
@@ -77,7 +77,7 @@ def garch_fit(returns: pd.Series) -> dict:
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    sp500 = daily_returns("^GSPC").loc["1928-01-01":"2024-12-31"]
+    sp500 = daily_returns("^GSPC").loc["1928-01-01":"2025-12-31"]
     facts["days"] = len(sp500)
     size = sp500.abs()
 
@@ -88,6 +88,7 @@ def charts() -> tuple[dict, dict]:
         "size": [size.autocorr(lag) for lag in lags],
     }, index=list(lags))
     facts["acf"] = acf.loc[[1, 2, 5, 21, 63, 126, 250]].round(3).to_dict(orient="index")
+    facts["size correlation a year earlier"] = {"1928 to 2025": float(size.autocorr(250)), "1950 to 2025": float(size.loc["1950":].autocorr(250)), "1950 to 2025, one day": float(size.loc["1950":].autocorr(1))}
     facts["acf band"] = 1.96 / np.sqrt(len(sp500))
     big = size > size.quantile(0.9)
     facts["top tenth threshold"] = float(size.quantile(0.9))
@@ -100,7 +101,7 @@ def charts() -> tuple[dict, dict]:
     out["vc-acf"] = {
         "type": "line",
         "title": "Autocorrelation of the S&P 500's daily returns and of their size",
-        "subtitle": "Correlation of the daily return, and of the absolute daily return, with the same series 1 to 250 trading days earlier, S&P 500 price index, January 1928 to December 2024",
+        "subtitle": "Correlation of the daily return, and of the absolute daily return, with the same series 1 to 250 trading days earlier, S&P 500 price index, January 1928 to December 2025",
         "x": [str(lag) for lag in lags],
         "xname": "Trading days apart",
         "series": [
@@ -133,7 +134,7 @@ def charts() -> tuple[dict, dict]:
     out["vc-garch"] = {
         "type": "line",
         "title": "Volatility of the S&P 500 expected by a GARCH model and realised",
-        "subtitle": "Annualised volatility: GARCH(1,1) conditional volatility at each month end, and the realised volatility of daily returns in that month, S&P 500 price index, January 1928 to December 2024",
+        "subtitle": "Annualised volatility: GARCH(1,1) conditional volatility at each month end, and the realised volatility of daily returns in that month, S&P 500 price index, January 1928 to December 2025",
         "x": [str(p) for p in realised.index],
         "series": [
             {"name": "Realised in the month", "data": values(realised)},
@@ -151,12 +152,12 @@ def charts() -> tuple[dict, dict]:
     x = sp500.to_numpy()
     position = {day: i for i, day in enumerate(sp500.index)}
     month_ends = pd.Series(sp500.index, index=sp500.index).groupby(month).last()
-    weights = {year: get_garch_weights(sp500.loc[:f"{year}-12-31"].to_numpy()) for year in range(1937, 2024)}
-    weights_ten = {year: get_garch_weights(sp500.loc[f"{year - 9}-01-01":f"{year}-12-31"].to_numpy()) for year in range(1937, 2024)}
+    weights = {year: get_garch_weights(sp500.loc[:f"{year}-12-31"].to_numpy()) for year in range(1937, 2025)}
+    weights_ten = {year: get_garch_weights(sp500.loc[f"{year - 9}-01-01":f"{year}-12-31"].to_numpy()) for year in range(1937, 2025)}
     horizons = {"Next month": 21, "Next three months": 63, "Next twelve months": 252}
     rows = []
     for period, day in month_ends.items():
-        if period.year < 1938 or period >= pd.Period("2024-12", "M"):
+        if period.year < 1938 or period >= pd.Period("2025-12", "M"):
             continue
         t = position[day]
         row = {"month": str(period)}
@@ -182,14 +183,14 @@ def charts() -> tuple[dict, dict]:
         for name in horizons:
             pair = forecasts[[(model, name), ("realised", name)]].dropna()
             explained[model][name] = float(pair.corr().iloc[0, 1] ** 2)
-    facts["explained"] = {m: {k: round(v, 3) for k, v in d.items()} for m, d in explained.items()}
+    facts["explained"] = {m: {k: round(v, 4) for k, v in d.items()} for m, d in explained.items()}
     facts["average forecast"] = {m: {name: round(float(forecasts[(m, name)][forecasts[("realised", name)].notna()].mean()), 3) for name in horizons} for m in ("garch", "garch ten", "last month", "past year", "average", "realised")}
     facts["forecast months"] = len(forecasts)
     frame = pd.DataFrame(explained).loc[list(horizons)]
     out["vc-forecast"] = {
         "type": "bar",
         "title": "How much of the S&P 500's future volatility three forecasts explained",
-        "subtitle": "Share of the variation in realised volatility over the next one, three and twelve months explained by each forecast (R²), forecasts made at each month end with the data of the time, S&P 500 price index, January 1938 to December 2024",
+        "subtitle": "Share of the variation in realised volatility over the next one, three and twelve months explained by each forecast (R²), forecasts made at each month end with the data of the time, S&P 500 price index, January 1938 to December 2025",
         "x": list(horizons),
         "series": [
             {"name": "GARCH, refitted each year", "data": values(frame["garch"], 3)},
@@ -207,7 +208,7 @@ def charts() -> tuple[dict, dict]:
     # 4. a portfolio that targets 15% volatility with last month's volatility, against the market
     factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").astype(float)
     factors.index = factors.index.to_timestamp()
-    factors = factors.loc["1926-07-01":"2024-12-31"]
+    factors = factors.loc["1926-07-01":"2025-12-31"]
     excess, bills = factors["Mkt-RF"], factors["RF"]
     fmonth = excess.index.to_period("M")
     month_vol = np.sqrt((excess**2).groupby(fmonth).sum() * 12)
@@ -220,13 +221,13 @@ def charts() -> tuple[dict, dict]:
         return r.groupby(r.index.year).std() * np.sqrt(r.groupby(r.index.year).count())
 
     def growth(r):
-        return float((1 + r).prod() ** (1 / 98) - 1)
+        return float((1 + r).prod() ** (1 / len(set(r.index.year))) - 1)
 
     def fall(r):
         value = (1 + r).cumprod()
         return value / value.cummax() - 1
 
-    def sharpe(r, start="1927", end="2024"):
+    def sharpe(r, start="1927", end="2025"):
         e = (r - bills.loc["1927-01-01":]).loc[start:end]
         return float(e.mean() / e.std() * np.sqrt(252))
 
@@ -245,9 +246,9 @@ def charts() -> tuple[dict, dict]:
         "deepest fall managed": float(fall(managed).min()),
         "sharpe market": sharpe(market),
         "sharpe managed": sharpe(managed),
-        "sharpe 1950-2024": [sharpe(market, "1950"), sharpe(managed, "1950")],
-        "sharpe 2000-2024": [sharpe(market, "2000"), sharpe(managed, "2000")],
-        "sharpe 2017-2024": [sharpe(market, "2017"), sharpe(managed, "2017")],
+        "sharpe 1950-2025": [sharpe(market, "1950"), sharpe(managed, "1950")],
+        "sharpe 2000-2025": [sharpe(market, "2000"), sharpe(managed, "2000")],
+        "sharpe 2017-2025": [sharpe(market, "2017"), sharpe(managed, "2017")],
         "average weight": float(weight.loc["1927-01":].mean()),
         "turnover per year": float(weight.loc["1927-01":].diff().abs().mean() * 12),
         "October 1987": [float((1 + managed.loc["1987-10"]).prod() - 1), float((1 + market.loc["1987-10"]).prod() - 1)],
@@ -259,7 +260,7 @@ def charts() -> tuple[dict, dict]:
     variance_month = (excess**2).groupby(fmonth).sum()
     excess_month = (1 + excess).groupby(fmonth).prod() - 1
     mm = {}
-    for start, end in (("1926-08", "2024-12"), ("1926-08", "1999-12"), ("1950-01", "2024-12"), ("2017-01", "2024-12")):
+    for start, end in (("1926-08", "2025-12"), ("1926-08", "1999-12"), ("1950-01", "2025-12"), ("2017-01", "2025-12")):
         e = excess_month.loc[start:end]
         raw = e / variance_month.shift(1).loc[start:end]
         scaled = raw * e.std() / raw.std()
@@ -270,7 +271,7 @@ def charts() -> tuple[dict, dict]:
     out["vc-target"] = {
         "type": "tabs",
         "title": "The US stock market with and without a volatility target",
-        "subtitle": "US stock market with dividends, and a portfolio that holds 15% divided by last month's volatility of the market (at most 1.5 times) with the rest in Treasury bills, January 1927 to December 2024",
+        "subtitle": "US stock market with dividends, and a portfolio that holds 15% divided by last month's volatility of the market (at most 1.5 times) with the rest in Treasury bills, January 1927 to December 2025",
         "note": [
             "The weight in shares is set at each month end: 15% divided by the market's realised volatility in the month just ended, capped at 1.5, with the rest in (or borrowed at) the one-month Treasury bill rate. No trading costs.",
             f"The weight averaged {facts['target']['average weight']:.2f} and changed by about {facts['target']['turnover per year']:.1f} times the portfolio a year in total.",
@@ -304,18 +305,18 @@ def charts() -> tuple[dict, dict]:
 
     # 5. the half-life of a volatility shock by period and by market
     periods = {
-        "1928 to 2024": ("1928", "2024"),
+        "1928 to 2025": ("1928", "2025"),
         "1928 to 1949": ("1928", "1949"),
         "1950 to 1986": ("1950", "1986"),
-        "1987 to 2024": ("1987", "2024"),
+        "1987 to 2025": ("1987", "2025"),
     }
     periods.update({f"{d}s": (str(d), str(d + 9)) for d in range(1930, 2020, 10)})
-    periods["2020 to 2024"] = ("2020", "2024")
+    periods["2020 to 2025"] = ("2020", "2025")
     by_period = {label: garch_fit(sp500.loc[a:b]) for label, (a, b) in periods.items()}
     facts["by period"] = {k: {kk: round(vv, 4) for kk, vv in v.items()} for k, v in by_period.items()}
     by_market, size_lag1 = {}, {}
     for ticker, name in MARKETS.items():
-        r = sp500.loc["2000-01-01":] if ticker == "^GSPC" else daily_returns(ticker).loc["2000-01-01":"2024-12-31"]
+        r = sp500.loc["2000-01-01":] if ticker == "^GSPC" else daily_returns(ticker).loc["2000-01-01":"2025-12-31"]
         by_market[name] = garch_fit(r)
         size_lag1[name] = float(r.abs().autocorr(1))
     facts["by market"] = {k: {kk: round(vv, 4) for kk, vv in v.items()} for k, v in by_market.items()}
@@ -324,10 +325,10 @@ def charts() -> tuple[dict, dict]:
     out["vc-check"] = {
         "type": "tabs",
         "title": "Half-life of a volatility shock by period and by market",
-        "subtitle": "Trading days for half of a shock to the variance to fade, GARCH(1,1) fitted separately to each period of the S&P 500 price index (1928 to 2024) and to 11 stock market indices (2000 to 2024)",
+        "subtitle": "Trading days for half of a shock to the variance to fade, GARCH(1,1) fitted separately to each period of the S&P 500 price index (1928 to 2025) and to 11 stock market indices (2000 to 2025)",
         "note": [
             "The half-life is the number of trading days in which the gap between the variance and its long-run level halves: ln(0.5) divided by ln(alpha + beta).",
-            f"Fitted to 1928 to 2024 at once, the long-run volatility the model returns to is {fit['long-run volatility']:.1%}; fitted to 1987 to 2024 it is {by_period['1987 to 2024']['long-run volatility']:.1%}.",
+            f"Fitted to 1928 to 2025 at once, the long-run volatility the model returns to is {fit['long-run volatility']:.1%}; fitted to 1987 to 2025 it is {by_period['1987 to 2025']['long-run volatility']:.1%}.",
         ],
         "source": SOURCE_CHECK,
         "tabs": [
@@ -341,8 +342,8 @@ def charts() -> tuple[dict, dict]:
             },
             {
                 "type": "hbar",
-                "label": "11 markets, 2000 to 2024",
-                "title": "Half-life by market, 2000 to 2024",
+                "label": "11 markets, 2000 to 2025",
+                "title": "Half-life by market, 2000 to 2025",
                 "x": ranked,
                 "series": [{"name": "Half-life in trading days", "data": values([by_market[n]["half-life"] for n in ranked], 1)}],
                 "highlight": ranked.index("S&P 500"),
