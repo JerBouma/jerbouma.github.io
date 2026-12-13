@@ -30,7 +30,7 @@ cover:
 
 From 1950 to 1987 the S&P 500 gained 0.14% on the average trading day at the turn of the month: the last trading day of a month and the first three of the next. On all other days it gained 0.01%. Those four days a month carried about 90% of the index's price gain over 38 years.
 
-Does the stock market earn its return around the turn of the month? In American data it did for six decades, and then the gap narrowed: from 1988 to 2025 the turn of the month averaged 0.08% against 0.03% for the other days, a difference that could simply be chance. Outside the US the pattern lasted until about 2012, and from 2013 to 2025 nothing clear was left of it there either.
+Does the stock market earn its return around the turn of the month? In American data it did for six decades, and then the gap narrowed: in the S&P 500 from 2000 to 2025 the turn of the month averaged 0.05% against 0.03% for the other days, a difference that could simply be chance. Outside the US the pattern lasted until about 2012, and from 2013 to 2025 nothing clear was left of it there either.
 
 In theory a pattern like this shouldn't last. The turn of the month comes twelve times a year on known dates, so in an efficient market investors would buy a few days earlier until the extra return is gone. The years before 1988 go against that idea and the later years are in line with it. The test is about when in the month the return came in, and it says nothing against holding shares for the long run. I use the daily closing prices of the S&P 500 from 1950, Kenneth French's daily US market returns from 1926 and eleven other stock indices from 2000, all to December 2025.
 
@@ -121,7 +121,7 @@ per_day = pd.DataFrame({
 }).drop(index=0)
 ```
 {% endcapture %}
-{% include ft-chart.html id="tom-days" src="/assets/data/article-charts.json" label="Average return of the S&P 500 on the last five and first five trading days of a month, 1950 to 1987 and 1988 to 2025" code=code_days mcp="What were the average daily returns of the S&P 500 index ^GSPC per trading day of the month between January 1988 and December 2025?" %}
+{% include ft-chart.html id="tom-days" src="/assets/data/article-charts.json" label="Average return of the S&P 500 on the last five and first five trading days of a month, 1950 to 1987 and 1988 to 2025" code=code_days mcp="What was the average return of the S&P 500 index ^GSPC on the last trading day of the month, and on the first trading day of the month, between January 1988 and December 2025, each against all other days?" %}
 
 **From 1950 to 1987 the last trading day and the second and third of the next month each averaged 0.14% to 0.18%. From 1988 to 2025 the last day averaged 0.02%, and the first day of the month 0.19%.** The window kept its first day and lost its last. In the later period the fourth and second last days averaged 0.14% and 0.12%, so part of the gain moved a few days earlier, out of the window the papers had drawn.
 
