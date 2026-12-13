@@ -3,14 +3,14 @@
   "lv-fifths": {
    "type": "tabs",
    "title": "Return and risk of US shares in five groups by volatility",
-   "subtitle": "Compound return per year, volatility per year and Sharpe ratio of five value-weighted groups of US shares sorted each month on the variance of their daily returns over the 60 trading days before, and of the whole market, July 1963 to December 2024",
+   "subtitle": "Compound return per year, volatility per year and Sharpe ratio of five value-weighted groups of US shares sorted each month on the variance of their daily returns over the 60 trading days before, and of the whole market, July 1963 to December 2025",
    "note": [
     "At the end of every month Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on the variance of their daily returns over the 60 trading days before, with breakpoints from NYSE shares, into five groups. Each group is value-weighted and held for the next month.",
     "Volatility is the standard deviation of the monthly returns times the square root of twelve. The Sharpe ratio is the average return above one-month Treasury bills per year divided by the volatility.",
-    "The average monthly return times twelve was 11.4% for the lowest fifth and 9.0% for the highest; compounding widens the gap because the highest fifth swung more.",
-    "With equal weights instead of value weights the lowest fifth compounded 13.4% a year and the highest 7.6%."
+    "The average monthly return times twelve was 11.4% for the lowest fifth and 9.5% for the highest; compounding widens the gap because the highest fifth swung more.",
+    "With equal weights instead of value weights the lowest fifth compounded 13.3% a year and the highest 7.7%."
    ],
-   "source": "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2024",
+   "source": "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -28,11 +28,11 @@
        "name": "Return per year",
        "data": [
         0.112,
-        0.114,
-        0.121,
-        0.121,
-        0.052,
-        0.107
+        0.115,
+        0.12,
+        0.125,
+        0.056,
+        0.108
        ]
       }
      ],
@@ -54,12 +54,12 @@
       {
        "name": "Volatility",
        "data": [
-        0.122,
+        0.121,
         0.152,
-        0.179,
-        0.219,
-        0.279,
-        0.154
+        0.178,
+        0.218,
+        0.28,
+        0.153
        ]
       }
      ],
@@ -81,12 +81,12 @@
       {
        "name": "Sharpe ratio",
        "data": [
-        0.5843,
-        0.5046,
-        0.4878,
-        0.4387,
-        0.1682,
-        0.4572
+        0.5829,
+        0.5086,
+        0.4828,
+        0.4539,
+        0.1829,
+        0.4648
        ]
       }
      ],
@@ -98,13 +98,13 @@
   "lv-growth": {
    "type": "tabs",
    "title": "Growth of the lowest and highest volatility fifth and the market",
-   "subtitle": "Value of one dollar put in at the end of June 1963 with all returns reinvested (log scale, year-end values to 2024), and the return of each over six falls of the US market, July 1963 to December 2024",
+   "subtitle": "Value of one dollar put in at the end of June 1963 with all returns reinvested (log scale, year-end values to 2025), and the return of each over six falls of the US market, July 1963 to December 2025",
    "note": [
     "At the end of every month Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on the variance of their daily returns over the 60 trading days before, with breakpoints from NYSE shares, into five groups. Each group is value-weighted and held for the next month.",
     "The deepest fall from an earlier month-end high was -42.3% for the lowest fifth, -50.1% for the market and -88.0% for the highest fifth.",
     "The falls run from the market's month-end high to its month-end low: January 1973 to September 1974, September to November 1987, April 2000 to September 2002, November 2007 to February 2009, February to March 2020 and January to September 2022."
    ],
-   "source": "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2024",
+   "source": "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -172,7 +172,8 @@
       "2021",
       "2022",
       "2023",
-      "2024"
+      "2024",
+      "2025"
      ],
      "series": [
       {
@@ -240,7 +241,8 @@
         564.58,
         558.21,
         603.19,
-        699.7
+        699.7,
+        760.6
        ]
       },
       {
@@ -308,7 +310,8 @@
         400.64,
         320.79,
         407.06,
-        508.28
+        508.28,
+        602.37
        ]
       },
       {
@@ -376,7 +379,8 @@
         16.08,
         9.26,
         16.57,
-        22.51
+        22.51,
+        30.65
        ]
       }
      ],
@@ -446,40 +450,40 @@
     "Five factors and momentum"
    ],
    "coef": [
-    8.628,
-    6.385,
-    3.83,
-    1.17,
-    -0.448
+    8.308,
+    5.762,
+    3.311,
+    1.013,
+    -0.595
    ],
    "low": [
-    4.165,
-    3.012,
-    0.5,
-    -1.811,
-    -3.398
+    3.85,
+    2.35,
+    -0.072,
+    -1.996,
+    -3.586
    ],
    "high": [
-    13.092,
-    9.759,
-    7.16,
-    4.15,
-    2.501
+    12.767,
+    9.174,
+    6.695,
+    4.023,
+    2.396
    ],
    "p": [
-    0.00016,
-    0.00022,
-    0.02422,
-    0.44131,
-    0.76553
+    0.00027,
+    0.00096,
+    0.05509,
+    0.5088,
+    0.69625
    ],
-   "subtitle": "Return per year that each model does not explain, in percentage points, with its 95% interval: the intercept of a regression of the monthly return of the lowest volatility fifth minus the highest on the factors of each model, July 1963 to December 2024",
+   "subtitle": "Return per year that each model does not explain, in percentage points, with its 95% interval: the intercept of a regression of the monthly return of the lowest volatility fifth minus the highest on the factors of each model, July 1963 to December 2025",
    "note": [
-    "A coloured bar differs from zero at the 5% level. The regressions use 738 monthly returns and plain least-squares standard errors.",
-    "In the five-factor model the spread loads 0.89 on profitability (RMW) and 0.69 on investment (CMA). Times the average return of those factors, that is 3.2% and 2.2% a year of the spread's average of 2.4%.",
+    "A coloured bar differs from zero at the 5% level. The regressions use 750 monthly returns and plain least-squares standard errors. The t-value of the alpha is 3.7 against the CAPM, 3.3 against three factors, 1.9 with momentum added and 0.7 against five factors.",
+    "In the five-factor model the spread loads 0.90 on profitability (RMW) and 0.65 on investment (CMA). Times the average return of those factors, that is 2.9% and 1.9% a year of the spread's average of 1.9%. That average itself has a t-value of 0.7.",
     "At the end of every month Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on the variance of their daily returns over the 60 trading days before, with breakpoints from NYSE shares, into five groups. Each group is value-weighted and held for the next month."
    ],
-   "source": "Kenneth French Data Library, portfolios formed on variance (monthly), Fama/French five factors and momentum factor (daily), data to 31 December 2024"
+   "source": "Kenneth French Data Library, portfolios formed on variance (monthly), Fama/French five factors and momentum factor (daily), data to 31 December 2025"
   },
   "lv-rolling": {
    "type": "line",
@@ -536,7 +540,8 @@
     "2021",
     "2022",
     "2023",
-    "2024"
+    "2024",
+    "2025"
    ],
    "series": [
     {
@@ -593,7 +598,8 @@
       0.0049,
       0.0318,
       0.018,
-      0.0071
+      0.0071,
+      -0.0031
      ]
     },
     {
@@ -650,27 +656,28 @@
       0.0544,
       0.1134,
       0.0707,
-      0.0423
+      0.0423,
+      0.0007
      ]
     }
    ],
    "format": "percent",
-   "subtitle": "Compound return per year over the ten years to each year-end of the lowest volatility fifth of US shares minus that of the market and minus that of the highest fifth, in percentage points, 1973 to 2024",
+   "subtitle": "Compound return per year over the ten years to each year-end of the lowest volatility fifth of US shares minus that of the market and minus that of the highest fifth, in percentage points, 1973 to 2025",
    "note": [
-    "The lowest fifth was ahead of the market in 77% of the 52 ten-year windows and ahead of the highest fifth in 92%.",
+    "The lowest fifth was ahead of the market in 40 of the 53 ten-year windows and ahead of the highest fifth in 49.",
     "At the end of every month Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on the variance of their daily returns over the 60 trading days before, with breakpoints from NYSE shares, into five groups. Each group is value-weighted and held for the next month."
    ],
-   "source": "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2024"
+   "source": "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2025"
   },
   "lv-funds": {
    "type": "tabs",
    "title": "Minimum and low volatility funds against their parent index funds",
-   "subtitle": "Compound return per year with dividends and after fund fees, volatility per year and Sharpe ratio of five low-volatility funds and the index fund of the market they pick from, January 2012 to December 2024",
+   "subtitle": "Compound return per year with dividends and after fund fees, volatility per year and Sharpe ratio of five low-volatility funds and the index fund of the market they pick from, January 2012 to December 2025",
    "note": [
     "USMV and SPLV hold US shares and are compared with SPY, ACWV holds shares worldwide (against ACWI), EFAV developed markets outside the US (against EFA) and EEMV emerging markets (against EEM). All returns are in US dollars, from month-end prices adjusted for dividends, and are after the funds' own fees.",
     "USMV, ACWV, EFAV and EEMV follow MSCI minimum volatility indices, which minimise the volatility of the whole portfolio under limits on sector and country weights. SPLV holds the 100 shares of the S&P 500 with the lowest volatility over the past year."
    ],
-   "source": "iShares and Invesco fund prices with dividends (monthly) via FinancialModelingPrep; Kenneth French Data Library, one-month Treasury bill; data to 31 December 2024",
+   "source": "iShares and Invesco fund prices with dividends (monthly) via FinancialModelingPrep; Kenneth French Data Library, one-month Treasury bill; data to 31 December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -686,21 +693,21 @@
       {
        "name": "Low-volatility fund",
        "data": [
-        0.1182,
-        0.1044,
-        0.0841,
-        0.0564,
-        0.0369
+        0.1152,
+        0.0998,
+        0.0859,
+        0.0698,
+        0.0436
        ]
       },
       {
        "name": "Parent index fund",
        "data": [
-        0.1465,
-        0.1465,
-        0.1045,
-        0.0642,
-        0.0297
+        0.1487,
+        0.1487,
+        0.1126,
+        0.0805,
+        0.0492
        ]
       }
      ],
@@ -721,21 +728,21 @@
       {
        "name": "Low-volatility fund",
        "data": [
-        0.1157,
-        0.1191,
-        0.1025,
-        0.1128,
-        0.1251
+        0.1127,
+        0.1169,
+        0.0998,
+        0.1113,
+        0.1216
        ]
       },
       {
        "name": "Parent index fund",
        "data": [
-        0.1413,
-        0.1413,
-        0.1394,
-        0.1479,
-        0.1682
+        0.1391,
+        0.1391,
+        0.1364,
+        0.1445,
+        0.1649
        ]
       }
      ],
@@ -756,21 +763,21 @@
       {
        "name": "Low-volatility fund",
        "data": [
-        0.9146,
-        0.7873,
-        0.7139,
-        0.4276,
-        0.2483
+        0.8883,
+        0.7407,
+        0.7212,
+        0.5218,
+        0.2833
        ]
       },
       {
        "name": "Parent index fund",
        "data": [
-        0.9508,
-        0.9508,
-        0.692,
-        0.4074,
-        0.18
+        0.9589,
+        0.9589,
+        0.7393,
+        0.5007,
+        0.2787
        ]
       }
      ],

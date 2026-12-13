@@ -34,14 +34,14 @@ SLUG = "low-volatility-anomaly"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 KEY = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY", "")
 
-SOURCE = "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2024"
+SOURCE = "Kenneth French Data Library, portfolios formed on variance (monthly) and Fama/French factors (daily), data to 31 December 2025"
 SOURCE_FACTORS = (
     "Kenneth French Data Library, portfolios formed on variance (monthly), Fama/French five factors and momentum "
-    "factor (daily), data to 31 December 2024"
+    "factor (daily), data to 31 December 2025"
 )
 SOURCE_FUNDS = (
     "iShares and Invesco fund prices with dividends (monthly) via FinancialModelingPrep; Kenneth French Data Library, "
-    "one-month Treasury bill; data to 31 December 2024"
+    "one-month Treasury bill; data to 31 December 2025"
 )
 SORTING = (
     "At the end of every month Kenneth French sorts all US shares on the NYSE, AMEX and NASDAQ on the variance of "
@@ -57,7 +57,7 @@ FUND_NAMES = {
     "EFAV": "EFAV",
     "EEMV": "EEMV",
 }
-PERIODS = [("1963-07", "1975-12"), ("1976-01", "2006-12"), ("2007-01", "2024-12")]
+PERIODS = [("1963-07", "1975-12"), ("1976-01", "2006-12"), ("2007-01", "2025-12")]
 
 
 def values(series, digits: int = 5) -> list:
@@ -123,23 +123,23 @@ def summary(returns: pd.Series, bills: pd.Series) -> dict:
 
 def charts():
     out, facts = {}, {}
-    fifths = french_monthly("Portfolios_Formed_on_VAR_CSV.zip").loc["1963-07":"2024-12"][list(FIFTHS)]
+    fifths = french_monthly("Portfolios_Formed_on_VAR_CSV.zip").loc["1963-07":"2025-12"][list(FIFTHS)]
     firms = french_monthly("Portfolios_Formed_on_VAR_CSV.zip", "Number of Firms in Portfolios") * 100
-    daily = obtain_fama_and_french_dataset().loc["1963-07-01":"2024-12-31"]
+    daily = obtain_fama_and_french_dataset().loc["1963-07-01":"2025-12-31"]
     factors = pd.DataFrame({column: monthly(daily[column]) for column in daily.columns})
     momentum = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Momentum_Factor_daily_CSV.zip")
-    factors["Mom"] = monthly(momentum.loc["1963-07-01":"2024-12-31"].iloc[:, 0])
+    factors["Mom"] = monthly(momentum.loc["1963-07-01":"2025-12-31"].iloc[:, 0])
     bills = factors["RF"]
     market = factors["Mkt-RF"] + bills
     facts["months"] = len(market)
-    facts["firms Dec 2024"] = firms.loc["2024-12", list(FIFTHS)].to_dict()
+    facts["firms Dec 2025"] = firms.loc["2025-12", list(FIFTHS)].to_dict()
 
     # 1. return, volatility and Sharpe ratio of the five fifths and the market
     table = pd.DataFrame({FIFTHS[c]: summary(fifths[c], bills) for c in FIFTHS})
     table["Market"] = summary(market, bills)
     table = table.T
     facts["fifths"] = table.round(4).to_dict(orient="index")
-    equal = french_monthly("Portfolios_Formed_on_VAR_CSV.zip", "Equal Weighted Returns -- Monthly").loc["1963-07":"2024-12"]
+    equal = french_monthly("Portfolios_Formed_on_VAR_CSV.zip", "Equal Weighted Returns -- Monthly").loc["1963-07":"2025-12"]
     facts["equal weighted"] = {FIFTHS[c]: round(per_year(equal[c]), 4) for c in FIFTHS}
     for column in FIFTHS:
         fit = sm.OLS(fifths[column] - bills, sm.add_constant(factors["Mkt-RF"])).fit()
@@ -151,7 +151,7 @@ def charts():
     out["lv-fifths"] = {
         "type": "tabs",
         "title": "Return and risk of US shares in five groups by volatility",
-        "subtitle": "Compound return per year, volatility per year and Sharpe ratio of five value-weighted groups of US shares sorted each month on the variance of their daily returns over the 60 trading days before, and of the whole market, July 1963 to December 2024",
+        "subtitle": "Compound return per year, volatility per year and Sharpe ratio of five value-weighted groups of US shares sorted each month on the variance of their daily returns over the 60 trading days before, and of the whole market, July 1963 to December 2025",
         "note": [
             SORTING,
             "Volatility is the standard deviation of the monthly returns times the square root of twelve. The Sharpe ratio is the average return above one-month Treasury bills per year divided by the volatility.",
@@ -193,7 +193,7 @@ def charts():
     out["lv-growth"] = {
         "type": "tabs",
         "title": "Growth of the lowest and highest volatility fifth and the market",
-        "subtitle": "Value of one dollar put in at the end of June 1963 with all returns reinvested (log scale, year-end values to 2024), and the return of each over six falls of the US market, July 1963 to December 2024",
+        "subtitle": "Value of one dollar put in at the end of June 1963 with all returns reinvested (log scale, year-end values to 2025), and the return of each over six falls of the US market, July 1963 to December 2025",
         "note": [
             SORTING,
             f"The deepest fall from an earlier month-end high was {table.loc['Lowest fifth', 'deepest fall']:.1%} for the lowest fifth, {table.loc['Market', 'deepest fall']:.1%} for the market and {table.loc['Highest fifth', 'deepest fall']:.1%} for the highest fifth.",
@@ -230,6 +230,8 @@ def charts():
         }
     facts["alphas"] = {k: {kk: (round(vv, 3) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in rows.items()}
     five = sm.OLS(spread, sm.add_constant(factors[models["Five factors"]])).fit()
+    facts["average spread t"] = round(spread.mean() / spread.std() * np.sqrt(len(spread)), 2)
+    facts["bills"] = round(per_year(bills), 4)
     parts = {c: five.params[c] * factors[c].mean() * 12 for c in models["Five factors"]}
     parts["Alpha"] = five.params["const"] * 12
     facts["average spread"] = round(spread.mean() * 12, 4)
@@ -242,10 +244,10 @@ def charts():
         "low": [round(r["low"], 3) for r in rows.values()],
         "high": [round(r["high"], 3) for r in rows.values()],
         "p": [round(r["p"], 5) for r in rows.values()],
-        "subtitle": "Return per year that each model does not explain, in percentage points, with its 95% interval: the intercept of a regression of the monthly return of the lowest volatility fifth minus the highest on the factors of each model, July 1963 to December 2024",
+        "subtitle": "Return per year that each model does not explain, in percentage points, with its 95% interval: the intercept of a regression of the monthly return of the lowest volatility fifth minus the highest on the factors of each model, July 1963 to December 2025",
         "note": [
-            "A coloured bar differs from zero at the 5% level. The regressions use 738 monthly returns and plain least-squares standard errors.",
-            f"In the five-factor model the spread loads {rows['Five factors']['loadings']['RMW']:.2f} on profitability (RMW) and {rows['Five factors']['loadings']['CMA']:.2f} on investment (CMA). Times the average return of those factors, that is {parts['RMW']:.1%} and {parts['CMA']:.1%} a year of the spread's average of {spread.mean() * 12:.1%}.",
+            f"A coloured bar differs from zero at the 5% level. The regressions use {len(spread)} monthly returns and plain least-squares standard errors. The t-value of the alpha is {rows['CAPM']['t']:.1f} against the CAPM, {rows['Three factors']['t']:.1f} against three factors, {rows['Three factors and momentum']['t']:.1f} with momentum added and {rows['Five factors']['t']:.1f} against five factors.",
+            f"In the five-factor model the spread loads {rows['Five factors']['loadings']['RMW']:.2f} on profitability (RMW) and {rows['Five factors']['loadings']['CMA']:.2f} on investment (CMA). Times the average return of those factors, that is {parts['RMW']:.1%} and {parts['CMA']:.1%} a year of the spread's average of {spread.mean() * 12:.1%}. That average itself has a t-value of {facts['average spread t']:.1f}.",
             SORTING,
         ],
         "source": SOURCE_FACTORS,
@@ -267,6 +269,10 @@ def charts():
     gaps.index = [str(p.year) for p in gaps.index]
     facts["rolling share above zero"] = (gaps > 0).mean().round(3).to_dict()
     facts["rolling min max"] = {c: {"min": round(gaps[c].min(), 3), "min year": gaps[c].idxmin(), "max": round(gaps[c].max(), 3), "max year": gaps[c].idxmax()} for c in gaps}
+    facts["last ten years"] = gaps.iloc[-1].round(4).to_dict()
+    facts["last calendar years"] = {
+        str(year): {c: round(float((1 + picked[c].loc[str(year)]).prod() - 1), 3) for c in picked} for year in range(2023, 2026)
+    }
     periods = {}
     for a, b in PERIODS:
         part = slice(a, b)
@@ -285,9 +291,9 @@ def charts():
         "Ten-year return gap of the lowest volatility fifth",
         gaps,
         {c: c for c in gaps.columns},
-        subtitle="Compound return per year over the ten years to each year-end of the lowest volatility fifth of US shares minus that of the market and minus that of the highest fifth, in percentage points, 1973 to 2024",
+        subtitle="Compound return per year over the ten years to each year-end of the lowest volatility fifth of US shares minus that of the market and minus that of the highest fifth, in percentage points, 1973 to 2025",
         note=[
-            f"The lowest fifth was ahead of the market in {facts['rolling share above zero']['Against the market']:.0%} of the 52 ten-year windows and ahead of the highest fifth in {facts['rolling share above zero']['Against the highest fifth']:.0%}.",
+            f"The lowest fifth was ahead of the market in {(gaps['Against the market'] > 0).sum()} of the {len(gaps)} ten-year windows and ahead of the highest fifth in {(gaps['Against the highest fifth'] > 0).sum()}.",
             SORTING,
         ],
         source=SOURCE,
@@ -295,9 +301,9 @@ def charts():
 
     # 5. low-volatility funds against their parent index funds, after fees
     tickers = list(FUNDS) + sorted(set(FUNDS.values()))
-    toolkit = Toolkit(tickers, api_key=KEY, start_date="2011-12-01", end_date="2024-12-31", benchmark_ticker=None, progress_bar=False)
+    toolkit = Toolkit(tickers, api_key=KEY, start_date="2011-12-01", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
     prices = toolkit.get_historical_data(period="monthly")
-    returns = prices["Return"].loc["2012-01":"2024-12"]
+    returns = prices["Return"].loc["2012-01":"2025-12"]
     fund_rows = {}
     for fund, parent in FUNDS.items():
         a, b = summary(returns[fund], bills), summary(returns[parent], bills)
@@ -314,18 +320,18 @@ def charts():
         }
     funds = pd.DataFrame(fund_rows).T
     facts["funds"] = funds.round(4).to_dict(orient="index")
-    lowest_same = fifths["Lo 20"].loc["2012-01":"2024-12"]
-    facts["french 2012-2024"] = {
+    lowest_same = fifths["Lo 20"].loc["2012-01":"2025-12"]
+    facts["french 2012-2025"] = {
         "lowest": round(per_year(lowest_same), 4),
-        "market": round(per_year(market.loc["2012-01":"2024-12"]), 4),
-        "highest": round(per_year(fifths["Hi 20"].loc["2012-01":"2024-12"]), 4),
+        "market": round(per_year(market.loc["2012-01":"2025-12"]), 4),
+        "highest": round(per_year(fifths["Hi 20"].loc["2012-01":"2025-12"]), 4),
         "sharpe lowest": round(summary(lowest_same, bills)["sharpe"], 3),
-        "sharpe market": round(summary(market.loc["2012-01":"2024-12"], bills)["sharpe"], 3),
+        "sharpe market": round(summary(market.loc["2012-01":"2025-12"], bills)["sharpe"], 3),
     }
     out["lv-funds"] = {
         "type": "tabs",
         "title": "Minimum and low volatility funds against their parent index funds",
-        "subtitle": "Compound return per year with dividends and after fund fees, volatility per year and Sharpe ratio of five low-volatility funds and the index fund of the market they pick from, January 2012 to December 2024",
+        "subtitle": "Compound return per year with dividends and after fund fees, volatility per year and Sharpe ratio of five low-volatility funds and the index fund of the market they pick from, January 2012 to December 2025",
         "note": [
             "USMV and SPLV hold US shares and are compared with SPY, ACWV holds shares worldwide (against ACWI), EFAV developed markets outside the US (against EFA) and EEMV emerging markets (against EEM). All returns are in US dollars, from month-end prices adjusted for dividends, and are after the funds' own fees.",
             "USMV, ACWV, EFAV and EEMV follow MSCI minimum volatility indices, which minimise the volatility of the whole portfolio under limits on sector and country weights. SPLV holds the 100 shares of the S&P 500 with the lowest volatility over the past year.",
