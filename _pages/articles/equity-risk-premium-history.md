@@ -13,7 +13,7 @@ collection: article
 tags: [Risk & Derivatives, Tested on Data]
 share: true
 series: ideas
-standfirst: "Every cost of capital, pension contribution and asset mix assumes that shares pay more than bonds. Over 154 years they did, but an investor could wait 20 years to see any of it."
+standfirst: "A pension contribution or a cost of capital assumes that shares pay more than bonds. Over 154 years they did, although an investor could wait 20 years to see any of it."
 key_points:
   - "Between January 1871 and December 2024 US shares returned 4.5% a year more than ten-year government bonds: 7.1% a year after inflation against 2.4%."
   - "Over 20 years the premium ran from -1.9% a year, in the 20 years to June 1932, to 14.3% a year, in the 20 years to March 1962, and from September 1929 shares went 249 months without gaining on bonds."
@@ -30,7 +30,7 @@ cover:
 
 Between January 1871 and December 2024 US shares returned 4.5% a year more than ten-year US government bonds. One dollar in shares grew to the buying power of $35,812, and one dollar in bonds to $39.
 
-How much more did shares earn than bonds, and how long could an investor wait for it? Over those 154 years the answer is 4.5% a year, but bonds were ahead in 54 of the 153 calendar years and once shares went 249 months without gaining on them. That difference is the equity risk premium, and it is an input for every cost of capital, pension contribution and strategic asset mix, where the horizon is 10 to 30 years and the average of 154 years is of limited help. I use Robert Shiller's monthly US stock market data from January 1871 to December 2024, and the Jordà-Schularick-Taylor Macrohistory Database for 16 countries from 1871 to 2020.
+How much more did shares earn than bonds, and how long could an investor wait for it? Over those 154 years the answer is 4.5% a year, but bonds were ahead in 54 of the 153 calendar years and once shares went 249 months without gaining on them. That difference is the equity risk premium. It goes into every cost of capital, pension contribution and strategic asset mix, and since those look 10 to 30 years ahead, the average of 154 years is of limited help. I use Robert Shiller's monthly US stock market data from January 1871 to December 2024, and the Jordà-Schularick-Taylor Macrohistory Database for 16 countries from 1871 to 2020.
 
 ## Shares Returned 4.5% a Year More Than Bonds
 
@@ -128,7 +128,7 @@ Over 10 years bonds were ahead far more often, in 244 of the 1,728 periods, and 
 
 ## Shares Went 249 Months Without Gaining on Bonds
 
-A period of 20 years has a fixed start and end, and an investor doesn't choose those. The other way to look at it is the wait: how long it took before shares were further ahead of bonds than they had been before. This is a drawdown, the distance to the highest earlier level, which [shows the depth and length of a fall where volatility doesn't](/articles/risk-exposure-major-indices), applied to shares divided by bonds. That distance for every month:
+A period of 20 years has a fixed start and end, which an investor doesn't choose, so I also looked at how long it took before shares were further ahead of bonds than they had been before. For that I use the drawdown, the distance to the highest earlier level, which [shows the depth and length of a fall where volatility doesn't](/articles/risk-exposure-major-indices), applied to shares divided by bonds. That distance for every month:
 
 {% capture code_behind %}
 ```python
@@ -177,7 +177,7 @@ The second-longest wait ran from January 2000 to December 2017, which is 215 mon
 
 ## Without Higher Valuations the Premium Was 3.9% a Year
 
-The return on shares has three parts: the dividends, the growth of earnings per share, and the change in the price-to-earnings ratio, which is what investors pay for a dollar of earnings. Companies supply the first two. The third is investors paying more for the same earnings, and a ratio can't keep rising. The three parts in four periods, and in the second tab the premium with and without the change in the ratio:
+The return on shares has three parts: the dividends, the growth of earnings per share, and the change in the price-to-earnings ratio, which is what investors pay for a dollar of earnings. Companies supply the first two, but the third only adds to the return when investors pay more for the same earnings, and a ratio can't keep rising. The three parts in four periods, and in the second tab the premium with and without the change in the ratio:
 
 {% capture code_parts %}
 ```python
@@ -232,7 +232,7 @@ parts = pd.DataFrame(parts).T
 
 **Without the rise in the price-to-earnings ratio the premium was 3.9% a year instead of 4.5%.** The ratio went to 28.6 in December 2024 from 11.1 in January 1871, and that added 0.6% a year to the return on shares.
 
-It matters more when the period is split. From January 1871 to December 1949 the premium was 3.1% a year, and from December 1949 to December 2024 it was 6.0%. In the first period the ratio fell to 7.1, and in the second it rose fourfold.
+The ratio matters more when the period is split, with a premium of 3.1% a year from January 1871 to December 1949 and 6.0% from December 1949 to December 2024. In the first period the ratio fell to 7.1, and in the second it rose fourfold.
 
 Without the change in the ratio the premium was 3.7% a year in the first period and 4.1% in the second. So what companies paid out and earned above bonds was about 4% a year in both, and the difference between the two periods came almost entirely from what investors were willing to pay.
 
@@ -240,7 +240,7 @@ Eugene Fama and Kenneth French made the same point in [The Equity Premium](https
 
 ## Since 1985 the Premium Was 5.4%, and Half of It Was Valuation
 
-The first trap is to think that the premium shrank once it had been described, and this is the sensitivity check. I split the history at the end of 1984, just before Mehra and Prescott's article came out. The premium before and after, compounded and as the average calendar year, and in the other tabs the premium in 16 countries:
+You might expect the premium to have shrunk once it had been described. To check that, I split the history at the end of 1984, just before Mehra and Prescott's article came out. The premium before and after, compounded and as the average calendar year, and in the other tabs the premium in 16 countries:
 
 {% capture code_check %}
 ```python
@@ -317,9 +317,9 @@ average_above_bills = (united_states["equity"] - united_states["bills"]).loc["18
 
 **From January 1871 to December 1984 the premium was 4.2% a year, and in the 40 years from December 1984 it was 5.4%.** The premium did not get smaller after it was described. But the price-to-earnings ratio rose to 28.6 from 9.9 in those 40 years, and without that rise the premium was 2.6% a year.
 
-The second trap is the average year. Shares returned 5.8 percentage points more than bonds in the average calendar year and 4.5% compounded, because a loss of 50% takes a gain of 100% to make up. A projection over 20 years that compounds the 5.8 overstates what the history gave. The average is also not known precisely: after 153 years its standard error is 1.5 points, which puts the 95% interval at 2.9 to 8.8 points.
+Next to that, it makes quite a difference which average you use. Shares returned 5.8 percentage points more than bonds in the average calendar year and 4.5% compounded, because a loss of 50% takes a gain of 100% to make up. A projection over 20 years that compounds the 5.8 overstates what the history gave. The average is also not known precisely: after 153 years its standard error is 1.5 points, which puts the 95% interval at 2.9 to 8.8 points.
 
-The third trap is the country. In the Macrohistory Database, which ends in 2020, US shares returned 4.3% a year more than government bonds, the fifth-highest of the 16 countries. The median was 3.4%, and in Portugal bonds returned more than shares over 141 years. Germany is at the top with 6.0%, because its bonds lost 0.9% a year after inflation.
+The United States also did better than most other countries. In the Macrohistory Database, which ends in 2020, US shares returned 4.3% a year more than government bonds, the fifth-highest of the 16 countries. The median was 3.4%, and in Portugal bonds returned more than shares over 141 years. Germany is at the top with 6.0%, because its bonds lost 0.9% a year after inflation.
 
 Against bills, which is what Mehra and Prescott used, the premium was higher: 4.7% a year for the United States and 4.4% for the median country. For their own years, 1889 to 1978, this database gives an average of 6.5 percentage points a year, close to their 6.18.
 
@@ -327,7 +327,7 @@ Against bills, which is what Mehra and Prescott used, the premium was higher: 4.
 
 A premium of 4.5% a year over government bonds is what the US history gave, and it is a fair description of the past. As an assumption for the future it includes 0.6% a year from a price-to-earnings ratio that went from 11.1 to 28.6. An assumption of 3.9% leaves the valuation where it is, and anyone who uses a figure from after 1950 or after 1985 should know that between a third and a half of it was valuation.
 
-For a risk model the range matters more than the average. A study of assets and liabilities over 20 years that draws its premium from a narrow band around 4% leaves out what happened from 1929 and from 2000, when shares went 249 and 215 months without gaining on bonds. Those are two episodes in 154 years, and both began at a high price-to-earnings ratio.
+In a risk model I would look at the range before the average. For example, a study of assets and liabilities over 20 years that draws its premium from a narrow band around 4% leaves out what happened from 1929 and from 2000, when shares went 249 and 215 months without gaining on bonds. Those are two episodes in 154 years, and both began at a high price-to-earnings ratio.
 
 The series to watch is the premium without the change in valuation. It was 3.7% and 4.1% a year in the two halves of this history, and 2.6% in the 40 years from December 1984, when bonds started with a yield of 11.5%. Whether that lower figure comes from the unusual start of bonds or from a smaller premium, the data can't say. The history covers one country in detail, the one whose market grew into the largest, and 16 countries more roughly, and none of it includes costs or taxes.
 
