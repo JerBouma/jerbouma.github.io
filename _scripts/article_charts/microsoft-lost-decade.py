@@ -25,6 +25,7 @@ SLUG = "microsoft-lost-decade"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 NASDAQ = "Daily closing prices on Nasdaq and of the S&P 500 via FinancialModelingPrep"
+NASDAQ_AND_YAHOO = NASDAQ + " and, for the third tab, Yahoo Finance"
 FILINGS = "Microsoft annual reports via FinancialModelingPrep"
 NYSE = "Daily closing prices on the New York Stock Exchange and Disney annual reports via FinancialModelingPrep"
 
@@ -85,18 +86,26 @@ def charts() -> tuple[dict, dict]:
     # 1. the share price from 1998 to 2016, all set to 100 at the record close of 27 December 1999
     rebased = prices / prices.loc[PEAK] * 100
     weeks = weekly(rebased.loc["1998-03-01":"2016-12-31"])
+    # the same share prices to the end of 2025, for the third tab
+    later = Toolkit(["MSFT"], api_key=key, start_date="1998-03-01", end_date="2025-12-31", benchmark_ticker="^GSPC", enforce_source="YahooFinance")
+    long_history = later.get_historical_data()["Close"].astype(float).rename(columns={"MSFT": "msft", "Benchmark": "index"}).dropna()
+    long_history.index = pd.to_datetime(long_history.index.astype(str))
+    long_rebased = long_history / long_history.loc[PEAK] * 100
+    long_weeks = weekly(long_rebased.loc["1998-03-01":"2025-12-31"])
     out["mld-price"] = {
         "type": "tabs",
         "title": "Share price of Microsoft and the S&P 500",
-        "subtitle": "Weekly closing prices, 27 December 1999 = 100, March 1998 to December 2016",
+        "subtitle": "Weekly closing prices, 27 December 1999 = 100, March 1998 to December 2016 and, in the third tab, to December 2025",
         "note": [
             "Each point is the last close of a week. The lines are set to 100 on 27 December 1999, Microsoft's highest close before 2016. The daily prices of Microsoft in the source start in February 1998.",
             "The first tab leaves dividends out of both lines, and the S&P 500 is a price index. The second tab adds Microsoft's dividends back in, as if each one had been reinvested in the shares on the day it was paid, including the special dividend of $3 a share of November 2004.",
+            "The third tab runs the lines of the first tab on to 31 December 2025, again without dividends. It uses the closing prices of Yahoo Finance.",
         ],
-        "source": NASDAQ,
+        "source": NASDAQ_AND_YAHOO,
         "tabs": [
             tab("Share price", chart("line", "Microsoft and the S&P 500", weeks, {"msft": "Microsoft", "index": "S&P 500"}, "number", 1)),
             tab("With dividends", chart("line", "Microsoft with and without dividends", weeks, {"msft": "Share price", "adjusted": "With dividends reinvested"}, "number", 1)),
+            tab("1998 to 2025", chart("line", "Microsoft and the S&P 500", long_weeks, {"msft": "Microsoft", "index": "S&P 500"}, "number", 1)),
         ],
     }
 
@@ -207,6 +216,7 @@ def charts() -> tuple[dict, dict]:
     back_adjusted = p["adjusted"].loc["2000":]
     payout_2001_2014 = payout.loc["2001":"2014"]
     summary = {
+        "end_2025": [str(long_history.index[-1].date()), long_history.iloc[-1].round(2).to_dict(), long_rebased.iloc[-1].round(1).to_dict()],
         "sizes": {name: len(json.dumps(spec)) for name, spec in out.items()},
         "peak": [str(PEAK.date()), round(p.loc[PEAK, "msft"], 2), round(p.loc[PEAK, "index"], 2)],
         "record_before_2016": [str(p["msft"].loc[:"2016-10-20"].idxmax().date()), round(p["msft"].loc[:"2016-10-20"].max(), 2)],
@@ -236,6 +246,9 @@ def charts() -> tuple[dict, dict]:
 
 if __name__ == "__main__":
     data, numbers = charts()
+    # FinancialModelingPrep has returned a long request with Microsoft flat from 1999 to 2007; never write that
+    if numbers["peak"][1] != 59.56:
+        raise SystemExit(f"Microsoft closed at $59.56 on 27 December 1999, the source returns {numbers['peak'][1]}: nothing written")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps({"charts": data}, separators=(",", ":")) + "\n")
     print(json.dumps(numbers, indent=1, default=str))
