@@ -17,7 +17,7 @@ standfirst: "The old market saying holds up in US data from 1950 and in most mar
 key_points:
   - "From 1950 to 2024 the S&P 500 rose 7.2% in the average November to April and 1.8% in the average May to October, a difference with a t-value of 3.4."
   - "After Bouman and Jacobsen published the pattern in 2002, November to April beat May to October in 11 of 12 stock markets from 2003 to 2024, by a median 3.8 percentage points per half-year."
-  - "The limit is cash: from 1950 to 2024 the US market returned 11.5% a year held all year and 10.8% when it was swapped for Treasury bills every May, before costs. From 1872 to 1949 the pattern was absent."
+  - "From 1950 to 2024 the US market returned 11.5% a year held all year and 10.8% when it was swapped for Treasury bills every May, before costs. From 1872 to 1949 the pattern was absent."
 cover:
   image: /assets/images/articles/sell-in-may/cover.jpg
   alt: "Painting of a wheat harvest in summer, with workers cutting and binding sheaves and a group resting and eating under a pear tree, and a village and the sea in the distance."
@@ -30,7 +30,7 @@ cover:
 
 From 1950 to 2024 the S&P 500 rose 7.2% in the average half-year from November to April. In the average half-year from May to October it rose 1.8%. A dollar held in the index only in the winter months grew to $125 over those 75 years, and a dollar held only in the summer months to $2.80.
 
-Does it pay to sell in May and go away? The pattern is real in the data from 1950, in the United States and in 11 of 12 stock markets after it was published, but acting on it earned less than staying invested, because the summer months still beat cash. Before 1950 the gap didn't exist at all. This matters because the saying gets repeated every spring and a pattern this consistent is easy to mistake for a strategy. I use the month-end prices of the S&P 500 from 1950, Robert Shiller's monthly data from 1871, eleven other stock indices and Kenneth French's US market returns, all to December 2024.
+Does it pay to sell in May and go away? The pattern is real in the data from 1950, in the United States and in 11 of 12 stock markets after it was published, but acting on it earned less than staying invested, because the summer months still beat cash. Before 1950 the gap didn't exist at all. The saying gets repeated every spring, and a pattern this consistent is easily mistaken for a strategy. I use the month-end prices of the S&P 500 from 1950, Robert Shiller's monthly data from 1871, eleven other stock indices and Kenneth French's US market returns, all to December 2024.
 
 ## November to April Earned 7.2%, May to October 1.8%
 
@@ -69,7 +69,7 @@ summer_only = (1 + calendar.where((calendar.index.month >= 5) & (calendar.index.
 
 **Over the 75 years from 1950 to 2024 the S&P 500 rose 7.2% in the average November to April and 1.8% in the average May to October.** The difference has a t-value of 3.4, well past the usual bar of 2, and the winter half beat the summer half that followed it in 73% of years. Of the six winter months only February is below the average month of 0.7%. Of the six summer months only July and October are above it, and September is the one month with an average loss.
 
-Calendar patterns in a broad index are often too small to tell apart from chance. This one isn't: 75 years of a large-company index point one way, and the gap is three times the size of the summer return itself.
+Calendar patterns in a broad index are often too small to tell apart from chance. Here the gap is three times the size of the summer return itself, measured over 75 years of a large-company index.
 
 ## Before 1950 the Winter Had No Edge
 
@@ -104,7 +104,7 @@ after = winter_halves.loc[1950:].mean(), summer_halves.loc[1950:].mean()
 
 **From 1872 to 1949 November to April returned 1.2% on average and May to October 2.1%.** The t-value of that gap is -0.4, and the winter half came out ahead in exactly half of the 78 years. Only three of the eight decades before 1950 had a winter lead, and the 1930s had a summer lead of 9.6 percentage points. Every decade from the 1950s on had a winter lead.
 
-The same data after 1950 gives 6.9% against 2.2%, close to the S&P 500's month-end prices, so the break isn't a quirk of Shiller's series. It does weaken the case that this is a permanent feature of markets. Bouman and Jacobsen saw it in the United Kingdom far back in time, but in the longest US data the pattern starts around the middle of the 20th century. Why it started then is something the data can't tell.
+The same data after 1950 gives 6.9% against 2.2%, close to the S&P 500's month-end prices, so the break doesn't come from Shiller's series. It does make it harder to see this as a permanent feature of markets. Bouman and Jacobsen saw it in the United Kingdom far back in time, but in the longest US data the pattern starts around the middle of the 20th century. The data can't tell why it started then.
 
 ## After 2002 the Winter Led in 11 of 12 Markets
 
@@ -142,7 +142,7 @@ table["Gap"] = table["November to April"] - table["May to October"]
 
 **In 11 of the 12 indices November to April beat May to October from 2003 to 2024, by a median 3.8 percentage points per half-year.** In the CAC 40 the winter half returned 5.7% on average and the summer half -0.3%, and in the FTSE 100 4.1% against 0.0%. The S&P 500 had a smaller gap than in its long history, at 6.2% against 3.4%. The one exception is India's Sensex, which rose 12.1% in the average summer half.
 
-With 22 years per market, none of the twelve gaps clears a t-value of 2 on its own. The weight of the evidence is that 11 of 12 point the same way. That counts for less than it seems, though, because these markets rise and fall together. In the summers of 2008, 2011 and 2015 all twelve fell.
+With 22 years per market, none of the twelve gaps clears a t-value of 2 on its own. What does stand out is that 11 of 12 point the same way, although this counts for less than it seems because these markets rise and fall together. For example, all twelve fell in the summers of 2008, 2011 and 2015.
 
 ## Summer Months Beat Treasury Bills
 
@@ -187,19 +187,19 @@ summary = pd.DataFrame(summary).T
 
 **Held all year the US market returned 11.5% a year from 1950 to 2024, and swapped for Treasury bills every May 10.8%.** The summer half earned 3.0% on average with dividends against 2.0% for bills, and beat bills in 65% of years. A dollar held all year ended at $3,494, and one that went away every summer at $2,243. With a cost of 0.25% at each of the two switches a year, the return falls to 10.3%.
 
-Next to that, the strategy carried far less risk. Its volatility was 10.3% against 14.9%, its largest fall 29.4% against 50.2%, and its Sharpe ratio, the return above bills per unit of volatility, 0.67 against 0.54. Half the year in cash takes out roughly a third of the risk and only a small part of the return. For an investor who can't take on leverage, that is still less money.
+Next to that, the strategy carried far less risk. Its volatility was 10.3% against 14.9%, its largest fall 29.4% against 50.2%, and its Sharpe ratio, the return above bills per unit of volatility, 0.67 against 0.54. Half the year in cash takes out roughly a third of the risk and only a small part of the return, but an investor who can't take on leverage still ends up with less money.
 
-The years before 1950 make the trap larger. From July 1926 to December 1949 the same rule returned 2.2% a year against 6.0% for holding the market, because in the 1930s the summers were the good half of the year.
+In the years before 1950 the strategy did even worse. From July 1926 to December 1949 the same rule returned 2.2% a year against 6.0% for holding the market, because in the 1930s the summers were the good half of the year.
 
-The sensitivity check is the two months that [Edwin Maberly and Raylene Pierce](https://econjwatch.org/158){:target="_blank"} argued carried the US result: the crash of October 1987 and the fall of August 1998. Without them the average S&P 500 summer half rises from 1.8% to 2.0%, and the t-value of the gap between winter and summer months falls from 3.0 to 2.8, so in the data from 1950 to 2024 the pattern doesn't rest on two crashes.
+As a sensitivity check I left out the two months that [Edwin Maberly and Raylene Pierce](https://econjwatch.org/158){:target="_blank"} argued carried the US result, the crash of October 1987 and the fall of August 1998. Without them the average S&P 500 summer half rises from 1.8% to 2.0%, and the t-value of the gap between winter and summer months falls from 3.0 to 2.8. In the data from 1950 to 2024 the pattern therefore doesn't rest on two crashes.
 
 ## What This Means for a Seasonal Allocation
 
-From 1950 to 2024 the S&P 500 earned most of its price gain from November to April, and the same held in 11 of 12 markets in the 22 years after the pattern was published. However, before 1950 the pattern was absent in the US data, and from 1950 the summer months still paid more than Treasury bills.
+From 1950 to 2024 the S&P 500 earned most of its price gain from November to April, but the summer months still paid more than Treasury bills. Before 1950 the pattern was absent in the US data.
 
-For an asset allocation the pattern says more about risk than about return. Lowering equity exposure in the summer half cut volatility and the largest fall by more than it cut the return, but it never beat staying invested in the US data, and after costs it fell further behind. A seasonal tilt gives up the summer's lead over bills, about one percentage point a year, and pays trading costs and taxes on top.
+For an asset allocation the effect is mostly on risk. Lowering equity exposure in the summer half cut volatility and the largest fall by more than it cut the return, but it never beat staying invested in the US data, and after costs it fell further behind. A seasonal tilt gives up the summer's lead over bills, about one percentage point a year, and pays trading costs and taxes on top.
 
-The series to watch is the average summer half of a broad index against the return on bills over a rolling ten years. While the summer beats cash, going away costs money, however large the winter's lead. The test can't say why the pattern appeared around 1950, and it uses price returns for the indices and an average of daily closes in Shiller's data before 1950.
+The series to watch is the average summer half of a broad index against the return on bills over a rolling ten years. As long as the summer beats cash, going away costs money, no matter how large the winter's lead is. The test uses price returns for the indices and an average of daily closes in Shiller's data before 1950.
 
 ### Data and method
 
