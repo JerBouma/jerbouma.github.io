@@ -83,9 +83,12 @@ def charts() -> dict:
         raise SystemExit("Set FINANCIAL_MODELING_PREP_KEY first.")
     out = {}
 
-    toolkit = Toolkit(["^GSPC"], api_key=API_KEY, start_date="1927-12-30", end_date="2024-12-31", benchmark_ticker=None, progress_bar=False)
+    toolkit = Toolkit(["^GSPC"], api_key=API_KEY, start_date="1927-12-30", end_date="2025-12-31", benchmark_ticker=None, progress_bar=False)
     close = toolkit.get_historical_data()["Close"].dropna().astype(float)
     close.index = close.index.astype(str)
+    # the closes up to the end of 2025 are only for the longer tab of the first chart
+    since_2020 = close.loc["2020-01-02":"2025-12-31"].to_frame("close")
+    close = close.loc[:"2024-12-31"]
     days = list(close.index)
 
     # 1. the index in 2020 and its distance to the record
@@ -93,7 +96,7 @@ def charts() -> dict:
     out["cv-index"] = {
         "type": "tabs",
         "title": "S&P 500",
-        "subtitle": "Daily close of the S&P 500 and its distance to the highest earlier close, 2 January to 31 August 2020",
+        "subtitle": "Daily close of the S&P 500 and its distance to the highest earlier close, 2 January to 31 August 2020, and the daily close from 2 January 2020 to 31 December 2025",
         "note": [
             "The index is the price index, without dividends. It closed at a record 3,386.15 on 19 February 2020, at 2,237.40 on 23 March and at 3,389.78 on 18 August, its first close above the February record.",
             "The second tab shows each close as a percentage below the highest close up to that day, which is zero on the day of a record.",
@@ -102,6 +105,7 @@ def charts() -> dict:
         "tabs": [
             tab("Index", chart("line", "S&P 500, daily close", index, {"close": "S&P 500"}, "number", 2)),
             tab("From its record", chart("line", "S&P 500, distance to its record close", index, {"from record": "Below the record"}, "percent", 4, area="down")),
+            tab("2020 to 2025", chart("line", "S&P 500, daily close, 2020 to 2025", since_2020, {"close": "S&P 500"}, "number", 2)),
         ],
     }
 
