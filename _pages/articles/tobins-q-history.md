@@ -36,7 +36,7 @@ The idea matters because it gives a stock market a value that doesn't depend on 
 
 ## Q Went From 0.31 to 2.25
 
-Tobin used the letter q in a [paper of 1969](https://mail.tku.edu.tw/niehcc/paper/T(1969-jmcb).pdf){:target="_blank"} for 'the value of capital relative to its replacement cost'. Replacement cost is what it would take to buy the same buildings, machines and stocks of goods again, and that can be far from what they once cost. The ratio since 1951:
+Tobin used the letter q in a [paper of 1969](https://ideas.repec.org/a/mcb/jmoncb/v1y1969i1p15-29.html){:target="_blank"} for 'the value of capital relative to its replacement cost'. Replacement cost is what it would take to buy the same buildings, machines and stocks of goods again, and that can be far from what they once cost. The ratio since 1951:
 
 {% capture code_level %}
 ```python
@@ -94,7 +94,7 @@ up_to_2001 = next_ten_years.loc[:"2001Q4"].groupby(start < 1).mean()
 
 **After a Q above 1, net worth grew by 90% in ten years and the value of the shares by 9%, for starts up to 2001.** So the high readings mostly disappeared because the companies underneath became bigger, while their shares went nowhere after inflation. After a Q below 1 it was the other way around. Net worth grew by 28% and the shares more than doubled.
 
-Not all of that growth is new factories. Net worth also goes up when land gets more expensive, as it did in the 1970s, or when a company saves more. The stock of buildings, equipment and intellectual property alone grew by 48% after a high Q and by 27% after a low one. That is a smaller gap in the same direction.
+Not all of that growth is new factories. Net worth also goes up when land gets more expensive or when a company saves more. The stock of buildings, equipment and intellectual property alone grew by 48% after a high Q and by 27% after a low one. That is a smaller gap in the same direction.
 
 The second tab adds the starts up to 2015, and then the picture changes. Net worth still grew more after a high Q than after a low one, but the shares grew as well. After a start from 2002 onwards both sides went up, and the ratio moved further above 1.
 
