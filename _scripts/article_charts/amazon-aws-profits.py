@@ -4,7 +4,7 @@ Writes assets/data/article-charts/amazon-aws-profits.json and nothing else. The 
 Amazon, Alphabet and the S&P 500 and Amazon's cash flow statements come through the Finance Toolkit
 and need a FinancialModelingPrep key in the environment (FINANCIAL_MODELING_PREP_KEY). Operating
 income by segment isn't in that source, so it is taken from the segment notes of the annual reports
-on Form 10-K: Amazon's for 2016, 2019, 2022 and 2024, Alphabet's for 2020, 2023 and 2024.
+on Form 10-K: Amazon's for 2016, 2019, 2022, 2024 and 2025, Alphabet's for 2020, 2023 and 2024.
 
     /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/amazon-aws-profits.py
 """
@@ -47,6 +47,11 @@ DEPRECIATION_AWS = [1673, 2576, 3461, 4524, 6095, 8158, 7603, 10653, 9876, 12531
 CONSOLIDATED_SALES = [88988, 107006, 135987, 177866, 232887, 280522, 386064, 469822, 513983, 574785, 637959]
 CONSOLIDATED_OPERATING = [178, 2233, 4186, 4106, 12421, 14541, 22899, 24879, 12248, 36852, 68593]
 CONSOLIDATED_ADDITIONS = [9481, 9625, 13585, 29783, 25068, 30018, 57976, 72325, 60836, 48344, 85752]
+
+# Amazon in 2025, millions of dollars, only used by the longer tab of the segments chart
+SALES_2025 = {"aws": 128725, "north": 426305, "international": 161894}
+OPERATING_2025 = {"aws": 45606, "north": 29619, "international": 4750}
+CONSOLIDATED_SALES_2025, CONSOLIDATED_OPERATING_2025 = 716924, 79975
 
 # Alphabet's Google Cloud, millions of dollars, 2018 to 2024
 CLOUD_YEARS = [str(year) for year in range(2018, 2025)]
@@ -132,18 +137,24 @@ def charts() -> tuple[dict, dict]:
 
     # 2. operating income by segment, and AWS's share of sales and of operating income
     shares = pd.DataFrame({"sales": sales["aws"] / total_sales, "operating": operating["aws"] / total_operating})
+    assert sum(SALES_2025.values()) == CONSOLIDATED_SALES_2025
+    assert sum(OPERATING_2025.values()) == CONSOLIDATED_OPERATING_2025
+    longer = shares.copy()
+    longer.loc["2025"] = [SALES_2025["aws"] / CONSOLIDATED_SALES_2025, OPERATING_2025["aws"] / CONSOLIDATED_OPERATING_2025]
+    share_names = {"operating": "Share of operating income", "sales": "Share of revenue"}
     out["aws-segments"] = {
         "type": "tabs",
         "title": "Amazon's operating income by segment",
-        "subtitle": "Per year, 2014 to 2024, in billions of dollars; AWS as a percentage of Amazon's revenue and operating income, 2015 to 2024",
+        "subtitle": "Per year, 2014 to 2024, in billions of dollars; AWS as a percentage of Amazon's revenue and operating income, 2015 to 2024 and, in the third tab, to 2025",
         "note": [
             "Segment operating income is after stock-based compensation and other operating expense. Amazon reported it before those costs in 2015, so the figures of its first releases are higher than the ones here: $1.86 billion instead of $1.51 billion for 2015.",
-            "AWS is more than 100% of operating income when the other two segments lose money together, as in 2017 and 2022. The second tab starts in 2015, because operating income in 2014 was only $178 million and AWS was 2.6 times that.",
+            "AWS is more than 100% of operating income when the other two segments lose money together, as in 2017 and 2022. The second and third tabs start in 2015, because operating income in 2014 was only $178 million and AWS was 2.6 times that.",
         ],
-        "source": NOTES,
+        "source": "Amazon annual reports on Form 10-K for 2016, 2019, 2022, 2024 and 2025, segment information",
         "tabs": [
             tab("Operating income", chart("bar", "Operating income by segment", operating / 1e3, {"aws": "AWS", "north": "North America", "international": "International"}, "number", 2, stack=True)),
-            tab("AWS's share", chart("line", "AWS as a share of Amazon", shares.loc["2015":], {"operating": "Share of operating income", "sales": "Share of revenue"}, "percent", 4)),
+            tab("AWS's share to 2024", chart("line", "AWS as a share of Amazon, 2015 to 2024", shares.loc["2015":], share_names, "percent", 4)),
+            tab("AWS's share to 2025", chart("line", "AWS as a share of Amazon, 2015 to 2025", longer.loc["2015":], share_names, "percent", 4)),
         ],
     }
 
