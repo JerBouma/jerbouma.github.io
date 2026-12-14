@@ -97,7 +97,7 @@ for country in countries:
         "Hedge with 0.2% of costs": per_year(hedged - 0.002 / 12),
         # averages per year as log changes
         "Interest gap received": 12 * np.log1p(forward).mean().mean(),
-        "Rise of the foreign currencies": 12 * np.log1p(change).mean().mean(),
+        "Currency move": 12 * np.log1p(change).mean().mean(),
     }
 result = pd.DataFrame(result).T
 ```
@@ -185,7 +185,7 @@ by_share["Average of 9 countries"] = by_share[countries].mean(axis=1)
 
 **The hedge brought the average volatility down to 13.7% from 15.6%.** It worked best for the Japanese, the Swiss and the Americans. These are also the three countries where [a spread over foreign markets was bumpier than staying at home](/articles/home-bias-equity-returns) when the currencies came along. With a hedge the foreign shares were calmer than the home market in all three.
 
-Australia and Canada are the exceptions, and their lines in the chart hardly move. In the second tab, which starts in 2000, Norway and Sweden join them by a small margin. For an Australian the hedge made things clearly worse in those years, at 13.7% against 11.6% without.
+Australia and Canada are the exceptions, with nearly the same volatility either way. In the second tab, which starts in 2000, Norway and Sweden join them by a small margin. For an Australian the hedge made things clearly worse in those years, at 13.7% against 11.6% without.
 
 In the third tab, half a hedge already gives the average investor three quarters of the gain. For an Australian the lowest volatility lies at 40% to 50%, because a bit of foreign currency softens the falls and a lot of it adds swings of its own.
 

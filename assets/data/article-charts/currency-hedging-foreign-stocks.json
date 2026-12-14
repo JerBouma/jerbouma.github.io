@@ -91,7 +91,7 @@
        ]
       },
       {
-       "name": "Rise of the foreign currencies",
+       "name": "Currency move",
        "data": [
         -0.0146,
         0.0154,
@@ -105,7 +105,7 @@
        ]
       }
      ],
-     "subtitle": "Average per year over the eight foreign currencies, percentage points, January 1980 to December 2025"
+     "subtitle": "Average per year, a positive move is a rise of the eight foreign currencies, percentage points, January 1980 to December 2025"
     }
    ]
   },
@@ -265,22 +265,6 @@
        ]
       },
       {
-       "name": "United States",
-       "data": [
-        0.1684,
-        0.1639,
-        0.1596,
-        0.1555,
-        0.1518,
-        0.1485,
-        0.1454,
-        0.1428,
-        0.1406,
-        0.1387,
-        0.1373
-       ]
-      },
-      {
        "name": "Australia",
        "data": [
         0.137,
@@ -343,7 +327,6 @@
        ]
       }
      ],
-     "legend": false,
      "subtitle": "Average change per month against the eight other currencies in the worst tenth of months, January 1980 to December 2025"
     },
     {

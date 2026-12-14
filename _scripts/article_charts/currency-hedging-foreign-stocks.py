@@ -151,7 +151,7 @@ def charts():
     table = table.loc[order]
     log = np.log1p(plain) - np.log1p(hedged)
     t = log.mean() / log.std() * np.sqrt(len(log))
-    parts = pd.DataFrame({c: {"Interest gap received": 12 * np.log1p(sides(c, local)[3]).mean().mean(), "Rise of the foreign currencies": 12 * np.log1p(sides(c, local)[2]).mean().mean()} for c in order}).T
+    parts = pd.DataFrame({c: {"Interest gap received": 12 * np.log1p(sides(c, local)[3]).mean().mean(), "Currency move": 12 * np.log1p(sides(c, local)[2]).mean().mean()} for c in order}).T
     facts["returns"] = {"table": table.T.to_dict(), "average": table.mean().to_dict(), "gap": (table.iloc[:, 1] - table.iloc[:, 0]).to_dict(), "t": t.to_dict(), "parts": parts.T.to_dict(),
                         "with 0.2% of costs": (hedged - 0.002 / 12).apply(yearly).mean(), "value of 100": [(100 * (1 + plain).prod()).to_dict(), (100 * (1 + hedged).prod()).to_dict()]}
     out["chr-returns"] = {
@@ -161,7 +161,7 @@ def charts():
                  f"The t-values of the monthly difference run from {t.min():.1f} ({t.idxmin()}) to {t.max():.1f} ({t.idxmax()}), so none of the nine can be told apart from chance.",
                  "The second tab has averages over the eight currencies as log changes per year, so the gap between its bars is close to the gap in returns, not equal to it."],
         "tabs": [chart("bar", "Return", "Return of foreign shares per investor", table, subtitle=f"Compound return per year in the investor's own currency, {PERIOD}"),
-                 chart("bar", "Interest and currencies", "What the hedge received and what the currencies did", parts, subtitle=f"Average per year over the eight foreign currencies, percentage points, {PERIOD}")],
+                 chart("bar", "Interest and currencies", "What the hedge received and what the currencies did", parts, subtitle=f"Average per year, a positive move is a rise of the eight foreign currencies, percentage points, {PERIOD}")],
     }
 
     # 2. the risk
@@ -170,7 +170,7 @@ def charts():
     late = pd.DataFrame({"Without a hedge": vol(plain.loc["2000":]), "With a hedge": vol(hedged.loc["2000":])}).loc[risk.index]
     covers = np.arange(0, 1.01, 0.1)
     steps = pd.DataFrame({c: [vol((1 - k) * plain[c] + k * hedged[c]) for k in covers] for c in COUNTRIES}, index=[f"{k:.0%}" for k in covers])
-    lines = pd.DataFrame({"Average of 9 countries": steps.mean(axis=1), US: steps[US], "Australia": steps["Australia"]})
+    lines = pd.DataFrame({"Average of 9 countries": steps.mean(axis=1), "Australia": steps["Australia"]})
     half = lambda names: [0.5 if n == US else 0.5 / (len(names) - 1) for n in names] if US in names else [1 / len(names)] * len(names)  # noqa: E731
     big_plain, big_hedged = pair(local, half)
     facts["risk"] = {"table": risk.T.to_dict(), "average": risk.mean().to_dict(), "since 2000": late.T.to_dict(), "1980-1988 not lower": list(risk.index[(vol(hedged.loc[:"1988"]) >= vol(plain.loc[:"1988"])).loc[risk.index]]),
@@ -200,7 +200,7 @@ def charts():
         "note": [f"The worst months are the {int(worst.sum())} of 552 months with the lowest average return of the nine markets in local currency, which fell {-stocks[worst].mean():.1%} in them on average. The change is that of the own currency against the eight others.",
                  "The moves of Norway and the United Kingdom are too small to tell apart from chance.",
                  "The second tab runs from the end of October 2007 to the end of February 2009."],
-        "tabs": [chart("bar", "Worst months", "Own currency in the worst months for shares", bad, legend=False, subtitle=f"Average change per month against the eight other currencies in the worst tenth of months, {PERIOD}"),
+        "tabs": [chart("bar", "Worst months", "Own currency in the worst months for shares", bad, subtitle=f"Average change per month against the eight other currencies in the worst tenth of months, {PERIOD}"),
                  chart("bar", "2007 to 2009", "Foreign shares during the financial crisis", fall, subtitle="Total return in the investor's own currency, November 2007 to February 2009")],
     }
 
