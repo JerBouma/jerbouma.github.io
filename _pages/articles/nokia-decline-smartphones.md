@@ -29,7 +29,7 @@ cover:
 
 Nokia sold 453 million phones in 2010. That was 16 million more than in 2007, the year the first iPhone went on sale, and about one in every three phones sold in the world.
 
-So where was the decline? It was in the price. The average Nokia phone brought in €86 in 2007 and €64 in 2010, and over those three years the operating profit of the phone division fell by more than half, from €7.6 billion to €3.5 billion. Apart from a dip in the recession of 2009, the volumes only gave way in 2011 and 2012. For anyone who follows a market leader this matters, because unit sales and market share are the numbers companies like to report, and here they were the last to move. I use the phone division's figures in Nokia's annual reports from 2006 to 2013, next to its share price and its yearly statements.
+The decline was in the price. The average Nokia phone brought in €86 in 2007 and €64 in 2010, and over those three years the operating profit of the phone division fell by more than half, from €7.6 billion to €3.5 billion. Apart from a dip in the recession of 2009, the volumes only gave way in 2011 and 2012. For anyone who follows a market leader this matters, because unit sales and market share are the numbers companies like to report, and here they were the last to move. I use the phone division's figures in Nokia's annual reports from 2006 to 2013, next to its share price and its yearly statements.
 
 ## Most of the Share Price Was Gone Before the Memo
 
@@ -41,13 +41,15 @@ The moment people remember is February 2011. A memo by Stephen Elop, who had bec
 import numpy as np
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["NOKIA.HE"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2007-01-01", end_date="2014-12-31", benchmark_ticker="^STOXX50E", convert_currency=False, enforce_source="FinancialModelingPrep")
+toolkit = Toolkit(["NOKIA.HE"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2007-01-01", end_date="2025-12-31", benchmark_ticker="^STOXX50E", convert_currency=False, enforce_source="FinancialModelingPrep")
 
 prices = toolkit.get_historical_data()["Close"].dropna()
 prices.index = prices.index.astype(str)
 
 # both set to 100 on 7 November 2007, Nokia's highest close after 2001
 rebased = prices / prices.loc["2007-11-07"] * 100
+to_2014 = rebased.loc[:"2014-04-25"]
+latest = rebased.iloc[-1]
 nokia = prices["NOKIA.HE"]
 daily_change = nokia.pct_change().loc[["2011-02-11", "2013-09-03"]]
 
@@ -62,14 +64,17 @@ earnings_2007 = (income["Net Income"]["2007"] - 1.879e9) / shares["2007"]
 earnings_2010 = income["Net Income"]["2010"] / shares["2010"]
 ratio_2007 = nokia["2007-12-28"] / earnings_2007
 ratio_2010 = nokia["2010-12-30"] / earnings_2010
+revenue_2025 = income["Revenue"]["2025"] / 1e9
 part_from_earnings = np.log(earnings_2010 / earnings_2007) / np.log(nokia["2010-12-30"] / nokia["2007-12-28"])
 ```
 {% endcapture %}
-{% include ft-chart.html id="nok-price" src="/assets/data/article-charts.json" label="Share price of Nokia and the Euro Stoxx 50, closing prices with 7 November 2007 set to 100, weekly from January 2007 to April 2014 and daily for 2011" code=code_price mcp="What were the closing prices of Nokia in Helsinki (NOKIA.HE) on 7 November 2007, 10 February 2011, 11 February 2011, 18 July 2012, 2 September 2013 and 3 September 2013, and what were its net income and diluted weighted average shares in 2007 and 2010?" %}
+{% include ft-chart.html id="nok-price" src="/assets/data/article-charts.json" label="Share price of Nokia and the Euro Stoxx 50, closing prices with 7 November 2007 set to 100, weekly from January 2007 to April 2014, daily for 2011 and weekly from 2007 to December 2025" code=code_price mcp="What were the closing prices of Nokia in Helsinki (NOKIA.HE) on 7 November 2007, 10 February 2011, 11 February 2011, 18 July 2012, 2 September 2013, 3 September 2013 and 30 December 2025, where did the Euro Stoxx 50 (^STOXX50E) close on 7 November 2007 and 30 December 2025, and what were Nokia's net income and diluted weighted average shares in 2007 and 2010 and its revenue in 2025?" %}
 
 **On the day before the announcement the shares stood at €8.16, against €28.42 in November 2007, so 75% of the fall to the low of €1.37 in July 2012 had already happened.** The financial crisis was part of that, but the Euro Stoxx 50 was down 31% and Nokia 71%.
 
 Investors were also not paying a lower multiple for the same profit, which is what happened to [Netflix in 2022](/articles/netflix-subscriber-loss-2022). Without a one-off gain of €1.9 billion in 2007, Nokia's earnings per share went from €1.35 in 2007 to €0.50 in 2010, and its price-to-earnings ratio from about 20 to 16. Lower earnings explain around 80% of the fall in the share price between the end of those two years.
+
+The shares did not recover after the phone business was sold. In December 2025 they closed at €5.57, which before dividends is 80% below November 2007, while the Euro Stoxx 50 stood 32% above its level of that day. By then Nokia mainly made network equipment, with net sales of €19.9 billion in 2025.
 
 ## Nokia Sold More Phones for Less Money
 
@@ -158,7 +163,7 @@ change = division.loc[2012, "Net sales"] / division.loc[2010, "Net sales"] - 1
 
 **Between 2010 and 2012 sales fell 46%, and a profit of €3.5 billion became a loss of €1.1 billion.** This time the number of phones (down 26%) and the price per phone (down 27%) each did about half of the work. China was hit hardest, where Nokia sold 83 million phones in 2010 and 28 million in 2012.
 
-This is what fixed costs do in a business of scale. The division spent €2.7 billion on research and development in 2010 and still €1.9 billion in 2012, over far fewer phones. In the smartphone unit the gross margin went from 31% to 9%, which no longer covered the costs of developing and selling them.
+Phones are a business of scale, with high fixed costs. The division spent €2.7 billion on research and development in 2010 and still €1.9 billion in 2012, over far fewer phones. In the smartphone unit the gross margin went from 31% to 9%, which no longer covered the costs of developing and selling them.
 
 On 3 September 2013 Microsoft agreed to buy the phone business for €3.79 billion, plus €1.65 billion for the use of Nokia's patents. Nokia's shares rose 34% that day. Microsoft completed the purchase on 25 April 2014 and [wrote off $7.5 billion on it](/articles/microsoft-under-nadella) in the fiscal year to June 2015.
 
@@ -190,7 +195,7 @@ cash_and_debt = balance[["Cash and Short Term Investments", "Total Debt"]]
 
 **Nokia bought back €18.6 billion of its own shares between 2003 and 2008, almost five times what the phone business was sold for.** Including €9.7 billion of dividends it paid out €28.3 billion in those six years, more than the €25.0 billion of free cash flow it made. In 2007 and 2008, the last two years with buybacks, the share price averaged €19.
 
-I wouldn't conclude that this money would have saved the phones. The division spent around €3 billion a year on research and development, so it wasn't short of money for a better smartphone. It does show how confident the company was. There were no buybacks from 2009 to 2013 and no dividend for 2012. What helped Nokia through was a debt that had stayed below its cash, with €10.4 billion in cash against €5.5 billion of debt at the end of 2012.
+I wouldn't conclude that this money would have saved the phones. The division spent around €3 billion a year on research and development, so it wasn't short of money for a better smartphone. It does show how confident the company was. There were no buybacks from 2009 to 2013 and no dividend for 2012. What helped Nokia through was that its debt had stayed below its cash, with €10.4 billion in cash against €5.5 billion of debt at the end of 2012.
 
 ## Then and Now: Fossil Kept Its Margin and Lost Its Sales
 
@@ -217,7 +222,7 @@ gross_margin = income["Gross Profit"] / income["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="nok-then-now" src="/assets/data/article-charts.json" label="Share price of Fossil Group and the S&P 500, weekly closing prices with 24 April 2015 set to 100, and Fossil's revenue in billions and operating income in millions of dollars per fiscal year, 2012 to 2024" code=code_then_now mcp="What were the closing prices of Fossil Group (FOSL) and the S&P 500 (^GSPC) on 24 April 2015 and 31 December 2024, and what were Fossil's revenue, gross margin and operating income in each year from 2012 to 2024?" %}
 
-**Fossil's revenue went from $3.5 billion in 2014 to $1.1 billion in 2024, and its shares lost 98% from the day the Apple Watch arrived.** It also did what Nokia did. It built its own smartwatches on somebody else's software, in this case Google's Wear OS, and in 2020 these made up 12% of its sales. In January 2024 it gave up on them and went back to traditional watches.
+**Fossil's revenue went from $3.5 billion in 2014 to $1.1 billion in 2024, and its shares lost 98% from the day the Apple Watch arrived.** Like Nokia, it turned to somebody else's software, in this case Google's Wear OS, to build its own smartwatches, and in 2020 these made up 12% of its sales. In January 2024 it gave up on them and went back to traditional watches.
 
 The warning came through a different number, though. Fossil's gross margin was 57% in 2014 and 52% in 2024, which suggests that it mostly held its prices and lost buyers. Nokia kept its buyers for three years and gave up the price. Revenue went down at both companies years before the first operating loss, but revenue alone doesn't say which of the two it was.
 

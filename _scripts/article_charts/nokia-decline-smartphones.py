@@ -46,6 +46,7 @@ PEAK = pd.Timestamp("2007-11-07")
 LOW = pd.Timestamp("2012-07-18")
 SALE = pd.Timestamp("2014-04-25")
 WATCH = pd.Timestamp("2015-04-24")
+LATEST = pd.Timestamp("2025-12-31")
 FOSSIL_END = pd.Timestamp("2024-12-31")
 
 
@@ -99,14 +100,17 @@ def charts() -> tuple[dict, dict]:
 
     toolkit = Toolkit(["NOKIA.HE"], api_key=key, start_date="2003-01-01", end_date="2014-12-31", benchmark_ticker="^STOXX50E", convert_currency=False, enforce_source="FinancialModelingPrep")
 
-    # 1. the share price
+    # 1. the share price, with its own download to the end of 2025 for the third tab
+    long = Toolkit(["NOKIA.HE"], api_key=key, start_date="2007-01-01", end_date="2025-12-31", benchmark_ticker="^STOXX50E", convert_currency=False, enforce_source="FinancialModelingPrep")
+    since = closes(long, {"NOKIA.HE": "nokia", "Benchmark": "index"})
+    since_rebased = since / since.loc[PEAK] * 100
     prices = closes(toolkit, {"NOKIA.HE": "nokia", "Benchmark": "index"})
     rebased = prices / prices.loc[PEAK] * 100
     names = {"nokia": "Nokia", "index": "Euro Stoxx 50"}
     out["nok-price"] = {
         "type": "tabs",
         "title": "Share price of Nokia and the Euro Stoxx 50",
-        "subtitle": "Closing prices in euros, 7 November 2007 = 100, weekly from January 2007 to April 2014 and daily for 2011",
+        "subtitle": "Closing prices in euros, 7 November 2007 = 100, weekly from January 2007 to April 2014, daily for 2011 and, in the third tab, weekly to December 2025",
         "note": [
             "Both lines are set to 100 on 7 November 2007, Nokia's highest close after 2001. Its record of €64.88 dates from June 2000. Dividends are left out.",
             "The first tab ends on 25 April 2014, the day Nokia handed its phone business to Microsoft.",
@@ -115,6 +119,7 @@ def charts() -> tuple[dict, dict]:
         "tabs": [
             tab("2007 to 2014", chart("line", "Weekly closing prices", days(weekly(rebased.loc["2007-01-01":SALE])), names, "number", 1)),
             tab("2011", chart("line", "Daily closing prices", days(rebased.loc["2011-01-01":"2011-12-31"]), names, "number", 1)),
+            tab("2007 to 2025", chart("line", "Weekly closing prices to 2025", days(weekly(since_rebased.loc["2007-01-01":LATEST])), names, "number", 1)),
         ],
     }
 
@@ -237,6 +242,7 @@ def charts() -> tuple[dict, dict]:
     eps_2007 = (income["Net Income"]["2007"] - 1.879e9) / income["Weighted Average Shares Diluted"]["2007"]
     p07, p10 = n.loc["2007-12-28"], n.loc["2010-12-30"]
     summary = {
+        "2025": {"close": since["nokia"].iloc[-1], "date": str(since.index[-1].date()), "rebased": since_rebased.iloc[-1].round(1).tolist()},
         "price": {d: [n.loc[d], *rebased.loc[d].round(1).tolist()] for d in ["2007-01-09", "2007-11-07", "2007-12-28", "2010-12-30", "2011-02-10", "2011-02-11", "2012-07-18", "2013-09-02", "2013-09-03", "2014-04-25"]},
         "moves": n.pct_change().loc[["2011-02-11", "2011-05-31", "2013-09-03"]].round(4).tolist(),
         "peak_low": [n.loc["2002":].idxmax(), n.loc["2007":].idxmin()],
