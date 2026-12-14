@@ -17,7 +17,7 @@ standfirst: "Fast growth is one of the main reasons to buy shares in emerging ma
 key_points:
   - "Between 2004 and 2025 China's economy became 9.8 times as large in dollars, and a fund of large Chinese shares 3.3 times with dividends. For the United States it was 2.5 and 8.3 times."
   - "In 47 markets from 2001 to 2025, share prices rose 4.2% a year after inflation in the countries that had grown fastest over the past five years and 4.9% in the slowest, a difference that could simply be chance."
-  - "Countries about to grow fastest over the next five years did far better, with 9.4% a year against a loss of 0.9% for the slowest. But nobody could know that ranking at the time."
+  - "Countries about to grow fastest over the next five years did far better, with 9.4% a year from 2001 to 2021 against a loss of 0.9% for the slowest. But nobody could know that ranking at the time."
 cover:
   image: /assets/images/articles/gdp-growth-stock-returns/cover.jpg
   alt: "Painting of the waterfront of Canton around 1806, with a row of white trading houses, five tall flagpoles with the flags of Western countries and a river full of Chinese boats."
@@ -228,9 +228,9 @@ to_come_since_1900 = thirds(long_five_years.shift(-4), long_returns, 1900, 2011)
 {% endcapture %}
 {% include ft-chart.html id="emg-sorts" src="/assets/data/article-charts.json" label="Share returns after inflation of the slowest, middle and fastest growing third of countries, by growth of the past five years and of the five years to come" code=code_sorts mcp="Using the inflation-adjusted GDP and the yearly OECD share prices of China, India, Brazil, Poland, Mexico, Germany, Japan and the United States, which of them had the fastest growth from 2005 to 2010, and which had the largest rise in share prices from 2010 to 2015?" %}
 
-**Share prices of the past winners rose 4.2% a year after inflation and those of the slowest growers 4.9%.** That difference could simply be chance, so growth that was already known didn't help and didn't clearly hurt either. Between the countries that were about to grow fastest and slowest, the gap was more than ten percentage points a year. That one is too large to be chance.
+**Share prices of the past winners rose 4.2% a year after inflation and those of the slowest growers 4.9%.** That difference could simply be chance, so growth that was already known didn't help and didn't clearly hurt either. Between the countries that were about to grow fastest and slowest, the gap was more than ten percentage points a year up to 2021, the last year with five years of growth after it. That one is too large to be chance.
 
-Both results also hold within the emerging markets and in the developed countries since 1900, although the gaps are smaller there. It is in line with earlier work of Elroy Dimson, Paul Marsh and Mike Staunton, who also found that past growth doesn't predict returns.
+Within the emerging markets and in the developed countries since 1900, knowing the future was also worth a lot, although less than in all 47 markets. Past growth looks worse there. The fastest growers among the emerging markets rose 4.0% a year against 7.5% for the slowest, a gap that could still be chance. This is in line with earlier work of Elroy Dimson, Paul Marsh and Mike Staunton, who also found that past growth doesn't predict returns.
 
 So growth does matter to shareholders, as long as it comes as a surprise. My reading is that prices move when the outlook for an economy changes, and that an investor pays in advance for a good outlook that everyone knows. Part of the second result is also a matter of order, because share prices tend to fall before a recession shows up in GDP.
 
@@ -306,7 +306,7 @@ for name, measure in (("GDP", long_gdp), ("GDP per person", long_per_person)):
 
 Growth may have played a part in that turn. The average emerging economy here grew 4.3% a year in the first period and 3.0% in the second, while American growth went up from 1.9% to 2.4%. That fits the idea that surprises count, but two periods are far too few to prove it.
 
-The second trap is the measure. From 1900 to 2015 total GDP has a weak positive link with returns and GDP per person a weak negative one, as the second tab shows. Both could be chance. So with any strong claim in either direction, check which of the two was used. Next to that, the link over 47 markets comes mostly from the years up to 2012 and hardly anything of it is left after that.
+The second trap is the measure. From 1900 to 2015 total GDP has a weak positive link with returns and GDP per person a weak negative one, as the second tab shows. Both could be chance. So with any strong claim in either direction, check which of the two was used. Next to that, the link over 47 markets comes mostly from the first half of the period and hardly anything of it is left after 2012.
 
 The third is the list of shares. The 47 indices leave out dividends, which differ a lot between countries. With twelve country funds, in dollars and with dividends, there is no link at all. And 'Chinese shares' can mean several things. The index of Shanghai tripled from the end of 2004, while the index of Chinese companies in Hong Kong rose to 1.9 times its level. Jason Hsu, Jay Ritter and two co-authors ran into this as well. The sign of their result for emerging markets depended on which of the two kinds of shares they used.
 

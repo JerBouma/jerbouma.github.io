@@ -178,9 +178,9 @@ def charts():
                  "Nobody could have made the second ranking at the time. It uses figures that only became known later and shows what knowing the future would have been worth.",
                  f"The t-values of the yearly difference between the fastest and the slowest third are {tests['47 known'][1]:.1f} and {tests['47 coming'][1]:.1f} for the 47 markets, {tests['emerging known'][1]:.1f} and {tests['emerging coming'][1]:.1f} for the emerging ones and {tests['century known'][1]:.1f} and {tests['century coming'][1]:.1f} since 1900, for past and coming growth.",
                  "The first two tabs use December share prices without dividends and the yearly average of consumer prices. The third includes dividends."],
-        "tabs": [line("47 markets", "Share prices of 47 markets by growth", pair("47 known", "47 coming"), "percent", kind="bar", subtitle="Change of share prices after inflation per year, 2001 to 2025"),
-                 line("Emerging", "Share prices of 22 emerging markets by growth", pair("emerging known", "emerging coming"), "percent", kind="bar", subtitle="Change of share prices after inflation per year, 2001 to 2025"),
-                 line("Since 1900", "Share returns of sixteen countries by growth", pair("century known", "century coming"), "percent", kind="bar", subtitle="Return with dividends after inflation per year, 1900 to 2015")],
+        "tabs": [line("47 markets", "Share prices of 47 markets by growth", pair("47 known", "47 coming"), "percent", kind="bar", subtitle="Change of share prices after inflation per year, 2001 to 2025 (growth to come: to 2021)"),
+                 line("Emerging", "Share prices of 22 emerging markets by growth", pair("emerging known", "emerging coming"), "percent", kind="bar", subtitle="Change of share prices after inflation per year, 2001 to 2025 (growth to come: to 2021)"),
+                 line("Since 1900", "Share returns of sixteen countries by growth", pair("century known", "century coming"), "percent", kind="bar", subtitle="Return with dividends after inflation per year, 1900 to 2015 (growth to come: to 2011)")],
     }
 
     # 5. the period, and other ways to ask the question

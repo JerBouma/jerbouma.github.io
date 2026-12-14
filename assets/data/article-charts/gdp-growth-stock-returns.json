@@ -1420,7 +1420,7 @@
        ]
       }
      ],
-     "subtitle": "Change of share prices after inflation per year, 2001 to 2025"
+     "subtitle": "Change of share prices after inflation per year, 2001 to 2025 (growth to come: to 2021)"
     },
     {
      "type": "bar",
@@ -1450,7 +1450,7 @@
        ]
       }
      ],
-     "subtitle": "Change of share prices after inflation per year, 2001 to 2025"
+     "subtitle": "Change of share prices after inflation per year, 2001 to 2025 (growth to come: to 2021)"
     },
     {
      "type": "bar",
@@ -1480,7 +1480,7 @@
        ]
       }
      ],
-     "subtitle": "Return with dividends after inflation per year, 1900 to 2015"
+     "subtitle": "Return with dividends after inflation per year, 1900 to 2015 (growth to come: to 2011)"
     }
    ]
   },
