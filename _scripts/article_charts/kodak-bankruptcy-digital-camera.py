@@ -6,6 +6,7 @@ the Finance Toolkit and need a FinancialModelingPrep key in the environment
 (FINANCIAL_MODELING_PREP_KEY). Digital and traditional sales, segment earnings, patent income and the
 quarterly share prices are in Kodak's annual reports (Form 10-K) for 1999 to 2011, Garmin's segments
 in its annual reports for 2009 to 2019.
+The longer gross margin series adds Kodak's report for 2012 and the statements for 2013 to 2025.
 
     /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/kodak-bankruptcy-digital-camera.py
 """
@@ -110,7 +111,7 @@ def statement(frame) -> pd.DataFrame:
 def charts() -> tuple[dict, dict]:
     out = {}
     key = os.environ["FINANCIAL_MODELING_PREP_KEY"]
-    kodak = Toolkit(["KODK"], api_key=key, start_date="1985-01-01", end_date="2012-12-31", enforce_source="FinancialModelingPrep")
+    kodak = Toolkit(["KODK"], api_key=key, start_date="1985-01-01", end_date="2025-12-31", enforce_source="FinancialModelingPrep")
     income = statement(kodak.get_income_statement()) / 1e6
     balance = statement(kodak.get_balance_sheet_statement()) / 1e6
     flow = statement(kodak.get_cash_flow_statement()) / 1e6
@@ -147,18 +148,25 @@ def charts() -> tuple[dict, dict]:
     # 3. gross profit
     gross = GROSS.copy()
     gross["margin"] = gross["profit"] / gross["sales"]
+    # 2012 as first reported, from 2013 the company that came out of bankruptcy
+    report_2012 = pd.DataFrame({"sales": [4114], "profit": [591]}, index=["2012"])
+    later = income.loc["2013":"2025", ["Revenue", "Gross Profit"]].set_axis(["sales", "profit"], axis=1)
+    long_gross = pd.concat([gross[["sales", "profit"]], report_2012, later])
+    long_gross["margin"] = long_gross["profit"] / long_gross["sales"]
     out["kdk-margin"] = {
         "type": "tabs",
         "title": "Kodak's gross margin and gross profit",
-        "subtitle": "Gross profit as a share of net sales, and in billions of dollars, per year, 2000 to 2011",
+        "subtitle": "Gross profit as a share of net sales, and in billions of dollars, per year, 2000 to 2011 and, in the third tab, to 2025",
         "note": [
             "Gross profit is net sales minus the cost of goods sold, as Kodak reported it: 2000 to 2002 in the report for 2002, 2003 to 2005 in the one for 2005, and later years in the reports for 2007 to 2011. The years from 2006 leave out the Health Group.",
             "The margins of 2009 and 2010 include patent licences of $435 million and $838 million, which have no cost of goods sold.",
+            "In the third tab, 2012 is from the report for 2012. The years from 2013 are from the statements in the database, which restates them for businesses that were sold later.",
         ],
-        "source": f"{REPORTS} for 2002 to 2011",
+        "source": f"{REPORTS} for 2002 to 2012; company statements via FinancialModelingPrep for 2013 to 2025",
         "tabs": [
-            tab("Gross margin", chart("line", "Gross margin", gross, {"margin": "Gross margin"}, "percent")),
-            tab("Gross profit", chart("bar", "Gross profit", gross / 1000, {"profit": "Gross profit"}, "number", 3)),
+            tab("Margin, 2000 to 2011", chart("line", "Gross margin", gross, {"margin": "Gross margin"}, "percent")),
+            tab("Profit, 2000 to 2011", chart("bar", "Gross profit", gross / 1000, {"profit": "Gross profit"}, "number", 3)),
+            tab("Margin, 2000 to 2025", chart("line", "Gross margin, 2000 to 2025", long_gross, {"margin": "Gross margin"}, "percent")),
         ],
     }
 
@@ -237,6 +245,7 @@ def charts() -> tuple[dict, dict]:
         "share": (MIX["digital"] / MIX.sum(axis=1)).to_dict(),
         "change_gross": [g05["profit"] - g00["profit"], (g05["margin"] - g00["margin"]) * g05["sales"], (g05["sales"] - g00["sales"]) * g00["margin"]],
         "gross": gross.round(3).to_dict("index"),
+        "gross_to_2025": long_gross.round(3).to_dict("index"),
         "segments": segments.round(0).to_dict("index"),
         "sum_0811": segments.loc["2008":"2011"].sum().to_dict(),
         "fall": [price["low"].min() / price["high"].max() - 1, price["low"].idxmin(), price["high"].idxmax()],

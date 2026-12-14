@@ -97,8 +97,9 @@ A digital camera is made of parts that any electronics company can buy, and its 
 
 {% capture code_margin %}
 ```python
-# pip install pandas
+# pip install financetoolkit pandas
 import pandas as pd
+from financetoolkit import Toolkit
 
 # millions of dollars, Kodak's Form 10-K for 2002 (2000 to 2002), 2005 (2003 to 2005), 2007, 2009 and 2011
 kodak = pd.DataFrame(
@@ -114,13 +115,27 @@ kodak["Gross margin"] = kodak["Gross profit"] / kodak["Net sales"]
 start, end = kodak.loc[2000], kodak.loc[2005]
 from_margin = (end["Gross margin"] - start["Gross margin"]) * end["Net sales"]
 from_sales = (end["Net sales"] - start["Net sales"]) * start["Gross margin"]
+
+# to 2025: 2012 from the Form 10-K for 2012, from 2013 the statements of the company that came out of bankruptcy
+toolkit = Toolkit(["KODK"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2013-01-01", end_date="2025-12-31", enforce_source="FinancialModelingPrep")
+later = toolkit.get_income_statement().T.loc[:, ["Revenue", "Gross Profit"]] / 1e6
+later.index = later.index.astype(str).astype(int)
+later = later.set_axis(["Net sales", "Gross profit"], axis=1)
+report_2012 = pd.DataFrame({"Net sales": [4114], "Gross profit": [591]}, index=[2012])
+to_2025 = pd.concat([kodak[["Net sales", "Gross profit"]], report_2012, later])
+to_2025["Gross margin"] = to_2025["Gross profit"] / to_2025["Net sales"]
+
+# the first two tabs stop at 2011
+first_tabs = to_2025.loc[2000:2011]
 ```
 {% endcapture %}
-{% include ft-chart.html id="kdk-margin" src="/assets/data/article-charts.json" label="Kodak's gross margin, and its gross profit in billions of dollars, per year, 2000 to 2011" code=code_margin mcp="What was the gross margin of Eastman Kodak (KODK) in each year from 2000 to 2009?" %}
+{% include ft-chart.html id="kdk-margin" src="/assets/data/article-charts.json" label="Kodak's gross margin, and its gross profit in billions of dollars, per year, 2000 to 2011, and its gross margin to 2025" code=code_margin mcp="What was the gross margin of Eastman Kodak (KODK) in each year from 2000 to 2025?" %}
 
 **In 2000 Kodak sold $14.0 billion and kept 40% of it as gross profit, and in 2005 it sold $14.3 billion and kept 26%.** Gross profit went from $5.6 billion to $3.7 billion. The slightly higher sales added $0.1 billion and the lower margin took away $2.1 billion, so the whole decline came from the margin.
 
 That gross profit had to pay for a company built around film. Kodak employed 80,650 people at the end of 1999 and still 51,100 at the end of 2005, and the years in between are full of restructuring costs. Shih describes why this is so hard: film is coated in very large batches, and when volumes drop, the cost per roll goes up. Prices of both film and cameras were falling as well, and I can't separate that from the change in products with these figures.
+
+The company that came out of bankruptcy was far smaller than the one of 2000. In 2025 Kodak sold $1.07 billion and kept $232 million of it as gross profit, a gross margin of 22% compared with 40% in 2000.
 
 ## Patents Paid for the Digital Business
 
@@ -241,9 +256,9 @@ For a company that replaces its main product I would therefore put gross profit 
 
 ### Data and method
 
-**Source:** Kodak's yearly statements up to 2004, its cash flow and cash, and the prices and statements of Garmin are from FinancialModelingPrep. Digital and traditional sales, segment earnings, patent licences, share prices, film volumes and employees are from Kodak's annual reports on Form 10-K for [1999](https://www.sec.gov/Archives/edgar/data/31235/000003123500000004/0000031235-00-000004.txt){:target="_blank"}, [2001](https://www.sec.gov/Archives/edgar/data/31235/000003123502000002/ek10-k2001.txt){:target="_blank"}, [2002](https://www.sec.gov/Archives/edgar/data/31235/000003123503000017/ek10k0212.txt){:target="_blank"}, [2004](https://www.sec.gov/Archives/edgar/data/31235/000120677405000535/ek910724.htm){:target="_blank"}, [2005](https://www.sec.gov/Archives/edgar/data/31235/000120677406000357/ek111562.htm){:target="_blank"}, [2006](https://www.sec.gov/Archives/edgar/data/31235/000120677407000543/kodak_10k.htm){:target="_blank"}, [2007](https://www.sec.gov/Archives/edgar/data/31235/000120677408000374/kodak_10k.htm){:target="_blank"}, [2009](https://www.sec.gov/Archives/edgar/data/31235/000003123510000038/ek2009_10k.htm){:target="_blank"} and [2011](https://www.sec.gov/Archives/edgar/data/31235/000003123512000036/ek2011_10k.htm){:target="_blank"}. The end of the bankruptcy is in the one for [2013](https://www.sec.gov/Archives/edgar/data/31235/000119312514106388/d693724d10k.htm){:target="_blank"}, and the price of the patents is from [Printing Impressions](https://www.piworld.com/article/sales-enables-kodak-repay-much-its-initial-debtor-in-process-loan/){:target="_blank"} (8 February 2013). Garmin's segments are from its Form 10-K for [2009](https://www.sec.gov/Archives/edgar/data/1121788/000114420410009642/v175216_10k.htm){:target="_blank"}, [2012](https://www.sec.gov/Archives/edgar/data/1121788/000114420413011527/v332085_10k.htm){:target="_blank"}, [2015](https://www.sec.gov/Archives/edgar/data/1121788/000161577416004243/s102606_10k.htm){:target="_blank"}, [2018](https://www.sec.gov/Archives/edgar/data/1121788/000161577419002739/s116041_10k.htm){:target="_blank"} and [2019](https://www.sec.gov/Archives/edgar/data/1121788/000156459020005133/grmn-10k_20191228.htm){:target="_blank"}, and Google's announcement is from [CNBC](https://www.cnbc.com/id/33532163){:target="_blank"} (29 October 2009).
+**Source:** Kodak's yearly statements up to 2004 and from 2013, its cash flow and cash, and the prices and statements of Garmin are from FinancialModelingPrep. Digital and traditional sales, segment earnings, patent licences, share prices, film volumes and employees are from Kodak's annual reports on Form 10-K for [1999](https://www.sec.gov/Archives/edgar/data/31235/000003123500000004/0000031235-00-000004.txt){:target="_blank"}, [2001](https://www.sec.gov/Archives/edgar/data/31235/000003123502000002/ek10-k2001.txt){:target="_blank"}, [2002](https://www.sec.gov/Archives/edgar/data/31235/000003123503000017/ek10k0212.txt){:target="_blank"}, [2004](https://www.sec.gov/Archives/edgar/data/31235/000120677405000535/ek910724.htm){:target="_blank"}, [2005](https://www.sec.gov/Archives/edgar/data/31235/000120677406000357/ek111562.htm){:target="_blank"}, [2006](https://www.sec.gov/Archives/edgar/data/31235/000120677407000543/kodak_10k.htm){:target="_blank"}, [2007](https://www.sec.gov/Archives/edgar/data/31235/000120677408000374/kodak_10k.htm){:target="_blank"}, [2009](https://www.sec.gov/Archives/edgar/data/31235/000003123510000038/ek2009_10k.htm){:target="_blank"}, [2011](https://www.sec.gov/Archives/edgar/data/31235/000003123512000036/ek2011_10k.htm){:target="_blank"} and [2012](https://www.sec.gov/Archives/edgar/data/31235/000119312513101202/d495783d10k.htm){:target="_blank"}. The end of the bankruptcy is in the one for [2013](https://www.sec.gov/Archives/edgar/data/31235/000119312514106388/d693724d10k.htm){:target="_blank"}, and the price of the patents is from [Printing Impressions](https://www.piworld.com/article/sales-enables-kodak-repay-much-its-initial-debtor-in-process-loan/){:target="_blank"} (8 February 2013). Garmin's segments are from its Form 10-K for [2009](https://www.sec.gov/Archives/edgar/data/1121788/000114420410009642/v175216_10k.htm){:target="_blank"}, [2012](https://www.sec.gov/Archives/edgar/data/1121788/000114420413011527/v332085_10k.htm){:target="_blank"}, [2015](https://www.sec.gov/Archives/edgar/data/1121788/000161577416004243/s102606_10k.htm){:target="_blank"}, [2018](https://www.sec.gov/Archives/edgar/data/1121788/000161577419002739/s116041_10k.htm){:target="_blank"} and [2019](https://www.sec.gov/Archives/edgar/data/1121788/000156459020005133/grmn-10k_20191228.htm){:target="_blank"}, and Google's announcement is from [CNBC](https://www.cnbc.com/id/33532163){:target="_blank"} (29 October 2009).
 
-**How the series is built:** Kodak kept selling and regrouping businesses, and restated its older figures each time. I use the figures from the report closest to each year, so sales and profit are what investors saw at the time. From 2006 the Health Group is left out, except in the chart of digital and traditional sales.
+**How the series is built:** Kodak kept selling and regrouping businesses, and restated its older figures each time. I use the figures from the report closest to each year, so sales and profit are what investors saw at the time. From 2006 the Health Group is left out, except in the chart of digital and traditional sales. The gross margin up to 2025 takes 2012 from the report for that year and the years from 2013 from the statements.
 
 **What I did to it:** the change in gross profit from 2000 to 2005 is split into the change in margin times the sales of 2005, and the change in sales times the margin of 2000. The consumer digital business without patents is its reported earnings minus the licences Kodak calls non-recurring. Garmin and the S&P 500 are set to 100 on 29 October 2007.
 
