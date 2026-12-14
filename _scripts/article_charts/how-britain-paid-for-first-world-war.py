@@ -22,6 +22,7 @@ SLUG = "how-britain-paid-for-first-world-war"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
 SOURCE = "Bank of England, A millennium of macroeconomic data (v3.1)"
+GMDB = "Global Macro Database"
 
 NAMES = {
     "Public sector Total Managed Expenditure": "Spending (£mn)",
@@ -88,6 +89,14 @@ def by_war_year(data: pd.DataFrame, column: str, rebase: bool = False) -> pd.Dat
     return pd.DataFrame({"First": list(first), "Second": list(second)}, index=range(len(first)))
 
 
+def recent() -> pd.Series:
+    """Government debt as a share of GDP in the Global Macro Database, from the last year of the millennium data."""
+    economics = Economics(start_date="2016-01-01", end_date="2025-12-31")
+    ratio = economics.get_government_debt_to_gdp_ratio(countries="United Kingdom")["United Kingdom"]
+    ratio.index = ratio.index.astype(str)
+    return ratio
+
+
 def charts() -> dict:
     data = millennium()
     out = {}
@@ -109,19 +118,24 @@ def charts() -> dict:
     }
 
     debt = data.loc["1900":"1938"]
+    whole = pd.DataFrame(index=[str(year) for year in range(1900, 2026)])
+    whole["Millennium"] = data["Debt to GDP"].loc["1900":"2016"]
+    whole["Recent"] = recent()
     out["ww1-debt"] = {
         "type": "tabs",
         "title": "Public debt of the United Kingdom",
-        "subtitle": "Public sector debt as a share of nominal GDP and in millions of pounds at face value, and the yield on consols, yearly, 1900 to 1938",
+        "subtitle": "Public sector debt as a share of nominal GDP and in millions of pounds at face value, and the yield on consols, yearly, 1900 to 1938; and the debt as a share of GDP, 1900 to 2025",
         "note": [
             "The debt is counted at face value at the end of the calendar year and includes what Britain borrowed in the United States. The share of GDP is the dataset's first measure.",
             "Consols were perpetual government bonds with a fixed coupon of 2.5%. The yield is the coupon divided by the yearly average market price, and stands for the rate at which the government could borrow for the long term.",
+            "The tab for 1900 to 2025 has two series. The Bank of England's measure of public sector debt ends in 2016, and the Global Macro Database's government debt, gross debt on another definition, runs from 2016 to 2025. They are 0.5 percentage points apart in 2016 and further apart in some earlier years.",
         ],
-        "source": SOURCE,
+        "source": f"{SOURCE}; {GMDB}",
         "tabs": [
             tab("Share of GDP", line("Public sector debt of the United Kingdom as a share of GDP", debt, {"Debt to GDP": "Debt to GDP"}, "percent", 4, area=True)),
             tab("In pounds", line("Public sector debt of the United Kingdom in millions of pounds", debt, {"Debt": "Debt (£ million)"}, "number", 1, area=True)),
             tab("Consol yield", line("Yield on consols", debt, {"Consol yield": "Consol yield"}, "percent", 4)),
+            tab("1900 to 2025", line("Debt of the United Kingdom as a share of GDP, 1900 to 2025", whole, {"Millennium": "Public sector debt (Bank of England)", "Recent": "Government debt (Global Macro Database)"}, "percent", 4)),
         ],
     }
 
