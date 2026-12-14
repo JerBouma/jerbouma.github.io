@@ -12,11 +12,7 @@ collection: article
 tags: [Risk & Derivatives, History]
 share: true
 series: history
-standfirst: "A pandemic closed large parts of the economy within weeks, and share prices fell faster than in the crash of 1929. Five months later they were at a record, with millions still out of work."
-key_points:
-  - "When the virus spread from China to Europe and America in early 2020, share prices lost a third in five weeks, faster than in the Wall Street crash of 1929."
-  - "The central bank cut its rate to almost zero and Congress sent out support, and by August the index was at a new record."
-  - "When inflation returned in 2022 and rates went up, a smaller fall took about two years to make good."
+standfirst: "In the spring of 2020 much of the world stayed at home. What the stock market did in those months surprised many people."
 cover:
   image: /assets/images/articles/covid-stock-market-crash-2020/cover.jpg
   alt: "A man with a face mask walks a small dog past the fenced-off front of the New York Stock Exchange, which is hung with American flags, on an otherwise empty street in April 2020."
@@ -27,13 +23,11 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-At the start of 2020 share prices in the United States had never been higher. The economy had been growing for more than ten years and few Americans who wanted a job were without one. A new virus had appeared in the Chinese city of Wuhan, and when China [sealed off the city](https://www.who.int/news/item/08-04-2020-who-timeline---covid-19){:target="_blank"} late in January, most investors still treated it as China's problem. Within two months the shops, schools and offices of much of the Western world were closed, and the S&P 500 had lost a third of its value.
+At the start of 2020 the American economy had been growing for more than ten years, few people who wanted a job were without one and share prices had never been higher. A new virus had appeared in the Chinese city of Wuhan, and when China [sealed off the city](https://www.who.int/news/item/08-04-2020-who-timeline---covid-19){:target="_blank"} late in January, most investors still treated it as China's problem. This is the story of how that changed, and of why the stock market came out of it so differently from the people around it.
 
-This Covid stock market crash was the fastest fall of its size on record, and it was also over remarkably soon. By the end of that summer share prices were at a new high, while millions of people were still out of work. How does that go together? The short answer is that the loss came from the virus and the recovery from the reaction to it, above all from the American central bank and from Congress.
+## A Distant Virus Arrived in Europe
 
-## A Virus in China Became a Crash in Five Weeks
-
-For a few weeks the news from China did little to share prices. The mood turned in late February, when the virus turned out to be [spreading fast in the north of Italy](https://www.cnbc.com/2020/02/24/italy-stocks-plummet-as-coronavirus-prompts-shutdown.html){:target="_blank"}, far from Wuhan. If it could get there, it could get anywhere, and investors started to ask what would happen to companies whose customers were told to stay at home. The index over the first eight months of 2020, with its distance to the record in the second tab and the years up to 2025 in the third:
+The mood turned in late February, when the virus proved to be [spreading fast in the north of Italy](https://www.cnbc.com/2020/02/24/italy-stocks-plummet-as-coronavirus-prompts-shutdown.html){:target="_blank"}, far from Wuhan. If it could get there, it could get anywhere, and investors started to ask what would happen to companies whose customers were told to stay at home. The S&P 500, the index of the large American companies, over the first eight months of 2020:
 
 {% capture code_index %}
 ```python
@@ -59,15 +53,13 @@ rise = close.loc["2020-08-18"] / close.loc["2020-03-23"] - 1
 {% endcapture %}
 {% include ft-chart.html id="cv-index" src="/assets/data/article-charts.json" label="Daily close of the S&P 500 and its distance to the record, January to August 2020, and the daily close from 2020 to 2025" code=code_index mcp="What was the daily close of the S&P 500 (^GSPC) on 19 February 2020, 23 March 2020 and 18 August 2020, and what was its largest drawdown between 1 January and 31 August 2020, and at what level did it close on 31 December 2025?" %}
 
-**In five weeks the S&P 500 lost a third of its value.**
+**In five weeks share prices lost a third of their value.**
 
 The bad news came from every side at once. Italy locked down the whole country, the World Health Organization [called the outbreak a pandemic](https://www.who.int/news/item/08-04-2020-who-timeline---covid-19){:target="_blank"}, and Russia and Saudi Arabia started a [price war over oil](/articles/oil-price-crash-2014) in the same days. Flights were cancelled, restaurants closed their doors and American states told people to stay home. Nobody could say how long it would last or how many companies would still be there at the end of it, and in that situation many investors simply wanted cash.
 
-The turn came late in March, and it came just as abruptly. By August the index was back where it had started.
+## Crashes Usually Take Their Time
 
-## No Fall of This Size Had Come So Fast
-
-Crashes are part of the history of the stock market, but they usually take their time. To compare, I looked up every large fall since the late 1920s and counted how long it took the index to drop 30% below its record. The three fastest are the crash of 1929, which opened the Great Depression, the crash of 1987 and the one of 2020:
+Large falls are part of the history of the stock market, but most of them build up over a year or more, such as the one after the internet bubble or the one during the financial crisis of 2008. The three fastest since the late 1920s are the crash of 1929, which opened the Great Depression, the crash of 1987 and this one:
 
 {% capture code_speed %}
 ```python
@@ -116,13 +108,13 @@ largest_16_days = (close / close.shift(16) - 1).nsmallest(5)
 {% endcapture %}
 {% include ft-chart.html id="cv-speed" src="/assets/data/article-charts.json" label="The S&P 500 over the 60 trading days after its record closes of 1929, 1987 and 2020" code=code_speed mcp="How far had the S&P 500 (^GSPC) fallen from its record close 22 trading days later, for the record closes of 16 September 1929, 25 August 1987 and 19 February 2020, and on which date did each fall first reach 30 percent?" %}
 
-**The crash of 2020 got there faster than the crash of 1929 and the crash of 1987.**
+**Even 1929 and 1987 did not come down as quickly as 2020.**
 
-In 1929 share prices had been bid up for years, often with borrowed money, and the fall started slowly before it turned into a panic. In 1987 the worst of it was one single day, Black Monday, when selling by computer programs fed on itself. Other large falls, such as the one after the internet bubble or during the financial crisis of 2008, took a year or more. What set 2020 apart is that a market at its highest level ever went straight into a fall of this size. There was no slow build-up of worry, because a few weeks earlier there had been nothing to worry about.
+The causes were very different. In 1929 share prices had been bid up for years, often with borrowed money, and the fall started slowly before it turned into a panic. In 1987 the worst of it was one single day, Black Monday, when selling by computer programs fed on itself. In 2020 nothing inside the market had gone wrong in that way. The trouble came from outside, and a few weeks earlier hardly anyone had seen it coming.
 
-## Some Days Moved More Than a Normal Year
+## March Was a Month of Wild Days
 
-In a calm year like 2019 the index did not move as much as 4% on any day. In March 2020 that became ordinary. The daily changes over the first half of the year, and in the second tab the same changes compared with how restless the market had been before:
+In a calm year like 2019 the index did not move as much as 4% on any day. The daily changes over the first half of 2020:
 
 {% capture code_moves %}
 ```python
@@ -156,13 +148,13 @@ multiple = multiple.loc["2020-01-02":"2020-06-30"]
 {% endcapture %}
 {% include ft-chart.html id="cv-moves" src="/assets/data/article-charts.json" label="Daily changes in the S&P 500, January to June 2020" code=code_moves mcp="How unusual were the daily moves of the S&P 500 (^GSPC) on 9, 12, 13 and 16 March 2020, measured in units of its trailing one-year volatility, and when was the last move at least as large in the same direction before each of them?" %}
 
-**For two weeks in March the market swung up and down almost every day.**
+**For two weeks the market swung up and down almost every day.**
 
-One Monday in the middle of March was the third worst day for the index since the 1920s, behind Black Monday and the worst day of the 1929 crash. Some of the best days in years fell in the same weeks, as investors reacted to each new announcement, first about the spread of the virus and then about what the government would do. For someone watching a pension or a savings account, it was hard to tell whether the worst was over or still to come.
+One Monday in the middle of March was the third worst day for the index since the 1920s, and some of the best days in years fell in the same weeks, as investors reacted to each new announcement. For someone watching a pension or a savings account, it was hard to tell whether the worst was over or still to come.
 
-## The Economy Fell After the Market Did
+## Millions Lost Their Jobs Within Weeks
 
-Share prices move on what investors expect, and the economic figures came later. In February the American unemployment rate was as low as it had been in decades. The rate since the early 1980s:
+Away from the stock market the damage took a little longer to show up in the figures. In February the American unemployment rate was as low as it had been in decades. The rate since the early 1980s:
 
 {% capture code_jobs %}
 ```python
@@ -184,11 +176,11 @@ highest_before = unemployment.loc[:"2020-02"].agg(["max", "idxmax"])
 
 **Within two months unemployment went from about 3.5% to almost 15%.**
 
-No month in this series had ever seen anything like it, not even the aftermath of the financial crisis. Shops, hotels, restaurants and airlines let people go almost at once, since they had no customers and did not know when they would return. By the time the worst figures were published in May, share prices were already well on their way back. Investors were no longer looking at what was happening that month, but at what the economy would look like a year or two later.
+Nothing in this series comes close to it, the financial crisis included. Shops, hotels, restaurants and airlines let people go almost at once, since they had no customers and did not know when those would return.
 
-## Investors Paid More for Lower Profits
+## Help From Washington Turned the Market
 
-How can shares be at a record with so many people out of work? The price of a share depends on what the company earns and on what investors are willing to pay for those earnings. The price of the index, its earnings and the ratio of the two:
+While those figures were still getting worse, share prices had already started to climb. The turn came late in March. The Federal Reserve, the American central bank, had [cut its interest rate](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm){:target="_blank"} [to almost zero](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm){:target="_blank"}, and now promised to buy government and mortgage bonds "[in the amounts needed](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm){:target="_blank"}" so that the financial system would not seize up. A few days later Congress passed the [CARES Act](https://home.treasury.gov/policy-issues/coronavirus/about-the-cares-act){:target="_blank"}, which sent money to households, added to unemployment pay and supported businesses. By August the index was at a new record. The price of the index, the profits of its companies and the ratio of the two:
 
 {% capture code_earnings %}
 ```python
@@ -213,13 +205,11 @@ change_2021 = shiller.loc["2021-12"] / shiller.loc["2019-12"] - 1
 
 **Profits fell by about a third in 2020, and share prices still ended the year higher.**
 
-There are two explanations for that, and they fit together. The first is that investors saw the lost year as temporary, a gap that would close once the shops opened again, and they turned out to be right. The second is what happened to interest rates. The Federal Reserve, the American central bank, [cut its rate](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm){:target="_blank"} early in March and then [to almost zero](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm){:target="_blank"}. On the day the market reached its low, it promised to buy government and mortgage bonds "[in the amounts needed](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm){:target="_blank"}", which told investors that it would not let the financial system seize up. A few days later Congress passed the [CARES Act](https://home.treasury.gov/policy-issues/coronavirus/about-the-cares-act){:target="_blank"}, which sent money to households, added to unemployment pay and supported businesses.
+Investors saw the lost year as temporary, a gap that would close once the shops opened again, and they turned out to be right. Low interest rates helped as well, because when savings and bonds pay close to nothing, shares look more attractive and profits that lie years ahead count for more. I read the timing of the turn as a sign that the measures caused it, although prices alone can't prove that.
 
-When savings and bonds pay close to nothing, shares look more attractive, and profits that lie years ahead count for more. I read the timing of the low as a sign that these measures turned the market, although prices alone can't prove it.
+## Then and Now: In 2022 Nobody Came to the Rescue
 
-## Then and Now: In 2022 Rising Rates Worked the Other Way
-
-Two years later the market had another large fall, and it was a very different one. The economy had reopened, people were spending again, and prices in the shops rose faster than they had in forty years, made worse by the war in Ukraine and its effect on energy. This time the central bank raised its rate to slow things down. Both falls up to their next record, with the interest rates in the other tabs:
+Two years later the market had another large fall. The economy had reopened, people were spending again, and prices in the shops rose faster than they had in forty years, made worse by the war in Ukraine and its effect on energy. This time the central bank raised its rate to slow things down. Both falls up to their next record:
 
 {% capture code_then_now %}
 ```python
@@ -262,11 +252,9 @@ days_of_4_percent = (changes.abs() >= 0.04).sum()
 {% endcapture %}
 {% include ft-chart.html id="cv-then-now" src="/assets/data/article-charts.json" label="The S&P 500, the federal funds target and the 10-year Treasury yield after the record closes of 19 February 2020 and 3 January 2022" code=code_then_now mcp="By how much did the BIS policy rate of the United States and the 10-year US Treasury par yield change between 19 February 2020 and 23 March 2020, and between 3 January 2022 and 12 October 2022, and how far did the S&P 500 (^GSPC) fall over the same two periods?" %}
 
-**The fall of 2022 was smaller than the one of 2020, and it took four times as long to make good.**
+**The fall of 2022 was the smaller one, and it still took four times as long to make good.**
 
-There were few dramatic days in 2022. Prices ground lower over most of a year, and it took about two years before the index was at a record again. The difference with 2020 is that nobody came to the rescue, since the high inflation was the problem the central bank was trying to solve.
-
-So when share prices fall, I would look at what interest rates do alongside them before I look at the size of the first days. In 2020 falling rates carried prices through a year of lost profits, and in 2022 rising rates held them back. These are two episodes and they differ in more than the interest rate, so I would not call it a law.
+There were few dramatic days this time. Prices ground lower over most of a year, and help was not on the way, since high inflation was the very problem the central bank was trying to solve. So when share prices fall, I would look at what interest rates are doing before I look at the size of the first days. These are two episodes that differ in more than that, so I would not call it a law.
 
 
 ### Data and method
