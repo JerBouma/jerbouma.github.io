@@ -200,16 +200,21 @@ def charts():
     long = century.apply(compound).sort_values(ascending=False)
     long_mix = century.mean(axis=1)
     roll = lambda r: np.expm1(np.log1p(r).rolling(YEARS).sum().dropna() / YEARS)  # noqa: E731
+    # another database (Dimson, Marsh and Staunton) has much higher returns for these two, so also without them
+    rest = century.drop(columns=["France", "Portugal"])
+    without = {"mix": compound(rest.mean(axis=1)), "ahead": int((rest.apply(compound) > compound(rest.mean(axis=1))).sum()), "countries": rest.shape[1],
+               "20 years with a loss": [float((roll(rest) < 0).values.mean()), float((roll(rest.mean(axis=1)) < 0).mean())]}
     table = pd.concat([long, pd.Series({"Equal mix of all 15": compound(long_mix)})]).sort_values(ascending=False)
     second = pd.DataFrame({"Own market": local.apply(yearly), "Half US, half other markets": home_half.apply(yearly)}).loc[growth.index]
     facts["century"] = {"countries": list(century), "returns": long.to_dict(), "mix": compound(long_mix), "average": long.mean(), "ahead": list(long[long > compound(long_mix)].index), "volatility": [century.std().mean(), long_mix.std()],
-                        "20 years with a loss": [float((roll(century) < 0).values.mean()), float((roll(long_mix) < 0).mean())], "mix loss years": [str(i) for i in roll(long_mix)[roll(long_mix) < 0].index], "countries with a loss": int((roll(century) < 0).any().sum())}
+                        "20 years with a loss": [float((roll(century) < 0).values.mean()), float((roll(long_mix) < 0).mean())], "mix loss years": [str(i) for i in roll(long_mix)[roll(long_mix) < 0].index], "without France and Portugal": without, "countries with a loss": int((roll(century) < 0).any().sum())}
     facts["half"] = {"return": yearly(half), "ahead": list(growth[growth > yearly(half)].index), "half": half_vol.to_dict(), "abroad": yearly(abroad)}
     out["hmb-checks"] = {
         "type": "tabs", "title": "The same test with other weights and a longer history",
         "source": "Kenneth French Data Library, data to 31 December 2025; Jordà-Schularick-Taylor Macrohistory Database (R6), data to 2015",
         "note": ["In the first tab half of the mix is in US shares and half in Kenneth French's index of all other developed markets, where large markets weigh more, rebalanced every January.",
                  "The second tab has the fifteen countries with a return for every year from 1900 to 2015 (Japan misses two years after the war). Returns are after consumer price inflation in each country. The mix is the plain average of the fifteen, which leaves out changes in real exchange rates. From 1951, when yearly exchange rates make the sum in dollars possible, five of sixteen markets beat the mix either way.",
+                 f"France and Portugal are uncertain. The Credit Suisse Global Investment Returns Yearbook (2015) has 3.2% and 3.4% a year after inflation from 1900 to 2014, against about zero in this database. Without these two, {without['ahead']} of {without['countries']} markets beat the mix, and {without['20 years with a loss'][0]:.0%} of the periods of twenty years ended with a loss at home and none in the mix.",
                  "The database runs to 2020, but its US returns from 2016 are based on yearly average prices, so the test stops in 2015."],
         "tabs": [chart("bar", "Large markets weigh more", "Return at home and of a mix by market size", second, subtitle="Compound return per year with dividends in the investor's own currency, January 1975 to December 2025"),
                  {"type": "hbar", "label": "1900 to 2015", "title": "Return after inflation of fifteen stock markets since 1900", "x": list(table.index), "format": "percent", "highlight": list(table.index).index("Equal mix of all 15"),

@@ -2687,6 +2687,7 @@
    "note": [
     "In the first tab half of the mix is in US shares and half in Kenneth French's index of all other developed markets, where large markets weigh more, rebalanced every January.",
     "The second tab has the fifteen countries with a return for every year from 1900 to 2015 (Japan misses two years after the war). Returns are after consumer price inflation in each country. The mix is the plain average of the fifteen, which leaves out changes in real exchange rates. From 1951, when yearly exchange rates make the sum in dollars possible, five of sixteen markets beat the mix either way.",
+    "France and Portugal are uncertain. The Credit Suisse Global Investment Returns Yearbook (2015) has 3.2% and 3.4% a year after inflation from 1900 to 2014, against about zero in this database. Without these two, 2 of 13 markets beat the mix, and 15% of the periods of twenty years ended with a loss at home and none in the mix.",
     "The database runs to 2020, but its US returns from 2016 are based on yearly average prices, so the test stops in 2015."
    ],
    "tabs": [

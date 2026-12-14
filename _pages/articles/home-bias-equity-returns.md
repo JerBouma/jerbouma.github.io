@@ -305,13 +305,19 @@ mix_since_1900 = per_year(mix, periods=1)
 # the share of all periods of twenty years that ended with a loss
 loss_at_home = (np.log1p(century).rolling(20).sum().dropna() < 0).values.mean()
 loss_in_mix = (np.log1p(mix).rolling(20).sum().dropna() < 0).mean()
+
+# the same without France and Portugal, whose returns are the least certain
+rest = century.drop(columns=["France", "Portugal"])
+ahead_without = (rest.apply(per_year, periods=1) > per_year(rest.mean(axis=1), periods=1)).sum()
+loss_at_home_without = (np.log1p(rest).rolling(20).sum().dropna() < 0).values.mean()
+loss_in_mix_without = (np.log1p(rest.mean(axis=1)).rolling(20).sum().dropna() < 0).mean()
 ```
 {% endcapture %}
 {% include ft-chart.html id="hmb-checks" src="/assets/data/article-charts.json" label="Return per year of fifteen stock markets against a mix of half US and half other developed markets, 1975 to 2025, and return after inflation of fifteen markets and their equal mix, 1900 to 2015" code=code_checks mcp="Using the long-run asset returns of the Jorda-Schularick-Taylor Macrohistory Database (accept the non-commercial licence), what was the real total return on equity per year from 1900 to 2015 of the United States, Australia, the United Kingdom, Germany, Italy and France?" %}
 
 **Against this mix the own market was ahead in 61% of all periods of twenty years.** With the equal mix that was 37%. Ten of the fifteen countries still trailed over the full 51 years. My reading is that Japan explains much of this, because a mix by size holds most of a market when it is most expensive. Either way, nobody should expect a higher return just from going abroad. The lower risk survived this check, with an average volatility of 14.9% and a gain in fourteen of the fifteen countries. Only Switzerland was still better off at home.
 
-The second trap is the period. Nothing after 1975 compares to the two world wars, which closed or ruined several of these markets. The second tab therefore goes back to 1900. Four of fifteen markets beat the mix, close to the result since 1975. One in five periods of twenty years ended with a loss after inflation at home, against one in fifty for the mix.
+The second trap is the period. Nothing after 1975 compares to the two world wars, which closed or ruined several of these markets. The second tab therefore goes back to 1900. Four of fifteen markets beat the mix, close to the result since 1975. One in five periods of twenty years ended with a loss after inflation at home, against one in fifty for the mix. The figures for France and Portugal are far lower here than in another long dataset, but the mix also wins clearly without those two countries.
 
 Even that is too kind to staying at home. Every country in both tests still has a stock market. Shareholders in Russia in 1917 and in China in 1949 lost everything after the revolutions there, as the [Credit Suisse Global Investment Returns Yearbook](https://assets.london.edu/hxo16fanegqh/17qoDLtNQRLq7vMWg7fvqb/aeb1575bd2edd4b963c65277c5bfbd7a/global-investment-returns-yearbook-2015.pdf){:target="_blank"} (2015) records.
 
@@ -333,7 +339,7 @@ For a review of an allocation I would put three numbers next to each other: the 
 
 **What I did to it:** the exchange rate of each month follows from the return in dollars and the one in local currency. The mix starts every year with equal weights and is converted to the currency of each investor without a hedge. Returns per year are compound. When I say that a difference could be chance, its t-value is below 2, and the values are in the notes of the charts.
 
-**Limits:** returns are before costs, taxes and, for the years since 1975, inflation. The periods of twenty years overlap, so they contain little independent evidence. The mix since 1900 averages returns after inflation in each country, which ignores changes in real exchange rates. The long database is thin around the two world wars.
+**Limits:** returns are before costs, taxes and, for the years since 1975, inflation. The periods of twenty years overlap, so they contain little independent evidence. The mix since 1900 averages returns after inflation in each country, which ignores changes in real exchange rates. The long database is thin around the two world wars, and the note of the last chart compares two of its countries with another source.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which also has the [long-run asset returns](/projects/financetoolkit/docs/economics) of eighteen countries. The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
