@@ -30,7 +30,7 @@ cover:
 
 At the end of 1913 the public debt of the United Kingdom was £707 million, or 28% of GDP. Six years later, at the end of 1919, it was £7,777 million and 140% of GDP.
 
-How did Britain pay for the First World War? Mostly with borrowed money. Taxes covered 27% of the extra spending of the war years, the other 73% was borrowed, and a part of that borrowing was new money, so that prices doubled along the way. How a war is divided between taxes, loans and inflation decides who carries it afterwards. In this case the debt of four years of war was still 153% of GDP in 1938, 20 years after it ended. I follow spending, taxes, the debt and prices from 1900 to 1938 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set them next to the war that began in 1939.
+How did Britain pay for the First World War? Mostly with borrowed money. Taxes covered 27% of the extra spending of the war years, the other 73% was borrowed, and a part of that borrowing was new money, so that prices doubled along the way. How a war is divided between taxes, loans and inflation decides who carries it afterwards. In this case the debt of four years of war was 153% of GDP in 1938, 20 years after it ended. I follow spending, taxes, the debt and prices from 1900 to 1938 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set them next to the war that began in 1939.
 
 ## Taxes Covered 27% of the Extra Spending
 
@@ -110,7 +110,7 @@ recent_ratio = recent.get_government_debt_to_gdp_ratio(countries="United Kingdom
 data = data.loc["1900":"1938"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ww1-debt" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP and in millions of pounds, and the yield on consols, 1900 to 1938, and the debt as a share of GDP, 1900 to 2025" code=code_debt mcp="How did the public sector debt of the United Kingdom change from 1900 to 1938 in the Bank of England's millennium of macroeconomic data, as a share of nominal GDP (measure 1) and in millions of pounds, and what was the yield on consols in those years? And what was the government debt to GDP ratio of the United Kingdom in each year from 2016 to 2025 in the Global Macro Database?" %}
+{% include ft-chart.html id="ww1-debt" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP and in millions of pounds, and the yield on consols, 1900 to 1938, and the debt as a share of GDP, 1900 to 2025" code=code_debt mcp="How did the public sector debt of the United Kingdom change from 1900 to 1938 in the Bank of England's millennium of macroeconomic data, as a share of nominal GDP (measure 1) and in millions of pounds, and what was the yield on consols in those years? How did that share of GDP change from 1938 to 2016? And what was the government debt to GDP ratio of the United Kingdom in each year from 2016 to 2025 in the Global Macro Database?" %}
 
 **Between the end of 1913 and the end of 1919 the debt grew 11 times, from £707 million to £7,777 million.**
 
@@ -156,7 +156,7 @@ inflation = data["Inflation"].loc["1900":"1930"]
 
 **Consumer prices in 1918 were 2.1 times their level of 1913, and broad money, which is notes and coin plus bank deposits, had grown just as much.** Notes and coin alone were 2.9 times their level of 1913. Prices kept rising after the armistice and peaked in 1920 at 2.6 times the level of 1913, after six years in which inflation averaged 17.2%.
 
-Inflation works as a tax on everyone who holds money or is owed a fixed amount. A consol bought in 1913 paid the same coupon in 1920 in pounds that bought less than half as much, and no yield on offer during the war came near an inflation rate of 17%. Workers did better than lenders. Unemployment was below 1% from 1915 to 1918, a labour shortage of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects), and earnings rose with prices. The data shows how far money and prices rose, but it cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
+Inflation works as a tax on everyone who holds money or is owed a fixed amount. A consol bought in 1913 paid the same coupon in 1920 in pounds that bought less than half as much, and no yield on offer during the war came near an inflation rate of 17%. Workers did better than lenders. Unemployment was below 1% from 1915 to 1918, a labour shortage of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects), and earnings rose with prices. The data shows how far money and prices rose together, but it cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
 
 ## Falling Prices Lifted the Debt to 186% of GDP
 
