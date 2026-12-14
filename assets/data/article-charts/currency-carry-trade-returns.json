@@ -3,12 +3,12 @@
   "cct-total": {
    "type": "tabs",
    "title": "The carry trade in ten major currencies",
-   "subtitle": "Three highest policy rates against the three lowest, in US dollars, January 1990 to December 2024",
+   "subtitle": "Three highest policy rates against the three lowest, in US dollars, January 1990 to December 2025",
    "note": [
     "Each month starts with equal positions in the three currencies with the highest policy rates and equal loans in the three with the lowest, on the rates at the end of the month before. Currencies with the same rate share a place. The result is per dollar of currencies bought, before costs and without interest on collateral.",
     "The currencies are the US, Canadian, Australian and New Zealand dollars, the yen, the Swiss franc, the pound, the Swedish krona, the Norwegian krone, and the German mark until 1998 and the euro since. Where no policy rate was published (Japan in parts of 1999 to 2006 and in 2013 to 2016), the last one is kept."
    ],
-   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2024",
+   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -435,7 +435,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "price",
      "series": [
@@ -862,7 +874,19 @@
         3.498,
         3.558,
         3.558,
-        3.619
+        3.619,
+        3.615,
+        3.57,
+        3.569,
+        3.455,
+        3.501,
+        3.481,
+        3.522,
+        3.515,
+        3.523,
+        3.56,
+        3.59,
+        3.582
        ]
       },
       {
@@ -1288,7 +1312,19 @@
         0.949,
         0.962,
         0.96,
-        0.974
+        0.974,
+        0.97,
+        0.955,
+        0.952,
+        0.919,
+        0.928,
+        0.921,
+        0.929,
+        0.924,
+        0.924,
+        0.931,
+        0.936,
+        0.932
        ]
       }
      ]
@@ -1332,7 +1368,8 @@
       "2021",
       "2022",
       "2023",
-      "2024"
+      "2024",
+      "2025"
      ],
      "format": "percent",
      "cards": false,
@@ -1374,7 +1411,8 @@
         0.0616,
         -0.0105,
         0.0122,
-        0.0871
+        0.0871,
+        -0.01
        ]
       }
      ]
@@ -1384,7 +1422,7 @@
   "cct-currencies": {
    "type": "bar",
    "title": "Interest gap and value of nine currencies",
-   "subtitle": "Percentage points and percent per year, January 1990 to December 2024",
+   "subtitle": "Percentage points and percent per year, January 1990 to December 2025",
    "x": [
     "Japanese yen",
     "Swiss franc",
@@ -1402,45 +1440,46 @@
     {
      "name": "Gap with US rate",
      "data": [
-      -0.0217,
-      -0.0146,
-      -0.0006,
-      0.0051,
-      0.0062,
-      0.0093,
-      0.0112,
-      0.0179,
-      0.0223
+      -0.0222,
+      -0.0153,
+      -0.0011,
+      0.0045,
+      0.0055,
+      0.0091,
+      0.0109,
+      0.0173,
+      0.0215
      ]
     },
     {
      "name": "Change in dollars",
      "data": [
-      -0.0025,
-      0.0153,
-      -0.0031,
-      -0.0062,
-      -0.0164,
-      -0.0154,
-      -0.0072,
-      -0.0069,
-      -0.0017
+      -0.0024,
+      0.0186,
+      0.0004,
+      -0.0046,
+      -0.011,
+      -0.0117,
+      -0.005,
+      -0.0046,
+      -0.0009
      ]
     }
    ],
    "note": [
-    "The gap is the average difference between the policy rate of the currency and that of the United States. The change is the compound change per year of the value of the currency in US dollars, from the end of 1989 to the end of 2024. If exchange rates made up for the interest, the second bar would be as long as the first and point the other way."
+    "The gap is the average difference between the policy rate of the currency and that of the United States. The change is the compound change per year of the value of the currency in US dollars, from the end of 1989 to the end of 2025. If exchange rates made up for the interest, the second bar would be as long as the first and point the other way."
    ],
-   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2024"
+   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2025"
   },
   "cct-falls": {
    "type": "tabs",
    "title": "Losses of the carry trade",
-   "subtitle": "Ten major currencies, January 1990 to December 2024; Australian dollar in yen, 2006 to 2009",
+   "subtitle": "Ten major currencies, January 1990 to December 2025; Australian dollar in yen, 2006 to 2009",
    "note": [
-    "The first tab is the distance of the carry trade, interest included, from its highest month-end value before that date. The second is the exchange rate of one popular pair at the end of each week, without interest. The Australian policy rate was 5.5% to 7.25% between January 2006 and September 2008, the Japanese rate at most 0.5%."
+    "The first tab is the distance of the carry trade, interest included, from its highest month-end value before that date. The second is the exchange rate of one popular pair at the end of each week, without interest. The Australian policy rate was 5.5% to 7.25% between January 2006 and September 2008, the Japanese rate at most 0.5%.",
+    "The skewness of the monthly returns is -1.1, where a symmetric distribution has zero. A negative number means that the extreme months were mostly losses."
    ],
-   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2024",
+   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -1867,7 +1906,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "percent",
      "area": true,
@@ -2295,7 +2346,19 @@
         -0.0353,
         -0.019,
         -0.0188,
-        -0.0022
+        -0.0022,
+        -0.0031,
+        -0.0155,
+        -0.0159,
+        -0.0472,
+        -0.0347,
+        -0.0401,
+        -0.0289,
+        -0.0308,
+        -0.0284,
+        -0.0183,
+        -0.01,
+        -0.0121
        ]
       }
      ]
@@ -2736,7 +2799,7 @@
   "cct-vix": {
    "type": "bar",
    "title": "Monthly result by change in the VIX",
-   "subtitle": "Average of the carry trade and the S&P 500 per month, grouped by the change in the VIX in the same month, January 1990 to December 2024",
+   "subtitle": "Average of the carry trade and the S&P 500 per month, grouped by the change in the VIX in the same month, January 1990 to December 2025",
    "x": [
     "Largest fall",
     "Fall",
@@ -2750,29 +2813,29 @@
     {
      "name": "Carry trade",
      "data": [
-      0.0101,
-      0.0076,
+      0.0102,
+      0.0073,
       0.0057,
-      0.002,
+      0.0015,
       -0.0086
      ]
     },
     {
      "name": "S&P 500",
      "data": [
-      0.0442,
-      0.0238,
-      0.0117,
-      0.0021,
-      -0.0428
+      0.0436,
+      0.0244,
+      0.0112,
+      0.0029,
+      -0.0426
      ]
     }
    ],
    "note": [
-    "The 419 months from February 1990 are split into five groups of equal size by the change in the VIX over the month. The VIX is the volatility priced into options on the S&P 500. In the last group it rose by at least 2.5 points.",
+    "The 431 months from February 1990 are split into five groups of equal size by the change in the VIX over the month. The VIX is the volatility priced into options on the S&P 500. In the last group it rose by at least 2.5 points.",
     "The change in the VIX is measured over the same month, so the chart describes when the trade loses and predicts nothing. The S&P 500 is without dividends."
    ],
-   "source": "Bank for International Settlements, exchange rates and central bank policy rates; daily values of the VIX and the S&P 500 via Yahoo Finance; data to 31 December 2024"
+   "source": "Bank for International Settlements, exchange rates and central bank policy rates; daily values of the VIX and the S&P 500 via Yahoo Finance; data to 31 December 2025"
   },
   "cct-periods": {
    "type": "tabs",
@@ -2782,7 +2845,7 @@
     "The two parts are simple averages of monthly results times twelve. They don't compound, so their sum is somewhat higher than the return per year in the text.",
     "The wider set adds Brazil, Chile, Colombia, the Czech Republic, Hungary, Iceland, India, Israel, Mexico, the Philippines, Poland, South Africa, South Korea and Turkey, whose policy rate starts in February 2002. Argentina and Russia are left out, as foreign investors couldn't trade at the published rates for years."
    ],
-   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2024",
+   "source": "Bank for International Settlements, exchange rates and central bank policy rates, data to 31 December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -2792,7 +2855,7 @@
       "1990-1998",
       "1999-2007",
       "2008-2015",
-      "2016-2024"
+      "2016-2025"
      ],
      "format": "percent",
      "cards": false,
@@ -2803,7 +2866,7 @@
         0.0567,
         0.0439,
         0.0283,
-        0.0203
+        0.0217
        ]
       },
       {
@@ -2812,7 +2875,7 @@
         -0.0111,
         0.0391,
         -0.029,
-        0.0085
+        0.0034
        ]
       }
      ]
@@ -2823,9 +2886,9 @@
      "title": "Ten major currencies against a set of 24",
      "x": [
       "Ten, 2000-2007",
-      "Ten, 2008-2024",
+      "Ten, 2008-2025",
       "All 24, 2000-2007",
-      "All 24, 2008-2024"
+      "All 24, 2008-2025"
      ],
      "format": "percent",
      "cards": false,
@@ -2834,18 +2897,18 @@
        "name": "Interest",
        "data": [
         0.0439,
-        0.0241,
+        0.0246,
         0.1636,
-        0.1052
+        0.1113
        ]
       },
       {
        "name": "Exchange rates",
        "data": [
         0.0374,
-        -0.0092,
+        -0.011,
         0.0392,
-        -0.0781
+        -0.0788
        ]
       }
      ]
