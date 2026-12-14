@@ -23,9 +23,9 @@ logging.disable(logging.CRITICAL)
 SLUG = "stock-bond-correlation"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2024"
-SOURCE_REAL = "Robert Shiller, US stock market data; US Treasury par yield and real yield curves, data to December 2024"
-SOURCE_OECD = "OECD, share prices and long-term interest rates (monthly), data to December 2024"
+SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2025"
+SOURCE_REAL = "Robert Shiller, US stock market data; US Treasury par yield and real yield curves, data to December 2025"
+SOURCE_OECD = "OECD, share prices and long-term interest rates (monthly), data to December 2025"
 SOURCE_JST = "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
 BUILD = (
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a "
@@ -34,7 +34,7 @@ BUILD = (
 )
 AVERAGES = "Share prices and yields are averages of the days in a month, so the returns differ from those between two month-ends."
 PERIODS = {"1953 to 1965": ("1953-02", "1965-12"), "1966 to 1999": ("1966-01", "1999-12"),
-           "2000 to 2021": ("2000-01", "2021-12"), "2022 to 2024": ("2022-01", "2024-12")}
+           "2000 to 2021": ("2000-01", "2021-12"), "2022 to 2025": ("2022-01", "2025-12")}
 
 
 def values(series, digits: int = 4) -> list:
@@ -63,8 +63,8 @@ def interval(r: float, n: int) -> tuple:
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+    economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
     shiller.index = shiller.index.astype(str)
     prices, rate = shiller["Consumer Price Index"], shiller["Long Interest Rate"]
     returns = pd.DataFrame({"shares": (shiller["Real Total Return Price"] * prices).pct_change(), "bonds": bond_returns(rate),
@@ -80,6 +80,9 @@ def charts() -> tuple[dict, dict]:
                        "vol": [round(float(x[c].std() * 12**0.5), 4) for c in ("shares", "bonds")]}
     facts["rolling"] = {"high": (rolling.idxmax(), rolling.max()), "low": (rolling.idxmin(), rolling.min()), "end": rolling.iloc[-1], "first": (rolling.index[0], rolling.iloc[0]),
                         "below 0 from-to": [m for m in rolling.index[1:] if rolling[m] * rolling.shift(1)[m] < 0]}
+    for name, a, z in (("2022 and 2023", "2022-01", "2023-12"), ("2024 and 2025", "2024-01", "2025-12")):
+        x = monthly.loc[a:z]
+        facts[name] = {"corr": corr(x), "95%": interval(corr(x), len(x)), "n": len(x), "inflation": round(float(x["inflation"].mean()), 4)}
     later = rolling.shift(-60).dropna()
     facts["five years predicts next"] = {"corr": round(float(rolling[later.index].corr(later)), 2), "same sign": round(float((np.sign(rolling[later.index]) == np.sign(later)).mean()), 3),
                                          "mean absolute change": round(float((rolling[later.index] - later).abs().mean()), 2), "n": len(later)}
@@ -87,19 +90,20 @@ def charts() -> tuple[dict, dict]:
     by_year = wealth[wealth.index.str.endswith("-12")].pct_change().dropna()
     by_year.index = [m[:4] for m in by_year.index]
     rolling_years = by_year["shares"].rolling(20).corr(by_year["bonds"]).dropna()
-    facts["yearly"] = {f"{a}-{z}": corr(by_year.loc[a:z]) for a, z in (("1872", "1913"), ("1872", "1952"), ("1953", "2024"), ("1872", "2024"))}
+    facts["yearly"] = {f"{a}-{z}": corr(by_year.loc[a:z]) for a, z in (("1872", "1913"), ("1872", "1952"), ("1953", "2025"), ("1872", "2025"))}
     facts["yearly rolling"] = {"max": (rolling_years.idxmax(), rolling_years.max()), "min": (rolling_years.idxmin(), rolling_years.min()), "end": rolling_years.iloc[-1],
                                "to 1952": (rolling_years.loc[:"1952"].min(), rolling_years.loc[:"1952"].max())}
     out["sbc-history"] = {
         "type": "tabs",
         "title": "Correlation between US shares and ten-year government bonds",
         "subtitle": "Correlation of total returns before inflation over the period that ends at each date, United States",
-        "note": [BUILD, AVERAGES, "Before 1953 the bond yield is a yearly figure, so monthly correlations mean little in those years. The second tab uses calendar-year returns for that reason."],
+        "note": [BUILD, AVERAGES, "Before 1953 the bond yield is a yearly figure, so monthly correlations mean little in those years. The second tab uses calendar-year returns for that reason.",
+                 "The 95% interval around the 0.36 of 2022 to 2025 is 0.08 to 0.58. For 2024 and 2025 alone it is -0.55 to 0.24."],
         "source": SOURCE,
         "tabs": [
-            {"type": "line", "label": "Monthly returns", "title": "Monthly returns, past five years, January 1958 to December 2024", "x": list(rolling.index),
+            {"type": "line", "label": "Monthly returns", "title": "Monthly returns, past five years, January 1958 to December 2025", "x": list(rolling.index),
              "series": [{"name": "Correlation", "data": values(rolling)}], "format": "ratio"},
-            {"type": "line", "label": "Yearly returns", "title": "Calendar-year returns, past 20 years, 1891 to 2024", "x": list(rolling_years.index),
+            {"type": "line", "label": "Yearly returns", "title": "Calendar-year returns, past 20 years, 1891 to 2025", "x": list(rolling_years.index),
              "series": [{"name": "Correlation", "data": values(rolling_years)}], "format": "ratio"},
         ],
     }
@@ -115,8 +119,8 @@ def charts() -> tuple[dict, dict]:
     out["sbc-falls"] = {
         "type": "tabs",
         "title": "Ten-year US government bonds in the worst months for shares",
-        "subtitle": "The fifth of months with the lowest return on US shares in each period, returns before inflation, February 1953 to December 2024",
-        "note": [BUILD, AVERAGES, "The last period has 36 months, so its worst fifth is eight months."],
+        "subtitle": "The fifth of months with the lowest return on US shares in each period, returns before inflation, February 1953 to December 2025",
+        "note": [BUILD, AVERAGES, "The last period has 48 months, so its worst fifth is ten months."],
         "source": SOURCE,
         "tabs": [
             {"type": "bar", "label": "Return", "title": "Average monthly return of the bond", "x": [short(n) for n in falls.index], "format": "percent",
@@ -133,33 +137,40 @@ def charts() -> tuple[dict, dict]:
     facts["below and above 3%"] = {name: {"below": (corr(x[x["inflation"] < 0.03]), int((x["inflation"] < 0.03).sum())), "above": (corr(x[x["inflation"] >= 0.03]), int((x["inflation"] >= 0.03).sum()))}
                                    for name, x in {"all": monthly, **{n: monthly.loc[a:z] for n, (a, z) in PERIODS.items()}}.items()}
     blocks = []
-    for start in range(1955, 2025, 5):
+    for start in range(1956, 2026, 5):
         x = monthly.loc[f"{start}-01":f"{start + 4}-12"]
         blocks.append({"name": f"{start} to {start + 4}", "x": round(float(x["inflation"].mean()), 4), "y": corr(x)})
     table = pd.DataFrame(blocks)
     facts["five-year blocks"] = [dict(b) for b in blocks]
     facts["blocks R2"] = round(float(table["x"].corr(table["y"]) ** 2), 3)
+    other = {}
+    for first in range(1954, 1959):
+        spans = [monthly.loc[f"{a}-01":f"{a + 4}-12"] for a in range(first, 2022, 5)]
+        points = pd.DataFrame({"x": [x["inflation"].mean() for x in spans], "y": [corr(x) for x in spans]})
+        other[first] = round(float(points["x"].corr(points["y"]) ** 2), 3)
+    facts["blocks R2 by first year"] = other
     level, spread = monthly["inflation"].rolling(60).mean()[rolling.index], monthly["inflation"].rolling(60).std()[rolling.index]
     facts["R2 rolling"] = {"level": round(float(rolling.corr(level) ** 2), 3), "volatility": round(float(rolling.corr(spread) ** 2), 3)}
     for b in blocks:
-        b["pos"] = {"1960 to 1964": "right", "2000 to 2004": "right", "2005 to 2009": "right", "1985 to 1989": "bottom", "2015 to 2019": "left", "1980 to 1984": "bottom"}.get(b["name"], "top")
+        b["pos"] = {"1956 to 1960": "left", "1966 to 1970": "left", "2021 to 2025": "right", "1986 to 1990": "bottom", "2001 to 2005": "right", "2011 to 2015": "right", "2016 to 2020": "right"}.get(b["name"], "top")
         b["name"] = short(b["name"])
     out["sbc-inflation"] = {
         "type": "tabs",
         "title": "Correlation between US shares and bonds by rate of inflation",
-        "subtitle": "Correlation of monthly returns before inflation, United States, consumer price inflation over 12 months, February 1953 to December 2024",
-        "note": [BUILD, AVERAGES, "In the first tab every month is put in a group by the inflation of the 12 months up to it, and the correlation is taken over all months in the group. The groups have 125 to 274 months."],
+        "subtitle": "Correlation of monthly returns before inflation, United States, consumer price inflation over 12 months, February 1953 to December 2025",
+        "note": [BUILD, AVERAGES, "In the first tab every month is put in a group by the inflation of the 12 months up to it, and the correlation is taken over all months in the group. The groups have 125 to 276 months.",
+                 "In the second tab average inflation explains 33% of the differences in correlation. With periods that start in another year it is between 24% and 49%."],
         "source": SOURCE,
         "tabs": [
             {"type": "bar", "label": "By inflation", "title": "All months, grouped by inflation", "x": list(buckets), "format": "ratio", "cards": False,
              "series": [{"name": "Correlation", "data": [corr(v) for v in buckets.values()]}]},
-            {"type": "scatter", "label": "Five-year periods", "title": "Fourteen periods of five years, 1955 to 2024", "xname": "Average inflation", "yname": "Correlation",
+            {"type": "scatter", "label": "Five-year periods", "title": "Fourteen periods of five years, 1956 to 2025", "xname": "Average inflation", "yname": "Correlation",
              "xformat": "percent", "yformat": "ratio", "points": blocks},
         ],
     }
 
     # 4. real yields and expected inflation
-    recent = Economics(start_date="2002-12-01", end_date="2024-12-31")
+    recent = Economics(start_date="2002-12-01", end_date="2025-12-31")
     tenor = ("United States", "10Y")
     yields = pd.DataFrame({"Real yield": recent.get_real_yield_curve(countries="United States")[tenor],
                            "Expected inflation": recent.get_breakeven_inflation_expectations(countries="United States")[tenor]}).astype(float).dropna()
@@ -169,7 +180,7 @@ def charts() -> tuple[dict, dict]:
     parts = changes[["Real yield", "Expected inflation", "Nominal yield"]]
     for a, z in (("2003-02", "2008-08"), ("2008-09", "2021-12")):
         facts[f"parts corr {a} {z}"] = changes.loc[a:z].corr()["shares"].round(3).to_dict()
-    for a, z in (("2003-02", "2021-12"), ("2022-01", "2024-12")):
+    for a, z in (("2003-02", "2021-12"), ("2022-01", "2025-12")):
         x = changes.loc[a:z]
         facts[f"parts {a} {z}"] = {"corr": x.corr()["shares"].round(4).to_dict(), "beta: bp per 1% fall or rise in shares": {c: round(float(x[c].cov(x["shares"]) / x["shares"].var() * 100), 3) for c in parts},
                                    "change in yield": {c: round(float(by_month[c][z] - by_month[c][{"2003-02": "2003-01", "2022-01": "2021-12"}[a]]), 4) for c in parts}, "n": len(x), "start": x.index[0]}
@@ -178,7 +189,7 @@ def charts() -> tuple[dict, dict]:
     out["sbc-parts"] = {
         "type": "line",
         "title": "US shares against the two parts of the ten-year yield",
-        "subtitle": "Correlation of the monthly return of US shares with the monthly change in each part, past 36 months, January 2006 to December 2024",
+        "subtitle": "Correlation of the monthly return of US shares with the monthly change in each part, past 36 months, January 2006 to December 2025",
         "x": list(rolled.index),
         "series": [{"name": c, "data": values(rolled[c])} for c in rolled],
         "format": "ratio",
@@ -188,12 +199,12 @@ def charts() -> tuple[dict, dict]:
     }
 
     # 5. other markets
-    world = Economics(start_date="1960-01-01", end_date="2024-12-31")
+    world = Economics(start_date="1960-01-01", end_date="2025-12-31")
     chosen = ["Australia", "Canada", "France", "Germany", "Ireland", "Netherlands", "New Zealand", "South Africa", "Switzerland", "United Kingdom", "United States"]
     share_prices, long_rates, cpi = world.get_share_prices(countries=chosen, period="monthly"), world.get_long_term_interest_rate(countries=chosen, period="monthly"), world.get_consumer_price_index(countries=chosen, period="monthly")
     for frame in (share_prices, long_rates, cpi):
         frame.index = frame.index.astype(str)
-    spans = {"1971 to 1999": ("1971-02", "1999-12"), "2000 to 2021": PERIODS["2000 to 2021"], "2022 to 2024": PERIODS["2022 to 2024"]}
+    spans = {"1971 to 1999": ("1971-02", "1999-12"), "2000 to 2021": PERIODS["2000 to 2021"], "2022 to 2025": PERIODS["2022 to 2025"]}
     market_rows, cpi_rows = {}, {}
     for country in chosen:
         x = pd.DataFrame({"shares": share_prices[country].astype(float).pct_change(), "bonds": bond_returns(long_rates[country].astype(float))}).dropna()
@@ -225,12 +236,12 @@ def charts() -> tuple[dict, dict]:
     out["sbc-markets"] = {
         "type": "tabs",
         "title": "Correlation between shares and government bonds in other markets",
-        "subtitle": "Domestic shares and ten-year government bonds, returns in local currency before inflation, to December 2024 (monthly) and 2020 (yearly)",
+        "subtitle": "Domestic shares and ten-year government bonds, returns in local currency before inflation, to December 2025 (monthly) and 2020 (yearly)",
         "note": ["First tab: OECD share prices (without dividends) and long-term interest rates, both averages of a month, with the bond calculated from the rate as for the United States. These are the eleven markets with both series from January 1971 or earlier.",
                  "Second tab: calendar-year returns from the Macrohistory Database, one correlation per country and period, averaged over the countries with at least ten years of data in that period. Years in which prices rose by more than 50% are left out, because in those years the currency moves both returns."],
         "source": f"{SOURCE_OECD}; {SOURCE_JST}",
         "tabs": [
-            {"type": "bar", "label": "Eleven markets", "title": "Monthly returns, February 1971 to December 2024", "x": list(markets.index), "format": "ratio",
+            {"type": "bar", "label": "Eleven markets", "title": "Monthly returns, February 1971 to December 2025", "x": list(markets.index), "format": "ratio",
              "series": [{"name": c, "data": values(markets[c])} for c in markets]},
             {"type": "bar", "label": "Since 1871", "title": "Yearly returns, average over up to 16 markets, 1871 to 2020", "x": ["1871-1913", "1914-45", "1946-65", "1966-99", "2000-20"], "format": "ratio", "cards": False,
              "series": [{"name": "Average correlation", "data": values([v["average"] for v in era_rows.values()])}]},
@@ -240,12 +251,12 @@ def charts() -> tuple[dict, dict]:
     # what the correlation does to a 60/40 portfolio, at the volatilities of 2000 to 2021
     x = monthly.loc["2000-01":"2021-12"]
     s, b = x["shares"].std() * 12**0.5, x["bonds"].std() * 12**0.5
-    facts["60/40 volatility"] = {r: round(float(np.sqrt(0.36 * s**2 + 0.16 * b**2 + 0.48 * r * s * b)), 4) for r in (corr(x), 0, facts["1966 to 1999"]["corr"], facts["2022 to 2024"]["corr"])}
+    facts["60/40 volatility"] = {r: round(float(np.sqrt(0.36 * s**2 + 0.16 * b**2 + 0.48 * r * s * b)), 4) for r in (corr(x), 0, facts["1966 to 1999"]["corr"], facts["2022 to 2025"]["corr"])}
 
     # month-end and daily closes
     key = os.environ.get("FINANCIAL_MODELING_PREP_API_KEY")
     if key:
-        toolkit = Toolkit(["^GSPC", "^TNX"], api_key=key, start_date="1962-01-01", end_date="2024-12-31", progress_bar=False)
+        toolkit = Toolkit(["^GSPC", "^TNX"], api_key=key, start_date="1962-01-01", end_date="2025-12-31", progress_bar=False)
         close = toolkit.get_historical_data()["Close"][["^GSPC", "^TNX"]].dropna()
         close.index = close.index.astype(str)
         last = close.groupby(close.index.str[:7]).last()
