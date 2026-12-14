@@ -27,7 +27,7 @@ logging.disable(logging.CRITICAL)
 
 SLUG = "home-bias-equity-returns"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
-SOURCE = "Kenneth French Data Library, international country returns (from MSCI data) and US market return, data to 31 December 2025"
+SOURCE = "Kenneth French Data Library, international country returns and US market return, data to 31 December 2025"
 # the countries with returns in every month since January 1975, next to the United States
 FILES = {"Austrlia": "Australia", "Belgium": "Belgium", "France": "France", "Germany": "Germany", "HongKong": "Hong Kong",
          "Italy": "Italy", "Japan": "Japan", "Nethrlnd": "Netherlands", "Norway": "Norway", "Singapor": "Singapore",
@@ -123,7 +123,7 @@ def charts():
     out["hmb-returns"] = {
         "type": "tabs", "title": "Return of fifteen stock markets and of an equal mix", "source": SOURCE,
         "note": ["Returns include dividends and are before costs, taxes and inflation. The mix puts one fifteenth in each market, the own market included, and goes back to those weights every January.",
-                 "The mix has no currency hedge. The ranking against the mix is the same in dollars and in the own currency, because both sides are converted at the same exchange rate.",
+                 "The company data behind the country returns come from MSCI up to 2006 and from Bloomberg from 2007. The mix has no currency hedge. The ranking against the mix is the same in dollars and in the own currency, because both sides are converted at the same exchange rate.",
                  f"The t-values of the monthly difference with the mix run from {t.min():.1f} ({t.idxmin()}) to {t.max():.1f} ({t.idxmax()}), so none of the fifteen is far enough from zero to rule out chance."],
         "tabs": [{"type": "hbar", "label": "In dollars", "title": "Return per stock market in US dollars", "x": list(ranked.index), "format": "percent", "highlight": list(ranked.index).index("Equal mix of all 15"),
                   "series": [{"name": "Return per year", "data": [round(float(v), 4) for v in ranked]}], "subtitle": "Compound return per year with dividends, January 1975 to December 2025"},

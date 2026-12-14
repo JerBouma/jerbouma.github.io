@@ -3,10 +3,10 @@
   "hmb-returns": {
    "type": "tabs",
    "title": "Return of fifteen stock markets and of an equal mix",
-   "source": "Kenneth French Data Library, international country returns (from MSCI data) and US market return, data to 31 December 2025",
+   "source": "Kenneth French Data Library, international country returns and US market return, data to 31 December 2025",
    "note": [
     "Returns include dividends and are before costs, taxes and inflation. The mix puts one fifteenth in each market, the own market included, and goes back to those weights every January.",
-    "The mix has no currency hedge. The ranking against the mix is the same in dollars and in the own currency, because both sides are converted at the same exchange rate.",
+    "The company data behind the country returns come from MSCI up to 2006 and from Bloomberg from 2007. The mix has no currency hedge. The ranking against the mix is the same in dollars and in the own currency, because both sides are converted at the same exchange rate.",
     "The t-values of the monthly difference with the mix run from -1.3 (Japan) to 1.1 (Netherlands), so none of the fifteen is far enough from zero to rule out chance."
    ],
    "tabs": [
@@ -130,7 +130,7 @@
   "hmb-risk": {
    "type": "tabs",
    "title": "Volatility at home and with money abroad",
-   "source": "Kenneth French Data Library, international country returns (from MSCI data) and US market return, data to 31 December 2025",
+   "source": "Kenneth French Data Library, international country returns and US market return, data to 31 December 2025",
    "note": [
     "Volatility is the standard deviation of monthly returns, times the square root of twelve, in the currency of each investor and without a currency hedge.",
     "In the worst tenth of months for shares the other currencies lost 0.8% on average against the yen and 0.8% against the Swiss franc, and gained 2.4% against the Australian dollar.",
@@ -278,7 +278,7 @@
   "hmb-twenty": {
    "type": "tabs",
    "title": "The worst outcomes at home and with a mix",
-   "source": "Kenneth French Data Library, international country returns (from MSCI data) and US market return, data to 31 December 2025",
+   "source": "Kenneth French Data Library, international country returns and US market return, data to 31 December 2025",
    "note": [
     "The first tab takes all 373 periods of twenty years that end between December 1994 and December 2025 and shows the lowest return per country. Returns include dividends and are in the investor's own currency, before inflation. The periods overlap, so they hold only about two and a half separate stretches of twenty years.",
     "The second tab starts at the end of December 1989, when the Nikkei 225 stood at its peak. The mix includes one fifteenth in Japanese shares."
@@ -2674,7 +2674,7 @@
    ],
    "area": true,
    "subtitle": "Return per year over the past ten years, US minus the rest, in dollars and percentage points, December 1984 to December 2025",
-   "source": "Kenneth French Data Library, international country returns (from MSCI data) and US market return, data to 31 December 2025",
+   "source": "Kenneth French Data Library, international country returns and US market return, data to 31 December 2025",
    "note": [
     "The rest is Kenneth French's index of all developed markets outside the United States, where large markets weigh more. Returns include dividends. Above zero the US was ahead over the ten years to that month.",
     "The t-value of the monthly difference from 1975 to 2025 is 1.3."
