@@ -4,7 +4,7 @@ seo_title: "Exxon Valdez 1989: What the Oil Spill Did to Exxon's Stock"
 date: 2027-03-23 15:00:00 +0100
 last_modified_at: 2027-03-23
 permalink: /articles/exxon-valdez-1989
-excerpt: "Exxon's shares were unchanged on the first trading day after the Exxon Valdez spill of 24 March 1989 and never more than 6.2% lower, while the spill cost $1.68 billion after tax, a third of the year's profit."
+excerpt: "In 1989 a tanker tore open on a reef in Alaska and covered a wild coast in oil. Exxon's shareholders were over it within weeks, and the fishermen of the sound waited almost twenty years for the courts."
 description: "The Exxon Valdez oil spill of 1989 in numbers: Exxon's shares fell at most 6.2% and were back in 20 trading days, while 1989 net income fell 33% to $3.51 billion."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "The Exxon Valdez spill cost Exxon a third of a year's profit and took almost two decades to settle in court. The share price put a smaller number on it, and it did so within a month."
-key_points:
-  - "Exxon's shares closed unchanged on 27 March 1989, the first trading day after the spill, and their lowest close, on 11 April, was 6.2% below the level of 23 March, about $3.5 billion of market value."
-  - "Net income fell 33% in 1989 to $3.51 billion, and the Valdez provision of $1.68 billion after tax explains almost all of that fall: operating income was 3.9% lower."
-  - "The legal bill ran until 25 June 2008, when the Supreme Court cut a punitive award of $5 billion to $507.5 million, and with dividends reinvested Exxon trailed the S&P 500 by 5.7% at the end of 1994."
+standfirst: "A tanker ran aground in Alaska on the night before Good Friday. The oil, the anger and the lawsuits that followed reached investors in New York in a very different way than they reached the fishing towns on the coast."
 cover:
   image: /assets/images/articles/exxon-valdez-1989/cover.jpg
   alt: "Aerial view of the grounded tanker Exxon Valdez with a second tanker moored alongside, surrounded by a grey sheen of oil and a line of floating boom on the water."
@@ -28,13 +24,21 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-Exxon's shares closed at the same price on 27 March 1989 as on 23 March. In between, just after midnight on Good Friday, 24 March, the tanker Exxon Valdez had run onto Bligh Reef in Prince William Sound, Alaska, and spilled about 11 million gallons of crude oil into the sound.
+In the late evening of 23 March 1989 the Exxon Valdez left the port of Valdez in Alaska, where the pipeline from the northern oil fields ends, with its tanks full of crude for the rest of the United States. There was ice in the shipping lane, so the captain steered around it, which was a normal thing to do. He then went down to his cabin and left the third mate to turn the ship back. [The turn came too late](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}, and shortly after midnight, on Good Friday, the tanker ran onto Bligh Reef and tore open.
 
-What did the spill cost Exxon's shareholders? Less than the accounts suggest. The shares were never more than 6.2% below their level of 23 March and were back there after 20 trading days. In the same year the spill took $1.68 billion after tax off the profit, which is a third of it, and the legal side ran until 2008. After an environmental disaster, investors have to put a price on a bill that nobody can add up yet, and Exxon shows how they did that in 1989. I follow the company through its daily share price against the S&P 500 from 1988 to 1994, its annual statements for 1985 to 1994, and the press reports, filings and court rulings of those years.
+About 11 million gallons of oil ran into Prince William Sound, a remote stretch of sea and islands where the towns depended on fishing. It was the largest spill the country had seen. Exxon was the largest energy company in the country, and everybody could see that it would have to pay. What nobody could say was how much, or for how long. This is the story of how investors dealt with that question, and of how long the answer took for the people on the coast.
 
-## The Shares Did Not Move on the First Day
+## Nobody Was Ready for the Oil
 
-The New York Stock Exchange was closed on Good Friday, so investors had the long weekend to read about the spill before they could trade. On Monday 27 March the shares closed at the price of the Thursday before, while the S&P 500 was 0.6% higher. The share price and the index in the months after, both set to 100 on 23 March:
+The first days went badly. A [report to President Bush](https://www.epa.gov/archive/epa/aboutepa/exxon-valdez-oil-spill-report-president-executive-summary.html){:target="_blank"} concluded two months later that getting equipment to the ship had been unreasonably slow, and that the equipment couldn't cope once it was there. It blamed more than one party: Exxon, the company that ran the pipeline terminal, the state of Alaska and the federal government had all been unprepared for a spill of this size. Meanwhile the slick spread along the coast, and an estimated [250,000 seabirds](https://darrp.noaa.gov/oil-spills/exxon-valdez){:target="_blank"} died, next to thousands of sea otters and the eggs of salmon and herring.
+
+**The anger at Exxon spread far beyond Alaska.**
+
+The captain, Joseph Hazelwood, had been treated for alcohol abuse, and [his superiors knew it](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}. Whether he was drunk that night was disputed, and a criminal court later [acquitted him of that charge](https://www.insurancejournal.com/news/national/2008/02/27/87711.htm){:target="_blank"}. Environmental groups called for a boycott, and [thousands of customers sent back their Exxon credit cards](https://multinationalmonitor.org/hyper/issues/1989/05/front.html){:target="_blank"}. Some of the owners were angry as well. Large public pension funds, led by New York City's, pressed the company until it agreed to [appoint an environmentalist to its board](https://www.csmonitor.com/1989/0623/fexo.html){:target="_blank"}. At the annual meeting in May a speaker said that shareholders would be willing to give something up for a better clean-up, and others in the room shouted "No! No!".
+
+## Investors Had a Long Weekend to Think
+
+The New York Stock Exchange is closed on Good Friday, so investors had three days to read the news before they could sell. Exxon's share price and the S&P 500, the index of large American companies, in the months around the spill:
 
 {% capture code_spill %}
 ```python
@@ -63,15 +67,15 @@ value_lost = (prices.loc["1989-03-23", "XOM"] - prices.loc["1989-04-11", "XOM"])
 {% endcapture %}
 {% include ft-chart.html id="xv-spill" src="/assets/data/article-charts.json" label="Share price of Exxon and the S&P 500, daily closing prices with 23 March 1989 set to 100, and shares of Exxon traded per day, 1 March to 30 June 1989" code=code_spill mcp="What were the daily closing prices and the daily volume of Exxon (XOM) and the S&P 500 (^GSPC) from 1 March to 30 June 1989, and how far below its close of 23 March 1989 did Exxon close at its lowest?" %}
 
-**The lowest close came on 11 April 1989, 6.2% below 23 March, while the S&P 500 was 3.3% higher.** At about 1.28 billion shares and $44.52 a share, that fall took roughly $3.5 billion off a market value of $57 billion. Trading barely changed, and the busiest day of the first two weeks saw 1.7 times the volume of a median day between January and the spill. The shares slid slowly over 12 trading days, without a rush to sell.
+**On the first day of trading the shares closed exactly where they had been before the spill.**
 
-The shares closed above their level of 23 March again on 21 April, after 20 trading days. Compared with the index it looks worse, because the S&P 500 kept rising and by 8 June the shares were 13.1% behind it.
+What followed was a slow slide of a few weeks, without a rush for the exit, and it ended about 6% lower. By the third week of April the loss was made good. That flatters Exxon a little, because the rest of the market was rising and the shares lagged behind it well into the summer.
 
-The rest of the industry did well in these weeks. Patten and Nance (1998) found that the shares of 25 other oil companies did better than the market in the 15 trading days after the spill. My reading is that investors saw a cost for Exxon and a supply problem for the whole industry, which supports the oil price Exxon sells at. The prices show the timing, not the cause.
+Why so calm? [Patten and Nance (1998)](https://bearworks.missouristate.edu/articles-cob/1176){:target="_blank"} found that the shares of other oil companies did better than the market in the weeks after the spill. My reading is that investors saw an accident that would cost Exxon money once, at a moment when less oil from Alaska was good for the price of all the other oil that Exxon sold. The share prices fit with that, but they can't prove it.
 
-## The Spill Took a Third of the Profit of 1989
+## The Bill Arrived Over the Summer
 
-The cost came through in the accounts over the rest of the year. In July Exxon wrote off $850 million after tax in the second quarter, [according to UPI](https://www.upi.com/Archives/1989/07/25/Exxon-to-write-off-nearly-400-million-in-spill-costs/5038617342400/){:target="_blank"}, which left a quarterly profit of about $160 million. In early 1990 it added $300 million more, and the provision for the year came to $1.68 billion. The profit of the company before and after, with the line where the spill shows up:
+The clean-up of the beaches went on for months, and in July Exxon told its shareholders what that did to the accounts: [most of the profit of the second quarter was gone](https://www.upi.com/Archives/1989/07/25/Exxon-to-write-off-nearly-400-million-in-spill-costs/5038617342400/){:target="_blank"}. Early the next year, in the same week that a grand jury [charged the company with crimes](https://www.ogj.com/general-interest/hse/article/17213920/exxon-bp-grapple-with-oil-spill-problems){:target="_blank"} over the spill, it set aside more. The profit of Exxon before and after:
 
 {% capture code_profit %}
 ```python
@@ -89,17 +93,25 @@ net_income_without_provision = income.loc["Net Income", "1989"] + 1.68
 {% endcapture %}
 {% include ft-chart.html id="xv-profit" src="/assets/data/article-charts.json" label="Operating income, other income and expenses, and net income of Exxon per year in billions of US dollars, 1985 to 1994" code=code_profit mcp="What were the revenue, operating income, total other income and expenses, income before tax and net income of Exxon (XOM) in each year from 1985 to 1994?" %}
 
-**Net income fell 33% in 1989, to $3.51 billion from $5.26 billion, and the Valdez provision of $1.68 billion after tax accounts for almost all of that fall.** Add it back and 1989 comes to $5.19 billion, close to 1988. Operating income, the result of the business before the items below it, was 3.9% lower. The spill sits in the line of other income and expenses, which went from a gain of $0.1 billion in 1988 to a cost of $3.0 billion.
+**The spill took about a third of the profit of 1989, and a year later most of it was back.**
 
-Next to that, the company kept paying shareholders more. In the third quarter of 1989 Exxon raised the dividend by 5 cents to 60 cents a share, and in 1990 net income was back at $4.94 billion. The market had valued the shares on what the oil business earned year after year, and the accounts showed that this had not changed.
+The chart also helps to explain the calm of the spring. Operating income, what Exxon earned with its oil wells, refineries and petrol stations before the special items, hardly changed. The damage sat in one line below it, for one year. Exxon even [raised its dividend](https://www.upi.com/Archives/1989/10/23/Exxon-earnings-drop-94-percent/2515625118400/){:target="_blank"} later that year, which is about the clearest way a board can tell shareholders that it isn't worried.
 
-Compared with the low of 11 April, the provision was about half of the $3.5 billion the shares had lost. A provision is a best guess, though, and this one left out the claims in court, which were the hardest part to count.
+At their lowest point in April the shares had lost about $3.5 billion in value, roughly twice what Exxon ended up setting aside for the year. So investors had allowed for more than the first bill. What they couldn't look up anywhere was the part that still had to go through the courts.
 
-## The Legal Bill Ran for Nineteen Years
+## Cordova Waited for the Courts
 
-The criminal and civil cases of the governments were settled first. On 8 October 1991 a federal judge in Anchorage [accepted Exxon's guilty plea and a settlement](https://www.upi.com/Archives/1991/10/08/Exxon-pleads-guilty-judge-accepts-1-billion-settlement/7997686894400/){:target="_blank"} of about $1 billion: $900 million in civil damages to the United States and Alaska over ten years, $100 million in restitution and a fine of $25 million. Exxon's lawyer told the court that the settlement, the clean-up and the payments to fishermen came to about $3.5 billion, which he said was roughly Exxon's earnings in 1989.
+The governments were done first. In 1991 Exxon [pleaded guilty and settled](https://www.upi.com/Archives/1991/10/08/Exxon-pleads-guilty-judge-accepts-1-billion-settlement/7997686894400/){:target="_blank"} with the United States and Alaska for about $1 billion, most of it to restore the sound. Washington had changed the rules by then too: after the Oil Pollution Act of 1990, new tankers [had to have a double hull](https://response.restoration.noaa.gov/node/1825){:target="_blank"}, so that a rock has to get through two layers of steel instead of one.
 
-The claims of fishermen and others went to a jury. On 16 September 1994 it awarded $5 billion in punitive damages, almost a year's profit for Exxon, which had earned $5.28 billion in 1993. Exxon's total return against the S&P 500 total return index over the years from 1988 to 1994, both set to 100 on 23 March 1989:
+The fishermen, native Alaskans and landowners had a case of their own. In September 1994 a jury in Anchorage awarded them $5 billion in punitive damages, money meant to punish Exxon on top of the losses it had to make good. Their lawyer said it would let people "[make a new start on their lives](https://www.deseret.com/1994/9/17/19131402/exxon-ordered-to-pay-5-billion-in-damages/){:target="_blank"}". Exxon's lawyers announced an appeal, and the shares went up within minutes.
+
+**The new start stayed in the courts for another fourteen years.**
+
+In Cordova, a fishing town on the sound, the herring had collapsed a few years after the spill and [did not come back](https://www.insurancejournal.com/news/national/2008/02/27/87711.htm){:target="_blank"}. Local researchers blamed the oil, which Exxon disputed. People there told reporters about broken marriages, drinking and suicides, and about the waiting. The appeals court first halved the award. Then, in the summer of 2008, the [Supreme Court](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"} ruled that the punishment could be no larger than the damages themselves, which left about a tenth of what the jury had wanted. The mayor of Cordova called it "[a slap on the wrist](https://www.csmonitor.com/USA/Justice/2008/0627/p03s06-usju.html){:target="_blank"}". Exxon's answer was that it had already spent billions on the clean-up, fines and compensation, and that further punishment wasn't needed.
+
+## In the Shares the Spill Soon Faded
+
+How did investors do who simply kept their shares through all those years? Exxon against the S&P 500, with dividends reinvested and the day before the spill as the starting point:
 
 {% capture code_years %}
 ```python
@@ -135,15 +147,15 @@ month_ends = long_relative.groupby(long_relative.index.str[:7]).last()
 {% endcapture %}
 {% include ft-chart.html id="xv-years" src="/assets/data/article-charts.json" label="Total return of Exxon and the S&P 500, daily with dividends reinvested and 23 March 1989 set to 100, 4 January 1988 to 30 December 1994, and the return of Exxon divided by that of the index, also at month ends to December 2025" code=code_years mcp="Using Yahoo Finance, what were the daily adjusted closing prices of Exxon (XOM) and the daily closes of the S&P 500 Total Return index (^SP500TR) from 4 January 1988 to 31 December 2025 when 23 March 1989 is set to 100, and how far was Exxon ahead of or behind the index at the end of 1994, 2008 and 2025?" %}
 
-**The shares rose 1.2% on the day of the verdict, while the S&P 500 fell 0.8%.** According to the [Deseret News](https://www.deseret.com/1994/9/17/19131402/exxon-ordered-to-pay-5-billion-in-damages/){:target="_blank"}, they rose $1.50 within minutes of the award, after weeks in which the trial had pushed them down. Exxon took no charge for the verdict in 1994 and appealed. On 22 December 2006 the Ninth Circuit Court of Appeals cut the award to $2.5 billion, and on 25 June 2008 the [Supreme Court](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"} capped it at the compensatory damages of $507.5 million.
+**By the end of 1994, a few months after the verdict, Exxon's shareholders were only a little worse off than if they had bought the index.**
 
-From 1988 to 1994 the spill is hard to find in the second tab. With dividends reinvested, Exxon was furthest behind the index on 1 September 1989, at 18.4% below the ratio of 23 March, and furthest ahead on 24 September 1990, 10.2% above it, after Iraq's invasion of Kuwait on 2 August had driven up the oil price. At the end of 1994 Exxon had returned 79.7% since the day before the spill and the index 90.6%, which leaves Exxon 5.7% behind. The oil price moved Exxon's shares far more than the spill did in these years.
+The second tab shows how they got there. Through the summer of 1989 Exxon fell further and further behind a rising market, and then it slowly caught up. In August 1990 Iraq invaded Kuwait and the oil price shot up, which is good news for a company that owns a lot of oil, and for a while Exxon was even ahead.
 
-In the third tab the same ratio runs on. Exxon has been ExxonMobil since 1999, and at the end of 2008, when the index had a very bad year, it was 178.5% ahead of the S&P 500. That lead did not last. By December 2025, with dividends reinvested, Exxon had grown 37.7 times since 23 March 1989 and the index 50.4 times, which left Exxon 25.2% behind.
+The third tab carries on from there. Exxon merged with Mobil in 1999, and when the Supreme Court ruled in 2008, after years of rising oil prices, the company was far ahead of the market. It lost that lead in the years after, for example when the [oil price collapsed in 2014](/articles/oil-price-crash-2014) and when the pandemic kept people at home in 2020. In December 2025 an investor who had held Exxon since the day before the spill had about a quarter less than one who had bought the index. I would not blame the Exxon Valdez for that gap, since so much else happened to the oil price in between.
 
 ## Then and Now: Vale Lost a Quarter in a Day
 
-On 25 January 2019 a tailings dam of the mining company Vale collapsed at its Córrego do Feijão mine near Brumadinho, in the Brazilian state of Minas Gerais. Vale's annual report counts 270 people dead or presumed dead. As with Exxon, the exchange was closed on the day, a public holiday in the city of São Paulo. Two days later, on Sunday 27 January, Vale's board suspended dividends and share buybacks. The shares against the Ibovespa, and the profit of the years around it:
+Thirty years later investors did run. On a Friday in January 2019 a dam that held back mining waste gave way above Brumadinho, in the Brazilian state of Minas Gerais. Workers of the mining company Vale [were having lunch](https://komonews.com/news/nation-world/death-toll-in-brazil-mine-disaster-increases-to-34){:target="_blank"} when the mud reached them, and 270 people died. The stock exchange in São Paulo happened to be closed that day as well, and over the weekend Vale's board suspended the dividend. The shares and the profit of the years around it:
 
 {% capture code_then_now %}
 ```python
@@ -166,11 +178,11 @@ income = income.loc[["Revenue", "Operating Income", "Net Income"], "2016":"2020"
 {% endcapture %}
 {% include ft-chart.html id="xv-then-now" src="/assets/data/article-charts.json" label="Share price of Vale and the Ibovespa, daily closing prices with 24 January 2019 set to 100, January 2019 to December 2020, and operating income and net income of Vale per year in billions of US dollars, 2016 to 2020" code=code_then_now mcp="What were the daily closing prices of Vale (VALE3.SA) in Brazilian reais and of the Ibovespa (^BVSP) from 2 January 2019 to 30 December 2020, how far did Vale fall between 24 and 28 January 2019, and what were its operating income and net income in US dollars in each year from 2016 to 2020?" %}
 
-**Vale's shares closed 24.6% lower on 28 January 2019 than on 24 January, with the Ibovespa down 2.3%, and they were back at their level of 24 January on 17 January 2020, after 242 trading days.** Exxon had needed 20 trading days and never lost more than 6.2%.
+**Vale's shares needed about a year to get back to where they had been, where Exxon's had needed a month.**
 
-The accounts show the difference in size. Vale booked $7.4 billion of costs for Brumadinho in 2019 and made a net loss of $1.68 billion, against a profit of $6.86 billion in 2018. Exxon's provision had been a third of a year's profit, and Vale's was more than a whole year. Vale also stopped paying shareholders, where Exxon raised its dividend. Vale resumed dividends in July 2020, and on 4 February 2021 it signed a settlement with the state of Minas Gerais worth R$37.7 billion.
+The human loss was of another order, and so was the threat to the business. It was also the second time. Little more than three years earlier a dam of a company that Vale owned together with BHP had collapsed in the same state, and Vale's chief executive had taken the job [with a vow that it would never happen again](https://www.mining.com/web/from-mining-savior-to-homicide-charges-the-fall-of-vales-chief/){:target="_blank"}. He left within weeks and was later charged with homicide. Where Exxon had still made a good profit in the year of the spill, Vale made a loss. And it took two years before the company signed a settlement with the state.
 
-From these two cases, I would read three things before the share price after an environmental disaster: the first provision against a normal year's profit, whether the dividend is kept, and how much of the bill is left to the courts. The first two were known within months in both cases. The third took nineteen years at Exxon, and on 16 September 1994 the shares rose on a verdict of $5 billion that the appeals courts cut to about a tenth by 2008. My reading is that investors expected that outcome, which the share price can suggest but not prove. However, none of the three tells you what the shares are worth.
+After a disaster like this I would put the first estimate of the costs next to a normal year's profit, and look at what the board does with the dividend. In both cases that said a lot within a few months. The courts are another matter, as the fishermen of Cordova found out. A share price can tell you what investors think a disaster will cost the company. It says very little about what the same disaster costs the people who live next to it.
 
 ### Data and method
 
