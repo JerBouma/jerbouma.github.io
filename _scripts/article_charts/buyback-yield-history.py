@@ -136,7 +136,7 @@ def charts() -> tuple[dict, dict]:
     facts["spent total"] = table["spent"].sum()
     out["bby-count"] = {
         "type": "bar", "title": "Shares bought back and the fall in the share count", "subtitle": "2015 to 2025, as a share of the number of shares in 2015", "source": "Company filings and prices via FinancialModelingPrep, " + END,
-        "note": ["The companies in the Dow Jones Industrial Average at the end of 2015. Six are left out: DuPont, General Electric and United Technologies because mergers and break-ups changed their number of shares, and Home Depot, Nike and Walmart because their fiscal years don't match the calendar year.",
+        "note": ["The companies in the Dow Jones Industrial Average at the end of 2015. Six are left out: DuPont, General Electric and United Technologies because mergers and break-ups changed their number of shares, and Home Depot, Nike and Walmart because their fiscal year for 2025 ends in 2026.",
                  "The shares bought back are estimated: the money spent each year divided by the average price in that year, adjusted for stock splits. The share count is the average over the fiscal year, without options. Money spent includes shares withheld for the taxes of employees.",
                  "Prices before a spin-off are lowered by the value of the part that was split off, which makes the estimate slightly too high for companies such as 3M and IBM."],
         "x": list(table.index), "format": "percent", "series": [{"name": c, "data": values(table[c])} for c in ("Bought back", "Fall in share count")],
@@ -181,7 +181,7 @@ def charts() -> tuple[dict, dict]:
     facts["explained"] = {"1952-2015": fit("1952Q4", "2015Q4"), "1984-2015": fit("1984Q1", "2015Q4")}
     out["bby-forecast"] = {
         "type": "tabs", "title": "Forecasts of the ten-year return on US shares", "source": f"{SHILLER}; {ACCOUNTS}, {END}",
-        "note": ["For each quarter a line is fitted between the yield and the return over the next ten years, using only the decades that had already ended. The plain average is the average return of those same decades. Returns include dividends and are after inflation.",
+        "note": ["For each quarter a line is fitted between the yield and the return over the next ten years, using only the decades that had already ended. The plain average is the average return of those same decades, which start in 1952, so its miss differs from that of a history that starts in 1871. Returns include dividends and are after inflation.",
                  f"With all 253 quarters from 1952 to 2015 in hindsight, the dividend yield explains {facts['explained']['1952-2015']['Dividends']:.0%} of the differences in return (R²) and the yield with net retirement {facts['explained']['1952-2015']['With net retirement']:.0%}. From 1984 that is {facts['explained']['1984-2015']['Dividends']:.0%} and {facts['explained']['1984-2015']['With net retirement']:.0%}.",
                  "The ten-year periods overlap, so the 112 forecasts hold fewer than four separate decades."],
         "tabs": [chart("line", "Forecasts", "Forecast and return per year over the next ten years", forecast[["Dividend yield", "With net retirement", "Return that followed"]], subtitle="Per year after inflation, by first quarter of the ten years, first quarter of 1988 to fourth quarter of 2015"),

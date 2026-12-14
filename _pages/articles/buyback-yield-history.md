@@ -4,8 +4,8 @@ seo_title: "Buyback Yield History Since 1952"
 date: 2027-11-11 15:00:00 +0100
 last_modified_at: 2027-11-11
 permalink: /articles/buyback-yield-history
-excerpt: "The average dividend yield of US shares fell from 3.9% in 1952 to 1983 to 2.2% in 1984 to 2025. With the shares that companies retired on balance included, the payout hardly changed: 3.4% before and 3.7% after."
-description: "Buyback yield against dividend yield in the US since 1952: dividends fell from 3.9% to 2.2% of market value, but total payout with net buybacks stayed near 3.5%."
+excerpt: "The average dividend yield of US shares fell from 3.9% in 1952 to 1983 to 2.2% in 1984 to 2025. With the shares that companies retired on balance included, the payout went from 3.4% to 3.7%, or to just under 3% without the takeover wave of the 1980s."
+description: "Buyback yield and dividend yield in the US since 1952: dividends fell from 3.9% to 2.2% of market value, the payout with net share retirement far less."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,7 +15,7 @@ share: true
 series: ideas
 standfirst: "Companies can pay their shareholders with a dividend or by buying back shares. Anyone who only counts the dividend misses a large part of the money, and anyone who counts every buyback counts too much."
 key_points:
-  - "The US dividend yield averaged 3.9% from 1952 to 1983 and 2.2% from 1984 to 2025. With net share retirement included it was 3.4% and 3.7%."
+  - "The US dividend yield averaged 3.9% from 1952 to 1983 and 2.2% from 1984 to 2025. With net share retirement included it was 3.4% and 3.7%, or just under 3% from 1991."
   - "From 1997 to 2025 US nonfinancial companies bought back $10.3 trillion of shares and sold $11.0 trillion of new ones."
   - "At 24 large US companies the median buyback since 2015 was 20% of the shares, but the median share count only fell by 11%."
 cover:
@@ -30,11 +30,11 @@ cover:
 
 At the end of 2025 the dividend yield of American shares was 1.1%. At the end of 1982 it was 4.9%. From these two numbers it looks like shareholders get far less money out of their companies than they used to.
 
-Is that true? Part of the fall comes from higher share prices, but companies also changed the way they pay. Since 1984 they have retired more shares than they sold in almost nine out of ten quarters. With that money included, the average payout went from 3.4% of market value in 1952 to 1983 to 3.7% in 1984 to 2025, while the dividend yield alone went from 3.9% to 2.2%.
+Is that true? Part of the fall comes from higher share prices, but companies also changed the way they pay. Since 1984 they have retired more shares than they sold in almost nine out of ten quarters. With that money included, the average payout went from 3.4% of market value in 1952 to 1983 to 3.7% in 1984 to 2025, while the dividend yield alone went from 3.9% to 2.2%. The takeovers of the 1980s lift that last average, and from 1991 it is just under 3%.
 
 A buyback doesn't make shareholders richer by itself. Merton Miller and Franco Modigliani showed in [1961](https://doi.org/10.1086/294442){:target="_blank"} that, without taxes and other costs, the dividend policy of a company doesn't change what its shares are worth. But it does matter for anyone who wants to measure the payout, because the dividend yield leaves out a large part of it. I use the Federal Reserve's accounts of US companies from 1952, the S&P 500 from 2001 and the statements of 24 large companies, all up to the end of 2025.
 
-## Dividends Fell, the Total Payout Did Not
+## The Total Payout Fell Far Less Than the Dividend Yield
 
 Until the early 1980s buying back shares was uncommon, partly because a company that traded in its own shares could be accused of manipulating the price. In November 1982 the American regulator adopted [Rule 10b-18](https://www.sec.gov/divisions/marketreg/r10b18faq0504.htm){:target="_blank"}, which protects companies from that accusation when they stay within limits on the timing, price and volume of their purchases. The dividend yield, and the same yield with the shares that companies retired minus the new ones they sold:
 
@@ -68,9 +68,9 @@ averages = pd.DataFrame({
 {% endcapture %}
 {% include ft-chart.html id="bby-payout" src="/assets/data/article-charts.json" label="Dividend yield of US shares with and without net share retirement, 1952 to 2025" code=code_payout mcp="What were the net share issuance and the market value of US nonfinancial companies per quarter in 1984, 2007 and 2025, and what were the dividend and the price in Robert Shiller's US stock market data in December of those years?" %}
 
-**The dividend yield nearly halved after 1983, and the total payout stayed about the same.** Up to 1983 companies were net sellers of shares in most quarters, so the dividend was more than shareholders received on balance. After that it was the other way around.
+**The dividend yield nearly halved after 1983, while the average payout with net share retirement went from 3.4% to 3.7%.** Up to 1983 companies were net sellers of shares in most quarters, so the dividend was more than shareholders received on balance. After that it was the other way around.
 
-Gustavo Grullon and Roni Michaely found in [Dividends, Share Repurchases, and the Substitution Hypothesis](https://doi.org/10.1111/1540-6261.00474){:target="_blank"} that companies paid for buybacks with money that would otherwise have raised the dividend. The stable total fits with that. The Federal Reserve also has its own dividend series for these companies, and with that one the total payout went up, from 2.7% to 4.2%. I wouldn't read too much into a rise or a fall, but neither series shows that the payout dropped.
+Gustavo Grullon and Roni Michaely found in [Dividends, Share Repurchases, and the Substitution Hypothesis](https://doi.org/10.1111/1540-6261.00474){:target="_blank"} that companies paid for buybacks with money that would otherwise have raised the dividend. That fits with a total that moved much less than the dividend. The Federal Reserve also has its own dividend series for these companies, and with that one the total payout went up more, from 2.7% to 4.2%. The size of the change therefore depends on the series and the years you choose, but neither total was cut in half like the dividend yield.
 
 ## New Shares Were Worth as Much as the Buybacks
 
@@ -106,7 +106,7 @@ These aren't the same companies, however. The new shares include listings on the
 
 ## Large Companies Bought a Fifth and Shrank by a Ninth
 
-I take the companies that were in the Dow Jones Industrial Average at the end of 2015, so that the list doesn't depend on what happened afterwards. Six are left out because of mergers, break-ups or a different fiscal year. The shares they bought in ten years, and how much their share count really fell:
+I take the companies that were in the Dow Jones Industrial Average at the end of 2015, so that the list doesn't depend on what happened afterwards. Six are left out, three because of mergers and break-ups and three because their fiscal year for 2025 ends in 2026. The shares they bought in ten years, and how much their share count really fell:
 
 {% capture code_count %}
 ```python
@@ -144,7 +144,7 @@ median = table.median()
 
 **The median company bought back 20% of its shares, and its share count fell by 11%.** The rest went to replacing new shares, which companies give to their employees or use to pay for a takeover.
 
-Apple is the exception that people usually have in mind. It spent $713 billion and its share count fell by 35%, as much as it bought. Microsoft spent $199 billion to get 9% fewer shares, while it bought 15%. Chevron bought back almost a quarter and ended up with 1% fewer, after paying for acquisitions such as Noble Energy and Hess in shares. Disney, which did the same for 21st Century Fox, even has more shares than in 2015.
+Apple is the exception that people usually have in mind. It spent $713 billion and its share count fell by 35%, as much as it bought. Microsoft spent $199 billion to get 9% fewer shares, while it bought 15%. Chevron bought back almost a quarter and ended up with 1% fewer, partly because it paid for the takeover of Hess in shares. Disney, which paid for a part of 21st Century Fox that way, even had more shares in 2025 than in 2015.
 
 The money isn't necessarily wasted, as staff who are paid in shares would otherwise want a higher salary and a takeover adds a business. But to see how much larger your part of the company became, you need the share count and not the amount spent.
 
