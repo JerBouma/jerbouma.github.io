@@ -7,14 +7,15 @@
    "note": [
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield. Both returns are before inflation.",
     "Share prices and yields are averages of the days in a month, so the returns differ from those between two month-ends.",
-    "Before 1953 the bond yield is a yearly figure, so monthly correlations mean little in those years. The second tab uses calendar-year returns for that reason."
+    "Before 1953 the bond yield is a yearly figure, so monthly correlations mean little in those years. The second tab uses calendar-year returns for that reason.",
+    "The 95% interval around the 0.36 of 2022 to 2025 is 0.08 to 0.58. For 2024 and 2025 alone it is -0.55 to 0.24."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025",
    "tabs": [
     {
      "type": "line",
      "label": "Monthly returns",
-     "title": "Monthly returns, past five years, January 1958 to December 2024",
+     "title": "Monthly returns, past five years, January 1958 to December 2025",
      "x": [
       "1958-01",
       "1958-02",
@@ -819,7 +820,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "series": [
       {
@@ -1628,7 +1641,19 @@
         0.0403,
         0.0302,
         0.0304,
-        0.0309
+        0.0309,
+        0.0305,
+        0.0362,
+        0.3613,
+        0.3251,
+        0.3064,
+        0.3203,
+        0.3169,
+        0.3221,
+        0.3274,
+        0.3307,
+        0.3351,
+        0.3402
        ]
       }
      ],
@@ -1637,7 +1662,7 @@
     {
      "type": "line",
      "label": "Yearly returns",
-     "title": "Calendar-year returns, past 20 years, 1891 to 2024",
+     "title": "Calendar-year returns, past 20 years, 1891 to 2025",
      "x": [
       "1891",
       "1892",
@@ -1772,7 +1797,8 @@
       "2021",
       "2022",
       "2023",
-      "2024"
+      "2024",
+      "2025"
      ],
      "series": [
       {
@@ -1911,7 +1937,8 @@
         -0.6644,
         -0.285,
         -0.2903,
-        -0.2962
+        -0.2962,
+        -0.293
        ]
       }
      ],
@@ -1922,13 +1949,13 @@
   "sbc-falls": {
    "type": "tabs",
    "title": "Ten-year US government bonds in the worst months for shares",
-   "subtitle": "The fifth of months with the lowest return on US shares in each period, returns before inflation, February 1953 to December 2024",
+   "subtitle": "The fifth of months with the lowest return on US shares in each period, returns before inflation, February 1953 to December 2025",
    "note": [
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield. Both returns are before inflation.",
     "Share prices and yields are averages of the days in a month, so the returns differ from those between two month-ends.",
-    "The last period has 36 months, so its worst fifth is eight months."
+    "The last period has 48 months, so its worst fifth is ten months."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -1938,7 +1965,7 @@
       "1953-1965",
       "1966-1999",
       "2000-2021",
-      "2022-2024"
+      "2022-2025"
      ],
      "format": "percent",
      "series": [
@@ -1948,7 +1975,7 @@
         0.0055,
         -0.002,
         0.0141,
-        -0.0213
+        -0.015
        ]
       },
       {
@@ -1957,7 +1984,7 @@
         0.0021,
         0.0064,
         0.0043,
-        -0.0038
+        -0.0015
        ]
       }
      ]
@@ -1970,7 +1997,7 @@
       "1953-1965",
       "1966-1999",
       "2000-2021",
-      "2022-2024"
+      "2022-2025"
      ],
      "format": "percent",
      "cards": false,
@@ -1981,7 +2008,7 @@
         0.7419,
         0.439,
         0.8302,
-        0.125
+        0.3
        ]
       }
      ]
@@ -1991,13 +2018,14 @@
   "sbc-inflation": {
    "type": "tabs",
    "title": "Correlation between US shares and bonds by rate of inflation",
-   "subtitle": "Correlation of monthly returns before inflation, United States, consumer price inflation over 12 months, February 1953 to December 2024",
+   "subtitle": "Correlation of monthly returns before inflation, United States, consumer price inflation over 12 months, February 1953 to December 2025",
    "note": [
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield. Both returns are before inflation.",
     "Share prices and yields are averages of the days in a month, so the returns differ from those between two month-ends.",
-    "In the first tab every month is put in a group by the inflation of the 12 months up to it, and the correlation is taken over all months in the group. The groups have 125 to 274 months."
+    "In the first tab every month is put in a group by the inflation of the 12 months up to it, and the correlation is taken over all months in the group. The groups have 125 to 276 months.",
+    "In the second tab average inflation explains 33% of the differences in correlation. With periods that start in another year it is between 24% and 49%."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -2017,8 +2045,8 @@
        "name": "Correlation",
        "data": [
         -0.3159,
-        0.0575,
-        0.1237,
+        0.0366,
+        0.1279,
         0.3086,
         0.2516
        ]
@@ -2028,95 +2056,95 @@
     {
      "type": "scatter",
      "label": "Five-year periods",
-     "title": "Fourteen periods of five years, 1955 to 2024",
+     "title": "Fourteen periods of five years, 1956 to 2025",
      "xname": "Average inflation",
      "yname": "Correlation",
      "xformat": "percent",
      "yformat": "ratio",
      "points": [
       {
-       "name": "1955-1959",
-       "x": 0.0167,
-       "y": -0.3345,
-       "pos": "top"
-      },
-      {
-       "name": "1960-1964",
-       "x": 0.0125,
-       "y": -0.0594,
-       "pos": "right"
-      },
-      {
-       "name": "1965-1969",
-       "x": 0.0342,
-       "y": 0.2567,
-       "pos": "top"
-      },
-      {
-       "name": "1970-1974",
-       "x": 0.0612,
-       "y": 0.3028,
-       "pos": "top"
-      },
-      {
-       "name": "1975-1979",
-       "x": 0.0806,
-       "y": 0.4129,
-       "pos": "top"
-      },
-      {
-       "name": "1980-1984",
-       "x": 0.0752,
-       "y": 0.3013,
-       "pos": "bottom"
-      },
-      {
-       "name": "1985-1989",
-       "x": 0.036,
-       "y": 0.2281,
-       "pos": "bottom"
-      },
-      {
-       "name": "1990-1994",
-       "x": 0.0365,
-       "y": 0.4393,
-       "pos": "top"
-      },
-      {
-       "name": "1995-1999",
-       "x": 0.0236,
-       "y": 0.1064,
-       "pos": "top"
-      },
-      {
-       "name": "2000-2004",
-       "x": 0.0255,
-       "y": -0.2383,
-       "pos": "right"
-      },
-      {
-       "name": "2005-2009",
-       "x": 0.026,
-       "y": -0.157,
-       "pos": "right"
-      },
-      {
-       "name": "2010-2014",
-       "x": 0.0199,
-       "y": -0.6592,
-       "pos": "top"
-      },
-      {
-       "name": "2015-2019",
-       "x": 0.0155,
-       "y": -0.1781,
+       "name": "1956-1960",
+       "x": 0.0201,
+       "y": -0.3311,
        "pos": "left"
       },
       {
-       "name": "2020-2024",
-       "x": 0.0421,
-       "y": 0.0309,
+       "name": "1961-1965",
+       "x": 0.0127,
+       "y": 0.0317,
        "pos": "top"
+      },
+      {
+       "name": "1966-1970",
+       "x": 0.0427,
+       "y": 0.3529,
+       "pos": "left"
+      },
+      {
+       "name": "1971-1975",
+       "x": 0.0679,
+       "y": 0.232,
+       "pos": "top"
+      },
+      {
+       "name": "1976-1980",
+       "x": 0.0893,
+       "y": 0.1239,
+       "pos": "top"
+      },
+      {
+       "name": "1981-1985",
+       "x": 0.0552,
+       "y": 0.523,
+       "pos": "top"
+      },
+      {
+       "name": "1986-1990",
+       "x": 0.0397,
+       "y": 0.258,
+       "pos": "bottom"
+      },
+      {
+       "name": "1991-1995",
+       "x": 0.0313,
+       "y": 0.4373,
+       "pos": "top"
+      },
+      {
+       "name": "1996-2000",
+       "x": 0.0248,
+       "y": 0.0365,
+       "pos": "top"
+      },
+      {
+       "name": "2001-2005",
+       "x": 0.0255,
+       "y": -0.284,
+       "pos": "right"
+      },
+      {
+       "name": "2006-2010",
+       "x": 0.0225,
+       "y": -0.2376,
+       "pos": "top"
+      },
+      {
+       "name": "2011-2015",
+       "x": 0.0169,
+       "y": -0.6013,
+       "pos": "right"
+      },
+      {
+       "name": "2016-2020",
+       "x": 0.0178,
+       "y": -0.4371,
+       "pos": "right"
+      },
+      {
+       "name": "2021-2025",
+       "x": 0.045,
+       "y": 0.3402,
+       "pos": "right"
       }
      ]
     }
@@ -2125,7 +2153,7 @@
   "sbc-parts": {
    "type": "line",
    "title": "US shares against the two parts of the ten-year yield",
-   "subtitle": "Correlation of the monthly return of US shares with the monthly change in each part, past 36 months, January 2006 to December 2024",
+   "subtitle": "Correlation of the monthly return of US shares with the monthly change in each part, past 36 months, January 2006 to December 2025",
    "x": [
     "2006-01",
     "2006-02",
@@ -2354,7 +2382,19 @@
     "2024-09",
     "2024-10",
     "2024-11",
-    "2024-12"
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
    ],
    "series": [
     {
@@ -2587,7 +2627,19 @@
       0.2137,
       0.249,
       0.2346,
-      0.2334
+      0.2334,
+      0.2217,
+      0.2288,
+      0.3782,
+      0.4038,
+      0.3468,
+      0.3275,
+      0.3648,
+      0.3149,
+      0.2239,
+      0.2317,
+      0.2514,
+      0.2354
      ]
     },
     {
@@ -2820,7 +2872,19 @@
       -0.6614,
       -0.6474,
       -0.6267,
-      -0.6278
+      -0.6278,
+      -0.6199,
+      -0.6104,
+      -0.569,
+      -0.5774,
+      -0.5096,
+      -0.4887,
+      -0.4971,
+      -0.4798,
+      -0.3235,
+      -0.2443,
+      -0.2385,
+      -0.2608
      ]
     }
    ],
@@ -2829,22 +2893,22 @@
     "The real yield is the yield on ten-year inflation-linked Treasury bonds. Expected inflation is the ordinary ten-year yield minus that real yield, which also holds a premium for inflation risk and for the lower liquidity of linkers.",
     "Bond prices move against yields. A positive correlation with a yield means that the bond gained in the months in which shares fell."
    ],
-   "source": "Robert Shiller, US stock market data; US Treasury par yield and real yield curves, data to December 2024"
+   "source": "Robert Shiller, US stock market data; US Treasury par yield and real yield curves, data to December 2025"
   },
   "sbc-markets": {
    "type": "tabs",
    "title": "Correlation between shares and government bonds in other markets",
-   "subtitle": "Domestic shares and ten-year government bonds, returns in local currency before inflation, to December 2024 (monthly) and 2020 (yearly)",
+   "subtitle": "Domestic shares and ten-year government bonds, returns in local currency before inflation, to December 2025 (monthly) and 2020 (yearly)",
    "note": [
     "First tab: OECD share prices (without dividends) and long-term interest rates, both averages of a month, with the bond calculated from the rate as for the United States. These are the eleven markets with both series from January 1971 or earlier.",
     "Second tab: calendar-year returns from the Macrohistory Database, one correlation per country and period, averaged over the countries with at least ten years of data in that period. Years in which prices rose by more than 50% are left out, because in those years the currency moves both returns."
    ],
-   "source": "OECD, share prices and long-term interest rates (monthly), data to December 2024; Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020",
+   "source": "OECD, share prices and long-term interest rates (monthly), data to December 2025; Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020",
    "tabs": [
     {
      "type": "bar",
      "label": "Eleven markets",
-     "title": "Monthly returns, February 1971 to December 2024",
+     "title": "Monthly returns, February 1971 to December 2025",
      "x": [
       "United States",
       "Germany",
@@ -2893,19 +2957,19 @@
        ]
       },
       {
-       "name": "2022 to 2024",
+       "name": "2022 to 2025",
        "data": [
-        0.4743,
-        0.4258,
-        0.4878,
-        0.3929,
-        0.3266,
-        0.4516,
-        0.4652,
-        0.3714,
-        0.6273,
-        0.3346,
-        0.5893
+        0.3967,
+        0.2837,
+        0.3815,
+        0.3261,
+        0.2796,
+        0.4083,
+        0.3549,
+        0.2076,
+        0.5511,
+        0.2502,
+        0.5967
        ]
       }
      ]
