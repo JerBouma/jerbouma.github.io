@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In the late 1990s a Chinese premier who wanted more competition at home tried to get his country into the club that sets the rules of world trade. The deal nearly fell apart twice."
+standfirst: "In the late 1990s a Chinese premier who wanted more competition at home tried to get his country into the club that sets the rules of world trade. It took two attempts to get the Americans to agree."
 cover:
   image: /assets/images/articles/china-wto-accession/cover.jpg
   alt: "A row of red dockside cranes along the Huangpu River in Shanghai, with high-rise buildings behind them in the haze."
@@ -57,7 +57,7 @@ That is close to Germany, a country that has lived off its exports for decades, 
 
 ## Factories Could Finally Plan Ahead
 
-The odd thing about Clinton's one-way street is that he was right about the tariffs. The United States already charged China the same low rates as most other countries, and that did not change. What did change is that the low rates had been [granted for one year at a time](https://www.ebsco.com/research-starters/history/united-states-and-china-sign-trade-deal){:target="_blank"}, with an often bitter debate in Washington before each renewal. Without it, the tariffs would have jumped to a far higher level. From the first of January 2002 the low rates were [permanent](https://georgewbush-whitehouse.archives.gov/news/releases/2001/12/20011227-2.html){:target="_blank"}.
+Clinton was right about the American tariffs. The United States already charged China the same low rates as most other countries, and that did not change. What did change is that the low rates had been [granted for one year at a time](https://www.ebsco.com/research-starters/history/united-states-and-china-sign-trade-deal){:target="_blank"}, with an often bitter debate in Washington before each renewal. Without it, the tariffs would have jumped to a far higher level. A few weeks after China joined, the low rates became [permanent](https://georgewbush-whitehouse.archives.gov/news/releases/2001/12/20011227-2.html){:target="_blank"}.
 
 For someone about to build a factory, that makes a great difference. A production line takes years to earn back its cost, and nobody likes to build one for a market that could close next year. The economists Kyle Handley and Nuno Limão [estimate](https://www.aeaweb.org/articles?id=10.1257/aer.20141419){:target="_blank"} that taking away this threat explains over a third of the growth in China's exports to the United States in the first half of the 2000s. Exports in US dollars and, in the second tab, China's share of the exports of all countries:
 
@@ -78,11 +78,11 @@ china_share = exports["China"] / world
 {% endcapture %}
 {% include ft-chart.html id="wto-exports-usd" src="/assets/data/article-charts.json" label="Exports of China, Germany and the United States in US dollars, and China's share of world exports, 1990 to 2020" code=code_exports_usd mcp="Using the Global Macro Database, what were the exports of China, Germany and the United States in US dollars in each year from 1990 to 2020, and in which years did China pass Germany and the United States?" %}
 
-**China's exports more than tripled in five years, and twelve years after joining it had passed both Germany and the United States.**
+**China sold more abroad than Germany by 2008, and more than the United States by 2013.**
 
 You could see it in Shenzhen, next to Hong Kong, a fishing village around 1980 that had grown into [a city of millions with miles of factories](https://www.pbs.org/wgbh/pages/frontline/shows/walmart/secrets/wmchina.html){:target="_blank"}. Walmart ran its worldwide buying from there. The people on the production lines had mostly come from the countryside, and by the middle of the decade the factories around the Pearl River [could not find enough of them](https://cecc.gov/publications/commission-analysis/low-wages-and-poor-working-conditions-result-in-migrant-labor){:target="_blank"}, mainly because the pay was so low.
 
-American shoppers got cheaper goods, and American towns that made the same goods paid for it. David Autor, David Dorn and Gordon Hanson [looked at those places](https://www.aeaweb.org/articles?id=10.1257/aer.103.6.2121){:target="_blank"} and found more unemployment, lower wages and higher spending on disability and other benefits. They put about a quarter of the decline in American factory jobs between 1990 and 2007 down to imports from China.
+American shoppers got cheaper goods, and American towns that made the same goods paid for it. David Autor, David Dorn and Gordon Hanson [looked at those places](https://www.aeaweb.org/articles?id=10.1257/aer.103.6.2121){:target="_blank"} and found more unemployment, lower wages and higher spending on disability and other benefits. They put about a quarter of the decline in American factory jobs up to 2007 down to imports from China.
 
 China carried out many other reforms in these years, and it might have become a large exporter without the WTO as well. That membership sped things up is my reading, which the research supports for the trade with the United States.
 
@@ -104,7 +104,7 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries=[
 
 **By 2007 China's surplus was close to a tenth of its GDP.**
 
-The United States was the mirror image, with a deficit that was at its largest in 2006. Ben Bernanke, who was then at the Federal Reserve and would soon lead it, gave a speech about this in 2005. Many people blamed the deficit on American overspending. He pointed at the other side, a "[global saving glut](https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/){:target="_blank"}" in which countries such as China saved more than they invested at home and lent out the rest. In his view that also helped to explain why long-term interest rates were so low, and with them American mortgage rates.
+The United States was the mirror image, with a deficit that was at its largest in 2006. Ben Bernanke, who was then at the Federal Reserve and would soon lead it, gave a speech about this in 2005. Many people blamed the deficit on American policy, while he pointed to a "[global saving glut](https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/){:target="_blank"}" in which countries such as China saved more than they invested at home and lent out the rest. In his view that also helped to explain why long-term interest rates were so low, and with them American mortgage rates.
 
 Then came the financial crisis of 2008, and customers in the United States and Europe bought far less. By 2009 the surplus was less than half of what it had been two years earlier. In Shenzhen in January 2009 a reporter met [a woman who had lost her job at a DVD factory](https://www.csmonitor.com/World/Asia-Pacific/2009/0128/p04s01-woap.html){:target="_blank"} and was waiting for a train home, one of millions of migrant workers who were sent away. The government answered with an [enormous programme](https://webapps.ilo.org/public/libdoc/jobcrisis/download/g20_china_countrybrief.pdf){:target="_blank"} of railways, roads and housing, partly because it felt the country had come to rely too much on foreign customers.
 
@@ -130,7 +130,7 @@ yuan = yuan.loc["1993-01-01":"2015-12-31"].dropna()
 
 **Between the end of 2001 and the end of 2014 China's reserves grew almost eighteenfold, to $3.9 trillion.**
 
-That was far more than Japan, which had been the largest holder before, and a large part of it sat in American government bonds. So the Americans bought Chinese goods, and the Chinese central bank lent them the money back.
+That was far more than Japan, which had been the largest holder before, and a large part of it sat in American government bonds. In that way the money Americans spent on Chinese goods partly came back to them as a loan.
 
 In Washington many politicians saw the cheap yuan as unfair, and in 2005 Congress was considering [a special tariff on Chinese imports](https://china.usc.edu/node/20719){:target="_blank"} if nothing changed. That July, China let go of the fixed rate and allowed the yuan to rise by about 2%. Senator Charles Schumer, one of the loudest critics, called it a welcome "[first baby step](https://www.dawn.com/news/148818/china-revalues-yuan-by-21pc-decade-old-peg-ends){:target="_blank"}". The yuan did keep climbing slowly in the years after, which you can see in the second tab as a falling line. The reserves went on growing even when the trade surplus had shrunk, since money also came in from foreign companies that built in China and from investors who bet on a stronger yuan.
 
@@ -152,9 +152,9 @@ exports_to_gdp = economics.get_exports_to_gdp_ratio(countries=["Vietnam", "China
 
 **Twelve years after joining, Vietnam exported goods and services worth 85% of its GDP.**
 
-That number looks almost impossible next to China's. It is so high because a phone assembled in Vietnam counts in full as an export, including the screens and chips that were imported to make it. China's ratio meanwhile went the other way, because it had become a large economy with its own customers.
+The share is so much higher than China's ever was because a phone assembled in Vietnam counts in full as an export, including the screens and chips that were imported to make it.
 
-To follow a country on this road, I would start with its exports to GDP and then look at the current account, which tells you whether it spends what it earns. If the surplus keeps growing while the currency hardly moves, the central bank is probably buying dollars, and China's experience shows that its trading partners will sooner or later complain.
+To follow a country on this road, I would start with its exports to GDP and then look at the current account, which tells you whether it spends what it earns. If the surplus keeps growing while the currency hardly moves, the central bank is probably buying dollars. In China's case that led to trouble with its largest customer, although one country is not enough to call it a rule.
 
 
 ### Data and method
