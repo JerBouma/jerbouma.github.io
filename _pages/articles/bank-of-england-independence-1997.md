@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Inflation in the United Kingdom was already low when the government handed interest rates to the Bank of England. Lenders did not yet believe it would stay low, and their view changed a lot in a single day."
+standfirst: "Inflation in the United Kingdom was already low when the government handed interest rates to the Bank of England. Lenders did not yet believe it would stay low, and their view changed in a single day."
 key_points:
   - "On 6 May 1997 the inflation priced into 10-year gilts fell from 3.87% to 3.59%, the largest one-day fall between 1993 and 2007, while the real yield moved 0.03 points."
   - "Inflation itself hardly changed: it averaged 2.4% in 1993 to 1996, under the target of October 1992, and 1.6% in 1997 to 2007."
@@ -30,7 +30,7 @@ cover:
 
 On Tuesday 6 May 1997 the inflation that the gilt market priced in for the next ten years fell from 3.87% to 3.59%. A normal day moved that number by about 0.06 points, and no day between 1993 and 2007 saw a larger fall. That morning Gordon Brown, four days into his job as Chancellor of the Exchequer, had written to the Governor that the Bank of England would set interest rates from then on.
 
-What did independence change? For inflation itself very little, since it had averaged 2.4% in 1993 to 1996 and it averaged 1.6% in 1997 to 2007. The larger change was in what lenders expected for the years ahead. Implied inflation over ten years averaged 4.44% between October 1992 and April 1997 and 2.75% between June 1998 and December 2007. This matters because a government borrows at a rate that pays for the inflation lenders expect, whatever inflation turns out to be. I follow it with the Bank of England's yield curves from 1985, its "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" to 2016 and the OECD's 10-year yields.
+What did independence change? It hardly changed inflation, which had averaged 2.4% in 1993 to 1996 and averaged 1.6% in 1997 to 2007. The larger change was in what lenders expected for the years ahead. Implied inflation over ten years averaged 4.44% between October 1992 and April 1997 and 2.75% between June 1998 and December 2007. This matters because a government borrows at a rate that pays for the inflation lenders expect, whatever inflation turns out to be. I follow it with the Bank of England's yield curves from 1985, its "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" to 2016 and the OECD's 10-year yields.
 
 ## Expected Inflation Fell 0.28 Points in One Day
 
@@ -245,11 +245,11 @@ In December 2024 it was 3.48%, with inflation back at 2.5%.
 
 In the previous spell of high inflation the market had behaved very differently. In April 1990 CPI inflation was 6.4% and the gilt market priced in 8.11% for the ten years ahead, more than inflation itself.
 
-The yield gap with Germany points the other way. It went from 0.94 points in December 2020 to 2.25 points in December 2024, wider than the 1.77 points of April 1997.
+The yield gap with Germany does not agree with that. It went from 0.94 points in December 2020 to 2.25 points in December 2024, wider than the 1.77 points of April 1997.
 
 This time the difference was in the real yield, which rose from -2.98% to 1.09% for ten years, and a real yield moves with Bank Rate, with the amount of debt on offer and with who is left to buy it.
 
-On the measure that independence changed in 1997, the Bank passed the test of 2022, although the yield gap went the other way. For anyone who wants to judge a central bank's credibility, the series to watch is implied inflation at long maturities, and the level of yields or the gap with another country is a poor stand-in for it. The pattern would be broken by a year like 1990, in which the ten-year number follows inflation up.
+The test of 2022 was passed on the measure that independence changed in 1997, while the yield gap went the other way. For anyone who wants to judge a central bank's credibility, the series to watch is implied inflation at long maturities, and the level of yields or the gap with another country is a poor stand-in for it. The pattern would be broken by a year like 1990, in which the ten-year number follows inflation up.
 
 
 ### Data and method
