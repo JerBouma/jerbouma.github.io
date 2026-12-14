@@ -65,7 +65,7 @@ def charts() -> dict:
         "subtitle": "Number of ships passing the canal per day, 1 March to 30 April 2021",
         "note": [
             "A ship is counted on the day it crosses the boundary PortWatch draws around the canal, read from the position signals ships broadcast. Days are in UTC, two hours behind Egyptian time.",
-            "The count never reaches zero during the blockage: the Ever Given lay in the southern stretch of the canal, and a few ships still crossed the boundary on each of those days.",
+            "The count never reaches zero during the blockage, because the Ever Given lay in the southern stretch of the canal, and a few ships still crossed the boundary on each of those days.",
             "From 1 January to 22 March 2021 the canal averaged 55 ships a day.",
         ],
         "source": PORTWATCH,
@@ -130,16 +130,22 @@ def charts() -> dict:
         ],
     }
 
+    # the same routes up to the end of 2025, for the longer tab of the Then and Now chart
+    later = Economics(start_date="2019-01-01", end_date="2025-12-31").get_chokepoint_transits(
+        chokepoints=["Suez Canal", "Cape of Good Hope"]).xs("Total", axis=1, level=1)
+    later.index = later.index.astype(str)
+
     out["eg-then-now"] = {
         "type": "tabs",
         "title": "Shipping routes and supply chain pressure during the Red Sea attacks",
-        "subtitle": "Average number of ships per day in each month; and the Global Supply Chain Pressure Index in standard deviations from the average, January 2023 to December 2024",
+        "subtitle": "Average number of ships per day in each month, January 2023 to December 2024 and January 2019 to December 2025; and the Global Supply Chain Pressure Index in standard deviations from the average, January 2023 to December 2024",
         "note": [
             "The attacks on ships in the Red Sea began in November 2023. Ships that avoid the Red Sea skip the Suez Canal and sail around the Cape of Good Hope.",
         ],
         "source": f"{PORTWATCH}; {GSCPI}",
         "tabs": [
-            tab("Ships per day", line("Ships through the Suez Canal and around the Cape of Good Hope", monthly.loc["2023-01":"2024-12"], both, "number", 1)),
+            tab("2023 and 2024", line("Ships through the Suez Canal and around the Cape of Good Hope", monthly.loc["2023-01":"2024-12"], both, "number", 1)),
+            tab("2019 to 2025", line("Ships through the Suez Canal and around the Cape of Good Hope", per_day(later).loc["2019-01":"2025-12"], both, "number", 1)),
             tab("Supply chain pressure", line("Global Supply Chain Pressure Index", long_run.loc["2023-01":"2024-12"], pressure, "ratio", 2)),
         ],
     }
