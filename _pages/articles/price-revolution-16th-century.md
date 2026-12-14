@@ -4,7 +4,7 @@ seo_title: "Price Revolution of the 16th Century: Causes and Effects"
 date: 2027-03-02 15:00:00 +0100
 last_modified_at: 2027-03-02
 permalink: /articles/price-revolution-16th-century
-excerpt: "By the 1640s consumer prices in England were 5.4 times as high as in the second half of the fifteenth century. That is 1.1% a year, and it was enough to halve the real wage."
+excerpt: "In the sixteenth century everything in England became dearer, decade after decade. People blamed landlords, merchants and the king's mint, and labourers paid for it."
 description: "The price revolution of the 16th century in England: prices rose 5.4 times between 1500 and 1650, the coin stock 14 times, and the real wage of a labourer halved."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For a century and a half prices in England rose by about 1% a year, which nobody alive had seen before. The Bank of England's millennium of data shows where the money came from and who paid for it."
-key_points:
-  - "Consumer prices in England averaged 5.4 times as much in the 1640s as between 1450 and 1499, a rise of 1.1% a year over 150 years."
-  - "Earnings per head rose 2.7 times over the same period, so the real wage of a labourer halved, and it did not return to its fifteenth-century average until 1865."
-  - "The coin in circulation grew 13.9 times and output 2.5 times. The fastest decade, the 1550s at 4.3% a year, followed the debasement of the English coinage and not the silver of the Americas."
+standfirst: "Around 1500 the cost of living in England was much the same as it had been for decades. Then everything became dearer, and nobody could agree on who was to blame."
 cover:
   image: /assets/images/articles/price-revolution-16th-century/cover.jpg
   alt: "A man in a dark fur-trimmed coat weighs gold coins on a small balance at a green table, while his wife in a red dress looks up from an illuminated book to watch."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In the 1640s, consumer prices in England were on average 5.4 times as high as in the second half of the fifteenth century. Spread over 150 years that is a rise of 1.1% a year, which is below the 2% that central banks would later take as their target.
+Around 1500 a family in England paid about the same for its food, fuel and clothing as its grandparents had done. The [Black Death](/articles/black-death-economic-effects) had killed a large part of the population a century and a half earlier, so there was land enough for those who were left, and their work was well paid. Then prices started to rise, and they kept rising until the middle of the seventeenth century.
 
-Why did prices rise several-fold in a country that had known stable prices for a century? The coin in circulation grew 13.9 times while the economy produced 2.5 times as much, and pay did not keep up: earnings rose 2.7 times, so the real wage of a labourer halved. Historians call it the price revolution, and it shows what slow inflation does when it lasts for generations and pay rises half as much. I follow England from 1450 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set it next to the United Kingdom between 1963 and 1982.
+Historians call it the price revolution, and it reached all of Europe. The people who lived through it blamed landlords, merchants, the king's mint and the silver of the Americas. I follow England from 1450 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", to see which of them had a point and who ended up paying for it.
 
-## Prices Rose 5.4 Times, at 1.1% a Year
+## A Dearth of All Things, With Scarcity of Nothing
 
-Between 1450 and 1509 the price level hardly moved. The consumer price index is the price of a household's basket, most of it food, and with the average of 1450 to 1499 at 100 every decade up to the 1500s averaged between 97 and 106. The second tab runs the same index to 2025, the third has the yearly rate at which each decade's average changed on the decade before it, and the fourth what £100 of 1500 bought:
+People knew what a bad harvest did. Grain became expensive, and after a good summer it was cheap again. What puzzled them in the sixteenth century was a "[dearth](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}", as they called it, "of all things though there be scarcity of nothing". The price of a household's basket, most of it food, over those years and over the centuries that followed:
 
 {% capture code_prices %}
 ```python
@@ -75,19 +71,17 @@ purchasing_power = economics.get_purchasing_power(countries="United Kingdom", pe
 {% endcapture %}
 {% include ft-chart.html id="pr-prices" src="/assets/data/article-charts.json" label="Consumer prices in England from 1450 to 1700 and to 2025, their rate of change per decade and the purchasing power of 100 pounds of 1500" code=code_prices mcp="How did the consumer price index of England change from 1450 to 1700 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1450 to 1499 at 100, how did it continue to 2016 and the consumer price index of the United Kingdom from 2016 to 2025, and what did 100 pounds of 1500 buy in the United Kingdom in each year up to 1650?" %}
 
-**In the 1640s the index averaged 537, which is 5.4 times its level of 1450 to 1499 and a rise of 1.1% a year.** That sounds slow, but a pound lost value in every generation, and by 1650 £100 bought what £14.93 had bought in 1500.
+**Over a century and a half the cost of living in England rose about fivefold.**
 
-The rise came in steps. Prices rose 1.6% a year in the 1520s, 4.3% a year in the 1550s and 2.5% a year in the 1590s, and in between there were decades in which they hardly moved.
+In an average year that came to only about 1%, which is less than most central banks aim for. It did not come evenly, however. There were quiet decades and there were bad ones, such as the 1520s, the 1550s and the 1590s, and after each of them prices stayed at their new level.
 
-After the 1640s the rise stopped. Between 1650 and 1699 the index averaged 528, slightly below the 537 of the 1640s.
+By the summer of 1549 tempers had run high. In Norfolk thousands of people pulled down the hedges and fences with which landowners had closed off common land, and under the farmer Robert Kett they [camped outside Norwich](https://research.ncl.ac.uk/wastesandstrays/wastesandstraysblog/ketts-rebellion){:target="_blank"} until an army defeated them. That same summer somebody, most likely the scholar and statesman Sir Thomas Smith, wrote "[A Discourse of the Common Weal of this Realm of England](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}". In it a knight, a merchant, a farmer, a cap maker and a doctor discuss the high prices, and each of them has a good explanation for why he had to charge more.
 
-Prices also rose little in the two centuries that followed. In 1914 the index stood at 868, which is a rise of 0.2% a year since the 1640s. Most of the increase came later, at 4.3% a year from 1914, and in 2025 consumer prices were 942 times as high as in the second half of the fifteenth century.
+The rise ended around 1650, and prices then moved rather little until the First World War. The large increase came after that. In 2025 the same basket cost more than 900 times as much as in the second half of the fifteenth century.
 
-In the sixteenth century people noticed the rise and looked for somebody to blame, such as landlords, grain hoarders and merchants who exported too much. In 1568 the French jurist [Jean Bodin](https://plato.stanford.edu/entries/bodin/){:target="_blank"} gave the answer that economists would repeat for centuries, which is that the main cause of the high prices was the abundance of gold and silver.
+## More Hands, Dearer Bread
 
-## Pay Rose 2.7 Times, so the Real Wage Halved
-
-What the higher prices did to a household depends on its pay. The real consumption wage is the day wage of a labourer divided by the price of the basket, so it says what a day of work bought. The second tab splits it into earnings per head and consumer prices, and the third has the population:
+Whether higher prices hurt depends on what somebody earns and sells. A farmer with grain to spare [gained from them](https://internetshakespeare.uvic.ca/Library/SLT/society/husbandry/famine.html){:target="_blank"}. A labourer who lived off a day wage and bought his bread had to hope that his pay would follow. What such a day wage could buy, with pay, prices and the size of the population next to it:
 
 {% capture code_wages %}
 ```python
@@ -116,15 +110,19 @@ index = index.loc["1450":"1700"]
 {% endcapture %}
 {% include ft-chart.html id="pr-wages" src="/assets/data/article-charts.json" label="Real consumption wages, earnings per head, consumer prices and the population of England, 1450 to 1700" code=code_wages mcp="Using the Bank of England's millennium of macroeconomic data, how did real consumption wages, earnings per head and the consumer price index of England change between 1450 and 1700 compared with their average of 1450 to 1499, and how did the population of England change?" %}
 
-Pay did rise, only far less than prices. In the 1640s earnings per head averaged 267 and prices 537, both against 100 for 1450 to 1499.
+**By the 1640s a day of work bought half of what it had bought before the rise began.**
 
-**That left the real wage at 50 in the 1640s, half of what a day of work had bought in the second half of the fifteenth century.** The worst single year was 1597, after a run of bad harvests, at 40. That is the lowest value in the data after 1350, the years in which [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). The growth of the population took that gain away again. The loss was also not made up when prices stopped rising. The real wage first came back above its average of 1450 to 1499 in 1865.
+Pay did go up, only far too slowly. The low point came in 1597, when a run of [extremely wet growing seasons](https://www.campop.geog.cam.ac.uk/blog/2024/08/29/hansel-and-gretel/){:target="_blank"} had ruined the crops across western and central Europe. It was the last famine that struck England as a whole, and it was worst in the uplands and the remote parts of the country. Around that time England built up a system of poor laws, under which every parish had to raise taxes to support its own poor.
 
-Why did pay lag for so long? My reading is that there were simply many more workers. England had 2.20 million people in 1500 and 5.31 million in 1650, and total output grew about as fast as the population, so real GDP per head in the 1640s was 2.5% below its level of 1450 to 1499. With more hands on the same land, food became expensive and labour cheap. The law pushed in the same direction, because the Statute of Artificers of 1563 had the justices of the peace [assess wages](https://www.cambridge.org/core/books/publications-of-the-bedfordshire-historical-record-society/bedfordshire-wage-assessment-of-1684/26809A921900BAF4F98803B479C28790){:target="_blank"}, and what they set were maximum wages.
+Why did pay stay behind for so long? My reading is that there were simply many more workers. The population more than doubled between 1500 and 1650, and the economy grew about as fast, so there was no more to go round per person than before. With more hands on the same land, food became expensive and labour cheap. The law pushed in the same direction, because the Statute of Artificers of 1563 had the justices of the peace [set wages](https://www.cambridge.org/core/books/publications-of-the-bedfordshire-historical-record-society/bedfordshire-wage-assessment-of-1684/26809A921900BAF4F98803B479C28790){:target="_blank"}, and what they set was a maximum.
 
-## The Coin Stock Grew 13.9 Times
+The loss lasted much longer than the price revolution itself. It took until 1865, when there were railways all over the country, before a day of work bought more again than it had in the fifteenth century.
 
-Bodin's answer can be checked with the equation of exchange: the stock of money times the number of times it is spent in a year, its velocity, equals the price level times real output. If the money stock grows faster than output and velocity stays the same, prices rise by the difference. Coin in circulation, real GDP and the GDP deflator, which is the price of everything produced, on a logarithmic scale:
+## A Mountain of Silver in the Andes
+
+In France the same argument was going on. A royal official, the lord of Malestroit, held that prices only seemed higher because the coins contained less gold and silver than before. In 1568 the jurist [Jean Bodin](https://plato.stanford.edu/entries/bodin/){:target="_blank"} answered him that the main cause was the abundance of gold and silver itself. When there is more money and not more to buy, money becomes worth less. Economists would repeat that for centuries.
+
+Much of the new silver came from the Americas. In 1545 the Spanish had come upon the silver of [Potosí](https://press-files.anu.edu.au/downloads/press/p66561/mobile/ch07s04.html){:target="_blank"}, high in the Andes, and for some decades from the 1570s about half of the world's silver came out of that one mountain. The ore was refined with mercury from another mine in Peru, Huancavelica, where men drafted from their villages were poisoned by it. The silver was shipped to Seville and spent all over Europe, and England earned its share through trade, mostly by selling cloth abroad. The coin in England next to what the economy produced and what it cost:
 
 {% capture code_money %}
 ```python
@@ -159,17 +157,15 @@ index = index.loc["1450":"1700"]
 {% endcapture %}
 {% include ft-chart.html id="pr-money" src="/assets/data/article-charts.json" label="Coin in circulation, real GDP, the GDP deflator and the velocity of coin in England, 1450 to 1700" code=code_money mcp="Using the Bank of England's millennium of macroeconomic data, how did coin in circulation, real GDP of England, the GDP deflator and nominal GDP of England change from 1450 to 1700, each compared with its average of 1450 to 1499, and what was nominal GDP divided by coin in circulation in each year?" %}
 
-**Between the average of 1450 to 1499 and the 1640s the coin in circulation grew 13.9 times and real GDP 2.5 times.** With an unchanged velocity that gives a price level 5.5 times as high.
+**The coin in circulation grew about fourteenfold, and the economy to two and a half times its size.**
 
-The deflator rose 4.4 times, because velocity fell from 4.9 to 3.8. On these numbers there was more than enough new money to explain the whole rise in prices.
+That is more than enough new money to account for the whole rise in prices, so on the totals Bodin was right. The estimate is a rough one, though, and it leans on the 1640s, when the mint was very busy. If I stop a decade earlier, the coin explains most of the rise and leaves some of it for other causes.
 
-The result depends on the last decade, though. The coin stock in the data grows by two thirds between the 1630s and the 1640s, when the mint was very busy. Up to the 1630s coin had grown 8.2 times and output 2.4 times, which gives prices 3.5 times as high where the deflator shows 4.3 times. Coin explains most of the rise in either case, and how much is left for other causes depends on an estimate that is rough.
+The dates fit less well. Prices in England were already going up in the 1520s, a generation before the Spanish found Potosí. Part of the answer lies closer to home, in the Tyrol, Saxony and Bohemia, where [new silver mines](https://www.economics.utoronto.ca/workingPapers/UT-ECIPA-MUNRO-99-02.pdf){:target="_blank"} had been producing more and more silver since the 1470s. And the worst decade of all, the 1550s, had a cause that was entirely English.
 
-Much of the new silver came from the Americas. The Spanish started mining the silver mountain of Potosí, in what was then Peru, in 1545, and the silver that reached Seville was spent across Europe. England earned its share through trade, mostly by selling cloth abroad.
+## Old Coppernose Waters Down the Coin
 
-## The Fastest Decade Came From the English Mint
-
-The timing fits American silver less well than the totals do. Prices were already rising in the 1520s, a generation before Potosí, and the fastest decade of the whole period was the 1550s. Coin in circulation and consumer prices around those years, with 1543 at 100:
+Henry VIII was short of money for [his wars](https://www.royalmint.com/collect/coin-history-and-tradition/debasement-and-tudor-coinage/){:target="_blank"}. In 1544 his mint began to replace part of the silver in the coins with copper, so that the same silver made more shillings and the Crown kept the difference. The thin layer of silver wore off first on the highest part of the portrait, and the king became known as 'Old Coppernose'. The government of his young son Edward VI carried on with it, until the worst coins were only a quarter silver. The coin in circulation, counted at face value, and consumer prices around those years:
 
 {% capture code_debasement %}
 ```python
@@ -190,17 +186,17 @@ data = data.loc["1535":"1565"]
 {% endcapture %}
 {% include ft-chart.html id="pr-debasement" src="/assets/data/article-charts.json" label="Coin in circulation and consumer prices in England, 1535 to 1565" code=code_debasement mcp="How did coin in circulation and the consumer price index of England change from 1535 to 1565 in the Bank of England's millennium of macroeconomic data, as an index with 1543 at 100?" %}
 
-Between 1544 and 1551 Henry VIII and the government of his son Edward VI paid for their wars by striking more coins out of the same silver. The silver content of the coinage was cut in steps from 92.5% to 25% in April 1551, and the Crown kept the difference. Historians call it the [Great Debasement](https://www.royalmint.com/collect/coin-history-and-tradition/debasement-and-tudor-coinage/){:target="_blank"}.
+**Within seven years the face value of English coin had nearly doubled, and the silver in it had not.**
 
-**The face value of the coin in circulation went from 100 in 1543 to 198 in 1550, and consumer prices stood at 168 in 1551.**
+The economy hardly grew in that time, so the extra coins went into prices. [Sellers asked for more](https://www.cam.ac.uk/research/features/naughty-money-clippers-and-coiners-in-16th-century-england){:target="_blank"} because they expected the coins to lose value, and at times English money was refused altogether. The doctor in the Discourse of 1549 already saw it that way. In his view the knight, the merchant and the farmer were all reacting to the same thing, which was what the government had done to the coin.
 
-Output hardly grew in those years, so the new coins could only go into prices. Between the 1540s and the 1550s the coin stock grew 45% and the deflator 47%, with real GDP 1% higher. The author of "[A Discourse of the Common Weal of this Realm of England](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}", written in 1549 and attributed to Sir Thomas Smith, already blamed the coin.
+Elizabeth I made good money one of the first aims of her reign. In 1560 [stamping irons](https://www.cam.ac.uk/research/features/naughty-money-clippers-and-coiners-in-16th-century-england){:target="_blank"} went out to the mayors of the towns, and in front of everybody the better shillings were marked with a portcullis and the worse ones with a greyhound. The bad coins were then called in and [struck again](https://www.royalmintmuseum.org.uk/collection/medals/elizabethan-recoinage-medal/){:target="_blank"} at the old standard.
 
-The earlier rise has a European cause as well. The silver mines of central Europe, in the Tyrol, Saxony and Bohemia, produced more than four times as much a year in the late 1530s as in the early 1470s, according to the economic historian John Munro, and the English coin stock of the 1510s was already 53% above its average of 1450 to 1499. American silver carried the rise after 1560, once Elizabeth I had called in the debased coins, from November of that year, and struck them again at the old standard.
+The old prices did not come back with the old coins. When Smith went through his papers again in the 1570s, the doctor was given a [second explanation](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"} for why everything was still so dear, and this time it was the silver and gold of the New World.
 
-## Then and Now: The Same Rise in 19 Years, With Pay Ahead of Prices
+## Then and Now: In the 1970s Pay Kept Up
 
-The dataset has a second period in which prices rose 5.4 times, and it took a fraction of the time. Earnings per head and consumer prices in the United Kingdom between 1963 and 1982, with 1963 at 100, and the real wage on the second tab:
+Four centuries later the British went through another fivefold rise in prices, and it took them less than twenty years. Much of it fell in the 1970s, the decade in which the price of oil [jumped twice](/articles/oil-crisis-1979). Pay and prices between 1963 and 1982, with the real wage on the second tab:
 
 {% capture code_then_now %}
 ```python
@@ -231,13 +227,13 @@ yearly_rate_later = (data["Consumer price index"].loc["1982"] / 100) ** (1 / 19)
 {% endcapture %}
 {% include ft-chart.html id="pr-then-now" src="/assets/data/article-charts.json" label="Consumer prices, earnings per head and real consumption wages in the United Kingdom, 1963 to 1982" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did the consumer price index, earnings per head and real consumption wages of the United Kingdom change from 1963 to 1982, as an index with 1963 at 100?" %}
 
-Consumer prices in 1982 were 5.4 times those of 1963. That is 9.3% a year for 19 years, against 1.1% a year for 150.
+**This time pay rose faster than prices, and a day of work bought over three quarters more at the end than at the start.**
 
-**Earnings per head rose 9.6 times in those 19 years, so the real wage ended 78% higher, where it had halved in the price revolution.** The much faster inflation did far less harm to people who lived off their pay.
+High inflation did a great deal less harm to somebody who lived off a wage than the slow rise under the Tudors had done.
 
-The difference lies in what happened to output per person. Between 1963 and 1982 real GDP per head of the United Kingdom grew 48% and the population 5%, so there was more to share out and wage earners, many of them organised in unions, could claim it. Between 1500 and 1650 the population more than doubled and output per head stood still. That is my reading of the two periods, as the data only shows the outcome.
+The difference lies in what there was to share. Between 1963 and 1982 the British economy produced far more per person, while the population grew very little, and wage earners, many of them organised in unions, could claim their part. The labourers of the sixteenth century had nothing extra to claim and little to bargain with. That is my reading of the two periods, as the data only shows the outcome.
 
-For anyone who looks at a period of inflation, the rate therefore says little about who pays for it. A rate as low as 1.1% a year halved the real wage because it lasted for five generations and pay rose half as much. The series to put next to the price index are earnings per head, the growth of the labour force and output per person. Had English pay kept up with prices, labourers would have lost little from the price revolution.
+So when prices rise, the rate of inflation says rather little about who pays for it. I would put pay next to it, and then the number of people looking for work and what each of them produces. Had pay in England kept up, the price revolution would have cost its labourers very little.
 
 
 ### Data and method
