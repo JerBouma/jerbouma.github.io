@@ -20,6 +20,7 @@ require "kramdown"
 # - ## headings become Medium's large heading (h3), ### its small one (h4);
 # - the code and MCP question behind each chart, the chart notes, scripts and
 #   Liquid tags stay on the site; relative links and images become absolute;
+# - source notes (footnotes) lose their markers and are listed under "Sources";
 # - the cover and its credit open the story, the key points follow it, and a
 #   divider sets Data and method apart (without its "Reproduce it" item, which
 #   points to the chart buttons), and a closing line links the original, which
@@ -219,6 +220,10 @@ module MediumVersions
     text.gsub!(/^\*\*Reproduce it[:.]?\*\*[:.]?[^\n]*\n?/, "")
     # a divider sets the closing note apart from the story
     text.sub!(/^(\#{2,3} Data and method)/) { "---\n\n#{Regexp.last_match(1)}" }
+    # source notes: Medium has no footnotes, so the markers go and the list closes the story
+    sources = text.scan(/^\[\^[^\]]+\]:[ \t]*(.+)$/).flatten
+    text.gsub!(/^\[\^[^\]]+\]:.*\n?/, "")
+    text.gsub!(/\[\^[^\]]+\]/, "")
     notes << "Formulas don't render on Medium: replace each with an image or plain text." if text.include?("$$") || text.include?("\\(")
     if text.include?("mermaid")
       notes << "The diagram doesn't come along: take a screenshot of it from the original and add it by hand."
@@ -266,6 +271,7 @@ module MediumVersions
     if page.data["key_points"].is_a?(Array) && page.data["key_points"].any?
       head << "**Key points**\n\n" + page.data["key_points"].map { |k| "- #{k}" }.join("\n")
     end
+    text += "\n\n**Sources**\n\n" + sources.map { |x| "- #{absolute(x, url)}" }.join("\n") if sources.any?
     closing = "*Originally published on [jeroenbouma.com](#{original}), where the charts are interactive.*"
     body = [*head, text.gsub(/\n{3,}/, "\n\n").strip, "---", closing].join("\n\n")
     [body, notes, charts, grids]
