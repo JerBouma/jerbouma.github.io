@@ -152,6 +152,7 @@ def charts() -> dict:
             "1822 is the year in which the debt was largest against GDP, at 194%.",
             "Real GDP here is nominal GDP divided by the GDP deflator, so that it covers the same borders as the GDP behind the debt ratio.",
             "From 1815, the last year of the wars, to 1913 the debt fell 20.4% and nominal GDP grew 4.6 times.",
+            "In logarithms, growth accounts for 89% of the fall in the debt ratio from 1822 to 1913 and repayment for 11%. Nominal GDP grew 1.9% a year and the consol yield averaged 3.1%.",
         ],
         "source": SOURCE,
         "tabs": [
