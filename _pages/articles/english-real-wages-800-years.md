@@ -17,7 +17,7 @@ standfirst: "A yearly rise in real pay is the exception in the Bank of England's
 key_points:
   - "The real wage in England averaged 99.8 in the seventeenth century against 100 in the thirteenth, and the nineteenth century (179) stayed below the fifteenth (182)."
   - "Between 1800 to 1809 and 2007 to 2016 it rose 13.2 times, which is 1.25% a year, while the working week fell from 66.4 to 31.9 hours."
-  - "The dataset ends in 2016 with the real wage 4.2% below its high of 2007, nine years earlier, the same length as the spell of 1922 to 1930."
+  - "The dataset ends in 2016 with the real wage 4.2% below its high of 2007, and it only got back above that high in 2021, after 13 years."
 cover:
   image: /assets/images/articles/english-real-wages-800-years/cover.jpg
   alt: "Labourers in shirtsleeves dig up a sunlit street in Victorian London with shovels, surrounded by passers-by, children, a flower seller and two gentlemen who stand watching."
@@ -67,9 +67,9 @@ passed_for_good = [year for year in wage.loc["1800":].index if (wage.loc[year:] 
 
 The one rise before 1800 followed the plague of 1348 to 1351, the years in which [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). The fifteenth century averaged 182 and the best single year, 1464, reached 226. Then the population came back and prices rose faster than pay for a century and a half, until the wage of the seventeenth century was that of the thirteenth again.
 
-**Between 1800 to 1809 and 2007 to 2016 the real wage went from 137 to 1,804, which is 13.2 times.** It was a slow start, though. The nineteenth century as a whole averaged 179, just under the fifteenth, and the 1870s were the first decade above it. The wage of 1464 was passed for good in 1882, more than four centuries later.
+**Between 1800 to 1809 and 2007 to 2016 the real wage went from 137 to 1,804, which is 13.2 times.** The start was slow, as the nineteenth century as a whole averaged 179, just under the fifteenth, and the 1870s were the first decade above it. The wage of 1464 was passed for good in 1882, more than four centuries later.
 
-Thomas Malthus described the first six centuries in 1798, in his essay on the principle of population. In his account higher pay let more children survive, the extra hands pushed pay down again, and so the living standard of working people could not rise for long. The data fits him well up to the year he wrote it down, and stops fitting him soon after.
+Thomas Malthus described the first six centuries in 1798, in his essay on the principle of population. In his account higher pay let more children survive, the extra hands pushed pay down again, and so the living standard of working people could not rise for long. The data fits him well up to the year he wrote it down, but not for long after that.
 
 ## Pay Rose 863 Times After 1800 and Prices 65 Times
 
@@ -174,13 +174,14 @@ The first decades of industry did little to change that. Between the 1790s and t
 
 Only after that did pay and output rise together. Between 1800 to 1809 and 2007 to 2016 real GDP per head rose 12.0 times and the real wage 13.2 times, with the working week halved. In these two centuries output per hour went up, where before 1800 only the number of hours had.
 
-## Then and Now: Nine Years Below the High of 2007
+## Then and Now: 13 Years Below the High of 2007
 
-The dataset ends with a period in which the old pattern came back for a while. The real wage reached its highest value in 2007. Earnings per head and consumer prices from 2000 to 2016, with 2007 at 100, and the real wage next to output per head on the second tab:
+The dataset ends with a period in which the old pattern came back for a while. The real wage reached its highest value in 2007. Earnings per head and consumer prices from 2000 to 2016, with 2007 at 100, the real wage next to output per head on the second tab, and the real wage up to 2025 on the third:
 
 {% capture code_then_now %}
 ```python
 # pip install financetoolkit
+import pandas as pd
 from financetoolkit import Economics
 
 economics = Economics(start_date="1086-01-01")
@@ -201,24 +202,38 @@ spells = below_high.groupby((~below_high).cumsum()).sum().sort_values(ascending=
 # as an index with 2007 at 100
 data = data / data.loc["2007"] * 100
 data = data.loc["2000":"2016"]
+
+# after 2016, average weekly earnings divided by consumer prices, up to 2025
+earnings = economics.get_average_weekly_earnings(countries="United Kingdom", period="yearly")["United Kingdom"]
+prices = economics.get_consumer_price_index(countries="United Kingdom", period="yearly")["United Kingdom"]
+earnings.index, prices.index = earnings.index.astype(str), prices.index.astype(str)
+ratio = earnings / prices
+wage = pd.concat([wage, wage.loc["2016"] * ratio.loc["2017":"2025"] / ratio.loc["2016"]])
+
+# the longest spells below an earlier high again, now up to 2025, and the index with 2007 at 100
+below_high = wage < wage.cummax()
+spells_to_2025 = below_high.groupby((~below_high).cumsum()).sum().sort_values(ascending=False).head(3)
+wage_to_2025 = wage.loc["2000":] / wage.loc["2007"] * 100
 ```
 {% endcapture %}
-{% include ft-chart.html id="ew-then-now" src="/assets/data/article-charts.json" label="Earnings per head, consumer prices, real consumption wages and real GDP per head in the United Kingdom, 2000 to 2016" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did earnings per head, the consumer price index and real consumption wages of the United Kingdom change from 2000 to 2016, as an index with 2007 at 100?" %}
+{% include ft-chart.html id="ew-then-now" src="/assets/data/article-charts.json" label="Earnings per head, consumer prices and real GDP per head in the United Kingdom, 2000 to 2016, and real wages from 2000 to 2025" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did earnings per head, the consumer price index and real consumption wages of the United Kingdom change from 2000 to 2016, as an index with 2007 at 100, and how did average weekly earnings divided by the consumer price index of the United Kingdom develop from 2016 to 2025?" %}
 
 Between 2007 and 2016 earnings per head rose 18.0% and consumer prices 23.1%. The real wage was at its lowest in 2014, 8.0% below 2007, and the data ends in 2016 with a gap of 4.2%.
 
-**That made nine years below an earlier high, as long as the spell of 1922 to 1930, the longest since 1830.** The low of the 1920s was 8.2% below the high before it, almost the same number. Output per head recovered sooner: it was back at its level of 2007 in 2014 and 2.6% above it in 2016, with a working week that was the same 32 hours in both years.
+**By 2016 that made nine years below an earlier high, as long as the spell of 1922 to 1930, the longest since 1830.** The low of the 1920s was 8.2% below the high before it, almost the same number. Output per head recovered sooner: it was back at its level of 2007 in 2014 and 2.6% above it in 2016, with a working week that was the same 32 hours in both years.
 
-Set against 800 years, nine years is short, and a fall of 8% is small next to the halving between the fifteenth and the seventeenth century. What the long series adds is how unusual the two centuries in between were. A real wage that rises 1.25% a year doubles in 56 years, and nothing in the six centuries before 1800 comes near that. For anyone who has to assume a rate of real wage growth for decades ahead, in a pension or a valuation, the series to look at are output per hour and the split between pay and profits. Engels' pause and the years after 2007 both show that output can grow for years without pay following.
+The real wage only got back above its level of 2007 in 2021, after 13 years, the longest spell below an earlier high since 1830. It fell under that level again in 2022, and in 2025 it was 2.8% above 2007.
+
+Set against 800 years, 13 years is short, and a fall of 8% is small next to the halving between the fifteenth and the seventeenth century. The long series does show how unusual the two centuries in between were. A real wage that rises 1.25% a year doubles in 56 years, and nothing in the six centuries before 1800 comes near that. For anyone who has to assume a rate of real wage growth for decades ahead, in a pension or a valuation, the series to look at are output per hour and the split between pay and profits. Engels' pause and the years after 2007 both show that output can grow for years without pay following.
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1): real consumption wages, earnings per head and consumer prices from 1209 to 2016, average weekly hours worked from 1260 and the real GDP and population of England from 1270.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1): real consumption wages, earnings per head and consumer prices from 1209 to 2016, average weekly hours worked from 1260 and the real GDP and population of England from 1270. For 2017 to 2025, average weekly earnings of Great Britain (total pay, series KAB9) from the Office for National Statistics and the yearly consumer price index of the United Kingdom from the Global Macro Database.
 
-**How the series is built:** the real consumption wage is earnings per head divided by the consumer price index, which follows a basket of food, fuel and clothing. For the centuries before official statistics the earnings are the day wages of labourers and craftsmen, and the hours are a reconstruction. Real GDP is rebuilt per sector from manorial, tithe, trade and probate records before 1700, and the population is interpolated between benchmark years before 1541.
+**How the series is built:** the real consumption wage is earnings per head divided by the consumer price index, which follows a basket of food, fuel and clothing. For the centuries before official statistics the earnings are the day wages of labourers and craftsmen, and the hours are a reconstruction. After 2016 the real wage moves with average weekly earnings divided by consumer prices, starting from the dataset's value of 2016. Real GDP is rebuilt per sector from manorial, tithe, trade and probate records before 1700, and the population is interpolated between benchmark years before 1541.
 
-**What I did to it:** I indexed wages, earnings and prices to their average of 1209 to 1299, and output per head to 1270 to 1299 because real GDP starts in 1270. I compared averages of ten, fifty or a hundred years, because single years move with the harvest. The 13.2 times is the average of 2007 to 2016 divided by that of 1800 to 1809, and the 1.25% a year spreads it over 207 years. Real GDP per head is the real GDP of England divided by the population of England. For the last section I set 2007 to 100 and counted, from 1830, the years in which the real wage was below an earlier high.
+**What I did to it:** I indexed wages, earnings and prices to their average of 1209 to 1299, and output per head to 1270 to 1299 because real GDP starts in 1270. I compared averages of ten, fifty or a hundred years, because single years move with the harvest. The 13.2 times is the average of 2007 to 2016 divided by that of 1800 to 1809, and the 1.25% a year spreads it over 207 years. Real GDP per head is the real GDP of England divided by the population of England. The yearly earnings are the average of the twelve months. For the last section I set 2007 to 100 and counted, from 1830, the years in which the real wage was below an earlier high.
 
 **Limits:** everything before the nineteenth century is a reconstruction. The wage is that of men paid by the day and says nothing certain about the income of a household, which also depended on the number of days worked and on the work of women and children. The hours series moves between a small number of estimates. With the average of 1820 to 1829 as the start, after the wars with France, the real wage to 2007 to 2016 rose 12.5 times. The last section follows the dataset's earnings and prices for the United Kingdom and its output per head for England.
 
