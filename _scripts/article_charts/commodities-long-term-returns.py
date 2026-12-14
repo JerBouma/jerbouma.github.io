@@ -24,7 +24,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 WORLD_BANK = "World Bank, Commodity Price Data (the Pink Sheet)"
 SHILLER = "Robert Shiller, US stock market data"
 BIS = "Bank for International Settlements, central bank policy rates"
-FIRST, LAST = "1960-01", "2024-12"
+FIRST, LAST = "1960-01", "2025-12"
 NAMES = {
     "Crude oil average": "Crude oil", "Natural gas US": "Natural gas", "Cocoa": "Cocoa", "Coffee Arabica": "Coffee", "Soybeans": "Soybeans",
     "Soybean oil": "Soybean oil", "Soybean meal": "Soybean meal", "Maize": "Corn", "Wheat US HRW": "Wheat", "Sugar world": "Sugar",
@@ -62,7 +62,7 @@ def rebalanced(prices: pd.DataFrame) -> pd.Series:
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    economics = Economics(start_date="1960-01-01", end_date="2024-12-31")
+    economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
     spot = economics.get_commodity_prices(commodity=list(NAMES), rounding=6)[list(NAMES)].astype(float).rename(columns=NAMES)
     shiller = economics.get_shiller_stock_market_data().astype(float)
     policy = economics.get_central_bank_policy_rate(period="daily")["United States"].dropna()
@@ -91,10 +91,10 @@ def charts() -> tuple[dict, dict]:
     facts["nominal basket"] = [r(per_year(rebalanced(spot), FIRST, LAST)), r(per_year((spot / spot.iloc[0]).mean(axis=1), FIRST, LAST)), r(per_year(prices, FIRST, LAST))]
     out["cas-spot"] = {
         "type": "tabs", "title": "Commodity prices after inflation",
-        "subtitle": "US dollars deflated with US consumer prices, January 1960 to December 2024",
+        "subtitle": "US dollars deflated with US consumer prices, January 1960 to December 2025",
         "note": ["The 22 commodities are the ones with futures contracts that the World Bank prices in every month since 1960. Beef stands in for cattle and oranges for orange juice. The basket goes back to equal weights every December. The other one starts with equal weights and is never adjusted.",
                  "Commodity prices are prices only, with no storage costs taken off and no interest added. Shares include dividends. The official gold price was fixed until 1968."],
-        "source": f"{WORLD_BANK}; {SHILLER}; data to December 2024",
+        "source": f"{WORLD_BANK}; {SHILLER}; data to December 2025",
         "tabs": [
             {"type": "bar", "label": "By commodity", "title": "Price change after inflation, per year", "x": list(single.index), "format": "percent", "cards": False, "series": [{"name": "Price after inflation", "data": values(single)}]},
             {"type": "line", "label": "Basket and shares", "title": "Value of $1 after inflation, log scale", "x": list(real.index), "format": "price", "log": True,
@@ -104,7 +104,7 @@ def charts() -> tuple[dict, dict]:
 
     # 2. the index of futures prices and the fund that follows it
     tickers = ["GSG", "^SPGSCI", "DBC", "SPY", "^IRX", *FUNDS, *[f for f, _ in FUNDS.values()]]
-    toolkit = Toolkit(tickers, start_date="2006-06-01", end_date="2024-12-31", enforce_source="YahooFinance", benchmark_ticker=None, progress_bar=False)
+    toolkit = Toolkit(tickers, start_date="2006-06-01", end_date="2025-12-31", enforce_source="YahooFinance", benchmark_ticker=None, progress_bar=False)
     daily = toolkit.get_historical_data(period="daily")["Adj Close"]
     daily.index = daily.index.astype(str)
     month = daily.ffill(limit=5).groupby(daily.index.str[:7]).last()
@@ -116,7 +116,7 @@ def charts() -> tuple[dict, dict]:
     def split(fund: pd.Series, index: pd.Series) -> pd.Series:
         return (1 + fund) / ((1 + index) * (1 + bills.loc[ends].pct_change().dropna())) - 1
 
-    ends = [f"{y}-12" for y in range(2006, 2025)]
+    ends = [f"{y}-12" for y in range(2006, 2026)]
     years = month.loc[ends].pct_change().iloc[1:]
     roll = split(years["GSG"], years["^SPGSCI"])
     total = {c: per_year(month[c], start, LAST) for c in ("GSG", "^SPGSCI", "DBC", "SPY")} | {"bills": per_year(bills, start, LAST)}
@@ -126,20 +126,20 @@ def charts() -> tuple[dict, dict]:
         "DBC excess": r((1 + total["DBC"]) / (1 + total["bills"]) - 1),
         "years negative": int((roll < 0).sum()), "roll": roll.round(3).to_dict(),
         "without the two worst": r(np.exp(np.log1p(roll.drop(roll.nsmallest(2).index)).mean()) - 1), "two worst": list(roll.nsmallest(2).index),
-        "2007-2020": r(np.exp(np.log1p(roll.loc[:"2020-12"]).mean()) - 1), "2021-2024": r(np.exp(np.log1p(roll.loc["2021-12":]).mean()) - 1),
-        "fund 2021-2024": r(per_year(month["GSG"], "2020-12", LAST)), "index 2021-2024": r(per_year(month["^SPGSCI"], "2020-12", LAST)), "SPY 2021-2024": r(per_year(month["SPY"], "2020-12", LAST)), "bills 2021-2024": r(per_year(bills, "2020-12", LAST)),
+        "2007-2020": r(np.exp(np.log1p(roll.loc[:"2020-12"]).mean()) - 1), "2021-2025": r(np.exp(np.log1p(roll.loc["2021-12":]).mean()) - 1),
+        "fund 2021-2025": r(per_year(month["GSG"], "2020-12", LAST)), "index 2021-2025": r(per_year(month["^SPGSCI"], "2020-12", LAST)), "SPY 2021-2025": r(per_year(month["SPY"], "2020-12", LAST)), "bills 2021-2025": r(per_year(bills, "2020-12", LAST)),
         "price inflation": r(per_year(prices, start, LAST)),
     }
     facts["years"] = years[["GSG", "^SPGSCI", "DBC", "SPY"]].round(3).to_dict("index")
     changes = month[["GSG", "DBC", "SPY", "^SPGSCI"]].loc[start:].pct_change().dropna()
-    facts["monthly"] = {"corr with SPY": changes.corr()["SPY"].round(2).to_dict(), "vol": (changes.std() * 12**0.5).round(3).to_dict()}
+    facts["monthly"] = {"corr with SPY": changes.corr()["SPY"].round(2).to_dict(), "vol": (changes.std() * 12**0.5).round(3).to_dict(), "vol 90/10": r((0.9 * changes["SPY"] + 0.1 * changes["GSG"]).std() * 12**0.5)}
     facts["falls"] = {f"{a} {b}": (month.loc[b] / month.loc[a] - 1)[["GSG", "DBC", "SPY"]].round(3).to_dict() for a, b in (("2007-10", "2009-02"), ("2019-12", "2020-03"), ("2021-12", "2022-12"))}
     out["cas-roll"] = {
         "type": "tabs", "title": "The S&P GSCI and the fund that follows it",
-        "subtitle": "December 2006 to December 2024, month-end values",
+        "subtitle": "December 2006 to December 2025, month-end values",
         "note": ["The S&P GSCI spot index follows the prices of the futures contracts closest to delivery, without the gain or loss from replacing them. The fund is the iShares S&P GSCI Commodity-Indexed Trust (GSG), which follows the total return version of the same index. Interest is the three-month US Treasury bill.",
                  "The yearly difference is the fund's return divided by the index and the interest. It holds the roll, the fund's fee of 0.75% a year and small tracking differences."],
-        "source": "Daily prices via Yahoo Finance, data to 31 December 2024",
+        "source": "Daily prices via Yahoo Finance, data to 31 December 2025",
         "tabs": [
             {"type": "line", "label": "Price and fund", "title": "Index and fund, December 2006 = 100", "x": list(paths.index), "format": "number", "series": [{"name": c, "data": values(paths[c], 2)} for c in paths]},
             {"type": "bar", "label": "The roll per year", "title": "Return of the fund beyond futures prices and interest, per year", "x": [d[:4] for d in roll.index], "format": "percent", "cards": False, "series": [{"name": "Roll and costs", "data": values(roll)}]},
@@ -156,12 +156,12 @@ def charts() -> tuple[dict, dict]:
     facts["funds"] = table.round(4).to_dict("index") | {"median rest": r(table["rest"].median()), "bills": r(per_year(bills, begin, LAST)), "corr price, fund": r(table["price"].corr(table["fund"]), 3), "R2 rest": r(table["rest"].corr(table["fund"]) ** 2, 3), "spread": [r(table["price"].max() - table["price"].min()), r(table["rest"].max() - table["rest"].min())]}
     out["cas-funds"] = {
         "type": "bar", "title": "Futures prices and funds in one commodity",
-        "subtitle": "Average change per year, December 2011 to December 2024",
+        "subtitle": "Average change per year, December 2011 to December 2025",
         "x": list(table.index), "format": "percent", "cards": False,
         "series": [{"name": "Futures price", "data": values(table["price"])}, {"name": "Fund", "data": values(table["fund"])}],
         "note": ["The funds are USO (WTI oil), BNO (Brent oil), UGA (gasoline), UNG (natural gas), CORN, WEAT, SOYB (soybeans) and CPER (copper), after fees. The futures price is that of the contract closest to delivery. The funds also earn interest on their cash.",
                  "The three crop funds and the copper fund spread their money over several delivery months. USO held only the nearest contract until the spring of 2020 and has spread it since. The period starts with the first December in which all eight funds existed."],
-        "source": "Daily prices via Yahoo Finance, data to 31 December 2024",
+        "source": "Daily prices via Yahoo Finance, data to 31 December 2025",
     }
 
     # 4. inflation
@@ -183,10 +183,10 @@ def charts() -> tuple[dict, dict]:
     facts["worst fifth of shares"] = {"worst": d[poor][assets].mean().round(3).to_dict(), "rest": d[~poor][assets].mean().round(3).to_dict()}
     out["cas-inflation"] = {
         "type": "tabs", "title": "Returns after inflation by rate of inflation",
-        "subtitle": "Average over 12 months, United States, grouped by inflation over the same 12 months, January 1960 to December 2024",
+        "subtitle": "Average over 12 months, United States, grouped by inflation over the same 12 months, January 1960 to December 2025",
         "note": [f"There are {len(d)} windows of 12 months, one starting every month, so they overlap. Only {int((d['inflation'] >= 0.08).sum())} of them had inflation above 8%, and {int((d.loc[:'1980-12', 'inflation'] >= 0.08).sum())} of those ended before 1981.",
                  "Commodities are the prices of the basket with equal weights, without the result of rolling futures and without interest. Shares include dividends and government bonds are a ten-year bond rolled every month. Rising means higher than over the 12 months before."],
-        "source": f"{WORLD_BANK}; {SHILLER}; data to December 2024",
+        "source": f"{WORLD_BANK}; {SHILLER}; data to December 2025",
         "tabs": [
             {"type": "bar", "label": "By level", "title": "By inflation over the same 12 months", "x": LABELS, "format": "percent", "cards": False, "series": [{"name": c, "data": values(groups[c])} for c in assets]},
             {"type": "bar", "label": "By direction", "title": "By level and direction of inflation", "x": list(ways.index), "format": "percent", "cards": False, "series": [{"name": c, "data": values(ways[c])} for c in assets]},

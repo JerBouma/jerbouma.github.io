@@ -3,12 +3,12 @@
   "cas-spot": {
    "type": "tabs",
    "title": "Commodity prices after inflation",
-   "subtitle": "US dollars deflated with US consumer prices, January 1960 to December 2024",
+   "subtitle": "US dollars deflated with US consumer prices, January 1960 to December 2025",
    "note": [
     "The 22 commodities are the ones with futures contracts that the World Bank prices in every month since 1960. Beef stands in for cattle and oranges for orange juice. The basket goes back to equal weights every December. The other one starts with equal weights and is never adjusted.",
     "Commodity prices are prices only, with no storage costs taken off and no interest added. Shares include dividends. The official gold price was fixed until 1968."
    ],
-   "source": "World Bank, Commodity Price Data (the Pink Sheet); Robert Shiller, US stock market data; data to December 2024",
+   "source": "World Bank, Commodity Price Data (the Pink Sheet); Robert Shiller, US stock market data; data to December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -16,26 +16,26 @@
      "title": "Price change after inflation, per year",
      "x": [
       "Gold",
-      "Crude oil",
       "Silver",
-      "Oranges",
+      "Crude oil",
       "Natural gas",
-      "Cocoa",
+      "Platinum",
       "Tin",
       "Copper",
       "Zinc",
-      "Platinum",
-      "Lead",
-      "Nickel",
       "Beef",
+      "Lead",
+      "Cocoa",
+      "Nickel",
       "Coffee",
-      "Sugar",
-      "Soybean oil",
+      "Oranges",
       "Aluminium",
-      "Corn",
+      "Soybean oil",
       "Soybeans",
-      "Wheat",
+      "Sugar",
+      "Corn",
       "Soybean meal",
+      "Wheat",
       "Cotton"
      ],
      "format": "percent",
@@ -44,28 +44,28 @@
       {
        "name": "Price after inflation",
        "data": [
-        0.0305,
-        0.0223,
-        0.018,
-        0.0114,
-        0.0108,
-        0.0065,
-        0.0032,
-        0.0023,
-        0.0012,
-        0.0006,
-        -0.0017,
-        -0.002,
+        0.0372,
+        0.0282,
+        0.0189,
+        0.0154,
+        0.0109,
+        0.0082,
+        0.0061,
+        0.0014,
+        -0.0009,
+        -0.0024,
+        -0.0028,
+        -0.0029,
         -0.0032,
-        -0.0045,
-        -0.0083,
-        -0.0111,
-        -0.0118,
+        -0.0055,
+        -0.0102,
+        -0.0106,
+        -0.013,
         -0.0133,
-        -0.0139,
-        -0.0144,
-        -0.0148,
-        -0.021
+        -0.0133,
+        -0.0141,
+        -0.0151,
+        -0.0223
        ]
       }
      ]
@@ -854,7 +854,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "price",
      "log": true,
@@ -1641,7 +1653,19 @@
         55.969,
         57.667,
         59.131,
-        59.979
+        59.979,
+        59.34,
+        59.725,
+        56.153,
+        52.944,
+        57.24,
+        59.259,
+        61.849,
+        62.837,
+        64.454,
+        65.919,
+        66.256,
+        67.436
        ]
       },
       {
@@ -2426,7 +2450,19 @@
         5.425,
         5.572,
         5.55,
-        5.754
+        5.754,
+        5.816,
+        5.859,
+        5.777,
+        5.588,
+        5.577,
+        5.64,
+        5.695,
+        5.635,
+        5.751,
+        5.9,
+        6.04,
+        6.316
        ]
       },
       {
@@ -3211,7 +3247,19 @@
         1.357,
         1.401,
         1.377,
-        1.419
+        1.419,
+        1.46,
+        1.464,
+        1.446,
+        1.412,
+        1.413,
+        1.449,
+        1.466,
+        1.446,
+        1.509,
+        1.586,
+        1.613,
+        1.732
        ]
       }
      ]
@@ -3221,12 +3269,12 @@
   "cas-roll": {
    "type": "tabs",
    "title": "The S&P GSCI and the fund that follows it",
-   "subtitle": "December 2006 to December 2024, month-end values",
+   "subtitle": "December 2006 to December 2025, month-end values",
    "note": [
     "The S&P GSCI spot index follows the prices of the futures contracts closest to delivery, without the gain or loss from replacing them. The fund is the iShares S&P GSCI Commodity-Indexed Trust (GSG), which follows the total return version of the same index. Interest is the three-month US Treasury bill.",
     "The yearly difference is the fund's return divided by the index and the interest. It holds the roll, the fund's fee of 0.75% a year and small tracking differences."
    ],
-   "source": "Daily prices via Yahoo Finance, data to 31 December 2024",
+   "source": "Daily prices via Yahoo Finance, data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -3449,7 +3497,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "number",
      "series": [
@@ -3672,7 +3732,19 @@
         122.88,
         123.19,
         123.54,
-        126.75
+        126.75,
+        129.58,
+        127.66,
+        131.0,
+        119.49,
+        120.99,
+        125.25,
+        127.75,
+        126.76,
+        126.83,
+        128.44,
+        128.02,
+        126.49
        ]
       },
       {
@@ -3894,7 +3966,19 @@
         153.91,
         154.87,
         155.88,
-        160.52
+        160.52,
+        164.68,
+        162.8,
+        167.65,
+        153.45,
+        155.92,
+        161.98,
+        165.79,
+        165.09,
+        165.73,
+        168.38,
+        168.35,
+        166.85
        ]
       },
       {
@@ -4116,7 +4200,19 @@
         52.41,
         53.16,
         52.76,
-        54.33
+        54.33,
+        56.2,
+        55.38,
+        56.83,
+        51.78,
+        52.83,
+        55.0,
+        56.9,
+        56.83,
+        57.32,
+        57.92,
+        58.07,
+        57.55
        ]
       }
      ]
@@ -4143,7 +4239,8 @@
       "2021",
       "2022",
       "2023",
-      "2024"
+      "2024",
+      "2025"
      ],
      "format": "percent",
      "cards": false,
@@ -4168,7 +4265,8 @@
         0.0122,
         0.1216,
         0.0239,
-        0.0062
+        0.0062,
+        0.0191
        ]
       }
      ]
@@ -4178,11 +4276,11 @@
   "cas-funds": {
    "type": "bar",
    "title": "Futures prices and funds in one commodity",
-   "subtitle": "Average change per year, December 2011 to December 2024",
+   "subtitle": "Average change per year, December 2011 to December 2025",
    "x": [
     "Gasoline",
-    "Soybeans",
     "Brent oil",
+    "Soybeans",
     "Copper",
     "Corn",
     "WTI oil",
@@ -4195,27 +4293,27 @@
     {
      "name": "Futures price",
      "data": [
-      -0.0224,
-      -0.014,
-      -0.0276,
-      0.0116,
-      -0.0261,
-      -0.0244,
-      -0.0129,
+      -0.0319,
+      -0.0398,
+      -0.0107,
+      0.036,
+      -0.0271,
+      -0.038,
+      -0.0179,
       0.0151
      ]
     },
     {
      "name": "Fund",
      "data": [
-      0.0206,
-      -0.002,
-      -0.0168,
-      0.002,
-      -0.06,
-      -0.1018,
-      -0.1115,
-      -0.2184
+      0.0176,
+      -0.0195,
+      -0.0007,
+      0.0257,
+      -0.0597,
+      -0.1005,
+      -0.1159,
+      -0.2222
      ]
     }
    ],
@@ -4223,17 +4321,17 @@
     "The funds are USO (WTI oil), BNO (Brent oil), UGA (gasoline), UNG (natural gas), CORN, WEAT, SOYB (soybeans) and CPER (copper), after fees. The futures price is that of the contract closest to delivery. The funds also earn interest on their cash.",
     "The three crop funds and the copper fund spread their money over several delivery months. USO held only the nearest contract until the spring of 2020 and has spread it since. The period starts with the first December in which all eight funds existed."
    ],
-   "source": "Daily prices via Yahoo Finance, data to 31 December 2024"
+   "source": "Daily prices via Yahoo Finance, data to 31 December 2025"
   },
   "cas-inflation": {
    "type": "tabs",
    "title": "Returns after inflation by rate of inflation",
-   "subtitle": "Average over 12 months, United States, grouped by inflation over the same 12 months, January 1960 to December 2024",
+   "subtitle": "Average over 12 months, United States, grouped by inflation over the same 12 months, January 1960 to December 2025",
    "note": [
-    "There are 768 windows of 12 months, one starting every month, so they overlap. Only 70 of them had inflation above 8%, and 50 of those ended before 1981.",
+    "There are 780 windows of 12 months, one starting every month, so they overlap. Only 70 of them had inflation above 8%, and 50 of those ended before 1981.",
     "Commodities are the prices of the basket with equal weights, without the result of rolling futures and without interest. Shares include dividends and government bonds are a ten-year bond rolled every month. Rising means higher than over the 12 months before."
    ],
-   "source": "World Bank, Commodity Price Data (the Pink Sheet); Robert Shiller, US stock market data; data to December 2024",
+   "source": "World Bank, Commodity Price Data (the Pink Sheet); Robert Shiller, US stock market data; data to December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -4253,7 +4351,7 @@
        "name": "Commodities",
        "data": [
         -0.0173,
-        0.0569,
+        0.0573,
         0.0545,
         0.0193,
         0.111
@@ -4263,7 +4361,7 @@
        "name": "Shares",
        "data": [
         0.1031,
-        0.1192,
+        0.1196,
         0.0584,
         -0.0377,
         -0.0535
@@ -4273,7 +4371,7 @@
        "name": "Government bonds",
        "data": [
         0.0584,
-        0.043,
+        0.0417,
         0.0214,
         -0.0384,
         -0.0987
@@ -4297,8 +4395,8 @@
       {
        "name": "Commodities",
        "data": [
-        -0.0075,
-        0.0729,
+        -0.0051,
+        0.0727,
         -0.0695,
         0.1229
        ]
@@ -4306,8 +4404,8 @@
       {
        "name": "Shares",
        "data": [
-        0.1325,
-        0.0864,
+        0.1322,
+        0.0873,
         0.0432,
         -0.0115
        ]
@@ -4315,8 +4413,8 @@
       {
        "name": "Government bonds",
        "data": [
-        0.0773,
-        0.0117,
+        0.0755,
+        0.0115,
         0.0168,
         -0.0449
        ]
