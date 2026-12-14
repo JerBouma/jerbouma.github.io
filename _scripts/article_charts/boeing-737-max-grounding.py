@@ -121,7 +121,7 @@ def charts() -> tuple[dict, dict]:
             "Boeing's financial year is the calendar year. Operating income is the loss or earnings from operations in Boeing's own accounts, before interest and tax.",
             "Boeing booked most of the compensation it agreed with airlines for the grounding as a reduction of revenue, so part of the fall in revenue in 2019 is a charge and not lost sales.",
             "The losses of 2020 and later also include the fall in air travel during the Covid-19 pandemic and charges on the 777X and 787 programmes.",
-            "Operating income of 2025 includes a gain of $9.6 billion on the sale of Boeing's Digital Aviation Solutions business.",
+            "Operating income of 2025 includes a gain of $9.6 billion on the sale of Boeing's Digital Aviation Solutions business. Boeing delivered 806 commercial planes in 2018, 380 in 2019 and 157 in 2020. About 400 finished MAX planes were in storage in December 2019.",
         ],
         "source": FILINGS,
         "tabs": [
@@ -154,7 +154,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "At the end of each year, 2015 to 2023, in billions of US dollars: total debt, cash and short-term investments, and shareholders' equity; cash from operations, buybacks and dividends, and net borrowing per year",
         "note": [
             "Total debt includes short-term debt and lease obligations. Shareholders' equity is the book value: it turned negative at the end of 2019, after years in which Boeing returned more cash than it earned and the losses of the grounding were taken off retained earnings.",
-            "Buybacks and dividends are the cash paid in each year. Boeing paused its buybacks in April 2019 and suspended its dividend on 20 March 2020. The last dividend was paid in the first quarter of 2020.",
+            "Buybacks and dividends are the cash paid in each year. Boeing paused its buybacks in April 2019 and suspended its dividend on 20 March 2020. The last dividend was paid in the first quarter of 2020. From 2013 to 2019 the buybacks came to $43.4 billion and the dividends to $20.8 billion, against a net income of $38.5 billion.",
         ],
         "source": "Boeing annual reports via FinancialModelingPrep",
         "tabs": [
