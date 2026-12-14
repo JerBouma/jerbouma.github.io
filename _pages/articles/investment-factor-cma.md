@@ -17,7 +17,7 @@ standfirst: "A company that builds, buys and hires looks like a good one to own.
 key_points:
   - "From July 1963 to December 2025 the fifth of US companies with the slowest asset growth returned 13.2% a year, the market 10.8% and the fifth with the fastest growth 9.7%."
   - "The gap is widest among small companies, where fast growers returned 6.3% a year and slow growers 13.5%. Among the largest companies it could simply be chance."
-  - "The investment factor earned 4.1% a year up to 2013 and lost 1.6% a year from 2014 to 2025."
+  - "The investment factor earned 4.1% a year up to 2013 and lost 1.6% a year from 2014 to 2025, a loss that could simply be chance."
 cover:
   image: /assets/images/articles/investment-factor-cma/cover.jpg
   alt: "Painting of a half-finished railway bridge on iron pillars with three workers on top of it, above a fenced yard with sheds, loose beams and trees."
@@ -74,7 +74,7 @@ alpha = {name: fit.params["const"] * 12 for name, fit in fits.items()}
 {% endcapture %}
 {% include ft-chart.html id="inv-fifths" src="/assets/data/article-charts.json" label="Compound return and volatility per year of five groups of US shares sorted on asset growth and of the market, July 1963 to December 2025, and the value of one dollar" code=code_fifths mcp="Using Kenneth French's five US portfolios formed on investment (asset growth, value-weighted, monthly), what were the compound return and the annualized volatility per year of each fifth, from the slowest to the fastest growth, between July 1963 and December 2025?" %}
 
-**The slowest fifth was 2.4 points a year ahead of the market and the fastest fifth 1.1 points behind it.** The fast growers also had the roughest ride, with a volatility of 19.5% against 15.4% for the market. The three groups in between are close together, so this is mostly a story about the two ends.
+**The slowest fifth returned 3.5 points a year more than the fastest, 2.4 of them ahead of the market and 1.1 behind it.** The fast growers also had the roughest ride, with a volatility of 19.5% against 15.3% for the market. The three groups in between are close together, so this is mostly a story about the two ends.
 
 You would expect the riskier group to earn more, and for shares against Treasury bills that holds. It doesn't hold between these groups, just as it didn't between [shares with a high and a low beta](/articles/capm-beta-test).
 
@@ -168,7 +168,7 @@ Europe looks much the same, with 3.0% a year before 2014 and slightly less than 
 
 ## Amazon Was in the 'Wrong' Group for Eleven of Twelve Years
 
-In the last tab of the chart on company size you can see where the turn came from. After 2013 the fast growers among the largest companies returned 17.0% a year and the slow ones 12.1%. Among the smallest companies the slow growers stayed ahead.
+In the last tab of the chart on company size you can see where the turn came from. After 2013 the fast growers among the largest companies returned 16.9% a year and the slow ones 12.0%. Among the smallest companies the slow growers stayed ahead.
 
 A few very large companies weigh heavily in that group, and Amazon is the clearest example. Next to it is Apple, and the limit above which a company joins the fastest fifth:
 
@@ -231,9 +231,9 @@ value_after_investment = sm.OLS(factors["HML"], sm.add_constant(factors[["Mkt-RF
 {% endcapture %}
 {% include ft-chart.html id="inv-value" src="/assets/data/article-charts.json" label="Value of one dollar in the US investment factor and the US value factor from 1963 to 2025" code=code_value mcp="What was the correlation between the monthly returns of Fama and French's US factors CMA and HML from July 1963 to December 2025, and what would one dollar in each have become?" %}
 
-**The correlation between the two is 0.69, and the market and value together explain about half of the movements of the investment factor.** Fama and French went further and called value "redundant" once investment and profitability are in the model, at least in US data for 1963 to 2013. A portfolio with both factors is therefore less spread out than two names suggest. After 2013 both of them lost money, at about the same pace.
+The first trap is to count these two as separate ideas. **The correlation between them is 0.69, and the market and value together explain about half of the movements of the investment factor.** Fama and French went further and called value "redundant" once investment and profitability are in the model, at least in US data for 1963 to 2013. A portfolio with both factors is therefore less spread out than two names suggest. After 2013 both of them lost money, at about the same pace.
 
-The second trap is the word itself. Cooper, Gulen and Mihai Ion show that the factor [explains much less](https://ideas.repec.org/a/eee/jfinec/v151y2024ics0304405x23001861.html){:target="_blank"} when it is built on traditional measures of investment, or on measures that include intangibles. Most of the information sits in the growth of inventories and unpaid customer bills. Those can pile up when sales disappoint, which is a different thing than a new factory.
+The second trap is the word 'investment'. Cooper, Gulen and Mihai Ion show that the factor [explains much less](https://ideas.repec.org/a/eee/jfinec/v151y2024ics0304405x23001861.html){:target="_blank"} when it is built on traditional measures of investment, or on measures that include intangibles. Most of the information sits in the growth of inventories and unpaid customer bills. Those can pile up when sales disappoint, which is a different thing than a new factory.
 
 The third is one period. When [the dot-com bubble](/articles/dot-com-bubble-2000) burst, the fastest fifth lost 67.8% between April 2000 and September 2002 and the slowest 23.0%. Without those 30 months, out of 750, the factor earned 2.2% a year over the whole period and not 3.0%. That is still more than chance usually gives, but more than a quarter of it came from one fall.
 

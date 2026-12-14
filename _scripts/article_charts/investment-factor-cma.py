@@ -141,7 +141,7 @@ def charts():
         "type": "tabs", "title": "US shares sorted on the asset growth of the company", "source": f"{LIBRARY}, portfolios formed on investment (monthly) and Fama/French factors (daily), {END}",
         "note": [SORTING,
                  f"The slowest fifth beat the fastest one by {facts['gap']['all'][0]:.1%} a year in average monthly returns (t-value {facts['gap']['all'][1]:.1f}). Adjusted for market risk the slowest fifth earned {facts[SLOW]['alpha']:.1%} a year (t-value {facts[SLOW]['t']:.1f}) and the fastest one {facts[FAST]['alpha']:.1%} (t-value {facts[FAST]['t']:.1f})."],
-        "tabs": [chart("bar", "Return and volatility", "Return and volatility by asset growth", returns, subtitle="Per year, compound return with dividends, July 1963 to December 2025"),
+        "tabs": [chart("bar", "Return and volatility", "Return and volatility by asset growth", returns, digits=5, subtitle="Per year, compound return with dividends, July 1963 to December 2025"),
                  chart("line", "Value of $1", "Value of $1 by asset growth", year_ends(growth(groups[[SLOW, "Market", FAST]])), "price", 2, log=True, subtitle="Year-end values with dividends, from the end of June 1963, log scale")],
     }
 
@@ -162,7 +162,7 @@ def charts():
         "type": "tabs", "title": "Slow and fast asset growth among small and large companies", "source": f"{LIBRARY}, 25 portfolios formed on size and investment (monthly), {END}",
         "note": ["Shares are sorted every June on market value and, separately, on the growth of total assets. The limits come from NYSE shares, so the smallest fifth has many more companies than the largest. Each bar is one of the 25 combinations, weighted by market value.",
                  f"The t-values of the gaps between slow and fast, from the smallest to the largest companies, are: {ts}."],
-        "tabs": [chart("bar", p, "Return on slow and fast growers by company size", cells(s), subtitle=f"Compound return per year with dividends, US shares in five groups by market value, {starts[p]}") for p, s in periods.items()],
+        "tabs": [chart("bar", p, "Return on slow and fast growers by company size", cells(s), digits=5, subtitle=f"Compound return per year with dividends, US shares in five groups by market value, {starts[p]}") for p, s in periods.items()],
     }
 
     # 3. the factor, before and after 2013, and in other markets
