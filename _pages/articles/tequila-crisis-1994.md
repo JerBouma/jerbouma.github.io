@@ -26,11 +26,11 @@ cover:
 
 In late September 1994 the world's finance ministers and central bankers gathered in a Spanish castle to celebrate fifty years of the IMF and the World Bank. The [star of the evening](https://www.imf.org/external/pubs/ft/history/2012/pdf/c10.pdf){:target="_blank"} was Pedro Aspe, the finance minister of Mexico. He told them how his country had left its debts and its high inflation behind and had opened itself up to the world, and he had good reason to be proud. A free trade agreement with the United States and Canada had started that January, and in the spring Mexico had been admitted to the OECD, the club of rich countries.
 
-Less than three months later Mexico could not pay its way, and some of the people in that audience were on the telephone at night trying to keep it from going under. How could a star pupil get into trouble that quickly?
+Less than three months later the peso collapsed, and at the end of January some of the people in that audience were on the telephone at night, trying to keep Mexico from going under. How could a star pupil get into trouble that quickly?
 
 ## A Year That Began With an Uprising
 
-On New Year's Day 1994, the day the trade agreement took effect, an armed group calling itself the Zapatistas [took over towns](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content){:target="_blank"} in Chiapas, a poor state in the far south. In March Luis Donaldo Colosio, the ruling party's candidate for president, was shot dead at a public rally. Investors who had thought of Mexico as a safe bet started to wonder.
+On New Year's Day 1994, the day the trade agreement took effect, an armed group calling itself the Zapatistas [took over towns](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content){:target="_blank"} in Chiapas, a poor state in the far south. In March Luis Donaldo Colosio, the ruling party's candidate for president, was shot dead at a public rally. Foreign investors became nervous.
 
 That was a problem, because the country depended on them. Mexico bought far more abroad than it sold, and foreign investors lent it the difference. The government also promised to keep the peso within a narrow band against the dollar, which had helped to bring inflation down. However, Mexican prices still rose faster than American ones, so Mexican goods became more and more expensive for foreigners while imports looked cheap. Mexico's balance with the rest of the world, its real exchange rate, which shows how expensive the country had become, and its reserves of foreign currency:
 
@@ -60,7 +60,7 @@ policy_rate = policy_rate.loc["1994-01-01":"1994-12-31"].dropna()
 
 Next to that, American interest rates were going up, which gave investors a good reason to take their money home. To keep them in, the government replaced its ordinary peso bills with tesobonos, which were paid out in pesos but followed the value of the dollar. Anyone who held them was protected if the peso fell, and the government carried that risk instead. By November they made up [half of the debt outstanding](https://www.imf.org/external/pubs/ft/history/2012/pdf/c10.pdf){:target="_blank"}, up from a very small part in February.
 
-Some economists said openly that the peso was too expensive. Rudiger Dornbusch of MIT warned that spring of "great damage" if it was not devalued. In November the outgoing and incoming presidents, Carlos Salinas and Ernesto Zedillo, discussed it for hours at Salinas's home, but Aspe was firmly against it and nothing was done. The outside world was not told how little foreign currency the central bank had left, and even the IMF did not know.
+Some economists said openly that the peso was too expensive. Rudiger Dornbusch of MIT warned that spring of "great damage" if it was not devalued. In November the outgoing and incoming presidents, Carlos Salinas and Ernesto Zedillo, [discussed it for hours](https://www.imf.org/external/pubs/ft/history/2012/pdf/c10.pdf){:target="_blank"} at Salinas's home, but Aspe was firmly against it and nothing was done. Outsiders could not see how little foreign currency the central bank had left, and that included the IMF.
 
 ## One Evening Meeting Decided the Peso
 
@@ -88,7 +88,7 @@ value_lost = 1 - peso.loc["1994-12-19"] / peso
 
 A devaluation of 15% told everyone that the promise could be broken, without convincing anyone that this would be the last time. The central bank kept selling dollars to hold the new line, and on Thursday the government gave up and let the peso go. Much of the money that left in those days seems to have belonged to Mexicans, and the IMF's historian thinks that people who had heard about the plan on Monday evening were probably among the first to move. Serra was replaced before the year was over.
 
-Was this bound to happen? Jeffrey Sachs, Aaron Tornell and Andrés Velasco [argue](https://www.nber.org/papers/w5563){:target="_blank"} that the panic fed on itself. Each investor ran because the others were running, and that could only happen because the reserves were already low and the short-term dollar debt was high. I find that convincing, although yearly figures like the ones above can't prove it.
+Jeffrey Sachs, Aaron Tornell and Andrés Velasco [argue](https://www.nber.org/papers/w5563){:target="_blank"} that the panic fed on itself. Each investor ran because the others were running, and that could only happen because the reserves were already low and the short-term dollar debt was high. I find that convincing, although yearly figures like the ones above can't prove it.
 
 ## A Rescue Put Together in One Night
 
@@ -100,7 +100,7 @@ What followed is described hour by hour in the [IMF's history](https://www.imf.o
 
 **Before lunch Washington could announce a package of about $50 billion.**
 
-Several European countries were angry about the way it was done, and some abstained when it came to a vote. They also had a point of principle, since the money made sure that investors who had taken a risk on Mexico were paid in full. In return for its loan the United States had Mexico's oil income pass through an account in New York as security. Mexico paid the Americans back [more than three years early](https://clintonwhitehouse6.archives.gov/1997/01/1997-01-15-fact-sheet-on-mexico-debt-repayment.html){:target="_blank"}.
+Several European countries were angry about the way it was done, and some abstained when the IMF's loan [was approved](https://www.imf.org/external/np/sec/pr/1995/pr9510.htm){:target="_blank"}. They also had a point of principle, since the money made sure that investors who had taken a risk on Mexico were paid in full. In return for its loan the United States had Mexico's oil income pass through an account in New York as security. Mexico paid the Americans back [more than three years early](https://clintonwhitehouse6.archives.gov/1997/01/1997-01-15-fact-sheet-on-mexico-debt-repayment.html){:target="_blank"}.
 
 ## Ordinary Mexicans Got the Bill
 
@@ -123,13 +123,13 @@ crisis = inflation.loc["1993":"1998"]
 
 **At the end of 1995 prices were about half as high again as a year before.**
 
-Interest rates shot up at the same time, and that hit everyone with a loan. In the good years the banks, only just privatised, had lent freely to households and companies. Many of them [could no longer pay](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content){:target="_blank"}, and the state ended up taking over a large part of the banks' bad loans. A protest movement of indebted farmers, El Barzón, [grew rapidly](https://epress.lib.uts.edu.au/journals/index.php/portal/article/view/61){:target="_blank"} as shopkeepers and households joined it. Its members [went to occupy houses](https://multinationalmonitor.org/hyper/mm0696.07.html){:target="_blank"} that banks had seized, and took back tractors.
+Interest rates shot up at the same time, and that hit everyone with a loan. In the good years the banks, only just privatised, had lent freely to households and companies. Many of them [could no longer pay](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content){:target="_blank"}, and the state ended up taking over a large part of the banks' bad loans. A protest movement of indebted farmers, El Barzón, [grew rapidly](https://epress.lib.uts.edu.au/journals/index.php/portal/article/view/61){:target="_blank"} as small companies and households joined it. If a bank took a house, its leader [said in 1996](https://multinationalmonitor.org/hyper/mm0696.07.html){:target="_blank"}, the members opened the door and occupied it.
 
 The higher prices also ate away the advantage of a cheap currency. By 2000 Mexico was as expensive for foreigners as it had been before the crisis, even though the peso had never recovered. It took until the early 2000s before inflation was low again, and from 2002 to 2025 it averaged 4.5%. In December 2025 it was 3.7%.
 
 ## Selling to the United States Pulled Mexico Out
 
-The first half of 1995 was the worst of it. Customers stayed away, credit had become hard to pay for and unemployment nearly doubled by the summer. Mexico's economy next to that of the United States, with unemployment and exports in the other tabs:
+The first half of 1995 was the worst of it. Companies let people go, and unemployment nearly doubled by the summer. Mexico's economy next to that of the United States, with unemployment and exports in the other tabs:
 
 {% capture code_gdp %}
 ```python
@@ -154,11 +154,11 @@ exports_to_gdp = economics.get_exports_to_gdp_ratio(countries=["Mexico"])
 
 **The economy shrank by a tenth in half a year, and by the end of 1996 it had made up the loss.**
 
-That is a quick recovery after such a fall, and it came from abroad. The cheap peso made Mexican products attractive, the trade agreement kept the American border open to them and the American economy was doing well, so there were buyers. These three came together, and the figures can't tell which of them did the most. The recovery also says little about the families with a loan they couldn't pay, since they don't show up in a figure for the whole economy.
+The help came from abroad. The cheap peso made Mexican products attractive at a time when the American economy was doing well, and the trade agreement kept the border open to them. The figures can't tell which of these did the most. The recovery also says little about the families with a loan they couldn't pay, since they don't show up in a figure for the whole economy.
 
 ## Then and Now: Thailand Fell Into the Same Trap
 
-Two and a half years later it was Thailand's turn. It too had been praised for its growth, had held its currency steady against the dollar and had let its banks and companies [borrow heavily abroad](https://www.federalreservehistory.org/essays/asian-financial-crisis){:target="_blank"}. In July 1997, after months of pressure, it let the baht go, and the trouble spread to Indonesia and South Korea. Both currencies from the last day before the promise was broken:
+Two and a half years later it was Thailand's turn. It too was a fast-growing economy with a currency held steady against the dollar, which had made it look safe for banks and companies to [borrow abroad](https://www.federalreservehistory.org/essays/asian-financial-crisis){:target="_blank"}. In July 1997, after months of pressure, it let the baht go, and the trouble spread to Indonesia and South Korea. Both currencies from the last day before the promise was broken:
 
 {% capture code_then_now %}
 ```python
@@ -186,7 +186,7 @@ inflation = economics.get_inflation_rate(countries=["Mexico", "Thailand"], perio
 
 I think the difference lies largely in what happened to prices. Inflation in Thailand stayed far lower than it had been in Mexico, so the baht could recover, while the peso had to stay weak only to make up for prices that had risen so much.
 
-For a country that fixes its currency I would look at the same things that went wrong in Mexico: how much it borrows abroad each year, whether its prices rise faster than those of its neighbours, and how much foreign currency it has left compared with the debts that fall due soon. Mexico itself never went back to a band. When the [oil price collapsed in 2014](/articles/oil-price-crash-2014), the peso fell a long way again, but this time there was no promise to defend.
+For a country that fixes its currency I would look first at how much foreign currency it has left compared with the debts that fall due soon. Next to that, it matters how much it borrows abroad each year and whether its prices rise faster than those of its neighbours, because that is how Mexico came to depend on its lenders. Mexico itself never went back to a band. When the [oil price collapsed in 2014](/articles/oil-price-crash-2014), the peso fell a long way again, but this time there was no promise to defend.
 
 ### Data and method
 
