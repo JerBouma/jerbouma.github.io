@@ -3,8 +3,8 @@ title: "How Ford Avoided a Bailout: It Borrowed Two Years Early"
 date: 2027-11-30 15:00:00 +0100
 last_modified_at: 2027-11-30
 permalink: /articles/ford-2006-loan
-excerpt: "In December 2006 Ford put up its factories and its logo to get $23.5 billion. Two years later its car business had used $21.2 billion of cash in a single year, and the market where it had borrowed was all but closed."
-description: "How Ford avoided a bailout: it raised $23.5 billion in December 2006 against its factories and its logo, and its car business used $21.2 billion of cash in 2008."
+excerpt: "Ford raised $23.5 billion in December 2006, most of it with its factories and its logo as security. Two years later its car business had used $21.2 billion of cash in a single year, and the market where it had borrowed was all but closed."
+description: "How Ford avoided a bailout: it raised $23.5 billion in December 2006, mostly against its factories and logo, and its car business used $21.2 billion in 2008."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,7 +15,7 @@ series: company
 standfirst: "General Motors and Chrysler went bankrupt in 2009 with the government as their lender. Ford had gone to the banks in 2006, when they were still happy to lend, and gave them its logo as security."
 key_points:
   - "Ford raised $23.5 billion in December 2006, of which $18.5 billion was secured by its American factories, its stake in Ford Credit and its trademarks."
-  - "Its car business went from $34.6 billion of cash at the end of 2007 to $13.4 billion a year later. Without the $12 billion it had received in 2006, that would have been about $1.5 billion."
+  - "Its car business went from $34.6 billion of cash at the end of 2007 to $13.4 billion a year later. Take off the $12 billion it had received in 2006 and, by simple arithmetic, about $1.5 billion is left."
   - "Ford had 84% more shares in 2010 than in 2006, which made each share worth a smaller part of the company. Its financing arm also had $7 billion of debt with the Federal Reserve at the end of 2008."
 cover:
   image: /assets/images/articles/ford-2006-loan/cover.jpg
@@ -27,9 +27,9 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 2008 Ford's car business went through $21.2 billion of cash, more than 60% of what it had at the start of that year. General Motors and Chrysler ran out of money at about the same time, and both were bankrupt by June 2009. Ford never was.
+In 2008 Ford's car business went through $21.2 billion of cash, more than 60% of what it had at the start of that year. General Motors and Chrysler ran out of money at about the same time, and both had filed for bankruptcy by June 2009, which Ford never did.
 
-So what did Ford have that the other two didn't? Mostly $23.5 billion that it had raised in December 2006, when the banks were still lending easily. Without the part it received right away, I get to about $1.5 billion of cash at the end of 2008 for a company with $146 billion of revenue. I use Ford's annual reports and statements from 2004 to 2025, its share price and the yields on corporate bonds.
+So what did Ford have that the other two didn't? Mostly $23.5 billion that it had raised in December 2006, when the banks were still lending easily. Without the part it received right away, I get to about $1.5 billion of cash at the end of 2008 for a car business with $129 billion of revenue. I use Ford's annual reports and statements from 2004 to 2025, its share price and the yields on corporate bonds.
 
 ## Ford Pledged Its Factories and Its Logo
 
@@ -37,7 +37,7 @@ Ford needed the money anyway. Its car business used $5.6 billion of cash in 2006
 
 It ended up with more. There was a loan of $7 billion, a convertible bond of $4.95 billion, which the holders could exchange for shares, and a credit line of $11.5 billion that Ford could draw on later. The loan and the credit line were secured, for the first time in the history of the company according to a spokeswoman. The banks got a claim on most of the American factories, on the shares of Ford Credit and Volvo, and on trademarks such as the Blue Oval, the logo on every Ford. "We weren't just pledging an asset, we were pledging our heritage," Bill Ford said about it later.
 
-Ford already had a very low credit rating, so it couldn't be picky. But it did choose a good moment. You can see that in what the market asked for lending to companies in general:
+Ford already had a very low credit rating, so it couldn't be picky about the terms. The moment was a good one though, as you can see in what the market asked for lending to companies in general:
 
 {% capture code_spread %}
 ```python
@@ -53,11 +53,11 @@ baa = spreads["Baa"]
 {% endcapture %}
 {% include ft-chart.html id="f06-spread" src="/assets/data/article-charts.json" label="The yield on Moody's Baa corporate bonds minus the 10-year US Treasury yield, monthly, 2004 to 2010" code=code_spread mcp="What was the spread of Moody's Baa corporate bonds over the 10-year US Treasury every month from January 2004 to December 2010?" %}
 
-**In December 2006 companies rated Baa paid 1.7 percentage points more than the US government, and two years later 6.0 points.** Those are companies with a much better rating than Ford. The rest of that story is in [what credit spreads pay for](/articles/credit-spread-default-history), but for Ford it comes down to this: by the end of 2008 a loan like this one wasn't on offer at any reasonable price. The debt of its own car business was worth about a third of what Ford owed on it.
+**In December 2006 companies rated Baa paid 1.7 percentage points more than the US government, and two years later 6.0 points.** Those are companies with a much better rating than Ford. The rest of that story is in [what credit spreads pay for](/articles/credit-spread-default-history), and for Ford it meant that a loan like this one would have been very hard to get by the end of 2008. The debt of its own car business was worth about a third of what Ford owed on it.
 
 ## By the End of 2008 the Money Was Needed
 
-Ford is two companies in one. Ford Credit borrows to lend to people who buy a Ford, and its debt is far larger than that of the car business. Whether Ford would survive depended on the car business, so this is only that part:
+Ford is two companies in one. Ford Credit borrows to lend to people who buy a Ford, and its debt is far larger than that of the car business. The cash went out in the car business, so this is only that part:
 
 {% capture code_cash %}
 ```python
@@ -86,9 +86,11 @@ Car sales collapsed in 2008 and Ford's operations alone used $19.5 billion. A ca
 
 **Ford had $13.4 billion left at the end of the year, not much more than the $12 billion it had received in December 2006.** The loan also required it to have at least $4 billion available at all times. On 3 February 2009 Ford drew $10.1 billion from the credit line as well. The only bank that didn't pay its part was a subsidiary of Lehman Brothers, which had gone bankrupt itself.
 
-This is simple arithmetic, and it assumes Ford would have done everything else the same. Without that money it would probably have cut harder and sold Volvo sooner. Still, I don't see how it could have filled a gap like that in 2008 without the government.
+The $1.5 billion I get to without the borrowing is simple arithmetic, and it assumes Ford would have done everything else the same. Without that money it would probably have cut harder and sold Volvo sooner. Still, I don't see how it could have filled a gap like that in 2008 without the government.
 
-Ford wasn't entirely on its own either. Mulally asked Congress for a credit line of $9 billion in December 2008, which it never used, and he supported help for his two competitors. They shared 80% of their suppliers with Ford, so their collapse could have taken Ford with it. Next to that, Ford Credit had $7 billion of short-term debt with the Federal Reserve at the end of 2008, and in 2009 the Department of Energy agreed to lend Ford up to $5.9 billion for more efficient cars. GM received about $51 billion from the Treasury.
+Ford did get help from the government, only a lot less than GM, which received about $51 billion from the Treasury. Ford Credit had $7 billion of short-term debt with the Federal Reserve at the end of 2008, and in 2009 the Department of Energy agreed to lend Ford up to $5.9 billion for more efficient cars.
+
+In December 2008 Mulally also asked Congress for a credit line of $9 billion, in case things got worse. Ford never got that line and in the end didn't need it. He supported help for his two competitors as well, because they shared 80% of their suppliers with Ford and their collapse could have taken Ford with it.
 
 ## The First Profit Came From Cheap Debt
 
@@ -117,13 +119,15 @@ revenue = income["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="f06-profit" src="/assets/data/article-charts.json" label="Ford's net income per year in billions of dollars, with and without the gains on paying off debt in 2009, 2004 to 2012 and 2004 to 2025" code=code_profit mcp="What were the revenue and the net income before deductions of Ford in each year from 2006 to 2025?" %}
 
-In the spring of 2009 Ford's debt was cheap, because many investors expected it to go bankrupt too. So Ford bought it back. It paid $1.1 billion for $2.2 billion of the loan from 2006, another $1.1 billion for $3.4 billion of its other bonds, and gave holders of the convertible bond mostly shares. Debt that you pay off for less than you owe is booked as a gain, and **without those gains of $4.7 billion the profit of $2.7 billion would have been a loss of about $1.9 billion.**
+In the spring of 2009 Ford's debt was cheap, because many investors expected it to go bankrupt too. So Ford bought back $5.6 billion of its loan and bonds for $2.2 billion, and gave most holders of the convertible bond shares and a bit of cash.
+
+Debt that you pay off for less than you owe is booked as a gain. **Without those gains of $4.7 billion the profit of $2.7 billion would have been a loss of about $1.9 billion.**
 
 The real recovery came in 2010, with $6.6 billion of profit and a car business that brought in more cash than it spent. The $20.2 billion of 2011 looks even better, but $12.4 billion of it is a tax benefit. Ford paid off the rest of the loan that year, and on 22 May 2012 it had a good enough credit rating at a second agency to get its logo back.
 
 In 2025 Ford had $187.3 billion of revenue and a net loss of $8.2 billion, its largest since 2008. The main reason was a write-down on electric cars, and most of that was not cash.
 
-## Shareholders Kept Their Stake and Paid in New Shares
+## Shareholders Kept Their Shares, but a Smaller Part of Ford
 
 GM's management said in 2009 that nothing would be left for its shareholders. Ford's shareholders had a rough time, but they did get something back:
 
@@ -158,9 +162,9 @@ value_rise = price_rise * shares["2010"] / shares["2006"]
 
 The shares fell 4% on the day of the announcement, from $8.52 to $8.16. On 19 November 2008, with the three chief executives in Washington to ask for help, they closed at $1.26. By the end of 2010 they were at $16.79, almost double the price from before the loan, and the S&P 500 was still 10% lower.
 
-The company as a whole did better than its shares. It used 468 million new shares for the convertible bond in April 2009 and sold another 345 million in May at $4.75 each, more than 40% below the price of 2006. **The average number of shares was 84% higher in 2010 than in 2006.** Price and number of shares together made Ford worth about 3.6 times as much, so a large part of the recovery went to people who came in during the crisis.
+The company as a whole did better than its shares. In April and May 2009 it issued more than 800 million new shares, for the convertible bond and to raise cash, and the ones it sold went for $4.75 each. **The average number of shares was 84% higher in 2010 than in 2006.** Price and number of shares together made Ford worth about 3.6 times as much, so a large part of the recovery went to people who came in during the crisis.
 
-The long tab is less cheerful. At the end of 2025 the shares closed at $13.12, which is 54% above the price from before the loan after 19 years, without dividends. The S&P 500 was almost five times as high. Ford survived, but the shareholders of 2006 would have done far better with the index.
+It looks less good over a longer period. At the end of 2025 the shares closed at $13.12, which is 54% above the price from before the loan after 19 years, without dividends. The S&P 500 was almost five times as high. Ford survived, but the shareholders of 2006 would have done far better with the index.
 
 ## Then and Now: United Pledged Its Miles
 
@@ -186,9 +190,11 @@ rebased = close.loc["2019-12-31":] / close.loc["2019-12-31"] * 100
 
 The difference is the timing. Ford borrowed before the crisis and United in the middle of it, when its shares had already lost more than half their value. United paid for that with 6.5% on the bonds, while the US government borrowed for ten years at less than 1%. It also got government money first, as it expected about $5 billion in April 2020 to keep paying its staff.
 
-**United's debt went from $20.5 billion at the end of 2019 to $39.4 billion two years later.** It paid off the last $1.8 billion of the MileagePlus loan in July 2024, three years early, and part of the bonds was still open at the end of that year. At the end of 2025 its debt was $31.0 billion and its shares were 27% above the price of 2019.
+**United's debt went from $20.5 billion at the end of 2019 to $39.4 billion two years later.** It paid off the last $1.8 billion of the MileagePlus loan in July 2024, three years early, and part of the bonds was still open at the end of that year.
 
-It is easy to call Ford's loan a stroke of genius, but I think it was partly luck. Ford was already losing money and needed cash for its restructuring, which happened to be at a moment when lenders were easy to find. What I do take from it is that borrowing is cheapest when it doesn't look necessary. For a company with high fixed costs I would look at how many bad months its cash and its undrawn credit lines can cover, and at what it has left to pledge.
+At the end of 2025 United had $31.0 billion of debt, still half as much again as before the pandemic, and its shares were 27% above the price of 2019.
+
+I think Ford was partly lucky. It was already losing money and needed cash for its restructuring, and that happened to be at a moment when lenders were easy to find. Two years later the same plan would probably have ended with the government. For a company with high fixed costs I would look at how many bad months its cash and its undrawn credit lines can cover, and at what it has left to pledge.
 
 ### Data and method
 
