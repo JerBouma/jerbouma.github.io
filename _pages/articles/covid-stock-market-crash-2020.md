@@ -23,11 +23,11 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-At the start of 2020 the American economy had been growing for more than ten years, few people who wanted a job were without one and share prices had never been higher. A new virus had appeared in the Chinese city of Wuhan, and when China [sealed off the city](https://www.who.int/news/item/08-04-2020-who-timeline---covid-19){:target="_blank"} late in January, most investors still treated it as China's problem. This is the story of how that changed, and of why the stock market came out of it so differently from the people around it.
+At the start of 2020 the American economy had been growing for more than ten years, few people who wanted a job were without one and share prices had never been higher. A new virus had appeared in the Chinese city of Wuhan, and when China sealed off the city late in January, most investors still treated it as China's problem. This is the story of how that changed, and of why the stock market came out of it so differently from the people around it.
 
 ## A Distant Virus Arrived in Europe
 
-The mood turned in late February, when the virus proved to be [spreading fast in the north of Italy](https://www.cnbc.com/2020/02/24/italy-stocks-plummet-as-coronavirus-prompts-shutdown.html){:target="_blank"}, far from Wuhan. If it could get there, it could get anywhere, and investors started to ask what would happen to companies whose customers were told to stay at home. The S&P 500, the index of the large American companies, over the first eight months of 2020:
+The mood turned in late February, when the virus proved to be spreading fast in the north of Italy, far from Wuhan.[^italy] If it could get there, it could get anywhere, and investors started to ask what would happen to companies whose customers were told to stay at home. The S&P 500, the index of the large American companies, over the first eight months of 2020:
 
 {% capture code_index %}
 ```python
@@ -55,7 +55,7 @@ rise = close.loc["2020-08-18"] / close.loc["2020-03-23"] - 1
 
 **In five weeks share prices lost a third of their value.**
 
-The bad news came from every side at once. Italy locked down the whole country, the World Health Organization [called the outbreak a pandemic](https://www.who.int/news/item/08-04-2020-who-timeline---covid-19){:target="_blank"}, and Russia and Saudi Arabia started a [price war over oil](/articles/oil-price-crash-2014) in the same days. Flights were cancelled, restaurants closed their doors and American states told people to stay home. Nobody could say how long it would last or how many companies would still be there at the end of it, and in that situation many investors simply wanted cash.
+The bad news came from every side at once. Italy locked down the whole country, the World Health Organization called the outbreak a pandemic, and Russia and Saudi Arabia started a [price war over oil](/articles/oil-price-crash-2014) in the same days.[^who] Flights were cancelled, restaurants closed their doors and American states told people to stay home. Nobody could say how long it would last or how many companies would still be there at the end of it, and in that situation many investors simply wanted cash.
 
 ## Crashes Usually Take Their Time
 
@@ -180,7 +180,7 @@ Nothing in this series comes close to it, the financial crisis included. Shops, 
 
 ## Help From Washington Turned the Market
 
-While those figures were still getting worse, share prices had already started to climb. The turn came late in March. The Federal Reserve, the American central bank, had [cut its interest rate](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm){:target="_blank"} [to almost zero](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm){:target="_blank"}, and now promised to buy government and mortgage bonds "[in the amounts needed](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm){:target="_blank"}" so that the financial system would not seize up. A few days later Congress passed the [CARES Act](https://home.treasury.gov/policy-issues/coronavirus/about-the-cares-act){:target="_blank"}, which sent money to households, added to unemployment pay and supported businesses. By August the index was at a new record. The price of the index, the profits of its companies and the ratio of the two:
+While those figures were still getting worse, share prices had already started to climb. The turn came late in March. The Federal Reserve, the American central bank, had cut its interest rate to almost zero, and now promised to buy government and mortgage bonds "in the amounts needed" so that the financial system would not seize up.[^fed] A few days later Congress passed the CARES Act, which sent money to households, added to unemployment pay and supported businesses.[^cares] By August the index was at a new record. The price of the index, the profits of its companies and the ratio of the two:
 
 {% capture code_earnings %}
 ```python
@@ -256,6 +256,11 @@ days_of_4_percent = (changes.abs() >= 0.04).sum()
 
 There were few dramatic days this time. Prices ground lower over most of a year, and help was not on the way, since high inflation was the very problem the central bank was trying to solve. So when share prices fall, I would look at what interest rates are doing before I look at the size of the first days. These are two episodes that differ in more than that, so I would not call it a law.
 
+
+[^italy]: [CNBC on the outbreak in Italy, 24 February 2020](https://www.cnbc.com/2020/02/24/italy-stocks-plummet-as-coronavirus-prompts-shutdown.html){:target="_blank"}
+[^who]: [World Health Organization, timeline of Covid-19](https://www.who.int/news/item/08-04-2020-who-timeline---covid-19){:target="_blank"}
+[^fed]: [Federal Reserve, statement of 23 March 2020](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm){:target="_blank"}
+[^cares]: [US Treasury, about the CARES Act](https://home.treasury.gov/policy-issues/coronavirus/about-the-cares-act){:target="_blank"}
 
 ### Data and method
 
