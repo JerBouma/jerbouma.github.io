@@ -97,7 +97,7 @@ But it is a bit too simple to say that the profit wasn't real. The credits are a
 
 ## A Small Profit Opened the Door to the S&P 500
 
-For the S&P 500 even a small profit counts. A company can only join when its profits over the last four quarters add up to more than zero, and Tesla got there with the results of June 2020. Those four quarters had $368 million of profit in total, and $1,049 million of credits.
+For the S&P 500 even a small profit counts. A company can only join when its last quarter was profitable and its last four quarters together were as well, and Tesla got there with the results of June 2020. Those four quarters had $368 million of profit in total, and $1,049 million of credits.
 
 The index committee first passed over Tesla in September. On 16 November 2020 it announced that Tesla would join on 21 December, and the shares rose 8% the next day. In the chart you can see how far they had come by then:
 
@@ -171,7 +171,7 @@ In 2025 Tesla had $94.8 billion of revenue, which was 3% less than in 2024, and 
 
 ## Then and Now: Carvana's First Profit Came From Its Lenders
 
-Carvana sells used cars online in the United States and had lost money every year up to 2022. In that year alone it lost $2.9 billion, and its shares fell to $0.74 on 27 December, 99% below the top of August 2021. A year later it reported its first profit over a full year:
+Carvana sells used cars online in the United States and had lost money every year up to 2022. In that year alone it lost $2.9 billion, and its shares fell to $3.72 on 27 December, 99% below the top of August 2021. A year later it reported its first profit over a full year:
 
 {% capture code_then_now %}
 ```python
@@ -195,7 +195,7 @@ rebased = close.loc["2022-12-27":] / close.loc["2022-12-27"] * 100
 
 In September 2023 its lenders exchanged $5.5 billion of bonds for $4.2 billion of new ones and some cash. Most of that difference is booked as a gain, which was $878 million here. **Carvana's profit for 2023 was $150 million, so without that gain it would have lost about $0.7 billion.**
 
-The profit without help came a year later, just like at Tesla: $404 million in 2024. In 2025 it was $1.9 billion, although about $0.7 billion of that was a tax benefit that doesn't come back every year. Carvana joined the S&P 500 on 22 December 2025, almost five years to the day after Tesla. By the end of that month its shares were at 113 times their low.
+The profit without help came a year later, just like at Tesla: $404 million in 2024. In 2025 it was $1.9 billion, although about $0.7 billion of that was a tax benefit that doesn't come back every year. Carvana joined the S&P 500 on 22 December 2025, five years and a day after Tesla. By the end of that month its shares were at 113 times their low.
 
 In both cases the first profit said little about the business, and the second said a lot more. I did pick two companies that made it, and there are plenty where the second profit never came. So with a first profit I would look for the one item that is larger than the profit itself, and check in the next year whether the company still needs it. For Tesla that item is easy to follow, since it is on a separate line in every annual report.
 

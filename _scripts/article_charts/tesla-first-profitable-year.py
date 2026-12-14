@@ -177,7 +177,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Billions of dollars per year, 2017 to 2025; closing prices, 27 December 2022 = 100 (log scale), to 31 December 2025",
         "note": [
             "Net income is for the whole company, including the part that belongs to the holders of its other class of units. The second bar only leaves out the gain of $878 million on the exchange of debt in 2023.",
-            "The share price starts at its lowest close. Prices are adjusted for splits. Each point is the last close of a month.",
+            "The share price starts at its lowest close. Prices are adjusted for the split of five for one of 8 May 2026, so the low of $3.72 is $0.74 in the data. Each point is the last close of a month.",
         ],
         "source": "Company filings and daily prices via FinancialModelingPrep, data to 31 December 2025",
         "tabs": [
