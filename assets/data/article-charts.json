@@ -18810,6 +18810,10 @@
    ],
    "format": "number",
    "subtitle": "Nominal day wage divided by consumer prices, England, 1300 to 1550, average of 1340 to 1347 = 100",
+   "note": [
+    "Wages jump from one year to the next with the harvest, by around 11% on average before 1348, so read the line over decades. The real wage averaged 136 in the 1350s, 162 from 1360 to 1399, 193 from 1400 to 1449 and 201 from 1450 to 1499.",
+    "Plague returned in 1361 to 1362, 1369 and 1375. Comparing the ten years after each first plague year with the ten years before, the average real wage rose 28.3% around 1348, 2.9% around 1361, 9.5% around 1369 and 22.5% around 1375. The same comparison for every year from 1260 to 1690 gives 0.8% on average."
+   ],
    "source": "Bank of England, A millennium of macroeconomic data (v3.1)"
   },
   "bd-pay-prices": {

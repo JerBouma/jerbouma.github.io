@@ -2,9 +2,9 @@
 title: "The Black Death's Economic Effects on English Wages"
 seo_title: "The Black Death's Economic Effects on Wages"
 date: 2026-11-17
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-14
 permalink: /articles/black-death-economic-effects
-excerpt: "England lost 46% of its population between 1348 and 1351. Real wages roughly doubled over the next century and stayed high until the population came back."
+excerpt: "In 1348 the plague reached England and emptied its villages. The workers who survived could suddenly ask for more, and their king tried to forbid it."
 description: "Economic effects of the Black Death in England: population fell 46% in three years and real wages doubled, from the Bank of England's data since 1086."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "The plague of 1348 to 1351 killed almost half of England. The survivors could suddenly ask for more, and the Bank of England's millennium of data shows how much more they got and how long it lasted."
-key_points:
-  - "England's population fell 46% between 1348 and 1351, and by 1450 it was 60% below its 1348 level."
-  - "The real wage averaged 201 between 1450 and 1499, double its level before the plague (1340 to 1347 = 100)."
-  - "Pay rose while prices did not, and the gains lasted until the population came back in the sixteenth century."
+standfirst: "In the middle of the fourteenth century the plague emptied villages all over England. It also changed who could name the price of a day's work."
 cover:
   image: /assets/images/articles/black-death-economic-effects/cover.jpg
   alt: "A scorched landscape in which an army of skeletons sweeps across the countryside and cuts down people of every rank."
@@ -27,13 +23,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In 1348, England had 4.81 million people. Three years later, after the Black Death had passed through, it had 2.60 million. That is a fall of 46%, the largest three-year drop in population in the Bank of England's record of the English economy, which starts in 1086.
+In the summer of 1348 England was a crowded country at war with France. Most people lived off the land, and there were [so many of them](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"} that a lord who needed his fields ploughed could nearly always find someone to do it cheaply. The older ones remembered the [Great Famine](https://www.campop.geog.cam.ac.uk/blog/2024/08/29/hansel-and-gretel/){:target="_blank"} of their youth, when the harvest failed three years in a row and people starved. And there were [rumours of a terrible disease](https://www.bbc.co.uk/history/british/middle_ages/black_01.shtml){:target="_blank"} moving through Europe.
 
-What happens to wages, prices and output when nearly half of the workforce disappears while the land and the tools are all still there? In England, the real wage of an ordinary worker roughly doubled within a century, mostly because pay rose while prices did not, and it stayed high for as long as the population stayed low. That makes it one of the clearest natural experiments on what scarce labour does to its price. I follow England from 1250 to 1700 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}".
+What happened next was a catastrophe for nearly everyone who lived through it. It also left the survivors in a position few English labourers had ever been in. The fields and the ploughs were all still there, with far fewer people to work them. This is the story of what they did with that and what became of it later. The figures come from the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", which reaches back to 1086.
 
-## Almost Half of England Gone in Three Years
+## A Ship Brought the Plague to Dorset
 
-The population of England, in millions, recovered from the famine of the 1310s and then fell by almost half in three years:
+According to a [chronicle kept by the friars of Lynn](https://www.bbc.co.uk/history/british/middle_ages/black_01.shtml){:target="_blank"}, a sailor had caught it in Gascony and brought it along on a ship that came into the port of Melcombe in Dorset that June. From there it went to Bristol and reached London in the autumn. People fell ill and were often dead within days. Gloucester [closed itself off from the people of Bristol](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"}, and in January the king's parliament was called off because it was too dangerous to gather. The population of England, in millions:
 
 {% capture code_population %}
 ```python
@@ -48,13 +44,15 @@ population = population.loc["1300":"1500"] / 1000  # in millions
 {% endcapture %}
 {% include ft-chart.html id="bd-population" src="/assets/data/article-charts.json" label="Population of England, 1300 to 1500" code=code_population mcp="How did the population of England change between 1300 and 1500, according to the Bank of England's millennium of macroeconomic data?" %}
 
-The Great Famine of 1315 to 1317 shows up as a fall from 4.69 million in 1315 to 4.12 million in 1325, after which it grew again to its peak of 4.81 million in 1348.
+**In three years England lost almost half of its people.**
 
-**England lost 46% of its people in three years and kept losing them: by 1450 it had 1.90 million, 60% fewer than in 1348.** Plague returned every decade or two, and the population did not pass its 1348 level again until 1622, so for more than two and a half centuries there were fewer people to work the same land.
+Plague came back in 1361, and chroniclers called that outbreak [the mortality of children](https://www.bbc.co.uk/history/british/middle_ages/black_01.shtml){:target="_blank"}, because it took so many of the young. The historian Philip Slavin even argues that this [second wave](https://www.stir.ac.uk/research/hub/publication/2233876){:target="_blank"} did more lasting damage to the population than the first. A country that keeps losing its children can't grow back, and a century later there were even fewer people in England.
 
-## Real Wages Roughly Doubled
+## The Sheep Had No Shepherds
 
-The workers who survived could buy far more with a day's work. The real consumption wage measures that: the nominal day wage divided by the price of a basket of what workers bought, mostly food, fuel and clothing. With the average of 1340 to 1347, the eight years before the plague, at 100:
+Henry Knighton, a canon in Leicester who wrote his chronicle a generation later, describes what the countryside looked like: "[Sheep and cattle went wandering over fields and through crops, and there was no one to go and drive or gather them](https://sites.uwm.edu/carlin/?p=887){:target="_blank"}." In the autumn crops were left to rot for want of people to bring them in. Anyone who could still hold a scythe could name a price, and landlords started to [let tenants off part of their rent](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"} out of fear that they would leave.
+
+What counts for a worker is what the wage buys. The real wage measures that: the pay for a day's work divided by the price of what workers bought, mostly food, fuel and clothing. With the years just before the plague at 100:
 
 {% capture code_wages %}
 ```python
@@ -86,17 +84,13 @@ wages = wages.loc["1300":"1550"]
 {% endcapture %}
 {% include ft-chart.html id="bd-wages" src="/assets/data/article-charts.json" label="Real consumption wages in England, 1300 to 1550" code=code_wages mcp="What happened to real consumption wages in England between 1300 and 1550, using the Bank of England's millennium of macroeconomic data, and in which year did they peak?" %}
 
-Wages jumped from one year to the next with the harvest, by around 11% on average before 1348, so single years say little. Averaged over periods, the real wage climbed step by step, from 136 in the 1350s to 162 between 1360 and 1399 and 193 in the first half of the fifteenth century. It slid back once the population grew again: 167 between 1500 and 1549, 129 in the second half of the sixteenth century and 102 between 1600 and 1649, close to where it started.
+**A century after the plague, a day's work bought about twice as much as before it.**
 
-**Between 1450 and 1499 the real wage averaged 201, double its level before the plague.** The rise took decades, partly because in 1349 the Crown issued the Ordinance of Labourers, followed by the Statute of Labourers in 1351, which tried to hold wages at their pre-plague levels and made it an offence to ask for more.
+The food changed as well. On manors that fed their workers during the harvest, the meal had once been mostly bread, made of barley or rye, with some cheese. By the fifteenth century it had turned into [wheat bread, beef and a good deal of ale](https://www.medievalists.net/2010/10/changes-in-diet-in-the-late-middle-ages-the-case-of-harvest-workers/){:target="_blank"}. That each new outbreak pushed pay up further, by thinning out the workforce again, is my reading. The data shows the timing and can't prove the cause.
 
-After 1348 to 1349, plague returned across England in 1361 to 1362, 1369 and 1375. Comparing the average real wage of the ten years after each first plague year with the ten years before, it rose by 28.3% around the Black Death, 2.9% around 1361 to 1362, 9.5% around 1369 and 22.5% around 1375, or 15.8% on average. The same comparison for every year from 1260 to 1690 comes to 0.8%, so in an ordinary decade the real wage barely moved.
+## The King Ordered Pay Back to the Old Level
 
-The second wave of 1361 to 1362 left the smallest mark, even though the historian Philip Slavin argues it did more lasting demographic damage than the Black Death itself. That each wave pushed wages up by thinning the workforce again is my reading. The population series is interpolated between benchmark years and doesn't show the later waves, so all the data can confirm is the timing.
-
-## Pay Rose While Prices Did Not
-
-A higher real wage can come from higher pay or from lower prices. To see which, here are nominal earnings per head and the consumer price index, both with the average of 1340 to 1347 at 100:
+For the people who paid the wages this was a disaster, and they had the ear of the king. In June 1349, with the plague still raging, Edward III issued the [Ordinance of Labourers](https://sourcebooks.fordham.edu/seth/ordinance-labourers.asp){:target="_blank"}. Everyone fit to work and under sixty, without land or a trade, had to work for whoever asked, at the pay that was normal before the plague, or go to jail. Two years later parliament turned it into a [statute](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"}. Pay and consumer prices in the century around it, with the years just before the plague at 100:
 
 {% capture code_pay_prices %}
 ```python
@@ -116,13 +110,15 @@ data = data.loc["1330":"1450"]
 {% endcapture %}
 {% include ft-chart.html id="bd-pay-prices" src="/assets/data/article-charts.json" label="Earnings per head and consumer prices in England, 1330 to 1450" code=code_pay_prices mcp="Compare earnings per head and the consumer price index of England from 1330 to 1450 in the Bank of England's millennium of macroeconomic data, both as an index with the average of 1340 to 1347 at 100." %}
 
-Both went up at first, and prices rose by almost 20% in both 1350 and 1351. Then the two lines separated, and between 1400 and 1449 prices averaged 116 while earnings averaged 223.
+**Pay more than doubled in the end, while prices came out only a little higher.**
 
-**Nominal pay more than doubled while prices ended only slightly higher, so the gain in real wages came from pay.** Given the Statute of Labourers, that is quite remarkable. Employers who needed people to bring in the harvest had to compete for them, and the data suggests the law could slow that competition but could not stop it. The labour laws were one of the grievances behind the Peasants' Revolt of 1381.
+Knighton writes that the labourers were "[so arrogant and hostile that they paid no heed to the King's mandate](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"}", and that whoever wanted them had to give them what they asked or lose the harvest. The king fined abbots and knights who paid too much and locked up workers, many of whom fled into the woods. It didn't work, since no landowner could do without people at harvest time, whatever the law said. At Farnham in Surrey a carpenter who was paid three pence before the plague [got five](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"} some twenty years later.
 
-## Shorter Hours Made Each Hour Worth Even More
+The anger over those laws was [one of the grievances](https://www.historyhit.com/key-causes-of-the-peasants-revolt/){:target="_blank"} behind the Peasants' Revolt of 1381, next to a new poll tax, when a crowd led by Wat Tyler marched on London and [demanded of the young Richard II](https://sourcebooks.fordham.edu/source/anon1381.asp){:target="_blank"} that no one in England should be a serf any longer. Tyler was killed in front of the king and the revolt collapsed, but pay did not go back to where the law wanted it.
 
-The dataset also estimates average weekly hours. Dividing weekly earnings by those hours and by consumer prices gives real pay per hour. Weekly hours and, in the second tab, real pay per hour next to the real wage, with 1340 to 1347 at 100:
+## Workers Took Part of the Gain as Rest
+
+The ordinance also complains about people who would rather "[beg in idleness, than by labor to get their living](https://sourcebooks.fordham.edu/seth/ordinance-labourers.asp){:target="_blank"}". For a labourer who could earn a year's living in fewer days than his father, it made sense to stop earlier. Weekly hours and, in the second tab, real pay per hour next to the real wage:
 
 {% capture code_hours %}
 ```python
@@ -147,13 +143,13 @@ pay = pay.loc["1330":"1450"]
 {% endcapture %}
 {% include ft-chart.html id="bd-hours" src="/assets/data/article-charts.json" label="Weekly hours worked and real pay per hour in England, 1300 to 1650" code=code_hours mcp="Using the Bank of England's millennium of macroeconomic data, how did average weekly hours worked in England change between 1300 and 1650, and what happened to earnings per head divided by weekly hours and by the consumer price index between 1330 and 1450?" %}
 
-Hours had already fallen a long way since the famine years, from 52 a week in 1315 to 31 in 1348. They kept falling after the plague, to about 25 by 1380, and averaged 30 again between 1400 and 1449.
+**By 1380 the working week was about a fifth shorter than in the year the plague arrived.**
 
-**Between 1360 and 1399, real pay per hour averaged 211, about 30% above the real wage of 162.** Next to buying more with a day's work, workers needed fewer days to earn a year's living, and part of the gain was taken as time off. The hours estimate is partly built from the same wage data, so I trust the direction more than the size.
+Hours had already been falling since the famine, and after the plague they stayed low for generations. With fewer hours and better pay, an hour of work gained even more in value than a day of it.
 
-## Less Output, More of It per Person
+## Land Became Cheap and Villages Emptied
 
-Living standards depend on output per person. Real GDP, real GDP per head and export volumes, again with 1340 to 1347 at 100:
+Much of the rest of the economy simply shrank. [Whole villages were left empty](https://elfinspell.com/ChaucerEngland2a.html){:target="_blank"}, many of them for good, Knighton thought. Output, output per person and exports, with the years just before the plague at 100:
 
 {% capture code_output %}
 ```python
@@ -175,15 +171,13 @@ data = data.loc["1330":"1450"]
 {% endcapture %}
 {% include ft-chart.html id="bd-output" src="/assets/data/article-charts.json" label="Real GDP, real GDP per head and export volumes of England, 1330 to 1450" code=code_output mcp="How did real GDP, real GDP per head and export volumes of England change from 1330 to 1450 in the Bank of England's millennium of macroeconomic data, compared to the average of 1340 to 1347?" %}
 
-Real GDP fell to 69 by 1351 and averaged 59 between 1400 and 1449, so the economy shrank by about 40% while the population fell by close to 60%.
+**By the early fifteenth century England as a whole produced far less, and each person in it over a third more.**
 
-**Real GDP per head moved the other way and averaged 138 between 1400 and 1449, because the same land and tools were shared among fewer people.** The worst land went out of use, and farmers moved from grain to sheep and cattle, which needed fewer hands. The marginal worker became more productive, and that showed up in wages.
+The people who were left could give up the poorest soil and work the good fields. Land had become cheap, and a farmer with some ambition could [take over the fields of neighbours who had died](https://www.bbc.co.uk/history/british/middle_ages/blacksocial_01.shtml){:target="_blank"}. Some of it was fenced off for sheep, which need far fewer hands than grain. That helps to explain why exports, mostly wool and woollen cloth, held up much better than the number of people. With more and better land to work each worker also brought in more, which is how employers could afford the higher pay.
 
-Exports, mostly wool and woollen cloth, held up far better than the population. Between 1360 and 1399 they averaged 41% above the weak 1340s and about 12% below 1300 to 1339, so with half the people, exports per head rose by about two thirds.
+## The Dead Left Their Silver Behind
 
-## More Than Four Times as Much Coin per Person
-
-Money became more plentiful per person as well. Coin in circulation is the silver and gold money in use, in pounds of the time. Coin per person and, in the second tab, the total in millions of pounds:
+The plague took people and left their money, so the same coins were now shared among far fewer hands. The gold and silver coin in use in England, per person and, in the second tab, in total:
 
 {% capture code_coin %}
 ```python
@@ -203,13 +197,13 @@ data["Coin per person"] = data["Coin in circulation outside the Bank of England"
 {% endcapture %}
 {% include ft-chart.html id="bd-coin" src="/assets/data/article-charts.json" label="Coin in circulation in England, per person and in total, 1300 to 1500" code=code_coin mcp="Using the Bank of England's millennium of macroeconomic data, how did coin in circulation and coin in circulation per person in England change between 1300 and 1500?" %}
 
-Coin per person rose from about £0.14 in 1348 to £0.63 in 1380. Part of that is the same money shared among half the people, but the total also rose, from £0.66 million to £1.53 million. Consumer prices were about the same in 1380 as in 1348, so the extra coin did not show up as inflation.
+**A generation after the plague there was more than four times as much coin per person.**
 
-**Coin per person rose more than fourfold between 1348 and 1380.** The starting point was low, as the total had more than halved since 1319. The total fell back to about £0.60 million by 1500, with a low of £0.46 million in 1464, during what the historian John Day called "[The Great Bullion Famine of the Fifteenth Century](https://academic.oup.com/past/article-abstract/79/1/3/1435469){:target="_blank"}", a shortage of silver and gold across Europe. That same year had the lowest consumer prices of the century, and the real wage peaked.
+You would expect that much money to push up prices, and in the first years it looked that way. By 1380, however, consumer prices were back at about their level of 1348. The total amount of coin had gone up too, so the dead can't explain all of it. It didn't last either. In the fifteenth century silver and gold ran short across Europe, which the historian John Day called "[The Great Bullion Famine](https://academic.oup.com/past/article-abstract/79/1/3/1435469){:target="_blank"}", and much of the coin disappeared again.
 
-## The Gains Lasted Until the Population Came Back
+## In the Sixteenth Century England Filled Up Again
 
-The real wage fell back as the population came back. Both from 1250 to 1700, with 1340 to 1347 at 100, and in the second tab the same series up to 2016 on a logarithmic scale:
+For generations after the plague good pay was normal. Then the [population roughly doubled](https://oyc.yale.edu/history/hist-251/lecture-12){:target="_blank"} between the 1520s and the 1640s, faster than in most of Europe. Population and the real wage up to 1700, and in the second tab up to 2016:
 
 {% capture code_long_run %}
 ```python
@@ -232,15 +226,15 @@ until_1700 = data.loc["1250":"1700"]
 {% endcapture %}
 {% include ft-chart.html id="bd-long-run" src="/assets/data/article-charts.json" label="Population and real wages in England, 1250 to 1700 and 1250 to 2016" code=code_long_run mcp="Compare the population of England and the real consumption wage from 1250 to 2016 in the Bank of England's millennium of macroeconomic data, both as an index with the average of 1340 to 1347 at 100. When were both back at their levels from before the Black Death, and where did they stand in 2016?" %}
 
-Once the population grew again, nearly doubling between 1500 and 1600, the real wage slid back, and between 1600 and 1649 it averaged 102, about where it was before the plague. This time it came from prices, as consumer prices rose more than fourfold between the second half of the 15th century and the first half of the 17th, while earnings per head little more than doubled. Hours rose as well, from 31 in 1500 to 48 in 1600, so the extra time off was lost too.
+**By the time of the Stuart kings a day's work bought no more than it had before the plague.**
 
-**Apart from a few years around 1510, the real wage did not reach its late 15th-century average again until 1865.** This is the pattern Thomas Malthus described in 1798, where wages rise when people are scarce and fall when the population catches up. Real GDP per head stayed roughly level through the 1500s and early 1600s, so the fall in wages did not come from lower output per person. The data does not say where the difference went, although landowners collecting higher rents as land became scarce again are a likely part of it.
+No law was needed for it this time. There were more mouths to feed and more people looking for work, food became dearer and pay could not keep up. The extra time off went as well. Output per person hardly fell in those years, so somebody else must have received the difference. The data doesn't say who, although landowners are the likely candidates, as land was scarce once more and many of them [raised their rents](https://oyc.yale.edu/history/hist-251/lecture-9){:target="_blank"}.
 
-After that the wage rose along with the population, which nearly tripled between 1865 and 2016. The real wage reached its highest value, 2,040, in 2007. In 2016, the last year in the dataset, it was 1,955, almost twenty times its level before the plague, in a country with almost twelve times as many people.
+Thomas Malthus described this pattern in [his essay of 1798](https://www.gutenberg.org/ebooks/4239){:target="_blank"}: when there are more workers than work, pay falls and food gets dearer. During the nineteenth century, while Britain industrialised, the pattern broke and wages and population began to rise together. In 2016, the last year of the dataset, the real wage was almost twenty times its level before the plague, in a country with almost twelve times as many people.
 
 ## Then and Now: War Made Labour Scarce Again
 
-The dataset has a later episode of scarce labour. During the First World War the armed forces drew men out of the workforce, and the UK unemployment rate fell from 3.6% in 1913 to 0.3% in 1916. The labour share of income, the part of national income paid to workers, and the unemployment rate from 1905 to 1925, with average weekly hours in the second tab:
+In the First World War it was the army that took the workers away. Millions of men left for the front, and from 1916 [single men could be conscripted](https://www.thegazette.co.uk/all-notices/content/100501){:target="_blank"}. The government asked employers to [take on women](https://nrscotland.gov.uk/learning-and-events/first-world-war/the-munitionettes-and-the-work-of-women-in-the-first-world-war/){:target="_blank"} in their place, and unemployment all but vanished. The share of national income that goes to workers, the unemployment rate and weekly hours in the United Kingdom:
 
 {% capture code_then_now %}
 ```python
@@ -257,9 +251,11 @@ data = data.loc["1905":"1925"]
 {% endcapture %}
 {% include ft-chart.html id="bd-then-now" src="/assets/data/article-charts.json" label="Labour share, unemployment rate and weekly hours in the UK, 1905 to 1925" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, how did the labour share of income, the unemployment rate and average weekly hours worked in the UK change between 1905 and 1925?" %}
 
-**Labour's share of income rose from 66.6% in 1913 to 74.3% in 1920.** After the war, workers again took part of the gain as time off, and weekly hours fell from 55.6 in 1918 to 48.3 in 1920.
+**Workers' share of national income went from two thirds before the war to about three quarters in 1920.**
 
-The scarcity ended in the slump of 1921, when unemployment jumped to 11%, yet hours stayed at about 46 a week through 1925 and the labour share stayed above 73%. Modern labour shocks are far smaller, and modern economies replace workers with machines more easily than a 14th-century farm. The mechanism is the same, though, and the series to watch for it are the working-age population, the unemployment rate, average hours and the labour share of income. The same series show [how unemployment held up in five large economies while their central banks raised rates after 2022](/articles/macroeconomic-indicators-finance-toolkit).
+Once again part of the gain was taken as time off. After the war the eight-hour day spread quickly, and [more than four million British workers](https://www.ilo.org/resource/article/convention-no-1-landmark-workers-rights){:target="_blank"} got shorter days. The shortage itself was over by 1921, when a deep slump put many of them out of work, yet the shorter week stayed.
+
+A factory can replace people with machines more easily than a medieval farm could, but the mechanism is the same. When workers are scarce I would look at unemployment, at hours and at labour's share of income together, because pay alone shows only part of what they gain. In [five large economies after 2022](/articles/macroeconomic-indicators-finance-toolkit) unemployment held up well, even while central banks were raising interest rates.
 
 
 ### Data and method
