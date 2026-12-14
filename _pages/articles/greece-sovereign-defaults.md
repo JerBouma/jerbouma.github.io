@@ -198,7 +198,7 @@ highest_yield = yields["Greece"].idxmax()
 
 Private holders gave up about €107 billion in the exchange, but the debt itself fell by €51 billion in 2012, because the government borrowed from the euro area and the IMF to pay for the exchange and to recapitalise the Greek banks, which held many of the bonds. Between 2011 and 2013 the debt fell 9.8% and GDP fell 12.5%, so the ratio ended higher than where it started.
 
-The bond yield changed far more than the debt ratio. Bonds of ten years yielded 29.2% in February 2012, the month before the exchange, and 4.2% in August 2018, when the last of three loan programmes ended. By then most of the debt was owed to other governments, at low rates and over decades, and the debt ratio of 189% in 2018 said little about what Greece paid each year.
+What the exchange did change was the yield. Bonds of ten years yielded 29.2% in February 2012, the month before the exchange, and 4.2% in August 2018, when the last of three loan programmes ended. By then most of the debt was owed to other governments, at low rates and over decades, and the debt ratio of 189% in 2018 said little about what Greece paid each year.
 
 The ratio went on to a peak of 209% of GDP in 2020 and then fell in each of the next five years, to 146% in 2025, its lowest since 2009. The debt itself rose from €351 billion to €363 billion between 2020 and 2025, so the fall came from a much larger GDP in euros, which includes higher prices.
 
