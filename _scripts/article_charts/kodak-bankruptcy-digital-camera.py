@@ -160,7 +160,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "Gross profit is net sales minus the cost of goods sold, as Kodak reported it: 2000 to 2002 in the report for 2002, 2003 to 2005 in the one for 2005, and later years in the reports for 2007 to 2011. The years from 2006 leave out the Health Group.",
             "The margins of 2009 and 2010 include patent licences of $435 million and $838 million, which have no cost of goods sold.",
-            "In the third tab, 2012 is from the report for 2012. The years from 2013 are from the statements in the database, which restates them for businesses that were sold later.",
+            "In the third tab, 2012 is from the report for 2012. The years from 2013 are from the statements in the database, as restated in later reports.",
         ],
         "source": f"{REPORTS} for 2002 to 2012; company statements via FinancialModelingPrep for 2013 to 2025",
         "tabs": [

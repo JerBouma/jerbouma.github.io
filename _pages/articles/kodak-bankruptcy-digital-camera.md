@@ -61,9 +61,9 @@ paid = cash_flow.loc["1996":"2000", ["Common Dividends Paid", "Common Stock Purc
 {% endcapture %}
 {% include ft-chart.html id="kdk-history" src="/assets/data/article-charts.json" label="Net income and net sales of Eastman Kodak in billions of dollars per year, 1985 to 2011" code=code_history mcp="What were the revenue and net income of Eastman Kodak (KODK) in each year from 1985 to 2004, in US dollars?" %}
 
-**Kodak earned $1.4 billion in each of the years 1998, 1999 and 2000, and the $1,407 million of 2000 was its highest net income between 1985 and 2011.** Film was a wonderful product for its owner. It was hard to make, so that only Fujifilm and Agfa-Gevaert could compete at scale, and customers had to buy it again after every 36 pictures.
+**Kodak earned $1.4 billion in each of the years 1998, 1999 and 2000, and the $1,407 million of 2000 was its highest net income between 1985 and 2011.** Film was a wonderful product for its owner. It was hard to make, so only Fujifilm and Agfa-Gevaert could compete at scale, and customers had to buy it again after every 36 pictures.
 
-The good years were also paid out. From 1996 to 2000 Kodak spent $7.2 billion on dividends and its own shares, while its free cash flow over those five years was $3.0 billion. Its debt went from $1.3 billion to $3.4 billion in the same period. [Nokia did something similar](/articles/nokia-decline-smartphones) just before its own market changed.
+The profits of the good years were also paid out. From 1996 to 2000 Kodak spent $7.2 billion on dividends and its own shares, while its free cash flow over those five years was $3.0 billion. Its debt went from $1.3 billion to $3.4 billion in the same period. [Nokia did something similar](/articles/nokia-decline-smartphones) just before its own market changed.
 
 Kodak's managers did know what was coming. Willy Shih, who ran its consumer digital business from 1997 to 2003, wrote later that they were "acutely aware of the approaching storm" and constantly tracked how fast digital was replacing film. He has a side in this story, of course, but the sales figures support him.
 
