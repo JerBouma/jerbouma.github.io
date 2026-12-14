@@ -4,7 +4,7 @@ seo_title: "Tylenol Recall 1982: Johnson & Johnson's Stock and the Cost"
 date: 2027-02-09 15:00:00 +0100
 last_modified_at: 2027-02-09
 permalink: /articles/tylenol-recall-1982
-excerpt: "Johnson & Johnson's shares fell 15% in four trading days after the Tylenol poisonings of 1982 and were back within six weeks. Two years later they had halved against the S&P 500, for other reasons."
+excerpt: "In 1982 someone put cyanide in Tylenol capsules and seven people died. Johnson & Johnson took the capsules off the shelves everywhere, and its customers came back sooner than the advertising world expected."
 description: "The 1982 Tylenol recall in numbers: Johnson & Johnson's shares fell 15% in four trading days, recovered in six weeks and the recall cost $50 million after tax."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Seven people died from poisoned Tylenol capsules and Johnson & Johnson took 31 million bottles off the shelves. The share price shows how quickly investors expected the customers to come back, and how little that said about the years after."
-key_points:
-  - "Johnson & Johnson's shares fell 15% between 29 September and 5 October 1982, about $1.3 billion of market value, against a recall charge of $50 million after tax."
-  - "The shares were back at their level of 29 September on 8 November 1982, after 28 trading days, and Tylenol's market share went from 35% to 7% and back to nearly 29% within a year."
-  - "The recovery said little about the years after: on 16 October 1984 the shares stood at 49% of where the S&P 500 would have put them, and they caught up with the index only in June 1990."
+standfirst: "In the autumn of 1982 Americans learned that the country's best-selling painkiller could be poisoned. Its maker had to decide what to do about every other bottle in the country."
 cover:
   image: /assets/images/articles/tylenol-recall-1982/cover.jpg
   alt: "Blue and green medicine capsules spilling out of an orange plastic pill bottle that lies on its side on a white surface."
@@ -28,15 +24,27 @@ cover:
   license: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-Johnson & Johnson's shares closed 15% lower on 5 October 1982 than on 29 September, four trading days earlier. In those days seven people in the Chicago area had died after taking Tylenol capsules that someone had filled with cyanide, and the company had decided to take every Tylenol capsule in the United States out of the shops.
+On a sunny morning at the end of September 1982, James Burke, the chairman of Johnson & Johnson, was having a quiet meeting at the head office in New Jersey. The American economy was in a bad state and many companies were struggling, but his was growing steadily. A few weeks earlier he had asked his colleagues, offhand, what would happen if something went wrong with one of their best brands, "[like Tylenol](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}". Nobody could come up with anything.
 
-What did the recall cost the shareholders, and for how long? The shares were back at their level of 29 September on 8 November 1982, within six weeks, and the recall itself cost $50 million after tax. The larger loss came later and had other causes, because by October 1984 the shares had halved against the S&P 500. In a recall, the share price shows whether investors expect the customers to come back long before the accounts do. I follow Johnson & Johnson through its daily share price against the S&P 500 from 1980 to 2025, its annual statements for 1985 to 1989, and the press reports and filings of those years.
+Then a colleague walked in and told him that people in Chicago had died after taking it. This is the story of what the company did next, and of how its customers and its shareholders responded.
 
-## The Shares Fell 15% and Were Back in Six Weeks
+## The First Call Came From a Reporter
 
-Tylenol was the best-selling pain reliever in the United States, with 35% of the market, and it was made by McNeil Consumer Products, a subsidiary of Johnson & Johnson. *Fortune* estimated in November 1982 that it brought in 7% of the group's sales and 15% to 20% of its profits.
+Mary Kellerman was twelve years old and had a cold, so her parents [gave her a Tylenol capsule](https://www.pbs.org/newshour/health/tylenol-murders-1982){:target="_blank"}. She died that same day. In another suburb of Chicago a postal worker, Adam Janus, died of what looked like a heart attack. His brother and sister-in-law came to the house to mourn, both had a headache, and both took capsules from the bottle he had used. They died as well.
 
-The seven deaths fell between 29 September and 1 October 1982. On 30 September the medical examiner of Cook County made the link with Extra-Strength Tylenol capsules public, and McNeil recalled a first lot of 93,000 bottles that day. On 5 October it withdrew all Tylenol capsules in the country, which according to *Fortune* came to 31 million bottles with a retail value of over $100 million. The share price and the S&P 500 in those weeks, both set to 100 on the last close before the news:
+The head office of Johnson & Johnson [heard about it from the *Chicago Sun-Times*](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}, which called for a comment because the medical examiner had reported cyanide in the capsules. "It looked like the plague," said David Collins, who ran the subsidiary that made Tylenol, and who flew to the factory by helicopter that day.
+
+The first question was whether something had gone wrong at the factory. The answer arrived in the middle of the night, when it turned out that one of the victims had taken capsules [made at a second plant, in Texas](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}, and poisoning at both was close to impossible.
+
+**The poison had been put in after the bottles left the factory, by someone in the Chicago area.**
+
+The police thought that this person had taken bottles from the shelves of shops, filled some of the capsules with cyanide and put the bottles back. In the end seven people died.
+
+## The FBI Advised Against a National Recall
+
+At first the company recalled only the batches that were involved. Burke wanted to go further, and went to Washington to discuss it with the FBI and the Food and Drug Administration, which oversees medicines in the United States. Both [advised him not to rush](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}. The FBI thought it would tell the killer that he could bring a large company to its knees, and the FDA feared that it would cause more panic than it took away.
+
+A day later a man in California turned out to have been [poisoned with strychnine](https://www.upi.com/Archives/1982/10/05/Tylenol-capsules-tainted-with-strychnine-poisoned-a-man-in/8803402638400/){:target="_blank"} in Tylenol capsules, probably by someone who copied the idea. Now the FDA agreed, and all Tylenol capsules in the country had to go. The share price around those days, next to the S&P 500:
 
 {% capture code_recall %}
 ```python
@@ -65,19 +73,29 @@ value_lost = (prices.loc["1982-09-29", "JNJ"] - prices.loc["1982-10-05", "JNJ"])
 {% endcapture %}
 {% include ft-chart.html id="tyl-recall" src="/assets/data/article-charts.json" label="Share price of Johnson & Johnson and the S&P 500, daily closing prices with 29 September 1982 set to 100, and shares of Johnson & Johnson traded per day, 1 September to 31 December 1982" code=code_recall mcp="What were the daily closing prices and the daily volume of Johnson & Johnson (JNJ) and the S&P 500 (^GSPC) from 1 September to 31 December 1982, and how far did Johnson & Johnson fall between 29 September and 5 October 1982?" %}
 
-**The shares fell 6% on 30 September and stood 15% below their close of 29 September on 5 October, while the S&P 500 was 0.3% higher.** On 6 October 52.0 million shares changed hands, counted in the shares that exist after the later splits. That is 17 times the 3.1 million of a median day between January and September.
+**By the day of the national recall the shares had lost 15% of their value, while the rest of the market had hardly moved.**
 
-The company put the cost of the recall at $100 million before tax and [booked $50 million after tax](https://www.upi.com/Archives/1982/10/28/The-national-withdrawal-of-Tylenol-capsules-reduced-Johnson/7385404625600/){:target="_blank"}, or 27 cents a share, in the third quarter. That charge per share points to about 185 million shares, so the fall of about $7 a share took roughly $1.3 billion off the market value, which is 26 times the charge. The recall explains a small part of the fall. My reading is that most of it was the chance that a product with 15% to 20% of the profits would not come back, and the share price can't confirm that.
+Tylenol was good for a large part of the group's profits, and the recall itself explains little of the fall. The value that the shares had lost was roughly 25 times [what the company booked for the recall](https://www.upi.com/Archives/1982/10/28/The-national-withdrawal-of-Tylenol-capsules-reduced-Johnson/7385404625600/){:target="_blank"}. My reading is that investors were mostly afraid that the product would never come back, although the share price can't confirm that.
 
-The shares closed above their level of 29 September again on 8 November 1982, after 28 trading days. Three days later, on 11 November, the chairman, James Burke, presented the new package with three seals, and the company handed out coupons of $2.50 towards a new bottle. The Food and Drug Administration made tamper-resistant packaging mandatory for most over-the-counter medicines with a rule of 5 November 1982.
+The company had to pay for the recall itself. It had [cancelled its insurance against recalls](https://www.upi.com/Archives/1986/09/18/JJ-out-100-million-for-1982-Tylenol-recall/4622527400000/){:target="_blank"} before the poisonings because the premium was too high, and a judge later ruled that its other insurance didn't cover it.
 
-The customers followed within a year. According to [*Time*](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"}, Tylenol's share of the market fell to 7% from 35% and was back at nearly 29% in October 1983.
+## Winning Back the Loyal Customers
 
-A note of caution is due about the six weeks, because the S&P 500 was 15.5% higher on 8 November than on 29 September, in the rally that followed [the fall in interest rates from their 1981 high](/articles/volcker-shock-1979). Against the index the shares were 12.8% behind on that day and 6.9% behind at the end of 1982.
+Among advertising executives in New York the consensus was that the Tylenol name [would never recover](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"}. The company's own polls showed why. Most users [knew that the maker was not to blame](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"}, and most of them still said they were unlikely to buy the capsules again.
 
-## Two Years Later the Shares Had Halved Against the Index
+Burke refused to bring the product back under another name. The polls had also shown that people who used Tylenol often [were more willing to return](https://fortune.com/article/the-fight-to-save-tylenol-fortune-1982/){:target="_blank"} than people who took it now and then, so the plan was to win back those loyal customers first. Many of them had started with it in a hospital or because their doctor recommended it, and the sales force was sent to doctors and pharmacists to ask for that recommendation again. Burke himself [went on television, and the company gave away millions of coupons](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"}.
 
-The recovery ended on 4 January 1983, when the shares closed 11% above their level of 29 September 1982. From there they fell for a year and a half while the market rose. The shares and the index to the end of 1984, and the shares divided by the index over the whole decade and, in the third tab, up to December 2025:
+The new package looked different. The box was glued shut, the cap had a plastic seal around it and [a layer of foil covered the opening](https://www.upi.com/Archives/1982/11/11/Maker-of-Tylenol-reveal-new-packaging/5407405838800/){:target="_blank"}, with a warning not to use the capsules if a seal was broken. The authorities made packaging of this kind mandatory for most medicines sold without a prescription, and the year after, Congress made it [a federal crime to tamper with consumer products](https://www.pbs.org/newshour/health/tylenol-murders-1982){:target="_blank"}.
+
+**Within a year Tylenol had won back [more than 80% of the market share](https://time.com/archive/6697900/tylenols-miracle-comeback){:target="_blank"} it had before the poisonings.**
+
+Investors did not wait for that. By early November, before the new package had even been presented, the share price was back where it had been on the eve of the news. Part of that was luck, because the whole stock market was rising fast in those weeks, now that [interest rates were coming down from their 1981 high](/articles/volcker-shock-1979).
+
+The killer was never found. A man who had demanded money to stop the poisonings was convicted of extortion, and forty years later investigators were [still testing the evidence for DNA](https://www.cbsnews.com/chicago/news/tylenol-murders-chicago-illinois/){:target="_blank"}.
+
+## The Harder Years Came Later
+
+With Tylenol on its way back, the shareholders had reason to think that the worst was over. The shares against the index in the years after, and up to December 2025 in the third tab:
 
 {% capture code_after %}
 ```python
@@ -111,19 +129,15 @@ month_ends = long_relative.groupby(long_relative.index.str[:7]).tail(1)
 {% endcapture %}
 {% include ft-chart.html id="tyl-after" src="/assets/data/article-charts.json" label="Share price of Johnson & Johnson and the S&P 500, daily closing prices with 29 September 1982 set to 100, to the end of 1984, and the share price divided by the index from 1980 to 1990 and to 2025" code=code_after mcp="Using Yahoo Finance as the source, what were the closing prices of Johnson & Johnson (JNJ) and the S&P 500 (^GSPC) at the end of each year from 1980 to 2025 when 29 September 1982 is set to 100, and how far was Johnson & Johnson ahead of or behind the index at the end of 1984 and of 2025?" %}
 
-**On 16 October 1984 the shares were 34% below their close of 29 September 1982 and the S&P 500 was 35.5% above it, which puts the shares at 49% of where the index would have taken them.** Their lowest close came on 19 July 1984, at 39% below the level of before the poisonings, against the 15% of October 1982.
+**Two years after the poisonings the shares were worth about half of what they would have been if they had kept up with the index.**
 
-Tylenol does not explain this, as far as the numbers go, because the brand had most of its market back by October 1983. Other things went wrong. On 4 March 1983 another subsidiary withdrew the prescription painkiller Zomax after five deaths from allergic reactions, and the shares fell 4% that day. Net earnings were $489 million in 1983 and $515 million in 1984, according to the ten-year summary in the company's annual report, on sales that grew 2.5% in 1984.
+Tylenol is an unlikely cause, since the customers were back by then. Other things had gone wrong. In the spring of 1983 the company withdrew Zomax, a prescription painkiller made by another subsidiary, after [several people had died](https://www.upi.com/Archives/1983/03/05/Five-killed-in-drug-reaction/1351415688400/){:target="_blank"} of what seemed to be allergic reactions to it. This time the problem was the medicine itself. Sales [hardly grew the year after](https://www.sec.gov/Archives/edgar/data/200406/0000950123-94-000687.txt){:target="_blank"}, and the shares had started from a high level, after rising far more than the market in the years before the poisonings. How much each of these mattered can't be read from the prices.
 
-The starting point matters as well. Between 2 January 1980 and 29 September 1982 the shares had risen 80% and the S&P 500 15%, so a lot of growth was in the price on the day before the news. The data shows the timing of the fall and can't split it between these causes.
+It took until 1990 before the shares had caught up with the index. In the decades after that they moved well ahead, and the lead was at its largest early in 2009, when the financial crisis had pulled down most other shares. Much of it was lost again in the years that followed. In December 2025 the shares had done 28% better than the S&P 500 since the day before the news from Chicago. Tylenol was no longer part of that, because Johnson & Johnson had split off its consumer brands as a separate company, Kenvue, [in 2023](https://www.sec.gov/Archives/edgar/data/1944048/000194404824000057/kvue-20231231.htm){:target="_blank"}.
 
-The shares closed below their level of 29 September 1982 for the last time on 23 October 1985. Against the index it took far longer: the ratio in the second tab was back at 100 on 28 June 1990. The six weeks after the recall were a good guide to what would happen to Tylenol, and they say little about the shares of the group in the seven years that followed.
+## It Happened Again in New York
 
-After the spring of 2000 the shares pulled far ahead of the index and later gave most of that lead back. At the end of January 2009, after the stock market had fallen in the financial crisis, the ratio was 295, and at the end of 2024 it was 104. In December 2025 it was 128, which means the shares had done 28% better than the S&P 500 since the day before the news. By then Tylenol belonged to another company, because Johnson & Johnson had completed the separation of Kenvue, its consumer health business, [in August 2023](https://www.sec.gov/Archives/edgar/data/1944048/000194404824000057/kvue-20231231.htm){:target="_blank"}.
-
-## The Second Poisoning Cost More and Moved the Shares Less
-
-On 8 February 1986 a woman died in Yonkers, New York, after taking Extra-Strength Tylenol capsules laced with cyanide. On 17 February Johnson & Johnson decided to stop selling over-the-counter medicines in capsules altogether. It put the cost at $150 million before tax, against $100 million in 1982. The share price in those weeks, and the profit of the years around it:
+In February 1986 a young woman, Diane Elsroth, died near New York City after taking Tylenol capsules with cyanide in them. They came from [a supermarket in the suburb of Bronxville](https://www.upi.com/Archives/1986/09/18/JJ-out-100-million-for-1982-Tylenol-recall/4622527400000/){:target="_blank"}. A capsule can be pulled apart and filled with something else, and little more than a week later Johnson & Johnson decided to stop selling any medicine in that form without a prescription. The share price in those weeks, and the profits of the years around it in the second tab:
 
 {% capture code_second %}
 ```python
@@ -146,17 +160,13 @@ change_in_1986 = income["1986"] / income["1985"] - 1
 {% endcapture %}
 {% include ft-chart.html id="tyl-1986" src="/assets/data/article-charts.json" label="Share price of Johnson & Johnson and the S&P 500, daily closing prices with 7 February 1986 set to 100, January to April 1986, and operating income and net income of Johnson & Johnson per year, 1985 to 1989" code=code_second mcp="What were the daily closing prices of Johnson & Johnson (JNJ) and the S&P 500 (^GSPC) from 2 January to 30 April 1986, and what were the operating income and net income of Johnson & Johnson in each year from 1985 to 1989?" %}
 
-**The shares fell 11% between 7 and 14 February 1986, against 15% in 1982, and were back at their level of 7 February on 14 March, after 24 trading days.** The S&P 500 rose 2.4% in that week. The 8% fall of 14 February was the fourth largest of any day between 1980 and 1992, and three of the larger ones belong to the market falls of October 1987 and October 1989.
+**The second recall cost more than the first, and the shares fell less and were back within five weeks.**
 
-The accounts of 1986 look far worse than the share price did. Net income fell 46.3% to $329.5 million, and in the same year operating income rose 17.1% to $983.6 million on revenue that was 9.1% higher. The difference is a line of $592.8 million of other expenses below operating income.
+Investors had seen the first time that customers return. I think that explains the calmer reaction, and that it also helped them to look past a bad year in the accounts, in which net income fell by almost half. Most of that drop had nothing to do with Tylenol. It came mainly from the company's business in medical scanners, which it [sold to General Electric](https://insights.citeline.com/PS009973/JampJ-WILL-TAKE-450-MIL-PRETAX-CHARGE-AGAINST-FIRST-QUARTER-EARNINGS/){:target="_blank"} that spring after writing down its value. The ordinary business earned more than the year before, and a year later net income was higher than it had been before all this.
 
-The capsules were a quarter of that. According to the trade publication [the Pink Sheet](https://insights.citeline.com/PS009973/JampJ-WILL-TAKE-450-MIL-PRETAX-CHARGE-AGAINST-FIRST-QUARTER-EARNINGS/){:target="_blank"}, the company also took $450 million before tax for writing down and selling its medical imaging business, which made $600 million before tax in the first quarter and the first quarterly loss in its history. A year later net income was $833 million.
+## Then and Now: At Bridgestone the Tyre Was the Problem
 
-Investors had seen in 1982 that the customers came back. That is my reading of why a larger charge moved the shares less the second time, and of why they looked through a year in which net income almost halved.
-
-## Then and Now: Bridgestone Needed Five Years
-
-On 9 August 2000 Bridgestone's American subsidiary Firestone announced in Washington that it would recall 6.5 million tyres after reports of treads that came off, about two-thirds of them on the Ford Explorer. The retailer Sears had stopped selling the tyres five days earlier. By 6 December 2000 the American road safety regulator had received reports of 148 deaths, according to a report of the Congressional Research Service. The share price in Tokyo against the Nikkei 225, and the profit of the years after:
+In the summer of 2000 it was a car part that Americans had doubts about. The tread came off Firestone tyres while people were driving, most often on the Ford Explorer, a best-selling SUV. Firestone belonged to the Japanese company Bridgestone, and in August it [recalled millions of tyres](https://www.upi.com/Archives/2000/08/09/Firestone-to-replace-millions-of-tires/8041965793600/){:target="_blank"}, after the retailer Sears had already stopped selling them. By the end of that year the American road safety regulator [had reports of more than a hundred deaths](https://www.everycrsreport.com/reports/RL30710.html){:target="_blank"}. Bridgestone's share price against the Nikkei 225, the index of the large Japanese companies, and its profits:
 
 {% capture code_then_now %}
 ```python
@@ -179,13 +189,11 @@ income = income.loc[["Operating Income", "Net Income"], "2000":"2005"] / 1e9
 {% endcapture %}
 {% include ft-chart.html id="tyl-then-now" src="/assets/data/article-charts.json" label="Share price of Bridgestone and the Nikkei 225, daily closing prices with 8 August 2000 set to 100, January 2000 to December 2005, and operating income and net income of Bridgestone per year in billions of yen, 2000 to 2005" code=code_then_now mcp="What were the daily closing prices of Bridgestone (5108.T) in yen and the Nikkei 225 (^N225) from 4 January 2000 to 30 December 2005, on which day after 8 August 2000 did Bridgestone close lowest, and what were its operating income and net income in each year from 2000 to 2005?" %}
 
-**Bridgestone's shares lost 51.0% between 8 August and 11 September 2000 and closed at their level of 8 August again on 1 August 2005, five years later.** At the low of 17 September 2001 they were 63.7% down, with the Nikkei 225 down 39.9%. Johnson & Johnson had needed 28 trading days.
+**Bridgestone's shares lost half their value in about a month, and it took five years before they were back.**
 
-The accounts show why the market did not look through this one. Bridgestone's net income fell 80% in 2000, to ¥17.7 billion, and was ¥17.4 billion in 2001. It took until 2003 to reach ¥88.7 billion. After the first charge, of $754 million for replacing the tyres, more followed. On 21 May 2001 Firestone ended its supply relationship with Ford, a day later Ford said it would replace another 13 million Firestone tyres, and Bridgestone booked a further loss of ¥203 billion on its American business that year.
+Nobody had tampered with these tyres. Firestone and Ford [blamed the design, the way they were made and the way they were used](https://www.everycrsreport.com/reports/RL30710.html){:target="_blank"}, but they did not stay on the same side for long. In the spring of 2001 Firestone [broke with Ford](https://www.govinfo.gov/content/pkg/CHRG-107hhrg73739/html/CHRG-107hhrg73739.htm){:target="_blank"} after a partnership of almost a century, and a day later Ford announced that it would replace millions more of its tyres. The bill for the shareholders kept growing.
 
-The two companies differed in what the recall said about the product. At Johnson & Johnson a criminal had tampered with a product that was sound, the company put a number on the cost within four weeks, and that number held. At Bridgestone the product had failed, the claims and the lost customer could not be counted in August 2000, and each later charge showed that the earlier one had been too low.
-
-For a recall I would therefore read three things before the share price: the charge against a year's profit, whether the company calls the charge final, and the market share of the product in the quarters after. At Johnson & Johnson the charge of $50 million compared with net earnings of $146.5 million in the third quarter of 1982 alone, and the market share was back within a year. None of the three says what the shares are worth, because Johnson & Johnson passed all three and its shares still halved against the index in the two years that followed.
+The story of Tylenol is often told as a lesson in honesty, and the company did act quickly and openly. However, it also had something that Bridgestone lacked, which is a product that was sound. Once the bottles were sealed, customers had far less reason to stay away, and investors knew within weeks what the recall would cost. So with a recall I would first ask whether the product itself is at fault, and then whether the company can say what the whole thing will cost. These are two companies that differ in more than that, so I would not make it a rule.
 
 ### Data and method
 
@@ -195,7 +203,7 @@ For a recall I would therefore read three things before the share price: the cha
 
 **What I did to it:** each pair of lines is set to 100 on the last close before the news, which is 29 September 1982, 7 February 1986 and 8 August 2000. The ratio to the index is the rebased share price divided by the rebased index, times 100. The number of shares in 1982 is the charge of $50 million divided by the 27 cents a share the company gave for it, and the market value lost is that number times the fall in the share price in dollars of the time.
 
-**Limits:** the share prices of 1982 are rounded to whole cents after the split adjustment, so the changes in the share price of Johnson & Johnson are given in whole percentages. Without dividends the shares look somewhat worse against themselves over several years, and the comparison with the index in the 1980s is hardly affected because both sides leave them out. Over the four decades to 2025 a difference in dividends adds up, and the ratio doesn't show it. The reasons I give for the size of the fall in 1982 and for the calmer reaction in 1986 are readings and cannot be tested with these numbers. Other sources put the number of recalled bottles at 22 million and Tylenol's market share before the poisonings at 37%.
+**Limits:** the share prices of 1982 are rounded to whole cents after the split adjustment, so the changes in the share price of Johnson & Johnson are given in whole percentages. Without dividends the shares look somewhat worse against themselves over several years, and the comparison with the index in the 1980s is hardly affected because both sides leave them out. Over the four decades to 2025 a difference in dividends adds up, and the ratio doesn't show it. The reasons I give for the size of the fall in 1982 and for the calmer reaction in 1986 are readings and cannot be tested with these numbers. Other sources put the number of recalled bottles at 22 million and Tylenol's market share before the poisonings at 37%, against 31 million and 35% in *Fortune*.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([historical data and financial statements docs](/projects/financetoolkit/docs/toolkit)). The Python button on each chart shows the code and the MCP button a question that returns the same data.
 
