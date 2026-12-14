@@ -3,12 +3,12 @@
   "uip-paths": {
    "type": "tabs",
    "title": "Three currencies and the path implied by interest rates",
-   "subtitle": "Value in US dollars, December 1979 = 100, month ends to December 2024",
+   "subtitle": "Value in US dollars, December 1979 = 100, month ends to December 2025",
    "note": [
     "The implied path starts at 100 in December 1979 and moves each month by the gap between the US and the foreign short-term interest rate at the end of the month before. It is what the currency had to do for both countries to pay the same in dollars.",
     "The German series uses the mark until 1998 and the euro since, at the fixed conversion rate. Three-month interbank rates are used where the OECD has them, and policy rates before that: to March 2002 for Japan."
    ],
-   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2024",
+   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -555,7 +555,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "number",
      "series": [
@@ -1102,7 +1114,19 @@
         99.1,
         96.3,
         93.5,
-        92.0
+        92.0,
+        92.0,
+        92.2,
+        95.7,
+        100.7,
+        100.4,
+        103.8,
+        101.3,
+        103.2,
+        103.9,
+        102.3,
+        102.4,
+        104.0
        ]
       },
       {
@@ -1648,7 +1672,19 @@
         142.1,
         142.3,
         142.5,
-        142.6
+        142.6,
+        142.8,
+        143.0,
+        143.2,
+        143.4,
+        143.7,
+        143.9,
+        144.2,
+        144.5,
+        144.7,
+        145.0,
+        145.2,
+        145.4
        ]
       }
      ]
@@ -2198,7 +2234,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "number",
      "series": [
@@ -2745,7 +2793,19 @@
         167.8,
         156.7,
         159.5,
-        152.6
+        152.6,
+        154.6,
+        158.9,
+        160.3,
+        167.4,
+        166.6,
+        165.9,
+        159.8,
+        162.6,
+        161.8,
+        155.3,
+        153.4,
+        152.9
        ]
       },
       {
@@ -3291,7 +3351,19 @@
         341.2,
         342.4,
         343.6,
-        344.8
+        344.8,
+        346.0,
+        347.0,
+        348.0,
+        348.9,
+        350.0,
+        351.0,
+        352.0,
+        353.0,
+        354.0,
+        354.9,
+        355.8,
+        356.7
        ]
       }
      ]
@@ -3841,7 +3913,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "number",
      "series": [
@@ -4388,7 +4472,19 @@
         64.7,
         60.8,
         60.1,
-        57.0
+        57.0,
+        57.5,
+        57.0,
+        57.8,
+        60.2,
+        60.7,
+        61.7,
+        60.1,
+        59.9,
+        59.0,
+        58.2,
+        58.1,
+        58.7
        ]
       },
       {
@@ -4934,7 +5030,19 @@
         25.2,
         25.2,
         25.2,
-        25.2
+        25.2,
+        25.2,
+        25.3,
+        25.3,
+        25.3,
+        25.3,
+        25.3,
+        25.3,
+        25.4,
+        25.4,
+        25.4,
+        25.4,
+        25.5
        ]
       }
      ]
@@ -4944,17 +5052,17 @@
   "uip-slopes": {
    "type": "tabs",
    "title": "Fall of a currency per point of extra interest",
-   "subtitle": "Percentage points against the US dollar over three months, per year, December 1979 to December 2024; the theory predicts 1",
+   "subtitle": "Percentage points against the US dollar over three months, per year, December 1979 to December 2025; the theory predicts 1",
    "note": [
     "Each bar is the slope of a regression of the fall of the currency over the next three months on its interest rate minus the US rate. A value of 1 means that the fall cancels the extra interest. A negative value means that the currency tended to rise when its interest rate was high compared with its own average gap.",
-    "With one slope for all nine currencies and a constant for each, the estimate is -0.67 with a standard error of 0.45 and an R² of 0.6%, on 4,842.0 monthly observations that overlap by two months."
+    "With one slope for all nine currencies and a constant for each, the estimate is -0.62 with a standard error of 0.45 and an R² of 0.5%, on 4,950 monthly observations that overlap by two months. Since 1990 the estimate is 0.00 with a standard error of 0.74."
    ],
-   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2024",
+   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2025",
    "tabs": [
     {
      "type": "bar",
-     "label": "1980 to 2024",
-     "title": "Slope per currency, 1980 to 2024",
+     "label": "1980 to 2025",
+     "title": "Slope per currency, 1980 to 2025",
      "x": [
       "Japanese yen",
       "Swiss franc",
@@ -4973,14 +5081,14 @@
        "name": "Slope",
        "data": [
         -0.75,
-        -1.11,
-        -0.71,
-        -0.31,
-        -0.26,
-        -0.45,
-        -1.3,
-        -0.33,
-        -0.82
+        -1.06,
+        -0.66,
+        -0.24,
+        -0.13,
+        -0.39,
+        -1.26,
+        -0.3,
+        -0.8
        ]
       }
      ]
@@ -5040,15 +5148,15 @@
       {
        "name": "Slope",
        "data": [
-        -0.59,
-        -0.85,
-        -0.51,
-        -0.06,
-        0.67,
-        0.2,
-        0.67,
-        -0.82,
-        -0.26
+        -0.58,
+        -0.64,
+        -0.38,
+        0.01,
+        0.81,
+        0.27,
+        0.69,
+        -0.74,
+        -0.29
        ]
       }
      ]
@@ -5058,12 +5166,12 @@
   "uip-time": {
    "type": "tabs",
    "title": "The slope over time and against other currencies",
-   "subtitle": "One slope for nine currencies, three-month changes, December 1979 to December 2024; the theory predicts 1",
+   "subtitle": "One slope for nine currencies, three-month changes, December 1979 to December 2025; the theory predicts 1",
    "note": [
     "The first tab repeats the regression for every period of 120 starting months. The date is the end of the period. All nine currencies share one slope and have their own constant.",
     "The second tab measures the other nine currencies against the dollar, the pound, the Swiss franc, the mark (the euro since 1999) and the yen in turn, with the interest rate of that country."
    ],
-   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2024",
+   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -5488,7 +5596,19 @@
       "2024-09",
       "2024-10",
       "2024-11",
-      "2024-12"
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
      ],
      "format": "ratio",
      "series": [
@@ -5626,7 +5746,7 @@
         -0.07,
         -0.11,
         -0.07,
-        -0.0,
+        0.0,
         0.04,
         -0.1,
         -0.25,
@@ -5913,7 +6033,19 @@
         2.18,
         1.89,
         1.43,
-        1.02
+        1.02,
+        0.57,
+        0.26,
+        0.04,
+        0.32,
+        0.34,
+        0.5,
+        0.08,
+        -0.13,
+        -0.41,
+        -0.42,
+        -0.56,
+        -0.53
        ]
       }
      ]
@@ -5933,23 +6065,23 @@
      "cards": false,
      "series": [
       {
-       "name": "1980 to 2024",
+       "name": "1980 to 2025",
        "data": [
-        -0.67,
+        -0.62,
         -0.33,
-        -0.11,
-        0.35,
-        0.55
+        -0.1,
+        0.34,
+        0.58
        ]
       },
       {
        "name": "Since 1990",
        "data": [
-        -0.08,
-        0.19,
-        -0.28,
-        0.05,
-        0.76
+        0.0,
+        0.2,
+        -0.23,
+        0.08,
+        0.8
        ]
       }
      ]
@@ -5959,7 +6091,7 @@
   "uip-horizons": {
    "type": "bar",
    "title": "The slope by horizon",
-   "subtitle": "Nine currencies against the US dollar, changes that end by December 2024; the theory predicts 1",
+   "subtitle": "Nine currencies against the US dollar, changes that end by December 2025; the theory predicts 1",
    "x": [
     "3 months",
     "1 year",
@@ -5972,33 +6104,33 @@
     {
      "name": "Since 1980",
      "data": [
-      -0.67,
-      -0.6,
+      -0.62,
+      -0.58,
       0.2,
-      0.32
+      0.31
      ]
     },
     {
      "name": "Since 1990",
      "data": [
-      -0.08,
-      -0.19,
-      0.31,
-      0.71
+      0.0,
+      -0.15,
+      0.32,
+      0.66
      ]
     }
    ],
    "note": [
     "The first two horizons use three-month interest rates and the last two the yield on government bonds of about ten years. A five-year bond would fit the third horizon better. The year is that of the first starting month.",
     "Bond yields start later for some countries: in January 1985 for Norway, December 1986 for Sweden and January 1989 for Japan.",
-    "The standard errors for ten years are 0.16 and 0.26. They are too small, as 45 years hold only four separate periods of ten years."
+    "The standard errors for ten years are 0.15 and 0.26. They are too small, as 46 years hold only four separate periods of ten years."
    ],
-   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates and long-term government bond yields; data to 31 December 2024"
+   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates and long-term government bond yields; data to 31 December 2025"
   },
   "uip-averages": {
    "type": "scatter",
    "title": "Interest gap and change of 24 currencies",
-   "subtitle": "Averages per year against the US dollar, December 1999 to December 2024 (Turkey from 2002, Indonesia from 2005)",
+   "subtitle": "Averages per year against the US dollar, December 1999 to December 2025 (Turkey from 2002, Indonesia from 2005)",
    "xname": "Interest rate above the US rate",
    "yname": "Change against the dollar",
    "xformat": "percent",
@@ -6006,154 +6138,155 @@
    "points": [
     {
      "name": "Japan",
-     "x": -0.018,
-     "y": -0.0147,
+     "x": -0.0187,
+     "y": -0.0148,
      "pos": "bottom"
     },
     {
      "name": "Switzerland",
-     "x": -0.0157,
-     "y": 0.0247,
+     "x": -0.0166,
+     "y": 0.0276,
      "pos": "right"
     },
     {
      "name": "Sweden",
-     "x": -0.005,
-     "y": -0.0092,
+     "x": -0.0055,
+     "y": -0.0031,
      "label": false
     },
     {
      "name": "Euro area",
-     "x": -0.0044,
-     "y": 0.003,
+     "x": -0.0049,
+     "y": 0.0064,
      "pos": "left"
     },
     {
      "name": "Canada",
-     "x": 0.0001,
-     "y": 0.0012,
+     "x": -0.0005,
+     "y": 0.0017,
      "label": false
     },
     {
      "name": "Czechia",
-     "x": 0.0016,
-     "y": 0.0171,
+     "x": 0.0013,
+     "y": 0.0215,
      "pos": "right"
     },
     {
      "name": "United Kingdom",
-     "x": 0.0052,
-     "y": -0.0093,
-     "label": false
-    },
-    {
-     "name": "Israel",
-     "x": 0.0078,
-     "y": 0.0044,
+     "x": 0.005,
+     "y": -0.0074,
      "label": false
     },
     {
      "name": "South Korea",
-     "x": 0.0081,
-     "y": -0.0091,
+     "x": 0.0072,
+     "y": -0.0096,
+     "label": false
+    },
+    {
+     "name": "Israel",
+     "x": 0.0076,
+     "y": 0.0091,
      "label": false
     },
     {
      "name": "Norway",
-     "x": 0.0093,
-     "y": -0.0123,
+     "x": 0.009,
+     "y": -0.0081,
      "label": false
     },
     {
      "name": "Australia",
-     "x": 0.0163,
-     "y": 0.0005,
+     "x": 0.0156,
+     "y": 0.0015,
      "label": false
     },
     {
-     "name": "Chile",
-     "x": 0.02,
-     "y": -0.0255,
-     "pos": "bottom"
-    },
-    {
      "name": "New Zealand",
-     "x": 0.0203,
-     "y": 0.0062,
+     "x": 0.0193,
+     "y": 0.0053,
      "pos": "top"
     },
     {
+     "name": "Chile",
+     "x": 0.0195,
+     "y": -0.0226,
+     "pos": "bottom"
+    },
+    {
      "name": "Poland",
-     "x": 0.0263,
-     "y": 0.001,
+     "x": 0.0257,
+     "y": 0.0051,
      "pos": "right"
     },
     {
      "name": "Philippines",
-     "x": 0.0305,
-     "y": -0.0146,
+     "x": 0.0298,
+     "y": -0.0143,
      "label": false
     },
     {
      "name": "Hungary",
-     "x": 0.038,
-     "y": -0.0161,
+     "x": 0.0373,
+     "y": -0.0094,
      "label": false
     },
     {
      "name": "Colombia",
-     "x": 0.0422,
-     "y": -0.0333,
+     "x": 0.0424,
+     "y": -0.0261,
      "pos": "left"
     },
     {
      "name": "India",
-     "x": 0.0441,
-     "y": -0.0268,
+     "x": 0.043,
+     "y": -0.0278,
      "label": false
     },
     {
      "name": "Indonesia",
-     "x": 0.0453,
-     "y": -0.0235,
+     "x": 0.0436,
+     "y": -0.0246,
      "label": false
     },
     {
      "name": "Iceland",
-     "x": 0.0468,
-     "y": -0.0255,
+     "x": 0.0463,
+     "y": -0.0211,
      "label": false
     },
     {
      "name": "Mexico",
-     "x": 0.0473,
-     "y": -0.0308,
+     "x": 0.0472,
+     "y": -0.0254,
      "label": false
     },
     {
      "name": "South Africa",
-     "x": 0.0524,
-     "y": -0.0429,
+     "x": 0.0515,
+     "y": -0.0386,
      "pos": "right"
     },
     {
      "name": "Brazil",
-     "x": 0.0951,
-     "y": -0.0486,
+     "x": 0.0947,
+     "y": -0.0426,
      "pos": "right"
     },
     {
      "name": "Turkey",
-     "x": 0.1262,
-     "y": -0.143,
+     "x": 0.1348,
+     "y": -0.1455,
      "pos": "right"
     }
    ],
    "note": [
     "Both axes are averages of monthly observations in logs, times one year. If the fall had cancelled the interest, a country with 5% extra interest would be at -5%.",
-    "The nine major currencies use three-month interbank rates and the others the policy rate of their central bank. Argentina and Russia are left out, as foreign investors couldn't trade at the published rates for years."
+    "The nine major currencies use three-month interbank rates and the others the policy rate of their central bank. Argentina and Russia are left out, as foreign investors couldn't trade at the published rates for years.",
+    "A straight line through the 24 points has an R² of 76%, and of 60% without Turkey."
    ],
-   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2024"
+   "source": "Bank for International Settlements, exchange rates and policy rates; OECD, three-month interbank rates; data to 31 December 2025"
   }
  }
 }
