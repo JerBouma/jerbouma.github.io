@@ -3,7 +3,7 @@
   "dca-gap": {
    "type": "line",
    "title": "Lump sum against twelve monthly instalments, difference in value after a year",
-   "subtitle": "Value of a lump sum relative to twelve equal monthly instalments, one year after the starting month, US shares with dividends, starting months January 1871 to December 2023",
+   "subtitle": "Value of a lump sum relative to twelve equal monthly instalments, one year after the starting month, US shares with dividends, starting months January 1871 to December 2024",
    "x": [
     "1871-01",
     "1871-02",
@@ -1840,7 +1840,19 @@
     "2023-09",
     "2023-10",
     "2023-11",
-    "2023-12"
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
    ],
    "series": [
     {
@@ -3681,7 +3693,19 @@
       0.10118,
       0.16057,
       0.14014,
-      0.1116
+      0.1116,
+      0.10424,
+      0.08032,
+      0.06347,
+      0.08441,
+      0.0636,
+      0.03704,
+      0.02342,
+      0.04578,
+      0.03231,
+      0.01532,
+      0.00381,
+      0.0007
      ]
     }
    ],
@@ -3692,7 +3716,7 @@
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that.",
     "Above zero the lump sum was worth more. The difference in percent stays the same for as long as both remain fully invested, and inflation doesn't change it."
    ],
-   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025"
   },
   "dca-length": {
    "type": "tabs",
@@ -3702,7 +3726,7 @@
     "The lump sum goes into the S&P Composite index in the starting month, with dividends reinvested. The averaged plan puts the same amount in by equal monthly instalments from that month on, and the part not yet invested earns the bill rate. Both are compared one month after the last instalment.",
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that."
    ],
-   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -3724,15 +3748,15 @@
       {
        "name": "Lump sum ahead",
        "data": [
-        0.5861,
-        0.5962,
-        0.6227,
-        0.6455,
-        0.6471,
-        0.6497,
-        0.6617,
-        0.6711,
-        0.6744
+        0.5867,
+        0.5967,
+        0.623,
+        0.6451,
+        0.6494,
+        0.652,
+        0.6639,
+        0.6732,
+        0.676
        ]
       }
      ],
@@ -3760,13 +3784,13 @@
        "data": [
         0.0142,
         0.0241,
-        0.0456,
-        0.0626,
-        0.0798,
-        0.1114,
-        0.1367,
-        0.159,
-        0.1815
+        0.0457,
+        0.0625,
+        0.0795,
+        0.1115,
+        0.1371,
+        0.1592,
+        0.1811
        ]
       },
       {
@@ -3774,13 +3798,13 @@
        "data": [
         -0.0147,
         -0.024,
-        -0.0436,
-        -0.0593,
+        -0.0435,
+        -0.059,
         -0.0701,
         -0.0871,
         -0.0996,
         -0.107,
-        -0.11
+        -0.1098
        ]
       }
      ],
@@ -3791,7 +3815,7 @@
   "dca-risk": {
    "type": "bar",
    "title": "Return and risk over the first year of a lump sum, an averaged plan and a fixed mix",
-   "subtitle": "One-year return from every starting month, January 1871 to December 2023, US shares with dividends and bills, nominal",
+   "subtitle": "One-year return from every starting month, January 1871 to December 2024, US shares with dividends and bills, nominal",
    "x": [
     "Average",
     "Std. deviation",
@@ -3802,27 +3826,27 @@
     {
      "name": "Lump sum",
      "data": [
-      0.10949,
-      0.19064,
-      -0.18764,
+      0.10982,
+      0.19011,
+      -0.18678,
       -0.62283
      ]
     },
     {
      "name": "12 instalments",
      "data": [
-      0.07454,
-      0.11057,
-      -0.10841,
+      0.07476,
+      0.11033,
+      -0.10803,
       -0.4487
      ]
     },
     {
      "name": "Fixed 54% mix",
      "data": [
-      0.07339,
-      0.1011,
-      -0.08937,
+      0.07363,
+      0.10083,
+      -0.08923,
       -0.39369
      ]
     }
@@ -3831,21 +3855,22 @@
    "note": [
     "The lump sum goes into the S&P Composite index in the starting month, with dividends reinvested. The averaged plan puts the same amount in by equal monthly instalments from that month on, and the part not yet invested earns the bill rate. Both are compared one month after the last instalment.",
     "A plan of twelve instalments has 54.2% of the money in shares on average over the year (one twelfth in the first month, all of it in the last). The fixed mix holds that share from the first month and is brought back to it every month.",
+    "Return above bills per unit of risk (Sharpe ratio) over the year: 0.35 for averaging, 0.37 for the fixed mix and 0.38 for the lump sum.",
     "5% tail: in 5% of the starting months the return was lower than this. Worst: the lowest return of all starting months.",
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that."
    ],
-   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025"
   },
   "dca-start": {
    "type": "tabs",
    "title": "Share of starting months in which the lump sum beat twelve instalments, by starting point",
-   "subtitle": "Share of starting months in which the lump sum was worth more after a year, US shares with dividends, starting months January 1871 (CAPE: January 1881) to December 2023",
+   "subtitle": "Share of starting months in which the lump sum was worth more after a year, US shares with dividends, starting months January 1871 (CAPE: January 1881) to December 2024",
    "note": [
     "The lump sum goes into the S&P Composite index in the starting month, with dividends reinvested. The averaged plan puts the same amount in by equal monthly instalments from that month on, and the part not yet invested earns the bill rate. Both are compared one month after the last instalment.",
-    "CAPE is Shiller's price over ten-year average real earnings in the starting month, split into five groups with the same number of months. The record is the highest earlier level of the index with dividends reinvested, on monthly averages. The 2020s run to December 2023.",
+    "CAPE is Shiller's price over ten-year average real earnings in the starting month, split into five groups with the same number of months. The record is the highest earlier level of the index with dividends reinvested, on monthly averages. The 2020s run to December 2024.",
     "The bill rate is the yearly US rate of the Macrohistory Database, spread over the months, until June 1926 and Kenneth French's one-month Treasury bill after that."
    ],
-   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -3861,8 +3886,8 @@
       {
        "name": "Lump sum ahead",
        "data": [
-        0.68043,
-        0.59914,
+        0.68607,
+        0.60028,
         0.66993,
         0.67647
        ]
@@ -3878,19 +3903,19 @@
      "x": [
       "4.8 to 11.3",
       "11.3 to 15.0",
-      "15.0 to 18.0",
-      "18.0 to 22.4",
-      "22.4 to 44.2"
+      "15.0 to 18.1",
+      "18.1 to 22.6",
+      "22.6 to 44.2"
      ],
      "series": [
       {
        "name": "Lump sum ahead",
        "data": [
-        0.72965,
-        0.69096,
-        0.51312,
-        0.64431,
-        0.68222
+        0.73121,
+        0.68986,
+        0.51445,
+        0.64638,
+        0.69075
        ]
       }
      ],
@@ -3938,7 +3963,7 @@
         0.86667,
         0.56667,
         0.84167,
-        0.72917
+        0.78333
        ]
       }
      ],
