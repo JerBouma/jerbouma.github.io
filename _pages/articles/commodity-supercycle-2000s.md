@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "For nine years one country built cities, railways and power lines faster than the world's mines could deliver the metal for them. Metal prices rose for nine years, and the currencies of the countries that sold the metal rose with them."
+standfirst: "For nine years one country built cities, railways and power lines faster than the world's mines could supply the metal. Metal prices rose all that time, and so did the currencies of the countries that sold it."
 key_points:
   - "Copper went from an average of $1,560 a tonne in 2002 to $9,868 in February 2011, 6.3 times as much, and the average of six base metals stood at 483 with 2002 at 100."
   - "China's economy grew 10.7% a year on average from 2002 to 2011 and invested 46.3% of its GDP in 2011, up from 34.1% in 2000."
@@ -60,7 +60,7 @@ iron_ore_fall = prices.loc["2015-12", "Iron ore cfr spot"] / prices.loc["2011-02
 
 **Copper stood at 633 in February 2011, with 2002 at 100.** Iron ore reached 673 in March 2008, and crude oil 533 in July 2008, at $132.80 a barrel.
 
-The rise came in two parts. In the second half of 2008, during the financial crisis, copper lost 63% of its price in five months, from $8,414 a tonne in July to $3,072 in December. Two years later it was above its old peak. A fall of that size that is undone so quickly says that the demand underneath had not gone away.
+The rise came in two parts. In the second half of 2008, during the financial crisis, copper lost 63% of its price in five months, from $8,414 a tonne in July to $3,072 in December. Two years later it was above its old peak. A fall that large, undone so quickly, tells me that the demand underneath was still there.
 
 ## China Grew 10.7% a Year for a Decade
 
@@ -95,7 +95,7 @@ China invested 34.1% of its GDP in 2000 and 46.3% in 2011, while the United Stat
 
 The metal statistics show the same thing. According to UNCTAD, China's share of the world's copper use [rose from 10.5% in 1998 to 19.5% in 2003](https://unctad.org/node/13122){:target="_blank"}, and the US Geological Survey put it at [about 43% of world demand for refined copper in 2012](https://apps.usgs.gov/minerals-information-archives/copper/mis/mis-201212-coppe.pdf){:target="_blank"}.
 
-When the crisis of 2008 cut China's growth to 6.4% in the first quarter of 2009, the government answered with a spending programme of [4 trillion yuan, announced in November 2008](https://treasury.gov.au/publication/chinese-macroeconomic-management-through-the-crisis-and-beyond/2011-01-chinese-macroeconomic-management-through-the-crisis-and-beyond/4-chinas-stimulus-package){:target="_blank"}, much of it for infrastructure. A year later growth was back at 12.2%. That the second half of the price rise followed from this programme is my reading. The data shows the timing and can't prove the cause.
+When the crisis of 2008 cut China's growth to 6.4% in the first quarter of 2009, the government answered with a spending programme of [4 trillion yuan, announced in November 2008](https://treasury.gov.au/publication/chinese-macroeconomic-management-through-the-crisis-and-beyond/2011-01-chinese-macroeconomic-management-through-the-crisis-and-beyond/4-chinas-stimulus-package){:target="_blank"}, much of it for infrastructure. A year later growth was back at 12.2%. That the second half of the price rise followed from this programme is my reading. The data shows the timing but can't prove the cause.
 
 ## The Average Base Metal Rose to Almost Five Times Its Price
 
@@ -123,7 +123,7 @@ peak_months = indexed.idxmax()
 {% endcapture %}
 {% include ft-chart.html id="cs-metals" src="/assets/data/article-charts.json" label="Prices of six base metals against their average of 2002, 2000 to 2016" code=code_metals mcp="Using the World Bank commodity price data, what were the monthly prices of copper, aluminum, nickel, zinc, lead and tin from January 2000 to December 2016 when the average price of each in 2002 is set to 100, and what was the highest value of each and of their plain average?" %}
 
-**The average of the six metals stood at 483 in February 2011, with 2002 at 100.** It had already been at 462 in May 2007 and fell to 180 in December 2008 in between.
+**The average of the six metals stood at 483 in February 2011, with 2002 at 100.** It had been at 462 in May 2007 already, and in between it fell to 180 in December 2008.
 
 The six did not rise by the same amount. Lead peaked at 822, tin at 797 and nickel at 771, all above copper, while aluminium never came above 228. The metals that rose most are the ones for which a new mine takes many years to open. Aluminium is made from bauxite, of which there is plenty, in smelters that can be built in a few years where power is cheap. I think that explains most of the difference, but the prices alone can't confirm it.
 
@@ -200,7 +200,7 @@ The next large rise in metal prices started in the spring of 2020. Copper cost $
 import pandas as pd
 from financetoolkit import Economics
 
-economics = Economics(start_date="1960-01-01", end_date="2023-12-31")
+economics = Economics(start_date="1960-01-01", end_date="2025-12-31")
 
 prices = economics.get_commodity_prices(commodity=["Copper", "Iron ore cfr spot", "Crude oil average"])
 prices.index = prices.index.astype(str)
@@ -222,18 +222,23 @@ paths = pd.DataFrame({"From October 2001": path("2001-10"), "From April 2020": p
 growth = economics.get_gross_domestic_product_growth(countries="China", year_over_year=True)
 growth.index = growth.index.astype(str)
 average_2020_2023 = growth.loc["2020Q1":"2023Q4"].mean()
+
+# copper in dollars a tonne from 2000 to the end of 2025
+copper_since_2000 = prices.loc["2000-01":"2025-12", "Copper"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="cs-then-now" src="/assets/data/article-charts.json" label="Copper, iron ore and crude oil prices from 2019 to 2023, and the copper price after October 2001 and April 2020" code=code_then_now mcp="Using the World Bank commodity price data, what was the monthly copper price from April 2020 to December 2023 and from October 2001 to June 2005, and how do the two paths compare when the first month of each is set to 100?" %}
+{% include ft-chart.html id="cs-then-now" src="/assets/data/article-charts.json" label="Copper, iron ore and crude oil prices from 2019 to 2023, the copper price after October 2001 and April 2020, and the copper price from 2000 to 2025" code=code_then_now mcp="Using the World Bank commodity price data, what was the monthly copper price from April 2020 to December 2023 and from October 2001 to June 2005, and how do the two paths compare when the first month of each is set to 100? What was the monthly copper price from January 2000 to December 2025, and the iron ore price in December 2023 and December 2025?" %}
 
 **After 23 months copper stood at 202% of its price of April 2020, and after 44 months, in December 2023, at 166%.** In the 2000s it went the other way. Copper was at 130% of its price of October 2001 after 23 months and at 256% after 44, and it went on rising until February 2011.
 
 The difference, as I read it, lies in the demand behind the price. The rise that began in 2020 came with the reopening of the world economy and with supply that was cut off, and neither lasts for a decade. China's economy grew 4.9% a year on average from 2020 to 2023, less than half its pace of the 2000s. To tell a supercycle from a spike I would watch the growth of the largest buyer and the share of its economy that goes into investment, then the real price against its own long average, and whether all the metals move or only one.
 
+After 2023 copper rose again. In December 2025 it averaged $11,785 a tonne, above the $9,868 of February 2011 and the highest month in the series in dollars of the day, although after inflation it was still below February 2011. Iron ore did not follow, at $104.60 a dry tonne that month against $137.10 in December 2023.
+
 
 ### Data and method
 
-**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1962 to 2023; quarterly real GDP growth from the OECD's Quarterly National Accounts, 1993 to 2023; monthly average exchange rates from the OECD, 2000 to 2016; investment as a share of GDP from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1990 to 2016; and the monthly US consumer price index of the Bank for International Settlements, 1962 to 2016.
+**Source:** the World Bank's monthly "[Commodity Price Data](https://www.worldbank.org/en/research/commodity-markets){:target="_blank"}" (the Pink Sheet), 1962 to 2025; quarterly real GDP growth from the OECD's Quarterly National Accounts, 1993 to 2023; monthly average exchange rates from the OECD, 2000 to 2016; investment as a share of GDP from the [Global Macro Database](https://www.globalmacrodata.com/){:target="_blank"} (Müller, Xu, Lehbib and Chen, 2025), 1990 to 2016; and the monthly US consumer price index of the Bank for International Settlements, 1962 to 2016.
 
 **How the series is built:** every price is the average of a month in US dollars: per tonne for the metals, per dry tonne for iron ore and per barrel for crude oil. The oil price is the World Bank's average of Brent, Dubai and West Texas Intermediate crude. Growth is the change in real GDP on the same quarter a year earlier. Exchange rates are monthly averages in national currency per US dollar.
 

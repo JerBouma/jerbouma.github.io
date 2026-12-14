@@ -151,7 +151,7 @@ def charts() -> dict:
         ],
         source=OECD_FX_SOURCE)
 
-    later = Economics(start_date="1960-01-01", end_date="2023-12-31")
+    later = Economics(start_date="1960-01-01", end_date="2025-12-31")
     recent = later.get_commodity_prices(commodity=[COPPER, IRON, OIL])
     recent.index = recent.index.astype(str)
     recent_indexed = (recent / recent.loc["2019-01":"2019-12"].mean() * 100).loc["2019-01":"2023-12"]
@@ -163,17 +163,20 @@ def charts() -> dict:
     paths = pd.DataFrame({"from2001": path("2001-10"), "from2020": path("2020-04")})
     out["cs-then-now"] = {
         "type": "tabs",
-        "title": "Commodity prices from 2019 to 2023",
-        "subtitle": "Monthly average price, January 2019 to December 2023, average of 2019 = 100; and the copper price in the 44 months after October 2001 and April 2020, starting month = 100",
+        "title": "Commodity prices from 2019 to 2023, and copper to 2025",
+        "subtitle": "Monthly average price, January 2019 to December 2023, average of 2019 = 100; and the copper price in the 44 months after October 2001 and April 2020, starting month = 100; and, in the last tab, copper in US dollars per tonne, January 2000 to December 2025",
         "note": [
             "October 2001 and April 2020 are the months with the lowest copper price before each rise: $1,377 and $5,058 a tonne. April 2020 to December 2023 is 44 months, so the line from October 2001 stops in June 2005.",
+            "The last tab is in dollars of the day, not adjusted for inflation.",
         ],
         "source": WB_SOURCE,
         "tabs": [
-            tab("Prices", line("Copper, iron ore and crude oil prices against 2019", recent_indexed, THREE, "number", 1)),
+            tab("2019 to 2023", line("Copper, iron ore and crude oil prices against 2019", recent_indexed, THREE, "number", 1)),
             tab("Copper after each low", line("Copper price after October 2001 and April 2020", paths,
                                               {"from2001": "From October 2001", "from2020": "From April 2020"},
                                               "number", 1, xname="Months after the starting month")),
+            tab("2000 to 2025", line("Copper price in US dollars per tonne, 2000 to 2025", recent.loc["2000-01":"2025-12"],
+                                    {COPPER: "Copper"}, "price", 0)),
         ],
     }
     return out
