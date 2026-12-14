@@ -4,7 +4,7 @@ date: 2027-12-28 15:00:00 +0100
 last_modified_at: 2027-12-28
 permalink: /articles/citigroup-2008-bailout
 excerpt: "Citigroup survived the financial crisis with $45 billion from the US government. Taxpayers earned more than $13 billion on it. For the people who owned the shares, the rescue came with almost six times as many shares."
-description: "Citigroup's 2008 bailout: $45 billion of government money, a share price below $1 and almost six times as many shares. Why its shareholders never recovered."
+description: "Citigroup's 2008 bailout: government money, a share price below $1 and six times as many shares. At the end of 2025 they were worth a fifth of their old price."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -12,7 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "The largest bank in the United States was rescued over a weekend, because nobody dared to find out what would happen without it. The bank survived. Most of what its shareholders owned did not."
+standfirst: "One of the largest banks in the United States was rescued over a weekend, because nobody dared to find out what would happen without it."
 cover:
   image: /assets/images/articles/citigroup-2008-bailout/cover.jpg
   alt: "A metal-clad skyscraper seen from the street, resting on huge square columns with an open space underneath, with trees in front and other towers around it."
@@ -25,11 +25,11 @@ cover:
 
 In July 2007 a journalist of the Financial Times asked Charles Prince, the chief executive of Citigroup, about the loans his bank was handing out for takeovers. "When the music stops, in terms of liquidity, things will be complicated," [he said](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=204){:target="_blank"}. "But as long as the music is playing, you've got to get up and dance. We're still dancing."
 
-Four months later he was out of a job, and a year after that the US government had to save his bank. What is left for the owners of a bank after such a rescue? For those of Citigroup it was very little. The bank recovered and the government got its money back with a profit, but by then the bank belonged for the most part to other people.
+Four months later he was out of a job, and a year after that the US government had to save his bank. What is left for the owners of a bank after such a rescue? The bank itself recovered, and the government even made a profit. For the shareholders it turned out very differently, and the reason is easy to miss if you only look at the share price.
 
 ## The Safest Part Was the Dangerous Part
 
-Citigroup was the largest bank in the United States, with offices in more than a hundred countries. Next to lending money it packaged American mortgages, many of them to people who could barely afford them, into bonds that it sold to investors. Such a package was cut into slices. The lowest slice took the first losses and the highest one, called 'super senior', would only lose money if nearly everything below it was gone.
+In 2007 Citigroup was the largest bank in the United States, with offices in more than a hundred countries. Next to lending money it packaged American mortgages, many of them to people who could barely afford them, into bonds that it sold to investors. Such a package was cut into slices. The lowest slice took the first losses and the highest one, called 'super senior', would only lose money if nearly everything below it was gone.
 
 Citigroup kept many of those highest slices for itself. For others it had sold the paper to investors, with the promise to buy it back if nobody else would. Within the bank this was seen as about as safe as it gets. The head of trading kept telling Prince that they were ["never going to lose a penny"](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=293){:target="_blank"} on it.
 
@@ -79,7 +79,7 @@ week_before_the_rescue = quoted.loc["2008-11-21"] / quoted.loc["2008-11-14"] - 1
 
 **In the third week of November the shares lost 60%.** By that Friday the regulators expected that Citigroup would [run out of cash within days](https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf#page=409){:target="_blank"}. "Let the world know that we will not pull a Lehman," an official of the deposit insurer wrote to a colleague on Saturday. Vikram Pandit, the new chief executive, thought that the bank was healthy and that the market was simply panicking. The regulators didn't want to wait and see if Pandit was right.
 
-Late on Sunday [the rescue was there](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20081123a.htm){:target="_blank"}. The government put in $20 billion, on top of $25 billion from a month earlier, and promised to carry most of the losses on a large pool of Citigroup's loans if they got out of hand. On Monday the shares rose by more than half. It is the same medicine as in 1933, when [the government closed every bank](/articles/bank-holiday-1933) and only reopened those it stood behind: once people believe that their money is safe, they leave it where it is.
+Late on Sunday [the rescue was there](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20081123a.htm){:target="_blank"}. The government put in $20 billion, on top of what it had given a month earlier, and promised to carry most of the losses on a large pool of Citigroup's loans if they got out of hand. On Monday the shares rose by more than half. It is the same medicine as in 1933, when [the government closed every bank](/articles/bank-holiday-1933) and only reopened those it stood behind: once people believe that their money is safe, they leave it where it is.
 
 ## The Loss Was Larger Than Its Best Profit
 
@@ -113,9 +113,9 @@ Politicians and voters kept a close eye on what the bank did with their money. W
 
 ## Six Times as Many Shares
 
-Investors had by then stopped looking at equity in total and looked at what was there for the ordinary shareholders. So at the end of February 2009 Citigroup and the government agreed to do something about that. The government would turn $25 billion of its preferred stock [into ordinary shares](https://www.sec.gov/Archives/edgar/data/831001/000095010309000421/dp12698_ex9901.htm){:target="_blank"}, and private investors could do the same with theirs.
+Investors had by then stopped looking at equity in total and looked at what was there for the ordinary shareholders. So at the end of February 2009 Citigroup and the government agreed to do something about that. The government would turn a large part of its preferred stock [into ordinary shares](https://www.sec.gov/Archives/edgar/data/831001/000095010309000421/dp12698_ex9901.htm){:target="_blank"}, and private investors could do the same with theirs.
 
-For the bank this was good news, as it no longer had to pay a dividend on that money. For the shareholders it meant that they would own only about a quarter of their own bank. That day the shares lost more than a third of their value. A week later you could buy one for 97 cents, less than [a roll of toilet paper](https://www.domain-b.com/companies/companies_c/Citigroup/20090306_citigroup.html){:target="_blank"} as one news site worked out. The new shares came that summer, and at the end of the year Citigroup sold billions more to pay back the other $20 billion:
+For the bank this was good news, as it no longer had to pay a dividend on that money. For the shareholders it meant that they would own only about a quarter of their own bank. That day the shares lost more than a third of their value. A week later you could buy one for 97 cents, less than [a roll of toilet paper](https://www.domain-b.com/companies/companies_c/Citigroup/20090306_citigroup.html){:target="_blank"} as one news site worked out. The new shares came that summer, and at the end of the year Citigroup sold billions more to pay back the rest of the government's money:
 
 {% capture code_shares %}
 ```python
@@ -143,9 +143,9 @@ value_2025 = prices[1] * shares.loc["2025"]
 
 **For every share from before the crisis there were almost six in 2010.** That has nothing to do with how well the bank is run afterwards. Even if the profit comes back completely, each share gets only about a sixth of what it got before. In 2011 Citigroup turned every ten shares [into one](https://www.sec.gov/Archives/edgar/data/831001/000119312511131957/dex991.htm){:target="_blank"}, which made the price look respectable again but changed nothing for the owners, as each of them kept the same part of the bank.
 
-## Taxpayers Made a Profit, Shareholders Did Not
+## A Fifth of the Old Price at the End of 2025
 
-The government had paid $3.25 for each of its shares, and it sold them over the course of 2010 for [a bit over four dollars](https://home.treasury.gov/news/press-releases/tg1000){:target="_blank"}. With the dividends and everything else it received, taxpayers earned [more than $13 billion](https://home.treasury.gov/news/press-releases/tg1841){:target="_blank"} on the $45 billion they had put in. I wouldn't conclude from this that it was a great investment. The government took a risk in November 2008 that no one else wanted to take, and it could have gone very differently.
+The government sold its shares [over the course of 2010](https://home.treasury.gov/news/press-releases/tg1000){:target="_blank"}, for more than it had paid. With the dividends and everything else it received, taxpayers earned [more than $13 billion](https://home.treasury.gov/news/press-releases/tg1841){:target="_blank"} on the rescue. I wouldn't conclude from this that it was a great investment. The government took a risk in November 2008 that no one else wanted to take, and it could have gone very differently.
 
 For those who had held on to their shares, the years after it looked like this:
 
@@ -171,13 +171,13 @@ rebased = months.loc["2006-12":] / months.loc["2006-12"] * 100
 {% endcapture %}
 {% include ft-chart.html id="citi-long" src="/assets/data/article-charts.json" label="Share prices of Citigroup and JPMorgan Chase and the S&P 500, last close of each month with December 2006 set to 100, to December 2025" code=code_long mcp="What were the closing prices of Citigroup (C), JPMorgan Chase (JPM) and the S&P 500 (^GSPC) at the end of December 2006 and at the end of December 2025?" %}
 
-**At the end of 2025 a Citigroup share was worth about a fifth of what it was worth at the end of 2006.** Over the same years the price of a JPMorgan Chase share rose almost sevenfold. The bank itself did a lot better than its share price suggests. In 2025 it made a profit of $14.3 billion, and all its shares together were worth roughly three quarters of their value from before the crisis. It had also been buying back its own shares for years, but there were still more than three times as many as in 2006.
+**At the end of 2025 a Citigroup share was worth about a fifth of what it was worth at the end of 2006.** Over the same years the price of a JPMorgan Chase share rose almost sevenfold. The bank itself did a lot better than its share price suggests. It was making good profits again, and all its shares together were worth roughly three quarters of what they were before the crisis. There were just far more of them, even after years in which Citigroup bought back its own shares.
 
 Is that unfair to the shareholders? I don't think so. It was their bank that had taken the risk, and without the rescue their shares would most likely have been worth nothing.
 
 ## Then and Now: Lufthansa's Shareholders Paid for a Rescue Too
 
-In the spring of 2020 the planes of Lufthansa stood still. Governments had closed their borders against the coronavirus, and an airline without passengers still has to pay for its planes and its 138,000 people. The German government came with a package of [up to €9 billion](https://newsroom.lufthansagroup.com/en/shareholders-pave-the-way-for-stabilization-measures/){:target="_blank"}, and as with Citigroup it became a shareholder, with a fifth of the company. Nobody could blame Lufthansa for the virus. Its shareholders had a hard time all the same:
+In the spring of 2020 the planes of Lufthansa stood still. Governments had closed their borders against the coronavirus, and an airline without passengers still has to pay for its planes and its people. The German government came with a package of [up to €9 billion](https://newsroom.lufthansagroup.com/en/shareholders-pave-the-way-for-stabilization-measures/){:target="_blank"}, and as with Citigroup it became a shareholder, with a fifth of the company. Nobody could blame Lufthansa for the virus. Its shareholders had a hard time all the same:
 
 {% capture code_then_now %}
 ```python
@@ -215,7 +215,7 @@ When a company is rescued, the first questions are usually whether it survives a
 
 **How the series is built:** Citigroup swapped ten shares for one in May 2011. Prices and numbers of shares are adjusted for that, except in the chart of the rescue, which shows the dollars of the time. Lufthansa's prices are adjusted for the discount on its new shares in 2021. All prices leave out dividends.
 
-**What I did to it:** prices are set to 100 at the end of December 2006 and, for Lufthansa, December 2019. Net income is the figure before dividends on preferred stock, as Citigroup reports it, and the equity of ordinary shareholders is total equity minus preferred stock. Nineteen dollars of loans and investments is total assets divided by equity at the end of 2007. The value of all shares together is the last price of the year times the average number of shares in that year, $272 billion in 2006 and $212 billion in 2025.
+**What I did to it:** prices are set to 100 at the end of December 2006 and, for Lufthansa, December 2019. Net income is the figure before dividends on preferred stock, as Citigroup reports it, and the equity of ordinary shareholders is total equity minus preferred stock. Nineteen dollars of loans and investments is total assets divided by equity at the end of 2007. The value of all shares together is the last price of the year times the average number of shares in that year, $272 billion in 2006 and $212 billion in 2025. The profit of the government is on the $45 billion it put into Citigroup in total. It paid $3.25 for each ordinary share and sold them for $4.14 on average. Citigroup's net income in 2025 was $14.3 billion.
 
 **Limits:** the average number of shares is a little higher than the number at the end of 2025, because Citigroup was buying back shares, so the value at the end of that year is somewhat overstated. The comparison with JPMorgan Chase doesn't separate the rescue from everything else that differs between the two. JPMorgan Chase also took government money in October 2008 and bought Bear Stearns and Washington Mutual that year, two banks in trouble. What the shares would have been worth without a rescue is my own reading, and no data can settle it.
 
