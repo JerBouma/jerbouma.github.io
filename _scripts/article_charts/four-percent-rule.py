@@ -22,7 +22,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "four-percent-rule"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2024"
+SOURCE = "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
 SOURCE_JST = "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
 RULES = (
     "The plan takes its first withdrawal on the first day and one every twelve months after that, 30 in total, each "
@@ -78,8 +78,8 @@ def r_squared(y, x) -> float:
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
 
-    economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+    economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
     shiller.index = shiller.index.astype(str)
     months = list(shiller.index)
     prices, rate = shiller["Consumer Price Index"], shiller["Long Interest Rate"]
@@ -112,7 +112,7 @@ def charts() -> tuple[dict, dict]:
     out["fpr-rate"] = {
         "type": "line",
         "title": "Highest first withdrawal that lasted 30 years, US portfolio of half shares and half bonds",
-        "subtitle": "First yearly withdrawal as a share of the starting value, raised with inflation after that, by starting month, January 1871 to December 1994 (plans ending January 1901 to December 2024)",
+        "subtitle": "First yearly withdrawal as a share of the starting value, raised with inflation after that, by starting month, January 1871 to December 1995 (plans ending January 1901 to December 2025)",
         "x": list(highest.index),
         "series": [{"name": "Highest rate that lasted", "data": values(highest)}, {"name": "4%", "data": [0.04] * len(highest)}],
         "format": "percent",
@@ -151,8 +151,8 @@ def charts() -> tuple[dict, dict]:
     out["fpr-plans"] = {
         "type": "tabs",
         "title": "A 4% plan started in September 1929, May 1965 and January 2000",
-        "subtitle": "Plan that starts with $100, half in US shares and half in ten-year bonds, and withdraws $4 a year plus inflation, to December 2024",
-        "note": [RULES, BOND, "The balance is in dollars of the starting month and measured just before each yearly withdrawal. The withdrawal is in dollars of the year in which it is paid. The plan from January 2000 runs to January 2024."],
+        "subtitle": "Plan that starts with $100, half in US shares and half in ten-year bonds, and withdraws $4 a year plus inflation, to December 2025",
+        "note": [RULES, BOND, "The balance is in dollars of the starting month and measured just before each yearly withdrawal. The withdrawal is in dollars of the year in which it is paid. The plan from January 2000 runs to January 2025."],
         "source": SOURCE,
         "tabs": [plan_panel("Balance", "Balance after inflation", plans), plan_panel("Withdrawal", "Yearly withdrawal in dollars of the day", dollars)],
     }
@@ -165,7 +165,7 @@ def charts() -> tuple[dict, dict]:
     out["fpr-mix"] = {
         "type": "line",
         "title": "Share of 30-year plans that lasted, by first withdrawal and share in equities",
-        "subtitle": "Share of 1,488 starting months, January 1871 to December 1994, in which the money lasted 30 years, US shares and ten-year bonds",
+        "subtitle": "Share of 1,500 starting months, January 1871 to December 1995, in which the money lasted 30 years, US shares and ten-year bonds",
         "x": [f"{r * 100:.1f}%" for r in rates],
         "xname": "First withdrawal",
         "series": [{"name": f"{int(w * 100)}% shares", "data": values(held[w])} for w in (0.25, 0.5, 0.75)],
@@ -224,7 +224,7 @@ def charts() -> tuple[dict, dict]:
     fifth = pd.qcut(cape, 5, labels=False)
     facts["by CAPE fifth"] = {f"{cape[fifth == k].min():.1f} to {cape[fifth == k].max():.1f}": describe(highest[fifth[fifth == k].index]) for k in range(5)}
     facts["CAPE"] = {"explained by 1/CAPE": round(r_squared(highest[cape.index], 1 / cape), 3), "lowest CAPE of a failed start": round(float(cape[failed.index].min()), 1),
-                     "starts 1992-1994": (round(float(cape.loc["1992-01":"1994-12"].min()), 1), round(float(cape.loc["1992-01":"1994-12"].max()), 1), round(float(highest.loc["1992-01":"1994-12"].min()), 4))}
+                     "starts 1992-1995": (round(float(cape.loc["1992-01":"1995-12"].min()), 1), round(float(cape.loc["1992-01":"1995-12"].max()), 1), round(float(highest.loc["1992-01":"1995-12"].min()), 4))}
     real_end, kept = [], []
     for i in range(len(paths)):
         left, spend, fine = 1.0, 0.04, True

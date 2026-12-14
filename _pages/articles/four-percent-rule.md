@@ -1,11 +1,11 @@
 ---
-title: "The 4% Rule Tested on US Data From 1871 to 2024"
-seo_title: "4% Rule History: Withdrawal Rates, 1871 to 2024"
+title: "The 4% Rule Tested on US Data From 1871 to 2025"
+seo_title: "4% Rule History: Withdrawal Rates, 1871 to 2025"
 date: 2027-07-01 15:00:00 +0200
 last_modified_at: 2027-07-01
 permalink: /articles/four-percent-rule
-excerpt: "A 4% withdrawal plan lasted 30 years from 96.2% of US starting months between 1871 and 1994. Every plan that failed started between January 1964 and May 1969."
-description: "The 4% rule tested on US data from 1871 to 2024: it lasted 30 years in 96.2% of starts, failed only for starts in the 1960s, and did worse abroad."
+excerpt: "A 4% withdrawal plan lasted 30 years from 96.3% of US starting months between 1871 and 1995. Every plan that failed started between January 1964 and May 1969."
+description: "The 4% rule tested on US data from 1871 to 2025: it lasted 30 years in 96.3% of starts, failed only for starts in the 1960s, and did worse abroad."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,9 +15,9 @@ share: true
 series: ideas
 standfirst: "The best-known number in retirement planning rests on one country and, for its worst case, on one decade. Inflation did the damage, and a crash on its own didn't."
 key_points:
-  - "With half in US shares and half in ten-year bonds, a first withdrawal of 4%, raised with inflation, lasted 30 years from 96.2% of 1,488 starting months between 1871 and 1994. The lowest rate that lasted was 3.6%, from May 1965."
+  - "With half in US shares and half in ten-year bonds, a first withdrawal of 4%, raised with inflation, lasted 30 years from 96.3% of 1,500 starting months between 1871 and 1995. The lowest rate that lasted was 3.6%, from May 1965."
   - "The first ten years explained 76.3% of the differences between starting months and the last twenty 2.4%. With its thirty yearly returns in reverse order, the May 1965 plan could have paid 7.1%."
-  - "Across 16 markets a 4% plan lasted from 67.6% of starting years, and each of the 16 had at least one starting year in which it failed. A cost of 1% a year cut the US figure to 84.8%."
+  - "Across 16 markets a 4% plan lasted from 67.6% of starting years, and each of the 16 had at least one starting year in which it failed. A cost of 1% a year cut the US figure to 84.9%."
 cover:
   image: /assets/images/articles/four-percent-rule/cover.jpg
   alt: "Impressionist painting of two large conical stacks of wheat in a field in warm evening light, with trees, farmhouses and low hills behind them."
@@ -30,7 +30,7 @@ cover:
 
 A retiree who started in May 1965 and took 4% a year from a portfolio of US shares and bonds ran out of money after 24 years. Someone who did the same in September 1929, right before the crash, was still paid after 30 years and had a third of the money left.
 
-How much can be taken from a portfolio each year without running out? From 1871 to 2024 a first withdrawal of 4%, raised with inflation every year, lasted 30 years from 96.2% of starting months in the United States. The number matters to anyone who pays an income out of invested money, because the same sum read the other way says how much capital that income needs. I use Robert Shiller's monthly US data from January 1871 to December 2024 and the yearly returns of 16 markets from 1871 to 2020.
+How much can be taken from a portfolio each year without running out? From 1871 to 2025 a first withdrawal of 4%, raised with inflation every year, lasted 30 years from 96.3% of starting months in the United States. The number matters to anyone who pays an income out of invested money, because the same sum read the other way says how much capital that income needs. I use Robert Shiller's monthly US data from January 1871 to December 2025 and the yearly returns of 16 markets from 1871 to 2020, where that database ends. The test shows what these plans would have paid in the past, before taxes and, except where I say so, before costs. It can't give the odds for the next 30 years.
 
 ## Every Failure Started Between 1964 and 1969
 
@@ -46,8 +46,8 @@ import pandas as pd
 
 from financetoolkit import Economics
 
-economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
 shiller.index = shiller.index.astype(str)
 
 # real value of US shares, and of a ten-year bond bought at par and rolled every month
@@ -99,9 +99,9 @@ end_value = pd.Series([follow(p, start)[0] for p, start in zip(paths, highest.in
 last_withdrawal = pd.Series([follow(p, start, skip_raises=True)[1] for p, start in zip(paths, highest.index)])
 ```
 {% endcapture %}
-{% include ft-chart.html id="fpr-rate" src="/assets/data/article-charts.json" label="Highest first withdrawal that lasted 30 years from a portfolio of half US shares and half ten-year bonds, by starting month, 1871 to 1994" code=code_rate mcp="Using Robert Shiller's US stock market data, what were the CAPE, the long interest rate and the consumer price index in January 1929, May 1965, July 1982 and December 1994?" %}
+{% include ft-chart.html id="fpr-rate" src="/assets/data/article-charts.json" label="Highest first withdrawal that lasted 30 years from a portfolio of half US shares and half ten-year bonds, by starting month, 1871 to 1995" code=code_rate mcp="Using Robert Shiller's US stock market data, what were the CAPE, the long interest rate and the consumer price index in January 1929, May 1965, July 1982 and December 1995?" %}
 
-**A 4% plan lasted from 96.2% of the 1,488 starting months, and all 56 failures started between January 1964 and May 1969.** The worst month was May 1965, when 3.6% was the most the portfolio could bear. Half of all starting months supported 6.0% or more, and July 1982 supported 11.3%. The rule is therefore set by the worst few years of the record and says little about a typical retirement.
+**A 4% plan lasted from 96.3% of the 1,500 starting months, and all 56 failures started between January 1964 and May 1969.** The worst month was May 1965, when 3.6% was the most the portfolio could bear. Half of all starting months supported 6.0% or more, and July 1982 supported 11.3%. The rule is therefore set by the worst few years of the record and says little about a typical retirement.
 
 The figure is close to the best-known follow-up, the Trinity study of Philip Cooley, Carl Hubbard and Daniel Walz, [Retirement Savings: Choosing a Withdrawal Rate That Is Sustainable](https://www.aaii.com/files/pdf/6794_retirement-savings-choosing-a-withdrawal-rate-that-is-sustainable.pdf){:target="_blank"} (AAII Journal, 1998). They found 95% for the same rate, horizon and mix from 1926 to 1995, with corporate bonds instead of government bonds. The years from 1871 to 1925, which neither study had, contain no failure at all.
 
@@ -117,8 +117,8 @@ import pandas as pd
 
 from financetoolkit import Economics
 
-economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
 shiller.index = shiller.index.astype(str)
 
 # real value of US shares, and of a ten-year bond bought at par and rolled every month
@@ -171,9 +171,9 @@ in_reverse = highest_rate(may_1965[:, ::-1])
 
 **By the sixteenth withdrawal the 1965 plan paid out $10.42 a year for every $4 at the start, and the 1929 plan $4.09.** Consumer prices fell after 1929, so the withdrawals shrank while the portfolio was at its lowest. And falling interest rates lifted the bonds, which gained 81.9% after inflation in ten years. After 1965 inflation picked up for more than a decade, rates rose with it, and the bonds lost 18.1%. Both halves of the portfolio shrank while the bill grew. Bengen saw this as well: it is "not a deflationary period like the Depression that is to be truly feared".
 
-The order of the returns matters as much as their average. Over the full 30 years, the 1965 portfolio returned 3.5% a year after inflation and the 1929 one 3.8%. If the 1965 returns had come in reverse order, with the good 1980s and 1990s first, the same portfolio could have paid 7.1% instead of 3.6%. Over all starting months, the average return of the first ten years explains 76.3% of the differences in the highest rate, and that of the last twenty years 2.4%. By the time the good years come, a portfolio that was drained early has little left to grow. [Holding shares for longer](/articles/time-diversification) helps someone who leaves the money alone, and a retiree doesn't.
+The order of the returns matters as much as their average. Over the full 30 years, the 1965 portfolio returned 3.5% a year after inflation and the 1929 one 3.8%. If the 1965 returns had come in reverse order, with the good 1980s and 1990s first, the same portfolio could have paid 7.1% instead of 3.6%. Over all starting months, the average return of the first ten years explains 76.3% of the differences in the highest rate, and that of the last twenty years 2.4%. By the time the good years come, a portfolio that was drained early has little left to grow. [US shares rarely lost money over twenty years](/articles/time-diversification), but that is the result for someone who leaves the money alone. A retiree takes some of it out every year, also when prices are low.
 
-The plan from January 2000 is the hard test after Bengen's article, since it started close to the peak of the dot-com boom and met two large falls in its first ten years. In January 2024, after 24 withdrawals, it had 68.4% of the starting amount left after inflation. Shares had done worse in its first decade than in either of the other two plans. But inflation was low and the bonds gained 50.9%.
+The plan from January 2000 is the hard test after Bengen's article, since it started close to the peak of the dot-com boom and met two large falls in its first ten years. In January 2025, after 25 withdrawals, it had 70.5% of the starting amount left after inflation. Shares had done worse in its first decade than in either of the other two plans. But inflation was low and the bonds gained 50.9%.
 
 ## Half in Shares Was Enough
 
@@ -187,8 +187,8 @@ import pandas as pd
 
 from financetoolkit import Economics
 
-economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
 shiller.index = shiller.index.astype(str)
 
 # real value of US shares, and of a ten-year bond bought at par and rolled every month
@@ -217,7 +217,7 @@ def highest_rate(paths):
 
 rates = np.arange(0.03, 0.0701, 0.005)
 lasted = pd.DataFrame({
-    f"{weight:.0%} shares": [(highest_rate(growth(weight)) >= rate - 1e-12).mean() for rate in rates] for weight in (0.25, 0.5, 0.75)
+    f"{100 * weight:.0f}% shares": [(highest_rate(growth(weight)) >= rate - 1e-12).mean() for rate in rates] for weight in (0.25, 0.5, 0.75)
 }, index=rates)
 lowest = {weight: highest_rate(growth(weight)).min() for weight in (0, 0.25, 0.5, 0.75, 1)}
 
@@ -228,11 +228,11 @@ half = highest_rate(growth(0.5))
 without_1960s = half[~half.index.str[:4].isin([str(year) for year in range(1964, 1970)])]
 ```
 {% endcapture %}
-{% include ft-chart.html id="fpr-mix" src="/assets/data/article-charts.json" label="Share of 30-year plans that lasted by first withdrawal, for portfolios with 25, 50 and 75 percent in US shares, 1871 to 2024" code=code_mix mcp="Using Robert Shiller's US stock market data, what were the real total return price and the long interest rate in May of each year from 1965 to 1975?" %}
+{% include ft-chart.html id="fpr-mix" src="/assets/data/article-charts.json" label="Share of 30-year plans that lasted by first withdrawal, for portfolios with 25, 50 and 75 percent in US shares, 1871 to 2025" code=code_mix mcp="Using Robert Shiller's US stock market data, what were the real total return price and the long interest rate in May of each year from 1965 to 1975?" %}
 
-**At 4%, moving from half to three quarters in shares raised the share of plans that lasted from 96.2% to 97.2%.** Going down to a quarter in shares cut it to 83.3%. Bengen advised between 50% and 75% in shares, and the longer record gives the same answer. In that range the choice hardly changes the safe rate. With nothing but shares the worst start moves to September 1929 and the lowest rate falls to 3.1%, so a portfolio without bonds has its own bad decade.
+**At 4%, moving from half to three quarters in shares raised the share of plans that lasted from 96.3% to 97.2%.** Going down to a quarter in shares cut it to 83.5%. Bengen advised between 50% and 75% in shares, and the longer record gives the same answer. In that range the choice hardly changes the safe rate. With nothing but shares 4% lasted about as often, but the worst start moves to September 1929 and the lowest rate falls to 3.1%. So spreading the money over shares and bonds did help in the worst case, even with the bond losses after 1965.
 
-The first withdrawal matters far more than the mix. At half in shares, 5% lasted from 70.3% of starting months and 6% from 49.9%. Each extra percentage point near 4% looks small on paper, but it is a quarter more spending, every year, from the same money.
+The first withdrawal matters far more than the mix. At half in shares, 5% lasted from 70.5% of starting months and 6% from 50.3%. Each extra percentage point near 4% looks small on paper, but it is a quarter more spending, every year, from the same money.
 
 ## 4% Failed at Some Point in All 16 Markets
 
@@ -271,13 +271,13 @@ lowest = highest.min().sort_values(ascending=False)
 
 **A 4% plan lasted from 67.6% of the 1,588 starting years, against 94.2% in the United States.** In no country did it last from every starting year. Denmark came closest, with a lowest rate of 3.9%. In France the rule failed in most starting years, and from 1943 the most a plan could pay for 30 years was 0.3%, because in the ten years that followed both its shares and its bonds lost more than 90% after inflation.
 
-The wars explain part of the gap, but not all of it. For starts from 1946 on, the 4% plan lasted from 75.1% of the years. Spain and Portugal have their worst start in 1974, and Australia in 1970, the same inflation decade that hurt the American plans. A US investor who reads 96.2% as the odds for the next 30 years assumes that the next 30 years will look like the American past, and the other 15 markets show how much rests on that.
+The wars explain part of the gap, but not all of it. For starts from 1946 on, the 4% plan lasted from 75.1% of the years. Spain and Portugal have their worst start in 1974, and Australia in 1970, the same inflation decade that hurt the American plans. A US investor who reads 96.3% as the odds for the next 30 years assumes that the next 30 years will look like the American past, and the other 15 markets show how much rests on that.
 
 ## One Episode and No Costs
 
-The 96.2% looks more solid than it is. The starting months overlap, and the 154 years of data hold only five separate periods of 30 years. All 56 failures belong to the same inflation. Without the starts from 1964 to 1969, the lowest rate that lasted goes from 3.6% to 4.0% and no plan fails. So the difference between a rule that always worked and one that sometimes didn't is a single episode.
+The 96.3% looks more solid than it is. The starting months overlap, and the 155 years of data hold only five separate periods of 30 years. All 56 failures belong to the same inflation. Without the starts from 1964 to 1969, the lowest rate that lasted goes from 3.6% to 4.0% and no plan fails. So the difference between a rule that always worked and one that sometimes didn't is a single episode.
 
-The plan also pays no costs. A yearly cost of 1% of the portfolio, for funds and advice together, lowers the worst case to 3.2% and the share of plans that lasted to 84.8%. Retirements longer than 30 years have about the same effect: over 40 years, 4% lasted from 86.7% of starting months.
+The plan also pays no costs. A yearly cost of 1% of the portfolio, for funds and advice together, lowers the worst case to 3.2% and the share of plans that lasted to 84.9%. Retirements longer than 30 years have about the same effect: over 40 years, 4% lasted from 86.8% of starting months.
 
 The third assumption is the bond. I use a ten-year bond, and Bengen used intermediate-term ones, which lost less when rates rose. With a five-year bond at the same yield the worst case becomes 3.9%, and with a two-year bond 4.1%, at which point 4% never failed. This probably explains a good part of the gap between his 33 years and my 24. It also shows how thin the margin is: the same rule passes or fails on the maturity of half the portfolio.
 
@@ -287,19 +287,19 @@ The 4% rule describes the worst American case before costs, rounded up a little.
 
 The rule is also wasteful in most cases. The median 4% plan ended its 30 years with as much as it started with, after inflation, and a third of them ended with at least twice as much. Few people would spend that way for 30 years without looking at the balance. One simple change would have been to skip the inflation raise after a year in which the portfolio lost money. With that change the 4% plan lasted from every starting month. The price is a lower income: in the median plan the last withdrawal was worth 3.0% of the starting amount instead of 4%, so a quarter of the spending power went.
 
-The starting valuation gives some warning. In the most expensive fifth of months, with Shiller's cyclically adjusted P/E (CAPE) above 18.7, the median highest rate was 4.4%, against 8.0% in the cheapest fifth, and all failures were in that expensive group. The signal isn't precise. Starts from 1992 to 1994 had about the same CAPE as those of the late 1960s and could have paid 6.9% or more, in line with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power).
+The starting valuation gives some warning. In the most expensive fifth of months, with Shiller's cyclically adjusted P/E (CAPE) above 18.8, the median highest rate was 4.5%, against 8.0% in the cheapest fifth, and all failures were in that expensive group. The signal isn't precise. Starts from 1992 to 1995 had about the same CAPE as those of the late 1960s, or a higher one, and could have paid 6.7% or more, in line with [what CAPE says about the next ten years](/articles/cape-ratio-predictive-power).
 
 For anyone who monitors such a plan, the first ten years are the ones to watch, and inflation deserves as much attention as share prices. The number to follow is the withdrawal as a share of what is left in the portfolio. In the May 1965 plan that went from 4% to 8.1% in ten years, with 20 years to go, and the cause was visible in the price index long before the money ran out.
 
 ### Data and method
 
-**Source:** Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, January 1871 to December 2024: the real total return price of the S&P Composite index, the long interest rate, consumer prices and CAPE. The [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/){:target="_blank"} (release 6), yearly returns on equity and government bonds after inflation for 16 countries, 1871 to 2020, used under its non-commercial licence (CC BY-NC-SA 4.0).
+**Source:** Robert Shiller's [US stock market data](http://www.econ.yale.edu/~shiller/data.htm){:target="_blank"}, monthly, January 1871 to December 2025: the real total return price of the S&P Composite index, the long interest rate, consumer prices and CAPE. The [Jordà-Schularick-Taylor Macrohistory Database](https://www.macrohistory.net/database/){:target="_blank"} (release 6), yearly returns on equity and government bonds after inflation for 16 countries, 1871 to 2020 (its last year), used under its non-commercial licence (CC BY-NC-SA 4.0).
 
 **How the series is built:** the index is the S&P 500 from 1957, the S&P 90 from 1926 and before that the index of New York shares built by the Cowles Commission. Shiller's prices are monthly averages of daily closes, with dividends reinvested. The long interest rate is the yield on ten-year US government bonds, with older long-term government yields before 1953.
 
 **What I did to it:** the bond return is that of a ten-year bond bought at par at the yield of the month and sold a month later at the new yield. All returns are after consumer prices, so a constant real withdrawal is a fixed amount. Each plan has 30 withdrawals at the start of the year and goes back to its mix once a year. The highest rate is one divided by the sum of the inverse growth factors up to each withdrawal. A plan lasts when all 30 withdrawals are paid in full. The other maturities use the ten-year yield. For the 16 markets the starts are calendar years, and only periods without a missing year count.
 
-**Limits:** no taxes, and no trading costs except where stated. Monthly averages smooth the share prices a little. The bond is a calculation from yields, and its yield before 1953 comes from other sources than after. Years with closed markets are missing from the 16 countries, so their worst cases are probably too mild. The plan starting in January 2000 covers 24 of its 30 years.
+**Limits:** no taxes, and no trading costs except where stated. Monthly averages smooth the share prices a little. The bond is a calculation from yields, and its yield before 1953 comes from other sources than after. Years with closed markets are missing from the 16 countries, so their worst cases are probably too mild. The plan starting in January 2000 covers 25 of its 30 years.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which reads both datasets directly ([Economics docs](/projects/financetoolkit/docs/economics)). The Python button on each chart shows the code and the MCP button a question that returns the data behind it.
 
