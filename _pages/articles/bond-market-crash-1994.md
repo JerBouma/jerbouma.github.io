@@ -4,7 +4,7 @@ seo_title: "1994 Bond Market Crash: How a Quarter-Point Hike Cost 16%"
 date: 2027-03-16 15:00:00 +0100
 last_modified_at: 2027-03-16
 permalink: /articles/bond-market-crash-1994
-excerpt: "On 4 February 1994 the Federal Reserve raised its rate by a quarter point. Nine months later the 10-year Treasury yield was 2.24 percentage points higher, at 8.05%, and a 30-year bond had lost 15.9% with its coupons included."
+excerpt: "Early in 1994 the Federal Reserve raised its interest rate by the smallest step it uses. Many owners of bonds had bought them with borrowed money, and it became one of the worst years bonds had known."
 description: "The 1994 bond market crash explained with daily Treasury yields: a quarter-point hike, a 10-year yield up 2.24 points to 8.05% and a 15.9% loss on 30-year bonds."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "The first rate increase in five years was the smallest the Federal Reserve could make. Bond investors spent the rest of 1994 guessing how many more would follow, and they guessed too high."
-key_points:
-  - "The 10-year Treasury yield rose from 5.81% on 3 February 1994, the day before the first increase, to 8.05% on 7 November, which is 2.24 percentage points in nine months."
-  - "On 9 May 1994 the 2-year yield was 2.51 percentage points above the federal funds target, against 1.05 points on average in 1993: investors priced in far more increases than had been made."
-  - "A 30-year bond bought on 3 February 1994 had lost 15.9% by 4 November with coupons included, and the loss was gone by 9 May 1995, after yields had fallen back."
+standfirst: "Bonds were supposed to be the quiet part of the market. Then the Federal Reserve raised its interest rate for the first time in five years."
 cover:
   image: /assets/images/articles/bond-market-crash-1994/cover.jpg
   alt: "The white marble front of the Eccles Building of the Federal Reserve in Washington under a blue sky, with an eagle sculpture above the entrance and a flag on the roof."
@@ -28,13 +24,57 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-On 4 February 1994 the Federal Reserve raised its target for the federal funds rate to 3.25% from 3.00%, the first increase in five years. On 7 November the 10-year Treasury yield stood at 8.05%, which is 2.24 percentage points above its level on the day before that increase.
+At the start of 1994 the American economy was doing well again. The recession of 1990 and 1991 was over, unemployment was coming down and prices were rising slowly. Owners of bonds had even more reason to be content, since interest rates had been falling for years, and a bond that pays a fixed interest becomes worth more when new bonds pay less.
 
-How did a quarter of a point start what Fortune magazine called [the great bond massacre](https://fortune.com/article/the-great-bond-massacre-fortune-1994){:target="_blank"}? The first step told investors that three years of falling rates were over, and for the rest of the year they priced in more tightening than the Fed would ever deliver. A 30-year Treasury bond bought the day before the increase had lost 15.9% nine months later, coupons included. Bond prices depend on where investors think the policy rate is going, and the first change of direction moves that view much more than a quarter of a point. I follow the episode from 1993 to 1995 with the daily yield curve rates of the US Treasury and the policy rates of the Bank for International Settlements.
+On a Friday early in February the Federal Reserve, the American central bank, raised its interest rate by a quarter of a percentage point. By the autumn Fortune magazine was writing about [the great bond massacre](https://fortune.com/article/the-great-bond-massacre-fortune-1994){:target="_blank"}. How could such a small step do so much damage? A large part of the answer lies in what investors had been doing in the years before.
 
-## The 10-Year Yield Rose 2.24 Points in Nine Months
+## Cheap Money Had Made Bonds Look Easy
 
-The federal funds target had been at 3.00% since September 1992, the end of a long series of cuts. The statement of 4 February 1994 said that the Federal Open Market Committee had decided to "[increase slightly the degree of pressure on reserve positions](https://www.federalreserve.gov/fomc/19940204default.htm){:target="_blank"}", and it was [the first time the committee announced a change after its meeting](https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html){:target="_blank"}. Six more increases followed, the last on 1 February 1995, and they took the target to 6.00%. Treasury yields with 2, 10 and 30 years to maturity over those years, and in the second tab up to December 2025:
+To help the economy out of the recession, the Fed had [cut its rate time and again](https://www.richmondfed.org/publications/research/econ_focus/2015/q2/federal_reserve){:target="_blank"}, until it stood at 3% in the autumn of 1992. It then left it there for more than a year. Long-term bonds paid quite a bit more than that, and this gap was an invitation. An investor could borrow for a short period at the low rate, buy long-term bonds with the money and keep the difference. This is referred to as the carry trade.
+
+**It worked for as long as interest rates stayed low, and almost everyone seemed to be doing it.** Hedge funds, banks and securities firms [all took part](https://www.bis.org/publications/annual-report-1995){:target="_blank"}, and some of them put up [only one or two cents](https://fortune.com/article/the-great-bond-massacre-fortune-1994){:target="_blank"} of their own for every dollar of bonds. Their buying pushed bond prices up further, which made the trade look even better. When American bonds no longer paid enough, they went looking in Europe and Latin America.
+
+The weak spot was the borrowed money. Someone who owns a bond outright can sit out a fall in its price. Someone who borrowed nearly all of it gets a call from the lender, who wants more cash straight away.
+
+## Greenspan Chose the Smallest Step
+
+By the winter the economy was growing fast, and the Fed worried that inflation would follow. Nothing in the price figures showed it yet, so it would be acting [before there was a problem to point at](https://www.richmondfed.org/publications/research/econ_focus/2015/q2/federal_reserve){:target="_blank"}. Alan Greenspan, its chairman, had told Congress in January that rates were abnormally low and would have to go up at some point.
+
+At the meeting itself several members wanted to start with half a point. Greenspan talked them out of it. "I've been around a long time watching markets behave," [he said](https://www.federalreserve.gov/monetarypolicy/files/FOMC19940204meeting.pdf){:target="_blank"}, and half a point had "a very high probability of cracking these markets". They settled on a quarter, and for the first time the committee [announced its decision straight after the meeting](https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html){:target="_blank"}, in a statement of a few lines that spoke of [a "small increase"](https://www.federalreserve.gov/fomc/19940204default.htm){:target="_blank"} in short-term interest rates. The daily changes in the yield on 10-year government bonds, the interest an investor earns by buying them at that day's price:
+
+{% capture code_moves %}
+```python
+# pip install financetoolkit
+from financetoolkit import Econometrics, FixedIncome
+
+fixedincome = FixedIncome(start_date="1990-01-01", end_date="2022-12-31")
+
+yields = fixedincome.get_treasury_rates()
+
+# yields change in points, so the changes are differences and not percentages
+econometrics = Econometrics(data=yields[["10 Year"]].dropna(), changes="difference")
+
+moves = econometrics.get_move_significance()
+moves.index = moves.index.astype(str)
+
+change = moves["Return"]["10 Year"]
+multiple = moves["Volatility Multiple"]["10 Year"]
+
+# the day of the first increase, and the large moves per year
+first_day = moves.loc["1994-02-04"]
+rises_of_10bp = {year: (change.loc[f"{year}-01-01":f"{year}-12-31"] >= 0.001 - 1e-9).sum() for year in (1993, 1994)}
+beyond_two = {year: (multiple.loc[f"{year}-01-01":f"{year}-12-31"].abs() > 2).sum() for year in (1993, 1994)}
+```
+{% endcapture %}
+{% include ft-chart.html id="b94-moves" src="/assets/data/article-charts.json" label="Daily changes in the 10-year Treasury yield, 1993 to 1994" code=code_moves mcp="How unusual was the daily change in the 10-year US Treasury par yield on 4 February 1994 and on 4 April 1994, measured in units of its trailing one-year volatility of daily changes, and when was the last rise at least as large before 4 February 1994?" %}
+
+**The first day was a bad one for bondholders, though they had seen days like it before.**
+
+What made 1994 different was how often such days came back. Days with a large rise in yields were about three times as common as in 1993. The worst one came around Easter, when a [strong report on new jobs](https://www.bls.gov/news.release/history/empsit_040194.txt){:target="_blank"} came out on Good Friday and the yield had jumped by the Monday after it.
+
+## The Selling Fed on Itself
+
+When yields rise, the prices of existing bonds fall, and the lenders behind the carry trade started to ask for their cash. Many investors [did not have it](https://fortune.com/article/the-great-bond-massacre-fortune-1994){:target="_blank"}, so they sold bonds, which pushed prices down again and brought the next call. Yields on government bonds with 2, 10 and 30 years to run:
 
 {% capture code_yields %}
 ```python
@@ -65,19 +105,21 @@ slope = yields["10 Year"] - yields["2 Year"]
 {% endcapture %}
 {% include ft-chart.html id="b94-yields" src="/assets/data/article-charts.json" label="US Treasury yields with 2, 10 and 30 years to maturity, 1993 to 1995 and 1993 to 2025" code=code_yields mcp="What were the daily US Treasury par yields for the 2-year, 10-year and 30-year maturities from January 1993 to December 2025, by how much did each rise between 3 February 1994 and its highest level in 1994, and where did each stand at the end of December 2025?" %}
 
-**The 10-year yield went from 5.81% on 3 February 1994 to 8.05% on 7 November, a rise of 2.24 percentage points, or 224 basis points, in nine months.**
+**In nine months the 10-year yield went from below 6% to above 8%.**
 
-The yield had turned before the Fed did. Its low was 5.19% on 15 October 1993, so 62 basis points of the rise came before the first increase and the whole move from low to high was 286 basis points.
+Homeowners played a part in this without knowing it. In the good years they had swapped their mortgages for cheaper ones in large numbers, and when rates went up they stopped. Investors who owned those mortgages were suddenly going to be repaid much later than they had planned, at a time when that was the last thing they wanted. To protect themselves they [sold government bonds](https://www.bis.org/publications/annual-report-1995){:target="_blank"}, in very large amounts.
 
-The short end moved most. The 2-year yield rose from 4.28% to 7.74% on 23 December 1994, which is 346 basis points, and the 30-year yield rose 185 basis points.
+The trouble showed up in places far from Washington. In March Askin Capital Management, a firm that had bet on complicated mortgage investments with borrowed money, [could not meet its calls](https://fortune.com/article/the-great-bond-massacre-fortune-1994){:target="_blank"} and went under. Steinhardt Partners, one of the big hedge funds, had bet on falling interest rates in Europe and lost about a third of its money by May. Insurers, who were simply large owners of bonds, saw the value of what they held shrink as well. The economist Merton Miller, who had won the Nobel prize, told Fortune: "I'll never understand why they call bonds 'fixed' income."
 
-The curve therefore flattened. The 10-year yield was 153 basis points above the 2-year yield on 3 February and 15 basis points above it on 30 December. That pattern points at the cause, as a sell-off led by short maturities has more to do with the expected path of the policy rate than with inflation in the distant future.
+I can't measure in the yields how much of the rise came from forced selling. The economy also grew faster than expected that year, and the Bank for International Settlements, the bank of the central banks, [thought afterwards](https://www.bis.org/publications/annual-report-1995){:target="_blank"} that bonds had partly been catching up with that and partly correcting an excess of the year before.
 
-Up to the end of 2025 the 10-year yield did not get back to the 8.05% of November 1994, and on 4 August 2020 it was down to 0.52%. In December 2025 it closed the month at 4.18%.
+The yields of that autumn turned out to be a high point. In the three decades that followed the 10-year yield did not get back to them, and it fell below 1% when the pandemic of 2020 closed much of the economy. In December 2025 it was 4.18%.
 
-## Investors Priced In More Than the Fed Delivered
+## Nobody Knew Where the Fed Would Stop
 
-How much tightening did the market expect? The 2-year yield gives a rough answer, because it is close to the average policy rate that investors expect over the next two years, plus a premium for risk. Its distance to the federal funds target then shows how many increases are priced in. The target and the 2-year yield, with the gap between them in the second tab:
+Before the first step, investors had [expected about one percentage point](https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html){:target="_blank"} of increases over the coming year. The Fed ended up doing three, and it went faster as the year went on, with half a point in May and again in August, and three quarters in November. Not everyone agreed with that. Senator Paul Sarbanes [accused the Fed](https://www.richmondfed.org/publications/research/econ_focus/2015/q2/federal_reserve){:target="_blank"} in the summer of slowing the economy down "despite the absence of an inflation problem".
+
+The yield on a 2-year government bond gives an idea of what investors were thinking, because it roughly follows the rate they expect from the Fed over those two years. This yield next to the Fed's own rate:
 
 {% capture code_policy %}
 ```python
@@ -109,59 +151,15 @@ rates = rates.loc["1993-01-01":"1995-12-31"]
 {% endcapture %}
 {% include ft-chart.html id="b94-policy" src="/assets/data/article-charts.json" label="Federal funds target and the 2-year Treasury yield, 1993 to 1995" code=code_policy mcp="Using the BIS central bank policy rate of the United States and the daily 2-year US Treasury par yield, what was the 2-year yield minus the policy rate on average in 1993, on 3 February 1994 and on 9 May 1994, and on which dates between February 1994 and February 1995 did the policy rate change?" %}
 
-In 1993 the 2-year yield was 105 basis points above the target on average, and on the day before the first increase the gap was 128. So investors already expected higher rates, and a quarter of a point was less than they had priced in.
+**Investors went from expecting too little to expecting too much.**
 
-**On 9 May 1994 the 2-year yield was 251 basis points above the federal funds target, with only three quarter-point increases made.** The target was 3.75% that day and the 2-year yield 6.26%.
+By May the 2-year yield was far above the Fed's rate, and it kept running ahead for the rest of the year. Near Christmas it was close to 8%, as if the Fed would keep going for a long time. In fact there was one more increase to come, early in 1995, which took the rate to 6%. That summer the Fed was already cutting. Part of the gap may have been a reward for risk after such a bad year, and the yield alone can't tell the two apart.
 
-Each increase had raised expectations of the next ones by more than its own size. The Fed moved faster after that, with half a point on 17 May and on 16 August and three quarters of a point on 15 November. The 2-year yield kept ahead of it, and at the end of 1994 the gap was 219 basis points.
+The economy came through it rather well. Growth slowed in 1995, inflation stayed low and [unemployment kept falling](https://www.richmondfed.org/publications/research/econ_focus/2015/q2/federal_reserve){:target="_blank"}, which is why the episode is remembered as a 'soft landing'.
 
-The market overshot. The 2-year yield peaked at 7.74% in December 1994, and the target never went above the 6.00% it reached on 1 February 1995. Five months later the Fed made its first cut, and at the end of 1995 the 2-year yield was 32 basis points below the target. That investors expected a rate near 8% is my reading of the 2-year yield. The yield also holds a risk premium that these series can't separate from expectations, and a premium that rose in a year of losses would look the same in the chart.
+## Orange County Could Not Wait
 
-## The First Day Was Ordinary and the Year Was Not
-
-Was 4 February itself a shock? One way to judge a daily move is to divide it by the volatility of the moves before it, here the standard deviation of the 252 daily changes that preceded it. A move of two or more times that volatility is rare in a calm market. The daily changes in the 10-year yield, and the same changes in units of volatility in the second tab:
-
-{% capture code_moves %}
-```python
-# pip install financetoolkit
-from financetoolkit import Econometrics, FixedIncome
-
-fixedincome = FixedIncome(start_date="1990-01-01", end_date="2022-12-31")
-
-yields = fixedincome.get_treasury_rates()
-
-# yields change in points, so the changes are differences and not percentages
-econometrics = Econometrics(data=yields[["10 Year"]].dropna(), changes="difference")
-
-moves = econometrics.get_move_significance()
-moves.index = moves.index.astype(str)
-
-change = moves["Return"]["10 Year"]
-multiple = moves["Volatility Multiple"]["10 Year"]
-
-# the day of the first increase, and the large moves per year
-first_day = moves.loc["1994-02-04"]
-rises_of_10bp = {year: (change.loc[f"{year}-01-01":f"{year}-12-31"] >= 0.001 - 1e-9).sum() for year in (1993, 1994)}
-beyond_two = {year: (multiple.loc[f"{year}-01-01":f"{year}-12-31"].abs() > 2).sum() for year in (1993, 1994)}
-```
-{% endcapture %}
-{% include ft-chart.html id="b94-moves" src="/assets/data/article-charts.json" label="Daily changes in the 10-year Treasury yield, 1993 to 1994" code=code_moves mcp="How unusual was the daily change in the 10-year US Treasury par yield on 4 February 1994 and on 4 April 1994, measured in units of its trailing one-year volatility of daily changes, and when was the last rise at least as large before 4 February 1994?" %}
-
-On 4 February the 10-year yield rose 13 basis points, to 5.94%. That was 2.5 times the volatility of the year before and the largest rise in three months, since 1 November 1993. It was a bad day for bondholders, of a kind that came around every few months.
-
-**The damage came from repetition: the 10-year yield rose 10 basis points or more on 23 days in 1994, against 8 days in 1993.**
-
-It moved more than twice its trailing volatility on 22 days, up or down, against 9 the year before. The largest move is the one recorded on 4 April.
-
-On Friday 1 April the employment report showed [456,000 new payroll jobs in March](https://www.bls.gov/news.release/history/empsit_040194.txt){:target="_blank"}, and the Treasury's series has no reading for that Good Friday. The yield of 4 April was 39 basis points above that of 31 March, which is 7.5 times its volatility.
-
-Between 4 February and 7 November the yield rose on 98 of 190 trading days and fell on 76, so there were plenty of days on which prices recovered.
-
-The ten largest daily rises add up to 190 basis points, against a net rise of 224 over the whole period. An investor who waited for calm before judging the new level of yields got few chances to do so. The Bank for International Settlements gave forced selling a part in this in [its annual report on that year](https://www.bis.org/publications/annual-report-1995){:target="_blank"}: investors who had borrowed to hold bonds had to sell into falling prices to meet margin calls, and holders of mortgage securities sold Treasuries to hedge. The daily yields are in line with that account, but they can't confirm it.
-
-## A 30-Year Bond Lost 15.9% With Coupons Included
-
-What did the rise in yields cost? The return on a bond has two parts, the coupon income and the change in its price, and the price of a long bond falls further for the same rise in yield. I follow three Treasuries bought at par on 3 February 1994, each with a coupon equal to that day's yield, and price them every day at the Treasury yield for their remaining life. Their return with coupons included:
+How bad it was for an investor depended on the bond, and even more on whether they could hold on to it. The return on three government bonds bought on the day before the first increase, with the interest they paid included:
 
 {% capture code_returns %}
 ```python
@@ -205,19 +203,17 @@ largest_loss = returns.agg(["min", "idxmin"])
 {% endcapture %}
 {% include ft-chart.html id="b94-returns" src="/assets/data/article-charts.json" label="Return with coupons on 2-year, 10-year and 30-year Treasuries bought on 3 February 1994, to December 1995" code=code_returns mcp="What were the US Treasury par yields for the 7-year, 10-year, 20-year and 30-year maturities on 3 February 1994, 9 May 1994, 4 November 1994, 30 December 1994 and 29 December 1995, so that I can price a 10-year and a 30-year bond bought at par on 3 February 1994 on those dates?" %}
 
-**The 30-year bond was down 15.9% on 4 November 1994, with coupons included.** Its price had fallen 20.6% and nine months of coupon income gave 4.7 percentage points back.
+**The 30-year bond had lost almost 16% by early November, and half a year later the loss was gone.**
 
-The 10-year bond had its low on 9 May, 9.9% down, and ended the year 7.8% down: a price loss of 13.0% against 5.3 points of income.
+The longer a bond runs, the longer its owner is stuck with the old, lower interest, so the 2-year note hardly suffered. For the others the rescue came from falling yields in 1995, and all their owners had to do was wait.
 
-The 2-year note never lost more than 1.8% and was back in profit on 29 July 1994, because a note that short repays its principal before a higher yield can do much to its price.
+Orange County in California could not. Its treasurer, Robert Citron, managed one pool of money for the county and [its cities, school districts and other local bodies](https://fortune.com/2012/11/21/the-culprits-of-orange-county/){:target="_blank"}. He had borrowed more than they had put in, betting that interest rates would keep going down, and for years it earned them more than other funds did. In 1994 he did not change course. By December the pool had lost $1.64 billion and the county filed for what was then [the largest municipal bankruptcy](https://www.ppic.org/publication/when-government-fails-the-orange-county-bankruptcy/){:target="_blank"} in American history. The bill ended up with people who had never made a bet on interest rates, as the cities and schools [cut back their services](https://fortune.com/2012/11/21/the-culprits-of-orange-county/){:target="_blank"}.
 
-Losses on this scale are small next to what shares can do, but nobody holds Treasuries for that kind of risk, and many holders had borrowed against them. The best-known casualty was Orange County in California, which [filed for bankruptcy on 6 December 1994](https://www.ppic.org/publication/when-government-fails-the-orange-county-bankruptcy/){:target="_blank"} after its investment pool, built with borrowed money on the view that rates would stay low, had lost $1.64 billion. Higher dollar rates also made it harder for Mexico to roll over its short-term debt, one of the strands in [the Tequila crisis of December 1994](/articles/tequila-crisis-1994).
+In the same month Mexico ran into [a crisis of its own](/articles/tequila-crisis-1994). It had a lot of short-term debt to renew, and higher American rates had made that harder.
 
-The losses did not last. Yields fell through 1995, to 5.58% for the 10-year at the end of December, and the 10-year bond was back at its purchase value on 3 May 1995 and the 30-year bond six days later. At the end of 1995 the two were 12.9% and 16.6% ahead. An investor who held on lost nothing over two years, and the higher yields of late 1994 were a good moment to buy. The losses that became permanent were those of investors who had to sell, because of leverage or redemptions.
+## Then and Now: In 2022 There Was Less Interest to Soften the Fall
 
-## Then and Now: In 2022 Yields Rose Less and Bonds Lost More
-
-The Fed's increases of 2022 make the comparison. The first came on 16 March 2022, again a quarter of a point, and [by 14 December the target range was 4.25% to 4.50%](https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm){:target="_blank"}. Both episodes over their first 199 trading days, which for 2022 run to 30 December, with the policy rate, the 10-year yield and the return on a 10-year bond in three tabs:
+In March 2022 the Fed started again with a quarter of a point. This time inflation was already there, the highest in forty years, after the pandemic and with a war in Ukraine driving up the price of energy. The Fed went [much further](https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm){:target="_blank"} within the year than it had in 1994. Both episodes from the day before the first increase:
 
 {% capture code_then_now %}
 ```python
@@ -275,17 +271,11 @@ duration = {start: bond_model.get_modified_duration(100, yields.loc[start, "10 Y
 {% endcapture %}
 {% include ft-chart.html id="b94-then-now" src="/assets/data/article-charts.json" label="Policy rate, 10-year Treasury yield and 10-year bond return in the first 199 trading days after the first rate increase of 1994 and of 2022" code=code_then_now mcp="By how much did the BIS policy rate of the United States and the 10-year US Treasury par yield change between 3 February 1994 and 21 November 1994, and between 15 March 2022 and 30 December 2022?" %}
 
-In 2022 the Fed did much more and the 10-year yield did less. The target rose 425 basis points in those 199 days, against 250 in 1994.
+**The 10-year yield rose less in 2022 than in 1994, and the 10-year bond still lost more.**
 
-The 10-year yield rose 173 basis points, to 3.88% from 2.15%, against 222. In 1994 the long yield moved almost one for one with the policy rate. In 2022 it moved less than half as much.
+The difference is in where the two started. The bond of 1994 paid almost 6% a year, which made up for part of the fall in its price. The one of 2022 paid about 2%, after more than a decade of very low interest rates, so there was little to soften the blow. A bond with a low interest also reacts more strongly when yields move, because more of what the owner gets back comes at the very end.
 
-**The 10-year bond of 2022 lost more all the same: 11.7% over the 199 days with coupons included, against 9.5% for the bond of 1994.** The price losses were close, 13.4% in 2022 and 14.1% in 1994.
-
-The difference is in the income. A coupon of 5.81% paid 4.6 points over the period and a coupon of 2.15% paid 1.7.
-
-A low coupon also makes a bond more sensitive to its yield: the modified duration, the percentage the price loses for a rise of one percentage point in yield, was 9.0 for the 10-year bond of March 2022 and 7.5 for the one of February 1994, which is how a smaller rise in yield produced nearly the same price loss.
-
-So for a round of rate increases I would look at three things before the size of the first step. The first is the gap between the 2-year yield and the policy rate, which shows how much is priced in and whether that changes. The second is the level of yields at the start, which sets both the income that cushions a loss and the duration that makes it larger. The third is how much of the market is held with borrowed money. The first two can be read from the yield curve on any day, and the third could not be read from any public series in 1994.
+So when a central bank starts raising its rate, the size of the first step tells me very little. I would look at how much interest bonds pay at that moment and at how far the 2-year yield is above the central bank's rate, which are both published every day. I would also want to know how many bonds are held with borrowed money. That is the one that did the most harm to those caught out in 1994, and it is the hardest to see in advance.
 
 
 ### Data and method
