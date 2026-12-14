@@ -30,7 +30,7 @@ cover:
 
 In 1950 a pound bought $2.80, and in 2025 it bought $1.32. Over those 75 years consumer prices became 32 times as high in the United Kingdom and 13 times as high in the United States, which by itself would have taken the pound to $1.17.
 
-So do exchange rates follow prices? Over decades they do, as differences in inflation explain 66% of the changes in the dollar rates of 19 rich countries over 20 years. Over one year they explain 10%. Anyone who values a currency, sets a long-term return assumption for foreign assets or decides on a hedge needs to know where between those two the theory starts to work. I use the yearly exchange rates and consumer prices of the Global Macro Database, for 68 currencies from 1950 to 2025 and in more detail from 1973, when the major currencies started to float. They show whether exchange rates follow inflation, and don't tell in which country a basket of goods is cheaper.
+So do exchange rates follow prices? Over decades they do, as differences in inflation explain 66% of the changes in the dollar rates of 19 rich countries over 20 years. Over one year they explain 10%. Anyone who values a currency, sets a long-term return assumption for foreign assets or decides on a hedge needs to know where between those two the theory starts to work. I use the yearly exchange rates and consumer prices of the Global Macro Database, for 68 currencies from 1950 to 2025 and in more detail from 1973, when the major currencies started to float. With price indices I can test whether exchange rates follow inflation, but not in which country a basket of goods is cheaper.
 
 ## Over 75 Years Inflation Set the Exchange Rate
 
@@ -265,19 +265,19 @@ among_ten = pd.DataFrame(among_ten)
 
 **Currencies more than 10% below their average gained 0.8% in the next year and 10.5% in the next five.** Those more than 20% above it lost 1.4% and 11.6%. The direction was right in 53% of the cases after one year, close to a coin toss, and in 62% after five and 71% after ten.
 
-The correction came mostly from the exchange rate. Almost 80% of the move back over five years was a change in the currency itself, and the rest came from prices that rose faster or slower than in the United States. That is useful for an investor, as it means the valuation says something about the return and not only about future inflation.
+The correction came mostly from the exchange rate. Almost 80% of the move back over five years was a change in the currency itself, and the rest came from prices that rose faster or slower than in the United States. That is useful for an investor, as it means the valuation also says something about the return.
 
 But it says little about a single case. If I forecast each currency to make up half of its distance within five years, the average error is 22.5%, against 23.1% for a forecast of no change.
 
 ## Most of the Signal Was the Dollar
 
-Of the 90 cases in which a currency was more than 10% below its average, 76 fall in three periods: 1982 to 1987, 1998 to 2002 and 2015 to 2020. In those years it was the dollar that was expensive, against nearly everything at once. So this looks like a test with hundreds of observations, and it is closer to a test with three.
+Of the 90 cases in which a currency was more than 10% below its average, 76 fall in three periods: 1982 to 1987, 1998 to 2002 and 2015 to 2020. In those years it was the dollar that was expensive, against nearly everything at once. With hundreds of observations this looks like a large test, but it is closer to a test with three.
 
-Two of the three worked. The cheap currencies of the 1980s gained 37% in the next five years and those around 2000 gained 26%. The ones that were cheap between 2015 and 2020 lost another 12%, and only five of the 29 rose at all. The average of 10.5% hides that the last test failed. More time didn't help either: the four currencies that were cheap in 2015 were all lower ten years later, by 19% on average.
+Two of the three worked. The cheap currencies of the 1980s gained 37% in the next five years and those around 2000 gained 26%. The ones that were cheap between 2015 and 2020 lost another 12%, and only five of the 29 rose at all. The average of 10.5% hides that the last test failed. More time didn't help either: the four currencies that were cheap in 2015 were all lower ten years later, by 19% on average after inflation.
 
-The second tab of the chart takes the dollar out. It ranks the ten currencies, the dollar included, from cheap to expensive and compares each with the average of the ten. The two cheapest did better, with 3.8% over five years, but the two most expensive also gained, by 1.6%. The distance from the average explains 12% of the changes over five years against the dollar, and only 3% among the ten. Purchasing power parity had something to say about the dollar, and very little about the krona against the Australian dollar.
+The second tab of the chart takes the dollar out. It ranks the ten currencies, the dollar included, from cheap to expensive and compares each with the average of the ten. The two cheapest did better, with 3.8% over five years, but the two most expensive also gained, by 1.6%. The distance from the average explains 12% of the changes over five years against the dollar, and only 3% among the ten. So the valuation said something about the dollar, and very little about the krona against the Australian dollar.
 
-The second limit is that the long-run result needs countries with different inflation. In the 1970s and 1980s Italy, Spain and Portugal provided that. For the nine major currencies since 1999, with inflation close to the American rate nearly everywhere, the theory explains 3% of the changes over one year and 8% over ten. The 66% is a statement about a world with large gaps in inflation.
+The second limit is that the long-run result needs countries with different inflation. In the 1970s and 1980s Italy, Spain and Portugal provided that. For the nine major currencies since 1999, with inflation close to the American rate nearly everywhere, the theory explains 3% of the changes over one year and 8% over ten. The 66% depends on years with large gaps in inflation.
 
 The third one is the starting year. Parity needs a year in which the exchange rate is assumed to have been right. The yen traded at 150 per dollar in 2025. Counted from 1950, prices put it at 255, so the yen was expensive. Counted from 1973 the answer is 109, and from 1995 it's 52, both of which make it very cheap. The average of 1973 to 2025 gives 82.
 
@@ -289,7 +289,7 @@ For a horizon of 15 years or more, the difference in expected inflation is a rea
 
 A risk model needs the other half of the result. Being 20% away from parity is normal, and half of that distance can remain for five or six years. A hedging policy that waits for a currency to return to fair value should be able to survive that wait, with the interest on the hedge paid in the meantime. That interest is the subject of [the carry trade](/articles/currency-carry-trade-returns), and over a few years it can be larger than the correction.
 
-I would watch the dollar against the average of the other nine before any single pair, as that is where the signal came from, and the difference in inflation with the United States. If that difference grows to several percentage points a year, as it did for several of these countries in the 1970s, prices take over sooner. The currencies that were cheap in 2015 already went ten years without a recovery, which weakens the case for a return to the average. If those that were cheap from 2016 to 2020 don't recover within ten years either, I would leave the valuation out altogether, as there are only three such periods to learn from.
+I would watch the dollar against the average of the other nine before any single pair, as that is where the signal came from, and the difference in inflation with the United States. If that difference grows to several percentage points a year, as it did for several of these countries in the 1970s, prices take over sooner. The currencies that were cheap in 2015 already went ten years without a recovery, which weakens the case for a return to the average within a useful time. If those that were cheap from 2016 to 2020 don't recover within ten years either, I would leave the valuation out altogether, as there are only three such periods to learn from.
 
 ### Data and method
 
