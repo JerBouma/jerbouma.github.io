@@ -3,7 +3,7 @@
   "fpr-rate": {
    "type": "line",
    "title": "Highest first withdrawal that lasted 30 years, US portfolio of half shares and half bonds",
-   "subtitle": "First yearly withdrawal as a share of the starting value, raised with inflation after that, by starting month, January 1871 to December 1994 (plans ending January 1901 to December 2024)",
+   "subtitle": "First yearly withdrawal as a share of the starting value, raised with inflation after that, by starting month, January 1871 to December 1995 (plans ending January 1901 to December 2025)",
    "x": [
     "1871-01",
     "1871-02",
@@ -1492,7 +1492,19 @@
     "1994-09",
     "1994-10",
     "1994-11",
-    "1994-12"
+    "1994-12",
+    "1995-01",
+    "1995-02",
+    "1995-03",
+    "1995-04",
+    "1995-05",
+    "1995-06",
+    "1995-07",
+    "1995-08",
+    "1995-09",
+    "1995-10",
+    "1995-11",
+    "1995-12"
    ],
    "series": [
     {
@@ -2985,12 +2997,36 @@
       0.0761,
       0.0772,
       0.0784,
-      0.0802
+      0.0802,
+      0.0793,
+      0.0776,
+      0.0765,
+      0.0743,
+      0.0717,
+      0.0694,
+      0.0688,
+      0.0689,
+      0.0679,
+      0.0677,
+      0.067,
+      0.0669
      ]
     },
     {
      "name": "4%",
      "data": [
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
+      0.04,
       0.04,
       0.04,
       0.04,
@@ -4489,18 +4525,18 @@
     "Shares are Shiller's real total return price of the S&P Composite index. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield.",
     "Below the 4% line, a plan that started with 4% ran out of money within 30 years."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
   "fpr-plans": {
    "type": "tabs",
    "title": "A 4% plan started in September 1929, May 1965 and January 2000",
-   "subtitle": "Plan that starts with $100, half in US shares and half in ten-year bonds, and withdraws $4 a year plus inflation, to December 2024",
+   "subtitle": "Plan that starts with $100, half in US shares and half in ten-year bonds, and withdraws $4 a year plus inflation, to December 2025",
    "note": [
     "The plan takes its first withdrawal on the first day and one every twelve months after that, 30 in total, each raised or lowered with consumer prices. The portfolio is brought back to its mix once a year. No costs or taxes.",
     "Shares are Shiller's real total return price of the S&P Composite index. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield.",
-    "The balance is in dollars of the starting month and measured just before each yearly withdrawal. The withdrawal is in dollars of the year in which it is paid. The plan from January 2000 runs to January 2024."
+    "The balance is in dollars of the starting month and measured just before each yearly withdrawal. The withdrawal is in dollars of the year in which it is paid. The plan from January 2000 runs to January 2025."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025",
    "tabs": [
     {
      "type": "line",
@@ -4641,7 +4677,7 @@
         85.28,
         67.26,
         68.42,
-        null,
+        70.48,
         null,
         null,
         null,
@@ -4789,7 +4825,7 @@
         6.66,
         7.09,
         7.31,
-        null,
+        7.53,
         null,
         null,
         null,
@@ -4805,7 +4841,7 @@
   "fpr-mix": {
    "type": "line",
    "title": "Share of 30-year plans that lasted, by first withdrawal and share in equities",
-   "subtitle": "Share of 1,488 starting months, January 1871 to December 1994, in which the money lasted 30 years, US shares and ten-year bonds",
+   "subtitle": "Share of 1,500 starting months, January 1871 to December 1995, in which the money lasted 30 years, US shares and ten-year bonds",
    "x": [
     "3.0%",
     "3.5%",
@@ -4824,13 +4860,13 @@
      "data": [
       1.0,
       0.9933,
-      0.8333,
-      0.5974,
-      0.4832,
-      0.4073,
-      0.3347,
-      0.2849,
-      0.1875
+      0.8347,
+      0.6007,
+      0.4873,
+      0.412,
+      0.3387,
+      0.2853,
+      0.1867
      ]
     },
     {
@@ -4838,13 +4874,13 @@
      "data": [
       1.0,
       1.0,
-      0.9624,
-      0.8582,
-      0.703,
-      0.578,
-      0.4993,
-      0.3999,
-      0.3353
+      0.9627,
+      0.8593,
+      0.7053,
+      0.5813,
+      0.5033,
+      0.4047,
+      0.336
      ]
     },
     {
@@ -4852,13 +4888,13 @@
      "data": [
       1.0,
       1.0,
-      0.9718,
-      0.9126,
-      0.8078,
-      0.7097,
-      0.6243,
-      0.5255,
-      0.463
+      0.972,
+      0.9133,
+      0.8093,
+      0.712,
+      0.6273,
+      0.5293,
+      0.4673
      ]
     }
    ],
@@ -4868,7 +4904,7 @@
     "The plan takes its first withdrawal on the first day and one every twelve months after that, 30 in total, each raised or lowered with consumer prices. The portfolio is brought back to its mix once a year. No costs or taxes.",
     "Shares are Shiller's real total return price of the S&P Composite index. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly), data to 31 December 2025"
   },
   "fpr-markets": {
    "type": "tabs",
