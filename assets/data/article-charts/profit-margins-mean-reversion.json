@@ -188,12 +188,12 @@
   },
   "pmr-share": {
    "type": "line",
-   "title": "US corporate profits after tax as a share of national income",
+   "title": "US corporate profits after tax as a share of gross domestic income",
    "subtitle": "Share of gross domestic income, yearly, 1947 to 2025, with the average of 1947 to 1999",
    "source": "US Bureau of Economic Analysis, data to 31 December 2025",
    "note": [
     "Gross domestic income adds up everything earned in the economy and equals GDP apart from a small statistical difference. Profits are those of all US corporations, listed or not, with the adjustments for inventories and depreciation.",
-    "The bureau revises its history. In 1999 Warren Buffett read a range of 4% to 6.5% of GDP from 1951 and 3.5% for 1982; in this version the range is 5.1% to 8.0% and 1982 is 5.3%. A limit from that time therefore has to be compared with the same years in this version and not with the number 6%."
+    "In 1999 Warren Buffett read a range of 4% to 6.5% of GDP from 1951 and 3.5% for 1982; in the figures used here the range is 5.1% to 8.0% and 1982 is 5.3%. A limit from that time therefore has to be compared with the same years in these figures and not with the number 6%."
    ],
    "x": [
     "1947",
@@ -451,7 +451,7 @@
   "pmr-forecast": {
    "type": "tabs",
    "title": "Forecasting the profit share with its average or with no change",
-   "subtitle": "Average miss in share of national income, after tax, using only the data up to the year of the forecast",
+   "subtitle": "Average miss in share of gross domestic income, after tax, using only the data up to the year of the forecast",
    "source": "US Bureau of Economic Analysis, data to 31 December 2025",
    "note": [
     "'Back to the average' predicts that the profit share returns to its average since 1947, as known in the year of the forecast. 'No change' predicts that it stays where it is. The first group has 39 forecasts of five years and 34 of ten years, made from 1956 and ending by 1999. The second has 21 and 16, made from 2000 and ending by 2025.",
@@ -739,7 +739,7 @@
        ]
       }
      ],
-     "subtitle": "Share of national income, 1956 to 2025"
+     "subtitle": "Share of gross domestic income, 1956 to 2025"
     }
    ]
   },
@@ -756,7 +756,7 @@
     {
      "type": "line",
      "label": "Before and after",
-     "title": "Corporate profits before and after tax, share of national income",
+     "title": "Corporate profits before and after tax, share of gross domestic income",
      "x": [
       "1947",
       "1948",
@@ -1217,7 +1217,7 @@
   "pmr-pretax": {
    "type": "tabs",
    "title": "Forecasting the profit share before tax",
-   "subtitle": "Average miss in share of national income, before tax, using only the data up to the year of the forecast",
+   "subtitle": "Average miss in share of gross domestic income, before tax, using only the data up to the year of the forecast",
    "source": "US Bureau of Economic Analysis, data to 31 December 2025",
    "note": [
     "The same test as the one after tax, with the same forecast years. Profits are before tax on corporate income, with the adjustments for inventories and depreciation."
