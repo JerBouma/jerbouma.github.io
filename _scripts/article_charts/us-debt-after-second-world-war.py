@@ -53,7 +53,7 @@ def tab(label, chart) -> dict:
 
 def yearly() -> pd.DataFrame:
     """The federal debt, the budget balance, GDP and prices per year."""
-    economics = Economics(start_date="1900-01-01", end_date="2001-12-31")
+    economics = Economics(start_date="1900-01-01", end_date="2025-12-31")
     data = pd.DataFrame(
         {
             "Debt to GDP": economics.get_government_debt_to_gdp_ratio(countries=COUNTRY, level="central")[COUNTRY],
@@ -96,7 +96,7 @@ def charts() -> dict:
     out["wd-debt"] = {
         "type": "tabs",
         "title": "Federal debt of the United States",
-        "subtitle": "Central government debt as a share of nominal GDP and in dollars, yearly, 1940 to 1980",
+        "subtitle": "Central government debt as a share of nominal GDP and in dollars, yearly, 1940 to 1980, and the share of GDP up to 2025",
         "note": [
             "The series is the central government debt of the Global Macro Database, which is the federal government without the states and municipalities. Its level differs from the debt held by the public that the US budget office reports, which was 106% of GDP in 1946 and leaves out the debt held by federal trust funds.",
             "The database's default series switches from central to general government in 1960 and jumps there, which is why the central government series is used for the whole period.",
@@ -105,6 +105,7 @@ def charts() -> dict:
         "tabs": [
             tab("Share of GDP", line("Federal debt of the United States as a share of GDP", first, {"Debt to GDP": "Debt to GDP"}, "percent", 4, area=True)),
             tab("In dollars", line("Federal debt of the United States in dollars", first, {"Debt in dollars": "Federal debt"}, "usd", 0, area=True)),
+            tab("1940 to 2025", line("Federal debt of the United States as a share of GDP", data.loc["1940":"2025"], {"Debt to GDP": "Debt to GDP"}, "percent", 4, area=True)),
         ],
     }
 
