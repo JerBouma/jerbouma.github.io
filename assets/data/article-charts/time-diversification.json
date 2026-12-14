@@ -3,7 +3,7 @@
   "td-loss": {
    "type": "line",
    "title": "Share of holding periods that lost money after inflation, US shares and bonds",
-   "subtitle": "Share of holding periods of 1 to 30 years, from every month, with a return below zero after inflation, and share in which shares returned less than bonds, January 1871 to December 2024",
+   "subtitle": "Share of holding periods of 1 to 30 years, from every month, with a return below zero after inflation, and share in which shares returned less than bonds, January 1871 to December 2025",
    "x": [
     "1",
     "2",
@@ -41,24 +41,24 @@
     {
      "name": "Shares lost",
      "data": [
-      0.3072,
-      0.2511,
-      0.2141,
-      0.1989,
-      0.1885,
-      0.1548,
-      0.1304,
-      0.1284,
-      0.1161,
-      0.1117,
-      0.1218,
-      0.108,
-      0.0857,
-      0.0571,
-      0.0444,
-      0.0248,
+      0.3052,
+      0.2495,
+      0.2127,
+      0.1976,
+      0.1872,
+      0.1538,
+      0.1295,
+      0.1276,
+      0.1153,
+      0.1109,
+      0.1209,
+      0.1072,
+      0.0851,
+      0.0567,
+      0.044,
+      0.0246,
       0.0103,
-      0.0092,
+      0.0091,
       0.0043,
       0.0006,
       0.0,
@@ -76,66 +76,66 @@
     {
      "name": "Bonds lost",
      "data": [
-      0.3617,
-      0.3202,
-      0.2975,
-      0.2889,
-      0.3059,
-      0.3091,
-      0.2914,
-      0.2945,
-      0.296,
-      0.276,
-      0.2955,
-      0.2782,
-      0.2689,
-      0.2702,
+      0.3615,
+      0.3219,
+      0.301,
+      0.2936,
+      0.3106,
+      0.3138,
+      0.2962,
+      0.2993,
+      0.3008,
+      0.281,
+      0.3003,
+      0.2832,
+      0.2741,
+      0.2754,
+      0.2542,
+      0.2542,
+      0.2337,
+      0.2318,
+      0.2414,
+      0.2389,
       0.2488,
-      0.2488,
-      0.2311,
-      0.2335,
-      0.2432,
-      0.2407,
-      0.2506,
-      0.2443,
-      0.2296,
-      0.234,
-      0.2235,
-      0.2207,
-      0.2231,
-      0.2044,
-      0.1867,
-      0.1841
+      0.2431,
+      0.2279,
+      0.2322,
+      0.2218,
+      0.219,
+      0.2214,
+      0.2028,
+      0.1852,
+      0.1827
      ]
     },
     {
      "name": "Shares behind bonds",
      "data": [
-      0.3725,
-      0.3388,
-      0.314,
-      0.2817,
-      0.2701,
-      0.2556,
-      0.2489,
-      0.2163,
-      0.1707,
-      0.1412,
-      0.1474,
-      0.1191,
-      0.1123,
-      0.1048,
-      0.0971,
-      0.0845,
-      0.0377,
-      0.0208,
-      0.0173,
-      0.0187,
+      0.3707,
+      0.3366,
+      0.312,
+      0.2798,
+      0.2683,
+      0.2539,
+      0.2472,
+      0.2149,
+      0.1695,
+      0.1402,
+      0.1464,
+      0.1183,
+      0.1115,
+      0.104,
+      0.0964,
+      0.0839,
+      0.0374,
+      0.0207,
+      0.0172,
+      0.0185,
       0.0075,
-      0.012,
-      0.0089,
-      0.0103,
-      0.0052,
+      0.0119,
+      0.0088,
+      0.0102,
+      0.0051,
       0.0026,
       0.0026,
       0.0033,
@@ -149,19 +149,19 @@
    "note": [
     "Shares are Shiller's real total return price of the S&P Composite index: dividends reinvested, after consumer prices. Holding periods start in every month and run to the same month k years later, so they overlap.",
     "The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield with 119 months left, after consumer prices. The yield is the long interest rate in Shiller's data.",
-    "Of the 1,608 twenty-year periods, one lost money after inflation: June 1901 to June 1921. From 21 years none did."
+    "Of the 1,620 twenty-year periods, one lost money after inflation: June 1901 to June 1921. From 21 years none did."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   },
   "td-range": {
    "type": "tabs",
    "title": "Worst and best return per year of US shares and bonds, by holding period",
-   "subtitle": "Lowest and highest return per year after inflation over holding periods of 1 to 30 years from every month, January 1871 to December 2024",
+   "subtitle": "Lowest and highest return per year after inflation over holding periods of 1 to 30 years from every month, January 1871 to December 2025",
    "note": [
     "Shares are Shiller's real total return price of the S&P Composite index: dividends reinvested, after consumer prices. Holding periods start in every month and run to the same month k years later, so they overlap. Shiller's prices are monthly averages of daily closes, which smooths the one-year extremes.",
     "The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield with 119 months left, after consumer prices. The yield is the long interest rate in Shiller's data."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025",
    "tabs": [
     {
      "type": "line",
@@ -390,7 +390,7 @@
   "td-wealth": {
    "type": "line",
    "title": "What one dollar in US shares became after inflation, worst and best period",
-   "subtitle": "Lowest and highest end value of $1 in shares after inflation, with dividends reinvested, over holding periods of 1 to 30 years from every month, January 1871 to December 2024, log scale",
+   "subtitle": "Lowest and highest end value of $1 in shares after inflation, with dividends reinvested, over holding periods of 1 to 30 years from every month, January 1871 to December 2025, log scale",
    "x": [
     "1",
     "2",
@@ -500,9 +500,10 @@
    "log": true,
    "note": [
     "Shares are Shiller's real total return price of the S&P Composite index: dividends reinvested, after consumer prices. Holding periods start in every month and run to the same month k years later, so they overlap.",
-    "The gap between the two lines is the range of outcomes in money: $0.42 to $2.51 after one year, $1.76 to $23.86 after 30."
+    "The gap between the two lines is the range of outcomes in money: $0.42 to $2.51 after one year, $1.76 to $23.86 after 30.",
+    "The standard deviation of the log return was 0.18 over one year, 0.48 over ten, 0.55 over 20 and 0.46 over 30."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   },
   "td-markets": {
    "type": "tabs",
@@ -510,6 +511,7 @@
    "subtitle": "Share of 20-year and 30-year windows of calendar years with a total return on equity below zero after inflation, local currency, from the start of each series to 2020",
    "note": [
     "Returns include dividends and are deflated with each country's consumer prices. The windows overlap by year and only windows without a missing year count.",
+    "The size of a loss is the part of the money lost at the end of a window, averaged over all losing windows of the 16 markets: 14.5% over one year, 36.1% over ten, 43.2% over 20 and 43.3% over 30.",
     "Series start between 1871 and 1900 (Switzerland, Spain and the Netherlands in 1900, Finland in 1896, Japan in 1886)."
    ],
    "source": "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020",
@@ -615,7 +617,7 @@
   "td-rolling": {
    "type": "line",
    "title": "Return per year over the next 20 years after inflation, US shares and bonds",
-   "subtitle": "Return per year after inflation over the 20 years from each month, by starting month, January 1871 to December 2004 (periods ending January 1891 to December 2024)",
+   "subtitle": "Return per year after inflation over the 20 years from each month, by starting month, January 1871 to December 2005 (periods ending January 1891 to December 2025)",
    "x": [
     "1871-01",
     "1871-02",
@@ -2224,7 +2226,19 @@
     "2004-09",
     "2004-10",
     "2004-11",
-    "2004-12"
+    "2004-12",
+    "2005-01",
+    "2005-02",
+    "2005-03",
+    "2005-04",
+    "2005-05",
+    "2005-06",
+    "2005-07",
+    "2005-08",
+    "2005-09",
+    "2005-10",
+    "2005-11",
+    "2005-12"
    ],
    "series": [
     {
@@ -3837,7 +3851,19 @@
       0.0773,
       0.0792,
       0.078,
-      0.0772
+      0.0772,
+      0.0774,
+      0.0772,
+      0.0744,
+      0.0729,
+      0.0764,
+      0.0771,
+      0.0787,
+      0.0796,
+      0.0815,
+      0.0843,
+      0.082,
+      0.0816
      ]
     },
     {
@@ -5450,7 +5476,19 @@
       0.057,
       0.0588,
       0.0577,
-      0.0569
+      0.0569,
+      0.0571,
+      0.0569,
+      0.0542,
+      0.0528,
+      0.0562,
+      0.0569,
+      0.0585,
+      0.0594,
+      0.0613,
+      0.0641,
+      0.0619,
+      0.0615
      ]
     },
     {
@@ -7063,7 +7101,19 @@
       0.0045,
       0.003,
       0.0023,
-      0.0022
+      0.0022,
+      0.001,
+      0.0016,
+      0.0039,
+      0.0034,
+      0.0019,
+      0.0013,
+      0.0022,
+      0.0032,
+      0.004,
+      0.0053,
+      0.0052,
+      0.0045
      ]
     }
    ],
@@ -7071,9 +7121,9 @@
    "note": [
     "Shares are Shiller's real total return price of the S&P Composite index: dividends reinvested, after consumer prices. Holding periods start in every month and run to the same month k years later, so they overlap. Without dividends is Shiller's real price, the index level after consumer prices.",
     "The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield with 119 months left, after consumer prices. The yield is the long interest rate in Shiller's data.",
-    "Neighbouring starting months share 239 of their 240 months, so the 1,608 periods hold 7 separate twenty-year spans."
+    "Neighbouring starting months share 239 of their 240 months, so the 1,620 periods hold 7 separate twenty-year spans."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   }
  }
 }

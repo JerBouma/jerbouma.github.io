@@ -23,7 +23,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "time-diversification"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2024"
+SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2025"
 SOURCE_JST = "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
 SHARES = (
     "Shares are Shiller's real total return price of the S&P Composite index: dividends reinvested, after consumer "
@@ -51,8 +51,8 @@ def returns_over(log_level: np.ndarray, years: int) -> np.ndarray:
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
 
-    economics = Economics(start_date="1871-01-01", end_date="2024-12-31")
-    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+    economics = Economics(start_date="1871-01-01", end_date="2025-12-31")
+    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
     shiller.index = shiller.index.astype(str)
     months = list(shiller.index)
     prices = shiller["Consumer Price Index"] / shiller["Consumer Price Index"].iloc[0]
@@ -95,7 +95,7 @@ def charts() -> tuple[dict, dict]:
     out["td-loss"] = {
         "type": "line",
         "title": "Share of holding periods that lost money after inflation, US shares and bonds",
-        "subtitle": "Share of holding periods of 1 to 30 years, from every month, with a return below zero after inflation, and share in which shares returned less than bonds, January 1871 to December 2024",
+        "subtitle": "Share of holding periods of 1 to 30 years, from every month, with a return below zero after inflation, and share in which shares returned less than bonds, January 1871 to December 2025",
         "x": x,
         "xname": "Holding period in years",
         "series": [
@@ -131,7 +131,7 @@ def charts() -> tuple[dict, dict]:
     out["td-range"] = {
         "type": "tabs",
         "title": "Worst and best return per year of US shares and bonds, by holding period",
-        "subtitle": "Lowest and highest return per year after inflation over holding periods of 1 to 30 years from every month, January 1871 to December 2024",
+        "subtitle": "Lowest and highest return per year after inflation over holding periods of 1 to 30 years from every month, January 1871 to December 2025",
         "note": [
             SHARES + " Shiller's prices are monthly averages of daily closes, which smooths the one-year extremes.",
             BOND,
@@ -149,7 +149,7 @@ def charts() -> tuple[dict, dict]:
     out["td-wealth"] = {
         "type": "line",
         "title": "What one dollar in US shares became after inflation, worst and best period",
-        "subtitle": "Lowest and highest end value of $1 in shares after inflation, with dividends reinvested, over holding periods of 1 to 30 years from every month, January 1871 to December 2024, log scale",
+        "subtitle": "Lowest and highest end value of $1 in shares after inflation, with dividends reinvested, over holding periods of 1 to 30 years from every month, January 1871 to December 2025, log scale",
         "x": x,
         "xname": "Holding period in years",
         "series": [
@@ -161,6 +161,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             SHARES,
             "The gap between the two lines is the range of outcomes in money: $0.42 to $2.51 after one year, $1.76 to $23.86 after 30.",
+            "The standard deviation of the log return was {0:.2f} over one year, {1:.2f} over ten, {2:.2f} over 20 and {3:.2f} over 30.".format(*(facts["log-return spread"][k] for k in (1, 10, 20, 30))),
         ],
         "source": SOURCE,
     }
@@ -177,6 +178,10 @@ def charts() -> tuple[dict, dict]:
         pooled[k] = {"loss share": round(float((stacked < 0).mean()), 4), "windows": int(stacked.size),
                      "markets with a loss": int((markets[k] > 0).sum()),
                      "worst": {c: round(float(np.exp(windows[c].min() / k) - 1), 4) for c in windows.columns}}
+    facts["average loss in a losing window"] = {}
+    for k in (1, 10, 20, 30):
+        window = log_returns.rolling(k, min_periods=k).sum().stack()
+        facts["average loss in a losing window"][k] = round(float(1 - np.exp(window[window < 0]).mean()), 4)
     facts["markets"] = {k: markets[k].round(3).sort_values(ascending=False).to_dict() for k in (10, 20, 30)}
     facts["pooled"] = pooled
     facts["markets median 20"] = round(float(markets[20].median()), 3)
@@ -193,6 +198,7 @@ def charts() -> tuple[dict, dict]:
         "subtitle": "Share of 20-year and 30-year windows of calendar years with a total return on equity below zero after inflation, local currency, from the start of each series to 2020",
         "note": [
             "Returns include dividends and are deflated with each country's consumer prices. The windows overlap by year and only windows without a missing year count.",
+            "The size of a loss is the part of the money lost at the end of a window, averaged over all losing windows of the 16 markets: {0:.1%} over one year, {1:.1%} over ten, {2:.1%} over 20 and {3:.1%} over 30.".format(*(facts["average loss in a losing window"][k] for k in (1, 10, 20, 30))),
             "Series start between 1871 and 1900 (Switzerland, Spain and the Netherlands in 1900, Finland in 1896, Japan in 1886).",
         ],
         "source": SOURCE_JST,
@@ -213,14 +219,14 @@ def charts() -> tuple[dict, dict]:
     facts["separate twenty-year periods"] = (len(shares) - 1) // (12 * k)
     lows = rolling["shares"]
     facts["twenty-year lows by decade"] = {f"{d}s": (lows[lows.index.str[:3] == str(d)[:3]].idxmin(), round(float(lows[lows.index.str[:3] == str(d)[:3]].min()), 4)) for d in range(1870, 2010, 10)}
-    for start, end in (("1871-01", "1945-12"), ("1946-01", "2024-12")):
+    for start, end in (("1871-01", "1945-12"), ("1946-01", "2025-12")):
         part = np.log(shiller["Real Total Return Price"].loc[start:end].to_numpy())
         r = returns_over(part, 20)
         facts[f"twenty-year {start[:4]}-{end[:4]}"] = {"loss share": round(float((r < 0).mean()), 4), "worst": round(float(np.exp(r.min() / 20) - 1), 4)}
     out["td-rolling"] = {
         "type": "line",
         "title": "Return per year over the next 20 years after inflation, US shares and bonds",
-        "subtitle": "Return per year after inflation over the 20 years from each month, by starting month, January 1871 to December 2004 (periods ending January 1891 to December 2024)",
+        "subtitle": "Return per year after inflation over the 20 years from each month, by starting month, January 1871 to December 2005 (periods ending January 1891 to December 2025)",
         "x": list(rolling.index),
         "series": [
             {"name": "Shares with dividends", "data": values(rolling["shares"])},
