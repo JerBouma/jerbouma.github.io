@@ -4,7 +4,7 @@ seo_title: "Profit Margins and Mean Reversion Since 1947"
 date: 2027-11-18 15:00:00 +0100
 last_modified_at: 2027-11-18
 permalink: /articles/profit-margins-mean-reversion
-excerpt: "Profits after tax averaged 6.2% of US national income from 1947 to 1999 and kept returning to that level. From 2010 to 2025 they averaged 10.2%, and a forecast of a return to the old average missed by more than three points."
+excerpt: "Profits after tax averaged 6.2% of US gross domestic income from 1947 to 1999 and kept returning to that level. From 2010 to 2025 they averaged 10.2%, and a forecast of a return to the old average missed by more than three points."
 description: "Mean reversion of US profit margins from 1947 to 2025: companies give up part of a high margin in ten years, while the economy's profit share moved to 10.2%."
 layout: single
 classes: wide-sidebar article-document
@@ -16,7 +16,7 @@ series: ideas
 standfirst: "Competition should wear down a high margin. For single companies it partly does, but the margin of the whole American economy found a new level, and taxes are a large part of the reason."
 key_points:
   - "Among S&P 500 companies, the gap between the highest and the lowest margins closed by about 40% on average in ten years, over five starting years from 1995 to 2015."
-  - "Up to 1999 a high share of profits in national income fell in the next five years in 12 of 16 cases. From 2000 it fell in 6 of 19."
+  - "Up to 1999 a high share of profits in gross domestic income fell in the next five years in 12 of 16 cases. From 2000 it fell in 6 of 19."
   - "Before tax, the 12.2% of 2010 to 2025 is not far above the 10.9% of the 1950s. The tax rate on those profits went from 46% to 16%."
 cover:
   image: /assets/images/articles/profit-margins-mean-reversion/cover.jpg
@@ -28,7 +28,7 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In November 1999 Warren Buffett [argued in Fortune](https://fortune.com/1999/11/22/warren-buffett-on-stock-market/){:target="_blank"} that you have to be 'wildly optimistic' to believe that corporate profits can hold much above 6% of GDP for any sustained period. From 2010 to 2025 the profits of American companies after tax averaged 10.2% of national income, against 6.2% from 1947 to 1999.
+In November 1999 Warren Buffett [argued in Fortune](https://fortune.com/1999/11/22/warren-buffett-on-stock-market/){:target="_blank"} that you have to be 'wildly optimistic' to believe that corporate profits can hold much above 6% of GDP for any sustained period. From 2010 to 2025 the profits of American companies after tax averaged 10.2% of gross domestic income, which is GDP measured by what everyone earns, against 6.2% from 1947 to 1999.
 
 Do high profit margins come back down? For single companies they partly do, as the theory says. For the economy as a whole they did until 1999, but after that the average moved up and a forecast of a return to the old one was wrong for more than twenty years.
 
@@ -36,7 +36,7 @@ This matters because a valuation nearly always contains a margin. Someone who le
 
 ## Companies Give Up Part of a High Margin
 
-A company that earns a lot attracts competitors, who lower their prices until the extra profit is gone. A company that earns too little changes its business, is taken over or disappears. Eugene Fama and Kenneth French tested this in [Forecasting Profitability and Earnings](https://ideas.repec.org/a/ucp/jnlbus/v73y2000i2p161-75.html){:target="_blank"} in 2000. They measured profitability as the return on assets and found that a company moves back to the mean at about 38% a year, and faster when it's below the mean.
+A company that earns a lot attracts competitors, who lower their prices until the extra profit is gone. A company that earns too little changes its business, is taken over or disappears. Eugene Fama and Kenneth French tested this in [Forecasting Profitability and Earnings](https://doi.org/10.1086/209638){:target="_blank"} in 2000. They measured profitability as the return on assets and found that a company moves back to the mean at about 38% a year, and faster when it's below the mean.
 
 Profit margins can be followed in the same way. I sorted the companies in the S&P 500 by their net profit margin, made five groups and left those groups unchanged for ten years:
 
@@ -113,13 +113,13 @@ average_from_2010 = after_tax.loc[2010:2025].mean()
 years_above = after_tax.index[after_tax > highest_to_1999]
 ```
 {% endcapture %}
-{% include ft-chart.html id="pmr-share" src="/assets/data/article-charts.json" label="US corporate profits after tax as a share of national income, 1947 to 2025" code=code_share mcp="What were US corporate profits after tax as a share of gross domestic income in every year from 1947 to 2025, what was the average of 1947 to 1999, and which years were above the highest value of that period?" %}
+{% include ft-chart.html id="pmr-share" src="/assets/data/article-charts.json" label="US corporate profits after tax as a share of gross domestic income, 1947 to 2025" code=code_share mcp="What were US corporate profits after tax as a share of gross domestic income in every year from 1947 to 2025, what was the average of 1947 to 1999, and which years were above the highest value of that period?" %}
 
-For more than fifty years the share stayed between 5.1% and 8.0%. The 6% Buffett mentioned comes from the figures he had in 1999, and the statistics have been revised upwards since, so the fair comparison is with that highest value of 8.0%, from 1965.
+For more than fifty years the share stayed between 5.1% and 8.0%. The 6% Buffett mentioned comes from the figures he used in 1999. The figures I use put the same years higher, so the fair comparison is with their highest value of 8.0%, from 1965.
 
 **The share went above 8.0% in 2004 and has been there in every year up to 2025 except 2008.** Even the financial crisis only brought it down to 7.5%, which in the old days would have been a very good year. In 2025 it was 11.0%, close to the highest value of 11.1% from 2021.
 
-Jeremy Grantham of the asset manager GMO, a well-known believer in reversion, looked back on it in [his letter of the first quarter of 2017](https://wealthtrack.com/wp-content/uploads/2018/01/This-Time-Seems-Very-Very-Different-by-Jeremy-Grantham.pdf){:target="_blank"}: 'I used to call profit margins the most dependably mean-reverting series in finance. And they were through 1997.'
+Jeremy Grantham of the asset manager GMO, a well-known believer in reversion, looked back on it in [his letter of the first quarter of 2017](https://www.gmo.com/americas/research-library/this-time-seems-very-very-different/){:target="_blank"}: 'I used to call profit margins the most dependably mean-reverting series in finance. And they were through 1997.'
 
 ## From 2000 the Old Average Missed by Three Points
 
@@ -205,9 +205,9 @@ effect = {name: (level / after_tax[2025]) ** (1 / 10) - 1 for name, level in lev
 {% endcapture %}
 {% include ft-chart.html id="pmr-tax" src="/assets/data/article-charts.json" label="US corporate profits before and after tax, and the tax rate on them, 1947 to 2025" code=code_tax mcp="What were US corporate profits and US profits after tax, both as a share of gross domestic income, on average from 1950 to 1959, from 1980 to 1989 and from 2010 to 2025, and what tax rate follows from each pair?" %}
 
-Before tax, companies earned 10.9% of national income in the 1950s and 12.2% from 2010 to 2025. That's higher, but the difference is small next to the one after tax. The tax rate on those profits fell from 46% to 16%. **Compared with the 1950s, about four fifths of the rise after tax comes from the lower tax rate.**
+Before tax, companies earned 10.9% of gross domestic income in the 1950s and 12.2% from 2010 to 2025. That's higher, but the difference is small next to the one after tax. The tax rate on those profits fell from 46% to 16%. **Compared with the 1950s, about four fifths of the rise after tax comes from the lower tax rate.**
 
-Compared with the 1980s the answer turns around. Profits before tax were then only 7.7% of national income, and their recovery explains about three quarters of the rise. Grantham puts most of it down to lower real interest rates combined with more debt, and he also mentions monopoly power. This data can't choose between them.
+Compared with the 1980s the answer turns around. Profits before tax were then only 7.7% of gross domestic income, and their recovery explains about three quarters of the rise. Grantham puts most of it down to lower real interest rates combined with more debt, and he also mentions monopoly power. This data can't choose between them.
 
 The tax rate also needs a closer look. [S corporations](https://www.bea.gov/help/faq/317){:target="_blank"} are companies that pay no federal corporate tax, because their owners pay income tax on the profit. They are counted in these profits, and by 2008 they earned about 27% of them. So part of the lower rate is tax that moved from the company to its owners. Next to that, American companies include the profits they earn abroad, which have little to do with prices and wages at home.
 
@@ -244,7 +244,7 @@ for years in [5, 10]:
 {% endcapture %}
 {% include ft-chart.html id="pmr-pretax" src="/assets/data/article-charts.json" label="Average miss of two forecasts of the US profit share before tax, before and after 2000" code=code_pretax mcp="Using US corporate profits before tax on corporate income, with inventory and capital consumption adjustments, as a share of gross domestic income since 1947, what was the average up to 1965, up to 1985, up to 1999 and up to 2015, and what was the share ten years after each of those years?" %}
 
-**Up to 1999 the average missed by 1.5 points over five years before tax, and no change by 1.3.** So even in the good years the average was the worse forecast. Between the 1950s and the 1980s profits before tax fell from 10.9% to 7.7% of national income, but the tax rate fell as well. The two largely cancelled out, and the share after tax looked stable because of it.
+**Up to 1999 the average missed by 1.5 points over five years before tax, and no change by 1.3.** So even in the good years the average was the worse forecast. Between the 1950s and the 1980s profits before tax fell from 10.9% to 7.7% of gross domestic income, but the tax rate fell as well. The two largely cancelled out, and the share after tax looked stable because of it.
 
 A second trap is to call any margin above its average too high. That average depends on the first year, on the tax rate in it and on which companies are counted. And a high share can fall without a single company doing worse, for example when a tax rate goes up.
 
@@ -270,6 +270,6 @@ I would therefore forecast profits before tax and the tax rate separately, as th
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library, which has the national accounts in its [Economics module](/projects/financetoolkit/docs/economics) and the margins in its [Ratios module](/projects/financetoolkit/docs/ratios). The Python button on each chart shows the code and the MCP button a question that returns the data behind it, for the first chart with four of the companies.
 
-**Further reading:** Eugene Fama and Kenneth French, [Forecasting Profitability and Earnings](https://ideas.repec.org/a/ucp/jnlbus/v73y2000i2p161-75.html){:target="_blank"} (Journal of Business, 2000). Warren Buffett and Carol Loomis, [Mr. Buffett on the Stock Market](https://fortune.com/1999/11/22/warren-buffett-on-stock-market/){:target="_blank"} (Fortune, 1999). Jeremy Grantham, [This Time Seems Very, Very Different](https://wealthtrack.com/wp-content/uploads/2018/01/This-Time-Seems-Very-Very-Different-by-Jeremy-Grantham.pdf){:target="_blank"} (GMO Quarterly Letter, first quarter of 2017), with his own list of reasons for the higher margins.
+**Further reading:** Eugene Fama and Kenneth French, [Forecasting Profitability and Earnings](https://doi.org/10.1086/209638){:target="_blank"} (Journal of Business, 2000). Warren Buffett and Carol Loomis, [Mr. Buffett on the Stock Market](https://fortune.com/1999/11/22/warren-buffett-on-stock-market/){:target="_blank"} (Fortune, 1999). Jeremy Grantham, [This Time Seems Very, Very Different](https://www.gmo.com/americas/research-library/this-time-seems-very-very-different/){:target="_blank"} (GMO Quarterly Letter, first quarter of 2017), with his own list of reasons for the higher margins.
 
 {% include ft-charts-script.html %}

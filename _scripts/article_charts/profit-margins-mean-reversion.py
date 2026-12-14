@@ -87,9 +87,9 @@ def charts() -> tuple[dict, dict]:
     facts["peak"] = [int(after.idxmax()), after.max()]
     level = pd.DataFrame({"After tax": after, "Average 1947 to 1999": old.mean()})
     out["pmr-share"] = {
-        "type": "line", "title": "US corporate profits after tax as a share of national income", "subtitle": "Share of gross domestic income, yearly, 1947 to 2025, with the average of 1947 to 1999", "source": BEA,
+        "type": "line", "title": "US corporate profits after tax as a share of gross domestic income", "subtitle": "Share of gross domestic income, yearly, 1947 to 2025, with the average of 1947 to 1999", "source": BEA,
         "note": ["Gross domestic income adds up everything earned in the economy and equals GDP apart from a small statistical difference. Profits are those of all US corporations, listed or not, with the adjustments for inventories and depreciation.",
-                 "The bureau revises its history. In 1999 Warren Buffett read a range of 4% to 6.5% of GDP from 1951 and 3.5% for 1982; in this version the range is 5.1% to 8.0% and 1982 is 5.3%. A limit from that time therefore has to be compared with the same years in this version and not with the number 6%."],
+                 "In 1999 Warren Buffett read a range of 4% to 6.5% of GDP from 1951 and 3.5% for 1982; in the figures used here the range is 5.1% to 8.0% and 1982 is 5.3%. A limit from that time therefore has to be compared with the same years in these figures and not with the number 6%."],
         **{k: v for k, v in chart("line", "", "", level).items() if k in ("x", "format", "series")},
     }
 
@@ -113,12 +113,12 @@ def charts() -> tuple[dict, dict]:
     facts["years from 2000 below the average known"] = [int(y) for y in gap.loc[2000:].index[gap.loc[2000:, "gap"] <= 0]]
     n5, n10 = facts["errors after tax 5 years"]["n"], facts["errors after tax 10 years"]["n"]
     out["pmr-forecast"] = {
-        "type": "tabs", "title": "Forecasting the profit share with its average or with no change", "subtitle": "Average miss in share of national income, after tax, using only the data up to the year of the forecast", "source": BEA,
+        "type": "tabs", "title": "Forecasting the profit share with its average or with no change", "subtitle": "Average miss in share of gross domestic income, after tax, using only the data up to the year of the forecast", "source": BEA,
         "note": [f"'Back to the average' predicts that the profit share returns to its average since 1947, as known in the year of the forecast. 'No change' predicts that it stays where it is. The first group has {n5[0]} forecasts of five years and {n10[0]} of ten years, made from 1956 and ending by 1999. The second has {n5[1]} and {n10[1]}, made from 2000 and ending by 2025.",
                  "The forecasts overlap, so the second group holds little more than two separate decades. The figures come from the current version of the data, which differs from what a forecaster saw at the time."],
         "tabs": [chart("bar", "Five years", "Average miss of a five-year forecast", errors(after, 5)[0]),
                  chart("bar", "Ten years", "Average miss of a ten-year forecast", errors(after, 10)[0]),
-                 chart("line", "The averages", "Profits after tax and their average since 1947 known in each year", pd.DataFrame({"After tax": after, "Average known": known}).loc[1956:], subtitle="Share of national income, 1956 to 2025")],
+                 chart("line", "The averages", "Profits after tax and their average since 1947 known in each year", pd.DataFrame({"After tax": after, "Average known": known}).loc[1956:], subtitle="Share of gross domestic income, 1956 to 2025")],
     }
 
     # share after tax = share before tax x (1 - tax rate), in logarithms so that the parts add up
@@ -137,13 +137,13 @@ def charts() -> tuple[dict, dict]:
         "note": ["The tax rate is the part of profits before tax that does not arrive as profits after tax, so it is taxes on corporate income divided by profits. It is an average over all corporations and lies below the legal rate.",
                  "S corporations are included in the profits but pay no federal corporate tax, because their owners pay income tax on the profit. Their share of all corporate profits was about 27% in fiscal year 2008 according to the bureau. The growth of this form lowers the measured tax rate without lowering the tax that owners pay.",
                  "In the third tab the growth of the share after tax, from its average in the 1950s or the 1980s to its average of 2010 to 2025, is split in two with logarithms, so that the parts add up to 100%."],
-        "tabs": [chart("line", "Before and after", "Corporate profits before and after tax, share of national income", pd.DataFrame({"Before tax": before, "After tax": after}), subtitle="Share of gross domestic income, yearly, 1947 to 2025"),
+        "tabs": [chart("line", "Before and after", "Corporate profits before and after tax, share of gross domestic income", pd.DataFrame({"Before tax": before, "After tax": after}), subtitle="Share of gross domestic income, yearly, 1947 to 2025"),
                  chart("line", "Tax rate", "Taxes on corporate income as a share of profits", tax.to_frame("Tax rate"), subtitle="Share of corporate profits, yearly, 1947 to 2025"),
                  chart("bar", "The parts", "Parts of the rise in the profit share after tax up to 2010 to 2025", parts, "percent", 3, subtitle="Share of the rise explained by each part")],
     }
 
     out["pmr-pretax"] = {
-        "type": "tabs", "title": "Forecasting the profit share before tax", "subtitle": "Average miss in share of national income, before tax, using only the data up to the year of the forecast", "source": BEA,
+        "type": "tabs", "title": "Forecasting the profit share before tax", "subtitle": "Average miss in share of gross domestic income, before tax, using only the data up to the year of the forecast", "source": BEA,
         "note": ["The same test as the one after tax, with the same forecast years. Profits are before tax on corporate income, with the adjustments for inventories and depreciation."],
         "tabs": [chart("bar", "Five years", "Average miss of a five-year forecast, before tax", errors(before, 5)[0]),
                  chart("bar", "Ten years", "Average miss of a ten-year forecast, before tax", errors(before, 10)[0])],
