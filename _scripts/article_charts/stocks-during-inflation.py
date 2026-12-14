@@ -21,7 +21,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "stocks-during-inflation"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2024"
+SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2025"
 SOURCE_JST = "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
 BUILD = (
     "Shares are Shiller's S&P Composite index with dividends reinvested. Prices and the index are averages or single "
@@ -45,10 +45,32 @@ def per_year(x: pd.Series) -> float:
     return float(np.exp(np.log1p(x).mean()) - 1)
 
 
+def t_gap(returns: pd.Series, group: pd.Series, lags: int = 24) -> float:
+    """t-value of the difference between two groups of overlapping windows (Newey-West)."""
+    x, y = np.c_[np.ones(len(returns)), group.astype(float)], returns.to_numpy()
+    inverse = np.linalg.inv(x.T @ x)
+    beta = inverse @ x.T @ y
+    scores = (y - x @ beta)[:, None] * x
+    middle = scores.T @ scores
+    for lag in range(1, lags + 1):
+        cross = scores[lag:].T @ scores[:-lag]
+        middle += (1 - lag / (lags + 1)) * (cross + cross.T)
+    return float(beta[1] / np.sqrt((inverse @ middle @ inverse)[1, 1]))
+
+
+def t_gap_by_year(returns: pd.Series, group: pd.Series) -> float:
+    """t-value of the difference between two groups of country-years, with errors clustered by calendar year."""
+    x, y = np.c_[np.ones(len(returns)), group.astype(float)], returns.to_numpy()
+    inverse = np.linalg.inv(x.T @ x)
+    beta = inverse @ x.T @ y
+    scores = pd.DataFrame((y - x @ beta)[:, None] * x).groupby(returns.index.get_level_values(0)).sum().to_numpy()
+    return float(beta[1] / np.sqrt((inverse @ scores.T @ scores @ inverse)[1, 1]))
+
+
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+    economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
     shiller.index = shiller.index.astype(str)
     prices, real_index, rate = shiller["Consumer Price Index"], shiller["Real Total Return Price"], shiller["Long Interest Rate"]
     before = rate.shift(1)
@@ -76,15 +98,20 @@ def charts() -> tuple[dict, dict]:
         facts[f"groups {name}"] = table[name].round(4).assign(n=x.groupby("group", observed=False).size(), loss=x.groupby("group", observed=False)["real"].apply(lambda v: r((v < 0).mean(), 3))).to_dict("index")
         facts[f"split {name}"] = {t: {"below": r(x.loc[x["inflation"] < t, "real"].mean()), "above": r(x.loc[x["inflation"] >= t, "real"].mean()), "n above": int((x["inflation"] >= t).sum()), "nominal": [r(x.loc[x["inflation"] < t, "nominal"].mean()), r(x.loc[x["inflation"] >= t, "nominal"].mean())]} for t in (0.04, 0.06)}
         facts[f"R2 {name}"] = {"same": r(x["inflation"].corr(x["real"]) ** 2, 3), "next": r(x["inflation"].corr(x["next"]) ** 2, 3)}
+    skip = ((d.index >= "1917-01") & (d.index <= "1919-12")) | ((d.index >= "1973-01") & (d.index <= "1975-12"))
+    tests = {n: t_gap(x["real"], x["inflation"] >= 0.06) for n, x in (("all", d), ("post", post), ("since 1977", d.loc["1977":]), ("without", d[~skip]))}
+    facts["t-values below against above 6%"] = {n: r(v, 1) for n, v in tests.items()}
+    sizes = {n: x.groupby("group", observed=False).size() for n, x in (("all", d), ("post", post))}
     bars = lambda t: [{"name": "Before inflation", "data": values(t["nominal"])}, {"name": "After inflation", "data": values(t["real"])}]
     out["ifs-groups"] = {
         "type": "tabs",
         "title": "Return on US shares by rate of inflation",
-        "subtitle": "Average total return over 12 months, grouped by consumer price inflation over the same 12 months, United States, to December 2024",
-        "note": [BUILD, "The six groups have 122 to 473 windows since 1872, and 40 to 352 since 1946. The first group since 1946 is small and comes from five stretches: 1949 to 1950, 1954, 1955, 2009 and 2015."],
+        "subtitle": "Average total return over 12 months, grouped by consumer price inflation over the same 12 months, United States, to December 2025",
+        "note": [BUILD, f"The six groups have {sizes['all'].min()} to {sizes['all'].max()} windows since 1872, and {sizes['post'].min()} to {sizes['post'].max()} since 1946. The first group since 1946 is small and comes from five stretches: 1949 to 1950, 1954, 1955, 2009 and 2015.",
+                 f"The difference between the windows below and above 6% has a t-value of {tests['all']:.1f} since 1872 and {tests['post']:.1f} since 1946, with Newey-West errors over 24 months because the windows overlap."],
         "source": SOURCE,
         "tabs": [{"type": "bar", "label": label, "title": title, "x": LABELS, "format": "percent", "series": bars(table[key])}
-                 for label, title, key in (("Since 1872", "12-month windows ending January 1872 to December 2024", "all"), ("Since 1946", "12-month windows ending January 1946 to December 2024", "post"))],
+                 for label, title, key in (("Since 1872", "12-month windows ending January 1872 to December 2025", "all"), ("Since 1946", "12-month windows ending January 1946 to December 2025", "post"))],
     }
     facts["average"] = {n: (r(x["real"].mean()), r(x["nominal"].mean()), r(x["inflation"].mean()), len(x)) for n, x in (("all", d), ("post", post))}
     facts["months below 0 since 1946 by year"] = post[post["inflation"] < 0].groupby(lambda m: m[:4]).size().to_dict()
@@ -105,15 +132,20 @@ def charts() -> tuple[dict, dict]:
         cells = {"Below 4%, falling": ~high & ~up, "Below 4%, rising": ~high & up, "Above 4%, falling": high & ~up, "Above 4%, rising": high & up}
         return {k: (r(getattr(x.loc[m, "real"], how)()), int(m.sum())) for k, m in cells.items()}
     us, sixteen = direction(d, "mean"), direction(world, "mean")
+    moved = d.dropna(subset=["change"]).query("inflation >= 0.04")
+    moved_world = world.dropna(subset=["change"]).query("inflation >= 0.04")
+    gap_us, gap_world = t_gap(moved["real"], moved["change"] > 0), t_gap_by_year(moved_world["real"], moved_world["change"] > 0)
+    facts["t-values rising against falling above 4%"] = {"US": r(gap_us, 1), "16": r(gap_world, 1)}
     facts["direction"] = {"US": us, "US post": direction(post, "mean"), "US median": direction(d, "median"), "16": sixteen, "16 median": direction(world, "median")}
     out["ifs-direction"] = {
         "type": "tabs",
         "title": "Return on shares by level and direction of inflation",
         "subtitle": "Average total return after inflation over 12 months, by whether inflation was above 4% and higher or lower than a year earlier",
-        "note": ["Rising means that inflation over the 12 months was higher than over the 12 months before them. US windows start every month and overlap. The second tab pools calendar years of all 16 countries, each with the same weight."],
+        "note": ["Rising means that inflation over the 12 months was higher than over the 12 months before them. US windows start every month and overlap. The second tab pools calendar years of all 16 countries, each with the same weight.",
+                 f"Above 4%, the difference between rising and falling inflation has a t-value of {gap_us:.1f} in the United States (Newey-West errors over 24 months) and {gap_world:.1f} in the 16 markets (errors clustered by year)."],
         "source": f"{SOURCE}; {SOURCE_JST}",
         "tabs": [{"type": "bar", "label": label, "title": title, "x": list(cells), "format": "percent", "cards": False, "series": [{"name": "Return after inflation", "data": [v[0] for v in cells.values()]}]}
-                 for label, title, cells in (("United States", "12-month windows ending January 1873 to December 2024", us), ("16 markets", "Calendar years, 1871 to 2020", sixteen))],
+                 for label, title, cells in (("United States", "12-month windows ending January 1873 to December 2025", us), ("16 markets", "Calendar years, 1871 to 2020", sixteen))],
     }
 
     # 3. parts of the return
@@ -125,12 +157,12 @@ def charts() -> tuple[dict, dict]:
     out["ifs-parts"] = {
         "type": "tabs",
         "title": "Parts of the return on US shares by rate of inflation",
-        "subtitle": "Average contribution to the log total return after inflation over 12 months, United States, to December 2024",
+        "subtitle": "Average contribution to the log total return after inflation over 12 months, United States, to December 2025",
         "note": ["The three parts add up to the return after inflation, measured in logs, so they differ a little from the percentages in the first chart.",
                  "First tab: earnings over the past 12 months. Months with falling prices are left out, because the collapse and recovery of earnings in 2008 and 2009 decides that group. Second tab: earnings averaged over ten years, which move slowly, so more of each move in the share price counts as a change in valuation."],
         "source": SOURCE,
         "tabs": [{"type": "bar", "label": label, "title": title, "x": list(t.index), "format": "percent", "series": [{"name": c, "data": values(t[c])} for c in cols]}
-                 for label, title, t, cols in (("Earnings of 12 months", "Trailing earnings and P/E, 12-month windows ending 1946 to 2024", later, parts), ("Earnings of ten years", "Ten-year average earnings and CAPE, 12-month windows ending 1882 to 2024", longer, parts_cape))],
+                 for label, title, t, cols in (("Earnings of 12 months", "Trailing earnings and P/E, 12-month windows ending 1946 to 2025", later, parts), ("Earnings of ten years", "Ten-year average earnings and CAPE, 12-month windows ending 1882 to 2025", longer, parts_cape))],
     }
     start, end = shiller.loc["1966-01"], shiller.loc["1982-07"]
     facts["1966-01 to 1982-07"] = (end / start).round(3).to_dict() | {"P/E start, end": (r(start["P/E"], 1), r(end["P/E"], 1))}
@@ -138,7 +170,7 @@ def charts() -> tuple[dict, dict]:
     # 4. horizon
     wealth, level = log(real_index * prices), log(prices)
     slopes = {}
-    for name, first in (("1871 to 2024", "1871-01"), ("1946 to 2024", "1946-01")):
+    for name, first in (("1871 to 2025", "1871-01"), ("1946 to 2025", "1946-01")):
         w, p = wealth.loc[first:], level.loc[first:]
         for years in range(1, 31):
             pair = pd.DataFrame({"r": w.diff(12 * years) / years, "i": p.diff(12 * years) / years}).dropna()
@@ -184,10 +216,9 @@ def charts() -> tuple[dict, dict]:
     }
 
     # checks
-    skip = ((d.index >= "1917-01") & (d.index <= "1919-12")) | ((d.index >= "1973-01") & (d.index <= "1975-12"))
     x = d[~skip]
     facts["without 1917-19 and 1973-75"] = x.groupby("group", observed=False)["real"].mean().round(4).to_dict() | {"above 6%": r(x.loc[x["inflation"] >= 0.06, "real"].mean())}
-    facts["1977 to 2024"] = {t: (r(d.loc["1977":].query("inflation < @t")["real"].mean()), r(d.loc["1977":].query("inflation >= @t")["real"].mean())) for t in (0.04, 0.06)}
+    facts["1977 to 2025"] = {t: (r(d.loc["1977":].query("inflation < @t")["real"].mean()), r(d.loc["1977":].query("inflation >= @t")["real"].mean())) for t in (0.04, 0.06)}
     facts["to 1976"] = {t: (r(d.loc["1946":"1976-12"].query("inflation < @t")["real"].mean()), r(d.loc["1946":"1976-12"].query("inflation >= @t")["real"].mean())) for t in (0.04, 0.06)}
     high = d["inflation"] >= 0.06
     runs = (high != high.shift()).cumsum()[high]
