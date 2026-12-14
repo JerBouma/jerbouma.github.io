@@ -2,9 +2,9 @@
 title: "The 2014 Oil Price Crash: Why Brent Fell 72%"
 seo_title: "Oil Price Crash 2014 Explained: Why Brent Fell 72%"
 date: 2026-11-29 09:00:00 +0100
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-14
 permalink: /articles/oil-price-crash-2014
-excerpt: "Brent crude fell 72% between June 2014 and January 2016, while copper and aluminium fell far less. There was too much oil, and no large producer was willing to cut."
+excerpt: "In the autumn of 2014 the world had more oil than it needed, and the one country that used to step in decided to leave the price alone."
 description: "The 2014 oil price crash explained: Brent fell 72% from June 2014 to January 2016 as US shale grew and OPEC refused to cut, with World Bank and BIS data."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "In November 2014 OPEC chose not to cut output while US shale oil kept coming. The World Bank's commodity prices show how far oil fell and why it stayed down for so long."
-key_points:
-  - "Brent fell from $111.90 a barrel in June 2014 to $30.80 in January 2016, a fall of 72%."
-  - "Copper fell 34% and aluminium 20% over the same months, against 64% and 52% in the 2008 crash, so this was mostly an oil story."
-  - "Brent stayed at half its peak or less for 29 months, against 8 after 2008, and only recovered after OPEC and Russia agreed to cut in late 2016."
+standfirst: "American drillers had found a way to get oil out of rock that had hardly been worth drilling. In the autumn of 2014 the ministers of OPEC had to decide what to do about it."
 cover:
   image: /assets/images/articles/oil-price-crash-2014/cover.jpg
   alt: "A lone red pumpjack in dry grassland in Wyoming, in front of an eroded ridge under a wide sky."
@@ -28,13 +24,13 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In June 2014, a barrel of Brent crude oil cost $111.90 on average. In January 2016 it cost $30.80, a fall of 72% in nineteen months, at a time when the world economy kept growing.
+In the first half of 2014 expensive oil had become normal. A barrel had cost around a hundred dollars or more for over three years, and the countries that export oil had come to count on the income. In the United States it had started a rush. On the plains of North Dakota, where the oil sits in hard shale rock, towns were laying out new streets for the workers and companies that came in.
 
-Why did the oil price collapse without a recession to cause it? Mostly because there was too much oil: US shale production had grown for years, and in November 2014 OPEC decided not to cut its own output to make room for it. Other commodities fell far less, and the price stayed low until the large producers agreed to cut, two years later. That makes it a clear example of how a supply shock differs from a demand shock in commodity markets. I follow the crash from 2014 to 2016 with the World Bank's monthly commodity prices and the Bank for International Settlements' daily exchange rates.
+Over the next two years the price collapsed, and there was no world recession to explain it. This is the story of a group of countries that let the price of oil fall, why they did so, and what it took to change their minds.
 
-## Brent Lost 72% in Nineteen Months
+## OPEC Met in Vienna and Left the Price Alone
 
-Brent is the North Sea crude that serves as the benchmark for most of the world's oil, and WTI (West Texas Intermediate) is its US counterpart. Both in US dollars per barrel, as a monthly average, and in the second tab the same series up to December 2025:
+The price was already sliding when the oil ministers of OPEC, the group of exporting countries led by Saudi Arabia, met in Vienna at the end of November 2014. In its [own statement](https://www.opec.org/pr-detail/84-27-nov-2014.html){:target="_blank"} the group described an "extremely well-supplied market". Venezuela and Iran, which needed the money for their state budgets, asked for a cut in production. Saudi Arabia and the other rich Gulf states refused, and [after five hours they had won](https://www.business-standard.com/article/reuters/saudis-win-case-for-no-opec-output-cut-114112701169_1.html){:target="_blank"}. The Saudi minister, Ali al-Naimi, came out smiling and spoke of "a great decision", while Venezuela's Rafael Ramírez left visibly angry. The price of Brent, the North Sea oil that most of the world uses as its benchmark, and of its American counterpart WTI (West Texas Intermediate), with the years up to December 2025 in the second tab:
 
 {% capture code_brent %}
 ```python
@@ -52,15 +48,13 @@ crash_years = oil.loc["2010-01":"2017-12"]
 {% endcapture %}
 {% include ft-chart.html id="oc-brent" src="/assets/data/article-charts.json" label="Brent and WTI crude oil prices, monthly, 2010 to 2017 and 2010 to 2025" code=code_brent mcp="What were the monthly prices of Brent and WTI crude oil from January 2010 to December 2025 in the World Bank commodity price data, how far did Brent fall between June 2014 and January 2016, and in which month was it first back above its price of June 2014?" %}
 
-From 2011 to mid-2014, Brent stayed mostly between $100 and $125 a barrel. The fall began in July 2014 and sped up after 27 November, when OPEC [kept its production ceiling at 30 million barrels a day](https://www.opec.org/pr-detail/84-27-nov-2014.html){:target="_blank"}. Brent averaged $78.40 that month, $62.30 in December and $48.10 in January 2015.
+**From its peak in the summer of 2014 to its low in January 2016, Brent lost almost three quarters of its price.**
 
-**Brent fell 72% between June 2014 and January 2016, from $111.90 to $30.80 a barrel.** A partial rebound in spring 2015 faded by the summer. As a yearly average, Brent went from $108.90 in 2013 to $52.40 in 2015 and $44.10 in 2016, so for oil producers the income from each barrel roughly halved and stayed there for three years.
+Saudi Arabia had long been the country that pumped less when there was too much oil. Al-Naimi explained a few weeks later why he would not do that again: "[If I reduce, what happens to my market share?](https://www.jamaicaobserver.com/2014/12/22/opec-wont-cut-oil-output-even-at-us20-a-barrel-saudi){:target="_blank"}" The Russians, the Brazilians and the American shale companies would take his customers, he said. Saudi oil is cheap to produce and the country had large savings, so it could live with a low price for longer than most. Whether the price went to $20 or to $60 was, in his words, "irrelevant".
 
-It took until March 2022, the month after Russia invaded Ukraine, for Brent to get back above its price of June 2014, with an average of $115.60. It reached $120.10 that June and then gave up most of the gain over the next three years. In December 2025 it was $62.70 a barrel, 44% below its level of June 2014.
+## Copper and Aluminium Told a Different Story
 
-## Oil Fell Far More Than Metals
-
-An oil price can fall because the world wants less oil or because there is more of it. If demand is the cause, other commodities that depend on industry fall as well. Copper and aluminium are good examples, as both go into construction, cars and machinery. Brent, copper and aluminium with the month of the oil price peak at 100, for the 2014 crash and, in the second tab, for the crash of 2008:
+Oil can become cheaper because the world needs less of it, or because there is more of it. One way to tell the two apart is to look at metals such as copper and aluminium, which go into buildings, cars and machines. When factories and builders slow down, the metals fall as well. That is what happened in 2008, when the financial crisis pushed much of the world into a recession. Oil and the two metals in 2014 to 2016 and, in the second tab, in 2008 to 2010:
 
 {% capture code_commodities %}
 ```python
@@ -85,13 +79,15 @@ fall_2008 = (prices.loc["2008-12"] / prices.loc["2008-07"] - 1) * 100
 {% endcapture %}
 {% include ft-chart.html id="oc-commodities" src="/assets/data/article-charts.json" label="Oil, copper and aluminium prices around the 2014 and 2008 oil price peaks" code=code_commodities mcp="Using the World Bank commodity price data, compare the change in the prices of Brent crude oil, copper and aluminium from June 2014 to January 2016 with their change from July 2008 to December 2008." %}
 
-In the 2008 crash everything fell together. Between July and December 2008, Brent fell 69%, copper 64% and aluminium 52%, because the financial crisis hit demand for all of them at once.
+**This time copper lost about a third, less than half of what oil lost.**
 
-**In 2014 to 2016, copper fell 34% and aluminium 20% while Brent fell 72%.** The world economy did slow, above all in China, and metals fell too, but oil fell more than twice as far as copper. That gap points to something in the oil market itself. Lutz Kilian made this distinction formal in 2009: oil price shocks from supply have different causes and different effects from shocks to global demand, and treating them as one mixes the two up. That the gap comes from supply is my reading, as the chart only shows the size of the moves.
+In 2008 all three had lost more than half of their value within months. The smaller fall of the metals after 2014 points to the oil market itself, and that is also where the World Bank ends up. Its economists [put the first part of the fall](https://blogs.worldbank.org/en/developmenttalk/what-triggered-oil-price-plunge-2014-2016-and-why-it-failed-deliver-economic-impetus-eight-charts){:target="_blank"} mainly down to supply, with booming American production, the new course of OPEC and fading worries about wars in oil countries. Demand became a larger part of it from the middle of 2015, when growth disappointed in China and elsewhere. The metals fit that reading, but they can't prove how much each of these counted for.
 
-## The US Discount Disappeared
+## Shale Oil Found Its Way Out
 
-The supply came from the United States. Horizontal drilling and hydraulic fracturing opened up oil in shale rock in North Dakota and Texas, and US crude production grew year after year. For a while, that oil was stuck. US law allowed almost no crude oil exports, and the pipelines out of the main storage hub at Cushing, Oklahoma, could not keep up. The price difference between Brent and WTI shows it, in US dollars per barrel:
+Drilling sideways through the rock and then breaking it open with water under high pressure, which is known as fracking, had turned places that were of little use before into oil fields. In 2014 American production [grew by more barrels than in any year since 1900](https://www.eia.gov/todayinenergy/detail.php?id=20572){:target="_blank"}, mostly in North Dakota, Texas and New Mexico.
+
+Getting the oil out was harder. The pipelines at Cushing in Oklahoma, the storage hub where the American price is set, [could not carry it all away](https://www.eia.gov/todayinenergy/detail.php?id=11891){:target="_blank"}. Selling it abroad was mostly forbidden, under a law that Congress had passed in 1975 [in the wake of the Arab oil embargo](https://pillsburylaw.com/en/news-and-insights/us-repeals-longstanding-ban-on-export-of-crude-oil.html){:target="_blank"}. So the oil piled up at home. The gap between Brent and WTI:
 
 {% capture code_spread %}
 ```python
@@ -109,13 +105,15 @@ average_2016_2017 = spread.loc["2016":"2017"].mean()
 {% endcapture %}
 {% include ft-chart.html id="oc-spread" src="/assets/data/article-charts.json" label="Brent minus WTI, 2005 to 2017" code=code_spread mcp="Using the World Bank commodity price data, what was the monthly difference between the Brent and WTI crude oil prices from 2005 to 2017, and what was its average in 2011 to 2013 and in 2016 to 2017?" %}
 
-Before 2011 the two traded at about the same price. From 2011 to 2013, WTI was $14.90 a barrel cheaper than Brent on average, and in September 2011 the gap reached $25.30. US refiners bought cheap domestic crude and needed less from abroad, which pushed the extra supply into the world market indirectly.
+**From 2011 to 2013 American oil sold for about $15 a barrel less than Brent, and a few years later the gap was almost gone.**
 
-**By 2016 to 2017 the discount had shrunk to $2.20 a barrel on average.** New pipelines connected the oil fields to the Gulf Coast, and in December 2015 Congress [lifted the 40-year ban on crude oil exports](https://www.energy.senate.gov/2015/12/murkowski-export-ban-repeal-is-a-victory-for-alaska-america-and-the-world){:target="_blank"}. Once US oil could reach the world market directly, shale competed with OPEC oil on the same market.
+Trapped oil still counts in a world market, since American refineries that use cheap oil from home buy less from abroad, and the barrels they no longer need have to find another buyer. New pipelines to the coast then cleared much of the backlog, and in December 2015 Congress [ended the export ban](https://www.energy.senate.gov/2015/12/murkowski-export-ban-repeal-is-a-victory-for-alaska-america-and-the-world){:target="_blank"}.
 
-## Oil Currencies Fell With It
+For the towns in North Dakota the low price was painful. The small town of Crosby had bought land along the highway for the companies that were going to come, and at the start of 2015 [a single building stood there](https://www.csmonitor.com/USA/2015/0124/Low-oil-prices-chill-a-once-hot-oil-town-in-North-Dakota){:target="_blank"} under the new streetlights. "It's like a street to nowhere," the editor of the local newspaper said. The whole oil region [lost thousands of jobs](https://minneapolisfed.org/article/2016/from-red-hot-to-lukewarm-in-the-bakken){:target="_blank"} in the first half of that year, and by the autumn rents had come down sharply in some places. The oil itself kept flowing, partly because the rigs that stayed had become more productive.
 
-For countries that live off oil exports, a lower oil price means fewer dollars coming in, and their currencies fall. Units of each currency per US dollar, with the average of June 2014 at 100, so a higher line is a weaker currency:
+## Russians Rushed to the Shops to Save Their Money
+
+A country that sells oil gets fewer dollars when the price drops, and its currency usually feels it. Russia was in a worse position than most, as it was also under Western sanctions over Ukraine. What a dollar cost in the currencies of six oil exporters, where a higher line means a weaker currency:
 
 {% capture code_currencies %}
 ```python
@@ -135,13 +133,15 @@ fx = fx / fx.loc["2014-06-01":"2014-06-30"].mean() * 100
 {% endcapture %}
 {% include ft-chart.html id="oc-currencies" src="/assets/data/article-charts.json" label="Currencies of oil exporters against the US dollar, 2014 to 2016" code=code_currencies mcp="Using the BIS daily exchange rates, how did the Russian rouble, the Kazakh tenge, the Norwegian krone, the Canadian dollar, the Mexican peso and the Saudi riyal per US dollar change between June 2014 and January 2016?" %}
 
-The rouble fell furthest. On 16 December 2014, the Bank of Russia raised its policy rate from 10.5% to 17% overnight, and the rouble still went from 60.2 to 73.0 per dollar that day. Kazakhstan defended the tenge until August 2015 and then let it float, after which it lost half its value.
+**By January 2016 the rouble had lost more than half of its value against the dollar.**
 
-**Between June 2014 and January 2016, the rouble went from 34.4 to 77.2 per dollar and lost more than half its value.** The dollar rose 46% against the Norwegian krone, 39% against the Mexican peso and 31% against the Canadian dollar. Part of that is the dollar itself, which also rose 25% against the euro. Saudi Arabia kept its peg at 3.75 riyals per dollar and paid for it from its reserves instead. Norway and Canada cut their policy rates and let their currencies take the strain.
+The worst of the panic came in the middle of December 2014. The Bank of Russia [raised its interest rate to 17% in the middle of the night](https://www.irishtimes.com/business/economy/russia-ups-key-interest-rate-to-17-in-middle-of-night-surprise-1.2038955){:target="_blank"}, and the rouble still collapsed during the day that followed. People with savings went to the shops to turn their roubles into something that would keep its value. An Ikea in Moscow was [packed with customers for fitted kitchens](https://www.rappler.com/world/78235-russians-shopping-splurge-ruble-plunges/){:target="_blank"} on a weekday afternoon, and one shopper had just bought [a washing machine](https://www.euronews.com/2014/12/17/rouble-s-plummet-send-russians-running-to-the-shops-to-buy-buy-buy-before-){:target="_blank"} that had gone up by about a quarter in price. Apple stopped its online sales in Russia because it no longer knew what to charge.
 
-## It Lasted Because No One Cut
+Kazakhstan, Russia's neighbour, held on to its exchange rate until August 2015 and then had to let go, after which its currency fell almost as far. Norway, Canada and Mexico saw theirs weaken as well, although part of that was the dollar, which was rising against nearly everything. Saudi Arabia kept the riyal fixed to the dollar and [fell back on its savings](https://csmonitor.com/World/2016/0927/Amid-faltering-oil-revenues-Saudi-Arabia-cuts-public-salaries-for-the-first-time){:target="_blank"} to make up for the lost income.
 
-Oil had crashed before, but this time the low price lasted much longer. Brent as a percentage of its price in the peak month, for the 48 months after the peaks of November 1985, July 2008 and June 2014:
+## The Savings Ran Down Before the Price Came Back
+
+Oil had crashed before. In 1986 it was Saudi Arabia as well that set it off, when it was [fed up with pumping less](https://www.csmonitor.com/1986/0220/opec2.html){:target="_blank"} so that other countries could sell more at a good price. In 2008 demand fell away in the financial crisis, and OPEC answered with [large cuts](https://www.npr.org/2020/04/12/831261657/as-demand-for-oil-dries-up-opec-and-allies-agree-to-historic-cuts-in-output){:target="_blank"} within months. Brent after the three peaks, each as a percentage of its price in the peak month:
 
 {% capture code_crashes %}
 ```python
@@ -165,13 +165,17 @@ months_at_half_or_less = (crashes <= 50).sum()
 {% endcapture %}
 {% include ft-chart.html id="oc-crashes" src="/assets/data/article-charts.json" label="Brent after the peaks of 1985, 2008 and 2014" code=code_crashes mcp="Using the monthly Brent price in the World Bank commodity price data, for the 48 months after November 1985, July 2008 and June 2014, how low did Brent fall as a percentage of its peak month, and in how many months was it at half its peak or less?" %}
 
-All three fell to about a third of their peak. In 1986, Saudi Arabia stopped holding back its own output to defend the price and Brent bottomed eight months after the peak. In 2008, the low came after five months, and OPEC answered with [cuts totalling 4.2 million barrels a day](https://www.npr.org/2020/04/12/831261657/as-demand-for-oil-dries-up-opec-and-allies-agree-to-historic-cuts-in-output){:target="_blank"}.
+**After 2014 Brent spent almost two and a half years at half its peak price or less, against less than a year in each of the earlier crashes.**
 
-**After June 2014, Brent spent 29 months at half its peak or less, against 8 after 2008 and 11 after 1985.** Its low came only after nineteen months, at 27.5% of the peak. OPEC's choice in November 2014 was to keep its market share and let the low price push higher-cost producers, shale among them, out of the market. Only on 30 November 2016 did OPEC [agree to its first cut since 2008](https://www.npr.org/sections/thetwo-way/2016/11/30/503863756/opec-agrees-to-first-cut-in-oil-production-since-2008){:target="_blank"}, 1.2 million barrels a day, joined in December by Russia and other producers outside OPEC.
+Waiting turned out to be expensive, also for the country that had chosen it. Saudi Arabia had a record budget deficit in 2015, and in September 2016 it [cut the salaries of its ministers by a fifth](https://www.cnbc.com/2016/09/27/saudi-arabia-slashes-ministers-pay-cuts-public-sector-bonuses.html){:target="_blank"} and scaled back the extras of other civil servants. Meanwhile the shale companies had learned to [make money at a lower price](https://blogs.worldbank.org/en/developmenttalk/what-triggered-oil-price-plunge-2014-2016-and-why-it-failed-deliver-economic-impetus-eight-charts){:target="_blank"} than before.
 
-## Then and Now: 2020 Showed What a Cut Can Do
+At the end of November 2016 the ministers were back in Vienna, with a new Saudi minister at the table. Khalid al-Falih said his country was prepared to take "[a big hit](https://www.voanews.com/a/opec-oil-output-cut-russia-saudi-big-hit/3617987.html){:target="_blank"}" to get a deal done, and it dropped its demand that its rival Iran should cut as well. OPEC agreed to its [first cut since 2008](https://www.npr.org/sections/thetwo-way/2016/11/30/503863756/opec-agrees-to-first-cut-in-oil-production-since-2008){:target="_blank"}, and in December Russia and other producers from outside the group [joined it](https://www.opec.org/pr-detail/457-10-dec-2016.html){:target="_blank"}.
 
-The same thing happened in 2020, only faster. In March, talks between OPEC and Russia on deeper cuts failed and Saudi Arabia raised its output, just as lockdowns emptied the roads. Brent and WTI in 2019 to 2021 and, in the second tab, the rouble and the krone per dollar, with January 2020 at 100:
+The price recovered from there, but only part of the way. It took until March 2022, the month after Russia invaded Ukraine, before Brent was back above its level of June 2014, and that did not last either. In December 2025 a barrel cost about $63, far below the peak of 2014.
+
+## Then and Now: In 2020 the Standoff Lasted Five Weeks
+
+The alliance with Russia held for just over three years. In March 2020, with the coronavirus spreading from China to the rest of the world, Saudi Arabia wanted to cut further and Russia [refused](https://www.aljazeera.com/economy/2020/03/06/russia-playing-with-fire-as-opec-talks-collapse/){:target="_blank"}. The Kremlin [reportedly saw](https://www.worldoil.com/news/2020/3/6/putin-dumps-opec-to-start-a-war-with-america-s-shale-oil-industry){:target="_blank"} it much as al-Naimi had in 2014: a higher price would mostly be a gift to the American shale companies. Saudi Arabia raised its production in response, just as planes were grounded and roads emptied. The oil price in 2019 to 2021 and, in the second tab, the rouble and the Norwegian krone:
 
 {% capture code_then_now %}
 ```python
@@ -193,9 +197,11 @@ fx = fx / fx.loc["2020-01-01":"2020-01-31"].mean() * 100
 {% endcapture %}
 {% include ft-chart.html id="oc-then-now" src="/assets/data/article-charts.json" label="Oil prices and oil currencies, 2019 to 2021" code=code_then_now mcp="Using the World Bank commodity price data and the BIS daily exchange rates, how did the Brent and WTI crude oil prices and the Russian rouble and Norwegian krone per US dollar move from 2019 to 2021?" %}
 
-Brent fell from $63.60 in January 2020 to $23.30 in April, and within weeks the dollar rose by close to 30% against both the rouble and the krone. This time the producers cut quickly: on 12 April 2020 OPEC and its partners agreed to a record cut of 9.7 million barrels a day.
+**This time Brent was back at its old level in a little over a year.**
 
-**Brent was back at its January 2020 level by March 2021, and spent only two months at half its starting price or less.** Demand came back as well, so the cut explains only part of the recovery. The years after 2014 show how long a glut lasts when no large producer will make room. The series to watch for it are the ones in this article. The oil price against industrial metals helps to tell supply from demand, the Brent-WTI spread shows where the extra oil comes from, and the currencies of the exporters show who pays for it.
+With so many people at home there was hardly anyone to sell the extra oil to. By the middle of April OPEC, Russia and their partners agreed to [the largest cut they had ever made](https://www.npr.org/2020/04/12/831261657/as-demand-for-oil-dries-up-opec-and-allies-agree-to-historic-cuts-in-output){:target="_blank"}. Demand came back later that year as well, so the cut can't take all the credit for the recovery.
+
+What I take from the two episodes is that the length of an oil crash depends a lot on how long the large exporters can afford it, and on whether they are willing to make room for each other. For anyone who follows the oil price, the state budget of Saudi Arabia is worth a look next to the number of rigs in Texas.
 
 
 ### Data and method

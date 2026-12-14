@@ -533,7 +533,8 @@ def oil_crash_charts() -> dict:
         {"1985": "From November 1985", "2008": "From July 2008", "2014": "From June 2014"}, "number",
         subtitle="Monthly average Brent price as a percentage of its price in the peak month, 48 months after November 1985, July 2008 and June 2014",
         xname="Months after the peak",
-        note=["Prices are in dollars of the time, not adjusted for US inflation over the four years. Each line is the monthly average Brent price divided by its price in the peak month."],
+        note=["Prices are in dollars of the time, not adjusted for US inflation over the four years. Each line is the monthly average Brent price divided by its price in the peak month.",
+              "Months at half the peak price or less, out of the 48 shown: 11 after November 1985, 8 after July 2008 and 29 after June 2014."],
         source=WB_SOURCE)
 
     recent_fx = fx.loc["2019-01-01":"2021-12-31", ["Russia", "Norway"]].dropna(how="all").ffill()
