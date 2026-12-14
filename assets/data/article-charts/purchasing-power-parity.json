@@ -3,12 +3,12 @@
   "ppp-long": {
    "type": "tabs",
    "title": "Inflation and exchange rates against the United States",
-   "subtitle": "Per year, 1950 to 2024",
+   "subtitle": "Per year, 1950 to 2025",
    "note": [
-    "Both axes are compound changes per year from the yearly average of 1950 to that of 2024. The line is where purchasing power parity puts every currency: the price of a dollar rises by the difference in inflation. Countries with a currency reform are measured in one currency throughout, and euro countries in euros.",
-    "Left out are Panama and Puerto Rico, which use the dollar, and 12 countries where the rate after prices changes more than fourfold in a single year, such as Ecuador, which switched to the dollar, and Iran and Iraq, where the official rate was far from the market rate. With those 12 included the R² is 96% instead of 99%."
+    "Both axes are compound changes per year from the yearly average of 1950 to that of 2025. The line is where purchasing power parity puts every currency: the price of a dollar rises by the difference in inflation. Countries with a currency reform are measured in one currency throughout, and euro countries in euros.",
+    "Left out are Panama, which uses the dollar, and 10 countries where the rate after prices changes more than fourfold in a single year, such as Ecuador, which switched to the dollar, and Iran and Iraq, where the official rate was far from the market rate. With those 10 included the R² is 96% instead of 99%."
    ],
-   "source": "Global Macro Database, exchange rates and consumer prices, data to 2024",
+   "source": "Global Macro Database, exchange rates and consumer prices, data to 2025",
    "tabs": [
     {
      "type": "scatter",
@@ -21,410 +21,410 @@
      "points": [
       {
        "name": "Singapore",
-       "x": -0.013,
-       "y": -0.0111,
+       "x": -0.0131,
+       "y": -0.0113,
        "label": false
       },
       {
        "name": "Switzerland",
-       "x": -0.0127,
-       "y": -0.0214,
+       "x": -0.0129,
+       "y": -0.0219,
        "label": false
       },
       {
        "name": "Germany",
-       "x": -0.0092,
-       "y": -0.0113,
+       "x": -0.0091,
+       "y": -0.0117,
        "label": false
       },
       {
        "name": "Malaysia",
        "x": -0.008,
-       "y": 0.0054,
+       "y": 0.0045,
        "label": false
       },
       {
        "name": "Malta",
        "x": -0.0061,
-       "y": 0.0014,
+       "y": 0.0009,
        "label": false
       },
       {
        "name": "Luxembourg",
        "x": -0.0048,
-       "y": -0.004,
+       "y": -0.0045,
        "label": false
       },
       {
        "name": "Japan",
-       "x": -0.0048,
+       "x": -0.0046,
        "y": -0.0117,
        "label": false
       },
       {
        "name": "Belgium",
        "x": -0.0022,
-       "y": -0.004,
+       "y": -0.0045,
        "label": false
       },
       {
        "name": "Netherlands",
-       "x": -0.0018,
-       "y": -0.0084,
+       "x": -0.0017,
+       "y": -0.0088,
        "label": false
       },
       {
        "name": "Canada",
        "x": -0.0002,
-       "y": 0.005,
+       "y": 0.0053,
        "label": false
       },
       {
        "name": "Austria",
-       "x": 0.0005,
-       "y": -0.0061,
+       "x": 0.0006,
+       "y": -0.0066,
        "label": false
       },
       {
        "name": "Cyprus",
-       "x": 0.0017,
-       "y": 0.0056,
-       "label": false
-      },
-      {
-       "name": "Hong Kong",
-       "x": 0.005,
-       "y": 0.0042,
+       "x": 0.0013,
+       "y": 0.005,
        "label": false
       },
       {
        "name": "Thailand",
-       "x": 0.0052,
-       "y": 0.0062,
+       "x": 0.0047,
+       "y": 0.0052,
+       "label": false
+      },
+      {
+       "name": "Hong Kong",
+       "x": 0.0048,
+       "y": 0.0042,
        "label": false
       },
       {
        "name": "Morocco",
-       "x": 0.0064,
-       "y": 0.0142,
+       "x": 0.006,
+       "y": 0.0132,
        "label": false
       },
       {
        "name": "France",
-       "x": 0.0068,
-       "y": 0.0075,
+       "x": 0.0064,
+       "y": 0.0068,
        "label": false
       },
       {
        "name": "Denmark",
-       "x": 0.007,
-       "y": -0.0,
+       "x": 0.0068,
+       "y": -0.0006,
        "label": false
       },
       {
        "name": "Sweden",
-       "x": 0.0079,
-       "y": 0.0097,
+       "x": 0.0075,
+       "y": 0.0086,
        "label": false
       },
       {
        "name": "Norway",
-       "x": 0.009,
-       "y": 0.0055,
+       "x": 0.0089,
+       "y": 0.005,
        "label": false
       },
       {
        "name": "Finland",
-       "x": 0.0097,
-       "y": 0.0118,
+       "x": 0.0093,
+       "y": 0.0111,
        "label": false
       },
       {
        "name": "Senegal",
-       "x": 0.0103,
-       "y": 0.0169,
-       "label": false
-      },
-      {
-       "name": "United Kingdom",
-       "x": 0.0118,
-       "y": 0.0107,
+       "x": 0.01,
+       "y": 0.0162,
        "label": false
       },
       {
        "name": "Taiwan",
-       "x": 0.0119,
-       "y": 0.0155,
+       "x": 0.0116,
+       "y": 0.0149,
+       "label": false
+      },
+      {
+       "name": "United Kingdom",
+       "x": 0.0117,
+       "y": 0.0101,
        "label": false
       },
       {
        "name": "Australia",
-       "x": 0.0121,
-       "y": 0.0072,
+       "x": 0.0119,
+       "y": 0.0074,
        "label": false
       },
       {
        "name": "Tunisia",
-       "x": 0.0134,
-       "y": 0.0299,
+       "x": 0.0135,
+       "y": 0.029,
        "label": false
       },
       {
        "name": "Ireland",
-       "x": 0.0139,
-       "y": 0.0097,
+       "x": 0.0137,
+       "y": 0.009,
        "label": false
       },
       {
        "name": "Italy",
-       "x": 0.016,
-       "y": 0.0143,
+       "x": 0.0156,
+       "y": 0.0136,
        "label": false
       },
       {
        "name": "New Zealand",
-       "x": 0.0165,
-       "y": 0.0114,
+       "x": 0.0163,
+       "y": 0.0118,
        "label": false
       },
       {
        "name": "Republic of the Congo",
-       "x": 0.0169,
-       "y": 0.0169,
+       "x": 0.0167,
+       "y": 0.0162,
        "label": false
       },
       {
        "name": "Cameroon",
-       "x": 0.0182,
-       "y": 0.0169,
+       "x": 0.0181,
+       "y": 0.0162,
        "label": false
       },
       {
        "name": "Mauritius",
-       "x": 0.0229,
-       "y": 0.0313,
+       "x": 0.0227,
+       "y": 0.0307,
        "label": false
       },
       {
        "name": "Spain",
-       "x": 0.0241,
-       "y": 0.0184,
+       "x": 0.0238,
+       "y": 0.0176,
        "label": false
       },
       {
        "name": "India",
-       "x": 0.0254,
+       "x": 0.025,
        "y": 0.0395,
        "label": false
       },
       {
        "name": "Guatemala",
-       "x": 0.0295,
-       "y": 0.0281,
+       "x": 0.0289,
+       "y": 0.0276,
        "label": false
       },
       {
        "name": "Portugal",
-       "x": 0.0298,
-       "y": 0.0255,
+       "x": 0.0294,
+       "y": 0.0246,
        "label": false
       },
       {
        "name": "Philippines",
-       "x": 0.0332,
-       "y": 0.0464,
+       "x": 0.0327,
+       "y": 0.0458,
        "label": false
       },
       {
        "name": "Honduras",
-       "x": 0.0339,
-       "y": 0.0346,
+       "x": 0.0337,
+       "y": 0.0348,
        "label": false
       },
       {
        "name": "South Africa",
-       "x": 0.0352,
-       "y": 0.0448,
+       "x": 0.0348,
+       "y": 0.0439,
        "label": false
       },
       {
        "name": "Greece",
-       "x": 0.0366,
-       "y": 0.042,
-       "label": false
-      },
-      {
-       "name": "Algeria",
-       "x": 0.0384,
-       "y": 0.0505,
+       "x": 0.0361,
+       "y": 0.0409,
        "label": false
       },
       {
        "name": "Sri Lanka",
-       "x": 0.039,
-       "y": 0.0577,
-       "label": false
-      },
-      {
-       "name": "Pakistan",
-       "x": 0.0409,
-       "y": 0.0617,
-       "label": false
-      },
-      {
-       "name": "Dominican Republic",
-       "x": 0.0476,
+       "x": 0.0374,
        "y": 0.0568,
        "label": false
       },
       {
-       "name": "Haiti",
-       "x": 0.0508,
-       "y": 0.0452,
+       "name": "Algeria",
+       "x": 0.0377,
+       "y": 0.0496,
+       "label": false
+      },
+      {
+       "name": "Pakistan",
+       "x": 0.0405,
+       "y": 0.061,
+       "label": false
+      },
+      {
+       "name": "Dominican Republic",
+       "x": 0.0472,
+       "y": 0.0566,
        "label": false
       },
       {
        "name": "Kenya",
-       "x": 0.0508,
-       "y": 0.0405,
+       "x": 0.0503,
+       "y": 0.0394,
        "label": false
       },
       {
        "name": "Egypt",
-       "x": 0.0514,
-       "y": 0.068,
+       "x": 0.0522,
+       "y": 0.0682,
+       "label": false
+      },
+      {
+       "name": "Haiti",
+       "x": 0.0532,
+       "y": 0.0445,
        "label": false
       },
       {
        "name": "Costa Rica",
-       "x": 0.0551,
-       "y": 0.063,
+       "x": 0.0539,
+       "y": 0.0618,
        "label": false
       },
       {
        "name": "Guyana",
-       "x": 0.0564,
-       "y": 0.067,
+       "x": 0.0557,
+       "y": 0.0661,
        "label": false
       },
       {
        "name": "Madagascar",
-       "x": 0.0601,
-       "y": 0.0679,
+       "x": 0.06,
+       "y": 0.067,
        "label": false
       },
       {
        "name": "Jamaica",
-       "x": 0.0759,
-       "y": 0.0755,
+       "x": 0.0751,
+       "y": 0.0747,
        "label": false
       },
       {
        "name": "Tanzania",
-       "x": 0.0781,
-       "y": 0.0829,
+       "x": 0.0771,
+       "y": 0.0815,
        "label": false
       },
       {
        "name": "Sao Tome and Principe",
        "x": 0.0843,
-       "y": 0.0943,
+       "y": 0.0924,
        "label": false
       },
       {
        "name": "South Korea",
-       "x": 0.0862,
-       "y": 0.0889,
+       "x": 0.0849,
+       "y": 0.0883,
        "label": false
       },
       {
        "name": "Paraguay",
-       "x": 0.0869,
-       "y": 0.1045,
+       "x": 0.0859,
+       "y": 0.103,
        "label": false
       },
       {
        "name": "Colombia",
-       "x": 0.0882,
-       "y": 0.1087,
+       "x": 0.0873,
+       "y": 0.1072,
        "label": false
       },
       {
        "name": "Mozambique",
-       "x": 0.0883,
-       "y": 0.1098,
+       "x": 0.0873,
+       "y": 0.1082,
        "label": false
       },
       {
        "name": "Iceland",
-       "x": 0.0904,
-       "y": 0.0954,
+       "x": 0.0893,
+       "y": 0.093,
        "label": false
       },
       {
        "name": "Mexico",
-       "x": 0.1098,
-       "y": 0.109,
+       "x": 0.1084,
+       "y": 0.1082,
        "pos": "right"
       },
       {
        "name": "Israel",
-       "x": 0.1501,
-       "y": 0.1688,
+       "x": 0.148,
+       "y": 0.1653,
        "pos": "left"
       },
       {
        "name": "Zambia",
-       "x": 0.1528,
-       "y": 0.1526,
+       "x": 0.1522,
+       "y": 0.1499,
        "label": false
       },
       {
        "name": "Ghana",
-       "x": 0.1663,
-       "y": 0.1792,
+       "x": 0.1656,
+       "y": 0.1747,
        "pos": "right"
       },
       {
        "name": "Chile",
-       "x": 0.2224,
-       "y": 0.2548,
+       "x": 0.2194,
+       "y": 0.2511,
        "pos": "left"
       },
       {
        "name": "Turkey",
-       "x": 0.2282,
-       "y": 0.2449,
+       "x": 0.2293,
+       "y": 0.2443,
        "label": false
       },
       {
        "name": "Uruguay",
-       "x": 0.2608,
-       "y": 0.2546,
+       "x": 0.2572,
+       "y": 0.2511,
        "pos": "right"
       },
       {
        "name": "Peru",
-       "x": 0.3157,
-       "y": 0.2987,
+       "x": 0.3107,
+       "y": 0.2933,
        "pos": "right"
       },
       {
        "name": "Angola",
-       "x": 0.4405,
-       "y": 0.3856,
+       "x": 0.4365,
+       "y": 0.3804,
        "pos": "right"
       },
       {
        "name": "Brazil",
-       "x": 0.5655,
-       "y": 0.5899,
+       "x": 0.5566,
+       "y": 0.5809,
        "pos": "left"
       },
       {
        "name": "Argentina",
-       "x": 0.5819,
-       "y": 0.5909,
+       "x": 0.5792,
+       "y": 0.5875,
        "pos": "topleft"
       }
      ],
@@ -450,212 +450,212 @@
      "points": [
       {
        "name": "Singapore",
-       "x": -0.013,
-       "y": -0.0111,
+       "x": -0.0131,
+       "y": -0.0113,
        "label": false
       },
       {
        "name": "Switzerland",
-       "x": -0.0127,
-       "y": -0.0214,
+       "x": -0.0129,
+       "y": -0.0219,
        "pos": "right"
       },
       {
        "name": "Germany",
-       "x": -0.0092,
-       "y": -0.0113,
+       "x": -0.0091,
+       "y": -0.0117,
        "pos": "bottom"
       },
       {
        "name": "Malaysia",
        "x": -0.008,
-       "y": 0.0054,
+       "y": 0.0045,
        "pos": "top"
       },
       {
        "name": "Malta",
        "x": -0.0061,
-       "y": 0.0014,
+       "y": 0.0009,
        "label": false
       },
       {
        "name": "Luxembourg",
        "x": -0.0048,
-       "y": -0.004,
+       "y": -0.0045,
        "label": false
       },
       {
        "name": "Japan",
-       "x": -0.0048,
+       "x": -0.0046,
        "y": -0.0117,
        "pos": "right"
       },
       {
        "name": "Belgium",
        "x": -0.0022,
-       "y": -0.004,
+       "y": -0.0045,
        "label": false
       },
       {
        "name": "Netherlands",
-       "x": -0.0018,
-       "y": -0.0084,
+       "x": -0.0017,
+       "y": -0.0088,
        "label": false
       },
       {
        "name": "Canada",
        "x": -0.0002,
-       "y": 0.005,
+       "y": 0.0053,
        "pos": "top"
       },
       {
        "name": "Austria",
-       "x": 0.0005,
-       "y": -0.0061,
+       "x": 0.0006,
+       "y": -0.0066,
        "label": false
       },
       {
        "name": "Cyprus",
-       "x": 0.0017,
-       "y": 0.0056,
-       "label": false
-      },
-      {
-       "name": "Hong Kong",
-       "x": 0.005,
-       "y": 0.0042,
+       "x": 0.0013,
+       "y": 0.005,
        "label": false
       },
       {
        "name": "Thailand",
-       "x": 0.0052,
-       "y": 0.0062,
+       "x": 0.0047,
+       "y": 0.0052,
+       "label": false
+      },
+      {
+       "name": "Hong Kong",
+       "x": 0.0048,
+       "y": 0.0042,
        "label": false
       },
       {
        "name": "Morocco",
-       "x": 0.0064,
-       "y": 0.0142,
+       "x": 0.006,
+       "y": 0.0132,
        "label": false
       },
       {
        "name": "France",
-       "x": 0.0068,
-       "y": 0.0075,
+       "x": 0.0064,
+       "y": 0.0068,
        "label": false
       },
       {
        "name": "Denmark",
-       "x": 0.007,
-       "y": -0.0,
+       "x": 0.0068,
+       "y": -0.0006,
        "pos": "right"
       },
       {
        "name": "Sweden",
-       "x": 0.0079,
-       "y": 0.0097,
+       "x": 0.0075,
+       "y": 0.0086,
        "label": false
       },
       {
        "name": "Norway",
-       "x": 0.009,
-       "y": 0.0055,
+       "x": 0.0089,
+       "y": 0.005,
        "label": false
       },
       {
        "name": "Finland",
-       "x": 0.0097,
-       "y": 0.0118,
+       "x": 0.0093,
+       "y": 0.0111,
        "label": false
       },
       {
        "name": "Senegal",
-       "x": 0.0103,
-       "y": 0.0169,
-       "label": false
-      },
-      {
-       "name": "United Kingdom",
-       "x": 0.0118,
-       "y": 0.0107,
+       "x": 0.01,
+       "y": 0.0162,
        "label": false
       },
       {
        "name": "Taiwan",
-       "x": 0.0119,
-       "y": 0.0155,
+       "x": 0.0116,
+       "y": 0.0149,
+       "label": false
+      },
+      {
+       "name": "United Kingdom",
+       "x": 0.0117,
+       "y": 0.0101,
        "label": false
       },
       {
        "name": "Australia",
-       "x": 0.0121,
-       "y": 0.0072,
+       "x": 0.0119,
+       "y": 0.0074,
        "pos": "right"
       },
       {
        "name": "Tunisia",
-       "x": 0.0134,
-       "y": 0.0299,
+       "x": 0.0135,
+       "y": 0.029,
        "pos": "left"
       },
       {
        "name": "Ireland",
-       "x": 0.0139,
-       "y": 0.0097,
+       "x": 0.0137,
+       "y": 0.009,
        "label": false
       },
       {
        "name": "Italy",
-       "x": 0.016,
-       "y": 0.0143,
+       "x": 0.0156,
+       "y": 0.0136,
        "label": false
       },
       {
        "name": "New Zealand",
-       "x": 0.0165,
-       "y": 0.0114,
+       "x": 0.0163,
+       "y": 0.0118,
        "label": false
       },
       {
        "name": "Republic of the Congo",
-       "x": 0.0169,
-       "y": 0.0169,
+       "x": 0.0167,
+       "y": 0.0162,
        "label": false
       },
       {
        "name": "Cameroon",
-       "x": 0.0182,
-       "y": 0.0169,
+       "x": 0.0181,
+       "y": 0.0162,
        "label": false
       },
       {
        "name": "Mauritius",
-       "x": 0.0229,
-       "y": 0.0313,
+       "x": 0.0227,
+       "y": 0.0307,
        "label": false
       },
       {
        "name": "Spain",
-       "x": 0.0241,
-       "y": 0.0184,
+       "x": 0.0238,
+       "y": 0.0176,
        "pos": "right"
       },
       {
        "name": "India",
-       "x": 0.0254,
+       "x": 0.025,
        "y": 0.0395,
        "pos": "left"
       },
       {
        "name": "Guatemala",
-       "x": 0.0295,
-       "y": 0.0281,
+       "x": 0.0289,
+       "y": 0.0276,
        "label": false
       },
       {
        "name": "Portugal",
-       "x": 0.0298,
-       "y": 0.0255,
+       "x": 0.0294,
+       "y": 0.0246,
        "pos": "bottom"
       }
      ],
@@ -675,12 +675,12 @@
   "ppp-horizon": {
    "type": "tabs",
    "title": "Inflation and exchange rates by length of period",
-   "subtitle": "19 rich countries against the US dollar, all periods of each length between 1973 and 2024",
+   "subtitle": "19 rich countries against the US dollar, all periods of each length between 1973 and 2025",
    "note": [
     "The R² is the share of the differences in exchange rate changes that goes with the differences in inflation. The median inflation gap is how far prices in the country and the United States moved apart. The median gap to parity is how far the exchange rate ended from where that inflation alone would have put it.",
-    "The periods overlap, so there are far fewer independent observations than periods: 51 years hold only two and a half periods of 20 years. The ten euro countries in the set share an exchange rate from 1999, but have their own inflation."
+    "The periods overlap, so there are far fewer independent observations than periods: 52 years hold only two and a half periods of 20 years. The ten euro countries in the set share an exchange rate from 1999, but have their own inflation."
    ],
-   "source": "Global Macro Database, exchange rates and consumer prices, data to 2024",
+   "source": "Global Macro Database, exchange rates and consumer prices, data to 2025",
    "tabs": [
     {
      "type": "bar",
@@ -703,15 +703,15 @@
       {
        "name": "R²",
        "data": [
-        0.101,
-        0.136,
+        0.102,
+        0.137,
         0.171,
-        0.214,
-        0.401,
-        0.616,
-        0.668,
-        0.632,
-        0.661
+        0.212,
+        0.4,
+        0.598,
+        0.657,
+        0.626,
+        0.636
        ]
       }
      ]
@@ -737,29 +737,29 @@
       {
        "name": "Inflation gap",
        "data": [
-        0.0117,
-        0.022,
-        0.0307,
-        0.0451,
-        0.0833,
-        0.1092,
-        0.1444,
-        0.1727,
-        0.1939
+        0.0113,
+        0.0217,
+        0.0303,
+        0.0447,
+        0.0828,
+        0.1088,
+        0.1433,
+        0.1692,
+        0.1912
        ]
       },
       {
        "name": "Gap to parity",
        "data": [
-        0.0545,
-        0.094,
-        0.1233,
-        0.1601,
-        0.2308,
-        0.1492,
-        0.1585,
-        0.2047,
-        0.1922
+        0.0537,
+        0.0918,
+        0.1199,
+        0.1568,
+        0.2272,
+        0.1505,
+        0.1614,
+        0.2,
+        0.1974
        ]
       }
      ]
@@ -769,7 +769,7 @@
   "ppp-real": {
    "type": "line",
    "title": "Three currencies against the dollar after prices",
-   "subtitle": "Value in dollars adjusted for consumer prices in both countries, average of 1973 to 2024 = 100",
+   "subtitle": "Value in dollars adjusted for consumer prices in both countries, average of 1973 to 2025 = 100",
    "x": [
     "1973",
     "1974",
@@ -822,197 +822,201 @@
     "2021",
     "2022",
     "2023",
-    "2024"
+    "2024",
+    "2025"
    ],
    "format": "number",
    "series": [
     {
      "name": "Pound",
      "data": [
-      102.5,
-      102.0,
-      108.3,
-      96.4,
-      101.0,
-      110.8,
-      122.6,
-      136.5,
-      119.3,
-      105.7,
-      93.3,
-      81.9,
-      80.1,
-      92.7,
-      103.0,
-      111.6,
-      103.1,
-      113.7,
-      116.3,
-      117.2,
-      99.8,
-      101.2,
-      104.1,
-      102.4,
-      107.0,
-      108.2,
-      104.8,
-      95.5,
-      89.5,
-      93.0,
-      100.3,
+      102.8,
+      102.3,
+      108.6,
+      96.7,
+      101.3,
       111.1,
-      108.7,
-      109.2,
-      118.1,
-      108.0,
-      94.3,
-      94.7,
-      99.6,
+      122.9,
+      136.9,
+      119.6,
+      106.0,
+      93.6,
+      82.2,
+      80.4,
+      93.0,
+      103.3,
+      111.9,
+      103.4,
+      114.0,
+      116.6,
+      117.5,
+      100.1,
+      101.5,
+      104.4,
+      102.7,
+      107.3,
+      108.5,
+      105.1,
+      95.8,
+      89.8,
+      93.3,
+      100.6,
+      111.4,
+      109.1,
+      109.5,
+      118.5,
+      108.4,
+      94.5,
+      95.0,
+      99.9,
+      99.4,
       99.2,
-      98.9,
-      104.0,
-      96.5,
-      84.7,
-      81.2,
-      84.2,
-      80.5,
+      104.3,
+      96.8,
+      84.9,
+      81.4,
+      84.4,
       80.7,
-      84.7,
-      76.6,
-      79.7,
-      81.6
+      80.9,
+      85.0,
+      76.8,
+      79.9,
+      81.9,
+      85.0
      ]
     },
     {
      "name": "Yen",
      "data": [
-      74.8,
-      77.1,
-      77.7,
-      80.5,
-      90.2,
-      111.5,
-      99.8,
-      91.7,
-      89.5,
-      76.6,
-      79.4,
+      75.5,
       77.8,
-      76.4,
-      106.9,
-      120.1,
-      131.0,
-      118.8,
-      110.8,
-      118.0,
-      123.9,
-      138.9,
-      148.1,
-      156.2,
-      131.5,
-      117.6,
+      78.4,
+      81.2,
+      91.0,
+      112.4,
+      100.7,
+      92.5,
+      90.2,
+      77.3,
+      80.1,
+      78.5,
+      77.1,
       107.8,
-      120.8,
-      122.5,
-      105.0,
-      99.4,
-      104.6,
-      109.2,
-      103.4,
-      95.1,
-      91.4,
-      101.6,
-      111.2,
-      115.9,
-      123.2,
-      120.6,
-      97.4,
-      90.9,
-      80.0,
-      87.9,
-      83.8,
-      83.8,
-      83.9,
+      121.1,
+      132.1,
+      119.8,
+      111.7,
+      119.1,
+      124.9,
+      140.1,
+      149.4,
+      157.5,
+      132.7,
+      118.6,
+      108.7,
+      121.9,
+      123.6,
+      105.9,
+      100.2,
+      105.5,
+      110.1,
+      104.3,
+      95.9,
+      92.2,
+      102.4,
+      112.2,
+      116.9,
+      124.3,
+      121.7,
+      98.3,
+      91.7,
+      80.7,
+      88.7,
+      84.5,
       84.6,
-      78.3,
-      62.1,
-      57.6,
-      53.4
+      84.6,
+      85.3,
+      79.0,
+      62.6,
+      58.1,
+      53.8,
+      54.8
      ]
     },
     {
      "name": "Swiss franc",
      "data": [
-      76.0,
-      79.9,
-      90.1,
-      89.6,
-      88.6,
-      111.7,
-      111.9,
+      75.9,
+      79.8,
+      90.0,
+      89.5,
+      88.5,
+      111.6,
+      111.8,
       101.8,
-      83.8,
-      80.6,
-      77.8,
+      83.7,
+      80.5,
+      77.7,
       68.6,
-      65.7,
-      88.7,
+      65.6,
+      88.6,
       104.5,
       104.1,
-      91.8,
-      108.1,
-      106.2,
+      91.7,
+      108.0,
+      106.1,
       109.6,
-      104.5,
+      104.4,
       111.1,
-      127.1,
-      119.2,
-      99.7,
+      127.0,
+      119.1,
+      99.6,
       98.3,
       93.4,
-      81.7,
+      81.6,
       80.3,
-      86.3,
-      98.2,
+      86.2,
+      98.1,
       104.4,
       101.8,
       99.1,
       101.4,
       110.8,
-      110.5,
+      110.4,
       113.9,
-      130.2,
+      130.1,
       119.6,
       119.1,
-      118.7,
+      118.6,
       111.4,
-      107.1,
-      105.5,
-      104.6,
+      107.0,
+      105.4,
+      104.5,
       101.5,
       105.4,
       103.9,
       94.7,
       98.7,
-      99.0
+      98.9,
+      102.3
      ]
     }
    ],
    "note": [
-    "Yearly averages. Above 100 the currency buys more in the United States than it did on average over these 52 years, compared with what it buys at home. If purchasing power parity held every year, the lines would be flat.",
-    "The average runs to 2024, so nobody could have known it in an earlier year. The test in the next chart uses only the 20 years before."
+    "Yearly averages. Above 100 the currency buys more in the United States than it did on average over these 53 years, compared with what it buys at home. If purchasing power parity held every year, the lines would be flat.",
+    "The average runs to 2025, so nobody could have known it in an earlier year. The test in the next chart uses only the 20 years before."
    ],
-   "source": "Global Macro Database, exchange rates and consumer prices, data to 2024"
+   "source": "Global Macro Database, exchange rates and consumer prices, data to 2025"
   },
   "ppp-after": {
    "type": "tabs",
    "title": "What cheap and expensive currencies did next",
-   "subtitle": "Average change after inflation, starting years 1973 to 2023 for one year and 1973 to 2019 for five",
+   "subtitle": "Average change after inflation, starting years 1973 to 2024 for one year and 1973 to 2020 for five",
    "note": [
     "The first tab compares the value of each of nine currencies in dollars, after prices, with its own average over the 20 years to that moment. The nine are the pound, the German mark (later the euro), the yen, the Swiss franc, the Swedish and Norwegian krona, and the Canadian, Australian and New Zealand dollars.",
     "The second tab ranks the nine and the US dollar on that gap each year and measures the change after inflation against the average of all ten. The five-year periods overlap, so the number of independent cases is small."
    ],
-   "source": "Global Macro Database, exchange rates and consumer prices, data to 2024",
+   "source": "Global Macro Database, exchange rates and consumer prices, data to 2025",
    "tabs": [
     {
      "type": "bar",
@@ -1031,8 +1035,8 @@
       {
        "name": "Next year",
        "data": [
-        0.0081,
-        -0.0027,
+        0.0084,
+        -0.0023,
         -0.0081,
         -0.0147,
         -0.014
@@ -1041,8 +1045,8 @@
       {
        "name": "Next five years",
        "data": [
-        0.1216,
-        0.0151,
+        0.1046,
+        0.012,
         -0.0593,
         -0.065,
         -0.1164
@@ -1067,21 +1071,21 @@
       {
        "name": "Next year",
        "data": [
-        0.0088,
-        -0.0035,
+        0.0089,
+        -0.0033,
         -0.006,
-        0.0021,
-        -0.0014
+        0.0018,
+        -0.0013
        ]
       },
       {
        "name": "Next five years",
        "data": [
-        0.0384,
-        0.0186,
-        -0.0367,
-        -0.0329,
-        0.0148
+        0.0376,
+        0.0159,
+        -0.0352,
+        -0.0323,
+        0.0161
        ]
       }
      ]
