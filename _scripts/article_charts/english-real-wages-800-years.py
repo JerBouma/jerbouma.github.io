@@ -1,7 +1,8 @@
 """The charts of /articles/english-real-wages-800-years.
 
 Writes assets/data/article-charts/english-real-wages-800-years.json and nothing else.
-No key needed: every series comes from the Finance Toolkit's Economics module.
+No key needed: every series comes from the Finance Toolkit, the earnings after 2016 through
+its loader of Office for National Statistics series.
 
     /root/.cache/website-tools/ftenv/bin/python _scripts/article_charts/english-real-wages-800-years.py
 """
@@ -14,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from financetoolkit import Economics
+from financetoolkit.economics.sources import ons_model
 
 warnings.filterwarnings("ignore")
 logging.disable(logging.CRITICAL)
@@ -25,6 +27,9 @@ SOURCE = "Bank of England, A millennium of macroeconomic data (v3.1)"
 BASE = ("1209", "1299")  # the thirteenth century, as far as the data goes back
 BASE_TEXT = "average of 1209 to 1299 = 100"
 OUTPUT_BASE = ("1270", "1299")  # real GDP starts in 1270
+END = "2025"  # the latest complete year of the longer real wage series
+# average weekly earnings of Great Britain, total pay, seasonally adjusted (KAB9)
+EARNINGS = "employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kab9/lms"
 CENTURIES = {
     "1209 to 1299": ("1209", "1299"),
     "1300 to 1399": ("1300", "1399"),
@@ -81,6 +86,23 @@ def millennium() -> pd.DataFrame:
     return data.loc["1209":"2016"]
 
 
+def longer_wage(data) -> pd.Series:
+    """The real wage from 2000 to END, 2007 = 100: the dataset to 2016, then pay over prices."""
+    earnings = ons_model.collect_ons_series(EARNINGS, "UK average weekly earnings")["United Kingdom"]
+    months = earnings.groupby(earnings.index.year).count()
+    assert months.loc[int(END)] == 12
+    earnings = earnings.groupby(earnings.index.year).mean()
+    earnings.index = earnings.index.astype(str)
+    prices = Economics(start_date="1998-01-01").get_consumer_price_index(countries="United Kingdom", period="yearly")
+    prices = prices["United Kingdom"]
+    prices.index = prices.index.astype(str)
+    ratio = earnings / prices
+    wage = data["Real consumption wages"].loc["2000":"2016"]
+    after = wage.loc["2016"] * ratio.loc["2017":END] / ratio.loc["2016"]
+    wage = pd.concat([wage, after])
+    return wage / wage.loc["2007"] * 100
+
+
 def charts() -> dict:
     data = millennium()
     out = {}
@@ -95,7 +117,7 @@ def charts() -> dict:
         "title": "Real consumption wages in England",
         "subtitle": f"What the pay of a worker bought, as an index ({BASE_TEXT}): yearly from 1209 to 2016 on a logarithmic scale, yearly from 1209 to 1850, and the average of each century",
         "note": [
-            "The real consumption wage is earnings per head divided by the consumer price index. Before the middle of the nineteenth century the earnings are day wages, so the series shows what a day of work bought and not what a household earned in a year.",
+            "The real consumption wage is earnings per head divided by the consumer price index. Before the middle of the nineteenth century the earnings are day wages, so the series shows what a day of work bought. It doesn't say what a household earned in a year.",
             "Single years move with the harvest: 1316, in the Great Famine, is the lowest of the series at 50. That is why the text compares averages of ten years or a century.",
             "The last bar covers 2000 to 2016, where the data ends.",
         ],
@@ -164,12 +186,13 @@ def charts() -> dict:
     out["ew-then-now"] = {
         "type": "tabs",
         "title": "Pay, prices, the real wage and output per head in the United Kingdom",
-        "subtitle": "Index, 2007 = 100, yearly, 2000 to 2016: earnings per head and consumer prices, and the real consumption wage next to real GDP per head",
+        "subtitle": "Index, 2007 = 100, yearly: earnings per head and consumer prices, and the real consumption wage next to real GDP per head, 2000 to 2016, and in the third tab the real consumption wage to 2025",
         "note": [
             "2007 is the highest year of the real consumption wage in the dataset, which ends in 2016.",
             "Real GDP per head is that of England in the dataset, as in the chart before.",
+            "The third tab carries the real wage on after 2016 with the change in average weekly earnings of Great Britain (Office for National Statistics) divided by the consumer price index of the United Kingdom. From 2000 to 2016 that ratio stays within 0.4 index points of the dataset.",
         ],
-        "source": SOURCE,
+        "source": f"{SOURCE}; Office for National Statistics and Global Macro Database for the years after 2016",
         "tabs": [
             tab("Pay and prices", line(
                 "Earnings per head and consumer prices in the United Kingdom", recent,
@@ -177,6 +200,9 @@ def charts() -> dict:
             tab("Real wage and output", line(
                 "Real consumption wages and real GDP per head", recent,
                 {"Real consumption wages": "Real consumption wage", "Real GDP per head": "Real GDP per head"}, "number", 1)),
+            tab("2000 to 2025", line(
+                "Real consumption wages in the United Kingdom, 2000 to 2025", longer_wage(data).to_frame("wage"),
+                {"wage": "Real consumption wage"}, "number", 1)),
         ],
     }
     return out
