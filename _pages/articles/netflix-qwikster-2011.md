@@ -68,7 +68,7 @@ ratio_at_the_peak = prices.loc["2011-07-13", "NFLX"] * 70 / trailing["2011Q1"]
 ratio_at_the_low = prices.loc["2012-09-25", "NFLX"] * 70 / trailing["2012Q2"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="qk-price" src="/assets/data/article-charts.json" label="Share price of Netflix and the S&P 500, closing prices with 13 July 2011 set to 100, daily from July to December 2011 and weekly from January 2010 to December 2013 and December 2025" code=code_price mcp="What were the daily closing prices of Netflix (NFLX) and the S&P 500 (^GSPC) from 1 July 2011 to 31 December 2025, how far was Netflix below its close of 13 July 2011 on 16 September and on 25 November 2011, how much did it fall on 25 October 2011, and how many times its close of 13 July 2011 was each on 31 December 2025?" %}
+{% include ft-chart.html id="qk-price" src="/assets/data/article-charts.json" label="Share price of Netflix and the S&P 500, closing prices with 13 July 2011 set to 100, daily from July to December 2011 and weekly for 2010 to 2013 and 2010 to 2025" code=code_price mcp="What were the daily closing prices of Netflix (NFLX) and the S&P 500 (^GSPC) from 1 July 2011 to 31 December 2025, how far was Netflix below its close of 13 July 2011 on 16 September and on 25 November 2011, how much did it fall on 25 October 2011, and how many times its close of 13 July 2011 was each on 31 December 2025?" %}
 
 **Netflix had lost 48% by Friday 16 September 2011, and the name Qwikster was announced on Sunday 18 September.** The largest part of that came on 15 September, when the company lowered its forecast for US subscribers and the shares fell 19%. In the same period the S&P 500 lost 8%.
 

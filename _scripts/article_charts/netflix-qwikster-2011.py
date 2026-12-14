@@ -121,16 +121,16 @@ def charts() -> tuple[dict, dict]:
     out["qk-price"] = {
         "type": "tabs",
         "title": "Share price of Netflix and the S&P 500",
-        "subtitle": "Closing prices, 13 July 2011 = 100, daily from July to December 2011 and weekly from January 2010 to December 2013 and December 2025",
+        "subtitle": "Closing prices, 13 July 2011 = 100, daily from July to December 2011, weekly from January 2010 to December 2013 and, in the third tab, to December 2025",
         "note": [
-            "Both lines are set to 100 on 13 July 2011, the day after the new prices were announced and Netflix's highest close until September 2013. Dividends are left out; Netflix paid none.",
+            "Both lines are set to 100 on 13 July 2011, the day after the new prices were announced and Netflix's highest close until September 2013. Dividends are left out, and Netflix paid none.",
             "The source adjusts the price for the splits of 2015 and 2025, 70 for 1 together, and rounds it to cents before November 2011, so the daily values carry a rounding error of up to 0.3 points.",
         ],
         "source": "Daily closing prices on Nasdaq and of the S&P 500 via FinancialModelingPrep",
         "tabs": [
             tab("July to December 2011", chart("line", "Daily closing prices", days(rebased.loc["2011-07-01":"2011-12-30"]), names, "number", 1)),
             tab("2010 to 2013", chart("line", "Weekly closing prices", days(weekly(rebased.loc["2010-01-01":"2013-12-31"])), names, "number", 1)),
-            tab("2010 to 2025", chart("line", "Weekly closing prices", days(weekly(long_rebased.loc["2010-01-01":"2025-12-31"])), names, "number", 1)),
+            tab("2010 to 2025", chart("line", "Weekly closing prices, 2010 to 2025", days(weekly(long_rebased.loc["2010-01-01":"2025-12-31"])), names, "number", 1)),
         ],
     }
 
