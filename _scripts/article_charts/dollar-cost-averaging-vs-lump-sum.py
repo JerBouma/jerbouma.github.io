@@ -25,7 +25,7 @@ OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "ar
 
 SOURCE = (
     "Robert Shiller, US stock market data (monthly); Jordà-Schularick-Taylor Macrohistory Database (release 6), "
-    "CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2024"
+    "CC BY-NC-SA 4.0, and Kenneth French Data Library for the bill rate; data to December 2025"
 )
 SOURCE_JST = "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
 RULES = (
@@ -77,8 +77,8 @@ def summary(frame: pd.DataFrame) -> dict:
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
 
-    economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+    economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
     shiller.index = shiller.index.astype(str)
     stocks = (shiller["Price"] + shiller["Dividend"] / 12) / shiller["Price"].shift(1) - 1
 
@@ -89,7 +89,7 @@ def charts() -> tuple[dict, dict]:
 
     factors = obtain_fama_and_french_dataset(KEN_FRENCH_URL + "F-F_Research_Data_Factors_daily_CSV.zip").astype(float)
     factors.index = factors.index.to_timestamp()
-    factors = factors.loc[:"2024-12-31"]
+    factors = factors.loc[:"2025-12-31"]
     daily = pd.DataFrame({"market": factors["Mkt-RF"] + factors["RF"], "bills": factors["RF"]})
     monthly = (1 + daily).groupby(daily.index.to_period("M")).prod() - 1
     monthly.index = monthly.index.astype(str)
@@ -109,7 +109,7 @@ def charts() -> tuple[dict, dict]:
     out["dca-gap"] = {
         "type": "line",
         "title": "Lump sum against twelve monthly instalments, difference in value after a year",
-        "subtitle": "Value of a lump sum relative to twelve equal monthly instalments, one year after the starting month, US shares with dividends, starting months January 1871 to December 2023",
+        "subtitle": "Value of a lump sum relative to twelve equal monthly instalments, one year after the starting month, US shares with dividends, starting months January 1871 to December 2024",
         "x": list(gap.index),
         "series": [{"name": "Lump sum against averaged plan", "data": values(gap)}],
         "format": "percent",
@@ -163,13 +163,14 @@ def charts() -> tuple[dict, dict]:
     out["dca-risk"] = {
         "type": "bar",
         "title": "Return and risk over the first year of a lump sum, an averaged plan and a fixed mix",
-        "subtitle": "One-year return from every starting month, January 1871 to December 2023, US shares with dividends and bills, nominal",
+        "subtitle": "One-year return from every starting month, January 1871 to December 2024, US shares with dividends and bills, nominal",
         "x": list(measures.values()),
         "series": [{"name": names[k], "data": values([risk[k][m] for m in measures])} for k in names],
         "format": "percent",
         "note": [
             RULES,
             "A plan of twelve instalments has 54.2% of the money in shares on average over the year (one twelfth in the first month, all of it in the last). The fixed mix holds that share from the first month and is brought back to it every month.",
+            "Return above bills per unit of risk (Sharpe ratio) over the year: {0:.2f} for averaging, {1:.2f} for the fixed mix and {2:.2f} for the lump sum.".format(*(risk[k]["sharpe"] for k in ("averaged", "mix", "lump"))),
             "5% tail: in 5% of the starting months the return was lower than this. Worst: the lowest return of all starting months.",
             CASH,
         ],
@@ -195,7 +196,7 @@ def charts() -> tuple[dict, dict]:
     by_peak = share_ahead(place)
     facts["by distance from the record"] = {peak_names[k]: summary(year[place == k]) for k in range(4)}
     facts["by decade"] = by_decade.round(4).to_dict()
-    for start, end in (("1871-01", "1925-12"), ("1926-01", "1978-12"), ("1871-01", "1979-06"), ("1979-07", "2023-12")):
+    for start, end in (("1871-01", "1925-12"), ("1926-01", "1978-12"), ("1871-01", "1979-06"), ("1979-07", "2024-12")):
         facts[f"starts {start} to {end}"] = summary(year.loc[start:end])
 
     def ahead(label, title, x, data, xname):
@@ -206,10 +207,10 @@ def charts() -> tuple[dict, dict]:
     out["dca-start"] = {
         "type": "tabs",
         "title": "Share of starting months in which the lump sum beat twelve instalments, by starting point",
-        "subtitle": "Share of starting months in which the lump sum was worth more after a year, US shares with dividends, starting months January 1871 (CAPE: January 1881) to December 2023",
+        "subtitle": "Share of starting months in which the lump sum was worth more after a year, US shares with dividends, starting months January 1871 (CAPE: January 1881) to December 2024",
         "note": [
             RULES,
-            "CAPE is Shiller's price over ten-year average real earnings in the starting month, split into five groups with the same number of months. The record is the highest earlier level of the index with dividends reinvested, on monthly averages. The 2020s run to December 2023.",
+            "CAPE is Shiller's price over ten-year average real earnings in the starting month, split into five groups with the same number of months. The record is the highest earlier level of the index with dividends reinvested, on monthly averages. The 2020s run to December 2024.",
             CASH,
         ],
         "source": SOURCE,
