@@ -75,21 +75,32 @@ def charts() -> dict:
     data.index = data.index.astype(str)
     out = {}
 
+    # inflation up to 2025: the Bank of England's series ends in 2016, so the years after are the
+    # Global Macro Database's for the United Kingdom
+    recent = Economics(start_date="1086-01-01", end_date="2025-12-31").get_inflation_rate(
+        countries=["United Kingdom"], period="yearly"
+    )["United Kingdom"]
+    recent.index = recent.index.astype(str)
+    long_run = pd.concat([data.loc["1810":"2016", "Consumer price inflation"], recent.loc["2017":"2025"]])
+    long_run = long_run.to_frame("Consumer price inflation")
+
     index = (data / data.loc[BASE] * 100).loc[PERIOD[0] : PERIOD[1]]
     window = data.loc[PERIOD[0] : PERIOD[1]]
 
     out["yws-prices"] = {
         "type": "tabs",
         "title": "Consumer prices in England",
-        "subtitle": f"Change on a year earlier, and the price level as an index ({BASE_TEXT}), yearly, 1810 to 1822",
+        "subtitle": f"Change on a year earlier, and the price level as an index ({BASE_TEXT}), yearly, 1810 to 1822 and, in the third tab, inflation to 2025",
         "note": [
             "The index follows the basket of a household, in which bread grain weighs heavily. The wholesale price index of the same dataset, which leans on traded goods, fell 8.7% in 1816.",
             "The years to 1815 are war years, which is why prices start so far above their level of 1815.",
+            "In the third tab the years up to 2016 are the Bank of England's and those from 2017 are the Global Macro Database's for the United Kingdom. The two differ by less than 0.1 percentage points in 2010 to 2016.",
         ],
-        "source": SOURCE,
+        "source": f"{SOURCE}; {SOURCE_GMD}",
         "tabs": [
             tab("Inflation", line("Consumer price inflation in England", window, {"Consumer price inflation": "Consumer price inflation"}, "percent", 4, kind="bar")),
             tab("Price level", line("Consumer price index of England", index, {"Consumer price index": "Consumer prices"}, "number", 1)),
+            tab("Inflation to 2025", line("Consumer price inflation in England, 1810 to 2025", long_run, {"Consumer price inflation": "Consumer price inflation"}, "percent", 4)),
         ],
     }
 
