@@ -30,7 +30,7 @@ cover:
 
 At the end of 1913 the public debt of the United Kingdom was £707 million, or 28% of GDP. Six years later, at the end of 1919, it was £7,777 million and 140% of GDP.
 
-How did Britain pay for the First World War? Mostly with borrowed money. Taxes covered 27% of the extra spending of the war years, the other 73% was borrowed, and a part of that borrowing was new money, so that prices doubled along the way. How a war is divided between taxes, loans and inflation decides who carries it afterwards, and here the debt of four years of war was 153% of GDP in 1938, 20 years after it ended. I follow spending, taxes, the debt and prices from 1900 to 1938 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set them next to the war that began in 1939.
+How did Britain pay for the First World War? Mostly with borrowed money. Taxes covered 27% of the extra spending of the war years, the other 73% was borrowed, and a part of that borrowing was new money, so that prices doubled along the way. How a war is divided between taxes, loans and inflation decides who carries it afterwards. In this case the debt of four years of war was still 153% of GDP in 1938, 20 years after it ended. I follow spending, taxes, the debt and prices from 1900 to 1938 in the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set them next to the war that began in 1939.
 
 ## Taxes Covered 27% of the Extra Spending
 
@@ -80,7 +80,7 @@ From 1915 companies paid an excess profits duty on what they earned above their 
 
 ## The Debt Grew 11 Times in Six Years
 
-What taxes did not cover was borrowed, at home and in the United States. The debt as a share of GDP, with the debt in pounds on the second tab and the yield on government bonds on the third:
+What taxes did not cover was borrowed, at home and in the United States. The debt as a share of GDP, with the debt in pounds on the second tab, the yield on government bonds on the third and the debt ratio up to 2025 on the fourth:
 
 {% capture code_debt %}
 ```python
@@ -102,10 +102,15 @@ data.columns = ["Debt", "Debt to GDP", "Consol yield"]
 times_larger = data["Debt"].loc["1919"] / data["Debt"].loc["1913"]
 highest_yield = data["Consol yield"].loc["1900":"1938"].idxmax()
 
+# the debt ratio up to 2025: the millennium data ends in 2016, the Global Macro Database carries on
+millennium_ratio = data["Debt to GDP"].loc["1900":"2016"]
+recent = Economics(start_date="2016-01-01", end_date="2025-12-31")
+recent_ratio = recent.get_government_debt_to_gdp_ratio(countries="United Kingdom")
+
 data = data.loc["1900":"1938"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="ww1-debt" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP and in millions of pounds, and the yield on consols, 1900 to 1938" code=code_debt mcp="How did the public sector debt of the United Kingdom change from 1900 to 1938 in the Bank of England's millennium of macroeconomic data, as a share of nominal GDP (measure 1) and in millions of pounds, and what was the yield on consols in those years?" %}
+{% include ft-chart.html id="ww1-debt" src="/assets/data/article-charts.json" label="Public sector debt of the United Kingdom as a share of GDP and in millions of pounds, and the yield on consols, 1900 to 1938, and the debt as a share of GDP, 1900 to 2025" code=code_debt mcp="How did the public sector debt of the United Kingdom change from 1900 to 1938 in the Bank of England's millennium of macroeconomic data, as a share of nominal GDP (measure 1) and in millions of pounds, and what was the yield on consols in those years? And what was the government debt to GDP ratio of the United Kingdom in each year from 2016 to 2025 in the Global Macro Database?" %}
 
 **Between the end of 1913 and the end of 1919 the debt grew 11 times, from £707 million to £7,777 million.**
 
@@ -114,6 +119,8 @@ Against GDP it went from 28% to 140%, a smaller step, because nominal GDP itself
 Most of it was raised from the British public in three large War Loans. The first, in November 1914, paid 3.5%. The second, in June 1915, paid 4.5%, and the third, in January 1917, paid 5%. Holders of the earlier loans could convert into the new one each time, so that the higher coupon came to apply to most of what had been lent before.
 
 The yield on consols, the perpetual bonds that stood for the state's long-term borrowing cost, rose from 3.4% in 1913 to 4.6% in 1917. So the debt became more expensive while it grew. That mattered little while the war lasted and a great deal after it, because the 5% War Loan of 1917 stayed on the books at that coupon until 1932.
+
+After the Second World War the ratio went far higher than the 140% of 1919, to 259% of GDP in 1946. It then fell to 23% in 1990, and in 2025 the debt was 102% of GDP.
 
 ## Prices Doubled Before the War Ended
 
@@ -149,7 +156,7 @@ inflation = data["Inflation"].loc["1900":"1930"]
 
 **Consumer prices in 1918 were 2.1 times their level of 1913, and broad money, which is notes and coin plus bank deposits, had grown just as much.** Notes and coin alone were 2.9 times their level of 1913. Prices kept rising after the armistice and peaked in 1920 at 2.6 times the level of 1913, after six years in which inflation averaged 17.2%.
 
-Inflation works as a tax on everyone who holds money or is owed a fixed amount. A consol bought in 1913 paid the same coupon in 1920 in pounds that bought less than half as much, and no yield on offer during the war came near an inflation rate of 17%. Workers did better than lenders. Unemployment was below 1% from 1915 to 1918, a labour shortage of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects), and earnings rose with prices. The data shows how much money and prices rose together and cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
+Inflation works as a tax on everyone who holds money or is owed a fixed amount. A consol bought in 1913 paid the same coupon in 1920 in pounds that bought less than half as much, and no yield on offer during the war came near an inflation rate of 17%. Workers did better than lenders. Unemployment was below 1% from 1915 to 1918, a labour shortage of the kind that [doubled English real wages after the Black Death](/articles/black-death-economic-effects), and earnings rose with prices. The data shows how far money and prices rose, but it cannot say how much of the inflation came from the borrowing. Shipping losses and scarce imports pushed prices up as well.
 
 ## Falling Prices Lifted the Debt to 186% of GDP
 
@@ -196,7 +203,7 @@ interest = data["Interest"].loc["1913":"1938"]
 
 Most of that fall was prices. The GDP deflator, the price of everything produced, fell 27.2% and output fell 6.5%. The Bank of England had raised its rate to 7% in April 1920 to stop the inflation, and the government wanted the pound back on gold at its rate from before the war, which it reached in 1925. Both needed lower prices.
 
-For the taxpayer this was the most expensive combination there is. The debt had been borrowed in the cheap pounds of 1917 and 1918, at 5%, and it was serviced in pounds that bought more each year. I estimate the interest at 7.7% of GDP in 1923, against 0.7% in 1913, which is about 30% of everything the state collected. The lenders who had lost during the war were paid back in part after it, by taxpayers.
+For the taxpayer this was the most expensive combination there is. The debt had been borrowed in the cheap pounds of 1917 and 1918, at 5%, and it was serviced in pounds that bought more each year. I estimate the interest at 7.7% of GDP in 1923, against 0.7% in 1913, which is about 30% of everything the state collected. After the war, taxpayers paid back part of what the lenders had lost during it.
 
 The ratio did not come down in the years that followed. It was 190% of GDP in 1933, its highest value between the wars, and 153% in 1938, when the debt in pounds was 7.5% higher than in 1920 and prices were 31.6% lower.
 
@@ -257,12 +264,12 @@ The other two lines changed more. Consumer prices rose 55.5% between 1938 and 19
 
 The consol yield fell from 3.4% to 2.9%, where it had risen to 5.4%. The government rationed goods, controlled prices and capital, and borrowed at 3% or less for the whole war. John Maynard Keynes had argued for much of this in 1940 in "How to Pay for the War".
 
-For anyone who looks at a government with a sudden, very large bill, the comparison points at three series: the share of the extra spending that taxes cover, the yield at which the rest is borrowed, and the growth of money next to prices. In the first war all three went the wrong way, and the cost came afterwards, as an interest bill of 30% of receipts while prices fell. The second war left an even larger debt, 242% of GDP in 1945, but at a coupon that the budget could carry. I would add that a low coupon only helps the taxpayer when prices do not fall afterwards, and that was a choice the governments of the 1920s made themselves.
+If you look at a government with a sudden, very large bill, this comparison points to three series to follow: the share of the extra spending that taxes cover, the yield at which the rest is borrowed, and the growth of money next to prices. In the first war all three went the wrong way, and the cost came afterwards, as an interest bill of 30% of receipts while prices fell. The second war left an even larger debt, 242% of GDP in 1945, but at a coupon that the budget could carry. I would add that a low coupon only helps the taxpayer when prices do not fall afterwards, and letting them fall was a choice the governments of the 1920s made themselves.
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1900 to 1945: public sector expenditure, receipts and net lending, public sector debt, nominal GDP, the GDP deflator, the consumer price index, broad money, notes and coin, the consol yield and the market value of central government debt.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), yearly, 1900 to 1945 (the debt ratio up to 2016): public sector expenditure, receipts and net lending, public sector debt, nominal GDP, the GDP deflator, the consumer price index, broad money, notes and coin, the consol yield and the market value of central government debt. For 2016 to 2025, the government debt to GDP ratio of the [Global Macro Database](https://www.globalmacrodata.com){:target="_blank"}, yearly.
 
 **How the series is built:** spending is total managed expenditure and receipts are total public sector receipts, both by calendar year. The debt is at face value at the end of the calendar year, and the ratio is the dataset's first measure, on the nominal GDP of the United Kingdom within its borders of the time. The consol yield is the coupon of 2.5% divided by the yearly average market price.
 
