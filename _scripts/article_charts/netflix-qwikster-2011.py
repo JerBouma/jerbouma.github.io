@@ -113,10 +113,15 @@ def charts() -> tuple[dict, dict]:
     prices = closes(toolkit, {"NFLX": "netflix", "Benchmark": "index"})
     rebased = prices / prices.loc[PEAK] * 100
     names = {"netflix": "Netflix", "index": "S&P 500"}
+
+    # the same series up to December 2025, to show where the price stands
+    long = Toolkit(["NFLX"], api_key=key, start_date="2010-01-01", end_date="2025-12-31", benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
+    long_prices = closes(long, {"NFLX": "netflix", "Benchmark": "index"})
+    long_rebased = long_prices / long_prices.loc[PEAK] * 100
     out["qk-price"] = {
         "type": "tabs",
         "title": "Share price of Netflix and the S&P 500",
-        "subtitle": "Closing prices, 13 July 2011 = 100, daily from July to December 2011 and weekly from January 2010 to December 2013",
+        "subtitle": "Closing prices, 13 July 2011 = 100, daily from July to December 2011 and weekly from January 2010 to December 2013 and December 2025",
         "note": [
             "Both lines are set to 100 on 13 July 2011, the day after the new prices were announced and Netflix's highest close until September 2013. Dividends are left out; Netflix paid none.",
             "The source adjusts the price for the splits of 2015 and 2025, 70 for 1 together, and rounds it to cents before November 2011, so the daily values carry a rounding error of up to 0.3 points.",
@@ -125,6 +130,7 @@ def charts() -> tuple[dict, dict]:
         "tabs": [
             tab("July to December 2011", chart("line", "Daily closing prices", days(rebased.loc["2011-07-01":"2011-12-30"]), names, "number", 1)),
             tab("2010 to 2013", chart("line", "Weekly closing prices", days(weekly(rebased.loc["2010-01-01":"2013-12-31"])), names, "number", 1)),
+            tab("2010 to 2025", chart("line", "Weekly closing prices", days(weekly(long_rebased.loc["2010-01-01":"2025-12-31"])), names, "number", 1)),
         ],
     }
 
@@ -239,6 +245,13 @@ def charts() -> tuple[dict, dict]:
         "unity_low": [str(u_prices["unity"].loc["2023-09":].idxmin().date()), str(u_prices["unity"].loc["2023-09":"2023-12"].idxmin().date()), u_rebased["unity"].loc["2023-09":"2023-12"].min()],
         "unity_day": u_prices.pct_change().loc["2023-09-13"].round(4).to_dict(),
         "unity_revenue": u_income["Revenue"].round(1).to_dict(),
+    }
+    end = pd.Timestamp("2025-12-31")
+    top = long_rebased["netflix"].idxmax()
+    summary["end_of_2025"] = {
+        "times": (long_rebased.loc[end] / 100).round(2).to_dict(),
+        "top": [str(top.date()), round(long_rebased.loc[top, "netflix"] / 100, 2)],
+        "from_top": round(long_prices.loc[end, "netflix"] / long_prices.loc[top, "netflix"] - 1, 4),
     }
     return out, summary
 

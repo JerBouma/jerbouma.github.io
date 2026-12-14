@@ -30,7 +30,7 @@ cover:
 
 On 13 July 2011 Netflix's shares closed at about $299, the highest price they had reached. The day before, the company had announced that customers who wanted both DVDs by post and streaming would pay $15.98 a month instead of $9.99. By 25 November the shares were at $63.86, 79% lower.
 
-How much of that came from Qwikster, the new name for the DVD service that Netflix announced in September and withdrew in October? Not much, because the shares had lost 48% before the name was public, and Netflix itself called the effect of the name relatively minor next to that of the price. The damage to the customer base was also smaller than the fall in the share price suggests. It matters for anyone who values a subscription business, because a price rise tests two things at once: how many customers leave, and how much of the valuation rested on none of them leaving. I follow both through Netflix's daily share price, its quarterly statements for 2010 to 2013 and the subscriber numbers in its letters to shareholders.
+How much of that came from Qwikster, the new name for the DVD service that Netflix announced in September and withdrew in October? Not much, because the shares had lost 48% before the name was public, and Netflix itself called the effect of the name relatively minor next to that of the price. The damage to the customer base was also smaller than the fall in the share price suggests. That matters when you value a subscription business, since a price rise shows how many customers leave and how much of the valuation depended on none of them leaving. I follow both through Netflix's daily share price, its quarterly statements for 2010 to 2013 and the subscriber numbers in its letters to shareholders.
 
 ## More Than Half the Fall Came Before the Name
 
@@ -41,7 +41,7 @@ Netflix had been one service with two ways to watch. The new plans charged $7.99
 # pip install financetoolkit
 from financetoolkit import Toolkit
 
-toolkit = Toolkit(["NFLX"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2010-01-01", end_date="2013-12-31", quarterly=True, benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
+toolkit = Toolkit(["NFLX"], api_key="FINANCIAL_MODELING_PREP_KEY", start_date="2010-01-01", end_date="2025-12-31", quarterly=True, benchmark_ticker="^GSPC", enforce_source="FinancialModelingPrep")
 
 prices = toolkit.get_historical_data()["Close"].dropna()
 prices.index = prices.index.astype(str)
@@ -51,6 +51,12 @@ rebased = prices / prices.loc["2011-07-13"] * 100
 before_the_name = rebased.loc["2011-09-16"]
 after_the_results = prices.loc["2011-10-25"] / prices.loc["2011-10-24"] - 1
 lowest = rebased.loc[["2011-11-25", "2012-09-25"]]
+first_years = rebased.loc[:"2013-12-31"]
+
+# where the price stood at the end of 2025, and its highest close
+end_of_2025 = rebased.loc["2025-12-31"]
+highest = rebased["NFLX"].idxmax(), rebased["NFLX"].max()
+since_the_highest = prices.loc["2025-12-31", "NFLX"] / prices.loc[highest[0], "NFLX"] - 1
 
 # price-to-earnings ratio on the last four quarters published at the time, in dollars before the splits
 income = toolkit.get_income_statement()
@@ -62,13 +68,15 @@ ratio_at_the_peak = prices.loc["2011-07-13", "NFLX"] * 70 / trailing["2011Q1"]
 ratio_at_the_low = prices.loc["2012-09-25", "NFLX"] * 70 / trailing["2012Q2"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="qk-price" src="/assets/data/article-charts.json" label="Share price of Netflix and the S&P 500, closing prices with 13 July 2011 set to 100, daily from July to December 2011 and weekly from January 2010 to December 2013" code=code_price mcp="What were the daily closing prices of Netflix (NFLX) and the S&P 500 (^GSPC) from 1 July 2011 to 31 December 2011, how far was Netflix below its close of 13 July 2011 on 16 September and on 25 November 2011, and how much did it fall on 25 October 2011?" %}
+{% include ft-chart.html id="qk-price" src="/assets/data/article-charts.json" label="Share price of Netflix and the S&P 500, closing prices with 13 July 2011 set to 100, daily from July to December 2011 and weekly from January 2010 to December 2013 and December 2025" code=code_price mcp="What were the daily closing prices of Netflix (NFLX) and the S&P 500 (^GSPC) from 1 July 2011 to 31 December 2025, how far was Netflix below its close of 13 July 2011 on 16 September and on 25 November 2011, how much did it fall on 25 October 2011, and how many times its close of 13 July 2011 was each on 31 December 2025?" %}
 
 **Netflix had lost 48% by Friday 16 September 2011, and the name Qwikster was announced on Sunday 18 September.** The largest part of that came on 15 September, when the company lowered its forecast for US subscribers and the shares fell 19%. In the same period the S&P 500 lost 8%.
 
-Then came the part that people remember. In a blog post that started with an apology, chief executive Reed Hastings wrote that the DVD service would be called Qwikster, with its own website and its own bill. On 10 October he withdrew it, and the prices stayed. On 24 October Netflix reported how many customers had left, and the next day the shares fell 35%.
+After that, in a blog post that started with an apology, chief executive Reed Hastings wrote that the DVD service would be called Qwikster, with its own website and its own bill. On 10 October he withdrew it, and the prices stayed. On 24 October Netflix reported how many customers had left, and the next day the shares fell 35%.
 
 In the letter that came with those results Netflix wrote that it had misjudged how quickly it could move to the new prices. The branding had caused "a temporary cancellation surge", but compared to the price change "its impact was relatively minor". Coca-Cola had gone through something similar with a product instead of a price, and [brought the old Coke back after 79 days](/articles/new-coke-1985).
+
+Over a longer period the 2011 fall looks small. At the end of December 2025 Netflix's shares were at 22 times their close of 13 July 2011, while the S&P 500 was at 5.2 times. They had been higher in June 2025, at 31 times, and lost 30% from that high to the end of the year.
 
 ## The Subscribers Were Back Within Two Quarters
 
@@ -102,7 +110,7 @@ dvd_decline = plans["DVD"].pct_change()["2011Q4"]
 {% endcapture %}
 {% include ft-chart.html id="qk-subscribers" src="/assets/data/article-charts.json" label="Netflix's unique subscribers in the United States at the end of each quarter, first quarter of 2010 to third quarter of 2012, and its streaming and DVD subscriptions, third quarter of 2011 to fourth quarter of 2013, in millions" code=code_subscribers mcp="What was Netflix's (NFLX) revenue in each quarter from the first quarter of 2010 to the fourth quarter of 2013, and how much did it grow compared with the same quarter a year earlier?" %}
 
-**Netflix lost 800,000 US subscribers in the third quarter of 2011, 3.3% of the total, and by the end of March 2012 it had 1.5 million more than before the price rise.** Next to the customers it had, the loss was small. Next to what it had been adding it was large, because in the same quarter a year earlier 1.8 million people had joined.
+**Netflix lost 800,000 US subscribers in the third quarter of 2011, 3.3% of the total, and by the end of March 2012 it had 1.5 million more than before the price rise.** The loss was small next to the number of customers Netflix had, although it was large next to what it had been adding, since 1.8 million people had joined in the same quarter a year earlier.
 
 The change was in what people paid for. DVD subscriptions fell by 2.8 million in the last quarter of 2011 alone, a fifth of all DVD subscriptions, and halved between September 2011 and the end of 2013. Streaming grew in every quarter. That was the direction Netflix wanted to go in, only it arrived there faster than planned, and the DVD customers who left were the more profitable ones.
 
@@ -145,7 +153,7 @@ other_costs = (operating_income["2012"] - operating_income["2011"]) - change.sum
 
 That doesn't make the price rise free. The US had added $342 million of contribution profit in 2011, a rise of 65%, and in 2012 it added 3%. Netflix had planned the expansion with a growing US business to pay for it, and the growth stopped in the year the bills came. The numbers can't show what the US would have earned without the price rise, since part of the slowdown came from the higher spending on streaming content that the price rise was meant to pay for.
 
-The valuation did the rest. At the peak the shares cost 85 times the earnings of the last four published quarters, and at the low of 25 September 2012, at $53.80, 30 times. In between, those earnings fell from $3.51 to $1.82 per share. In log terms, which lets the two parts add up, the lower ratio explains 62% of the fall of 82% and the lower earnings 38%.
+Most of the fall in the share price down to its lowest point came from a lower valuation. At the peak the shares cost 85 times the earnings of the last four published quarters, and at the low of 25 September 2012, at $53.80, 30 times. In between, those earnings fell from $3.51 to $1.82 per share. In log terms, which lets the two parts add up, the lower ratio explains 62% of the fall of 82% and the lower earnings 38%.
 
 ## Bought at $222, Sold at $70
 
@@ -174,7 +182,7 @@ shares_sold_per_share_bought = 2_857_143 / 899_847
 
 **In the first nine months of 2011 Netflix spent $200 million on 0.9 million of its own shares, $222 each on average, and in November it sold 2.9 million new shares at $70 to raise the same $200 million.** For the same amount of money it gave out more than three times as many shares as it had taken in. An investment firm with a seat on Netflix's board lent it another $200 million through a convertible note without interest, which could be exchanged for shares at $85.80.
 
-The company didn't run out of money. It had $366 million at the end of September, and after the two deals $798 million. Netflix described the new capital as a safety net and said it had decided on it because of the pain from the price changes and the effect on its outlook for 2012. That is the cost I find most telling, since it came from the share price and not from the customers: existing shareholders were diluted by about 5% to cover a year in which the company ended up making a small profit.
+The company didn't run out of money. It had $366 million at the end of September, and after the two deals $798 million. Netflix described the new capital as a safety net and said it had decided on it because of the pain from the price changes and the effect on its outlook for 2012. I find this the most telling cost. It came from the share price rather than from the customers, and it diluted existing shareholders by about 5% to cover a year in which the company ended up making a small profit.
 
 It took until 10 September 2013 for the shares to close above the level of July 2011. The largest step was on 24 January 2013, when they rose 42% in a day after Netflix reported that it had added 2 million streaming members in the US in three months.
 
@@ -204,9 +212,9 @@ revenue = toolkit.get_income_statement().loc["Revenue"] / 1e6
 
 **Unity's shares lost 19% in the ten days after the announcement and were 42% lower at the end of 2024, while the S&P 500 had gained 32%.** On 22 September 2023 Unity apologised, exempted its free plan and games with less than $1 million of yearly revenue, and left the fee only for games made with its next version. On 9 October its chief executive left. A year after the announcement, on 12 September 2024, Unity cancelled the fee before it had taken effect and raised the price of its subscriptions instead.
 
-Its annual report for 2023 describes a boycott and customers who held back on new contracts and renewals. But the shares were above their old level again in December 2023, and the larger fall came in 2024, when Unity closed or ran down parts of its business. So here too the price change is only part of the story.
+Its annual report for 2023 describes a boycott and customers who held back on new contracts and renewals. But the shares were above their old level again in December 2023, and the larger fall came in 2024, when Unity closed or ran down parts of its business. So for Unity as well the price change explains only part of the fall.
 
-Both companies changed the price for customers they already had, and the order of events was much the same: an announcement, an apology, a partial retreat. The difference is what was kept. Netflix withdrew the name and held on to the price, and its customers paid by the month, so they could leave and come back easily. Unity's customers build their games on its software, which makes leaving slower and, in my view, coming back slower as well. For a price rise at a subscription business I would therefore read the number of customers next to the profit per plan and the price-to-earnings ratio going in. At 85 times earnings, losing 3.3% of the subscribers was enough.
+Both companies changed the price for customers they already had, and in both cases an announcement was followed by an apology and a partial retreat. They differ in what was kept. Netflix withdrew the name and held on to the price, and its customers paid by the month, so they could leave and come back easily. Unity's customers build their games on its software, which makes leaving slower and, in my view, coming back slower as well. For a price rise at a subscription business I would therefore read the number of customers next to the profit per plan and the price-to-earnings ratio going in. At 85 times earnings, losing 3.3% of the subscribers was enough.
 
 ### Data and method
 
