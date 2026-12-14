@@ -34,7 +34,7 @@ The first days went badly. A [report to President Bush](https://www.epa.gov/arch
 
 **The anger at Exxon spread far beyond Alaska.**
 
-The captain, Joseph Hazelwood, had been treated for alcohol abuse, and [his superiors knew it](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}. Whether he was drunk that night was disputed, and a criminal court later [acquitted him of that charge](https://www.insurancejournal.com/news/national/2008/02/27/87711.htm){:target="_blank"}. Environmental groups called for a boycott, and [thousands of customers sent back their Exxon credit cards](https://multinationalmonitor.org/hyper/issues/1989/05/front.html){:target="_blank"}. Some of the owners were angry as well. Large public pension funds, led by New York City's, pressed the company until it agreed to [appoint an environmentalist to its board](https://www.csmonitor.com/1989/0623/fexo.html){:target="_blank"}. At the annual meeting in May a speaker said that shareholders would be willing to give something up for a better clean-up, and others in the room shouted "No! No!".
+The captain, Joseph Hazelwood, had been treated for alcohol abuse, and [his superiors knew it](https://www.law.cornell.edu/supct/html/07-219.ZO.html){:target="_blank"}. Whether he was drunk that night was disputed, and a criminal court later [acquitted him of that charge](https://www.insurancejournal.com/news/national/2008/02/27/87711.htm){:target="_blank"}. Environmental groups called for a boycott, and [thousands of customers sent back their Exxon credit cards](https://multinationalmonitor.org/hyper/issues/1989/05/front.html){:target="_blank"}. Some of the owners were angry as well. Large public pension funds, those of New York City among them, pressed the company until it agreed to [appoint an environmentalist to its board](https://www.csmonitor.com/1989/0623/fexo.html){:target="_blank"}. At the annual meeting in May a speaker said that shareholders would be willing to give something up for a better clean-up, and others in the room shouted "No! No!".
 
 ## Investors Had a Long Weekend to Think
 
@@ -71,7 +71,7 @@ value_lost = (prices.loc["1989-03-23", "XOM"] - prices.loc["1989-04-11", "XOM"])
 
 What followed was a slow slide of a few weeks, without a rush for the exit, and it ended about 6% lower. By the third week of April the loss was made good. That flatters Exxon a little, because the rest of the market was rising and the shares lagged behind it well into the summer.
 
-Why so calm? [Patten and Nance (1998)](https://bearworks.missouristate.edu/articles-cob/1176){:target="_blank"} found that the shares of other oil companies did better than the market in the weeks after the spill. My reading is that investors saw an accident that would cost Exxon money once, at a moment when less oil from Alaska was good for the price of all the other oil that Exxon sold. The share prices fit with that, but they can't prove it.
+Why so calm? [Patten and Nance (1998)](https://bearworks.missouristate.edu/articles-cob/1176){:target="_blank"} found that the shares of other oil companies did better than the market in the weeks after the spill. My reading is that investors saw an accident that would cost Exxon money once, and a worry about supply for the whole industry, which supports the price of the oil that Exxon sells. The share prices fit with that, but they can't prove it.
 
 ## The Bill Arrived Over the Summer
 
@@ -101,7 +101,7 @@ At their lowest point in April the shares had lost about $3.5 billion in value, 
 
 ## Cordova Waited for the Courts
 
-The governments were done first. In 1991 Exxon [pleaded guilty and settled](https://www.upi.com/Archives/1991/10/08/Exxon-pleads-guilty-judge-accepts-1-billion-settlement/7997686894400/){:target="_blank"} with the United States and Alaska for about $1 billion, most of it to restore the sound. Washington had changed the rules by then too: after the Oil Pollution Act of 1990, new tankers [had to have a double hull](https://response.restoration.noaa.gov/node/1825){:target="_blank"}, so that a rock has to get through two layers of steel instead of one.
+The governments were done first. In 1991 Exxon [pleaded guilty and settled](https://www.upi.com/Archives/1991/10/08/Exxon-pleads-guilty-judge-accepts-1-billion-settlement/7997686894400/){:target="_blank"} with the United States and Alaska, and most of the money went to restoring the sound. Washington had changed the rules by then too: after the Oil Pollution Act of 1990, new tankers [had to have a double hull](https://response.restoration.noaa.gov/node/1825){:target="_blank"}, so that a rock has to get through two layers of steel instead of one.
 
 The fishermen, native Alaskans and landowners had a case of their own. In September 1994 a jury in Anchorage awarded them $5 billion in punitive damages, money meant to punish Exxon on top of the losses it had to make good. Their lawyer said it would let people "[make a new start on their lives](https://www.deseret.com/1994/9/17/19131402/exxon-ordered-to-pay-5-billion-in-damages/){:target="_blank"}". Exxon's lawyers announced an appeal, and the shares went up within minutes.
 
