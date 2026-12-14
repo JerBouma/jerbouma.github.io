@@ -29,8 +29,8 @@ GM_START = "2014-02-12"  # the last close before GM's first ignition switch reca
 YEARS = ["2009", "2010", "2011", "2012", "2013", "2014"]
 SET_ASIDE = [159.899, 256.981, 356.749, 237.907, 270.883, 315.574]
 PAID = [69.812, 89.796, 263.096, 159.344, 180.925, 207.652]
-# the bill of the four recalls: repairs (fiscal 2010), settlement with owners (2013), payment to the US (2014)
-BILL = {"Repairs": 89.0, "Owners": 90.0, "US penalty": 125.0}
+# the bill of the four recalls: repairs (fiscal 2010 and 2011), settlement with owners (2013), payment to the US (2014)
+BILL = {"Repairs": 89.0 + 13.1, "Owners": 90.0, "US penalty": 125.0}
 
 
 def values(series, digits: int = 4) -> list:
@@ -91,6 +91,7 @@ def charts() -> tuple[dict, dict]:
         "note": [
             "The pedal recall was announced in the United States on 21 January 2010, after trading in Tokyo had closed.",
             "Prices are in yen and leave out dividends. Honda earns much of its money in the United States as well and is just as sensitive to the yen, so the gap between the two says more about the recall than Toyota's own line does.",
+            "From 21 January to 4 February 2010 the fall took about ¥2.9 trillion off the value of Toyota, at the average number of shares of that year.",
         ],
         "source": "Daily prices via FinancialModelingPrep",
     }
@@ -127,7 +128,7 @@ def charts() -> tuple[dict, dict]:
         "title": "Toyota's costs of the recalls",
         "subtitle": "Billions of yen; the bill of the recalls of 2009 and 2010, and all recalls per year to 31 March, 2009 to 2014",
         "note": [
-            "Repairs are the estimated costs of the four recalls that Toyota booked in the year to March 2010, for parts, labour and replacement cars. The other two are its charge for the settlement with owners (year to March 2013) and the payment to the US government (year to March 2014), both as given in its annual reports.",
+            "Repairs are the estimated costs of the four recalls that Toyota booked, ¥89.0 billion in the year to March 2010 and ¥13.1 billion in the year after it, for parts, labour and replacement cars. The other two are its charge for the settlement with owners of $1.1 billion (year to March 2013) and the payment of $1.2 billion to the US government (year to March 2014), both as given in its annual reports.",
             "The bill leaves out lost sales, discounts, civil fines of $48.8 million and lawsuits over injuries, for which Toyota gives no total.",
             "The second tab has all recalls and other safety measures worldwide. ¥105.7 billion of the amount set aside in the year to March 2010 comes from the new way of booking them.",
         ],

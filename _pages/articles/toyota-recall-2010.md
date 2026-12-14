@@ -3,8 +3,8 @@ title: "Toyota's 2010 Recall: Settlements Cost More Than Repairs"
 date: 2027-12-14 15:00:00 +0100
 last_modified_at: 2027-12-14
 permalink: /articles/toyota-recall-2010
-excerpt: "Toyota recalled millions of cars in 2009 and 2010 because they could speed up by themselves. Repairing them cost about ¥89 billion. The settlement with owners and the payment to the US government came to ¥215 billion."
-description: "The financial impact of Toyota's 2010 recall: ¥89 billion for repairs, ¥215 billion for settlements, and a share price that fell 22% in two weeks."
+excerpt: "Toyota recalled millions of cars in 2009 and 2010 because they could speed up by themselves. Repairing them cost about ¥102 billion. The settlement with owners and the payment to the US government came to ¥215 billion."
+description: "The financial impact of Toyota's 2010 recall: ¥102 billion for repairs, ¥215 billion for settlements, and a share price that fell 22% in two weeks."
 layout: single
 classes: wide-sidebar article-document
 author_profile: false
@@ -15,12 +15,12 @@ series: company
 standfirst: "Toyota was known for cars that don't break down. Then some of them wouldn't slow down, and the company took its time to say why."
 cover:
   image: /assets/images/articles/toyota-recall-2010/cover.jpg
-  alt: "The three worn pedals of a car in close-up, just above a black rubber floor mat with a few dry leaves on it."
-  credit: "The pedals and rubber floor mat of a car, Santeri Viinamäki, August 2018, CC BY-SA 4.0 (Wikimedia Commons), cropped"
-  link: "https://commons.wikimedia.org/wiki/File:Car_pedals_20180814.jpg"
+  alt: "The footwell of a car with three black pedals and a grey carpet floor mat that ends just below them."
+  credit: "The pedals and floor mat of a car, here a Subaru Legacy from 2007, Tckma, public domain (Wikimedia Commons), cropped"
+  link: "https://commons.wikimedia.org/wiki/File:Pedal_Locations_in_2007_Subaru_Legacy.jpg"
   position: "50% 45%"
-  creator: "Santeri Viinamäki"
-  license: "https://creativecommons.org/licenses/by-sa/4.0/"
+  creator: "Tckma"
+  license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
 In the summer of 2009 a Lexus dealer near San Diego lent a car to Mark Saylor, an officer of the California Highway Patrol. He was driving it with his wife, his daughter and his brother-in-law when it sped up and would not slow down. [All four died](https://pressroom.toyota.com/lexus-es-350-accident-investigation/){:target="_blank"}. The car had a rubber floor mat that was made for another model, and it had most likely trapped the accelerator pedal.
@@ -58,9 +58,9 @@ value_lost = (close.loc["2010-01-21", "7203.T"] - close.loc["2010-02-04", "7203.
 {% endcapture %}
 {% include ft-chart.html id="toy-days" src="/assets/data/article-charts.json" label="Share prices of Toyota and Honda in Tokyo and the Nikkei 225, daily, with 21 January 2010 set to 100, December 2009 to December 2010" code=code_days mcp="What were the closing prices of Toyota (7203.T), Honda (7267.T) and the Nikkei 225 (^N225) on 21 January 2010, 4 February 2010 and 30 December 2010?" %}
 
-**Toyota's shares lost more than a fifth of their value in two weeks, while those of Honda hardly moved.** The fall made the company worth almost ¥3 trillion less. On the last of those days Toyota itself estimated the damage, repairs and lost sales together, at [up to ¥180 billion](https://past.jamaica-gleaner.com/gleaner/20100205/business/business9.html){:target="_blank"}.
+**Toyota's shares lost more than a fifth of their value in two weeks, while those of Honda hardly moved.** On the last of those days Toyota itself [estimated the damage](https://past.jamaica-gleaner.com/gleaner/20100205/business/business9.html){:target="_blank"}, repairs and lost sales together, and what the shares had lost was about sixteen times as much.
 
-Were investors wrong by that much? I don't think so. Nobody knew yet how many cars were affected or what judges would say, and for a company that sells on trust that is a lot not to know. By the end of 2010 the gap with Honda was still there.
+Were investors that wrong? I don't think so. Nobody knew yet how many cars were affected or what judges would say, and for a company that sells on trust that is a lot not to know. By the end of 2010 the gap with Honda was still there.
 
 ## The Grandson of the Founder Went to Washington
 
@@ -91,15 +91,15 @@ revenue_years = years["Revenue"]
 {% endcapture %}
 {% include ft-chart.html id="toy-profit" src="/assets/data/article-charts.json" label="Toyota's net income in billions of yen, per quarter from 2008 to 2011 and per fiscal year from the year to March 2006 to the year to March 2026" code=code_profit mcp="What was the quarterly net income of Toyota (7203.T) in yen from the first quarter of 2008 to the fourth quarter of 2011?" %}
 
-**Toyota made a profit of ¥112 billion in the very quarter in which it stopped selling its best cars.** The deep losses in the chart are from a year earlier. In the financial crisis people put off buying a new car altogether, and that hurt far more than a recall. After it Toyota had cut its costs so hard that it could absorb the repairs.
+**Even in the first three months of 2010 Toyota made a profit.** The deep losses in the chart are from a year earlier. In the financial crisis people put off buying a new car altogether, and that hurt far more than a recall. After it Toyota had cut its costs so hard that it could absorb the repairs.
 
 It didn't get away with it entirely. Americans bought many more cars in 2010 than in 2009, but Toyota sold about as many [as the year before](https://pressroom.toyota.com/toyota-reports-december-and-2010-sales/){:target="_blank"}. The customers who came back to the market that year went to other brands.
 
 ## The Lawyers Cost More Than the Pedals
 
-Many people suspected that there was more to it, a fault in the electronics that Toyota didn't want to admit. The US government asked engineers of NASA to look for one. After ten months they had [found no electronic cause](https://www.transportation.gov/briefing-room/us-department-transportation-releases-results-nhtsa-nasa-study-unintended-acceleration){:target="_blank"}, which left the mats and the sticking pedals. A jury in Oklahoma later [did hold Toyota liable](https://www.insurancejournal.com/news/national/2013/10/28/309378.htm){:target="_blank"} for a fatal crash in which the lawyers of the victims had blamed the electronics. Toyota disagreed with the verdict and settled.
+Many people suspected that there was more to it, a fault in the electronics that Toyota didn't want to admit. The US government asked engineers of NASA to look for one. They [found no electronic cause](https://www.transportation.gov/briefing-room/us-department-transportation-releases-results-nhtsa-nasa-study-unintended-acceleration){:target="_blank"}, which left the mats and the sticking pedals. A jury in Oklahoma later [did hold Toyota liable](https://www.insurancejournal.com/news/national/2013/10/28/309378.htm){:target="_blank"} for a fatal crash in which the lawyers of the victims had blamed the electronics. Toyota disagreed with the verdict and settled.
 
-That was not the end of it. In 2009 Toyota had said in public that the floor mat recall took away the cause of the problem. Its own tests showed that other models had the same weakness, and people inside the company had just kept the sticking pedals from the regulator. Toyota [admitted this in 2014](https://www.justice.gov/sites/default/files/opa/legacy/2014/03/19/toyota-def-pros-agr.pdf){:target="_blank"}, as part of a deal in which the US government put off a criminal case. It paid $1.2 billion, at that time [the largest penalty of its kind](https://spectrum.ieee.org/us-fines-toyota-12-billion-and-defers-criminal-prosecution-for-misleading-public-and-regulator-on-safety-issues-){:target="_blank"} for a carmaker. A year earlier it had already set aside $1.1 billion, mostly for owners who said that their cars had become worth less. Both amounts in yen, next to the repairs:
+That was not the end of it. In 2009 Toyota had said in public that the floor mat recall took away the cause of the problem. Its own tests showed that other models had the same weakness, and people inside the company had just kept the sticking pedals from the regulator. Toyota [admitted this in 2014](https://www.justice.gov/sites/default/files/opa/legacy/2014/03/19/toyota-def-pros-agr.pdf){:target="_blank"}, as part of a deal in which the US government put off a criminal case. It paid $1.2 billion, at that time [the largest penalty of its kind](https://spectrum.ieee.org/us-fines-toyota-12-billion-and-defers-criminal-prosecution-for-misleading-public-and-regulator-on-safety-issues-){:target="_blank"} for a carmaker. A year earlier it had already settled with owners, who said that their cars had become worth less. Both in yen, next to the repairs:
 
 {% capture code_bill %}
 ```python
@@ -108,8 +108,8 @@ import pandas as pd
 from financetoolkit import Toolkit
 
 # billions of yen, from Toyota's annual reports on Form 20-F
-bill = pd.Series({"Repairs": 89.0, "Settlement with owners": 90.0, "Payment to the US government": 125.0})
-legal = bill["Settlement with owners"] + bill["Payment to the US government"]
+bill = pd.Series({"Repairs": 89.0 + 13.1, "Owners": 90.0, "US penalty": 125.0})
+legal = bill["Owners"] + bill["US penalty"]
 
 # all recalls and other safety measures, years to 31 March
 years = ["2009", "2010", "2011", "2012", "2013", "2014"]
@@ -125,7 +125,7 @@ net_income = income["Net Income"]
 {% endcapture %}
 {% include ft-chart.html id="toy-bill" src="/assets/data/article-charts.json" label="Toyota's costs of the recalls of 2009 and 2010 in billions of yen, and what it set aside and paid for all recalls per year to 31 March from 2009 to 2014" code=code_bill mcp="What was the net income of Toyota (7203.T) in yen in each fiscal year from the year ended March 2009 to the year ended March 2014?" %}
 
-Toyota put the repairs of its four large recalls at ¥89 billion, roughly $1 billion at the time. **For every yen of that, more than two went to the government and to the owners.** A floor mat and a small piece of metal in a pedal are cheap to replace, and that makes it all the more painful that the company had not been open about them from the start.
+**For every yen that went into repairing these cars, about two went to the government and to the owners.** Eric Holder, the US attorney general, had a warning for other carmakers when he announced the deal: a recall may damage a company's reputation, "[but deceiving your customers makes that damage far more lasting](https://spectrum.ieee.org/us-fines-toyota-12-billion-and-defers-criminal-prosecution-for-misleading-public-and-regulator-on-safety-issues-){:target="_blank"}".
 
 You can see in the second tab that recalls also remained more expensive. Toyota had become quicker to call cars back, and it began to set money aside for that with every car it sold. That isn't a bad outcome for its customers.
 
@@ -148,7 +148,7 @@ yen = yen.loc["2007-01":]
 {% endcapture %}
 {% include ft-chart.html id="toy-yen" src="/assets/data/article-charts.json" label="Yen per US dollar at the end of each month, January 2007 to December 2013 and to December 2025" code=code_yen mcp="What was the exchange rate of the Japanese yen per US dollar (USDJPY=X) at the end of June 2007, January 2010, October 2011, December 2013 and December 2025?" %}
 
-Before the financial crisis a dollar bought about 120 yen, and by the autumn of 2011 only 76. Investors all over the world saw the yen as a safe place in bad times, and that made life hard for every exporter in Japan. **In the year after the recall the strong yen took ¥290 billion off Toyota's operating profit, about as much as the repairs, the settlement and the payment together.**
+Before the financial crisis a dollar bought about 120 yen, and by the autumn of 2011 only 76. Investors all over the world saw the yen as a safe place in bad times, and that made life hard for every exporter in Japan. **In the three years to March 2012 the strong yen took more than ¥800 billion off Toyota's operating profit, far more than everything I could add up for the recall.**
 
 Then came the earthquake and tsunami of March 2011, which left Toyota without parts for months, and in the autumn floods in Thailand closed factories again. So I wouldn't read the profits of these years as the price of the recall.
 
@@ -181,7 +181,7 @@ back = later[later >= 100].index[0]
 
 **Toyota was back at its old price in the first days of 2013.** Japan had just elected Shinzo Abe, who wanted a weaker yen and got one. The whole market rose, and with it Toyota and Honda, between which there was no gap any more.
 
-The second tab goes on to the end of 2025. Toyota's shares were then worth four times as much as before the recall, somewhat behind the Nikkei and far ahead of Honda. In the year to March 2026 the company made ¥3.8 trillion of profit on ¥50.7 trillion of revenue, helped by a dollar that bought 156 yen at the end of 2025.
+The second tab goes on to the end of 2025. Toyota's shares were then worth four times as much as before the recall, somewhat behind the Nikkei and far ahead of Honda. In the year to March 2026 the company made a profit of ¥3.8 trillion, against ¥0.2 trillion in the year of the recall.
 
 ## Then and Now: General Motors Knew About Its Switch
 
@@ -210,7 +210,7 @@ earnings_per_share = income["EPS Diluted"]
 {% endcapture %}
 {% include ft-chart.html id="toy-then-now" src="/assets/data/article-charts.json" label="General Motors' share price and the S&P 500 with 12 February 2014 set to 100, to December 2015 and to December 2025, and its diluted earnings per share from 2012 to 2016" code=code_then_now mcp="What were the closing prices of General Motors (GM) and the S&P 500 (^GSPC) on 12 February 2014, 15 October 2014, 31 December 2015 and 31 December 2025?" %}
 
-GM had a hard year on the stock market, and its earnings per share fell as it recalled tens of millions of cars for all kinds of problems. They were back above their old level a year later. GM got the same kind of deal from the same prosecutors in 2015 and paid $900 million. Settlements with victims and shareholders came on top of that. **In 2015 the legal side of the ignition switch cost GM [$1.6 billion](https://www.sec.gov/Archives/edgar/data/1467858/000146785816000255/gm201510k.htm){:target="_blank"}, for one small part.** At the end of 2025 its shares were at more than twice their price from before the recall, and the S&P 500 had done a lot better.
+GM had a hard year on the stock market, and its earnings per share fell as it recalled tens of millions of cars for all kinds of problems. They were back above their old level a year later. GM got the same kind of deal from the same prosecutors in 2015, and it settled with victims and shareholders as well. **In 2015 the legal side of the ignition switch cost GM [$1.6 billion](https://www.sec.gov/Archives/edgar/data/1467858/000146785816000255/gm201510k.htm){:target="_blank"}, for one small part.** At the end of 2025 its shares were at more than twice their price from before the recall, and the S&P 500 had done a lot better.
 
 These are two companies, both large enough to pay. For a smaller one the same bill could have been the end. When a recall is in the news, the number of cars says little about what it will cost. Volkswagen found that out as well in 2015, when [its diesel cars turned out to cheat on tests](/articles/volkswagen-dieselgate-2015). I would look for when the company first knew, and whether what it told people at that moment was true.
 
@@ -220,9 +220,9 @@ These are two companies, both large enough to pay. For a smaller one the same bi
 
 **How the series is built:** Toyota's fiscal year ends on 31 March, and I name it after the year in which it ends. The Finance Toolkit names it after the year in which most of it falls, so the code adds one. Share prices are adjusted for splits and leave out dividends.
 
-**What I did to it:** prices are set to 100 on the last close before each recall and shown per day, week or month. The value lost in two weeks is the fall in the share price times the average number of shares of that year. The ¥89 billion covers the floor mats, the pedals in America and in Europe and China, and the brakes of the Prius, as booked in the year to March 2010. The ¥215 billion is the charge of ¥90 billion for the settlement with owners, which also covers some other claims about the recalls, and the payment of ¥125 billion.
+**What I did to it:** prices are set to 100 on the last close before each recall and shown per day, week or month. The value lost in two weeks is the fall in the share price times the average number of shares of that year, ¥2.9 trillion, against Toyota's estimate of up to ¥180 billion. The ¥102 billion for repairs covers the floor mats, the pedals in America and in Europe and China, and the brakes of the Prius: ¥89 billion booked in the year to March 2010 and ¥13.1 billion in the year after it. The effect of the yen is ¥320 billion, ¥290 billion and ¥250 billion in the years to March 2010, 2011 and 2012, as Toyota gives it in its annual reports. The ¥215 billion is the charge of ¥90 billion for the settlement with owners, which also covers some other claims about the recalls, and the payment of ¥125 billion.
 
-**Limits:** the repairs are Toyota's own estimate from 2010, and I found no later total. Lost sales, discounts and settlements over injuries are missing on both sides of the comparison. Toyota also changed the way it books recalls in that year, which took another ¥105.7 billion off its profit without any extra repairs. The difference between Toyota and Honda is a rough way to separate the recall from the market, since the two companies differ in more than that.
+**Limits:** the repairs are what Toyota booked up to March 2011, and its later reports don't show them separately. Lost sales, discounts and settlements over injuries are missing on both sides of the comparison. Toyota also changed the way it books recalls in the year to March 2010, which took another ¥105.7 billion off its profit without any extra repairs. The difference between Toyota and Honda is a rough way to separate the recall from the market, since the two companies differ in more than that.
 
 **Reproduce it:** the charts are made with the [Finance Toolkit](/projects/financetoolkit), my open-source Python library ([financial statements docs](/projects/financetoolkit/docs/toolkit)). The Python button on each chart shows the code, and the MCP button has a question that returns the same data. The costs of the recalls are typed over from the annual reports, so there the question returns Toyota's net income to compare them with.
 
