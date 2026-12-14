@@ -4,7 +4,7 @@ seo_title: "Great Famine of 1315: Causes and Economic Effects"
 date: 2027-01-19 15:00:00 +0100
 last_modified_at: 2027-01-19
 permalink: /articles/great-famine-1315
-excerpt: "Consumer prices in England rose 41.6% in 1316, after the rain of 1315 ruined two harvests in a row. Pay barely moved, and the real wage fell to the lowest level in eight centuries of data."
+excerpt: "In the spring of 1315 it began to rain over England, and two harvests in a row were lost. Not even the king could count on finding bread."
 description: "The Great Famine of 1315 to 1317 in England: its causes and what it cost. Prices rose 41.6% in 1316, real wages fell by a third and output dropped 15.2% in two years."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "It started to rain in the spring of 1315 and two harvests in a row failed. The Bank of England's millennium of data shows what that did to prices, pay and output in an economy that lived off its own grain."
-key_points:
-  - "Consumer prices in England rose 41.6% in 1316, the highest yearly rate in the Bank of England's data after the 49.7% of 1225."
-  - "Earnings rose 2.5% between 1314 and 1316 while prices rose 51.4%, so the real wage fell 32.2%, to the lowest level of the series from 1209 to 2016."
-  - "Real GDP fell 15.2% in two years. In 1800 prices rose just as much, by 57.3% in two years, and output grew 7.6%."
+standfirst: "Seven centuries ago two wet summers were enough to bring a whole country to hunger. The bad weather passed, but the trouble it caused went on for years."
 cover:
   image: /assets/images/articles/great-famine-1315/cover.jpg
   alt: "Two barefoot men in tunics swing wooden flails at a bound sheaf of grain on the ground, in the margin of a fourteenth-century English manuscript."
@@ -28,13 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-In 1316, consumer prices in England rose 41.6%. In the Bank of England's record of inflation, which starts in 1210 and runs to 2016, only 1225 has a higher rate, at 49.7%.
+In the summer of 1315 King Edward II stopped at St Albans, north of London, and his household needed bread. According to [a chronicler at the abbey there](https://sourcebooks.web.fordham.edu/source/famin1315a.asp){:target="_blank"}, there was hardly any for sale. It had been raining since May, the grain in the fields would not ripen, and if the king's own table was hard to fill, everyone else's was a good deal harder.
 
-What does a failed harvest cost an economy that lives off its own grain? In England it took about a third off the real wage and 15.2% off output within two years, and by 1325 the country had 12.2% fewer people. A harvest failure is a supply shock in its plainest form, where the same money chases less food, so it shows what such a shock does when nothing can be brought in from elsewhere. I follow England from 1300 to 1330 with the Bank of England's "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}", and set it next to the failed harvests of 1799 and 1800.
+England was a country of farmers at the time, with more than four and a half million people who ate mostly what the last harvest had brought in. Things were not going well before the rain either. The year before, the king had lost the battle of [Bannockburn](https://www.nts.org.uk/visit/places/bannockburn){:target="_blank"} against the Scots, whose raids went on to [wreck much of the north](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"}. What happens to such a country when the harvest fails, and then fails again?
 
-## Prices Rose 41.6% in One Year
+## It Rained From May Until the Autumn
 
-The rain started around Pentecost of 1315, in May, and according to the chroniclers it hardly stopped until the autumn. The grain did not ripen, and the harvest of 1316 was worse. The historian William Chester Jordan describes the same weather across northern Europe. Consumer price inflation is the change of the price of a household's basket on a year earlier, and in England that basket was mostly grain. The second tab has the same series up to 2016, and the third the price level, with the average of 1300 to 1314 at 100:
+The chronicler, a monk called John of Trokelowe, describes grain so wet that it had to be dried in pots before anyone could bake with it. The bread it gave had so little in it that people were hungry again shortly after eating. The rest of the food went the same way. There was no affordable fodder for the pigs, and salt, which people needed to preserve their meat, cost more than anyone could remember.
+
+One bad harvest was something people knew how to get through. The one of 1316 was worse, though, and by then many had little left to fall back on. Consumer prices in England, which mostly meant the price of grain:
 
 {% capture code_prices %}
 ```python
@@ -62,17 +60,21 @@ highest = data["Consumer price inflation"].sort_values(ascending=False).head(5)
 {% endcapture %}
 {% include ft-chart.html id="gf-prices" src="/assets/data/article-charts.json" label="Consumer price inflation in England, 1300 to 1330 and 1300 to 2016, and the consumer price index, 1300 to 1330" code=code_prices mcp="What was consumer price inflation in England in each year from 1300 to 2016 according to the Bank of England's millennium of macroeconomic data, which years had the highest inflation, and what was its average from 1946 to 2016?" %}
 
-Between 1300 and 1314 prices moved by 6.8% in an average year, up or down, so a bad year was nothing new. Before 1315 the largest rise of the century was 15.8%, in 1309.
+**Within two years the things a household bought cost about half as much again.**
 
-**The 41.6% of 1316 came on top of a rise of 6.9% in 1315, which put prices 51.4% above their level of 1314.** They stayed there in 1317.
+Wheat itself went up far more. Thorold Rogers, who worked through the accounts of the manors in the 1860s, found that it cost almost three times as much in the famine years as it had shortly before. The historian William Chester Jordan describes the same weather and the same hunger all over northern Europe.
 
-Thorold Rogers, who collected the prices in the manorial accounts in the 1860s, found a quarter of wheat at about 5 shillings and 6 pence in 1313 and at about 15 shillings on average in the two famine years, with single sales at 26 shillings and 8 pence. The Crown tried to hold prices down. An ordinance of March 1315 set maximum prices for oxen, cows, sheep, poultry and eggs, and it was withdrawn at the parliament of Lincoln in February 1316, as it had not worked.
+England had many more bad harvests after this one, and for centuries a year of sharply rising prices was often followed by one in which they came down again. After the Second World War that stopped. Prices rose every single year, though never by as much as in 1316. In 2016, the last year of the dataset, they went up by 0.7%.
 
-No later year in the dataset has a higher rate than 1316, though 1528 comes close at 40.3%. A rise was often followed by a fall for centuries afterwards, and between 1331 and 1900 prices fell in almost half of the years. The last year in which they fell is 1933. From 1946 to 2016 they rose every year, by 5.0% on average, and in 2016, the last year in the dataset, inflation was 0.7%.
+## The King Tried to Forbid High Prices
 
-## Pay Stood Still, so the Real Wage Fell by a Third
+Food was already getting more expensive before the rain came, and in March 1315 the crown set maximum prices for oxen, cows, sheep, poultry and eggs. It went the way such rules often go: traders [would not sell](https://edwardthesecond.blogspot.com/2009/01/great-famine-1315-to-1317.html){:target="_blank"} at the official price, and there was less on the market than before. A chronicler in Bridlington thought the whole idea was against reason, since it was God who decided whether the land was fertile. Early in 1316 the parliament at Lincoln withdrew the rules.
 
-Whether people could eat at those prices depended on their pay. The real consumption wage is the day wage of a labourer divided by the price of the basket, so it says how much food a day of work bought. The second tab splits it into earnings per head and consumer prices, all with 1300 to 1314 at 100:
+**Next to that, the government did much of what a modern one would try.** It [encouraged imports of grain, banned exports and limited what could be used to brew beer](https://ehs.org.uk/article/royal-paternalism-and-the-moral-economy-in-the-reign-of-edward-ii-the-response-to-the-great-famine/){:target="_blank"}, and it asked the bishops to persuade people who were hoarding grain to sell whatever their own family did not need. The historian Buchanan Sharp, who studied these measures, finds no older evidence of a government trying to fight a famine, and says it is unclear whether it helped much. Grain had to come from somewhere, and the countries across the sea had stood in the same rain.
+
+## A Day's Work Bought Less and Less Food
+
+For anyone who worked for a wage, what mattered was how much food a day of work could buy. That is what the real wage measures, the pay of a labourer divided by the price of what he buys:
 
 {% capture code_wages %}
 ```python
@@ -95,15 +97,17 @@ data = data.loc["1300":"1330"]
 {% endcapture %}
 {% include ft-chart.html id="gf-wages" src="/assets/data/article-charts.json" label="Real consumption wages, earnings per head and consumer prices in England, 1300 to 1330" code=code_wages mcp="Using the Bank of England's millennium of macroeconomic data, how did real consumption wages, earnings per head and the consumer price index of England change between 1300 and 1330, and in which year of the whole series was the real consumption wage lowest?" %}
 
-Between 1314 and 1316, earnings per head rose 2.5% and prices rose 51.4%. Almost the whole fall of the real wage therefore came from prices. With so many people looking for work and food at the same time, there was no reason for an employer to pay more.
+**In 1316 a day's pay bought about a third less than two years before, the least in eight centuries of data.**
 
-**The real wage fell 32.2% in two years, to 65.2 in 1316, the lowest value of the whole series from 1209 to 2016.** The year after, at 69.9, is the second lowest. For a labourer who already spent most of his pay on bread and ale, a third less food per day of work left very little, and that is for those who found work at all.
+Pay itself hardly moved. With so many people looking for work at the same time, an employer had little reason to offer more. A labourer already spent most of his money on bread and ale, so there was not much else to save on, and these figures only count those who still had work.
 
-The fall did not last long. The harvest of 1318 was a good one, prices fell 44.2% between 1317 and 1319, and in 1319 the real wage stood at 118.0, well above where it had been before the rain.
+The records show what people did next. All over the country, smallholders [sold small pieces of land](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"} to pay their debts and buy food, which helped for a while and left them with less to live on afterwards. Theft went up as well. Trokelowe writes that horse meat became precious and that plump dogs were stolen. He also passes on reports of people who ate their own children, which nobody can check.
 
-## Output Fell 15.2% in Two Years
+The harvest of 1318 was finally a good one. Bread became cheap again, and by the next year a day's work bought more than it had before the rain.
 
-Less grain also meant less output, because farming was the largest part of the economy. Real GDP and real GDP per head, with 1300 to 1314 at 100:
+## Just as It Got Better, the Cattle Died
+
+By then grain was growing again and the output of the country, most of which came from the land, was nearly back to where it had been. Then, in 1319, a disease reached the English cattle:
 
 {% capture code_output %}
 ```python
@@ -125,15 +129,15 @@ data = data.loc["1300":"1330"]
 {% endcapture %}
 {% include ft-chart.html id="gf-output" src="/assets/data/article-charts.json" label="Real GDP and real GDP per head of England, 1300 to 1330" code=code_output mcp="How did real GDP of England and real GDP divided by the population of England change from 1300 to 1330 in the Bank of England's millennium of macroeconomic data, compared to the average of 1300 to 1314?" %}
 
-**Real GDP fell 10.2% in 1315 and another 5.6% in 1316, which is 15.2% in two years.** With the good harvest of 1318 it was back at 101.4, so the loss of output itself was made up within three years.
+**The historian Philip Slavin estimates that it [killed about six in ten](https://storre.stir.ac.uk/handle/1893/30401){:target="_blank"} of the cattle and oxen in England and Wales.**
 
-A cattle disease that reached England in 1319 did more lasting damage. The historian Philip Slavin estimates that it killed around 62% of the cattle and oxen of England and Wales within two years. Oxen pulled the ploughs, so this took away the means to work the land. In 1321 the harvest failed once more, and real GDP fell 15.4% in that one year, more than in either famine year.
+Next to the milk and the meat, this took away the animals that pulled the ploughs. A farmer who had come through the famine with his land and his seed could still be left with no way to work his fields. And in 1321, after a hard winter and a late spring, the harvest failed once more. Output fell by as much in that one year as it had in the two famine years together.
 
-After that, total output and output per person went separate ways. Between 1325 and 1334 real GDP averaged 88.7 and real GDP per head 98.4, so the economy was about a tenth smaller while the people in it produced about as much each as before.
+So while the famine is usually dated from 1315 to 1317, people at the time lived through some seven years of one setback after another. The economy stayed about a tenth smaller for the rest of the decade, mostly because there were fewer people left to work in it.
 
-## One in Eight People Gone by 1325
+## Nobody Counted the Dead
 
-How many died is the least certain number of the famine. The population of England, in millions:
+How many people died is the least certain part of this story. There was no census and no register of deaths, so historians depend on the manors that kept good records of their tenants. On some of them, such as Halesowen in the Midlands, [10% to 15% of the people](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"} were gone after the famine, with the poorest hit hardest. The estimate for the whole country:
 
 {% capture code_population %}
 ```python
@@ -148,15 +152,15 @@ population = population.loc["1290":"1348"] / 1000  # in millions
 {% endcapture %}
 {% include ft-chart.html id="gf-population" src="/assets/data/article-charts.json" label="Population of England, 1290 to 1348" code=code_population mcp="How did the population of England change between 1290 and 1348, according to the Bank of England's millennium of macroeconomic data?" %}
 
-**England had 4.69 million people in 1315 and 4.12 million in 1325, a fall of 12.2%, or about one in eight.** The dataset spreads that loss evenly over the ten years.
+**By 1325 England had lost about one in eight of its people.**
 
-The manorial records that survive point to the famine years themselves: on several manors of the bishop of Winchester, in Essex and in Halesowen the population fell by 10% to 15% between 1316 and 1318, and no estimate for the whole country exists.
+Most of them will not have starved in the literal sense. In a famine, people who are weak from hunger usually die of the diseases that come with it, and the old and the very young go first.
 
-The recovery took a generation. By 1348 the population was back at 4.81 million, about 17% more than in 1325, and in that year the plague arrived. For those who lived, the two disasters ended very differently. After the famine the real wage was back where it started within three years, while [the Black Death doubled English real wages](/articles/black-death-economic-effects) over the century that followed. A famine that takes one in eight people over several years and leaves the survivors short of oxen and seed does not make labour scarce in the way a plague does.
+It took until the 1340s before the country had as many people as before the rain, and in 1348 the plague arrived. The two disasters worked out very differently for those who survived them. After the Black Death workers were so scarce that [their real wages doubled](/articles/black-death-economic-effects) over the following century. The famine brought them nothing like that. It took fewer lives, spread over more years, and it left the survivors short of oxen and seed.
 
-## Then and Now: The Same Price Shock in 1800, Without the Famine
+## Then and Now: In 1800 the Harvest Failed and the Country Got Through
 
-The dataset has a later pair of failed harvests to compare with. In 1799 and 1800 the English harvests were, in the words of the price historian Thomas Tooke, "very deficient", and in March 1801 a quarter of wheat cost 156 shillings on average, about twice its price at the end of that year. Consumer prices, the real wage and real GDP around both episodes, with 1314 and 1798 at 100:
+Almost five centuries later it happened again. The harvests of 1799 and 1800 were both poor, England was at war with France, and for a while [Russia put an embargo on British ships](https://gutenberg.org/cache/epub/16594/pg16594-images.html){:target="_blank"}. Both episodes, counted from the last year before prices took off:
 
 {% capture code_then_now %}
 ```python
@@ -186,13 +190,13 @@ then_now = {
 {% endcapture %}
 {% include ft-chart.html id="gf-then-now" src="/assets/data/article-charts.json" label="Consumer prices, real wages and real GDP of England around 1315 to 1316 and 1799 to 1800" code=code_then_now mcp="Using the Bank of England's millennium of macroeconomic data, compare the consumer price index, real consumption wages and real GDP of England from 1312 to 1319 with 1796 to 1803, each as an index with 1314 and 1798 at 100." %}
 
-The price shock was about the same size. Prices rose 57.3% between 1798 and 1800, against 51.4% between 1314 and 1316, and the real wage fell 29.5%, against 32.2%.
+**The blow to households was about as heavy as in 1316, but this time there was no famine.**
 
-**Real GDP grew 7.6% between 1798 and 1800, where it had fallen 15.2% between 1314 and 1316.** The population grew as well, by 2.2% in those two years. According to the economic historian Bruce Campbell, who compares both episodes, death rates rose by no more than 8% to 9% in 1800 and 1801.
+Prices rose by more than half once again, and a day's pay lost almost a third of its value. The agricultural writer Arthur Young described a man near Bury [who could once buy his weekly wheat, malt, butter, cheese and tobacco for five shillings](https://gutenberg.org/cache/epub/16594/pg16594-images.html){:target="_blank"}. In 1801 he earned nine, received another six from his parish, and still could not pay for the same basket. Yet the economy kept growing, and according to the historian Bruce Campbell the [death rate rose only a little](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"}.
 
-Three things were different, and how much each one counted is my reading, as the data only shows the outcome. Farming was a smaller part of the economy by 1800, so a bad harvest took less out of total output. Grain could be bought abroad: Tooke gives 1.26 million quarters of wheat and flour imported in the year to September 1800 and 1.42 million in 1801, with Parliament guaranteeing importers a minimum price. And the parishes paid poor relief, which the economic historian George Boyer [puts at](https://eh.net/encyclopedia/english-poor-laws/){:target="_blank"} 1.04 million people in 1802 to 1803, or 11.4% of the population of England and Wales.
+Those six shillings are a large part of the answer, I think. In 1315 the poor depended on the [charity of the church, which fell well short](https://pureadmin.qub.ac.uk/ws/files/1641202/4_Famines_a_pestilence.pdf){:target="_blank"}. By 1800 every parish had to support its poor by law, and in the years right after the crisis [about one in nine people](https://eh.net/encyclopedia/english-poor-laws/){:target="_blank"} in England and Wales received something. Next to that, there was grain to buy abroad, mostly from Germany and Denmark, and according to the price historian Thomas Tooke, Parliament guaranteed importers a minimum price. Farming had also become a smaller part of the economy, so a lost harvest no longer dragged everything else down with it. How much each of these counted is my reading, as the data only shows how it ended.
 
-Prices rose by about as much from 1798 to 1800 as from 1314 to 1316, and the outcomes were far apart. For a harvest failure, or any other shock to the supply of food, the price therefore only tells you how large the shock is. The series to watch next to it are the real wage of the poorest workers, the volume of imports and what the state spends on relief, as they show how it ends.
+That is also why I would not judge a food crisis by the price of bread alone. The price says how bad the harvest was. Whether people go hungry also depends on what the poorest earn or are given, and on whether there is grain to bring in from elsewhere.
 
 
 ### Data and method
@@ -201,7 +205,7 @@ Prices rose by about as much from 1798 to 1800 as from 1314 to 1316, and the out
 
 **How the series is built:** the consumer price index follows a basket of food, fuel and clothing, and the real consumption wage divides the day wage of labourers by it. Real GDP is rebuilt per sector from manorial, tithe and trade records. Population is estimated for benchmark years and interpolated between them.
 
-**What I did to it:** I indexed prices, pay, the real wage and output to the average of 1300 to 1314, the fifteen years before the rain. Real GDP per head is real GDP divided by population. For the comparison with 1800 I set 1314 and 1798 to 100, the last year before prices rose, and took two years before and five years after. The wheat prices, the import figures and the mortality and relief figures are quoted from the works named in the text and are not in the dataset.
+**What I did to it:** I indexed prices, pay, the real wage and output to the average of 1300 to 1314, the fifteen years before the rain. Real GDP per head is real GDP divided by population. For the comparison with 1800 I set 1314 and 1798 to 100, the last year before prices rose, and took two years before and five years after. The wheat prices, the cattle losses and the mortality, wage and relief figures of 1800 and 1801 are quoted from the works named in the text and are not in the dataset.
 
 **Limits:** all figures for the fourteenth century are reconstructions. The fall of the population is known for 1315 and 1325 only, so the deaths per year cannot be read from it, and real GDP per head carries the same uncertainty. The real wage is that of a labourer in work, which understates the loss of those who found none. The data covers England, while the famine hit all of northern Europe. With 1310 to 1314 as the base, which includes two expensive years, the real wage of 1316 is 29.5% below average instead of 34.8%.
 
