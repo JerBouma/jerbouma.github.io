@@ -82,6 +82,7 @@ def charts() -> dict:
         "note": [
             "The policy rate is the federal funds rate as the Bank for International Settlements records it, averaged over the days of each month. Inflation is the change in consumer prices on the same month a year earlier.",
             "The real rate here looks back: it subtracts the inflation of the past 12 months, not the inflation investors expected at the time.",
+            "From January 1974 to October 1980 the rate was below inflation in 54 of 82 months. From November 1980 to December 1985 it averaged 5.7 percentage points above it.",
         ],
         "source": f"{BIS_RATE_SOURCE}; {CPI_SOURCE}",
         "tabs": [
@@ -119,6 +120,7 @@ def charts() -> dict:
         "note": [
             "The real price is each month's price multiplied by the US consumer price index of December 2015 and divided by the index of that month. The third tab does the same with the index of December 2025. The two price lines therefore meet in the last month of each tab.",
             "The second tab shows how far each month was below the highest monthly average up to that month. Zero means a new high.",
+            "In dollars of December 2015 the price went from $2,052 in January 1980 to $348 in April 2001, a loss of 83%. In dollars of the day the low was $256, in July 1999.",
             "US consumer prices were not published for October 2025, so the real price has a gap in that month.",
         ],
         "source": f"{WB_SOURCE}; {CPI_SOURCE}",
