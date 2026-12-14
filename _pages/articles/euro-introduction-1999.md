@@ -4,7 +4,7 @@ seo_title: "Euro Introduction 1999: Economic Effects on Yields and Prices"
 date: 2027-01-05 15:00:00 +0100
 last_modified_at: 2027-01-05
 permalink: /articles/euro-introduction-1999
-excerpt: "In April 1995 Italy paid 6.32 percentage points more than Germany to borrow for ten years. In December 1998, the last month of the lira, it paid 0.13. The euro then lost 30% against the dollar in 22 months."
+excerpt: "On 1 January 1999 eleven European countries gave up their own money for the euro. For years it seemed to suit all of them, until lenders began to tell the countries apart again."
 description: "The euro's introduction in 1999 and its economic effects: Italy's yield gap with Germany fell from 6.32 points to 0.13 and the euro lost 30% against the dollar."
 layout: single
 classes: wide-sidebar article-document
@@ -13,11 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Eleven countries gave up their own currency and interest rate on 1 January 1999. Bond markets had priced it in beforehand, and the differences between the countries moved from yields into prices and trade."
-key_points:
-  - "Italy's ten-year yield was 6.32 percentage points above Germany's in April 1995 and 0.13 points above it in December 1998, the last month before the euro."
-  - "The euro started at $1.1790 on 4 January 1999 and fell 30.0% to $0.8252 on 26 October 2000. It did not get back to its first-day value until 23 May 2003."
-  - "From 1998 to 2007 consumer prices rose 31.9% in Spain and 14.4% in Germany under one policy rate, and in November 2011 the Italian gap with Germany was back at 5.18 points."
+standfirst: "At the end of the 1990s eleven countries with very different pasts agreed to share one currency and one interest rate. The bond market believed in it before anybody had paid with a euro."
 cover:
   image: /assets/images/articles/euro-introduction-1999/cover.jpg
   alt: "Two glass office towers seen from the street against a cloudy sky: the Eurotower in Frankfurt, where the European Central Bank had its seat when the euro was introduced."
@@ -28,13 +24,15 @@ cover:
   license: "https://creativecommons.org/publicdomain/mark/1.0/"
 ---
 
-In April 1995 the Italian government paid 13.41% to borrow for ten years, which was 6.32 percentage points more than the German government paid. In December 1998, the last month in which Italy borrowed in lire, it paid 4.0%, and the gap with Germany was 0.13 points.
+Bankers and traders all over Europe [worked through the New Year weekend](https://www.csmonitor.com/1999/0106/p5s1.html){:target="_blank"} of 1999. Bonds and bank balances in marks, francs, lire and pesetas had to be turned into a currency that had not existed a week before. The rates at which that happened had been [fixed for good](https://www.ecb.europa.eu/press/pr/date/1998/html/pr981231_2.en.html){:target="_blank"} on the last day of December, and when the markets opened on Monday morning, eleven countries shared the euro.
 
-What did the introduction of the euro in 1999 do to the economies that joined? Most of the effect on interest rates came before the first day, because investors stopped asking to be paid for the risk that the lira or the peseta would be devalued. After that the eleven countries had one exchange rate and one policy rate, so the differences between them showed up in prices and in trade. That matters for any currency union, because a country inside one can't devalue when it has become too expensive. I follow Germany, Italy, Spain, Portugal and Ireland from 1993 to 2012, and the yield gaps up to December 2025, with the OECD's ten-year government bond yields, the daily exchange rates and policy rates of the Bank for International Settlements, and the consumer prices and current accounts of the Global Macro Database.
+It had taken ten years to get there. In 1989 a committee led by Jacques Delors, the president of the European Commission, [drew up a plan in three steps](https://www.ecb.europa.eu/ecb/history-arts-culture/history/emu/html/index.en.html){:target="_blank"}, and in February 1992 the governments signed a treaty about it in the Dutch city of Maastricht. The countries that joined gave up more than their banknotes. A country with its own currency can set its own interest rate, and it can let its currency fall when it has become too expensive for its customers abroad. What happens to countries as different as Germany, Italy and Spain when they can no longer do either?
 
-## Italy's Gap With Germany Fell From 6.32 Points to 0.13
+## Italy Had a Lot to Prove
 
-A low long-term interest rate was one of the conditions for joining the euro. The Maastricht Treaty of 1992 asked a candidate for a rate at most two percentage points above that of the three members with the lowest inflation, next to limits on inflation, the budget deficit and the public debt. I measure how close a country came with the yield gap, which is a country's ten-year government bond yield minus Germany's in the same month. The ten-year yields of Italy, Spain and Germany from 1993 to 1999, with the gap in the second tab:
+For a long time many people [did not expect](https://www.business-standard.com/article/specials/lira-lines-up-for-the-start-197061901061_1.html){:target="_blank"} Italy to be there on the first day. In September 1992, seven months after the signing in Maastricht, the lira had been [forced out of the Exchange Rate Mechanism](https://www.irishtimes.com/business/italy-s-fiscal-stamina-is-the-emu-issue-1.41360){:target="_blank"}, the agreement that kept European currencies close to each other in value, and it kept losing value until the spring of 1995. Whoever lent money to the Italian government in lire wanted to be paid for the risk that those lire would be worth less later on.
+
+The treaty asked for low inflation, a small budget deficit, a limited public debt and a long-term interest rate close to that of the members with the lowest inflation. Italy was a long way off, with a deficit more than twice as large as allowed. What Italy, Spain and Germany paid to borrow for ten years, with the gap between them in the second tab:
 
 {% capture code_yields %}
 ```python
@@ -51,17 +49,15 @@ gap = yields.sub(yields["Germany"], axis=0)
 {% endcapture %}
 {% include ft-chart.html id="euro-yields" src="/assets/data/article-charts.json" label="Ten-year government bond yields of Italy, Spain and Germany, monthly, 1993 to 1999" code=code_yields mcp="What was the monthly ten-year government bond yield of Germany, Italy and Spain from January 1993 to December 1999, and how large was the gap between the Italian and the German yield in each month?" %}
 
-**Between April 1995 and December 1998 the Italian gap with Germany went from 6.32 percentage points to 0.13.** Spain's went from 5.00 points to 0.21 over the same months.
+**In April 1995 Italy paid over six percentage points more than Germany, and by the end of 1998 that gap had almost disappeared.**
 
-The Italian yield itself fell by 9.41 points, and the German one by 3.22, so about two thirds of what Italy gained came from closing the gap and one third from yields falling everywhere.
+A good part of that story is about Romano Prodi, who became prime minister in 1996 with the promise to take Italy into Europe. That September he had a [stormy meeting](https://www.irishtimes.com/business/italy-s-fiscal-stamina-is-the-emu-issue-1.41360){:target="_blank"} in Valencia with his Spanish colleague José María Aznar, and it convinced him that Italy had to join at the start. He went back to Rome and pushed a much tougher budget through parliament, including a one-off income tax that became known as the 'eurotax'. In November the lira was back in the Exchange Rate Mechanism.
 
-Most of it happened well before the launch. By December 1997 the Italian gap was 0.41 points, five months before the European Council chose the eleven members in May 1998. A yield gap between two currencies pays for three things: the chance of a devaluation, higher expected inflation, and the chance of a default. The lira had been pushed out of the European exchange rate mechanism in September 1992, and investors remembered it. A fixed date for a shared currency took away the first two, and the market priced what was left at almost nothing.
+Investors drew their own conclusion. If the lira was going to disappear, it could no longer be devalued, and there was less and less reason to ask for extra interest. That also helped Italy to qualify, because a government with a large debt [saves a lot of money](https://www.pbs.org/wgbh/commandingheights/lo/countries/it/it_money.html){:target="_blank"} when its interest rate falls. Yields came down in Germany as well in these years, but most of what Italy gained came from the gap. When the European leaders [chose the eleven members](https://www.ecb.europa.eu/ecb/history-arts-culture/history/emu/html/index.en.html){:target="_blank"} in May 1998, the bond market had already made up its mind.
 
-From 1999 to 2007 the Italian gap averaged 0.26 points and was never above 0.46 in any month, although the countries behind the bonds had very different public debts.
+## A Warm Welcome, Then a Long Slide
 
-## The Euro Lost 30% Against the Dollar in 22 Months
-
-On 31 December 1998 the conversion rates were [fixed for good](https://www.ecb.europa.eu/press/pr/date/1998/html/pr981231_2.en.html){:target="_blank"}: one euro was 1.95583 German marks, 1936.27 Italian lire or 6.55957 French francs. The euro was a currency for banks and markets first, and notes and coins followed on 1 January 2002. Its price in dollars from the first trading day to the end of 2008:
+On the first trading day share prices jumped across the continent, and '[Euro-phoria](https://www.csmonitor.com/1999/0106/p5s1.html){:target="_blank"}' was the word on the front pages the next morning. Commentators were already worried about what a rival to the dollar would do to the friendship with the United States. In the currency market itself it was [a quiet day](https://www.rferl.org/a/1090266.html){:target="_blank"}, with dealers who preferred to wait and see. What a euro was worth in dollars over its first ten years:
 
 {% capture code_dollar %}
 ```python
@@ -84,15 +80,15 @@ high_day = dollars_per_euro.idxmax()
 {% endcapture %}
 {% include ft-chart.html id="euro-dollar" src="/assets/data/article-charts.json" label="US dollars per euro, daily, 4 January 1999 to 31 December 2008" code=code_dollar mcp="Using the BIS daily exchange rates, how many euros did a US dollar cost on each day from 4 January 1999 to 31 December 2008, and on which days was the euro at its weakest and at its strongest against the dollar?" %}
 
-**The euro started at $1.1790 on 4 January 1999 and was worth $0.8252 on 26 October 2000, a fall of 30.0%.** It closed below one dollar for the first time on 27 January 2000 and for the last time on 5 December 2002.
+**In less than two years the euro lost 30% of its value against the dollar.**
 
-The central banks tried to stop it once the fall was well under way. On 22 September 2000 the European Central Bank bought euros together with the monetary authorities of the United States and Japan, [because of](https://www.ecb.europa.eu/press/pr/date/2000/html/pr000922.en.html){:target="_blank"} 'their shared concern about the potential implications of recent movements in the euro exchange rate for the world economy'. The euro rose from $0.8524 to $0.8890 that day and reached its low five weeks later.
+The usual explanation is that the money went to the United States, where the economy grew faster and the internet boom was pushing up share prices. I don't test that here, and the exchange rate alone can't tell. By September 2000 the European Central Bank was worried enough to buy euros together with the United States and Japan, because of their '[shared concern](https://www.ecb.europa.eu/press/pr/date/2000/html/pr000922.en.html){:target="_blank"}' about what the weak euro could do to the world economy. It helped only briefly, and the euro reached its lowest point five weeks later.
 
-The euro was back at its first-day value on 23 May 2003 and reached $1.5990 on 15 July 2008, almost twice its low. The exchange rate can't tell by itself why the euro fell so far in its first two years. The usual explanation is that money flowed to the United States, where growth and share prices were higher in 1999 and 2000, and I don't test that here.
+Most people had still not held a euro at that point, since it only existed on paper, in bank accounts and on the financial markets. The notes and coins came in January 2002, by then in twelve countries because Greece had joined. The changeover itself [went quickly](https://www.ecb.europa.eu/euro/changeover/2002/html/index.en.html){:target="_blank"}, and within a week more than half of all cash payments were made in euros. The exchange rate recovered as well. By the spring of 2003 the euro was back where it had started, and it kept rising until the summer of 2008.
 
-## Prices Rose Twice as Fast in Spain as in Germany
+## One Interest Rate for Madrid, Dublin and Frankfurt
 
-With the exchange rates gone, the countries could differ only in what things cost at home. The European Central Bank set its first rate [at 3%](https://www.ecb.europa.eu/press/pr/date/1998/html/pr981222.en.html){:target="_blank"}, and that rate held in Dublin and Madrid as much as in Frankfurt. Consumer prices from 1998 to 2007, and in the second tab the policy rate minus each country's own inflation:
+Within the euro area another problem was building up. From the first day the European Central Bank set [one interest rate](https://www.ecb.europa.eu/press/pr/date/1998/html/pr981222.en.html){:target="_blank"} for everybody, while the countries were in a very different state. Germany was called '[the sick man of Europe](https://www.aeaweb.org/articles?id=10.1257/jep.28.1.167){:target="_blank"}', with little growth and rising unemployment. Spain was building, and at the peak it started [more new homes](https://carnegieendowment.org/research/2010/05/can-spain-overcome-the-aegean-flu){:target="_blank"} in a year than Germany, France, Italy and the United Kingdom together. What happened to prices in the shops, and in the second tab what the central bank's rate was worth after each country's own inflation:
 
 {% capture code_prices %}
 ```python
@@ -121,15 +117,15 @@ policy_rate_minus_inflation = (-inflation).add(policy_rate, axis=0)
 {% endcapture %}
 {% include ft-chart.html id="euro-prices" src="/assets/data/article-charts.json" label="Consumer prices in Ireland, Spain, Italy and Germany, 1998 to 2007, and the ECB policy rate minus inflation" code=code_prices mcp="What was the yearly inflation rate of Germany, Italy, Spain and Ireland from 1999 to 2007, and how does each compare with the average policy rate of the European Central Bank in the same year?" %}
 
-**From 1998 to 2007 consumer prices rose 31.9% in Spain and 14.4% in Germany.** Ireland's rose 39.0% and Italy's 22.2%. Before 1999 a difference like that would have ended in a devaluation of the peseta. Inside the euro it stayed in the price level, and Spanish goods and wages became more expensive next to German ones every year.
+**From 1998 to 2007 prices rose by almost a third in Spain, more than twice as much as in Germany.**
 
-The single rate made the difference larger. The policy rate averaged 3.0% over the nine years from 1999 to 2007, and German inflation averaged 1.6%, which leaves a rough real interest rate of 1.4%.
+A central bank normally raises its rate when an economy runs too hot and lowers it when an economy is struggling. This one had to look at the euro area as a whole, so its rate was rather high for Germany and far too low for Spain and Ireland. In about half of these years it was below inflation in both countries, which means that short-term money cost next to nothing once you take the rising prices into account. Money was cheapest exactly where prices were already rising the fastest.
 
-In Spain inflation averaged 3.1% and in Ireland 3.4%, so the same policy rate was slightly below inflation on average and below it in five of the nine years in both countries. Money was cheapest where prices were rising fastest, and those were the countries that needed a higher rate.
+In the old days the peseta would probably have been devalued at some point, and Spanish goods would have been cheap again for foreigners. Inside the euro that way out was closed. Spanish wages and prices simply became higher and higher next to German ones.
 
-## Germany's Surplus and Spain's Deficit Opened Together
+## The Money for the Boom Came From Abroad
 
-A country that grows more expensive than its neighbours and can borrow cheaply buys more abroad than it sells. That shows up in the current account, which is trade in goods and services plus net income and transfers from abroad, as a share of GDP. The current accounts of Germany, Spain and Portugal from 1995 to 2007:
+A country that spends more than it earns has to borrow the difference from others. That is what the current account shows, the balance of what a country earns from and pays to the rest of the world. For Germany, Spain and Portugal, as a share of the size of the economy:
 
 {% capture code_account %}
 ```python
@@ -143,13 +139,15 @@ current_account = economics.get_current_account_balance_to_gdp_ratio(countries=[
 {% endcapture %}
 {% include ft-chart.html id="euro-current-account" src="/assets/data/article-charts.json" label="Current account balance of Germany, Spain and Portugal as a percentage of GDP, 1995 to 2007" code=code_account mcp="Using the Global Macro Database, what was the current account balance as a share of GDP of Germany, Spain and Portugal in each year from 1995 to 2007?" %}
 
-**Spain's current account deficit went from 1.6% of GDP in 1998 to 9.4% in 2007, while Germany went from a deficit of 0.8% to a surplus of 6.6%.**
+**In 2007 alone Spain borrowed more than 9% of its GDP from abroad.**
 
-Portugal had a deficit of between 6.6% and 10.8% of GDP in every year from 1999 to 2007. A deficit of that size has to be borrowed, and inside the euro it could be borrowed in the country's own currency at almost the German rate. With the yield gap close to zero there was no price that warned anybody, so the lending went on for longer than it would have with a currency of its own. Mexico had shown what happens to a deficit of this kind [when foreign lenders stop while the exchange rate is fixed](/articles/tequila-crisis-1994). The data shows the two balances opening in the same years and does not prove that one caused the other. German wage restraint and Spanish house building both played a part, and I can't separate them with these series.
+Germany went in the opposite direction. It earned far more from other countries than it paid to them, and a country with such a surplus lends the difference out. Portugal had a large deficit year after year. In Spain wages [rose faster](https://carnegieendowment.org/research/2010/05/can-spain-overcome-the-aegean-flu){:target="_blank"} than the output of its workers, while in Germany the two kept roughly the same pace. German wage restraint and Spanish house building both played a part in this, and with these figures I can't say how much each of them did.
 
-## Then and Now: The Gaps Came Back in 2011
+Other countries have been in this position before. Mexico lived on foreign money while its exchange rate was held in place, until the lenders [lost their patience in 1994](/articles/tequila-crisis-1994). Investors usually ask for a higher interest rate when a country borrows this much, and that serves as a warning. In the euro area the warning did not come, because lenders treated Spanish, Portuguese and Italian bonds as nearly the same thing as German ones.
 
-The lending stopped after the financial crisis of 2008, and the bond market went back to pricing the countries one by one. The same yield gaps from 2007 to 2012, with the longer series from 1993 to 2025 in the second tab and the current accounts in the third:
+## Then and Now: Lenders Told the Countries Apart Again
+
+That ended in October 2009, a year after the financial crisis had made lenders nervous everywhere. A new government in Greece looked at the books and found that the budget deficit was [more than three times as large](https://www.esm.europa.eu/publications/safeguarding-euro/runaway-train-greece-sounds-alarm){:target="_blank"} as its predecessor had reported. George Papaconstantinou, the finance minister, later called it 'a runaway train'. Greece needed a rescue in the spring of 2010, Ireland and Portugal had to ask for help after that, and investors began to wonder who would be next. The extra interest that Portugal, Spain and Italy paid in those years, with the longer history in the second tab and the current accounts in the third:
 
 {% capture code_then_now %}
 ```python
@@ -176,15 +174,13 @@ current_account = current_account.loc["2007":"2012"]
 {% endcapture %}
 {% include ft-chart.html id="euro-then-now" src="/assets/data/article-charts.json" label="Ten-year yield gap with Germany of Portugal, Spain and Italy, monthly, 2007 to 2012 and 1993 to 2025, and current account balances" code=code_then_now mcp="What was the monthly ten-year government bond yield of Germany, Italy, Spain, Portugal and Greece from January 1993 to December 2025, in which month between 2007 and 2012 was each country's gap with the German yield the largest, and how large was it in December 2025?" %}
 
-**In November 2011 Italy paid 5.18 percentage points more than Germany, almost as much as in 1995.** Spain's gap reached 5.55 points in July 2012, Portugal's 12.03 points in January 2012 and that of Greece, which had joined the euro in 2001, 27.39 points in February 2012.
+**By November 2011 the gap between Italy and Germany was as wide as it had been in the days of the lira.**
 
-In 1995 the gap had paid for the risk of a devaluation. That risk was gone in 2011. What came back was the chance that a government would not pay, or that a country would leave the euro, which the market had priced at almost nothing for a decade. On 26 July 2012 Mario Draghi, the president of the European Central Bank, [said](https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html){:target="_blank"} that 'within our mandate, the ECB is ready to do whatever it takes to preserve the euro'. In September the bank announced that it could buy the bonds of countries in a support programme. In December 2012 the Italian gap was 3.24 points and the Spanish one 4.04.
+That month Silvio Berlusconi [resigned as prime minister](https://www.aljazeera.com/news/2011/11/13/berlusconi-quits-as-pm-of-debt-ridden-italy){:target="_blank"}, and hundreds of people gathered in Rome to show that they approved. In the 1990s lenders had feared a cheaper lira. Now they feared that a government would not pay them back, or that a country would leave the euro altogether.
 
-Both came down further from there, although Italy's was back at 3.08 points in November 2018. In December 2025 it was 0.74 points, the smallest since September 2008, and Spain's was 0.46. For Italy that is almost three times the average of 0.26 points from 1999 to 2007.
+The turn came in the summer of 2012, when Mario Draghi, the president of the European Central Bank, told an audience of investors in London that the bank was ready '[to do whatever it takes to preserve the euro](https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html){:target="_blank"}'. In September the bank said that it could buy the bonds of countries in trouble [without a limit set in advance](https://www.ecb.europa.eu/press/pr/date/2012/html/pr120906_1.en.html){:target="_blank"}, provided they accepted strict conditions. The gaps became smaller after that, with another scare for Italy in 2018. In December 2025 Italy paid about 0.7 percentage points more than Germany, which is little, although it is more than in the calm years before the crisis.
 
-The adjustment came without a devaluation. Spain's current account went from a deficit of 9.4% of GDP in 2007 to a surplus of 0.2% in 2012, in a country that could not make its exports cheaper through the exchange rate. Germany's surplus was 7.2% of GDP in that year.
-
-In a currency union, a small yield gap says little about how alike the members are. The series that kept moving between 1999 and 2007 were the price levels and the current accounts, and those are the ones to watch when the yields have stopped telling the countries apart.
+Spain had to become cheaper without a peseta to devalue. By 2012 it no longer borrowed from abroad, but this came with a recession, and at the end of that year [one in four](https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/mineco/paginas/2013/240113EPA.aspx){:target="_blank"} Spaniards who wanted to work had no job. When countries share a currency, similar interest rates say very little about how similar their economies are. I would look at their prices and at what they borrow from each other, because that is where the differences went.
 
 
 ### Data and method
