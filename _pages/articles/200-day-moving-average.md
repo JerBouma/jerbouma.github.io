@@ -274,7 +274,7 @@ rule = follow(held, market, bills)
 month_end = close.groupby(close.index.asfreq("M")).tail(1).index
 monthly = position(close.loc[month_end], average.loc[month_end], all_market.index).loc[start:]
 
-costs = [0, 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003, 0.004, 0.005]
+costs = [step / 2000 for step in range(11)]
 by_cost = pd.DataFrame({
     cost: {
         "Checked every day": per_year(follow(held, market, bills, cost)),

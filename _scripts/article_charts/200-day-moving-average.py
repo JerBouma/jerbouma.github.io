@@ -151,7 +151,7 @@ def charts():
     month_end = close.groupby(close.index.asfreq("M")).tail(1).index
     monthly = position(close.loc[month_end], average.loc[month_end], all_market.index).loc[START:END]
     assert not monthly.isna().any()
-    costs = [0, 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003, 0.004, 0.005]
+    costs = [step / 2000 for step in range(11)]
     by_cost = pd.DataFrame({f"{c:.2%}": {"Checked every day": yearly(follow(held, market, bills, c)), "Checked at month-end": yearly(follow(monthly, market, bills, c)), HOLD: yearly(market)} for c in costs}).T
     spells = [k.index for _, k in held.groupby((held.diff().fillna(0) != 0).cumsum()) if k.iloc[0] == 1]
     trades = pd.Series([(1 + market[i]).prod() * (1 - COST) ** 2 - 1 for i in spells])
