@@ -141,15 +141,27 @@ def charts() -> dict:
     # implied inflation over 10 years next to inflation itself
     implied = text_index(economics.get_breakeven_inflation_expectations(countries="United Kingdom", period="monthly")["United Kingdom"])
     priced = pd.DataFrame({"implied": implied["10Y"], "cpi": monthly["United Kingdom"]})
-    out["boe-implied"] = line(
-        "Implied inflation over 10 years and consumer price inflation", priced.loc["1985-01":"2007-12"],
-        {"implied": "Implied inflation, 10 years", "cpi": "CPI inflation"},
-        subtitle="United Kingdom, monthly, January 1985 to December 2007: implied inflation of 10-year gilts on the last trading day of the month, and the change of the Consumer Prices Index on a year earlier (from 1989)",
-        note=[
+    # the second tab runs both series to December 2025; the other charts keep the end date above
+    later = Economics(start_date="1985-01-01", end_date="2025-12-31")
+    implied_later = text_index(later.get_breakeven_inflation_expectations(countries="United Kingdom", period="monthly")["United Kingdom"])
+    cpi_later = text_index(later.get_inflation_rate(countries="United Kingdom", period="monthly"))
+    priced_later = pd.DataFrame({"implied": implied_later["10Y"], "cpi": cpi_later["United Kingdom"]})
+    names = {"implied": "Implied inflation, 10 years", "cpi": "CPI inflation"}
+    out["boe-implied"] = {
+        "type": "tabs",
+        "title": "Implied inflation over 10 years and consumer price inflation",
+        "subtitle": "United Kingdom, monthly, January 1985 to December 2007 and, in the second tab, to December 2025: implied inflation of 10-year gilts on the last trading day of the month, and the change of the Consumer Prices Index on a year earlier (from 1989)",
+        "note": [
             RPI_NOTE,
             "The first line looks ten years ahead and the second one year back, so they are not expected to be equal in any month. The comparison is between their averages over several years.",
+            "In November 2020 the government announced that the RPI will follow the lower CPIH measure from February 2030, which lowers the implied inflation of longer maturities in the later years.",
         ],
-        source=f"{CURVES}; {ONS}")
+        "source": f"{CURVES}; {ONS}",
+        "tabs": [
+            tab("1985 to 2007", line("Implied and CPI inflation, 1985 to 2007", priced.loc["1985-01":"2007-12"], names)),
+            tab("1985 to 2025", line("Implied and CPI inflation, 1985 to 2025", priced_later.loc["1985-01":"2025-12"], names)),
+        ],
+    }
 
     # then and now: the inflation of 2021 to 2023
     out["boe-then-now"] = {

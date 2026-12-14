@@ -13,7 +13,7 @@ collection: article
 tags: [Macroeconomics, History]
 share: true
 series: history
-standfirst: "Inflation in the United Kingdom was already low when the government handed interest rates to the Bank of England. What lenders did not yet believe was that it would stay low, and that belief changed in a day."
+standfirst: "Inflation in the United Kingdom was already low when the government handed interest rates to the Bank of England. Lenders did not yet believe it would stay low, and their view changed a lot in a single day."
 key_points:
   - "On 6 May 1997 the inflation priced into 10-year gilts fell from 3.87% to 3.59%, the largest one-day fall between 1993 and 2007, while the real yield moved 0.03 points."
   - "Inflation itself hardly changed: it averaged 2.4% in 1993 to 1996, under the target of October 1992, and 1.6% in 1997 to 2007."
@@ -30,7 +30,7 @@ cover:
 
 On Tuesday 6 May 1997 the inflation that the gilt market priced in for the next ten years fell from 3.87% to 3.59%. A normal day moved that number by about 0.06 points, and no day between 1993 and 2007 saw a larger fall. That morning Gordon Brown, four days into his job as Chancellor of the Exchequer, had written to the Governor that the Bank of England would set interest rates from then on.
 
-What did independence change? It hardly changed inflation, which had averaged 2.4% in 1993 to 1996 and averaged 1.6% in 1997 to 2007. What changed is what lenders believed about the years ahead. Implied inflation over ten years averaged 4.44% between October 1992 and April 1997 and 2.75% between June 1998 and December 2007. This matters because a government borrows at a rate that pays for the inflation lenders expect, whatever inflation turns out to be. I follow it with the Bank of England's yield curves from 1985, its "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" to 2016 and the OECD's 10-year yields.
+What did independence change? For inflation itself very little, since it had averaged 2.4% in 1993 to 1996 and it averaged 1.6% in 1997 to 2007. The larger change was in what lenders expected for the years ahead. Implied inflation over ten years averaged 4.44% between October 1992 and April 1997 and 2.75% between June 1998 and December 2007. This matters because a government borrows at a rate that pays for the inflation lenders expect, whatever inflation turns out to be. I follow it with the Bank of England's yield curves from 1985, its "[A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" to 2016 and the OECD's 10-year yields.
 
 ## Expected Inflation Fell 0.28 Points in One Day
 
@@ -72,7 +72,7 @@ largest_falls = daily_change.sort_values().head(5)
 
 **The 10-year gilt yield fell from 7.41% to 7.12% on 6 May 1997, and 0.28 of those 0.29 points were implied inflation.**
 
-The real yield went from 3.48% to 3.45%. The market's view of the real cost of money was almost unchanged and its view of prices was a good deal lower. That happened on a day when the Bank raised its rate to 6.25%, which by itself pushes yields up.
+The real yield went from 3.48% to 3.45%. So the market's view of the real cost of money hardly moved, while it expected a good deal less inflation. That happened on a day when the Bank raised its rate to 6.25%, which by itself pushes yields up.
 
 The second tab shows where the change was largest. Implied inflation over five years fell 0.18 points and over twenty years 0.40 points, from 3.91% to 3.51%. The further away the year, the more the market changed its mind. News about the next year or two moves the short maturities most, so this looks like a reaction to the change of rules.
 
@@ -80,7 +80,7 @@ The fall also went on after the day itself. By the end of 1997 implied inflation
 
 ## Inflation Was Already Low Before 1997
 
-Inflation itself tells a different story, because the large fall came five years earlier. On 16 September 1992 sterling left the European Exchange Rate Mechanism, and in October the government set the country's first inflation target, a range of 1% to 4%. Consumer price inflation per year from 1970, and per month on the second tab:
+For inflation itself the large fall came five years earlier. On 16 September 1992 sterling left the European Exchange Rate Mechanism, and in October the government set the country's first inflation target, a range of 1% to 4%. Consumer price inflation per year from 1970, and per month on the second tab:
 
 {% capture code_inflation %}
 ```python
@@ -119,7 +119,7 @@ Between 1970 and 1992 inflation averaged 8.9% a year, with 22.7% in 1975 as the 
 
 Under the arrangement of 1992 the Chancellor went on deciding the rate, after a monthly meeting with the Governor. The 1997 arrangement left the target with the government, at 2.5% and from December 2003 at 2% on the Consumer Prices Index (CPI), and gave the decision to a committee of nine at the Bank. When inflation was more than a point away from the target the Governor had to explain why in an open letter. Between December 2003 and December 2007 that happened once, after the 3.1% of March 2007.
 
-How much of the 1.6% is the Bank's doing is hard to say. Other rich countries had low and steady inflation in the same years, and [China's entry into the WTO made imported goods cheaper](/articles/china-wto-accession). My reading is that the low inflation of these years says little about independence by itself, and that the bond market says more.
+How much of the 1.6% is the Bank's doing is hard to say. Other rich countries had low and steady inflation in the same years, and [China's entry into the WTO made imported goods cheaper](/articles/china-wto-accession). My reading is that the low inflation of these years says little about independence by itself, and that the bond market tells you more about it.
 
 ## The Gap With German Yields Closed in Under Three Years
 
@@ -159,9 +159,11 @@ The day in May was the start of a longer change. Implied inflation over ten year
 {% capture code_implied %}
 ```python
 # pip install financetoolkit
+import pandas as pd
+
 from financetoolkit import Economics
 
-economics = Economics(start_date="1985-01-01", end_date="2007-12-31")
+economics = Economics(start_date="1985-01-01", end_date="2025-12-31")
 
 implied = economics.get_breakeven_inflation_expectations(countries="United Kingdom", period="monthly")
 implied.index = implied.index.astype(str)
@@ -177,17 +179,28 @@ periods = {
     for start, end in [("1985-01", "1992-09"), ("1992-10", "1997-04"), ("1998-06", "2007-12")]
 }
 lowest_and_highest = implied.loc["1998-06":"2007-12"].agg(["min", "idxmin", "max", "idxmax"])
+
+# both series up to December 2007 for the first tab, and up to December 2025 for the second
+priced = pd.DataFrame({"Implied inflation, 10 years": implied, "CPI inflation": inflation})
+to_2007 = priced.loc["1985-01":"2007-12"]
+to_2025 = priced.loc["1985-01":"2025-12"]
+
+# the average since 2008 and both numbers at the end
+since_2008 = implied.loc["2008-01":"2025-12"].mean()
+at_the_end = priced.loc["2025-12"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="boe-implied" src="/assets/data/article-charts.json" label="Implied inflation over 10 years and consumer price inflation in the United Kingdom, 1985 to 2007" code=code_implied mcp="What was the implied inflation of 10-year UK gilts at the end of each month from January 1985 to December 2007, according to the Bank of England's implied inflation curve, and what was its average from October 1992 to April 1997 and from June 1998 to December 2007?" %}
+{% include ft-chart.html id="boe-implied" src="/assets/data/article-charts.json" label="Implied inflation over 10 years and consumer price inflation in the United Kingdom, 1985 to 2007 and 1985 to 2025" code=code_implied mcp="What was the implied inflation of 10-year UK gilts at the end of each month from January 1985 to December 2025, according to the Bank of England's implied inflation curve, and what was its average from October 1992 to April 1997, from June 1998 to December 2007 and from January 2008 to December 2025?" %}
 
-Between January 1985 and September 1992 the gilt market priced in 6.07% a year on average. Under the target of 1992 that came down to 4.44%, while CPI inflation in those months averaged 2.4%. Lenders saw low inflation for almost five years and kept asking to be paid for two points more. A target that a Chancellor could drop or miss before an election was apparently not enough for a loan of ten years.
+Between January 1985 and September 1992 the gilt market priced in 6.07% a year on average. Under the target of 1992 that came down to 4.44%, while CPI inflation in those months averaged 2.4%. Lenders saw low inflation for almost five years and kept asking to be paid for two points more. Apparently a target that a Chancellor could drop or miss before an election was not enough for someone lending for ten years.
 
 **Between June 1998 and December 2007 implied inflation over ten years averaged 2.75%, and it stayed between 2.15% and 3.42%.**
 
 Index-linked gilts pay the Retail Prices Index, which ran above the CPI, so 2.75% sits close to a target of 2.5% and later 2%.
 
 CPI inflation averaged 1.6% in these months, which brings the difference between what was priced and what came in from 2.1 points to 1.2, and part of what is left is the difference between the two price indices.
+
+From January 2008 to December 2025 implied inflation over ten years averaged 3.15%, which is higher than in the years after the Act and well below the 4.44% under the target of 1992. In December 2025 it was 2.96%, with CPI inflation at 3.4%.
 
 ## Then and Now: Inflation Reached 11.1% and Ten-Year Pricing Rose One Point
 
@@ -232,20 +245,20 @@ In December 2024 it was 3.48%, with inflation back at 2.5%.
 
 In the previous spell of high inflation the market had behaved very differently. In April 1990 CPI inflation was 6.4% and the gilt market priced in 8.11% for the ten years ahead, more than inflation itself.
 
-The yield gap with Germany does not agree with that. It went from 0.94 points in December 2020 to 2.25 points in December 2024, wider than the 1.77 points of April 1997.
+The yield gap with Germany points the other way. It went from 0.94 points in December 2020 to 2.25 points in December 2024, wider than the 1.77 points of April 1997.
 
 This time the difference was in the real yield, which rose from -2.98% to 1.09% for ten years, and a real yield moves with Bank Rate, with the amount of debt on offer and with who is left to buy it.
 
-The test of 2022 was passed on the measure that independence changed in 1997, while the yield gap went the other way. For anyone who wants to judge a central bank's credibility, the series to watch is implied inflation at long maturities, and the level of yields or the gap with another country is a poor stand-in for it. The pattern would be broken by a year like 1990, in which the ten-year number follows inflation up.
+On the measure that independence changed in 1997, the Bank passed the test of 2022, although the yield gap went the other way. For anyone who wants to judge a central bank's credibility, the series to watch is implied inflation at long maturities, and the level of yields or the gap with another country is a poor stand-in for it. The pattern would be broken by a year like 1990, in which the ten-year number follows inflation up.
 
 
 ### Data and method
 
-**Source:** the Bank of England's [yield curve archive](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"} for the real and implied inflation spot curves of gilts (daily, from 1985) and the nominal par yield of 10-year gilts, with all three ending on 31 December 2024 here. Yearly consumer price inflation from 1970 to 2016 comes from the Bank's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), monthly CPI inflation from 1989 from the Office for National Statistics, and the monthly 10-year yields of the United Kingdom and Germany from the OECD's financial market statistics.
+**Source:** the Bank of England's [yield curve archive](https://www.bankofengland.co.uk/statistics/yield-curves){:target="_blank"} for the real and implied inflation spot curves of gilts (daily, from 1985) and the nominal par yield of 10-year gilts, ending on 31 December 2025 for implied inflation in the long chart and on 31 December 2024 elsewhere. Yearly consumer price inflation from 1970 to 2016 comes from the Bank's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), monthly CPI inflation from 1989 from the Office for National Statistics, and the monthly 10-year yields of the United Kingdom and Germany from the OECD's financial market statistics.
 
 **How the series is built:** the Bank fits a curve through the prices of index-linked gilts for the real yield and takes the difference with its curve of conventional gilts as implied inflation, both as spot rates. Index-linked gilts pay the Retail Prices Index. The OECD yields are monthly averages of daily rates.
 
-**What I did to it:** I took the 10-year point of each curve, per day around the announcement and on the last trading day of the month for the long charts. The change on 6 May 1997 is measured against Friday 2 May, because Monday 5 May was a bank holiday, and the "normal day" is the standard deviation of the daily change from January 1993 to 2 May 1997. The periods are October 1992 to April 1997 for the first target and June 1998 to December 2007 for the years after the Bank of England Act came into force. The gap with Germany is the British yield minus the German one.
+**What I did to it:** I took the 10-year point of each curve, per day around the announcement and on the last trading day of the month for the long charts. The change on 6 May 1997 is measured against Friday 2 May, because Monday 5 May was a bank holiday, and the "normal day" is the standard deviation of the daily change from January 1993 to 2 May 1997. The periods are October 1992 to April 1997 for the first target June 1998 to December 2007 for the years after the Bank of England Act came into force, and January 2008 to December 2025 for the years since. The gap with Germany is the British yield minus the German one.
 
 **Limits:** implied inflation is measured on the Retail Prices Index and holds premiums for inflation risk and for the lower liquidity of index-linked gilts, so it is not a forecast. The 10-year gilt yield is a par yield and the two curves are spot rates, so the split of the day is close and not exact. The inflation series show consumer prices, while the target before December 2003 was on retail prices excluding mortgage interest. One event on one day can't separate independence from the other news of that week, which included a new government. The comparison with Germany stops being clean in 1999, when German rates became those of the euro area.
 
