@@ -105,7 +105,7 @@ def charts() -> dict:
         "note": [
             "The statements in this dataset start in 1985, so the multiple at the breakup itself cannot be calculated. The chart stops at 1992 because the dataset shows a loss for Southwestern Bell in 1993 and for Bell Atlantic in 1994, and a multiple of a loss says nothing.",
             "Bell Atlantic earned $1.36 a share in 1989 after $1.67 in 1988, which lifts its multiple for 1989. On the earnings of 1988 the multiple at the end of 1989 would be 15.0. Both amounts are adjusted for later share splits.",
-            "Earnings per share and prices are both adjusted for later share splits and spin-offs, so the dollar amounts are lower than those reported at the time. The ratio is not affected.",
+            "Earnings per share and prices are both adjusted for later share splits and spin-offs, so the dollar amounts are lower than those reported at the time. The ratio is not affected. Turned around, Southwestern Bell's ratio is an earnings yield of 11.8% at the end of 1985 and 5.7% at the end of 1989. The yield on a 10-year US Treasury bond went from 9.00% to 7.93% between the same two days, so the fall in interest rates explains a small part of the change.",
         ],
         "source": "Daily closing prices and annual reports of Southwestern Bell and Bell Atlantic via FinancialModelingPrep",
         "tabs": [
@@ -130,6 +130,7 @@ def charts() -> dict:
         "note": [
             "The statements in this dataset start in 1985, the second year after the breakup.",
             "For Southwestern Bell the dataset shows lower revenue in 1988 than in the years around it ($7.3 billion after $8.0 billion in 1987). I could not check that year against a filing and read the series from its first and last year.",
+            "Revenue grew 3.4% a year at Southwestern Bell and 4.8% a year at Bell Atlantic from 1985 to 1992. Net income was 12.6% of revenue at Southwestern Bell in 1985 and 13.0% in 1992, and at Bell Atlantic 12.0% and 10.6%.",
         ],
         "source": FILINGS,
         "tabs": [
@@ -152,7 +153,7 @@ def charts() -> dict:
         "note": [
             "A line above 100 means the share has done better than the S&P 500 since 30 December 1983, and a rising line that it is doing better than the index at that moment. The first tab ends on 8 February 1996, the day the Telecommunications Act of 1996 replaced the decree.",
             DIVIDEND_NOTE,
-            "Dividends count for far more over the 42 years of the second tab than over the years of the first, so without them its lines miss much more of what a shareholder earned. In the second tab Southwestern Bell is the company called AT&T from 2005 and Bell Atlantic is Verizon.",
+            "Dividends count for far more over the 42 years of the second tab than over the years of the first, so without them its lines miss much more of what a shareholder earned. In the second tab Southwestern Bell is the company called AT&T from 2005 and Bell Atlantic is Verizon. On 31 December 2025 Southwestern Bell stood at 6.7 times its close of 30 December 1983, Bell Atlantic at 5.6 times and the S&P 500 at 41.5 times, all without dividends. At a month end Bell Atlantic was last ahead of the index in September 2001 and Southwestern Bell in March 2009.",
         ],
         "source": PRICES,
         "tabs": [
