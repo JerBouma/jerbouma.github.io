@@ -79,6 +79,17 @@ def millennium() -> pd.DataFrame:
     return data
 
 
+def prices_to_2025(prices: pd.Series) -> pd.Series:
+    """The Bank of England's index, which ends in 2016, continued with the yearly changes of the
+    United Kingdom's consumer price index in the Global Macro Database."""
+    economics = Economics(start_date="2015-01-01", end_date="2025-12-31")
+    recent = economics.get_consumer_price_index(countries=["United Kingdom"], period="yearly")["United Kingdom"]
+    recent.index = recent.index.astype(str)
+    prices = prices.dropna()
+    last = prices.index[-1]
+    return pd.concat([prices, recent.loc[str(int(last) + 1) :] / recent.loc[last] * prices.loc[last]])
+
+
 def charts() -> dict:
     data = millennium()
     index = rebase(data)
@@ -100,17 +111,20 @@ def charts() -> dict:
         ],
     }
 
+    long_run = rebase(prices_to_2025(data[PRICES]).to_frame(PRICES)).loc["1530":"2025"]
     out["gd-prices"] = {
         "type": "tabs",
         "title": "Consumer prices in England",
-        "subtitle": f"The price level as an index ({BASE_TEXT}) and its change on the year before, yearly, 1530 to 1570",
+        "subtitle": f"The price level as an index ({BASE_TEXT}) 1530 to 1570 and, in the second tab, to 2025 on a logarithmic scale, and its change on the year before, 1530 to 1570",
         "note": [
             "The index follows a basket of what a household bought, most of it food, so single years move with the harvest: prices fell 26.0% in 1547 and 31.2% in 1558, and rose 21.7% in 1556 after two failed harvests. That is why the text compares averages of ten years.",
             "The base is the average of 1534 to 1543, the ten years before the first debased coins were issued in 1544.",
+            "The Bank of England's index ends in 2016. From 2017 it follows the yearly changes of the United Kingdom's consumer price index in the Global Macro Database. On that database's own series, the index of 2025 is 550 times the average of 1534 to 1543 instead of 725 times.",
         ],
-        "source": SOURCE,
+        "source": f"{SOURCE}; Global Macro Database for 2017 to 2025",
         "tabs": [
-            tab("Price level", line("Consumer price index of England", index.loc["1530":"1570"], {PRICES: "Consumer prices"}, "number", 1)),
+            tab("1530 to 1570", line("Consumer price index of England", index.loc["1530":"1570"], {PRICES: "Consumer prices"}, "number", 1)),
+            tab("1530 to 2025", line("Consumer price index of England and, later, the United Kingdom", long_run, {PRICES: "Consumer prices"}, "number", 1, log=True, min=50)),
             tab("Yearly change", line("Change of consumer prices in England on the year before", data.loc["1530":"1570"], {INFLATION: "Consumer price inflation"}, "percent", 4, kind="bar")),
         ],
     }

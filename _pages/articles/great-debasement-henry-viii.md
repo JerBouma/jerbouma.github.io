@@ -70,11 +70,12 @@ For the Crown it worked like a tax that needed no vote in parliament. The histor
 
 ## Prices Settled 72% Higher
 
-The extra coin went into prices. The consumer price index is the price of a household's basket, most of it food. With the average of 1534 to 1543 at 100, and the change on the year before on the second tab:
+The extra coin went into prices. The consumer price index is the price of a household's basket, most of it food. With the average of 1534 to 1543 at 100, the second tab runs the same index to 2025 and the third has the change on the year before:
 
 {% capture code_prices %}
 ```python
 # pip install financetoolkit
+import pandas as pd
 from financetoolkit import Economics
 
 economics = Economics(start_date="1086-01-01")
@@ -91,23 +92,33 @@ during, in_1550s, in_1560s = (
 )
 highest_before_1551 = prices.loc[:"1550"].max()
 
+# the index ends in 2016, so continue it with the yearly changes of the United Kingdom's consumer prices
+economics = Economics(start_date="2015-01-01", end_date="2025-12-31")
+
+recent = economics.get_consumer_price_index(countries=["United Kingdom"], period="yearly")["United Kingdom"]
+recent.index = recent.index.astype(str)
+to_2025 = pd.concat([prices.loc["1530":"2016"], recent.loc["2017":] / recent.loc["2016"] * prices.loc["2016"]])
+
+# the first and third tab: around the debasement
 prices = prices.loc["1530":"1570"]
 inflation = data["Consumer price inflation"].loc["1530":"1570"]
 ```
 {% endcapture %}
-{% include ft-chart.html id="gd-prices" src="/assets/data/article-charts.json" label="Consumer prices in England and their yearly change, 1530 to 1570" code=code_prices mcp="How did the consumer price index of England change from 1530 to 1570 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1534 to 1543 at 100, and what was consumer price inflation in each of those years?" %}
+{% include ft-chart.html id="gd-prices" src="/assets/data/article-charts.json" label="Consumer prices in England, 1530 to 1570 and to 2025, and their yearly change" code=code_prices mcp="How did the consumer price index of England change from 1530 to 1570 in the Bank of England's millennium of macroeconomic data, as an index with the average of 1534 to 1543 at 100, how did it continue to 2016 and the consumer price index of the United Kingdom from 2016 to 2025, and what was consumer price inflation in each year from 1530 to 1570?" %}
 
 **In the 1550s the index averaged 172, which is 72% above the ten years before the debasement.** The peak of the debasement itself was 1551, at 182, the highest value the series had reached up to then.
 
 The path was far from smooth, because the basket is mostly food and food follows the harvest. Prices fell 26.0% in 1547, when the coin stock grew by a fifth, and the highest years of the whole period, 1556 and 1557, came after two failed harvests and not after new coin.
 
-I therefore read the chart in averages over several years, and those leave little doubt: prices averaged 134 in the eight years of the debasement, 172 in the 1550s and 181 in the 1560s.
+I therefore read the chart in averages over several years, and those leave little doubt, as prices averaged 134 in the eight years of the debasement, 172 in the 1550s and 181 in the 1560s.
 
 People at the time drew the same conclusion. "[A Discourse of the Common Weal of this Realm of England](https://www.cai.cam.ac.uk/library/featured-books/commons-and-commonweal){:target="_blank"}", written in 1549 and attributed to Sir Thomas Smith, called the debasing of the coin the chief cause of the dearth. The government came round to that view. In July and August 1551 it cried the shilling down from twelve pence to nine and then to six, and prices fell 11.3% in 1552 and 9.6% in 1553.
 
+The higher price level stayed, and over the next three and a half centuries it rose slowly, with falls along the way. In 1914 the index stood at 669, under four times its average of the 1560s. Most of the rise came afterwards, and in 2025 consumer prices were 725 times as high as in the ten years before the debasement.
+
 ## Prices Followed the Number of Coins and Not the Silver
 
-The standard of April 1551 was 27% of sterling, so on the silver in a coin alone prices could have more than tripled. They rose 72%. The equation of exchange shows why: the stock of money times the number of times it is spent in a year, its velocity, equals the price level times real output. Coin in circulation, real GDP and the GDP deflator, which is the price of everything produced:
+The standard of April 1551 was 27% of sterling, so on the silver in a coin alone prices could have more than tripled, while in practice they rose 72%. The equation of exchange shows why: the stock of money times the number of times it is spent in a year, its velocity, equals the price level times real output. Coin in circulation, real GDP and the GDP deflator, which is the price of everything produced:
 
 {% capture code_quantity %}
 ```python
@@ -150,9 +161,7 @@ Much of the good coin left the country or the circulation. The merchant Thomas G
 
 The new coin did not reach prices at once. In the last five years of the debasement, 1547 to 1551, the coin stock averaged 63% above the base and the deflator 33%, with velocity 13% lower. Money that the Crown paid to soldiers and suppliers took a few years to be spent through the rest of the economy.
 
-Putting the silver back did not undo any of it. After a proclamation of 27 September 1560 Elizabeth I called in the base coin and had it struck again as sterling within about a year, and the coin stock went from £1.71 million in 1560 to £1.45 million in 1561, a fall of 15%.
-
-Prices did not follow. In the 1560s the deflator averaged 177 with the coin stock at 147, because the same coin was spent faster: velocity was 49% above its level before the debasement.
+Putting the silver back did not undo any of it. After a proclamation of 27 September 1560 Elizabeth I called in the base coin and had it struck again as sterling within about a year, and the coin stock went from £1.71 million in 1560 to £1.45 million in 1561, a fall of 15%. Prices did not follow. In the 1560s the deflator averaged 177 with the coin stock at 147, because the same coin was spent faster: velocity was 49% above its level before the debasement.
 
 ## Pay Rose 40% and Prices 72%
 
@@ -184,7 +193,7 @@ index = index.loc["1530":"1570"]
 
 **In the 1550s earnings per head averaged 140 and prices 172, so the real wage averaged 82: a day of work bought 18% less than before the debasement.**
 
-Pay did rise, and it rose late. Earnings stood at 117 in 1549, when the coin stock was already at 165.
+Pay did rise, but it came late. Earnings stood at 117 in 1549, when the coin stock was already at 165.
 
 The worst year was 1556, with the real wage at 68. A day of work had not bought so little since 1370, in the decades in which [the Black Death made labour scarce and doubled English real wages](/articles/black-death-economic-effects). That year has two causes that the data cannot separate, a price level raised by the coin and a failed harvest on top of it.
 
@@ -226,18 +235,18 @@ index = index.loc["1690":"1705"]
 
 Velocity went from 5.4 to 7.8, so the coin that was left did 45% more work.
 
-Doubling the coin raised prices by 72%, and taking a quarter of it away lowered them by nothing. My reading is that the two operations differ in who holds the money afterwards. Henry spent every new coin on soldiers, ships and supplies, so it arrived in the economy as extra spending. In 1696 people handed in coin and had to wait for the mint, and in the meantime they paid each other with credit and paper. The Bank of England had opened in 1694, and in 1696 the government [launched Exchequer bills as a paper currency](https://bankunderground.co.uk/2024/03/12/new-money-old-money/){:target="_blank"}. Neither is in the coin stock. The data shows the outcome in both periods, and the cause is my interpretation.
+Doubling the coin had raised prices by 72%, while taking a quarter of it away did not lower them at all. My reading is that the two operations differ in who holds the money afterwards. Henry spent every new coin on soldiers, ships and supplies, so it arrived in the economy as extra spending. In 1696 people handed in coin and had to wait for the mint, and in the meantime they paid each other with credit and paper. The Bank of England had opened in 1694, and in 1696 the government [launched Exchequer bills as a paper currency](https://bankunderground.co.uk/2024/03/12/new-money-old-money/){:target="_blank"}. Neither is in the coin stock. The data shows the outcome in both periods, and the cause is my interpretation.
 
-For anyone who looks at a state that finances itself with new money, the amount created says less than the route it takes. The series to follow are the money stock at face value, the spending it pays for and velocity, because prices move when the new money is spent and not when it is made. What the new money did to the price level was permanent. After 1548 the price index never came back to its level of 1543, although the silver was back in the coin from 1561.
+For anyone who looks at a state that finances itself with new money, the route the money takes says more than the amount created. The series to follow are the money stock at face value, the spending it pays for and velocity, because prices only move once the new money is spent. What the new money did to the price level was permanent. After 1548 the price index never came back to its level of 1543, although the silver was back in the coin from 1561.
 
 
 ### Data and method
 
-**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1530 to 1570 and 1690 to 1705 for England, with the full coin and real wage series for the comparisons with earlier years.
+**Source:** the Bank of England's "[A millennium of macroeconomic data for the UK](https://www.bankofengland.co.uk/statistics/research-datasets){:target="_blank"}" (version 3.1), 1530 to 1570 and 1690 to 1705 for England, with the full coin and real wage series for the comparisons with earlier years. The long price index uses the same dataset up to 2016 and the United Kingdom's consumer prices in the Global Macro Database from 2017 to 2025.
 
 **How the series is built:** coin in circulation is the estimate of Nuno Palma, the face value of the gold and silver coin in the country, built from mint output and benchmark counts. The consumer price index follows a basket of food, fuel and clothing, and the real consumption wage divides the day wage of labourers by it. Real GDP is rebuilt per sector from manorial, tithe, trade and probate records. Population is interpolated between benchmark years before 1541.
 
-**What I did to it:** I indexed every series to its average of 1534 to 1543, the ten years before the first debased coins were issued, and compared it with averages of ten years, because single years move with the harvest. Coin per head is the coin stock divided by the population of England, in shillings of which 20 made a pound. Velocity is nominal GDP divided by the coin in circulation. For the recoinage I set 1695 to 100. The silver content of the coinage, the profit of the mints and the cost of the wars are quoted from Munro's summary of Challis, and the cost of the recoinage of 1696 from Ruding's "Annals of the Coinage" (1817). None of them is in the dataset.
+**What I did to it:** I indexed every series to its average of 1534 to 1543, the ten years before the first debased coins were issued, and compared it with averages of ten years, because single years move with the harvest. Coin per head is the coin stock divided by the population of England, in shillings of which 20 made a pound. Velocity is nominal GDP divided by the coin in circulation. To bring the price index to 2025, I continued the value of 2016 with the yearly changes of the Global Macro Database. For the recoinage I set 1695 to 100. The silver content of the coinage, the profit of the mints and the cost of the wars are quoted from Munro's summary of Challis, and the cost of the recoinage of 1696 from Ruding's "Annals of the Coinage" (1817). None of them is in the dataset.
 
 **Limits:** all figures are reconstructions, and the coin stock is the weakest of them. It leaves out credit, which shows up here as higher velocity. The real wage is that of a labourer paid by the day and assumes the same number of working days in every year. The harvest moves prices by 20% or more in single years, so the effect of the coin can only be read from averages. Measured from the single year 1543, prices in 1551 were 68% higher. The coin series stays near £2.0 million in 1552, so it does not show the crying down of the shilling in 1551.
 
