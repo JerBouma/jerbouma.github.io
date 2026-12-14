@@ -3,7 +3,7 @@
   "sf-record": {
    "type": "line",
    "title": "Value of $1 in US shares, bonds and a 60/40 portfolio",
-   "subtitle": "Value after inflation of $1 invested in January 1871, dividends and coupons reinvested, logarithmic scale, monthly, January 1871 to December 2024",
+   "subtitle": "Value after inflation of $1 invested in January 1871, dividends and coupons reinvested, logarithmic scale, monthly, January 1871 to December 2025",
    "x": [
     "1871-01",
     "1871-02",
@@ -1852,7 +1852,19 @@
     "2024-09",
     "2024-10",
     "2024-11",
-    "2024-12"
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
    ],
    "series": [
     {
@@ -3705,7 +3717,19 @@
       33417.334,
       34431.207,
       35305.077,
-      35811.699
+      35811.699,
+      35430.105,
+      35659.72,
+      33527.237,
+      31611.391,
+      34176.52,
+      35382.021,
+      36928.293,
+      37518.204,
+      38483.468,
+      39358.239,
+      39559.271,
+      40264.014
      ]
     },
     {
@@ -5558,7 +5582,19 @@
       3383.756,
       3406.185,
       3434.957,
-      3465.726
+      3465.726,
+      3413.346,
+      3445.415,
+      3342.664,
+      3228.661,
+      3373.296,
+      3449.376,
+      3541.665,
+      3591.553,
+      3664.746,
+      3725.059,
+      3742.893,
+      3782.237
      ]
     },
     {
@@ -7411,7 +7447,19 @@
       41.196,
       40.004,
       39.326,
-      39.36
+      39.36,
+      38.502,
+      39.032,
+      39.623,
+      39.641,
+      39.255,
+      39.392,
+      39.444,
+      39.888,
+      40.381,
+      40.666,
+      40.841,
+      40.823
      ]
     }
    ],
@@ -7421,18 +7469,18 @@
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield. The 60/40 portfolio is brought back to its mix every month. No costs or taxes.",
     "Shiller's prices are averages of the daily closes in a month, so the returns differ from those between two month-ends. The bond yield is a yearly series before 1953, which makes bonds look calmer in those years than they were."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   },
   "sf-both": {
    "type": "tabs",
    "title": "Calendar years in which US shares and bonds both lost money",
-   "subtitle": "Total return in the calendar year, December to December, every year from 1872 to 2024 in which both were negative",
+   "subtitle": "Total return in the calendar year, December to December, every year from 1872 to 2025 in which both were negative",
    "note": [
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield. The 60/40 portfolio is brought back to its mix every month. No costs or taxes.",
     "Shiller's prices are averages of the daily closes in a month, so the returns differ from those between two month-ends. The bond yield is a yearly series before 1953, which makes bonds look calmer in those years than they were.",
     "Consumer prices before 1913 are an estimate based largely on wholesale prices, which moved more than the prices households paid. The real returns of 1887, 1899 and 1902 are less certain for that reason."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024",
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025",
    "tabs": [
     {
      "type": "bar",
@@ -7548,7 +7596,7 @@
   "sf-falls": {
    "type": "line",
    "title": "Fall of a US 60/40 portfolio from its earlier high",
-   "subtitle": "Distance below the highest value reached before, after and before inflation, monthly, January 1871 to December 2024",
+   "subtitle": "Distance below the highest value reached before, after and before inflation, monthly, January 1871 to December 2025",
    "x": [
     "1871-01",
     "1871-02",
@@ -9397,7 +9445,19 @@
     "2024-09",
     "2024-10",
     "2024-11",
-    "2024-12"
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
    ],
    "series": [
     {
@@ -11250,6 +11310,18 @@
       -0.0236,
       -0.0172,
       -0.0089,
+      0.0,
+      -0.0151,
+      -0.0059,
+      -0.0355,
+      -0.0684,
+      -0.0267,
+      -0.0047,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
       0.0
      ]
     },
@@ -13103,6 +13175,18 @@
       0.0,
       0.0,
       0.0,
+      0.0,
+      -0.0087,
+      0.0,
+      -0.0276,
+      -0.0579,
+      -0.0136,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
       0.0
      ]
     }
@@ -13113,7 +13197,7 @@
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a ten-year US government bond bought at par at the yield of the month, held for one month and sold at the next month's yield. The 60/40 portfolio is brought back to its mix every month. No costs or taxes.",
     "Shiller's prices are averages of the daily closes in a month, so the returns differ from those between two month-ends. The bond yield is a yearly series before 1953, which makes bonds look calmer in those years than they were."
    ],
-   "source": "Robert Shiller, US stock market data (monthly), data to December 2024"
+   "source": "Robert Shiller, US stock market data (monthly), data to December 2025"
   },
   "sf-markets": {
    "type": "tabs",

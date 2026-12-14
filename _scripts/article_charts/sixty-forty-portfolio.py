@@ -22,7 +22,7 @@ logging.disable(logging.CRITICAL)
 SLUG = "sixty-forty-portfolio"
 OUTPUT = Path(__file__).resolve().parent.parent.parent / "assets" / "data" / "article-charts" / f"{SLUG}.json"
 
-SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2024"
+SOURCE = "Robert Shiller, US stock market data (monthly), data to December 2025"
 SOURCE_JST = "Jordà-Schularick-Taylor Macrohistory Database (release 6), CC BY-NC-SA 4.0, data to 2020"
 BUILD = (
     "Shares are Shiller's total return price of the S&P Composite index, with dividends reinvested. The bond is a "
@@ -56,8 +56,8 @@ def drawdown(index: pd.Series) -> pd.Series:
 
 def charts() -> tuple[dict, dict]:
     out, facts = {}, {}
-    economics = Economics(start_date="1870-01-01", end_date="2024-12-31")
-    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2024-12"]
+    economics = Economics(start_date="1870-01-01", end_date="2025-12-31")
+    shiller = economics.get_shiller_stock_market_data().astype(float).loc["1871-01":"2025-12"]
     shiller.index = shiller.index.astype(str)
     prices, rate = shiller["Consumer Price Index"], shiller["Long Interest Rate"]
     deflator = prices / prices.iloc[0]
@@ -71,7 +71,7 @@ def charts() -> tuple[dict, dict]:
     real = nominal.div(deflator, axis=0)
 
     # 1. the record
-    periods = {"all": ("1871-01", "2024-12"), "to 1959": ("1871-01", "1959-12"), "from 1960": ("1959-12", "2024-12"),
+    periods = {"all": ("1871-01", "2025-12"), "to 1959": ("1871-01", "1959-12"), "from 1960": ("1959-12", "2025-12"),
                "to 1981": ("1871-01", "1981-12"), "1981-2021": ("1981-12", "2021-12"), "1926-1993 nominal": ("1925-12", "1993-12")}
     for name, (a, z) in periods.items():
         facts[f"yearly return, {name}"] = {c: yearly((nominal if "nominal" in name else real).loc[a:z, c]) for c in real}
@@ -82,13 +82,13 @@ def charts() -> tuple[dict, dict]:
         facts[f"{years}-year periods"] = {c: {"lost": round(float((rolling[c] < 1).mean()), 4), "worst": round(float(rolling[c].min() ** (1 / years) - 1), 4), "from": rolling[c].idxmin()} for c in real} | {
             "60/40 ahead of shares": round(float((rolling["60/40"] > rolling["US shares"]).mean()), 4), "n": len(rolling)}
     moves = nominal[["US shares", "Ten-year bonds"]].pct_change().dropna()
-    for a, z in (("1871-02", "2024-12"), ("1960-01", "2024-12"), ("1983-01", "2004-12")):
+    for a, z in (("1871-02", "2025-12"), ("1960-01", "2025-12"), ("1983-01", "2004-12")):
         cov, w = np.cov(moves.loc[a:z].T), np.array([0.6, 0.4])
         facts[f"share of variance from shares {a} {z}"] = round(float(w[0] * (cov @ w)[0] / (w @ cov @ w)), 4)
     out["sf-record"] = {
         "type": "line",
         "title": "Value of $1 in US shares, bonds and a 60/40 portfolio",
-        "subtitle": "Value after inflation of $1 invested in January 1871, dividends and coupons reinvested, logarithmic scale, monthly, January 1871 to December 2024",
+        "subtitle": "Value after inflation of $1 invested in January 1871, dividends and coupons reinvested, logarithmic scale, monthly, January 1871 to December 2025",
         "x": list(real.index),
         "series": [{"name": c, "data": values(real[c], 3)} for c in real],
         "format": "price",
@@ -132,7 +132,7 @@ def charts() -> tuple[dict, dict]:
     out["sf-both"] = {
         "type": "tabs",
         "title": "Calendar years in which US shares and bonds both lost money",
-        "subtitle": "Total return in the calendar year, December to December, every year from 1872 to 2024 in which both were negative",
+        "subtitle": "Total return in the calendar year, December to December, every year from 1872 to 2025 in which both were negative",
         "note": [BUILD, AVERAGES, "Consumer prices before 1913 are an estimate based largely on wholesale prices, which moved more than the prices households paid. The real returns of 1887, 1899 and 1902 are less certain for that reason."],
         "source": SOURCE,
         "tabs": [years_panel("After inflation", "Return after inflation", by_year, both), years_panel("Before inflation", "Return before inflation", by_year_nominal, both_nominal)],
@@ -157,7 +157,7 @@ def charts() -> tuple[dict, dict]:
     out["sf-falls"] = {
         "type": "line",
         "title": "Fall of a US 60/40 portfolio from its earlier high",
-        "subtitle": "Distance below the highest value reached before, after and before inflation, monthly, January 1871 to December 2024",
+        "subtitle": "Distance below the highest value reached before, after and before inflation, monthly, January 1871 to December 2025",
         "x": list(falls.index),
         "series": [{"name": c, "data": values(falls[c])} for c in falls],
         "format": "percent",
