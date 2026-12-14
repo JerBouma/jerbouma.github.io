@@ -12,7 +12,7 @@ collection: article
 tags: [Fundamental Analysis, Company History]
 share: true
 series: company
-standfirst: "Netflix lost fewer than one in a thousand members and more than a third of its market value overnight. Its profit was about the same as before, so it was the price investors would pay for that profit which fell."
+standfirst: "Netflix lost fewer than one in a thousand members and more than a third of its market value overnight. Its profit was about the same, so what fell was the price investors would pay for it."
 key_points:
   - "Netflix's shares fell 35% on 20 April 2022, the day after it reported a loss of 0.2 million memberships out of 222 million and forecast a loss of another 2 million."
   - "Between 17 November 2021 and 11 May 2022 the shares lost 76%, the price-to-earnings ratio went from 62 to 15, and earnings per share over four quarters only moved from $11.09 to $11.02."
@@ -29,7 +29,7 @@ cover:
 
 Netflix lost 0.2 million memberships in the first quarter of 2022, on a total of 222 million. It reported this after the close on 19 April, and the next day its shares fell 35%, from $349 to $226.
 
-What was lost that was worth so much? In terms of profit, hardly anything. Between their record of 17 November 2021 and their low of 11 May 2022 the shares fell 76%, and the earnings per share of the last four published quarters went from $11.09 to $11.02. What changed was the price paid for each dollar of those earnings, from 62 times to 15 times. That makes it a useful case for anyone who values a growing company, because the two parts of a share price, the earnings and the multiple, can rarely be told apart this clearly. I follow them through Netflix's daily share price, its quarterly statements and the membership numbers in its letters to shareholders, from 2020 to 2024.
+What was lost that was worth so much? Very little of it was profit, since between their record of 17 November 2021 and their low of 11 May 2022 the shares fell 76%, and the earnings per share of the last four published quarters went from $11.09 to $11.02. What changed was the price paid for each dollar of those earnings, from 62 times to 15 times. That makes it a useful case for anyone who values a growing company, because the two parts of a share price, the earnings and the multiple, can rarely be told apart this clearly. I follow them through Netflix's daily share price, its quarterly statements and the membership numbers in its letters to shareholders, from 2020 to 2024.
 
 ## Half the Fall Came Before the First Lost Member
 
