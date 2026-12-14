@@ -62,7 +62,7 @@ Wheat went from $196 a tonne in May 2007 to $440 in March 2008, and maize from $
 
 **Thai rice went from $329 a tonne in October 2007 to $907 in April 2008, 2.8 times as much.** Three quarters of that rise came in the last two months, from $465 in February. The old record, $604 in April 1974, had stood for 34 years and was passed in a single month.
 
-Rice has not cost that much in any month since. The highest price after 2008 was $660 a tonne in January 2024, and in December 2025 rice cost $424, less than half of the $907 of April 2008.
+Up to December 2025 rice never again cost as much as in April 2008. Its highest price after 2008 was $660 a tonne in January 2024, and in December 2025 it was $424, less than half of the $907 of April 2008.
 
 ## Fertilizer and Oil Rose More Than Wheat and Maize
 
@@ -91,11 +91,11 @@ oil = inputs.loc["2008-07", "Crude oil average"] / inputs.loc["2007-01", "Crude 
 
 Urea, the nitrogen fertilizer made from natural gas, went to 2.8 times its price over the same period, and crude oil from $53.50 a barrel to $132.80. None of the three grains rose as much as DAP.
 
-Oil affects the price of food in two ways. It raises the cost of diesel, transport and fertilizer, and it makes it more attractive to turn maize into fuel. How much of the rise in food prices each road explains is disputed. Donald Mitchell of the World Bank [gave energy, fertilizer and the weak dollar 25% to 30% of it](https://documents1.worldbank.org/curated/en/229961468140943023/pdf/WP4682.pdf){:target="_blank"} and put most of the rest down to biofuels and what followed from them, while Derek Headey and Shenggen Fan gave more weight to oil and the dollar. The prices in this chart show that the inputs rose together with the grains, but they can't settle that argument. The inputs also fell together: urea was at $240 in December 2008 and oil at $41.30, and its next long fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
+Oil affects the price of food in two ways. It raises the cost of diesel, transport and fertilizer, and it makes it more attractive to turn maize into fuel. How much of the rise in food prices each of them explains is disputed. Donald Mitchell of the World Bank [gave energy, fertilizer and the weak dollar 25% to 30% of it](https://documents1.worldbank.org/curated/en/229961468140943023/pdf/WP4682.pdf){:target="_blank"} and put most of the rest down to biofuels and what followed from them, while Derek Headey and Shenggen Fan gave more weight to oil and the dollar. The prices in this chart show that the inputs rose together with the grains, but they can't settle that argument. The inputs also fell together: urea was at $240 in December 2008 and oil at $41.30, and its next long fall is the subject of [the 2014 oil price crash](/articles/oil-price-crash-2014).
 
 ## Rice Rose When the Exporters Stopped Selling
 
-Rice had none of these problems. The harvest of 2007 was [a record, 1.5% above that of 2006](https://www.fao.org/4/ai466e/ai466e05.htm){:target="_blank"}, and stocks were not falling. However, rice has a thin export market, as only 6% to 7% of the world's rice crosses a border and a handful of countries sell most of it. The three grains set against their own average price of 2006, which makes the order of events visible:
+Rice had none of these problems. The harvest of 2007 was [a record, 1.5% above that of 2006](https://www.fao.org/4/ai466e/ai466e05.htm){:target="_blank"}, and stocks were not falling. However, rice has a thin export market, because only 6% to 7% of the world's rice crosses a border and a handful of countries sell most of it. The three grains set against their own average price of 2006, which makes the order of events visible:
 
 {% capture code_sequence %}
 ```python
